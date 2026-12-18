@@ -139,6 +139,7 @@ Fruntime
 FSIZE
 ftyp
 gapless
+geminicli
 getpid
 getrandom
 GEZD
@@ -247,6 +248,7 @@ nosuid
 notesplain
 notif
 numnode
+oaiapp
 officedocument
 ollama
 oneline
@@ -330,6 +332,7 @@ setweight
 SHASUMS
 sidechain
 Sigstore
+siwc
 siwis
 SMTPS
 SPDY

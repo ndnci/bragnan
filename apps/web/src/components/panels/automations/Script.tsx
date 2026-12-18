@@ -1,0 +1,372 @@
+"use client";
+
+import { ActionIcon, Button, NumberInput, SegmentedControl, Switch, Tooltip } from "@mantine/core";
+import { IconArrowLeft, IconCode, IconPlayerPlay, IconTrash } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
+import {
+  useAutomationScripts,
+  useAutomations,
+  useDecideAutomationScript,
+  useDeleteAutomation,
+  useRunAutomation,
+  useSetAutomationPaused,
+  useSetAutomationSchedule,
+  type Automation,
+  type AutomationScript,
+} from "@/lib/api";
+import { DEFAULT_SIMPLE, fromRrule, toRrule, type Simple } from "@/lib/schedule";
+import { useUi } from "@/lib/store";
+import { DisabledReason, InfoBadge } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
+import { Card, ListSkeleton, useNotify } from "../ui";
+import { SimpleBuilder } from "./Editor";
+import { describeTrigger } from "./describe";
+
+type Permission = { tool: string; per_day: number; label: string };
+
+/** What a version may do: its sites, its wakes of the assistant, its permissions. */
+function Facts({ v }: { v: AutomationScript }) {
+  const t = useTranslations("automations.script");
+  const permissions = (v.permissions ?? []) as Permission[];
+  return (
+    <ul className="m-0 flex list-none flex-col gap-1 p-0 text-xs" aria-label={t("factsLabel")}>
+      <li>
+        <span className="text-muted">{t("sites")} </span>
+        {v.sites.length > 0 ? v.sites.join(", ") : t("noSites")}
+      </li>
+      <li>
+        <span className="text-muted">{t("wakes")} </span>
+        {v.max_wakes_per_day > 0 ? t("wakesPerDay", { count: v.max_wakes_per_day }) : t("noWakes")}
+      </li>
+      {v.max_wakes_per_day > 0 && v.wake_prompt && (
+        <li>
+          <span className="text-muted">{t("wakePrompt")} </span>“{v.wake_prompt}”
+        </li>
+      )}
+      {permissions.map((p) => (
+        <li key={p.tool + p.label}>
+          <span className="text-muted">{t("withoutAsking")} </span>
+          {t("permission", { label: p.label, count: p.per_day })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The program itself, folded: the person can read every line before approving. */
+function Program({ v, open = false }: { v: AutomationScript; open?: boolean }) {
+  const t = useTranslations("automations.script");
+  return (
+    <details open={open}>
+      <summary className="flex cursor-pointer items-center gap-1 text-xs text-muted">
+        <IconCode size={14} aria-hidden="true" />
+        {t("showProgram", { language: v.language === "node" ? "Node.js" : "Python" })}
+      </summary>
+      <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-line bg-surface p-3 text-xs">
+        <code>{v.code}</code>
+      </pre>
+    </details>
+  );
+}
+
+function TestResult({ v }: { v: AutomationScript }) {
+  const t = useTranslations("automations.script");
+  const test = v.test as { ok?: boolean; log?: string } | null | undefined;
+  if (!test) {
+    return (
+      <InfoBadge info={t("untestedInfo")} size="xs" variant="light" color="gray">
+        {t("untested")}
+      </InfoBadge>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-1">
+      <InfoBadge
+        info={test.ok ? t("testedInfo") : t("testFailedInfo")}
+        size="xs"
+        variant="light"
+        color={test.ok ? "green" : "red"}
+      >
+        {test.ok ? t("tested") : t("testFailed")}
+      </InfoBadge>
+      {test.log && (
+        <pre className="m-0 max-h-40 overflow-auto rounded-lg bg-surface p-2 text-[11px] text-muted">
+          {test.log}
+        </pre>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A version that waits for the person: what it does, the sites it reaches, what it may do
+ * without asking, its test and its code, then Approve or Decline. Shown in the chat under the
+ * assistant's answer and in the automation's page.
+ */
+export function ScriptReview({ automationId, inChat = false }: { automationId: string; inChat?: boolean }) {
+  const t = useTranslations("automations.script");
+  const ta = useTranslations("automations");
+  const notify = useNotify();
+  const list = useAutomations();
+  const versions = useAutomationScripts(automationId);
+  const decide = useDecideAutomationScript();
+  const openAutomation = useUi((s) => s.openAutomation);
+  const a = list.data?.find((x) => x.id === automationId);
+  if (!versions.data || !a) return inChat ? null : <ListSkeleton rows={2} />;
+  const pending = versions.data.find((v) => v.status === "pending");
+  if (!pending) {
+    if (!inChat) return null;
+    return (
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg px-4 py-3 text-sm">
+        <span className="min-w-0 flex-1">
+          {a.script_version != null
+            ? t("approvedLine", { name: a.name, version: a.script_version })
+            : t("declinedLine", { name: a.name })}
+        </span>
+        <Button size="compact-xs" variant="light" onClick={() => openAutomation(a.id)}>
+          {t("open")}
+        </Button>
+      </div>
+    );
+  }
+  const answer = (approve: boolean) =>
+    decide.mutate(
+      { id: automationId, versionId: pending.id, approve },
+      {
+        onSuccess: () => notify.saved(approve ? t("approved") : t("declined")),
+        onError: notify.error,
+      },
+    );
+  return (
+    <section
+      className="flex shrink-0 flex-col gap-3 rounded-2xl border border-accent/40 bg-bg p-4"
+      aria-labelledby={`script-${pending.id}`}
+      data-testid="script-review"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 id={`script-${pending.id}`} className="m-0 flex-1 text-sm font-medium">
+          {a.script_version != null
+            ? t("newVersionTitle", { name: a.name, version: pending.version })
+            : t("reviewTitle", { name: a.name })}
+        </h3>
+        <InfoBadge info={t("waitingInfo")} size="xs" variant="light" color="yellow">
+          {t("waiting")}
+        </InfoBadge>
+      </div>
+      <p className="m-0 text-sm">{pending.summary}</p>
+      <p className="m-0 text-xs text-muted">{describeTrigger(a, ta)}</p>
+      <Facts v={pending} />
+      <TestResult v={pending} />
+      <Program v={pending} />
+      <p className="m-0 text-[11px] text-muted">{t("approveHint")}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
+          {t("approve")}
+        </Button>
+        <Button size="compact-sm" variant="default" disabled={decide.isPending} onClick={() => answer(false)}>
+          {t("decline")}
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+/** The frequency of a script automation: every few minutes, or a simple schedule. */
+function ScheduleModal({ automation: a, onClose }: { automation: Automation; onClose: () => void }) {
+  const t = useTranslations("automations");
+  const notify = useNotify();
+  const save = useSetAutomationSchedule();
+  const minutes = /^\*\/(\d+) \* \* \* \*$/.exec(a.schedule ?? "");
+  const initial = a.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
+  const [mode, setMode] = useState<"minutes" | "simple">(minutes ? "minutes" : "simple");
+  const [every, setEvery] = useState(minutes ? Number(minutes[1]) : 15);
+  const [simple, setSimple] = useState<Simple>(initial ?? DEFAULT_SIMPLE);
+  const submit = () =>
+    save.mutate(
+      mode === "minutes"
+        ? { id: a.id, schedule_kind: "cron", schedule: `*/${every} * * * *` }
+        : { id: a.id, schedule_kind: "rrule", schedule: toRrule(simple) },
+      {
+        onSuccess: () => {
+          notify.saved();
+          onClose();
+        },
+        onError: notify.error,
+      },
+    );
+  return (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <SegmentedControl
+        size="xs"
+        value={mode}
+        onChange={(v) => setMode(v as typeof mode)}
+        data={[
+          { value: "minutes", label: t("schedule.minutes") },
+          { value: "simple", label: t("schedule.calendar") },
+        ]}
+      />
+      {mode === "minutes" ? (
+        <NumberInput
+          size="xs"
+          label={t("schedule.everyMinutes")}
+          description={t("schedule.minimum")}
+          min={5}
+          max={59}
+          allowDecimal={false}
+          value={every}
+          onChange={(v) => setEvery(Math.min(59, Math.max(5, Number(v) || 5)))}
+        />
+      ) : (
+        <SimpleBuilder
+          simple={simple}
+          onChange={setSimple}
+          onFreq={(freq) =>
+            setSimple(
+              freq === "hourly"
+                ? { freq, interval: 1, minute: 0 }
+                : freq === "weekly"
+                  ? { freq, interval: 1, time: "09:00", days: ["MO"] }
+                  : freq === "monthly"
+                    ? { freq, interval: 1, time: "09:00", day: 1 }
+                    : { freq, interval: 1, time: "09:00" },
+            )
+          }
+        />
+      )}
+      <FormActions onCancel={onClose}>
+        <Button type="submit" loading={save.isPending}>
+          {t("schedule.save")}
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+/** The page of a script automation: what it does, when, its program and its review. */
+export function ScriptAutomation({
+  automation: a,
+  onClose,
+}: {
+  automation: Automation;
+  onClose: () => void;
+}) {
+  const t = useTranslations("automations");
+  const format = useFormatter();
+  const notify = useNotify();
+  const versions = useAutomationScripts(a.id);
+  const paused = useSetAutomationPaused();
+  const run = useRunAutomation();
+  const remove = useDeleteAutomation();
+  const [editing, setEditing] = useState(false);
+  const active = a.status === "active";
+  const approved = versions.data?.find((v) => v.status === "approved");
+  const runReason = !active ? t("runPaused") : a.script_version == null ? t("script.runNotApproved") : null;
+  return (
+    <>
+      <Card
+        id="automation-script"
+        title={a.name}
+        intro={a.goal ?? undefined}
+        actions={
+          <>
+            <Tooltip label={t("backToList")}>
+              <ActionIcon variant="subtle" color="gray" aria-label={t("backToList")} onClick={onClose}>
+                <IconArrowLeft size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+            <Switch
+              size="sm"
+              color="accent"
+              checked={active}
+              disabled={paused.isPending}
+              label={active ? t("on") : t("paused")}
+              aria-label={active ? t("pause", { name: a.name }) : t("resume", { name: a.name })}
+              onChange={() => paused.mutate({ id: a.id, paused: active }, { onError: notify.error })}
+            />
+            <DisabledReason reason={runReason}>
+              <Button
+                size="compact-sm"
+                variant="light"
+                leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+                disabled={runReason !== null}
+                loading={run.isPending}
+                onClick={() =>
+                  run.mutate(a.id, { onSuccess: () => notify.saved(t("queued")), onError: notify.error })
+                }
+              >
+                {t("runNow")}
+              </Button>
+            </DisabledReason>
+            <Tooltip label={t("delete")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                aria-label={t("deleteNamed", { name: a.name })}
+                loading={remove.isPending}
+                onClick={() => {
+                  if (window.confirm(t("deleteConfirm", { name: a.name }))) {
+                    remove.mutate(a.id, { onSuccess: onClose, onError: notify.error });
+                  }
+                }}
+              >
+                <IconTrash size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+          </>
+        }
+      >
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span>{describeTrigger(a, t)}</span>
+          {a.trigger === "schedule" && (
+            <Button size="compact-xs" variant="default" onClick={() => setEditing(true)}>
+              {t("schedule.change")}
+            </Button>
+          )}
+          {active && a.next_run_at && a.script_version != null && (
+            <span className="text-xs text-muted">
+              {t("nextRun", {
+                when: format.dateTime(new Date(a.next_run_at), {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: a.timezone,
+                }),
+              })}
+            </span>
+          )}
+        </div>
+        {approved ? (
+          <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface/40 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium">
+                {t("script.version", { version: approved.version })}
+              </span>
+              <InfoBadge info={t("script.runsInfo")} size="xs" variant="light" color="green">
+                {t("script.runs")}
+              </InfoBadge>
+            </div>
+            <p className="m-0 text-sm">{approved.summary}</p>
+            <Facts v={approved} />
+            <Program v={approved} />
+          </div>
+        ) : (
+          !a.script_pending && <p className="m-0 text-xs text-muted">{t("script.nothingApproved")}</p>
+        )}
+      </Card>
+      <ScriptReview automationId={a.id} />
+      <FormModal
+        opened={editing}
+        onClose={() => setEditing(false)}
+        title={t("schedule.title", { name: a.name })}
+      >
+        <ScheduleModal automation={a} onClose={() => setEditing(false)} />
+      </FormModal>
+    </>
+  );
+}

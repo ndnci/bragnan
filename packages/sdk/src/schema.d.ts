@@ -1351,6 +1351,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAutomationSchedule"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationScripts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/{version_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person approves a version of the program, with its sites and permissions: it runs from now
+         *     on. Only from a person's session; no tool can do it.
+         */
+        post: operations["approveAutomationScript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/{version_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rejectAutomationScript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/sign-ins": {
         parameters: {
             query?: never;
@@ -3737,6 +3805,130 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers/chatgpt/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where OpenAI sends the browser back: `http://127.0.0.1:<port>/auth/callback`, which the web
+         *     app forwards here. That address may not carry the session (the instance is usually opened as
+         *     `localhost`), so this only passes the answer on to [`chatgpt_finish`] under the public URL,
+         *     where the session that started the sign-in finishes it.
+         */
+        get: operations["chatgptCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/chatgpt/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Finishes a ChatGPT sign-in in the session that started it: the code is exchanged, the ID token
+         *     verified, the tokens sealed, and the person's ChatGPT provider made or renewed.
+         */
+        get: operations["chatgptFinish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/chatgpt/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startChatgptSignIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where OpenRouter sends the browser back, in the session that started the connection. */
+        get: operations["openRouterCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startOpenRouterConnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finishes a connection with the code OpenRouter showed (`paste`). */
+        post: operations["finishOpenRouterConnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSubscriptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers/{id}": {
         parameters: {
             query?: never;
@@ -3941,6 +4133,38 @@ export interface paths {
         put?: never;
         post: operations["withdrawRegistrySubmission"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReminders"];
+        put?: never;
+        post: operations["createReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reminders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteReminder"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4378,6 +4602,54 @@ export interface paths {
         get: operations["exportStats"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSubjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSubject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateSubject"];
+        trace?: never;
+    };
+    "/api/v1/subjects/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markSubjectRead"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5910,10 +6182,22 @@ export interface components {
             name: string;
             /** Format: date-time */
             next_run_at?: string | null;
+            /**
+             * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
+             *     something), each with its messages in a subject of its own (ADR-0068).
+             */
+            purpose: string;
             /** Format: date-time */
             run_at?: string | null;
             schedule?: string | null;
             schedule_kind?: string | null;
+            /** @description A version of the program waits for the person's approval. */
+            script_pending: boolean;
+            /**
+             * Format: int32
+             * @description The approved version of a script automation's program (none: nothing runs yet).
+             */
+            script_version?: number | null;
             /**
              * Format: int64
              * @description Spent by this automation's agent runs this month (UTC).
@@ -5930,7 +6214,7 @@ export interface components {
             workspace_id: string;
         };
         /** @enum {string} */
-        AutomationAction: "agent_run" | "create_task" | "notify";
+        AutomationAction: "agent_run" | "create_task" | "notify" | "script";
         /** @description Planned runs in a period, for the calendar. */
         AutomationCalendar: {
             occurrences: components["schemas"]["AutomationOccurrence"][];
@@ -5987,6 +6271,18 @@ export interface components {
             automation_id: string;
             name: string;
         };
+        /** @description What the assistant may do without asking, so many times a day, in the runs a program wakes. */
+        AutomationPermission: {
+            /** @description What it is for, in the person's words (e.g. "job applications"). */
+            label: string;
+            /**
+             * Format: int64
+             * @description Uses a day (in the automation's time zone), 1 to [`MAX_PER_DAY`].
+             */
+            per_day: number;
+            /** @description A tool of [`GRANTABLE`]. */
+            tool: string;
+        };
         /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
         AutomationPreview: {
             /** @description What the action would do with these settings (e.g. the task title for the first run). */
@@ -6006,17 +6302,25 @@ export interface components {
             cost_micros: number;
             /** Format: date-time */
             created_at: string;
+            ending?: string | null;
             error_code?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
             /** Format: uuid */
             id: string;
+            log?: string | null;
             /** Format: uuid */
             notification_id?: string | null;
             /** Format: uuid */
             run_id?: string | null;
             /** Format: date-time */
             scheduled_for: string;
+            /**
+             * Format: int32
+             * @description Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)
+             *     and what it printed (cut).
+             */
+            script_version?: number | null;
             /** Format: date-time */
             started_at?: string | null;
             status: components["schemas"]["AutomationRunStatus"];
@@ -6026,6 +6330,39 @@ export interface components {
         };
         /** @enum {string} */
         AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
+        /** @description A new schedule for an automation; a script automation keeps its approved program. */
+        AutomationSchedule: {
+            schedule: string;
+            /** @description `cron` or `rrule`. */
+            schedule_kind: string;
+            /** @description IANA zone; unchanged when absent. */
+            timezone?: string | null;
+        };
+        /** @description A version of an automation's program. */
+        AutomationScript: {
+            /** Format: uuid */
+            automation_id: string;
+            code: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            language: string;
+            /** Format: int32 */
+            max_wakes_per_day: number;
+            permissions: components["schemas"]["AutomationPermission"][];
+            sites: string[];
+            /** @description `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`. */
+            status: string;
+            summary: string;
+            /** @description The assistant's last test run: `{ok, ending, log, at}`. */
+            test?: Record<string, never> | null;
+            /** Format: int32 */
+            version: number;
+            wake_prompt?: string | null;
+        };
         /** @description A saved login an automation may use on a site. */
         AutomationSignIn: {
             /** Format: uuid */
@@ -6268,8 +6605,14 @@ export interface components {
             local: boolean;
             requires_key: boolean;
             /**
+             * @description Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
+             *     `openrouter` (a key OpenRouter makes; pasting one still works).
+             */
+            sign_in?: string | null;
+            /**
              * @description Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
-             *     development on a workstation, where only the offline model runs (`make dev-vm`).
+             *     development on a workstation, where only the offline model runs (`make dev-vm`);
+             *     `loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on.
              */
             unavailable?: string | null;
         };
@@ -6305,6 +6648,35 @@ export interface components {
         };
         ChatLinkUpdate: {
             approvals: boolean;
+        };
+        /** @description A saved ChatGPT registration of the signed-in person. */
+        ChatgptAccount: {
+            /** @description A model provider uses this account now. */
+            connected: boolean;
+            /** @description The account's email, when OpenAI gave one. */
+            email?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_used_at: string;
+        };
+        ChatgptPlanInfo: {
+            /** @description The ChatGPT accounts you signed in with before, most recent first. */
+            accounts: components["schemas"]["ChatgptAccount"][];
+            /**
+             * @description Why "Continue with ChatGPT" cannot be used here: `loopback_only` (OpenAI sends the browser
+             *     back to `127.0.0.1`, so Bragnan must be opened on the computer it runs on) or `dev_vm_only`.
+             */
+            unavailable?: string | null;
+            /** @description Where you see and limit what apps use of your plan. */
+            usage_url: string;
+        };
+        ChatgptSignIn: {
+            /**
+             * Format: uuid
+             * @description A saved ChatGPT account to sign in to again; none: a new one.
+             */
+            account_id?: string | null;
         };
         Chats: {
             links: components["schemas"]["ChatLink"][];
@@ -7828,6 +8200,15 @@ export interface components {
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
         };
+        NewPersonalReminder: {
+            /** @description RFC 3339 with an offset: the first (or only) time. */
+            at: string;
+            repeat?: components["schemas"]["ReminderRepeat"];
+            /** @description What to be reminded of, e.g. "Call the bank". */
+            text: string;
+            /** @description IANA zone of the repeat; defaults to the profile's. */
+            timezone?: string | null;
+        };
         NewPriceRequest: {
             /**
              * Format: int64
@@ -7913,6 +8294,11 @@ export interface components {
             /** Format: date-time */
             read_at?: string | null;
             subject: Record<string, never>;
+            /**
+             * Format: uuid
+             * @description The subject it is filed under (ADR-0068).
+             */
+            subject_id?: string | null;
             title: string;
         };
         /** @description One channel of a notification. */
@@ -7991,9 +8377,9 @@ export interface components {
             issuer?: string | null;
             /** Format: date-time */
             last_used_at?: string | null;
-            /** @description `google`, `microsoft` or `mcp`. */
+            /** @description `google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`. */
             provider: string;
-            /** @description `mail` or `mcp`. */
+            /** @description `mail`, `mcp` or `model`. */
             purpose: string;
             /** Format: date-time */
             refreshed_at?: string | null;
@@ -8001,7 +8387,7 @@ export interface components {
             scopes_requested: string[];
             /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
             status: string;
-            /** @description The email account or MCP server that uses it. */
+            /** @description The email account, MCP server or model provider that uses it. */
             used_by?: string | null;
         };
         OAuthProviders: {
@@ -8038,6 +8424,40 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+        };
+        OpenRouterConnect: {
+            label?: string | null;
+            /** @description Share with every user of the instance (administrators only). */
+            shared?: boolean;
+        };
+        OpenRouterConnectInfo: {
+            /**
+             * @description How the code comes back: `redirect`, or `paste` for an instance at a plain-HTTP address on a
+             *     local network (OpenRouter then shows the code).
+             */
+            back: components["schemas"]["OpenRouterReturn"];
+            /** @description Where you see and revoke your OpenRouter keys. */
+            keys_url: string;
+            /** @description `dev_vm_only` when real models cannot run here. */
+            unavailable?: string | null;
+        };
+        OpenRouterPaste: {
+            /** @description The code OpenRouter showed. */
+            code: string;
+            /** @description What the start gave back. */
+            state: string;
+        };
+        /**
+         * @description How the code comes back.
+         * @enum {string}
+         */
+        OpenRouterReturn: "redirect" | "paste";
+        OpenRouterStart: {
+            back: components["schemas"]["OpenRouterReturn"];
+            /** @description For `paste` only: send it back with the code OpenRouter shows. */
+            state?: string | null;
+            /** @description Where to send the person. */
+            url: string;
         };
         OutgoingEmail: {
             account?: components["schemas"]["OutgoingEmailAccount"] | null;
@@ -8186,6 +8606,21 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
+        PersonalReminder: {
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: date-time
+             * @description The next time it goes off (none once a one-time reminder went off).
+             */
+            next_at?: string | null;
+            repeat: components["schemas"]["ReminderRepeat"];
+            text: string;
+            timezone: string;
+        };
         PhoneRegister: {
             /** @description A name for this phone, e.g. "Ada's phone". */
             label?: string | null;
@@ -8325,9 +8760,25 @@ export interface components {
             source?: components["schemas"]["SourceRef"] | null;
             versions: components["schemas"]["MemoryItem"][];
         };
+        /** @description The sign-in behind a provider, as its owner sees it. */
+        ProviderConnection: {
+            /** @description The account's email, when known. */
+            account: string;
+            /**
+             * Format: uuid
+             * @description Remove it (`DELETE /api/v1/oauth/connections/{id}`) to sign out: the tokens are revoked.
+             */
+            id: string;
+            /**
+             * @description `active`, `needs_reconnect` (sign in again), `missing_scopes` (the plan is not allowed)
+             *     or `unreachable`.
+             */
+            status: string;
+        };
         ProviderDto: {
             allow_private: boolean;
             base_url?: string | null;
+            connection?: components["schemas"]["ProviderConnection"] | null;
             default_model?: string | null;
             /** @description Whether the caller may edit or delete it. */
             editable: boolean;
@@ -8747,6 +9198,8 @@ export interface components {
             /** Format: date-time */
             sent_at?: string | null;
         };
+        /** @enum {string} */
+        ReminderRepeat: "never" | "daily" | "weekdays" | "weekly" | "monthly";
         ReminderRequest: {
             /** @description RFC 3339. */
             remind_at: string;
@@ -9096,6 +9549,10 @@ export interface components {
         ShareRequest: {
             shared: boolean;
         };
+        SignInStart: {
+            /** @description Where to send the browser. */
+            url: string;
+        };
         SignedUrl: {
             /** Format: date-time */
             expires_at: string;
@@ -9344,6 +9801,54 @@ export interface components {
              * @description Bytes of every version the caller uploaded (trash included).
              */
             used: number;
+        };
+        Subject: {
+            /**
+             * Format: uuid
+             * @description The automation, while it exists.
+             */
+            automation_id?: string | null;
+            delivery: components["schemas"]["SubjectDelivery"];
+            /** Format: int32 */
+            digest_hour: number;
+            /** Format: uuid */
+            id: string;
+            /** @description A theme (`approvals`, `reminders`, …) or `automation:<id>`. */
+            key: string;
+            /** Format: date-time */
+            last_at?: string | null;
+            /** @description The start of the latest message's text, for a preview line. */
+            last_body?: string | null;
+            last_title?: string | null;
+            /** @description The automation's name (automation subjects only; themes are named by the interface). */
+            name?: string | null;
+            /** @description `automation` or `alert`, while the automation exists. */
+            purpose?: string | null;
+            /** Format: int64 */
+            total: number;
+            /** Format: int64 */
+            unread: number;
+        };
+        /**
+         * @description How a subject's messages reach the person outside the inbox.
+         * @enum {string}
+         */
+        SubjectDelivery: "immediate" | "digest" | "silent";
+        SubjectRead: {
+            /** Format: int64 */
+            updated: number;
+        };
+        SubjectUpdate: {
+            delivery: components["schemas"]["SubjectDelivery"];
+            /**
+             * Format: int32
+             * @description Local hour of the daily digest (0–23); kept when omitted.
+             */
+            digest_hour?: number | null;
+        };
+        Subscriptions: {
+            chatgpt: components["schemas"]["ChatgptPlanInfo"];
+            openrouter: components["schemas"]["OpenRouterConnectInfo"];
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
             /** @description Tasks waiting for this one. */
@@ -13301,6 +13806,152 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationSchedule"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationScripts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationScript"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveAutomationScript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rejectAutomationScript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationScript"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18267,6 +18918,8 @@ export interface operations {
                 unread?: boolean | null;
                 /** @description RFC 3339: older than this (paging). */
                 before?: string | null;
+                /** @description Only this subject's messages (ADR-0068). */
+                subject?: string | null;
                 limit?: number | null;
             };
             header?: never;
@@ -19064,6 +19717,235 @@ export interface operations {
             };
         };
     };
+    chatgptCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description The client ID OpenAI issued, on a first sign-in. */
+                client_id?: string | null;
+                /** @description The scopes granted (the token response is what counts). */
+                scope?: string | null;
+                /** @description Set when the person refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description On to the public URL */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    chatgptFinish: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description The client ID OpenAI issued, on a first sign-in. */
+                client_id?: string | null;
+                /** @description The scopes granted (the token response is what counts). */
+                scope?: string | null;
+                /** @description Set when the person refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    startChatgptSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatgptSignIn"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description `loopback_only` or `dev_vm_only` on `provider` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openRouterCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    startOpenRouterConnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenRouterConnect"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenRouterStart"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    finishOpenRouterConnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenRouterPaste"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            /** @description A code on `code`: `expired`, `refused`, `unreachable`... */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSubscriptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscriptions"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteProvider: {
         parameters: {
             query?: never;
@@ -19592,6 +20474,83 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listReminders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalReminder"][];
+                };
+            };
+        };
+    };
+    createReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPersonalReminder"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalReminder"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20614,6 +21573,124 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSubjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"][];
+                };
+            };
+        };
+    };
+    getSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubjectUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markSubjectRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectRead"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

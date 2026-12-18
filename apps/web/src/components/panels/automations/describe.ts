@@ -10,6 +10,8 @@ export function describeTrigger(
 ) {
   switch (a.trigger) {
     case "schedule": {
+      const minutes = a.schedule_kind === "cron" ? /^\*\/(\d+) \* \* \* \*$/.exec(a.schedule ?? "") : null;
+      if (minutes) return t("when.minutes", { count: Number(minutes[1]) });
       const s = a.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
       if (!s) return t("when.custom", { rule: a.schedule ?? "" });
       if (s.freq === "hourly") return t("when.hourly", { interval: s.interval, minute: s.minute });

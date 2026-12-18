@@ -26,7 +26,10 @@ pub struct Message<'a> {
     pub title: &'a str,
     pub body: &'a str,
     pub instance_id: Uuid,
-    pub notification_id: Uuid,
+    /// The notification to open (none for a subject's daily digest).
+    pub notification_id: Option<Uuid>,
+    /// Its subject (ADR-0068): the app opens it when the person taps the notification.
+    pub subject_id: Option<Uuid>,
     pub urgency: Urgency,
     pub collapse: Option<String>,
 }
@@ -37,7 +40,7 @@ pub fn body(m: &Message<'_>) -> Value {
         "to": m.token,
         "title": m.title,
         "body": m.body,
-        "data": { "instance": m.instance_id, "notification": m.notification_id },
+        "data": data(m),
         "sound": "default",
         "channelId": "default",
         "ttl": 24 * 3600,
@@ -48,6 +51,18 @@ pub fn body(m: &Message<'_>) -> Value {
         msg["tag"] = json!(c);
     }
     json!([msg])
+}
+
+/// Identifiers only: the instance, and the notification or subject to open.
+fn data(m: &Message<'_>) -> Value {
+    let mut d = json!({ "instance": m.instance_id });
+    if let Some(n) = m.notification_id {
+        d["notification"] = json!(n);
+    }
+    if let Some(s) = m.subject_id {
+        d["subject"] = json!(s);
+    }
+    d
 }
 
 /// Sends one message and reads Expo's ticket; also returns the status Expo answered with.
@@ -111,18 +126,20 @@ mod tests {
     fn the_message_holds_no_content() {
         let n = Uuid::now_v7();
         let i = Uuid::now_v7();
+        let s = Uuid::now_v7();
         let b = body(&Message {
             token: "ExponentPushToken[abcdefghijklmnop]",
             title: "Bragnan",
             body: "You have a new notification.",
             instance_id: i,
-            notification_id: n,
+            notification_id: Some(n),
+            subject_id: Some(s),
             urgency: Urgency::High,
             collapse: Some("g1".into()),
         });
         let m = &b[0];
         assert_eq!(m["to"], "ExponentPushToken[abcdefghijklmnop]");
-        assert_eq!(m["data"], json!({"instance": i, "notification": n}));
+        assert_eq!(m["data"], json!({"instance": i, "notification": n, "subject": s}));
         assert_eq!(m["priority"], "high");
         assert_eq!(m["collapseId"], "g1");
         let keys: Vec<&String> = m.as_object().unwrap().keys().collect();

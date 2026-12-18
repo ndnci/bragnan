@@ -8,7 +8,11 @@
 //!    and retries with backoff (a test is tried once, and says what happened). Before sending it skips what was already read in the app, what was
 //!    just sent for the same group, and anything above a per-hour rate per channel.
 //! 3. [`send_digests`] sends one email a day with what was set aside for the digest.
+//! 4. [`send_subject_digests`] sends one message a day per subject the person put in digest mode
+//!    (ADR-0068). A silent subject's messages stay in the inbox; chat messages of one subject sent
+//!    together go out as one WhatsApp message, and to the subject's own Telegram topic.
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use bragnan_core::error::{Error, ErrorKind};
@@ -25,8 +29,9 @@ use crate::Priority;
 use crate::email::{Email, Mailer, SendError, SmtpMailer};
 use crate::outgoing::Outgoing;
 use crate::settings::{self, Channel, Settings};
+use crate::subjects::Delivery;
 use crate::test_send::{self, Outcome as DeviceOutcome};
-use crate::text::{fill, texts};
+use crate::text::{fill, texts, theme_name};
 use crate::webpush::{self, Outcome, Urgency, Vapid};
 
 /// The worker's job that runs [`run`], every minute and as soon as a test is sent.
@@ -244,6 +249,7 @@ struct Pending {
     digest_hour: i16,
     chat_enabled: bool,
     has_chats: bool,
+    delivery: Delivery,
 }
 
 /// Coalesced settings columns (defaults when the user never saved settings).
@@ -294,10 +300,12 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
                                     WHERE m.user_id = n.user_id AND s.revoked_at IS NULL AND s.expires_at > now())))
                     AS has_devices,
                 EXISTS (SELECT 1 FROM chat_links c WHERE c.user_id = n.user_id) AS has_chats,
+                COALESCE(sj.delivery, 'immediate'::subject_delivery) AS delivery,
                 {SETTINGS_SQL}
          FROM notifications n
          JOIN users u ON u.id = n.user_id
          LEFT JOIN notification_settings s ON s.user_id = n.user_id
+         LEFT JOIN subjects sj ON sj.id = n.subject_id
          WHERE n.dispatched_at IS NULL
          ORDER BY n.created_at LIMIT $1 FOR UPDATE OF n SKIP LOCKED"
     )))
@@ -309,7 +317,8 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
     let mut ids = Vec::with_capacity(rows.len());
     for r in rows {
         ids.push(r.id);
-        if r.disabled {
+        // A silent subject stays in the inbox.
+        if r.disabled || r.delivery == Delivery::Silent {
             continue;
         }
         let s = settings::from_row((
@@ -332,16 +341,20 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             if !available || !s.wants(channel, &r.kind) {
                 continue;
             }
-            let Some(p) = plan(channel, &s, r.priority, stale, now, &r.timezone) else {
-                continue;
-            };
-            let (status, at) = match p {
-                Plan::Now(at) => ("pending", at),
-                Plan::Digest => ("digest", now),
+            // A subject in digest mode keeps everything for its daily message.
+            let (status, at, subject_digest) = if r.delivery == Delivery::Digest {
+                ("digest", now, true)
+            } else {
+                match plan(channel, &s, r.priority, stale, now, &r.timezone) {
+                    None => continue,
+                    Some(Plan::Now(at)) => ("pending", at, false),
+                    Some(Plan::Digest) => ("digest", now, false),
+                }
             };
             sqlx::query(
-                "INSERT INTO notification_deliveries (id, tenant_id, user_id, notification_id, channel, status, next_attempt_at)
-                 VALUES ($1, $2, $3, $4, $5::notification_channel, $6::delivery_status, $7)
+                "INSERT INTO notification_deliveries
+                    (id, tenant_id, user_id, notification_id, channel, status, next_attempt_at, subject_digest)
+                 VALUES ($1, $2, $3, $4, $5::notification_channel, $6::delivery_status, $7, $8)
                  ON CONFLICT (notification_id, channel) DO NOTHING",
             )
             .bind(Uuid::new_v4())
@@ -351,6 +364,7 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             .bind(name)
             .bind(status)
             .bind(at)
+            .bind(subject_digest)
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -391,6 +405,7 @@ struct Due {
     push_enabled: bool,
     kinds: Value,
     chat_enabled: bool,
+    subject_id: Option<Uuid>,
 }
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -401,6 +416,7 @@ pub struct SendStats {
     pub failed: u64,
 }
 
+#[derive(Clone, Copy)]
 enum Result_ {
     Sent,
     Skipped(&'static str),
@@ -454,92 +470,145 @@ pub async fn send_due(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
     let mailer = ch.mailer(pool).await?;
     let rows: Vec<Due> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT d.id, d.channel::text AS channel, d.attempts, d.user_id, n.id AS notification_id, n.kind,
-                n.title, n.body, n.subject, n.priority, n.group_key, n.read_at IS NOT NULL AS read,
+                n.title, n.body, n.subject, n.priority, n.group_key, n.read_at IS NOT NULL AS read, n.subject_id,
                 u.email::text AS email, u.locale, u.disabled_at IS NOT NULL AS disabled, {SETTINGS_SQL}
          FROM notification_deliveries d
          JOIN notifications n ON n.id = d.notification_id
          JOIN users u ON u.id = d.user_id
          LEFT JOIN notification_settings s ON s.user_id = d.user_id
-         WHERE d.id = ANY ($1) ORDER BY d.next_attempt_at"
+         WHERE d.id = ANY ($1) ORDER BY d.next_attempt_at, n.created_at, n.id"
     )))
     .bind(&claimed)
     .fetch_all(pool)
     .await
     .map_err(db_err)?;
 
+    // Chat messages wait to be sent together, per person and subject.
+    let mut chats: BTreeMap<(Uuid, Option<Uuid>, bool), Vec<Due>> = BTreeMap::new();
     for d in rows {
         let channel = match d.channel.as_str() {
             "email" => Channel::Email,
             "chat" => Channel::Chat,
             _ => Channel::Push,
         };
+        if let Some(skip) = skip_reason(pool, &d, channel, now).await? {
+            finish(pool, &d, skip, now, &[], &mut stats).await?;
+            continue;
+        }
+        if channel == Channel::Chat {
+            // A test goes on its own, so what it reports is about it alone.
+            let test = d.kind == test_send::KIND;
+            chats.entry((d.user_id, d.subject_id, test)).or_default().push(d);
+            continue;
+        }
         let mut outcomes = Vec::new();
-        let result = deliver_one(pool, ch, mailer.as_deref(), &d, channel, now, &mut outcomes).await?;
-        // Someone waits for the truth about a test: it is not tried again later.
-        let result = match result {
-            Result_::Retry(r) if d.kind == test_send::KIND => Result_::Failed(r),
-            r => r,
-        };
-        let (status, reason, next) = match result {
-            Result_::Sent => {
-                stats.sent += 1;
-                ("sent", None, now)
-            }
-            Result_::Skipped(r) => {
-                stats.skipped += 1;
-                ("skipped", Some(r), now)
-            }
-            Result_::Failed(r) => {
-                stats.failed += 1;
-                ("failed", Some(r), now)
-            }
-            Result_::Retry(r) if d.attempts >= MAX_ATTEMPTS => {
-                stats.failed += 1;
-                ("failed", Some(r), now)
-            }
-            Result_::Retry(r) => {
-                stats.retried += 1;
-                let wait = match d.attempts {
-                    1 => Duration::minutes(1),
-                    2 => Duration::minutes(5),
-                    _ => Duration::minutes(30),
-                };
-                ("pending", Some(r), now + wait)
-            }
-        };
-        sqlx::query(
-            "UPDATE notification_deliveries SET status = $2::delivery_status, reason = $3, next_attempt_at = $4,
-                    lease_until = NULL, sent_at = CASE WHEN $2 = 'sent' THEN $5 ELSE sent_at END,
-                    outcomes = $6
-             WHERE id = $1",
+        let result = deliver_one(pool, ch, mailer.as_deref(), &d, channel, &mut outcomes).await?;
+        finish(pool, &d, result, now, &outcomes, &mut stats).await?;
+    }
+    for ((user_id, subject_id, _), items) in chats {
+        let locale = items[0].locale.clone();
+        let subject = subject_info(pool, subject_id, &locale).await?;
+        let lines: Vec<Item> = items
+            .iter()
+            .map(|d| Item {
+                title: d.title.clone(),
+                body: d.body.clone(),
+                link: link(&ch.public_url, &d.subject),
+            })
+            .collect();
+        let mut outcomes = Vec::new();
+        let result = to_chats(
+            pool,
+            ch,
+            user_id,
+            &locale,
+            subject.as_ref(),
+            &lines,
+            false,
+            &mut outcomes,
         )
-        .bind(d.id)
-        .bind(status)
-        .bind(reason)
-        .bind(next)
-        .bind(now)
-        .bind(serde_json::to_value(&outcomes).map_err(Error::internal)?)
-        .execute(pool)
-        .await
-        .map_err(db_err)?;
+        .await?;
+        // Every message of the batch went out in the same send.
+        for d in &items {
+            finish(pool, d, result, now, &outcomes, &mut stats).await?;
+        }
     }
     Ok(stats)
 }
 
-async fn deliver_one(
+/// Records how one delivery ended, and what each device or chat answered.
+async fn finish(
     pool: &PgPool,
-    ch: &Channels,
-    mailer: Option<&dyn Mailer>,
+    d: &Due,
+    result: Result_,
+    now: OffsetDateTime,
+    outcomes: &[DeviceOutcome],
+    stats: &mut SendStats,
+) -> Result<(), Error> {
+    // Someone waits for the truth about a test: it is not tried again later.
+    let result = match result {
+        Result_::Retry(r) if d.kind == test_send::KIND => Result_::Failed(r),
+        r => r,
+    };
+    let (status, reason, next) = match result {
+        Result_::Sent => {
+            stats.sent += 1;
+            ("sent", None, now)
+        }
+        Result_::Skipped(r) => {
+            stats.skipped += 1;
+            ("skipped", Some(r), now)
+        }
+        Result_::Failed(r) => {
+            stats.failed += 1;
+            ("failed", Some(r), now)
+        }
+        Result_::Retry(r) if d.attempts >= MAX_ATTEMPTS => {
+            stats.failed += 1;
+            ("failed", Some(r), now)
+        }
+        Result_::Retry(r) => {
+            stats.retried += 1;
+            let wait = match d.attempts {
+                1 => Duration::minutes(1),
+                2 => Duration::minutes(5),
+                _ => Duration::minutes(30),
+            };
+            ("pending", Some(r), now + wait)
+        }
+    };
+    sqlx::query(
+        "UPDATE notification_deliveries SET status = $2::delivery_status, reason = $3, next_attempt_at = $4,
+                lease_until = NULL, sent_at = CASE WHEN $2 = 'sent' THEN $5 ELSE sent_at END,
+                outcomes = $6
+         WHERE id = $1",
+    )
+    .bind(d.id)
+    .bind(status)
+    .bind(reason)
+    .bind(next)
+    .bind(now)
+    .bind(serde_json::to_value(outcomes).map_err(Error::internal)?)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+/// Why a delivery is not sent (read already, turned off, just sent for its group, too many in
+/// the last hour); `None` when it may go.
+async fn skip_reason(
+    pool: &PgPool,
     d: &Due,
     channel: Channel,
     now: OffsetDateTime,
-    outcomes: &mut Vec<DeviceOutcome>,
-) -> Result<Result_, Error> {
+) -> Result<Option<Result_>, Error> {
     if d.disabled {
-        return Ok(Result_::Skipped("disabled"));
+        return Ok(Some(Result_::Skipped("disabled")));
     }
+    // Someone waits for the truth about a test: it goes even once read.
     if d.read && d.kind != test_send::KIND {
-        return Ok(Result_::Skipped("read"));
+        return Ok(Some(Result_::Skipped("read")));
     }
     let s = settings::from_row((
         d.email_enabled,
@@ -553,7 +622,7 @@ async fn deliver_one(
         d.chat_enabled,
     ));
     if !s.wants(channel, &d.kind) {
-        return Ok(Result_::Skipped("disabled"));
+        return Ok(Some(Result_::Skipped("disabled")));
     }
     if let Some(group) = &d.group_key {
         let recent: bool = sqlx::query_scalar(
@@ -570,7 +639,7 @@ async fn deliver_one(
         .await
         .map_err(db_err)?;
         if recent {
-            return Ok(Result_::Skipped("grouped"));
+            return Ok(Some(Result_::Skipped("grouped")));
         }
     }
     let sent_last_hour: i64 = sqlx::query_scalar(
@@ -589,8 +658,19 @@ async fn deliver_one(
         Channel::Chat => MAX_PER_HOUR_CHAT,
     };
     if sent_last_hour >= limit {
-        return Ok(Result_::Skipped("rate_limited"));
+        return Ok(Some(Result_::Skipped("rate_limited")));
     }
+    Ok(None)
+}
+
+async fn deliver_one(
+    pool: &PgPool,
+    ch: &Channels,
+    mailer: Option<&dyn Mailer>,
+    d: &Due,
+    channel: Channel,
+    outcomes: &mut Vec<DeviceOutcome>,
+) -> Result<Result_, Error> {
     let url = link(&ch.public_url, &d.subject);
     match channel {
         Channel::Email => {
@@ -617,34 +697,228 @@ async fn deliver_one(
                 Err(SendError::Failed(r)) => Result_::Failed(r),
             })
         }
-        Channel::Push => push_to_devices(pool, ch, d, &url, outcomes).await,
-        Channel::Chat => to_chats(pool, ch, d, &url, outcomes).await,
+        Channel::Push => {
+            push_to_devices(
+                pool,
+                ch,
+                &PushMsg {
+                    user_id: d.user_id,
+                    notification_id: Some(d.notification_id),
+                    subject_id: d.subject_id,
+                    kind: &d.kind,
+                    title: &d.title,
+                    body: d.body.as_deref(),
+                    url: &url,
+                    tag: d.group_key.clone(),
+                    priority: d.priority,
+                    locale: &d.locale,
+                },
+                outcomes,
+            )
+            .await
+        }
+        // Chat deliveries are sent together per subject by `send_due`.
+        Channel::Chat => Ok(Result_::Skipped("unavailable")),
     }
 }
 
-/// Sends to the person's linked chats. WhatsApp outside its 24-hour window gets the approved
-/// template when one is set up, otherwise nothing (the notification stays in the inbox).
-async fn to_chats(
-    pool: &PgPool,
-    ch: &Channels,
-    d: &Due,
-    url: &str,
-    outcomes: &mut Vec<DeviceOutcome>,
-) -> Result<Result_, Error> {
-    let links: Vec<(Uuid, Uuid, String, String, Option<OffsetDateTime>)> = sqlx::query_as(
-        "SELECT id, tenant_id, channel, external_id, last_inbound_at FROM chat_links WHERE user_id = $1",
+/// One message of a chat delivery.
+struct Item {
+    title: String,
+    body: Option<String>,
+    link: String,
+}
+
+/// A subject's id and its name in the person's language.
+struct SubjectInfo {
+    id: Uuid,
+    name: String,
+}
+
+/// The link that opens a subject in the inbox.
+pub fn subject_link(public_url: &str, id: Uuid) -> String {
+    format!("{public_url}/?subject={id}")
+}
+
+async fn subject_info(pool: &PgPool, id: Option<Uuid>, locale: &str) -> Result<Option<SubjectInfo>, Error> {
+    let Some(id) = id else {
+        return Ok(None);
+    };
+    let row: Option<(String, Option<String>)> = sqlx::query_as(
+        "SELECT s.key, COALESCE(a.name, s.name) FROM subjects s
+         LEFT JOIN automations a ON a.id::text = substr(s.key, 12) AND s.key LIKE 'automation:%'
+         WHERE s.id = $1",
     )
-    .bind(d.user_id)
-    .fetch_all(pool)
+    .bind(id)
+    .fetch_optional(pool)
     .await
     .map_err(db_err)?;
-    let mut text = d.title.clone();
-    if let Some(b) = &d.body {
+    Ok(row.map(|(key, name)| SubjectInfo {
+        id,
+        name: match (key.starts_with("automation:"), name) {
+            (true, Some(n)) => n,
+            (true, None) => theme_name(locale, "general").to_owned(),
+            (false, _) => theme_name(locale, &key).to_owned(),
+        },
+    }))
+}
+
+/// One message in full: its title, its text and where to open it.
+fn one_text(i: &Item) -> String {
+    let mut text = i.title.clone();
+    if let Some(b) = &i.body {
         text.push_str("\n\n");
         text.push_str(b);
     }
     text.push_str("\n\n");
-    text.push_str(url);
+    text.push_str(&i.link);
+    text
+}
+
+/// Several messages as one: a line each, then where to read them all.
+fn list_text(items: &[Item], link: &str) -> String {
+    let mut text = String::new();
+    for i in items.iter().take(DIGEST_MAX_LINES) {
+        text.push_str("• ");
+        text.push_str(&i.title);
+        if let Some(b) = &i.body {
+            text.push_str(" — ");
+            text.push_str(&crate::clip(&b.replace('\n', " "), 160));
+        }
+        text.push('\n');
+    }
+    if items.len() > DIGEST_MAX_LINES {
+        text.push_str(&format!("… +{}\n", items.len() - DIGEST_MAX_LINES));
+    }
+    text.push('\n');
+    text.push_str(link);
+    text
+}
+
+fn count_text(locale: &str, n: usize) -> String {
+    let t = texts(locale);
+    if n == 1 {
+        t.one_new.to_owned()
+    } else {
+        fill(t.many_new, &[("n", &n.to_string())])
+    }
+}
+
+/// The Telegram topic of a subject in one linked chat, made on first use. `None` when Telegram
+/// refuses (the bot has no topics, or an older Bot API): the message then starts with the
+/// subject's name in bold.
+async fn thread_for(
+    pool: &PgPool,
+    t: &bragnan_channels::telegram::Telegram,
+    link: &bragnan_channels::links::Link,
+    subject: &SubjectInfo,
+) -> Result<Option<i64>, Error> {
+    let known: Option<i64> = sqlx::query_scalar(
+        "SELECT thread_id FROM chat_subject_threads WHERE link_id = $1 AND subject_id = $2",
+    )
+    .bind(link.id)
+    .bind(subject.id)
+    .fetch_optional(pool)
+    .await
+    .map_err(db_err)?;
+    if known.is_some() {
+        return Ok(known);
+    }
+    let Ok(thread) = t.create_topic(&link.external_id, &subject.name).await else {
+        return Ok(None);
+    };
+    sqlx::query(
+        "INSERT INTO chat_subject_threads (link_id, subject_id, tenant_id, thread_id) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (link_id, subject_id) DO NOTHING",
+    )
+    .bind(link.id)
+    .bind(subject.id)
+    .bind(link.tenant_id)
+    .bind(thread)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    Ok(Some(thread))
+}
+
+/// Sends to Telegram, in the subject's topic when the bot has topics, otherwise under the
+/// subject's name in bold. A topic the person deleted is forgotten and the message goes to the
+/// chat itself.
+async fn to_telegram(
+    pool: &PgPool,
+    t: &bragnan_channels::telegram::Telegram,
+    link: &bragnan_channels::links::Link,
+    subject: Option<&SubjectInfo>,
+    text: String,
+) -> Result<String, Error> {
+    let thread = match subject {
+        Some(s) if t.topics_enabled().await => thread_for(pool, t, link, s).await?,
+        _ => None,
+    };
+    let headed = |text: String| {
+        let out = bragnan_channels::Outgoing::text(text);
+        match subject {
+            Some(s) => out.headed(&s.name),
+            None => out,
+        }
+    };
+    let Some(thread) = thread else {
+        return t.send(&link.external_id, &headed(text)).await;
+    };
+    let out = bragnan_channels::Outgoing::text(text.clone()).in_thread(Some(thread));
+    match t.send(&link.external_id, &out).await {
+        Err(e) if e.kind == ErrorKind::BadRequest => {
+            if let Some(s) = subject {
+                sqlx::query("DELETE FROM chat_subject_threads WHERE link_id = $1 AND subject_id = $2")
+                    .bind(link.id)
+                    .bind(s.id)
+                    .execute(pool)
+                    .await
+                    .map_err(db_err)?;
+            }
+            t.send(&link.external_id, &headed(text)).await
+        }
+        r => r,
+    }
+}
+
+/// Sends messages of one subject to the person's linked chats. Telegram gets one message each
+/// (in the subject's topic), WhatsApp one message for all of them under the subject's name, and
+/// `together` (a digest) makes one message everywhere. WhatsApp outside its 24-hour window gets
+/// the approved template when one is set up, otherwise nothing (the messages stay in the inbox).
+/// What each chat answered goes into `outcomes`.
+#[allow(clippy::too_many_arguments)]
+async fn to_chats(
+    pool: &PgPool,
+    ch: &Channels,
+    user_id: Uuid,
+    locale: &str,
+    subject: Option<&SubjectInfo>,
+    items: &[Item],
+    together: bool,
+    outcomes: &mut Vec<DeviceOutcome>,
+) -> Result<Result_, Error> {
+    if items.is_empty() {
+        return Ok(Result_::Skipped("empty"));
+    }
+    let links: Vec<(Uuid, Uuid, String, String, Option<OffsetDateTime>)> = sqlx::query_as(
+        "SELECT id, tenant_id, channel, external_id, last_inbound_at FROM chat_links WHERE user_id = $1",
+    )
+    .bind(user_id)
+    .fetch_all(pool)
+    .await
+    .map_err(db_err)?;
+    let all_link = subject.map_or_else(
+        || format!("{}/", ch.public_url),
+        |s| subject_link(&ch.public_url, s.id),
+    );
+    let combined = || {
+        if items.len() == 1 && !together {
+            one_text(&items[0])
+        } else {
+            list_text(items, &all_link)
+        }
+    };
     let (mut sent, mut retry) = (0, None);
     for (id, tenant_id, channel, external_id, last_inbound_at) in links {
         let Some(channel) = bragnan_channels::Channel::parse(&channel) else {
@@ -653,7 +927,7 @@ async fn to_chats(
         let link = bragnan_channels::links::Link {
             id,
             tenant_id,
-            user_id: d.user_id,
+            user_id,
             channel,
             external_id,
             display_name: String::new(),
@@ -661,34 +935,66 @@ async fn to_chats(
             last_inbound_at,
             created_at: OffsetDateTime::UNIX_EPOCH,
         };
-        let result = match (&ch.chats.whatsapp, channel) {
-            (Some(w), bragnan_channels::Channel::Whatsapp) if !link.in_window() => {
+        let results: Vec<Result<String, Error>> = match (channel, &ch.chats.telegram, &ch.chats.whatsapp) {
+            (bragnan_channels::Channel::Whatsapp, _, Some(w)) if !link.in_window() => {
                 if !w.has_template() {
                     outcomes.push(chat_outcome(&link, Some("window_closed")));
                     continue;
                 }
-                w.send_template(&link.external_id, &d.title).await.map(Some)
+                let what = if items.len() == 1 {
+                    items[0].title.clone()
+                } else {
+                    count_text(locale, items.len())
+                };
+                let line = match subject {
+                    Some(s) => format!("{}: {what}", s.name),
+                    None => what,
+                };
+                vec![w.send_template(&link.external_id, &line).await]
             }
-            _ if !ch.chats.has(channel) => continue,
-            _ => {
-                ch.chats
-                    .send(&link, &bragnan_channels::Outgoing::text(text.clone()))
-                    .await
+            (bragnan_channels::Channel::Whatsapp, _, Some(w)) => {
+                let out = bragnan_channels::Outgoing::text(combined());
+                let out = match subject {
+                    Some(s) => out.headed(&s.name),
+                    None => out,
+                };
+                vec![w.send(&link.external_id, &out).await]
             }
+            (bragnan_channels::Channel::Telegram, Some(t), _) => {
+                let texts: Vec<String> = if together {
+                    vec![combined()]
+                } else {
+                    items.iter().map(one_text).collect()
+                };
+                let mut out = Vec::with_capacity(texts.len());
+                for text in texts {
+                    out.push(to_telegram(pool, t, &link, subject, text).await);
+                }
+                out
+            }
+            _ => continue,
         };
-        match result {
-            Ok(_) => {
-                sent += 1;
-                outcomes.push(chat_outcome(&link, None));
+        // One outcome per chat: delivered when any of its messages went.
+        let mut reason = None;
+        let mut delivered = false;
+        for result in results {
+            match result {
+                Ok(_) => delivered = true,
+                Err(e) if matches!(e.kind, ErrorKind::Unavailable | ErrorKind::RateLimited) => {
+                    retry = Some("unavailable");
+                    reason = Some("unreachable");
+                }
+                Err(e) => {
+                    reason = reason.or(Some("rejected"));
+                    tracing::info!(channel = channel.as_str(), error = %e.message, "chat notification refused")
+                }
             }
-            Err(e) if matches!(e.kind, ErrorKind::Unavailable | ErrorKind::RateLimited) => {
-                retry = Some("unavailable");
-                outcomes.push(chat_outcome(&link, Some("unreachable")));
-            }
-            Err(e) => {
-                outcomes.push(chat_outcome(&link, Some("rejected")));
-                tracing::info!(channel = channel.as_str(), error = %e.message, "chat notification refused")
-            }
+        }
+        if delivered {
+            sent += 1;
+            outcomes.push(chat_outcome(&link, None));
+        } else {
+            outcomes.push(chat_outcome(&link, reason.or(Some("rejected"))));
         }
     }
     Ok(match (sent, retry) {
@@ -712,13 +1018,27 @@ fn chat_outcome(link: &bragnan_channels::links::Link, reason: Option<&str>) -> D
     }
 }
 
+/// A push to all of a person's browsers and phones.
+struct PushMsg<'a> {
+    user_id: Uuid,
+    notification_id: Option<Uuid>,
+    subject_id: Option<Uuid>,
+    kind: &'a str,
+    title: &'a str,
+    body: Option<&'a str>,
+    url: &'a str,
+    /// Replaces an earlier push with the same tag on the device.
+    tag: Option<String>,
+    priority: Priority,
+    locale: &'a str,
+}
+
 type Device = (Uuid, String, Vec<u8>, Vec<u8>, i32, Option<String>);
 
 async fn push_to_devices(
     pool: &PgPool,
     ch: &Channels,
-    d: &Due,
-    url: &str,
+    d: &PushMsg<'_>,
     outcomes: &mut Vec<DeviceOutcome>,
 ) -> Result<Result_, Error> {
     let devices: Vec<Device> = sqlx::query_as(
@@ -752,13 +1072,19 @@ async fn push_to_devices(
     if !devices.is_empty() {
         match ch.vapid(pool).await {
             Ok(vapid) => {
+                let tag = d
+                    .tag
+                    .clone()
+                    .or_else(|| d.notification_id.map(|n| n.to_string()))
+                    .or_else(|| d.subject_id.map(|s| format!("subject:{s}")));
                 let payload = json!({
                     "id": d.notification_id,
+                    "subject": d.subject_id,
                     "kind": d.kind,
                     "title": d.title,
-                    "body": d.body.as_deref().map(|b| crate::clip(b, 300)),
-                    "url": url,
-                    "tag": d.group_key.clone().unwrap_or_else(|| d.notification_id.to_string()),
+                    "body": d.body.map(|b| crate::clip(b, 300)),
+                    "url": d.url,
+                    "tag": tag,
                 })
                 .to_string();
                 for (id, endpoint, p256dh, auth, failures, label) in devices {
@@ -772,7 +1098,7 @@ async fn push_to_devices(
                             auth: &auth,
                             payload: payload.as_bytes(),
                             urgency,
-                            topic: d.group_key.as_deref().map(webpush::topic),
+                            topic: d.tag.as_deref().map(webpush::topic),
                             ttl_secs: 24 * 3600,
                         },
                     )
@@ -800,7 +1126,7 @@ async fn push_to_devices(
                 .fetch_optional(pool)
                 .await
                 .map_err(db_err)?;
-        let t = texts(&d.locale);
+        let t = texts(d.locale);
         for (id, token, failures, label) in phones {
             let answer = crate::expo::send(
                 mobile,
@@ -810,8 +1136,9 @@ async fn push_to_devices(
                     body: t.mobile_body,
                     instance_id: instance.unwrap_or_default(),
                     notification_id: d.notification_id,
+                    subject_id: d.subject_id,
                     urgency,
-                    collapse: d.group_key.as_deref().map(webpush::topic),
+                    collapse: d.tag.as_deref().map(webpush::topic),
                 },
             )
             .await;
@@ -899,7 +1226,7 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
     // Set-aside deliveries of people who turned the digest (or email) off are dropped.
     sqlx::query(
         "UPDATE notification_deliveries d SET status = 'skipped', reason = 'disabled'
-         WHERE d.status = 'digest' AND NOT EXISTS (
+         WHERE d.status = 'digest' AND NOT d.subject_digest AND NOT EXISTS (
             SELECT 1 FROM notification_settings s WHERE s.user_id = d.user_id AND s.digest_enabled AND s.email_enabled)",
     )
     .execute(pool)
@@ -913,7 +1240,8 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
         "SELECT s.user_id, u.email::text, u.locale, u.timezone, s.digest_hour, s.last_digest_at
          FROM notification_settings s JOIN users u ON u.id = s.user_id
          WHERE s.digest_enabled AND s.email_enabled AND u.disabled_at IS NULL
-           AND EXISTS (SELECT 1 FROM notification_deliveries d WHERE d.user_id = s.user_id AND d.status = 'digest')",
+           AND EXISTS (SELECT 1 FROM notification_deliveries d WHERE d.user_id = s.user_id AND d.status = 'digest'
+                       AND NOT d.subject_digest)",
     )
     .fetch_all(pool)
     .await
@@ -927,7 +1255,7 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
         let items: Vec<(Uuid, String, Option<String>, bool)> = sqlx::query_as(
             "SELECT d.id, n.title, n.body, n.read_at IS NOT NULL FROM notification_deliveries d
              JOIN notifications n ON n.id = d.notification_id
-             WHERE d.user_id = $1 AND d.status = 'digest'
+             WHERE d.user_id = $1 AND d.status = 'digest' AND NOT d.subject_digest
              ORDER BY n.created_at FOR UPDATE OF d SKIP LOCKED",
         )
         .bind(user_id)
@@ -1011,6 +1339,232 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
     Ok(sent)
 }
 
+// ── 4. Subject digests (ADR-0068) ───────────────────────────────────────────
+
+/// The latest time the subject's digest was due: today at `hour` (local time) once it passed,
+/// otherwise yesterday at `hour`.
+pub fn digest_due(now: OffsetDateTime, tz: &str, hour: i16) -> Option<OffsetDateTime> {
+    let z = local(now, tz)?;
+    let mut date = z.date();
+    if i16::from(z.time().hour()) < hour {
+        date = date.yesterday().ok()?;
+    }
+    let at = date
+        .to_datetime(jiff::civil::Time::new(i8::try_from(hour).ok()?, 0, 0, 0).ok()?)
+        .to_zoned_datetime(zone(tz))
+        .ok()?;
+    OffsetDateTime::from_unix_timestamp(at.timestamp().as_second()).ok()
+}
+
+#[derive(sqlx::FromRow)]
+struct DigestSubject {
+    id: Uuid,
+    user_id: Uuid,
+    digest_hour: i16,
+    timezone: String,
+    locale: String,
+    email: String,
+    quiet_start: Option<i16>,
+    quiet_end: Option<i16>,
+}
+
+/// Sends each digest subject's daily message: everything set aside before its digest hour, in
+/// one chat message, one push and one email (each where the person receives notifications).
+/// Waits for the end of quiet hours. Idempotent: a subject is handled under a row lock and its
+/// messages leave the digest in the same transaction, so a second pass finds nothing to send.
+/// Returns how many digest messages were sent.
+pub async fn send_subject_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Result<u64, Error> {
+    // A subject no longer in digest mode: its set-aside messages go now, or nowhere when silent.
+    sqlx::query(
+        "UPDATE notification_deliveries d SET status = 'skipped', reason = 'silent'
+         FROM notifications n JOIN subjects s ON s.id = n.subject_id
+         WHERE n.id = d.notification_id AND d.status = 'digest' AND d.subject_digest AND s.delivery = 'silent'",
+    )
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE notification_deliveries d SET status = 'pending', subject_digest = false, next_attempt_at = $1
+         FROM notifications n JOIN subjects s ON s.id = n.subject_id
+         WHERE n.id = d.notification_id AND d.status = 'digest' AND d.subject_digest AND s.delivery = 'immediate'",
+    )
+    .bind(now)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    let subjects: Vec<DigestSubject> = sqlx::query_as(
+        "SELECT s.id, s.user_id, s.digest_hour, u.timezone, u.locale, u.email::text AS email,
+                ns.quiet_start, ns.quiet_end
+         FROM subjects s JOIN users u ON u.id = s.user_id
+         LEFT JOIN notification_settings ns ON ns.user_id = s.user_id
+         WHERE s.delivery = 'digest' AND u.disabled_at IS NULL
+           AND EXISTS (SELECT 1 FROM notification_deliveries d JOIN notifications n ON n.id = d.notification_id
+                       WHERE n.subject_id = s.id AND d.status = 'digest' AND d.subject_digest)
+         LIMIT 500",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(db_err)?;
+    let mut sent = 0;
+    for sj in subjects {
+        let Some(due) = digest_due(now, &sj.timezone, sj.digest_hour) else {
+            continue;
+        };
+        if let (Some(a), Some(b)) = (sj.quiet_start, sj.quiet_end)
+            && quiet_until(now, &sj.timezone, a, b).is_some()
+        {
+            continue;
+        }
+        let mut tx = pool.begin().await.map_err(db_err)?;
+        let locked: Option<Uuid> = sqlx::query_scalar(
+            "SELECT id FROM subjects WHERE id = $1 AND delivery = 'digest' FOR UPDATE SKIP LOCKED",
+        )
+        .bind(sj.id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        if locked.is_none() {
+            continue;
+        }
+        type Row = (Uuid, String, String, Option<String>, Value, bool);
+        let rows: Vec<Row> = sqlx::query_as(
+            "SELECT d.id, d.channel::text, n.title, n.body, n.subject, n.read_at IS NOT NULL
+             FROM notification_deliveries d JOIN notifications n ON n.id = d.notification_id
+             WHERE n.subject_id = $1 AND d.status = 'digest' AND d.subject_digest AND n.created_at <= $2
+             ORDER BY n.created_at, n.id FOR UPDATE OF d SKIP LOCKED",
+        )
+        .bind(sj.id)
+        .bind(due)
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        if rows.is_empty() {
+            continue;
+        }
+        let read: Vec<Uuid> = rows.iter().filter(|r| r.5).map(|r| r.0).collect();
+        sqlx::query(
+            "UPDATE notification_deliveries SET status = 'skipped', reason = 'read' WHERE id = ANY ($1)",
+        )
+        .bind(&read)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        let mut by_channel: BTreeMap<String, Vec<(Uuid, Item)>> = BTreeMap::new();
+        for (id, channel, title, body, about, is_read) in rows {
+            if !is_read {
+                by_channel.entry(channel).or_default().push((
+                    id,
+                    Item {
+                        title,
+                        body,
+                        link: link(&ch.public_url, &about),
+                    },
+                ));
+            }
+        }
+        let Some(info) = subject_info(pool, Some(sj.id), &sj.locale).await? else {
+            continue;
+        };
+        let url = subject_link(&ch.public_url, sj.id);
+        let mailer = match by_channel.contains_key("email") {
+            true => ch.mailer(pool).await?,
+            false => None,
+        };
+        for (channel, list) in by_channel {
+            let (ids, items): (Vec<Uuid>, Vec<Item>) = list.into_iter().unzip();
+            let count = count_text(&sj.locale, items.len());
+            let mut outcomes = Vec::new();
+            let result = match channel.as_str() {
+                "chat" => {
+                    to_chats(
+                        pool,
+                        ch,
+                        sj.user_id,
+                        &sj.locale,
+                        Some(&info),
+                        &items,
+                        true,
+                        &mut outcomes,
+                    )
+                    .await?
+                }
+                "push" => {
+                    push_to_devices(
+                        pool,
+                        ch,
+                        &PushMsg {
+                            user_id: sj.user_id,
+                            notification_id: None,
+                            subject_id: Some(sj.id),
+                            kind: "subject.digest",
+                            title: &info.name,
+                            body: Some(&count),
+                            url: &url,
+                            tag: Some(format!("subject:{}", sj.id)),
+                            priority: Priority::Normal,
+                            locale: &sj.locale,
+                        },
+                        &mut outcomes,
+                    )
+                    .await?
+                }
+                _ => match &mailer {
+                    None => Result_::Skipped("unavailable"),
+                    Some(mailer) => {
+                        let t = texts(&sj.locale);
+                        let mut text = fill(t.subject_digest_intro, &[("subject", &info.name)]);
+                        text.push_str("\n\n");
+                        text.push_str(&list_text(&items, &url));
+                        text.push_str("\n\n-- \n");
+                        text.push_str(t.email_footer);
+                        let email = Email {
+                            to: sj.email.clone(),
+                            subject: format!("{}: {count}", info.name),
+                            text,
+                        };
+                        match mailer.send(&email).await {
+                            Ok(()) => Result_::Sent,
+                            Err(SendError::Retry(r)) => Result_::Retry(r),
+                            Err(SendError::Failed(r)) => Result_::Failed(r),
+                        }
+                    }
+                },
+            };
+            let (status, reason) = match result {
+                Result_::Sent => {
+                    sent += 1;
+                    ("sent", None)
+                }
+                Result_::Skipped(r) => ("skipped", Some(r)),
+                Result_::Failed(r) => ("failed", Some(r)),
+                // Left in the digest: tried again at the next pass.
+                Result_::Retry(_) => continue,
+            };
+            sqlx::query(
+                "UPDATE notification_deliveries SET status = $2::delivery_status, reason = $3,
+                        sent_at = CASE WHEN $2 = 'sent' THEN $4 ELSE sent_at END, outcomes = $5
+                 WHERE id = ANY ($1)",
+            )
+            .bind(&ids)
+            .bind(status)
+            .bind(reason)
+            .bind(now)
+            .bind(serde_json::to_value(&outcomes).map_err(Error::internal)?)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        }
+        sqlx::query("UPDATE subjects SET last_digest_at = $2 WHERE id = $1")
+            .bind(sj.id)
+            .bind(now)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)?;
+    }
+    Ok(sent)
+}
+
 /// One full pass: dispatch, send, digests.
 pub async fn run(pool: &PgPool, ch: &Channels) -> Result<SendStats, Error> {
     let now = OffsetDateTime::now_utc();
@@ -1032,6 +1586,7 @@ pub async fn run(pool: &PgPool, ch: &Channels) -> Result<SendStats, Error> {
         }
     }
     total.sent += send_digests(pool, ch, now).await?;
+    total.sent += send_subject_digests(pool, ch, now).await?;
     Ok(total)
 }
 
@@ -1096,6 +1651,52 @@ mod tests {
             plan(Channel::Email, &s, Priority::High, false, now, tz),
             Some(Plan::Now(morning))
         );
+    }
+
+    #[test]
+    fn a_digest_is_due_at_its_last_hour_in_local_time() {
+        // 19:30 in Paris (UTC+2): the 18:00 digest of today is due.
+        let evening = datetime!(2027-07-01 17:30 UTC);
+        assert_eq!(
+            digest_due(evening, "Europe/Paris", 18),
+            Some(datetime!(2027-07-01 16:00 UTC))
+        );
+        // 09:00 in Paris: still yesterday's.
+        let morning = datetime!(2027-07-02 07:00 UTC);
+        assert_eq!(
+            digest_due(morning, "Europe/Paris", 18),
+            Some(datetime!(2027-07-01 16:00 UTC))
+        );
+        assert_eq!(
+            digest_due(morning, "Europe/Paris", 8),
+            Some(datetime!(2027-07-02 06:00 UTC))
+        );
+    }
+
+    #[test]
+    fn several_messages_read_as_one() {
+        let items = vec![
+            Item {
+                title: "Applied at Acme".into(),
+                body: Some("Backend developer,\nremote".into()),
+                link: "https://b.example/".into(),
+            },
+            Item {
+                title: "Applied at Orchard".into(),
+                body: None,
+                link: "https://b.example/".into(),
+            },
+        ];
+        assert_eq!(
+            list_text(&items, "https://b.example/?subject=1"),
+            "• Applied at Acme — Backend developer, remote\n• Applied at Orchard\n\nhttps://b.example/?subject=1"
+        );
+        assert_eq!(
+            one_text(&items[0]),
+            "Applied at Acme\n\nBackend developer,\nremote\n\nhttps://b.example/"
+        );
+        assert_eq!(count_text("fr", 3), "3 nouveaux messages");
+        assert_eq!(count_text("en", 1), "1 new message");
     }
 
     #[test]

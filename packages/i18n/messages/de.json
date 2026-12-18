@@ -324,7 +324,71 @@
       "lent": "Hier mit allen geteilt",
       "manageLent": "In der Verwaltung bearbeiten",
       "lentIntro": "Alle auf dieser Instanz können diese Modelle nutzen. Die Nutzung wird über die hier eingegebenen Schlüssel abgerechnet, die niemand lesen kann.",
-      "noneLent": "Noch kein geteiltes Modell. Bis du eines hinzufügst, braucht jede Person einen eigenen Anbieter."
+      "noneLent": "Noch kein geteiltes Modell. Bis du eines hinzufügst, braucht jede Person einen eigenen Anbieter.",
+      "subs": {
+        "title": "Ein Abo nutzen, das du schon hast",
+        "intro": "Manche Abos, die du schon bezahlst, können für Bragnan antworten, ganz ohne API-Schlüssel.",
+        "devVmOnly": "In der Entwicklung auf deinem Computer laufen echte Modelle nur in der Entwicklungs-VM.",
+        "chatgpt": {
+          "name": "ChatGPT-Abo",
+          "what": "Bragnan antwortet mit deinem ChatGPT-Abo (Plus, Pro, Business...) statt mit einem API-Schlüssel. Was es nutzt, zählt zu den Grenzen deines Abos.",
+          "next": "Die Seite von OpenAI öffnet sich in diesem Tab. Melde dich an und erlaube Bragnan den Zugriff, dann kommst du hierher zurück.",
+          "button": "Weiter mit ChatGPT",
+          "again": "Weiter als {email}",
+          "another": "Anderes Konto nutzen",
+          "signedIn": "Angemeldet als {email}. Dein ChatGPT-Abo steht bei deinen Anbietern.",
+          "thisComputer": "Nur dieser Computer",
+          "unavailable": {
+            "loopback_only": "OpenAI schickt dich nur zu dem Computer zurück, auf dem Bragnan läuft. Öffne Bragnan auf diesem Computer unter http://localhost oder http://127.0.0.1, um dich anzumelden.",
+            "dev_vm_only": "In der Entwicklung auf deinem Computer laufen echte Modelle nur in der Entwicklungs-VM."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Verbinde dein OpenRouter-Konto mit einem Klick: OpenRouter erstellt einen Schlüssel für Bragnan, bezahlt mit deinem OpenRouter-Guthaben.",
+          "next": "Die Seite von OpenRouter öffnet sich in diesem Tab. Nach deiner Zustimmung kommst du mit gespeichertem Schlüssel hierher zurück. Du kannst ihn jederzeit bei OpenRouter widerrufen.",
+          "nextPaste": "Die Seite von OpenRouter öffnet sich in einem neuen Tab und zeigt nach deiner Zustimmung einen Code: Du fügst ihn hier ein.",
+          "button": "OpenRouter verbinden",
+          "pasteIntro": "Die Adresse dieses Servers liegt in deinem lokalen Netz, daher kann OpenRouter dich nicht hierher zurückschicken. Öffne OpenRouter, stimme zu und füge dann den angezeigten Code ein.",
+          "open": "OpenRouter öffnen",
+          "code": "Code von OpenRouter",
+          "codeFirst": "Füge zuerst den Code ein, den OpenRouter zeigt.",
+          "finish": "Verbinden",
+          "connected": "OpenRouter ist verbunden. Der Schlüssel ist verschlüsselt gespeichert."
+        },
+        "claude": {
+          "name": "Claude-Abo (Pro, Max)",
+          "badge": "Nicht verfügbar",
+          "info": "Anthropic erlaubt anderen Apps nicht, Claude-Abos zu nutzen.",
+          "what": "Laut den Bedingungen von Anthropic dürfen nur dessen eigene Apps Claude Pro und Max nutzen. Um Claude hier zu nutzen, füge Anthropic als Anbieter mit einem API-Schlüssel aus der Claude Console hinzu.",
+          "getKey": "API-Schlüssel holen"
+        },
+        "card": {
+          "account": "ChatGPT-Konto {email}",
+          "manageUsage": "Nutzung verwalten",
+          "signInAgain": "Erneut anmelden",
+          "signInAgainWhy": "OpenAI akzeptiert diese Anmeldung nicht mehr, oder das Abo wurde nicht erlaubt. Melde dich erneut an, um dein Abo weiter zu nutzen.",
+          "disconnect": "Trennen",
+          "confirmDisconnect": "Zum Trennen erneut klicken",
+          "using": "Nutzt das ChatGPT-Abo: Antworten zählen zu den Grenzen deines Abos."
+        },
+        "welcome": {
+          "title": "Du nutzt dein ChatGPT-Abo",
+          "body": "Bragnan antwortet jetzt mit deinem ChatGPT-Abo. Was es nutzt, zählt zu den Grenzen deines Abos, wie wenn du ChatGPT nutzt. Du kannst deine Nutzung jederzeit in den ChatGPT-Einstellungen sehen und diesen Zugriff dort ausschalten.",
+          "gotIt": "Verstanden"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Bei ChatGPT angemeldet. Bragnan nutzt dein Abo wieder.",
+            "plan_off": "Du hast dich angemeldet, aber Bragnan durfte dein Abo nicht nutzen. Fahre erneut mit ChatGPT fort und erlaube es.",
+            "account_mismatch": "OpenAI hat für ein anderes ChatGPT-Konto geantwortet als das gewählte. Melde dich mit diesem Konto an oder nutze ein anderes Konto.",
+            "loopback_only": "OpenAI schickt dich nur zu dem Computer zurück, auf dem Bragnan läuft. Öffne Bragnan auf diesem Computer unter http://localhost oder http://127.0.0.1, um dich anzumelden."
+          },
+          "openrouter": {
+            "connected": "OpenRouter ist verbunden. Der Schlüssel ist verschlüsselt gespeichert."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Bragnan stoppen",
@@ -834,13 +898,22 @@
       "needs_reconnect": "Dieses Konto muss neu verbunden werden.",
       "needs_sign_in": "Melde dich zuerst wieder bei diesem Konto an.",
       "oauth": "Hier läuft die Anmeldung über den Anbieter, ohne Passwort.",
-      "sign_in_required": "Dieser Server verlangt eine Anmeldung.",
+      "sign_in_required": "Dieser Anbieter wird per Anmeldung hinzugefügt, nicht mit einem Schlüssel.",
       "empty": "Es ist leer.",
       "needs_speak_replies": "Schalte zuerst das Vorlesen der Antworten ein.",
       "no_local": "Dieser Server hat keinen Sprachdienst.",
       "no_voice": "Dieser Anbieter bietet keine Sprache an.",
       "secret": "Darin steckt etwas, das wie ein Geheimnis aussieht. Entferne es zuerst.",
       "locked": "Der Tresor ist gesperrt. Entsperre ihn zuerst.",
+      "too_frequent": "Das läuft zu oft: Lass mindestens 5 Minuten zwischen zwei Läufen.",
+      "missing": "Das ist auf diesem Server noch nicht eingerichtet.",
+      "not_a_script": "Diese Automatisierung führt kein Programm aus.",
+      "tool": "Diese Berechtigung kann keinem Programm gegeben werden.",
+      "label": "Beschreib diese Berechtigung in wenigen Worten.",
+      "needs_wakes": "Diese Berechtigung wird nur genutzt, wenn das Programm Bragnan weckt: Lass es Bragnan mindestens einmal pro Tag wecken.",
+      "personal_only": "Ein ChatGPT-Abo ist persönlich: Es kann nicht geteilt werden.",
+      "loopback_only": "Öffne Bragnan auf dem Computer, auf dem es läuft, unter http://localhost, um dich mit ChatGPT anzumelden.",
+      "account_mismatch": "OpenAI hat für ein anderes ChatGPT-Konto geantwortet als das gewählte.",
       "platform_unauthorized": "Die Plattform akzeptiert dieses Token nicht. Vielleicht ist es abgelaufen oder gelöscht.",
       "platform_forbidden": "Diesem Token fehlt eine Berechtigung. Die Dokumentation nennt die nötigen.",
       "platform_api_disabled": "Die API der Plattform ist ausgeschaltet. Schalte sie in Coolify ein: Settings, Advanced.",
@@ -1439,7 +1512,7 @@
   "inbox": {
     "label": "Benachrichtigungen",
     "labelCount": "{count, plural, one {Benachrichtigungen: # neu} other {Benachrichtigungen: # neu}}",
-    "title": "Benachrichtigungen",
+    "title": "Eingang",
     "markAll": "Alle als gelesen markieren",
     "approvalsTitle": "Wartet auf deine Antwort",
     "empty": "Nichts Neues.",
@@ -1460,13 +1533,77 @@
       "automation": {
         "notice": "Automation",
         "failed": "Automation fehlgeschlagen",
-        "budget": "Automationsbudget erreicht"
+        "budget": "Automationsbudget erreicht",
+        "approval": "Programm zur Freigabe",
+        "wake_limit": "Automation: Weck-Limit erreicht",
+        "result": "Ergebnis der Automatisierung"
       },
       "file": {
         "quarantined": "Datei in Quarantäne"
+      },
+      "approval": {
+        "requested": "Zustimmung nötig"
+      },
+      "reminder": {
+        "due": "Erinnerung"
       }
     },
-    "allRead": "Du hast alles gelesen."
+    "allRead": "Du hast alles gelesen.",
+    "subjects": {
+      "title": "Themen",
+      "empty": "Noch nichts. Nachrichten von Bragnan, seinen Automatisierungen und deinen Erinnerungen kommen hier an, jede in ihrem Thema.",
+      "open": "{name} öffnen",
+      "unreadCount": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+      "back": "Alle Themen",
+      "markRead": "Als gelesen markieren",
+      "messages": "Nachrichten in {name}",
+      "openAutomation": "Automatisierung öffnen",
+      "alert": "Alarm",
+      "alertInfo": "Ein von Bragnan geschriebenes Programm beobachtet etwas für dich und schreibt hier, wenn es sich ändert.",
+      "themes": {
+        "approvals": "Wartet auf dich",
+        "reminders": "Erinnerungen",
+        "tasks": "Aufgaben",
+        "people": "Personen",
+        "files": "Dateien",
+        "apps": "Apps",
+        "system": "Verwaltung",
+        "general": "Sonstiges"
+      },
+      "delivery": {
+        "label": "Wie dich diese Nachrichten erreichen",
+        "immediate": "Sofort",
+        "digest": "Tagesübersicht",
+        "silent": "Lautlos",
+        "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dein Telefon und in deine Chats. Ruhezeiten gelten weiter.",
+        "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
+        "silentInfo": "Nur hier aufbewahrt: keine Benachrichtigung auf dem Telefon, in Chats oder per E-Mail.",
+        "hour": "Uhrzeit der Übersicht"
+      }
+    },
+    "reminders": {
+      "new": "Neue Erinnerung",
+      "title": "Neue Erinnerung",
+      "text": "Erinnere mich an",
+      "textPlaceholder": "Die Bank anrufen",
+      "at": "Wann",
+      "repeat": "Wiederholen",
+      "repeats": {
+        "never": "Einmal",
+        "daily": "Jeden Tag",
+        "weekdays": "Montag bis Freitag",
+        "weekly": "Jede Woche",
+        "monthly": "Jeden Monat"
+      },
+      "create": "Erinnerung anlegen",
+      "set": "Erinnerung angelegt.",
+      "tip": "Du kannst es auch Bragnan sagen: „Erinnere mich Donnerstag um 9, die Bank anzurufen.“",
+      "coming": "Anstehende Erinnerungen",
+      "none": "Keine anstehende Erinnerung.",
+      "delete": "Diese Erinnerung absagen",
+      "deleteNamed": "Erinnerung {text} absagen",
+      "deleteConfirm": "Erinnerung „{text}“ absagen?"
+    }
   },
   "notificationSettings": {
     "test": "Test senden",
@@ -1553,9 +1690,9 @@
   },
   "automations": {
     "title": "Ihre Automationen",
-    "intro": "Abläufe, die nach Zeitplan, einmalig, bei einem Ereignis oder über einen signierten Webhook laufen.",
+    "intro": "Bragnan richtet sie ein, wenn du etwas Wiederkehrendes oder zu Beobachtendes verlangst. Hier verfolgst du sie: pausieren, jetzt ausführen, ändern, wann sie laufen, ihr Programm und jeden Lauf lesen.",
     "new": "Neue Automation",
-    "empty": "Noch keine Automation. Legen Sie eine an oder bitten Sie Bragnan darum.",
+    "empty": "Noch keine Automation. Drücke Neue Automation und sag, was Bragnan beobachten oder wiederholen soll.",
     "byAgent": "Von Bragnan eingerichtet",
     "paused": "Pausiert",
     "nextRun": "Nächste: {when}",
@@ -1584,7 +1721,8 @@
     "actions": {
       "agent_run": "Bragnan fragen",
       "create_task": "Aufgabe anlegen",
-      "notify": "Mich benachrichtigen"
+      "notify": "Mich benachrichtigen",
+      "script": "Führt ein Programm aus"
     },
     "modes": {
       "simple": "Einfach",
@@ -1618,7 +1756,8 @@
       "custom": "Zeitplan {rule}",
       "once": "Einmal",
       "webhook": "Über einen signierten Webhook",
-      "manual": "Manuell"
+      "manual": "Manuell",
+      "minutes": "{count, plural, one {Jede Minute} other {Alle # Minuten}}"
     },
     "concurrency": {
       "skip": "Überspringen, solange noch aktiv",
@@ -1743,7 +1882,20 @@
         "rate_limited": "zu viele Ausführungen in dieser Stunde",
         "paused": "Automation pausiert",
         "user_disabled": "Konto deaktiviert",
-        "failed": "die Ausführung von Bragnan ist fehlgeschlagen"
+        "failed": "die Ausführung von Bragnan ist fehlgeschlagen",
+        "not_approved": "Programm nicht freigegeben",
+        "script_error": "das Programm brach mit einem Fehler ab",
+        "script_timeout": "das Programm brauchte zu lange",
+        "script_killed": "das Programm brauchte zu viel Speicher",
+        "result_invalid": "sein Ergebnis war nicht lesbar",
+        "state_too_large": "es hat zu viele Daten behalten (höchstens 16 KB)",
+        "wake_limit": "Tageslimit an Weckrufen erreicht",
+        "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
+        "internet_off": "die Sandbox hat keinen Internetzugang",
+        "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
+        "sandbox_unavailable": "die Sandbox war nicht erreichbar",
+        "script_invalid": "die Sandbox hat das Programm abgelehnt",
+        "forbidden": "auf dieser Instanz nicht erlaubt"
       },
       "statusesInfo": {
         "queued": "Startet, sobald sie an der Reihe ist.",
@@ -1752,11 +1904,96 @@
         "failed": "Sie brach mit einem Fehler ab. Du kannst sie erneut starten.",
         "skipped": "Dieser Lauf wurde nicht gestartet. Der Grund steht daneben.",
         "cancelled": "Jemand hat diesen Lauf vor dem Ende gestoppt."
+      },
+      "log": "Ausgabe",
+      "logTitle": "Ausgabe des Laufs vom {when}",
+      "endings": {
+        "nothing": "nichts Neues",
+        "notify": "hat dich benachrichtigt",
+        "wake": "hat Bragnan geweckt"
       }
     },
     "byAgentInfo": "Dein Assistent hat diese Automatisierung angelegt. Du kannst sie wie deine eigenen ändern oder löschen.",
     "pausedInfo": "Sie läuft erst wieder, wenn du sie einschaltest.",
-    "runPaused": "Schalte diese Automatisierung zuerst ein."
+    "runPaused": "Schalte diese Automatisierung zuerst ein.",
+    "byHand": "Geplante Anfrage",
+    "byHandInfo": "Schreib selbst eine Anfrage, die Bragnan nach Zeitplan erhält. Um etwas zu beobachten, lässt Neue Automation Bragnan stattdessen ein Programm schreiben.",
+    "approval": "Zu bestätigen",
+    "approvalInfo": "Bragnan hat ein Programm für diese Automation geschrieben. Nichts läuft, bevor du es gelesen und freigegeben hast.",
+    "on": "An",
+    "schedule": {
+      "change": "Ändern",
+      "title": "Wann „{name}“ läuft",
+      "minutes": "Alle paar Minuten",
+      "calendar": "Nach Kalender",
+      "everyMinutes": "Alle (Minuten)",
+      "minimum": "Mindestens 5 Minuten zwischen zwei Läufen.",
+      "save": "Speichern"
+    },
+    "script": {
+      "factsLabel": "Was es darf",
+      "sites": "Erreicht:",
+      "noSites": "keine Website (kein Internetzugang)",
+      "wakes": "Weckt Bragnan:",
+      "wakesPerDay": "{count, plural, one {höchstens einmal am Tag} other {höchstens #-mal am Tag}}",
+      "noWakes": "nie",
+      "wakePrompt": "Fragt dann:",
+      "withoutAsking": "Ohne dich zu fragen:",
+      "permission": "{label}, {count, plural, one {einmal am Tag} other {bis zu #-mal am Tag}}",
+      "showProgram": "Programm lesen ({language})",
+      "untested": "Nicht getestet",
+      "untestedInfo": "Bragnan hat diese Version noch nicht ausgeführt. Du kannst sie trotzdem lesen und freigeben.",
+      "tested": "Test bestanden",
+      "testedInfo": "Bragnan hat diese Version einmal in der Sandbox ausgeführt, sie endete ohne Fehler. Ihre Ausgabe steht darunter.",
+      "testFailed": "Test fehlgeschlagen",
+      "testFailedInfo": "Bragnans letzter Test dieser Version endete mit einem Fehler. Die Ausgabe steht darunter: Bitte Bragnan, ihn zu beheben.",
+      "approvedLine": "„{name}“: Version {version} ist freigegeben und läuft.",
+      "declinedLine": "„{name}“: Keine Version wartet auf deine Zustimmung.",
+      "open": "Öffnen",
+      "approved": "Freigegeben. Es läuft ab dem nächsten Termin.",
+      "declined": "Abgelehnt. Diese Version läuft nie.",
+      "reviewTitle": "Programm von „{name}“ freigeben?",
+      "newVersionTitle": "„{name}“: Version {version} freigeben?",
+      "waiting": "Wartet auf dich",
+      "waitingInfo": "Nichts Neues läuft vor deiner Zustimmung. Bis dahin läuft die bereits freigegebene Version weiter, falls es eine gibt.",
+      "approveHint": "Mit der Freigabe läuft dieses Programm nach seinem Zeitplan, erreicht nur diese Websites und weckt Bragnan wie oben beschrieben. Jede Änderung fragt dich erneut.",
+      "approve": "Freigeben",
+      "decline": "Ablehnen",
+      "runNotApproved": "Gib zuerst sein Programm frei.",
+      "version": "Programm, Version {version}",
+      "runs": "Läuft",
+      "runsInfo": "Das ist die laufende Version. Eine neue ersetzt sie erst, wenn du sie freigibst.",
+      "nothingApproved": "Kein Programm ist freigegeben: Diese Automation läuft nicht."
+    },
+    "templates": {
+      "title": "Neue Automation",
+      "hint": "Wähle eine Idee und ersetze jedes {blank} durch deine Worte. Bragnan schreibt die Automation und bittet dich um Freigabe.",
+      "close": "Ideen schließen",
+      "items": {
+        "stock": {
+          "label": "Wieder verfügbar",
+          "text": "Sag mir Bescheid, sobald {blank} zu kaufen ist."
+        },
+        "price": {
+          "label": "Preissenkung",
+          "text": "Kauf {blank}, wenn der Preis auf {blank} fällt."
+        },
+        "jobs": {
+          "label": "Stellenangebote",
+          "text": "Such jeden Morgen neue Stellenangebote als {blank} in {blank} und bewirb dich für mich, höchstens {blank} am Tag."
+        },
+        "email": {
+          "label": "Wöchentliche E-Mail",
+          "text": "Schick jeden Mittwoch {blank} eine E-Mail über {blank}."
+        },
+        "watch": {
+          "label": "Eine Seite beobachten",
+          "text": "Beobachte {blank} und sag mir, wenn sich {blank} ändert."
+        }
+      }
+    },
+    "alert": "Alarm",
+    "alertInfo": "Sie beobachtet etwas für dich und schreibt in ihr eigenes Thema im Eingang, wenn es sich ändert."
   },
   "files": {
     "title": "Dateien",

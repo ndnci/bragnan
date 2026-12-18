@@ -324,7 +324,71 @@
       "lent": "Shared with everyone here",
       "manageLent": "Manage in Administration",
       "lentIntro": "Everyone on this instance can use these models. What they use is billed to the keys entered here, which nobody can read.",
-      "noneLent": "No shared model yet. Everyone needs a provider of their own until you add one."
+      "noneLent": "No shared model yet. Everyone needs a provider of their own until you add one.",
+      "subs": {
+        "title": "Use a subscription you already have",
+        "intro": "Some plans you already pay for can answer for Bragnan, without an API key.",
+        "devVmOnly": "On your own computer in development, real models run only in the dev VM.",
+        "chatgpt": {
+          "name": "ChatGPT plan",
+          "what": "Bragnan answers with your ChatGPT plan (Plus, Pro, Business...) instead of an API key. What it uses counts towards your plan's limits.",
+          "next": "OpenAI's page opens in this tab. Sign in and allow Bragnan, then you come back here.",
+          "button": "Continue with ChatGPT",
+          "again": "Continue as {email}",
+          "another": "Use another account",
+          "signedIn": "Signed in as {email}. Your ChatGPT plan is listed with your providers.",
+          "thisComputer": "This computer only",
+          "unavailable": {
+            "loopback_only": "OpenAI sends you back only to the computer Bragnan runs on. Open Bragnan on that computer, at http://localhost or http://127.0.0.1, to sign in.",
+            "dev_vm_only": "On your own computer in development, real models run only in the dev VM."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Connect your OpenRouter account in one click: OpenRouter makes a key for Bragnan, paid from your OpenRouter credits.",
+          "next": "OpenRouter's page opens in this tab. After you approve, you come back here with the key saved. You can revoke it on OpenRouter at any time.",
+          "nextPaste": "OpenRouter's page opens in a new tab and shows a code after you approve: you paste it here.",
+          "button": "Connect OpenRouter",
+          "pasteIntro": "This server's address is on your local network, so OpenRouter cannot send you back to it. Open OpenRouter, approve, then paste the code it shows.",
+          "open": "Open OpenRouter",
+          "code": "Code from OpenRouter",
+          "codeFirst": "Paste the code OpenRouter shows first.",
+          "finish": "Connect",
+          "connected": "OpenRouter connected. Its key is saved encrypted."
+        },
+        "claude": {
+          "name": "Claude plan (Pro, Max)",
+          "badge": "Not available",
+          "info": "Anthropic does not allow other apps to use Claude plans.",
+          "what": "Anthropic's terms let only its own apps use Claude Pro and Max plans. To use Claude here, add Anthropic as a provider with an API key from the Claude Console.",
+          "getKey": "Get an API key"
+        },
+        "card": {
+          "account": "ChatGPT account {email}",
+          "manageUsage": "Manage usage",
+          "signInAgain": "Sign in again",
+          "signInAgainWhy": "OpenAI no longer accepts this sign-in, or the plan was not allowed. Sign in again to keep using your plan.",
+          "disconnect": "Disconnect",
+          "confirmDisconnect": "Click again to disconnect",
+          "using": "Using ChatGPT plan: answers count towards your plan's limits."
+        },
+        "welcome": {
+          "title": "You're using your ChatGPT plan",
+          "body": "Bragnan now answers with your ChatGPT plan. What it uses counts towards your plan's limits, as when you use ChatGPT. You can see your usage, and turn this off, in ChatGPT's settings at any time.",
+          "gotIt": "Got it"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Signed in to ChatGPT. Bragnan uses your plan again.",
+            "plan_off": "You signed in, but Bragnan was not allowed to use your plan. Continue with ChatGPT again and allow it.",
+            "account_mismatch": "OpenAI answered for another ChatGPT account than the one chosen. Sign in with that account, or use another account.",
+            "loopback_only": "OpenAI sends you back only to the computer Bragnan runs on. Open Bragnan on that computer, at http://localhost or http://127.0.0.1, to sign in."
+          },
+          "openrouter": {
+            "connected": "OpenRouter connected. Its key is saved encrypted."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Stop Bragnan",
@@ -834,13 +898,22 @@
       "needs_reconnect": "This account must be connected again.",
       "needs_sign_in": "Sign in to this account again first.",
       "oauth": "This one signs in through its provider, without a password.",
-      "sign_in_required": "This server asks you to sign in.",
+      "sign_in_required": "This provider is added by signing in, not with a key.",
       "empty": "There is nothing in it.",
       "needs_speak_replies": "Turn on reading answers aloud first.",
       "no_local": "This server has no voice service.",
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
       "locked": "The vault is locked. Unlock it first.",
+      "too_frequent": "This runs too often: leave at least 5 minutes between two runs.",
+      "missing": "This isn’t set up on this server yet.",
+      "not_a_script": "This automation doesn’t run a program.",
+      "tool": "This permission can’t be given to a program.",
+      "label": "Describe this permission in a few words.",
+      "needs_wakes": "This permission is only used when the program wakes Bragnan: let it wake Bragnan at least once a day.",
+      "personal_only": "A ChatGPT plan is personal: it cannot be shared.",
+      "loopback_only": "Open Bragnan on the computer it runs on, at http://localhost, to sign in with ChatGPT.",
+      "account_mismatch": "OpenAI answered for another ChatGPT account than the one chosen.",
       "platform_unauthorized": "The platform does not accept this token. It may be expired or deleted.",
       "platform_forbidden": "This token is missing a permission. The documentation lists the ones it needs.",
       "platform_api_disabled": "The platform’s API is turned off. Turn it on in Coolify: Settings, Advanced.",
@@ -1439,7 +1512,7 @@
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications: # new} other {Notifications: # new}}",
-    "title": "Notifications",
+    "title": "Inbox",
     "markAll": "Mark all read",
     "approvalsTitle": "Waiting for your answer",
     "empty": "Nothing new.",
@@ -1460,13 +1533,77 @@
       "automation": {
         "notice": "Automation",
         "failed": "Automation failed",
-        "budget": "Automation budget reached"
+        "budget": "Automation budget reached",
+        "approval": "Program to approve",
+        "wake_limit": "Automation: wake limit reached",
+        "result": "Automation result"
       },
       "file": {
         "quarantined": "File quarantined"
+      },
+      "approval": {
+        "requested": "Approval needed"
+      },
+      "reminder": {
+        "due": "Reminder"
       }
     },
-    "allRead": "You have read everything."
+    "allRead": "You have read everything.",
+    "subjects": {
+      "title": "Subjects",
+      "empty": "Nothing yet. Messages from Bragnan, its automations and your reminders arrive here, one subject each.",
+      "open": "Open {name}",
+      "unreadCount": "{count, plural, one {# unread} other {# unread}}",
+      "back": "All subjects",
+      "markRead": "Mark read",
+      "messages": "Messages in {name}",
+      "openAutomation": "Open the automation",
+      "alert": "Alert",
+      "alertInfo": "A program Bragnan wrote watches something for you and writes here when it changes.",
+      "themes": {
+        "approvals": "Waiting for you",
+        "reminders": "Reminders",
+        "tasks": "Tasks",
+        "people": "People",
+        "files": "Files",
+        "apps": "Apps",
+        "system": "Administration",
+        "general": "Other"
+      },
+      "delivery": {
+        "label": "How these messages reach you",
+        "immediate": "At once",
+        "digest": "Daily digest",
+        "silent": "Silent",
+        "immediateInfo": "Each message arrives as it comes, on your phone and chats too. Quiet hours still apply.",
+        "digestInfo": "One message a day at {hour} with everything new, instead of one per event.",
+        "silentInfo": "Kept here only: no notification on your phone, chats or email.",
+        "hour": "Time of the digest"
+      }
+    },
+    "reminders": {
+      "new": "New reminder",
+      "title": "New reminder",
+      "text": "Remind me to",
+      "textPlaceholder": "Call the bank",
+      "at": "When",
+      "repeat": "Repeat",
+      "repeats": {
+        "never": "Once",
+        "daily": "Every day",
+        "weekdays": "Every weekday",
+        "weekly": "Every week",
+        "monthly": "Every month"
+      },
+      "create": "Set the reminder",
+      "set": "Reminder set.",
+      "tip": "You can also say it to Bragnan: “Remind me Thursday at 9 to call the bank.”",
+      "coming": "Coming reminders",
+      "none": "No coming reminder.",
+      "delete": "Cancel this reminder",
+      "deleteNamed": "Cancel the reminder {text}",
+      "deleteConfirm": "Cancel the reminder “{text}”?"
+    }
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -1553,9 +1690,9 @@
   },
   "automations": {
     "title": "Your automations",
-    "intro": "Routines that run on a schedule, once, when something happens, or on a signed webhook.",
+    "intro": "Bragnan sets them up when you ask for something that repeats or needs watching. Follow them here: pause them, run them now, change when they run, read their program and what each run did.",
     "new": "New automation",
-    "empty": "No automation yet. Create one, or ask Bragnan to set one up.",
+    "empty": "No automation yet. Press New automation and say what Bragnan should watch or repeat.",
     "byAgent": "Set up by Bragnan",
     "paused": "Paused",
     "nextRun": "Next: {when}",
@@ -1584,7 +1721,8 @@
     "actions": {
       "agent_run": "Ask Bragnan",
       "create_task": "Create a task",
-      "notify": "Notify me"
+      "notify": "Notify me",
+      "script": "Runs a program"
     },
     "modes": {
       "simple": "Simple",
@@ -1618,7 +1756,8 @@
       "custom": "Schedule {rule}",
       "once": "Once",
       "webhook": "On a signed webhook",
-      "manual": "By hand"
+      "manual": "By hand",
+      "minutes": "{count, plural, one {Every minute} other {Every # minutes}}"
     },
     "concurrency": {
       "skip": "Skip if still running",
@@ -1743,7 +1882,20 @@
         "rate_limited": "too many runs this hour",
         "paused": "automation paused",
         "user_disabled": "account disabled",
-        "failed": "Bragnan's run failed"
+        "failed": "Bragnan's run failed",
+        "not_approved": "program not approved",
+        "script_error": "the program stopped on an error",
+        "script_timeout": "the program took too long",
+        "script_killed": "the program used too much memory",
+        "result_invalid": "its result could not be read",
+        "state_too_large": "it kept too much data (16 KB at most)",
+        "wake_limit": "daily limit of wakes reached",
+        "wake_not_allowed": "this program may not wake Bragnan",
+        "internet_off": "the sandbox has no internet access",
+        "no_sandbox": "no code sandbox on this instance",
+        "sandbox_unavailable": "the sandbox could not be reached",
+        "script_invalid": "the sandbox refused the program",
+        "forbidden": "not allowed on this instance"
       },
       "statusesInfo": {
         "queued": "It starts as soon as its turn comes.",
@@ -1752,11 +1904,96 @@
         "failed": "It stopped on an error. You can start it again.",
         "skipped": "This run did not start. The reason is next to it.",
         "cancelled": "Someone stopped this run before its end."
+      },
+      "log": "Output",
+      "logTitle": "Output of the run of {when}",
+      "endings": {
+        "nothing": "nothing new",
+        "notify": "notified you",
+        "wake": "woke Bragnan"
       }
     },
     "byAgentInfo": "Your assistant created this automation. You can change or delete it like your own.",
     "pausedInfo": "It does not run until you turn it on again.",
-    "runPaused": "Turn this automation on first."
+    "runPaused": "Turn this automation on first.",
+    "byHand": "Scheduled request",
+    "byHandInfo": "Write by hand a request Bragnan receives on a schedule. For anything to watch, New automation lets Bragnan write a program instead.",
+    "approval": "To approve",
+    "approvalInfo": "Bragnan wrote a program for this automation. Nothing runs until you read and approve it.",
+    "on": "On",
+    "schedule": {
+      "change": "Change",
+      "title": "When “{name}” runs",
+      "minutes": "Every few minutes",
+      "calendar": "On a calendar",
+      "everyMinutes": "Every (minutes)",
+      "minimum": "At least 5 minutes between two runs.",
+      "save": "Save"
+    },
+    "script": {
+      "factsLabel": "What it may do",
+      "sites": "Reaches:",
+      "noSites": "no site (no internet access)",
+      "wakes": "Wakes Bragnan:",
+      "wakesPerDay": "{count, plural, one {at most once a day} other {at most # times a day}}",
+      "noWakes": "never",
+      "wakePrompt": "Then asks:",
+      "withoutAsking": "Without asking you:",
+      "permission": "{label}, {count, plural, one {once a day} other {up to # times a day}}",
+      "showProgram": "Read the program ({language})",
+      "untested": "Not tested",
+      "untestedInfo": "Bragnan has not run this version yet. You can still read it and approve it.",
+      "tested": "Test passed",
+      "testedInfo": "Bragnan ran this version once in the sandbox and it ended without an error. Its output is below.",
+      "testFailed": "Test failed",
+      "testFailedInfo": "Bragnan's last test of this version ended with an error. Its output is below: ask Bragnan to fix it.",
+      "approvedLine": "“{name}”: version {version} is approved and runs.",
+      "declinedLine": "“{name}”: no version waits for your approval.",
+      "open": "Open",
+      "approved": "Approved. It runs from its next time.",
+      "declined": "Declined. This version will never run.",
+      "reviewTitle": "Approve the program of “{name}”?",
+      "newVersionTitle": "“{name}”: approve version {version}?",
+      "waiting": "Waits for you",
+      "waitingInfo": "Nothing new runs before you approve. Until then the version already approved, if any, keeps running.",
+      "approveHint": "Approving lets this program run on its schedule, reach only these sites, and wake Bragnan as written above. Every change asks you again.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "runNotApproved": "Approve its program first.",
+      "version": "Program, version {version}",
+      "runs": "Runs",
+      "runsInfo": "This is the version that runs. A new version replaces it only once you approve it.",
+      "nothingApproved": "No program is approved: this automation does not run."
+    },
+    "templates": {
+      "title": "New automation",
+      "hint": "Pick an idea, then replace each {blank} with your words. Bragnan writes the automation and asks you to approve it.",
+      "close": "Close the ideas",
+      "items": {
+        "stock": {
+          "label": "Back in stock",
+          "text": "Tell me as soon as {blank} can be bought."
+        },
+        "price": {
+          "label": "Price drop",
+          "text": "Buy {blank} when its price drops to {blank}."
+        },
+        "jobs": {
+          "label": "Job offers",
+          "text": "Every morning, look for new {blank} job offers in {blank} and apply for me, at most {blank} a day."
+        },
+        "email": {
+          "label": "Weekly email",
+          "text": "Every Wednesday, send {blank} an email about {blank}."
+        },
+        "watch": {
+          "label": "Watch a page",
+          "text": "Watch {blank} and tell me when {blank} changes."
+        }
+      }
+    },
+    "alert": "Alert",
+    "alertInfo": "It watches something for you and writes in its own subject of the inbox when it changes."
   },
   "files": {
     "title": "Files",

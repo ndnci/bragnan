@@ -649,7 +649,9 @@ dependencies = [
  "bragnan-agent",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
  "bragnan-notify",
+ "bragnan-sandbox",
  "bragnan-tasks",
  "bragnan-vault",
  "jiff",
@@ -960,10 +962,12 @@ dependencies = [
 name = "bragnan-oauth"
 version = "0.2.0"
 dependencies = [
+ "aws-lc-rs",
  "axum",
  "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-identity",
  "bragnan-net",
  "bragnan-oauth",
  "bragnan-vault",

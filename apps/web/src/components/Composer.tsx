@@ -33,6 +33,7 @@ import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
+import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
 import { RecentRequests } from "./RecentRequests";
 
@@ -83,6 +84,19 @@ export function Composer({
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
   const conversation = useVoiceSettings().data?.conversation ?? false;
+  const templates = useUi((s) => s.automationTemplates);
+  const setTemplates = useUi((s) => s.setAutomationTemplates);
+  // A template was picked: its first blank is selected, to type over it.
+  const selectBlank = useRef(false);
+  useEffect(() => {
+    if (!selectBlank.current) return;
+    selectBlank.current = false;
+    const el = input.current;
+    if (!el) return;
+    el.focus();
+    const at = text.indexOf(BLANK);
+    if (at >= 0) el.setSelectionRange(at, at + BLANK.length);
+  }, [text]);
   const speaking = useSpeaking();
   // The latest values, for callbacks that outlive a render (voice, a message that comes back).
   const latest = useRef({ text, draft, newTopic, busy, canSend, conversation });
@@ -328,6 +342,17 @@ export function Composer({
         hidden={talking}
         className="pointer-events-auto w-full max-w-[680px] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
+        {templates && (
+          <AutomationTemplates
+            onPick={(value) => {
+              selectBlank.current = true;
+              setText(value);
+              setNewTopic(true);
+              setTemplates(false);
+            }}
+            onClose={() => setTemplates(false)}
+          />
+        )}
         {draft.items.length > 0 && (
           <Attachments
             items={draft.items}

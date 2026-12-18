@@ -535,13 +535,18 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
     assert_eq!(statuses(&db, n).await, vec![("chat".into(), "sent".into(), None)]);
     {
         let c = calls.lock().unwrap();
-        assert_eq!(c.len(), 2);
+        assert_eq!(c.iter().filter(|(m, _)| m != "getMe").count(), 2);
         let tg = &c.iter().find(|(m, _)| m == "sendMessage").unwrap().1;
         assert_eq!(tg["chat_id"], "777");
         let t = tg["text"].as_str().unwrap();
+        // Under its subject's name, in bold (this bot has no topics).
         assert!(
-            t.starts_with("Call mum\n\nDue today\n\nhttps://b.example/?task="),
+            t.starts_with("Reminders\nCall mum\n\nDue today\n\nhttps://b.example/?task="),
             "{t}"
+        );
+        assert_eq!(
+            tg["entities"],
+            json!([{ "type": "bold", "offset": 0, "length": 9 }])
         );
         let wa = &c.iter().find(|(m, _)| m == "messages").unwrap().1;
         assert_eq!(
@@ -550,7 +555,7 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
         );
         assert_eq!(
             wa["template"]["components"][0]["parameters"][0]["text"],
-            "Call mum"
+            "Reminders: Call mum"
         );
     }
 
@@ -568,7 +573,10 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
     deliver::dispatch(pool, &ch, noon).await.unwrap();
     deliver::send_due(pool, &ch, noon).await.unwrap();
     assert!(statuses(&db, n).await.is_empty());
-    assert_eq!(calls.lock().unwrap().len(), 2);
+    assert_eq!(
+        calls.lock().unwrap().iter().filter(|(m, _)| m != "getMe").count(),
+        2
+    );
 }
 
 type ExpoHits = Arc<Mutex<Vec<(HeaderMap, serde_json::Value)>>>;

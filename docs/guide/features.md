@@ -70,11 +70,18 @@ S3-compatible service; an administrator can move the files from one store to the
 
 ## Tasks and automations
 
-The agent writes tasks with due dates and reminders, and you can too. Automations run a request
-on a schedule or when something happens, and each of their runs shows in Activity. On an
+The agent writes tasks with due dates and reminders, and you can too. Ask for something that
+repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
+offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan
+writes a small program that checks by itself, without a model, and wakes the assistant only
+when something needs judgement. You approve each version of the program once, with the sites it
+reaches and what it may do without asking; nothing runs before that. The Automations panel
+shows each automation's program and history, pauses it, runs it now or changes how often it
+runs. A request sent to the assistant on a schedule can still be written by hand. On an
 automation's screen you can let it sign in to a site with a saved login without asking you each
 time; only there, and only you can give it.
 ([Automations](../operations/automations.md),
+[ADR-0066](../architecture/adr/0066-automation-programs.md),
 [ADR-0043](../architecture/adr/0043-automation-sign-ins.md))
 
 ## Mail
@@ -91,8 +98,11 @@ Talk to Bragnan from Telegram or WhatsApp, after linking your account from the w
 ## Notifications
 
 Reminders, approvals and results reach you in the web app, by email, as Web Push, or on your
-phone. Phone notifications say only that something is waiting, never what.
-([Notifications](../operations/notifications.md))
+phone. Each automation and each theme is a subject of its own, with its unread count, and you
+choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
+Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
+is waiting, never what.
+([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
 
 ## The vault
 

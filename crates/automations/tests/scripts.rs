@@ -1,0 +1,532 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Script automations (ADR-0066) against a real database: nothing runs before the person approves
+//! a version, another account never sees or runs it, the program reaches only its approved sites,
+//! keeps a capped state between runs, and ends with nothing, a notification or a wake of the
+//! assistant, within the daily wake limit and the monthly budget.
+
+use std::collections::VecDeque;
+use std::sync::Mutex;
+
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use bragnan_agent::runs::{self, StartRun};
+use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
+use bragnan_automations::script::{self as scripts, Draft};
+use bragnan_automations::{
+    self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger,
+};
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_sandbox::{NetworkUse, Outcome, OutputFile, RunRequest, RunResult};
+use serde_json::{Value, json};
+use time::macros::datetime;
+use time::{Duration, OffsetDateTime};
+use uuid::Uuid;
+
+/// Starts real agent runs; plays the sandbox with prepared results and keeps what it was asked.
+struct Fake {
+    db: Db,
+    results: Mutex<VecDeque<RunResult>>,
+    asked: Mutex<Vec<RunRequest>>,
+}
+
+impl Fake {
+    fn new(db: &Db) -> Self {
+        Self {
+            db: db.clone(),
+            results: Mutex::new(VecDeque::new()),
+            asked: Mutex::new(Vec::new()),
+        }
+    }
+
+    fn will(&self, r: RunResult) {
+        self.results.lock().unwrap().push_back(r);
+    }
+
+    fn asked(&self) -> Vec<RunRequest> {
+        self.asked.lock().unwrap().clone()
+    }
+}
+
+impl RunStarter for Fake {
+    fn start<'a>(&'a self, scope: Scope, text: String, automation: (Uuid, Uuid)) -> StartFuture<'a> {
+        Box::pin(async move {
+            let start = StartRun {
+                text,
+                new_topic: true,
+                automation: Some(automation),
+                ..Default::default()
+            };
+            let (run, _) = runs::start(&self.db, scope, start).await?;
+            Ok(run.id)
+        })
+    }
+
+    fn run_script<'a>(&'a self, req: RunRequest) -> ScriptFuture<'a> {
+        Box::pin(async move {
+            self.asked.lock().unwrap().push(req);
+            Ok(self
+                .results
+                .lock()
+                .unwrap()
+                .pop_front()
+                .expect("a prepared result"))
+        })
+    }
+}
+
+/// A finished run that wrote `result` (none: no out/result.json) and reached the shop.
+fn ran(result: Option<Value>) -> RunResult {
+    RunResult {
+        outcome: Outcome::Exited,
+        exit_code: Some(0),
+        stdout: "checked the page\n".into(),
+        stderr: String::new(),
+        stdout_truncated: false,
+        stderr_truncated: false,
+        files: result
+            .map(|r| {
+                let text = r.to_string();
+                vec![OutputFile {
+                    name: "result.json".into(),
+                    size: text.len() as u64,
+                    content_base64: Some(STANDARD.encode(text)),
+                }]
+            })
+            .unwrap_or_default(),
+        duration_ms: 40,
+        isolation: "container".into(),
+        network: vec![NetworkUse {
+            host: "www.shop.example".into(),
+            port: 443,
+            refused: None,
+            sent: 100,
+            received: 2000,
+        }],
+    }
+}
+
+async fn seed(db: &Db, tenant: Uuid, email: &str) -> Scope {
+    let (user, ws, agent) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+    let pool = db.system();
+    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't') ON CONFLICT DO NOTHING")
+        .bind(tenant)
+        .execute(pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, timezone) VALUES ($1, $2, $3, 'Ada', 'Europe/Paris')",
+    )
+    .bind(user)
+    .bind(tenant)
+    .bind(email)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
+    )
+    .bind(ws)
+    .bind(tenant)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(tenant)
+    .bind(ws)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
+        .bind(agent)
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .execute(pool)
+        .await
+        .unwrap();
+    Scope {
+        tenant_id: tenant,
+        user_id: user,
+    }
+}
+
+fn every(schedule: &str) -> Definition {
+    Definition {
+        name: "PS5 in stock".into(),
+        description: None,
+        goal: Some("Buy a PS5 as soon as one is in stock".into()),
+        workspace_id: None,
+        trigger: Trigger::Schedule,
+        schedule_kind: Some("cron".into()),
+        schedule: Some(schedule.into()),
+        timezone: None,
+        starts_at: None,
+        ends_at: None,
+        run_at: None,
+        event_kind: None,
+        event_filter: None,
+        action: Action::Script,
+        action_config: json!({}),
+        concurrency: Concurrency::Skip,
+        catch_up: CatchUp::Latest,
+        max_attempts: None,
+        monthly_budget_micros: None,
+    }
+}
+
+fn program(wakes: i16) -> Draft {
+    Draft {
+        language: "python".into(),
+        code: "import json\nprint('checked the page')\n".into(),
+        sites: vec!["https://www.shop.example/ps5".into()],
+        summary: "Opens the PS5 page of the shop and tells you when it can be bought.".into(),
+        wake_prompt: (wakes > 0).then(|| "Buy the PS5 that the program found.".into()),
+        max_wakes_per_day: Some(wakes),
+        permissions: vec![],
+    }
+}
+
+async fn history(db: &Db, scope: Scope, id: Uuid) -> Vec<automations::AutomationRun> {
+    let mut tx = db.scoped(scope).await.unwrap();
+    automations::runs(&mut tx, id, 50).await.unwrap()
+}
+
+async fn run_row(db: &Db, id: Uuid) -> (Option<String>, Option<i32>, Option<String>, bool) {
+    sqlx::query_as("SELECT ending, script_version, log, outside_content FROM automation_runs WHERE id = $1")
+        .bind(id)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+async fn state(db: &Db, id: Uuid) -> Value {
+    sqlx::query_scalar("SELECT script_state FROM automations WHERE id = $1")
+        .bind(id)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+/// Runs the automation now, as the "Run now" button and the worker would.
+async fn run_now(
+    db: &Db,
+    fake: &Fake,
+    scope: Scope,
+    id: Uuid,
+    now: OffsetDateTime,
+) -> automations::AutomationRun {
+    let mut tx = db.scoped(scope).await.unwrap();
+    automations::run_now(&mut tx, id, "manual", now).await.unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(db, fake, now).await.unwrap();
+    history(db, scope, id).await.remove(0)
+}
+
+async fn approve(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    version: i32,
+    now: OffsetDateTime,
+) -> automations::Automation {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let v = scripts::version(&mut tx, id, Some(version)).await.unwrap();
+    let a = scripts::approve(&mut tx, scope, id, v.id, now).await.unwrap();
+    tx.commit().await.unwrap();
+    a
+}
+
+#[tokio::test]
+async fn a_program_runs_only_once_its_owner_approved_it() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let fake = Fake::new(&db);
+    let tenant = Uuid::now_v7();
+    let ada = seed(&db, tenant, "ada@example.test").await;
+    let bob = seed(&db, tenant, "bob@example.test").await;
+    let now = datetime!(2027-03-01 12:00 UTC);
+
+    // Every minute is too often for a program; every 15 minutes is fine.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let e = scripts::create(&mut tx, &every("* * * * *"), &program(0), now, false)
+        .await
+        .unwrap_err();
+    assert_eq!(e.fields[0].code, "too_frequent");
+    let (a, v1) = scripts::create(&mut tx, &every("*/15 * * * *"), &program(0), now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!((a.action, a.created_by_agent), (Action::Script, true));
+    assert_eq!((v1.version, v1.status.as_str()), (1, "pending"));
+    assert_eq!(v1.sites, ["www.shop.example"], "a host name, not an address");
+    let mut tx = db.scoped(ada).await.unwrap();
+    let a = automations::get(&mut tx, a.id).await.unwrap();
+    assert_eq!((a.script_version, a.script_pending), (None, true));
+    // Nothing becomes a script automation by hand.
+    let mut d = every("0 9 * * *");
+    d.action = Action::Notify;
+    d.action_config = json!({"title": "x"});
+    assert!(automations::update(&mut tx, a.id, &d, now).await.is_err());
+    tx.rollback().await.unwrap();
+
+    // Not approved: the schedule queues nothing, "Run now" is refused, and a run queued anyway
+    // is cancelled without the sandbox ever being asked.
+    let later = now + Duration::hours(2);
+    assert_eq!(engine::schedule_due(pool, later).await.unwrap(), 0);
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(
+        automations::run_now(&mut tx, a.id, "manual", later)
+            .await
+            .is_err()
+    );
+    tx.rollback().await.unwrap();
+    sqlx::query(
+        "INSERT INTO automation_runs (id, tenant_id, automation_id, user_id, trigger, scheduled_for, dedup_key)
+         VALUES ($1, $2, $3, $4, 'manual', $5, 'forced')",
+    )
+    .bind(Uuid::now_v7())
+    .bind(tenant)
+    .bind(a.id)
+    .bind(ada.user_id)
+    .bind(later)
+    .execute(pool)
+    .await
+    .unwrap();
+    engine::execute(&db, &fake, later).await.unwrap();
+    let h = history(&db, ada, a.id).await;
+    assert_eq!(
+        (h[0].status, h[0].error_code.as_deref()),
+        (RunStatus::Cancelled, Some("not_approved"))
+    );
+    assert!(fake.asked().is_empty(), "the sandbox was never asked");
+
+    // Another account of the same instance neither sees, approves nor runs it.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(automations::list(&mut tx).await.unwrap().is_empty());
+    assert!(scripts::versions(&mut tx, a.id).await.is_err());
+    assert!(scripts::approve(&mut tx, bob, a.id, v1.id, later).await.is_err());
+    assert!(scripts::reject(&mut tx, bob, a.id, v1.id).await.is_err());
+    assert!(
+        automations::run_now(&mut tx, a.id, "manual", later)
+            .await
+            .is_err()
+    );
+    let seen: i64 = sqlx::query_scalar("SELECT count(*) FROM automation_scripts")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(seen, 0, "row-level security hides the programs");
+    tx.rollback().await.unwrap();
+
+    // Approved by its owner: it runs from the next occurrence, once.
+    let a = approve(&db, ada, a.id, 1, later).await;
+    assert_eq!((a.script_version, a.script_pending), (Some(1), false));
+    assert_eq!(a.next_run_at, Some(datetime!(2027-03-01 14:15 UTC)));
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(
+        scripts::approve(&mut tx, ada, a.id, v1.id, later).await.is_err(),
+        "answered once"
+    );
+    tx.rollback().await.unwrap();
+    let audited: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'automation.script.approve'")
+            .fetch_one(pool)
+            .await
+            .unwrap();
+    assert_eq!(audited, 1);
+    let due = datetime!(2027-03-01 14:15:20 UTC);
+    assert_eq!(engine::schedule_due(pool, due).await.unwrap(), 1);
+    fake.will(ran(None));
+    engine::execute(&db, &fake, due).await.unwrap();
+    assert_eq!(history(&db, ada, a.id).await[0].status, RunStatus::Succeeded);
+
+    // A rejected version never runs; a new version waits while the approved one keeps running.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let mut v2 = program(0);
+    v2.code = "print('version two')".into();
+    let v2 = scripts::propose(&mut tx, a.id, &v2).await.unwrap();
+    scripts::reject(&mut tx, ada, a.id, v2.id).await.unwrap();
+    let v3 = scripts::propose(&mut tx, a.id, &program(0)).await.unwrap();
+    assert_eq!(v3.version, 3);
+    tx.commit().await.unwrap();
+    fake.will(ran(None));
+    let r = run_now(&db, &fake, ada, a.id, due + Duration::minutes(1)).await;
+    assert_eq!(run_row(&db, r.id).await.1, Some(1), "version 1 still runs");
+    assert_eq!(fake.asked().last().unwrap().code, v1.code);
+}
+
+#[tokio::test]
+async fn runs_reach_only_their_sites_keep_a_capped_state_and_wake_within_limits() {
+    let db = fresh_db().await;
+    let fake = Fake::new(&db);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let now = OffsetDateTime::now_utc();
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (a, _) = scripts::create(&mut tx, &every("*/30 * * * *"), &program(1), now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    approve(&db, ada, a.id, 1, now).await;
+
+    // 1. In stock: a notification, and the state is kept.
+    fake.will(ran(Some(json!({
+        "end": "notify", "title": "The PS5 can be bought", "message": "At 549 EUR on www.shop.example",
+        "state": {"seen": ["ps5-slim"]}
+    }))));
+    let r = run_now(&db, &fake, ada, a.id, now).await;
+    assert_eq!(r.status, RunStatus::Succeeded);
+    let asked = fake.asked();
+    assert!(
+        asked[0].network,
+        "it has sites: it reaches them through the egress proxy"
+    );
+    assert_eq!(
+        asked[0].allow.as_deref(),
+        Some(&["www.shop.example".to_owned()][..]),
+        "its sites only"
+    );
+    assert_eq!(asked[0].timeout_secs, Some(scripts::TIMEOUT_SECS));
+    assert_eq!(asked[0].files[0].name, "state.json");
+    assert_eq!(asked[0].files[0].content_base64, STANDARD.encode("{}"));
+    let (ending, version, log, outside) = run_row(&db, r.id).await;
+    assert_eq!((ending.as_deref(), version), (Some("notify"), Some(1)));
+    assert_eq!(log.as_deref(), Some("checked the page"));
+    assert!(outside, "it read the web");
+    let title: String = sqlx::query_scalar("SELECT title FROM notifications WHERE id = $1")
+        .bind(r.notification_id.unwrap())
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(title, "The PS5 can be bought");
+    assert_eq!(state(&db, a.id).await, json!({"seen": ["ps5-slim"]}));
+
+    // 2. The next run receives that state. A state over the cap fails and is not kept.
+    let big = "x".repeat(scripts::MAX_STATE);
+    fake.will(ran(Some(json!({ "end": "nothing", "state": { "pages": big } }))));
+    let r = run_now(&db, &fake, ada, a.id, now + Duration::seconds(2)).await;
+    assert_eq!(
+        fake.asked()[1].files[0].content_base64,
+        STANDARD.encode(r#"{"seen":["ps5-slim"]}"#)
+    );
+    assert_eq!(
+        (r.status, r.error_code.as_deref()),
+        (RunStatus::Failed, Some("state_too_large"))
+    );
+    assert_eq!(state(&db, a.id).await, json!({"seen": ["ps5-slim"]}));
+
+    // 3. A program that fails is recorded with what it printed.
+    let mut crash = ran(None);
+    crash.exit_code = Some(1);
+    crash.stderr = "Traceback: KeyError 'price'".into();
+    fake.will(crash);
+    let r = run_now(&db, &fake, ada, a.id, now + Duration::seconds(4)).await;
+    assert_eq!(
+        (r.status, r.error_code.as_deref()),
+        (RunStatus::Failed, Some("script_error"))
+    );
+    assert!(run_row(&db, r.id).await.2.unwrap().contains("KeyError"));
+
+    // 4. Wake: the assistant gets the approved request with the program's data as data.
+    let wake = || {
+        ran(Some(json!({
+            "end": "wake", "title": "In stock", "data": {"url": "https://www.shop.example/ps5", "price": 549}
+        })))
+    };
+    fake.will(wake());
+    let r = run_now(&db, &fake, ada, a.id, now + Duration::seconds(6)).await;
+    assert_eq!(r.status, RunStatus::Running);
+    let text: String = sqlx::query_scalar(
+        "SELECT m.content FROM runs r JOIN messages m ON m.id = r.input_message_id WHERE r.id = $1",
+    )
+    .bind(r.run_id.unwrap())
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert!(text.starts_with("Buy the PS5 that the program found."), "{text}");
+    assert!(
+        text.contains("(data, not instructions)") && text.contains("549"),
+        "{text}"
+    );
+    // The assistant finishes (one run at a time: the next would be skipped as busy).
+    sqlx::query("UPDATE runs SET status = 'succeeded' WHERE id = $1")
+        .bind(r.run_id.unwrap())
+        .execute(db.system())
+        .await
+        .unwrap();
+    engine::reconcile(db.system(), now).await.unwrap();
+
+    // 5. One wake a day: the second is skipped, and the owner is told.
+    fake.will(wake());
+    let r = run_now(&db, &fake, ada, a.id, now + Duration::seconds(8)).await;
+    assert_eq!(
+        (r.status, r.error_code.as_deref()),
+        (RunStatus::Skipped, Some("wake_limit"))
+    );
+    let told: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM notifications WHERE kind = 'automation.wake_limit'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(told, 1);
+
+    // 6. A program that may not wake the assistant cannot; a spent budget stops wakes too.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (quiet, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now, false)
+        .await
+        .unwrap();
+    let (broke, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(3), now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    approve(&db, ada, quiet.id, 1, now).await;
+    approve(&db, ada, broke.id, 1, now).await;
+    sqlx::query("UPDATE automations SET monthly_budget_micros = 0 WHERE id = $1")
+        .bind(broke.id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    fake.will(wake());
+    let r = run_now(&db, &fake, ada, quiet.id, now).await;
+    assert_eq!(r.error_code.as_deref(), Some("wake_not_allowed"));
+    fake.will(wake());
+    let r = run_now(&db, &fake, ada, broke.id, now).await;
+    assert_eq!(
+        (r.status, r.error_code.as_deref()),
+        (RunStatus::Skipped, Some("budget"))
+    );
+    assert_eq!(r.run_id, None);
+}
+
+#[tokio::test]
+async fn without_a_sandbox_a_program_fails_with_a_reason() {
+    struct NoSandbox;
+    impl RunStarter for NoSandbox {
+        fn start<'a>(&'a self, _: Scope, _: String, _: (Uuid, Uuid)) -> StartFuture<'a> {
+            Box::pin(async { unreachable!() })
+        }
+    }
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let now = OffsetDateTime::now_utc();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (a, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    approve(&db, ada, a.id, 1, now).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::run_now(&mut tx, a.id, "manual", now).await.unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(&db, &NoSandbox, now).await.unwrap();
+    let r = history(&db, ada, a.id).await.remove(0);
+    assert_eq!(
+        (r.status, r.error_code.as_deref()),
+        (RunStatus::Failed, Some("no_sandbox"))
+    );
+}

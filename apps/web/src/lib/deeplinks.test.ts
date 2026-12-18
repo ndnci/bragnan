@@ -13,6 +13,8 @@ describe("subjectFromUrl", () => {
     expect(subjectFromUrl("/?app=org.example.weather")).toEqual({ kind: "app", id: "org.example.weather" });
     expect(subjectFromUrl("/?app=javascript:alert(1)")).toBeNull();
     expect(subjectFromUrl("/?app=weather")).toBeNull();
+    expect(subjectFromUrl(`/?subject=${id}`)).toEqual({ kind: "inbox_subject", id });
+    expect(subjectFromUrl("/?subject=reminders")).toBeNull();
     expect(subjectFromUrl("/")).toBeNull();
   });
 });

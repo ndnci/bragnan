@@ -9,6 +9,8 @@ import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
 import { useTheme } from "@/ui/theme";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // Notifications that arrive while the app is open are shown too; they carry no content anyway.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -51,12 +53,18 @@ function Navigation() {
   const router = useRouter();
   const { instances, use } = useApp();
 
-  // Opening a notification: switch to its instance and show the inbox.
+  // Opening a notification: switch to its instance and show its subject (ADR-0068), or the inbox
+  // when it names none (an older instance).
   useEffect(() => {
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
-      const id = (r.notification.request.content.data as { instance?: unknown } | undefined)?.instance;
-      const target = instances.find((i) => i.id === id);
-      void (target ? use(target.id) : Promise.resolve()).then(() => router.push("/inbox"));
+      const data = r.notification.request.content.data as
+        { instance?: unknown; subject?: unknown } | undefined;
+      const target = instances.find((i) => i.id === data?.instance);
+      const subject = typeof data?.subject === "string" && UUID.test(data.subject) ? data.subject : null;
+      void (target ? use(target.id) : Promise.resolve()).then(() => {
+        router.push("/inbox");
+        if (subject) router.push({ pathname: "/subject/[id]", params: { id: subject } });
+      });
     });
     return () => sub.remove();
   }, [instances, use, router]);
@@ -76,6 +84,7 @@ function Navigation() {
         <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
         <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
         <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+        <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
       </Stack>
     </>
   );

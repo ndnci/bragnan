@@ -324,7 +324,71 @@
       "lent": "Partagés avec tout le monde ici",
       "manageLent": "Gérer dans Administration",
       "lentIntro": "Tout le monde sur cette instance peut utiliser ces modèles. L’usage est facturé aux clés saisies ici, que personne ne peut lire.",
-      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas."
+      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas.",
+      "subs": {
+        "title": "Utiliser un abonnement que vous avez déjà",
+        "intro": "Certains abonnements que vous payez déjà peuvent répondre pour Bragnan, sans clé d'API.",
+        "devVmOnly": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement.",
+        "chatgpt": {
+          "name": "Abonnement ChatGPT",
+          "what": "Bragnan répond avec votre abonnement ChatGPT (Plus, Pro, Business...) au lieu d'une clé d'API. Ce qu'il utilise compte dans les limites de votre abonnement.",
+          "next": "La page d'OpenAI s'ouvre dans cet onglet. Connectez-vous et autorisez Bragnan, puis vous revenez ici.",
+          "button": "Continuer avec ChatGPT",
+          "again": "Continuer en tant que {email}",
+          "another": "Utiliser un autre compte",
+          "signedIn": "Connecté en tant que {email}. Votre abonnement ChatGPT figure parmi vos fournisseurs.",
+          "thisComputer": "Cet ordinateur seulement",
+          "unavailable": {
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter.",
+            "dev_vm_only": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Connectez votre compte OpenRouter en un clic : OpenRouter crée une clé pour Bragnan, payée avec vos crédits OpenRouter.",
+          "next": "La page d'OpenRouter s'ouvre dans cet onglet. Après votre accord, vous revenez ici avec la clé enregistrée. Vous pouvez la révoquer sur OpenRouter à tout moment.",
+          "nextPaste": "La page d'OpenRouter s'ouvre dans un nouvel onglet et affiche un code après votre accord : vous le collez ici.",
+          "button": "Connecter OpenRouter",
+          "pasteIntro": "L'adresse de ce serveur est sur votre réseau local : OpenRouter ne peut donc pas vous y renvoyer. Ouvrez OpenRouter, donnez votre accord, puis collez le code affiché.",
+          "open": "Ouvrir OpenRouter",
+          "code": "Code d'OpenRouter",
+          "codeFirst": "Collez d'abord le code affiché par OpenRouter.",
+          "finish": "Connecter",
+          "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+        },
+        "claude": {
+          "name": "Abonnement Claude (Pro, Max)",
+          "badge": "Non disponible",
+          "info": "Anthropic n'autorise pas les autres applications à utiliser les abonnements Claude.",
+          "what": "Les conditions d'Anthropic réservent les abonnements Claude Pro et Max à ses propres applications. Pour utiliser Claude ici, ajoutez Anthropic comme fournisseur avec une clé d'API de la Claude Console.",
+          "getKey": "Obtenir une clé d'API"
+        },
+        "card": {
+          "account": "Compte ChatGPT {email}",
+          "manageUsage": "Gérer l'utilisation",
+          "signInAgain": "Se reconnecter",
+          "signInAgainWhy": "OpenAI n'accepte plus cette connexion, ou l'abonnement n'a pas été autorisé. Reconnectez-vous pour continuer à utiliser votre abonnement.",
+          "disconnect": "Déconnecter",
+          "confirmDisconnect": "Cliquez à nouveau pour déconnecter",
+          "using": "Utilise l'abonnement ChatGPT : les réponses comptent dans les limites de votre abonnement."
+        },
+        "welcome": {
+          "title": "Vous utilisez votre abonnement ChatGPT",
+          "body": "Bragnan répond désormais avec votre abonnement ChatGPT. Ce qu'il utilise compte dans les limites de votre abonnement, comme lorsque vous utilisez ChatGPT. Vous pouvez voir votre utilisation, et désactiver cet accès, dans les paramètres de ChatGPT à tout moment.",
+          "gotIt": "J'ai compris"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Connecté à ChatGPT. Bragnan utilise de nouveau votre abonnement.",
+            "plan_off": "Vous vous êtes connecté, mais Bragnan n'a pas été autorisé à utiliser votre abonnement. Continuez à nouveau avec ChatGPT et autorisez-le.",
+            "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi. Connectez-vous avec ce compte, ou utilisez un autre compte.",
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter."
+          },
+          "openrouter": {
+            "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Arrêter Bragnan",
@@ -834,13 +898,22 @@
       "needs_reconnect": "Ce compte doit être reconnecté.",
       "needs_sign_in": "Reconnectez d’abord ce compte.",
       "oauth": "Celui-ci se connecte chez son fournisseur, sans mot de passe.",
-      "sign_in_required": "Ce serveur vous demande de vous connecter.",
+      "sign_in_required": "Ce fournisseur s'ajoute en se connectant, pas avec une clé.",
       "empty": "Il n’y a rien dedans.",
       "needs_speak_replies": "Activez d’abord la lecture des réponses à voix haute.",
       "no_local": "Ce serveur n’a pas de service vocal.",
       "no_voice": "Ce fournisseur ne gère pas la voix.",
       "secret": "Il contient ce qui ressemble à un secret. Retirez-le d’abord.",
       "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord.",
+      "too_frequent": "Cela tourne trop souvent : laissez au moins 5 minutes entre deux exécutions.",
+      "missing": "Ce n’est pas encore configuré sur ce serveur.",
+      "not_a_script": "Cette automatisation n’exécute pas de programme.",
+      "tool": "Cette permission ne peut pas être donnée à un programme.",
+      "label": "Décrivez cette permission en quelques mots.",
+      "needs_wakes": "Cette permission ne sert que lorsque le programme réveille Bragnan : laissez-le réveiller Bragnan au moins une fois par jour.",
+      "personal_only": "Un abonnement ChatGPT est personnel : il ne peut pas être partagé.",
+      "loopback_only": "Ouvrez Bragnan sur l'ordinateur où il fonctionne, à l'adresse http://localhost, pour vous connecter avec ChatGPT.",
+      "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi.",
       "platform_unauthorized": "La plateforme refuse ce jeton. Il est peut-être expiré ou supprimé.",
       "platform_forbidden": "Il manque une permission à ce jeton. La documentation donne la liste de celles qu’il faut.",
       "platform_api_disabled": "L’API de la plateforme est désactivée. Activez-la dans Coolify : Settings, Advanced.",
@@ -1439,7 +1512,7 @@
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications : # nouvelle} other {Notifications : # nouvelles}}",
-    "title": "Notifications",
+    "title": "Boîte de réception",
     "markAll": "Tout marquer comme lu",
     "approvalsTitle": "En attente de votre réponse",
     "empty": "Rien de nouveau.",
@@ -1460,13 +1533,77 @@
       "automation": {
         "notice": "Automatisation",
         "failed": "Échec d'une automatisation",
-        "budget": "Budget d'automatisation atteint"
+        "budget": "Budget d'automatisation atteint",
+        "approval": "Programme à approuver",
+        "wake_limit": "Automatisation : limite de réveils atteinte",
+        "result": "Résultat d'automatisation"
       },
       "file": {
         "quarantined": "Fichier en quarantaine"
+      },
+      "approval": {
+        "requested": "Accord nécessaire"
+      },
+      "reminder": {
+        "due": "Rappel"
       }
     },
-    "allRead": "Vous avez tout lu."
+    "allRead": "Vous avez tout lu.",
+    "subjects": {
+      "title": "Sujets",
+      "empty": "Rien pour l'instant. Les messages de Bragnan, de ses automatisations et de vos rappels arrivent ici, chacun dans son sujet.",
+      "open": "Ouvrir {name}",
+      "unreadCount": "{count, plural, one {# non lu} other {# non lus}}",
+      "back": "Tous les sujets",
+      "markRead": "Marquer comme lu",
+      "messages": "Messages de {name}",
+      "openAutomation": "Ouvrir l'automatisation",
+      "alert": "Alerte",
+      "alertInfo": "Un programme écrit par Bragnan surveille quelque chose pour vous et écrit ici quand cela change.",
+      "themes": {
+        "approvals": "En attente de vous",
+        "reminders": "Rappels",
+        "tasks": "Tâches",
+        "people": "Personnes",
+        "files": "Fichiers",
+        "apps": "Applications",
+        "system": "Administration",
+        "general": "Autres"
+      },
+      "delivery": {
+        "label": "Comment ces messages vous parviennent",
+        "immediate": "Tout de suite",
+        "digest": "Résumé du jour",
+        "silent": "Silencieux",
+        "immediateInfo": "Chaque message arrive dès qu'il est là, aussi sur votre téléphone et vos messageries. Les heures calmes restent respectées.",
+        "digestInfo": "Un seul message par jour à {hour} avec toutes les nouveautés, au lieu d'un par événement.",
+        "silentInfo": "Gardés ici seulement : aucune notification sur votre téléphone, vos messageries ou par e-mail.",
+        "hour": "Heure du résumé"
+      }
+    },
+    "reminders": {
+      "new": "Nouveau rappel",
+      "title": "Nouveau rappel",
+      "text": "Me rappeler de",
+      "textPlaceholder": "Appeler la banque",
+      "at": "Quand",
+      "repeat": "Répéter",
+      "repeats": {
+        "never": "Une seule fois",
+        "daily": "Tous les jours",
+        "weekdays": "Du lundi au vendredi",
+        "weekly": "Toutes les semaines",
+        "monthly": "Tous les mois"
+      },
+      "create": "Créer le rappel",
+      "set": "Rappel créé.",
+      "tip": "Vous pouvez aussi le dire à Bragnan : « Rappelle-moi jeudi à 9 h d'appeler la banque. »",
+      "coming": "Rappels à venir",
+      "none": "Aucun rappel à venir.",
+      "delete": "Annuler ce rappel",
+      "deleteNamed": "Annuler le rappel {text}",
+      "deleteConfirm": "Annuler le rappel « {text} » ?"
+    }
   },
   "notificationSettings": {
     "test": "Envoyer un test",
@@ -1553,9 +1690,9 @@
   },
   "automations": {
     "title": "Vos automatisations",
-    "intro": "Des routines qui tournent selon un horaire, une seule fois, quand quelque chose se passe, ou sur un webhook signé.",
+    "intro": "Bragnan les met en place quand vous demandez quelque chose qui se répète ou à surveiller. Suivez-les ici : mettez-les en pause, lancez-les maintenant, changez quand elles tournent, lisez leur programme et ce qu'a fait chaque exécution.",
     "new": "Nouvelle automatisation",
-    "empty": "Aucune automatisation pour l'instant. Créez-en une, ou demandez à Bragnan de la mettre en place.",
+    "empty": "Aucune automatisation pour l'instant. Appuyez sur Nouvelle automatisation et dites ce que Bragnan doit surveiller ou répéter.",
     "byAgent": "Créée par Bragnan",
     "paused": "En pause",
     "nextRun": "Prochaine : {when}",
@@ -1584,7 +1721,8 @@
     "actions": {
       "agent_run": "Demander à Bragnan",
       "create_task": "Créer une tâche",
-      "notify": "Me notifier"
+      "notify": "Me notifier",
+      "script": "Lance un programme"
     },
     "modes": {
       "simple": "Simple",
@@ -1618,7 +1756,8 @@
       "custom": "Horaire {rule}",
       "once": "Une fois",
       "webhook": "Sur un webhook signé",
-      "manual": "À la main"
+      "manual": "À la main",
+      "minutes": "{count, plural, one {Chaque minute} other {Toutes les # minutes}}"
     },
     "concurrency": {
       "skip": "Ignorer si encore en cours",
@@ -1743,7 +1882,20 @@
         "rate_limited": "trop d'exécutions cette heure-ci",
         "paused": "automatisation en pause",
         "user_disabled": "compte désactivé",
-        "failed": "l'exécution de Bragnan a échoué"
+        "failed": "l'exécution de Bragnan a échoué",
+        "not_approved": "programme non approuvé",
+        "script_error": "le programme s'est arrêté sur une erreur",
+        "script_timeout": "le programme a pris trop de temps",
+        "script_killed": "le programme a utilisé trop de mémoire",
+        "result_invalid": "son résultat n'a pas pu être lu",
+        "state_too_large": "il a gardé trop de données (16 Ko au plus)",
+        "wake_limit": "limite quotidienne de réveils atteinte",
+        "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
+        "internet_off": "le bac à sable n'a pas accès à internet",
+        "no_sandbox": "pas de bac à sable de code sur cette instance",
+        "sandbox_unavailable": "le bac à sable n'a pas pu être joint",
+        "script_invalid": "le bac à sable a refusé le programme",
+        "forbidden": "non autorisé sur cette instance"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -1752,11 +1904,96 @@
         "failed": "Elle s’est arrêtée sur une erreur. Vous pouvez la relancer.",
         "skipped": "Cette exécution n’a pas démarré. La raison est indiquée à côté.",
         "cancelled": "Quelqu’un a arrêté cette exécution avant la fin."
+      },
+      "log": "Sortie",
+      "logTitle": "Sortie de l'exécution du {when}",
+      "endings": {
+        "nothing": "rien de nouveau",
+        "notify": "vous a prévenu",
+        "wake": "a réveillé Bragnan"
       }
     },
     "byAgentInfo": "Votre assistant a créé cette automatisation. Vous pouvez la modifier ou la supprimer comme les vôtres.",
     "pausedInfo": "Elle ne s’exécute plus tant que vous ne la réactivez pas.",
-    "runPaused": "Activez d’abord cette automatisation."
+    "runPaused": "Activez d’abord cette automatisation.",
+    "byHand": "Demande programmée",
+    "byHandInfo": "Écrivez vous-même une demande que Bragnan reçoit selon un horaire. Pour surveiller quelque chose, Nouvelle automatisation laisse plutôt Bragnan écrire un programme.",
+    "approval": "À approuver",
+    "approvalInfo": "Bragnan a écrit un programme pour cette automatisation. Rien ne tourne avant que vous l'ayez lu et approuvé.",
+    "on": "Active",
+    "schedule": {
+      "change": "Modifier",
+      "title": "Quand « {name} » tourne",
+      "minutes": "Toutes les quelques minutes",
+      "calendar": "Selon un calendrier",
+      "everyMinutes": "Toutes les (minutes)",
+      "minimum": "Au moins 5 minutes entre deux exécutions.",
+      "save": "Enregistrer"
+    },
+    "script": {
+      "factsLabel": "Ce qu'il peut faire",
+      "sites": "Joint :",
+      "noSites": "aucun site (pas d'accès à internet)",
+      "wakes": "Réveille Bragnan :",
+      "wakesPerDay": "{count, plural, one {au plus une fois par jour} other {au plus # fois par jour}}",
+      "noWakes": "jamais",
+      "wakePrompt": "Lui demande alors :",
+      "withoutAsking": "Sans vous demander :",
+      "permission": "{label}, {count, plural, one {une fois par jour} other {jusqu'à # fois par jour}}",
+      "showProgram": "Lire le programme ({language})",
+      "untested": "Pas testé",
+      "untestedInfo": "Bragnan n'a pas encore lancé cette version. Vous pouvez quand même la lire et l'approuver.",
+      "tested": "Test réussi",
+      "testedInfo": "Bragnan a lancé cette version une fois dans le bac à sable et elle s'est terminée sans erreur. Sa sortie est ci-dessous.",
+      "testFailed": "Test échoué",
+      "testFailedInfo": "Le dernier test de cette version par Bragnan s'est terminé sur une erreur. Sa sortie est ci-dessous : demandez à Bragnan de la corriger.",
+      "approvedLine": "« {name} » : la version {version} est approuvée et tourne.",
+      "declinedLine": "« {name} » : aucune version n'attend votre accord.",
+      "open": "Ouvrir",
+      "approved": "Approuvé. Il tourne dès sa prochaine échéance.",
+      "declined": "Refusé. Cette version ne tournera jamais.",
+      "reviewTitle": "Approuver le programme de « {name} » ?",
+      "newVersionTitle": "« {name} » : approuver la version {version} ?",
+      "waiting": "Vous attend",
+      "waitingInfo": "Rien de nouveau ne tourne avant votre accord. D'ici là, la version déjà approuvée, s'il y en a une, continue de tourner.",
+      "approveHint": "Approuver laisse ce programme tourner selon son horaire, joindre seulement ces sites et réveiller Bragnan comme indiqué ci-dessus. Chaque changement vous est redemandé.",
+      "approve": "Approuver",
+      "decline": "Refuser",
+      "runNotApproved": "Approuvez d'abord son programme.",
+      "version": "Programme, version {version}",
+      "runs": "Tourne",
+      "runsInfo": "C'est la version qui tourne. Une nouvelle version ne la remplace qu'une fois approuvée par vous.",
+      "nothingApproved": "Aucun programme n'est approuvé : cette automatisation ne tourne pas."
+    },
+    "templates": {
+      "title": "Nouvelle automatisation",
+      "hint": "Choisissez une idée, puis remplacez chaque {blank} par vos mots. Bragnan écrit l'automatisation et vous demande de l'approuver.",
+      "close": "Fermer les idées",
+      "items": {
+        "stock": {
+          "label": "De retour en stock",
+          "text": "Prévenez-moi dès que {blank} peut être acheté."
+        },
+        "price": {
+          "label": "Baisse de prix",
+          "text": "Achetez {blank} quand son prix descend à {blank}."
+        },
+        "jobs": {
+          "label": "Offres d'emploi",
+          "text": "Chaque matin, cherchez de nouvelles offres d'emploi de {blank} à {blank} et postulez pour moi, au plus {blank} par jour."
+        },
+        "email": {
+          "label": "E-mail hebdomadaire",
+          "text": "Chaque mercredi, envoyez à {blank} un e-mail sur {blank}."
+        },
+        "watch": {
+          "label": "Surveiller une page",
+          "text": "Surveillez {blank} et prévenez-moi quand {blank} change."
+        }
+      }
+    },
+    "alert": "Alerte",
+    "alertInfo": "Elle surveille quelque chose pour vous et écrit dans son propre sujet de la boîte de réception quand cela change."
   },
   "files": {
     "title": "Fichiers",

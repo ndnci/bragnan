@@ -7,7 +7,6 @@ its Conventional Commits.
 ## Unreleased
 
 ### Development
-
 - Test databases no longer pile up: each one carries its creation time in its name, and the first
   test of a run drops those of runs that are over. `make test-db-clean` also drops the
   evaluations' databases and leaves alone the ones still in use.
@@ -15,6 +14,14 @@ its Conventional Commits.
   natively (`BRAGNAN_CARGO_DOCKER=1` to insist), a Claude Code hook stops AI agents from building
   in a container or keeping build output in a Docker volume, and `make doctor` reports free space,
   `target/`, such volumes and the number of test databases.
+- `make dev` and `make dev-vm` end on a summary with the web app's address and, until the first
+  administrator exists, the setup link (issued again at each start when needed). The processes'
+  logs go to `target/dev-logs/` (`make dev-logs`, `make dev-vm-logs`); the terminal shows warnings
+  and errors, or every line with `LOGS=1`.
+- Screenshots are taken again whenever the web application changes, instead of at each release,
+  and live on the `screenshots` branch rather than in the repository's history. A pull request
+  that changes the interface shows the screens it changes (before, after, pixel difference) in its
+  description, as images attached to the pull request that stay after it is merged.
 
 ### Documentation
 - **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
@@ -34,6 +41,29 @@ its Conventional Commits.
 - Settings are in two places named by who they affect: **My Bragnan** (you) and
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
+
+### Models
+- **Use a subscription you already have** (My Bragnan → Models): **Continue with ChatGPT** lets
+  Bragnan answer with your ChatGPT plan instead of an API key, through OpenAI's sign-in for
+  open-source apps, when Bragnan runs on your own computer. The plan is yours alone, its tokens
+  are encrypted and renewed by themselves, **Manage usage** opens ChatGPT's usage settings and
+  **Disconnect** revokes the access (ADR-0070).
+- **Connect OpenRouter** in one click: OpenRouter makes a key for Bragnan, saved encrypted. On a
+  local-network address, paste the code OpenRouter shows. Typing a key still works.
+- Claude plans are listed as not available, with Anthropic's reason and the way to use a Claude
+  API key. The guide *Use a subscription you already have* says what
+  each provider allows and why.
+- A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
+  `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
+  once and that nobody edits or removes from the interface. People can still add their own
+  (ADR-0050). The host can name a model for each profile and a light model
+  (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
+- Administrators can share a provider of theirs, or stop sharing it, at any time. Bragnan shows how
+  many people, workspaces and voice settings use it first.
+- Memory search can use a shared provider: saving that setting was always refused.
+- Cheaper calls: the date and retrieved memory now come after the conversation, so providers can
+  reuse it from their cache, and Claude models used through OpenRouter are cached at last, with
+  their cache writes counted (ADR-0012).
 
 ### Memory search
 - **Install a model on your server with one button.** Administration → Memory search lists three
@@ -70,6 +100,47 @@ its Conventional Commits.
   the button at the right edge after a panel was closed.
 - Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
+### Automations
+- **Automations come from the chat.** Ask for something that repeats or needs watching ("tell me
+  as soon as a PS5 can be bought", "apply to new Rust job offers in Lyon, 10 a day at most"), or
+  press **New automation** for ideas to fill in. Bragnan writes a small program that checks by
+  itself in the code sandbox, without a model, and tells you or wakes the assistant only when
+  something needs it (ADR-0066).
+- You approve each version of a program once, under Bragnan's reply or on the automation's
+  screen, with the sites it reaches, how often it may wake the assistant and what it may do
+  without asking (for example 10 job applications a day on one site). Nothing runs before that.
+- The Automations panel shows a program, its approved version and each run's ending and output;
+  pause it, run it now or change how often it runs. A request sent to the assistant on a schedule
+  can still be written by hand.
+- Fixed: an action waiting for your approval now sends you a notification, so you know Bragnan is
+  waiting even when you are not looking at the conversation.
+
+### Notifications
+- **Messages that never mix.** Everything Bragnan sends belongs to a subject: one per automation
+  ("Job applications", "Steam Deck back in stock"), or a theme such as Reminders. The inbox, on
+  the web and the phone, lists subjects with their unread count; open one to read it, mark it
+  read or open its automation (ADR-0068).
+- Choose per subject how it reaches you: at once, one daily digest at the hour you pick, or
+  silent (inbox only). Quiet hours still apply.
+- **Reminders** in one sentence ("remind me Thursday at 9 to call the bank") or from the inbox:
+  once, every day, every weekday, every week or every month. **Alerts** are automations that
+  watch something, marked as such in the inbox and in Automations.
+- On Telegram, each subject gets its own topic when the bot has topics turned on; otherwise a
+  message starts with its subject in bold. On WhatsApp, messages of one subject arrive together.
+  Tapping a phone notification opens its subject.
+- An automation's result now reaches you as a notification under its subject.
+- **Send a test** tells the truth: it is off, with the reason, when nothing is turned on; otherwise
+  it goes out at once and shows the result for each browser, phone, chat and email address. You can
+  send another one right away (ADR-0061).
+- Set the account Bragnan sends email from in **Administration → Outgoing email**, with a test and
+  without a restart. `BRAGNAN_SMTP_*` still works and wins.
+- The notifications page says that its settings are yours alone and which address email goes to, and
+  leads an administrator to the outgoing email when it is missing.
+- Fixed: push services could refuse every message of an instance on `localhost` or without HTTPS,
+  because the contact they were given was not one they accept. Set `BRAGNAN_PUSH_CONTACT` to give
+  yours.
+- Fixed: turning notifications on again in a browser could keep an address that no longer worked.
+
 ### Server and updates
 - **Update from the app.** Installs made with `install.sh` get a manager, a small service that
   updates, backs up and adds or removes the antivirus, the voice service and the code sandbox when
@@ -98,19 +169,6 @@ its Conventional Commits.
 - The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
   templates, chosen with `COMPOSE_PROFILES`.
 
-### Notifications
-- **Send a test** tells the truth: it is off, with the reason, when nothing is turned on; otherwise
-  it goes out at once and shows the result for each browser, phone, chat and email address. You can
-  send another one right away (ADR-0061).
-- Set the account Bragnan sends email from in **Administration → Outgoing email**, with a test and
-  without a restart. `BRAGNAN_SMTP_*` still works and wins.
-- The notifications page says that its settings are yours alone and which address email goes to, and
-  leads an administrator to the outgoing email when it is missing.
-- Fixed: push services could refuse every message of an instance on `localhost` or without HTTPS,
-  because the contact they were given was not one they accept. Set `BRAGNAN_PUSH_CONTACT` to give
-  yours.
-- Fixed: turning notifications on again in a browser could keep an address that no longer worked.
-
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the
@@ -119,19 +177,6 @@ its Conventional Commits.
   the provider lets in with a verified address. Only turn the second one on for a provider that
   itself limits who may sign in to your instance. Accounts made this way choose a password in
   Security when they want one (ADR-0051).
-
-### Models
-- A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
-  `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
-  once and that nobody edits or removes from the interface. People can still add their own
-  (ADR-0050). The host can name a model for each profile and a light model
-  (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
-- Administrators can share a provider of theirs, or stop sharing it, at any time. Bragnan shows how
-  many people, workspaces and voice settings use it first.
-- Memory search can use a shared provider: saving that setting was always refused.
-- Cheaper calls: the date and retrieved memory now come after the conversation, so providers can
-  reuse it from their cache, and Claude models used through OpenRouter are cached at last, with
-  their cache writes counted (ADR-0012).
 
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you
@@ -142,6 +187,20 @@ its Conventional Commits.
   and an end date). The page must show the amount paid, and your bank's confirmation always comes
   back to you. Every payment it tried is listed with what allowed it. Use a virtual card with a
   spending limit (ADR-0054).
+- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
+  own site and the automation fills it in without asking you each time (ADR-0043).
+- The assistant signs in on web pages with your saved logins: the browser fills in the
+  username, the password and the current two-step code from the vault, on that login's own site
+  only. The model never sees them (ADR-0041).
+- Connect a 1Password vault through 1Password Connect: its items appear in the vault and their
+  values are read from 1Password at the moment they are used, never stored. Items are listed
+  again every hour; change them in 1Password (ADR-0048).
+- To sign up on a site, the assistant saves a new login with a password made on your server,
+  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
+  once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
+  A two-step key the site shows during sign-up is saved to the login without the model seeing it,
+  also when the site shows it only as a QR code; QR codes holding a key are covered in the
+  screenshots the model sees.
 
 ### Imports
 - **Move from another assistant** in **My Bragnan → Import**: upload an archive of OpenClaw,
@@ -206,6 +265,10 @@ its Conventional Commits.
   64 KB too, part by part.
 - Voice input opens a pill with waves that follow your voice, the time, and buttons to finish or
   cancel (Escape).
+- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
+  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
+  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
+  spending limits stay on screen only (ADR-0040).
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to
@@ -215,28 +278,6 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
-
-### Assistant
-- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
-  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
-  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
-  spending limits stay on screen only (ADR-0040).
-
-### Vault
-- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
-  own site and the automation fills it in without asking you each time (ADR-0043).
-- The assistant signs in on web pages with your saved logins: the browser fills in the
-  username, the password and the current two-step code from the vault, on that login's own site
-  only. The model never sees them (ADR-0041).
-- Connect a 1Password vault through 1Password Connect: its items appear in the vault and their
-  values are read from 1Password at the moment they are used, never stored. Items are listed
-  again every hour; change them in 1Password (ADR-0048).
-- To sign up on a site, the assistant saves a new login with a password made on your server,
-  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
-  once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
-  A two-step key the site shows during sign-up is saved to the login without the model seeing it,
-  also when the site shows it only as a QR code; QR codes holding a key are covered in the
-  screenshots the model sees.
 
 ### Apps
 - Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
@@ -258,16 +299,6 @@ its Conventional Commits.
   with GitHub's own beside it in case it does not answer. The release notes lead with it.
 - The documentation moves to <https://docs.bragnan.com>; the old addresses redirect there. The
   platform templates and the installer's summary link to it.
-
-### Development
-- `make dev` and `make dev-vm` end on a summary with the web app's address and, until the first
-  administrator exists, the setup link (issued again at each start when needed). The processes'
-  logs go to `target/dev-logs/` (`make dev-logs`, `make dev-vm-logs`); the terminal shows warnings
-  and errors, or every line with `LOGS=1`.
-- Screenshots are taken again whenever the web application changes, instead of at each release,
-  and live on the `screenshots` branch rather than in the repository's history. A pull request
-  that changes the interface shows the screens it changes (before, after, pixel difference) in its
-  description, as images attached to the pull request that stay after it is merged.
 
 ## 0.2.0 — 2026-12-11
 

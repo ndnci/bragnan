@@ -156,7 +156,30 @@ pub struct Config {
     /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
     /// `BRAGNAN_MOBILE_PUSH=expo`.
     pub mobile_push: Option<MobilePushConfig>,
+    /// Where the services of subscriptions people already pay for are (ADR-0070).
+    pub subscriptions: SubscriptionsConfig,
 }
+
+/// The services behind "use a subscription you already have" (ADR-0070). Always the real ones in
+/// production; tests and local stand-ins may move them elsewhere (HTTPS, or HTTP on loopback).
+#[derive(Debug, Clone)]
+pub struct SubscriptionsConfig {
+    /// OpenAI's sign-in, the issuer of its ID tokens (`BRAGNAN_CHATGPT_ISSUER`, default
+    /// `https://auth.openai.com`).
+    pub chatgpt_issuer: String,
+    /// OpenAI's API, where a ChatGPT plan answers (`BRAGNAN_CHATGPT_API_URL`, default
+    /// `https://api.openai.com/v1`).
+    pub chatgpt_api_url: String,
+    /// OpenRouter (`BRAGNAN_OPENROUTER_URL`, default `https://openrouter.ai`): its sign-in page is
+    /// `/auth`, its API `/api/v1`.
+    pub openrouter_url: String,
+}
+
+/// OpenAI's sign-in.
+pub const CHATGPT_ISSUER: &str = "https://auth.openai.com";
+/// OpenAI's API, also the `resource` a ChatGPT sign-in asks for.
+pub const CHATGPT_API_URL: &str = "https://api.openai.com/v1";
+pub const OPENROUTER_URL: &str = "https://openrouter.ai";
 
 /// Expo's push service relays notifications to paired phones (through Apple and Google). They carry
 /// no content: a generic line and identifiers, never the notification's title or text.
@@ -567,6 +590,11 @@ impl Config {
             value => value,
         })?;
         let mobile_push = mobile_push_from(&get, mode)?;
+        let subscriptions = SubscriptionsConfig {
+            chatgpt_issuer: subscription_url_from(&get, "BRAGNAN_CHATGPT_ISSUER", CHATGPT_ISSUER, mode)?,
+            chatgpt_api_url: subscription_url_from(&get, "BRAGNAN_CHATGPT_API_URL", CHATGPT_API_URL, mode)?,
+            openrouter_url: subscription_url_from(&get, "BRAGNAN_OPENROUTER_URL", OPENROUTER_URL, mode)?,
+        };
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -655,6 +683,7 @@ impl Config {
             platform,
             voice,
             mobile_push,
+            subscriptions,
         })
     }
 
@@ -955,6 +984,22 @@ fn api_url_from(
         });
     }
     Ok(url)
+}
+
+/// A subscription service's address: the real one in production, movable elsewhere for tests.
+fn subscription_url_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    default: &str,
+    mode: Mode,
+) -> Result<String, ConfigError> {
+    if mode == Mode::Production && get(key).is_some_and(|v| !v.trim().is_empty()) {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "only tests may move this service; leave it unset".into(),
+        });
+    }
+    api_url_from(get, key, default, mode)
 }
 
 /// The base URL of a service beside the server (`http://name:port`).
@@ -1570,6 +1615,41 @@ mod tests {
         for bad in ["mail.lan", "mail.lan:0", "mail.lan:x", "::1:25", "a b:25", ":25"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn subscription_services_move_only_outside_production() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.subscriptions.chatgpt_issuer, CHATGPT_ISSUER);
+        assert_eq!(c.subscriptions.chatgpt_api_url, CHATGPT_API_URL);
+        assert_eq!(c.subscriptions.openrouter_url, OPENROUTER_URL);
+        assert!(cfg(&[("BRAGNAN_CHATGPT_ISSUER", "https://auth.example.org")]).is_err());
+        let c = cfg(&[
+            ("BRAGNAN_MODE", "test"),
+            ("BRAGNAN_CHATGPT_ISSUER", "http://127.0.0.1:9000/"),
+            ("BRAGNAN_OPENROUTER_URL", "http://127.0.0.1:9001"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.subscriptions.chatgpt_issuer, "http://127.0.0.1:9000");
+        assert_eq!(c.subscriptions.openrouter_url, "http://127.0.0.1:9001");
+        assert!(
+            cfg(&[
+                ("BRAGNAN_MODE", "test"),
+                ("BRAGNAN_CHATGPT_API_URL", "http://api.example")
+            ])
+            .is_err()
+        );
     }
 
     #[test]

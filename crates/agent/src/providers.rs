@@ -43,11 +43,14 @@ pub struct ProviderRow {
     pub models_fetched_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
+    /// The sign-in it answers through instead of a key (a ChatGPT plan, ADR-0070).
+    pub oauth_connection_id: Option<Uuid>,
 }
 
 const COLUMNS: &str =
     "id, owner_user_id, kind, label, base_url, allow_private, key_hint, ciphertext IS NOT NULL AS has_key,
-     default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at";
+     default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at,
+     oauth_connection_id";
 
 #[derive(Debug, Default)]
 pub struct NewProvider {
@@ -112,6 +115,10 @@ fn parse_kind(kind: &str, mode: Mode) -> Result<ProviderKind, Error> {
     let k = ProviderKind::parse(kind).ok_or_else(|| Error::field("kind", "unsupported"))?;
     if k == ProviderKind::Fake && !mode.allows_fake_providers() {
         return Err(Error::field("kind", "unsupported"));
+    }
+    // A ChatGPT plan has no key: it is added by signing in (ADR-0070).
+    if k == ProviderKind::Chatgpt {
+        return Err(Error::field("kind", "sign_in_required"));
     }
     if k != ProviderKind::Fake
         && !bragnan_core::isolation::real_models_allowed(mode, bragnan_core::isolation::current())
@@ -236,6 +243,133 @@ pub async fn create(
     )
     .await?;
     Ok(row)
+}
+
+/// The provider of a ChatGPT sign-in (ADR-0070): the person's own, created on their first sign-in
+/// with that account and kept for later ones. `point` moves it to a stand-in of OpenAI's API
+/// (tests only: the configuration refuses it in production).
+pub async fn signed_in_chatgpt(
+    tx: &mut Tx,
+    scope: Scope,
+    connection_id: Uuid,
+) -> Result<(ProviderRow, bool), Error> {
+    let existing = sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM model_providers WHERE oauth_connection_id = $1"
+    )))
+    .bind(connection_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if let Some(row) = existing {
+        return Ok((row, false));
+    }
+    let kind = ProviderKind::Chatgpt;
+    let id = new_id();
+    let has_default: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM model_providers WHERE is_default AND owner_user_id = $1)",
+    )
+    .bind(scope.user_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let row = sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, is_default,
+             oauth_connection_id, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $3) RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(kind.as_str())
+    .bind(kind.label())
+    .bind(!has_default)
+    .bind(connection_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "provider.create",
+            id,
+            serde_json::json!({ "kind": kind.as_str(), "shared": false, "sign_in": true }),
+        ),
+    )
+    .await?;
+    Ok((row, true))
+}
+
+/// Moves a provider to a stand-in of its service (tests only: the configuration refuses moving
+/// subscription services in production). [`attach_token`] then lets it reach that address.
+pub async fn point_to(tx: &mut Tx, id: Uuid, base_url: &str) -> Result<(), Error> {
+    sqlx::query("UPDATE model_providers SET base_url = $2 WHERE id = $1")
+        .bind(id)
+        .bind(format!("{}/", base_url.trim_end_matches('/')))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+static SIGN_IN_CLIENTS: std::sync::OnceLock<bragnan_oauth::Clients> = std::sync::OnceLock::new();
+
+/// Sets, once per process, how sign-in tokens are renewed (the egress rules of the instance's
+/// configuration). Without it the defaults apply: the services' public HTTPS addresses only.
+pub fn set_sign_in_clients(clients: bragnan_oauth::Clients) {
+    let _ = SIGN_IN_CLIENTS.set(clients);
+}
+
+/// What [`set_sign_in_clients`] set, or the defaults.
+pub fn sign_in_clients() -> bragnan_oauth::Clients {
+    SIGN_IN_CLIENTS.get().cloned().unwrap_or_default()
+}
+
+/// Whether a subscription provider points at the stand-in of its service that the configuration
+/// set (plain HTTP, which the configuration refuses in production): it may then reach it.
+fn at_moved_service(cfg: &ProviderConfig, clients: &bragnan_oauth::Clients) -> bool {
+    let service = match cfg.kind {
+        ProviderKind::Chatgpt => &clients.subscriptions.chatgpt_api_url,
+        ProviderKind::Openrouter => &clients.subscriptions.openrouter_url,
+        _ => return false,
+    };
+    let origin = |u: &str| url::Url::parse(u).ok().map(|u| u.origin().ascii_serialization());
+    let base = cfg.base_url.as_deref().unwrap_or_default();
+    service.starts_with("http://") && origin(service).is_some() && origin(service) == origin(base)
+}
+
+/// Gives a provider that answers through a sign-in its token source: a fresh access token for
+/// each request, renewed under the connection's lock when it expires.
+pub fn attach_token(
+    cfg: &mut ProviderConfig,
+    row: &ProviderRow,
+    db: &Db,
+    env: &Envelope,
+    clients: &bragnan_oauth::Clients,
+    scope: Scope,
+) {
+    if at_moved_service(cfg, clients) {
+        cfg.allow_private = true;
+    }
+    let Some(connection) = row.oauth_connection_id else {
+        return;
+    };
+    let (db, env, clients) = (db.clone(), env.clone(), clients.clone());
+    cfg.token = Some(std::sync::Arc::new(move || {
+        let (db, env, clients) = (db.clone(), env.clone(), clients.clone());
+        Box::pin(async move {
+            bragnan_oauth::connections::access_token(&db, &env, &clients, scope, connection)
+                .await
+                .map_err(|e| {
+                    let kind = if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::NotFound {
+                        bragnan_providers::ErrorKind::Auth
+                    } else {
+                        bragnan_providers::ErrorKind::Unavailable
+                    };
+                    bragnan_providers::ProviderError::new(kind, e.message)
+                })
+        })
+    }));
 }
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<ProviderRow>, Error> {
@@ -395,11 +529,18 @@ pub async fn update(
         return Err(managed_is_fixed());
     }
     let sharing = up.shared.filter(|s| *s != current.owner_user_id.is_none());
+    // A ChatGPT plan is its owner's alone (ADR-0070).
+    if sharing == Some(true) && current.kind == ProviderKind::Chatgpt.as_str() {
+        return Err(Error::field("shared", "personal_only"));
+    }
     let current = match sharing {
         Some(shared) => set_shared(tx, scope, current, shared).await?,
         None => current,
     };
     let kind = ProviderKind::parse(&current.kind).ok_or_else(Error::not_found)?;
+    if kind == ProviderKind::Chatgpt && up.api_key.is_some() {
+        return Err(Error::field("api_key", "not_allowed"));
+    }
     let label = up.label.map(|l| l.trim().to_string());
     if label
         .as_deref()
@@ -530,6 +671,7 @@ pub async fn config(
         base_url: row.base_url.clone(),
         api_key,
         allow_private: row.allow_private,
+        token: None,
     };
     Ok((row, cfg))
 }

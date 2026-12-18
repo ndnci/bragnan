@@ -75,7 +75,33 @@
     "approvals": "Waiting for your answer",
     "notifications": "Notifications",
     "empty": "Nothing new.",
-    "markAll": "Mark all as read"
+    "markAll": "Mark all as read",
+    "openUnread": "{name}, {count, plural, =0 {nothing new} one {# unread} other {# unread}}",
+    "unreadItem": "Unread: {title}",
+    "markOneHint": "Marks this message as read",
+    "markRead": "Mark this subject as read",
+    "themes": {
+      "approvals": "Waiting for you",
+      "reminders": "Reminders",
+      "tasks": "Tasks",
+      "people": "People",
+      "files": "Files",
+      "apps": "Apps",
+      "system": "Administration",
+      "general": "Other"
+    },
+    "delivery": {
+      "label": "How these messages reach you",
+      "immediate": "At once",
+      "digest": "Daily digest",
+      "silent": "Silent",
+      "digestAt": "Daily digest at {hour}",
+      "immediateInfo": "Each message arrives as it comes, on this phone and your chats too. Quiet hours still apply.",
+      "digestInfo": "One message a day at {hour} with everything new, instead of one per event.",
+      "silentInfo": "Kept in this inbox only: no notification on this phone, your chats or email.",
+      "earlier": "One hour earlier",
+      "later": "One hour later"
+    }
   },
   "tasks": {
     "add": "Add a task",

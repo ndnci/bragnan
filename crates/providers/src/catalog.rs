@@ -14,13 +14,15 @@ pub enum ProviderKind {
     Openrouter,
     /// Any server implementing the OpenAI chat completions API (vLLM, LM Studio, LiteLLM, ...).
     OpenaiCompatible,
+    /// A person's ChatGPT plan, through their ChatGPT sign-in (ADR-0070): no key.
+    Chatgpt,
     Ollama,
     /// Deterministic offline provider, only available in test/demo mode.
     Fake,
 }
 
 impl ProviderKind {
-    pub const ALL: [ProviderKind; 9] = [
+    pub const ALL: [ProviderKind; 10] = [
         ProviderKind::Openai,
         ProviderKind::Anthropic,
         ProviderKind::Gemini,
@@ -28,6 +30,7 @@ impl ProviderKind {
         ProviderKind::Mistral,
         ProviderKind::Openrouter,
         ProviderKind::OpenaiCompatible,
+        ProviderKind::Chatgpt,
         ProviderKind::Ollama,
         ProviderKind::Fake,
     ];
@@ -41,6 +44,7 @@ impl ProviderKind {
             ProviderKind::Mistral => "mistral",
             ProviderKind::Openrouter => "openrouter",
             ProviderKind::OpenaiCompatible => "openai_compatible",
+            ProviderKind::Chatgpt => "chatgpt",
             ProviderKind::Ollama => "ollama",
             ProviderKind::Fake => "fake",
         }
@@ -59,6 +63,7 @@ impl ProviderKind {
             ProviderKind::Mistral => "Mistral AI",
             ProviderKind::Openrouter => "OpenRouter",
             ProviderKind::OpenaiCompatible => "OpenAI-compatible server",
+            ProviderKind::Chatgpt => "ChatGPT plan",
             ProviderKind::Ollama => "Ollama (local)",
             ProviderKind::Fake => "Offline test model",
         }
@@ -66,7 +71,7 @@ impl ProviderKind {
 
     pub fn default_base_url(self) -> Option<&'static str> {
         match self {
-            ProviderKind::Openai => Some("https://api.openai.com/v1/"),
+            ProviderKind::Openai | ProviderKind::Chatgpt => Some("https://api.openai.com/v1/"),
             ProviderKind::Anthropic => Some("https://api.anthropic.com/v1/"),
             ProviderKind::Gemini => Some("https://generativelanguage.googleapis.com/v1beta/"),
             ProviderKind::Deepseek => Some("https://api.deepseek.com/v1/"),
@@ -80,8 +85,21 @@ impl ProviderKind {
     pub fn requires_key(self) -> bool {
         !matches!(
             self,
-            ProviderKind::Ollama | ProviderKind::OpenaiCompatible | ProviderKind::Fake
+            ProviderKind::Ollama
+                | ProviderKind::OpenaiCompatible
+                | ProviderKind::Fake
+                | ProviderKind::Chatgpt
         )
+    }
+
+    /// Connected by signing in at the service rather than by pasting a key: `chatgpt` (the only
+    /// way) or `openrouter` (a key OpenRouter makes, or one pasted) (ADR-0070).
+    pub fn sign_in(self) -> Option<&'static str> {
+        match self {
+            ProviderKind::Chatgpt => Some("chatgpt"),
+            ProviderKind::Openrouter => Some("openrouter"),
+            _ => None,
+        }
     }
 
     /// Whether the base URL may be changed by the user.
@@ -111,7 +129,9 @@ impl ProviderKind {
                 speech: true,
                 ..chat
             },
-            ProviderKind::Anthropic | ProviderKind::Openrouter => Capabilities { vision: true, ..chat },
+            ProviderKind::Anthropic | ProviderKind::Openrouter | ProviderKind::Chatgpt => {
+                Capabilities { vision: true, ..chat }
+            }
             // Gemini transcribes audio through generateContent with inline audio.
             ProviderKind::Gemini => Capabilities {
                 vision: true,
@@ -157,6 +177,8 @@ pub struct CatalogEntry {
     pub default_base_url: Option<&'static str>,
     pub local: bool,
     pub capabilities: Capabilities,
+    /// How it is connected without a key, see [`ProviderKind::sign_in`].
+    pub sign_in: Option<&'static str>,
     /// Why this kind cannot be used here, when it cannot: `dev_vm_only` for real models in
     /// development on a workstation (ADR-0037). Listed anyway, so the UI can say why.
     pub unavailable: Option<&'static str>,
@@ -184,6 +206,7 @@ pub fn catalog_in(
             default_base_url: kind.default_base_url(),
             local: kind.is_local(),
             capabilities: kind.capabilities(),
+            sign_in: kind.sign_in(),
             unavailable: (kind != ProviderKind::Fake && !real_models).then_some("dev_vm_only"),
         })
         .collect()

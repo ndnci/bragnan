@@ -11,6 +11,7 @@ pub mod email;
 pub mod expo;
 pub mod outgoing;
 pub mod settings;
+pub mod subjects;
 pub mod test_send;
 pub mod text;
 pub mod webpush;
@@ -127,6 +128,8 @@ pub struct Notification {
     pub subject: Value,
     pub priority: Priority,
     pub group_key: Option<String>,
+    /// The subject it is filed under (ADR-0068).
+    pub subject_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub read_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
@@ -137,20 +140,24 @@ pub struct Notification {
 pub struct InboxFilter {
     pub unread_only: bool,
     pub before: Option<OffsetDateTime>,
+    /// Only this subject's messages.
+    pub subject_id: Option<Uuid>,
     pub limit: i64,
 }
 
 /// The caller's notifications, newest first.
 pub async fn list(tx: &mut Tx, f: &InboxFilter) -> Result<Vec<Notification>, Error> {
     sqlx::query_as(
-        "SELECT id, kind, title, body, subject, priority, group_key, read_at, created_at FROM notifications
+        "SELECT id, kind, title, body, subject, priority, group_key, subject_id, read_at, created_at FROM notifications
          WHERE user_id = app_user() AND ($1 = false OR read_at IS NULL)
            AND ($2::timestamptz IS NULL OR created_at < $2)
+           AND ($4::uuid IS NULL OR subject_id = $4)
          ORDER BY created_at DESC, id DESC LIMIT $3",
     )
     .bind(f.unread_only)
     .bind(f.before)
     .bind(f.limit.clamp(1, 200))
+    .bind(f.subject_id)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)

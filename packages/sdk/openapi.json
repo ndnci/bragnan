@@ -4044,6 +4044,221 @@
         }
       }
     },
+    "/api/v1/automations/{id}/schedule": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "setAutomationSchedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationSchedule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomationScripts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AutomationScript"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script/{version_id}/approve": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The person approves a version of the program, with its sites and permissions: it runs from now\non. Only from a person's session; no tool can do it.",
+        "operationId": "approveAutomationScript",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script/{version_id}/reject": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "rejectAutomationScript",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationScript"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/sign-ins": {
       "get": {
         "tags": [
@@ -10791,6 +11006,19 @@
             }
           },
           {
+            "name": "subject",
+            "in": "query",
+            "description": "Only this subject's messages (ADR-0068).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -11799,6 +12027,373 @@
         }
       }
     },
+    "/api/v1/providers/chatgpt/callback": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "Where OpenAI sends the browser back: `http://127.0.0.1:<port>/auth/callback`, which the web\napp forwards here. That address may not carry the session (the instance is usually opened as\n`localhost`), so this only passes the answer on to [`chatgpt_finish`] under the public URL,\nwhere the session that started the sign-in finishes it.",
+        "operationId": "chatgptCallback",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "description": "The client ID OpenAI issued, on a first sign-in.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "The scopes granted (the token response is what counts).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set when the person refused.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "On to the public URL"
+          }
+        }
+      }
+    },
+    "/api/v1/providers/chatgpt/finish": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "Finishes a ChatGPT sign-in in the session that started it: the code is exchanged, the ID token\nverified, the tokens sealed, and the person's ChatGPT provider made or renewed.",
+        "operationId": "chatgptFinish",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "description": "The client ID OpenAI issued, on a first sign-in.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "The scopes granted (the token response is what counts).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set when the person refused.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/providers/chatgpt/sign-in": {
+      "post": {
+        "tags": [
+          "providers"
+        ],
+        "operationId": "startChatgptSignIn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatgptSignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`loopback_only` or `dev_vm_only` on `provider`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/providers/openrouter/callback": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "Where OpenRouter sends the browser back, in the session that started the connection.",
+        "operationId": "openRouterCallback",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/providers/openrouter/connect": {
+      "post": {
+        "tags": [
+          "providers"
+        ],
+        "operationId": "startOpenRouterConnect",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenRouterConnect"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenRouterStart"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/providers/openrouter/finish": {
+      "post": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "Finishes a connection with the code OpenRouter showed (`paste`).",
+        "operationId": "finishOpenRouterConnect",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenRouterPaste"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A code on `code`: `expired`, `refused`, `unreachable`...",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/providers/subscriptions": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "operationId": "getSubscriptions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscriptions"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/providers/{id}": {
       "delete": {
         "tags": [
@@ -12466,6 +13061,95 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "listReminders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonalReminder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "createReminder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPersonalReminder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalReminder"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders/{id}": {
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "deleteReminder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13894,6 +14578,162 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "listSubjects",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Subject"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{id}": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "getSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "updateSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{id}/read": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "markSubjectRead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectRead"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -19095,6 +19935,8 @@
           "created_by_agent",
           "spent_micros",
           "has_webhook_secret",
+          "script_pending",
+          "purpose",
           "created_at",
           "updated_at"
         ],
@@ -19182,6 +20024,10 @@
             ],
             "format": "date-time"
           },
+          "purpose": {
+            "type": "string",
+            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068)."
+          },
           "run_at": {
             "type": [
               "string",
@@ -19200,6 +20046,18 @@
               "string",
               "null"
             ]
+          },
+          "script_pending": {
+            "type": "boolean",
+            "description": "A version of the program waits for the person's approval."
+          },
+          "script_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The approved version of a script automation's program (none: nothing runs yet)."
           },
           "spent_micros": {
             "type": "integer",
@@ -19234,7 +20092,8 @@
         "enum": [
           "agent_run",
           "create_task",
-          "notify"
+          "notify",
+          "script"
         ]
       },
       "AutomationCalendar": {
@@ -19411,6 +20270,30 @@
           }
         }
       },
+      "AutomationPermission": {
+        "type": "object",
+        "description": "What the assistant may do without asking, so many times a day, in the runs a program wakes.",
+        "required": [
+          "tool",
+          "per_day",
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "What it is for, in the person's words (e.g. \"job applications\")."
+          },
+          "per_day": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Uses a day (in the automation's time zone), 1 to [`MAX_PER_DAY`]."
+          },
+          "tool": {
+            "type": "string",
+            "description": "A tool of [`GRANTABLE`]."
+          }
+        }
+      },
       "AutomationPreview": {
         "type": "object",
         "description": "What a dry run shows: the next occurrences and what the action would do, without doing it.",
@@ -19473,6 +20356,12 @@
             "type": "string",
             "format": "date-time"
           },
+          "ending": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "error_code": {
             "type": [
               "string",
@@ -19489,6 +20378,12 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "log": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "notification_id": {
             "type": [
@@ -19507,6 +20402,14 @@
           "scheduled_for": {
             "type": "string",
             "format": "date-time"
+          },
+          "script_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)\nand what it printed (cut)."
           },
           "started_at": {
             "type": [
@@ -19540,6 +20443,114 @@
           "skipped",
           "cancelled"
         ]
+      },
+      "AutomationSchedule": {
+        "type": "object",
+        "description": "A new schedule for an automation; a script automation keeps its approved program.",
+        "required": [
+          "schedule_kind",
+          "schedule"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "string"
+          },
+          "schedule_kind": {
+            "type": "string",
+            "description": "`cron` or `rrule`."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone; unchanged when absent."
+          }
+        }
+      },
+      "AutomationScript": {
+        "type": "object",
+        "description": "A version of an automation's program.",
+        "required": [
+          "id",
+          "automation_id",
+          "version",
+          "language",
+          "code",
+          "sites",
+          "summary",
+          "max_wakes_per_day",
+          "permissions",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "language": {
+            "type": "string"
+          },
+          "max_wakes_per_day": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutomationPermission"
+            }
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending` (waits for the person), `approved` (runs), `rejected` or `superseded`."
+          },
+          "summary": {
+            "type": "string"
+          },
+          "test": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The assistant's last test run: `{ok, ending, log, at}`."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wake_prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
       },
       "AutomationSignIn": {
         "type": "object",
@@ -20198,12 +21209,19 @@
           "requires_key": {
             "type": "boolean"
           },
+          "sign_in": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or\n`openrouter` (a key OpenRouter makes; pasting one still works)."
+          },
           "unavailable": {
             "type": [
               "string",
               "null"
             ],
-            "description": "Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means\ndevelopment on a workstation, where only the offline model runs (`make dev-vm`)."
+            "description": "Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means\ndevelopment on a workstation, where only the offline model runs (`make dev-vm`);\n`loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on."
           }
         }
       },
@@ -20298,6 +21316,76 @@
         "properties": {
           "approvals": {
             "type": "boolean"
+          }
+        }
+      },
+      "ChatgptAccount": {
+        "type": "object",
+        "description": "A saved ChatGPT registration of the signed-in person.",
+        "required": [
+          "id",
+          "connected",
+          "last_used_at"
+        ],
+        "properties": {
+          "connected": {
+            "type": "boolean",
+            "description": "A model provider uses this account now."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The account's email, when OpenAI gave one."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_used_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ChatgptPlanInfo": {
+        "type": "object",
+        "required": [
+          "accounts",
+          "usage_url"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatgptAccount"
+            },
+            "description": "The ChatGPT accounts you signed in with before, most recent first."
+          },
+          "unavailable": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why \"Continue with ChatGPT\" cannot be used here: `loopback_only` (OpenAI sends the browser\nback to `127.0.0.1`, so Bragnan must be opened on the computer it runs on) or `dev_vm_only`."
+          },
+          "usage_url": {
+            "type": "string",
+            "description": "Where you see and limit what apps use of your plan."
+          }
+        }
+      },
+      "ChatgptSignIn": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A saved ChatGPT account to sign in to again; none: a new one."
           }
         }
       },
@@ -25092,6 +26180,33 @@
           }
         }
       },
+      "NewPersonalReminder": {
+        "type": "object",
+        "required": [
+          "text",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "RFC 3339 with an offset: the first (or only) time."
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/ReminderRepeat"
+          },
+          "text": {
+            "type": "string",
+            "description": "What to be reminded of, e.g. \"Call the bank\"."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone of the repeat; defaults to the profile's."
+          }
+        }
+      },
       "NewPriceRequest": {
         "type": "object",
         "required": [
@@ -25336,6 +26451,14 @@
           "subject": {
             "type": "object"
           },
+          "subject_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The subject it is filed under (ADR-0068)."
+          },
           "title": {
             "type": "string"
           }
@@ -25569,11 +26692,11 @@
           },
           "provider": {
             "type": "string",
-            "description": "`google`, `microsoft` or `mcp`."
+            "description": "`google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`."
           },
           "purpose": {
             "type": "string",
-            "description": "`mail` or `mcp`."
+            "description": "`mail`, `mcp` or `model`."
           },
           "refreshed_at": {
             "type": [
@@ -25603,7 +26726,7 @@
               "string",
               "null"
             ],
-            "description": "The email account or MCP server that uses it."
+            "description": "The email account, MCP server or model provider that uses it."
           }
         }
       },
@@ -25692,6 +26815,93 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
+          }
+        }
+      },
+      "OpenRouterConnect": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shared": {
+            "type": "boolean",
+            "description": "Share with every user of the instance (administrators only)."
+          }
+        }
+      },
+      "OpenRouterConnectInfo": {
+        "type": "object",
+        "required": [
+          "back",
+          "keys_url"
+        ],
+        "properties": {
+          "back": {
+            "$ref": "#/components/schemas/OpenRouterReturn",
+            "description": "How the code comes back: `redirect`, or `paste` for an instance at a plain-HTTP address on a\nlocal network (OpenRouter then shows the code)."
+          },
+          "keys_url": {
+            "type": "string",
+            "description": "Where you see and revoke your OpenRouter keys."
+          },
+          "unavailable": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`dev_vm_only` when real models cannot run here."
+          }
+        }
+      },
+      "OpenRouterPaste": {
+        "type": "object",
+        "required": [
+          "state",
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The code OpenRouter showed."
+          },
+          "state": {
+            "type": "string",
+            "description": "What the start gave back."
+          }
+        }
+      },
+      "OpenRouterReturn": {
+        "type": "string",
+        "description": "How the code comes back.",
+        "enum": [
+          "redirect",
+          "paste"
+        ]
+      },
+      "OpenRouterStart": {
+        "type": "object",
+        "required": [
+          "url",
+          "back"
+        ],
+        "properties": {
+          "back": {
+            "$ref": "#/components/schemas/OpenRouterReturn"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For `paste` only: send it back with the code OpenRouter shows."
+          },
+          "url": {
+            "type": "string",
+            "description": "Where to send the person."
           }
         }
       },
@@ -26198,6 +27408,47 @@
           }
         }
       },
+      "PersonalReminder": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "repeat",
+          "timezone",
+          "created_by_agent",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by_agent": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The next time it goes off (none once a one-time reminder went off)."
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/ReminderRepeat"
+          },
+          "text": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        }
+      },
       "PhoneRegister": {
         "type": "object",
         "required": [
@@ -26625,6 +27876,30 @@
           }
         }
       },
+      "ProviderConnection": {
+        "type": "object",
+        "description": "The sign-in behind a provider, as its owner sees it.",
+        "required": [
+          "id",
+          "account",
+          "status"
+        ],
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The account's email, when known."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Remove it (`DELETE /api/v1/oauth/connections/{id}`) to sign out: the tokens are revoked."
+          },
+          "status": {
+            "type": "string",
+            "description": "`active`, `needs_reconnect` (sign in again), `missing_scopes` (the plan is not allowed)\nor `unreachable`."
+          }
+        }
+      },
       "ProviderDto": {
         "type": "object",
         "required": [
@@ -26648,6 +27923,17 @@
             "type": [
               "string",
               "null"
+            ]
+          },
+          "connection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProviderConnection",
+                "description": "The sign-in it answers through instead of a key (a ChatGPT plan, ADR-0070)."
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "default_model": {
@@ -27998,6 +29284,16 @@
           }
         }
       },
+      "ReminderRepeat": {
+        "type": "string",
+        "enum": [
+          "never",
+          "daily",
+          "weekdays",
+          "weekly",
+          "monthly"
+        ]
+      },
       "ReminderRequest": {
         "type": "object",
         "required": [
@@ -29005,6 +30301,18 @@
           }
         }
       },
+      "SignInStart": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the browser."
+          }
+        }
+      },
       "SignedUrl": {
         "type": "object",
         "required": [
@@ -29759,6 +31067,140 @@
             "type": "integer",
             "format": "int64",
             "description": "Bytes of every version the caller uploaded (trash included)."
+          }
+        }
+      },
+      "Subject": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "delivery",
+          "digest_hour",
+          "unread",
+          "total"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The automation, while it exists."
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/SubjectDelivery"
+          },
+          "digest_hour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "A theme (`approvals`, `reminders`, …) or `automation:<id>`."
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The start of the latest message's text, for a preview line."
+          },
+          "last_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The automation's name (automation subjects only; themes are named by the interface)."
+          },
+          "purpose": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`automation` or `alert`, while the automation exists."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unread": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SubjectDelivery": {
+        "type": "string",
+        "description": "How a subject's messages reach the person outside the inbox.",
+        "enum": [
+          "immediate",
+          "digest",
+          "silent"
+        ]
+      },
+      "SubjectRead": {
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "SubjectUpdate": {
+        "type": "object",
+        "required": [
+          "delivery"
+        ],
+        "properties": {
+          "delivery": {
+            "$ref": "#/components/schemas/SubjectDelivery"
+          },
+          "digest_hour": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Local hour of the daily digest (0–23); kept when omitted."
+          }
+        }
+      },
+      "Subscriptions": {
+        "type": "object",
+        "required": [
+          "chatgpt",
+          "openrouter"
+        ],
+        "properties": {
+          "chatgpt": {
+            "$ref": "#/components/schemas/ChatgptPlanInfo"
+          },
+          "openrouter": {
+            "$ref": "#/components/schemas/OpenRouterConnectInfo"
           }
         }
       },

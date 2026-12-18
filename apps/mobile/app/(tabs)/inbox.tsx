@@ -1,11 +1,16 @@
-/** Actions waiting for an answer, and notifications (fetched from the instance, never from a push). */
-import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+/**
+ * Actions waiting for an answer, then the inbox one subject per line (ADR-0068): an automation or
+ * a theme, with its unread count. Everything is fetched from the instance, never from a push.
+ */
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
-import { Button, Card, Label, Note, Title } from "@/ui/kit";
+import { hourLabel, subjectName, subjectPreview } from "@/subjects";
+import { Button, Label, Note, Row, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 
 export default function Inbox() {
@@ -19,17 +24,22 @@ export default function Inbox() {
     queryKey: ["inbox", "approvals", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/approvals")),
   });
-  const inbox = useQuery({
-    queryKey: ["inbox", "list", instance?.id],
-    queryFn: () => unwrap(api.GET("/api/v1/notifications", { params: { query: { limit: 50 } } })),
+  const router = useRouter();
+  const subjects = useQuery({
+    queryKey: ["inbox", "subjects", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/subjects")),
+  });
+  const count = useQuery({
+    queryKey: ["inbox", "count", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
   });
   const markAll = useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/read", { body: {} })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["inbox"] }),
   });
   const pending = (approvals.data ?? []).filter((a) => a.status === "pending");
-  const items = inbox.data?.items ?? [];
-  const refreshing = approvals.isFetching || inbox.isFetching;
+  const items = subjects.data ?? [];
+  const refreshing = approvals.isFetching || subjects.isFetching;
 
   return (
     <ScrollView
@@ -62,15 +72,42 @@ export default function Inbox() {
       )}
       <View style={styles.section}>
         <Title>{t("notifications")}</Title>
-        {items.length === 0 && !inbox.isLoading && <Note>{t("empty")}</Note>}
-        {items.map((n) => (
-          <Card key={n.id} style={n.read_at ? undefined : { borderColor: theme.accent }}>
-            <Label>{n.title}</Label>
-            {n.body ? <Note>{n.body}</Note> : null}
-            <Note>{format.relativeTime(new Date(n.created_at))}</Note>
-          </Card>
-        ))}
-        {(inbox.data?.unread ?? 0) > 0 && (
+        {items.length === 0 && !subjects.isLoading && <Note>{t("empty")}</Note>}
+        <View>
+          {items.map((s) => {
+            const name = subjectName(s, t);
+            return (
+              <Row
+                key={s.id}
+                accessibilityLabel={s.unread > 0 ? t("openUnread", { name, count: s.unread }) : name}
+                onPress={() => router.push({ pathname: "/subject/[id]", params: { id: s.id } })}
+              >
+                <View style={styles.grow}>
+                  <Label>{name}</Label>
+                  {s.last_title ? (
+                    <Note>
+                      {subjectPreview(s, name)}
+                      {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at))}` : ""}
+                    </Note>
+                  ) : null}
+                  {s.delivery !== "immediate" ? (
+                    <Note>
+                      {s.delivery === "silent"
+                        ? t("delivery.silent")
+                        : t("delivery.digestAt", { hour: hourLabel(s.digest_hour) })}
+                    </Note>
+                  ) : null}
+                </View>
+                {s.unread > 0 ? (
+                  <Text style={[styles.badge, { backgroundColor: theme.accent, color: theme.accentText }]}>
+                    {s.unread > 99 ? "99+" : s.unread}
+                  </Text>
+                ) : null}
+              </Row>
+            );
+          })}
+        </View>
+        {(count.data?.unread ?? 0) > 0 && (
           <Button
             kind="plain"
             label={t("markAll")}
@@ -83,4 +120,18 @@ export default function Inbox() {
   );
 }
 
-const styles = StyleSheet.create({ body: { padding: 16, gap: 20 }, section: { gap: 10 } });
+const styles = StyleSheet.create({
+  body: { padding: 16, gap: 20 },
+  section: { gap: 10 },
+  grow: { flex: 1, gap: 2 },
+  badge: {
+    minWidth: 24,
+    paddingHorizontal: 6,
+    borderRadius: 12,
+    overflow: "hidden",
+    textAlign: "center",
+    fontSize: 13,
+    fontWeight: "700",
+    lineHeight: 22,
+  },
+});

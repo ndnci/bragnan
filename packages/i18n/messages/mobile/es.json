@@ -75,7 +75,33 @@
     "approvals": "Esperando tu respuesta",
     "notifications": "Notificaciones",
     "empty": "Nada nuevo.",
-    "markAll": "Marcar todo como leído"
+    "markAll": "Marcar todo como leído",
+    "openUnread": "{name}, {count, plural, =0 {nada nuevo} one {# sin leer} other {# sin leer}}",
+    "unreadItem": "Sin leer: {title}",
+    "markOneHint": "Marca este mensaje como leído",
+    "markRead": "Marcar este asunto como leído",
+    "themes": {
+      "approvals": "Esperando tu respuesta",
+      "reminders": "Recordatorios",
+      "tasks": "Tareas",
+      "people": "Personas",
+      "files": "Archivos",
+      "apps": "Aplicaciones",
+      "system": "Administración",
+      "general": "Otros"
+    },
+    "delivery": {
+      "label": "Cómo te llegan estos mensajes",
+      "immediate": "Al momento",
+      "digest": "Resumen diario",
+      "silent": "Silencio",
+      "digestAt": "Resumen diario a las {hour}",
+      "immediateInfo": "Cada mensaje llega en cuanto existe, también en este teléfono y tus chats. Las horas de silencio se respetan.",
+      "digestInfo": "Un solo mensaje al día a las {hour} con todas las novedades, en lugar de uno por evento.",
+      "silentInfo": "Se quedan solo en esta bandeja: ninguna notificación en este teléfono, tus chats ni por correo.",
+      "earlier": "Una hora antes",
+      "later": "Una hora después"
+    }
   },
   "tasks": {
     "add": "Añadir una tarea",

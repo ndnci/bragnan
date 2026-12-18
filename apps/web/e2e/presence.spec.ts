@@ -432,10 +432,15 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("combobox", { name: "Provider 1" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
   await profile.getByRole("combobox", { name: "Model 1" }).fill("bragnan-offline-echo");
+  // A "Saved" toast of an earlier story may still show: the order is saved once its answer is in.
+  const routesSaved = page.waitForResponse(
+    (r) => r.request().method() === "PUT" && /\/models\/profiles\/[^/]+\/routes$/.test(r.url()),
+  );
   await profile.getByRole("button", { name: "Save order" }).click();
+  await routesSaved;
   await expect(page.getByText("Saved").first()).toBeVisible();
   await expect(profile.getByRole("button", { name: "Add a fallback" })).toBeVisible();
-  // A light model for simple questions.
+  // A light model for simple questions, added while nothing is saving: still there after a save.
   await profile.getByRole("button", { name: "Add a light model" }).click();
   await profile.getByRole("combobox", { name: "Light model provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -829,11 +834,14 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 
   // The inbox opens from the header.
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
-  await expect(page.getByText("Nothing new.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+  // The approval asked in the tools story notified: it is filed under its subject.
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Waiting for you");
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Your approval is needed");
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
 });
 
 test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
@@ -917,7 +925,12 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByText("Notifications reach you here.").first()).toBeVisible({ timeout: 35_000 });
+  // Filed under a subject of its own: the inbox lists subjects, each with its unread count. The
+  // test went out several times, so the subject holds several.
+  const other = page.getByRole("button", { name: "Open Other" });
+  await expect(other).toContainText("Test notification", { timeout: 35_000 });
+  await other.click();
+  await expect(page.getByText("Notifications reach you here.").first()).toBeVisible();
   await page
     .getByRole("button", { name: /Test notification/ })
     .first()
@@ -941,7 +954,46 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("automations: a weekly schedule with its preview, a manual run and a webhook secret", async () => {
+test("inbox: one subject per source, how each reaches you, and a reminder set in one form", async () => {
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+
+  // A reminder, set from the inbox: it gets its subject right away, with what is coming.
+  await page.getByRole("button", { name: "New reminder" }).first().click();
+  const form = page.getByRole("form", { name: "New reminder" });
+  await form.getByRole("textbox", { name: "Remind me to" }).fill("Call the bank");
+  await form.getByRole("combobox", { name: "Repeat" }).click();
+  await page.getByRole("option", { name: "Every weekday" }).click();
+  await form.getByRole("button", { name: "Set the reminder" }).click();
+  await expect(page.getByText("Reminder set.")).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  const coming = page.getByRole("region", { name: "Coming reminders" });
+  await expect(coming).toContainText("Call the bank");
+  await expect(coming).toContainText("Every weekday");
+
+  // Each subject chooses how its messages arrive: a daily digest at a chosen hour.
+  await page.getByText("Daily digest", { exact: true }).click();
+  await expect(page.getByText(/^One message a day at 18:00/)).toBeVisible();
+  await page.getByRole("combobox", { name: "Time of the digest" }).selectOption("8");
+  await expect(page.getByText(/^One message a day at 08:00/)).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/inbox-subject.png" });
+  await page.getByRole("button", { name: "All subjects" }).click();
+  await expect(page.getByRole("img", { name: /^One message a day at 08:00/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/inbox-subjects.png" });
+
+  // Cancelled from the same place.
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await coming.getByRole("button", { name: "Cancel the reminder Call the bank" }).click();
+  await expect(coming).toContainText("No coming reminder.");
+  // The bell closes the inbox again.
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Reminders" })).toHaveCount(0);
+});
+
+test("automations: a scheduled request by hand, with its preview, a manual run and a webhook secret", async () => {
   // The manual run waits for the worker's next minute tick.
   test.setTimeout(180_000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -950,7 +1002,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(dialog.getByText("No automation yet.", { exact: false })).toBeVisible();
 
   // A weekly review: the simple builder, a dry run, then save.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Weekly review");
   await dialog.getByRole("combobox", { name: "Frequency" }).click();
   await page.getByRole("option", { name: "Every week" }).click();
@@ -969,7 +1021,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(list).toContainText("Every week on Mon, Thu at 09:00");
 
   // By hand: a notification, run now; the worker carries it out.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Water the plants");
   await dialog
     .locator("label")
@@ -993,7 +1045,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await dialog.getByRole("button", { name: "Back to the list" }).click();
 
   // A webhook: the secret is shown once, then only its existence.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Inbound orders");
   await dialog
     .locator("label")
@@ -1030,6 +1082,77 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   ).toHaveCount(0);
   await planned.first().click();
   await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("automations: New automation opens the chat with ideas to fill in", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const ideas = page.getByTestId("automation-templates");
+  await expect(ideas.getByRole("button")).toHaveCount(6);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-ideas.png" });
+  // Picking one fills the composer and selects its first blank, to type over it.
+  await ideas.getByRole("button", { name: /^Back in stock/ }).click();
+  await expect(ideas).toHaveCount(0);
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(box).toHaveValue("Tell me as soon as ___ can be bought.");
+  await page.keyboard.type("a PS5 Pro");
+  await expect(box).toHaveValue("Tell me as soon as a PS5 Pro can be bought.");
+  await box.fill("");
+});
+
+test("automations: Bragnan writes a program; the person approves it, runs it and reads its output", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  // The manual run waits for the worker's next minute tick.
+  test.setTimeout(240_000);
+  const program = {
+    name: "Plants watch",
+    trigger: "manual",
+    language: "python",
+    code: [
+      "import json",
+      "state = json.load(open('in/state.json'))",
+      "n = state.get('runs', 0) + 1",
+      "print(f'run {n}: the soil is dry')",
+      "json.dump({'state': {'runs': n}, 'end': 'notify', 'title': 'Water the plants'}, open('out/result.json', 'w'))",
+    ].join("\n"),
+    summary: "Checks the soil sensor and tells you when the plants need water.",
+  };
+  await send(
+    `Tell me when the plants need water [[tool:create_automation_script ${JSON.stringify(program)}]]`,
+  );
+  // The program waits under the reply: nothing runs before the person approves it.
+  const review = page.getByTestId("script-review");
+  await expect(review).toContainText("Approve the program of “Plants watch”?", { timeout: 60_000 });
+  await expect(review).toContainText("no site (no internet access)");
+  await expect(review).toContainText("Not tested");
+  await review.getByText("Read the program (Python)").click();
+  await expect(review.locator("pre")).toContainText("the soil is dry");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-approval.png" });
+  await review.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Approved. It runs from its next time.")).toBeVisible();
+  await expect(page.getByText("“Plants watch”: version 1 is approved and runs.")).toBeVisible();
+
+  // The panel shows the approved program; run now, the worker runs it in the sandbox.
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Program, version 1")).toBeVisible();
+  await dialog.getByRole("button", { name: "Run now" }).click();
+  const history = dialog.getByRole("region", { name: "Run history" });
+  await expect(history.getByText("Done")).toBeVisible({ timeout: 180_000 });
+  await expect(history).toContainText("notified you");
+  await history.getByRole("button", { name: "Output" }).click();
+  await expect(page.getByRole("dialog").filter({ hasText: "Output of the run" })).toContainText(
+    "run 1: the soil is dry",
+  );
+  await page.keyboard.press("Escape");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-program.png", fullPage: true });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -2779,6 +2902,55 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog").getByRole("region", { name: "MCP servers" })).toContainText(
     "No MCP server yet.",
   );
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then disconnected", async () => {
+  // scripts/e2e.sh moves OpenAI and OpenRouter to a stand-in (apps/web/e2e/fake-subscriptions.mjs).
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
+  const subs = page.getByRole("region", { name: "Use a subscription you already have" });
+  await expect(subs).toContainText("Claude plan (Pro, Max)");
+  await expect(subs.getByRole("link", { name: "Get an API key" })).toBeVisible();
+  const chatgpt = subs.getByRole("button", { name: "Continue with ChatGPT" });
+  await expect(chatgpt).toHaveAttribute("data-oai-siwc-button");
+  await page.screenshot({ path: "e2e/.results/settings-subscriptions.png" });
+  await chatgpt.click();
+  // OpenAI's page, then back through 127.0.0.1 to the address Bragnan is opened at.
+  await page.getByRole("button", { name: "Allow" }).click();
+  const welcome = page.getByRole("dialog", { name: "You're using your ChatGPT plan" });
+  await expect(welcome).toBeVisible({ timeout: 30_000 });
+  expect(page.url()).not.toContain("#");
+  await expect(welcome.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await welcome.getByRole("button", { name: "Got it" }).click();
+  await expect(welcome).toBeHidden();
+  const plan = page.getByRole("listitem", { name: "ChatGPT plan" });
+  await expect(plan).toContainText("ChatGPT account ada@example.org");
+  await expect(plan.getByRole("combobox", { name: "Model" })).toHaveValue(/gpt-test-sol/);
+  await expect(plan.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await expect(subs).toContainText("Signed in as ada@example.org");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-chatgpt-plan.png" });
+
+  // OpenRouter in one click: it makes a key, sealed like any other.
+  await subs.getByRole("button", { name: "Connect OpenRouter" }).click();
+  await page.getByRole("button", { name: "Authorize" }).click();
+  await expect(page.getByText("OpenRouter connected. Its key is saved encrypted.")).toBeVisible({
+    timeout: 30_000,
+  });
+  const router = page.getByRole("listitem", { name: "OpenRouter" });
+  await expect(router.getByRole("combobox", { name: "Model" })).toHaveValue(/openrouter\/test-model/);
+
+  // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
+  const disconnect = plan.getByRole("button", { name: "Disconnect" });
+  await disconnect.click();
+  await plan.getByRole("button", { name: "Click again to disconnect" }).click();
+  await expect(plan).toHaveCount(0);
+  await expect(subs.getByRole("button", { name: "Continue as ada@example.org" })).toBeVisible();
+  await router.getByRole("button", { name: "Remove" }).click();
+  await router.getByRole("button", { name: "Click again to remove" }).click();
+  await expect(router).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

@@ -382,6 +382,31 @@ pub fn router(state: AppState) -> Router {
             post(routes::voice::benchmark),
         )
         .route("/providers/catalog", get(routes::providers::catalog_list))
+        .route("/providers/subscriptions", get(routes::subscriptions::info))
+        .route(
+            "/providers/chatgpt/sign-in",
+            post(routes::subscriptions::chatgpt_start),
+        )
+        .route(
+            "/providers/chatgpt/callback",
+            get(routes::subscriptions::chatgpt_callback),
+        )
+        .route(
+            "/providers/chatgpt/finish",
+            get(routes::subscriptions::chatgpt_finish),
+        )
+        .route(
+            "/providers/openrouter/connect",
+            post(routes::subscriptions::openrouter_start),
+        )
+        .route(
+            "/providers/openrouter/callback",
+            get(routes::subscriptions::openrouter_callback),
+        )
+        .route(
+            "/providers/openrouter/finish",
+            post(routes::subscriptions::openrouter_finish),
+        )
         .route(
             "/providers",
             get(routes::providers::list).post(routes::providers::create),
@@ -459,6 +484,17 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route("/subjects", get(routes::subjects::list))
+        .route(
+            "/subjects/{id}",
+            get(routes::subjects::get).patch(routes::subjects::update),
+        )
+        .route("/subjects/{id}/read", post(routes::subjects::mark_read))
+        .route(
+            "/reminders",
+            get(routes::subjects::list_reminders).post(routes::subjects::create_reminder),
+        )
+        .route("/reminders/{id}", delete(routes::subjects::delete_reminder))
         .route(
             "/notifications/{id}/deliveries",
             get(routes::notifications::deliveries),
@@ -490,6 +526,22 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::automations::set_paused),
         )
         .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route(
+            "/automations/{id}/script",
+            get(routes::automations::script_versions),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/approve",
+            post(routes::automations::approve_script),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/reject",
+            post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/schedule",
+            axum::routing::put(routes::automations::set_schedule),
+        )
         .route("/automations/{id}/runs", get(routes::automations::runs))
         .route(
             "/automations/{id}/sign-ins",

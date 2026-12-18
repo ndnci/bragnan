@@ -17,11 +17,13 @@ SANDBOX_PORT=18093
 SITE_PORT=18094
 MODELS_PORT=18095
 MANAGER_PORT=18096
+SUBSCRIPTIONS_PORT=18097
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
 telegram_pid=""
 mcp_oauth_pid=""
+subscriptions_pid=""
 sandbox_pid=""
 site_pid=""
 models_pid=""
@@ -35,6 +37,7 @@ cleanup() {
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
+  [ -n "$subscriptions_pid" ] && kill "$subscriptions_pid" 2>/dev/null || true
   # The controller closes its sessions (containers) as it stops: wait for it.
   [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
@@ -89,6 +92,13 @@ BRAGNAN_MANAGER_TOKEN="$(rand_secret 32)"
 PORT=$MANAGER_PORT TOKEN="$BRAGNAN_MANAGER_TOKEN" node apps/web/e2e/fake-manager.mjs >"$LOG_DIR/manager.log" 2>&1 &
 manager_pid=$!
 export BRAGNAN_MANAGER_URL="http://127.0.0.1:$MANAGER_PORT" BRAGNAN_MANAGER_TOKEN
+# The subscriptions story signs in to a stand-in of OpenAI and OpenRouter
+# (apps/web/e2e/fake-subscriptions.mjs); the configuration refuses moving them in production.
+PORT=$SUBSCRIPTIONS_PORT node apps/web/e2e/fake-subscriptions.mjs >"$LOG_DIR/subscriptions.log" 2>&1 &
+subscriptions_pid=$!
+export BRAGNAN_CHATGPT_ISSUER="http://127.0.0.1:$SUBSCRIPTIONS_PORT" \
+  BRAGNAN_CHATGPT_API_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT/v1" \
+  BRAGNAN_OPENROUTER_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then

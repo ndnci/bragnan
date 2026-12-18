@@ -414,6 +414,7 @@ async fn accounts_signed_in_with_oauth_send_with_xoauth2() {
             microsoft: None,
             redirect_uri: "http://bragnan.invalid/api/v1/oauth/callback".into(),
             private_origins: std::sync::Arc::new(vec![fake.issuer.clone()]),
+            subscriptions: Default::default(),
         },
         ..m.settings.clone()
     };

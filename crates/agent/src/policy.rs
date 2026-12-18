@@ -107,7 +107,9 @@ async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
 }
 
 /// Whether the request rooted at `root` (a run, with its helpers) has taken in outside content
-/// (ADR-0039): a finished call of one of `tools`, or files attached to the message it answers.
+/// (ADR-0039): a finished call of one of `tools`, files attached to the message it answers, or
+/// what a script automation's program read on the internet and handed on when it woke the
+/// assistant (ADR-0066).
 pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> Result<bool, Error> {
     sqlx::query_scalar(
         "SELECT EXISTS (
@@ -116,7 +118,10 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
                        AND s.status IN ('succeeded', 'failed') AND s.tool = ANY ($2))
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN message_attachments a ON a.message_id = r.input_message_id
-                     WHERE r.id = $1)",
+                     WHERE r.id = $1)
+             OR EXISTS (
+                    SELECT 1 FROM runs r JOIN automation_runs ar ON ar.id = r.automation_run_id
+                     WHERE r.id = $1 AND ar.outside_content)",
     )
     .bind(root)
     .bind(tools)

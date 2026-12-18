@@ -524,7 +524,8 @@ export function AutomationEditor({
   );
 }
 
-function SimpleBuilder({
+/** The simple schedule editor (also used to change a script automation's frequency). */
+export function SimpleBuilder({
   simple: s,
   onChange,
   onFreq,
