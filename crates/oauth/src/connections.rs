@@ -19,9 +19,9 @@ const REFRESH_MARGIN: time::Duration = time::Duration::seconds(60);
 #[schema(as = OAuthConnection)]
 pub struct Connection {
     pub id: Uuid,
-    /// `google`, `microsoft` or `mcp`.
+    /// `google`, `microsoft`, `dropbox` or `mcp`.
     pub provider: String,
-    /// `mail` or `mcp`.
+    /// `mail`, `mcp` or `drive`.
     pub purpose: String,
     /// Who the person is at the service (an email address, or the MCP server's name).
     pub account: String,
@@ -40,7 +40,7 @@ pub struct Connection {
     pub last_used_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
-    /// The email account or MCP server that uses it.
+    /// The email account, MCP server or drive that uses it.
     pub used_by: Option<String>,
 }
 
@@ -48,7 +48,8 @@ const SELECT: &str =
     "SELECT c.id, c.provider, c.purpose, c.account, c.issuer, c.scopes_requested, c.scopes_granted,
         c.status, c.has_refresh_token, c.access_expires_at, c.refreshed_at, c.last_used_at, c.created_at,
         coalesce((SELECT m.label FROM mail_accounts m WHERE m.oauth_connection_id = c.id LIMIT 1),
-                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1)) AS used_by
+                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
+                 (SELECT d.label FROM drives d WHERE d.oauth_connection_id = c.id LIMIT 1)) AS used_by
      FROM oauth_connections c";
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Connection>, Error> {
@@ -311,6 +312,13 @@ pub async fn remove(
     .map_err(db_err)?;
     sqlx::query(
         "UPDATE mcp_servers SET status = 'unauthorized', updated_at = now() WHERE oauth_connection_id = $1",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE drives SET status = 'needs_sign_in', updated_at = now() WHERE oauth_connection_id = $1",
     )
     .bind(id)
     .execute(&mut *tx)

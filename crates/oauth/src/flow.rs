@@ -20,7 +20,10 @@ use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
 use crate::discovery::{AuthServer, Registered};
 use crate::http::{self, ClientAuth, Method, Secrets, TokenError};
-use crate::{ATTEMPT_PURPOSE, Clients, Failure, Provider, Purpose, TOKENS_PURPOSE, mail_scopes, scope_list};
+use crate::{
+    ATTEMPT_PURPOSE, Clients, Failure, Provider, Purpose, TOKENS_PURPOSE, drive_scopes, mail_scopes,
+    scope_list,
+};
 
 const ATTEMPT_TTL: time::Duration = time::Duration::minutes(10);
 /// Sign-ins a person may have in progress at once.
@@ -111,6 +114,11 @@ pub async fn begin(
             let app = clients.app(p).ok_or(Failure::NotConfigured)?;
             let scopes = match start.purpose {
                 Purpose::Mail => mail_scopes(p).0.iter().map(|s| (*s).to_owned()).collect(),
+                Purpose::Drive => drive_scopes(p, clients.google_drive_full)
+                    .0
+                    .iter()
+                    .map(|s| (*s).to_owned())
+                    .collect(),
                 Purpose::Mcp => Vec::new(),
             };
             (app.auth_url.clone(), app.client_id.clone(), scopes, None, None)
@@ -193,6 +201,10 @@ pub async fn begin(
             // A refresh token, every time (Google only gives one on consent).
             q.append_pair("access_type", "offline")
                 .append_pair("prompt", "consent");
+        }
+        if start.provider == Provider::Dropbox {
+            // A refresh token (Dropbox gives only a short-lived access token otherwise).
+            q.append_pair("token_access_type", "offline");
         }
         if let Some(h) = start.login_hint.as_deref().filter(|h| h.len() <= 254) {
             q.append_pair("login_hint", h);
@@ -307,11 +319,14 @@ pub async fn complete(
         .as_deref()
         .map(scope_list)
         .unwrap_or_else(|| ctx.scopes.clone());
-    if purpose == Purpose::Mail {
-        let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
-        if !mail_scopes(provider).1.iter().all(|r| has(r)) {
-            return Err(Failure::MissingScopes);
-        }
+    let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
+    let required: Vec<&str> = match purpose {
+        Purpose::Mail => mail_scopes(provider).1.to_vec(),
+        Purpose::Drive => drive_scopes(provider, clients.google_drive_full).1,
+        Purpose::Mcp => Vec::new(),
+    };
+    if !required.iter().all(|r| has(r)) {
+        return Err(Failure::MissingScopes);
     }
     let account = match provider {
         Provider::Mcp => ctx.account.clone().unwrap_or_else(|| "MCP server".into()),

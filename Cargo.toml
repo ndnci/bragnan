@@ -32,6 +32,7 @@ bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
 bragnan-storage = { path = "crates/storage" }
 bragnan-files = { path = "crates/files" }
+bragnan-drives = { path = "crates/drives" }
 bragnan-providers = { path = "crates/providers" }
 bragnan-memory = { path = "crates/memory" }
 bragnan-evals = { path = "crates/evals" }
