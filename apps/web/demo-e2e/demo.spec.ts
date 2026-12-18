@@ -54,6 +54,8 @@ function foreignPointers(page: Page) {
 }
 
 test("our pointer is there from the first paint, on the page and every control", async ({ page }) => {
+  // It opens every place of the menu: longer than one look.
+  test.setTimeout(120_000);
   let painted = "";
   // Before any script of the app has run: the server's page alone.
   page.on("domcontentloaded", async () => {
