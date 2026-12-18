@@ -631,7 +631,12 @@ pub async fn router_eval(
         thresholds: th,
         users: corpus.users.len(),
         messages,
-        true_topics_per_user: 3,
+        true_topics_per_user: corpus.users.first().map_or(0, |u| {
+            let mut t: Vec<&str> = u.conversation.iter().map(|c| c.topic.as_str()).collect();
+            t.sort_unstable();
+            t.dedup();
+            t.len()
+        }),
         contexts_created: created,
         pairwise_precision: mean(&p),
         pairwise_recall: mean(&r),
