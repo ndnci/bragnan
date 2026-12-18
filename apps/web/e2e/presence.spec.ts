@@ -503,6 +503,113 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
+test("model choice: a model for the next message, for every message, and the administrator's setting", async () => {
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  const more = page.getByRole("button", { name: "New topic, model…" });
+  const chip = page.getByTestId("model-chip");
+  const picker = page.getByRole("dialog", { name: "Choose a model" });
+  // For the next message only: the chip says so, the answer names the chosen model, then it goes.
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
+  await expect(picker.getByRole("radio", { name: /bragnan-offline-echo/ })).toBeVisible();
+  await picker.getByRole("textbox", { name: "Search models" }).fill("nothing like this");
+  await expect(picker.getByText("No model matches this search.")).toBeVisible();
+  await picker.getByRole("textbox", { name: "Search models" }).fill("echo");
+  await expect(picker.getByRole("button", { name: "For the next message only" })).toBeDisabled();
+  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.screenshot({ path: "e2e/.results/model-choice.png" });
+  await picker.getByRole("button", { name: "For the next message only" }).click();
+  await expect(picker).toHaveCount(0);
+  await expect(chip).toContainText("bragnan-offline-echo");
+  await expect(chip.getByRole("button", { name: /For the next message only/ })).toBeVisible();
+  await composer.fill("Which model answers?");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  // The light model is skipped: the chosen one answers as it is.
+  await expect(page.getByTestId("run-routing")).toContainText(
+    "Model chosen by you: bragnan-offline-echo · this message only",
+    { timeout: 30_000 },
+  );
+  await expect(chip).toHaveCount(0);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/model-choice-run.png" });
+
+  // For every message: kept on the server, still there after a reload, × goes back to the settings.
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
+  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  await picker.getByRole("button", { name: "For every message from now on" }).click();
+  await expect(
+    page.getByText("bragnan-offline-echo answers every message until you change it."),
+  ).toBeVisible();
+  await page.reload();
+  await expect(chip.getByRole("button", { name: /For every message, until you change it/ })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/model-choice-kept.png" });
+  await composer.fill("And now?");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByTestId("run-routing")).toContainText("every message", { timeout: 30_000 });
+  await expect(chip).toBeVisible();
+  await chip.getByRole("button", { name: "Use my settings" }).click();
+  await expect(chip).toHaveCount(0);
+
+  // The administrator turns it off: the menu says why, and turns it back on.
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Shared models" }).click();
+  const admin = page.getByTestId("model-choice-admin");
+  await admin.scrollIntoViewIfNeeded();
+  await expect(admin.getByRole("radio", { name: "Everyone, any model they can use" })).toBeChecked();
+  // No performance models yet: the code setting is off, with its reason.
+  await expect(admin.getByRole("switch", { name: /Use the performance models/ })).toBeDisabled();
+  // A list: the models are suggested under the provider that offers them, and found by typing.
+  await admin.getByRole("radio", { name: "Everyone, from a list" }).check();
+  const list = admin.getByRole("combobox", { name: "Models that can be chosen" });
+  await list.fill("echo");
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByText("Offline test model")).toBeVisible();
+  await expect(suggestions.getByRole("option", { name: "bragnan-offline-echo" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/model-choice-admin-list.png" });
+  await admin.getByRole("radio", { name: "Nobody" }).check();
+  await admin.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved").first()).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/model-choice-admin.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await more.click();
+  const item = page.getByRole("menuitem", { name: /^Choose a model/ });
+  await expect(item).toBeDisabled();
+  await expect(item).toContainText("An administrator turned off choosing a model.");
+  // The menu has faded in before the picture.
+  await expect(item).toBeVisible();
+  // The + button's tooltip does not cover its open menu, and toasts keep clear of the composer.
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  const box = await composer.locator("xpath=ancestor::form[1]").boundingBox();
+  const toasts = page.locator(".mantine-Notification-root");
+  expect(await toasts.count()).toBeGreaterThan(0);
+  for (const toast of await toasts.all()) {
+    const t = await toast.boundingBox();
+    if (!box || !t) continue;
+    const apart =
+      t.x >= box.x + box.width ||
+      t.x + t.width <= box.x ||
+      t.y >= box.y + box.height ||
+      t.y + t.height <= box.y;
+    expect(apart, "a toast covers the composer").toBe(true);
+  }
+  await still();
+  await page.screenshot({ path: "e2e/.results/model-choice-off.png" });
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Shared models" }).click();
+  await admin.getByRole("radio", { name: "Everyone, any model they can use" }).check();
+  await admin.getByRole("button", { name: "Save" }).click();
+  await expect(admin.getByRole("button", { name: "Save" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 /** Opens My Bragnan or Administration from the menu of the avatar. */
 async function openAccount(item: "My Bragnan" | "Administration") {
   await page.getByRole("button", { name: /^Account menu for / }).click();
@@ -2097,6 +2204,11 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await create.getByRole("button", { name: "Create" }).click();
   const space = dialog.getByRole("group", { name: "Lovelace family" });
   await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Ada Lovelace");
+  // Choosing a model is off in a new shared space; its managers change it there.
+  await expect(space).toContainText("Choosing a model per message · Off");
+  await expect(
+    space.getByRole("button", { name: "Change choosing a model in Lovelace family" }),
+  ).toBeEnabled();
 
   await dialog.getByRole("button", { name: "Invite someone" }).click();
   const invite = dialog.getByRole("form", { name: "Invite someone" });

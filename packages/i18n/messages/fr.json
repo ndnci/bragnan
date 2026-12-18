@@ -177,6 +177,11 @@
       "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
       "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les Paramètres."
     },
+    "more": "Nouveau sujet, modèle…",
+    "model": "Choisir un modèle",
+    "modelOffInstance": "Un administrateur a désactivé le choix du modèle.",
+    "modelOffHere": "Les propriétaires de cet espace ont désactivé le choix du modèle pour le travail ici.",
+    "modelLoading": "Chargement des modèles que vous pouvez choisir…",
     "connect": "Connecter un modèle"
   },
   "panel": {
@@ -1020,6 +1025,12 @@
       "mail_domain_set": "Les adresses des personnes sont déjà sur un autre domaine.",
       "in_cloud": "Votre compte d'hébergement gère les domaines.",
       "not_automatic": "Bragnan ne peut pas le faire lui-même ici : suivez les étapes indiquées.",
+      "model_choice_off": "Le choix du modèle est désactivé ici.",
+      "model_not_allowed": "Ce modèle ne peut pas être choisi ici.",
+      "model_unavailable": "Le fournisseur de ce modèle ne peut plus être utilisé.",
+      "model_unknown": "Ce fournisseur ne propose pas ce modèle.",
+      "kept_model_cleared": "Le modèle choisi pour chaque message ne peut plus être utilisé : ce choix a été retiré. Renvoyez votre message : vos réglages choisissent le modèle.",
+      "personal": "Un espace personnel suit le réglage de l’instance.",
       "key_rejected": "Le fournisseur a refusé cette clé. Vérifiez qu’elle est copiée en entier et toujours active.",
       "key_no_credit": "Cette clé fonctionne, mais son compte n’a plus de crédit. Ajoutez-en chez le fournisseur, puis réessayez.",
       "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant."
@@ -1140,7 +1151,21 @@
     "codeOmitted": "(code affiché à l’écran)",
     "showMe": "Me remontrer",
     "pauseRequested": "La pause commence dès la fin de l’étape en cours.",
-    "pauseNotNow": "La pause n’est possible que pendant que votre assistant travaille."
+    "pauseNotNow": "La pause n’est possible que pendant que votre assistant travaille.",
+    "chosen": "Modèle choisi par vous : {model} · {when}",
+    "chosenFor": {
+      "message": "ce message seulement",
+      "kept": "chaque message"
+    },
+    "writesCode": "Passé au modèle performant {model} pour écrire du code",
+    "codeHelper": "Un assistant a écrit du code sur le modèle performant {model}",
+    "errors": {
+      "chosen_model_unusable": "Le modèle choisi ne peut pas être utilisé : son fournisseur a disparu ou est désactivé, il n’est plus proposé, ou il n’est plus autorisé. Renvoyez votre message pour utiliser vos réglages, ou choisissez un autre modèle.",
+      "kept_model_cleared": "Le modèle choisi pour chaque message ne peut plus être utilisé : ce choix a été retiré. Renvoyez votre message : vos réglages choisissent le modèle."
+    },
+    "chooseModel": "Choisir un autre modèle",
+    "useSettings": "Utiliser mes réglages",
+    "settingsBack": "Vos réglages choisissent de nouveau le modèle."
   },
   "memory": {
     "tabs": {
@@ -2554,7 +2579,17 @@
       "makeApp": "En faire une app",
       "request": "Fais de ce programme une app durable que je pourrai relancer depuis Apps. Garde ce qu'il fait, et demande-moi ce qui doit changer d'une exécution à l'autre."
     },
-    "stopRequested": "L’arrêt est déjà en cours."
+    "stopRequested": "L’arrêt est déjà en cours.",
+    "chosen": "choisi par vous",
+    "chosenInfo": {
+      "message": "La personne a choisi ce modèle pour ce message.",
+      "kept": "Le modèle choisi par la personne pour chaque message a répondu."
+    },
+    "performance": "modèles performants",
+    "performanceInfo": {
+      "writes_code": "Il est passé aux modèles performants pour écrire du code.",
+      "code_helper": "Un assistant a écrit du code sur les modèles performants."
+    }
   },
   "vault": {
     "search": "Rechercher dans le coffre",
@@ -5209,7 +5244,10 @@
       "admin_domains_mail": "A choisi un domaine pour les e-mails",
       "admin_domains_main": "A changé le domaine principal",
       "admin_domains_platform": "A servi un domaine sur la plateforme d'hébergement",
-      "admin_domains_remove": "A retiré un domaine"
+      "admin_domains_remove": "A retiré un domaine",
+      "admin_models_choice": "A changé qui peut choisir un modèle par message",
+      "admin_models_code_on_performance": "A activé ou désactivé les modèles performants pour le code",
+      "workspace_models_choice": "A changé qui peut choisir un modèle dans un espace"
     },
     "areas": {
       "admin": "l’administration",
@@ -5536,6 +5574,61 @@
       "password": "Votre mot de passe",
       "passwordWhy": "Changer l'adresse de Bragnan le redémarre : votre mot de passe est demandé à nouveau.",
       "start": "En faire le domaine principal"
+    }
+  },
+  "modelChoice": {
+    "title": "Choisir un modèle",
+    "loading": "Chargement des modèles",
+    "intro": "Le modèle choisi répond tel quel : pas de modèle léger d’abord, pas d’autre modèle s’il échoue.",
+    "search": "Rechercher un modèle",
+    "models": "Modèles que vous pouvez choisir",
+    "none": "Aucun modèle ne peut encore être choisi ici. Les modèles viennent de vos fournisseurs et de ceux partagés (Mon Bragnan, Modèles).",
+    "noMatch": "Aucun modèle ne correspond à cette recherche.",
+    "current": "Utilisé",
+    "currentInfo": "Le modèle qui répondra à votre prochain message.",
+    "pickFirst": "Choisissez d’abord un modèle.",
+    "forNext": "Pour le prochain message seulement",
+    "forAll": "Pour tous les messages à partir de maintenant",
+    "useSettings": "Utiliser mes réglages",
+    "keptSaved": "{model} répond à chaque message jusqu’à ce que vous changiez.",
+    "resetDone": "Vos réglages choisissent de nouveau le modèle.",
+    "offInstance": "Un administrateur a désactivé le choix du modèle sur cette instance : vos réglages choisissent le modèle.",
+    "offHere": "Les propriétaires de cet espace ont désactivé le choix du modèle pour le travail ici : vos réglages choisissent le modèle.",
+    "chip": {
+      "next": "Pour le prochain message seulement",
+      "kept": "Pour chaque message, jusqu’à ce que vous changiez",
+      "notHere": "Pas utilisé dans cet espace, dont le réglage ne le permet pas. Il s’applique toujours ailleurs.",
+      "refused": "Ce modèle ne peut plus être choisi : votre prochain message le retire. × revient tout de suite à vos réglages.",
+      "label": "Modèle choisi : {model} ({about}). Le changer"
+    },
+    "admin": {
+      "title": "Choix du modèle par message",
+      "intro": "Si chacun peut choisir, depuis la zone de message, le modèle qui répond à un message, et lesquels. Chaque espace partagé peut le désactiver ou le restreindre pour le travail dans cet espace.",
+      "mode": "Qui peut choisir",
+      "modes": {
+        "off": "Personne",
+        "all": "Tout le monde, tout modèle utilisable",
+        "list": "Tout le monde, dans une liste"
+      },
+      "models": "Modèles qui peuvent être choisis",
+      "modelsHint": "Noms des modèles tels que leurs fournisseurs les écrivent, par n’importe quel fournisseur que la personne peut utiliser. Tapez un nom puis Entrée.",
+      "modelsRequired": "Indiquez au moins un modèle.",
+      "save": "Enregistrer",
+      "code": "Utiliser les modèles performants quand Bragnan écrit du code",
+      "codeHint": "Quand une demande exécute du code, écrit une app ou un programme d’automatisation, Bragnan passe aux modèles du profil Performance, s’il y en a. Jamais pour un modèle choisi par quelqu’un, ni en mode privé.",
+      "codeUnavailable": "Personne ici n’a de modèles pour le profil Performance, et le fournisseur de l’hébergement n’en indique aucun : cela ne changerait rien. Chacun les règle dans son profil de modèles (Mon Bragnan, Modèles)."
+    },
+    "workspace": {
+      "title": "Choix du modèle par message",
+      "info": "Pour le travail dans cet espace. Désactivé par défaut ; le réglage de l’instance s’applique aussi.",
+      "edit": "Modifier",
+      "editLabel": "Modifier le choix du modèle dans {name}",
+      "editWho": "Choix du modèle dans {name}",
+      "summary": {
+        "off": "Désactivé",
+        "all": "Tout modèle",
+        "list": "{count, plural, one {# modèle} other {# modèles}}"
+      }
     }
   }
 }

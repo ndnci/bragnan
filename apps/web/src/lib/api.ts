@@ -250,6 +250,10 @@ export function useStartRun() {
       new_topic?: boolean;
       conversation_id?: string;
       attachments?: string[];
+      /** A model chosen for this message only (ADR-0076). */
+      model?: { provider_id: string; model: string };
+      /** The space open in the app, whose setting says whether a model may be chosen. */
+      workspace_id?: string;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
@@ -1029,6 +1033,95 @@ export const billingKeys = {
   budgets: ["budgets"] as const,
   usage: (days: number) => ["usage", days] as const,
 };
+
+// ── Choosing a model per message (ADR-0076) ─────────────────────────────────
+
+export const modelChoiceKeys = {
+  all: ["models", "choice"] as const,
+  place: (workspace: string | null) => ["models", "choice", workspace ?? "personal"] as const,
+  settings: ["models", "settings"] as const,
+  workspace: (id: string) => ["models", "choice", "workspace", id] as const,
+};
+
+/** The models the person may choose for work in `workspace` (null: their personal space). */
+export function useModelChoice(workspace: string | null, enabled = true) {
+  return useQuery({
+    queryKey: modelChoiceKeys.place(workspace),
+    enabled,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/models/choice", {
+          params: { query: { workspace_id: workspace ?? undefined } },
+        }),
+      ),
+  });
+}
+
+/** Keeps a model for every message, until the person changes it. */
+export function useKeepModelChoice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { provider_id: string; model: string; workspace_id?: string | null }) =>
+      unwrap(api.PUT("/api/v1/models/choice", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: modelChoiceKeys.all }),
+  });
+}
+
+/** Back to the settings: the kept choice goes. */
+export function useClearModelChoice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/models/choice")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: modelChoiceKeys.all }),
+  });
+}
+
+/** Administration: who may choose a model, and the performance models for code. */
+export function useModelSettings(enabled = true) {
+  return useQuery({
+    queryKey: modelChoiceKeys.settings,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/models/settings")),
+  });
+}
+
+export function useSetInstanceModelChoice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { mode: string; models: string[] }) =>
+      unwrap(api.PUT("/api/v1/admin/models/choice", { body })),
+    onSuccess: (data) => {
+      qc.setQueryData(modelChoiceKeys.settings, data);
+      void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
+    },
+  });
+}
+
+export function useSetCodeOnPerformance() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (enabled: boolean) => unwrap(api.PUT("/api/v1/admin/models/code", { body: { enabled } })),
+    onSuccess: (data) => qc.setQueryData(modelChoiceKeys.settings, data),
+  });
+}
+
+/** A shared space's setting, for its members (changed by its owners and administrators). */
+export function useWorkspaceModelChoice(id: string) {
+  return useQuery({
+    queryKey: modelChoiceKeys.workspace(id),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/workspaces/{id}/model-choice", { params: { path: { id } } })),
+  });
+}
+
+export function useSetWorkspaceModelChoice(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { mode: string; models: string[] }) =>
+      unwrap(api.PUT("/api/v1/workspaces/{id}/model-choice", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: modelChoiceKeys.all }),
+  });
+}
 
 export function useModelProfiles() {
   return useQuery({

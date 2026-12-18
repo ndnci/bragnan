@@ -12,7 +12,9 @@ import {
   IconCheck,
   IconCircle,
   IconCircleDashed,
+  IconCode,
   IconCoins,
+  IconCpu,
   IconPlayerPause,
   IconPlayerPlay,
   IconRoute,
@@ -24,7 +26,9 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import {
+  useClearModelChoice,
   useContexts,
+  useModelChoice,
   useDecideApproval,
   useMoveRunToTopic,
   usePauseRun,
@@ -32,6 +36,7 @@ import {
   useVoiceSettings,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { handoverReason } from "@/lib/liveBrowser";
 import { formatMoney } from "@/lib/money";
 import { speaker } from "@/lib/speaker";
@@ -41,6 +46,8 @@ import { useGuide } from "@/lib/guide";
 import { openSubject, useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { ScriptReview } from "./panels/automations/Script";
+import { choicePlace } from "./composer/ModelPicker";
+import { useCurrentWorkspace } from "./WorkspaceIcon";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
@@ -68,9 +75,13 @@ export function RunResult({
   const tc = useTranslations();
   const format = useFormatter();
   const view = useRunStream(runId);
-  // Shown when a light model answered, or handed over to act.
+  // Shown when a light model answered or handed over to act, when the person chose the model,
+  // and when the run moved to the performance models for code (ADR-0076).
   const routed =
-    view.routing !== null && (view.routing.tier === "light" || view.routing.reason === "escalated");
+    view.routing !== null &&
+    (view.routing.tier === "light" ||
+      view.routing.tier === "performance" ||
+      ["escalated", "chosen"].includes(view.routing.reason));
   const qc = useQueryClient();
   const openSettings = useUi((s) => s.openSettings);
   const pause = usePauseRun();
@@ -129,6 +140,16 @@ export function RunResult({
 
   const needsModels =
     view.error && ["no_model_provider", "no_model_selected", "no_local_model"].includes(view.error.code);
+  // A chosen model could not be used: choose another, or go back to the settings.
+  const choiceFailed =
+    view.error !== null && (CHOICE_RUN_ERRORS as readonly string[]).includes(view.error.code);
+  const place = choicePlace(useCurrentWorkspace());
+  const choice = useModelChoice(place, choiceFailed);
+  const nextModel = useUi((s) => s.nextModel);
+  const setNextModel = useUi((s) => s.setNextModel);
+  const setModelPicker = useUi((s) => s.setModelPicker);
+  const clearChoice = useClearModelChoice();
+  const canReset = nextModel !== null || (choice.data?.kept ?? null) !== null;
   const pending = view.approvals.filter((a) => a.status === "pending");
   // Automations whose program the assistant wrote in this request, once per automation.
   const scripts = [
@@ -272,14 +293,27 @@ export function RunResult({
         <ul className="m-0 flex shrink-0 list-none flex-col gap-1.5 p-0" data-testid="run-notices">
           {routed && view.routing && (
             <li className="flex items-start gap-2 text-xs text-muted" data-testid="run-routing">
-              {view.routing.reason === "escalated" ? (
+              {view.routing.reason === "chosen" ? (
+                <IconCpu size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+              ) : view.routing.tier === "performance" ? (
+                <IconCode size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+              ) : view.routing.reason === "escalated" ? (
                 <IconArrowsExchange size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
               ) : (
                 <IconFeather size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
               )}
-              {view.routing.reason === "escalated"
-                ? t("escalated", { model: view.routing.model })
-                : t("light", { model: view.routing.model })}
+              {view.routing.reason === "chosen"
+                ? t("chosen", {
+                    model: view.routing.model,
+                    when: t(`chosenFor.${view.routing.chosenBy === "kept" ? "kept" : "message"}`),
+                  })
+                : view.routing.reason === "writes_code"
+                  ? t("writesCode", { model: view.routing.model })
+                  : view.routing.reason === "code_helper"
+                    ? t("codeHelper", { model: view.routing.model })
+                    : view.routing.reason === "escalated"
+                      ? t("escalated", { model: view.routing.model })
+                      : t("light", { model: view.routing.model })}
             </li>
           )}
           {view.fallbacks.map((f, i) => (
@@ -320,7 +354,36 @@ export function RunResult({
             <IconAlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
             <div>
               <p className="m-0 font-medium">{t("failed")}</p>
-              {view.error && <p className="m-0 mt-0.5 text-muted">{view.error.message}</p>}
+              {view.error && (
+                <p className="m-0 mt-0.5 text-muted">
+                  {choiceFailed ? t(`errors.${view.error.code}`) : view.error.message}
+                </p>
+              )}
+              {choiceFailed && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button size="compact-sm" variant="light" onClick={() => setModelPicker(true)}>
+                    {t("chooseModel")}
+                  </Button>
+                  {canReset && (
+                    <Button
+                      size="compact-sm"
+                      variant="subtle"
+                      loading={clearChoice.isPending}
+                      onClick={() => {
+                        setNextModel(null);
+                        if (choice.data?.kept)
+                          clearChoice.mutate(undefined, {
+                            onSuccess: () =>
+                              notifications.show({ message: t("settingsBack"), color: "accent" }),
+                            onError,
+                          });
+                      }}
+                    >
+                      {t("useSettings")}
+                    </Button>
+                  )}
+                </div>
+              )}
               {needsModels && (
                 <Button size="compact-sm" variant="light" mt="xs" onClick={() => openSettings("models")}>
                   {t("openModels")}

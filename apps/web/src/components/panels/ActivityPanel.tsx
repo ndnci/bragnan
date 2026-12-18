@@ -28,7 +28,7 @@ import {
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { RunMap } from "./activity/RunMap";
 import { statusColor } from "./activity/status";
 import { StepInspector } from "./activity/StepInspector";
@@ -245,6 +245,28 @@ function RunHeader({ graph, currency }: { graph: ActivityGraph; currency: string
             </span>
             <span>· {t(`trigger.${run.trigger}`)}</span>
             {run.model && <span>· {run.model}</span>}
+            {run.model_chosen_by && (
+              <InfoBadge
+                info={t(`chosenInfo.${run.model_chosen_by === "kept" ? "kept" : "message"}`)}
+                size="xs"
+                variant="light"
+                color="accent"
+              >
+                {t("chosen")}
+              </InfoBadge>
+            )}
+            {run.performance_reason && (
+              <InfoBadge
+                info={t(
+                  `performanceInfo.${run.performance_reason === "code_helper" ? "code_helper" : "writes_code"}`,
+                )}
+                size="xs"
+                variant="light"
+                color="accent"
+              >
+                {t("performance")}
+              </InfoBadge>
+            )}
             {run.helpers > 0 && <span>· {t("helpers", { count: run.helpers })}</span>}
             {run.tokens > 0 && (
               <span>

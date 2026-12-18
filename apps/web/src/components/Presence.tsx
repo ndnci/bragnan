@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   uploadFile,
@@ -17,6 +18,7 @@ import {
   useSetupStatus,
   useStartRun,
   useSteerRun,
+  modelChoiceKeys,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
@@ -28,6 +30,8 @@ import { shownPresence, speechTopics } from "@/lib/speech";
 import { OrbSpin } from "@/lib/orbSpin";
 import { signalUniverse } from "@/lib/universe";
 import { Composer, type OutgoingFile } from "./Composer";
+import { choicePlace } from "./composer/ModelPicker";
+import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
@@ -117,6 +121,9 @@ export function Presence() {
       closeButtonProps: { "aria-label": t("common.close") },
     });
 
+  const qc = useQueryClient();
+  const place = choicePlace(useCurrentWorkspace());
+
   /** Resolves to false when the message did not leave. */
   const send = async (text: string, files: OutgoingFile[], newTopic: boolean): Promise<boolean> => {
     signalUniverse({ type: "sent" });
@@ -137,15 +144,20 @@ export function Presence() {
     }
     let sent: (ok: boolean) => void = () => undefined;
     const left = new Promise<boolean>((resolve) => (sent = resolve));
+    // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
+    const next = useUi.getState().nextModel;
     startRun.mutate(
       {
         text,
         new_topic: newTopic,
         attachments,
         conversation_id: newTopic ? undefined : run?.conversationId,
+        model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
+        workspace_id: place ?? undefined,
       },
       {
         onSuccess: (created) => {
+          if (next) useUi.getState().setNextModel(null);
           setRun({
             id: created.run.id,
             question: text,
@@ -158,6 +170,9 @@ export function Presence() {
         },
         onError: (e) => {
           fail(e);
+          // A refused choice: what the server says now replaces what the composer showed.
+          if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
+            void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
           sent(false);
         },
       },

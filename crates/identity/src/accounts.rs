@@ -138,6 +138,7 @@ pub const DETAIL_KEYS: &[&str] = &[
     "auth",
     "browser",
     "channel",
+    "code_on_performance",
     "count",
     "days",
     "format",

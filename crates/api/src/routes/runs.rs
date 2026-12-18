@@ -49,6 +49,19 @@ pub struct CreateRunRequest {
     /// agent explains the way in words.
     #[serde(default)]
     pub shows_guides: bool,
+    /// A model chosen for this message only; it is used as such, without fallback. Refused with
+    /// `model_choice_off`, `model_not_allowed`, `model_unavailable` or `model_unknown` (field
+    /// `model`). Without it, the person's kept choice applies, else their profile.
+    pub model: Option<ChosenModelRequest>,
+    /// The space the person is working in (the one open in the app), whose setting says whether
+    /// a model may be chosen. Defaults to their personal space.
+    pub workspace_id: Option<Uuid>,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct ChosenModelRequest {
+    pub provider_id: Uuid,
+    pub model: String,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -69,6 +82,12 @@ pub struct RunDto {
     /// The context (topic) the run works in.
     pub context_id: Option<Uuid>,
     pub model: Option<String>,
+    /// The person chose the model: `message` (for this message only) or `kept` (their choice
+    /// for every message). Null: their profile decided.
+    pub model_chosen_by: Option<String>,
+    /// Why the run moved to the performance models: `writes_code` (it wrote code) or
+    /// `code_helper` (a helper started for code).
+    pub performance_reason: Option<String>,
     pub tokens_in: i64,
     pub tokens_out: i64,
     /// Cost in millionths of the instance currency unit.
@@ -103,6 +122,8 @@ impl From<Run> for RunDto {
             stop_reason: r.stop_reason,
             context_id: r.context_id,
             model: r.model,
+            model_chosen_by: r.model_chosen_by,
+            performance_reason: r.performance_reason,
             tokens_in: r.tokens_in,
             tokens_out: r.tokens_out,
             cost_micros: r.cost_micros,
@@ -206,7 +227,8 @@ pub struct CreatedRun {
 }
 
 #[utoipa::path(post, operation_id = "startRun", path = "/api/v1/runs", tag = "runs", request_body = CreateRunRequest,
-    responses((status = 201, body = CreatedRun), (status = 422, body = Problem), (status = 429, body = Problem)))]
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 409, body = Problem),
+               (status = 422, body = Problem), (status = 429, body = Problem)))]
 pub async fn create(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -223,6 +245,8 @@ pub async fn create(
             automation: None,
             attachments: req.attachments,
             shows_guides: req.shows_guides,
+            model: req.model.map(|m| (m.provider_id, m.model)),
+            workspace_id: req.workspace_id,
         },
     )
     .await?;

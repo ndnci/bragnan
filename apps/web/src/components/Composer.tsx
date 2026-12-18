@@ -1,8 +1,11 @@
 "use client";
 
-import { ActionIcon, Anchor, Progress, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/core";
 import {
   IconArrowUp,
+  IconCheck,
+  IconCpu,
+  IconMessagePlus,
   IconMicrophone,
   IconPaperclip,
   IconPlayerStopFilled,
@@ -12,7 +15,8 @@ import {
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type FormEvent } from "react";
 import { flushSync } from "react-dom";
-import { useVoiceSettings, type RecentRequest } from "@/lib/api";
+import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
+import { activeChoice, stillChoosable } from "@/lib/modelChoice";
 import {
   addFiles,
   addText,
@@ -33,6 +37,9 @@ import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
+import { ModelChip } from "./composer/ModelChip";
+import { ModelPicker, choicePlace } from "./composer/ModelPicker";
+import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
 import { RecentRequests } from "./RecentRequests";
@@ -90,6 +97,24 @@ export function Composer({
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
   const conversation = useVoiceSettings().data?.conversation ?? false;
+  // Choosing the model (ADR-0076): what the open space allows, and what is chosen.
+  const place = choicePlace(useCurrentWorkspace());
+  const choice = useModelChoice(place);
+  const nextModel = useUi((s) => s.nextModel);
+  const setNextModel = useUi((s) => s.setNextModel);
+  const setModelPicker = useUi((s) => s.setModelPicker);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const chosen = activeChoice(nextModel, choice.data?.kept);
+  const choiceOff = choice.data
+    ? choice.data.allowed
+      ? null
+      : t(choice.data.off_by === "workspace" ? "modelOffHere" : "modelOffInstance")
+    : t("modelLoading");
+  // A model chosen for the next message that can no longer be chosen here is let go.
+  useEffect(() => {
+    const kept = stillChoosable(nextModel, choice.data?.models);
+    if (kept !== nextModel) setNextModel(kept);
+  }, [nextModel, choice.data?.models, setNextModel]);
   const templates = useUi((s) => s.automationTemplates);
   const setTemplates = useUi((s) => s.setAutomationTemplates);
   // A template was picked: its first blank is selected, to type over it.
@@ -363,6 +388,11 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
+        {chosen && (
+          <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
+            <ModelChip active={chosen} />
+          </div>
+        )}
         {draft.items.length > 0 && (
           <Attachments
             items={draft.items}
@@ -473,18 +503,45 @@ export function Composer({
               </ActionIcon>
             </Tooltip>
           )}
-          <Tooltip label={newTopic ? t("newTopicActive") : t("newTopic")}>
-            <ActionIcon
-              variant={newTopic ? "light" : "subtle"}
-              color={newTopic ? "accent" : "gray"}
-              size={35}
-              aria-label={t("newTopic")}
-              aria-pressed={newTopic}
-              onClick={() => setNewTopic((v) => !v)}
-            >
-              <IconPlus size={20} stroke={1.6} />
-            </ActionIcon>
-          </Tooltip>
+          <Menu position="top-start" withinPortal opened={moreOpen} onChange={setMoreOpen}>
+            {/* The tooltip wraps the target: the menu's own handlers reach the button. It stays
+                hidden while the menu is open, which it would otherwise cover. */}
+            <Tooltip label={newTopic ? t("newTopicActive") : t("more")} disabled={moreOpen}>
+              <Menu.Target>
+                <ActionIcon
+                  variant={newTopic ? "light" : "subtle"}
+                  color={newTopic ? "accent" : "gray"}
+                  size={35}
+                  aria-label={t("more")}
+                >
+                  <IconPlus size={20} stroke={1.6} />
+                </ActionIcon>
+              </Menu.Target>
+            </Tooltip>
+            <Menu.Dropdown>
+              <Menu.Item
+                role="menuitemcheckbox"
+                aria-checked={newTopic}
+                leftSection={<IconMessagePlus size={16} aria-hidden="true" />}
+                rightSection={newTopic ? <IconCheck size={14} aria-hidden="true" /> : null}
+                onClick={() => setNewTopic((v) => !v)}
+              >
+                {t("newTopic")}
+              </Menu.Item>
+              <Menu.Item
+                leftSection={<IconCpu size={16} aria-hidden="true" />}
+                disabled={choiceOff !== null}
+                // The reason is written in the item, under its name.
+                data-reason-shown
+                onClick={() => setModelPicker(true)}
+              >
+                <span className="flex flex-col">
+                  <span>{t("model")}</span>
+                  {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
+                </span>
+              </Menu.Item>
+            </Menu.Dropdown>
+          </Menu>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
           <span className="ml-auto text-[11px] text-muted">
             <span className="hidden sm:inline">{t("sendHint")}</span>
@@ -537,6 +594,7 @@ export function Composer({
           </p>
         )}
       </form>
+      <ModelPicker place={place} />
     </div>
   );
 }

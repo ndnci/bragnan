@@ -25,6 +25,7 @@ pub mod hub;
 pub mod imports;
 pub mod mcp_server;
 pub mod memory;
+pub mod model_choice;
 pub mod policy;
 pub mod protocol;
 pub mod providers;

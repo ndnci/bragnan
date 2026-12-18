@@ -11,6 +11,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::events;
+use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::protocol::{EventType, RunStatus};
 use crate::{RUN_JOB_KIND, RUN_QUEUE};
 
@@ -43,6 +44,15 @@ pub struct Run {
     pub stop_reason: Option<String>,
     /// The context (topic) the run works in.
     pub context_id: Option<Uuid>,
+    /// The model the person chose for it (ADR-0076), and its provider.
+    pub chosen_provider_id: Option<Uuid>,
+    pub chosen_model: Option<String>,
+    /// `message` (for this message only) or `kept` (the person's choice for every message).
+    pub model_chosen_by: Option<String>,
+    /// The space whose setting allowed the choice.
+    pub choice_workspace_id: Option<Uuid>,
+    /// Why it moved to the performance models: `writes_code` or `code_helper`.
+    pub performance_reason: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -59,7 +69,8 @@ impl Run {
 
 const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
      tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
-     plan, stop_reason, context_id, created_at, started_at, finished_at";
+     plan, stop_reason, context_id, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
+     performance_reason, created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -113,6 +124,11 @@ pub struct StartRun {
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
     pub shows_guides: bool,
+    /// The model the person chose for this message only: (provider, model) (ADR-0076).
+    pub model: Option<(Uuid, String)>,
+    /// The space the person is working in (the one open in the app), whose setting says whether
+    /// a model may be chosen. Without it: the run's own space.
+    pub workspace_id: Option<Uuid>,
 }
 
 /// Files one message can carry.
@@ -176,6 +192,15 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .await
             .map_err(db_err)?
             .ok_or_else(|| Error::new(ErrorKind::Conflict, "Your agent has not been set up yet."))?;
+
+    let chosen = match choose(&mut tx, &input, workspace_id).await? {
+        Chosen::Model(c) => c,
+        Chosen::KeptCleared(refusal) => {
+            // Said once, here; the next message follows the settings.
+            tx.commit().await.map_err(db_err)?;
+            return Err(kept_cleared(refusal));
+        }
+    };
 
     let existing = match (input.conversation_id, input.new_topic) {
         (_, true) => None,
@@ -263,8 +288,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .map_err(db_err)?;
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
-                           trigger, automation_id, automation_run_id, shows_guides)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING {RUN_COLUMNS}"
+                           trigger, automation_id, automation_run_id, shows_guides,
+                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -278,6 +304,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
     .bind(input.shows_guides)
+    .bind(chosen.as_ref().map(|c| c.provider_id))
+    .bind(chosen.as_ref().map(|c| c.model.clone()))
+    .bind(chosen.as_ref().map(|c| c.by.as_str()))
+    .bind(chosen.as_ref().map(|c| c.workspace_id))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -324,6 +354,85 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     enqueue(&mut tx, scope, run_id, &format!("run:{run_id}")).await?;
     tx.commit().await.map_err(db_err)?;
     Ok((Run { last_seq: 1, ..run }, message))
+}
+
+/// A model chosen for a run, and the space whose setting allowed it.
+#[derive(Debug, Clone)]
+struct ChosenModel {
+    provider_id: Uuid,
+    model: String,
+    by: ChosenBy,
+    workspace_id: Uuid,
+}
+
+enum Chosen {
+    Model(Option<ChosenModel>),
+    /// The kept choice can no longer be used anywhere: it was cleared.
+    KeptCleared(Refusal),
+}
+
+/// The model the person chose for this run, checked (ADR-0076): the one sent with the message,
+/// else their kept choice (not for automations). A choice sent now that the settings refuse is
+/// refused; a kept choice refused by the space only does not apply there; a kept choice that can
+/// no longer be used at all is cleared, and the message is refused saying so.
+async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
+    let kept = if input.model.is_none() && input.automation.is_none() {
+        model_choice::kept(tx).await?
+    } else {
+        None
+    };
+    let Some(((provider_id, model), by)) = model_choice::pick(input.model.clone(), kept) else {
+        return Ok(Chosen::Model(None));
+    };
+    let place = input.workspace_id.unwrap_or(own_workspace);
+    let gate = match model_choice::gate(tx, place).await {
+        Err(e) if e.kind == ErrorKind::NotFound => return Err(Error::field("workspace_id", "invalid")),
+        other => other?,
+    };
+    match model_choice::check(tx, &gate, provider_id, model.trim()).await? {
+        Ok(_) => Ok(Chosen::Model(Some(ChosenModel {
+            provider_id,
+            model: model.trim().to_string(),
+            by,
+            workspace_id: place,
+        }))),
+        Err(r) if by == ChosenBy::Message => Err(r.error("model")),
+        Err(r) if r.by_workspace() => Ok(Chosen::Model(None)),
+        Err(r) => {
+            model_choice::clear_kept(tx, Some((provider_id, &model))).await?;
+            Ok(Chosen::KeptCleared(r))
+        }
+    }
+}
+
+/// The message is refused because the kept choice was cleared.
+pub fn kept_cleared(r: Refusal) -> Error {
+    Error {
+        fields: vec![bragnan_core::error::FieldError {
+            field: "kept_model".into(),
+            code: r.code().into(),
+        }],
+        ..Error::new(
+            ErrorKind::Conflict,
+            format!(
+                "The model you chose for every message can no longer be used ({}), so that choice was \
+                 removed. Send your message again: your settings apply.",
+                r.message().trim_end_matches('.')
+            ),
+        )
+    }
+}
+
+/// Worker: records why the run moved to the performance models.
+pub async fn set_performance_reason(db: &Db, scope: Scope, run_id: Uuid, reason: &str) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE runs SET performance_reason = $2 WHERE id = $1")
+        .bind(run_id)
+        .bind(reason)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
 }
 
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Run, Error> {
@@ -692,8 +801,10 @@ pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Er
     let id = new_id();
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
-                           parent_run_id, depth, started_at)
-         SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now()
+                           parent_run_id, depth, started_at,
+                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id)
+         SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now(),
+                chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id
          FROM runs WHERE id = $2 RETURNING {RUN_COLUMNS}"
     )))
     .bind(id)
