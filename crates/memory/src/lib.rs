@@ -22,6 +22,7 @@ pub mod forget;
 pub mod graph;
 pub mod ingest;
 pub mod lang;
+pub mod office;
 pub mod people;
 pub mod router;
 pub mod search;
