@@ -2788,6 +2788,8 @@ const GREETER = String.raw`const rl=require('readline').createInterface({input:p
 
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  // A container starts for the program: the steps below wait up to a minute for it.
+  test.setTimeout(120_000);
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
