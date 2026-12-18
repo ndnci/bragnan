@@ -11,8 +11,9 @@ const CURSORS = { arrow: { x: 5, y: 3, fallback: "default" }, hand: { x: 11, y: 
  * CSS `url("/cursors/…")` would look for them at the site's root. The layout puts them on `<html>`
  * from the server, so the first paint already has them: set later, the browser would show its own
  * pointer until then. PNG rather than SVG: a browser draws an SVG pointer again on every change, and
- * shows its own in between (the PNGs are drawn from the SVGs beside them, their sources). `-hd` adds the sharper image for high-density screens (globals.css uses
- * it where `image-set()` is understood).
+ * shows its own in between (the PNGs are drawn from the SVGs beside them, their sources). `-hd`
+ * adds the sharper image for high-density screens (globals.css uses it where `image-set()` is
+ * understood).
  */
 export function cursorImages(base: string): Record<string, string> {
   const out: Record<string, string> = {};

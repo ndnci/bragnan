@@ -15,7 +15,7 @@ its Conventional Commits.
   smooth movement when it is clicked under a reply.
 - **A reply sits right on the composer**, without the wide gap a short reply used to leave.
 - **Section names fit their list in every language** (they take two lines when they need them):
-  "Recherche dans la mémoire" no longer runs over the border.
+  the French name of **Memory search** no longer runs over the border.
 - The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
   Bragnan**.
 
