@@ -123,7 +123,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
     match section {
-        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" => {
+        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" | "apps" => {
             "Administration"
         }
         _ => "My Bragnan",
