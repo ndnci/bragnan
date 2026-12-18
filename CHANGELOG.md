@@ -12,6 +12,14 @@ its Conventional Commits.
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
 ### Interface
+- **Apps** is one place: a card per app, whether it is installed, on this instance, in the app
+  catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
+  Request, Publish). Search, pick a category, or show only installed apps or updates. A card opens
+  the app's page: its README, screenshots, versions with what changed, what it may do and its
+  settings. **Skills** have their own entry in the menu, and Python apps moved to Administration →
+  Apps (ADR-0065).
+- Members ask the administrators for an app with **Request**; administrators are notified, see
+  the requests on the app's page, and can let members install from the catalog up to a limit.
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
   and place from one tab to the next, with a scrollbar that matches.
@@ -81,6 +89,16 @@ its Conventional Commits.
   reads when the steps need them and `scripts/` it runs in the code sandbox, asking you before
   every run. Import and export them as a `.zip`; a single `SKILL.md` still works. Imported skills
   wait for your review, which shows every file (ADR-0053).
+
+### Apps
+- Package format 2: a README shown on the app's page, up to three categories, a cover, a
+  changelog, and the Bragnan versions the app works with, checked before every install and update.
+  Packages in format 1 still install (ADR-0065).
+- The app catalog: an instance searches it, installs from it only what the catalog signed for
+  that exact package, and publishes drafts to it signed by the instance; its reviewers accept or
+  refuse them. Its address comes from the build or the configuration, never from the interface.
+- Before writing an app, the assistant looks for one in the catalog and offers to install it, with
+  your approval. It can publish a draft when you ask, also with your approval.
 
 ### Code sandbox
 - The browser can attach a file from your Files to a form, such as a CV to a job application:

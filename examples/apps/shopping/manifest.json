@@ -1,8 +1,10 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "org.bragnan.examples.shopping",
   "version": "1.0.0",
   "api": "^1",
+  "bragnan": ">=0.2",
+  "categories": ["shopping", "productivity"],
   "name": {
     "en": "Shopping list",
     "fr": "Liste de courses",

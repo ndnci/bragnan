@@ -1,3 +1,4 @@
+// cspell:ignore WEBPVP
 //! The app catalog client (ADR-0065): search the catalog, read an app's page, download a version,
 //! fetch its pictures, publish a package and follow its review. The HTTP contract is
 //! `docs/architecture/registry-api.md`; the server side is not part of this repository.

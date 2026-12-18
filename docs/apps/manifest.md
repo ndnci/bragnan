@@ -8,16 +8,20 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "id": "org.example.weather",
   "version": "1.2.0",
   "api": "^1",
+  "bragnan": ">=0.2",
+  "categories": ["travel", "utilities"],
   "name": { "en": "Weather", "fr": "Météo" },
   "description": { "en": "Forecasts for any place." },
   "author": { "name": "Example", "url": "https://example.org" },
   "license": "Apache-2.0",
   "homepage": "https://example.org/weather",
   "icon": "icon.svg",
+  "cover": "cover.png",
+  "changelog": "CHANGELOG.md",
   "permissions": {
     "network": ["api.example.org"],
     "storage": { "max_mb": 10 },
@@ -37,16 +41,21 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 
 | Field          | Required        | Meaning                                                                                  |
 | -------------- | --------------- | ---------------------------------------------------------------------------------------- |
-| `schema`       | yes             | Always `1`.                                                                              |
+| `schema`       | yes             | `2` (format 2, below). Packages with `1` are still read and installed.                   |
 | `id`           | yes             | Reverse domain, 2 to 8 labels of `a-z`, `0-9`, `-`. Never changes between versions.      |
 | `version`      | yes             | Semantic version. Each package of an app has a distinct version.                         |
 | `api`          | yes             | Host API versions the app supports, as a semver range. The current host API is `1.0.0`.  |
+| `kind`         | no              | `app` (default). `skill` and `extension` are reserved for later kinds of packages.       |
+| `bragnan`      | with schema 2   | The Bragnan versions the app works with, as a semver range (`>=0.2`, `^1.4`). Checked before every install and update. |
+| `categories`   | to publish      | One to three codes from the fixed list below.                                            |
 | `name`         | yes             | Localized name.                                                                          |
 | `description`  | yes             | Localized description shown in the catalog.                                              |
 | `author`       | yes             | `name`, and an optional `url`.                                                           |
 | `license`      | yes             | SPDX identifier.                                                                         |
 | `homepage`     | to publish      | Project page (or `author.url`).                                                          |
 | `icon`         | no              | SVG or PNG in the package.                                                               |
+| `cover`        | no              | A wide picture (PNG, JPEG or WebP, about 3:1) shown at the top of the app's page.        |
+| `changelog`    | no              | A Markdown file with `## [1.2.0] - 2027-02-01` sections; each version shows its own.     |
 | `permissions`  | no              | What the app may reach (below). Everything is off by default.                            |
 | `limits`       | no              | Per-call resources (below).                                                              |
 | `module`       | with tools      | The WebAssembly module, or:                                                              |
@@ -54,7 +63,21 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `tools`        | no              | Up to 32 tools (below).                                                                  |
 | `ui`           | no              | `entry`: an HTML page shown in a sandboxed frame. See [Interfaces](interfaces.md).        |
 | `migrations`   | no              | SQL files run once each, in order, against the app's database. Needs `storage`.         |
-| `screenshots`  | to publish      | Images of the app at work.                                                               |
+| `screenshots`  | to publish      | Images of the app at work, ten at most.                                                  |
+
+## Format 2
+
+Schema 2 adds what the Apps screen and the catalog show ([ADR-0065](../architecture/adr/0065-apps-catalog-and-package-format-2.md)):
+
+- `README.md` at the root of the package is required: what the app does, what to ask, where its
+  data stays. It is UTF-8 Markdown, 256 KB at most, shown on the app's page (no HTML, no images
+  inside it: the screenshots have their own tab).
+- `bragnan` is required. An app whose range does not include the instance's version is listed
+  but cannot be installed or updated there.
+- `categories` takes up to three of: `productivity`, `communication`, `writing`, `finance`,
+  `shopping`, `health`, `home`, `travel`, `learning`, `media`, `developer`, `data`,
+  `utilities`. The catalog needs at least one.
+- A schema 1 manifest with any of these fields is refused: set `"schema": 2`.
 
 ## Permissions
 

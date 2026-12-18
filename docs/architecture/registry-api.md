@@ -1,3 +1,5 @@
+<!-- Sample text in other languages, on purpose. cspell:ignore Météo -->
+
 # App catalog API (contract v1)
 
 This is the HTTP contract between a Bragnan instance and the app catalog it reads, installs from

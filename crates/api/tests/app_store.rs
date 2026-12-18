@@ -1,3 +1,4 @@
+// cspell:ignore Fevil
 //! The Apps screen (ADR-0065) against a local catalog: one list with the right action per card,
 //! who may bring apps onto the instance, members' requests, updates from the catalog, Bragnan
 //! version ranges, publishing a draft, and proof that what one person installs never reaches
