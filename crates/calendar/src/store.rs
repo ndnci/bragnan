@@ -193,6 +193,22 @@ pub struct Secret {
     pub url: Option<String>,
 }
 
+/// The name of an account given none: the service, or for CalDAV the server's host
+/// (`caldav.icloud.com`), which says more than the whole address.
+fn fallback_label(kind: Kind, url: Option<&str>) -> String {
+    let name = match kind {
+        Kind::Google => "Google".to_owned(),
+        Kind::Microsoft => "Outlook".to_owned(),
+        Kind::Caldav => url
+            .and_then(|u| url::Url::parse(u).ok())
+            .and_then(|u| u.host_str().map(str::to_owned))
+            .unwrap_or_else(|| "CalDAV".to_owned()),
+        Kind::Ics => "ICS".to_owned(),
+        Kind::Local => "Bragnan".to_owned(),
+    };
+    name.chars().take(80).collect()
+}
+
 fn clean_label(label: &str, fallback: &str) -> Result<String, Error> {
     let l = label.trim();
     let l = if l.is_empty() { fallback.trim() } else { l };
@@ -212,15 +228,7 @@ pub async fn create_account(
     scope: Scope,
     new: NewAccount,
 ) -> Result<Account, Error> {
-    let fallback = match new.kind {
-        Kind::Google => "Google",
-        Kind::Microsoft => "Outlook",
-        Kind::Caldav => new.url.as_deref().unwrap_or("CalDAV"),
-        Kind::Ics => "ICS",
-        Kind::Local => "Bragnan",
-    };
-    let fallback: String = fallback.chars().take(80).collect();
-    let label = clean_label(&new.label, &fallback)?;
+    let label = clean_label(&new.label, &fallback_label(new.kind, new.url.as_deref()))?;
     let count: i64 = sqlx::query_scalar("SELECT count(*) FROM calendar_accounts WHERE kind <> 'local'")
         .fetch_one(&mut **tx)
         .await
@@ -1027,5 +1035,21 @@ mod tests {
         assert_eq!(clean_color(Some("#FF8800FF")).as_deref(), Some("#ff8800"));
         assert_eq!(clean_color(Some("#abc")), None);
         assert_eq!(clean_color(Some("red")), None);
+    }
+
+    #[test]
+    fn an_account_without_a_name_takes_the_service_or_the_host() {
+        assert_eq!(
+            fallback_label(Kind::Caldav, Some("https://caldav.icloud.com/")),
+            "caldav.icloud.com"
+        );
+        assert_eq!(
+            fallback_label(Kind::Caldav, Some("https://cloud.example.org/remote.php/dav")),
+            "cloud.example.org"
+        );
+        assert_eq!(fallback_label(Kind::Caldav, None), "CalDAV");
+        assert_eq!(fallback_label(Kind::Google, None), "Google");
+        assert_eq!(clean_label("  Work ", "x").unwrap(), "Work");
+        assert_eq!(clean_label("", "caldav.icloud.com").unwrap(), "caldav.icloud.com");
     }
 }
