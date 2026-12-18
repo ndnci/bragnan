@@ -2,7 +2,9 @@
 # the installer, the deployment bundle, the platform templates and the browser extension, listed
 # in SHA256SUMS. SHA256SUMS is signed with Sigstore (keyless, this workflow's identity) and every
 # file gets a build provenance attestation. From the same tag, images.yml builds and signs the
-# images; docs.yml publishes the documentation from the release commit on main.
+# images. Once the release is out, this workflow starts docs.yml on main, so the documentation
+# shows the new version: a docs build started by the release commit itself can run before the
+# tag exists and keep showing the previous one.
 # It can also be run by hand for an existing tag, e.g. to redo a release whose first run failed.
 name: Release
 
@@ -29,6 +31,8 @@ jobs:
       contents: write
       id-token: write
       attestations: write
+      # Starts docs.yml once the release is published.
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,3 +86,9 @@ jobs:
             gh release create "$TAG" --verify-tag $prerelease \
               --title "Bragnan ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" "$OUT"/*
           fi
+      - name: Republish the documentation with this version
+        # docs.yml shows the newest version tag; it runs on main, where the pages are deployed from.
+        if: ${{ !contains(env.TAG, '-') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --ref main
