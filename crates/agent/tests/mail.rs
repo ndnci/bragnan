@@ -206,5 +206,5 @@ async fn drafts_and_sends_are_never_repeated() {
         .call(ctx("r4:c2"), json!({ "account": "nobody@example.test" }))
         .await
         .unwrap_err();
-    assert!(format!("{err:?}").contains("Settings"), "{err:?}");
+    assert!(format!("{err:?}").contains("My Bragnan → Email"), "{err:?}");
 }
