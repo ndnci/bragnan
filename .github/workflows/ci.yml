@@ -243,8 +243,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The demo as published, from this branch's web app and the latest recording.
-      - run: scripts/demo-test.sh
+      # The demo as published, from this branch's web app and the latest recording. Whether every
+      # screen has its answers recorded is checked by the screenshots workflow, on the recording
+      # it makes from this tree (a new read has no answer in the published one yet).
+      - run: scripts/demo-test.sh -- --grep-invert @recording
       - name: Traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
