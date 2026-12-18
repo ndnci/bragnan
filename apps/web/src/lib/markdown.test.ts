@@ -21,7 +21,7 @@ describe("Markdown written by others", () => {
     ]);
     expect(blocks[1]).toEqual({ kind: "paragraph", text: "Forecasts for your places." });
     expect(html("## Use\n\n- **Add** a `place`\n- *then* ask")).toBe(
-      '<div class="m"><h3>Use</h3><ul><li><strong>Add</strong> a <code>place</code></li><li><em>then</em> ask</li></ul></div>',
+      '<div class="markdown m"><h3>Use</h3><ul><li><strong>Add</strong> a <code>place</code></li><li><em>then</em> ask</li></ul></div>',
     );
   });
 
@@ -30,12 +30,12 @@ describe("Markdown written by others", () => {
     expect(out).not.toContain("<script");
     expect(out).not.toContain("<img");
     expect(out).toContain("&lt;script&gt;");
-    expect(html("![a cat](https://x.example/cat.png)")).toBe('<div class="m"><p>a cat</p></div>');
+    expect(html("![a cat](https://x.example/cat.png)")).toBe('<div class="markdown m"><p>a cat</p></div>');
   });
 
   it("links only to the web", () => {
     expect(html("[site](https://example.org)")).toBe(
-      '<div class="m"><p><a href="https://example.org" target="_blank" rel="noopener noreferrer nofollow">site</a></p></div>',
+      '<div class="markdown m"><p><a href="https://example.org" target="_blank" rel="noopener noreferrer nofollow">site</a></p></div>',
     );
     expect(html("[bad](javascript:alert(1))")).not.toContain("<a");
   });
