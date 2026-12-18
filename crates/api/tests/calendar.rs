@@ -188,11 +188,20 @@ async fn instance(calendars: &Standin, fake: Option<&FakeAuth>) -> Instance {
         ada: ada.clone(),
         bob: ada.clone(),
     };
+    // Bob joins a workspace Ada shares with him: sharing a workspace gives no access to
+    // someone's calendars.
+    let (_, home) = partial
+        .ada(
+            "POST",
+            "/api/v1/workspaces",
+            json!({ "kind": "family", "name": "Home" }),
+        )
+        .await;
     let (_, inv) = partial
         .ada(
             "POST",
             "/api/v1/invitations",
-            json!({ "email": "bob@example.test" }),
+            json!({ "email": "bob@example.test", "workspace_id": home["id"], "role": "member" }),
         )
         .await;
     let token = inv["link"]
@@ -792,7 +801,16 @@ async fn caldav_and_ics_accounts_and_nobody_else_reaches_them() {
         );
     }
 
-    // Bob sees none of it and cannot touch any of it.
+    // Bob, in a workspace with Ada, sees none of it and cannot touch any of it.
+    let (_, me) = i.bob("GET", "/api/v1/me", Value::Null).await;
+    assert!(
+        me["workspaces"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|w| w["name"] == "Home"),
+        "{me}"
+    );
     let (_, mine) = i.bob("GET", "/api/v1/calendar/accounts", Value::Null).await;
     assert_eq!(
         mine["accounts"].as_array().unwrap().len(),
