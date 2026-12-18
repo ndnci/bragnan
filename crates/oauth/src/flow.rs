@@ -314,7 +314,11 @@ pub async fn complete(
         .map(scope_list)
         .unwrap_or_else(|| ctx.scopes.clone());
     let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
-    if !scopes_for(purpose, provider, clients.google_drive_full).1.iter().all(|r| has(r)) {
+    if !scopes_for(purpose, provider, clients.google_drive_full)
+        .1
+        .iter()
+        .all(|r| has(r))
+    {
         return Err(Failure::MissingScopes);
     }
     let account = match provider {

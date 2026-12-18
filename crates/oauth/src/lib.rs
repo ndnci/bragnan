@@ -229,8 +229,14 @@ pub fn drive_scopes(p: Provider, google_full: bool) -> (Vec<&'static str>, Vec<&
 
 /// Scopes asked for a purpose, and those that must be granted.
 /// `google_drive_full`: the administrator chose the whole Google Drive (drives only).
-pub fn scopes_for(purpose: Purpose, p: Provider, google_drive_full: bool) -> (Vec<&'static str>, Vec<&'static str>) {
-    let fixed = |(asked, required): (&'static [&'static str], &'static [&'static str])| (asked.to_vec(), required.to_vec());
+pub fn scopes_for(
+    purpose: Purpose,
+    p: Provider,
+    google_drive_full: bool,
+) -> (Vec<&'static str>, Vec<&'static str>) {
+    let fixed = |(asked, required): (&'static [&'static str], &'static [&'static str])| {
+        (asked.to_vec(), required.to_vec())
+    };
     match purpose {
         Purpose::Mail => fixed(mail_scopes(p)),
         Purpose::Calendar => fixed(calendar_scopes(p)),
@@ -473,7 +479,13 @@ mod tests {
         ] {
             assert_eq!(Provider::parse(p.as_str()), Some(p));
         }
-        for p in [Purpose::Mail, Purpose::Mcp, Purpose::Model, Purpose::Calendar, Purpose::Drive] {
+        for p in [
+            Purpose::Mail,
+            Purpose::Mcp,
+            Purpose::Model,
+            Purpose::Calendar,
+            Purpose::Drive,
+        ] {
             assert_eq!(Purpose::parse(p.as_str()), Some(p));
         }
         assert_eq!(Provider::parse("github"), None);
