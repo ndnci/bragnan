@@ -1,11 +1,12 @@
 //! IMAP: sign in, find the special folders, search, read, keep drafts and mark messages read.
 
+mod wire;
+
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use async_imap::types::NameAttribute;
 use bragnan_core::error::Error;
-use futures_util::TryStreamExt;
+use imap_proto::{AttributeValue, MailboxDatum, MessageSection, NameAttribute, Response, SectionPath};
 use time::OffsetDateTime;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::TcpStream;
@@ -14,6 +15,7 @@ use zeroize::Zeroizing;
 
 use crate::parse::{self, Summary};
 use crate::{Credentials, MAX_MESSAGE, Security, Server, Settings, TIMEOUT, fail};
+use wire::{Client, Command, Fault, Frame};
 
 /// The socket under the IMAP session: plain (allowed private hosts only) or TLS.
 #[derive(Debug)]
@@ -81,7 +83,7 @@ pub struct Folders {
 }
 
 pub struct Session {
-    inner: async_imap::Session<Conn>,
+    inner: Client<Conn>,
 }
 
 /// What to look for. Empty fields are ignored; with none, the most recent messages are listed.
@@ -97,14 +99,6 @@ pub struct Query {
     pub header: Option<(String, String)>,
 }
 
-/// A quoted IMAP string; line breaks are refused (they would end the command).
-fn quoted(v: &str) -> Result<String, Error> {
-    if v.contains(['\r', '\n']) || v.len() > 200 {
-        return Err(Error::field("query", "invalid"));
-    }
-    Ok(format!("\"{}\"", v.replace('\\', "\\\\").replace('"', "\\\"")))
-}
-
 fn imap_date(d: time::Date) -> String {
     const MONTHS: [&str; 12] = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -117,37 +111,62 @@ fn imap_date(d: time::Date) -> String {
     )
 }
 
-/// The SEARCH criteria for a query (a `CHARSET UTF-8` prefix when a value is not ASCII).
-pub fn criteria(q: &Query) -> Result<String, Error> {
-    let mut parts = Vec::new();
-    let mut utf8 = false;
-    for (key, value) in [("FROM", &q.from), ("SUBJECT", &q.subject), ("TEXT", &q.text)] {
-        if let Some(v) = value.as_deref().map(str::trim).filter(|v| !v.is_empty()) {
-            utf8 |= !v.is_ascii();
-            parts.push(format!("{key} {}", quoted(v)?));
+/// `UID SEARCH` with the criteria for a query (`CHARSET UTF-8` when a value is not ASCII, and then
+/// that value goes as a literal).
+pub(crate) fn criteria(q: &Query) -> Result<Command<'_>, Error> {
+    let mut cmd = Command::new("UID SEARCH");
+    let values: Vec<(&str, &str)> = [("FROM", &q.from), ("SUBJECT", &q.subject), ("TEXT", &q.text)]
+        .into_iter()
+        .filter_map(|(key, value)| {
+            value
+                .as_deref()
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+                .map(|v| (key, v))
+        })
+        .collect();
+    let header = match &q.header {
+        Some((name, value)) => {
+            if !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || name.is_empty() {
+                return Err(Error::field("query", "invalid"));
+            }
+            Some((name.as_str(), value.as_str()))
         }
-    }
-    if let Some(d) = q.since {
-        parts.push(format!("SINCE {}", imap_date(d)));
-    }
-    if q.unread_only {
-        parts.push("UNSEEN".into());
-    }
-    if let Some((name, value)) = &q.header {
-        if !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || name.is_empty() {
+        None => None,
+    };
+    let all = values.iter().map(|(_, v)| *v).chain(header.map(|(_, v)| v));
+    for v in all.clone() {
+        if v.contains(['\r', '\n']) || v.len() > 200 {
             return Err(Error::field("query", "invalid"));
         }
-        parts.push(format!("HEADER {name} {}", quoted(value)?));
     }
-    if parts.is_empty() {
-        parts.push("ALL".into());
+    if all.into_iter().any(|v| !v.is_ascii()) {
+        cmd = cmd.atom("CHARSET").atom("UTF-8");
     }
-    let body = parts.join(" ");
-    Ok(if utf8 {
-        format!("CHARSET UTF-8 {body}")
-    } else {
-        body
-    })
+    let mut empty = true;
+    for (key, v) in values {
+        cmd = cmd.atom(key).string(v);
+        empty = false;
+    }
+    if let Some(d) = q.since {
+        cmd = cmd.atom("SINCE").atom(&imap_date(d));
+        empty = false;
+    }
+    if q.unread_only {
+        cmd = cmd.atom("UNSEEN");
+        empty = false;
+    }
+    if let Some((name, value)) = header {
+        cmd = cmd.atom("HEADER").atom(name).string(value);
+        empty = false;
+    }
+    if empty {
+        cmd = cmd.atom("ALL");
+    }
+    if !cmd.is_valid() {
+        return Err(Error::field("query", "invalid"));
+    }
+    Ok(cmd)
 }
 
 /// The SASL XOAUTH2 initial response: `user=…^Aauth=Bearer …^A^A` (base64-encoded by the client).
@@ -155,18 +174,63 @@ pub(crate) fn xoauth2_response(user: &str, token: &str) -> Zeroizing<String> {
     Zeroizing::new(format!("user={user}\x01auth=Bearer {token}\x01\x01"))
 }
 
-/// Answers the server's first (empty) challenge with the token; a later challenge carries the
-/// server's error, answered with an empty line so that it can end the exchange with NO.
-struct XOAuth2 {
-    response: Option<Zeroizing<String>>,
+/// The parsed untagged responses of a command (those `imap-proto` does not know are skipped).
+fn parsed(frames: &[Frame]) -> impl Iterator<Item = Response<'_>> {
+    frames.iter().filter_map(Frame::parse)
 }
 
-impl async_imap::Authenticator for XOAuth2 {
-    type Response = Zeroizing<String>;
+fn fetched<'a>(frames: &'a [Frame]) -> impl Iterator<Item = Vec<AttributeValue<'a>>> {
+    parsed(frames).filter_map(|r| match r {
+        Response::Fetch(_, attrs) => Some(attrs),
+        _ => None,
+    })
+}
 
-    fn process(&mut self, _challenge: &[u8]) -> Self::Response {
-        self.response.take().unwrap_or_default()
-    }
+fn uid_of(attrs: &[AttributeValue<'_>]) -> Option<u32> {
+    attrs.iter().find_map(|a| match a {
+        AttributeValue::Uid(u) => Some(*u),
+        _ => None,
+    })
+}
+
+fn message_size(attrs: &[AttributeValue<'_>]) -> Option<u32> {
+    attrs.iter().find_map(|a| match a {
+        AttributeValue::Rfc822Size(s) => Some(*s),
+        _ => None,
+    })
+}
+
+/// The header section (`BODY[HEADER…]` or `RFC822.HEADER`).
+fn header_of<'a>(attrs: &'a [AttributeValue<'a>]) -> Option<&'a [u8]> {
+    attrs.iter().find_map(|a| match a {
+        AttributeValue::BodySection {
+            section: Some(SectionPath::Full(MessageSection::Header)),
+            data: Some(d),
+            ..
+        }
+        | AttributeValue::Rfc822Header(Some(d)) => Some(d.as_ref()),
+        _ => None,
+    })
+}
+
+/// The whole message (`BODY[]` or `RFC822`).
+fn body_of<'a>(attrs: &'a [AttributeValue<'a>]) -> Option<&'a [u8]> {
+    attrs.iter().find_map(|a| match a {
+        AttributeValue::BodySection {
+            section: None,
+            data: Some(d),
+            ..
+        }
+        | AttributeValue::Rfc822(Some(d)) => Some(d.as_ref()),
+        _ => None,
+    })
+}
+
+fn seen(attrs: &[AttributeValue<'_>]) -> bool {
+    attrs.iter().any(|a| match a {
+        AttributeValue::Flags(flags) => flags.iter().any(|f| f.eq_ignore_ascii_case("\\Seen")),
+        _ => false,
+    })
 }
 
 impl Session {
@@ -178,52 +242,57 @@ impl Session {
             Security::Tls => tls(tcp, &server.host).await?,
             Security::None => Conn::Plain(tcp),
             Security::StartTls => {
-                let mut client = async_imap::Client::new(Conn::Plain(tcp));
-                timed(client.read_response()).await?;
-                timed(client.run_command_and_check_ok("STARTTLS", None)).await?;
-                let Conn::Plain(tcp) = client.into_inner() else {
+                let mut client = Client::new(Conn::Plain(tcp));
+                timed(client.greeting()).await?;
+                timed(client.run(&Command::new("STARTTLS"))).await?;
+                let Conn::Plain(tcp) = client.into_inner().map_err(|_| fail("protocol"))? else {
                     return Err(fail("protocol"));
                 };
                 tls(tcp, &server.host).await?
             }
         };
-        let mut client = async_imap::Client::new(conn);
+        let mut client = Client::new(conn);
         if server.security != Security::StartTls {
             // The greeting; after STARTTLS there is none.
-            timed(client.read_response()).await?;
+            timed(client.greeting()).await?;
         }
         let login = if creds.xoauth2 {
-            let auth = XOAuth2 {
-                response: Some(xoauth2_response(&creds.username, &creds.password)),
-            };
-            tokio::time::timeout(TIMEOUT, client.authenticate("XOAUTH2", auth)).await
+            let response = xoauth2_response(&creds.username, &creds.password);
+            tokio::time::timeout(TIMEOUT, client.authenticate("XOAUTH2", response.as_bytes())).await
         } else {
-            tokio::time::timeout(TIMEOUT, client.login(&creds.username, creds.password.as_str())).await
+            let cmd = Command::new("LOGIN")
+                .string(&creds.username)
+                .string(creds.password.as_str());
+            tokio::time::timeout(TIMEOUT, client.run(&cmd))
+                .await
+                .map(|r| r.map(drop))
         };
         match login {
-            Ok(Ok(inner)) => Ok(Self { inner }),
+            Ok(Ok(())) => Ok(Self { inner: client }),
             Ok(Err(_)) => Err(fail("auth_failed")),
             Err(_) => Err(fail("unreachable")),
         }
     }
 
     pub async fn folders(&mut self) -> Result<Folders, Error> {
-        let names: Vec<async_imap::types::Name> =
-            timed(async { self.inner.list(Some(""), Some("*")).await?.try_collect().await }).await?;
+        let frames = timed(self.inner.run(&Command::new("LIST").string("").string("*"))).await?;
         let mut out = Folders {
             all: Vec::new(),
             drafts: None,
             sent: None,
         };
-        for n in &names {
-            if n.attributes().contains(&NameAttribute::NoSelect) {
+        for r in parsed(&frames) {
+            let Response::MailboxData(MailboxDatum::List(n)) = r else {
+                continue;
+            };
+            if n.name_attributes.contains(&NameAttribute::NoSelect) {
                 continue;
             }
-            let name = n.name().to_owned();
-            if n.attributes().contains(&NameAttribute::Drafts) {
+            let name = n.name.into_owned();
+            if n.name_attributes.contains(&NameAttribute::Drafts) {
                 out.drafts = Some(name.clone());
             }
-            if n.attributes().contains(&NameAttribute::Sent) {
+            if n.name_attributes.contains(&NameAttribute::Sent) {
                 out.sent = Some(name.clone());
             }
             out.all.push(name);
@@ -252,44 +321,52 @@ impl Session {
         if let Some(d) = self.folders().await?.drafts {
             return Ok(d);
         }
-        timed(self.inner.create("Drafts")).await?;
+        timed(self.inner.run(&Command::new("CREATE").string("Drafts"))).await?;
         Ok("Drafts".into())
+    }
+
+    /// Opens a folder read-only (`EXAMINE`): nothing in it is marked read.
+    async fn examine(&mut self, folder: &str) -> Result<(), Error> {
+        timed(self.inner.run(&Command::new("EXAMINE").string(folder)))
+            .await
+            .map(drop)
+            .map_err(|_| Error::field("folder", "unknown"))
     }
 
     /// Newest first, at most `limit`.
     pub async fn search(&mut self, q: &Query, limit: usize) -> Result<Vec<Summary>, Error> {
         let folder = q.folder.clone().unwrap_or_else(|| "INBOX".into());
         let criteria = criteria(q)?;
-        timed(self.inner.examine(&folder))
-            .await
-            .map_err(|_| Error::field("folder", "unknown"))?;
-        let mut uids: Vec<u32> = timed(self.inner.uid_search(&criteria))
-            .await?
-            .into_iter()
+        self.examine(&folder).await?;
+        let found = timed(self.inner.run(&criteria)).await?;
+        let mut uids: Vec<u32> = parsed(&found)
+            .filter_map(|r| match r {
+                Response::MailboxData(MailboxDatum::Search(uids)) => Some(uids),
+                _ => None,
+            })
+            .flatten()
             .collect();
         uids.sort_unstable_by_key(|u| std::cmp::Reverse(*u));
+        uids.dedup();
         uids.truncate(limit);
         if uids.is_empty() {
             return Ok(Vec::new());
         }
         let set = uids.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
-        let fetches: Vec<async_imap::types::Fetch> = timed(async {
-            self.inner
-                .uid_fetch(
-                    &set,
-                    "(UID FLAGS RFC822.SIZE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE MESSAGE-ID)])",
+        let fetch = Command::new("UID FETCH")
+            .atom(&set)
+            .atom("(UID FLAGS RFC822.SIZE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE MESSAGE-ID)])");
+        let frames = timed(self.inner.run(&fetch)).await?;
+        let mut out: Vec<Summary> = fetched(&frames)
+            .filter_map(|attrs| {
+                let uid = uid_of(&attrs)?;
+                parse::summary(
+                    &folder,
+                    uid,
+                    header_of(&attrs).unwrap_or_default(),
+                    seen(&attrs),
+                    message_size(&attrs),
                 )
-                .await?
-                .try_collect()
-                .await
-        })
-        .await?;
-        let mut out: Vec<Summary> = fetches
-            .iter()
-            .filter_map(|f| {
-                let uid = f.uid?;
-                let seen = f.flags().any(|fl| matches!(fl, async_imap::types::Flag::Seen));
-                parse::summary(&folder, uid, f.header().unwrap_or_default(), seen, f.size)
             })
             .collect();
         out.sort_by_key(|s| std::cmp::Reverse(s.uid));
@@ -298,60 +375,52 @@ impl Session {
 
     /// The whole message (without marking it read).
     pub async fn fetch(&mut self, folder: &str, uid: u32) -> Result<Vec<u8>, Error> {
-        timed(self.inner.examine(folder))
-            .await
-            .map_err(|_| Error::field("folder", "unknown"))?;
-        let sizes: Vec<async_imap::types::Fetch> = timed(async {
+        self.examine(folder).await?;
+        let id = uid.to_string();
+        let sizes = timed(
             self.inner
-                .uid_fetch(uid.to_string(), "(UID RFC822.SIZE)")
-                .await?
-                .try_collect()
-                .await
-        })
+                .run(&Command::new("UID FETCH").atom(&id).atom("(UID RFC822.SIZE)")),
+        )
         .await?;
-        let size = sizes
-            .iter()
-            .find(|f| f.uid == Some(uid))
-            .and_then(|f| f.size)
+        let size = fetched(&sizes)
+            .find(|attrs| uid_of(attrs) == Some(uid))
+            .and_then(|attrs| message_size(&attrs))
             .ok_or_else(|| Error::field("uid", "unknown"))?;
         if size as usize > MAX_MESSAGE {
             return Err(Error::field("uid", "too_large"));
         }
-        let bodies: Vec<async_imap::types::Fetch> = timed(async {
-            self.inner
-                .uid_fetch(uid.to_string(), "(UID BODY.PEEK[])")
-                .await?
-                .try_collect()
-                .await
-        })
-        .await?;
-        bodies
-            .iter()
-            .find(|f| f.uid == Some(uid))
-            .and_then(|f| f.body())
-            .map(<[u8]>::to_vec)
+        let cmd = Command::new("UID FETCH").atom(&id).atom("(UID BODY.PEEK[])");
+        let bodies = match tokio::time::timeout(TIMEOUT, self.inner.run(&cmd)).await {
+            Ok(Ok(frames)) => frames,
+            // The server sent more than it announced.
+            Ok(Err(Fault::TooLarge)) => return Err(Error::field("uid", "too_large")),
+            Ok(Err(_)) => return Err(fail("protocol")),
+            Err(_) => return Err(fail("unreachable")),
+        };
+        fetched(&bodies)
+            .find(|attrs| uid_of(attrs) == Some(uid))
+            .and_then(|attrs| body_of(&attrs).map(<[u8]>::to_vec))
             .ok_or_else(|| Error::field("uid", "unknown"))
     }
 
     /// Stores a message in a folder with the given flags (for example `(\Draft \Seen)`).
     pub async fn append(&mut self, folder: &str, flags: &str, raw: &[u8]) -> Result<(), Error> {
-        timed(self.inner.append(folder, Some(flags), None, raw)).await
+        let cmd = Command::new("APPEND").string(folder).atom(flags).literal(raw);
+        timed(self.inner.run(&cmd)).await.map(drop)
     }
 
     pub async fn mark_seen(&mut self, folder: &str, uid: u32) -> Result<(), Error> {
-        timed(self.inner.select(folder)).await?;
-        timed(async {
-            self.inner
-                .uid_store(uid.to_string(), "+FLAGS.SILENT (\\Seen)")
-                .await?
-                .try_collect::<Vec<_>>()
-                .await
-        })
-        .await?;
-        Ok(())
+        timed(self.inner.run(&Command::new("SELECT").string(folder))).await?;
+        let id = uid.to_string();
+        let cmd = Command::new("UID STORE")
+            .atom(&id)
+            .atom("+FLAGS.SILENT")
+            .atom("(\\Seen)");
+        timed(self.inner.run(&cmd)).await.map(drop)
     }
 
-    pub async fn logout(mut self) {
+    /// Says goodbye (LOGOUT) and closes the connection.
+    pub async fn logout(self) {
         let _ = tokio::time::timeout(TIMEOUT, self.inner.logout()).await;
     }
 }
@@ -371,7 +440,13 @@ pub fn days_ago(days: i64) -> time::Date {
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
+
     use super::*;
+
+    fn wire(q: &Query) -> String {
+        String::from_utf8(criteria(q).unwrap().wire("A1")).unwrap()
+    }
 
     #[test]
     fn criteria_are_quoted_and_refuse_line_breaks() {
@@ -383,23 +458,62 @@ mod tests {
             ..Default::default()
         };
         assert_eq!(
-            criteria(&q).unwrap_or_default(),
-            r#"FROM "ada@example.org" SUBJECT "say \"hi\"" SINCE 5-Mar-2026 UNSEEN"#
+            wire(&q),
+            "A1 UID SEARCH FROM \"ada@example.org\" SUBJECT \"say \\\"hi\\\"\" SINCE 5-Mar-2026 UNSEEN\r\n"
         );
-        assert_eq!(criteria(&Query::default()).unwrap_or_default(), "ALL");
+        assert_eq!(wire(&Query::default()), "A1 UID SEARCH ALL\r\n");
+        // Non-ASCII text: the UTF-8 charset, and the value as a literal (quoted strings are 7-bit).
         let utf8 = Query {
             text: Some("réunion".into()),
             ..Default::default()
         };
-        assert!(
-            criteria(&utf8)
-                .unwrap_or_default()
-                .starts_with("CHARSET UTF-8 TEXT")
-        );
-        let bad = Query {
-            text: Some("x\r\nA1 LOGOUT".into()),
+        assert_eq!(wire(&utf8), "A1 UID SEARCH CHARSET UTF-8 TEXT {8}\r\nréunion\r\n");
+        let header = Query {
+            header: Some(("X-Bragnan-Key".into(), "k-1".into())),
             ..Default::default()
         };
-        assert!(criteria(&bad).is_err());
+        assert_eq!(wire(&header), "A1 UID SEARCH HEADER X-Bragnan-Key \"k-1\"\r\n");
+        for bad in [
+            Query {
+                text: Some("x\r\nA1 LOGOUT".into()),
+                ..Default::default()
+            },
+            Query {
+                from: Some("x\ny".into()),
+                ..Default::default()
+            },
+            Query {
+                header: Some(("X-Key".into(), "a\rb".into())),
+                ..Default::default()
+            },
+            Query {
+                header: Some(("X Key".into(), "v".into())),
+                ..Default::default()
+            },
+            Query {
+                subject: Some("x".repeat(201)),
+                ..Default::default()
+            },
+        ] {
+            assert!(criteria(&bad).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn fetch_responses_give_the_uid_flags_size_header_and_body() {
+        let frame = wire::tests_frame(
+            b"* 3 FETCH (UID 12 FLAGS (\\Seen \\Answered) RFC822.SIZE 345 \
+              BODY[HEADER.FIELDS (FROM SUBJECT)] {18}\r\nSubject: Lunch\r\n\r\n)\r\n",
+        );
+        let attrs: Vec<_> = fetched(std::slice::from_ref(&frame)).collect();
+        assert_eq!(attrs.len(), 1);
+        assert_eq!(uid_of(&attrs[0]), Some(12));
+        assert_eq!(message_size(&attrs[0]), Some(345));
+        assert!(seen(&attrs[0]));
+        assert_eq!(header_of(&attrs[0]), Some(&b"Subject: Lunch\r\n\r\n"[..]));
+        let body = wire::tests_frame(b"* 1 FETCH (UID 4 BODY[] {5}\r\nHello)\r\n");
+        let attrs: Vec<_> = fetched(std::slice::from_ref(&body)).collect();
+        assert_eq!(body_of(&attrs[0]), Some(&b"Hello"[..]));
+        assert!(!seen(&attrs[0]));
     }
 }

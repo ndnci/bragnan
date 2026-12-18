@@ -389,6 +389,10 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
+- Email accounts talk IMAP through Bragnan's own small client instead of `async-imap`, which
+  pulled in the unmaintained `chrono`. Values are quoted or sent as literals (a password or a
+  search with accents included), line breaks in them are refused, a command reads at most 26 MB,
+  and bytes slipped in before a STARTTLS upgrade end the connection (ADR-0021).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
