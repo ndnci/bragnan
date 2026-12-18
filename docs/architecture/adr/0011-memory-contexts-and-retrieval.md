@@ -30,6 +30,15 @@ down or take over the worker that reads it.
   for semantic models. The defaults depend on the model family. A measured calibration in
   `instance_settings.router_calibration` overrides them (`bragnan eval calibrate --write`, see
   docs/operations/evaluation.md).
+- When the scores leave the choice open (two topics too close to call, or a message related to a
+  topic without reaching `attach`), the profile's light model settles it. It gets the message and
+  at most three contending topics (title and summary) and answers a topic's number or `new`. Any
+  other answer is ignored and the scores decide, as they do when it takes more than 2 seconds,
+  when the profile has no light model, or when the budget refuses the call. Its cost is recorded
+  like any other call. Clear matches and the earlier rules (choice, pin, name, continuation)
+  never ask it.
+- When the embedding model does not answer, routing falls back to words and judges them with the
+  thresholds of words, not those of the model.
 - An ambiguous match on a consequential request (one that would send, buy, delete or change
   something) makes the agent ask which subject is meant. Otherwise it picks the best match or opens
   a new context. The decision emits a `context.routed` event, which the interface shows as

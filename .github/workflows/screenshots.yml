@@ -94,6 +94,18 @@ jobs:
           cp docs/public/screenshots/*.png "$RUNNER_TEMP/screenshots/"
           # The static demo's recording (ADR-0047), published with the screens.
           cp apps/web/screenshots/.results/demo-data.json "$RUNNER_TEMP/screenshots/"
+      # The static demo built from this tree answers every screen from that recording: a screen
+      # whose reads were not recorded would show an error to every visitor of the demo.
+      - name: The demo with this recording
+        if: steps.reuse.outputs.done != 'true'
+        run: scripts/demo-test.sh "$RUNNER_TEMP/screenshots/demo-data.json"
+      - name: Demo traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-results
+          path: apps/web/demo-e2e/.results
+          retention-days: 7
       - name: Describe the capture
         run: |
           printf '{"tree": "%s"}\n' "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/screenshots/meta.json"

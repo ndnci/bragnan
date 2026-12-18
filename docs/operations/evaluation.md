@@ -52,7 +52,10 @@ or a forgotten fact came back, left rows behind or was learned again.
   (versions, vectors, mentions), and must not be learned again when heard once more.
 - **Topic router.** Each user has one conversation that moves through three true topics. The
   report gives pairwise precision, recall and F1 of the contexts the router created against the
-  true topics.
+  true topics, and the share of messages filed with their topic's majority. A second run gives
+  the same users six topics, three of them close to the first three (the bathroom after the
+  kitchen, a cycling race after a marathon, a mortgage after taxes): the cases where similarity
+  alone hesitates.
 - **Light or main model.** A hand-labelled multilingual sample of requests is checked against the
   rules that may send a request to a profile's light model. The report shows how many simple
   requests the light model takes (the possible saving) and how many action or complex requests
@@ -75,6 +78,28 @@ On a tie, it keeps the candidate closest to the defaults. `--write` stores the t
 `instance_settings.router_calibration` under the model's name, and only if they beat the
 defaults. Thresholds measured with the test double are never stored. Switching to another
 embedding model resets the calibration.
+
+## Held in CI
+
+The router may not get worse. On every pull request:
+
+- words only and the test double are held above floors set just under what they measure (they
+  are deterministic): `crates/evals/tests/router_floor.rs`;
+- the default local model, Multilingual E5 small, runs on the same conversations with the ONNX
+  Runtime of the server image (job **Topic router**): `crates/evals/tests/router_local_model.rs`.
+
+Measured on seed 7, five users (one per language):
+
+| Path | Distinct topics: F1 / accuracy | Close topics: F1 / accuracy |
+|---|---|---|
+| Words only | 0.429 / 0.333 | 0.231 / 0.167 |
+| Test double | 0.398 / 0.400 | 0.231 / 0.192 |
+| Multilingual E5 small | 0.528 / 0.717 | 0.299 / 0.417 |
+
+Words only keep a running conversation in its topic on purpose (`stay` is 0), so their figures
+stay low. Close topics are where the light model's arbitration helps (ADR-0011); it needs a
+real model, so it is not part of these runs. A change that routes better raises the floors in
+the same commit.
 
 ## Reading the figures
 

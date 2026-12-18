@@ -1030,7 +1030,8 @@
       "instance_daily_limit": "Esta instancia envió 10 apps al catálogo en las últimas 24 horas, el máximo diario. Inténtalo más tarde.",
       "instance_pending_limit": "10 apps de esta instancia ya esperan revisión. Inténtalo cuando algunas estén revisadas."
     },
-    "payload_too_large": "Supera el tamaño permitido."
+    "payload_too_large": "Supera el tamaño permitido.",
+    "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
   },
   "run": {
     "you": "Tú",

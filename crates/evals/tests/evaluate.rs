@@ -18,6 +18,7 @@ fn small() -> Spec {
         users: 3,
         facts_per_user: 6,
         noise_per_user: 6,
+        ..Spec::default()
     }
 }
 

@@ -1030,7 +1030,8 @@
       "instance_daily_limit": "Questa istanza ha inviato 10 app al catalogo nelle ultime 24 ore, il massimo giornaliero. Riprova più tardi.",
       "instance_pending_limit": "10 app di questa istanza sono già in attesa di revisione. Riprova quando alcune saranno esaminate."
     },
-    "payload_too_large": "Supera la dimensione consentita."
+    "payload_too_large": "Supera la dimensione consentita.",
+    "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
   },
   "run": {
     "you": "Tu",
