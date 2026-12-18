@@ -75,7 +75,33 @@
     "approvals": "En attente de votre réponse",
     "notifications": "Notifications",
     "empty": "Rien de nouveau.",
-    "markAll": "Tout marquer comme lu"
+    "markAll": "Tout marquer comme lu",
+    "openUnread": "{name}, {count, plural, =0 {rien de nouveau} one {# non lu} other {# non lus}}",
+    "unreadItem": "Non lu : {title}",
+    "markOneHint": "Marque ce message comme lu",
+    "markRead": "Marquer ce sujet comme lu",
+    "themes": {
+      "approvals": "En attente de vous",
+      "reminders": "Rappels",
+      "tasks": "Tâches",
+      "people": "Personnes",
+      "files": "Fichiers",
+      "apps": "Applications",
+      "system": "Administration",
+      "general": "Autres"
+    },
+    "delivery": {
+      "label": "Comment ces messages vous parviennent",
+      "immediate": "Tout de suite",
+      "digest": "Résumé du jour",
+      "silent": "Silencieux",
+      "digestAt": "Résumé du jour à {hour}",
+      "immediateInfo": "Chaque message arrive dès qu'il est là, aussi sur ce téléphone et vos messageries. Les heures calmes restent respectées.",
+      "digestInfo": "Un seul message par jour à {hour} avec toutes les nouveautés, au lieu d'un par événement.",
+      "silentInfo": "Gardés dans cette boîte seulement : aucune notification sur ce téléphone, vos messageries ou par e-mail.",
+      "earlier": "Une heure plus tôt",
+      "later": "Une heure plus tard"
+    }
   },
   "tasks": {
     "add": "Ajouter une tâche",

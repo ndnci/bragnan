@@ -75,7 +75,33 @@
     "approvals": "In attesa della tua risposta",
     "notifications": "Notifiche",
     "empty": "Niente di nuovo.",
-    "markAll": "Segna tutto come letto"
+    "markAll": "Segna tutto come letto",
+    "openUnread": "{name}, {count, plural, =0 {niente di nuovo} one {# da leggere} other {# da leggere}}",
+    "unreadItem": "Da leggere: {title}",
+    "markOneHint": "Segna questo messaggio come letto",
+    "markRead": "Segna questo argomento come letto",
+    "themes": {
+      "approvals": "In attesa di te",
+      "reminders": "Promemoria",
+      "tasks": "Attività",
+      "people": "Persone",
+      "files": "File",
+      "apps": "App",
+      "system": "Amministrazione",
+      "general": "Altro"
+    },
+    "delivery": {
+      "label": "Come ti arrivano questi messaggi",
+      "immediate": "Subito",
+      "digest": "Riepilogo",
+      "silent": "Silenzioso",
+      "digestAt": "Riepilogo giornaliero alle {hour}",
+      "immediateInfo": "Ogni messaggio arriva appena c'è, anche su questo telefono e nelle chat. Le ore di silenzio restano valide.",
+      "digestInfo": "Un solo messaggio al giorno alle {hour} con tutte le novità, invece di uno per evento.",
+      "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail.",
+      "earlier": "Un'ora prima",
+      "later": "Un'ora dopo"
+    }
   },
   "tasks": {
     "add": "Aggiungi un’attività",
