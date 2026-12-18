@@ -1186,6 +1186,118 @@ export interface paths {
         patch: operations["updateBudget"];
         trace?: never;
     };
+    "/api/v1/calendar/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCalendarAccounts"];
+        put?: never;
+        post: operations["createCalendarAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/accounts/oauth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startCalendarOAuth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteCalendarAccount"];
+        options?: never;
+        head?: never;
+        patch: operations["updateCalendarAccount"];
+        trace?: never;
+    };
+    "/api/v1/calendar/accounts/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["syncCalendarAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/calendars/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateCalendar"];
+        trace?: never;
+    };
+    "/api/v1/calendar/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCalendarEvents"];
+        put?: never;
+        post: operations["createCalendarEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/events/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCalendarEvent"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteCalendarEvent"];
+        options?: never;
+        head?: never;
+        patch: operations["updateCalendarEvent"];
+        trace?: never;
+    };
     "/api/v1/channels/telegram/webhook": {
         parameters: {
             query?: never;
@@ -5911,6 +6023,157 @@ export interface components {
             budgets: components["schemas"]["BudgetDto"][];
             currency: string;
         };
+        CalendarAccount: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: int32 */
+            failures: number;
+            /** Format: uuid */
+            id: string;
+            /** @description `local`, `google`, `microsoft`, `caldav` or `ics`. */
+            kind: string;
+            label: string;
+            /** Format: date-time */
+            next_sync_at: string;
+            /** @description Who the person is at Google or Microsoft, while the sign-in exists. */
+            oauth_account?: string | null;
+            /**
+             * @description `ok`, or the last sync's problem (`auth_failed`, `unreachable`, `needs_sign_in`, `not_allowed`,
+             *     `not_calendar`, `too_large`, `protocol`).
+             */
+            status: string;
+            /** Format: date-time */
+            synced_at?: string | null;
+            /** @description CalDAV: the server address given (ICS addresses are never returned). */
+            url?: string | null;
+            username?: string | null;
+        };
+        CalendarAccountUpdate: {
+            label?: string | null;
+            /** @description CalDAV: a new password, checked before it is kept. */
+            password?: string | null;
+        };
+        CalendarAccounts: {
+            /** @description The person's own calendar comes first. */
+            accounts: components["schemas"]["CalendarAccount"][];
+            calendars: components["schemas"]["CalendarInfo"][];
+            providers: components["schemas"]["CalendarProviders"];
+        };
+        CalendarEvent: {
+            all_day: boolean;
+            /** Format: uuid */
+            calendar_id: string;
+            description?: string | null;
+            /** @description Timed events: RFC 3339. All-day events: the day after the last day. */
+            end: string;
+            /** Format: uuid */
+            id: string;
+            location?: string | null;
+            /** @description The repeat rule (RFC 5545), for a series. */
+            rrule?: string | null;
+            /** @description Timed events: RFC 3339. All-day events: `YYYY-MM-DD`. */
+            start: string;
+            time_zone?: string | null;
+            title: string;
+        };
+        CalendarEventBody: {
+            all_day?: boolean;
+            /**
+             * Format: uuid
+             * @description Required to create; ignored when changing.
+             */
+            calendar_id?: string | null;
+            description?: string | null;
+            /** @description Timed: RFC 3339. All day: the day after the last day (`YYYY-MM-DD`). */
+            end: string;
+            location?: string | null;
+            repeat?: components["schemas"]["CalendarRepeat"] | null;
+            /** @description Timed: RFC 3339. All day: `YYYY-MM-DD`. */
+            start: string;
+            /** @description IANA zone of a timed event (its wall clock when it repeats). */
+            time_zone?: string | null;
+            title: string;
+        };
+        CalendarInfo: {
+            /** Format: uuid */
+            account_id: string;
+            /** @description `#rrggbb`, or none (the interface picks one). */
+            color?: string | null;
+            /** Format: uuid */
+            id: string;
+            is_primary: boolean;
+            name: string;
+            /** @description Shown in the calendar (and given to the agent). */
+            shown: boolean;
+            time_zone?: string | null;
+            /** @description Events can be created, changed and deleted here. */
+            writable: boolean;
+        };
+        CalendarOAuthStart: {
+            /**
+             * Format: uuid
+             * @description Sign an existing account in again.
+             */
+            account_id?: string | null;
+            /** @description A name for a new account (the address signed in by default). */
+            label?: string;
+            /** @description `google` or `microsoft`. */
+            provider: string;
+        };
+        /** @description One occurrence in a range: a single event, or one of a series. */
+        CalendarOccurrence: {
+            all_day: boolean;
+            /** Format: uuid */
+            calendar_id: string;
+            description?: string | null;
+            /** Format: date-time */
+            end: string;
+            end_date?: string | null;
+            /**
+             * Format: uuid
+             * @description The event (for a series: the series; changing it changes every occurrence).
+             */
+            event_id: string;
+            location?: string | null;
+            /** @description One of a series. */
+            recurring: boolean;
+            /**
+             * Format: date-time
+             * @description Instants (UTC). For an all-day event: midnight UTC of `start_date` and `end_date`.
+             */
+            start: string;
+            /** @description All-day events: the first day and the day after the last (`YYYY-MM-DD`). */
+            start_date?: string | null;
+            /** @description `confirmed` or `tentative`. */
+            status: string;
+            /** @description The zone the event was written in. */
+            time_zone?: string | null;
+            title: string;
+            /** @description It can be changed and deleted. */
+            writable: boolean;
+        };
+        CalendarProviders: {
+            /** @description Sign-in with Google is set up by the administrator. */
+            google: boolean;
+            /** @description Sign-in with Microsoft is set up by the administrator. */
+            microsoft: boolean;
+        };
+        CalendarRange: {
+            /** @description The range held too many events: narrow it. */
+            cut: boolean;
+            occurrences: components["schemas"]["CalendarOccurrence"][];
+        };
+        /**
+         * @description How a new event repeats.
+         * @enum {string}
+         */
+        CalendarRepeat: "daily" | "weekly" | "monthly" | "yearly";
+        CalendarUpdate: {
+            /** @description `#rrggbb`. */
+            color?: string | null;
+            /** @description Shown in the calendar views (and read by the assistant). */
+            shown?: boolean | null;
+        };
         /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
         CapabilitiesDto: {
             chat: boolean;
@@ -7355,6 +7618,17 @@ export interface components {
             user_id?: string | null;
             /** Format: uuid */
             workspace_id?: string | null;
+        };
+        NewCalendarAccount: {
+            /** @description `caldav` or `ics` (Google and Outlook sign in through `/calendar/accounts/oauth`). */
+            kind: string;
+            label?: string;
+            /** @description CalDAV only (an app password at iCloud and Fastmail). Never returned. */
+            password?: string | null;
+            /** @description CalDAV: the server, the principal or a calendar address. ICS: the link (kept secret). */
+            url: string;
+            /** @description CalDAV only. */
+            username?: string | null;
         };
         NewChatCode: {
             /** @description `telegram` or `whatsapp`. */
@@ -12170,6 +12444,469 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCalendarAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarAccounts"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createCalendarAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewCalendarAccount"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarAccount"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startCalendarOAuth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarOAuthStart"];
+            };
+        };
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteCalendarAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateCalendarAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarAccountUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarAccount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    syncCalendarAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account, with the outcome in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarAccount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateCalendar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarInfo"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCalendarEvents: {
+        parameters: {
+            query: {
+                /** @description Start of the range (RFC 3339). */
+                from: string;
+                /** @description End of the range (RFC 3339), at most 400 days after `from`. */
+                to: string;
+                /** @description Only these calendars (comma separated), shown or not; the shown ones by default. */
+                calendars?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarRange"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createCalendarEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarEventBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCalendarEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteCalendarEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateCalendarEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarEventBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
