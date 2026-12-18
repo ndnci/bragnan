@@ -56,23 +56,26 @@ pub struct Subject {
     #[serde(with = "time::serde::rfc3339::option")]
     pub last_at: Option<OffsetDateTime>,
     pub last_title: Option<String>,
+    /// The start of the latest message's text, for a preview line.
+    pub last_body: Option<String>,
 }
 
 const SELECT: &str = "SELECT s.id, s.key, COALESCE(a.name, s.name) AS name, a.id AS automation_id, a.purpose,
         s.delivery, s.digest_hour,
         (SELECT count(*) FROM notifications n WHERE n.subject_id = s.id AND n.read_at IS NULL) AS unread,
         (SELECT count(*) FROM notifications n WHERE n.subject_id = s.id) AS total,
-        l.created_at AS last_at, l.title AS last_title
+        l.created_at AS last_at, l.title AS last_title, left(l.body, 200) AS last_body
     FROM subjects s
     LEFT JOIN automations a ON a.id::text = substr(s.key, 12) AND s.key LIKE 'automation:%'
-    LEFT JOIN LATERAL (SELECT n.title, n.created_at FROM notifications n WHERE n.subject_id = s.id
+    LEFT JOIN LATERAL (SELECT n.title, n.body, n.created_at FROM notifications n WHERE n.subject_id = s.id
                        ORDER BY n.created_at DESC LIMIT 1) l ON true
     WHERE s.user_id = app_user()";
 
-/// The caller's subjects that hold messages, the most recent first.
+/// The caller's subjects that hold messages (and Reminders once a reminder is set), the most
+/// recent first.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Subject>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "{SELECT} AND EXISTS (SELECT 1 FROM notifications n WHERE n.subject_id = s.id)
+        "{SELECT} AND (EXISTS (SELECT 1 FROM notifications n WHERE n.subject_id = s.id) OR s.key = 'reminders')
          ORDER BY l.created_at DESC NULLS LAST, s.id LIMIT 300"
     )))
     .fetch_all(&mut **tx)

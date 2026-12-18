@@ -28485,6 +28485,13 @@
             ],
             "format": "date-time"
           },
+          "last_body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The start of the latest message's text, for a preview line."
+          },
           "last_title": {
             "type": [
               "string",

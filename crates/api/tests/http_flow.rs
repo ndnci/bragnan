@@ -2568,6 +2568,15 @@ async fn subjects_and_reminders_belong_to_their_person() {
     // A reminder is not listed with the automations' own fields changed: it keeps its purpose.
     let (_, _, automations) = ada("GET", "/api/v1/automations", Value::Null).await;
     assert_eq!(automations[0]["purpose"], "reminder");
+    // The inbox shows where it is from the first reminder on, before it goes off.
+    let (_, _, subjects) = ada("GET", "/api/v1/subjects", Value::Null).await;
+    let keys: Vec<&str> = subjects
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s["key"].as_str().unwrap())
+        .collect();
+    assert_eq!(keys, ["general", "reminders"]);
 
     // Another account sees none of it and cannot change it.
     let (_, _, ws) = ada(

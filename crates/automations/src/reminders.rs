@@ -185,6 +185,15 @@ pub async fn create(
     .await
     .map_err(db_err)?;
     let a = crate::create_for(tx, &d, by_agent, now, Purpose::Reminder).await?;
+    // The inbox shows the Reminders subject, with what is coming, from the first reminder on.
+    sqlx::query(
+        "INSERT INTO subjects (id, tenant_id, user_id, key) VALUES ($1, app_tenant(), app_user(), 'reminders')
+         ON CONFLICT (user_id, key) DO NOTHING",
+    )
+    .bind(Uuid::now_v7())
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     get(tx, a.id).await
 }
 

@@ -8921,6 +8921,8 @@ export interface components {
             key: string;
             /** Format: date-time */
             last_at?: string | null;
+            /** @description The start of the latest message's text, for a preview line. */
+            last_body?: string | null;
             last_title?: string | null;
             /** @description The automation's name (automation subjects only; themes are named by the interface). */
             name?: string | null;
