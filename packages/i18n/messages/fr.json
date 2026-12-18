@@ -249,6 +249,7 @@
       "members": "Membres",
       "audit": "Journal d’audit",
       "addresses": "Mes adresses",
+      "domains": "Domaines",
       "addressDomain": "Domaine des adresses",
       "apps": "Apps"
     },
@@ -987,7 +988,16 @@
       "catalog_bad_signature": "La signature du catalogue d'apps n'est pas valide : rien n'a été installé.",
       "catalog_mismatch": "Le paquet reçu diffère de ce qu'annonçait le catalogue : rien n'a été installé.",
       "catalog_refused": "Le catalogue d'apps l'a refusée.",
-      "catalog_off": "Aucun catalogue d'apps n'est configuré sur cette instance."
+      "catalog_off": "Aucun catalogue d'apps n'est configuré sur cette instance.",
+      "ip_address": "Une adresse IP ne peut pas être un domaine ici.",
+      "wildcard": "Ajoutez chaque nom séparément : pas de joker.",
+      "not_public": "Indiquez un domaine complet, comme mondomaine.com.",
+      "is_main": "C'est le domaine principal.",
+      "not_verified": "Vérifiez d'abord le domaine.",
+      "use_domains": "Choisissez le domaine principal dans Domaines.",
+      "mail_domain_set": "Les adresses des personnes sont déjà sur un autre domaine.",
+      "in_cloud": "Votre compte d'hébergement gère les domaines.",
+      "not_automatic": "Bragnan ne peut pas le faire lui-même ici : suivez les étapes indiquées."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -4616,7 +4626,8 @@
         "downloading": "Téléchargement de la nouvelle version",
         "starting": "Démarrage et vérification qu’elle répond",
         "going_back": "Elle n’a pas démarré : retour à la version précédente"
-      }
+      },
+      "mainDomain": "Faire de {domain} le domaine principal"
     }
   },
   "avatar": {
@@ -5164,7 +5175,13 @@
       "workspace_create": "A créé un espace",
       "workspace_member_left": "A quitté un espace",
       "workspace_member_removed": "A retiré un membre d’un espace",
-      "workspace_member_role": "A changé le rôle d’un membre"
+      "workspace_member_role": "A changé le rôle d’un membre",
+      "admin_domains_add": "A ajouté un domaine",
+      "admin_domains_verify": "A vérifié un domaine",
+      "admin_domains_mail": "A choisi un domaine pour les e-mails",
+      "admin_domains_main": "A changé le domaine principal",
+      "admin_domains_platform": "A servi un domaine sur la plateforme d'hébergement",
+      "admin_domains_remove": "A retiré un domaine"
     },
     "areas": {
       "admin": "l’administration",
@@ -5225,6 +5242,7 @@
       "providerRefused": "Les réglages du fournisseur ont été refusés.",
       "domain": "Domaine",
       "domainHelp": "Un domaine qui vous appartient. Un sous-domaine comme mail.example.com garde vos autres e-mails à part.",
+      "domainChoicesHelp": "Un des domaines vérifiés de ce Bragnan (Administration, Domaines), ou un autre domaine qui vous appartient. Un sous-domaine comme mail.example.com garde vos autres e-mails à part.",
       "receiving": "Recevoir aussi les e-mails",
       "receivingHelp": "L’enregistrement MX du domaine pointera vers le fournisseur. Laissez désactivé si le domaine reçoit déjà des e-mails ailleurs.",
       "create": "Configurer",
@@ -5358,6 +5376,138 @@
         "next": "Page suivante",
         "last": "Dernière page"
       }
+    }
+  },
+  "domains": {
+    "others": "Autres domaines",
+    "othersIntro": "Des domaines qui ouvrent aussi ce Bragnan. Chacun est prouvé par son DNS, puis envoie les visiteurs vers le domaine principal.",
+    "cloud": "Votre compte d'hébergement gère les domaines de cette instance : ajoutez-les et choisissez le principal là-bas.",
+    "openCloud": "Ouvrir les domaines de votre compte",
+    "add": "Ajouter un domaine",
+    "none": "Aucun autre domaine pour l'instant.",
+    "list": "Domaines",
+    "mainTitle": "Domaine principal",
+    "mainIntro": "L'adresse de ce Bragnan : la connexion, les clés d'accès, les liens des e-mails et les adresses qu'appellent les autres services l'utilisent.",
+    "mainInfo": "Chaque autre domaine vérifié envoie ses visiteurs ici, sur la même page.",
+    "mainBadge": "Principal",
+    "serving": {
+      "caddy": "Caddy, devant ce serveur, obtient un certificat pour un domaine vérifié à sa première visite.",
+      "platform": "Bragnan ajoute un domaine vérifié à {platform} quand vous le demandez ; {platform} redémarre alors Bragnan.",
+      "platformManual": "Ajoutez vous-même un domaine vérifié au service web de Bragnan dans {platform} (connectez {platform} dans Mises à jour pour que Bragnan le fasse, quand c'est possible).",
+      "manual": "Votre propre proxy inverse sert ce serveur : une fois un domaine vérifié, ajoutez-le aussi là-bas."
+    },
+    "status": {
+      "pending": "En attente du DNS",
+      "pendingInfo": "Ses enregistrements ne sont pas encore visibles. Créez-les, puis vérifiez à nouveau.",
+      "verified": "Vérifié",
+      "verifiedInfo": "Il est à vous et mène à ce serveur : il ouvre ce Bragnan.",
+      "failing": "En échec",
+      "failingInfo": "Il était vérifié, et ses enregistrements ne mènent plus à ce serveur. Il est vérifié chaque jour."
+    },
+    "forMail": "E-mail",
+    "forMailInfo": "Les adresses des personnes sont sur ce domaine.",
+    "onPlatform": "Sur {platform}",
+    "onPlatformInfo": "La plateforme d'hébergement sert ce domaine.",
+    "problem": {
+      "missing": "Le DNS ne montre pas encore cet enregistrement. Créez-le chez votre hébergeur DNS ; un nouvel enregistrement peut mettre de quelques minutes à une journée à être visible partout.",
+      "wrong_value": "Le DNS montre une autre valeur ici. Remplacez-la par la valeur indiquée.",
+      "lookup_failed": "Le DNS n'a pas pu être interrogé à l'instant. Vos enregistrements n'y sont pour rien : vérifiez à nouveau dans une minute.",
+      "main_unresolved": "Le domaine principal n'a pas encore d'adresse publique : il n'y a rien vers quoi pointer. Donnez d'abord à ce Bragnan un domaine principal public.",
+      "other": "Les enregistrements ne sont pas encore corrects."
+    },
+    "problemShort": {
+      "missing": "Absent",
+      "wrong_value": "Mauvaise valeur",
+      "lookup_failed": "Non vérifié",
+      "main_unresolved": "Pas d'adresse",
+      "other": "Incorrect"
+    },
+    "checked": "Vérifié {when}",
+    "showRecords": "Enregistrements DNS",
+    "checkNow": "Vérifier maintenant",
+    "platform": {
+      "title": "Le servir sur {platform}",
+      "message": "Bragnan ajoute {domain} à son service web sur {platform}, qui redémarre alors Bragnan : il est absent une minute ou deux.",
+      "confirm": "Ajouter et redémarrer",
+      "done": "Demandé. Bragnan revient dans une minute ou deux.",
+      "button": "Servir sur {platform}"
+    },
+    "useForMail": "Utiliser pour les e-mails",
+    "makeMain": "En faire le domaine principal",
+    "remove": {
+      "title": "Retirer le domaine ?",
+      "message": "{domain} n'ouvrira plus ce Bragnan. Ses enregistrements DNS pourront être supprimés ensuite.",
+      "mail": "Les adresses des personnes sont sur ce domaine : elles continuent de fonctionner tant que ses enregistrements e-mail restent.",
+      "platform": "{platform} cesse de le servir et redémarre Bragnan.",
+      "confirm": "Retirer",
+      "done": "Le domaine a été retiré.",
+      "button": "Retirer"
+    },
+    "steps": {
+      "name": "Saisissez le domaine.",
+      "records": "Créez les enregistrements indiqués chez votre hébergeur DNS (là où vous avez acheté le domaine, ou Cloudflare…).",
+      "check": "Vérifiez : dès qu'ils sont visibles, le domaine ouvre ce Bragnan."
+    },
+    "name": "Domaine",
+    "nameHelp": "Un domaine ou sous-domaine qui vous appartient, comme mondomaine.com ou ia.mondomaine.com. Pas d'adresse IP, pas de joker.",
+    "continue": "Continuer",
+    "recordsIntro": "Créez ces enregistrements pour {domain} chez votre hébergeur DNS, puis vérifiez.",
+    "ownershipTitle": "1. Prouver qu'il est à vous",
+    "ownershipHelp": "Un enregistrement TXT avec un code que vous seul connaissez. Personne d'autre ne peut ajouter votre domaine à ce Bragnan.",
+    "reachTitle": "2. Le faire pointer vers ce serveur",
+    "reachHelp": "Les mêmes adresses que {main} ou, pour un sous-domaine, un alias (CNAME) vers {main}.",
+    "reachUnknown": "{main} n'a pas d'adresse publique, la valeur ne peut donc pas être indiquée : donnez d'abord à ce Bragnan un domaine principal public.",
+    "propagation": "Votre hébergeur DNS peut afficher le nom sans le domaine à la fin (seulement _bragnan, ou @ pour le domaine lui-même).",
+    "verifiedTitle": "Le domaine est vérifié",
+    "next": {
+      "caddy": "Il ouvre ce Bragnan dès maintenant : la première visite obtient son certificat, puis il envoie les visiteurs vers le domaine principal.",
+      "platform": "Servez-le sur {platform} avec le bouton à côté : {platform} le dirige alors vers Bragnan.",
+      "manualPlatform": "Ajoutez-le au service web de Bragnan dans {platform}, en HTTPS.",
+      "manualProxy": "Envoyez-le vers l'application web de Bragnan dans votre proxy inverse, comme le domaine principal.",
+      "manualCertificate": "Donnez-lui un certificat là-bas (la plupart des proxys le font d'eux-mêmes).",
+      "manualRedirect": "Bragnan envoie alors ses visiteurs vers {main}, sur la même page."
+    },
+    "purpose": {
+      "ownership": "Propriété",
+      "address": "Adresse de ce serveur",
+      "alias": "Alias du domaine principal"
+    },
+    "alternative": "Ou",
+    "aliasInfo": "À la place des adresses, pour un sous-domaine seulement : un domaine lui-même (mondomaine.com) ne peut pas avoir d'alias.",
+    "found": "Trouvé",
+    "foundInfo": "Le DNS public montre cet enregistrement comme il faut.",
+    "type": "Type",
+    "recordName": "Nom",
+    "value": "Valeur",
+    "serverAddress": "l'adresse publique de ce serveur",
+    "observed": "Vu maintenant",
+    "explain": {
+      "ownership": "Prouve que vous contrôlez le DNS du domaine. Il peut rester ; il n'est plus nécessaire une fois le domaine vérifié.",
+      "address": "Envoie le domaine vers ce serveur. Ne gardez que ces adresses : une autre enverrait une partie des visiteurs ailleurs.",
+      "alias": "Envoie le sous-domaine là où va le domaine principal, même si son adresse change."
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "main": {
+      "title": "Faire de {domain} le domaine principal",
+      "intro": "{domain} devient l'adresse de ce Bragnan, à la place de {main}.",
+      "passkeys": "Les clés d'accès sont liées à un domaine : chacun se connecte une fois avec son mot de passe ou un autre moyen, puis ajoute à nouveau une clé d'accès.",
+      "signIn": "Les applications de connexion enregistrées chez Google, Microsoft, Dropbox ou un fournisseur d'authentification unique ont besoin de cette nouvelle adresse de retour :",
+      "webhooks": "Les adresses données à d'autres services (webhooks, fournisseurs d'e-mail) passent au nouveau domaine.",
+      "former": "{main} reste un domaine vérifié et envoie ses visiteurs vers le nouveau : les anciens liens continuent de fonctionner.",
+      "confirmTitle": "Faire de {domain} le domaine principal ?",
+      "confirm": "En faire le domaine principal",
+      "platformStarted": "{platform} redémarre Bragnan sur {domain}. Connectez-vous là-bas dans quelques minutes.",
+      "manualTitle": "Bragnan ne peut pas le changer lui-même ici. Pour le faire :",
+      "manualPlatform": "Dans {platform}, donnez ce domaine au service web de Bragnan, et définissez :",
+      "manualEnv": "Là où sont les réglages de Bragnan (le fichier .env à côté de compose.yml, ou les variables de votre plateforme), définissez :",
+      "manualProxy": "Envoyez {domain} vers l'application web de Bragnan dans votre proxy inverse, avec un certificat.",
+      "manualRestart": "Redémarrez Bragnan (docker compose up -d), puis ouvrez la nouvelle adresse.",
+      "signInAgain": "Déconnectez-vous puis reconnectez-vous pour faire ceci : votre compte n'a pas de mot de passe à saisir.",
+      "starting": "Demande du changement…",
+      "password": "Votre mot de passe",
+      "passwordWhy": "Changer l'adresse de Bragnan le redémarre : votre mot de passe est demandé à nouveau.",
+      "start": "En faire le domaine principal"
     }
   }
 }

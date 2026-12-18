@@ -2524,6 +2524,102 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("domains: add one with its DNS records, check it, use it for email, make it the main domain and remove it", async () => {
+  // The stand-in resolver (fake-relaynest.mjs) publishes what an administrator would create at
+  // their DNS host; the main domain (localhost here) has a public address there.
+  const publish = async (type: string, name: string, value: string) => {
+    const res = await fetch(`http://127.0.0.1:${process.env.RELAYNEST_PORT ?? "18101"}/dns-publish`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ type, name, value }),
+    });
+    expect(res.status).toBe(204);
+  };
+  await publish("A", "localhost", "203.0.113.10");
+
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Domains" }).click();
+  await expect(dialog.getByTestId("main-domain")).toContainText("localhost");
+  await expect(dialog.getByText("No other domain yet.")).toBeVisible();
+
+  // Adding: the name, then the records to create, each with what it is for.
+  await dialog.getByRole("button", { name: "Add a domain" }).click();
+  const add = page.getByRole("dialog", { name: "Add a domain" });
+  await add.getByLabel(/^Domain/).fill("203.0.113.5");
+  await add.getByRole("button", { name: "Continue" }).click();
+  await expect(add.getByText("An IP address cannot be a domain here.")).toBeVisible();
+  await add.getByLabel(/^Domain/).fill("WWW.Example.test");
+  await add.getByRole("button", { name: "Continue" }).click();
+  const ownership = add.getByTestId("domain-record-ownership-TXT");
+  await expect(ownership).toContainText("_bragnan.www.example.test");
+  const token = (await ownership.getByText(/^bragnan-verification=/).textContent()) ?? "";
+  expect(token).toMatch(/^bragnan-verification=[0-9a-f]{32}$/);
+  const address = add.getByTestId("domain-record-address-A");
+  await expect(address).toContainText("203.0.113.10");
+  await page.screenshot({ path: "e2e/.results/domains-records.png" });
+
+  // Nothing is published yet: each record says so, and why.
+  await add.getByRole("button", { name: "Check now" }).click();
+  await expect(ownership).toContainText("Missing");
+  await expect(address).toContainText("Missing");
+  await expect(add.getByRole("status")).toContainText("The DNS does not show this record yet.");
+
+  // Published: verified, and what happens next on this installation (Caddy, by the manager).
+  await publish("TXT", "_bragnan.www.example.test", token);
+  await publish("A", "www.example.test", "203.0.113.10");
+  await add.getByRole("button", { name: "Check now" }).click();
+  await expect(ownership).toContainText("Found");
+  await expect(address).toContainText("Found");
+  await expect(add.getByText("The domain is verified", { exact: true })).toBeVisible();
+  await expect(add.getByText(/the first visit gets its certificate/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(add).toHaveCount(0);
+  const row = dialog.getByTestId("domain-www.example.test");
+  await expect(row).toContainText("Verified");
+
+  // For email: the email domain's assistant offers it.
+  await row.getByRole("button", { name: "Use for email" }).click();
+  await dialog.getByRole("button", { name: "Set up the domain" }).click();
+  const setup = page.getByRole("dialog", { name: "Set up the domain" });
+  await expect(setup.getByLabel(/^Domain/)).toHaveValue("www.example.test");
+  await page.keyboard.press("Escape");
+  await expect(setup).toHaveCount(0);
+  await dialog.getByRole("tab", { name: "Domains" }).click();
+  await expect(row).toContainText("Email");
+
+  // The main domain: its consequences first, then the password, then the manager's job.
+  await row.getByRole("button", { name: "Make it the main domain" }).click();
+  const confirm = page.getByRole("dialog", { name: "Make www.example.test the main domain?" });
+  await expect(confirm).toContainText("Passkeys belong to a domain");
+  await expect(confirm).toContainText("https://www.example.test/api/v1/auth/oidc/callback");
+  await expect(confirm).toContainText("localhost stays as a verified domain");
+  await confirm.getByRole("button", { name: "Make it the main domain" }).click();
+  const change = page.getByRole("dialog", { name: "Make www.example.test the main domain", exact: true });
+  const typed = change.getByLabel("Your password");
+  if (await typed.isVisible()) {
+    await typed.fill(password);
+    await change.getByRole("button", { name: "Make it the main domain" }).click();
+  }
+  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(change).toHaveCount(0);
+
+  // Removing asks first, in a Bragnan window.
+  await row.getByRole("button", { name: "Remove" }).click();
+  const remove = page.getByRole("dialog", { name: "Remove the domain?" });
+  await expect(remove).toContainText("People's addresses are on this domain");
+  await remove.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(row).toHaveCount(0);
+  await expect(dialog.getByText("No other domain yet.")).toBeVisible();
+
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("addresses: the domain and its DNS records, then an address, a temporary one, a message read and one sent", async () => {
   // Administration: Relaynest (the stand-in) is there; the domain is set up with its provider.
   await openAccount("Administration");

@@ -39,6 +39,7 @@ import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
 import { AddressesAdmin } from "./AddressesAdmin";
+import { DomainsSettings } from "./DomainsSettings";
 import { MyAddresses } from "./MyAddresses";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
@@ -80,6 +81,7 @@ export const sections: Record<string, React.ComponentType> = {
   apps: AppsSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
+  domains: DomainsSettings,
   addressDomain: AddressesAdmin,
   server: ServerSettings,
   updates: UpdatesSettings,

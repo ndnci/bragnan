@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   Alert,
+  Autocomplete,
   Anchor,
   Button,
   CopyButton,
@@ -78,7 +79,7 @@ export function AddressesAdmin() {
           <li>{t("steps.records")}</li>
         </ol>
         <FormModal opened={open} onClose={() => setOpen(false)} title={t("setUp")} size="lg">
-          <DomainForm providers={v.providers} onDone={() => setOpen(false)} />
+          <DomainForm providers={v.providers} choices={v.domain_choices} onDone={() => setOpen(false)} />
         </FormModal>
       </Card>
     );
@@ -106,7 +107,16 @@ function words(key: string) {
 /** The provider setting that turns receiving on, set by the form's own switch. */
 const RECEIVING = "receivingEnabled";
 
-function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: () => void }) {
+function DomainForm({
+  providers,
+  choices,
+  onDone,
+}: {
+  providers: MailProvider[];
+  /** The instance's verified domains and its main domain (Administration → Domains). */
+  choices: string[];
+  onDone: () => void;
+}) {
   const t = useTranslations("addresses.admin");
   const tc = useTranslations();
   const notify = useNotify();
@@ -114,7 +124,7 @@ function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: 
   const [key, setKey] = useState(providers[0]?.key ?? "");
   const provider = providers.find((p) => p.key === key);
   const [values, setValues] = useState<Values>(() => initial(provider));
-  const [domain, setDomain] = useState("");
+  const [domain, setDomain] = useState(choices[0] ?? "");
   const [receiving, setReceiving] = useState(true);
   const errs = fieldErrors(save.error, tc);
   const fields = (provider?.config_fields ?? []).filter((f) => f.key !== RECEIVING);
@@ -227,15 +237,28 @@ function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: 
           {t("providerRefused")} {errs.config}
         </Alert>
       )}
-      <TextInput
-        label={t("domain")}
-        description={t("domainHelp")}
-        placeholder="mail.example.com"
-        value={domain}
-        onChange={(e) => setDomain(e.currentTarget.value)}
-        error={errs.domain}
-        required
-      />
+      {choices.length > 0 ? (
+        <Autocomplete
+          label={t("domain")}
+          description={t("domainChoicesHelp")}
+          placeholder="mail.example.com"
+          data={choices}
+          value={domain}
+          onChange={setDomain}
+          error={errs.domain}
+          required
+        />
+      ) : (
+        <TextInput
+          label={t("domain")}
+          description={t("domainHelp")}
+          placeholder="mail.example.com"
+          value={domain}
+          onChange={(e) => setDomain(e.currentTarget.value)}
+          error={errs.domain}
+          required
+        />
+      )}
       <Switch
         label={t("receiving")}
         description={t("receivingHelp")}

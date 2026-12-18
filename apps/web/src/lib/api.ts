@@ -4127,3 +4127,79 @@ export function useSendFromAddress() {
     onSuccess: () => qc.invalidateQueries({ queryKey: myMessagesKey }),
   });
 }
+
+// ── The instance's domains (ADR-0075) ────────────────────────────────────────
+
+export type InstanceDomains = Schemas["InstanceDomains"];
+export type InstanceDomain = Schemas["InstanceDomain"];
+export type DomainRecord = Schemas["DomainRecord"];
+export type DomainRecordCheck = Schemas["DomainRecordCheck"];
+
+const domainsKey = ["domains"] as const;
+
+export function useInstanceDomains() {
+  return useQuery({
+    queryKey: domainsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/domains")),
+  });
+}
+
+export function useAddInstanceDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (domain: string) => unwrap(api.POST("/api/v1/admin/domains", { body: { domain } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+  });
+}
+
+/** Looks the domain's records up now; the answer says, for each one, what the DNS shows. */
+export function useCheckInstanceDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/check", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+  });
+}
+
+export function useDomainForMail() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/mail", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      void qc.invalidateQueries({ queryKey: addressesAdminKey });
+    },
+  });
+}
+
+export function useMakeDomainMain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, password }: { id: string; password?: string | null }) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/main", { params: { path: { id } }, body: { password } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      void qc.invalidateQueries({ queryKey: serverKey });
+    },
+  });
+}
+
+export function useServeDomainOnPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/platform", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+  });
+}
+
+export function useRemoveInstanceDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/admin/domains/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+  });
+}

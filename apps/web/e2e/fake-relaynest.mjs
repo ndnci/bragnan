@@ -5,7 +5,8 @@
 // `expiresAt`, messages, send with an idempotency key) and of the DNS JSON API. It sends nothing:
 // a sent message is only kept. Each new mailbox gets two received messages, so an inbox has
 // something to show. The domain's DKIM record is published after the first check, so "Check
-// again" has something to find. Never use it outside tests.
+// again" has something to find. `POST /dns-publish` adds a record by hand, for the instance
+// domains story. Never use it outside tests.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
@@ -119,7 +120,13 @@ function records(name, receiving) {
 /** Publishes a record the way a registrar would: TXT quoted, host names with their final dot. */
 function publish(r) {
   const data =
-    r.type === "TXT" ? `"${r.value}"` : r.type === "MX" ? `${r.priority} ${r.value}.` : `${r.value}.`;
+    r.type === "TXT"
+      ? `"${r.value}"`
+      : r.type === "MX"
+        ? `${r.priority} ${r.value}.`
+        : r.type === "A" || r.type === "AAAA"
+          ? r.value
+          : `${r.value}.`;
   dns.set(`${r.name} ${r.type}`, [data]);
 }
 
@@ -156,12 +163,19 @@ function answer(req, res, url, body) {
   if (path === "/dns-query") {
     const name = (url.searchParams.get("name") ?? "").replace(/\.$/, "");
     const type = url.searchParams.get("type") ?? "A";
-    const code = { MX: 15, TXT: 16, CNAME: 5 }[type] ?? 1;
+    const code = { A: 1, AAAA: 28, MX: 15, TXT: 16, CNAME: 5 }[type] ?? 1;
     const data = dns.get(`${name} ${type}`) ?? [];
     return json(res, 200, {
       Status: data.length ? 0 : 3,
       Answer: data.map((d) => ({ name: `${name}.`, type: code, TTL: 300, data: d })),
     });
+  }
+  // The instance domains story publishes the records an administrator would add at a registrar.
+  if (path === "/dns-publish" && req.method === "POST") {
+    if (!["A", "AAAA", "CNAME", "TXT"].includes(body?.type) || typeof body?.name !== "string")
+      return refused(res, 422, "validation_failed");
+    publish({ type: body.type, name: body.name, value: String(body.value ?? "") });
+    return json(res, 204);
   }
   if (req.headers.authorization !== `Bearer ${token}`) return refused(res, 401, "unauthorized");
   const parts = path.replace(/^\/api\/v1\//, "").split("/");

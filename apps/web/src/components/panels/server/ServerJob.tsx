@@ -25,6 +25,8 @@ export function useJobTitle() {
         return t("install", { part: tp(`${a.component}.name`) });
       case "uninstall":
         return t("uninstall", { part: tp(`${a.component}.name`) });
+      case "main_domain":
+        return t("mainDomain", { domain: a.domain });
     }
   };
 }
@@ -117,7 +119,8 @@ function JobFlow({
   );
 }
 
-function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => void }) {
+/** Where a job is, step by step, with the last lines the installer printed. */
+export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => void }) {
   const t = useTranslations("server.job");
   const running = job.state === "running";
   const log = useServerJobLog(true);

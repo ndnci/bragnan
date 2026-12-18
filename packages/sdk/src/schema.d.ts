@@ -354,6 +354,105 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listInstanceDomains"];
+        put?: never;
+        post: operations["addInstanceDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/domains/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeInstanceDomain"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/domains/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkInstanceDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/domains/{id}/mail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Chooses a verified domain for people's own addresses: the email domain's assistant offers it first. Its mail records are still checked there. */
+        post: operations["useInstanceDomainForMail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/domains/{id}/main": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Makes a verified domain the main one, through the manager or the platform. The former main domain stays as a verified domain that redirects. */
+        post: operations["makeInstanceDomainMain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/domains/{id}/platform": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds a verified domain to the web service on Coolify or Dokploy, which then redeploys Bragnan. */
+        post: operations["serveInstanceDomainOnPlatform"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/embeddings": {
         parameters: {
             query?: never;
@@ -2067,6 +2166,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listConversationMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/domains/allowed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited. */
+        get: operations["isInstanceDomainAllowed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6481,6 +6597,12 @@ export interface components {
         /** @description The domain, as an administrator sets it up. */
         AddressesAdmin: {
             domain?: components["schemas"]["MailDomain"] | null;
+            /**
+             * @description The instance's verified domains and its main domain (ADR-0075), the one chosen for email
+             *     first: offered while no domain is set up. Their ownership is proved; their mail records are
+             *     checked here.
+             */
+            domain_choices: string[];
             /** @description Relaynest was installed (Administration, Server). */
             installed: boolean;
             /** @description The mail providers it can send through, while no domain is set up. */
@@ -6797,6 +6919,11 @@ export interface components {
             path: string;
             /** Format: uuid */
             skill_id?: string | null;
+        };
+        /** @description Where a verified domain redirects. */
+        AllowedDomain: {
+            /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
+            main: string;
         };
         AntivirusChoice: {
             /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
@@ -8298,6 +8425,36 @@ export interface components {
             kind: string;
             label?: string | null;
         };
+        /** @description A record to create at the domain's DNS host. */
+        DomainRecord: {
+            name: string;
+            /** @description `ownership` (TXT), `address` (A or AAAA) or `alias` (CNAME, instead of the addresses). */
+            purpose: string;
+            /** @description The alias is an alternative to the addresses, for a subdomain only. */
+            required: boolean;
+            /** @description TXT, A, AAAA or CNAME. */
+            type: string;
+            /** @description What to publish. Empty for an address the main domain does not have yet. */
+            value: string;
+        };
+        /** @description A record and what the resolver found for it. */
+        DomainRecordCheck: components["schemas"]["DomainRecord"] & {
+            /** @description It is published as it should be. */
+            found: boolean;
+            /** @description What the resolver found at that name and type (at most a few values). */
+            observed: string[];
+            problem?: components["schemas"]["DomainRecordProblem"] | null;
+        };
+        /**
+         * @description Why a record is not right yet.
+         * @enum {string}
+         */
+        DomainRecordProblem: "missing" | "wrong_value" | "lookup_failed" | "main_unresolved";
+        /**
+         * @description Who serves the domains of this instance, and so what Bragnan can do about them itself.
+         * @enum {string}
+         */
+        DomainServing: "caddy" | "platform" | "manual" | "cloud";
         /** @description A drive as its owner, or a member it is shared with, sees it: never its credentials. */
         Drive: {
             /** @description `owner`, `write` (shared, may change it) or `read` (shared, read only). */
@@ -8972,6 +9129,69 @@ export interface components {
             /** @description Ed25519 signature of `document`'s UTF-8 bytes, Base64url. */
             signature: string;
         };
+        /** @description A domain of the instance, as administrators see it. */
+        InstanceDomain: {
+            /** Format: date-time */
+            checked_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Lower-case, internationalized names in punycode. */
+            domain: string;
+            /** Format: uuid */
+            id: string;
+            /** @description Why the last check failed: a code of [`Problem`], or `main_unresolved`. */
+            last_error?: string | null;
+            /** @description The hosting platform was told to serve it (Coolify, Dokploy). */
+            on_platform: boolean;
+            /** @description The records to create at the domain's DNS host. */
+            records: components["schemas"]["DomainRecord"][];
+            status: components["schemas"]["InstanceDomainStatus"];
+            /** @description The domain of people's own addresses (ADR-0074). */
+            use_for_mail: boolean;
+            /** Format: date-time */
+            verified_at?: string | null;
+        };
+        /** @description A domain after a check, with what the resolver found for each record. */
+        InstanceDomainCheck: {
+            checks: components["schemas"]["DomainRecordCheck"][];
+            domain: components["schemas"]["InstanceDomain"];
+        };
+        /**
+         * @description Where a domain stands.
+         * @enum {string}
+         */
+        InstanceDomainStatus: "pending" | "verified" | "failing";
+        /** @description The domains of the instance, as administrators see them. */
+        InstanceDomains: {
+            /** @description Bragnan can make a domain the main one by itself (the manager, or the platform's API). */
+            can_make_main: boolean;
+            /** @description The hosting account's page for domains (`serving` is `cloud`). */
+            cloud_url?: string | null;
+            domains: components["schemas"]["InstanceDomain"][];
+            has_password: boolean;
+            /** @description Relaynest is there, so a domain can be used for email. */
+            mail_available: boolean;
+            /** @description The domain of people's own addresses, when one is set up (ADR-0074). */
+            mail_domain?: string | null;
+            /** @description The main domain: the host of `BRAGNAN_PUBLIC_URL`. */
+            main: string;
+            /**
+             * @description The addresses the main domain resolves to: what the A and AAAA records of the others point
+             *     to. Empty when it is not a public name.
+             */
+            main_addresses: string[];
+            main_url: string;
+            /** @description Making a domain the main one needs the password typed again (the sign-in is not recent). */
+            needs_password: boolean;
+            /** @description `coolify`, `dokploy` or `openship`, when Bragnan runs on one. */
+            platform?: string | null;
+            serving: components["schemas"]["DomainServing"];
+            /**
+             * @description The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single
+             *     sign-on provider: they move with the main domain.
+             */
+            sign_in_paths: string[];
+        };
         Invitation: {
             /** Format: date-time */
             created_at: string;
@@ -9332,6 +9552,16 @@ export interface components {
             label: string;
             value: string;
         };
+        /** @description How the change of main domain goes on. */
+        MainDomainChange: {
+            job?: components["schemas"]["ServerJob"] | null;
+            /** @description `manager` (the job below) or `platform` (a deployment the platform runs). */
+            through: string;
+        };
+        MainDomainRequest: {
+            /** @description The administrator's password, when their sign-in is not recent (`needs_password`). */
+            password?: string | null;
+        };
         MarkReadRequest: {
             /** @description Omit to mark everything read. */
             ids?: string[] | null;
@@ -9679,6 +9909,13 @@ export interface components {
             parent_id?: string | null;
             /** Format: uuid */
             workspace_id?: string | null;
+        };
+        NewInstanceDomain: {
+            /**
+             * @description The name as typed: capitals, a final dot or `https://` are fine; Unicode names are kept
+             *     in punycode.
+             */
+            domain: string;
         };
         NewInvitation: {
             invitation: components["schemas"]["Invitation"];
@@ -11029,6 +11266,10 @@ export interface components {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
             kind: "uninstall";
+        } | {
+            domain: string;
+            /** @enum {string} */
+            kind: "main_domain";
         };
         /**
          * @description Optional parts of an install, turned on and off with a click.
@@ -11098,6 +11339,11 @@ export interface components {
              * @description Memory of the machine, and what is free on the disk of the install, in bytes.
              */
             memory_bytes: number;
+            /**
+             * @description Caddy is in front (the `tls` profile): it gets certificates for the verified domains by
+             *     itself (ADR-0075). Absent from managers older than this field.
+             */
+            tls?: boolean;
         };
         SessionDto: {
             /** Format: date-time */
@@ -12968,6 +13214,323 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listInstanceDomains: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomains"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addInstanceDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewInstanceDomain"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeInstanceDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkInstanceDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomainCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    useInstanceDomainForMail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    makeInstanceDomainMain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MainDomainRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MainDomainChange"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    serveInstanceDomainOnPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17438,6 +18001,40 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["MessageDto"][];
                 };
+            };
+        };
+    };
+    isInstanceDomainAllowed: {
+        parameters: {
+            query: {
+                /** @description The name asked about, as Caddy sends it. */
+                domain: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedDomain"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

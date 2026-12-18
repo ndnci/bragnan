@@ -249,6 +249,7 @@
       "members": "Mitglieder",
       "audit": "Audit-Protokoll",
       "addresses": "Meine Adressen",
+      "domains": "Domains",
       "addressDomain": "E-Mail-Domain",
       "apps": "Apps"
     },
@@ -987,7 +988,16 @@
       "catalog_bad_signature": "Die Signatur des App-Katalogs stimmt nicht: Es wurde nichts installiert.",
       "catalog_mismatch": "Das empfangene Paket weicht von dem ab, was der Katalog angekündigt hat: Es wurde nichts installiert.",
       "catalog_refused": "Der App-Katalog hat sie abgelehnt.",
-      "catalog_off": "Auf dieser Instanz ist kein App-Katalog eingerichtet."
+      "catalog_off": "Auf dieser Instanz ist kein App-Katalog eingerichtet.",
+      "ip_address": "Eine IP-Adresse kann hier keine Domain sein.",
+      "wildcard": "Fügen Sie jeden Namen einzeln hinzu: kein Platzhalter.",
+      "not_public": "Geben Sie eine vollständige Domain an, etwa meinedomain.de.",
+      "is_main": "Das ist die Hauptdomain.",
+      "not_verified": "Verifizieren Sie zuerst die Domain.",
+      "use_domains": "Wählen Sie die Hauptdomain unter Domains.",
+      "mail_domain_set": "Die Adressen der Personen liegen bereits auf einer anderen Domain.",
+      "in_cloud": "Ihr Hosting-Konto verwaltet die Domains.",
+      "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -4616,7 +4626,8 @@
         "downloading": "Neue Version herunterladen",
         "starting": "Starten und prüfen, ob sie antwortet",
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
-      }
+      },
+      "mainDomain": "{domain} zur Hauptdomain machen"
     }
   },
   "avatar": {
@@ -5164,7 +5175,13 @@
       "workspace_create": "Hat einen Bereich erstellt",
       "workspace_member_left": "Hat einen Bereich verlassen",
       "workspace_member_removed": "Hat ein Mitglied aus einem Bereich entfernt",
-      "workspace_member_role": "Hat die Rolle eines Mitglieds geändert"
+      "workspace_member_role": "Hat die Rolle eines Mitglieds geändert",
+      "admin_domains_add": "Hat eine Domain hinzugefügt",
+      "admin_domains_verify": "Hat eine Domain verifiziert",
+      "admin_domains_mail": "Hat eine Domain für E-Mail gewählt",
+      "admin_domains_main": "Hat die Hauptdomain geändert",
+      "admin_domains_platform": "Hat eine Domain auf der Hosting-Plattform bereitgestellt",
+      "admin_domains_remove": "Hat eine Domain entfernt"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -5225,6 +5242,7 @@
       "providerRefused": "Die Einstellungen des Anbieters wurden abgelehnt.",
       "domain": "Domain",
       "domainHelp": "Eine Domain, die dir gehört. Eine Subdomain wie mail.example.com hält deine anderen E-Mails getrennt.",
+      "domainChoicesHelp": "Eine der verifizierten Domains dieses Bragnan (Administration, Domains) oder eine andere Domain, die Ihnen gehört. Eine Subdomain wie mail.example.com hält Ihre übrigen E-Mails getrennt.",
       "receiving": "Auch E-Mails empfangen",
       "receivingHelp": "Der MX-Eintrag der Domain zeigt dann auf den Anbieter. Lass es aus, wenn die Domain schon anderswo E-Mails empfängt.",
       "create": "Einrichten",
@@ -5358,6 +5376,138 @@
         "next": "Nächste Seite",
         "last": "Letzte Seite"
       }
+    }
+  },
+  "domains": {
+    "others": "Weitere Domains",
+    "othersIntro": "Domains, die dieses Bragnan ebenfalls öffnen. Jede wird über ihr DNS nachgewiesen und leitet Besucher dann zur Hauptdomain weiter.",
+    "cloud": "Ihr Hosting-Konto verwaltet die Domains dieser Instanz: Fügen Sie sie dort hinzu und wählen Sie dort die Hauptdomain.",
+    "openCloud": "Domains Ihres Kontos öffnen",
+    "add": "Domain hinzufügen",
+    "none": "Noch keine weitere Domain.",
+    "list": "Domains",
+    "mainTitle": "Hauptdomain",
+    "mainIntro": "Die Adresse dieses Bragnan: Anmeldung, Passkeys, Links in E-Mails und die Adressen, die andere Dienste aufrufen, nutzen sie.",
+    "mainInfo": "Jede andere verifizierte Domain leitet Besucher hierher, auf dieselbe Seite.",
+    "mainBadge": "Haupt",
+    "serving": {
+      "caddy": "Caddy vor diesem Server holt beim ersten Besuch ein Zertifikat für eine verifizierte Domain.",
+      "platform": "Bragnan fügt eine verifizierte Domain zu {platform} hinzu, wenn Sie es verlangen; {platform} startet Bragnan dann neu.",
+      "platformManual": "Fügen Sie eine verifizierte Domain selbst zum Webdienst von Bragnan in {platform} hinzu (verbinden Sie {platform} unter Updates, damit Bragnan es übernimmt, wo es geht).",
+      "manual": "Ihr eigener Reverse Proxy bedient diesen Server: Fügen Sie eine verifizierte Domain auch dort hinzu."
+    },
+    "status": {
+      "pending": "Wartet auf DNS",
+      "pendingInfo": "Ihre Einträge sind noch nicht sichtbar. Legen Sie sie an und prüfen Sie erneut.",
+      "verified": "Verifiziert",
+      "verifiedInfo": "Sie gehört Ihnen und führt zu diesem Server: Sie öffnet dieses Bragnan.",
+      "failing": "Fehlerhaft",
+      "failingInfo": "Sie war verifiziert, und ihre Einträge führen nicht mehr zu diesem Server. Sie wird täglich geprüft."
+    },
+    "forMail": "E-Mail",
+    "forMailInfo": "Die eigenen Adressen der Personen liegen auf dieser Domain.",
+    "onPlatform": "Auf {platform}",
+    "onPlatformInfo": "Die Hosting-Plattform bedient diese Domain.",
+    "problem": {
+      "missing": "Das DNS zeigt diesen Eintrag noch nicht. Legen Sie ihn bei Ihrem DNS-Anbieter an; ein neuer Eintrag kann von einigen Minuten bis zu einem Tag brauchen, bis er überall sichtbar ist.",
+      "wrong_value": "Das DNS zeigt hier einen anderen Wert. Ändern Sie den Eintrag auf den angezeigten Wert.",
+      "lookup_failed": "Das DNS konnte gerade nicht abgefragt werden. Ihre Einträge sind nicht schuld: Prüfen Sie in einer Minute erneut.",
+      "main_unresolved": "Die Hauptdomain hat noch keine öffentliche Adresse, also gibt es kein Ziel. Geben Sie diesem Bragnan zuerst eine öffentliche Hauptdomain.",
+      "other": "Die Einträge stimmen noch nicht."
+    },
+    "problemShort": {
+      "missing": "Fehlt",
+      "wrong_value": "Falscher Wert",
+      "lookup_failed": "Nicht geprüft",
+      "main_unresolved": "Keine Adresse",
+      "other": "Nicht korrekt"
+    },
+    "checked": "Geprüft {when}",
+    "showRecords": "DNS-Einträge",
+    "checkNow": "Jetzt prüfen",
+    "platform": {
+      "title": "Auf {platform} bereitstellen",
+      "message": "Bragnan fügt {domain} zu seinem Webdienst auf {platform} hinzu, das Bragnan dann neu startet: Es ist ein bis zwei Minuten nicht erreichbar.",
+      "confirm": "Hinzufügen und neu starten",
+      "done": "Angefordert. Bragnan ist in ein bis zwei Minuten wieder da.",
+      "button": "Auf {platform} bereitstellen"
+    },
+    "useForMail": "Für E-Mail verwenden",
+    "makeMain": "Zur Hauptdomain machen",
+    "remove": {
+      "title": "Domain entfernen?",
+      "message": "{domain} öffnet dieses Bragnan nicht mehr. Ihre DNS-Einträge können danach gelöscht werden.",
+      "mail": "Die Adressen der Personen liegen auf dieser Domain: Sie funktionieren weiter, solange ihre E-Mail-Einträge bleiben.",
+      "platform": "{platform} bedient sie nicht mehr und startet Bragnan neu.",
+      "confirm": "Entfernen",
+      "done": "Die Domain wurde entfernt.",
+      "button": "Entfernen"
+    },
+    "steps": {
+      "name": "Geben Sie die Domain ein.",
+      "records": "Legen Sie die angezeigten Einträge bei Ihrem DNS-Anbieter an (wo Sie die Domain gekauft haben, oder Cloudflare…).",
+      "check": "Prüfen: Sobald sie sichtbar sind, öffnet die Domain dieses Bragnan."
+    },
+    "name": "Domain",
+    "nameHelp": "Eine Domain oder Subdomain, die Ihnen gehört, etwa meinedomain.de oder ki.meinedomain.de. Keine IP-Adresse, kein Platzhalter.",
+    "continue": "Weiter",
+    "recordsIntro": "Legen Sie diese Einträge für {domain} bei Ihrem DNS-Anbieter an und prüfen Sie dann.",
+    "ownershipTitle": "1. Beweisen, dass sie Ihnen gehört",
+    "ownershipHelp": "Ein TXT-Eintrag mit einem Code, den nur Sie kennen. Niemand sonst kann Ihre Domain zu diesem Bragnan hinzufügen.",
+    "reachTitle": "2. Auf diesen Server zeigen lassen",
+    "reachHelp": "Dieselben Adressen wie {main} oder, für eine Subdomain, ein Alias (CNAME) auf {main}.",
+    "reachUnknown": "{main} hat keine öffentliche Adresse, daher kann der Wert nicht angezeigt werden: Geben Sie diesem Bragnan zuerst eine öffentliche Hauptdomain.",
+    "propagation": "Ihr DNS-Anbieter zeigt den Namen eventuell ohne die Domain am Ende (nur _bragnan, oder @ für die Domain selbst).",
+    "verifiedTitle": "Die Domain ist verifiziert",
+    "next": {
+      "caddy": "Sie öffnet dieses Bragnan ab jetzt: Der erste Besuch holt ihr Zertifikat, danach leitet sie Besucher zur Hauptdomain weiter.",
+      "platform": "Stellen Sie sie mit der Schaltfläche daneben auf {platform} bereit: {platform} leitet sie dann zu Bragnan.",
+      "manualPlatform": "Fügen Sie sie dem Webdienst von Bragnan in {platform} hinzu, mit HTTPS.",
+      "manualProxy": "Leiten Sie sie in Ihrem Reverse Proxy zur Web-App von Bragnan, wie die Hauptdomain.",
+      "manualCertificate": "Geben Sie ihr dort ein Zertifikat (die meisten Proxys tun das selbst).",
+      "manualRedirect": "Bragnan leitet ihre Besucher dann zu {main} weiter, auf dieselbe Seite."
+    },
+    "purpose": {
+      "ownership": "Eigentum",
+      "address": "Adresse dieses Servers",
+      "alias": "Alias der Hauptdomain"
+    },
+    "alternative": "Oder",
+    "aliasInfo": "Statt der Adressen, nur für eine Subdomain: Eine Domain selbst (meinedomain.de) kann keinen Alias haben.",
+    "found": "Gefunden",
+    "foundInfo": "Das öffentliche DNS zeigt diesen Eintrag wie erwartet.",
+    "type": "Typ",
+    "recordName": "Name",
+    "value": "Wert",
+    "serverAddress": "die öffentliche Adresse dieses Servers",
+    "observed": "Jetzt gesehen",
+    "explain": {
+      "ownership": "Beweist, dass Sie das DNS der Domain kontrollieren. Er darf bleiben; nach der Verifizierung wird er nicht mehr gebraucht.",
+      "address": "Leitet die Domain zu diesem Server. Behalten Sie nur diese Adressen: Eine andere würde einen Teil der Besucher woandershin schicken.",
+      "alias": "Leitet die Subdomain dorthin, wohin die Hauptdomain führt, auch wenn sich deren Adresse ändert."
+    },
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "main": {
+      "title": "{domain} zur Hauptdomain machen",
+      "intro": "{domain} wird die Adresse dieses Bragnan, statt {main}.",
+      "passkeys": "Passkeys gehören zu einer Domain: Alle melden sich einmal mit Passwort oder auf andere Weise an und fügen dann erneut einen Passkey hinzu.",
+      "signIn": "Anmelde-Apps, die bei Google, Microsoft, Dropbox oder einem Single-Sign-on-Anbieter registriert sind, brauchen diese neue Rücksprungadresse:",
+      "webhooks": "Adressen, die anderen Diensten gegeben wurden (Webhooks, E-Mail-Anbieter), wechseln zur neuen Domain.",
+      "former": "{main} bleibt eine verifizierte Domain und leitet ihre Besucher zur neuen weiter, damit alte Links funktionieren.",
+      "confirmTitle": "{domain} zur Hauptdomain machen?",
+      "confirm": "Zur Hauptdomain machen",
+      "platformStarted": "{platform} startet Bragnan unter {domain} neu. Melden Sie sich dort in ein paar Minuten an.",
+      "manualTitle": "Bragnan kann das hier nicht selbst ändern. So geht es:",
+      "manualPlatform": "Geben Sie in {platform} dem Webdienst von Bragnan diese Domain und setzen Sie:",
+      "manualEnv": "Wo die Einstellungen von Bragnan liegen (die .env-Datei neben compose.yml oder die Variablen Ihrer Plattform), setzen Sie:",
+      "manualProxy": "Leiten Sie {domain} in Ihrem Reverse Proxy zur Web-App von Bragnan, mit einem Zertifikat.",
+      "manualRestart": "Starten Sie Bragnan neu (docker compose up -d) und öffnen Sie dann die neue Adresse.",
+      "signInAgain": "Melden Sie sich dafür ab und wieder an: Ihr Konto hat kein Passwort zum Eingeben.",
+      "starting": "Änderung wird angefordert…",
+      "password": "Ihr Passwort",
+      "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Ihr Passwort wird erneut abgefragt.",
+      "start": "Zur Hauptdomain machen"
     }
   }
 }

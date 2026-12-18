@@ -1,12 +1,27 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { hostName, mainFor, redirectTarget } from "@/lib/hostRedirect";
+
+const apiUrl = process.env.BRAGNAN_API_URL ?? "http://127.0.0.1:8080";
 
 /**
  * Content-Security-Policy for every page, with a fresh nonce per request: only scripts that carry
  * it (Next.js's own, and the colour-scheme script) run, so injected markup cannot run code.
  * Styles allow inline: Mantine sets CSS variables through style attributes, which nonces cannot
  * cover. The API sets its own, stricter policy on its responses.
+ *
+ * A page asked on an extra domain of the instance goes to the main one first (lib/hostRedirect).
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  const host = hostName(request.headers.get("host"));
+  if (host) {
+    const main = await mainFor(host, apiUrl);
+    const target = main ? redirectTarget(main, request.nextUrl.pathname + request.nextUrl.search) : null;
+    if (target && new URL(target).hostname !== host) {
+      // 301 for reads; 308 keeps the method and body of anything else.
+      const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+      return NextResponse.redirect(target, status);
+    }
+  }
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";
   const csp = [
