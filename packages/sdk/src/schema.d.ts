@@ -57,6 +57,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAddressesAdmin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/addresses/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkAddressesDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/addresses/domain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["setUpAddressesDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/agents/halt": {
         parameters: {
             query?: never;
@@ -2500,6 +2548,70 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["update_me"];
+        trace?: never;
+    };
+    "/api/v1/me/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnAddresses"];
+        put?: never;
+        post: operations["createOwnAddress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnMessages"];
+        put?: never;
+        post: operations["sendOwnMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOwnMessage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeOwnAddress"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/me/identities": {
@@ -5300,6 +5412,29 @@ export interface components {
             queued: boolean;
             source: components["schemas"]["Source"];
         };
+        /** @description The domain, as an administrator sets it up. */
+        AddressesAdmin: {
+            domain?: components["schemas"]["MailDomain"] | null;
+            /** @description Relaynest was installed (Administration, Server). */
+            installed: boolean;
+            /** @description The mail providers it can send through, while no domain is set up. */
+            providers: components["schemas"]["MailProvider"][];
+            /** @description It answers with the installer's token. */
+            reachable: boolean;
+        };
+        AddressesDomainRequest: {
+            /**
+             * @description The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps
+             *     the secret ones encrypted; Bragnan keeps none of them.
+             */
+            config: Record<string, never>;
+            /** @description The domain (or subdomain) the addresses are at. */
+            domain: string;
+            /** @description One of the providers' `key`. */
+            provider: string;
+            /** @description Also receive mail at these addresses (the provider must be able to). */
+            receiving?: boolean;
+        };
         AgentDto: {
             /** @description The user's kill switch is on (My Bragnan → Permissions). */
             halted: boolean;
@@ -7475,6 +7610,36 @@ export interface components {
             status: string;
             subject: string;
         };
+        /** @description What a record of the domain looks like on the internet now. */
+        MailDnsCheck: components["schemas"]["MailDnsRecord"] & {
+            /** @description The record is published as it should be. */
+            found: boolean;
+            /** @description What the lookup found at that name and type (at most a few values). */
+            observed: string[];
+        };
+        /** @description A DNS record the domain needs. */
+        MailDnsRecord: {
+            name: string;
+            /** Format: int32 */
+            priority?: number | null;
+            /** @description verification, dkim, spf, dmarc, mx, mail_from_mx, mail_from_spf, return_path, tracking, other. */
+            purpose: string;
+            required?: boolean;
+            /** @description For SPF: what has to be in the record (`include:…`), which may hold other mechanisms. */
+            spf_mechanism?: string | null;
+            /** @description TXT, CNAME or MX. */
+            type: string;
+            value: string;
+        };
+        /** @description The domain, as an administrator sets it up. */
+        MailDomain: {
+            name: string;
+            /** @description Every required record is published. */
+            ready: boolean;
+            records: components["schemas"]["MailDnsCheck"][];
+            /** @description Relaynest's word for it: pending, verifying, verified or failed. */
+            status: string;
+        };
         MailOAuthStart: {
             /**
              * Format: uuid
@@ -7485,6 +7650,30 @@ export interface components {
             label?: string;
             /** @description `google` or `microsoft`. */
             provider: string;
+        };
+        /** @description A mail provider Relaynest can send through. */
+        MailProvider: {
+            config_fields?: components["schemas"]["MailProviderField"][];
+            description?: string | null;
+            display_name: string;
+            docs_url?: string | null;
+            key: string;
+            secret_fields?: string[];
+        };
+        /** @description One setting of a mail provider, as Relaynest describes it. */
+        MailProviderField: {
+            default?: Record<string, never> | null;
+            key: string;
+            label?: string | null;
+            options?: components["schemas"]["MailProviderFieldOption"][] | null;
+            placeholder?: string | null;
+            required?: boolean;
+            /** @description string, number, boolean, select or secret. */
+            type: string;
+        };
+        MailProviderFieldOption: {
+            label: string;
+            value: string;
         };
         MarkReadRequest: {
             /** @description Omit to mark everything read. */
@@ -7828,6 +8017,19 @@ export interface components {
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
         };
+        /** @description What a person asks for. */
+        NewOwnAddress: {
+            /**
+             * Format: int64
+             * @description How long a temporary address receives, in hours (1 to 720).
+             */
+            hours?: number | null;
+            kind: components["schemas"]["OwnAddressKind"];
+            /** @description Before the @, for the main address and aliases; chosen at random for a temporary address. */
+            local_part?: string | null;
+            /** @description A word to remember what it is for. */
+            note?: string | null;
+        };
         NewPriceRequest: {
             /**
              * Format: int64
@@ -8084,6 +8286,81 @@ export interface components {
             reason?: string | null;
             /** @description The mail server took the message for this address. */
             sent: boolean;
+        };
+        /** @description One of a person's addresses. */
+        OwnAddress: {
+            address: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["OwnAddressKind"];
+            note?: string | null;
+        };
+        /** @enum {string} */
+        OwnAddressKind: "main" | "alias" | "temporary";
+        OwnAddresses: {
+            addresses: components["schemas"]["OwnAddress"][];
+            domain?: string | null;
+            /** Format: int64 */
+            max_aliases: number;
+            /** Format: int64 */
+            max_hours: number;
+            /** Format: int64 */
+            max_temporary: number;
+            unavailable?: components["schemas"]["OwnAddressesUnavailable"] | null;
+        };
+        /**
+         * @description Why a person has no addresses yet.
+         * @enum {string}
+         */
+        OwnAddressesUnavailable: "not_installed" | "no_domain";
+        /** @description A message, as a person sees it in their list. */
+        OwnMessage: {
+            /** @description When it arrived or left, RFC 3339. */
+            at: string;
+            /** @description inbound or outbound. */
+            direction: string;
+            from?: string | null;
+            from_name?: string | null;
+            has_attachments: boolean;
+            /** Format: uuid */
+            id: string;
+            is_read: boolean;
+            snippet?: string | null;
+            status: string;
+            subject?: string | null;
+            to: string[];
+        };
+        /** @description A message, read. */
+        OwnMessageDetail: components["schemas"]["OwnMessage"] & {
+            /** @description Names of its attachments. */
+            attachments: string[];
+            cc: string[];
+            /** @description The text of the message (not its HTML), as sent. */
+            text?: string | null;
+        };
+        OwnMessageSend: {
+            /** @description One of the person's addresses; the main one when absent. */
+            from?: string | null;
+            subject: string;
+            text: string;
+            to: string[];
+        };
+        OwnMessageSent: {
+            from: string;
+            message: components["schemas"]["OwnMessage"];
+        };
+        OwnMessages: {
+            messages: components["schemas"]["OwnMessage"][];
+            /** Format: int64 */
+            page: number;
+            /** Format: int64 */
+            pages: number;
+            /** Format: int64 */
+            total: number;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -8980,7 +9257,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "sandbox";
+        ServerComponent: "antivirus" | "voice" | "sandbox" | "relaynest";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -10084,6 +10361,131 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAddressesAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddressesAdmin"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkAddressesDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setUpAddressesDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddressesDomainRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16276,6 +16678,236 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOwnAddresses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnAddresses"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createOwnAddress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewOwnAddress"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnAddress"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOwnMessages: {
+        parameters: {
+            query?: {
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendOwnMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnMessageSend"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessageSent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getOwnMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessageDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeOwnAddress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

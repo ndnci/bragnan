@@ -147,6 +147,145 @@
         }
       }
     },
+    "/api/v1/admin/addresses": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "getAddressesAdmin",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressesAdmin"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/addresses/check": {
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "checkAddressesDomain",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/addresses/domain": {
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "setUpAddressesDomain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressesDomainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/agents/halt": {
       "put": {
         "tags": [
@@ -8077,6 +8216,282 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "listOwnAddresses",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAddresses"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "createOwnAddress",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewOwnAddress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAddress"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/messages": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "listOwnMessages",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessages"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "sendOwnMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnMessageSend"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessageSent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/messages/{id}": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "getOwnMessage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessageDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/{id}": {
+      "delete": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "removeOwnAddress",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17183,6 +17598,68 @@
           }
         }
       },
+      "AddressesAdmin": {
+        "type": "object",
+        "description": "The domain, as an administrator sets it up.",
+        "required": [
+          "installed",
+          "reachable",
+          "providers"
+        ],
+        "properties": {
+          "domain": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MailDomain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "installed": {
+            "type": "boolean",
+            "description": "Relaynest was installed (Administration, Server)."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailProvider"
+            },
+            "description": "The mail providers it can send through, while no domain is set up."
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "It answers with the installer's token."
+          }
+        }
+      },
+      "AddressesDomainRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "config",
+          "domain"
+        ],
+        "properties": {
+          "config": {
+            "type": "object",
+            "description": "The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps\nthe secret ones encrypted; Bragnan keeps none of them."
+          },
+          "domain": {
+            "type": "string",
+            "description": "The domain (or subdomain) the addresses are at."
+          },
+          "provider": {
+            "type": "string",
+            "description": "One of the providers' `key`."
+          },
+          "receiving": {
+            "type": "boolean",
+            "description": "Also receive mail at these addresses (the provider must be able to)."
+          }
+        }
+      },
       "AgentDto": {
         "type": "object",
         "required": [
@@ -24028,6 +24505,107 @@
           }
         }
       },
+      "MailDnsCheck": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MailDnsRecord"
+          },
+          {
+            "type": "object",
+            "required": [
+              "found",
+              "observed"
+            ],
+            "properties": {
+              "found": {
+                "type": "boolean",
+                "description": "The record is published as it should be."
+              },
+              "observed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What the lookup found at that name and type (at most a few values)."
+              }
+            }
+          }
+        ],
+        "description": "What a record of the domain looks like on the internet now."
+      },
+      "MailDnsRecord": {
+        "type": "object",
+        "description": "A DNS record the domain needs.",
+        "required": [
+          "type",
+          "name",
+          "value",
+          "purpose"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "purpose": {
+            "type": "string",
+            "description": "verification, dkim, spf, dmarc, mx, mail_from_mx, mail_from_spf, return_path, tracking, other."
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "spf_mechanism": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For SPF: what has to be in the record (`include:…`), which may hold other mechanisms."
+          },
+          "type": {
+            "type": "string",
+            "description": "TXT, CNAME or MX."
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "MailDomain": {
+        "type": "object",
+        "description": "The domain, as an administrator sets it up.",
+        "required": [
+          "name",
+          "status",
+          "ready",
+          "records"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Every required record is published."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailDnsCheck"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "Relaynest's word for it: pending, verifying, verified or failed."
+          }
+        }
+      },
       "MailOAuthStart": {
         "type": "object",
         "required": [
@@ -24049,6 +24627,108 @@
           "provider": {
             "type": "string",
             "description": "`google` or `microsoft`."
+          }
+        }
+      },
+      "MailProvider": {
+        "type": "object",
+        "description": "A mail provider Relaynest can send through.",
+        "required": [
+          "key",
+          "display_name"
+        ],
+        "properties": {
+          "config_fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailProviderField"
+            }
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "docs_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "secret_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MailProviderField": {
+        "type": "object",
+        "description": "One setting of a mail provider, as Relaynest describes it.",
+        "required": [
+          "key",
+          "type"
+        ],
+        "properties": {
+          "default": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MailProviderFieldOption"
+            }
+          },
+          "placeholder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "description": "string, number, boolean, select or secret."
+          }
+        }
+      },
+      "MailProviderFieldOption": {
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
@@ -25092,6 +25772,40 @@
           }
         }
       },
+      "NewOwnAddress": {
+        "type": "object",
+        "description": "What a person asks for.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "How long a temporary address receives, in hours (1 to 720)."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OwnAddressKind"
+          },
+          "local_part": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Before the @, for the main address and aliases; chosen at random for a temporary address."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A word to remember what it is for."
+          }
+        }
+      },
       "NewPriceRequest": {
         "type": "object",
         "required": [
@@ -25844,6 +26558,286 @@
           "sent": {
             "type": "boolean",
             "description": "The mail server took the message for this address."
+          }
+        }
+      },
+      "OwnAddress": {
+        "type": "object",
+        "description": "One of a person's addresses.",
+        "required": [
+          "id",
+          "kind",
+          "address",
+          "created_at"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OwnAddressKind"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OwnAddressKind": {
+        "type": "string",
+        "enum": [
+          "main",
+          "alias",
+          "temporary"
+        ]
+      },
+      "OwnAddresses": {
+        "type": "object",
+        "required": [
+          "addresses",
+          "max_aliases",
+          "max_temporary",
+          "max_hours"
+        ],
+        "properties": {
+          "addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnAddress"
+            }
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_aliases": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "max_hours": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "max_temporary": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unavailable": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OwnAddressesUnavailable",
+                "description": "Set when addresses cannot be created here, and why."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "OwnAddressesUnavailable": {
+        "type": "string",
+        "description": "Why a person has no addresses yet.",
+        "enum": [
+          "not_installed",
+          "no_domain"
+        ]
+      },
+      "OwnMessage": {
+        "type": "object",
+        "description": "A message, as a person sees it in their list.",
+        "required": [
+          "id",
+          "direction",
+          "status",
+          "to",
+          "has_attachments",
+          "is_read",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "When it arrived or left, RFC 3339."
+          },
+          "direction": {
+            "type": "string",
+            "description": "inbound or outbound."
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_attachments": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_read": {
+            "type": "boolean"
+          },
+          "snippet": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OwnMessageDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OwnMessage"
+          },
+          {
+            "type": "object",
+            "required": [
+              "cc",
+              "attachments"
+            ],
+            "properties": {
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names of its attachments."
+              },
+              "cc": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The text of the message (not its HTML), as sent."
+              }
+            }
+          }
+        ],
+        "description": "A message, read."
+      },
+      "OwnMessageSend": {
+        "type": "object",
+        "required": [
+          "to",
+          "subject",
+          "text"
+        ],
+        "properties": {
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the person's addresses; the main one when absent."
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OwnMessageSent": {
+        "type": "object",
+        "required": [
+          "from",
+          "message"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/OwnMessage"
+          }
+        }
+      },
+      "OwnMessages": {
+        "type": "object",
+        "required": [
+          "messages",
+          "page",
+          "pages",
+          "total"
+        ],
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnMessage"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "pages": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -28646,7 +29640,8 @@
         "enum": [
           "antivirus",
           "voice",
-          "sandbox"
+          "sandbox",
+          "relaynest"
         ]
       },
       "ServerComponentStatus": {
@@ -31817,6 +32812,10 @@
     }
   },
   "tags": [
+    {
+      "name": "addresses",
+      "description": "Addresses on the instance's own domain, through Relaynest (ADR-0074)"
+    },
     {
       "name": "health",
       "description": "Liveness and readiness probes, the health center and diagnostics"
