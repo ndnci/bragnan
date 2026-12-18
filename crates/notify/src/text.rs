@@ -39,6 +39,14 @@ pub struct Texts {
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
+    /// Subject names of the themes, in the order of [`crate::subjects::THEMES`] (ADR-0068).
+    pub themes: [&'static str; 8],
+    /// A subject's digest has one new message.
+    pub one_new: &'static str,
+    /// `{n}`: a subject's digest has several new messages.
+    pub many_new: &'static str,
+    /// `{subject}`: the first line of a subject's digest.
+    pub subject_digest_intro: &'static str,
 }
 
 static EN: Texts = Texts {
@@ -65,6 +73,19 @@ static EN: Texts = Texts {
     script_body: "Read it in Automations, with the sites it may reach, then approve it or not.",
     mobile_title: "Bragnan",
     mobile_body: "You have a new notification.",
+    themes: [
+        "Waiting for you",
+        "Reminders",
+        "Tasks",
+        "People",
+        "Files",
+        "Apps",
+        "Administration",
+        "Other",
+    ],
+    one_new: "1 new message",
+    many_new: "{n} new messages",
+    subject_digest_intro: "What is new in {subject}:",
 };
 
 static FR: Texts = Texts {
@@ -91,6 +112,19 @@ static FR: Texts = Texts {
     script_body: "Lisez-le dans Automatisations, avec les sites qu'il peut joindre, puis approuvez-le ou non.",
     mobile_title: "Bragnan",
     mobile_body: "Vous avez une nouvelle notification.",
+    themes: [
+        "En attente de vous",
+        "Rappels",
+        "Tâches",
+        "Personnes",
+        "Fichiers",
+        "Applications",
+        "Administration",
+        "Autres",
+    ],
+    one_new: "1 nouveau message",
+    many_new: "{n} nouveaux messages",
+    subject_digest_intro: "Les nouveautés de « {subject} » :",
 };
 
 static DE: Texts = Texts {
@@ -117,6 +151,19 @@ static DE: Texts = Texts {
     script_body: "Lies es unter Automationen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
     mobile_title: "Bragnan",
     mobile_body: "Du hast eine neue Benachrichtigung.",
+    themes: [
+        "Wartet auf dich",
+        "Erinnerungen",
+        "Aufgaben",
+        "Personen",
+        "Dateien",
+        "Apps",
+        "Verwaltung",
+        "Sonstiges",
+    ],
+    one_new: "1 neue Nachricht",
+    many_new: "{n} neue Nachrichten",
+    subject_digest_intro: "Neu in „{subject}“:",
 };
 
 static ES: Texts = Texts {
@@ -143,6 +190,19 @@ static ES: Texts = Texts {
     script_body: "Léelo en Automatizaciones, con los sitios a los que puede acceder, y apruébalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Tienes una notificación nueva.",
+    themes: [
+        "Esperando tu respuesta",
+        "Recordatorios",
+        "Tareas",
+        "Personas",
+        "Archivos",
+        "Aplicaciones",
+        "Administración",
+        "Otros",
+    ],
+    one_new: "1 mensaje nuevo",
+    many_new: "{n} mensajes nuevos",
+    subject_digest_intro: "Novedades en «{subject}»:",
 };
 
 static IT: Texts = Texts {
@@ -169,6 +229,19 @@ static IT: Texts = Texts {
     script_body: "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Hai una nuova notifica.",
+    themes: [
+        "In attesa di te",
+        "Promemoria",
+        "Attività",
+        "Persone",
+        "File",
+        "App",
+        "Amministrazione",
+        "Altro",
+    ],
+    one_new: "1 nuovo messaggio",
+    many_new: "{n} nuovi messaggi",
+    subject_digest_intro: "Le novità in «{subject}»:",
 };
 
 pub fn texts(locale: &str) -> &'static Texts {
@@ -182,6 +255,15 @@ pub fn texts(locale: &str) -> &'static Texts {
 }
 
 /// Replaces `{key}` placeholders.
+/// The name of a theme subject in the person's language ("Other" for an unknown key).
+pub fn theme_name(locale: &str, key: &str) -> &'static str {
+    let t = texts(locale);
+    crate::subjects::THEMES
+        .iter()
+        .position(|k| *k == key)
+        .map_or(t.themes[7], |i| t.themes[i])
+}
+
 pub fn fill(template: &str, vars: &[(&str, &str)]) -> String {
     let mut out = template.to_string();
     for (k, v) in vars {
@@ -218,6 +300,8 @@ mod tests {
                 (t.published_title, EN.published_title),
                 (t.rejected_title, EN.rejected_title),
                 (t.unpublished_title, EN.unpublished_title),
+                (t.many_new, EN.many_new),
+                (t.subject_digest_intro, EN.subject_digest_intro),
             ] {
                 assert_eq!(holes(a), holes(b));
             }
@@ -227,5 +311,8 @@ mod tests {
             "Ada turns 36."
         );
         assert!(std::ptr::eq(texts("xx"), &EN));
+        assert_eq!(theme_name("en", "reminders"), "Reminders");
+        assert_eq!(theme_name("fr", "approvals"), "En attente de vous");
+        assert_eq!(theme_name("en", "nope"), "Other");
     }
 }
