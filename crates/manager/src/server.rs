@@ -67,6 +67,10 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         disk_free_bytes,
         gvisor: install::has_gvisor().await,
         backups_encrypted: m.install.setting("BACKUP_AGE_RECIPIENT").is_some(),
+        tls: m
+            .install
+            .setting("COMPOSE_PROFILES")
+            .is_some_and(|p| p.split(',').any(|p| p.trim() == "tls")),
         job: job::current(&m.install).await,
     })
 }
@@ -75,10 +79,8 @@ async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Respon
     let Ok(action) = serde_json::from_slice::<Action>(&body) else {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "unknown action");
     };
-    if let Action::Update { version } = &action
-        && semver::Version::parse(version).is_err()
-    {
-        return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version");
+    if !action.is_well_formed() {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version or a host name");
     }
     let _one = m.starting.lock().await;
     tracing::warn!(?action, "job asked for by an administrator");

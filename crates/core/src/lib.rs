@@ -2,6 +2,7 @@
 
 pub mod config;
 pub mod error;
+pub mod hostname;
 pub mod ids;
 pub mod isolation;
 pub mod platform;

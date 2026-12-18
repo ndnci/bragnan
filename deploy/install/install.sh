@@ -96,7 +96,11 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, backup, restore FILE, component add|remove NAME,
-status, setup-link, uninstall, help.
+main-domain NAME, status, setup-link, uninstall, help.
+
+main-domain NAME makes NAME the address of Bragnan (https://NAME, and Caddy's certificate when
+Caddy is in front). The previous domain keeps working: Bragnan redirects it to the new one once
+it is verified in Administration, Domains (docs/operations/domains.md).
 
 Where and how it runs
   --dir DIR             install directory (default /opt/bragnan as root, ~/bragnan otherwise;
@@ -167,7 +171,7 @@ INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT=""
+SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -190,6 +194,13 @@ while [ $# -gt 0 ]; do
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
       case "$COMPONENT" in antivirus | voice | sandbox | relaynest) ;; *) die "the components are: antivirus, voice, sandbox, relaynest" ;; esac
       shift 2
+      ;;
+    main-domain)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=main-domain
+      need_value main-domain "${2:-}"
+      MAIN_DOMAIN="$2"
+      shift
       ;;
     --dir) need_value "$@"; DIR="$2"; shift ;;
     --url) need_value "$@"; URL="$2"; shift ;;
@@ -1164,6 +1175,46 @@ cmd_component() {
   rm -f "$ENV_FILE.before-$STAMP"
 }
 
+# A host name as Bragnan stores it (ADR-0075): lower-case ASCII (internationalized names in
+# punycode), at least two labels, no address, no wildcard, no final dot. Nothing else reaches .env.
+valid_host() {
+  local h="$1"
+  [ "${#h}" -le 253 ] || return 1
+  [[ "$h" =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]] || return 1
+  [[ ! "$h" =~ \.[0-9]+$ ]]
+}
+
+cmd_main_domain() {
+  need_installed
+  valid_host "$MAIN_DOMAIN" || die "$MAIN_DOMAIN is not a host name (lower-case, like bragnan.example.org)"
+  local before url tls=0
+  before="$(env_get BRAGNAN_PUBLIC_URL)"
+  url="https://$MAIN_DOMAIN"
+  if [ "$before" = "$url" ]; then
+    ok "$MAIN_DOMAIN is already the main domain"
+    return
+  fi
+  has_profile tls && tls=1
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  step "Making $MAIN_DOMAIN the main domain"
+  [ "$tls" = 0 ] || check_dns "$MAIN_DOMAIN"
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  env_put BRAGNAN_PUBLIC_URL "$url"
+  [ "$tls" = 0 ] || env_put BRAGNAN_DOMAIN "$MAIN_DOMAIN"
+  [ "$DRY" = 1 ] && return
+  # Compose recreates the services whose settings changed: the API, the worker, Caddy, Relaynest.
+  if ! bring_up "$(pull_policy missing)" 300; then
+    warn "Bragnan does not start with $MAIN_DOMAIN; going back to $before"
+    cp -p "$ENV_FILE.before-$STAMP" "$ENV_FILE"
+    bring_up missing 300 || true
+    rm -f "$ENV_FILE.before-$STAMP"
+    die "$MAIN_DOMAIN could not be made the main domain; Bragnan runs at $before as before"
+  fi
+  rm -f "$ENV_FILE.before-$STAMP"
+  ok "Bragnan answers at $url"
+  [ "$tls" = 1 ] || info "your reverse proxy must send $MAIN_DOMAIN to 127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)"
+}
+
 # Every container running, and healthy when it has a health check (the worker has none, which
 # `docker compose up --wait` treats as a failure).
 wait_healthy() { # seconds [service...]
@@ -1772,6 +1823,7 @@ case "$CMD" in
   backup) do_backup "" ;;
   restore) do_restore ;;
   component) cmd_component ;;
+  main-domain) cmd_main_domain ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;
   uninstall) cmd_uninstall ;;

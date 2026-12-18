@@ -72,6 +72,8 @@ createServer((req, res) => {
       disk_free_bytes: 120 * GiB,
       gvisor: true,
       backups_encrypted: true,
+      // Caddy is in front: verified domains get their certificates by themselves.
+      tls: true,
       job,
     });
   if (req.method === "GET" && url.pathname === "/v1/jobs/log")
@@ -86,7 +88,7 @@ createServer((req, res) => {
       } catch {
         return send(res, 422, { detail: "unknown action" });
       }
-      if (!["update", "backup", "install", "uninstall"].includes(action?.kind))
+      if (!["update", "backup", "install", "uninstall", "main_domain"].includes(action?.kind))
         return send(res, 422, { detail: "unknown action" });
       if (job?.state === "running") return send(res, 409, { detail: "another job is running" });
       send(res, 202, start(action));

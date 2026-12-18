@@ -109,6 +109,12 @@ env_before="$(sha256sum <"$dir/.env")"
 "$dir/install.sh" component add relaynest --dry-run --yes >"$log" 2>&1
 check "adding Relaynest says what it would set" grep -q "BRAGNAN_RELAYNEST_URL=http://relaynest-api:3333" "$log"
 check "a dry run changes nothing" test "$(sha256sum <"$dir/.env")" = "$env_before"
+for bad in "203.0.113.7" "*.example.org" "Example.org" "a.example.org;reboot" "localhost"; do
+  check "a main domain such as $bad is refused" bash -c "! '$dir/install.sh' main-domain '$bad' --dry-run --yes >/dev/null 2>&1"
+done
+"$dir/install.sh" main-domain bragnan.example.org --dry-run --yes >"$log" 2>&1
+check "a new main domain says what it would set" grep -q "BRAGNAN_PUBLIC_URL=https://bragnan.example.org" "$log"
+check "and a dry run changes nothing there either" test "$(sha256sum <"$dir/.env")" = "$env_before"
 
 step "install again: nothing changes"
 env_before="$(sha256sum <"$dir/.env")"
