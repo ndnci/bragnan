@@ -72,7 +72,7 @@ export function AddressesAdmin() {
           </Button>
         }
       >
-        <ol className="m-0 flex flex-col gap-1 ps-5 text-sm">
+        <ol className="m-0 flex list-decimal flex-col gap-1 ps-5 text-sm">
           <li>{t("steps.provider")}</li>
           <li>{t("steps.domain")}</li>
           <li>{t("steps.records")}</li>
@@ -103,6 +103,9 @@ function words(key: string) {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).toLowerCase();
 }
 
+/** The provider setting that turns receiving on, set by the form's own switch. */
+const RECEIVING = "receivingEnabled";
+
 function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: () => void }) {
   const t = useTranslations("addresses.admin");
   const tc = useTranslations();
@@ -114,12 +117,11 @@ function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: 
   const [domain, setDomain] = useState("");
   const [receiving, setReceiving] = useState(true);
   const errs = fieldErrors(save.error, tc);
+  const fields = (provider?.config_fields ?? []).filter((f) => f.key !== RECEIVING);
   const missing =
     !domain.trim() ||
     !provider ||
-    (provider.config_fields ?? []).some(
-      (f) => f.required && (values[f.key] === undefined || values[f.key] === ""),
-    );
+    fields.some((f) => f.required && (values[f.key] === undefined || values[f.key] === ""));
   const set = (k: string, value: string | number | boolean) => setValues((old) => ({ ...old, [k]: value }));
 
   return (
@@ -128,7 +130,15 @@ function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: 
       onSubmit={(e) => {
         e.preventDefault();
         save.mutate(
-          { provider: key, config: values, domain: domain.trim(), receiving },
+          {
+            provider: key,
+            // A provider that receives only when told to (Resend) follows the switch below.
+            config: provider?.config_fields?.some((f) => f.key === RECEIVING)
+              ? { ...values, [RECEIVING]: receiving }
+              : values,
+            domain: domain.trim(),
+            receiving,
+          },
           {
             onSuccess: () => {
               notify.saved(t("saved"));
@@ -151,13 +161,12 @@ function DomainForm({ providers, onDone }: { providers: MailProvider[]; onDone: 
         allowDeselect={false}
         required
       />
-      {provider?.description && <p className="m-0 text-xs text-muted">{provider.description}</p>}
       {provider?.docs_url && (
         <Anchor href={provider.docs_url} target="_blank" rel="noreferrer" size="xs">
           {t("providerDocs", { provider: provider.display_name })}
         </Anchor>
       )}
-      {(provider?.config_fields ?? []).map((f) => {
+      {fields.map((f) => {
         const label = f.label ?? words(f.key);
         const value = values[f.key];
         if (f.type === "boolean")

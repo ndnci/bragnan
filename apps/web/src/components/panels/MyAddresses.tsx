@@ -251,9 +251,9 @@ function Addresses({ mine, domain }: { mine: OwnAddresses; domain: string }) {
             <li
               key={a.id}
               data-testid={`address-${a.kind}`}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2"
+              className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <div className="flex min-w-0 flex-col gap-0.5 sm:flex-[1_1_260px]">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className="font-mono text-sm break-all">{a.address}</span>
                   <Copy value={a.address} />
@@ -456,8 +456,12 @@ function Message({ id }: { id: string }) {
       <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
         <dt className="text-muted">{t("from")}</dt>
         <dd className="m-0 break-all">{d.from_name ? `${d.from_name} <${d.from ?? ""}>` : (d.from ?? "")}</dd>
-        <dt className="text-muted">{t("to")}</dt>
-        <dd className="m-0 break-all">{d.to.join(", ")}</dd>
+        {d.to.length > 0 && (
+          <>
+            <dt className="text-muted">{t("to")}</dt>
+            <dd className="m-0 break-all">{d.to.join(", ")}</dd>
+          </>
+        )}
         {d.cc.length > 0 && (
           <>
             <dt className="text-muted">{t("cc")}</dt>
