@@ -782,7 +782,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // The inbox opens from the header.
   await page.getByRole("button", { name: /^Notifications/ }).click();
   await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
-  await expect(page.getByText(/^Nothing yet\./)).toBeVisible();
+  // The approval asked in the tools story notified: it is filed under its subject.
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Waiting for you");
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Your approval is needed");
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
