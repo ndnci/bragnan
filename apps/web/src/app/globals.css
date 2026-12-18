@@ -288,8 +288,26 @@ html:root[data-mantine-color-scheme] {
   left: 16px;
   bottom: 16px;
   z-index: 150;
-  width: 300px;
+  width: 320px;
   max-width: calc(100vw - 32px);
+  /* Glass, edged with the sphere's colours: the border is the gradient seen around the padding. */
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--surface) 88%, transparent),
+        color-mix(in srgb, var(--surface) 88%, transparent)
+      )
+      padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent) 75%, transparent),
+        var(--line) 38%,
+        var(--line) 62%,
+        color-mix(in srgb, #67d4e8 55%, transparent)
+      )
+      border-box;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.28);
 }
 @media (max-width: 1320px) {
   .demo-note {
@@ -345,7 +363,7 @@ html:root[data-mantine-color-scheme] {
 }
 .orbit[data-open="true"] .orbit-label {
   opacity: 1;
-  transition: opacity 160ms linear calc(var(--turn-ms) * var(--share));
+  transition: opacity 120ms linear calc(var(--turn-ms) * var(--share));
 }
 .orbit-ring {
   --angle: 0deg;
@@ -382,20 +400,16 @@ html:root[data-mantine-color-scheme] {
   backdrop-filter: blur(7px);
   mask-image: linear-gradient(to top, #000 45%, transparent);
 }
-.orb {
-  cursor: grab;
-}
-.orb:active {
-  cursor: grabbing;
-}
-
 /*
  * Our own pointer, for mice only: native cursors, so they never lag. Text keeps its usual bar, and
- * what cannot be used keeps its usual sign.
+ * what cannot be used keeps its usual sign. Every other place shows one of ours: switching between
+ * ours and the system's is what made the pointer blink (a switch's invisible box, laid over it,
+ * showed the system's arrow, for one). The images come with the page
+ * (app/layout.tsx sets --cursor-* on <html> and `data-pointer` before the first paint).
  */
 @media (hover: hover) and (pointer: fine) {
-  /* --cursor-arrow and --cursor-hand are set by components/PointerLight.tsx, under the app's path. */
-  :root[data-pointer="light"] body {
+  :root[data-pointer="light"] {
+    --mantine-cursor-type: var(--cursor-hand);
     cursor: var(--cursor-arrow);
   }
   :root[data-pointer="light"]
@@ -408,9 +422,37 @@ html:root[data-mantine-color-scheme] {
       [role="button"],
       [role="menuitem"],
       [role="tab"],
-      [role="option"]
-    ):not(:disabled, [data-disabled], .orb) {
+      [role="option"],
+      [role="switch"],
+      input[type="checkbox"],
+      input[type="radio"],
+      .cursor-pointer
+    ):not(:disabled, [data-disabled]) {
     cursor: var(--cursor-hand);
+  }
+  @supports (cursor: image-set(url("data:,") 1x) 1 1, auto) {
+    :root[data-pointer="light"] {
+      --mantine-cursor-type: var(--cursor-hand-hd);
+      cursor: var(--cursor-arrow-hd);
+    }
+    :root[data-pointer="light"]
+      :is(
+        a,
+        button,
+        summary,
+        select,
+        label,
+        [role="button"],
+        [role="menuitem"],
+        [role="tab"],
+        [role="option"],
+        [role="switch"],
+        input[type="checkbox"],
+        input[type="radio"],
+        .cursor-pointer
+      ):not(:disabled, [data-disabled]) {
+      cursor: var(--cursor-hand-hd);
+    }
   }
 }
 .pointer-light {

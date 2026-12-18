@@ -4,10 +4,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { DemoGate } from "@/components/demo/DemoGate";
+import { cursorPreloads, cursorImages, pointerScript } from "@/lib/pointer";
 import { Providers } from "./providers";
 import "./globals.css";
 
 const demo = process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1";
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: "Bragnan",
@@ -32,9 +34,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Set by the proxy with the page's Content-Security-Policy (no proxy in the static demo).
   const nonce = demo ? undefined : ((await headers()).get("x-nonce") ?? undefined);
   return (
-    <html lang={locale} {...mantineHtmlProps}>
+    <html lang={locale} {...mantineHtmlProps} style={cursorImages(base) as React.CSSProperties}>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: pointerScript }} />
+        {cursorPreloads(base).map((p) => (
+          <link key={p.href} rel="preload" as="image" href={p.href} imageSrcSet={p.srcSet} />
+        ))}
       </head>
       <body>
         <NextIntlClientProvider>

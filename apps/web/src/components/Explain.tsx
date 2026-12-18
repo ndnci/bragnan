@@ -60,7 +60,7 @@ export function InfoBadge({
       maw={280}
       events={{ hover: true, focus: true, touch: true }}
     >
-      <Badge {...badge} ref={focusable} style={{ cursor: "help" }}>
+      <Badge {...badge} ref={focusable}>
         {children}
       </Badge>
     </Tooltip>

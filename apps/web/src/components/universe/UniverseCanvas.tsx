@@ -509,7 +509,10 @@ function FrameDriver({
       const box = active ? null : orb.current?.getBoundingClientRect();
       const at = box ? `${box.x} ${box.y} ${box.width}` : "";
       if (!active && spin.current.orientation === turned && at === place) return;
-      const wait = motion.busy || spin.current.moving ? 0 : 1000 / REST_FPS - 4;
+      // A sphere on the move (growing back when the menu opens) is followed at every frame: at the
+      // resting rate it would trail behind its button.
+      const moving = !active && place !== "" && at !== place;
+      const wait = motion.busy || spin.current.moving || moving ? 0 : 1000 / REST_FPS - 4;
       if (now - last < wait) return;
       place = at;
       turned = spin.current.orientation;

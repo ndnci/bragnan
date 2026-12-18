@@ -8,7 +8,7 @@ import { isNear, menuFor, orbitalAngle, ringFits } from "@/lib/menu";
 import { useUi } from "@/lib/store";
 
 /** One turn of the hand, opening or closing (milliseconds). */
-const TURN_MS = 620;
+const TURN_MS = 380;
 /** Room one item needs on the circle, with its label (pixels; below 640 px wide, smaller items). */
 const ITEM = 80;
 const ITEM_SMALL = 58;
@@ -130,7 +130,9 @@ export function RadialMenu({
       aria-label={open ? t("label") : undefined}
       data-open={open}
       onKeyDown={onKeyDown}
-      style={{ "--turn-ms": `${TURN_MS}ms`, "--radius": `${radius}px` } as CSSProperties}
+      // In units of the sphere's area (a size container): the circle keeps to the sphere while it
+      // grows or shrinks, whatever size the menu was chosen for.
+      style={{ "--turn-ms": `${TURN_MS}ms`, "--radius": "44.5cqi" } as CSSProperties}
     >
       <div className="orbit-ring absolute left-1/2 top-1/2 aspect-square w-[89%] rounded-full border border-dashed border-line" />
       {items.map(({ id, icon: Icon }, i) => {

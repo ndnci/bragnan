@@ -21,6 +21,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
+import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { useUi } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { OrbSpin } from "@/lib/orbSpin";
@@ -39,6 +40,9 @@ import { Universe } from "./universe/Universe";
 
 // Loaded on a first visit, or when reopened from Settings.
 const Onboarding = dynamic(() => import("./Onboarding"));
+
+/** The sphere's area at its full size: smaller when the composer is tall or the window low, so the greeting stays above it. */
+const OPEN_SIZE = "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]";
 
 export function Presence() {
   const t = useTranslations();
@@ -59,7 +63,11 @@ export function Presence() {
   const waiting = inboxCount.data?.pending_approvals ?? 0;
   const { setColorScheme } = useMantineColorScheme();
   const scheme = useComputedColorScheme("dark");
-  const { ref: area, width } = useElementSize();
+  // The size of the sphere's area with the menu open, measured on a stand-in that always has it:
+  // the menu chooses between its circle and its list from that size, not from a sphere still growing.
+  const { ref: openArea, width: openSize } = useElementSize();
+  const area = useRef<HTMLDivElement>(null);
+  useGrowSmoothly(area);
   const orbButton = useRef<HTMLButtonElement>(null);
   const spin = useRef(new OrbSpin());
   const theme = scheme === "light" ? "light" : "dark";
@@ -256,22 +264,26 @@ export function Presence() {
       <Universe state={presence} theme={theme} orb={orbButton} spin={spin} />
       <main
         data-sky
-        className={`relative isolate z-[1] flex flex-col items-center justify-center px-5 max-sm:px-4 ${
+        className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
           // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
+          // It sits on the composer (the composer's own top padding is a fade, hence the overlap):
+          // centred, a short reply left a wide gap above the composer.
           run
-            ? "h-dvh pb-[calc(var(--composer-height,150px)+14px)] pt-[76px] max-sm:pt-[64px]"
-            : "min-h-dvh pb-[calc(var(--composer-height,150px)+10px)] pt-[80px] max-sm:pt-[64px]"
+            ? "h-dvh justify-end pb-[calc(var(--composer-height,150px)-4px)] pt-[76px] max-sm:pt-[64px]"
+            : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+10px)] pt-[80px] max-sm:pt-[64px]"
         }`}
       >
         <div
+          ref={openArea}
+          aria-hidden="true"
+          className={`pointer-events-none invisible absolute ${OPEN_SIZE}`}
+        />
+        <div
           ref={area}
           data-sky
-          className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
+          className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
             // The open menu needs the full circle: the reply makes room for it.
-            run && !menuOpen
-              ? "w-[min(220px,48vw,26dvh)]"
-              : // Smaller when the composer is tall or the window low: the greeting stays above it.
-                "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]"
+            run && !menuOpen ? "w-[min(220px,48vw,26dvh)]" : OPEN_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -294,7 +306,7 @@ export function Presence() {
               </Tooltip>
             )}
           </div>
-          <RadialMenu areaSize={width} orbButton={orbButton} />
+          <RadialMenu areaSize={openSize} orbButton={orbButton} />
         </div>
         {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere. */}
         <div
