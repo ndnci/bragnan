@@ -2371,7 +2371,7 @@ test("email: add an account checked against its servers, a draft, a send after a
 test("calendars: an ICS link and a CalDAV account, their events in the calendar, an event written back", async () => {
   // apps/web/e2e/fake-calendar.mjs: a CalDAV server (a "Work" calendar and a read-only
   // "Holidays") and an ICS feed, with events placed around today.
-  const server = `http://127.0.0.1:${process.env.CALENDAR_PORT ?? "18095"}`;
+  const server = `http://127.0.0.1:${process.env.CALENDAR_PORT ?? "18098"}`;
   const basic = `Basic ${Buffer.from("ada:app-password-1").toString("base64")}`;
   const workEvents = async () => {
     const res = await fetch(`${server}/dav/calendars/ada/work/`, {
