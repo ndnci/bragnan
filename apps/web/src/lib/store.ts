@@ -191,7 +191,8 @@ export const useUi = create<UiState>((set) => ({
   openMemorySearch: (memoryQuery) =>
     set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
-  setInboxOpen: (inboxOpen) => set({ inboxOpen }),
+  // Closing the inbox goes back to the list of subjects: the next opening starts there.
+  setInboxOpen: (inboxOpen) => set(inboxOpen ? { inboxOpen } : { inboxOpen, inboxSubject: null }),
   setInboxSubject: (inboxSubject) => set({ inboxSubject }),
   openInboxSubject: (inboxSubject) => set({ inboxSubject, inboxOpen: true, menuOpen: false }),
   setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
