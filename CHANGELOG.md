@@ -51,7 +51,7 @@ its Conventional Commits.
 - **Connect OpenRouter** in one click: OpenRouter makes a key for Bragnan, saved encrypted. On a
   local-network address, paste the code OpenRouter shows. Typing a key still works.
 - Claude plans are listed as not available, with Anthropic's reason and the way to use a Claude
-  API key. The guide [Use a subscription you already have](docs/guide/subscriptions.md) says what
+  API key. The guide *Use a subscription you already have* says what
   each provider allows and why.
 - A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
   `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
