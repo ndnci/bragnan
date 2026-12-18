@@ -63,6 +63,7 @@ const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: "Automations", link: "/operations/automations" },
         { text: "Email sign-in (OAuth)", link: "/operations/oauth" },
+        { text: "Drives", link: "/operations/drives" },
         { text: "Notifications", link: "/operations/notifications" },
         { text: "Chat apps", link: "/operations/chat-apps" },
         { text: "MCP servers", link: "/operations/mcp" },
