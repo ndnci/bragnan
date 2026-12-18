@@ -13,16 +13,28 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const noMatch = t("noMatch");
   // A list people pick from is searched by typing, wherever it can get long (AGENTS.md, "Lists"):
   // the default for every Select and MultiSelect. A fixed list of a few options opts out with
-  // searchable={false}, so that phones do not open their keyboard for three choices.
+  // searchable={false}, so that phones do not open their keyboard for three choices. The list
+  // opens on a click, a key or typing, not on focus alone: a field a window focuses first would
+  // otherwise cover that window's buttons as soon as it opens.
   const themed = useMemo(
     () =>
       mergeThemeOverrides(theme, {
         components: {
           Select: {
-            defaultProps: { searchable: true, nothingFoundMessage: noMatch, maxDropdownHeight: 280 },
+            defaultProps: {
+              searchable: true,
+              openOnFocus: false,
+              nothingFoundMessage: noMatch,
+              maxDropdownHeight: 280,
+            },
           },
           MultiSelect: {
-            defaultProps: { searchable: true, nothingFoundMessage: noMatch, maxDropdownHeight: 280 },
+            defaultProps: {
+              searchable: true,
+              openOnFocus: false,
+              nothingFoundMessage: noMatch,
+              maxDropdownHeight: 280,
+            },
           },
         },
       }),
