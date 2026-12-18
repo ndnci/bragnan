@@ -1799,6 +1799,18 @@ impl AgentLoop<'_> {
             saved.map_err(retry)?;
         }
 
+        // A limit the person set refuses it outright: never asked (ADR-0054).
+        if let Some(refused) = tool.refusal(&ctx, &args).await {
+            return self
+                .finish_call(
+                    run,
+                    step.id,
+                    StepStatus::Failed,
+                    "Refused by a limit you set.",
+                    error_record(refused),
+                )
+                .await;
+        }
         let mut granted = None;
         let decision = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;

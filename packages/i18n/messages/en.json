@@ -2877,6 +2877,45 @@
         "denied": "You refused this payment: nothing was paid.",
         "expired": "Nobody answered in time: nothing was paid.",
         "cancelled": "The request was stopped before the payment."
+      },
+      "overCardLimit": "refused: over a limit of its card",
+      "cards": {
+        "title": "Card limits",
+        "help": "What the assistant may pay with each of your cards, per payment, day, week, month or in all. A payment over a limit is refused, even if you would approve it. Once a card has limits, a payment whose card the assistant cannot tell is asked.",
+        "noCards": "No saved card yet. Add one in the vault to give it limits.",
+        "none": "No limit: purchase rules and your approvals decide.",
+        "set": "Set limits",
+        "edit": "Change limits",
+        "editFor": "Limits of {card}",
+        "editTitle": "Limits of {card}",
+        "limitsOf": "Limits of {card}",
+        "perPayment": "Up to {amount} {currency} per payment",
+        "used": "{spent} of {amount} {currency}",
+        "usedLabel": "Used {period}",
+        "period": {
+          "day": "Today",
+          "week": "This week",
+          "month": "This month",
+          "total": "In all"
+        },
+        "formHelp": "Leave a field empty for no limit over that period. The day, week and month follow your time zone; a week starts on Monday.",
+        "currency": "Currency",
+        "field": {
+          "payment": "Per payment",
+          "day": "Per day",
+          "week": "Per week",
+          "month": "Per month",
+          "total": "In all"
+        },
+        "fieldHelp": {
+          "payment": "The largest single payment.",
+          "day": "Since midnight.",
+          "week": "Since Monday.",
+          "month": "Since the first of the month.",
+          "total": "Everything paid with this card."
+        },
+        "noLimit": "No limit",
+        "save": "Save the limits"
       }
     },
     "badgesInfo": {

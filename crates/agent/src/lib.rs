@@ -16,6 +16,7 @@ pub mod attachments;
 pub mod browser_recording;
 pub mod browser_sessions;
 pub mod budgets;
+pub mod card_limits;
 pub mod chat;
 pub mod embedding_models;
 pub mod events;

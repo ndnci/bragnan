@@ -124,11 +124,25 @@ export type ViewPath = string[];
 /**
  * The views of the part of a screen shown now: one per choice of a control marked `data-views`
  * (a control that switches between views, as opposed to a setting the tour must not change).
+ * The control is a segmented one (a label per view), or a group of buttons that each open a view
+ * (`aria-pressed`), visited after the screen as it opens.
  */
 async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit) {
   const control = dialog.locator("[data-views]").first();
   if (!(await control.isVisible().catch(() => false))) return view(path, dialog);
   const choices = control.locator("label");
+  if ((await choices.count()) === 0) {
+    await view(path, dialog);
+    const buttons = control.locator("button[aria-pressed]");
+    for (let i = 0; i < (await buttons.count()); i++) {
+      const button = buttons.nth(i);
+      const name = (await button.getAttribute("aria-label")) ?? (await button.innerText()).trim();
+      await button.click({ timeout: CLICK });
+      await settle(page);
+      await view([...path, name], dialog);
+    }
+    return;
+  }
   for (let i = 0; i < (await choices.count()); i++) {
     const choice = choices.nth(i);
     const name = (await choice.innerText()).trim();

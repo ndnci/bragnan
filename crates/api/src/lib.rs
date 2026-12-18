@@ -374,6 +374,11 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/vault/purchase-rules/{id}", delete(routes::purchases::delete))
         .route("/vault/purchases", get(routes::purchases::attempts))
+        .route("/vault/card-limits", get(routes::purchases::card_limits))
+        .route(
+            "/vault/cards/{id}/limits",
+            put(routes::purchases::set_card_limits),
+        )
         .route(
             "/vault/sources",
             get(routes::vault_sources::list).post(routes::vault_sources::connect),

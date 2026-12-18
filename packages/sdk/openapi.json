@@ -19434,6 +19434,86 @@
         }
       }
     },
+    "/api/v1/vault/card-limits": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listCardLimits",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CardLimits"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/cards/{id}/limits": {
+      "put": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "setCardLimits",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardLimitsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardLimits"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/export": {
       "post": {
         "tags": [
@@ -26288,6 +26368,105 @@
           },
           "vision": {
             "type": "boolean"
+          }
+        }
+      },
+      "CardLimit": {
+        "type": "object",
+        "description": "One limit and what counts against it now.",
+        "required": [
+          "period",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "A decimal number."
+          },
+          "period": {
+            "type": "string",
+            "description": "`payment`, `day`, `week`, `month` or `total`."
+          },
+          "spent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Paid or reserved with this card in the period so far; none for `payment`."
+          }
+        }
+      },
+      "CardLimits": {
+        "type": "object",
+        "description": "A card's limits.",
+        "required": [
+          "card_id",
+          "currency",
+          "limits"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of every limit of the card."
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardLimit"
+            },
+            "description": "In the order payment, day, week, month, total."
+          }
+        }
+      },
+      "CardLimitsInput": {
+        "type": "object",
+        "description": "What the assistant may pay with one card. Every period left out or empty has no limit; none\nat all removes the card's limits. A payment over one is refused, never asked.",
+        "required": [
+          "currency"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of every limit, such as EUR."
+          },
+          "day": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since midnight, in the person's time zone."
+          },
+          "month": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since the first of the month."
+          },
+          "payment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The largest single payment, a decimal number such as 30 or 24.90."
+          },
+          "total": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In all."
+          },
+          "week": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since Monday."
           }
         }
       },
@@ -34555,6 +34734,14 @@
           "by_rule": {
             "type": "boolean",
             "description": "A rule covered it (it may have been removed since)."
+          },
+          "card_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The vault card it was paid with, when known."
           },
           "created_at": {
             "type": "string",

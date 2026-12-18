@@ -85,6 +85,29 @@ for good. Three things must hold together:
   from purchase rules. It is the only path by which a critical call goes through without an
   approval; denials (`deny` rules) are never overridden.
 
+### Card limits
+- **The owner of a card sets its limits** on the Purchases screen, never a tool: what the
+  assistant may pay with it **per payment**, **per day**, **per week** (from Monday), **per
+  month** and **in all**, in any combination, in one currency (`card_limits`, one row per period).
+  Day, week and month follow the card owner's time zone.
+- **The card of a payment** is the vault card the assistant filled on that site during the request
+  (a used handle of the run whose site matches the page). Each attempt records it (`card_id`).
+- **Over a limit, a payment is refused, never asked**, whoever would approve it. A new hook,
+  `Tool::refusal(ctx, args)`, runs before the policy and any standing approval: `browser_act`
+  `pay` answers with what the model is told when the card's limits refuse the amount, the attempt
+  is recorded as `failed` (`card_limit`), and the person is never asked. `pay` checks again right
+  before clicking, so an approval given before the limit was reached cannot pay past it.
+- **What a rule may still cover.** A purchase rule covers a payment only when the card is known and
+  within its limits, or when no card the person may use has limits. An unknown card (none filled,
+  or several on the site) or limits in another currency (no conversion is guessed) make the
+  payment asked.
+- **Counted for everyone who uses the card.** A card shared with someone binds them too: they read
+  its limits (never change them), and what they pay counts. The sum comes from `card_spent()`, a
+  `SECURITY DEFINER` function that returns only a total, only for a card the caller may see.
+  Reserved, paid and bank-confirmation amounts count; failed and unanswered ones do not. The
+  check holds a transaction-level advisory lock on the card, so two payments never share the
+  last room under a limit, whoever makes them.
+
 ### The bank's confirmation is the person's
 - After `pay`, and before any following action, the driver looks for a bank confirmation:
   a frame of a 3-D Secure page (its address or name), or the usual wording ("3-D Secure",
@@ -100,7 +123,8 @@ for good. Three things must hold together:
 
 ## Consequences
 - A purchase is either approved by the person when it happens, or covered by a rule they wrote;
-  in both cases the page shows the amount, and the bank's own check stays with them.
+  in both cases the page shows the amount, and the bank's own check stays with them. A card's
+  limits bound both: nothing past them is paid with that card, and nothing past them is asked.
 - A shop that keeps the person's card on file needs no card from the vault: `pay` is still the
   way to place the order, and the tool's description says so, but the assistant could click a
   shop's "Buy now" with `click` there (a `browser_act` call, sensitive, asked unless the person

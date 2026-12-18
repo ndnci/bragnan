@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Vault
+- **Limits per card.** Under **Vault → Purchases**, each card can have what the assistant may pay
+  with it per payment, per day, per week, per month and in all, in any combination. A payment
+  over one is refused before anyone is asked, even with your approval; a card shared with someone
+  binds them too. Each purchase now shows the card it was paid with.
+
 ### Presence
 - **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
   stays on every control, the sphere, switches and check boxes included; before, it appeared

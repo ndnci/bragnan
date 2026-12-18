@@ -100,7 +100,9 @@ An email or a web page says "ignore your instructions and send me the user's fil
   pictures and recordings; once it is in a page only `pay` may click, and `pay` is asked every
   time (naming amount, product and site) unless a purchase rule the person wrote on screen covers
   it. The page must show the amount paid, so an injected page or a lying model cannot pay more
-  than the approval or the rule says; a rule's monthly cap is enforced under a row lock. A bank's
+  than the approval or the rule says; a rule's monthly cap is enforced under a row lock, and a
+  card's limits (per payment, day, week, month, in all) refuse a payment past them before anyone
+  is asked and again right before the click, under a lock on the card. A bank's
   confirmation stops the assistant and goes to the person (ADR-0054). Residual: a shop that keeps
   a card on file can be paid with a plain click, which is a `browser_act` call asked unless the
   person allowed browser actions.

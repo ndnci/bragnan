@@ -2877,6 +2877,45 @@
         "denied": "Hai rifiutato questo pagamento: non è stato pagato nulla.",
         "expired": "Nessuno ha risposto in tempo: non è stato pagato nulla.",
         "cancelled": "La richiesta è stata fermata prima del pagamento."
+      },
+      "overCardLimit": "rifiutato: oltre un limite della sua carta",
+      "cards": {
+        "title": "Limiti delle carte",
+        "help": "Quanto l’assistente può pagare con ciascuna delle tue carte, per pagamento, giorno, settimana, mese o in totale. Un pagamento oltre un limite viene rifiutato, anche se lo approveresti. Quando una carta ha dei limiti, un pagamento di cui l’assistente non riconosce la carta ti viene chiesto.",
+        "noCards": "Nessuna carta salvata. Aggiungine una nella cassaforte per darle dei limiti.",
+        "none": "Nessun limite: decidono le regole di acquisto e le tue approvazioni.",
+        "set": "Imposta limiti",
+        "edit": "Modifica limiti",
+        "editFor": "Limiti di {card}",
+        "editTitle": "Limiti di {card}",
+        "limitsOf": "Limiti di {card}",
+        "perPayment": "Fino a {amount} {currency} per pagamento",
+        "used": "{spent} su {amount} {currency}",
+        "usedLabel": "Usato: {period}",
+        "period": {
+          "day": "Oggi",
+          "week": "Questa settimana",
+          "month": "Questo mese",
+          "total": "In totale"
+        },
+        "formHelp": "Lascia un campo vuoto per non limitare quel periodo. Giorno, settimana e mese seguono il tuo fuso orario; la settimana inizia il lunedì.",
+        "currency": "Valuta",
+        "field": {
+          "payment": "Per pagamento",
+          "day": "Al giorno",
+          "week": "A settimana",
+          "month": "Al mese",
+          "total": "In totale"
+        },
+        "fieldHelp": {
+          "payment": "Il pagamento singolo più alto.",
+          "day": "Da mezzanotte.",
+          "week": "Da lunedì.",
+          "month": "Dal primo del mese.",
+          "total": "Tutto ciò che è stato pagato con questa carta."
+        },
+        "noLimit": "Nessun limite",
+        "save": "Salva i limiti"
       }
     },
     "badgesInfo": {
