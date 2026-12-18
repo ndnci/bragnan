@@ -219,7 +219,7 @@ async fn notifications_are_filed_by_subject_and_each_person_sees_their_own() {
         ada,
         "automation.result",
         about(jobs),
-        "Applied at Globex",
+        "Applied at Orchard",
         now,
     )
     .await;
@@ -354,7 +354,7 @@ async fn silent_subjects_stay_in_the_inbox_and_digests_go_once_a_day() {
         a,
         "automation.result",
         about(jobs),
-        "Applied at Globex",
+        "Applied at Orchard",
         morning + Duration::seconds(1),
     )
     .await;
@@ -363,7 +363,7 @@ async fn silent_subjects_stay_in_the_inbox_and_digests_go_once_a_day() {
         a,
         "automation.result",
         about(jobs),
-        "Applied at Initech",
+        "Applied at Harbor",
         morning + Duration::seconds(2),
     )
     .await;
@@ -408,7 +408,7 @@ async fn silent_subjects_stay_in_the_inbox_and_digests_go_once_a_day() {
         assert_eq!(
             body,
             format!(
-                "*Job applications*\n• Applied at Acme — Details\n• Applied at Globex — Details\n\nhttps://b.example/?subject={jobs_subject}"
+                "*Job applications*\n• Applied at Acme — Details\n• Applied at Orchard — Details\n\nhttps://b.example/?subject={jobs_subject}"
             )
         );
     }
@@ -428,7 +428,7 @@ async fn silent_subjects_stay_in_the_inbox_and_digests_go_once_a_day() {
         a,
         "automation.result",
         about(jobs),
-        "Applied at Hooli",
+        "Applied at Meadow",
         seven,
     )
     .await;
@@ -463,7 +463,7 @@ async fn telegram_gets_a_topic_per_subject_and_whatsapp_one_message_per_subject(
         a,
         "automation.result",
         about.clone(),
-        "Applied at Globex",
+        "Applied at Orchard",
         now + Duration::seconds(1),
     )
     .await;
@@ -496,13 +496,13 @@ async fn telegram_gets_a_topic_per_subject_and_whatsapp_one_message_per_subject(
         let body = wa[0]["text"]["body"].as_str().unwrap();
         assert!(
             body.starts_with(
-                "*Job applications*\n• Applied at Acme — Details\n• Applied at Globex — Details\n"
+                "*Job applications*\n• Applied at Acme — Details\n• Applied at Orchard — Details\n"
             ),
             "{body}"
         );
     }
     // The next message reuses the topic.
-    send(&db, a, "automation.result", about, "Applied at Initech", now).await;
+    send(&db, a, "automation.result", about, "Applied at Harbor", now).await;
     deliver::dispatch(pool, &ch, now).await.unwrap();
     deliver::send_due(pool, &ch, now).await.unwrap();
     let c = calls.lock().unwrap();

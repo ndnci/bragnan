@@ -459,7 +459,7 @@ pub async fn send_due(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             "chat" => Channel::Chat,
             _ => Channel::Push,
         };
-        if let Some(skip) = precheck(pool, &d, channel, now).await? {
+        if let Some(skip) = skip_reason(pool, &d, channel, now).await? {
             finish(pool, &d, skip, now, &mut stats).await?;
             continue;
         }
@@ -542,7 +542,7 @@ async fn finish(
 
 /// Why a delivery is not sent (read already, turned off, just sent for its group, too many in
 /// the last hour); `None` when it may go.
-async fn precheck(
+async fn skip_reason(
     pool: &PgPool,
     d: &Due,
     channel: Channel,
@@ -1540,14 +1540,14 @@ mod tests {
                 link: "https://b.example/".into(),
             },
             Item {
-                title: "Applied at Globex".into(),
+                title: "Applied at Orchard".into(),
                 body: None,
                 link: "https://b.example/".into(),
             },
         ];
         assert_eq!(
             list_text(&items, "https://b.example/?subject=1"),
-            "• Applied at Acme — Backend developer, remote\n• Applied at Globex\n\nhttps://b.example/?subject=1"
+            "• Applied at Acme — Backend developer, remote\n• Applied at Orchard\n\nhttps://b.example/?subject=1"
         );
         assert_eq!(
             one_text(&items[0]),
