@@ -5,6 +5,7 @@ import { Button, Select } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAccounts, useAuditActions, useAuditLog, type AuditFilter } from "@/lib/api";
+import { actionLabel, detailLines, entryTitle, type AuditTranslate } from "@/lib/audit";
 import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton } from "./ui";
 
@@ -43,7 +44,9 @@ export function AuditLog() {
           placeholder={t("all")}
           clearable
           searchable
-          data={(actions.data ?? []).map((a) => ({ value: a, label: a }))}
+          data={(actions.data ?? [])
+            .map((a) => ({ value: a, label: actionLabel(t as AuditTranslate, a) }))
+            .sort((a, b) => a.label.localeCompare(b.label))}
           value={action}
           onChange={setAction}
         />
@@ -103,13 +106,17 @@ export function AuditLog() {
 
 function Entry({ entry: e }: { entry: AuditRecord }) {
   const t = useTranslations("audit");
+  const tp = useTranslations("people");
   const format = useFormatter();
-  const details = Object.entries(e.details as { [key: string]: string | number | boolean });
+  const tr = t as AuditTranslate;
+  const details = detailLines(tr, e.details as { [key: string]: unknown }, e.subject_name, (r) =>
+    tp.has(`roles.${r}`) ? tp(`roles.${r}`) : r,
+  );
   const who = e.actor_name ?? (e.actor_type === "user" ? t("formerAccount") : t(`actors.${e.actor_type}`));
   return (
     <li className="flex flex-col gap-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <code className="text-[13px] font-medium">{e.action}</code>
+        <span className="font-medium">{entryTitle(tr, e.action, e.target_name)}</span>
         {e.outcome !== "success" && (
           <InfoBadge
             info={t(`outcomesInfo.${e.outcome}`)}
@@ -126,14 +133,9 @@ function Entry({ entry: e }: { entry: AuditRecord }) {
       </div>
       <p className="m-0 text-xs text-muted">
         {t("by", { who })}
-        {e.target_type && ` · ${t("on", { what: e.target_type, id: e.target_id ?? "" })}`}
         {e.ip && ` · ${e.ip}`}
       </p>
-      {details.length > 0 && (
-        <p className="m-0 break-words text-xs text-muted">
-          {details.map(([k, v]) => `${k}: ${String(v)}`).join(" · ")}
-        </p>
-      )}
+      {details.length > 0 && <p className="m-0 break-words text-xs text-muted">{details.join(" · ")}</p>}
     </li>
   );
 }

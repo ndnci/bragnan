@@ -98,6 +98,11 @@ pub struct AuditRecord {
     pub action: String,
     pub target_type: Option<String>,
     pub target_id: Option<String>,
+    /// What the entry is about, by name, when that name is not private: an account, a shared
+    /// space, a knowledge base document, the space of an invitation.
+    pub target_name: Option<String>,
+    /// The account an entry concerns besides its target (a member whose role changed).
+    pub subject_name: Option<String>,
     /// `success`, `failure` or `denied`.
     pub outcome: String,
     pub ip: Option<String>,
@@ -116,6 +121,8 @@ struct Row {
     action: String,
     target_type: Option<String>,
     target_id: Option<String>,
+    target_name: Option<String>,
+    subject_name: Option<String>,
     outcome: String,
     ip: Option<String>,
     metadata: Value,
@@ -222,7 +229,10 @@ pub async fn audit_page(tx: &mut Tx, f: &AuditFilter) -> Result<AuditPage, Error
     let rows: Vec<Row> = sqlx::query_as(
         "SELECT a.id, a.created_at, a.actor_type, a.actor_id,
                 (SELECT u.display_name FROM users u WHERE u.id = a.actor_id) AS actor_name,
-                a.action, a.target_type, a.target_id, a.outcome, host(a.ip) AS ip, a.metadata
+                a.action, a.target_type, a.target_id,
+                admin_audit_target_name(a.target_type, a.target_id) AS target_name,
+                admin_audit_target_name('user', a.metadata->>'user_id') AS subject_name,
+                a.outcome, host(a.ip) AS ip, a.metadata
          FROM audit_log a
          WHERE a.tenant_id = app_tenant()
            AND ($1::text IS NULL OR a.action = $1 OR a.action LIKE $1 || '.%')
@@ -256,6 +266,8 @@ pub async fn audit_page(tx: &mut Tx, f: &AuditFilter) -> Result<AuditPage, Error
             action: r.action,
             target_type: r.target_type,
             target_id: r.target_id,
+            target_name: r.target_name,
+            subject_name: r.subject_name,
             outcome: r.outcome,
             ip: r.ip,
             details: details(&r.metadata),

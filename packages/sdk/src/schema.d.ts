@@ -5779,7 +5779,14 @@ export interface components {
             ip?: string | null;
             /** @description `success`, `failure` or `denied`. */
             outcome: string;
+            /** @description The account an entry concerns besides its target (a member whose role changed). */
+            subject_name?: string | null;
             target_id?: string | null;
+            /**
+             * @description What the entry is about, by name, when that name is not private: an account, a shared
+             *     space, a knowledge base document, the space of an invitation.
+             */
+            target_name?: string | null;
             target_type?: string | null;
         };
         Automation: {

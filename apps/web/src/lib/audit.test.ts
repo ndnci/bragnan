@@ -1,0 +1,73 @@
+// Sample text in French, on purpose. cspell:ignore désactivé compte
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { createTranslator } from "next-intl";
+import { describe, expect, it } from "vitest";
+import { actionLabel, detailLines, entryTitle, type AuditTranslate } from "./audit";
+
+const dir = join(__dirname, "../../../../packages/i18n/messages");
+const locales = readdirSync(dir)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => f.replace(/\.json$/, ""));
+
+function translator(locale: string): AuditTranslate {
+  const messages: unknown = JSON.parse(readFileSync(join(dir, `${locale}.json`), "utf8"));
+  const create = createTranslator as unknown as (o: {
+    locale: string;
+    messages: unknown;
+    namespace: string;
+  }) => AuditTranslate;
+  return create({ locale, messages, namespace: "audit" });
+}
+
+/** Actions the server writes; each has its sentence in every language. */
+const ACTIONS = [
+  "admin.user.deactivated",
+  "admin.user.reactivated",
+  "auth.login",
+  "auth.api_token.created",
+  "knowledge.added",
+  "knowledge.removed",
+  "workspace.create",
+  "workspace.member.role",
+  "vault.reveal",
+];
+
+describe("audit log wording", () => {
+  it("says each action in every language, never as its code", () => {
+    for (const locale of locales) {
+      const t = translator(locale);
+      for (const action of ACTIONS) {
+        const label = actionLabel(t, action);
+        expect(label, `${locale} ${action}`).not.toMatch(/[._]|^actions/);
+        expect(label.length).toBeGreaterThan(3);
+      }
+    }
+  });
+
+  it("names an unknown action by its area, or as another action", () => {
+    const t = translator("en");
+    expect(actionLabel(t, "vault.something_new")).toBe("Another action on the vault");
+    expect(actionLabel(t, "zeppelin.launch")).toBe("Another action");
+  });
+
+  it("adds what the entry is about when the server named it", () => {
+    const t = translator("en");
+    expect(entryTitle(t, "knowledge.added", "handbook.docx")).toBe(
+      "Added a document to a knowledge base: handbook.docx",
+    );
+    expect(entryTitle(t, "knowledge.added", null)).toBe("Added a document to a knowledge base");
+    expect(entryTitle(translator("fr"), "admin.user.deactivated", "Bob")).toBe("A désactivé un compte : Bob");
+  });
+
+  it("shows only the details that help, in words", () => {
+    const t = translator("en");
+    const role = (r: string) => ({ admin: "Admin" })[r] ?? r;
+    expect(detailLines(t, { revoked: 3, kind: "web", app_id: "x" }, null, role)).toEqual([
+      "3 sessions, tokens and links revoked",
+    ]);
+    expect(detailLines(t, { role: "admin" }, "Bob", role)).toEqual(["Person: Bob", "Role: Admin"]);
+    expect(detailLines(t, { version: 1 }, null, role)).toEqual([]);
+    expect(detailLines(t, { version: 2, count: 1 }, null, role)).toEqual(["1 item", "Version 2"]);
+  });
+});

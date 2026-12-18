@@ -783,6 +783,101 @@ async fn administrators_read_the_audit_log_by_pages() {
     assert_eq!(foreign, 0);
 }
 
+#[tokio::test]
+async fn audit_entries_name_what_they_are_about_never_private_content() {
+    let t = team().await;
+    let bob_id = t.bob.scope.user_id;
+    // A knowledge base document, a role change and Carol's space, which Ada does not belong to.
+    let (s, added) = t
+        .ada
+        .upload(
+            &format!("/workspaces/{}/knowledge/upload?file_name=handbook.docx", t.acme),
+            DOCX,
+            docx("Holidays", "Twenty-seven days."),
+        )
+        .await;
+    assert_eq!(s, StatusCode::CREATED, "{added}");
+    let (s, v) = t
+        .ada
+        .send(
+            "PATCH",
+            &format!("/workspaces/{}/members/{bob_id}", t.acme),
+            json!({ "role": "admin" }),
+        )
+        .await;
+    assert!(s.is_success(), "{s} {v}");
+    let (s, _) = t
+        .ada
+        .send("POST", &format!("/admin/users/{bob_id}/deactivate"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::OK);
+
+    let (s, page) = t.ada.send("GET", "/admin/audit?limit=200", Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{page}");
+    let entries = page["entries"].as_array().unwrap();
+    let find = |action: &str, target: &str| {
+        entries
+            .iter()
+            .find(|e| e["action"] == action && e["target_id"] == target)
+            .unwrap_or_else(|| panic!("no {action} on {target} in {page}"))
+    };
+    let doc = added["source"]["id"].as_str().unwrap();
+    assert_eq!(find("knowledge.added", doc)["target_name"], "handbook.docx");
+    assert_eq!(
+        find("admin.user.deactivated", &bob_id.to_string())["target_name"],
+        "bob"
+    );
+    let role = find("workspace.member.role", &t.acme);
+    assert_eq!(
+        (&role["target_name"], &role["subject_name"]),
+        (&json!("Acme"), &json!("bob"))
+    );
+    assert_eq!(find("workspace.create", &t.studio)["target_name"], "Studio");
+
+    // Only those names: a private document, a personal space or another kind of target has none,
+    // and a person who is not an instance administrator gets none at all.
+    let private = t.carol.note("Diary", "Zanzibar7731").await;
+    let carol_space: Uuid =
+        sqlx::query_scalar("SELECT id FROM workspaces WHERE kind = 'personal' AND created_by = $1")
+            .bind(t.carol.scope.user_id)
+            .fetch_one(t.db.system())
+            .await
+            .unwrap();
+    let name = |who: Scope, kind: &'static str, id: String| {
+        let db = t.db.clone();
+        async move {
+            let mut tx = db.scoped(who).await.unwrap();
+            sqlx::query_scalar::<_, Option<String>>("SELECT admin_audit_target_name($1, $2)")
+                .bind(kind)
+                .bind(id)
+                .fetch_one(&mut *tx)
+                .await
+                .unwrap()
+        }
+    };
+    assert_eq!(
+        name(t.ada.scope, "knowledge_document", private.clone()).await,
+        None
+    );
+    assert_eq!(name(t.ada.scope, "source", private).await, None);
+    assert_eq!(
+        name(t.ada.scope, "workspace", carol_space.to_string()).await,
+        None
+    );
+    assert_eq!(name(t.ada.scope, "user", "not-a-uuid".into()).await, None);
+    assert_eq!(
+        name(t.ada.scope, "user", t.carol.scope.user_id.to_string())
+            .await
+            .as_deref(),
+        Some("carol")
+    );
+    assert_eq!(
+        name(t.carol.scope, "user", t.ada.scope.user_id.to_string()).await,
+        None
+    );
+    assert_eq!(name(t.carol.scope, "workspace", t.acme.clone()).await, None);
+}
+
 /// Every GET route of the API, with the given ids put in its path parameters.
 fn get_routes() -> Vec<String> {
     let doc = serde_json::to_value(<bragnan_api::openapi::ApiDoc as utoipa::OpenApi>::openapi()).unwrap();

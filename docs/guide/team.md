@@ -64,11 +64,13 @@ of the instance stays active.
 
 ## The audit log
 
-**Administration → Audit log** lists who did what and when on the instance, newest first:
-sign-ins and refused sign-ins, tokens and passkeys, deactivations and reactivations, knowledge base
-changes, vault reveals and exports, apps and the other sensitive actions. Filter by action, person, result and period, and page back with **Show older
-entries**. Details say how something was done (a method, a count, a version), never what a person
-wrote or keeps.
+**Administration → Audit log** lists who did what and when on the instance, newest first: sign-ins
+and refused sign-ins, tokens and passkeys, deactivations and reactivations, knowledge base changes,
+vault reveals and exports, apps and the other sensitive actions. Filter by action, person, result
+and period, and page back with **Show older entries**. Each entry says in a sentence what was done,
+and names what it was about when that name is not private: an account, a shared space, a knowledge
+base document. Details say how many sessions and tokens a deactivation revoked or which role was
+given, never what a person wrote or keeps.
 
 ## What administrators do not see
 

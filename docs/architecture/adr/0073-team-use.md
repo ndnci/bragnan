@@ -40,7 +40,12 @@ reading a person's own data.
 - **The audit log is readable by instance administrators** (`GET /admin/audit`, a policy on
   `audit_log` for `app_is_instance_admin()`), filtered by action, person, result and period and
   paged by id. Metadata is shown through an allowlist of keys that say how something was done
-  (method, count, version, kind…), never what a person wrote or keeps.
+  (method, count, version, kind…), never what a person wrote or keeps. Each entry reads as a
+  translated sentence; what it is about is named by `admin_audit_target_name`, a `SECURITY
+  DEFINER` function for instance administrators that knows only names that are not private: an
+  account's display name, a shared space's name, a knowledge base document's file name and the
+  space of an invitation. An action the web app does not know is named by its area, never by
+  its code.
 - **Administrators get no route into a member's data.** Nothing above bypasses row-level
   security; a test calls every `GET` route of the OpenAPI description as an administrator with a
   member's ids and checks that none of the member's data comes back.

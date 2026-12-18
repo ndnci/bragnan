@@ -18797,11 +18797,25 @@
             "type": "string",
             "description": "`success`, `failure` or `denied`."
           },
+          "subject_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The account an entry concerns besides its target (a member whose role changed)."
+          },
           "target_id": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "target_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the entry is about, by name, when that name is not private: an account, a shared\nspace, a knowledge base document, the space of an invitation."
           },
           "target_type": {
             "type": [
