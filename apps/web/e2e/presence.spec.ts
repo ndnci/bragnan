@@ -3659,10 +3659,13 @@ test("settings: sections, theme and language", async () => {
     "Usage & budgets",
     "Notifications",
     "Email",
+    "Calendars",
+    "My addresses",
     "Chats",
     "Connected accounts",
     "Other apps (MCP)",
     "Storage",
+    "Drives",
     "Import",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
@@ -3702,8 +3705,11 @@ test("settings: sections, theme and language", async () => {
     "Apps",
     "File storage",
     "Outgoing email",
+    "Email domain",
     "Server",
     "Updates",
+    "Members",
+    "Audit log",
   ]);
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
