@@ -85,7 +85,11 @@ check "a version that is not semver is refused" fails scripts/release-assets.sh 
 
 step "release notes"
 scripts/release-notes.sh "v$version" --repository "$repo" >"$tmp/notes.md"
-check "commits grouped by kind" grep -q '<summary>Features</summary>' "$tmp/notes.md"
+# Since the first commit, so that features are there whatever the latest release (a patch release
+# may have none since the previous tag).
+root="$(git rev-list --max-parents=0 HEAD | tail -n 1)"
+scripts/release-notes.sh "v$version" "$root" --repository "$repo" >"$tmp/notes-all.md"
+check "commits grouped by kind" grep -q '<summary>Features</summary>' "$tmp/notes-all.md"
 check "how to install this version" grep -q "curl -fsSL https://github.com/$repo/releases/download/v$version/install.sh | sudo bash" "$tmp/notes.md"
 check "no fallback block without a short address" fails grep -q '<summary>.* does not answer?</summary>' "$tmp/notes.md"
 BRAGNAN_INSTALL_URL=https://get.example.org BRAGNAN_DOCS_URL=https://docs.example.org \
