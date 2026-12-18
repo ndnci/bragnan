@@ -6,6 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Presence
+- **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
+  stays on every control, the sphere, switches and check boxes included; before, it appeared
+  only once the page had started and some controls showed the system's pointer, so it kept
+  switching between the two.
+- **The menu around the sphere opens faster**, and the sphere grows back to its full size in one
+  smooth movement when it is clicked under a reply.
+- **A reply sits right on the composer**, without the wide gap a short reply used to leave.
+- **Section names fit their list in every language** (they take two lines when they need them):
+  "Recherche dans la mémoire" no longer runs over the border.
+- The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
+  Bragnan**.
+
 ### Releases
 - The documentation shows a new version as soon as its release is published. Before, the build
   started by the release commit could run before the version tag existed and keep showing the

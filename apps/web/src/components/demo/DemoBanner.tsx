@@ -3,13 +3,19 @@
 // What the static demo adds to the page (ADR-0047): it says the data is fictional, switches between
 // the two demo accounts and suggests the requests it can answer.
 
-import { Anchor, Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
-import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
+import { Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
+import {
+  IconBook2,
+  IconBulb,
+  IconChevronDown,
+  IconDownload,
+  IconFlask2,
+  IconUser,
+} from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useUi } from "@/lib/store";
-import { InfoBadge } from "../Explain";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // The documentation, where the demo is published next to it (its parent path) unless told otherwise.
@@ -23,35 +29,28 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
   const accounts: AccountName[] = ["lived", "fresh"];
   const name = (a: AccountName) => (a === "lived" ? t("accountLived") : t("accountFresh"));
 
-  // A small note in the corner, never over the composer (globals.css places it).
+  // A small card in the corner, never over the composer (globals.css places and draws it).
   if (hidden) return null;
   return (
-    <Paper
-      role="region"
-      aria-label={t("badge")}
-      shadow="md"
-      radius="lg"
-      withBorder
-      p="sm"
-      className="demo-note"
-    >
-      <Group gap="xs" wrap="nowrap" align="flex-start">
-        <InfoBadge info={t("notice")} variant="light" color="grape" style={{ flex: "none" }}>
-          {t("badge")}
-        </InfoBadge>
-        <Text size="xs" c="dimmed" style={{ flex: 1, minWidth: 0 }}>
+    <Paper role="region" aria-label={t("badge")} radius="lg" p="sm" className="demo-note">
+      <Group gap={10} wrap="nowrap" align="flex-start">
+        <span className="grid size-7 flex-none place-items-center rounded-full bg-accent/15 text-accent">
+          <IconFlask2 size={16} stroke={1.8} aria-hidden="true" />
+        </span>
+        <Text size="xs" c="dimmed" lh={1.45} style={{ flex: 1, minWidth: 0 }}>
           {t("notice")}
         </Text>
-        <CloseButton size="xs" aria-label={t("hide")} onClick={() => setHidden(true)} />
+        <CloseButton size="sm" aria-label={t("hide")} onClick={() => setHidden(true)} />
       </Group>
-      <Group gap="xs" mt="xs">
+      <Group gap={6} mt={10} justify="center">
         <Menu position="top" withinPortal>
           <Menu.Target>
             <Button
               size="compact-xs"
               variant="subtle"
-              rightSection={<IconChevronDown size={12} />}
-              style={{ flex: "none" }}
+              color="gray"
+              leftSection={<IconUser size={13} aria-hidden="true" />}
+              rightSection={<IconChevronDown size={12} aria-hidden="true" />}
             >
               {name(account)}
             </Button>
@@ -76,9 +75,10 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
             <Menu.Target>
               <Button
                 size="compact-xs"
-                variant="light"
-                leftSection={<IconSparkles size={12} />}
-                style={{ flex: "none" }}
+                variant="subtle"
+                color="gray"
+                leftSection={<IconBulb size={13} aria-hidden="true" />}
+                rightSection={<IconChevronDown size={12} aria-hidden="true" />}
               >
                 {t("tryAsking")}
               </Button>
@@ -92,9 +92,27 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
             </Menu.Dropdown>
           </Menu>
         )}
-        <Anchor size="xs" href={`${docs}operations/install`} style={{ flex: "none", whiteSpace: "nowrap" }}>
+      </Group>
+      <Group gap={8} mt={10} justify="center">
+        <Button
+          component="a"
+          href={docs}
+          size="compact-sm"
+          variant="default"
+          leftSection={<IconBook2 size={15} aria-hidden="true" />}
+        >
+          {t("docs")}
+        </Button>
+        <Button
+          component="a"
+          href={`${docs}operations/install`}
+          size="compact-sm"
+          variant="gradient"
+          gradient={{ from: "accent.5", to: "accent.7", deg: 135 }}
+          leftSection={<IconDownload size={15} aria-hidden="true" />}
+        >
           {t("install")}
-        </Anchor>
+        </Button>
       </Group>
     </Paper>
   );
