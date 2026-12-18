@@ -4,6 +4,7 @@
 
 pub mod api_tokens;
 pub mod auth;
+pub mod avatar;
 pub mod bootstrap;
 pub mod invitations;
 pub mod mfa;

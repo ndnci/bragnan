@@ -608,9 +608,64 @@ export function useCreateWorkspace() {
   });
 }
 
+/** A raw file as the body of a request, typed as the SDK expects it. */
+const rawBody = (file: Blob) => ({
+  body: file as unknown as number[],
+  bodySerializer: (b: unknown) => b as BodyInit,
+  headers: { "content-type": file.type || "application/octet-stream" },
+});
+
+/** Shows a drawn avatar, or the initials (`null`), for the signed-in person. */
+export function useSetAvatar() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (drawn: string | null) => unwrap(api.PUT("/api/v1/me/avatar", { body: { drawn } })),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me);
+      void qc.invalidateQueries({ queryKey: ["workspace-members"] });
+    },
+  });
+}
+
+/** Shows the signed-in person's own picture (checked and re-encoded by the server). */
+export function useSetMyPicture() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (file: Blob) => unwrap(api.PUT("/api/v1/me/picture", rawBody(file))),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me);
+      void qc.invalidateQueries({ queryKey: ["workspace-members"] });
+    },
+  });
+}
+
+/**
+ * Renames a workspace, chooses its symbol and colour, or gives it a picture (owners and
+ * administrators): each part is sent only when given.
+ */
+export function useUpdateWorkspace(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (change: {
+      name?: string;
+      icon?: { symbol: string | null; color: string | null };
+      picture?: Blob;
+    }) => {
+      const path = { params: { path: { id } } };
+      if (change.name !== undefined)
+        await unwrap(api.PATCH("/api/v1/workspaces/{id}", { ...path, body: { name: change.name } }));
+      if (change.icon) await unwrap(api.PUT("/api/v1/workspaces/{id}/icon", { ...path, body: change.icon }));
+      if (change.picture)
+        await unwrap(api.PUT("/api/v1/workspaces/{id}/picture", { ...path, ...rawBody(change.picture) }));
+    },
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.me }),
+  });
+}
+
 export function useWorkspaceMembers(workspace: string) {
   return useQuery({
     queryKey: peopleKeys.members(workspace),
+    enabled: !!workspace,
     // People join from their own browsers: keep the list current while it is open.
     refetchInterval: 15_000,
     staleTime: 0,

@@ -2093,6 +2093,94 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("avatars and spaces: a drawn avatar, a photo, a space renamed with its icon, and the switcher", async () => {
+  const avatar = page.getByRole("button", { name: /^Account menu for / });
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Profile" }).click();
+
+  // A drawn avatar instead of the initials.
+  await page.getByRole("button", { name: "Change picture" }).click();
+  const form = page.getByRole("form", { name: "Your picture" });
+  await expect(form.getByRole("radio", { name: "Your initials" })).toHaveAttribute("aria-checked", "true");
+  await expect(form.getByRole("button", { name: "Save" })).toBeDisabled();
+  await form.getByRole("radio", { name: "Drawn avatar 3" }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(avatar.locator('img[src$="/avatars/f3.svg"]')).toBeVisible();
+
+  // A photo: SVG is refused in the browser already, a PNG is sent and comes back as a square.
+  await page.getByRole("button", { name: "Change picture" }).click();
+  const input = form.locator('input[type="file"]');
+  await input.setInputFiles({
+    name: "me.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
+  });
+  await expect(form.getByRole("alert")).toContainText("Choose a PNG, JPEG or WebP picture.");
+  await input.setInputFiles({
+    name: "me.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGM8UWHDgA0wYRUdtBIALYsBjOsoCe8AAAAASUVORK5CYII=",
+      "base64",
+    ),
+  });
+  await expect(form.getByRole("radio", { name: "Your photo" })).toHaveAttribute("aria-checked", "true");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  const photo = avatar.locator('img[src^="/api/v1/users/"]');
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+
+  // The personal space gets its own name and a symbol in a colour.
+  await page.getByRole("tab", { name: "People" }).click();
+  const dialog = page.getByRole("dialog").first();
+  await dialog.getByRole("button", { name: "Edit Personal" }).click();
+  const edit = page.getByRole("form", { name: "Edit Personal" });
+  await edit.getByRole("textbox", { name: "Name" }).fill("Ada’s corner");
+  await edit.getByRole("radio", { name: "Rocket" }).click();
+  await edit.getByRole("radio", { name: "Violet" }).click();
+  await edit.getByRole("button", { name: "Save" }).click();
+  await expect(edit).toHaveCount(0);
+  const mine = dialog.getByRole("group", { name: "Ada’s corner" });
+  await expect(mine.locator('[data-workspace-icon="rocket"]')).toBeVisible();
+  // People who share a space see the photo too.
+  const family = dialog.getByRole("group", { name: "Lovelace family" });
+  await expect(family.locator('img[src^="/api/v1/users/"]')).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/spaces.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The switcher in the avatar's menu: Files opens the chosen space.
+  await avatar.click();
+  await page.getByRole("menuitem", { name: "Lovelace family" }).click();
+  await openMenuItem("Files");
+  await expect(page.getByRole("heading", { name: "Lovelace family", exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Back to the personal space, renamed back: its name is the translated default again.
+  await avatar.click();
+  await expect(page.getByRole("menuitem", { name: "Lovelace family" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await page.getByRole("menuitem", { name: "Ada’s corner" }).click();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "People" }).click();
+  await dialog.getByRole("button", { name: "Edit Ada’s corner" }).click();
+  const back = page.getByRole("form", { name: "Edit Ada’s corner" });
+  await back.getByRole("textbox", { name: "Name" }).fill("Personal");
+  await back.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("group", { name: "Personal" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections, files, requests and memories; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");

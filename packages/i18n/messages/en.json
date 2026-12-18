@@ -940,7 +940,8 @@
       "not_offered": "This version is not in the signed list of releases.",
       "no_manager": "This needs the manager, which this server does not have.",
       "not_clamav": "No ClamAV answered at this address.",
-      "rejected": "The mail server refused this message."
+      "rejected": "The mail server refused this message.",
+      "not_image": "Choose a PNG, JPEG or WebP picture."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -2850,15 +2851,16 @@
     "joined": "You joined {place}.",
     "accept": "Accept",
     "decline": "Decline",
-    "spaces": "Shared spaces",
+    "spaces": "Spaces",
     "newSpace": "New shared space",
-    "spacesIntro": "Spaces you share with family or colleagues. Your personal space stays yours alone.",
+    "spacesIntro": "Your personal space, and the spaces you share with family or colleagues.",
     "noSpaces": "You are not in any shared space yet.",
     "spaceName": "Name",
     "spaceKind": "Kind",
     "kinds": {
       "family": "Family",
-      "team": "Team"
+      "team": "Team",
+      "personal": "Personal"
     },
     "create": "Create",
     "yourRole": "You: {role}",
@@ -2893,7 +2895,8 @@
     "invitations": "Invitations",
     "kindsInfo": {
       "family": "A space shared with your family. Its members see what is put in it.",
-      "team": "A space shared with colleagues. Its members see what is put in it."
+      "team": "A space shared with colleagues. Its members see what is put in it.",
+      "personal": "Your own space: only you see what is in it."
     },
     "rolesInfo": {
       "owner": "Runs this space: can do everything in it and choose its admins.",
@@ -4516,6 +4519,73 @@
         "starting": "Starting it and checking that it answers",
         "going_back": "It did not start: going back to the previous version"
       }
+    }
+  },
+  "avatar": {
+    "change": "Change picture",
+    "title": "Your picture",
+    "intro": "Upload a photo of yourself, or pick a drawn avatar if you prefer not to show one.",
+    "upload": "Upload a photo",
+    "uploadHelp": "PNG, JPEG or WebP, up to 10 MB. It is cropped to a square.",
+    "preview": "How you will appear",
+    "choices": "How you appear",
+    "initials": "Your initials",
+    "photo": "Your photo",
+    "drawn": "Drawn avatar {n}",
+    "tooLarge": "This picture is larger than 10 MB."
+  },
+  "workspaces": {
+    "personal": "Personal",
+    "switch": "Spaces",
+    "open": "Open now",
+    "edit": "Edit",
+    "editWho": "Edit {name}",
+    "onlyManagers": "Only the owners and admins of this space can change its name and icon.",
+    "name": "Name",
+    "icon": "Icon",
+    "upload": "Upload a picture",
+    "uploadHelp": "Or upload a picture: PNG, JPEG or WebP, up to 10 MB, cropped to a square.",
+    "tooLarge": "This picture is larger than 10 MB.",
+    "letter": "First letter of the name",
+    "picture": "Its picture",
+    "color": "Colour",
+    "symbols": {
+      "home": "Home",
+      "briefcase": "Briefcase",
+      "users": "People",
+      "heart": "Heart",
+      "star": "Star",
+      "rocket": "Rocket",
+      "book": "Book",
+      "code": "Code",
+      "palette": "Palette",
+      "music": "Music",
+      "camera": "Camera",
+      "plane": "Plane",
+      "leaf": "Leaf",
+      "coffee": "Coffee",
+      "school": "School",
+      "building": "Building",
+      "flask": "Flask",
+      "chart-bar": "Chart",
+      "bulb": "Light bulb",
+      "paw": "Paw",
+      "ball-football": "Ball",
+      "tool": "Tool",
+      "shopping-cart": "Shopping cart",
+      "world": "World"
+    },
+    "colors": {
+      "gray": "Gray",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "pink": "Pink"
     }
   }
 }

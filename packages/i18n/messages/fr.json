@@ -940,7 +940,8 @@
       "not_offered": "Cette version ne figure pas dans la liste signée des versions.",
       "no_manager": "Il faut le manager, que ce serveur n’a pas.",
       "not_clamav": "Aucun ClamAV n’a répondu à cette adresse.",
-      "rejected": "Le serveur de messagerie a refusé ce message."
+      "rejected": "Le serveur de messagerie a refusé ce message.",
+      "not_image": "Choisissez une image PNG, JPEG ou WebP."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -2850,15 +2851,16 @@
     "joined": "Vous avez rejoint {place}.",
     "accept": "Accepter",
     "decline": "Refuser",
-    "spaces": "Espaces partagés",
+    "spaces": "Espaces",
     "newSpace": "Nouvel espace partagé",
-    "spacesIntro": "Les espaces que vous partagez avec votre famille ou vos collègues. Votre espace personnel reste à vous seul.",
+    "spacesIntro": "Votre espace personnel, et les espaces que vous partagez avec votre famille ou vos collègues.",
     "noSpaces": "Vous n’êtes encore dans aucun espace partagé.",
     "spaceName": "Nom",
     "spaceKind": "Type",
     "kinds": {
       "family": "Famille",
-      "team": "Équipe"
+      "team": "Équipe",
+      "personal": "Personnel"
     },
     "create": "Créer",
     "yourRole": "Vous : {role}",
@@ -2893,7 +2895,8 @@
     "invitations": "Invitations",
     "kindsInfo": {
       "family": "Un espace partagé avec votre famille. Ses membres voient ce qui y est mis.",
-      "team": "Un espace partagé avec des collègues. Ses membres voient ce qui y est mis."
+      "team": "Un espace partagé avec des collègues. Ses membres voient ce qui y est mis.",
+      "personal": "Votre propre espace : vous seul voyez ce qu’il contient."
     },
     "rolesInfo": {
       "owner": "Dirige cet espace : peut tout y faire et choisir ses administrateurs.",
@@ -4516,6 +4519,73 @@
         "starting": "Démarrage et vérification qu’elle répond",
         "going_back": "Elle n’a pas démarré : retour à la version précédente"
       }
+    }
+  },
+  "avatar": {
+    "change": "Changer d’image",
+    "title": "Votre image",
+    "intro": "Envoyez une photo de vous, ou choisissez un avatar dessiné si vous préférez ne pas en montrer.",
+    "upload": "Envoyer une photo",
+    "uploadHelp": "PNG, JPEG ou WebP, 10 Mo au plus. Elle est recadrée en carré.",
+    "preview": "Votre apparence",
+    "choices": "Votre apparence",
+    "initials": "Vos initiales",
+    "photo": "Votre photo",
+    "drawn": "Avatar dessiné {n}",
+    "tooLarge": "Cette image dépasse 10 Mo."
+  },
+  "workspaces": {
+    "personal": "Personnel",
+    "switch": "Espaces",
+    "open": "Ouvert",
+    "edit": "Modifier",
+    "editWho": "Modifier {name}",
+    "onlyManagers": "Seuls les propriétaires et les administrateurs de cet espace peuvent changer son nom et son icône.",
+    "name": "Nom",
+    "icon": "Icône",
+    "upload": "Envoyer une image",
+    "uploadHelp": "Ou envoyez une image : PNG, JPEG ou WebP, 10 Mo au plus, recadrée en carré.",
+    "tooLarge": "Cette image dépasse 10 Mo.",
+    "letter": "Première lettre du nom",
+    "picture": "Son image",
+    "color": "Couleur",
+    "symbols": {
+      "home": "Maison",
+      "briefcase": "Mallette",
+      "users": "Personnes",
+      "heart": "Cœur",
+      "star": "Étoile",
+      "rocket": "Fusée",
+      "book": "Livre",
+      "code": "Code",
+      "palette": "Palette",
+      "music": "Musique",
+      "camera": "Appareil photo",
+      "plane": "Avion",
+      "leaf": "Feuille",
+      "coffee": "Café",
+      "school": "École",
+      "building": "Immeuble",
+      "flask": "Fiole",
+      "chart-bar": "Graphique",
+      "bulb": "Ampoule",
+      "paw": "Patte",
+      "ball-football": "Ballon",
+      "tool": "Outil",
+      "shopping-cart": "Caddie",
+      "world": "Monde"
+    },
+    "colors": {
+      "gray": "Gris",
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "teal": "Bleu canard",
+      "blue": "Bleu",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "pink": "Rose"
     }
   }
 }

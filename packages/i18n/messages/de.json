@@ -940,7 +940,8 @@
       "not_offered": "Diese Version steht nicht in der signierten Versionsliste.",
       "no_manager": "Dafür braucht es den Manager, den dieser Server nicht hat.",
       "not_clamav": "Unter dieser Adresse hat kein ClamAV geantwortet.",
-      "rejected": "Der Mailserver hat diese Nachricht abgelehnt."
+      "rejected": "Der Mailserver hat diese Nachricht abgelehnt.",
+      "not_image": "Wähle ein PNG-, JPEG- oder WebP-Bild."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -2850,15 +2851,16 @@
     "joined": "Du bist {place} beigetreten.",
     "accept": "Annehmen",
     "decline": "Ablehnen",
-    "spaces": "Geteilte Bereiche",
+    "spaces": "Bereiche",
     "newSpace": "Neuer geteilter Bereich",
-    "spacesIntro": "Bereiche, die du mit Familie oder Kollegen teilst. Dein persönlicher Bereich bleibt nur deiner.",
+    "spacesIntro": "Dein persönlicher Bereich und die Bereiche, die du mit Familie oder Kollegen teilst.",
     "noSpaces": "Du bist noch in keinem geteilten Bereich.",
     "spaceName": "Name",
     "spaceKind": "Art",
     "kinds": {
       "family": "Familie",
-      "team": "Team"
+      "team": "Team",
+      "personal": "Persönlich"
     },
     "create": "Erstellen",
     "yourRole": "Du: {role}",
@@ -2893,7 +2895,8 @@
     "invitations": "Einladungen",
     "kindsInfo": {
       "family": "Ein mit deiner Familie geteilter Bereich. Die Mitglieder sehen, was darin liegt.",
-      "team": "Ein mit Kolleginnen und Kollegen geteilter Bereich. Die Mitglieder sehen, was darin liegt."
+      "team": "Ein mit Kolleginnen und Kollegen geteilter Bereich. Die Mitglieder sehen, was darin liegt.",
+      "personal": "Dein eigener Bereich: nur du siehst, was darin ist."
     },
     "rolesInfo": {
       "owner": "Leitet diesen Bereich: darf alles darin und bestimmt die Admins.",
@@ -4516,6 +4519,73 @@
         "starting": "Starten und prüfen, ob sie antwortet",
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
       }
+    }
+  },
+  "avatar": {
+    "change": "Bild ändern",
+    "title": "Dein Bild",
+    "intro": "Lade ein Foto von dir hoch oder wähle einen gezeichneten Avatar, wenn du lieber keins zeigen möchtest.",
+    "upload": "Foto hochladen",
+    "uploadHelp": "PNG, JPEG oder WebP, höchstens 10 MB. Es wird quadratisch zugeschnitten.",
+    "preview": "So wirst du angezeigt",
+    "choices": "Wie du angezeigt wirst",
+    "initials": "Deine Initialen",
+    "photo": "Dein Foto",
+    "drawn": "Gezeichneter Avatar {n}",
+    "tooLarge": "Dieses Bild ist größer als 10 MB."
+  },
+  "workspaces": {
+    "personal": "Persönlich",
+    "switch": "Bereiche",
+    "open": "Gerade geöffnet",
+    "edit": "Bearbeiten",
+    "editWho": "{name} bearbeiten",
+    "onlyManagers": "Nur die Eigentümer und Admins dieses Bereichs können seinen Namen und sein Symbol ändern.",
+    "name": "Name",
+    "icon": "Symbol",
+    "upload": "Bild hochladen",
+    "uploadHelp": "Oder lade ein Bild hoch: PNG, JPEG oder WebP, höchstens 10 MB, quadratisch zugeschnitten.",
+    "tooLarge": "Dieses Bild ist größer als 10 MB.",
+    "letter": "Erster Buchstabe des Namens",
+    "picture": "Sein Bild",
+    "color": "Farbe",
+    "symbols": {
+      "home": "Haus",
+      "briefcase": "Aktentasche",
+      "users": "Personen",
+      "heart": "Herz",
+      "star": "Stern",
+      "rocket": "Rakete",
+      "book": "Buch",
+      "code": "Code",
+      "palette": "Palette",
+      "music": "Musik",
+      "camera": "Kamera",
+      "plane": "Flugzeug",
+      "leaf": "Blatt",
+      "coffee": "Kaffee",
+      "school": "Schule",
+      "building": "Gebäude",
+      "flask": "Kolben",
+      "chart-bar": "Diagramm",
+      "bulb": "Glühbirne",
+      "paw": "Pfote",
+      "ball-football": "Ball",
+      "tool": "Werkzeug",
+      "shopping-cart": "Einkaufswagen",
+      "world": "Welt"
+    },
+    "colors": {
+      "gray": "Grau",
+      "red": "Rot",
+      "orange": "Orange",
+      "yellow": "Gelb",
+      "green": "Grün",
+      "teal": "Petrol",
+      "blue": "Blau",
+      "indigo": "Indigo",
+      "violet": "Violett",
+      "pink": "Rosa"
     }
   }
 }

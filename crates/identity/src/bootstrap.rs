@@ -308,13 +308,16 @@ pub async fn create_personal_space(
     workspace_id: Uuid,
     agent_id: Uuid,
 ) -> Result<(), Error> {
-    sqlx::query("INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'Personal', $3)")
-        .bind(workspace_id)
-        .bind(tenant_id)
-        .bind(user_id)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', $4, $3)",
+    )
+    .bind(workspace_id)
+    .bind(tenant_id)
+    .bind(user_id)
+    .bind(crate::workspace::PERSONAL_NAME)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     sqlx::query(
         "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
     )

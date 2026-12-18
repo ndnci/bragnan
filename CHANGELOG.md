@@ -169,6 +169,21 @@ its Conventional Commits.
 - The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
   templates, chosen with `COMPOSE_PROFILES`.
 
+### Avatars and spaces
+- Choose how you look in **My Bragnan → Profile**: your own photo, one of ten drawn avatars
+  (five women and five men, different skin tones and hair colours) or your initials. Your avatar
+  shows in the menu, next to your name among the people of a space and on shared secrets.
+- A photo is checked and redrawn by the server (PNG, JPEG or WebP, at most 10 MB; never SVG):
+  only the people who share a space with you can see it.
+- Each space has an icon: a picture, or a symbol in the colour of your choice, a bit like Notion.
+  Owners and administrators of a space rename it and change its icon in
+  **My Bragnan → People**; your personal space is called "Personal" in your language until you
+  rename it.
+- Switch between your spaces from the menu of your avatar: Files and new secrets use the space you
+  chose (ADR-0067).
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
+
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the

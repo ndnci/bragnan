@@ -3,9 +3,12 @@
 use bragnan_core::Error;
 use bragnan_db::{Db, Scope, db_err};
 use serde::Serialize;
+use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::avatar::Avatar;
 use crate::validate;
+use crate::workspace::{Icon, PERSONAL_NAME};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Me {
@@ -27,6 +30,16 @@ pub struct UserProfile {
     /// `false` for an account made by the sign-in provider that has not chosen a password yet.
     pub has_password: bool,
     pub onboarding_done: bool,
+    #[serde(skip)]
+    pub avatar_drawn: Option<String>,
+    #[serde(skip)]
+    pub picture_at: Option<OffsetDateTime>,
+}
+
+impl UserProfile {
+    pub fn avatar(&self) -> Avatar {
+        Avatar::new(self.id, self.avatar_drawn.clone(), self.picture_at)
+    }
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -40,6 +53,25 @@ pub struct WorkspaceInfo {
     pub kind: String,
     pub name: String,
     pub role: String,
+    /// A personal workspace that still has the name it was created with.
+    pub default_name: bool,
+    #[serde(skip)]
+    pub icon: Option<String>,
+    #[serde(skip)]
+    pub icon_color: Option<String>,
+    #[serde(skip)]
+    pub picture_at: Option<OffsetDateTime>,
+}
+
+impl WorkspaceInfo {
+    pub fn icon(&self) -> Icon {
+        Icon::new(
+            self.id,
+            self.icon.clone(),
+            self.icon_color.clone(),
+            self.picture_at,
+        )
+    }
 }
 
 pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
@@ -48,7 +80,8 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
         "SELECT id, email::text AS email, display_name, locale, theme, timezone, is_instance_admin,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
                 password_hash IS NOT NULL AS has_password,
-                onboarding_done_at IS NOT NULL AS onboarding_done
+                onboarding_done_at IS NOT NULL AS onboarding_done, avatar_drawn,
+                (SELECT p.updated_at FROM user_pictures p WHERE p.user_id = users.id) AS picture_at
          FROM users WHERE id = app_user()",
     )
     .fetch_one(&mut *tx)
@@ -59,10 +92,14 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
         .await
         .map_err(db_err)?;
     let workspaces = sqlx::query_as::<_, WorkspaceInfo>(
-        "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role
+        "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role,
+                (w.kind = 'personal' AND w.name = $1) AS default_name, w.icon, w.icon_color,
+                p.updated_at AS picture_at
          FROM workspaces w JOIN memberships m ON m.workspace_id = w.id AND m.user_id = app_user()
+         LEFT JOIN workspace_pictures p ON p.workspace_id = w.id
          ORDER BY (w.kind = 'personal') DESC, w.name",
     )
+    .bind(PERSONAL_NAME)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;

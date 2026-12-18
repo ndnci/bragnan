@@ -38,6 +38,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "First steps", link: "/guide/first-steps" },
         { text: "Models and costs", link: "/guide/models" },
         { text: "Use a subscription you already have", link: "/guide/subscriptions" },
+        { text: "Your profile and your spaces", link: "/guide/profile-and-spaces" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
         { text: "A tour of the features", link: "/guide/features" },
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },

@@ -940,7 +940,8 @@
       "not_offered": "Questa versione non è nella lista firmata delle versioni.",
       "no_manager": "Serve il manager, che questo server non ha.",
       "not_clamav": "Nessun ClamAV ha risposto a questo indirizzo.",
-      "rejected": "Il server di posta ha rifiutato questo messaggio."
+      "rejected": "Il server di posta ha rifiutato questo messaggio.",
+      "not_image": "Scegli un’immagine PNG, JPEG o WebP."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -2850,15 +2851,16 @@
     "joined": "Sei entrato in {place}.",
     "accept": "Accetta",
     "decline": "Rifiuta",
-    "spaces": "Spazi condivisi",
+    "spaces": "Spazi",
     "newSpace": "Nuovo spazio condiviso",
-    "spacesIntro": "Spazi che condividi con la famiglia o i colleghi. Il tuo spazio personale resta solo tuo.",
+    "spacesIntro": "Il tuo spazio personale e gli spazi che condividi con la famiglia o i colleghi.",
     "noSpaces": "Non sei ancora in nessuno spazio condiviso.",
     "spaceName": "Nome",
     "spaceKind": "Tipo",
     "kinds": {
       "family": "Famiglia",
-      "team": "Team"
+      "team": "Team",
+      "personal": "Personale"
     },
     "create": "Crea",
     "yourRole": "Tu: {role}",
@@ -2893,7 +2895,8 @@
     "invitations": "Inviti",
     "kindsInfo": {
       "family": "Uno spazio condiviso con la famiglia. I membri vedono ciò che vi si mette.",
-      "team": "Uno spazio condiviso con i colleghi. I membri vedono ciò che vi si mette."
+      "team": "Uno spazio condiviso con i colleghi. I membri vedono ciò che vi si mette.",
+      "personal": "Il tuo spazio: solo tu vedi cosa contiene."
     },
     "rolesInfo": {
       "owner": "Gestisce questo spazio: può fare tutto e scegliere gli amministratori.",
@@ -4516,6 +4519,73 @@
         "starting": "Avvio e verifica che risponda",
         "going_back": "Non è partita: ritorno alla versione precedente"
       }
+    }
+  },
+  "avatar": {
+    "change": "Cambia immagine",
+    "title": "La tua immagine",
+    "intro": "Carica una tua foto, oppure scegli un avatar disegnato se preferisci non mostrarne una.",
+    "upload": "Carica una foto",
+    "uploadHelp": "PNG, JPEG o WebP, fino a 10 MB. Viene ritagliata a quadrato.",
+    "preview": "Come apparirai",
+    "choices": "Come appari",
+    "initials": "Le tue iniziali",
+    "photo": "La tua foto",
+    "drawn": "Avatar disegnato {n}",
+    "tooLarge": "Questa immagine supera i 10 MB."
+  },
+  "workspaces": {
+    "personal": "Personale",
+    "switch": "Spazi",
+    "open": "Aperto ora",
+    "edit": "Modifica",
+    "editWho": "Modifica {name}",
+    "onlyManagers": "Solo i proprietari e gli amministratori di questo spazio possono cambiarne nome e icona.",
+    "name": "Nome",
+    "icon": "Icona",
+    "upload": "Carica un’immagine",
+    "uploadHelp": "Oppure carica un’immagine: PNG, JPEG o WebP, fino a 10 MB, ritagliata a quadrato.",
+    "tooLarge": "Questa immagine supera i 10 MB.",
+    "letter": "Prima lettera del nome",
+    "picture": "La sua immagine",
+    "color": "Colore",
+    "symbols": {
+      "home": "Casa",
+      "briefcase": "Valigetta",
+      "users": "Persone",
+      "heart": "Cuore",
+      "star": "Stella",
+      "rocket": "Razzo",
+      "book": "Libro",
+      "code": "Codice",
+      "palette": "Tavolozza",
+      "music": "Musica",
+      "camera": "Fotocamera",
+      "plane": "Aereo",
+      "leaf": "Foglia",
+      "coffee": "Caffè",
+      "school": "Scuola",
+      "building": "Edificio",
+      "flask": "Ampolla",
+      "chart-bar": "Grafico",
+      "bulb": "Lampadina",
+      "paw": "Zampa",
+      "ball-football": "Pallone",
+      "tool": "Attrezzo",
+      "shopping-cart": "Carrello",
+      "world": "Mondo"
+    },
+    "colors": {
+      "gray": "Grigio",
+      "red": "Rosso",
+      "orange": "Arancione",
+      "yellow": "Giallo",
+      "green": "Verde",
+      "teal": "Verde acqua",
+      "blue": "Blu",
+      "indigo": "Indaco",
+      "violet": "Viola",
+      "pink": "Rosa"
     }
   }
 }

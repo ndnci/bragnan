@@ -37,6 +37,39 @@ pub struct UserDto {
     /// the changes that ask for the password need one first (`PUT /me/password`).
     pub has_password: bool,
     pub onboarding_done: bool,
+    pub avatar: AvatarDto,
+}
+
+/// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
+#[derive(Serialize, ToSchema, Clone, Default)]
+#[schema(as = Avatar)]
+pub struct AvatarDto {
+    /// One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`.
+    pub drawn: Option<String>,
+    /// Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture.
+    pub picture_url: Option<String>,
+}
+
+impl From<bragnan_identity::avatar::Avatar> for AvatarDto {
+    fn from(a: bragnan_identity::avatar::Avatar) -> Self {
+        AvatarDto {
+            drawn: a.drawn,
+            picture_url: a.picture_url,
+        }
+    }
+}
+
+/// What shows a workspace: its picture, else its symbol, else the first letter of its name. The
+/// symbol and the letter take its colour (gray when none was chosen).
+#[derive(Serialize, ToSchema)]
+#[schema(as = WorkspaceIcon)]
+pub struct WorkspaceIconDto {
+    /// A Tabler icon name from a short list (`home`, `briefcase`, `rocket`…).
+    pub symbol: Option<String>,
+    /// `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`.
+    pub color: Option<String>,
+    /// Where its picture is read (PNG or JPEG); it changes with every new picture.
+    pub picture_url: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -54,10 +87,15 @@ pub struct WorkspaceDto {
     pub name: String,
     /// `owner`, `admin`, `member` or `viewer`.
     pub role: String,
+    /// A personal workspace that still has the name it was created with: apps show the word
+    /// "Personal" in the reader's language instead of `name`.
+    pub default_name: bool,
+    pub icon: WorkspaceIconDto,
 }
 
 impl From<Me> for MeDto {
     fn from(m: Me) -> Self {
+        let avatar = m.user.avatar().into();
         MeDto {
             user: UserDto {
                 id: m.user.id,
@@ -70,6 +108,7 @@ impl From<Me> for MeDto {
                 mfa_enabled: m.user.mfa_enabled,
                 has_password: m.user.has_password,
                 onboarding_done: m.user.onboarding_done,
+                avatar,
             },
             agent: m.agent.map(|a| AgentDto {
                 id: a.id,
@@ -78,11 +117,20 @@ impl From<Me> for MeDto {
             workspaces: m
                 .workspaces
                 .into_iter()
-                .map(|w| WorkspaceDto {
-                    id: w.id,
-                    kind: w.kind,
-                    name: w.name,
-                    role: w.role,
+                .map(|w| {
+                    let icon = w.icon();
+                    WorkspaceDto {
+                        id: w.id,
+                        kind: w.kind,
+                        name: w.name,
+                        role: w.role,
+                        default_name: w.default_name,
+                        icon: WorkspaceIconDto {
+                            symbol: icon.symbol,
+                            color: icon.color,
+                            picture_url: icon.picture_url,
+                        },
+                    }
                 })
                 .collect(),
             instance_halted: false,
@@ -91,7 +139,7 @@ impl From<Me> for MeDto {
 }
 
 /// Adds the kill-switch state, which lives with the agent runtime rather than the profile.
-async fn with_halt_state(
+pub(crate) async fn with_halt_state(
     state: &AppState,
     scope: bragnan_db::Scope,
     mut dto: MeDto,
