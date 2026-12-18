@@ -329,7 +329,7 @@ async fn bragnan_serves_its_tools_over_mcp() {
         v["result"]["content"][0]["text"]
             .as_str()
             .unwrap()
-            .contains("Settings → Permissions")
+            .contains("My Bragnan → Permissions")
     );
     let (_, _, v) = call(&i.app, rpc(&full, 9, "nope", json!({}))).await;
     assert_eq!(v["error"]["code"], -32601);

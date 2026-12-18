@@ -76,13 +76,48 @@ export function TaskEditor({
     );
   }
   if (!task.data) return <PanelSkeleton />;
-  // Remount when another task opens so the form starts from its values.
-  return (
-    <Editor key={task.data.id + task.data.updated_at} detail={task.data} onClose={onClose} onOpen={onOpen} />
-  );
+  // Remount when another task opens, so nothing typed for one task stays for the next.
+  return <Editor key={task.data.id} detail={task.data} onClose={onClose} onOpen={onOpen} />;
 }
 
 function Editor({
+  detail: d,
+  onClose,
+  onOpen,
+}: {
+  detail: Detail;
+  onClose: () => void;
+  onOpen: (id: string) => void;
+}) {
+  const t = useTranslations("tasks");
+  const tc = useTranslations("common");
+  return (
+    <Card
+      id="task-editor-title"
+      title={d.title}
+      intro={!d.can_edit ? t("editor.readOnly") : d.needs_review ? t("editor.proposed") : undefined}
+      actions={
+        <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
+          <IconX size={16} />
+        </ActionIcon>
+      }
+    >
+      {/* The fields start again from the saved task each time it changes; the sections below
+          keep what is being typed in them (a subtask, a link) while the task is saved. */}
+      <Fields key={d.updated_at} detail={d} onClose={onClose} onOpen={onOpen} />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Subtasks detail={d} onOpen={onOpen} />
+        <Dependencies detail={d} onOpen={onOpen} />
+        <Links detail={d} />
+        <Reminders detail={d} />
+      </div>
+      <History id={d.id} />
+    </Card>
+  );
+}
+
+/** The task's own fields, with Save and Delete. */
+function Fields({
   detail: d,
   onClose,
   onOpen,
@@ -148,16 +183,7 @@ function Editor({
     .map((p) => ({ value: p.user_id, label: p.display_name }));
 
   return (
-    <Card
-      id="task-editor-title"
-      title={d.title}
-      intro={readOnly ? t("editor.readOnly") : d.needs_review ? t("editor.proposed") : undefined}
-      actions={
-        <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
-          <IconX size={16} />
-        </ActionIcon>
-      }
-    >
+    <>
       {d.parent && (
         <p className="m-0 text-xs text-muted">
           {t("editor.subtaskOf")}{" "}
@@ -346,15 +372,7 @@ function Editor({
           </div>
         )}
       </form>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Subtasks detail={d} onOpen={onOpen} />
-        <Dependencies detail={d} onOpen={onOpen} />
-        <Links detail={d} />
-        <Reminders detail={d} />
-      </div>
-      <History id={d.id} />
-    </Card>
+    </>
   );
 }
 

@@ -63,7 +63,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | App drafts (`app_drafts`) written by the assistant, with their last build | The draft's page in **Apps** (*Your draft* → Delete), or deleting the user. At most 20 per person. |
 | Draft versions installed for yourself (private packages) | Each new draft install removes the older draft versions no installation uses (nor keeps for rollback); the rest go with the user. |
 | Your publisher key (`app_publisher_keys`) | Kept so your later submissions are signed by the same key; deleted with the user. Its private half is sealed by the vault, re-wrapped on key rotation; its creation is audited. |
-| Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the Vault panel lists and deletes secrets. |
+| Vault secrets and model providers | **My Bragnan → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the Vault panel lists and deletes secrets. |
 
 Forgetting is done in a single transaction. It removes every version of a memory, its vectors and
 everything derived from it, and marks the summaries that covered it as stale. A **tombstone**

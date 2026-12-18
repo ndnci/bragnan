@@ -91,7 +91,7 @@ pub struct LinkRequest {
 #[derive(Serialize, ToSchema)]
 #[schema(as = OidcLinkStart)]
 pub struct LinkStartDto {
-    /// Send the browser here; it comes back to Your account → Security.
+    /// Send the browser here; it comes back to My Bragnan → Security.
     pub url: String,
 }
 

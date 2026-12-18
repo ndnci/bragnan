@@ -33,6 +33,12 @@ updates:
     commit-message: { prefix: build, include: scope }
     groups:
       npm: { patterns: ["*"], update-types: [minor, patch] }
+    ignore:
+      # TypeScript 7 is the native compiler, and typescript-eslint 8.76 supports TypeScript
+      # below 6.1 only: lint cannot run on it yet. Remove this once typescript-eslint
+      # supports TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /deploy/docker
     schedule: { interval: weekly }

@@ -17,7 +17,7 @@ Design: ADR-0034.
 
 ## Pairing
 
-1. In Bragnan, open **Settings → Devices → Pair a device**, choose **Browser extension** and create
+1. In Bragnan, open **My Bragnan → Devices → Pair a device**, choose **Browser extension** and create
    the code.
 2. Click the extension's button. It opens a pairing tab. Enter the instance address and the code.
    You can also paste a `bragnan://pair?…` link instead.

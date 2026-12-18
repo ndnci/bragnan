@@ -1,130 +1,134 @@
 "use client";
 
-import { ActionIcon, Menu, Tooltip, useComputedColorScheme, useMantineColorScheme } from "@mantine/core";
-import {
-  IconHelp,
-  IconLogout,
-  IconMoon,
-  IconServerCog,
-  IconSettings,
-  IconSun,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } from "@mantine/core";
+import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
+import { menuFor } from "@/lib/menu";
 import { useUi } from "@/lib/store";
-import { Brand } from "./BrandMark";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
 
+/**
+ * The few things always at hand: search, notifications, and the menu of the avatar. That menu holds
+ * every place of the app, like the menu around the sphere, for those who did not find that one.
+ */
 export function Header() {
   const t = useTranslations();
   const { data: me } = useMe();
-  const { setColorScheme } = useMantineColorScheme();
-  const scheme = useComputedColorScheme("dark");
-  const update = useUpdateMe();
   const openPanel = useUi((s) => s.openPanel);
-  const setGuideStep = useUi((s) => s.setGuideStep);
   const logout = useLogout();
-  const next = scheme === "dark" ? "light" : "dark";
-  const initial = (me?.user.display_name ?? "?").trim().charAt(0).toUpperCase();
+  const avatarOpen = useUi((s) => s.avatarOpen);
+  const setAvatarOpen = useUi((s) => s.setAvatarOpen);
+  if (!me) return null;
+  const places = menuFor(me.user);
+  const initial = me.user.display_name.trim().charAt(0).toUpperCase();
 
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-between px-8 py-6 max-sm:px-4 max-sm:py-4">
-      <div className="pointer-events-auto">
-        <Brand />
-      </div>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-end px-8 py-6 max-sm:px-4 max-sm:py-4">
       <div className="pointer-events-auto flex items-center gap-2">
-        {me && <Search />}
-        {me && <Inbox />}
-        <Tooltip label={t("settings.replayGuide")}>
-          <ActionIcon
-            variant="default"
-            size={40}
-            radius={13}
-            aria-label={t("settings.replayGuide")}
-            onClick={() => setGuideStep(0)}
-          >
-            <IconHelp size={20} stroke={1.6} />
-          </ActionIcon>
-        </Tooltip>
-        <Tooltip label={t(`settings.themes.${next}`)}>
-          <ActionIcon
-            variant="default"
-            size={40}
-            radius={13}
-            aria-label={`${t("settings.theme")}: ${t(`settings.themes.${next}`)}`}
-            onClick={() => {
-              setColorScheme(next);
-              if (me) update.mutate({ theme: next });
-            }}
-          >
-            {scheme === "dark" ? <IconSun size={20} stroke={1.6} /> : <IconMoon size={20} stroke={1.6} />}
-          </ActionIcon>
-        </Tooltip>
-        {me && (
-          <Tooltip label={t("menu.items.settings.label")}>
+        <Search />
+        <Inbox />
+        <Menu
+          opened={avatarOpen}
+          onChange={setAvatarOpen}
+          position="bottom-end"
+          width={264}
+          radius="lg"
+          shadow="md"
+          offset={10}
+          // Fixed like the bar: while it is placed, a menu that starts past the right edge would
+          // widen a phone's page, and the bar with this button would slide out of view.
+          floatingStrategy="fixed"
+        >
+          <Menu.Target>
             <ActionIcon
               variant="default"
               size={40}
-              radius={13}
-              aria-label={t("menu.items.settings.label")}
-              onClick={() => openPanel("settings")}
+              radius="xl"
+              aria-label={t("account.menu", { name: me.user.display_name })}
+              data-guide="avatar"
+              className="font-semibold"
+              c="var(--accent)"
             >
-              <IconSettings size={20} stroke={1.6} />
+              {initial}
             </ActionIcon>
-          </Tooltip>
-        )}
-        {me && (
-          // Who is signed in, and what is about them (Your account) or about everyone (Administration).
-          <Menu position="bottom-end" width={260} radius="md" shadow="md">
-            <Menu.Target>
-              <ActionIcon
-                variant="default"
-                size={40}
-                radius="xl"
-                aria-label={t("account.menu", { name: me.user.display_name })}
-                className="font-semibold"
-                c="var(--accent)"
-              >
-                {initial}
-              </ActionIcon>
-            </Menu.Target>
-            <Menu.Dropdown>
-              <div className="px-3 py-2">
-                <div className="truncate text-sm font-semibold">{me.user.display_name}</div>
-                <div className="truncate text-xs text-muted">{me.user.email}</div>
-              </div>
-              <Menu.Divider />
-              <Menu.Item
-                leftSection={<IconUserCircle size={16} aria-hidden="true" />}
-                onClick={() => openPanel("account")}
-              >
-                {t("menu.items.account.label")}
-              </Menu.Item>
-              {me.user.is_instance_admin && (
+          </Menu.Target>
+          <Menu.Dropdown p={6} className="max-h-[calc(100dvh-96px)] overflow-y-auto">
+            <div className="px-3 pb-2 pt-1.5">
+              <div className="truncate text-sm font-semibold">{me.user.display_name}</div>
+              <div className="truncate text-xs text-muted">{me.user.email}</div>
+            </div>
+            <Menu.Divider />
+            {places.map(({ id, icon: Icon }) => (
+              <div key={id}>
+                {id === "account" && <Menu.Divider />}
                 <Menu.Item
-                  leftSection={<IconServerCog size={16} aria-hidden="true" />}
-                  onClick={() => openPanel("admin")}
+                  leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
+                  onClick={() => openPanel(id)}
                 >
-                  {t("menu.items.admin.label")}
+                  {t(`menu.items.${id}.label`)}
                 </Menu.Item>
-              )}
-              <Menu.Divider />
-              {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
-              <Menu.Item
-                color="red"
-                data-tour="skip"
-                leftSection={<IconLogout size={16} aria-hidden="true" />}
-                onClick={() => logout.mutate()}
-              >
-                {t("settings.logout")}
-              </Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
-        )}
+              </div>
+            ))}
+            <Menu.Divider />
+            <ThemeSwitch />
+            <Menu.Divider />
+            {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
+            <Menu.Item
+              color="red"
+              data-tour="skip"
+              leftSection={<IconLogout size={17} stroke={1.6} aria-hidden="true" />}
+              onClick={() => logout.mutate()}
+            >
+              {t("settings.logout")}
+            </Menu.Item>
+          </Menu.Dropdown>
+        </Menu>
       </div>
     </header>
+  );
+}
+
+const THEMES = [
+  { value: "light", icon: IconSun },
+  { value: "dark", icon: IconMoon },
+  { value: "system", icon: IconDeviceDesktop },
+] as const;
+
+/** Light, dark, or as the device: three icons in a row, applied at once. */
+function ThemeSwitch() {
+  const t = useTranslations("settings");
+  const { data: me } = useMe();
+  const update = useUpdateMe();
+  const { setColorScheme } = useMantineColorScheme();
+  return (
+    <div className="flex items-center justify-between gap-3 px-3 py-1.5">
+      <span className="text-sm">{t("theme")}</span>
+      <SegmentedControl
+        size="xs"
+        radius="xl"
+        aria-label={t("theme")}
+        // A setting, not a screen: the screenshot tour leaves it alone.
+        data-tour="skip"
+        value={me?.user.theme ?? "system"}
+        onChange={(v) => {
+          setColorScheme(v === "system" ? "auto" : (v as "light" | "dark"));
+          update.mutate({ theme: v });
+        }}
+        data={THEMES.map(({ value, icon: Icon }) => ({
+          value,
+          label: (
+            <Tooltip label={t(`themes.${value}`)}>
+              <span className="grid h-5 w-6 place-items-center">
+                <Icon size={15} stroke={1.7} aria-hidden="true" />
+                <span className="sr-only">{t(`themes.${value}`)}</span>
+              </span>
+            </Tooltip>
+          ),
+        }))}
+      />
+    </div>
   );
 }

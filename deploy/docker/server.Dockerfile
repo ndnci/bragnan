@@ -34,6 +34,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 
 FROM ${RUNTIME_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built.
+# The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates tini \

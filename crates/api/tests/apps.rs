@@ -665,7 +665,7 @@ async fn interfaces_call_their_own_tools_under_the_users_rules() {
         StatusCode::UNPROCESSABLE_ENTITY
     );
 
-    // App tools appear in Settings → Permissions, and their rules apply to the interface too.
+    // App tools appear in My Bragnan → Permissions, and their rules apply to the interface too.
     let (_, _, tools) = call(&i.app, get("/api/v1/tools", &i.bob)).await;
     assert!(tools.contains("app_weather_forecast"), "{tools}");
     let policy = "/api/v1/tools/app_weather_forecast/policy";

@@ -1,9 +1,17 @@
 //! A throwaway database for one evaluation: the synthetic users never touch the instance's data.
 //! Needs a role allowed to create databases (the owner role used for migrations).
 
+use std::time::Duration;
+
 use bragnan_db::Db;
+use bragnan_db::testing::{drop_stale, throwaway_name};
 use sqlx::{Connection, PgConnection};
-use uuid::Uuid;
+
+const PREFIX: &str = "bragnan_eval_";
+
+/// An evaluation drops its database itself, even on failure; one older than a day was left by a
+/// run that was killed.
+const MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 
 pub struct TempDb {
     pub db: Db,
@@ -24,10 +32,12 @@ fn with_db_name(url: &str, name: &str) -> String {
 }
 
 impl TempDb {
-    /// Creates and migrates `bragnan_eval_<random>` next to the database of `admin_url`.
+    /// Creates and migrates `bragnan_eval_<unix seconds>_<random>` next to the database of
+    /// `admin_url`, after dropping what killed evaluations left behind.
     pub async fn create(admin_url: &str) -> anyhow::Result<Self> {
-        let name = format!("bragnan_eval_{}", Uuid::new_v4().simple());
+        let name = throwaway_name(PREFIX);
         let mut admin = PgConnection::connect(admin_url).await?;
+        drop_stale(&mut admin, PREFIX, MAX_AGE).await;
         // `name` is generated above, never taken from input.
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
             .execute(&mut admin)

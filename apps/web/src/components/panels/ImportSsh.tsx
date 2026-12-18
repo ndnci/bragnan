@@ -35,7 +35,7 @@ const SSH_ERRORS = new Set([
   "not_waiting",
 ]);
 
-/** Settings → Import → From a server (ADR-0057): this instance fetches the folder over SSH. */
+/** My Bragnan → Import → From a server (ADR-0057): this instance fetches the folder over SSH. */
 export function SshImport({ onFetched }: { onFetched: (id: string) => void }) {
   const remotes = useAgentImportRemotes();
   if (remotes.isPending) return <ListSkeleton rows={2} />;

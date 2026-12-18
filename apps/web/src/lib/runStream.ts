@@ -2,8 +2,10 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { findPlace, type GuideStep } from "./guide";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
+import { signalUniverse } from "./universe";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -102,6 +104,8 @@ export interface RunView {
   context: RoutedContext | null;
   memory: UsedMemory[];
   routing: ModelRouting | null;
+  /** Places the agent wants to show (the last guide it prepared). */
+  guide: { id: string; steps: GuideStep[] } | null;
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -132,6 +136,7 @@ export function useRunStream(runId: string): RunView {
     context: null,
     memory: [],
     routing: null,
+    guide: null,
   });
   const setPresence = useUi((s) => s.setPresence);
   const qc = useQueryClient();
@@ -330,6 +335,9 @@ export function useRunStream(runId: string): RunView {
         created?: boolean;
         decision?: string;
       };
+      // Known topic: its planet lights up. New one: it leaves the sphere once the graph has it.
+      if (p.created) signalUniverse({ type: "learnt" });
+      else if (p.context_id) signalUniverse({ type: "recalled", ids: [p.context_id] });
       setView((v) => ({
         ...v,
         context: {
@@ -349,7 +357,9 @@ export function useRunStream(runId: string): RunView {
           status?: string;
           source_title?: string | null;
         }[];
+        nodes?: string[];
       };
+      if (p.nodes?.length) signalUniverse({ type: "recalled", ids: p.nodes });
       setView((v) => ({
         ...v,
         memory: (p.items ?? []).map((i) => ({
@@ -360,6 +370,16 @@ export function useRunStream(runId: string): RunView {
           sourceTitle: i.source_title ?? null,
         })),
       }));
+    });
+    source.addEventListener("guide.shown", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        step_id?: string;
+        steps?: { place?: string; text?: string }[];
+      };
+      const steps = (p.steps ?? []).flatMap((s) =>
+        s.place && s.text && findPlace(s.place) ? [{ place: s.place, text: s.text }] : [],
+      );
+      if (steps.length > 0) setView((v) => ({ ...v, guide: { id: p.step_id ?? "", steps } }));
     });
     source.addEventListener("run.status", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -381,6 +401,8 @@ export function useRunStream(runId: string): RunView {
       if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();
+        // What was remembered, filed or indexed meanwhile joins the universe.
+        signalUniverse({ type: "learnt" });
         if (phase === "succeeded") {
           setPresence("success");
           settle = setTimeout(() => setPresence("idle"), 1600);

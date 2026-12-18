@@ -5,7 +5,6 @@ import { IconServer2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useSetHalted, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { CurrencySettings } from "./BudgetsSettings";
 import { KillSwitch } from "./PermissionsSettings";
 import { SandboxSettings } from "./SandboxSettings";
 import { PanelSkeleton } from "./ui";
@@ -40,7 +39,6 @@ export function InstanceSettings() {
         notice={null}
       />
       <SandboxSettings />
-      <CurrencySettings />
     </div>
   );
 }

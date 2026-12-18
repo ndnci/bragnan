@@ -264,6 +264,18 @@ body {
   border: 0;
   border-top: 1px solid var(--line);
 }
+/* The composer closing into the voice pill (components/composer/VoicePill.tsx). */
+.voice-pill {
+  max-width: 480px;
+  animation: voice-pill-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes voice-pill-in {
+  from {
+    max-width: 680px;
+    border-radius: 22px;
+    opacity: 0.4;
+  }
+}
 
 /* The demo's note (components/demo/DemoBanner.tsx): bottom left, above the composer when narrow. */
 .demo-note {
@@ -286,4 +298,138 @@ body {
 }
 [data-disabled-reason] > * {
   pointer-events: none;
+}
+
+/*
+ * The menu around the sphere opens like the hand of a clock (components/RadialMenu.tsx). Angles are
+ * measured clockwise from 6 o'clock. Every item travels with the hand, at the same speed, and stops
+ * at its own angle: the item at a quarter of the turn needs a quarter of the time. Closing is the
+ * same film backwards: the hand comes back and picks the items up on its way.
+ */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.orbit-item {
+  --angle: 0deg;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(
+    calc(-50% - sin(var(--angle)) * var(--radius)),
+    calc(-50% + cos(var(--angle)) * var(--radius))
+  );
+  transition:
+    --angle calc(var(--turn-ms) * var(--share)) linear calc(var(--turn-ms) * (1 - var(--share))),
+    opacity 120ms linear var(--turn-ms),
+    color 150ms;
+}
+.orbit[data-open="true"] .orbit-item {
+  --angle: var(--end);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    --angle calc(var(--turn-ms) * var(--share)) linear,
+    opacity 90ms linear,
+    color 150ms;
+}
+/* Names show once their item is at its place, and leave before it moves. */
+.orbit-label {
+  opacity: 0;
+  transition: opacity 80ms linear calc(var(--turn-ms) * (1 - var(--share)) - 80ms);
+}
+.orbit[data-open="true"] .orbit-label {
+  opacity: 1;
+  transition: opacity 160ms linear calc(var(--turn-ms) * var(--share));
+}
+.orbit-ring {
+  --angle: 0deg;
+  transform: translate(-50%, -50%);
+  mask-image: conic-gradient(from 180deg, #000 var(--angle), transparent 0);
+  transition: --angle var(--turn-ms) linear;
+}
+.orbit[data-open="true"] .orbit-ring {
+  --angle: 360deg;
+}
+
+/* The guide (components/Guide): dark everywhere but on one place. */
+.guide-veil {
+  background: rgb(4 3 10 / 66%);
+}
+.guide-ring {
+  border: 1.5px solid var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 34px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: opacity 200ms;
+}
+.guide-card {
+  /* It takes the focus to be read out; its light is enough to show it. */
+  outline: none !important;
+  transition: opacity 180ms;
+}
+
+/* The universe behind the home screen (components/universe). Towards the composer it gets more and
+ * more out of focus and ends in the colour of the page: the text there is always readable. */
+.universe-veil {
+  height: calc(var(--composer-height, 150px) + 18dvh);
+  background: linear-gradient(to top, var(--bg) calc(var(--composer-height, 150px) * 0.55), transparent);
+  backdrop-filter: blur(7px);
+  mask-image: linear-gradient(to top, #000 45%, transparent);
+}
+.orb {
+  cursor: grab;
+}
+.orb:active {
+  cursor: grabbing;
+}
+
+/*
+ * Our own pointer, for mice only: native cursors, so they never lag. Text keeps its usual bar, and
+ * what cannot be used keeps its usual sign.
+ */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-pointer="light"] {
+    --cursor-arrow: url("/cursors/arrow.svg") 5 3, default;
+    --cursor-hand: url("/cursors/hand.svg") 11 4, pointer;
+  }
+  :root[data-pointer="light"] body {
+    cursor: var(--cursor-arrow);
+  }
+  :root[data-pointer="light"]
+    :is(
+      a,
+      button,
+      summary,
+      select,
+      label,
+      [role="button"],
+      [role="menuitem"],
+      [role="tab"],
+      [role="option"]
+    ):not(:disabled, [data-disabled], .orb) {
+    cursor: var(--cursor-hand);
+  }
+}
+.pointer-light {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2000;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pointer-color, #9d8cff) 17%, transparent) 0%,
+    color-mix(in srgb, var(--pointer-color, #9d8cff) 7%, transparent) 32%,
+    transparent 68%
+  );
+  transition: opacity 0.4s;
+  will-change: transform;
+}
+.pointer-light[data-on="true"] {
+  opacity: 1;
 }

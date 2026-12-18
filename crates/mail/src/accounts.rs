@@ -238,7 +238,7 @@ pub async fn pick(tx: &mut Tx, which: Option<&str>) -> Result<Account, Error> {
     found.ok_or_else(|| {
         Error::new(
             ErrorKind::NotFound,
-            "No email account is set up for this. The person can add one in Settings → Email.",
+            "No email account is set up for this. The person can add one in My Bragnan → Email.",
         )
     })
 }

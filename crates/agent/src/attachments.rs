@@ -2,7 +2,9 @@
 //!
 //! Every attachment is named (file, type, size, id) so the agent can refer to it. For the message
 //! the run answers, images are also given inline when the model can see them, and small text files
-//! are given as their contents, marked as data from the file rather than instructions.
+//! are given as their contents, marked as data from the file rather than instructions. Longer
+//! texts, and those of earlier messages, are read with the `read_file` tool: the model is told so,
+//! with the file's id and how many parts there are.
 
 use base64::Engine;
 use bragnan_db::{Db, Scope};
@@ -11,13 +13,14 @@ use bragnan_providers::Part;
 use futures_util::StreamExt;
 use uuid::Uuid;
 
+use crate::tools::files::{READ_FILE, is_text, part_count};
+
 /// Largest image sent inline (bytes before encoding).
 pub const MAX_INLINE_IMAGE: i64 = 4 * 1024 * 1024;
 /// Largest text file whose contents are included.
 pub const MAX_INLINE_TEXT: i64 = 64 * 1024;
 
 const IMAGE_TYPES: [&str; 4] = ["image/png", "image/jpeg", "image/gif", "image/webp"];
-const TEXT_TYPES: [&str; 4] = ["text/plain", "text/markdown", "text/csv", "application/json"];
 
 /// How much of the attachments to include.
 #[derive(Clone, Copy)]
@@ -37,8 +40,14 @@ fn human_size(n: i64) -> String {
 }
 
 /// The parts describing a message's attachments. Files the sender can no longer read (deleted,
-/// trashed, quarantined) are named as unavailable.
-pub async fn parts(db: &Db, scope: Scope, ids: &[Uuid], inline: Option<Inline<'_>>) -> Vec<Part> {
+/// trashed, quarantined) are named as unavailable. `can_read`: the model can call `read_file`.
+pub async fn parts(
+    db: &Db,
+    scope: Scope,
+    ids: &[Uuid],
+    inline: Option<Inline<'_>>,
+    can_read: bool,
+) -> Vec<Part> {
     let mut out = Vec::new();
     for id in ids {
         let found = match db.scoped(scope).await {
@@ -56,25 +65,30 @@ pub async fn parts(db: &Db, scope: Scope, ids: &[Uuid], inline: Option<Inline<'_
             });
             continue;
         };
-        out.push(Part::Text {
-            text: format!(
-                "[Attached file: {} ({}, {}), file id {}]",
-                d.name,
-                d.mime,
-                human_size(d.size),
-                d.file_id
-            ),
-        });
-        let Some(inline) = inline else { continue };
-        let Some(stores) = inline.stores else { continue };
-        let image = inline.vision && IMAGE_TYPES.contains(&d.mime.as_str()) && d.size <= MAX_INLINE_IMAGE;
-        let text = TEXT_TYPES.contains(&d.mime.as_str()) && d.size <= MAX_INLINE_TEXT;
-        if !image && !text {
-            continue;
-        }
-        let Some(bytes) = read(db, stores, &d).await else {
+        let mut named = format!(
+            "[Attached file: {} ({}, {}), file id {}]",
+            d.name,
+            d.mime,
+            human_size(d.size),
+            d.file_id
+        );
+        let stores = inline.and_then(|i| i.stores);
+        let image = inline.is_some_and(|i| i.vision)
+            && IMAGE_TYPES.contains(&d.mime.as_str())
+            && d.size <= MAX_INLINE_IMAGE;
+        let text = is_text(&d.mime) && d.size <= MAX_INLINE_TEXT;
+        let bytes = match stores {
+            Some(stores) if image || text => read(db, stores, &d).await,
+            _ => None,
+        };
+        let Some(bytes) = bytes else {
+            if is_text(&d.mime) {
+                named.push_str(&not_included(&d, can_read));
+            }
+            out.push(Part::Text { text: named });
             continue;
         };
+        out.push(Part::Text { text: named });
         if image {
             out.push(Part::Image {
                 mime: d.mime.clone(),
@@ -91,6 +105,24 @@ pub async fn parts(db: &Db, scope: Scope, ids: &[Uuid], inline: Option<Inline<'_
         }
     }
     out
+}
+
+/// What the model is told of a text it was not given, so that it never answers as if it had read it.
+fn not_included(d: &files::Download, can_read: bool) -> String {
+    if !can_read {
+        return "\nThe contents of this file are NOT included here and you cannot read them: say so.".into();
+    }
+    let parts = part_count(d.size);
+    let which = if parts == 1 {
+        "in one part".to_owned()
+    } else {
+        format!("in {parts} parts: one call per part, part 1 to {parts}, several at once")
+    };
+    format!(
+        "\nThe contents of this file are NOT included here. To read them, call {READ_FILE} with file_id {} \
+         ({which}).",
+        d.file_id
+    )
 }
 
 async fn read(db: &Db, stores: &Stores, d: &files::Download) -> Option<Vec<u8>> {

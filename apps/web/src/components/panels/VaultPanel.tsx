@@ -62,6 +62,7 @@ export default function VaultPanel() {
                 onChange={(e) => setQ(e.currentTarget.value)}
               />
               <Button
+                data-guide="vault.add"
                 size="xs"
                 leftSection={<IconPlus size={14} aria-hidden="true" />}
                 onClick={() => setMode({ view: "new" })}

@@ -16735,7 +16735,7 @@
         "properties": {
           "halted": {
             "type": "boolean",
-            "description": "The user's kill switch is on (Settings → Permissions)."
+            "description": "The user's kill switch is on (My Bragnan → Permissions)."
           },
           "id": {
             "type": "string",
@@ -19907,7 +19907,8 @@
           "spent_micros",
           "spent_tokens",
           "period_start",
-          "editable"
+          "editable",
+          "applies_to_you"
         ],
         "properties": {
           "agent_id": {
@@ -19920,6 +19921,10 @@
           "alert_percent": {
             "type": "integer",
             "format": "int32"
+          },
+          "applies_to_you": {
+            "type": "boolean",
+            "description": "Whether it limits the caller. Administrators also see the limits of others."
           },
           "editable": {
             "type": "boolean",
@@ -19970,6 +19975,13 @@
           "spent_tokens": {
             "type": "integer",
             "format": "int64"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the workspace or of the person it limits, when that is not the caller."
           },
           "user_id": {
             "type": [
@@ -20907,6 +20919,10 @@
           "new_topic": {
             "type": "boolean",
             "description": "Start a new conversation (\"new topic\")."
+          },
+          "shows_guides": {
+            "type": "boolean",
+            "description": "This client can show a guide over its screens (the `guide.shown` event). Without it the\nagent explains the way in words."
           },
           "text": {
             "type": "string",
@@ -23849,7 +23865,7 @@
           },
           "oauth": {
             "type": "boolean",
-            "description": "Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token."
+            "description": "Signs in with OAuth (see My Bragnan → Connected accounts) instead of a fixed token."
           },
           "pending_tools": {
             "type": [
@@ -25272,7 +25288,7 @@
         "properties": {
           "url": {
             "type": "string",
-            "description": "Send the browser here; it comes back to Your account → Security."
+            "description": "Send the browser here; it comes back to My Bragnan → Security."
           }
         }
       },

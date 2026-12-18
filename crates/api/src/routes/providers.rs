@@ -1,4 +1,4 @@
-//! Model providers (Settings → Models): catalog, personal and shared providers, live model lists.
+//! Model providers (My Bragnan → Models): catalog, personal and shared providers, live model lists.
 
 use axum::{
     Json,

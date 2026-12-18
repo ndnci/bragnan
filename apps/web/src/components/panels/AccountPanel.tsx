@@ -2,7 +2,7 @@
 
 import { SectionsPanel } from "./SettingsPanel";
 
-/** Your account: profile, sign-in, devices, notifications and the people you share with. */
+/** My Bragnan: you, your assistant and what it is connected to. */
 export default function AccountPanel() {
   return <SectionsPanel panel="account" />;
 }
