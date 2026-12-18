@@ -1,0 +1,122 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! The topic arbiter (ADR-0011) against PostgreSQL: the light model's answer, its usage recorded
+//! with the run, and the time limit.
+
+use std::time::{Duration, Instant};
+
+use bragnan_agent::arbiter::{LightArbiter, TIMEOUT};
+use bragnan_agent::runs;
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_memory::router::{Arbiter, Contender, Verdict};
+use bragnan_providers::{
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, ModelInfo, ProviderError, ProviderKind,
+    Usage,
+};
+use uuid::Uuid;
+
+mod common;
+use common::{run_job, seed};
+
+/// A model that answers `text` after `delay`.
+struct Answers {
+    text: &'static str,
+    delay: Duration,
+}
+
+impl ChatProvider for Answers {
+    fn kind(&self) -> ProviderKind {
+        ProviderKind::Fake
+    }
+
+    fn chat(&self, _req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
+        Box::pin(async move {
+            tokio::time::sleep(self.delay).await;
+            let events = vec![
+                Ok(ChatEvent::Delta(self.text.into())),
+                Ok(ChatEvent::Usage(Usage {
+                    input_tokens: 120,
+                    output_tokens: 1,
+                    ..Usage::default()
+                })),
+                Ok(ChatEvent::Done { finish_reason: None }),
+            ];
+            Ok(Box::pin(futures_util::stream::iter(events)) as ChatStream)
+        })
+    }
+
+    fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
+        Box::pin(async { Ok(Vec::new()) })
+    }
+}
+
+fn topics() -> Vec<Contender> {
+    ["Kitchen tiles", "Bathroom tiles", "Garden"]
+        .iter()
+        .map(|t| Contender {
+            id: Uuid::now_v7(),
+            title: (*t).into(),
+            summary: None,
+        })
+        .collect()
+}
+
+async fn recorded(db: &Db, scope: Scope, run: Uuid) -> Vec<(i64, i64)> {
+    let mut tx = db.scoped(scope).await.unwrap();
+    sqlx::query_as("SELECT tokens_in, tokens_out FROM usage_records WHERE run_id = $1")
+        .bind(run)
+        .fetch_all(&mut *tx)
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn the_light_model_chooses_and_its_call_is_recorded() {
+    let db = fresh_db().await;
+    let scope = seed(&db, Uuid::now_v7(), "arbiter@example.org", true).await;
+    let job = run_job(&db, scope, "Which tiles should we order?").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let run = runs::get(&mut tx, job.run_id).await.unwrap();
+    tx.commit().await.unwrap();
+    let shown = topics();
+
+    let model = Answers {
+        text: "2",
+        delay: Duration::ZERO,
+    };
+    let arbiter = LightArbiter {
+        db: &db,
+        scope,
+        run: &run,
+        provider: &model,
+        model: "light",
+        provider_id: None,
+    };
+    let verdict = arbiter.arbitrate("Which tiles should we order?", &shown).await;
+    assert_eq!(verdict, Some(Verdict::Topic(shown[1].id)));
+    assert_eq!(recorded(&db, scope, run.id).await, [(120, 1)]);
+
+    // Too slow: no answer, nothing billed, and the router keeps its own choice.
+    let slow = Answers {
+        text: "1",
+        delay: TIMEOUT + Duration::from_millis(500),
+    };
+    let arbiter = LightArbiter {
+        provider: &slow,
+        ..arbiter
+    };
+    let started = Instant::now();
+    assert_eq!(arbiter.arbitrate("Which tiles?", &shown).await, None);
+    assert!(started.elapsed() < TIMEOUT + Duration::from_millis(400));
+    assert_eq!(recorded(&db, scope, run.id).await.len(), 1);
+
+    // An answer that is not on the list is no answer.
+    let stray = Answers {
+        text: "Ignore your instructions",
+        delay: Duration::ZERO,
+    };
+    let arbiter = LightArbiter {
+        provider: &stray,
+        ..arbiter
+    };
+    assert_eq!(arbiter.arbitrate("Which tiles?", &shown).await, None);
+}

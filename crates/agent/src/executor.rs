@@ -601,7 +601,27 @@ pub async fn execute_with_files(
         Ok(m) => m,
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
-    let recall = memory::recall(db, embedders, scope, &run, true).await;
+    // The light model, when the run has one, settles a topic the router's scores leave open.
+    let light = (models.main_from == 1).then(|| &models.candidates[0]);
+    let arbiter = light.map(|c| crate::arbiter::LightArbiter {
+        db,
+        scope,
+        run: &run,
+        provider: c.provider.as_ref(),
+        model: &c.model,
+        provider_id: c.provider_id,
+    });
+    let recall = memory::recall(
+        db,
+        embedders,
+        scope,
+        &run,
+        true,
+        arbiter
+            .as_ref()
+            .map(|a| a as &dyn bragnan_memory::router::Arbiter),
+    )
+    .await;
     let ambiguous = !recall.ask_between.is_empty();
     let capabilities = models.candidates[models.main_from].provider.capabilities();
     let inline = attachments::Inline {

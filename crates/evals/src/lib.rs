@@ -96,6 +96,12 @@ async fn evaluate_in(
     let isolation = run::isolation(db, &corpus, &users, embedder).await?;
     let forgetting = run::forgetting(db, &corpus, &users, embedder).await?;
     let router = run::router_eval(db, &corpus, embedder).await?;
+    // The same users with topics close to each other: the hard cases.
+    let close = corpus::generate(corpus::Spec {
+        topics: 6,
+        ..opts.spec
+    });
+    let router_close = run::router_eval(db, &close, embedder).await?;
     let calibration = if opts.calibrate {
         Some(run::calibrate(db, &corpus, embedder).await?)
     } else {
@@ -114,6 +120,7 @@ async fn evaluate_in(
         isolation,
         forgetting,
         router,
+        router_close,
         calibration,
         tiering,
         resources,

@@ -38,6 +38,7 @@ export function RecentRequests({ onOpen }: { onOpen: (r: RecentRequest) => void 
             color={opened ? "accent" : "gray"}
             size={35}
             aria-label={t("open")}
+            data-testid="recent-requests"
             aria-expanded={opened}
             onClick={() => setOpened((o) => !o)}
           >

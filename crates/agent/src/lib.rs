@@ -12,6 +12,7 @@
 pub mod activity;
 pub mod app_build;
 pub mod approvals;
+pub mod arbiter;
 pub mod attachments;
 pub mod browser_recording;
 pub mod browser_sessions;
