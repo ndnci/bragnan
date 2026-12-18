@@ -6,6 +6,23 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Teams
+- **Sharing a document works.** The Share switch of a document now asks which shared space to
+  share it with, and its members find it and their assistant quotes it, naming the space. Before,
+  a shared document stayed in its owner's private space and nobody else saw it.
+- **A knowledge base for every shared space**, in **Memory → Knowledge base**: the space's
+  administrators add the guides, policies and references; every member reads, downloads and
+  searches them, and every member's assistant finds and cites them.
+- **Word, Excel and PowerPoint files** (`.docx`, `.xlsx`, `.pptx`) are read, with their headings,
+  tables, sheets and slides, in the isolated reader and within size limits.
+- **Deactivate an account** in **Administration → Members**: signing in is refused, the person is
+  signed out everywhere, their API tokens and share links stop working and their data is kept
+  until an administrator reactivates them.
+- **The audit log** in **Administration → Audit log**: who did what and when, filtered by action,
+  person, result and period. It never shows what a person wrote or keeps.
+- A new guide page, [Bragnan for a team](docs/guide/team.md), says what exists and what is not
+  there yet (SAML, SCIM, OCR).
+
 ### Development
 
 - Test databases no longer pile up: each one carries its creation time in its name, and the first

@@ -311,6 +311,7 @@ rustpython
 SAMEORIGIN
 Scaleway
 sccache
+SCIM
 seccomp
 sectiontitle
 securecode
