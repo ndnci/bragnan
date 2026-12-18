@@ -26,6 +26,21 @@ its Conventional Commits.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 
+### Automations
+- **Automations come from the chat.** Ask for something that repeats or needs watching ("tell me
+  as soon as a PS5 can be bought", "apply to new Rust job offers in Lyon, 10 a day at most"), or
+  press **New automation** for ideas to fill in. Bragnan writes a small program that checks by
+  itself in the code sandbox, without a model, and tells you or wakes the assistant only when
+  something needs it (ADR-0066).
+- You approve each version of a program once, under Bragnan's reply or on the automation's
+  screen, with the sites it reaches, how often it may wake the assistant and what it may do
+  without asking (for example 10 job applications a day on one site). Nothing runs before that.
+- The Automations panel shows a program, its approved version and each run's ending and output;
+  pause it, run it now or change how often it runs. A request sent to the assistant on a schedule
+  can still be written by hand.
+- Fixed: an action waiting for your approval now sends you a notification, so you know Bragnan is
+  waiting even when you are not looking at the conversation.
+
 ### Accounts
 - Change your password in **Settings → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the
