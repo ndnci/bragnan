@@ -183,6 +183,7 @@ function NewAccount({ token, email }: { token: string; email: string }) {
         autoComplete="new-password"
       />
       <Select
+        searchable={false}
         label={t("setup.language")}
         value={locale}
         data={locales.map((l) => ({ value: l, label: localeNames[l] }))}

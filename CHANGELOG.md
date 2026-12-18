@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Lists
+- **Every list that can get long is searched by typing**: providers, models, people, spaces,
+  task lists, calendars, addresses, voices, drives and the others; before, most of them could only
+  be scrolled. Short fixed lists (priority, period, role…) stay as they were, so that phones do
+  not open their keyboard for three choices.
+
 ### Models
 - **Choose the model for a message.** The **+** menu of the message box has **Choose a model**:
   pick one of the models you can use, for the next message only or for every message from now

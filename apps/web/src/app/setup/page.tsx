@@ -155,6 +155,7 @@ export default function SetupPage() {
           autoComplete="new-password"
         />
         <Select
+          searchable={false}
           label={t("setup.language")}
           value={locale}
           data={locales.map((l) => ({ value: l, label: localeNames[l] }))}

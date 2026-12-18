@@ -365,6 +365,7 @@ function CalDavForm({ onClose }: { onClose: () => void }) {
       }}
     >
       <Select
+        searchable={false}
         label={t("caldav.service")}
         value={preset}
         allowDeselect={false}

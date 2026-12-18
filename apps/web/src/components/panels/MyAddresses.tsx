@@ -171,6 +171,7 @@ function NewAddress({
         />
       ) : (
         <Select
+          searchable={false}
           label={t("lifetime")}
           description={t("lifetimeHelp")}
           data={LIFETIMES.map((h) => ({ value: String(h), label: t(`lifetimes.${h}`) }))}

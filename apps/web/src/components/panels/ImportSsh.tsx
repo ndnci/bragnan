@@ -111,6 +111,7 @@ function NewRemoteForm() {
         spellCheck={false}
       />
       <Select
+        searchable={false}
         label={t("folder")}
         value={folder}
         onChange={(v) => setFolder((v as FolderChoice | null) ?? "openclaw")}

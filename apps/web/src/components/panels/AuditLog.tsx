@@ -60,6 +60,7 @@ export function AuditLog() {
           onChange={setActor}
         />
         <Select
+          searchable={false}
           label={t("outcome")}
           placeholder={t("all")}
           clearable
@@ -68,6 +69,7 @@ export function AuditLog() {
           onChange={setOutcome}
         />
         <Select
+          searchable={false}
           label={t("period")}
           placeholder={t("anyTime")}
           clearable

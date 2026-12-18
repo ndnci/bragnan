@@ -242,6 +242,7 @@ function Fields({ account, onClose }: { account: OutgoingEmailAccount | null; on
           onChange={(v) => edit({ port: Number(v) || 0 })}
         />
         <Select
+          searchable={false}
           label={tm("securityLabel")}
           data={(["tls", "starttls", "none"] as const).map((v) => ({ value: v, label: tm(`security.${v}`) }))}
           allowDeselect={false}

@@ -267,6 +267,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                 <span className="flex items-center gap-2">
                   {editable ? (
                     <Select
+                      searchable={false}
                       size="xs"
                       w={130}
                       aria-label={t("roleOf", { name: m.display_name })}
@@ -429,6 +430,7 @@ function InviteForm({
         />
         {place && (
           <Select
+            searchable={false}
             label={t("role")}
             value={role}
             data={ROLES.map((r) => ({ value: r, label: t(`roles.${r}`) }))}
