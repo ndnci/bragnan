@@ -14,6 +14,7 @@ const parts = new Map([
   ["antivirus", { installed: false, running: false }],
   ["voice", { installed: false, running: false }],
   ["sandbox", { installed: true, running: true }],
+  ["relaynest", { installed: false, running: false }],
 ]);
 let job = null;
 let log = [];
