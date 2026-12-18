@@ -48,7 +48,8 @@ const SELECT: &str =
     "SELECT c.id, c.provider, c.purpose, c.account, c.issuer, c.scopes_requested, c.scopes_granted,
         c.status, c.has_refresh_token, c.access_expires_at, c.refreshed_at, c.last_used_at, c.created_at,
         coalesce((SELECT m.label FROM mail_accounts m WHERE m.oauth_connection_id = c.id LIMIT 1),
-                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1)) AS used_by
+                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
+                 (SELECT a.label FROM calendar_accounts a WHERE a.oauth_connection_id = c.id LIMIT 1)) AS used_by
      FROM oauth_connections c";
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Connection>, Error> {
@@ -311,6 +312,13 @@ pub async fn remove(
     .map_err(db_err)?;
     sqlx::query(
         "UPDATE mcp_servers SET status = 'unauthorized', updated_at = now() WHERE oauth_connection_id = $1",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE calendar_accounts SET status = 'needs_sign_in', updated_at = now() WHERE oauth_connection_id = $1",
     )
     .bind(id)
     .execute(&mut *tx)

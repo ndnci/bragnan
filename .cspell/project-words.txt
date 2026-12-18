@@ -54,6 +54,9 @@ BYSECOND
 BYSETPOS
 BYWEEKNO
 BYYEARDAY
+caldav
+calname
+cals
 cand
 cardnumber
 ccnum
@@ -63,6 +66,7 @@ CGNAT
 chacha
 checkins
 checkpointed
+chrono
 citext
 cksum
 clamav
@@ -80,6 +84,7 @@ createapp
 creds
 CRET
 ctap
+datelike
 dateutil
 datname
 Davefx
@@ -93,6 +98,7 @@ decryptable
 deeplinks
 Deepseek
 defaultdict
+deltatoken
 demux
 DGGML
 Dgreenmail
@@ -102,6 +108,8 @@ dokploy
 domcontentloaded
 dotenvy
 DPEHPK
+dtend
+dtstamp
 DTSTART
 dups
 DWHISPER
@@ -115,6 +123,8 @@ evilexample
 evilpypi
 evilshop
 examplebucket
+exdate
+exdates
 exposable
 extversion
 Fapi
@@ -137,6 +147,8 @@ Fruntime
 FSIZE
 ftyp
 gapless
+getctag
+getetag
 getpid
 getrandom
 GEZD
@@ -163,7 +175,9 @@ hostable
 hosters
 Hostinger
 hotp
+hrefs
 hsts
+ical
 iconbtn
 idlen
 IHDR
@@ -198,6 +212,7 @@ MAKEFLAGS
 Malo
 MASTERKEY
 mawk
+maxpagesize
 MAXTIME
 memsize
 messageformat
@@ -212,6 +227,8 @@ MPLE
 mrelease
 MTOK
 multiarch
+multiget
+multistatus
 mynotes
 MZXW
 navicon
@@ -265,7 +282,10 @@ plpgsql
 preopened
 presentationml
 Pressable
+prodid
 PROPFIND
+propstat
+propstats
 protonpass
 pyfunction
 pymodule
@@ -276,6 +296,8 @@ quicktime
 QUJD
 Qulcy
 qwen
+rdate
+rdates
 readyz
 REALBASE
 REEXEC
@@ -283,10 +305,12 @@ refreshtoken
 regconfig
 reindexing
 Relaynest
+replacen
 replayable
 reprompt
 reqs
 reqwest
+resourcetype
 restic
 riccardo
 RIFFAUDIO
@@ -296,6 +320,7 @@ Rnbzlw
 rolname
 Rootfs
 ROWTYPE
+roxmltree
 rposition
 RRULE
 RRULEs
@@ -322,12 +347,15 @@ SHASUMS
 sidechain
 Sigstore
 siwis
+skiptoken
 SMTPS
 SPDY
 splitn
 spreadsheetml
 sqlx
 sslmode
+standin
+standups
 statfs
 strs
 stty
@@ -344,6 +372,7 @@ teamnotes
 thiserror
 threeds
 timedatectl
+timelike
 tini
 tmpfs
 tolower
@@ -360,17 +389,24 @@ unionpay
 Unlicense
 unrun
 unstub
+upserts
 urandom
 ustar
 utoipa
+valarm
 vaultimport
+vcalendar
 vcard
+vevent
+vevents
 Vixie
 voxtral
+vtimezone
 wamid
 wasip
 Wasmtime
 webauthn
+webcal
 webmock
 webpush
 whsec
