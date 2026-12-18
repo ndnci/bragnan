@@ -36,9 +36,18 @@
       "humanControl": "Tienes el control",
       "offline": "Sin conexión — reconectando",
       "error": "Algo salió mal",
-      "success": "Hecho"
+      "success": "Hecho",
+      "unconfigured": "Ningún modelo conectado"
     },
-    "approvals": "{count, plural, one {# acción espera tu respuesta} other {# acciones esperan tu respuesta}}"
+    "approvals": "{count, plural, one {# acción espera tu respuesta} other {# acciones esperan tu respuesta}}",
+    "speech": {
+      "noModel": "Necesito un modelo para pensar. Conecta uno y podré responderte.",
+      "connect": "Conectar un modelo",
+      "approvals": "{count, plural, one {Una acción espera tu respuesta.} other {# acciones esperan tu respuesta.}}",
+      "see": "Ver",
+      "dismiss": "Ocultar este mensaje",
+      "label": "Bragnan dice"
+    }
   },
   "menu": {
     "open": "Abrir menú",
@@ -167,7 +176,8 @@
       "elapsed": "Tiempo de escucha",
       "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
       "failed": "El reconocimiento de voz del navegador no ha respondido. Inténtalo de nuevo o elige otra voz en Ajustes."
-    }
+    },
+    "connect": "Conectar un modelo"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -406,6 +416,17 @@
             "connected": "OpenRouter conectado. Su clave se guarda cifrada."
           }
         }
+      },
+      "guide": {
+        "choose": "Elige el servicio cuyos modelos quieres usar.",
+        "key": "Crea una clave de API en su sitio y pégala aquí.",
+        "keyOwn": "Inicia tu servidor de modelos e indica su dirección.",
+        "keyOffline": "Nada que configurar: este modelo funciona sin conexión.",
+        "check": "Bragnan comprueba la conexión antes de guardar.",
+        "keyLink": "Obtener una clave en el sitio de {provider}",
+        "testAndSave": "Probar y guardar",
+        "anyway": "Guardar de todos modos",
+        "anywayHelp": "Puede que tu servidor solo esté apagado: puedes guardarlo ahora y probarlo más tarde."
       }
     },
     "permissions": {
@@ -998,7 +1019,10 @@
       "use_domains": "Elige el dominio principal en Dominios.",
       "mail_domain_set": "Las direcciones de las personas ya están en otro dominio.",
       "in_cloud": "Tu cuenta de alojamiento gestiona los dominios.",
-      "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados."
+      "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados.",
+      "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
+      "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
+      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },

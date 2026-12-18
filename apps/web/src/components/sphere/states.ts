@@ -9,6 +9,8 @@ export interface SphereTarget {
   stateMix: number;
   state: StateColor;
   spin: number;
+  /** A slow swell of the state's colour (0: steady), for a state that waits on you without hurry. */
+  breathe?: number;
 }
 
 export type StateColor = "violet" | "cyan" | "blue" | "green" | "pink" | "amber" | "orange" | "red" | "grey";
@@ -16,7 +18,8 @@ export type StateColor = "violet" | "cyan" | "blue" | "green" | "pink" | "amber"
 /**
  * One colour per kind of moment, so a glance is enough: violet at rest, cyan while it listens,
  * blue while it thinks, green while it acts (and when it is done), pink while it speaks, amber
- * when it waits for you, orange when you hold the browser, red when something failed.
+ * when it waits for you, orange when you hold the browser, red when something failed, and a soft
+ * red breath while no model is connected (it cannot answer yet).
  */
 export const sphereTargets: Record<PresenceState, SphereTarget> = {
   idle: { energy: 0.15, pulse: 0, dim: 0, stateMix: 0, state: "violet", spin: 0.12 },
@@ -30,6 +33,7 @@ export const sphereTargets: Record<PresenceState, SphereTarget> = {
   offline: { energy: 0.05, pulse: 0, dim: 0.85, stateMix: 0, state: "grey", spin: 0.03 },
   error: { energy: 0.3, pulse: 0.2, dim: 0, stateMix: 0.85, state: "red", spin: 0.08 },
   success: { energy: 0.4, pulse: 0, dim: 0, stateMix: 0.8, state: "green", spin: 0.15 },
+  unconfigured: { energy: 0.12, pulse: 0, dim: 0, stateMix: 0.8, state: "red", spin: 0.08, breathe: 0.6 },
 };
 
 type Rgb = [number, number, number];

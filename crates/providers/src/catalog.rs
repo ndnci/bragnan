@@ -107,6 +107,22 @@ impl ProviderKind {
         matches!(self, ProviderKind::OpenaiCompatible | ProviderKind::Ollama)
     }
 
+    /// The vendor's page where an API key is made, for the "get a key" step of the setup guide.
+    pub fn key_url(self) -> Option<&'static str> {
+        match self {
+            ProviderKind::Openai => Some("https://platform.openai.com/api-keys"),
+            ProviderKind::Anthropic => Some("https://platform.claude.com/settings/keys"),
+            ProviderKind::Gemini => Some("https://aistudio.google.com/apikey"),
+            ProviderKind::Deepseek => Some("https://platform.deepseek.com/api_keys"),
+            ProviderKind::Mistral => Some("https://console.mistral.ai/api-keys"),
+            ProviderKind::Openrouter => Some("https://openrouter.ai/settings/keys"),
+            ProviderKind::Ollama
+            | ProviderKind::OpenaiCompatible
+            | ProviderKind::Fake
+            | ProviderKind::Chatgpt => None,
+        }
+    }
+
     /// Runs on the user's own machine/network (private mode compatible).
     pub fn is_local(self) -> bool {
         matches!(self, ProviderKind::Ollama | ProviderKind::Fake)
@@ -175,6 +191,8 @@ pub struct CatalogEntry {
     pub requires_key: bool,
     pub custom_base_url: bool,
     pub default_base_url: Option<&'static str>,
+    /// Where an API key is made, see [`ProviderKind::key_url`].
+    pub key_url: Option<&'static str>,
     pub local: bool,
     pub capabilities: Capabilities,
     /// How it is connected without a key, see [`ProviderKind::sign_in`].
@@ -204,6 +222,7 @@ pub fn catalog_in(
             requires_key: kind.requires_key(),
             custom_base_url: kind.custom_base_url(),
             default_base_url: kind.default_base_url(),
+            key_url: kind.key_url(),
             local: kind.is_local(),
             capabilities: kind.capabilities(),
             sign_in: kind.sign_in(),

@@ -20,6 +20,8 @@ mod http;
 pub mod openai;
 mod prompt;
 mod sse;
+#[cfg(feature = "testing")]
+pub mod testing;
 
 use std::pin::Pin;
 use std::time::Duration;

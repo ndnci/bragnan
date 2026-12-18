@@ -18,6 +18,17 @@ its Conventional Commits.
   the French name of **Memory search** no longer runs over the border.
 - The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
   Bragnan**.
+- **The sphere says when it has no model.** It breathes a soft red, and a bubble beside it says
+  that it needs a model, with a button that opens a short guide to connect one. A message sent
+  before that stays in the composer and opens the same guide. The bubble also says when actions
+  are waiting for your answer.
+
+### Models
+- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
+  call). A refused key, or an account without credit, is never saved, and a new key never
+  replaces one that works. A server of your own that does not answer can be saved anyway. The
+  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
+  and `skip_test` on creating and updating a provider.
 
 ## 0.3.1 — 2026-12-18
 
