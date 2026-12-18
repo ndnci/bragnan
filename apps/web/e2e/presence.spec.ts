@@ -2368,6 +2368,93 @@ test("email: add an account checked against its servers, a draft, a send after a
   await expect(steps).toContainText("1 message(s)", { timeout: 30_000 });
 });
 
+test("calendars: an ICS link and a CalDAV account, their events in the calendar, an event written back", async () => {
+  // apps/web/e2e/fake-calendar.mjs: a CalDAV server (a "Work" calendar and a read-only
+  // "Holidays") and an ICS feed, with events placed around today.
+  const server = `http://127.0.0.1:${process.env.CALENDAR_PORT ?? "18095"}`;
+  const basic = `Basic ${Buffer.from("ada:app-password-1").toString("base64")}`;
+  const workEvents = async () => {
+    const res = await fetch(`${server}/dav/calendars/ada/work/`, {
+      method: "PROPFIND",
+      headers: { depth: "1", authorization: basic },
+    });
+    return ((await res.text()).match(/<d:getetag>/g) ?? []).length;
+  };
+  expect(await workEvents()).toBe(2);
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Calendars" }).click();
+  const panel = page.getByRole("tabpanel", { name: "Calendars" });
+  // Google and Outlook are not set up on this instance: shown, disabled, and the reason given.
+  await expect(panel.getByRole("button", { name: "Google" })).toBeDisabled();
+  await expect(panel.getByRole("note")).toContainText("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID");
+
+  await panel.getByRole("button", { name: "ICS link" }).click();
+  const ics = page.getByRole("dialog", { name: "Add an ICS link" });
+  await ics.getByLabel("Link").fill(`${server}/feeds/school.ics`);
+  await ics.getByRole("button", { name: "Check and add" }).click();
+  await expect(ics).toHaveCount(0);
+  const feed = panel.getByRole("listitem").filter({ hasText: "ICS link" }).first();
+  await expect(feed).toContainText("School holidays");
+  await expect(feed).toContainText("Working");
+
+  await panel.getByRole("button", { name: "CalDAV" }).click();
+  const dav = page.getByRole("dialog", { name: "Add a CalDAV calendar" });
+  await dav.getByRole("combobox", { name: "Service" }).click();
+  await page.getByRole("option", { name: "Another CalDAV server" }).click();
+  await dav.getByLabel("Server address").fill(`${server}/dav/`);
+  await dav.getByLabel("User name").fill("ada");
+  await dav.getByLabel("App password").fill("not-the-password");
+  // The server is asked first: a wrong password is said at once.
+  await dav.getByRole("button", { name: "Check and add" }).click();
+  await expect(
+    dav.getByText("The service refused this user name and password. Use an app password."),
+  ).toBeVisible();
+  await dav.getByLabel("App password").fill("app-password-1");
+  await dav.getByRole("button", { name: "Check and add" }).click();
+  await expect(dav).toHaveCount(0);
+  const calendars = panel.getByRole("list", { name: "Calendars of 127.0.0.1" });
+  await expect(calendars).toContainText("Work");
+  await expect(calendars).toContainText("Holidays");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/calendar-accounts.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await openMenuItem("Calendar");
+  const calendar = page.getByRole("dialog", { name: "Calendar" });
+  // The daily stand-up of the CalDAV calendar, in this week.
+  await calendar.getByText("Week", { exact: true }).click();
+  await expect(calendar.getByRole("button", { name: /^Team standup, from/ }).first()).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/calendar-week.png" });
+  // Day by day: the shared read-only holiday in two days, the ICS feed's break in four.
+  await calendar.getByText("Day", { exact: true }).click();
+  await calendar.getByRole("button", { name: "Next day" }).click();
+  await calendar.getByRole("button", { name: "Next day" }).click();
+  await calendar.getByRole("button", { name: "Office closed, all day" }).click();
+  const details = page.getByRole("dialog", { name: "Event", exact: true });
+  await expect(details).toContainText("Read only");
+  await expect(details.getByRole("button", { name: "Delete" })).toHaveCount(0);
+  await details.getByRole("button", { name: "Close" }).last().click();
+  await expect(details).toHaveCount(0);
+  await calendar.getByRole("button", { name: "Next day" }).click();
+  await calendar.getByRole("button", { name: "Next day" }).click();
+  await expect(calendar.getByRole("button", { name: "School break, all day" })).toBeVisible();
+
+  // A new event in the CalDAV calendar is written to the server, then shown.
+  await calendar.getByRole("button", { name: "New event" }).click();
+  const form = page.getByRole("dialog", { name: "New event", exact: true });
+  await form.getByLabel("Title").fill("Planning");
+  await form.getByRole("combobox", { name: "Calendar" }).click();
+  await page.getByRole("option", { name: "Work" }).click();
+  await form.getByRole("button", { name: "Create" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(calendar.getByRole("button", { name: /^Planning, from/ })).toBeVisible();
+  expect(await workEvents()).toBe(3);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("chats: link Telegram with a code, talk to the assistant and approve from the chat", async () => {
   const telegram = `http://127.0.0.1:${process.env.TELEGRAM_PORT ?? "18091"}`;
   const chatId = "4242001";
