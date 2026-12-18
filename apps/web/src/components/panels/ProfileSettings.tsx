@@ -287,7 +287,9 @@ export function ProfileSettings() {
               size="compact-sm"
               disabled={!dirty || !complete}
               loading={setRoutes.isPending}
-              onClick={() =>
+              onClick={() => {
+                // What was sent: an edit made while it saves is kept, not wiped by its success.
+                const sent = draft;
                 setRoutes.mutate(
                   {
                     profile,
@@ -297,7 +299,7 @@ export function ProfileSettings() {
                   {
                     onError,
                     onSuccess: () => {
-                      setDraft(null);
+                      setDraft((d) => (d === sent ? null : d));
                       notifications.show({
                         message: tc("common.saved"),
                         color: "accent",
@@ -305,8 +307,8 @@ export function ProfileSettings() {
                       });
                     },
                   },
-                )
-              }
+                );
+              }}
             >
               {t("save")}
             </Button>
