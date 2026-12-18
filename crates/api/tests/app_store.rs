@@ -576,11 +576,17 @@ async fn updates_come_from_the_catalog_and_versions_must_fit_this_bragnan() {
         (StatusCode::UNPROCESSABLE_ENTITY, "incompatible")
     );
 
+    // The page names the version Install brings, and only until it is installed.
+    assert_eq!(page(&i, &i.ada, "org.example.lists").await["installs"], "1.0.0");
     let (s, v) = install(&i, &i.ada, "org.example.lists").await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
     assert_eq!(
         card(&store(&i, &i.ada, "").await, "org.example.lists")["actions"],
         json!(["disable"])
+    );
+    assert_eq!(
+        page(&i, &i.ada, "org.example.lists").await["installs"],
+        Value::Null
     );
 
     // A newer version in the catalog: the card offers the update, the page says what changed.

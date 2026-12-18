@@ -23516,6 +23516,13 @@
               "null"
             ]
           },
+          "installs": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version Install would bring: the instance's copy when it has one, else the catalog's\nnewest compatible version. None once installed."
+          },
           "item": {
             "$ref": "#/components/schemas/AppStoreItem"
           },

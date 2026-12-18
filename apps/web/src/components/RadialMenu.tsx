@@ -4,18 +4,22 @@ import { useMediaQuery } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useMe } from "@/lib/api";
-import { isNear, menuFor, orbitalAngle } from "@/lib/menu";
+import { isNear, menuFor, orbitalAngle, ringFits } from "@/lib/menu";
 import { useUi } from "@/lib/store";
 
 /** One turn of the hand, opening or closing (milliseconds). */
 const TURN_MS = 620;
+/** Room one item needs on the circle, with its label (pixels; below 640 px wide, smaller items). */
+const ITEM = 80;
+const ITEM_SMALL = 58;
 
 /**
  * Orbital menu around the sphere: 360°, first item at 6 o'clock, regular spacing. It opens like the
  * hand of a clock: the items leave 6 o'clock together, clockwise, and each stops at its place;
  * closing plays it backwards (globals.css, `.orbit`).
  * Keyboard: arrows move around the circle, Home/End jump, Escape closes and returns focus to the sphere.
- * Below 380px wide the circle is replaced by an accessible vertical list.
+ * Below 380px wide, or when the circle is too small for its items, it is replaced by an accessible
+ * vertical list.
  */
 export function RadialMenu({
   areaSize,
@@ -30,7 +34,11 @@ export function RadialMenu({
   const open = useUi((s) => s.menuOpen);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
   const openPanel = useUi((s) => s.openPanel);
-  const compact = useMediaQuery("(max-width: 379px)") ?? false;
+  const narrow = useMediaQuery("(max-width: 379px)") ?? false;
+  const small = useMediaQuery("(max-width: 639px)") ?? false;
+  const radius = areaSize * 0.445;
+  // A window too low for the circle (its items would cover each other) gets the list as well.
+  const compact = narrow || (areaSize > 0 && !ringFits(radius, items.length, small ? ITEM_SMALL : ITEM));
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
 
@@ -89,7 +97,7 @@ export function RadialMenu({
         role="menu"
         aria-label={t("label")}
         onKeyDown={onKeyDown}
-        className="fixed inset-x-3 bottom-40 z-20 max-h-[50dvh] overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow)]"
+        className="fixed inset-x-3 bottom-40 z-20 mx-auto max-h-[50dvh] max-w-sm overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow)]"
       >
         {items.map(({ id, icon: Icon }, i) => (
           <button
@@ -122,7 +130,7 @@ export function RadialMenu({
       aria-label={open ? t("label") : undefined}
       data-open={open}
       onKeyDown={onKeyDown}
-      style={{ "--turn-ms": `${TURN_MS}ms`, "--radius": `${areaSize * 0.445}px` } as CSSProperties}
+      style={{ "--turn-ms": `${TURN_MS}ms`, "--radius": `${radius}px` } as CSSProperties}
     >
       <div className="orbit-ring absolute left-1/2 top-1/2 aspect-square w-[89%] rounded-full border border-dashed border-line" />
       {items.map(({ id, icon: Icon }, i) => {

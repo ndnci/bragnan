@@ -67,6 +67,8 @@ its Conventional Commits.
   mode has a real glow, and a soft light follows the mouse (off in **My Bragnan → Profile**).
 - The menu opens like a clock, all around the sphere, and stays open when you click near it. The
   menu of your avatar lists the same places, with the light or dark switch.
+- With a reply on screen, opening the menu gives the sphere its full size back, so the places
+  around it never cover each other; a window too low for the circle shows them as a list.
 - A new guide darkens the screen and points at the real buttons. Ask Bragnan where something is
   and it shows you, step by step; it never clicks for you (ADR-0059).
 - Settings are in two places named by who they affect: **My Bragnan** (you) and
