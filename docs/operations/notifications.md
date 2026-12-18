@@ -42,6 +42,16 @@ No setup is needed.
 - **Encryption.** Payloads are encrypted end to end (RFC 8291). The push service sees only
   ciphertext, its size and the urgency.
 
+## Subjects
+
+Every notification belongs to a subject: one per automation, or a theme (approvals, reminders,
+tasks, people, files, apps, administration, other). Each person chooses per subject, in the inbox,
+how its messages arrive: **at once**, in **one daily digest** at an hour of their choice, or
+**silent** (inbox only). Quiet hours apply to every choice; a digest due during quiet hours waits
+until they end. Digests are sent by the worker's delivery pass, at most once per subject and
+hour, even with several workers.
+[ADR-0068](../architecture/adr/0068-subjects-reminders-and-alerts.md)
+
 ## Phones
 
 Paired phones receive content-free pushes through Expo once `BRAGNAN_MOBILE_PUSH=expo` is set.
@@ -60,4 +70,5 @@ They belong to the Push channel. Setup and privacy: [mobile.md](mobile.md#notifi
   | `rate_limited` | Hourly limit reached. |
   | `no_device` | No browser subscribed. |
   | `disabled` | The person turned the channel off. |
+  | `silent` | The subject is silent: kept in the inbox only. |
   | `smtp`, `server_error`, `rate_limited` | The last temporary error, while a retry is pending. |

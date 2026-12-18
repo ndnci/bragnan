@@ -77,8 +77,11 @@ Talk to Bragnan from Telegram or WhatsApp, after linking your account from the w
 ## Notifications
 
 Reminders, approvals and results reach you in the web app, by email, as Web Push, or on your
-phone. Phone notifications say only that something is waiting, never what.
-([Notifications](../operations/notifications.md))
+phone. Each automation and each theme is a subject of its own, with its unread count, and you
+choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
+Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
+is waiting, never what.
+([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
 
 ## The vault
 

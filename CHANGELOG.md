@@ -41,6 +41,21 @@ its Conventional Commits.
 - Fixed: an action waiting for your approval now sends you a notification, so you know Bragnan is
   waiting even when you are not looking at the conversation.
 
+### Notifications
+- **Messages that never mix.** Everything Bragnan sends belongs to a subject: one per automation
+  ("Job applications", "Steam Deck back in stock"), or a theme such as Reminders. The inbox, on
+  the web and the phone, lists subjects with their unread count; open one to read it, mark it
+  read or open its automation (ADR-0068).
+- Choose per subject how it reaches you: at once, one daily digest at the hour you pick, or
+  silent (inbox only). Quiet hours still apply.
+- **Reminders** in one sentence ("remind me Thursday at 9 to call the bank") or from the inbox:
+  once, every day, every weekday, every week or every month. **Alerts** are automations that
+  watch something, marked as such in the inbox and in Automations.
+- On Telegram, each subject gets its own topic when the bot has topics turned on; otherwise a
+  message starts with its subject in bold. On WhatsApp, messages of one subject arrive together.
+  Tapping a phone notification opens its subject.
+- An automation's result now reaches you as a notification under its subject.
+
 ### Accounts
 - Change your password in **Settings → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the

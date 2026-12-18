@@ -39,6 +39,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Models and costs", link: "/guide/models" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
         { text: "A tour of the features", link: "/guide/features" },
+        { text: "Messages that never mix", link: "/guide/inbox-subjects" },
       ],
     },
     {

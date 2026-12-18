@@ -29,6 +29,13 @@ the secret switches back to polling at the next start.
 
 Only private chats are handled. Groups the bot is added to are ignored.
 
+**One topic per subject.** Notifications belong to subjects (one per automation, plus themes such
+as Reminders; [ADR-0068](../architecture/adr/0068-subjects-reminders-and-alerts.md)). When the bot
+has topics in private chats turned on (in **@BotFather**, for your bot; Bot API 9.3 or later),
+Bragnan opens one topic per subject in each person's private chat with the bot, named after the
+subject, and sends each notification into its topic. Without topics, each notification starts with
+its subject's name in bold. Deleting a topic is fine: the next notification starts it again.
+
 ## WhatsApp (Cloud API)
 
 WhatsApp needs a Meta business account and an app with the WhatsApp product.
@@ -57,6 +64,10 @@ WhatsApp needs a Meta business account and an app with the WhatsApp product.
 **The 24-hour window.** WhatsApp lets a business send free-form messages only within 24 hours of
 the person's last message. Answers and approval requests are sent only within it: a run that
 ends later stays visible in the app. Notifications outside it use the template when one is set, and are skipped otherwise.
+
+**Subjects.** WhatsApp has no threads: notifications of one subject that are due together go out as
+one message, the subject's name in bold first, then one line each. The template gets "Subject:
+title", or the number of new messages.
 
 ## Checking
 
