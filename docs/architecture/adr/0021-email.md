@@ -33,6 +33,22 @@ message cannot be taken back.
   without TLS. Cloud metadata addresses are always refused.
 - Every operation has a 30 s timeout; a message over 25 MB is not fetched.
 
+### IMAP client
+- Bragnan speaks IMAP through its own small client (`crates/mail/src/imap/wire.rs`, on tokio and
+  the crate's rustls), not a client library: every Rust IMAP client (`async-imap`, `imap`,
+  `imap-codec`, `imap-next`) depends on `chrono`, which is unmaintained (RUSTSEC-2026-0543).
+  Responses are parsed with `imap-proto` (MIT or Apache-2.0), which does not.
+- It knows only the commands Bragnan sends: LOGIN, AUTHENTICATE XOAUTH2, STARTTLS, LIST, CREATE,
+  EXAMINE, SELECT, UID SEARCH, UID FETCH, UID STORE, APPEND and LOGOUT.
+- Values are written as quoted strings when they are short 7-bit text and as synchronizing
+  literals otherwise (8-bit text, a message given to APPEND), after the server's go-ahead.
+  CR, LF and NUL in a value make the command invalid: it is refused before anything is written,
+  so no value can end a command and start another one.
+- Responses are framed by lines and literals. One command reads at most the largest message plus
+  1 MB, and at most 100,000 untagged responses; beyond that the connection is dropped. Bytes the
+  server sent after its STARTTLS answer, before the TLS handshake, end the connection rather than
+  being read as if they came over TLS.
+
 ### Agent tools
 | Tool | Effect | Risk | Notes |
 |---|---|---|---|

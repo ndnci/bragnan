@@ -8,11 +8,7 @@ all-features = true
 version = 2
 yanked = "deny"
 # Each ignored advisory needs a reason and a review date.
-ignore = [
-  # Review by 2027-03-18. Unmaintained, with no known vulnerability. Mail (async-imap) and calendar
-  # recurrences (rrule, chrono-tz) depend on it; leave it when they do, or move those parts to jiff.
-  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, no known vulnerability; async-imap and rrule need it (review 2027-03-18)" },
-]
+ignore = []
 
 [licenses]
 version = 2

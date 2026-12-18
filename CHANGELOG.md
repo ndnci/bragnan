@@ -101,6 +101,9 @@ its Conventional Commits.
 - For administrators: Google and Outlook use the email sign-in's app with the calendar scopes
   (docs/operations/calendars.md); `BRAGNAN_CALENDAR_PRIVATE` allows calendar servers on your own
   network.
+- Repeating events are expanded by Bragnan's own RFC 5545 code instead of the `rrule` crate, which
+  needed the unmaintained `chrono`. Every kind of rule works, and an event whose first date does
+  not match its rule now shows that first date too, as the standard and the calendar services do.
 
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
@@ -404,6 +407,10 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
+- Email accounts talk IMAP through Bragnan's own small client instead of `async-imap`, which
+  pulled in the unmaintained `chrono`. Values are quoted or sent as literals (a password or a
+  search with accents included), line breaks in them are refused, a command reads at most 26 MB,
+  and bytes slipped in before a STARTTLS upgrade end the connection (ADR-0021).
 - Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
   RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
 

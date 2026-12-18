@@ -187,6 +187,7 @@ hashtextextended
 healthz
 heix
 hexdigit
+Hinnant
 HNSW
 holi
 hostable
@@ -382,9 +383,9 @@ rusqlite
 russh
 RUSTDOCFLAGS
 RUSTFLAGS
+RUSTSEC
 rustls
 rustpython
-RUSTSEC
 SAMEORIGIN
 Scaleway
 sccache

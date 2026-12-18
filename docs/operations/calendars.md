@@ -92,7 +92,7 @@ try waits twice as long each time, up to twelve hours; the account shows the pro
 Outlook account whose sign-in ended shows **Sign in again** and is not synced until then.
 
 Times are stored in UTC with the event's own time zone. Repeating events are stored as series and
-expanded for display (`rrule` 0.14.0, pinned), in their own zone, so they keep their wall-clock
+expanded for display (RFC 5545 rules, ADR-0071), in their own zone, so they keep their wall-clock
 time across daylight saving changes. Outlook sends its series already expanded.
 
 Limits: 20 accounts per person, 50 calendars per account, 20,000 events per calendar, 8 MiB per

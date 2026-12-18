@@ -1,6 +1,8 @@
 //! Email against a real IMAP and SMTP server: the GreenMail container of the development stack
 //! (`make up`). Each test creates its own mailboxes through GreenMail's API.
 
+// Sample text with accents, on purpose. cspell:ignore pâss wörd Ordre
+
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use bragnan_db::testing::fresh_db;
@@ -209,6 +211,80 @@ async fn sign_in_send_search_read_and_keep_a_draft() {
         .unwrap();
     assert_eq!(kept.len(), 1);
     assert_eq!(kept[0].subject, "Re: Lunch on Friday");
+    s.logout().await;
+}
+
+/// Values that cannot go as quoted strings (8-bit text) go as literals: a password, a search
+/// value and a folder name; quotes and backslashes are escaped.
+#[tokio::test]
+async fn literals_and_escapes_reach_the_server_intact() {
+    let m = mail();
+    let address = format!("lit-{}@example.test", Uuid::now_v7().simple());
+    let password = format!("pâss \"wörd\" \\ {}", Uuid::now_v7().simple());
+    let api = port("BRAGNAN_TEST_MAIL_API_PORT", 53080);
+    let res = reqwest::Client::new()
+        .post(format!("http://127.0.0.1:{api}/api/user"))
+        .json(&serde_json::json!({ "email": address, "login": address, "password": password }))
+        .send()
+        .await
+        .unwrap();
+    assert!(res.status().is_success(), "{}", res.status());
+    let me = (address.clone(), password.clone());
+    send(
+        &m,
+        &me,
+        Outgoing {
+            to: vec![address.clone()],
+            subject: "Réunion \"budget\" \\ 2027".into(),
+            body: "Ordre du jour.".into(),
+            ..Default::default()
+        },
+    )
+    .await;
+    let found = wait_for(
+        &m,
+        &me,
+        &Query {
+            subject: Some("Réunion".into()),
+            ..Default::default()
+        },
+        1,
+    )
+    .await;
+    assert_eq!(found[0].subject, "Réunion \"budget\" \\ 2027");
+    let quoted = wait_for(
+        &m,
+        &me,
+        &Query {
+            subject: Some("\"budget\" \\".into()),
+            ..Default::default()
+        },
+        1,
+    )
+    .await;
+    assert_eq!(quoted.len(), 1);
+
+    let mut s = Session::open(&m.imap, &creds(&me.0, &me.1), &m.settings)
+        .await
+        .unwrap();
+    let raw = s.fetch("INBOX", found[0].uid).await.unwrap();
+    assert!(String::from_utf8_lossy(&raw).contains("Ordre du jour."));
+    // A folder that does not exist is named as such, and a line break in a name is refused.
+    let missing = s.fetch("Nowhere \"here\"", 1).await.unwrap_err();
+    assert_eq!(missing.fields[0].code, "unknown");
+    let injected = s
+        .search(
+            &Query {
+                folder: Some("INBOX\r\nA9 DELETE INBOX".into()),
+                ..Default::default()
+            },
+            5,
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(injected.fields[0].code, "unknown");
+    // The session still works after the refusals.
+    assert_eq!(s.search(&Query::default(), 5).await.unwrap().len(), 1);
     s.logout().await;
 }
 
