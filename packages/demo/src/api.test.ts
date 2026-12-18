@@ -9,7 +9,16 @@ const recorded = (body: unknown) => ({ status: 200, type: "application/json", bo
 
 const account: DemoAccount = {
   responses: {
-    "GET /api/v1/me": recorded({ id: "u1", display_name: "Alex Demo", locale: "en" }),
+    // The real shape of `/me` (crates/api/src/routes/me.rs): the person in `user`.
+    "GET /api/v1/me": recorded({
+      user: { id: "u1", display_name: "Alex Demo", locale: "en" },
+      agent: { name: "Bragnan" },
+      workspaces: [],
+      instance_halted: false,
+    }),
+    "GET /api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z": recorded([
+      { id: "e1", title: "Dentist", starts_at: "2026-04-20T09:00:00Z" },
+    ]),
     "GET /api/v1/tasks?place=all&status=todo": recorded([{ id: "t1", title: "Renew the passport" }]),
     "GET /api/v1/tasks/t1": recorded({ id: "t1", title: "Renew the passport" }),
     "GET /api/v1/memory/items?limit=50": recorded({ items: [{ id: "m1", content: "Allergic to cats" }] }),
@@ -48,8 +57,39 @@ describe("reads", () => {
     expect(await body(api.handle("GET", at("/api/v1/tasks?status=todo&place=all"), null))).toEqual([
       { id: "t1", title: "Renew the passport" },
     ]);
-    expect(await body(api.handle("GET", at("/api/v1/me?fresh=1"), null))).toMatchObject({ id: "u1" });
+    expect(await body(api.handle("GET", at("/api/v1/me?fresh=1"), null))).toMatchObject({
+      user: { id: "u1" },
+    });
     expect(api.handle("GET", at("/api/v1/vault/items"), null).status).toBe(404);
+  });
+
+  it("a day asked from another time zone is answered by the recording of that day", async () => {
+    const api = make();
+    // Midnight in Paris is 22:00 the day before in UTC.
+    const paris = at("/api/v1/calendar/events?from=2026-04-19T22:00:00.000Z&to=2026-04-20T22:00:00.000Z");
+    expect(await body(api.handle("GET", paris, null))).toMatchObject([{ id: "e1" }]);
+  });
+
+  it("an unrecorded week far away is empty, never an error", async () => {
+    const api = make();
+    const later = at("/api/v1/calendar/events?from=2026-05-20T00:00:00.000Z&to=2026-05-21T00:00:00.000Z");
+    const answer = api.handle("GET", later, null);
+    expect(answer.status).toBe(200);
+    expect(await body(answer)).toEqual([]);
+    // Other parameters must still be the same question.
+    const other = at("/api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z&q=x");
+    expect(api.handle("GET", other, null).status).toBe(404);
+  });
+
+  it("the dates in a recorded question move with those of its answer", async () => {
+    const api = new DemoApi(account, [run], "2026-04-20T10:00:00Z", {
+      unknownReply: () => "This is a demo.",
+      now: Date.parse("2026-05-01T12:00:00Z"),
+    });
+    const today = at("/api/v1/calendar/events?from=2026-05-01T00:00:00.000Z&to=2026-05-02T00:00:00.000Z");
+    expect(await body(api.handle("GET", today, null))).toEqual([
+      { id: "e1", title: "Dentist", starts_at: "2026-05-01T09:00:00.000Z" },
+    ]);
   });
 
   it("moves dates by the whole days since the recording", () => {
@@ -96,6 +136,15 @@ describe("writes stay in memory", () => {
     api.on((e) => seen.push(e.locale));
     api.handle("PATCH", at("/api/v1/me"), JSON.stringify({ locale: "fr" }));
     expect(seen).toEqual(["fr"]);
+  });
+
+  it("what the person changes about themselves is theirs, in `user`", async () => {
+    const api = make();
+    const changed = await body(api.handle("PATCH", at("/api/v1/me"), JSON.stringify({ locale: "fr" })));
+    // The answer is the whole `/me`, as the server's, so the settings read the new language.
+    expect(changed).toMatchObject({ user: { id: "u1", locale: "fr" }, agent: { name: "Bragnan" } });
+    expect(changed).not.toHaveProperty("locale");
+    expect(await body(api.handle("GET", at("/api/v1/me"), null))).toMatchObject({ user: { locale: "fr" } });
   });
 
   it("signing out and in", () => {

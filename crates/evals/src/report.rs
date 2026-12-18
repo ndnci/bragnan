@@ -142,6 +142,8 @@ pub struct Report {
     pub isolation: Isolation,
     pub forgetting: Forgetting,
     pub router: RouterResult,
+    /// The router on conversations whose topics are close to each other.
+    pub router_close: RouterResult,
     pub calibration: Option<Calibration>,
     pub tiering: crate::tiering::TieringResult,
     pub resources: Resources,
@@ -254,6 +256,20 @@ impl Report {
             r.thresholds.new_below,
             r.thresholds.margin,
             r.thresholds.stay
+        );
+        let r = &self.router_close;
+        let _ = writeln!(
+            s,
+            "\nWith close topics (another room, another sport, another file for the bank): {} messages, \
+             {} true topics each, {} contexts created. Pairwise precision {:.3}, recall {:.3}, F1 {:.3}; \
+             accuracy {:.3}.",
+            r.messages,
+            r.true_topics_per_user,
+            r.contexts_created,
+            r.pairwise_precision,
+            r.pairwise_recall,
+            r.pairwise_f1,
+            r.majority_accuracy
         );
         if let Some(c) = &self.calibration {
             let _ = writeln!(

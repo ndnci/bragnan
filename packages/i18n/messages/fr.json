@@ -257,7 +257,7 @@
       "outgoing": "Courrier sortant",
       "server": "Serveur",
       "calendars": "Agendas",
-      "drives": "Stockages",
+      "drives": "Disques en ligne",
       "members": "Membres",
       "audit": "Journal d’audit",
       "addresses": "Mes adresses",
@@ -1025,7 +1025,8 @@
       "key_no_credit": "Cette clé fonctionne, mais son compte n’a plus de crédit. Ajoutez-en chez le fournisseur, puis réessayez.",
       "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant."
     },
-    "payload_too_large": "C’est plus volumineux que la limite autorisée."
+    "payload_too_large": "C’est plus volumineux que la limite autorisée.",
+    "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
   },
   "run": {
     "you": "Vous",
@@ -2199,7 +2200,7 @@
       "bragnan": "Fichiers de Bragnan",
       "none": "Vos fichiers dans Google Drive, OneDrive, Dropbox, Nextcloud ou S3 peuvent aussi apparaître ici.",
       "connect": "Connecter un stockage",
-      "manage": "Stockages"
+      "manage": "Disques en ligne"
     },
     "versions": {
       "title": "Versions",
@@ -4905,7 +4906,7 @@
     }
   },
   "drives": {
-    "title": "Stockages",
+    "title": "Disques en ligne",
     "intro": "Vos propres stockages en ligne, à côté des fichiers de Bragnan. Chacun n’appartient qu’à vous : personne d’autre, ni son assistant, ne le voit, sauf si un administrateur partage le sien. Parcourez-les dans Fichiers ; votre assistant les lit et vous demande avant de modifier quoi que ce soit.",
     "empty": "Aucun stockage connecté pour l’instant. Ajoutez-en un ci-dessous.",
     "add": {

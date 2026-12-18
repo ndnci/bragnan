@@ -1025,7 +1025,8 @@
       "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
       "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento."
     },
-    "payload_too_large": "Supera el tamaño permitido."
+    "payload_too_large": "Supera el tamaño permitido.",
+    "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
   },
   "run": {
     "you": "Tú",

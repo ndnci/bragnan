@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { ConfirmHost } from "@/components/Confirm";
+import { shouldRetry } from "@/lib/errors";
 import { theme } from "@/lib/theme";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -43,7 +44,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [client] = useState(
     () =>
       new QueryClient({
-        defaultOptions: { queries: { refetchOnWindowFocus: false, staleTime: 10_000 } },
+        defaultOptions: { queries: { refetchOnWindowFocus: false, staleTime: 10_000, retry: shouldRetry } },
       }),
   );
   return (

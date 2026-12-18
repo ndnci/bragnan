@@ -473,8 +473,17 @@ fn hit_payload(h: &Hit) -> serde_json::Value {
 
 /// Routes the run's input message and retrieves relevant memory. Failures are logged and the run
 /// continues without memory: remembering is a help, never a reason for a run to fail.
-pub async fn recall(db: &Db, embedders: &Embedders, scope: Scope, run: &Run, helper_tools: bool) -> Recall {
-    match try_recall(db, embedders, scope, run, helper_tools).await {
+/// `arbiter` settles the topic of the message when the router's scores leave it open (the run's
+/// light model; none without one).
+pub async fn recall(
+    db: &Db,
+    embedders: &Embedders,
+    scope: Scope,
+    run: &Run,
+    helper_tools: bool,
+    arbiter: Option<&dyn router::Arbiter>,
+) -> Recall {
+    match try_recall(db, embedders, scope, run, helper_tools, arbiter).await {
         Ok(r) => r,
         Err(e) => {
             tracing::warn!(run_id = %run.id, error = %e.message, "memory step failed");
@@ -510,6 +519,7 @@ async fn try_recall(
     scope: Scope,
     run: &Run,
     _tools: bool,
+    arbiter: Option<&dyn router::Arbiter>,
 ) -> Result<Recall, Error> {
     let Some(message_id) = run.input_message_id else {
         return Ok(Recall {
@@ -536,6 +546,7 @@ async fn try_recall(
             &mut tx,
             scope,
             emb,
+            arbiter,
             &RouteInput {
                 message_id,
                 conversation_id: run.conversation_id,

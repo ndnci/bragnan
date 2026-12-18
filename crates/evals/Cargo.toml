@@ -28,3 +28,4 @@ tokio.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
+bragnan-net.workspace = true

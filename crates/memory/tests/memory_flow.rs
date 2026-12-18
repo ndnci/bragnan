@@ -521,6 +521,7 @@ async fn routing_merge_and_split() {
         &mut tx,
         scope,
         Some(&embedder),
+        None,
         &route(
             conv,
             m1,
@@ -537,9 +538,15 @@ async fn routing_merge_and_split() {
     // A short follow-up right after: continuation.
     let (_, m2) = message(&db, scope, ws, Some(conv), "and the oven?").await;
     let mut tx = db.scoped(scope).await.unwrap();
-    let r2 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m2, "and the oven?"))
-        .await
-        .unwrap();
+    let r2 = router::route(
+        &mut tx,
+        scope,
+        Some(&embedder),
+        None,
+        &route(conv, m2, "and the oven?"),
+    )
+    .await
+    .unwrap();
     assert_eq!(
         (r2.context_id, r2.decision),
         (r1.context_id, Decision::Continuation)
@@ -551,7 +558,7 @@ async fn routing_merge_and_split() {
     let text = "Book flights to Lisbon for the conference in May";
     let (_, m3) = message(&db, scope, ws, Some(conv), text).await;
     let mut tx = db.scoped(scope).await.unwrap();
-    let r3 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m3, text))
+    let r3 = router::route(&mut tx, scope, Some(&embedder), None, &route(conv, m3, text))
         .await
         .unwrap();
     assert!(r3.created, "{r3:?}");
@@ -563,7 +570,7 @@ async fn routing_merge_and_split() {
     let text = "Which tiles did we choose for the kitchen renovation?";
     let (_, m4) = message(&db, scope, ws, Some(conv), text).await;
     let mut tx = db.scoped(scope).await.unwrap();
-    let r4 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m4, text))
+    let r4 = router::route(&mut tx, scope, Some(&embedder), None, &route(conv, m4, text))
         .await
         .unwrap();
     assert_eq!(r4.context_id, r1.context_id, "{r4:?}");
@@ -580,7 +587,7 @@ async fn routing_merge_and_split() {
     tx.commit().await.unwrap();
     let (_, m5) = message(&db, scope, ws, Some(conv), &tag).await;
     let mut tx = db.scoped(scope).await.unwrap();
-    let r5 = router::route(&mut tx, scope, None, &route(conv, m5, &tag))
+    let r5 = router::route(&mut tx, scope, None, None, &route(conv, m5, &tag))
         .await
         .unwrap();
     assert_eq!((r5.context_id, r5.decision), (r3.context_id, Decision::Mention));
@@ -712,4 +719,169 @@ async fn people_graph_and_export_import() {
     assert_eq!(list.len(), 1);
     assert_eq!(list[0].row.birth_month, Some(3));
     tx.commit().await.unwrap();
+}
+
+/// An embedding service that does not answer.
+struct Down;
+
+impl bragnan_memory::embed::Embedder for Down {
+    fn model(&self) -> &str {
+        "provider:multilingual-e5-small"
+    }
+    fn dim(&self) -> usize {
+        384
+    }
+    fn local(&self) -> bool {
+        false
+    }
+    fn embed<'a>(
+        &'a self,
+        _: Vec<String>,
+        _: bragnan_memory::embed::EmbedKind,
+    ) -> bragnan_providers::BoxFuture<'a, Result<Vec<Vec<f32>>, bragnan_core::error::Error>> {
+        Box::pin(async {
+            Err(bragnan_core::error::Error::new(
+                bragnan_core::error::ErrorKind::Unavailable,
+                "the embedding service is down",
+            ))
+        })
+    }
+}
+
+#[tokio::test]
+async fn routing_by_words_while_the_embedder_is_down() {
+    // Words are judged with the thresholds of words, not those of the model that did not answer:
+    // otherwise every message opened a topic of its own.
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "down@example.org").await;
+    let route = |conv: Uuid, msg: Uuid, text: &str| RouteInput {
+        message_id: msg,
+        conversation_id: conv,
+        text: text.into(),
+        explicit_context: None,
+        consequential: false,
+    };
+    let first = "Let's plan the kitchen renovation: new tiles and a sink";
+    let (conv, m1) = message(&db, scope, ws, None, first).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r1 = router::route(&mut tx, scope, Some(&Down), None, &route(conv, m1, first))
+        .await
+        .unwrap();
+    assert!(r1.created);
+    tx.commit().await.unwrap();
+
+    age_messages(&db).await;
+    let back = "Which tiles did we choose for the kitchen?";
+    let (_, m2) = message(&db, scope, ws, Some(conv), back).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r2 = router::route(&mut tx, scope, Some(&Down), None, &route(conv, m2, back))
+        .await
+        .unwrap();
+    assert_eq!((r2.context_id, r2.created), (r1.context_id, false), "{r2:?}");
+    tx.commit().await.unwrap();
+}
+
+/// An arbiter that answers as scripted and remembers what it was shown.
+struct Scripted {
+    answer: fn(&[router::Contender]) -> Option<router::Verdict>,
+    shown: std::sync::Mutex<Vec<Vec<String>>>,
+}
+
+impl router::Arbiter for Scripted {
+    fn arbitrate<'a>(
+        &'a self,
+        _message: &'a str,
+        contenders: &'a [router::Contender],
+    ) -> bragnan_providers::BoxFuture<'a, Option<router::Verdict>> {
+        self.shown
+            .lock()
+            .unwrap()
+            .push(contenders.iter().map(|c| c.title.clone()).collect());
+        Box::pin(async move { (self.answer)(contenders) })
+    }
+}
+
+/// A person with two topics that a message about tiles matches equally.
+async fn two_tile_topics(db: &Db, email: &str) -> (Scope, Uuid, Uuid, Uuid) {
+    let (scope, ws) = seed(db, Uuid::now_v7(), email).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut ids = Vec::new();
+    for title in ["Kitchen tiles", "Bathroom tiles"] {
+        let c = contexts::create(&mut tx, scope, ws, title, "topic", "english", "system")
+            .await
+            .unwrap();
+        ids.push(c.id);
+    }
+    tx.commit().await.unwrap();
+    (scope, ws, ids[0], ids[1])
+}
+
+async fn route_with(db: &Db, scope: Scope, ws: Uuid, arbiter: &Scripted, text: &str) -> router::Routed {
+    let (conv, m) = message(db, scope, ws, None, text).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let input = RouteInput {
+        message_id: m,
+        conversation_id: conv,
+        text: text.into(),
+        explicit_context: None,
+        consequential: false,
+    };
+    let r = router::route(&mut tx, scope, None, Some(arbiter), &input)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    r
+}
+
+#[tokio::test]
+async fn the_arbiter_settles_what_the_scores_leave_open() {
+    let db = fresh_db().await;
+    let both = "Which tiles should we order this week?";
+
+    // Both topics score the same: the arbiter is asked, and its choice is kept.
+    let (scope, ws, kitchen, bathroom) = two_tile_topics(&db, "a1@example.org").await;
+    let second = Scripted {
+        answer: |c| c.get(1).map(|t| router::Verdict::Topic(t.id)),
+        shown: Default::default(),
+    };
+    let r = route_with(&db, scope, ws, &second, both).await;
+    let shown = second.shown.lock().unwrap().clone();
+    assert_eq!(shown.len(), 1, "{r:?}");
+    assert_eq!(shown[0].len(), 2, "{shown:?}");
+    assert_eq!(
+        (r.decision, r.created, r.ask),
+        (Decision::Arbitrated, false, false),
+        "{r:?}"
+    );
+    assert!([kitchen, bathroom].contains(&r.context_id));
+    assert_eq!(r.title, shown[0][1]);
+
+    // An answer outside what it was shown changes nothing.
+    let (scope, ws, _, _) = two_tile_topics(&db, "a2@example.org").await;
+    let stray = Scripted {
+        answer: |_| Some(router::Verdict::Topic(Uuid::nil())),
+        shown: Default::default(),
+    };
+    let r = route_with(&db, scope, ws, &stray, both).await;
+    assert_eq!(stray.shown.lock().unwrap().len(), 1);
+    assert_eq!(r.decision, Decision::Ambiguous, "{r:?}");
+
+    // "New" opens a topic of its own.
+    let (scope, ws, _, _) = two_tile_topics(&db, "a3@example.org").await;
+    let fresh = Scripted {
+        answer: |_| Some(router::Verdict::New),
+        shown: Default::default(),
+    };
+    let r = route_with(&db, scope, ws, &fresh, both).await;
+    assert_eq!((r.decision, r.created), (Decision::Arbitrated, true), "{r:?}");
+
+    // A clear match is not a question.
+    let (scope, ws, kitchen, _) = two_tile_topics(&db, "a4@example.org").await;
+    let never = Scripted {
+        answer: |_| Some(router::Verdict::New),
+        shown: Default::default(),
+    };
+    let r = route_with(&db, scope, ws, &never, "The kitchen tiles for the kitchen wall").await;
+    assert!(never.shown.lock().unwrap().is_empty(), "{r:?}");
+    assert_eq!(r.context_id, kitchen);
 }

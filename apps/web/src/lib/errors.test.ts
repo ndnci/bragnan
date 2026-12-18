@@ -2,7 +2,7 @@ import { ApiError } from "@bragnan/sdk";
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fieldErrors } from "./errors";
+import { fieldErrors, shouldRetry } from "./errors";
 
 const root = join(__dirname, "../../../..");
 const messages = JSON.parse(readFileSync(join(root, "packages/i18n/messages/en.json"), "utf8")) as {
@@ -49,5 +49,20 @@ describe("field errors", () => {
       ],
     } as never);
     expect(fieldErrors(error, t)).toEqual({ a: "errors.fields.required", b: "errors.fields.invalid" });
+  });
+});
+
+describe("shouldRetry", () => {
+  const failed = (status: number) => new ApiError(status, { code: "x" });
+  it("asks again after a network failure or a server error, three times at most", () => {
+    expect(shouldRetry(0, new TypeError("fetch failed"))).toBe(true);
+    expect(shouldRetry(1, failed(502))).toBe(true);
+    expect(shouldRetry(3, failed(502))).toBe(false);
+  });
+  it("never asks again what the server refused, but a timeout or a rate limit", () => {
+    expect(shouldRetry(0, failed(404))).toBe(false);
+    expect(shouldRetry(0, failed(403))).toBe(false);
+    expect(shouldRetry(0, failed(408))).toBe(true);
+    expect(shouldRetry(0, failed(429))).toBe(true);
   });
 });

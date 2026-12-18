@@ -362,6 +362,8 @@ replacen
 replayable
 reprompt
 reqs
+requestfailed
+requestfinished
 reqwest
 resourcetype
 restic

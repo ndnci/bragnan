@@ -1025,7 +1025,8 @@
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment."
     },
-    "payload_too_large": "This is larger than allowed."
+    "payload_too_large": "This is larger than allowed.",
+    "demo": "Not part of the demo: on your own Bragnan, this works."
   },
   "run": {
     "you": "You",
