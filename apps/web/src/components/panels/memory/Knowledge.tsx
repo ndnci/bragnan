@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Select, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Highlight, Select, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconDownload, IconListDetails, IconSearch, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -14,17 +14,13 @@ import {
   useSearchKnowledge,
   useSourceChunks,
 } from "@/lib/api";
+import { excerpt, queryWords } from "@/lib/passage";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { ACCEPT, MAX_BYTES } from "./Documents";
 
 type Source = Schemas["Source"];
-
-/** A passage without its Markdown heading lines: its document and section are named above it. */
-export function passage(content: string) {
-  return content.replace(/^#{1,6} .*$/gm, "").trim();
-}
 
 function statusColor(s: string) {
   return s === "indexed" ? "accent" : s === "failed" ? "red" : "yellow";
@@ -149,7 +145,19 @@ function Search({ workspace }: { workspace: string }) {
                   {h.citation.source_title}
                   {h.citation.heading ? ` · ${h.citation.heading}` : ""}
                 </p>
-                <p className="m-0 mt-1 line-clamp-4 whitespace-pre-wrap">{passage(h.content)}</p>
+                <Highlight
+                  component="p"
+                  highlight={queryWords(debounced)}
+                  highlightStyles={{
+                    backgroundColor: "var(--mantine-color-accent-light)",
+                    color: "inherit",
+                    borderRadius: 3,
+                    fontWeight: 600,
+                  }}
+                  className="m-0 mt-1 whitespace-pre-line text-sm"
+                >
+                  {excerpt(h.content, debounced)}
+                </Highlight>
               </li>
             ))}
           </ol>

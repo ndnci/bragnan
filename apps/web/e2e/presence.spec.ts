@@ -1874,9 +1874,10 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   await expect(documents).toContainText("house-rules.md");
   await expect(documents.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
   await dialog.getByRole("textbox", { name: "Search the knowledge base" }).fill("library guests");
-  await expect(dialog.getByRole("list", { name: "Passages found" })).toContainText(
-    "open to guests after six",
-  );
+  const passages = dialog.getByRole("list", { name: "Passages found" });
+  await expect(passages).toContainText("open to guests after six");
+  await expect(passages).not.toContainText("# House rules");
+  await expect(passages.locator("mark").first()).toHaveText(/library|guests/i);
   await page.screenshot({ path: "e2e/.results/knowledge-base.png" });
 
   // A personal document goes to the space only when shared, in a Bragnan window.
@@ -1955,8 +1956,9 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   // The audit log says who did it, filtered by action.
   await page.getByRole("tab", { name: "Audit log" }).click();
   await page.getByRole("combobox", { name: "Action" }).click();
-  await page.getByRole("option", { name: "admin.user.deactivated" }).click();
+  await page.getByRole("option", { name: "Deactivated an account" }).click();
   const entries = page.getByRole("list", { name: "Audit entries" });
+  await expect(entries).toContainText("Deactivated an account: Lord Byron");
   await expect(entries).toContainText("By Ada Lovelace");
   await expect(entries.getByRole("listitem")).toHaveCount(1);
   await page.screenshot({ path: "e2e/.results/audit-log.png" });
