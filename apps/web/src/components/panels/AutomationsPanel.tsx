@@ -34,6 +34,8 @@ export default function AutomationsPanel() {
   const openTemplates = useUi((s) => s.openAutomationTemplates);
   const [creating, setCreating] = useState(false);
   const current = list.data?.find((a) => a.id === selected) ?? null;
+  // Reminders are kept in the inbox, under Reminders (ADR-0068).
+  const shown = list.data?.filter((a) => a.purpose !== "reminder") ?? [];
 
   if (!list.data) return <PanelSkeleton />;
 
@@ -95,11 +97,11 @@ export default function AutomationsPanel() {
           </>
         }
       >
-        {list.data.length === 0 ? (
+        {shown.length === 0 ? (
           <Empty>{t("empty")}</Empty>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
-            {list.data.map((a) => (
+            {shown.map((a) => (
               <Row key={a.id} automation={a} onOpen={() => setSelected(a.id)} />
             ))}
           </ul>
@@ -138,6 +140,11 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
           <span>{describeTrigger(a, t)}</span>
           <span aria-hidden="true">·</span>
           <span>{t(`actions.${a.action}`)}</span>
+          {a.purpose === "alert" && (
+            <InfoBadge info={t("alertInfo")} size="xs" variant="light" color="accent">
+              {t("alert")}
+            </InfoBadge>
+          )}
           {a.action === "script" && (a.script_pending || a.script_version == null) && (
             <InfoBadge info={t("approvalInfo")} size="xs" variant="light" color="yellow">
               {t("approval")}

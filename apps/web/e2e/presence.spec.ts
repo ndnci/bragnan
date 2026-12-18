@@ -634,8 +634,8 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 
   // The inbox opens from the header.
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
-  await expect(page.getByText("Nothing new.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+  await expect(page.getByText(/^Nothing yet\./)).toBeVisible();
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
@@ -669,7 +669,11 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByText("Notifications reach you here.")).toBeVisible({ timeout: 35_000 });
+  // Filed under a subject of its own: the inbox lists subjects, each with its unread count.
+  const other = page.getByRole("button", { name: "Open Other" });
+  await expect(other).toContainText("Test notification", { timeout: 35_000 });
+  await other.click();
+  await expect(page.getByText("Notifications reach you here.")).toBeVisible();
   await page.getByRole("button", { name: /Test notification/ }).click();
   const settings = page.getByRole("dialog");
   await expect(settings.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
@@ -677,6 +681,43 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await expect(settings.getByLabel("From", { exact: true })).toHaveValue("21:30");
   await settings.getByRole("button", { name: "Close" }).first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("inbox: one subject per source, how each reaches you, and a reminder set in one form", async () => {
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+
+  // A reminder, set from the inbox: it gets its subject right away, with what is coming.
+  await page.getByRole("button", { name: "New reminder" }).first().click();
+  const form = page.getByRole("form", { name: "New reminder" });
+  await form.getByRole("textbox", { name: "Remind me to" }).fill("Call the bank");
+  await form.getByRole("combobox", { name: "Repeat" }).click();
+  await page.getByRole("option", { name: "Every weekday" }).click();
+  await form.getByRole("button", { name: "Set the reminder" }).click();
+  await expect(page.getByText("Reminder set.")).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  const coming = page.getByRole("region", { name: "Coming reminders" });
+  await expect(coming).toContainText("Call the bank");
+  await expect(coming).toContainText("Every weekday");
+
+  // Each subject chooses how its messages arrive: a daily digest at a chosen hour.
+  await page.getByText("Daily digest", { exact: true }).click();
+  await expect(page.getByText(/^One message a day at 18:00/)).toBeVisible();
+  await page.getByRole("combobox", { name: "Time of the digest" }).selectOption("8");
+  await expect(page.getByText(/^One message a day at 08:00/)).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/inbox-subject.png" });
+  await page.getByRole("button", { name: "All subjects" }).click();
+  await expect(page.getByRole("img", { name: /^One message a day at 08:00/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/inbox-subjects.png" });
+
+  // Cancelled from the same place.
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await coming.getByRole("button", { name: "Cancel the reminder Call the bank" }).click();
+  await expect(coming).toContainText("No coming reminder.");
+  await page.keyboard.press("Escape");
 });
 
 test("automations: a scheduled request by hand, with its preview, a manual run and a webhook secret", async () => {

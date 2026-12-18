@@ -17,4 +17,7 @@ export const inboxKeys = {
   all: ["inbox"] as const,
   list: ["inbox", "list"] as const,
   count: ["inbox", "count"] as const,
+  subjects: ["inbox", "subjects"] as const,
+  subject: (id: string) => ["inbox", "subject", id] as const,
+  reminders: ["inbox", "reminders"] as const,
 };

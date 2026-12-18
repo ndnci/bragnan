@@ -1234,7 +1234,7 @@
   "inbox": {
     "label": "Benachrichtigungen",
     "labelCount": "{count, plural, one {Benachrichtigungen: # neu} other {Benachrichtigungen: # neu}}",
-    "title": "Benachrichtigungen",
+    "title": "Eingang",
     "markAll": "Alle als gelesen markieren",
     "approvalsTitle": "Wartet auf deine Antwort",
     "empty": "Nichts Neues.",
@@ -1257,16 +1257,75 @@
         "failed": "Automation fehlgeschlagen",
         "budget": "Automationsbudget erreicht",
         "approval": "Programm zur Freigabe",
-        "wake_limit": "Automation: Weck-Limit erreicht"
+        "wake_limit": "Automation: Weck-Limit erreicht",
+        "result": "Ergebnis der Automatisierung"
       },
       "file": {
         "quarantined": "Datei in Quarantäne"
       },
       "approval": {
         "requested": "Zustimmung nötig"
+      },
+      "reminder": {
+        "due": "Erinnerung"
       }
     },
-    "allRead": "Du hast alles gelesen."
+    "allRead": "Du hast alles gelesen.",
+    "subjects": {
+      "title": "Themen",
+      "empty": "Noch nichts. Nachrichten von Bragnan, seinen Automatisierungen und deinen Erinnerungen kommen hier an, jede in ihrem Thema.",
+      "open": "{name} öffnen",
+      "unreadCount": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+      "back": "Alle Themen",
+      "markRead": "Als gelesen markieren",
+      "messages": "Nachrichten in {name}",
+      "openAutomation": "Automatisierung öffnen",
+      "alert": "Alarm",
+      "alertInfo": "Ein von Bragnan geschriebenes Programm beobachtet etwas für dich und schreibt hier, wenn es sich ändert.",
+      "themes": {
+        "approvals": "Wartet auf dich",
+        "reminders": "Erinnerungen",
+        "tasks": "Aufgaben",
+        "people": "Personen",
+        "files": "Dateien",
+        "apps": "Apps",
+        "system": "Verwaltung",
+        "general": "Sonstiges"
+      },
+      "delivery": {
+        "label": "Wie dich diese Nachrichten erreichen",
+        "immediate": "Sofort",
+        "digest": "Tagesübersicht",
+        "silent": "Lautlos",
+        "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dein Telefon und in deine Chats. Ruhezeiten gelten weiter.",
+        "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
+        "silentInfo": "Nur hier aufbewahrt: keine Benachrichtigung auf dem Telefon, in Chats oder per E-Mail.",
+        "hour": "Uhrzeit der Übersicht"
+      }
+    },
+    "reminders": {
+      "new": "Neue Erinnerung",
+      "title": "Neue Erinnerung",
+      "text": "Erinnere mich an",
+      "textPlaceholder": "Die Bank anrufen",
+      "at": "Wann",
+      "repeat": "Wiederholen",
+      "repeats": {
+        "never": "Einmal",
+        "daily": "Jeden Tag",
+        "weekdays": "Montag bis Freitag",
+        "weekly": "Jede Woche",
+        "monthly": "Jeden Monat"
+      },
+      "create": "Erinnerung anlegen",
+      "set": "Erinnerung angelegt.",
+      "tip": "Du kannst es auch Bragnan sagen: „Erinnere mich Donnerstag um 9, die Bank anzurufen.“",
+      "coming": "Anstehende Erinnerungen",
+      "none": "Keine anstehende Erinnerung.",
+      "delete": "Diese Erinnerung absagen",
+      "deleteNamed": "Erinnerung {text} absagen",
+      "deleteConfirm": "Erinnerung „{text}“ absagen?"
+    }
   },
   "notificationSettings": {
     "test": "Test senden",
@@ -1624,7 +1683,9 @@
           "text": "Beobachte {blank} und sag mir, wenn sich {blank} ändert."
         }
       }
-    }
+    },
+    "alert": "Alarm",
+    "alertInfo": "Sie beobachtet etwas für dich und schreibt in ihr eigenes Thema im Eingang, wenn es sich ändert."
   },
   "files": {
     "title": "Dateien",

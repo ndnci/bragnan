@@ -1,31 +1,108 @@
 "use client";
 
-import { ActionIcon, Button, Indicator, Popover, Tooltip } from "@mantine/core";
-import { IconBell, IconChecks, IconShieldQuestion, IconX } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
-import { DisabledReason, InfoBadge } from "./Explain";
-import { ListSkeleton } from "./panels/ui";
 import {
+  ActionIcon,
+  Button,
+  Indicator,
+  NativeSelect,
+  Popover,
+  SegmentedControl,
+  Select,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
+import {
+  IconAlarm,
+  IconAlarmPlus,
+  IconApps,
+  IconArrowLeft,
+  IconBell,
+  IconBellOff,
+  IconChecklist,
+  IconChecks,
+  IconClock,
+  IconFiles,
+  IconInbox,
+  IconRadar,
+  IconRobot,
+  IconSettings,
+  IconShieldQuestion,
+  IconTrash,
+  IconUsers,
+  IconX,
+} from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState, type ComponentType } from "react";
+import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
+import { FormActions, FormModal, useFormOpen } from "./FormModal";
+import { ListSkeleton, useNotify } from "./panels/ui";
+import {
+  useCreateReminder,
   useDecideApproval,
   useDeleteNotification,
-  useInbox,
+  useDeleteReminder,
   useInboxCount,
   useMarkRead,
+  useMarkSubjectRead,
   usePendingApprovals,
+  useReminders,
+  useSetSubjectDelivery,
+  useSubjectInbox,
+  useSubjects,
+  type ReminderRepeat,
+  type Subject,
+  type SubjectDelivery,
 } from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
 import { openSubject, useUi } from "@/lib/store";
+import {
+  defaultReminderTime,
+  digestHours,
+  subjectName,
+  subjectPreview,
+  themeOf,
+  type Theme,
+} from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
+import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 
-/** The notification inbox (T-003): a bell with the unread count, approvals included. */
+const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
+  approvals: IconShieldQuestion,
+  reminders: IconAlarm,
+  tasks: IconChecklist,
+  people: IconUsers,
+  files: IconFiles,
+  apps: IconApps,
+  system: IconSettings,
+  general: IconInbox,
+};
+
+function SubjectIcon({ subject }: { subject: Subject }) {
+  const theme = themeOf(subject);
+  const Icon = theme ? THEME_ICONS[theme] : subject.purpose === "alert" ? IconRadar : IconRobot;
+  return (
+    <span
+      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-bg text-accent"
+      aria-hidden="true"
+    >
+      <Icon size={16} stroke={1.7} />
+    </span>
+  );
+}
+
+/**
+ * The inbox (T-003, ADR-0068): a bell with the unread count, approvals first, then one line per
+ * subject (an automation or a theme). A subject opens on its messages, how they reach the person
+ * (at once, a daily digest, or silently) and, for reminders, the coming ones.
+ */
 export function Inbox() {
   const t = useTranslations("inbox");
-  const ago = useRelativeTime();
   const open = useUi((s) => s.inboxOpen);
   const setOpen = useUi((s) => s.setInboxOpen);
+  const subject = useUi((s) => s.inboxSubject);
+  const setSubject = useUi((s) => s.setInboxSubject);
+  const formOpen = useFormOpen();
   const count = useInboxCount();
-  const inbox = useInbox(open);
-  const markRead = useMarkRead();
-  const remove = useDeleteNotification();
   const unread = (count.data?.unread ?? 0) + (count.data?.pending_approvals ?? 0);
   const label = unread > 0 ? t("labelCount", { count: unread }) : t("label");
 
@@ -33,12 +110,17 @@ export function Inbox() {
     <Popover
       opened={open}
       onChange={setOpen}
-      width={360}
+      width={380}
       position="bottom-end"
       shadow="md"
       radius="lg"
+      // Under the modals (z-index 200), so a form opened from here (a new reminder) lies on top.
+      zIndex={190}
+      // A form opened from the inbox (a new reminder) lies outside it: using it keeps the inbox open.
+      closeOnClickOutside={!formOpen}
+      closeOnEscape={!formOpen}
       // Opened from the sphere's badge too: focus moves in, so Escape closes it from the keyboard.
-      trapFocus
+      trapFocus={!formOpen}
       returnFocus
     >
       <Popover.Target>
@@ -64,74 +146,410 @@ export function Inbox() {
         </Tooltip>
       </Popover.Target>
       <Popover.Dropdown p={0}>
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="m-0 text-[15px] font-semibold">{t("title")}</h2>
-          <DisabledReason reason={(count.data?.unread ?? 0) === 0 ? t("allRead") : null}>
-            <Button
-              size="compact-xs"
-              variant="subtle"
-              leftSection={<IconChecks size={14} />}
-              disabled={(count.data?.unread ?? 0) === 0}
-              loading={markRead.isPending}
-              onClick={() => markRead.mutate(undefined)}
-            >
-              {t("markAll")}
-            </Button>
-          </DisabledReason>
-        </div>
-        <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto p-3">
-          {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={open} />}
-          {!inbox.data ? (
-            <ListSkeleton />
-          ) : inbox.data.items.length === 0 ? (
-            <p className="m-0 px-1 py-2 text-xs text-muted">{t("empty")}</p>
-          ) : (
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {inbox.data.items.map((n) => {
-                const subject = n.subject as { kind?: string; id?: string };
-                const kind = t.has(`kinds.${n.kind}`) ? t(`kinds.${n.kind}`) : n.kind;
-                return (
-                  <li
-                    key={n.id}
-                    className={`flex items-start gap-2 rounded-xl border border-line px-3 py-2 ${n.read_at ? "bg-transparent" : "bg-bg"}`}
-                  >
-                    {!n.read_at && (
-                      <span
-                        className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
-                        aria-label={t("unread")}
-                      />
-                    )}
-                    <button
-                      type="button"
-                      className="min-w-0 flex-1 cursor-pointer text-left"
-                      onClick={() => {
-                        if (!n.read_at) markRead.mutate([n.id]);
-                        if (openSubject(subject)) setOpen(false);
-                      }}
-                    >
-                      <span className="block text-[11px] text-muted">
-                        {kind} · {ago(n.created_at)}
-                      </span>
-                      <span className="block text-sm">{n.title}</span>
-                      {n.body && <span className="block text-xs text-muted">{n.body}</span>}
-                    </button>
-                    <ActionIcon
-                      size="sm"
-                      variant="subtle"
-                      color="gray"
-                      aria-label={t("delete")}
-                      onClick={() => remove.mutate(n.id)}
-                    >
-                      <IconX size={14} />
-                    </ActionIcon>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
+        {subject ? (
+          <SubjectView id={subject} onBack={() => setSubject(null)} onLeave={() => setOpen(false)} />
+        ) : (
+          <SubjectList enabled={open} onOpen={setSubject} />
+        )}
       </Popover.Dropdown>
     </Popover>
+  );
+}
+
+function SubjectList({ enabled, onOpen }: { enabled: boolean; onOpen: (id: string) => void }) {
+  const t = useTranslations("inbox");
+  const ago = useRelativeTime();
+  const count = useInboxCount();
+  const subjects = useSubjects(enabled);
+  const markRead = useMarkRead();
+  const [reminding, setReminding] = useState(false);
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h2 className="m-0 flex-1 text-[15px] font-semibold">{t("title")}</h2>
+        <Tooltip label={t("reminders.new")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            aria-label={t("reminders.new")}
+            onClick={() => setReminding(true)}
+          >
+            <IconAlarmPlus size={16} />
+          </ActionIcon>
+        </Tooltip>
+        <DisabledReason reason={(count.data?.unread ?? 0) === 0 ? t("allRead") : null}>
+          <Button
+            size="compact-xs"
+            variant="subtle"
+            leftSection={<IconChecks size={14} />}
+            disabled={(count.data?.unread ?? 0) === 0}
+            loading={markRead.isPending}
+            onClick={() => markRead.mutate(undefined)}
+          >
+            {t("markAll")}
+          </Button>
+        </DisabledReason>
+      </div>
+      <div className="flex max-h-[460px] flex-col gap-2 overflow-y-auto p-3">
+        {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={enabled} />}
+        {!subjects.data ? (
+          <ListSkeleton />
+        ) : subjects.data.length === 0 ? (
+          <p className="m-0 px-1 py-2 text-xs text-muted">{t("subjects.empty")}</p>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("subjects.title")}>
+            {subjects.data.map((s) => {
+              const name = subjectName(s, (k) => t(`subjects.${k}`));
+              return (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2 py-2 text-left hover:border-line focus-visible:border-line"
+                    aria-label={t("subjects.open", { name })}
+                    onClick={() => onOpen(s.id)}
+                  >
+                    <SubjectIcon subject={s} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5">
+                        <span className={`truncate text-sm ${s.unread > 0 ? "font-semibold" : ""}`}>
+                          {name}
+                        </span>
+                        <DeliveryMark subject={s} />
+                      </span>
+                      <span className="block truncate text-xs text-muted">
+                        {subjectPreview(s, name)}
+                        {s.last_at ? ` · ${ago(s.last_at)}` : ""}
+                      </span>
+                    </span>
+                    {s.unread > 0 && (
+                      <span
+                        className="min-w-[22px] rounded-full bg-[var(--accent)] px-1.5 text-center text-[11px] font-semibold leading-[20px] text-white"
+                        aria-label={t("subjects.unreadCount", { count: s.unread })}
+                      >
+                        {s.unread > 99 ? "99+" : s.unread}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+      <FormModal
+        opened={reminding}
+        onClose={() => setReminding(false)}
+        title={t("reminders.title")}
+        size="md"
+      >
+        <NewReminderForm onDone={() => setReminding(false)} />
+      </FormModal>
+    </>
+  );
+}
+
+/** A small mark next to a subject that does not notify at once, explained on hover or focus. */
+function DeliveryMark({ subject }: { subject: Subject }) {
+  const t = useTranslations("inbox.subjects.delivery");
+  if (subject.delivery === "immediate") return null;
+  const hour = `${String(subject.digest_hour).padStart(2, "0")}:00`;
+  const info = subject.delivery === "silent" ? t("silentInfo") : t("digestInfo", { hour });
+  const Icon = subject.delivery === "silent" ? IconBellOff : IconClock;
+  return (
+    <Tooltip label={info} multiline w={240} events={{ hover: true, focus: true, touch: true }}>
+      <span className="inline-flex text-muted" role="img" aria-label={info}>
+        <Icon size={13} />
+      </span>
+    </Tooltip>
+  );
+}
+
+function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; onLeave: () => void }) {
+  const t = useTranslations("inbox");
+  const ago = useRelativeTime();
+  const subjects = useSubjects(true);
+  const inbox = useSubjectInbox(id);
+  const markSubject = useMarkSubjectRead();
+  const markRead = useMarkRead();
+  const remove = useDeleteNotification();
+  const openAutomation = useUi((s) => s.openAutomation);
+  const subject = subjects.data?.find((s) => s.id === id);
+  const name = subject ? subjectName(subject, (k) => t(`subjects.${k}`)) : "";
+
+  return (
+    <>
+      <div className="flex items-center gap-2 border-b border-line px-3 py-3">
+        <Tooltip label={t("subjects.back")}>
+          <ActionIcon variant="subtle" color="gray" aria-label={t("subjects.back")} onClick={onBack}>
+            <IconArrowLeft size={16} />
+          </ActionIcon>
+        </Tooltip>
+        <h2 className="m-0 min-w-0 flex-1 truncate text-[15px] font-semibold">{name}</h2>
+        {subject?.purpose === "alert" && (
+          <InfoBadge info={t("subjects.alertInfo")} size="xs" variant="light" color="accent">
+            {t("subjects.alert")}
+          </InfoBadge>
+        )}
+        <DisabledReason reason={subject && subject.unread === 0 ? t("allRead") : null}>
+          <Button
+            size="compact-xs"
+            variant="subtle"
+            leftSection={<IconChecks size={14} />}
+            disabled={!subject || subject.unread === 0}
+            loading={markSubject.isPending}
+            onClick={() => markSubject.mutate(id)}
+          >
+            {t("subjects.markRead")}
+          </Button>
+        </DisabledReason>
+      </div>
+      <div className="flex max-h-[460px] flex-col gap-3 overflow-y-auto p-3">
+        {subject && <DeliveryChoice subject={subject} />}
+        {subject?.automation_id && (
+          <Button
+            size="compact-xs"
+            variant="default"
+            className="self-start"
+            onClick={() => {
+              openAutomation(subject.automation_id!);
+              onLeave();
+            }}
+          >
+            {t("subjects.openAutomation")}
+          </Button>
+        )}
+        {subject?.key === "reminders" && <ComingReminders />}
+        {!inbox.data ? (
+          <ListSkeleton />
+        ) : inbox.data.items.length === 0 ? (
+          <p className="m-0 px-1 py-2 text-xs text-muted">{t("empty")}</p>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("subjects.messages", { name })}>
+            {inbox.data.items.map((n) => {
+              const about = n.subject as { kind?: string; id?: string };
+              const kind = t.has(`kinds.${n.kind}`) ? t(`kinds.${n.kind}`) : n.kind;
+              return (
+                <li
+                  key={n.id}
+                  className={`flex items-start gap-2 rounded-xl border border-line px-3 py-2 ${n.read_at ? "bg-transparent" : "bg-bg"}`}
+                >
+                  {!n.read_at && (
+                    <span
+                      className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                      aria-label={t("unread")}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    className="min-w-0 flex-1 cursor-pointer text-left"
+                    onClick={() => {
+                      if (!n.read_at) markRead.mutate([n.id]);
+                      if (openSubject(about)) onLeave();
+                    }}
+                  >
+                    <span className="block text-[11px] text-muted">
+                      {kind} · {ago(n.created_at)}
+                    </span>
+                    <span className="block text-sm">{n.title}</span>
+                    {n.body && (
+                      <span className="block whitespace-pre-wrap break-words text-xs text-muted">
+                        {n.body}
+                      </span>
+                    )}
+                  </button>
+                  <ActionIcon
+                    size="sm"
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("delete")}
+                    onClick={() => remove.mutate(n.id)}
+                  >
+                    <IconX size={14} />
+                  </ActionIcon>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** How a subject's messages reach the person: at once, one daily digest, or silently. */
+function DeliveryChoice({ subject }: { subject: Subject }) {
+  const t = useTranslations("inbox.subjects.delivery");
+  const notify = useNotify();
+  const save = useSetSubjectDelivery();
+  const change = (delivery: SubjectDelivery, digest_hour?: number) =>
+    save.mutate({ id: subject.id, delivery, digest_hour }, { onError: notify.error });
+  const hour = `${String(subject.digest_hour).padStart(2, "0")}:00`;
+  return (
+    <div className="flex flex-col gap-2 rounded-xl border border-line px-3 py-2">
+      <span className="text-xs font-medium" id={`delivery-${subject.id}`}>
+        {t("label")}
+      </span>
+      <SegmentedControl
+        size="xs"
+        fullWidth
+        aria-labelledby={`delivery-${subject.id}`}
+        value={subject.delivery}
+        disabled={save.isPending}
+        onChange={(v) => change(v as SubjectDelivery)}
+        data={[
+          { value: "immediate", label: t("immediate") },
+          { value: "digest", label: t("digest") },
+          { value: "silent", label: t("silent") },
+        ]}
+      />
+      <div className="flex items-center gap-2">
+        <p className="m-0 flex-1 text-[11px] text-muted">
+          {subject.delivery === "immediate"
+            ? t("immediateInfo")
+            : subject.delivery === "digest"
+              ? t("digestInfo", { hour })
+              : t("silentInfo")}
+        </p>
+        {subject.delivery === "digest" && (
+          <NativeSelect
+            size="xs"
+            aria-label={t("hour")}
+            value={String(subject.digest_hour)}
+            data={digestHours()}
+            disabled={save.isPending}
+            onChange={(e) => change("digest", Number(e.currentTarget.value))}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ComingReminders() {
+  const t = useTranslations("inbox.reminders");
+  const format = useFormatter();
+  const notify = useNotify();
+  const reminders = useReminders(true);
+  const remove = useDeleteReminder();
+  const [adding, setAdding] = useState(false);
+  return (
+    <section className="flex flex-col gap-2 rounded-xl border border-line px-3 py-2" aria-label={t("coming")}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-medium">{t("coming")}</span>
+        <Button
+          size="compact-xs"
+          variant="light"
+          leftSection={<IconAlarmPlus size={14} />}
+          onClick={() => setAdding(true)}
+        >
+          {t("new")}
+        </Button>
+      </div>
+      {!reminders.data ? null : reminders.data.length === 0 ? (
+        <p className="m-0 text-[11px] text-muted">{t("none")}</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-1 p-0">
+          {reminders.data.map((r) => (
+            <li key={r.id} className="flex items-center gap-2 text-xs">
+              <span className="min-w-0 flex-1">
+                <span className="block truncate">{r.text}</span>
+                <span className="block text-[11px] text-muted">
+                  {r.next_at
+                    ? format.dateTime(new Date(r.next_at), {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: r.timezone,
+                      })
+                    : ""}
+                  {r.repeat !== "never" ? ` · ${t(`repeats.${r.repeat}`)}` : ""}
+                </span>
+              </span>
+              <Tooltip label={t("delete")}>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("deleteNamed", { text: r.text })}
+                  loading={remove.isPending && remove.variables === r.id}
+                  onClick={() => {
+                    if (window.confirm(t("deleteConfirm", { text: r.text }))) {
+                      remove.mutate(r.id, { onError: notify.error });
+                    }
+                  }}
+                >
+                  <IconTrash size={14} />
+                </ActionIcon>
+              </Tooltip>
+            </li>
+          ))}
+        </ul>
+      )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("title")} size="md">
+        <NewReminderForm onDone={() => setAdding(false)} />
+      </FormModal>
+    </section>
+  );
+}
+
+const REPEATS: ReminderRepeat[] = ["never", "daily", "weekdays", "weekly", "monthly"];
+
+/** "Remind me Thursday at 9 to call the bank", as a form. */
+function NewReminderForm({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("inbox.reminders");
+  const notify = useNotify();
+  const create = useCreateReminder();
+  const errs = fieldErrors(create.error, useTranslations());
+  const tz = useTimeZone();
+  const [text, setText] = useState("");
+  const [at, setAt] = useState(() => defaultReminderTime(zonedParts(new Date(), tz).date));
+  const [repeat, setRepeat] = useState<ReminderRepeat>("never");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("title")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          { text, at: zonedToIso(at.slice(0, 10), at.slice(11, 16), tz), repeat, timezone: tz },
+          {
+            onSuccess: () => {
+              notify.saved(t("set"));
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("text")}
+        placeholder={t("textPlaceholder")}
+        value={text}
+        maxLength={300}
+        error={errs.text}
+        onChange={(e) => setText(e.currentTarget.value)}
+      />
+      <TextInput
+        type="datetime-local"
+        label={t("at")}
+        value={at}
+        error={errs.at ?? errs.timezone}
+        onChange={(e) => setAt(e.currentTarget.value)}
+      />
+      <Select
+        label={t("repeat")}
+        value={repeat}
+        allowDeselect={false}
+        onChange={(v) => setRepeat((v as ReminderRepeat | null) ?? "never")}
+        data={REPEATS.map((r) => ({ value: r, label: t(`repeats.${r}`) }))}
+      />
+      <p className="m-0 text-xs text-muted">{t("tip")}</p>
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!text.trim() || !at} loading={create.isPending}>
+          {t("create")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 

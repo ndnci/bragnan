@@ -1234,7 +1234,7 @@
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications: # new} other {Notifications: # new}}",
-    "title": "Notifications",
+    "title": "Inbox",
     "markAll": "Mark all read",
     "approvalsTitle": "Waiting for your answer",
     "empty": "Nothing new.",
@@ -1257,16 +1257,75 @@
         "failed": "Automation failed",
         "budget": "Automation budget reached",
         "approval": "Program to approve",
-        "wake_limit": "Automation: wake limit reached"
+        "wake_limit": "Automation: wake limit reached",
+        "result": "Automation result"
       },
       "file": {
         "quarantined": "File quarantined"
       },
       "approval": {
         "requested": "Approval needed"
+      },
+      "reminder": {
+        "due": "Reminder"
       }
     },
-    "allRead": "You have read everything."
+    "allRead": "You have read everything.",
+    "subjects": {
+      "title": "Subjects",
+      "empty": "Nothing yet. Messages from Bragnan, its automations and your reminders arrive here, one subject each.",
+      "open": "Open {name}",
+      "unreadCount": "{count, plural, one {# unread} other {# unread}}",
+      "back": "All subjects",
+      "markRead": "Mark read",
+      "messages": "Messages in {name}",
+      "openAutomation": "Open the automation",
+      "alert": "Alert",
+      "alertInfo": "A program Bragnan wrote watches something for you and writes here when it changes.",
+      "themes": {
+        "approvals": "Waiting for you",
+        "reminders": "Reminders",
+        "tasks": "Tasks",
+        "people": "People",
+        "files": "Files",
+        "apps": "Apps",
+        "system": "Administration",
+        "general": "Other"
+      },
+      "delivery": {
+        "label": "How these messages reach you",
+        "immediate": "At once",
+        "digest": "Daily digest",
+        "silent": "Silent",
+        "immediateInfo": "Each message arrives as it comes, on your phone and chats too. Quiet hours still apply.",
+        "digestInfo": "One message a day at {hour} with everything new, instead of one per event.",
+        "silentInfo": "Kept here only: no notification on your phone, chats or email.",
+        "hour": "Time of the digest"
+      }
+    },
+    "reminders": {
+      "new": "New reminder",
+      "title": "New reminder",
+      "text": "Remind me to",
+      "textPlaceholder": "Call the bank",
+      "at": "When",
+      "repeat": "Repeat",
+      "repeats": {
+        "never": "Once",
+        "daily": "Every day",
+        "weekdays": "Every weekday",
+        "weekly": "Every week",
+        "monthly": "Every month"
+      },
+      "create": "Set the reminder",
+      "set": "Reminder set.",
+      "tip": "You can also say it to Bragnan: “Remind me Thursday at 9 to call the bank.”",
+      "coming": "Coming reminders",
+      "none": "No coming reminder.",
+      "delete": "Cancel this reminder",
+      "deleteNamed": "Cancel the reminder {text}",
+      "deleteConfirm": "Cancel the reminder “{text}”?"
+    }
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -1624,7 +1683,9 @@
           "text": "Watch {blank} and tell me when {blank} changes."
         }
       }
-    }
+    },
+    "alert": "Alert",
+    "alertInfo": "It watches something for you and writes in its own subject of the inbox when it changes."
   },
   "files": {
     "title": "Files",

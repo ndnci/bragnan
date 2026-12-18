@@ -1590,6 +1590,96 @@ export function useDeleteNotification() {
   });
 }
 
+// ── Subjects and reminders (ADR-0068) ─────────────────────────────────────────
+
+export type Subject = Schemas["Subject"];
+export type SubjectDelivery = Schemas["SubjectDelivery"];
+export type PersonalReminder = Schemas["PersonalReminder"];
+export type ReminderRepeat = Schemas["ReminderRepeat"];
+export type NewPersonalReminder = Schemas["NewPersonalReminder"];
+
+/** The inbox grouped by subject, the most recent first. */
+export function useSubjects(enabled: boolean) {
+  return useQuery({
+    queryKey: inboxKeys.subjects,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/subjects")),
+    refetchInterval: enabled ? 30_000 : false,
+    refetchIntervalInBackground: false,
+  });
+}
+
+/** The messages of one subject. */
+export function useSubjectInbox(id: string | null) {
+  return useQuery({
+    queryKey: inboxKeys.subject(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/notifications", { params: { query: { subject: id!, limit: 100 } } })),
+  });
+}
+
+export function useSetSubjectDelivery() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      delivery,
+      digest_hour,
+    }: {
+      id: string;
+      delivery: SubjectDelivery;
+      digest_hour?: number;
+    }) =>
+      unwrap(
+        api.PATCH("/api/v1/subjects/{id}", {
+          params: { path: { id } },
+          body: { delivery, digest_hour },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export function useMarkSubjectRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/subjects/{id}/read", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export function useReminders(enabled: boolean) {
+  return useQuery({
+    queryKey: inboxKeys.reminders,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/reminders")),
+  });
+}
+
+export function useCreateReminder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewPersonalReminder) => unwrap(api.POST("/api/v1/reminders", { body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: inboxKeys.reminders });
+      void qc.invalidateQueries({ queryKey: inboxKeys.subjects });
+      void qc.invalidateQueries({ queryKey: ["automations"] });
+    },
+  });
+}
+
+export function useDeleteReminder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/reminders/{id}", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: inboxKeys.reminders });
+      void qc.invalidateQueries({ queryKey: ["automations"] });
+    },
+  });
+}
+
 export type NotificationSettings = Schemas["NotificationSettings"];
 
 export const notificationKeys = {
