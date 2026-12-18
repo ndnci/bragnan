@@ -6,6 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Presence
+- **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
+  stays on every control, the sphere, switches and check boxes included; before, it appeared
+  only once the page had started and some controls showed the system's pointer, so it kept
+  switching between the two.
+- **The menu around the sphere opens faster**, and the sphere grows back to its full size in one
+  smooth movement when it is clicked under a reply.
+- **A reply sits right on the composer**, without the wide gap a short reply used to leave.
+- **Section names fit their list in every language** (they take two lines when they need them):
+  the French name of **Memory search** no longer runs over the border.
+- The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
+  Bragnan**.
+
 ### Apps
 - **Administrators choose who sends apps to the catalog** (Administration → Apps): administrators
   only by default, everyone, or nobody. Each person sends at most 3 apps a day with 3 waiting for

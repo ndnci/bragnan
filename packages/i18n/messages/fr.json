@@ -4278,6 +4278,7 @@
     "accountFresh": "Nouveau compte",
     "tryAsking": "Essayez",
     "install": "Installer Bragnan",
+    "docs": "Docs",
     "loading": "Chargement de la démo",
     "failed": "La démo ne s’est pas chargée. Rechargez la page pour réessayer.",
     "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez.",

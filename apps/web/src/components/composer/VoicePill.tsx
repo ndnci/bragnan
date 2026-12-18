@@ -94,7 +94,7 @@ export function VoicePill({
           radius="xl"
           aria-label={t("finish")}
           aria-disabled={busy || undefined}
-          style={busy ? { opacity: 0.45, cursor: "default" } : undefined}
+          style={busy ? { opacity: 0.45, cursor: "inherit" } : undefined}
           onClick={busy ? undefined : onFinish}
         >
           <IconCheck size={20} stroke={2} />

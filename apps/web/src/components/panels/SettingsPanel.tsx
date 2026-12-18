@@ -111,9 +111,10 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         narrow
           ? undefined
           : {
-              tabLabel: { textAlign: "start" },
-              tab: { padding: "7px 12px", fontSize: 13 },
-              list: { width: 200, gap: 2 },
+              // Names may take two lines: in some languages they are twice as long as in English.
+              tabLabel: { textAlign: "start", overflowWrap: "break-word", minWidth: 0 },
+              tab: { padding: "7px 12px", fontSize: 13, whiteSpace: "normal", lineHeight: 1.3 },
+              list: { width: 220, gap: 2 },
             }
       }
     >

@@ -200,7 +200,7 @@ export function LiveBrowser({
               draggable={false}
               onClick={onClick}
               onWheel={onWheel}
-              className={`block h-auto w-full select-none ${mine ? "cursor-pointer" : "cursor-default"}`}
+              className={`block h-auto w-full select-none ${mine ? "cursor-pointer" : "cursor-[inherit]"}`}
             />
           ) : (
             <p className="m-0 grid aspect-[16/10] place-items-center text-sm text-muted">
