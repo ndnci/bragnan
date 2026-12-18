@@ -39,8 +39,8 @@ invitation says and without changing anything the person did not approve.
 - **Times in UTC with their zone; series expanded when read.** An event keeps its instants in UTC,
   its own IANA zone (Windows names from Outlook are translated) and, for all-day events, dates.
   Google and CalDAV series are stored as series with their overrides and exceptions and expanded
-  for a range with `rrule` 0.14.0 (pinned) on wall-clock times, then placed in the series' zone
-  with `jiff`, so a 09:00 meeting stays at 09:00 across daylight saving changes. Graph's calendar
+  for a range on wall-clock times (by our own RFC 5545 code since the addendum below, first with
+  `rrule` 0.14.0), then placed in the series' zone with `jiff`, so a 09:00 meeting stays at 09:00 across daylight saving changes. Graph's calendar
   view comes expanded already. A range is capped (400 days, 5,000 occurrences).
 - **Writes at the service first.** Creating, changing or deleting an event is sent to the service
   (CalDAV with `If-Match`/`If-None-Match`), then stored; a refusal changes nothing and names the
@@ -69,3 +69,23 @@ invitation says and without changing anything the person did not approve.
 - Tests run against local stand-ins of Google, Graph and CalDAV (`bragnan_calendar::testing`) and a
   CalDAV and ICS stand-in in the end-to-end run (`apps/web/e2e/fake-calendar.mjs`); nothing reaches
   a real service.
+
+## Addendum (2026-12-18): recurrences expanded by our own RFC 5545 code on jiff
+
+`rrule` and `chrono-tz` depend on `chrono`, which is now unmaintained (RUSTSEC-2026-0543). Series
+are expanded by `bragnan_calendar::rrule`, our own implementation of RFC 5545 §3.3.10 on `jiff`
+(1.1.1 in `Cargo.lock`, with its time zone database bundled by `tzdb-bundle-always`, so images
+without `/usr/share/zoneinfo` still find every zone), and the crate no longer depends on `chrono`.
+- Every part of a rule is understood, with the expand and limit table of §3.3.10; every example
+  of §3.8.5.3 is a test. Invalid dates (30 February) are skipped, never moved.
+- `DTSTART` is always the first occurrence and counts in `COUNT`, as §3.3.10 says, even when it
+  does not match the rule (`rrule` left it out then). An `EXDATE` does not give a count back.
+- Daylight saving is unchanged: a wall time skipped in spring moves forward by the gap, one
+  repeated in autumn is the first (§3.3.5); two wall times that land on one instant are shown
+  once.
+- Bounds: a rule of 2,000 bytes at most, 100,000 periods looked at per expansion (a rule that
+  never gives a date stops), 1,000 occurrences per series and range; without `COUNT` the
+  expansion starts at the range instead of the series' start. A rule that cannot be read (an
+  unknown part, a part given twice, a value out of range, an `UNTIL` that is not a date, a
+  combination §3.3.10 forbids, an all-day series repeating more often than daily) shows the
+  first occurrence only.
