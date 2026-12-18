@@ -3197,8 +3197,7 @@
     "deleteConfirm": "Retirer {address} ? La boîte elle-même n'est pas modifiée.",
     "added": "Compte ajouté.",
     "provider": "Fournisseur",
-    "otherProvider": "Autre fournisseur",
-    "appPassword": "Utilisez un mot de passe d'application créé dans les réglages de sécurité de votre compte, pas votre mot de passe habituel.",
+    "otherProvider": "Autre (IMAP/SMTP)",
     "address": "Adresse email",
     "displayName": "Nom affiché aux destinataires",
     "username": "Nom d'utilisateur",
@@ -3265,19 +3264,51 @@
         "google": "Se connecter avec Google",
         "microsoft": "Se connecter avec Microsoft"
       },
-      "orPassword": "Ou configurez le compte avec un mot de passe (un mot de passe d'application chez la plupart des fournisseurs) :",
+      "orPassword": "Ou configurez le compte avec un mot de passe d'application :",
       "via": {
         "google": "Connexion Google",
         "microsoft": "Connexion Microsoft"
       },
       "again": "Se reconnecter",
       "noPassword": "Ce compte se connecte via son fournisseur : il n'y a pas de mot de passe à changer ici.",
-      "viaInfo": "Connectée sur la page du fournisseur : Bragnan ne garde aucun mot de passe."
+      "viaInfo": "Connectée sur la page du fournisseur : Bragnan ne garde aucun mot de passe.",
+      "only": "Microsoft n'accepte aucun mot de passe d'autres applications pour ces boîtes : vous vous connectez sur la page de Microsoft, et Bragnan ne garde aucun mot de passe.",
+      "checking": "Vérification de ce que propose ce serveur.",
+      "notConfigured": {
+        "google": "La connexion avec Google n'est pas configurée sur ce serveur.",
+        "microsoft": "La connexion avec Microsoft n'est pas configurée sur ce serveur."
+      },
+      "adminHint": {
+        "google": "En tant qu'administrateur, enregistrez Bragnan chez Google et définissez BRAGNAN_OAUTH_GOOGLE_CLIENT_ID et son secret sur le serveur : la page Email sign-in (OAuth) de la documentation explique comment.",
+        "microsoft": "En tant qu'administrateur, enregistrez Bragnan chez Microsoft et définissez BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID et son secret sur le serveur : la page Email sign-in (OAuth) de la documentation explique comment."
+      }
     },
     "statusInfo": {
       "ok": "Bragnan a pu joindre cette boîte à la dernière vérification.",
       "unchecked": "Le mot de passe a changé depuis la dernière vérification. Vérifiez la boîte pour l’essayer.",
       "error": "Bragnan ne peut pas utiliser cette boîte pour l’instant. La raison est sous son nom."
+    },
+    "otherProviderHint": "Tout autre serveur : vous saisissez ses réglages.",
+    "providerHint": "Cherchez par nom ou par adresse. Chaque valeur reste modifiable.",
+    "providerSearch": "Chercher un fournisseur",
+    "providerHelp": "Instructions de {provider}",
+    "editServers": "Modifier",
+    "needs": {
+      "appPassword": "Utilisez un mot de passe d'application créé dans les réglages de sécurité de votre compte, pas votre mot de passe habituel.",
+      "enableImap": "Activez d'abord l'accès IMAP dans les réglages de votre boîte mail."
+    },
+    "bridge": "Proton Mail n'a pas d'IMAP à lui : il passe par Proton Mail Bridge, une application des offres payantes qui doit tourner là où ce serveur peut la joindre. Recopiez le serveur, le port, la sécurité, le nom d'utilisateur et le mot de passe affichés dans les détails de la boîte de Bridge (pas votre mot de passe Proton). Votre administrateur doit autoriser l'adresse de Bridge et faire confiance à son certificat.",
+    "unsupported": {
+      "tuta": "Tuta ne propose pas d'IMAP : il devrait livrer votre courrier déchiffré."
+    },
+    "providerNotes": {
+      "gmail": "Les mots de passe d'application demandent la validation en deux étapes sur votre compte Google, et les comptes professionnels ou scolaires peuvent ne pas en proposer : connectez-vous plutôt avec Google.",
+      "icloud": "Les mots de passe pour app demandent l'identification à deux facteurs sur votre compte Apple. Gardez votre adresse complète comme nom d'utilisateur.",
+      "ionos": "Ces serveurs viennent de l'aide internationale d'IONOS. Si l'aide IONOS de votre pays donne d'autres serveurs, utilisez-les.",
+      "telekom": "Telekom demande ici votre mot de passe pour logiciels de messagerie. Elle précise qu'à l'étranger, le courrier ne fonctionne que dans son application et dans l'E-Mail Center.",
+      "mail-com": "mail.com ne propose l'IMAP qu'aux boîtes Premium.",
+      "zoho": "Pour les comptes personnels et gratuits. Zoho affiche les serveurs exacts de votre compte et de votre région dans ses réglages, sous Mail Accounts. Avec l'authentification à deux facteurs, utilisez un mot de passe spécifique à l'application.",
+      "zoho-pro": "Pour les comptes d'organisation payants avec leur propre domaine. Zoho affiche les serveurs exacts de votre compte et de votre région dans ses réglages, sous Mail Accounts. Avec l'authentification à deux facteurs, utilisez un mot de passe spécifique à l'application."
     }
   },
   "chats": {

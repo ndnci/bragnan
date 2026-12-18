@@ -30,6 +30,13 @@ its Conventional Commits.
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
   and place from one tab to the next, with a scrollbar that matches.
 - A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- **My Bragnan → Email → Add an account** has a searchable list of 26 providers with their logos:
+  Gmail, Outlook.com and Hotmail, Microsoft 365, Yahoo, iCloud, Zoho, Fastmail, Proton Mail
+  (through Bridge), GMX, WEB.DE, IONOS, mailbox.org, Posteo, Telekom, Free, OVHcloud and more.
+  The servers come from each provider's documentation, and the form says what it asks first
+  (an app password, IMAP turned on) with a link to its instructions. Outlook is always listed:
+  while Microsoft sign-in is not set up it is off with the reason, and administrators read where
+  to set it up.
 - Messages show at the bottom right, over every window, and never over the composer on a phone.
 - Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
   stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files

@@ -3197,8 +3197,7 @@
     "deleteConfirm": "Remove {address}? The mailbox itself is not changed.",
     "added": "Account added.",
     "provider": "Provider",
-    "otherProvider": "Another provider",
-    "appPassword": "Use an app password created in your account's security settings, not your usual password.",
+    "otherProvider": "Other (IMAP/SMTP)",
     "address": "Email address",
     "displayName": "Name shown to recipients",
     "username": "User name",
@@ -3265,19 +3264,51 @@
         "google": "Sign in with Google",
         "microsoft": "Sign in with Microsoft"
       },
-      "orPassword": "Or set up the account with a password (an app password at most providers):",
+      "orPassword": "Or set up the account with an app password:",
       "via": {
         "google": "Google sign-in",
         "microsoft": "Microsoft sign-in"
       },
       "again": "Sign in again",
       "noPassword": "This account signs in with its provider: there is no password to change here.",
-      "viaInfo": "Connected on the provider’s own sign-in page: Bragnan keeps no password."
+      "viaInfo": "Connected on the provider’s own sign-in page: Bragnan keeps no password.",
+      "only": "Microsoft accepts no password from other apps for these mailboxes: you sign in on the Microsoft page instead, and Bragnan keeps no password.",
+      "checking": "Checking what this server offers.",
+      "notConfigured": {
+        "google": "Sign-in with Google is not set up on this server.",
+        "microsoft": "Sign-in with Microsoft is not set up on this server."
+      },
+      "adminHint": {
+        "google": "As an administrator, register Bragnan with Google and set BRAGNAN_OAUTH_GOOGLE_CLIENT_ID and its secret on the server: the Email sign-in (OAuth) page of the documentation explains how.",
+        "microsoft": "As an administrator, register Bragnan with Microsoft and set BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID and its secret on the server: the Email sign-in (OAuth) page of the documentation explains how."
+      }
     },
     "statusInfo": {
       "ok": "Bragnan reached this mailbox at the last check.",
       "unchecked": "The password changed since the last check. Press Check to try it.",
       "error": "Bragnan cannot use this mailbox right now. The reason is under its name."
+    },
+    "otherProviderHint": "Any other server: you type its settings.",
+    "providerHint": "Search by name or by address. Every value stays editable.",
+    "providerSearch": "Search a provider",
+    "providerHelp": "Instructions from {provider}",
+    "editServers": "Change",
+    "needs": {
+      "appPassword": "Use an app password created in your account's security settings, not your usual password.",
+      "enableImap": "Turn on IMAP access in your mailbox settings first."
+    },
+    "bridge": "Proton Mail has no IMAP of its own: it works through Proton Mail Bridge, an app for paid plans that must run where this server can reach it. Copy the server, port, security, user name and password from the mailbox details in Bridge (not your Proton password). Your administrator must allow the address of Bridge and trust its certificate.",
+    "unsupported": {
+      "tuta": "Tuta offers no IMAP: it would have to hand out your mail decrypted."
+    },
+    "providerNotes": {
+      "gmail": "App passwords need 2-Step Verification on your Google account, and work or school accounts may not offer them: sign in with Google instead.",
+      "icloud": "App-specific passwords need two-factor authentication on your Apple Account. Keep your full address as the user name.",
+      "ionos": "These servers come from the international help of IONOS. If the IONOS help of your country gives other servers, use those.",
+      "telekom": "Telekom asks for your password for email programs here. It says that abroad, mail only works in its own app and in the E-Mail Center.",
+      "mail-com": "mail.com offers IMAP to Premium mailboxes only.",
+      "zoho": "For personal and free accounts. Zoho shows the exact servers of your account and region in its settings, under Mail Accounts. With two-factor authentication, use an app-specific password.",
+      "zoho-pro": "For paid organization accounts with their own domain. Zoho shows the exact servers of your account and region in its settings, under Mail Accounts. With two-factor authentication, use an app-specific password."
     }
   },
   "chats": {
