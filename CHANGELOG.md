@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Security
+
+- Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
+  RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
+
 ### Teams
 - **Sharing a document works.** The Share switch of a document now asks which shared space to
   share it with, and its members find it and their assistant quotes it, naming the space. Before,
