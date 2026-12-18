@@ -86,6 +86,9 @@ its Conventional Commits.
 - For administrators: Google and Outlook use the email sign-in's app with the calendar scopes
   (docs/operations/calendars.md); `BRAGNAN_CALENDAR_PRIVATE` allows calendar servers on your own
   network.
+- Repeating events are expanded by Bragnan's own RFC 5545 code instead of the `rrule` crate, which
+  needed the unmaintained `chrono`. Every kind of rule works, and an event whose first date does
+  not match its rule now shows that first date too, as the standard and the calendar services do.
 
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
