@@ -22,6 +22,11 @@ pub(crate) trait Decoder: Send {
     fn finish(&mut self) -> Vec<ChatEvent> {
         Vec::new()
     }
+
+    /// When the stream ended, why it is not a complete answer (an API that marks completion).
+    fn incomplete(&self) -> Option<ProviderError> {
+        None
+    }
 }
 
 fn key_str(key: &Option<Zeroizing<String>>) -> Option<&str> {
@@ -80,6 +85,10 @@ pub(crate) async fn stream_sse(
         }
         for e in decoder.finish() {
             yield Ok(e);
+        }
+        if let Some(e) = decoder.incomplete() {
+            yield Err(e);
+            return;
         }
         yield Ok(done.unwrap_or(ChatEvent::Done { finish_reason: None }));
     }))

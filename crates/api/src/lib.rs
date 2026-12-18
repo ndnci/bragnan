@@ -353,6 +353,31 @@ pub fn router(state: AppState) -> Router {
             post(routes::voice::benchmark),
         )
         .route("/providers/catalog", get(routes::providers::catalog_list))
+        .route("/providers/subscriptions", get(routes::subscriptions::info))
+        .route(
+            "/providers/chatgpt/sign-in",
+            post(routes::subscriptions::chatgpt_start),
+        )
+        .route(
+            "/providers/chatgpt/callback",
+            get(routes::subscriptions::chatgpt_callback),
+        )
+        .route(
+            "/providers/chatgpt/finish",
+            get(routes::subscriptions::chatgpt_finish),
+        )
+        .route(
+            "/providers/openrouter/connect",
+            post(routes::subscriptions::openrouter_start),
+        )
+        .route(
+            "/providers/openrouter/callback",
+            get(routes::subscriptions::openrouter_callback),
+        )
+        .route(
+            "/providers/openrouter/finish",
+            post(routes::subscriptions::openrouter_finish),
+        )
         .route(
             "/providers",
             get(routes::providers::list).post(routes::providers::create),

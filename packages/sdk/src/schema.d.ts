@@ -3437,6 +3437,130 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers/chatgpt/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where OpenAI sends the browser back: `http://127.0.0.1:<port>/auth/callback`, which the web
+         *     app forwards here. That address may not carry the session (the instance is usually opened as
+         *     `localhost`), so this only passes the answer on to [`chatgpt_finish`] under the public URL,
+         *     where the session that started the sign-in finishes it.
+         */
+        get: operations["chatgptCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/chatgpt/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Finishes a ChatGPT sign-in in the session that started it: the code is exchanged, the ID token
+         *     verified, the tokens sealed, and the person's ChatGPT provider made or renewed.
+         */
+        get: operations["chatgptFinish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/chatgpt/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startChatgptSignIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where OpenRouter sends the browser back, in the session that started the connection. */
+        get: operations["openRouterCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startOpenRouterConnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/openrouter/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finishes a connection with the code OpenRouter showed (`paste`). */
+        post: operations["finishOpenRouterConnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSubscriptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers/{id}": {
         parameters: {
             query?: never;
@@ -5933,8 +6057,14 @@ export interface components {
             local: boolean;
             requires_key: boolean;
             /**
+             * @description Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
+             *     `openrouter` (a key OpenRouter makes; pasting one still works).
+             */
+            sign_in?: string | null;
+            /**
              * @description Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
-             *     development on a workstation, where only the offline model runs (`make dev-vm`).
+             *     development on a workstation, where only the offline model runs (`make dev-vm`);
+             *     `loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on.
              */
             unavailable?: string | null;
         };
@@ -5970,6 +6100,35 @@ export interface components {
         };
         ChatLinkUpdate: {
             approvals: boolean;
+        };
+        /** @description A saved ChatGPT registration of the signed-in person. */
+        ChatgptAccount: {
+            /** @description A model provider uses this account now. */
+            connected: boolean;
+            /** @description The account's email, when OpenAI gave one. */
+            email?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_used_at: string;
+        };
+        ChatgptPlanInfo: {
+            /** @description The ChatGPT accounts you signed in with before, most recent first. */
+            accounts: components["schemas"]["ChatgptAccount"][];
+            /**
+             * @description Why "Continue with ChatGPT" cannot be used here: `loopback_only` (OpenAI sends the browser
+             *     back to `127.0.0.1`, so Bragnan must be opened on the computer it runs on) or `dev_vm_only`.
+             */
+            unavailable?: string | null;
+            /** @description Where you see and limit what apps use of your plan. */
+            usage_url: string;
+        };
+        ChatgptSignIn: {
+            /**
+             * Format: uuid
+             * @description A saved ChatGPT account to sign in to again; none: a new one.
+             */
+            account_id?: string | null;
         };
         Chats: {
             links: components["schemas"]["ChatLink"][];
@@ -7534,9 +7693,9 @@ export interface components {
             issuer?: string | null;
             /** Format: date-time */
             last_used_at?: string | null;
-            /** @description `google`, `microsoft` or `mcp`. */
+            /** @description `google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`. */
             provider: string;
-            /** @description `mail` or `mcp`. */
+            /** @description `mail`, `mcp` or `model`. */
             purpose: string;
             /** Format: date-time */
             refreshed_at?: string | null;
@@ -7544,7 +7703,7 @@ export interface components {
             scopes_requested: string[];
             /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
             status: string;
-            /** @description The email account or MCP server that uses it. */
+            /** @description The email account, MCP server or model provider that uses it. */
             used_by?: string | null;
         };
         OAuthProviders: {
@@ -7581,6 +7740,40 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+        };
+        OpenRouterConnect: {
+            label?: string | null;
+            /** @description Share with every user of the instance (administrators only). */
+            shared?: boolean;
+        };
+        OpenRouterConnectInfo: {
+            /**
+             * @description How the code comes back: `redirect`, or `paste` for an instance at a plain-HTTP address on a
+             *     local network (OpenRouter then shows the code).
+             */
+            back: components["schemas"]["OpenRouterReturn"];
+            /** @description Where you see and revoke your OpenRouter keys. */
+            keys_url: string;
+            /** @description `dev_vm_only` when real models cannot run here. */
+            unavailable?: string | null;
+        };
+        OpenRouterPaste: {
+            /** @description The code OpenRouter showed. */
+            code: string;
+            /** @description What the start gave back. */
+            state: string;
+        };
+        /**
+         * @description How the code comes back.
+         * @enum {string}
+         */
+        OpenRouterReturn: "redirect" | "paste";
+        OpenRouterStart: {
+            back: components["schemas"]["OpenRouterReturn"];
+            /** @description For `paste` only: send it back with the code OpenRouter shows. */
+            state?: string | null;
+            /** @description Where to send the person. */
+            url: string;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -7747,9 +7940,25 @@ export interface components {
             source?: components["schemas"]["SourceRef"] | null;
             versions: components["schemas"]["MemoryItem"][];
         };
+        /** @description The sign-in behind a provider, as its owner sees it. */
+        ProviderConnection: {
+            /** @description The account's email, when known. */
+            account: string;
+            /**
+             * Format: uuid
+             * @description Remove it (`DELETE /api/v1/oauth/connections/{id}`) to sign out: the tokens are revoked.
+             */
+            id: string;
+            /**
+             * @description `active`, `needs_reconnect` (sign in again), `missing_scopes` (the plan is not allowed)
+             *     or `unreachable`.
+             */
+            status: string;
+        };
         ProviderDto: {
             allow_private: boolean;
             base_url?: string | null;
+            connection?: components["schemas"]["ProviderConnection"] | null;
             default_model?: string | null;
             /** @description Whether the caller may edit or delete it. */
             editable: boolean;
@@ -8422,6 +8631,10 @@ export interface components {
         ShareRequest: {
             shared: boolean;
         };
+        SignInStart: {
+            /** @description Where to send the browser. */
+            url: string;
+        };
         SignedUrl: {
             /** Format: date-time */
             expires_at: string;
@@ -8670,6 +8883,10 @@ export interface components {
              * @description Bytes of every version the caller uploaded (trash included).
              */
             used: number;
+        };
+        Subscriptions: {
+            chatgpt: components["schemas"]["ChatgptPlanInfo"];
+            openrouter: components["schemas"]["OpenRouterConnectInfo"];
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
             /** @description Tasks waiting for this one. */
@@ -17552,6 +17769,235 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CatalogEntryDto"][];
+                };
+            };
+        };
+    };
+    chatgptCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description The client ID OpenAI issued, on a first sign-in. */
+                client_id?: string | null;
+                /** @description The scopes granted (the token response is what counts). */
+                scope?: string | null;
+                /** @description Set when the person refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description On to the public URL */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    chatgptFinish: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description The client ID OpenAI issued, on a first sign-in. */
+                client_id?: string | null;
+                /** @description The scopes granted (the token response is what counts). */
+                scope?: string | null;
+                /** @description Set when the person refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    startChatgptSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatgptSignIn"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description `loopback_only` or `dev_vm_only` on `provider` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openRouterCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    startOpenRouterConnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenRouterConnect"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenRouterStart"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    finishOpenRouterConnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenRouterPaste"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            /** @description A code on `code`: `expired`, `refused`, `unreachable`... */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSubscriptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscriptions"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

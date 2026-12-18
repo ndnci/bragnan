@@ -15,6 +15,7 @@ bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-net.workspace = true
 bragnan-vault.workspace = true
+bragnan-identity.workspace = true
 base64.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -29,10 +30,11 @@ uuid.workspace = true
 zeroize.workspace = true
 
 axum = { workspace = true, optional = true }
+aws-lc-rs = { workspace = true, optional = true }
 
 [dev-dependencies]
 bragnan-oauth = { workspace = true, features = ["testing"] }
 
 [features]
 # A fake authorization server for other crates' tests.
-testing = ["dep:axum"]
+testing = ["dep:axum", "dep:aws-lc-rs"]

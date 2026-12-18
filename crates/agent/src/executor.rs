@@ -460,6 +460,7 @@ async fn resolve_provider(
             base_url: None,
             api_key: None,
             allow_private: false,
+            token: None,
         };
         return Ok(match build(cfg, mode) {
             Ok(p) => Ok(Models {
@@ -477,10 +478,12 @@ async fn resolve_provider(
     let mut out = Vec::new();
     let mut first_err = None;
     // The light model is skipped when it is misconfigured: the main models still answer.
+    let sign_in = providers::sign_in_clients();
     if let Some(c) = light {
-        let (_, cfg) = providers::config(&mut tx, env, scope, c.provider.id)
+        let (row, mut cfg) = providers::config(&mut tx, env, scope, c.provider.id)
             .await
             .map_err(retry)?;
+        providers::attach_token(&mut cfg, &row, db, env, &sign_in, scope);
         if let Ok(p) = build(cfg, mode) {
             out.push(Candidate {
                 provider: p,
@@ -492,9 +495,10 @@ async fn resolve_provider(
     }
     let main_from = out.len();
     for c in choices {
-        let (_, cfg) = providers::config(&mut tx, env, scope, c.provider.id)
+        let (row, mut cfg) = providers::config(&mut tx, env, scope, c.provider.id)
             .await
             .map_err(retry)?;
+        providers::attach_token(&mut cfg, &row, db, env, &sign_in, scope);
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
                 provider: p,

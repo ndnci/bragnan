@@ -465,6 +465,44 @@ fn verify_id_token(
     Ok(claims)
 }
 
+/// Who an ID token says signed in, once its signature and claims are verified.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VerifiedIdToken {
+    pub subject: String,
+    pub email: Option<String>,
+    /// `email_verified` was the boolean `true` (or `"true"`).
+    pub email_verified: bool,
+}
+
+/// Verifies an ID token another sign-in received (a ChatGPT sign-in, ADR-0070) against the
+/// issuer's key set `jwks`: RS256, ES256 or EdDSA signature, issuer, audience `client_id`,
+/// expiry and `nonce`, as for the instance's own sign-in provider. The error names the check that
+/// failed (`UnknownKey` when no key of the set matches: fetch the set again once).
+pub fn verify_id_token_with(
+    jwt: &str,
+    jwks: &serde_json::Value,
+    issuer: &str,
+    client_id: &str,
+    nonce: &str,
+) -> Result<VerifiedIdToken, String> {
+    let keys: Jwks = serde_json::from_value(jwks.clone()).map_err(|_| "Malformed".to_owned())?;
+    let meta = Metadata {
+        issuer: issuer.into(),
+        authorization_endpoint: String::new(),
+        token_endpoint: String::new(),
+        jwks_uri: String::new(),
+    };
+    let c = verify_id_token(jwt, &keys.keys, &meta, client_id, nonce, now()).map_err(|e| format!("{e:?}"))?;
+    Ok(VerifiedIdToken {
+        subject: c.sub,
+        email: c
+            .email
+            .map(|e| e.trim().to_owned())
+            .filter(|e| e.contains('@') && e.len() <= 254),
+        email_verified: c.email_verified == Some(true),
+    })
+}
+
 /// Starts a sign-in (`link_to` empty) or links the signed-in person's account (`link_to` set).
 pub async fn begin(
     db: &Db,

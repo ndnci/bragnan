@@ -68,6 +68,8 @@ impl AppState {
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
         // Connected password managers on private networks (ADR-0048), as for live imports.
         bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+        // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
+        bragnan_agent::providers::set_sign_in_clients(bragnan_oauth::Clients::from_config(&cfg));
         let files = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
         Self {
             queue: Queue::new(db.clone()),

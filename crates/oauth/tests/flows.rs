@@ -52,6 +52,7 @@ fn clients(fake: &FakeAuth, more: &[&str]) -> Clients {
         microsoft: None,
         redirect_uri: "http://bragnan.invalid/api/v1/oauth/callback".into(),
         private_origins: Arc::new(private),
+        subscriptions: Arc::default(),
     }
 }
 
