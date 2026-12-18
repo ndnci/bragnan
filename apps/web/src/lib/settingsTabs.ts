@@ -11,10 +11,12 @@ import {
   IconLock,
   IconMessageCircle,
   IconMail,
+  IconMailForward,
   IconMicrophone,
   IconPlugConnected,
   IconRefresh,
   IconServer2,
+  IconServerCog,
   IconShieldLock,
   IconSparkles,
   IconUser,
@@ -127,6 +129,8 @@ export const settingsTabs: SettingsTab[] = [
   { id: "voices", panel: "admin", icon: IconMicrophone, search: ["voice.local"] },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
+  { id: "outgoing", panel: "admin", icon: IconMailForward, search: ["outgoing"] },
+  { id: "server", panel: "admin", icon: IconServerCog, search: ["server"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
 ];
 

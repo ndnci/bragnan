@@ -1,0 +1,96 @@
+// Test-only stand-in for the manager (ADR-0063) for the end-to-end run (scripts/e2e.sh starts it on
+// 127.0.0.1:$PORT and gives the API its address and $TOKEN). It answers like the real one, behind
+// the same bearer token, but runs nothing: a job walks through its steps in a few seconds, then an
+// installed part reads as running. Never use it outside tests.
+import { randomUUID } from "node:crypto";
+import { createServer } from "node:http";
+
+const port = Number(process.env.PORT ?? 18096);
+const token = process.env.TOKEN ?? "";
+if (token.length < 32) throw new Error("TOKEN must be at least 32 characters");
+
+const GiB = 2 ** 30;
+const parts = new Map([
+  ["antivirus", { installed: false, running: false }],
+  ["voice", { installed: false, running: false }],
+  ["sandbox", { installed: true, running: true }],
+]);
+let job = null;
+let log = [];
+
+const steps = { update: ["verifying", "backing_up", "downloading", "starting"], other: ["preparing"] };
+
+function start(action) {
+  const id = randomUUID();
+  const flow = action.kind === "update" ? steps.update : steps.other;
+  job = {
+    id,
+    action,
+    state: "running",
+    step: flow[0],
+    started_at: new Date().toISOString(),
+    finished_at: null,
+    error: null,
+  };
+  log = [`${new Date().toISOString()} ${action.kind} started`];
+  flow.forEach((step, i) =>
+    setTimeout(() => {
+      if (job?.id !== id) return;
+      job.step = step;
+      log.push(`${new Date().toISOString()} ${step}`);
+    }, i * 800),
+  );
+  setTimeout(
+    () => {
+      if (job?.id !== id) return;
+      const part = parts.get(action.component);
+      if (action.kind === "install" && part) Object.assign(part, { installed: true, running: true });
+      if (action.kind === "uninstall" && part) Object.assign(part, { installed: false, running: false });
+      job = { ...job, state: "done", finished_at: new Date().toISOString() };
+      log.push(`${new Date().toISOString()} done`);
+    },
+    flow.length * 800 + 1500,
+  );
+  return job;
+}
+
+const send = (res, status, body, type = "application/json") => {
+  res.writeHead(status, { "content-type": type });
+  res.end(type === "application/json" ? JSON.stringify(body) : body);
+};
+
+createServer((req, res) => {
+  const url = new URL(req.url ?? "/", `http://127.0.0.1:${port}`);
+  if (url.pathname === "/healthz") return send(res, 200, "", "text/plain");
+  if (req.headers.authorization !== `Bearer ${token}`) return send(res, 401, { detail: "unauthorized" });
+  if (req.method === "GET" && url.pathname === "/v1/status")
+    return send(res, 200, {
+      components: [...parts].map(([component, s]) => ({ component, ...s })),
+      memory_bytes: 16 * GiB,
+      memory_available_bytes: 9 * GiB,
+      disk_free_bytes: 120 * GiB,
+      gvisor: true,
+      backups_encrypted: true,
+      job,
+    });
+  if (req.method === "GET" && url.pathname === "/v1/jobs/log")
+    return send(res, 200, log.join("\n"), "text/plain");
+  if (req.method === "POST" && url.pathname === "/v1/jobs") {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      let action;
+      try {
+        action = JSON.parse(body);
+      } catch {
+        return send(res, 422, { detail: "unknown action" });
+      }
+      if (!["update", "backup", "install", "uninstall"].includes(action?.kind))
+        return send(res, 422, { detail: "unknown action" });
+      if (job?.state === "running") return send(res, 409, { detail: "another job is running" });
+      send(res, 202, start(action));
+    });
+    return;
+  }
+  send(res, 404, { detail: "not found" });
+}).listen(port, "127.0.0.1");

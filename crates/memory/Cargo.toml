@@ -13,11 +13,12 @@ workspace = true
 [features]
 default = []
 # Local multilingual embeddings on the CPU (ONNX Runtime loaded at run time, model files on disk).
-local-embeddings = ["dep:fastembed", "dep:tokenizers"]
+local-embeddings = ["dep:fastembed", "dep:ort", "dep:tokenizers"]
 
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-net.workspace = true
 bragnan-providers.workspace = true
 sqlx.workspace = true
 serde.workspace = true
@@ -28,15 +29,19 @@ tracing.workspace = true
 utoipa.workspace = true
 tokio.workspace = true
 sha2.workspace = true
+sysinfo.workspace = true
 thiserror.workspace = true
 html2text = "0.17"
 mail-parser = "1.0"
 pdf-extract = "0.12"
 unicode-segmentation = "1.13"
 fastembed = { version = "7.8", default-features = false, features = ["ort-load-dynamic"], optional = true }
+# The same version as fastembed, to say whether ONNX Runtime loads before using it.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic"], optional = true }
 # fastembed leaves the tokenizer regex engine to the application: the pure-Rust one.
 tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"], optional = true }
 
 [dev-dependencies]
+axum.workspace = true
 tokio.workspace = true
 serde_json.workspace = true

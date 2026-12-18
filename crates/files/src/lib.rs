@@ -565,7 +565,9 @@ pub struct Upload {
 #[derive(Debug, Clone, Copy)]
 pub struct Limits {
     pub default_quota: Option<u64>,
-    /// When a scanner is configured, new versions wait for it (`pending`); else `skipped`.
+    /// A scanner is configured in the environment (`BRAGNAN_CLAMAV_ADDR`); what an administrator
+    /// chose in the interface comes first ([`scan::address`]). With one, new versions wait for it
+    /// (`pending`); else they are `skipped`.
     pub scanning: bool,
 }
 
@@ -662,12 +664,12 @@ async fn record(
     key: &str,
     limits: Limits,
 ) -> Result<File, Error> {
-    let scan = if limits.scanning {
+    let mut tx = db.scoped(scope).await?;
+    let scan = if scan::enabled(&mut tx, limits.scanning).await? {
         ScanStatus::Pending
     } else {
         ScanStatus::Skipped
     };
-    let mut tx = db.scoped(scope).await?;
     let id = match target {
         Some(f) => {
             let next: i32 = sqlx::query_scalar(

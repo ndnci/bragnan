@@ -1096,12 +1096,37 @@ async fn notification_settings_devices_and_test() {
     let (_, _, devices) = call(&app, get("/api/v1/notifications/devices")).await;
     assert_eq!(devices, json!([]));
 
-    // The test notification lands in the inbox, once per minute.
+    // Nothing can reach the person any more: the test is refused, and the settings say why.
+    let (_, _, view) = call(&app, get("/api/v1/notifications/settings")).await;
+    assert_eq!(view["reach"]["push"], "no_device");
+    assert_eq!(view["reach"]["email"], "not_configured");
+    assert!(view["email_address"].as_str().unwrap().contains('@'));
+    let (s, _, refused) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{refused}");
+    assert_eq!(refused["fields"][0]["code"], "no_channel");
+
+    // With a browser it is sent at once, as often as asked, and lands in the inbox.
+    call(&app, send("POST", "/api/v1/notifications/devices", sub)).await;
     let (s, _, sent) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
-    assert_eq!(s, StatusCode::CREATED);
-    assert!(sent["id"].is_string());
-    let (_, _, again) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
-    assert!(again["id"].is_null());
+    assert_eq!(s, StatusCode::CREATED, "{sent}");
+    assert_eq!(sent["deliveries"][0]["channel"], "push");
+    assert_eq!(sent["deliveries"][0]["status"], "pending");
+    let (s, _, again) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
+    assert_eq!(s, StatusCode::CREATED, "{again}");
+    assert_ne!(again["id"], sent["id"]);
+    let uri = format!(
+        "/api/v1/notifications/{}/deliveries",
+        sent["id"].as_str().unwrap()
+    );
+    let (s, _, deliveries) = call(&app, get(&uri)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(deliveries, sent["deliveries"]);
+    let woken: i64 =
+        bragnan_db::sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'notify.deliver'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(woken, 2, "the worker does not wait for its next minute");
     let (_, _, inbox) = call(&app, get("/api/v1/notifications")).await;
     assert_eq!(inbox["items"][0]["kind"], "system.test");
     assert_eq!(inbox["items"][0]["priority"], "high");

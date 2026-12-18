@@ -16,8 +16,6 @@ use serde_json::Value;
 
 /// The job that installs a model (queue `default`).
 pub const INSTALL_KIND: &str = "voice.install";
-/// Redirects followed when downloading a model file (the file hosts send one to their CDN).
-const MAX_REDIRECTS: usize = 5;
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct CatalogFile {
@@ -300,45 +298,14 @@ impl LocalVoice {
 /// Opens a catalog file for reading: https only, public addresses only, redirects followed one
 /// by one through the guard.
 async fn download(raw: &str, size: u64) -> Result<reqwest::Response, Error> {
-    let failed = |why: &str| {
-        Error::new(
-            ErrorKind::Unavailable,
-            format!("The model could not be downloaded: {why}."),
-        )
-    };
-    let mut url = bragnan_net::validate_url(raw).map_err(|_| failed("bad address"))?;
-    for _ in 0..=MAX_REDIRECTS {
-        if url.scheme() != "https" {
-            return Err(failed("not https"));
-        }
-        let client = bragnan_net::client_for(&url, Policy::PublicOnly, Duration::from_secs(3600))
-            .await
-            .map_err(|_| failed("the address is not allowed"))?;
-        let res = client
-            .get(url.clone())
-            .send()
-            .await
-            .map_err(|_| failed("no answer"))?;
-        let status = res.status();
-        if status.is_redirection() {
-            let next = res
-                .headers()
-                .get(reqwest::header::LOCATION)
-                .and_then(|v| v.to_str().ok())
-                .and_then(|l| url.join(l).ok())
-                .ok_or_else(|| failed("bad redirect"))?;
-            url = next;
-            continue;
-        }
-        if !status.is_success() {
-            return Err(failed(&format!("HTTP {}", status.as_u16())));
-        }
-        if res.content_length().is_some_and(|n| n != size) {
-            return Err(failed("unexpected size"));
-        }
-        return Ok(res);
-    }
-    Err(failed("too many redirects"))
+    bragnan_net::download::open(raw, size, Policy::PublicOnly, Duration::from_secs(3600))
+        .await
+        .map_err(|why| {
+            Error::new(
+                ErrorKind::Unavailable,
+                format!("The model could not be downloaded: {why}."),
+            )
+        })
 }
 
 /// The speech-to-text model to use: the one chosen when installed, else the best installed one.

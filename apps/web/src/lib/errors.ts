@@ -18,6 +18,7 @@ export function errorMessage(err: unknown, t: Translator): string {
   if (err instanceof ApiError) {
     // A file refused because the storage is full, not because of its own size.
     if (err.fields.some((f) => f.code === "quota")) return t("errors.fields.quota");
+    if (err.fields.some((f) => f.code === "no_channel")) return t("errors.fields.no_channel");
     return t(`errors.${known.has(err.code) ? err.code : "generic"}`);
   }
   return t("errors.generic");

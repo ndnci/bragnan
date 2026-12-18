@@ -11,7 +11,9 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     response::{IntoResponse, Response},
 };
+use bragnan_agent::embedding_models::{self, Step};
 use bragnan_agent::memory::{self as agent_memory, EmbedderState};
+use bragnan_agent::voice_local::Assessment;
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -20,6 +22,7 @@ use bragnan_memory::export::{self, Export, ImportReport};
 use bragnan_memory::forget::{self, Forgotten};
 use bragnan_memory::graph::{self, Entity, EntityPatch, EntityRef, Graph, GraphQuery, Relation};
 use bragnan_memory::ingest::{self, Added, ChunkView, NewSource, Source};
+use bragnan_memory::local_models::Machine;
 use bragnan_memory::people::{self, DuplicatePair, Person, PersonFields};
 use bragnan_memory::search::{self, Hit};
 use bragnan_memory::store::{self, ListFilter, MemoryItem, MemoryPatch, NewMemory, Provenance, Remembered};
@@ -406,7 +409,11 @@ pub async fn search_memory(
         return Err(Error::field("query", "length").into());
     }
     let scope = ctx.scope();
-    let embedder = state.embedders.for_search(&state.db, scope).await;
+    // The question's vector first: no database transaction waits for a model.
+    let embedder = match state.embedders.for_search(&state.db, scope).await {
+        Some(e) => bragnan_memory::embed::ahead(e, &query).await,
+        None => None,
+    };
     let mut tx = state.db.scoped(scope).await?;
     let locale = store::user_locale(&mut tx).await?;
     let mut q = search::Query::new(query, locale);
@@ -1275,8 +1282,8 @@ pub struct EmbeddingSettingsDto {
     pub model: Option<String>,
     /// Allow private text to be sent to a remote embedding provider.
     pub allow_remote: bool,
-    /// Local models installed on the server.
-    pub installed: Vec<String>,
+    /// The models that run on this server.
+    pub local: LocalModelsDto,
     pub state: EmbedderStateDto,
     /// Texts with a vector for the configured model, out of all texts.
     pub covered: i64,
@@ -1291,7 +1298,10 @@ pub struct EmbedderStateDto {
     pub active: Option<String>,
     /// The model runs on this machine or the local network.
     pub local: bool,
-    /// Why embeddings are unavailable.
+    /// Why there is no model: `off`, `not_installed`, `engine`, `worker`, `incomplete`,
+    /// `provider`, `remote_refused` or `failed`.
+    pub reason_code: Option<String>,
+    /// The same, in English.
     pub reason: Option<String>,
 }
 
@@ -1301,23 +1311,160 @@ impl From<EmbedderState> for EmbedderStateDto {
             model: s.model,
             active: s.active,
             local: s.local,
-            reason: s.reason,
+            reason_code: s.problem.as_ref().map(|p| p.code.into()),
+            reason: s.problem.map(|p| p.message),
         }
     }
 }
 
-fn installed_models(dir: &std::path::Path) -> Vec<String> {
-    let mut out: Vec<String> = std::fs::read_dir(dir)
-        .map(|r| {
-            r.filter_map(Result::ok)
-                .filter(|e| e.path().join("model.onnx").is_file())
-                .filter_map(|e| e.file_name().into_string().ok())
-                .filter(|n| agent_memory::valid_model_name(n))
-                .collect()
-        })
-        .unwrap_or_default();
-    out.sort();
-    out
+#[derive(Serialize, ToSchema)]
+pub struct LocalModelsDto {
+    /// `ready`, or why this server cannot run models: `worker` (the worker is not running),
+    /// `build` or `library` (this build lacks what they need).
+    pub engine: String,
+    /// The machine the models run on, when the worker has said it.
+    pub machine: Option<ModelMachineDto>,
+    /// Memory search has no model: the next one installed is used at once.
+    pub takes_next: bool,
+    /// The catalog, and what an operator installed by hand.
+    pub models: Vec<LocalModelDto>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ModelMachineDto {
+    pub cores: u32,
+    pub memory_mb: u64,
+    /// Free space for models, when it can be read.
+    pub disk_free_mb: Option<u64>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct LocalModelDto {
+    pub id: String,
+    pub name: String,
+    /// `recommended`, `small` or `precise`; nothing for a model installed by hand.
+    pub tier: Option<String>,
+    /// Language codes, or `multi`.
+    pub languages: Vec<String>,
+    pub license: Option<String>,
+    /// The model's page.
+    pub source: Option<String>,
+    /// Download size in bytes.
+    pub size: u64,
+    /// Memory it takes while memory search uses it.
+    pub memory_mb: Option<u64>,
+    /// `available`, `waiting`, `downloading`, `failed` or `installed`.
+    pub state: String,
+    /// Bytes received so far.
+    pub received: u64,
+    /// Why the last installation failed: `no_answer`, `source`, `interrupted`, `checksum`,
+    /// `disk_full`, `disk`, `busy`, `stopped`, `unknown` or `other`.
+    pub error: Option<String>,
+    /// Memory search is set to this model: it cannot be removed.
+    pub in_use: bool,
+    /// How well the machine runs it, when it is known.
+    pub assessment: Option<Assessment>,
+}
+
+async fn local_models(
+    state: &AppState,
+    settings: &agent_memory::EmbeddingSettings,
+) -> Result<LocalModelsDto, Error> {
+    let store = state.embedders.store().clone();
+    let worker = embedding_models::worker_machine(&state.db).await;
+    let attempts = embedding_models::attempts(state.db.system()).await?;
+    let settings = settings.clone();
+    // In test and demo modes a model without the engine is the hashed test double, which works.
+    let stand_in = state.cfg.mode.allows_fake_providers();
+    tokio::task::spawn_blocking(move || {
+        let machine = worker.map(|w| Machine {
+            cores: w.cores,
+            memory_mb: w.memory_mb,
+            // The worker and the API share the directory of the models.
+            disk_free_mb: Machine::read(store.dir()).disk_free_mb,
+        });
+        let in_use = |id: &str| settings.local_model() == Some(id);
+        let mut models: Vec<LocalModelDto> = store
+            .catalog()
+            .models
+            .iter()
+            .map(|m| {
+                let installed = store.version(&m.id).is_some();
+                let attempt = attempts.iter().find(|a| a.model == m.id);
+                let step = match attempt.map(|a| a.step) {
+                    _ if installed => "installed",
+                    None => "available",
+                    Some(Step::Waiting) => "waiting",
+                    Some(Step::Downloading) => "downloading",
+                    Some(Step::Failed) => "failed",
+                };
+                LocalModelDto {
+                    id: m.id.clone(),
+                    name: m.name.clone(),
+                    tier: Some(m.tier.clone()),
+                    languages: m.languages.clone(),
+                    license: Some(m.license.clone()),
+                    source: Some(m.source.clone()),
+                    size: m.size(),
+                    memory_mb: Some(m.memory_mb),
+                    state: step.into(),
+                    received: if matches!(step, "waiting" | "downloading") {
+                        store.received(&m.id).min(m.size())
+                    } else {
+                        0
+                    },
+                    error: attempt.filter(|_| step == "failed").and_then(|a| a.error.clone()),
+                    in_use: installed && in_use(&m.id),
+                    assessment: machine.map(|machine| {
+                        let (rating, reasons) = machine.assess(m, installed);
+                        Assessment {
+                            rating: rating.into(),
+                            reasons: reasons.into_iter().map(Into::into).collect(),
+                        }
+                    }),
+                }
+            })
+            .collect();
+        models.extend(
+            store
+                .installed()
+                .into_iter()
+                .filter(|i| store.catalog().get(&i.name).is_none())
+                .map(|i| LocalModelDto {
+                    in_use: in_use(&i.name),
+                    name: i.name.clone(),
+                    id: i.name,
+                    tier: None,
+                    languages: vec![],
+                    license: None,
+                    source: None,
+                    size: 0,
+                    memory_mb: None,
+                    state: "installed".into(),
+                    received: 0,
+                    error: None,
+                    assessment: None,
+                }),
+        );
+        LocalModelsDto {
+            engine: match worker.map(|w| w.engine) {
+                None => "worker",
+                Some(Ok(())) => "ready",
+                Some(Err(_)) if stand_in => "ready",
+                Some(Err(why)) => why,
+            }
+            .into(),
+            machine: machine.map(|m| ModelMachineDto {
+                cores: m.cores,
+                memory_mb: m.memory_mb,
+                disk_free_mb: m.disk_free_mb,
+            }),
+            takes_next: !embedding_models::has_model(&settings, &store),
+            models,
+        }
+    })
+    .await
+    .map_err(Error::internal)
 }
 
 async fn embeddings_view(
@@ -1339,12 +1486,13 @@ async fn embeddings_view(
         Some(m) => bragnan_memory::embed::coverage(state.db.system(), m).await?,
         None => (0, 0),
     };
+    let local = local_models(state, &s).await?;
     Ok(EmbeddingSettingsDto {
+        local,
         mode: s.mode,
         provider_id: s.provider_id,
         model: s.model,
         allow_remote: s.allow_remote,
-        installed: installed_models(state.embedders.models_dir()),
         state: st.into(),
         covered,
         total,
@@ -1382,13 +1530,8 @@ pub async fn set_embeddings(
         return Err(Error::field("mode", "invalid").into());
     }
     let model = req.model.map(|m| m.trim().to_string()).filter(|m| !m.is_empty());
-    if let Some(m) = &model {
-        if m.chars().count() > 200 {
-            return Err(Error::field("model", "too_long").into());
-        }
-        if req.mode == "local" && !agent_memory::valid_model_name(m) {
-            return Err(Error::field("model", "invalid").into());
-        }
+    if model.as_ref().is_some_and(|m| m.chars().count() > 200) {
+        return Err(Error::field("model", "too_long").into());
     }
     if req.mode == "provider" && (req.provider_id.is_none() || model.is_none()) {
         return Err(Error::field(
@@ -1405,6 +1548,15 @@ pub async fn set_embeddings(
     let mut tx = state.db.scoped(scope).await?;
     if !is_admin(&mut tx).await? {
         return Err(Error::new(ErrorKind::Forbidden, "Only administrators can change embeddings.").into());
+    }
+    // A model being removed cannot be chosen meanwhile, and the other way round.
+    embedding_models::lock(&mut tx).await?;
+    if req.mode == "local"
+        && model
+            .as_deref()
+            .is_some_and(|m| state.embedders.store().version(m).is_none())
+    {
+        return Err(Error::field("model", "not_installed").into());
     }
     if let Some(p) = req.provider_id {
         // Shared providers only: an instance setting must not depend on someone's personal key. The
@@ -1449,5 +1601,94 @@ pub async fn set_embeddings(
     .idempotency_key(format!("memory.sweep:settings:{}", bragnan_core::ids::new_id()))
     .max_attempts(2);
     state.queue.enqueue(job).await?;
+    Ok(Json(embeddings_view(&state, &ctx).await?))
+}
+
+// ── Administration: models that run on this server (ADR-0062) ───────────────
+
+/// The audit log's record of an administrator's action on a model.
+async fn record_model(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    id: &str,
+    action: &str,
+) -> Result<(), Error> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    bragnan_db::audit(
+        &mut tx,
+        bragnan_db::AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            target_type: Some("embedding_model"),
+            target_id: Some(id.to_owned()),
+            ..bragnan_db::AuditEntry::new(action, "success")
+        },
+    )
+    .await?;
+    commit(tx).await
+}
+
+fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
+    if ctx.is_instance_admin {
+        Ok(())
+    } else {
+        Err(Error::forbidden())
+    }
+}
+
+/// Installs a model of the catalog on this server, in the background (administrators). The files
+/// come from the catalog's fixed addresses and are kept only when their checksums match. Asking
+/// again while it downloads changes nothing.
+#[utoipa::path(post, operation_id = "installEmbeddingModel", path = "/api/v1/admin/embeddings/models/{id}", tag = "memory",
+    params(("id" = String, Path)),
+    responses((status = 202, body = EmbeddingSettingsDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
+pub async fn install_model(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<Response> {
+    admin_only(&ctx)?;
+    if matches!(state.embedders.engine(&state.db).await, Err("build" | "library"))
+        && !state.cfg.mode.allows_fake_providers()
+    {
+        return Err(Error::new(ErrorKind::Conflict, "This server cannot run models itself.").into());
+    }
+    if embedding_models::request(&state.db, state.embedders.store(), &id).await? {
+        record_model(&state, &ctx, &id, "embeddings.model.install").await?;
+    }
+    Ok((StatusCode::ACCEPTED, Json(embeddings_view(&state, &ctx).await?)).into_response())
+}
+
+/// Stops the installation of a model (administrators).
+#[utoipa::path(post, operation_id = "cancelEmbeddingModel", path = "/api/v1/admin/embeddings/models/{id}/cancel", tag = "memory",
+    params(("id" = String, Path)),
+    responses((status = 200, body = EmbeddingSettingsDto), (status = 403, body = Problem)))]
+pub async fn cancel_model(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<Json<EmbeddingSettingsDto>> {
+    admin_only(&ctx)?;
+    if embedding_models::cancel(&state.db, &id).await? {
+        record_model(&state, &ctx, &id, "embeddings.model.cancel").await?;
+    }
+    Ok(Json(embeddings_view(&state, &ctx).await?))
+}
+
+/// Removes a model from this server (administrators), unless memory search is set to it.
+#[utoipa::path(delete, operation_id = "removeEmbeddingModel", path = "/api/v1/admin/embeddings/models/{id}", tag = "memory",
+    params(("id" = String, Path)),
+    responses((status = 200, body = EmbeddingSettingsDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn remove_model(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<Json<EmbeddingSettingsDto>> {
+    admin_only(&ctx)?;
+    embedding_models::remove(&state.db, state.embedders.store(), &id).await?;
+    record_model(&state, &ctx, &id, "embeddings.model.remove").await?;
     Ok(Json(embeddings_view(&state, &ctx).await?))
 }

@@ -7,7 +7,6 @@ its Conventional Commits.
 ## Unreleased
 
 ### Development
-
 - Test databases no longer pile up: each one carries its creation time in its name, and the first
   test of a run drops those of runs that are over. `make test-db-clean` also drops the
   evaluations' databases and leaves alone the ones still in use.
@@ -15,6 +14,14 @@ its Conventional Commits.
   natively (`BRAGNAN_CARGO_DOCKER=1` to insist), a Claude Code hook stops AI agents from building
   in a container or keeping build output in a Docker volume, and `make doctor` reports free space,
   `target/`, such volumes and the number of test databases.
+- `make dev` and `make dev-vm` end on a summary with the web app's address and, until the first
+  administrator exists, the setup link (issued again at each start when needed). The processes'
+  logs go to `target/dev-logs/` (`make dev-logs`, `make dev-vm-logs`); the terminal shows warnings
+  and errors, or every line with `LOGS=1`.
+- Screenshots are taken again whenever the web application changes, instead of at each release,
+  and live on the `screenshots` branch rather than in the repository's history. A pull request
+  that changes the interface shows the screens it changes (before, after, pixel difference) in its
+  description, as images attached to the pull request that stay after it is merged.
 
 ### Documentation
 - **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
@@ -46,6 +53,34 @@ its Conventional Commits.
 - Claude plans are listed as not available, with Anthropic's reason and the way to use a Claude
   API key. The guide [Use a subscription you already have](docs/guide/subscriptions.md) says what
   each provider allows and why.
+- A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
+  `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
+  once and that nobody edits or removes from the interface. People can still add their own
+  (ADR-0050). The host can name a model for each profile and a light model
+  (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
+- Administrators can share a provider of theirs, or stop sharing it, at any time. Bragnan shows how
+  many people, workspaces and voice settings use it first.
+- Memory search can use a shared provider: saving that setting was always refused.
+- Cheaper calls: the date and retrieved memory now come after the conversation, so providers can
+  reuse it from their cache, and Claude models used through OpenRouter are cached at last, with
+  their cache writes counted (ADR-0012).
+
+### Memory search
+- **Install a model on your server with one button.** Administration → Memory search lists three
+  models (multilingual recommended, a light English one, a precise one), rated for your server.
+  The confirmation says the size, where the files come from and the licence; the worker downloads
+  them, checks each file and shows its progress. The first model is used at once; switching
+  re-indexes in the background while search keeps working. Failures are explained, a retry keeps
+  what already arrived, and a model in use cannot be removed (ADR-0062).
+- The published server image can run these models on amd64 and arm64: no feature to build, no
+  library to install, no command to type. The model runs once, in the worker; the API asks it for
+  the meaning of each search.
+- `bragnan embeddings install` downloads a model of the same list with the same checks, and
+  `bragnan embeddings remove` removes one.
+
+### Health
+- Secrets that still use an older master key are re-encrypted with a button in the health center,
+  instead of `bragnan vault rotate`.
 
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
@@ -94,6 +129,45 @@ its Conventional Commits.
   message starts with its subject in bold. On WhatsApp, messages of one subject arrive together.
   Tapping a phone notification opens its subject.
 - An automation's result now reaches you as a notification under its subject.
+- **Send a test** tells the truth: it is off, with the reason, when nothing is turned on; otherwise
+  it goes out at once and shows the result for each browser, phone, chat and email address. You can
+  send another one right away (ADR-0061).
+- Set the account Bragnan sends email from in **Administration → Outgoing email**, with a test and
+  without a restart. `BRAGNAN_SMTP_*` still works and wins.
+- The notifications page says that its settings are yours alone and which address email goes to, and
+  leads an administrator to the outgoing email when it is missing.
+- Fixed: push services could refuse every message of an instance on `localhost` or without HTTPS,
+  because the contact they were given was not one they accept. Set `BRAGNAN_PUSH_CONTACT` to give
+  yours.
+- Fixed: turning notifications on again in a browser could keep an address that no longer worked.
+
+### Server and updates
+- **Update from the app.** Installs made with `install.sh` get a manager, a small service that
+  updates, backs up and adds or removes the antivirus, the voice service and the code sandbox when
+  an administrator clicks. It checks every version against the signed release list itself, backs up
+  first, and goes back to the previous version when the new one does not start (ADR-0063).
+  `--no-manager` leaves it out.
+- **Update checks are on by default** in published images, which know the project's signed release
+  list. Administrators can switch them off in **Administration → Updates**, which shows what each
+  newer version changes.
+- **Administration → Server**: the optional parts, the last backup with **Back up now** and a nightly
+  backup, and the address of a ClamAV server you already run, tested before it is kept.
+- Health says how old the last backup is, and each item that needs a fix has a button to the page
+  that fixes it. `make backup` and the all-in-one image record their backups too.
+- Releases publish `releases.json`, signed, with the notes of every version and the digests of its
+  images.
+- **The code sandbox is part of a first install** with `install.sh` (`--no-sandbox` leaves it out),
+  and runs in `make dev-vm` and `make try`, with gVisor.
+
+### Coolify, Dokploy and OpenShip
+- The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
+  update is a changed variable and a deployment. **If you deployed with an older template, replace
+  it once** (see `docs/operations/platforms.md`).
+- Bragnan knows when it runs on one of these platforms. An administrator can connect it with the
+  platform's address and a token, and Bragnan then updates itself to the releases of the signed
+  list through the platform (ADR-0064).
+- The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
+  templates, chosen with `COMPOSE_PROFILES`.
 
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
@@ -104,19 +178,6 @@ its Conventional Commits.
   itself limits who may sign in to your instance. Accounts made this way choose a password in
   Security when they want one (ADR-0051).
 
-### Models
-- A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
-  `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
-  once and that nobody edits or removes from the interface. People can still add their own
-  (ADR-0050). The host can name a model for each profile and a light model
-  (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
-- Administrators can share a provider of theirs, or stop sharing it, at any time. Bragnan shows how
-  many people, workspaces and voice settings use it first.
-- Memory search can use a shared provider: saving that setting was always refused.
-- Cheaper calls: the date and retrieved memory now come after the conversation, so providers can
-  reuse it from their cache, and Claude models used through OpenRouter are cached at last, with
-  their cache writes counted (ADR-0012).
-
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you
   reveal them, and imports from Bitwarden, 1Password and Proton Pass keep them as cards.
@@ -126,6 +187,20 @@ its Conventional Commits.
   and an end date). The page must show the amount paid, and your bank's confirmation always comes
   back to you. Every payment it tried is listed with what allowed it. Use a virtual card with a
   spending limit (ADR-0054).
+- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
+  own site and the automation fills it in without asking you each time (ADR-0043).
+- The assistant signs in on web pages with your saved logins: the browser fills in the
+  username, the password and the current two-step code from the vault, on that login's own site
+  only. The model never sees them (ADR-0041).
+- Connect a 1Password vault through 1Password Connect: its items appear in the vault and their
+  values are read from 1Password at the moment they are used, never stored. Items are listed
+  again every hour; change them in 1Password (ADR-0048).
+- To sign up on a site, the assistant saves a new login with a password made on your server,
+  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
+  once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
+  A two-step key the site shows during sign-up is saved to the login without the model seeing it,
+  also when the site shows it only as a QR code; QR codes holding a key are covered in the
+  screenshots the model sees.
 
 ### Imports
 - **Move from another assistant** in **My Bragnan → Import**: upload an archive of OpenClaw,
@@ -190,6 +265,10 @@ its Conventional Commits.
   64 KB too, part by part.
 - Voice input opens a pill with waves that follow your voice, the time, and buttons to finish or
   cancel (Escape).
+- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
+  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
+  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
+  spending limits stay on screen only (ADR-0040).
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to
@@ -199,28 +278,6 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
-
-### Assistant
-- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
-  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
-  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
-  spending limits stay on screen only (ADR-0040).
-
-### Vault
-- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
-  own site and the automation fills it in without asking you each time (ADR-0043).
-- The assistant signs in on web pages with your saved logins: the browser fills in the
-  username, the password and the current two-step code from the vault, on that login's own site
-  only. The model never sees them (ADR-0041).
-- Connect a 1Password vault through 1Password Connect: its items appear in the vault and their
-  values are read from 1Password at the moment they are used, never stored. Items are listed
-  again every hour; change them in 1Password (ADR-0048).
-- To sign up on a site, the assistant saves a new login with a password made on your server,
-  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
-  once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
-  A two-step key the site shows during sign-up is saved to the login without the model seeing it,
-  also when the site shows it only as a QR code; QR codes holding a key are covered in the
-  screenshots the model sees.
 
 ### Apps
 - Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
@@ -242,16 +299,6 @@ its Conventional Commits.
   with GitHub's own beside it in case it does not answer. The release notes lead with it.
 - The documentation moves to <https://docs.bragnan.com>; the old addresses redirect there. The
   platform templates and the installer's summary link to it.
-
-### Development
-- `make dev` and `make dev-vm` end on a summary with the web app's address and, until the first
-  administrator exists, the setup link (issued again at each start when needed). The processes'
-  logs go to `target/dev-logs/` (`make dev-logs`, `make dev-vm-logs`); the terminal shows warnings
-  and errors, or every line with `LOGS=1`.
-- Screenshots are taken again whenever the web application changes, instead of at each release,
-  and live on the `screenshots` branch rather than in the repository's history. A pull request
-  that changes the interface shows the screens it changes (before, after, pixel difference) in its
-  description, as images attached to the pull request that stay after it is merged.
 
 ## 0.2.0 — 2026-12-11
 

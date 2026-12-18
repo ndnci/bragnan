@@ -65,15 +65,15 @@ fn data(m: &Message<'_>) -> Value {
     d
 }
 
-/// Sends one message and reads Expo's ticket.
-pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> Outcome {
+/// Sends one message and reads Expo's ticket; also returns the status Expo answered with.
+pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> (Outcome, Option<u16>) {
     let Ok(url) = bragnan_net::validate_url(&cfg.url) else {
-        return Outcome::Failed("invalid_endpoint");
+        return (Outcome::Failed("invalid_endpoint"), None);
     };
     let client = match bragnan_net::client_for(&url, cfg.policy, Duration::from_secs(15)).await {
         Ok(c) => c,
-        Err(bragnan_net::NetError::Unresolvable) => return Outcome::Retry("unresolvable"),
-        Err(_) => return Outcome::Failed("forbidden_endpoint"),
+        Err(bragnan_net::NetError::Unresolvable) => return (Outcome::Retry("unreachable"), None),
+        Err(_) => return (Outcome::Failed("forbidden_endpoint"), None),
     };
     let mut req = client
         .post(url)
@@ -84,20 +84,20 @@ pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> Outcome {
     }
     let resp = match req.send().await {
         Ok(r) => r,
-        Err(_) => return Outcome::Retry("network"),
+        Err(_) => return (Outcome::Retry("unreachable"), None),
     };
     let status = resp.status().as_u16();
-    match status {
-        200..=299 => {}
-        429 => return Outcome::Retry("rate_limited"),
-        500..=599 => return Outcome::Retry("server_error"),
-        401 | 403 => return Outcome::Failed("unauthorized"),
-        _ => return Outcome::Failed("rejected"),
-    }
-    match resp.json::<Value>().await {
-        Ok(v) => ticket(&v),
-        Err(_) => Outcome::Retry("bad_response"),
-    }
+    let outcome = match status {
+        200..=299 => match resp.json::<Value>().await {
+            Ok(v) => ticket(&v),
+            Err(_) => Outcome::Retry("bad_response"),
+        },
+        429 => Outcome::Retry("rate_limited"),
+        500..=599 => Outcome::Retry("server_error"),
+        401 | 403 => Outcome::Failed("unauthorized"),
+        _ => Outcome::Failed("rejected"),
+    };
+    (outcome, Some(status))
 }
 
 /// Reads the ticket of the single message sent (`{"data": [{"status": "ok"|"error", ...}]}`).

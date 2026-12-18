@@ -13,6 +13,7 @@ fn fe(field: &str, code: &str) -> FieldError {
 }
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -187,10 +188,18 @@ pub struct PushDevice {
     pub id: Uuid,
     pub label: Option<String>,
     pub service: String,
+    /// The first 32 hexadecimal digits of the SHA-256 of a browser's endpoint, so that a browser
+    /// recognizes itself; none for a phone.
+    pub fingerprint: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
     pub last_success_at: Option<OffsetDateTime>,
+}
+
+fn fingerprint(endpoint: &str) -> String {
+    let digest = Sha256::digest(endpoint.as_bytes());
+    digest[..16].iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// Registers this browser for the caller (replacing anyone else's subscription on it).
@@ -253,6 +262,7 @@ pub async fn devices(tx: &mut Tx) -> Result<Vec<PushDevice>, Error> {
         .map(|(id, label, endpoint, created_at, last_success_at)| PushDevice {
             id,
             label,
+            fingerprint: (!endpoint.starts_with("expo:")).then(|| fingerprint(&endpoint)),
             service: match endpoint.strip_prefix("expo:") {
                 Some(platform) => format!("Expo ({platform})"),
                 None => bragnan_net::Url::parse(&endpoint)

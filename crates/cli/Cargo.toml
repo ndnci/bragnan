@@ -29,8 +29,8 @@ bragnan-queue.workspace = true
 bragnan-vault.workspace = true
 bragnan-api = { path = "../api" }
 bragnan-memory.workspace = true
+bragnan-net.workspace = true
 bragnan-evals.workspace = true
-sha2.workspace = true
 clap.workspace = true
 tokio.workspace = true
 serde_json.workspace = true

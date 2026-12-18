@@ -1,15 +1,17 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
-# Optional: Caddy in front with automatic HTTPS (`--profile tls`, needs BRAGNAN_DOMAIN), and the
-# code sandbox (`--profile sandbox`, docs/operations/sandbox.md) and the voice service
-# (`--profile voice`, docs/operations/voice.md).
+# Optional, each with its profile: Caddy in front with automatic HTTPS (`tls`, needs
+# BRAGNAN_DOMAIN), the code sandbox (`sandbox`, docs/operations/sandbox.md), the voice service
+# (`voice`, docs/operations/voice.md), the antivirus (`antivirus`) and the manager, which updates,
+# backs up and turns these parts on from the interface (`manager`, docs/operations/manager.md).
 #
 # Layout of the deployment directory (the installer creates it):
 #   compose.yml, Caddyfile, initdb/      copies of deploy/compose
 #   .env                                 values below; mode 600, never committed
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
+#   manager/                             the manager's token, and what its last jobs said
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
-#                                        sandbox and voice tokens)
+#                                        sandbox, voice and manager tokens)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -29,7 +31,8 @@ x-server-env: &server-env
   BRAGNAN_METRICS_ENABLED: ${BRAGNAN_METRICS_ENABLED:-false}
   BRAGNAN_METRICS_ADDR: 0.0.0.0:9464
   BRAGNAN_USAGE_DETAIL_DAYS: ${BRAGNAN_USAGE_DETAIL_DAYS:-90}
-  # Update checks: off unless both are set (signed release list; nothing is installed).
+  # Update checks read the signed release list of whoever built these images. Another list needs
+  # both values; `off` as the address turns the checks off for good.
   BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}
   BRAGNAN_UPDATE_PUBLIC_KEY: ${BRAGNAN_UPDATE_PUBLIC_KEY:-}
   BRAGNAN_UPDATE_CHANNEL: ${BRAGNAN_UPDATE_CHANNEL:-stable}
@@ -106,6 +109,10 @@ x-server-env: &server-env
   # without it people use their browser's speech or a model provider.
   BRAGNAN_VOICE_URL: ${BRAGNAN_VOICE_URL:-}
   BRAGNAN_VOICE_TOKEN_FILE: ${BRAGNAN_VOICE_TOKEN_FILE:-}
+  # The manager (docs/operations/manager.md): http://manager:8097 with `--profile manager`;
+  # without it updates, backups and optional parts are handled with install.sh.
+  BRAGNAN_MANAGER_URL: ${BRAGNAN_MANAGER_URL:-}
+  BRAGNAN_MANAGER_TOKEN_FILE: ${BRAGNAN_MANAGER_TOKEN_FILE:-}
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -264,6 +271,56 @@ services:
     cpus: ${BRAGNAN_VOICE_CPUS:-2}
     pids_limit: 128
 
+  # The manager (ADR-0063): what an administrator's click on Update, Back up now or Install runs.
+  # It knows a closed list of actions and does each one with the install.sh of this folder, so it
+  # needs the container engine and this folder, at the same path as on the host. Whoever controls
+  # the engine controls the machine: only the API reaches it, with the token of its own that the
+  # installer writes, and the assistant has no tool that does.
+  manager:
+    profiles: [manager]
+    image: ${BRAGNAN_MANAGER_IMAGE:-ghcr.io/OWNER/bragnan-manager}:${BRAGNAN_VERSION:-latest}
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    user: ${BRAGNAN_MANAGER_USER:-0:0}
+    group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
+    environment:
+      BRAGNAN_MANAGER_DIR: ${BRAGNAN_INSTALL_DIR:-/opt/bragnan}
+      BRAGNAN_MANAGER_BIND: 0.0.0.0:8097
+      BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}
+      BRAGNAN_UPDATE_PUBLIC_KEY: ${BRAGNAN_UPDATE_PUBLIC_KEY:-}
+      BRAGNAN_UPDATE_CHANNEL: ${BRAGNAN_UPDATE_CHANNEL:-stable}
+      BRAGNAN_LOG_FORMAT: json
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${BRAGNAN_INSTALL_DIR:-/opt/bragnan}:${BRAGNAN_INSTALL_DIR:-/opt/bragnan}
+    # internal: the API; egress: the signed release list, read again before any update.
+    networks: [internal, egress]
+    mem_limit: 256m
+    pids_limit: 128
+
+  # Malware scans of uploaded files. It loads its signatures into memory (about 1.5 GB) and
+  # downloads new ones every few hours; on the internal network, only the worker and the API use it.
+  antivirus:
+    profiles: [antivirus]
+    image: clamav/clamav:1.5.5-debian
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      CLAMAV_NO_MILTERD: "true"
+    volumes:
+      - antivirus:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      start_period: 600s
+      retries: 5
+    networks: [internal, egress]
+    mem_limit: ${BRAGNAN_ANTIVIRUS_MEMORY:-3g}
+    pids_limit: 256
+
   caddy:
     profiles: [tls]
     image: caddy:2.10
@@ -296,5 +353,6 @@ volumes:
   pgdata:
   objects:
   voice_models:
+  antivirus:
   caddy_data:
   caddy_config:

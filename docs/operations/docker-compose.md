@@ -62,5 +62,6 @@ and OpenShip are described in [Platforms](platforms.md).
 `make docker-build` builds `bragnan-server` and `bragnan-web` for your machine;
 `make docker-build-multiarch` builds them for amd64 and arm64. The web image fixes the API
 address when it is built (`--build-arg BRAGNAN_API_URL=…`, default `http://api:8080`, the
-`api` service). Local embeddings need `--build-arg FEATURES=local-embeddings` on the server image,
-plus ONNX Runtime and the model files (see [local embeddings](local-embeddings.md)).
+`api` service). The server image includes what memory search needs to run a model on the server
+(ONNX Runtime and a worker built with `local-embeddings`); `--build-arg FEATURES=` leaves it out
+(see [local embeddings](local-embeddings.md)).

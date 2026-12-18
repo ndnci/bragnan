@@ -211,7 +211,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice]
+        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -253,6 +253,13 @@ jobs:
           load: true
           tags: bragnan-web:dev
           cache-from: type=gha,scope=web
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/manager.Dockerfile
+          load: true
+          tags: bragnan-manager:dev
+          cache-from: type=gha,scope=manager
       - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
       - run: scripts/test-install.sh
       - name: Coolify, Dokploy and OpenShip templates

@@ -5,7 +5,8 @@
 //! - [`store`] keeps memory items with provenance, validity, confidence, confirmation and versions;
 //!   contradictions are versioned or flagged, never silently overwritten.
 //! - [`ingest`], [`extract`] and [`chunking`] turn documents into cited chunks; [`embed`] computes
-//!   vectors (local, provider or off) with a cache by content hash and model version.
+//!   vectors (local, provider or off) with a cache by content hash and model version;
+//!   [`local_models`] installs the local ones.
 //! - [`search`] is the hybrid retrieval: full-text search with language configuration, vector
 //!   search, reciprocal rank fusion, recency/importance/confidence, MMR and token budgets.
 //! - [`forget`] removes an item or a source and everything derived from it.
@@ -22,6 +23,7 @@ pub mod forget;
 pub mod graph;
 pub mod ingest;
 pub mod lang;
+pub mod local_models;
 pub mod people;
 pub mod router;
 pub mod search;

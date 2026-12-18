@@ -39,6 +39,7 @@ blockedbyclient
 bragnan
 bragtgl
 brandmark
+brevo
 browserbar
 browserbottom
 browserdots
@@ -67,6 +68,7 @@ citext
 cksum
 clamav
 clamd
+clamdcheck
 clientsecret
 codegen
 composertools
@@ -155,6 +157,7 @@ greppable
 gsub
 gvisor
 hashtext
+hashtextextended
 healthz
 heix
 hexdigit
@@ -165,6 +168,7 @@ hosters
 Hostinger
 hotp
 hsts
+huggingface
 iconbtn
 idlen
 IHDR
@@ -187,8 +191,10 @@ Kokoro
 lahf
 lastpass
 lavfi
+ldflags
 lettre
 libapp
+libexec
 libgomp
 libonnxruntime
 Libri
@@ -203,6 +209,8 @@ MAXTIME
 memsize
 messageformat
 Meteo
+MILTERD
+minilm
 mmin
 MMYY
 modalhead
@@ -227,6 +235,7 @@ newbot
 nistp
 NOARCH
 NOBYPASSRLS
+nocapture
 NOCASE
 noconfirm
 nodev
@@ -356,6 +365,7 @@ TQOJQ
 TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
+trimpath
 tzdb
 Ulimits
 Unconfigured

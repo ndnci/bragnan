@@ -95,7 +95,7 @@ fn settings(state: &AppState) -> bragnan_mail::Settings {
 }
 
 /// Each check reaches another server with a password: limited like sign-in attempts.
-fn limit(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
+pub(crate) fn limit(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
     if !state.auth_limiter.check(&format!("mail|{}", ctx.user_id)) {
         return Err(Error::new(
             ErrorKind::RateLimited,
@@ -107,7 +107,7 @@ fn limit(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Resu
 
 /// A connection failure names the server that failed (`imap` or `smtp`) instead of `server`, and
 /// is answered as a problem with what the person typed (422), like any other field.
-fn on(which: &'static str, mut e: Error) -> Error {
+pub(crate) fn on(which: &'static str, mut e: Error) -> Error {
     let mut named = false;
     for f in &mut e.fields {
         if f.field == "server" {

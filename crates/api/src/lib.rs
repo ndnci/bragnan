@@ -64,6 +64,10 @@ pub fn router(state: AppState) -> Router {
         .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
+        .route(
+            "/admin/vault/rotate",
+            post(routes::health_center::rotate_vault_keys),
+        )
         .route("/apps", get(routes::apps::list))
         .route("/apps/drafts", get(routes::app_drafts::list))
         .route(
@@ -194,6 +198,31 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route(
+            "/admin/updates/checks",
+            axum::routing::put(routes::updates::set_checks),
+        )
+        .route("/admin/server", get(routes::server::get_server))
+        .route("/admin/server/jobs", post(routes::server::start_job))
+        .route("/admin/server/jobs/log", get(routes::server::job_log))
+        .route(
+            "/admin/server/backups",
+            axum::routing::put(routes::server::set_backups),
+        )
+        .route(
+            "/admin/server/antivirus",
+            axum::routing::put(routes::server::set_antivirus),
+        )
+        .route(
+            "/admin/platform",
+            get(routes::platform::get_platform)
+                .put(routes::platform::connect)
+                .delete(routes::platform::disconnect),
+        )
+        .route("/admin/platform/test", post(routes::platform::test))
+        .route("/admin/platform/update", post(routes::platform::update))
+        .route("/admin/platform/services", put(routes::platform::set_services))
+        .route("/admin/platform/change", get(routes::platform::change))
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))
@@ -467,6 +496,20 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/reminders/{id}", delete(routes::subjects::delete_reminder))
         .route(
+            "/notifications/{id}/deliveries",
+            get(routes::notifications::deliveries),
+        )
+        .route(
+            "/admin/outgoing-email",
+            get(routes::outgoing::get_outgoing)
+                .put(routes::outgoing::put_outgoing)
+                .delete(routes::outgoing::delete_outgoing),
+        )
+        .route(
+            "/admin/outgoing-email/test",
+            post(routes::outgoing::test_outgoing),
+        )
+        .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
         )
@@ -669,6 +712,14 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/admin/embeddings",
             get(routes::memory::get_embeddings).put(routes::memory::set_embeddings),
+        )
+        .route(
+            "/admin/embeddings/models/{id}",
+            post(routes::memory::install_model).delete(routes::memory::remove_model),
+        )
+        .route(
+            "/admin/embeddings/models/{id}/cancel",
+            post(routes::memory::cancel_model),
         )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 

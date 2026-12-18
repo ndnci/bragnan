@@ -14,7 +14,7 @@ pub const MIGRATE_KIND: &str = "files.migrate";
 
 pub struct Scan {
     pub stores: Arc<Stores>,
-    /// `None`: no scanner configured; new versions are marked `skipped` when uploaded.
+    /// The environment's scanner; an administrator's choice in the interface comes first.
     pub clamd: Option<String>,
 }
 
@@ -26,6 +26,9 @@ impl Handler for Scan {
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let (stores, clamd) = (self.stores.clone(), self.clamd.clone());
         Box::pin(async move {
+            let clamd = bragnan_files::scan::address(ctx.db().system(), clamd.as_deref())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             let Some(clamd) = clamd else { return Ok(()) };
             let n = bragnan_files::scan_pending(ctx.db().system(), &stores, &clamd)
                 .await

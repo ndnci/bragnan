@@ -10,7 +10,17 @@ cd "$BRAGNAN_ROOT"
 load_env
 ts="$(date -u +%Y%m%dT%H%M%SZ)"
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
+# Health shows the last backup (backup_runs); an older database has no such table.
+record() { # ok bytes encrypted
+  compose_dev exec -T postgres psql -U postgres -d bragnan -q -c \
+    "INSERT INTO backup_runs (ok, bytes, encrypted) VALUES ($1, $2, $3)" >/dev/null 2>&1 || true
+}
+done=0
+finish() {
+  [ "$done" = 1 ] || record false 0 false
+  rm -rf "$work"
+}
+trap finish EXIT
 mkdir -p backups
 chmod 700 backups
 
@@ -37,6 +47,8 @@ else
 fi
 chmod 600 "$out"
 (cd backups && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
+done=1
+record true "$(stat -c %s "$out")" "$([ -n "${BACKUP_AGE_RECIPIENT:-}" ] && echo true || echo false)"
 c_ok "backup written: $out"
 
 keep="${BACKUP_KEEP:-7}"
