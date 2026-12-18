@@ -50,7 +50,7 @@ const SELECT: &str =
         coalesce((SELECT m.label FROM mail_accounts m WHERE m.oauth_connection_id = c.id LIMIT 1),
                  (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
                  (SELECT p.label FROM model_providers p WHERE p.oauth_connection_id = c.id LIMIT 1),
-                 (SELECT a.label FROM calendar_accounts a WHERE a.oauth_connection_id = c.id LIMIT 1)
+                 (SELECT a.label FROM calendar_accounts a WHERE a.oauth_connection_id = c.id LIMIT 1),
                  (SELECT d.label FROM drives d WHERE d.oauth_connection_id = c.id LIMIT 1)) AS used_by
      FROM oauth_connections c";
 

@@ -232,7 +232,7 @@ pub async fn complete(
     let row: Option<AttemptRow> = sqlx::query_as(
         "UPDATE oauth_attempts SET consumed_at = now()
          WHERE state_hash = $1 AND consumed_at IS NULL AND expires_at > now()
-           AND provider IN ('google', 'microsoft', 'mcp')
+           AND provider IN ('google', 'microsoft', 'dropbox', 'mcp')
          RETURNING id, provider, purpose, target_id, context, key_version, wrapped_dek, ciphertext",
     )
     .bind(token::hash_token(state))

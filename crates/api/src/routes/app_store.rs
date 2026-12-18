@@ -566,6 +566,9 @@ pub struct PageDto {
     pub permissions: Vec<String>,
     /// What an update would add, to accept again.
     pub new_permissions: Vec<String>,
+    /// The version Install would bring: the instance's copy when it has one, else the catalog's
+    /// newest compatible version. None once installed.
+    pub installs: Option<String>,
     /// The title of each tool these permissions name, by tool name.
     pub tool_titles: BTreeMap<String, BTreeMap<String, String>>,
     /// Members waiting for it (administrators only).
@@ -714,6 +717,19 @@ pub async fn page(
                     .map(|v| v.permissions.clone())
             })
     };
+    // What Install brings (`install` below): the instance's copy first, never a draft.
+    let installs = local
+        .as_ref()
+        .and_then(Local::usable)
+        .filter(|p| p.source != "draft")
+        .map(|p| p.version.clone())
+        .or_else(|| {
+            remote
+                .as_ref()
+                .and_then(AppPage::newest_compatible)
+                .map(|v| v.version.clone())
+        });
+    let installed = local.as_ref().and_then(|l| l.install.as_ref()).is_some();
     let (permissions, new_permissions) = match (local.as_ref().and_then(|l| l.install.as_ref()), current) {
         (Some(i), Some(cur)) => {
             let new = item
@@ -727,22 +743,13 @@ pub async fn page(
                 .unwrap_or_default();
             (i.granted.clone(), new)
         }
-        _ => {
-            let target = local
-                .as_ref()
-                .and_then(Local::usable)
-                .map(|p| p.version.clone())
-                .or_else(|| {
-                    remote
-                        .as_ref()
-                        .and_then(AppPage::newest_compatible)
-                        .map(|v| v.version.clone())
-                });
-            (
-                target.as_deref().and_then(target_permissions).unwrap_or_default(),
-                Vec::new(),
-            )
-        }
+        _ => (
+            installs
+                .as_deref()
+                .and_then(target_permissions)
+                .unwrap_or_default(),
+            Vec::new(),
+        ),
     };
     // Tool titles: the instance's versions, then the catalog's.
     let mut tool_titles: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
@@ -787,6 +794,7 @@ pub async fn page(
         versions,
         permissions,
         new_permissions,
+        installs: if installed { None } else { installs },
         tool_titles,
         requests,
     }))

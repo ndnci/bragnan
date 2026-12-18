@@ -9,6 +9,7 @@ import {
   IconRefresh,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { confirmAction } from "@/components/Confirm";
 import {
   useCheckOAuthConnection,
   useDeleteOAuthConnection,
@@ -124,8 +125,12 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
           variant="subtle"
           color="red"
           loading={remove.isPending}
-          onClick={() => {
-            if (!window.confirm(t("disconnectConfirm", { account: c.account }))) return;
+          onClick={async () => {
+            const asked = {
+              message: t("disconnectConfirm", { account: c.account }),
+              confirmLabel: t("disconnect"),
+            };
+            if (!(await confirmAction(asked))) return;
             remove.mutate(c.id, {
               onSuccess: (r) =>
                 r.revoked ? notify.saved(t("disconnected")) : notify.warn(t("notRevoked", { provider })),

@@ -4,6 +4,7 @@ import { Button, Select, Switch, Textarea, TextInput } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useCalendarEvent,
   useCreateCalendarEvent,
@@ -370,8 +371,9 @@ function Form({
             variant="subtle"
             color="red"
             loading={remove.isPending}
-            onClick={() => {
-              if (window.confirm(existing.rrule ? t("form.deleteSeriesConfirm") : t("form.deleteConfirm"))) {
+            onClick={async () => {
+              const message = existing.rrule ? t("form.deleteSeriesConfirm") : t("form.deleteConfirm");
+              if (await confirmAction({ message, confirmLabel: t("form.delete") })) {
                 remove.mutate(existing.id, {
                   onSuccess: () => done(t("form.deleted")),
                   onError: notify.error,

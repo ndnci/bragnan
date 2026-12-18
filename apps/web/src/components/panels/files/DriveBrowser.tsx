@@ -27,6 +27,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   driveContentUrl,
   driveKeys,
@@ -241,6 +242,7 @@ function EntryRow({
   onOpenFolder: () => void;
 }) {
   const t = useTranslations("drives.browser");
+  const tc = useTranslations("common");
   const format = useFormatter();
   const notify = useDriveNotify();
   const copy = useImportFromDrive();
@@ -332,9 +334,9 @@ function EntryRow({
             aria-label={t("deleteNamed", { name: e.name })}
             disabled={!!readOnly}
             loading={remove.isPending}
-            onClick={() => {
-              if (!window.confirm(t(e.folder ? "deleteFolderConfirm" : "deleteConfirm", { name: e.name })))
-                return;
+            onClick={async () => {
+              const message = t(e.folder ? "deleteFolderConfirm" : "deleteConfirm", { name: e.name });
+              if (!(await confirmAction({ message, confirmLabel: tc("delete") }))) return;
               remove.mutate(
                 { id: drive.id, item: e.id },
                 { onSuccess: () => notify.saved(t("deleted")), onError: notify.error },

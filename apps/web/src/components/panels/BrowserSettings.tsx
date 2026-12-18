@@ -3,6 +3,7 @@
 import { Button, NumberInput, SegmentedControl } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import { useBrowserSettings, useDeleteBrowserRecordings, useSetBrowserSettings } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
@@ -90,8 +91,12 @@ function BrowserForm({
             variant="default"
             color="red"
             loading={remove.isPending}
-            onClick={() => {
-              if (!window.confirm(t("deleteConfirm", { count: initial.kept }))) return;
+            onClick={async () => {
+              const asked = {
+                message: t("deleteConfirm", { count: initial.kept }),
+                confirmLabel: t("delete"),
+              };
+              if (!(await confirmAction(asked))) return;
               remove.mutate(undefined, {
                 onSuccess: (r) => notify.saved(t("deleted", { count: r.deleted })),
                 onError: notify.error,

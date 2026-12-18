@@ -33,6 +33,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
+import { confirmAction } from "./Confirm";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { FormActions, FormModal, useFormOpen } from "./FormModal";
 import { ListSkeleton, useNotify } from "./panels/ui";
@@ -474,10 +475,12 @@ function ComingReminders() {
                   color="gray"
                   aria-label={t("deleteNamed", { text: r.text })}
                   loading={remove.isPending && remove.variables === r.id}
-                  onClick={() => {
-                    if (window.confirm(t("deleteConfirm", { text: r.text }))) {
-                      remove.mutate(r.id, { onError: notify.error });
-                    }
+                  onClick={async () => {
+                    const asked = {
+                      message: t("deleteConfirm", { text: r.text }),
+                      confirmLabel: t("delete"),
+                    };
+                    if (await confirmAction(asked)) remove.mutate(r.id, { onError: notify.error });
                   }}
                 >
                   <IconTrash size={14} />

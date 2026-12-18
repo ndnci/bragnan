@@ -15,6 +15,7 @@ import {
 import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useBudgets,
   usePreviewAutomation,
@@ -624,8 +625,12 @@ function WebhookSecret({ automation: a }: { automation: Automation }) {
           variant="default"
           leftSection={<IconKey size={14} aria-hidden="true" />}
           loading={rotate.isPending}
-          onClick={() => {
-            if (a.has_webhook_secret && !window.confirm(t("rotateConfirm"))) return;
+          onClick={async () => {
+            if (
+              a.has_webhook_secret &&
+              !(await confirmAction({ message: t("rotateConfirm"), confirmLabel: t("rotate") }))
+            )
+              return;
             rotate.mutate(a.id, { onSuccess: setSecret, onError: notify.error });
           }}
         >

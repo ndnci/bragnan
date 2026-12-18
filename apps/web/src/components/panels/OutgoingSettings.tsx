@@ -5,6 +5,7 @@ import { IconMailForward, IconSend } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useOutgoingEmail,
   useRemoveOutgoingEmail,
@@ -100,8 +101,9 @@ function Account({ account: a, onEdit }: { account: OutgoingEmailAccount; onEdit
                 variant="subtle"
                 color="red"
                 loading={remove.isPending}
-                onClick={() => {
-                  if (window.confirm(t("removeConfirm"))) remove.mutate(undefined, { onError: notify.error });
+                onClick={async () => {
+                  if (await confirmAction({ message: t("removeConfirm"), confirmLabel: t("remove") }))
+                    remove.mutate(undefined, { onError: notify.error });
                 }}
               >
                 {t("remove")}

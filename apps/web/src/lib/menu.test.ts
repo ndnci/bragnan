@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNear, menuFor, menuItems, orbitalAngle, orbitalPosition } from "./menu";
+import { isNear, menuFor, menuItems, orbitalAngle, orbitalPosition, ringFits } from "./menu";
 
 describe("the menu around the sphere", () => {
   it("starts at 6 o'clock and turns clockwise", () => {
@@ -36,5 +36,13 @@ describe("the menu around the sphere", () => {
     expect(isNear(175, 175, boxes)).toBe(false); // 49 px away, diagonally
     expect(isNear(400, 120, boxes)).toBe(false);
     expect(isNear(0, 0, [])).toBe(false);
+  });
+
+  it("keeps its items apart, or says the circle is too small for them", () => {
+    // Twelve items of 80 px: a chord of 2 r sin(15°) needs a radius of about 155 px.
+    expect(ringFits(178, 12, 80)).toBe(true);
+    expect(ringFits(98, 12, 80)).toBe(false);
+    expect(ringFits(115, 12, 58)).toBe(true);
+    expect(ringFits(10, 1, 80)).toBe(true);
   });
 });

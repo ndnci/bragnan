@@ -189,7 +189,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await orb.click();
   const items = page.getByRole("menuitem");
-  await expect(items).toHaveCount(12);
+  await expect(items).toHaveCount(13);
   const places = await items.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
   const orbBox = (await orb.boundingBox())!;
   const first = (await items.first().boundingBox())!;
@@ -199,7 +199,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await page.keyboard.press("ArrowRight");
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(items.nth(11)).toBeFocused();
+  await expect(items.nth(12)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
@@ -253,7 +253,9 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
       return frames;
     });
   const opening = await film();
-  expect(opening.at(-1)!.map(Math.round)).toEqual(opening[0]!.map((_, i) => Math.round((i * 360) / 11)));
+  expect(opening.at(-1)!.map(Math.round)).toEqual(
+    opening[0]!.map((_, i, all) => Math.round((i * 360) / all.length)),
+  );
   // Half way, the items not yet at their place travel together with the hand.
   const middle = opening.find((f) => f[10]! > 60 && f[10]! < 280);
   expect(middle, "the items are seen on their way").toBeDefined();
@@ -505,6 +507,13 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
 async function openAccount(item: "My Bragnan" | "Administration") {
   await page.getByRole("button", { name: /^Account menu for / }).click();
   await page.getByRole("menuitem", { name: item }).click();
+}
+
+/** Answers yes in Bragnan's confirmation window, with its button naming the action. */
+async function confirmWith(button: string) {
+  const asked = page.getByRole("dialog", { name: "Are you sure?" });
+  await asked.getByRole("button", { name: button, exact: true }).click();
+  await expect(asked).toHaveCount(0);
 }
 
 async function openMenuItem(name: string) {
@@ -947,8 +956,8 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await page.keyboard.press("Escape");
   await openAccount("Administration");
   await page.getByRole("tab", { name: "Outgoing email" }).click();
-  page.once("dialog", (d) => void d.accept());
   await outgoing.getByRole("button", { name: "Remove" }).click();
+  await confirmWith("Remove");
   await expect(outgoing).toContainText("No account yet");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -985,8 +994,8 @@ test("inbox: one subject per source, how each reaches you, and a reminder set in
 
   // Cancelled from the same place.
   await page.getByRole("button", { name: "Open Reminders" }).click();
-  page.once("dialog", (d) => void d.accept());
   await coming.getByRole("button", { name: "Cancel the reminder Call the bank" }).click();
+  await confirmWith("Cancel this reminder");
   await expect(coming).toContainText("No coming reminder.");
   // The bell closes the inbox again.
   await page.getByRole("button", { name: /^Notifications/ }).click();
@@ -1449,58 +1458,56 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   const bucket = await fakeBucket();
   buckets.push(bucket);
   // The files of the stories above: five, and the long text sent from the composer.
-  page.on("dialog", (d) => void d.accept());
-  try {
-    await openAccount("Administration");
-    await page.getByRole("tab", { name: "File storage" }).click();
-    const settings = page.getByRole("dialog");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "File storage" }).click();
+  const settings = page.getByRole("dialog");
 
-    // A bucket: added, tested at once.
-    await settings.getByRole("button", { name: "Add S3 storage" }).click();
-    await settings.getByRole("textbox", { name: "Name", exact: true }).fill("Office bucket");
-    await settings.getByLabel("Endpoint URL").fill(bucket.endpoint);
-    await settings.getByLabel("Region").fill("test-1");
-    await settings.getByRole("textbox", { name: "Bucket", exact: true }).fill("bragnan");
-    await settings.getByLabel("Access key ID").fill("e2e-access");
-    await settings.getByLabel("Secret access key").fill("e2e-secret-value");
-    await settings.getByRole("switch", { name: /^Path-style addressing/ }).click({ force: true });
-    await settings.getByRole("switch", { name: /^Allow a private network address/ }).click({ force: true });
-    await settings.getByRole("button", { name: "Add and test" }).click();
-    const backends = settings.getByRole("list", { name: "Where files are stored" });
-    await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText(
-      "Test passed",
-    );
+  // A bucket: added, tested at once.
+  await settings.getByRole("button", { name: "Add S3 storage" }).click();
+  await settings.getByRole("textbox", { name: "Name", exact: true }).fill("Office bucket");
+  await settings.getByLabel("Endpoint URL").fill(bucket.endpoint);
+  await settings.getByLabel("Region").fill("test-1");
+  await settings.getByRole("textbox", { name: "Bucket", exact: true }).fill("bragnan");
+  await settings.getByLabel("Access key ID").fill("e2e-access");
+  await settings.getByLabel("Secret access key").fill("e2e-secret-value");
+  await settings.getByRole("switch", { name: /^Path-style addressing/ }).click({ force: true });
+  await settings.getByRole("switch", { name: /^Allow a private network address/ }).click({ force: true });
+  await settings.getByRole("button", { name: "Add and test" }).click();
+  const backends = settings.getByRole("list", { name: "Where files are stored" });
+  await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText(
+    "Test passed",
+  );
 
-    // The wizard: check, copy, switch, then delete the old copies.
-    const wizard = settings.getByRole("region", { name: "Move files to another storage" });
-    await wizard.getByRole("combobox", { name: "To" }).click();
-    await page.getByRole("option", { name: "Office bucket" }).click();
-    await wizard.getByRole("button", { name: "Check" }).click();
-    await expect(wizard.getByRole("status")).toContainText("6 file versions");
-    await wizard.getByRole("button", { name: "Start copying" }).click();
-    await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-    await expect(wizard).toContainText("6 of 6 copied");
-    expect(bucket.objects.size).toBe(6);
-    await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
-    await wizard.getByRole("button", { name: "Switch now" }).click();
-    await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
-    await wizard.getByRole("button", { name: "Delete old copies" }).click();
-    await expect(wizard.getByRole("list", { name: "Earlier moves" })).toContainText("Done");
-    await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText("In use");
-    await settings.getByRole("button", { name: "Close" }).first().click();
+  // The wizard: check, copy, switch, then delete the old copies.
+  const wizard = settings.getByRole("region", { name: "Move files to another storage" });
+  await wizard.getByRole("combobox", { name: "To" }).click();
+  await page.getByRole("option", { name: "Office bucket" }).click();
+  await wizard.getByRole("button", { name: "Check" }).click();
+  await expect(wizard.getByRole("status")).toContainText("6 file versions");
+  await wizard.getByRole("button", { name: "Start copying" }).click();
+  await confirmWith("Start copying");
+  await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
+  await expect(wizard).toContainText("6 of 6 copied");
+  expect(bucket.objects.size).toBe(6);
+  await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
+  await wizard.getByRole("button", { name: "Switch now" }).click();
+  await confirmWith("Switch now");
+  await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
+  await wizard.getByRole("button", { name: "Delete old copies" }).click();
+  await confirmWith("Delete old copies");
+  await expect(wizard.getByRole("list", { name: "Earlier moves" })).toContainText("Done");
+  await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText("In use");
+  await settings.getByRole("button", { name: "Close" }).first().click();
 
-    // Files now come from the bucket.
-    await openMenuItem("Files");
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("textbox", { name: "Search by name" }).fill("Q3");
-    const list = dialog.getByRole("list", { name: "Files" });
-    await list.getByRole("button", { name: /^Q3 notes\.txt/ }).click();
-    await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Quarterly numbers, final.");
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-  } finally {
-    page.removeAllListeners("dialog");
-  }
+  // Files now come from the bucket.
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox", { name: "Search by name" }).fill("Q3");
+  const list = dialog.getByRole("list", { name: "Files" });
+  await list.getByRole("button", { name: /^Q3 notes\.txt/ }).click();
+  await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Quarterly numbers, final.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("drives: a WebDAV drive is connected, browsed in Files, searched and copied into Bragnan", async () => {
@@ -1651,8 +1658,8 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
-  page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Delete" }).click();
+  await confirmWith("Delete");
   await expect(dialog.getByText("Pick an item, or add one.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -2207,6 +2214,8 @@ test("avatars and spaces: a drawn avatar, a photo, a space renamed with its icon
   // The switcher in the avatar's menu: Files opens the chosen space.
   await avatar.click();
   await page.getByRole("menuitem", { name: "Lovelace family" }).click();
+  // The avatar's menu lists the same places: wait until it has closed.
+  await expect(page.getByRole("menuitem", { name: "Lovelace family" })).toHaveCount(0);
   await openMenuItem("Files");
   await expect(page.getByRole("heading", { name: "Lovelace family", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -2779,7 +2788,7 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
   await cards.getByRole("button", { name: "About Habits" }).click();
   const about = page.getByRole("dialog", { name: "Habits", exact: true });
   await about.getByRole("tab", { name: "Versions" }).click();
-  await expect(about.getByRole("list", { name: "Versions" })).toContainText("1.1.0");
+  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.1.0");
   await about.getByRole("button", { name: "Update · Habits" }).click();
   const review = page.getByRole("dialog", { name: "Update Habits to 1.1.0" });
   await review.getByRole("button", { name: "Update", exact: true }).click();
@@ -3259,8 +3268,8 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
   const approvals = row.getByRole("switch", { name: /^Answer approval requests here/ });
   await approvals.click({ force: true });
   await expect(approvals).not.toBeChecked();
-  page.once("dialog", (d) => void d.accept());
   await row.getByRole("button", { name: "Unlink" }).click();
+  await confirmWith("Unlink");
   await expect(row).toContainText("Not linked");
   await expect.poll(lastText, { timeout: 10_000 }).toContain("no longer linked");
   await page.keyboard.press("Escape");
@@ -3339,8 +3348,8 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   // Removed: the assistant no longer has its tools.
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
-  page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Remove Myself" }).click();
+  await confirmWith("Remove Myself");
   await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3395,8 +3404,8 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
-  page.once("dialog", (d) => void d.accept());
   await connection.getByRole("button", { name: "Disconnect" }).click();
+  await confirmWith("Disconnect");
   await expect(page.getByText("Disconnected. The service revoked Bragnan's access.")).toBeVisible();
   await expect(page.getByRole("dialog").getByText("No connected accounts.", { exact: false })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -3417,8 +3426,8 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
     .filter({ hasText: "Team notes" })
     .first();
   await expect(again).toContainText("Working");
-  page.once("dialog", (d) => void d.accept());
   await page.getByRole("dialog").getByRole("button", { name: "Remove Team notes" }).click();
+  await confirmWith("Remove Team notes");
   await expect(page.getByRole("dialog").getByRole("region", { name: "MCP servers" })).toContainText(
     "No MCP server yet.",
   );
@@ -3541,8 +3550,8 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
   await expect(dialog.getByRole("listitem").filter({ hasText: "Greeter" }).first()).toContainText(
     "Variables: GREETING, REGION",
   );
-  page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Remove Greeter" }).click();
+  await confirmWith("Remove Greeter");
   await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3616,8 +3625,8 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Assistant" }).click();
   await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("1 picture kept");
-  page.once("dialog", (d) => void d.accept());
   await browserCard.getByRole("button", { name: "Delete all pictures" }).click();
+  await confirmWith("Delete all pictures");
   await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("No picture kept");
   await browserCard.getByText("Nothing kept", { exact: true }).click();
   await browserCard.getByRole("button", { name: "Save" }).click();
@@ -3746,10 +3755,13 @@ test("settings: sections, theme and language", async () => {
     "Usage & budgets",
     "Notifications",
     "Email",
+    "Calendars",
+    "My addresses",
     "Chats",
     "Connected accounts",
     "Other apps (MCP)",
     "Storage",
+    "Drives",
     "Import",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
@@ -3786,10 +3798,14 @@ test("settings: sections, theme and language", async () => {
     "Limits & prices",
     "Voice models",
     "Memory search",
+    "Apps",
     "File storage",
     "Outgoing email",
+    "Email domain",
     "Server",
     "Updates",
+    "Members",
+    "Audit log",
   ]);
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in

@@ -82,6 +82,8 @@ its Conventional Commits.
   mode has a real glow, and a soft light follows the mouse (off in **My Bragnan → Profile**).
 - The menu opens like a clock, all around the sphere, and stays open when you click near it. The
   menu of your avatar lists the same places, with the light or dark switch.
+- With a reply on screen, opening the menu gives the sphere its full size back, so the places
+  around it never cover each other; a window too low for the circle shows them as a list.
 - A new guide darkens the screen and points at the real buttons. Ask Bragnan where something is
   and it shows you, step by step; it never clicks for you (ADR-0059).
 - Settings are in two places named by who they affect: **My Bragnan** (you) and
@@ -113,13 +115,11 @@ its Conventional Commits.
   opened in the same tab.
 - How you know someone is a list in your language, and you can still type your own words.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
+- Every question before an action (delete, remove, disconnect, stop, empty the trash) is asked in
+  Bragnan's own window, translated, with a button that names the action: never in the browser's.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.
-- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
-  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
-  and place from one tab to the next, with a scrollbar that matches.
-- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
 - **My Bragnan → Email → Add an account** has a searchable list of 26 providers with their logos:
   Gmail, Outlook.com and Hotmail, Microsoft 365, Yahoo, iCloud, Zoho, Fastmail, Proton Mail
   (through Bridge), GMX, WEB.DE, IONOS, mailbox.org, Posteo, Telekom, Free, OVHcloud and more.
@@ -127,17 +127,6 @@ its Conventional Commits.
   (an app password, IMAP turned on) with a link to its instructions. Outlook is always listed:
   while Microsoft sign-in is not set up it is off with the reason, and administrators read where
   to set it up.
-- Messages show at the bottom right, over every window, and never over the composer on a phone.
-- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
-  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
-  are imported.
-- The setup page says when its link is missing, replaced or expired, and follows the right link
-  opened in the same tab.
-- How you know someone is a list in your language, and you can still type your own words.
-- Statistics mention the daily summary of old data only when the period you look at includes it.
-- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
-- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
-  the button at the right edge after a panel was closed.
 - Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 - **Apps** is one place: a card per app, whether it is installed, on this instance, in the app
   catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
@@ -147,31 +136,8 @@ its Conventional Commits.
   Apps (ADR-0065).
 - Members ask the administrators for an app with **Request**; administrators are notified, see
   the requests on the app's page, and can let members install from the catalog up to a limit.
-- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
-  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
-  and place from one tab to the next, with a scrollbar that matches.
-- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
-- Messages show at the bottom right, over every window, and never over the composer on a phone.
-- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
-  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
-  are imported.
-- The setup page says when its link is missing, replaced or expired, and follows the right link
-  opened in the same tab.
-- How you know someone is a list in your language, and you can still type your own words.
-- Statistics mention the daily summary of old data only when the period you look at includes it.
-- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
-- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
-  the button at the right edge after a panel was closed.
-- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
 ### Accounts
-- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
-- A sign-in provider can now open an instance without a setup link or an invitation, when the
-  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
-  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
-  the provider lets in with a verified address. Only turn the second one on for a provider that
-  itself limits who may sign in to your instance. Accounts made this way choose a password in
-  Security when they want one (ADR-0051).
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the
   operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
@@ -314,8 +280,6 @@ its Conventional Commits.
   rename it.
 - Switch between your spaces from the menu of your avatar: Files and new secrets use the space you
   chose (ADR-0067).
-- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
-  the button at the right edge after a panel was closed.
 
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you

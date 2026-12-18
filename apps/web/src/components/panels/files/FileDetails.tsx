@@ -25,6 +25,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   fileContentUrl,
   fileKeys,
@@ -395,8 +396,12 @@ function Versions({ file: f }: { file: FileEntry }) {
                           color="gray"
                           aria-label={t("versions.deleteNamed", { n: v.version })}
                           loading={remove.isPending}
-                          onClick={() => {
-                            if (window.confirm(t("versions.deleteConfirm", { n: v.version }))) {
+                          onClick={async () => {
+                            const asked = {
+                              message: t("versions.deleteConfirm", { n: v.version }),
+                              confirmLabel: t("versions.delete"),
+                            };
+                            if (await confirmAction(asked)) {
                               remove.mutate({ id: f.id, version: v.version }, { onError: notify.error });
                             }
                           }}

@@ -267,7 +267,8 @@ export function Presence() {
           ref={area}
           data-sky
           className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
-            run
+            // The open menu needs the full circle: the reply makes room for it.
+            run && !menuOpen
               ? "w-[min(220px,48vw,26dvh)]"
               : // Smaller when the composer is tall or the window low: the greeting stays above it.
                 "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]"

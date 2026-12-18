@@ -21,6 +21,7 @@ import {
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   goToSignIn,
   useAcceptMcpTools,
@@ -341,8 +342,12 @@ function ServerRow({ server: s }: { server: McpServer }) {
           color="red"
           aria-label={t("remove", { name: s.name })}
           loading={remove.isPending}
-          onClick={() => {
-            if (!window.confirm(t("removeConfirm", { name: s.name }))) return;
+          onClick={async () => {
+            const asked = {
+              message: t("removeConfirm", { name: s.name }),
+              confirmLabel: t("remove", { name: s.name }),
+            };
+            if (!(await confirmAction(asked))) return;
             remove.mutate(s.id, { onError: notify.error });
           }}
         >
