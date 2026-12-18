@@ -2763,7 +2763,7 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
   await expect(welcome).toBeHidden();
   const plan = page.getByRole("listitem", { name: "ChatGPT plan" });
   await expect(plan).toContainText("ChatGPT account ada@example.org");
-  await expect(plan).toContainText("gpt-test-sol");
+  await expect(plan.getByRole("combobox", { name: "Model" })).toHaveValue(/gpt-test-sol/);
   await expect(plan.getByRole("link", { name: "Manage usage" })).toBeVisible();
   await expect(subs).toContainText("Signed in as ada@example.org");
   await page.mouse.move(0, 0);
@@ -2776,7 +2776,7 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
     timeout: 30_000,
   });
   const router = page.getByRole("listitem", { name: "OpenRouter" });
-  await expect(router).toContainText("openrouter/test-model");
+  await expect(router.getByRole("combobox", { name: "Model" })).toHaveValue(/openrouter\/test-model/);
 
   // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
   const disconnect = plan.getByRole("button", { name: "Disconnect" });
