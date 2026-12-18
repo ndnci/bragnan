@@ -1,86 +1,71 @@
-# App registries
+# The app catalog
 
-A registry is a reviewed list of apps that many Bragnan instances can read. Anyone can run one:
-the project, a club, a company. Each instance chooses which registries it reads; nothing is
-configured by default. Design: [ADR-0020](../architecture/adr/0020-app-registries.md).
+The app catalog is the reviewed list of apps every Bragnan instance can search, install from and
+publish to. Design: [ADR-0065](../architecture/adr/0065-apps-catalog-and-package-format-2.md);
+the HTTP contract both sides implement: [App catalog API](../architecture/registry-api.md).
 
-A registry is a base URL and an Ed25519 public key. Under the URL it serves `index.json` (the
-list), `index.json.sig` (its signature) and `packages/<checksum>.bragnan`.
+## Find and install an app
 
-## Publish your app
+Open **Apps**. The instance's apps, your drafts and the catalog's apps are listed together, one
+card each; search, a category and the **Installed** and **Updates** filters narrow the list. A
+card's button does what fits: **Install**, **Update**, **Turn on** or **Turn off**, **Request** or
+**Publish**. The card opens the app's page: its README, screenshots, versions with what changed in
+each, the permissions it asks for and, once installed, its settings.
 
-1. Sign your package and check it can be published (it needs a screenshot of the app at work and
-   a homepage or author link):
+Installing an app from the catalog:
 
-   ```sh
-   bragnan app validate app --publish
-   bragnan app package app --out my-app.bragnan --key publisher.key
-   ```
+1. The instance downloads the version, checks that its checksum, size and publisher match what
+   the catalog signed, and that this version of Bragnan can run it (the manifest's `bragnan`
+   range). Anything that does not match is refused.
+2. The app is added to the instance, then installed for you after you review its permissions.
+   Other people of the instance install it for themselves, if they want it; nothing they do with
+   it (data, secrets, settings) reaches you, and the other way round.
 
-   Keep `publisher.key`: every later version of the app must be signed with the same key.
+Updates work the same way: the card says when a newer version fits this Bragnan, and an update that
+asks for more permissions waits for you to accept them.
 
-2. Submit it to an instance that serves a registry, from its **Apps → Publish** page, or from
-   your computer with an API token of your account there (My Bragnan → Devices → API tokens,
-   full access):
+## Who may install
 
-   ```sh
-   bragnan app submit my-app.bragnan --registry https://apps.example.org \
-     --token-file token.txt --notes "What changed and how to try it"
-   ```
+By default only administrators bring a new app onto the instance. Members see **Request** instead:
+they can say why they need it, the administrators are notified and see the requests on the app's
+page, and the member is told when the app is ready or the request declined. An app already on the
+instance can always be installed by anyone.
 
-3. Automatic checks run at once: signature, screenshots and link, licence file, the WebAssembly
-   module, a version newer than the last one published, the same publisher key as before, the
-   permissions that reach outside, blocks. If one fails, the submission is marked not published
-   with the list of checks; fix the package and submit again.
-4. An administrator of the registry reviews it and publishes it or explains what to change. You
-   are notified either way. A version waiting for review can be withdrawn.
+**Administration → Apps → Who installs apps** lets members install from the catalog too, up to a
+number of different apps for the workspace (10 by default). New versions of an app already there
+do not count.
 
-## Read a registry on your instance
+## Publish an app
 
-Ask the registry for its base URL and public key (its Apps → Publish page shows the exact line),
-then add it:
+Ask your assistant to write the app, or write it yourself, in format 2: a `README.md`, the
+`bragnan` versions it works with and one to three `categories` (see
+[Manifest](manifest.md#format-2)). Then press **Publish** on its card, or ask the assistant to
+publish it: you confirm that you read its files, the package is signed with this instance's key
+and sent to the catalog. The catalog's reviewers accept it or explain why not; the card shows
+**In review**, then **Published** or **Not accepted**, and you are notified.
 
-```sh
-BRAGNAN_APP_REGISTRIES=https://apps.example.org/api/v1/registry/|<public key>
-```
+## Which catalog
 
-Several registries are separated by commas. Restart the API, then in **Apps → Registries**:
+An instance reads one catalog: the one it was built with, unless its administrator sets another
+one in the configuration. The interface never offers to change it.
 
-- **Refresh** reads the index. It is used only if its signature matches the key you configured,
-  and never if it is older than the last one read (so a removed version cannot come back).
-- **Add to catalogue** downloads one version, checks it against the index and adds it to your
-  catalogue. People then install or update it as usual, after reviewing its permissions.
+| Setting                           | Meaning                                                         |
+| --------------------------------- | --------------------------------------------------------------- |
+| `BRAGNAN_APP_REGISTRY_URL`        | Another catalog's base URL, or `off` for none.                  |
+| `BRAGNAN_APP_REGISTRY_PUBLIC_KEY` | That catalog's Ed25519 public key (32 bytes, base64). Required. |
 
-A registry only suggests: nothing is added without an administrator, and your own blocks always
-win. When a registry unpublishes a version, it disappears from the index at your next refresh;
-if people already installed it, block it on your instance.
+Release images are built with the project's catalog (`BRAGNAN_DEFAULT_APP_REGISTRY_URL` and
+`BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY`, set by the image build from the repository's
+configuration). A build without them has no catalog: the Apps screen then lists the instance's
+own apps only.
 
-## Run a registry
+To try the catalog locally, `cargo run -p bragnan-apps --features fake-registry --example
+fake_registry -- <folder of .bragnan files>` serves a test catalog and prints the two settings to
+use. It exists for tests and development only.
 
-### From a Bragnan instance
+## Registries of ADR-0020
 
-```sh
-bragnan app keygen --out registry.key        # prints the public key to share
-BRAGNAN_REGISTRY_KEY_FILE=/run/secrets/registry.key
-BRAGNAN_REGISTRY_NAME="Club apps"
-```
-
-The index is then public at `<BRAGNAN_PUBLIC_URL>/api/v1/registry/`. Signed-in people submit from
-**Apps → Publish**; administrators review there: checks, permissions (what is new since the last
-version), screenshots, documents and every file with its digest. Publishing or unpublishing
-signs a new index at once.
-
-Keep the key out of the database and backups of the database; if it leaks, create a new one and
-tell the instances that read your registry to replace the public key.
-
-### As static files
-
-Any web server can host a registry built on your computer:
-
-```sh
-bragnan app registry-build --dir ./registry --key registry.key --name "Club apps" my-app.bragnan
-```
-
-Run it again to add packages. To remove a version, delete its file from `registry/packages/` and
-run it again: the serial goes up, so instances drop it at their next refresh. Upload the folder
-as is; instances read `<URL of the folder>/|<public key>`.
+The signed `index.json` registries of [ADR-0020](../architecture/adr/0020-app-registries.md)
+(`BRAGNAN_APP_REGISTRIES`, `BRAGNAN_REGISTRY_KEY`, `bragnan app registry-build`, `bragnan app
+submit`) still work from the command line and the API, but the interface no longer shows them:
+the app catalog replaces them.

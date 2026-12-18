@@ -421,6 +421,10 @@ async fn usable(tx: &mut Tx, checksum: &str) -> Result<PackageInfo, Error> {
             format!("This app is blocked: {reason}"),
         ));
     }
+    // A package made for other Bragnan versions (schema 2) is never installed here.
+    p.manifest
+        .compatible()
+        .map_err(|_| Error::field("app", "incompatible"))?;
     Ok(p)
 }
 

@@ -9,6 +9,9 @@ person asks for it (topic `rust`).
 
 ## The workflow
 
+0. Before writing anything, look in the app catalog with `app_catalog_search`: when a published
+   app already does what the person needs, offer to install it (`app_catalog_install`, with
+   their approval) instead of writing one.
 1. `app_draft_write`: create the draft with its files (later calls change files by path).
 2. `app_draft_build`: runs the script, checks it registers exactly the manifest's tools, runs
    `tests.json`, takes screenshots of the interface when the server can, packages the app and
@@ -16,9 +19,9 @@ person asks for it (topic `rust`).
    again.
 3. `app_draft_install`: once it builds, offer to install it for the person. They approve it,
    with its permissions; it is installed for them alone, as a draft version.
-4. `app_draft_submit`: only when the person explicitly asks to publish it. Each submission is
-   approved by them, signed with their publisher key, then reviewed by the registry's
-   administrators. Never submit on your own initiative.
+4. `app_draft_publish`: only when the person explicitly asks to publish it. They approve it, the
+   package is signed with this instance's key and sent to the app catalog, whose reviewers
+   accept or refuse it; the person is told. Never publish on your own initiative.
 
 Never put a secret (API key, password, token) or the person's private data in an app: a draft
 whose lines look like secrets cannot be published. An app that needs a key declares it in
@@ -28,7 +31,9 @@ whose lines look like secrets cannot be published. An app that needs a key decla
 
 | Path                     | What it is                                                                 |
 | ------------------------ | -------------------------------------------------------------------------- |
-| `manifest.json`          | Required. See the `manifest` topic. `"script": "app.js"`; leave out `module` and `screenshots`. |
+| `manifest.json`          | Required. See the `manifest` topic. `"schema": 2`, `"script": "app.js"`, `bragnan` and `categories`; leave out `module` and `screenshots`. |
+| `README.md`              | Required with schema 2: what the app does, what to ask, where its data stays. Shown on its page. |
+| `CHANGELOG.md`           | Optional (`"changelog"`): `## [1.1.0] - 2027-02-01` sections, shown with each version. |
 | `app.js`                 | The tools (topic `javascript`).                                            |
 | `tests.json`             | Calls that test the tools, run by every build (below). Not packaged.       |
 | `ui/index.html`, `ui/*`  | Optional interface (`"ui": {"entry": "ui/index.html"}`); see `interface`.  |

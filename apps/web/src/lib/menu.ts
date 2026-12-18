@@ -1,6 +1,7 @@
 import {
   IconApps,
   IconBrain,
+  IconBulb,
   IconChartBar,
   IconChecklist,
   IconClockPlay,
@@ -34,6 +35,7 @@ export const menuItems: MenuItem[] = [
   { id: "automations", icon: IconClockPlay },
   { id: "stats", icon: IconChartBar },
   { id: "apps", icon: IconApps },
+  { id: "skills", icon: IconBulb },
   { id: "health", icon: IconHeartbeat },
   { id: "account", icon: IconUserCircle },
   { id: "admin", icon: IconServerCog, admin: true },
@@ -56,6 +58,14 @@ export function orbitalAngle(index: number, count: number): number {
 export function orbitalPosition(angle: number, radius: number): { x: number; y: number } {
   const a = (angle * Math.PI) / 180;
   return { x: -Math.sin(a) * radius, y: Math.cos(a) * radius };
+}
+
+/**
+ * Whether `count` items of `item` pixels fit on a circle of `radius` without covering each other:
+ * neighbours are a chord apart. When they do not, the menu is shown as a list.
+ */
+export function ringFits(radius: number, count: number, item: number): boolean {
+  return count < 2 || 2 * radius * Math.sin(Math.PI / count) >= item;
 }
 
 interface Box {

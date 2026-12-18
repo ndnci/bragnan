@@ -23,6 +23,7 @@ web_pid=""
 idp_pid=""
 telegram_pid=""
 mcp_oauth_pid=""
+catalog_pid=""
 subscriptions_pid=""
 sandbox_pid=""
 site_pid=""
@@ -37,6 +38,7 @@ cleanup() {
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
+  [ -n "$catalog_pid" ] && kill "$catalog_pid" 2>/dev/null || true
   [ -n "$subscriptions_pid" ] && kill "$subscriptions_pid" 2>/dev/null || true
   # The controller closes its sessions (containers) as it stops: wait for it.
   [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
@@ -103,21 +105,25 @@ APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
   scripts/build-example-apps.sh >"$LOG_DIR/apps.log" 2>&1 && APP_PACKAGE=/work/examples/apps/dist/habits.bragnan
-  # This instance serves an app registry and reads it too (PL-006): a signed Habits 1.1.0 is
-  # submitted, reviewed, published, then added to the catalogue from the registry.
+  # A local app catalog (ADR-0065, test-only `fake_registry` example) lists a signed Habits 1.1.0:
+  # the installed 1.0.0 is updated from it, and drafts are published to it.
   if [ -n "$APP_PACKAGE" ]; then
     bragnan_cli() { "$(host_cargo)" run -q -p bragnan-cli --bin bragnan -- "$@"; }
-    mkdir -p "$LOG_DIR/keys"
+    mkdir -p "$LOG_DIR/keys" "$LOG_DIR/catalog"
     bragnan_cli app keygen --out "$LOG_DIR/keys/publisher.key" >/dev/null
-    registry_public="$(bragnan_cli app keygen --out "$LOG_DIR/keys/registry.key" | tail -n 1)"
     rm -rf "$LOG_DIR/habits-next" && cp -r examples/apps/habits/app "$LOG_DIR/habits-next"
     node -e 'const f=process.argv[1],m=JSON.parse(require("fs").readFileSync(f));m.version="1.1.0";m.homepage="https://example.org/habits";require("fs").writeFileSync(f,JSON.stringify(m,null,2))' \
       "$LOG_DIR/habits-next/manifest.json"
     bragnan_cli app package "$LOG_DIR/habits-next" --key "$LOG_DIR/keys/publisher.key" \
       --out examples/apps/dist/habits-next.bragnan >>"$LOG_DIR/apps.log"
+    cp examples/apps/dist/habits-next.bragnan "$LOG_DIR/catalog/"
     REGISTRY_PACKAGE=/work/examples/apps/dist/habits-next.bragnan
-    export BRAGNAN_REGISTRY_KEY_FILE="$LOG_DIR/keys/registry.key" BRAGNAN_REGISTRY_NAME="E2E apps"
-    export BRAGNAN_APP_REGISTRIES="http://127.0.0.1:$API_PORT/api/v1/registry/|$registry_public"
+    "$(host_cargo)" build -q -p bragnan-apps --features fake-registry --example fake_registry
+    target/debug/examples/fake_registry "$LOG_DIR/catalog" >"$LOG_DIR/catalog.log" 2>&1 &
+    catalog_pid=$!
+    for _ in $(seq 50); do grep -q PUBLIC_KEY "$LOG_DIR/catalog.log" && break; sleep 0.2; done
+    export BRAGNAN_APP_REGISTRY_URL="$(sed -n 's/^BRAGNAN_APP_REGISTRY_URL=//p' "$LOG_DIR/catalog.log")"
+    export BRAGNAN_APP_REGISTRY_PUBLIC_KEY="$(sed -n 's/^BRAGNAN_APP_REGISTRY_PUBLIC_KEY=//p' "$LOG_DIR/catalog.log")"
   fi
 fi
 

@@ -104,6 +104,35 @@ fn allowed_file(path: &str) -> bool {
             .is_some_and(|(_, ext)| ALLOWED_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
 }
 
+/// The notes of one version in a changelog written as `## <version>` sections (an optional `[ ]`
+/// around the version and a date after it are allowed), without the heading.
+pub fn changelog_entry(changelog: &str, version: &str) -> String {
+    let mut out: Vec<&str> = Vec::new();
+    let mut inside = false;
+    for line in changelog.lines() {
+        if let Some(head) = line.strip_prefix("## ") {
+            if inside {
+                break;
+            }
+            let v = head
+                .trim()
+                .trim_start_matches('[')
+                .split([']', ' '])
+                .next()
+                .unwrap_or_default();
+            inside = v.trim_start_matches('v') == version;
+            continue;
+        }
+        if inside {
+            out.push(line);
+        }
+    }
+    out.join("\n").trim().chars().take(8000).collect()
+}
+
+/// The README of a schema 2 package is shown on its catalog page.
+pub const MAX_README_BYTES: usize = 256 * 1024;
+
 /// Reads and checks a package. Unsigned packages are returned with `signer: None`; a signature
 /// that does not verify is an error.
 pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
@@ -182,6 +211,18 @@ pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
         return Err(bad(format!(
             "the manifest points at {missing}, which is not in the package"
         )));
+    }
+    if manifest.schema >= 2 {
+        let readme = raw
+            .get(crate::manifest::README)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        if readme.len() > MAX_README_BYTES || std::str::from_utf8(readme).is_err() {
+            return Err(bad("README.md must be UTF-8 text of at most 256 KB"));
+        }
+        if std::str::from_utf8(readme).is_ok_and(|t| t.trim().is_empty()) {
+            return Err(bad("README.md is empty: say what the app does and how to use it"));
+        }
     }
     Ok(Package {
         manifest,
@@ -480,5 +521,36 @@ pub(crate) mod tests {
             );
         }
         assert!(read(b"not a zip").is_err());
+    }
+
+    #[test]
+    fn a_schema_2_package_carries_its_readme() {
+        let dir = sample_dir("v2");
+        let manifest = serde_json::to_vec_pretty(&crate::manifest::tests::sample_v2()).unwrap();
+        std::fs::write(dir.join("manifest.json"), manifest).unwrap();
+        std::fs::write(dir.join("cover.png"), b"\x89PNG").unwrap();
+        std::fs::write(dir.join("CHANGELOG.md"), "## 1.2.0\n\n- Hourly forecasts\n").unwrap();
+        let err = build(&dir, None).unwrap_err().to_string();
+        assert!(err.contains("README.md"), "{err}");
+        std::fs::write(dir.join("README.md"), "  \n").unwrap();
+        assert!(build(&dir, None).unwrap_err().to_string().contains("empty"));
+        std::fs::write(dir.join("README.md"), "# Weather\n\nForecasts for your places.\n").unwrap();
+        let (_, pkg) = build(&dir, None).unwrap();
+        assert_eq!(pkg.manifest.schema, 2);
+        assert!(pkg.file("README.md").is_some());
+        std::fs::write(dir.join("README.md"), vec![b'a'; MAX_README_BYTES + 1]).unwrap();
+        assert!(build(&dir, None).unwrap_err().to_string().contains("256 KB"));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_version_s_notes_are_read_from_the_changelog() {
+        let text = "# Changes\n\n## [1.3.0] - 2026-12-01\n\n- Hourly forecasts\n- Fewer requests\n\n## 1.2.0\n\n- First release\n";
+        assert_eq!(
+            changelog_entry(text, "1.3.0"),
+            "- Hourly forecasts\n- Fewer requests"
+        );
+        assert_eq!(changelog_entry(text, "1.2.0"), "- First release");
+        assert_eq!(changelog_entry(text, "0.9.0"), "");
     }
 }

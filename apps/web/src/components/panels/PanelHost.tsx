@@ -22,6 +22,7 @@ const AdminPanel = dynamic(() => import("./AdminPanel"));
 const HealthPanel = dynamic(() => import("./HealthPanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
+const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   memory: MemoryPanel,
@@ -35,6 +36,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   health: HealthPanel,
   stats: StatsPanel,
   apps: AppsPanel,
+  skills: SkillsPanel,
 };
 
 export function PanelHost() {

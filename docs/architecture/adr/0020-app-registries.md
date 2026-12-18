@@ -1,6 +1,6 @@
 # ADR-0020: App registries — a signed index, reviewed submissions, any number of registries
 
-Status: Accepted · Date: 2026-12-09
+Status: Accepted, amended by [ADR-0065](0065-apps-catalog-and-package-format-2.md) (no interface; the app catalog replaces it) · Date: 2026-12-09
 
 ## Context
 ADR-0018 lets administrators add app packages they downloaded themselves. People also need a way

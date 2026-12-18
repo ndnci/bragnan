@@ -2678,6 +2678,7 @@ function useAppsMutation<T, R>(fn: (v: T) => Promise<R>) {
     mutationFn: fn,
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: appsKey });
+      void qc.invalidateQueries({ queryKey: ["app-store"] });
       // App tools appear in My Bragnan → Permissions.
       void qc.invalidateQueries({ queryKey: ["tools"] });
     },
@@ -2799,6 +2800,133 @@ export function appFileUrl(checksum: string, path: string) {
   return `/api/v1/apps/files/${checksum}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
+// ---- The Apps screen (ADR-0065): one list of cards, an app's page, installs from the catalog
+
+export type AppStore = Schemas["AppStore"];
+export type AppStoreItem = Schemas["AppStoreItem"];
+export type AppStorePage = Schemas["AppStorePage"];
+export type AppInstallPolicy = Schemas["AppInstallPolicy"];
+export type AppPublication = Schemas["AppPublication"];
+export type AppStoreFilter = "all" | "installed" | "updates";
+
+const storeKey = ["app-store"] as const;
+
+/** The cards, page after page: the instance's apps and the caller's drafts come on the first one. */
+export function useAppStore(q: { q: string; category: string | null; filter: AppStoreFilter }) {
+  return useInfiniteQuery({
+    queryKey: [...storeKey, "list", q],
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/apps/store", {
+          params: {
+            query: {
+              q: q.q || undefined,
+              category: q.category ?? undefined,
+              filter: q.filter,
+              page: pageParam,
+            },
+          },
+        }),
+      ),
+    initialPageParam: 1,
+    getNextPageParam: (last) => (last.more ? last.page + 1 : undefined),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useAppStorePage(appId: string | null) {
+  return useQuery({
+    queryKey: [...storeKey, "page", appId],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/apps/store/{app_id}", { params: { path: { app_id: appId ?? "" } } })),
+    enabled: !!appId,
+  });
+}
+
+function useStoreMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: storeKey });
+      void qc.invalidateQueries({ queryKey: appsKey });
+      void qc.invalidateQueries({ queryKey: draftsKey });
+      void qc.invalidateQueries({ queryKey: ["tools"] });
+    },
+  });
+}
+
+export function useInstallFromStore() {
+  return useStoreMutation((b: { app_id: string; accepted_permissions: string[] }) =>
+    unwrap(
+      api.POST("/api/v1/apps/store/{app_id}/install", {
+        params: { path: { app_id: b.app_id } },
+        body: { accepted_permissions: b.accepted_permissions },
+      }),
+    ),
+  );
+}
+
+export function useUpdateFromStore() {
+  return useStoreMutation((b: { app_id: string; accepted_permissions: string[] }) =>
+    unwrap(
+      api.POST("/api/v1/apps/store/{app_id}/update", {
+        params: { path: { app_id: b.app_id } },
+        body: { accepted_permissions: b.accepted_permissions },
+      }),
+    ),
+  );
+}
+
+export function useRequestApp() {
+  return useStoreMutation((b: { app_id: string; note: string }) =>
+    unwrap(
+      api.POST("/api/v1/apps/store/{app_id}/request", {
+        params: { path: { app_id: b.app_id } },
+        body: { note: b.note },
+      }),
+    ),
+  );
+}
+
+export function useDeclineAppRequests() {
+  return useStoreMutation((appId: string) =>
+    unwrap(api.POST("/api/v1/admin/apps/store/{app_id}/decline", { params: { path: { app_id: appId } } })),
+  );
+}
+
+export function usePublishAppDraft() {
+  return useStoreMutation((b: { id: string; notes: string }) =>
+    unwrap(
+      api.POST("/api/v1/apps/drafts/{id}/publish", {
+        params: { path: { id: b.id } },
+        body: { notes: b.notes, confirm: true },
+      }),
+    ),
+  );
+}
+
+export function useAppPublications() {
+  return useQuery({
+    queryKey: [...storeKey, "publications"],
+    queryFn: () => unwrap(api.GET("/api/v1/apps/publications")),
+  });
+}
+
+export function useAppInstallPolicy(enabled: boolean) {
+  return useQuery({
+    queryKey: [...storeKey, "policy"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/apps/policy")),
+    enabled,
+  });
+}
+
+export function useSetAppInstallPolicy() {
+  return useStoreMutation((b: { members_install: boolean; member_limit: number }) =>
+    unwrap(api.PUT("/api/v1/admin/apps/policy", { body: b })),
+  );
+}
+
 // ---- Apps written by the assistant (PL-007, ADR-0032)
 
 export type AppDrafts = Schemas["AppDrafts"];
@@ -2826,7 +2954,7 @@ function useDraftsMutation<T, R>(fn: (v: T) => Promise<R>) {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: draftsKey });
       void qc.invalidateQueries({ queryKey: appsKey });
-      void qc.invalidateQueries({ queryKey: ["registry"] });
+      void qc.invalidateQueries({ queryKey: ["app-store"] });
       void qc.invalidateQueries({ queryKey: ["tools"] });
     },
   });
@@ -2838,17 +2966,6 @@ export function useInstallAppDraft() {
       api.POST("/api/v1/apps/drafts/{id}/install", {
         params: { path: { id: b.id } },
         body: { accepted_permissions: b.accepted_permissions },
-      }),
-    ),
-  );
-}
-
-export function useSubmitAppDraft() {
-  return useDraftsMutation((b: { id: string; notes: string }) =>
-    unwrap(
-      api.POST("/api/v1/apps/drafts/{id}/submit", {
-        params: { path: { id: b.id } },
-        body: { notes: b.notes, confirm: true },
       }),
     ),
   );
@@ -2868,116 +2985,6 @@ export function draftScreenshotUrl(id: string, path: string) {
 /** The draft's last build, signed with the person's publisher key, to publish elsewhere. */
 export function draftPackageUrl(id: string) {
   return `/api/v1/apps/drafts/${id}/package`;
-}
-
-// ---- App registries (PL-006, ADR-0020)
-
-export type RegistryInfo = Schemas["RegistryInfo"];
-export type RegistrySubmission = Schemas["RegistrySubmission"];
-export type RegistrySubmissionDetail = Schemas["RegistrySubmissionDetail"];
-export type RegistrySource = Schemas["RegistrySource"];
-export type RegistryApp = Schemas["RegistryApp"];
-
-const registryKey = ["registry"] as const;
-
-export function useRegistryInfo() {
-  return useQuery({ queryKey: [...registryKey, "info"], queryFn: () => unwrap(api.GET("/api/v1/registry")) });
-}
-
-export function useRegistrySubmissions(enabled: boolean, all: boolean) {
-  return useQuery({
-    queryKey: [...registryKey, "submissions", all],
-    queryFn: () => unwrap(api.GET("/api/v1/registry/submissions", { params: { query: { all } } })),
-    enabled,
-  });
-}
-
-export function useRegistrySubmission(id: string | null) {
-  return useQuery({
-    queryKey: [...registryKey, "submission", id],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/registry/submissions/{id}", { params: { path: { id: id ?? "" } } })),
-    enabled: id !== null,
-  });
-}
-
-function useRegistryMutation<T, R>(fn: (v: T) => Promise<R>) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: fn,
-    onSuccess: () => void qc.invalidateQueries({ queryKey: registryKey }),
-  });
-}
-
-export function useSubmitApp() {
-  return useRegistryMutation((b: { file: File; notes: string }) =>
-    unwrap(
-      api.POST("/api/v1/registry/submissions", {
-        params: { query: { notes: b.notes } },
-        body: b.file as unknown as number[],
-        bodySerializer: (x: unknown) => x as BodyInit,
-        headers: { "content-type": "application/octet-stream" },
-      }),
-    ),
-  );
-}
-
-export function useWithdrawSubmission() {
-  return useRegistryMutation((id: string) =>
-    unwrap(api.POST("/api/v1/registry/submissions/{id}/withdraw", { params: { path: { id } } })),
-  );
-}
-
-export function useReviewSubmission() {
-  return useRegistryMutation((b: { id: string; approve: boolean; reason?: string }) =>
-    unwrap(
-      api.POST("/api/v1/registry/submissions/{id}/review", {
-        params: { path: { id: b.id } },
-        body: { approve: b.approve, reason: b.reason ?? null },
-      }),
-    ),
-  );
-}
-
-export function useUnpublishSubmission() {
-  return useRegistryMutation((b: { id: string; reason: string }) =>
-    unwrap(
-      api.POST("/api/v1/registry/submissions/{id}/unpublish", {
-        params: { path: { id: b.id } },
-        body: { reason: b.reason },
-      }),
-    ),
-  );
-}
-
-/** URL of a readable file of a submission (icon, screenshots, documents). */
-export function submissionFileUrl(id: string, path: string) {
-  return `/api/v1/registry/submissions/${id}/files/${path.split("/").map(encodeURIComponent).join("/")}`;
-}
-
-const sourcesKey = ["apps", "registries"] as const;
-
-export function useAppRegistries(enabled: boolean) {
-  return useQuery({
-    queryKey: sourcesKey,
-    queryFn: () => unwrap(api.GET("/api/v1/admin/apps/registries")),
-    enabled,
-  });
-}
-
-export function useRefreshAppRegistry() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (url: string) => unwrap(api.POST("/api/v1/admin/apps/registries/refresh", { body: { url } })),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: sourcesKey }),
-  });
-}
-
-export function useAddFromRegistry() {
-  // Invalidates ["apps"], which also covers the registries list.
-  return useAppsMutation((b: { url: string; checksum: string }) =>
-    unwrap(api.POST("/api/v1/admin/apps/registries/add", { body: b })),
-  );
 }
 
 // ---- Skills (PL-006)

@@ -105,7 +105,8 @@ async fn serve() -> anyhow::Result<()> {
             runtime: app_runtime.clone(),
         },
         data_dir: cfg.apps.data_dir.clone(),
-        registry: cfg.apps.registry.is_some(),
+        catalog: cfg.apps.catalog.clone(),
+        production: cfg.mode == bragnan_core::config::Mode::Production,
     });
     let worker = Worker::new(
         queue.clone(),

@@ -6,6 +6,9 @@
 # time from the official release below; leave them out with --build-arg FEATURES=
 # Where this version's release is, so the server can download the Python app runtime from it
 # (ADR-0049): --build-arg BRAGNAN_REPOSITORY_URL=https://github.com/OWNER/NAME
+# The app catalog the instance uses unless its configuration names another (ADR-0065):
+#   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_URL=https://... \
+#   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=<base64 Ed25519 key>
 
 ARG RUST_IMAGE=rust:1.100.1-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
@@ -34,6 +37,8 @@ RUN set -eu; \
 FROM ${RUST_IMAGE} AS build
 ARG FEATURES="local-embeddings"
 ARG BRAGNAN_REPOSITORY_URL=""
+ARG BRAGNAN_DEFAULT_APP_REGISTRY_URL=""
+ARG BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=""
 # The signed release list this build follows, and its key (H-003, docs/operations/updates.md):
 # compiled in, so update checks need no setting. Empty: no update checks unless configured.
 ARG BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=""

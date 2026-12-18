@@ -302,7 +302,19 @@ pub struct AppsConfig {
     /// This instance serves its own registry (submissions, review, a signed index) when
     /// `BRAGNAN_REGISTRY_KEY` or `BRAGNAN_REGISTRY_KEY_FILE` holds a signing key.
     pub registry: Option<RegistryServe>,
+    /// The app catalog people browse, install from and publish to (ADR-0065): its API base URL
+    /// and the Ed25519 key that signs what it lists. `BRAGNAN_APP_REGISTRY_URL` and
+    /// `BRAGNAN_APP_REGISTRY_PUBLIC_KEY` choose another one (`off` turns it off); without them,
+    /// the one this binary was built with, if any.
+    pub catalog: Option<RegistrySource>,
 }
+
+/// The catalog the published images are built with (ADR-0065): set by the image build from the
+/// project's configuration, never written in the code, so that a fork points at its own.
+const BUILT_IN_CATALOG: (Option<&str>, Option<&str>) = (
+    option_env!("BRAGNAN_DEFAULT_APP_REGISTRY_URL"),
+    option_env!("BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY"),
+);
 
 /// A registry an instance reads (ADR-0020).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -868,7 +880,66 @@ fn apps_from(
         allow_unsigned: parse_or(get, "BRAGNAN_APPS_ALLOW_UNSIGNED", false)?,
         registries,
         registry,
+        catalog: catalog_from(get, mode, BUILT_IN_CATALOG)?,
     })
+}
+
+/// The app catalog: the settings' one, else the built-in one. Another catalog is never checked
+/// with the built-in key: whoever runs it has their own.
+fn catalog_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+    built_in: (Option<&str>, Option<&str>),
+) -> Result<Option<RegistrySource>, ConfigError> {
+    use base64::Engine as _;
+    let set = |v: &String| !v.trim().is_empty();
+    let (url, key) = match get("BRAGNAN_APP_REGISTRY_URL").filter(set) {
+        Some(u) if u.trim() == "off" => return Ok(None),
+        Some(u) => (u, get("BRAGNAN_APP_REGISTRY_PUBLIC_KEY").filter(set)),
+        None => match built_in {
+            (Some(u), Some(k)) if !u.trim().is_empty() && !k.trim().is_empty() => {
+                (u.to_owned(), Some(k.to_owned()))
+            }
+            _ => return Ok(None),
+        },
+    };
+    let invalid = |key: &'static str, reason: &str| ConfigError::Invalid {
+        key,
+        reason: reason.into(),
+    };
+    let url = url.trim();
+    let https = url.starts_with("https://");
+    let local = url.starts_with("http://") && is_loopback_url(url);
+    if !(https || (local && mode != Mode::Production)) || url.contains(['?', '#']) {
+        return Err(invalid(
+            "BRAGNAN_APP_REGISTRY_URL",
+            "must be an https:// base URL (plain http only on loopback outside production)",
+        ));
+    }
+    let key = key.ok_or_else(|| {
+        invalid(
+            "BRAGNAN_APP_REGISTRY_PUBLIC_KEY",
+            "required with BRAGNAN_APP_REGISTRY_URL: what the catalog lists is only trusted when signed",
+        )
+    })?;
+    let key = key.trim();
+    if !base64::engine::general_purpose::STANDARD
+        .decode(key)
+        .is_ok_and(|b| b.len() == 32)
+    {
+        return Err(invalid(
+            "BRAGNAN_APP_REGISTRY_PUBLIC_KEY",
+            "expected a 32-byte Ed25519 public key in base64",
+        ));
+    }
+    Ok(Some(RegistrySource {
+        url: if url.ends_with('/') {
+            url.to_owned()
+        } else {
+            format!("{url}/")
+        },
+        public_key: key.to_owned(),
+    }))
 }
 
 /// The contact push services get when none is set: the public URL when the Internet knows it.
@@ -1981,6 +2052,53 @@ mod tests {
         for mode in ["production", "test"] {
             assert!(load(mode, Isolation::Host).is_ok_and(|c| c.sandbox.is_some()));
         }
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn the_app_catalog_comes_from_the_settings_or_the_build() {
+        use base64::Engine as _;
+        let key = base64::engine::general_purpose::STANDARD.encode([7u8; 32]);
+        let other = base64::engine::general_purpose::STANDARD.encode([9u8; 32]);
+        let get = |pairs: Vec<(&'static str, String)>| {
+            move |k: &str| pairs.iter().find(|(n, _)| *n == k).map(|(_, v)| v.clone())
+        };
+        let built = (Some("https://catalog.example/api"), Some(key.as_str()));
+        // Nothing set: the built-in catalog, if the build gave one.
+        let c = catalog_from(&get(vec![]), Mode::Production, built)
+            .unwrap()
+            .unwrap();
+        assert_eq!(c.url, "https://catalog.example/api/");
+        assert_eq!(c.public_key, key);
+        assert!(
+            catalog_from(&get(vec![]), Mode::Production, (None, None))
+                .unwrap()
+                .is_none()
+        );
+        // Off, or another catalog with its own key.
+        let off = get(vec![("BRAGNAN_APP_REGISTRY_URL", "off".into())]);
+        assert!(catalog_from(&off, Mode::Production, built).unwrap().is_none());
+        let mine = get(vec![
+            ("BRAGNAN_APP_REGISTRY_URL", "https://apps.club.example/".into()),
+            ("BRAGNAN_APP_REGISTRY_PUBLIC_KEY", other.clone()),
+        ]);
+        let c = catalog_from(&mine, Mode::Production, built).unwrap().unwrap();
+        assert_eq!(
+            (c.url.as_str(), c.public_key.as_str()),
+            ("https://apps.club.example/", other.as_str())
+        );
+        // Another catalog never borrows the built-in key.
+        let keyless = get(vec![(
+            "BRAGNAN_APP_REGISTRY_URL",
+            "https://apps.club.example/".into(),
+        )]);
+        assert!(catalog_from(&keyless, Mode::Production, built).is_err());
+        let local = get(vec![
+            ("BRAGNAN_APP_REGISTRY_URL", "http://127.0.0.1:9/".into()),
+            ("BRAGNAN_APP_REGISTRY_PUBLIC_KEY", other.clone()),
+        ]);
+        assert!(catalog_from(&local, Mode::Production, built).is_err());
+        assert!(catalog_from(&local, Mode::Test, built).unwrap().is_some());
     }
 
     #[test]

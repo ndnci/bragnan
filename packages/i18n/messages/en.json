@@ -73,7 +73,7 @@
       },
       "apps": {
         "label": "Apps",
-        "description": "Connections and extensions"
+        "description": "Find, install and manage apps"
       },
       "health": {
         "label": "Health",
@@ -86,6 +86,10 @@
       "admin": {
         "label": "Administration",
         "description": "What applies to everyone on this instance"
+      },
+      "skills": {
+        "label": "Skills",
+        "description": "Ways of working you teach Bragnan"
       }
     },
     "turn": "Drag it or press the arrow keys to turn it"
@@ -230,6 +234,7 @@
       "connections": "Connected accounts",
       "voice": "Voice",
       "import": "Import",
+      "apps": "Apps",
       "providers": "Shared models",
       "limits": "Limits & prices",
       "voices": "Voice models",
@@ -740,6 +745,7 @@
       "containerInfo": "Programs run in a container, without gVisor’s extra wall. It is less safe: install gVisor on the server to add it.",
       "unreachableInfo": "The sandbox does not answer: no program can run until it is back."
     },
+    "currentDeviceInfo": "The device you are using right now.",
     "groups": {
       "you": "You",
       "assistant": "Your assistant",
@@ -758,8 +764,7 @@
     "pointer": {
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
-    },
-    "currentDeviceInfo": "The device you are using right now."
+    }
   },
   "guide": {
     "next": "Next",
@@ -905,6 +910,21 @@
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
       "locked": "The vault is locked. Unlock it first.",
+      "members_cannot_install": "Only administrators install new apps here. Use Request instead.",
+      "member_app_limit": "Members already added as many apps as allowed. Use Request instead.",
+      "blocked": "Your administrators blocked this app.",
+      "incompatible": "This version of Bragnan cannot run this app.",
+      "already_requested": "You already asked for this app.",
+      "up_to_date": "This app is already up to date.",
+      "not_publishable": "This draft cannot be published yet: it needs a README, at least one category and the Bragnan versions it fits.",
+      "catalog_unreachable": "The app catalog cannot be reached. Try again in a moment.",
+      "catalog_too_large": "The app catalog sent more than this instance accepts.",
+      "catalog_invalid_response": "The app catalog sent an answer this instance does not understand.",
+      "catalog_not_found": "The app catalog does not have this app or version.",
+      "catalog_bad_signature": "The app catalog's signature does not check out: nothing was installed.",
+      "catalog_mismatch": "The package received differs from what the catalog announced: nothing was installed.",
+      "catalog_refused": "The app catalog refused it.",
+      "catalog_off": "No app catalog is set up on this instance.",
       "too_frequent": "This runs too often: leave at least 5 minutes between two runs.",
       "missing": "This isn’t set up on this server yet.",
       "not_a_script": "This automation doesn’t run a program.",
@@ -1055,9 +1075,9 @@
       "open": "Watch the browser"
     },
     "codeOmitted": "(code shown on screen)",
-    "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
-    "pauseNotNow": "It can be paused only while your assistant is working."
+    "pauseNotNow": "It can be paused only while your assistant is working.",
+    "showMe": "Show me again"
   },
   "memory": {
     "tabs": {
@@ -3284,9 +3304,6 @@
   },
   "apps": {
     "installed": {
-      "title": "Your apps",
-      "intro": "Apps you installed for yourself. Their tools are available to Bragnan under your usual permissions.",
-      "empty": "No app installed yet. Pick one from the catalogue below.",
       "settings": "Settings",
       "enabled": "Enabled",
       "enabledHint": "When off, its tools and interface are unavailable; its data is kept.",
@@ -3300,33 +3317,23 @@
       "eraseData": "Also delete its data",
       "eraseDataHint": "Otherwise it is kept and comes back if you install the app again."
     },
-    "catalogue": {
-      "title": "Available on this instance",
-      "intro": "Apps your administrator added. Each one runs in a sandbox and only does what you accept.",
-      "empty": "Nothing else to install for now. Ask your administrator to add apps.",
-      "emptyAdmin": "Nothing else to install. Add a package below."
-    },
     "badges": {
       "blocked": "Blocked",
       "off": "Off",
-      "update": "Update",
-      "verified": "Verified publisher",
-      "unknownPublisher": "Unknown publisher",
-      "unsigned": "Unsigned",
-      "draft": "Your draft"
+      "draft": "Your draft",
+      "incompatible": "Needs another Bragnan",
+      "installed": "Installed",
+      "updateTo": "Update {version}",
+      "published": "Published",
+      "refused": "Not accepted",
+      "requests": "{count, plural, one {# request} other {# requests}}",
+      "yourVersion": "Your version"
     },
     "details": {
       "back": "All apps",
-      "backToApp": "Back to {name}",
       "open": "Open",
-      "install": "Install",
-      "author": "By",
-      "version": "Version",
-      "license": "License",
       "homepage": "Website",
       "blockedTitle": "Blocked by your administrator",
-      "screenshot": "Screenshot of {name}",
-      "canTitle": "What it can do",
       "canIntro": "Everything else is off: it cannot reach your files, memory, vault, other apps or any other website.",
       "tools": "Tools it adds"
     },
@@ -3334,12 +3341,6 @@
       "read": "reads",
       "write": "changes its data",
       "external": "acts outside"
-    },
-    "update": {
-      "title": "Version {version} is available",
-      "morePermissions": "It asks for more than the version you use: review before updating.",
-      "samePermissions": "It asks for nothing more than the version you use.",
-      "apply": "Review and update"
     },
     "review": {
       "intro": "This app will be able to:",
@@ -3406,12 +3407,6 @@
       "block": "Block",
       "blockedInfo": "Nobody can install or run this version until the block is lifted."
     },
-    "tabs": {
-      "apps": "Apps",
-      "drafts": "Drafts",
-      "skills": "Skills",
-      "publish": "Publish"
-    },
     "python": {
       "title": "Python apps",
       "intro": "Apps can be written in Python as well as JavaScript. Their runtime (about 21 MB) is downloaded from this version's release when you turn them on, checked, and deleted when you turn them off.",
@@ -3428,16 +3423,119 @@
     "badgesInfo": {
       "blocked": "Your administrator blocked this app: nobody can install or use it for now.",
       "off": "You turned it off: its tools and interface are unavailable, its data is kept.",
-      "update": "A newer version exists. Open the app to see what changes and update it.",
-      "verified": "Signed by a publisher this instance trusts, and not modified since.",
-      "unknownPublisher": "It is signed, but this instance does not know the publisher. Install it only if you trust where it comes from.",
-      "unsigned": "Nobody signed it, so where it comes from cannot be checked. Install it only if you trust it.",
-      "draft": "Your assistant wrote this app for you. Nobody else has this version."
+      "update": "A newer version exists. Update it from its card or its page.",
+      "draft": "Your assistant wrote this app for you. Nobody else has this version.",
+      "incompatible": "This version of Bragnan cannot run it. An update of Bragnan, or of the app, will make it available.",
+      "installed": "You installed it: its tools are available to Bragnan, only for you.",
+      "published": "The catalog's reviewers accepted it: everyone can find and install it.",
+      "refused": "The catalog's reviewers did not accept this version. Open the app to read why.",
+      "requests": "Members of this instance asked for this app. Installing it lets them use it.",
+      "yourVersion": "The version you use.",
+      "needsBragnan": "It needs Bragnan {range}."
     },
     "effectsInfo": {
       "read": "This tool only looks things up.",
       "write": "This tool changes the app’s own data, nothing else.",
       "external": "This tool acts outside the app, on a website or another service."
+    },
+    "search": "Search apps",
+    "category": "Category",
+    "allCategories": "All categories",
+    "filter": {
+      "all": "All",
+      "installed": "Installed",
+      "updates": "Updates"
+    },
+    "listLabel": "Apps",
+    "more": "Show more",
+    "catalogDown": "The app catalog cannot be reached",
+    "catalogDownBody": "Only the apps already on this instance are shown. Try again in a moment.",
+    "noCatalog": "No app catalog is set up on this instance: only its own apps are shown.",
+    "membersAsk": "Your administrators install new apps. Use Request on an app you need: they are notified.",
+    "empty": {
+      "all": "No app yet. Ask Bragnan to write one for you.",
+      "noCatalog": "No app on this instance yet, and no catalog is set up. Ask Bragnan to write one for you.",
+      "search": "No app matches this search.",
+      "installed": "You have not installed any app yet.",
+      "updates": "Your apps are up to date."
+    },
+    "openPage": "About {name}",
+    "byLine": "{author} · {version}",
+    "versionLine": "Version {version}",
+    "categoriesLabel": "Categories",
+    "categories": {
+      "productivity": "Productivity",
+      "communication": "Communication",
+      "writing": "Writing",
+      "finance": "Finance",
+      "shopping": "Shopping",
+      "health": "Health",
+      "home": "Home",
+      "travel": "Travel",
+      "learning": "Learning",
+      "media": "Media",
+      "developer": "Developer tools",
+      "data": "Data",
+      "utilities": "Utilities"
+    },
+    "actions": {
+      "install": "Install",
+      "update": "Update",
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "request": "Request",
+      "requested": "Requested",
+      "requestedWhy": "You asked your administrators for it: you will be notified when it is ready.",
+      "publish": "Publish",
+      "in_review": "In review",
+      "in_reviewWhy": "The catalog's reviewers are looking at this version. You will be notified of their decision."
+    },
+    "page": {
+      "gone": "This app is no longer available.",
+      "tabs": {
+        "about": "About",
+        "screenshotsCount": "Screenshots ({count})",
+        "versions": "Versions",
+        "permissions": "Permissions",
+        "settings": "Settings",
+        "draft": "Your draft",
+        "requests": "Requests",
+        "requestsCount": "Requests ({count})"
+      },
+      "screenshot": "Screenshot {n} of {name}",
+      "noVersions": "No version is listed.",
+      "noNotes": "No notes for this version.",
+      "updateAsks": "The update also asks to:",
+      "requestsIntro": "These members asked for this app. Installing it puts it on this instance and tells them; declining tells them too.",
+      "someone": "A member",
+      "decline": "Decline the requests",
+      "declined": "The requests were declined."
+    },
+    "toast": {
+      "enabled": "{name} is on.",
+      "disabled": "{name} is off. Its data is kept.",
+      "installed": "{name} {version} is installed.",
+      "updated": "{name} is now at version {version}."
+    },
+    "requestForm": {
+      "title": "Ask for {name}",
+      "intro": "Your administrators install new apps on this instance. They are notified of your request, and you are when they decide.",
+      "note": "Why you need it",
+      "noteHint": "Optional. Shown to your administrators.",
+      "send": "Send the request",
+      "sent": "Your administrators were asked for {name}."
+    },
+    "policy": {
+      "title": "Who installs apps",
+      "intro": "Administrators bring apps from the catalog onto this instance. Once an app is here, every member installs it for themselves; what one member does with it never reaches another.",
+      "members": "Members can install apps from the catalog too",
+      "membersHint": "Otherwise they ask you with Request, and you are notified.",
+      "used": "Members brought {used} of the {limit} apps they may add.",
+      "change": "Change the limit",
+      "limitTitle": "Apps members may add",
+      "limit": "Limit",
+      "limitHint": "How many different apps members may bring onto this instance, all together. New versions of an app already here do not count.",
+      "limitRange": "Enter a whole number from 0 to 1000."
     }
   },
   "skills": {
@@ -3515,57 +3613,6 @@
     "needs": "Give it a name, say when to use it and write its steps."
   },
   "registry": {
-    "title": "App registry",
-    "intro": "This instance serves a registry: people submit signed apps, administrators review them, and only approved versions enter the signed index other instances read.",
-    "counts": "{published, plural, =0 {Nothing published yet} one {# version published} other {# versions published}} · index {serial}",
-    "pendingCount": "{n, plural, one {# waiting for review} other {# waiting for review}}",
-    "configure": "Other instances read this registry with:",
-    "copy": "Copy",
-    "copied": "Copied",
-    "back": "All submissions",
-    "gone": "This submission does not exist or is not yours to see.",
-    "off": {
-      "title": "Publish an app",
-      "intro": "This instance does not serve an app registry.",
-      "submitElsewhere": "To publish an app, submit its signed package to an instance that serves a registry, from its Publish page or from your computer:",
-      "serve": "Administrators can serve a registry from this instance by setting BRAGNAN_REGISTRY_KEY (a key from `bragnan app keygen`) and BRAGNAN_REGISTRY_NAME."
-    },
-    "submit": {
-      "title": "Submit an app",
-      "intro": "A signed .bragnan package with screenshots, a licence and a link to its author or project. Automatic checks run at once; an administrator then reviews it.",
-      "choose": "Choose a package",
-      "none": "No package chosen",
-      "notes": "Notes for the reviewers",
-      "notesHint": "What changed, how to try it, why it needs its permissions.",
-      "send": "Submit for review",
-      "sent": "Submitted: it now waits for review.",
-      "checksFailed": "The automatic checks failed: see what to fix.",
-      "needs": "Choose a package first."
-    },
-    "mine": {
-      "title": "Your submissions",
-      "intro": "Their review status and the reviewers' answers.",
-      "empty": "You have not submitted anything yet."
-    },
-    "review": {
-      "title": "Review",
-      "intro": "Submissions waiting for a decision, and published versions you can remove.",
-      "empty": "Nothing to review."
-    },
-    "status": {
-      "pending": "Waiting for review",
-      "published": "Published",
-      "rejected": "Not published",
-      "withdrawn": "Withdrawn",
-      "unpublished": "Removed"
-    },
-    "reasonTitle": "Reason",
-    "notesTitle": "Notes from the submitter",
-    "approve": "Publish",
-    "reject": "Reject",
-    "unpublish": "Unpublish",
-    "withdraw": "Withdraw",
-    "publishedToast": "{name} is published.",
     "checks": {
       "title": "Automatic checks",
       "intro": "Run when it was submitted, and again before publishing. A warning needs a reviewer's attention; a failure blocks publication.",
@@ -3584,62 +3631,11 @@
         "size": "Size"
       }
     },
-    "permissionsTitle": "What it may do",
-    "permissionsSince": "New since {version} is marked.",
-    "permissionsFirst": "First version in this registry: every permission is new.",
-    "newBadge": "New",
-    "tools": "Tools: {list}",
-    "noPermissions": "No permissions.",
-    "screenshots": "Screenshots",
-    "screenshotAlt": "Screenshot of {name} ({path})",
-    "files": {
-      "title": "Files",
-      "intro": "Everything in the package (checksum {checksum}…). Documents open as text."
-    },
-    "rejectTitle": "Reject this submission",
-    "unpublishTitle": "Remove from the registry",
-    "rejectBody": "The submitter sees your reason and can submit a corrected package.",
-    "unpublishBody": "It leaves the index at once. Instances that already added it keep it until their administrators block it.",
-    "reason": "Reason",
-    "reasonHint": "Something the submitter can act on.",
-    "sources": {
-      "title": "Registries",
-      "intro": "App registries this instance reads. Refresh one to see its reviewed apps, then add a version to the catalogue.",
-      "none": "No registry is configured. Administrators list them in BRAGNAN_APP_REGISTRIES as '<URL>'|'<public key>'.",
-      "readAt": "read {date}",
-      "notRead": "not read yet",
-      "refresh": "Refresh",
-      "refreshed": "Registry read.",
-      "errors": {
-        "unreachable": "The registry could not be reached.",
-        "too_large": "The registry sent more than expected.",
-        "bad_signature": "The index signature does not match the configured key: nothing was changed.",
-        "invalid_index": "The registry index is invalid.",
-        "stale_index": "The registry sent an older index than the last one read: it was refused."
-      },
-      "empty": "This registry lists no apps.",
-      "appsOf": "Apps in {name}",
-      "inCatalogue": "In the catalogue",
-      "add": "Add to catalogue",
-      "added": "{name} added to the catalogue.",
-      "noPermissions": "No permissions",
-      "inCatalogueInfo": "People on this instance can already install it, under Apps."
-    },
-    "checksFailed": "An automatic check failed: it must be fixed before this can be published.",
     "checksInfo": {
       "pass": "Nothing to report.",
       "warn": "A reviewer should look at this before publishing.",
       "fail": "This must be fixed before the app can be published."
-    },
-    "statusInfo": {
-      "pending": "A reviewer of this registry has to look at it before it is published.",
-      "published": "Instances that follow this registry can install it.",
-      "rejected": "A reviewer refused it. The reason is in the submission.",
-      "withdrawn": "The person who sent it took it back.",
-      "unpublished": "It was published, then taken out of the registry."
-    },
-    "newInfo": "The version published before did not ask for this.",
-    "needsReason": "Write the reason first: the submitter reads it."
+    }
   },
   "mail": {
     "title": "Email accounts",
@@ -4075,11 +4071,7 @@
     "manageModels": "Voice models of this server"
   },
   "drafts": {
-    "title": "Apps your assistant wrote",
-    "intro": "Ask your assistant to make an app: it writes the code, tests it in the sandbox and takes screenshots. You decide whether to install it for yourself or to publish it.",
-    "empty": "No drafts yet. Ask your assistant, for example: “Make me an app to track my reading.”",
     "untitled": "Untitled app",
-    "line": "{id} · revision {revision} · {when}",
     "detailLine": "{id} {version} · revision {revision}",
     "status": {
       "built": "Built and tested",
@@ -4101,7 +4093,6 @@
       "title": "Looks like a secret",
       "body": "These lines look like a key or a password, so this app cannot be published: {lines}. Ask your assistant to remove them; an app asks for its keys when it is installed."
     },
-    "submitted": "Submitted to the registry: follow its review under Publish.",
     "deleteTitle": "Delete {name}?",
     "deleteBody": "The draft and its builds are deleted. If you installed it, the app stays installed.",
     "build": {
@@ -4126,7 +4117,7 @@
       "empty": "No files yet."
     },
     "publishTitle": "Publish {name}?",
-    "publishIntro": "The app is signed with your publisher key and sent to this instance's registry. Its administrators review it before anyone else can install it.",
+    "publishIntro": "The app is signed with this instance's key and sent to the app catalog. Its reviewers look at it before anyone else can install it; you are notified of their decision.",
     "notes": "Notes for the reviewers",
     "notesHint": "What the app does and how to try it.",
     "reviewed": "I have read its {files} files: they hold no secret and nothing private, and I want to publish it.",
@@ -4137,7 +4128,9 @@
       "failed": "The build or its tests failed. Ask your assistant to fix it.",
       "notBuilt": "The latest changes were not built yet. Ask your assistant to build and test them."
     },
-    "needsReviewed": "Tick the box above to say you looked at it first."
+    "needsReviewed": "Tick the box above to say you looked at it first.",
+    "publishSent": "{name} was sent to the catalog's reviewers.",
+    "modalTitle": "An app Bragnan wrote for you"
   },
   "demo": {
     "badge": "Demo",

@@ -2,7 +2,7 @@
 
 A skill is a procedure Bragnan follows when it fits your request: "my Friday review", "how I file a
 receipt", "make the monthly report from this CSV". You write it once, or Bragnan proposes one, or
-you import one somebody shared. Skills live in **Apps → Skills**.
+you import one somebody shared. Skills have their own place in the menu: **Skills**.
 
 A skill never gives Bragnan more permissions. Every action it leads to still goes through your
 rules and approvals (My Bragnan → Permissions).
