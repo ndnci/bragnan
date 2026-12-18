@@ -36,9 +36,18 @@
       "humanControl": "Du hast die Kontrolle",
       "offline": "Offline — verbinde neu",
       "error": "Etwas ist schiefgelaufen",
-      "success": "Erledigt"
+      "success": "Erledigt",
+      "unconfigured": "Kein Modell verbunden"
     },
-    "approvals": "{count, plural, one {# Aktion wartet auf deine Antwort} other {# Aktionen warten auf deine Antwort}}"
+    "approvals": "{count, plural, one {# Aktion wartet auf deine Antwort} other {# Aktionen warten auf deine Antwort}}",
+    "speech": {
+      "noModel": "Ich brauche ein Modell zum Denken. Verbinde eines, dann kann ich dir antworten.",
+      "connect": "Modell verbinden",
+      "approvals": "{count, plural, one {Eine Aktion wartet auf deine Antwort.} other {# Aktionen warten auf deine Antwort.}}",
+      "see": "Ansehen",
+      "dismiss": "Diese Nachricht ausblenden",
+      "label": "Bragnan sagt"
+    }
   },
   "menu": {
     "open": "Menü öffnen",
@@ -172,7 +181,8 @@
     "model": "Modell wählen",
     "modelOffInstance": "Ein Administrator hat die Modellwahl ausgeschaltet.",
     "modelOffHere": "Die Eigentümer dieses Bereichs haben die Modellwahl für die Arbeit hier ausgeschaltet.",
-    "modelLoading": "Die wählbaren Modelle werden geladen…"
+    "modelLoading": "Die wählbaren Modelle werden geladen…",
+    "connect": "Modell verbinden"
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -411,6 +421,17 @@
             "connected": "OpenRouter ist verbunden. Der Schlüssel ist verschlüsselt gespeichert."
           }
         }
+      },
+      "guide": {
+        "choose": "Wähle den Dienst, dessen Modelle du nutzen möchtest.",
+        "key": "Erstelle auf seiner Website einen API-Schlüssel und füge ihn hier ein.",
+        "keyOwn": "Starte deinen Modellserver und gib seine Adresse an.",
+        "keyOffline": "Nichts einzurichten: Dieses Modell läuft offline.",
+        "check": "Bragnan prüft die Verbindung vor dem Speichern.",
+        "keyLink": "Schlüssel auf der Website von {provider} holen",
+        "testAndSave": "Testen und speichern",
+        "anyway": "Trotzdem speichern",
+        "anywayHelp": "Vielleicht ist dein Server nur ausgeschaltet: Du kannst ihn jetzt speichern und später testen."
       }
     },
     "permissions": {
@@ -1009,7 +1030,10 @@
       "model_unavailable": "Der Anbieter dieses Modells kann nicht mehr verwendet werden.",
       "model_unknown": "Dieser Anbieter bietet dieses Modell nicht an.",
       "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell.",
-      "personal": "Ein persönlicher Bereich folgt der Einstellung der Instanz."
+      "personal": "Ein persönlicher Bereich folgt der Einstellung der Instanz.",
+      "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
+      "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
+      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },

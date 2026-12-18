@@ -485,6 +485,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::voice::benchmark),
         )
         .route("/providers/catalog", get(routes::providers::catalog_list))
+        .route("/providers/test", post(routes::providers::test))
         .route("/providers/subscriptions", get(routes::subscriptions::info))
         .route(
             "/providers/chatgpt/sign-in",

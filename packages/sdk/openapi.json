@@ -15921,6 +15921,57 @@
         }
       }
     },
+    "/api/v1/providers/test": {
+      "post": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "Tests a provider's settings without saving anything: its model list is fetched with the key\ngiven. Refused with the field errors of `createProvider`.",
+        "operationId": "testProvider",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProviderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModelDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/providers/{id}": {
       "delete": {
         "tags": [
@@ -26619,6 +26670,13 @@
               "null"
             ]
           },
+          "key_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The vendor's page where an API key is made."
+          },
           "kind": {
             "type": "string",
             "description": "Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`)."
@@ -27561,6 +27619,10 @@
           "shared": {
             "type": "boolean",
             "description": "Share with every user of the instance (administrators only)."
+          },
+          "skip_test": {
+            "type": "boolean",
+            "description": "Save without reaching the provider first: only for a server of your own (`ollama`,\n`openai_compatible`), which may be switched off for now. Every other key is tested."
           }
         }
       },
@@ -39151,6 +39213,10 @@
               "null"
             ],
             "description": "Share with every user of the instance, or take it back as your own (administrators only).\nTaking it back is refused with a code on `shared`: `managed`, `memory_search` or\n`private_address`."
+          },
+          "skip_test": {
+            "type": "boolean",
+            "description": "Save a new key or address without reaching the provider first (a server of your own only)."
           }
         }
       },

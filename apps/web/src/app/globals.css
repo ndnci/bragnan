@@ -316,6 +316,97 @@ html:root[data-mantine-color-scheme] {
   }
 }
 
+/*
+ * What the sphere says (components/sphere/SphereSpeech.tsx): a bubble beside it with a tail pointing
+ * at it, edged in the colour the sphere shows. Under the sphere on narrow screens.
+ */
+.speech {
+  --tone: var(--accent);
+  position: absolute;
+  z-index: 4;
+  left: calc(80.5% + 14px);
+  top: 50%;
+  width: max-content;
+  max-width: min(270px, 34vw);
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow:
+    0 10px 34px #0004,
+    0 0 22px color-mix(in srgb, var(--tone) 16%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  transform: translateY(-50%);
+  transform-origin: left center;
+  animation: speech-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.speech[data-tone="danger"] {
+  --tone: var(--danger);
+}
+.speech[data-tone="warn"] {
+  --tone: var(--warn);
+}
+/* The tail: a square turned on its corner, sharing the bubble's edge on its two outer sides. */
+.speech::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border: inherit;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-radius: 0 0 0 3px;
+  background: inherit;
+  backdrop-filter: none;
+  transform: rotate(45deg);
+}
+@keyframes speech-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-8px) scale(0.94);
+  }
+}
+@media (max-width: 899px) {
+  /* Under the sphere, the bubble stands where the greeting and the state line were: it says more. */
+  main:has(.speech) > h1,
+  main:has(.speech) > [role="status"] {
+    visibility: hidden;
+  }
+  .speech {
+    left: 50%;
+    top: calc(80.5% + 10px);
+    max-width: min(300px, 86vw);
+    transform: translateX(-50%);
+    transform-origin: center top;
+    text-align: center;
+  }
+  .speech > div {
+    justify-content: center;
+  }
+  .speech::before {
+    left: calc(50% - 6px);
+    top: -7px;
+    border: inherit;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 3px 0 0 0;
+  }
+  @keyframes speech-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-6px) scale(0.94);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speech {
+    animation: none;
+  }
+}
+
 /* A disabled control swallows the pointer: its wrapper (components/Explain.tsx) takes it instead. */
 [data-disabled-reason] {
   cursor: not-allowed;

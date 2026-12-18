@@ -36,9 +36,18 @@
       "humanControl": "Tienes el control",
       "offline": "Sin conexión — reconectando",
       "error": "Algo salió mal",
-      "success": "Hecho"
+      "success": "Hecho",
+      "unconfigured": "Ningún modelo conectado"
     },
-    "approvals": "{count, plural, one {# acción espera tu respuesta} other {# acciones esperan tu respuesta}}"
+    "approvals": "{count, plural, one {# acción espera tu respuesta} other {# acciones esperan tu respuesta}}",
+    "speech": {
+      "noModel": "Necesito un modelo para pensar. Conecta uno y podré responderte.",
+      "connect": "Conectar un modelo",
+      "approvals": "{count, plural, one {Una acción espera tu respuesta.} other {# acciones esperan tu respuesta.}}",
+      "see": "Ver",
+      "dismiss": "Ocultar este mensaje",
+      "label": "Bragnan dice"
+    }
   },
   "menu": {
     "open": "Abrir menú",
@@ -172,7 +181,8 @@
     "model": "Elegir un modelo",
     "modelOffInstance": "Un administrador desactivó la elección del modelo.",
     "modelOffHere": "Los propietarios de este espacio desactivaron la elección del modelo para el trabajo aquí.",
-    "modelLoading": "Cargando los modelos que puedes elegir…"
+    "modelLoading": "Cargando los modelos que puedes elegir…",
+    "connect": "Conectar un modelo"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -411,6 +421,17 @@
             "connected": "OpenRouter conectado. Su clave se guarda cifrada."
           }
         }
+      },
+      "guide": {
+        "choose": "Elige el servicio cuyos modelos quieres usar.",
+        "key": "Crea una clave de API en su sitio y pégala aquí.",
+        "keyOwn": "Inicia tu servidor de modelos e indica su dirección.",
+        "keyOffline": "Nada que configurar: este modelo funciona sin conexión.",
+        "check": "Bragnan comprueba la conexión antes de guardar.",
+        "keyLink": "Obtener una clave en el sitio de {provider}",
+        "testAndSave": "Probar y guardar",
+        "anyway": "Guardar de todos modos",
+        "anywayHelp": "Puede que tu servidor solo esté apagado: puedes guardarlo ahora y probarlo más tarde."
       }
     },
     "permissions": {
@@ -1009,7 +1030,10 @@
       "model_unavailable": "El proveedor de este modelo ya no se puede usar.",
       "model_unknown": "Este proveedor no ofrece este modelo.",
       "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo.",
-      "personal": "Un espacio personal sigue el ajuste de la instancia."
+      "personal": "Un espacio personal sigue el ajuste de la instancia.",
+      "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
+      "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
+      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },

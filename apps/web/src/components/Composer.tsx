@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Menu, Progress, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/core";
 import {
   IconArrowUp,
   IconCheck,
@@ -67,6 +67,11 @@ export interface ComposerProps {
   onSteer?: (text: string) => void;
   /** Reopens a past request (the history button is shown when given). */
   onOpenRecent?: (r: RecentRequest) => void;
+  /**
+   * Called instead of sending while no model is connected (`canSend` false): what was written
+   * stays. Without it, sending is disabled until one is.
+   */
+  onUnavailable?: () => void;
 }
 
 export function Composer({
@@ -79,6 +84,7 @@ export function Composer({
   onStop,
   onSteer,
   onOpenRecent,
+  onUnavailable,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const [text, setText] = useState("");
@@ -234,8 +240,11 @@ export function Composer({
       }
       const { items } = l.draft;
       const over = overOf(text, items);
-      if (!l.canSend || !onSend || (!text && items.length === 0) || over.characters || over.files)
+      if (!l.canSend) {
+        if (onUnavailable && (text || items.length > 0)) onUnavailable();
         return false;
+      }
+      if (!onSend || (!text && items.length === 0) || over.characters || over.files) return false;
       const now = new Date();
       const files = items.map((i) => ({ file: i.file, name: uploadName(i, now), label: i.label }));
       setText("");
@@ -256,7 +265,7 @@ export function Composer({
       });
       return true;
     },
-    [onSend, onSteer, overOf, see, uploading],
+    [onSend, onSteer, onUnavailable, overOf, see, uploading],
   );
 
   /** What was said: sent at once in a conversation, otherwise left to read over. */
@@ -294,6 +303,7 @@ export function Composer({
   };
 
   const empty = !text.trim() && draft.items.length === 0;
+  const blocked = !canSend && !onUnavailable;
   const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   const problem =
     over.files > 0
@@ -557,20 +567,32 @@ export function Composer({
               <StopButton onStop={onStop} />
             </>
           ) : (
-            <DisabledReason reason={!canSend ? t("unavailable") : empty ? t("empty") : problem}>
+            <DisabledReason reason={blocked ? t("unavailable") : empty ? t("empty") : problem}>
               <ActionIcon
                 type="submit"
                 size={38}
                 radius={13}
                 aria-label={t("send")}
-                disabled={!canSend || empty || problem !== null}
+                disabled={blocked || empty || problem !== null}
               >
                 <IconArrowUp size={20} stroke={1.8} />
               </ActionIcon>
             </DisabledReason>
           )}
         </div>
-        {!canSend && <p className="px-2 pt-1 text-[11px] text-muted">{t("unavailable")}</p>}
+        {!canSend && (
+          <p className="m-0 px-2 pt-1 text-[11px] text-muted">
+            {t("unavailable")}
+            {onUnavailable && (
+              <>
+                {" "}
+                <Anchor component="button" type="button" size="11px" onClick={onUnavailable}>
+                  {t("connect")}
+                </Anchor>
+              </>
+            )}
+          </p>
+        )}
       </form>
       <ModelPicker place={place} />
     </div>

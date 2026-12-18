@@ -36,9 +36,18 @@
       "humanControl": "Hai il controllo",
       "offline": "Offline — riconnessione",
       "error": "Qualcosa è andato storto",
-      "success": "Fatto"
+      "success": "Fatto",
+      "unconfigured": "Nessun modello collegato"
     },
-    "approvals": "{count, plural, one {# azione attende la tua risposta} other {# azioni attendono la tua risposta}}"
+    "approvals": "{count, plural, one {# azione attende la tua risposta} other {# azioni attendono la tua risposta}}",
+    "speech": {
+      "noModel": "Mi serve un modello per pensare. Collegane uno e potrò risponderti.",
+      "connect": "Collega un modello",
+      "approvals": "{count, plural, one {Un’azione attende la tua risposta.} other {# azioni attendono la tua risposta.}}",
+      "see": "Vedi",
+      "dismiss": "Nascondi questo messaggio",
+      "label": "Bragnan dice"
+    }
   },
   "menu": {
     "open": "Apri il menu",
@@ -172,7 +181,8 @@
     "model": "Scegli un modello",
     "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
     "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
-    "modelLoading": "Caricamento dei modelli che puoi scegliere…"
+    "modelLoading": "Caricamento dei modelli che puoi scegliere…",
+    "connect": "Collega un modello"
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -411,6 +421,17 @@
             "connected": "OpenRouter collegato. La sua chiave è salvata cifrata."
           }
         }
+      },
+      "guide": {
+        "choose": "Scegli il servizio di cui vuoi usare i modelli.",
+        "key": "Crea una chiave API sul suo sito, poi incollala qui.",
+        "keyOwn": "Avvia il tuo server di modelli e indica il suo indirizzo.",
+        "keyOffline": "Niente da configurare: questo modello funziona offline.",
+        "check": "Bragnan verifica la connessione prima di salvare.",
+        "keyLink": "Ottieni una chiave sul sito di {provider}",
+        "testAndSave": "Verifica e salva",
+        "anyway": "Salva comunque",
+        "anywayHelp": "Forse il tuo server è solo spento: puoi salvarlo ora e verificarlo più tardi."
       }
     },
     "permissions": {
@@ -1009,7 +1030,10 @@
       "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
       "model_unknown": "Questo fornitore non offre questo modello.",
       "kept_model_cleared": "Il modello scelto per ogni messaggio non può più essere usato, quindi la scelta è stata rimossa. Invia di nuovo il messaggio: le tue impostazioni scelgono il modello.",
-      "personal": "Uno spazio personale segue l'impostazione dell'istanza."
+      "personal": "Uno spazio personale segue l'impostazione dell'istanza.",
+      "key_rejected": "Il fornitore ha rifiutato questa chiave. Verifica che sia copiata per intero e ancora attiva.",
+      "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
+      "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },

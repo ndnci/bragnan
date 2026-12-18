@@ -3,7 +3,7 @@
 import { Anchor, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconExternalLink, IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
-import type { Schemas } from "@bragnan/sdk";
+import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import {
@@ -154,21 +154,24 @@ function ProviderList({
 function AddBar({ intro, share = false }: { intro: string; share?: boolean }) {
   const t = useTranslations("settings.models");
   const catalog = useProviderCatalog();
-  const refresh = useRefreshModels();
   const update = useUpdateProvider();
   const notify = useNotify();
   const [adding, setAdding] = useState(false);
-
-  // Test right away so the user can pick a model; failures are reported, not hidden.
-  const added = (p: Provider) => {
+  // Asked for from the sphere or the composer, when no model is connected.
+  const asked = useUi((s) => s.addProviderOpen);
+  const setAsked = useUi((s) => s.setAddProviderOpen);
+  const close = () => {
     setAdding(false);
+    setAsked(false);
+  };
+
+  // The key was tested before it was saved: its first model answers until another is chosen.
+  const added = (p: Provider) => {
+    close();
     notify.saved();
-    refresh.mutate(p.id, {
-      onSuccess: (models) => {
-        if (models[0]) update.mutate({ id: p.id, body: { default_model: models[0].id } });
-      },
-      onError: notify.error,
-    });
+    if (!p.default_model && p.models[0]) {
+      update.mutate({ id: p.id, body: { default_model: p.models[0].id } }, { onError: notify.error });
+    }
   };
 
   return (
@@ -181,13 +184,8 @@ function AddBar({ intro, share = false }: { intro: string; share?: boolean }) {
       >
         {t("add")}
       </Button>
-      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
-        <AddProvider
-          catalog={catalog.data ?? []}
-          share={share}
-          onAdded={added}
-          onCancel={() => setAdding(false)}
-        />
+      <FormModal opened={adding || asked} onClose={close} title={t("add")}>
+        <AddProvider catalog={catalog.data ?? []} share={share} onAdded={added} onCancel={close} />
       </FormModal>
     </div>
   );
@@ -516,6 +514,11 @@ function ReplaceKey({ id, onDone }: { id: string; onDone: () => void }) {
   );
 }
 
+/** Codes of the field errors in `err`, as the server sent them. */
+function fieldCodes(err: unknown): string[] {
+  return err instanceof ApiError ? err.fields.map((f) => f.code) : [];
+}
+
 function AddProvider({
   catalog,
   share,
@@ -541,9 +544,11 @@ function AddProvider({
   const entry = catalog.find((c) => c.kind === kind);
   const isAdmin = me.data?.user.is_instance_admin ?? false;
   const errors = fieldErrors(create.error, tAll);
+  // A server of one's own may be switched off for now: it can be saved without an answer.
+  const ownServer = Boolean(entry && !entry.requires_key && entry.kind !== "fake");
+  const offerAnyway = ownServer && fieldCodes(create.error).includes("provider_unreachable");
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const save = (skipTest: boolean) => {
     if (!entry) return;
     create.mutate(
       {
@@ -553,13 +558,19 @@ function AddProvider({
         base_url: entry.custom_base_url && baseUrl.trim() ? baseUrl.trim() : undefined,
         shared,
         allow_private: shared && allowPrivate,
+        skip_test: skipTest,
       },
       { onSuccess: onAdded },
     );
   };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    save(false);
+  };
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3" aria-label={t("add")}>
+      <SetupSteps entry={entry} />
       {catalog.some((c) => c.unavailable === "dev_vm_only") && (
         <p className="m-0 text-sm text-muted">{t("devVmOnly")}</p>
       )}
@@ -576,6 +587,7 @@ function AddProvider({
         value={kind}
         onChange={(v) => {
           setKind(v);
+          create.reset();
           setAllowPrivate(Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin);
           setShared(share || (Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin));
         }}
@@ -595,6 +607,14 @@ function AddProvider({
           {entry.requires_key && (
             <PasswordInput
               label={t("apiKey")}
+              description={
+                entry.key_url && (
+                  <Anchor href={entry.key_url} target="_blank" rel="noreferrer" size="xs">
+                    {t("guide.keyLink", { provider: entry.label })}
+                    <IconExternalLink size={12} aria-hidden="true" className="ml-1 inline align-[-1px]" />
+                  </Anchor>
+                )
+              }
               required
               autoComplete="off"
               value={apiKey}
@@ -638,13 +658,41 @@ function AddProvider({
               {errorMessage(create.error, tAll)}
             </p>
           )}
+          {offerAnyway && <p className="m-0 text-xs text-muted">{t("guide.anywayHelp")}</p>}
         </>
       )}
       <FormActions onCancel={onCancel}>
+        {offerAnyway && (
+          <Button variant="default" onClick={() => save(true)} loading={create.isPending}>
+            {t("guide.anyway")}
+          </Button>
+        )}
         <SubmitButton disabled={!entry} loading={create.isPending}>
-          {t("save")}
+          {t("guide.testAndSave")}
         </SubmitButton>
       </FormActions>
     </form>
+  );
+}
+
+/** Three steps above the form: what to choose, where to get a key, and that it is checked first. */
+function SetupSteps({ entry }: { entry?: CatalogEntry }) {
+  const t = useTranslations("settings.models.guide");
+  const key = !entry ? "key" : entry.kind === "fake" ? "keyOffline" : entry.requires_key ? "key" : "keyOwn";
+  const steps = [t("choose"), t(key), t("check")];
+  return (
+    <ol className="m-0 flex list-none flex-col gap-1.5 rounded-xl border border-line bg-surface-2/60 p-3 text-[13px]">
+      {steps.map((step, i) => (
+        <li key={i} className="flex items-start gap-2.5">
+          <span
+            aria-hidden="true"
+            className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-[11px] font-semibold text-accent"
+          >
+            {i + 1}
+          </span>
+          <span className="pt-px">{step}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

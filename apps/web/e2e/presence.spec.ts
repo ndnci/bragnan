@@ -318,7 +318,7 @@ test("models: add a provider, test it and pick its model", async () => {
   const adding = page.getByRole("dialog", { name: "Add a provider" });
   await adding.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await adding.getByRole("button", { name: "Add provider" }).click();
+  await adding.getByRole("button", { name: "Test and save" }).click();
   await expect(adding).toHaveCount(0);
   const card = page.getByRole("listitem", { name: "Offline test model" });
   await expect(card).toBeVisible();

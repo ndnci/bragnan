@@ -489,6 +489,7 @@ use crate::{error, routes};
         routes::providers::catalog_list,
         routes::providers::list,
         routes::providers::create,
+        routes::providers::test,
         routes::providers::update,
         routes::providers::sharing,
         routes::providers::delete,

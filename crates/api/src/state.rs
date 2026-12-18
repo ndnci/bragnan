@@ -61,6 +61,9 @@ pub struct AppState {
     pub manager: Option<bragnan_manager::ManagerClient>,
     /// Addresses on the instance's own domain, through Relaynest (ADR-0074).
     pub addresses: bragnan_addresses::Addresses,
+    /// Where keys for the vendors' own APIs (OpenAI, Anthropic...) are tested instead: a stand-in
+    /// service on loopback, set only by tests. `None` in every running instance.
+    pub model_stand_in: Option<String>,
 }
 
 impl AppState {
@@ -119,6 +122,7 @@ impl AppState {
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
             addresses: bragnan_addresses::Addresses::from_config(&cfg),
+            model_stand_in: None,
             embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
             drives,
             files,
