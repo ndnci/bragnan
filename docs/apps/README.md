@@ -5,7 +5,8 @@ WebAssembly module in a sandbox: no files, no shell, no network except the hosts
 access to the main database, the vault, memory or other apps. Each person installs apps for
 themselves and approves what each one may do.
 
-Design and security model: [ADR-0018](../architecture/adr/0018-apps.md).
+Design and security model: [ADR-0018](../architecture/adr/0018-apps.md). The Apps screen, the
+package format 2 and the app catalog: [ADR-0065](../architecture/adr/0065-apps-catalog-and-package-format-2.md).
 
 | Page                         | What it covers                                                |
 | ---------------------------- | ------------------------------------------------------------- |
@@ -15,6 +16,7 @@ Design and security model: [ADR-0018](../architecture/adr/0018-apps.md).
 | [Manifest](manifest.md)      | Every field of `manifest.json` and the limits                 |
 | [Host ABI](abi.md)           | The WebAssembly interface, for languages other than Rust      |
 | [Interfaces](interfaces.md)  | Pages shown inside Bragnan and the `bragnan-app.js` bridge    |
+| [The app catalog](registry.md) | Finding, installing and publishing apps                     |
 
 ## Start from an example
 
@@ -122,15 +124,28 @@ bragnan app package app --out my-app.bragnan --key publisher.key
 ```
 
 Admins trust a publisher by adding its public key to `BRAGNAN_APP_PUBLISHER_KEYS`. Publishing
-to a registry also needs `bragnan app validate app --publish` to pass (a screenshot and a
-homepage or author link). See [Registries](registry.md) to publish an app to many instances.
+to the app catalog needs format 2 (a `README.md`, `bragnan`, one to three `categories`, see
+[Manifest](manifest.md#format-2)) and `bragnan app validate app --publish` to pass (a screenshot
+and a homepage or author link). See [The app catalog](registry.md).
 
 ## Install
 
-An admin adds the package (Apps → Python apps, or `bragnan app add my-app.bragnan --admin <email>`).
-Then each person installs it for themselves, after reviewing what it may do. An update that asks
-for more (a new host, a secret, a write tool) waits until the person accepts it; they can roll
-back to the previous version, and admins can block an app, a version or a publisher at any time.
+Everything is in **Apps**: one card per app, whether it is installed, on this instance, in the
+catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
+Request, Publish). Search, a category and the Installed and Updates filters narrow the list; a
+card opens the app's page (README, screenshots, versions and what changed, permissions, and its
+settings once installed).
+
+Each person installs an app for themselves, after reviewing what it may do; what one person
+installs, stores or enters never reaches another. An update that asks for more (a new host, a
+secret, a write tool) waits until the person accepts it; they can roll back to the previous
+version, and admins can block an app, a version or a publisher at any time.
+
+Only administrators bring an app onto the instance by default (from the catalog, or a package
+added in **Administration → Apps**, or `bragnan app add my-app.bragnan --admin <email>`). Members
+press **Request** instead: the administrators are notified, and the member is told when the app
+is ready. Administration → Apps can let members install from the catalog too, up to a number of
+apps for the workspace.
 
 
 ## Ask your assistant
@@ -145,13 +160,16 @@ You can ask your assistant for an app instead (design:
 2. It builds the draft in seconds: it checks the script, runs the tests on an empty database
    with no network, then takes screenshots of the interface when the sandbox has a browser and
    runs the registry's checks. It reads the report and fixes the draft until everything passes.
-3. **Apps → Drafts** shows each draft with its files, test output, screenshots and checks. *Install
-   for me* installs it for you alone, as a version like `1.0.0-draft.3`, after the usual
-   permission review; the assistant can offer this too, and asks you each time.
-4. *Publish…* submits it to this instance's registry, signed with your own publisher key (made the
-   first time and kept sealed in the vault). You confirm that you read its files; administrators
-   then review it. A draft whose lines look like a key or a password cannot be published. *Download
-   signed* gives the package, to submit elsewhere.
+3. Each draft has a card in **Apps**; its page has a *Your draft* tab with its files, test output,
+   screenshots and checks. *Install* installs it for you alone, as a version like
+   `1.0.0-draft.3`, after the usual permission review; the assistant can offer this too, and asks
+   you each time.
+4. *Publish* sends it to the app catalog, signed with this instance's key, once you confirm that
+   you read its files; the catalog's reviewers accept or refuse it and you are told. A draft whose
+   lines look like a key or a password cannot be published. *Download signed* gives the package.
+
+Before writing an app, the assistant looks in the catalog: when a published app already does
+what you need, it offers to install that one instead (with your approval).
 
 If you ask for an app in Rust, the assistant writes the tools in Rust with their unit tests and
 builds them in the sandbox: `cargo test`, then the WebAssembly module. This needs **Apps in

@@ -1,4 +1,4 @@
-import type { App, AppVersion } from "@/lib/api";
+import type { App } from "@/lib/api";
 
 type Localized = Record<string, string>;
 
@@ -9,6 +9,14 @@ export function localized(text: Localized, locale: string): string {
 
 type T = (key: string, values?: Record<string, string | number>) => string;
 
+/** What names the tools of a permission list: a version of an app, or an app's page. */
+export type ToolTitles = { tools: { name: string; title: Localized }[] };
+
+/** The tool titles of an app's page, keyed by tool name. */
+export function toolsOf(titles: Record<string, Localized>): ToolTitles {
+  return { tools: Object.entries(titles).map(([name, title]) => ({ name, title })) };
+}
+
 /**
  * One permission as people read it. `version` gives tool titles; `secretLabels` the labels of
  * secrets when known.
@@ -17,7 +25,7 @@ export function describePermission(
   permission: string,
   t: T,
   locale: string,
-  version?: AppVersion,
+  version?: ToolTitles,
   secretLabels?: Record<string, string>,
 ): string {
   const [kind, a, b] = permission.split(":");

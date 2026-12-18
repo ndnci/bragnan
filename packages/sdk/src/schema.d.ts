@@ -185,6 +185,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/apps/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppInstallPolicy"];
+        put: operations["setAppInstallPolicy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/apps/python": {
         parameters: {
             query?: never;
@@ -243,6 +259,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["refreshAppRegistry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/apps/store/{app_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["declineAppRequests"];
         delete?: never;
         options?: never;
         head?: never;
@@ -979,6 +1011,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/drafts/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publishAppDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/drafts/{id}/screenshots/{name}": {
         parameters: {
             query?: never;
@@ -1037,6 +1085,118 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["installApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/publications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAppPublications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAppStore"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppStoreMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store/{app_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppStorePage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store/{app_id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installFromAppStore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store/{app_id}/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/store/{app_id}/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["updateFromAppStore"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6711,6 +6871,12 @@ export interface components {
             /** @description What to show in the confirmation, when asked. */
             title?: string | null;
         };
+        AppCatalogState: {
+            /** @description A catalog is configured for this instance. */
+            configured: boolean;
+            /** @description Why it could not be read just now: `unreachable`, `too_large`, `invalid_response`... */
+            error?: string | null;
+        };
         AppDraft: {
             app_id?: string | null;
             build?: components["schemas"]["AppDraftBuild"] | null;
@@ -6806,6 +6972,55 @@ export interface components {
             update?: components["schemas"]["AppUpdate"] | null;
             version: string;
         };
+        AppInstallPolicy: {
+            admin: boolean;
+            /** @description The caller may bring one more app from the catalog now. */
+            may_install: boolean;
+            /**
+             * Format: int32
+             * @description How many they brought.
+             */
+            member_apps: number;
+            /**
+             * Format: int32
+             * @description How many apps the members of this workspace may bring.
+             */
+            member_limit: number;
+            /** @description Members may install apps the instance does not have yet. */
+            members_install: boolean;
+        };
+        AppInstallPolicyBody: {
+            /**
+             * Format: int32
+             * @description 0 to 1000.
+             */
+            member_limit: number;
+            members_install: boolean;
+        };
+        AppPublication: {
+            app_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            draft_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description Why the catalog's reviewers refused it. */
+            reason?: string | null;
+            /** @description `pending`, `accepted` or `refused`. */
+            status: string;
+            version: string;
+        };
+        AppPublishBody: {
+            /** @description The person read the draft's files and wants it public once reviewed. */
+            confirm: boolean;
+            /** @description For the catalog's reviewers: what the app does and how to try it. */
+            notes?: string;
+        };
+        AppRequestBody: {
+            /** @description Why the member needs it (shown to the administrators). */
+            note?: string;
+        };
         AppSecret: {
             label: {
                 [key: string]: string;
@@ -6815,6 +7030,111 @@ export interface components {
         };
         AppSecretBody: {
             value: string;
+        };
+        AppStore: {
+            catalog: components["schemas"]["AppCatalogState"];
+            /** @description The category codes, in display order. */
+            categories: string[];
+            items: components["schemas"]["AppStoreItem"][];
+            /** @description The catalog has more results on the next page. */
+            more: boolean;
+            /** Format: int32 */
+            page: number;
+            policy: components["schemas"]["AppInstallPolicy"];
+        };
+        AppStoreInstallBody: {
+            /** @description The permission list the person saw and accepted. */
+            accepted_permissions: string[];
+        };
+        AppStoreItem: {
+            /** @description What the caller can do, the main action first. */
+            actions: string[];
+            app_id: string;
+            author: string;
+            /** @description Why the instance blocked it. */
+            blocked?: string | null;
+            /** @description Up to three category codes. */
+            categories: string[];
+            /** @description This Bragnan can run it. */
+            compatible: boolean;
+            description: {
+                [key: string]: string;
+            };
+            /**
+             * Format: uuid
+             * @description One of the caller's drafts, when the app is theirs.
+             */
+            draft_id?: string | null;
+            enabled: boolean;
+            /** @description Where the browser loads the icon from, on this instance. */
+            icon_url?: string | null;
+            /** @description The version the caller installed. */
+            installed?: string | null;
+            /** @description `app` (other kinds are listed by later versions). */
+            kind: string;
+            name: {
+                [key: string]: string;
+            };
+            /** @description A version of this app is on the instance. */
+            on_instance: boolean;
+            /** @description Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`. */
+            publication?: string | null;
+            /** @description The caller asked the administrators for it. */
+            requested: boolean;
+            /**
+             * Format: int64
+             * @description How many members asked for it (administrators only).
+             */
+            requests: number;
+            /** @description The version an update would bring. */
+            update?: string | null;
+            /** @description The newest version known (installed, on the instance or in the catalog). */
+            version: string;
+        };
+        AppStorePage: {
+            author_url?: string | null;
+            cover_url?: string | null;
+            homepage?: string | null;
+            item: components["schemas"]["AppStoreItem"];
+            license?: string | null;
+            /** @description What an update would add, to accept again. */
+            new_permissions: string[];
+            /** @description What the version an install would bring may do (or what the caller accepted). */
+            permissions: string[];
+            /** @description The README, in Markdown. */
+            readme: string;
+            /** @description Members waiting for it (administrators only). */
+            requests: components["schemas"]["AppStoreRequest"][];
+            /** @description Up to ten pictures. */
+            screenshot_urls: string[];
+            /** @description The title of each tool these permissions name, by tool name. */
+            tool_titles: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+            /** @description Newest first. */
+            versions: components["schemas"]["AppStoreVersion"][];
+        };
+        AppStoreRequest: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            note: string;
+            user_name: string;
+        };
+        AppStoreVersion: {
+            /** @description The Bragnan versions it works with. */
+            bragnan?: string | null;
+            /** @description What changed, in Markdown. */
+            changelog: string;
+            compatible: boolean;
+            /** @description The version is on this instance. */
+            on_instance: boolean;
+            /** @description When the catalog published it (RFC 3339), if known. */
+            published_at?: string | null;
+            version: string;
         };
         AppTool: {
             /** @description `read`, `write` or `external`. */
@@ -12242,6 +12562,72 @@ export interface operations {
             };
         };
     };
+    getAppInstallPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppInstallPolicy"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAppInstallPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppInstallPolicyBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppInstallPolicy"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getPythonApps: {
         parameters: {
             query?: never;
@@ -12412,6 +12798,33 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    declineAppRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14249,6 +14662,47 @@ export interface operations {
             };
         };
     };
+    publishAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppPublishBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppPublication"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getAppDraftScreenshot: {
         parameters: {
             query?: never;
@@ -14393,6 +14847,252 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAppPublications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppPublication"][];
+                };
+            };
+        };
+    };
+    listAppStore: {
+        parameters: {
+            query?: {
+                /** @description Words in the name or description. */
+                q?: string;
+                category?: string | null;
+                /** @description `all` (default), `installed` or `updates`. */
+                filter?: string | null;
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppStore"];
+                };
+            };
+        };
+    };
+    getAppStoreMedia: {
+        parameters: {
+            query: {
+                /** @description The picture's path under the catalog, as the catalog gave it. */
+                path: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A picture from the catalog */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppStorePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppStorePage"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installFromAppStore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppStoreInstallBody"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    requestApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppRequestBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppStoreRequest"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateFromAppStore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppStoreInstallBody"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

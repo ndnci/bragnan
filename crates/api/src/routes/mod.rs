@@ -3,6 +3,7 @@ pub mod addresses;
 pub mod agent;
 pub mod api_tokens;
 pub mod app_drafts;
+pub mod app_store;
 pub mod apps;
 pub mod auth;
 pub mod automations;

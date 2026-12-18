@@ -11,6 +11,7 @@
 //! is never retried automatically.
 
 pub mod addresses;
+pub mod app_catalog;
 pub mod app_drafts;
 pub mod apps;
 pub mod automation_scripts;

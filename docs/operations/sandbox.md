@@ -244,8 +244,8 @@ BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # f
   of the controller's run slots.
 - Without the browser image, builds still compile and test apps but take no screenshots, and
   publishing (which needs one) is not possible until they do.
-- People see the drafts in **Apps → Drafts**. Installing one is for its author alone; publishing
-  needs a registry served by this instance (`BRAGNAN_REGISTRY_KEY`, see [`docs/apps/registry.md`](../apps/registry.md)).
+- People see their drafts as cards in **Apps**. Installing one is for its author alone; publishing
+  sends it to the app catalog (see [`docs/apps/registry.md`](../apps/registry.md)).
 
 ## Libraries
 

@@ -3,9 +3,8 @@
 import { Button, Modal } from "@mantine/core";
 import { IconShieldCheck } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
-import type { AppVersion } from "@/lib/api";
 import { rich } from "@/lib/rich";
-import { describePermission } from "./text";
+import { describePermission, type ToolTitles } from "./text";
 
 /**
  * What the app will be allowed to do, shown before it is installed, updated or rolled back. The
@@ -24,7 +23,7 @@ export function PermissionReview({
   opened: boolean;
   title: string;
   /** Gives tool titles; absent for a draft, whose tools are named as they are. */
-  version?: AppVersion;
+  version?: ToolTitles;
   permissions: string[];
   confirmLabel: string;
   busy: boolean;

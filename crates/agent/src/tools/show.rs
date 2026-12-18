@@ -43,7 +43,8 @@ pub const PLACES: &[(&str, &str)] = &[
     ("menu.calendar", "events of the connected calendars and tasks due, by day, week or month"),
     ("menu.automations", "work done on a schedule or on an event"),
     ("menu.stats", "tokens and costs"),
-    ("menu.apps", "apps and skills"),
+    ("menu.apps", "apps: the catalog, installed apps, updates, publishing"),
+    ("menu.skills", "skills"),
     ("menu.health", "state of the server"),
     ("menu.account", "My Bragnan, the person's own settings"),
     ("menu.admin", "Administration, for administrators"),
@@ -83,6 +84,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.updates", "new versions"),
     ("section.members", "accounts of the instance: deactivate or reactivate one"),
     ("section.audit", "the audit log: who did what and when"),
+    ("section.apps", "who may install apps, Python apps"),
 ];
 
 /// Places only an administrator has.
@@ -255,7 +257,7 @@ mod tests {
 
     #[test]
     fn administration_is_for_administrators() {
-        assert!(admin_only("menu.admin") && admin_only("section.updates"));
+        assert!(admin_only("menu.admin") && admin_only("section.updates") && admin_only("section.apps"));
         assert!(!admin_only("menu.account") && !admin_only("section.models") && !admin_only("sphere"));
     }
 }

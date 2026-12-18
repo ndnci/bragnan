@@ -2507,9 +2507,16 @@ async fn subjects_and_reminders_belong_to_their_person() {
     };
     let ada = as_user(cookie, csrf);
 
-    // A message is filed under its subject; the inbox reads one subject at a time.
-    let (s, _, _) = ada("POST", "/api/v1/notifications/test", json!({})).await;
+    // A message is filed under its subject; the inbox reads one subject at a time. The test goes
+    // out only with somewhere to reach: a browser.
+    let browser = json!({
+        "endpoint": "https://push.example.net/wpush/v2/subjects-token",
+        "p256dh": format!("BA{}", "A".repeat(85)), "auth": "AAAAAAAAAAAAAAAAAAAAAA", "label": "Firefox on Linux"
+    });
+    let (s, _, _) = ada("POST", "/api/v1/notifications/devices", browser).await;
     assert_eq!(s, StatusCode::CREATED);
+    let (s, _, sent) = ada("POST", "/api/v1/notifications/test", json!({})).await;
+    assert_eq!(s, StatusCode::CREATED, "{sent}");
     let (s, _, subjects) = ada("GET", "/api/v1/subjects", Value::Null).await;
     assert_eq!(s, StatusCode::OK, "{subjects}");
     assert_eq!(subjects.as_array().unwrap().len(), 1);

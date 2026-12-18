@@ -37,6 +37,17 @@ wasmtime-wasi.workspace = true
 zeroize.workspace = true
 anyhow.workspace = true
 
+# A local app catalog for tests and development (ADR-0065); never in a release build.
+axum = { workspace = true, optional = true }
+
+[features]
+fake-registry = ["dep:axum"]
+
+[[example]]
+name = "fake_registry"
+required-features = ["fake-registry"]
+
 [dev-dependencies]
+bragnan-apps = { path = ".", features = ["fake-registry"] }
 wat.workspace = true
 tokio = { workspace = true, features = ["test-util"] }

@@ -512,6 +512,79 @@
         }
       }
     },
+    "/api/v1/admin/apps/policy": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppInstallPolicy",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallPolicy"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "setAppInstallPolicy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppInstallPolicyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallPolicy"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/apps/python": {
       "get": {
         "tags": [
@@ -708,6 +781,36 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/apps/store/{app_id}/decline": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "declineAppRequests",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
             "content": {
               "application/json": {
                 "schema": {
@@ -2938,6 +3041,64 @@
         }
       }
     },
+    "/api/v1/apps/drafts/{id}/publish": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "publishAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppPublishBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPublication"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/drafts/{id}/screenshots/{name}": {
       "get": {
         "tags": [
@@ -3124,6 +3285,347 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/publications": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "listAppPublications",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppPublication"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "listAppStore",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words in the name or description.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "`all` (default), `installed` or `updates`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppStore"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store/media": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppStoreMedia",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "description": "The picture's path under the catalog, as the catalog gave it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A picture from the catalog"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store/{app_id}": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppStorePage",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppStorePage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store/{app_id}/install": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "installFromAppStore",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppStoreInstallBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store/{app_id}/request": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "requestApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppStoreRequest"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/store/{app_id}/update": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "updateFromAppStore",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppStoreInstallBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22253,6 +22755,25 @@
           }
         }
       },
+      "AppCatalogState": {
+        "type": "object",
+        "required": [
+          "configured"
+        ],
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "description": "A catalog is configured for this instance."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it could not be read just now: `unreachable`, `too_large`, `invalid_response`..."
+          }
+        }
+      },
       "AppDraft": {
         "type": "object",
         "required": [
@@ -22624,6 +23145,125 @@
           }
         }
       },
+      "AppInstallPolicy": {
+        "type": "object",
+        "required": [
+          "members_install",
+          "member_limit",
+          "member_apps",
+          "may_install",
+          "admin"
+        ],
+        "properties": {
+          "admin": {
+            "type": "boolean"
+          },
+          "may_install": {
+            "type": "boolean",
+            "description": "The caller may bring one more app from the catalog now."
+          },
+          "member_apps": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many they brought."
+          },
+          "member_limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many apps the members of this workspace may bring."
+          },
+          "members_install": {
+            "type": "boolean",
+            "description": "Members may install apps the instance does not have yet."
+          }
+        }
+      },
+      "AppInstallPolicyBody": {
+        "type": "object",
+        "required": [
+          "members_install",
+          "member_limit"
+        ],
+        "properties": {
+          "member_limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "0 to 1000."
+          },
+          "members_install": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AppPublication": {
+        "type": "object",
+        "required": [
+          "id",
+          "app_id",
+          "version",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "draft_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the catalog's reviewers refused it."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `accepted` or `refused`."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "AppPublishBody": {
+        "type": "object",
+        "required": [
+          "confirm"
+        ],
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "The person read the draft's files and wants it public once reviewed."
+          },
+          "notes": {
+            "type": "string",
+            "description": "For the catalog's reviewers: what the app does and how to try it."
+          }
+        }
+      },
+      "AppRequestBody": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Why the member needs it (shown to the administrators)."
+          }
+        }
+      },
       "AppSecret": {
         "type": "object",
         "required": [
@@ -22656,6 +23296,352 @@
         ],
         "properties": {
           "value": {
+            "type": "string"
+          }
+        }
+      },
+      "AppStore": {
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "more",
+          "catalog",
+          "policy",
+          "categories"
+        ],
+        "properties": {
+          "catalog": {
+            "$ref": "#/components/schemas/AppCatalogState"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The category codes, in display order."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppStoreItem"
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "The catalog has more results on the next page."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "policy": {
+            "$ref": "#/components/schemas/AppInstallPolicy"
+          }
+        }
+      },
+      "AppStoreInstallBody": {
+        "type": "object",
+        "required": [
+          "accepted_permissions"
+        ],
+        "properties": {
+          "accepted_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The permission list the person saw and accepted."
+          }
+        }
+      },
+      "AppStoreItem": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "kind",
+          "name",
+          "description",
+          "author",
+          "categories",
+          "version",
+          "enabled",
+          "on_instance",
+          "requested",
+          "requests",
+          "compatible",
+          "actions"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the caller can do, the main action first."
+          },
+          "app_id": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the instance blocked it."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to three category codes."
+          },
+          "compatible": {
+            "type": "boolean",
+            "description": "This Bragnan can run it."
+          },
+          "description": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "draft_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the caller's drafts, when the app is theirs."
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "icon_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the browser loads the icon from, on this instance."
+          },
+          "installed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version the caller installed."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`app` (other kinds are listed by later versions)."
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "on_instance": {
+            "type": "boolean",
+            "description": "A version of this app is on the instance."
+          },
+          "publication": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`."
+          },
+          "requested": {
+            "type": "boolean",
+            "description": "The caller asked the administrators for it."
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many members asked for it (administrators only)."
+          },
+          "update": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version an update would bring."
+          },
+          "version": {
+            "type": "string",
+            "description": "The newest version known (installed, on the instance or in the catalog)."
+          }
+        }
+      },
+      "AppStorePage": {
+        "type": "object",
+        "required": [
+          "item",
+          "readme",
+          "screenshot_urls",
+          "versions",
+          "permissions",
+          "new_permissions",
+          "tool_titles",
+          "requests"
+        ],
+        "properties": {
+          "author_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cover_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "homepage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "item": {
+            "$ref": "#/components/schemas/AppStoreItem"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What an update would add, to accept again."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the version an install would bring may do (or what the caller accepted)."
+          },
+          "readme": {
+            "type": "string",
+            "description": "The README, in Markdown."
+          },
+          "requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppStoreRequest"
+            },
+            "description": "Members waiting for it (administrators only)."
+          },
+          "screenshot_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to ten pictures."
+          },
+          "tool_titles": {
+            "type": "object",
+            "description": "The title of each tool these permissions name, by tool name.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppStoreVersion"
+            },
+            "description": "Newest first."
+          }
+        }
+      },
+      "AppStoreRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "user_name",
+          "note",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "note": {
+            "type": "string"
+          },
+          "user_name": {
+            "type": "string"
+          }
+        }
+      },
+      "AppStoreVersion": {
+        "type": "object",
+        "required": [
+          "version",
+          "compatible",
+          "changelog",
+          "on_instance"
+        ],
+        "properties": {
+          "bragnan": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Bragnan versions it works with."
+          },
+          "changelog": {
+            "type": "string",
+            "description": "What changed, in Markdown."
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "on_instance": {
+            "type": "boolean",
+            "description": "The version is on this instance."
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the catalog published it (RFC 3339), if known."
+          },
+          "version": {
             "type": "string"
           }
         }

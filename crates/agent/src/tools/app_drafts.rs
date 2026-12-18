@@ -1,8 +1,8 @@
 //! Writing apps for the person (PL-007, ADR-0032). The agent drafts an app (`app_draft_write`),
 //! builds and tests it in the sandbox (`app_draft_build`), and offers to install it for the person
-//! alone (`app_draft_install`) or to submit it to the registry this instance serves
-//! (`app_draft_submit`). Installing and submitting are critical: the person approves each one,
-//! whatever their policies say, and sees the permissions or the notes in the approval.
+//! alone (`app_draft_install`) or to publish it to the app catalog (`app_draft_publish`, in
+//! `app_catalog`). Installing and publishing are critical: the person approves each one, whatever
+//! their policies say, and sees the permissions or the notes in the approval.
 
 use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock};
@@ -22,7 +22,6 @@ pub const WRITE: &str = "app_draft_write";
 pub const READ: &str = "app_draft_read";
 pub const BUILD: &str = "app_draft_build";
 pub const INSTALL: &str = "app_draft_install";
-pub const SUBMIT: &str = "app_draft_submit";
 
 const OVERVIEW: &str = include_str!("app_guide.md");
 const RUST: &str = include_str!("app_guide_rust.md");
@@ -39,12 +38,14 @@ const RUST_CODE: &str = include_str!("../../../../examples/apps/habits/src/lib.r
 const EXAMPLE_PAGE: &str = include_str!("../../../../examples/apps/habits/app/ui/index.html");
 
 /// What the app tools need: the sandbox and runtime to build, where app data lives to install,
-/// and whether this instance serves a registry to submit to.
+/// and the app catalog to search, install from and publish to (ADR-0065).
 #[derive(Clone)]
 pub struct AppAuthoring {
     pub builder: Builder,
     pub data_dir: std::path::PathBuf,
-    pub registry: bool,
+    pub catalog: Option<bragnan_core::config::RegistrySource>,
+    /// Public addresses only, for the catalog.
+    pub production: bool,
 }
 
 pub fn all(access: AppAuthoring) -> Vec<Arc<dyn Tool>> {
@@ -56,9 +57,7 @@ pub fn all(access: AppAuthoring) -> Vec<Arc<dyn Tool>> {
         Arc::new(Build(a.clone())),
         Arc::new(Install(a.clone())),
     ];
-    if a.registry {
-        tools.push(Arc::new(Submit(a)));
-    }
+    tools.extend(super::app_catalog::all(a));
     tools
 }
 
@@ -99,8 +98,10 @@ static GUIDE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Read the app writing guide",
     description: "How to write a Bragnan app (tools in JavaScript, an optional interface) when the person \
                   asks you to make, build or create an app: the workflow, the files, the JavaScript API, the \
-                  manifest, interfaces and a complete example. Read `overview` before writing a draft; \
-                  `python` or `rust` only when the person asks for an app in that language.",
+                  manifest, interfaces and a complete example. Search the app catalog first \
+                  (app_catalog_search, when available): an app that already exists is installed, not rebuilt. \
+                  Read `overview` before writing a draft; `python` or `rust` only when the person asks for an \
+                  app in that language.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -511,76 +512,6 @@ impl Tool for Install {
     }
 }
 
-struct Submit(Arc<AppAuthoring>);
-
-static SUBMIT_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
-    name: SUBMIT,
-    title: "Submit an app to the registry",
-    description: "Submits the last successful build of an app draft to this instance's app registry, \
-                  signed with the person's publisher key, for the administrators to review and publish. \
-                  Only when the person explicitly asks to publish it; they approve each submission. \
-                  Drafts that hold anything looking like a secret are refused.",
-    parameters: json!({
-        "type": "object",
-        "properties": {
-            "draft_id": { "type": "string" },
-            "notes": { "type": "string", "maxLength": 4000, "description": "For the reviewers: what the app does and how to try it" }
-        },
-        "required": ["draft_id", "notes"],
-        "additionalProperties": false
-    }),
-    effect: Effect::External,
-    risk: Risk::Critical,
-    timeout: Duration::from_secs(60),
-    internal: false,
-    core: false,
-});
-
-impl Tool for Submit {
-    fn def(&self) -> &ToolDef {
-        &SUBMIT_DEF
-    }
-
-    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
-        Box::pin(async move {
-            let id = draft_id(&args)?;
-            let notes = args["notes"].as_str().unwrap_or_default();
-            let s = drafts::submit(
-                &ctx.db,
-                &ctx.envelope,
-                ctx.scope,
-                &self.0.builder.runtime,
-                id,
-                notes,
-            )
-            .await
-            .map_err(|e| match e.kind {
-                bragnan_core::ErrorKind::Conflict | bragnan_core::ErrorKind::Validation => {
-                    ToolError::Invalid(e.message)
-                }
-                _ => not_found(e),
-            })?;
-            let outcome = if s.status == "pending" {
-                "It waits for the administrators' review; the person is notified of their decision."
-                    .to_string()
-            } else {
-                format!(
-                    "The automatic checks refused it: {}",
-                    s.reason.clone().unwrap_or_default()
-                )
-            };
-            Ok(ToolOutput {
-                content: format!("Submitted {} {}. {outcome}", s.app_id, s.version),
-                summary: format!("Submitted {} {} to the registry", s.app_id, s.version),
-                subject: Some(Subject {
-                    kind: "app_submission".into(),
-                    id: s.id.to_string(),
-                }),
-            })
-        })
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -607,7 +538,5 @@ mod tests {
     #[test]
     fn installing_and_publishing_always_ask() {
         assert_eq!(INSTALL_DEF.risk, Risk::Critical);
-        assert_eq!(SUBMIT_DEF.risk, Risk::Critical);
-        assert_eq!(SUBMIT_DEF.effect, Effect::External);
     }
 }

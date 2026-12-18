@@ -64,8 +64,12 @@ jobs:
           file: deploy/docker/${{ matrix.image }}.Dockerfile
           platforms: linux/${{ matrix.arch }}
           # The server downloads the Python app runtime from this repository's release (ADR-0049).
+          # The app catalog it reads by default comes from the repository's variables (ADR-0065):
+          # no domain is written in the code, and a fork sets its own (or none).
           build-args: |
             BRAGNAN_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
+            BRAGNAN_DEFAULT_APP_REGISTRY_URL=${{ vars.BRAGNAN_DEFAULT_APP_REGISTRY_URL }}
+            BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=${{ vars.BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY }}
             BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=${{ vars.BRAGNAN_UPDATE_MANIFEST_URL }}
             BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=${{ vars.BRAGNAN_UPDATE_PUBLIC_KEY }}
             UPDATES_OF=${{ env.TODAY }}

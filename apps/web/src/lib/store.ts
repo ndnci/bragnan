@@ -27,6 +27,7 @@ export type PanelId =
   | "automations"
   | "stats"
   | "apps"
+  | "skills"
   | "health"
   // Two spaces: what is yours, and what applies to everyone on the instance.
   | "account"
@@ -76,9 +77,7 @@ interface UiState {
   setFocusFile: (id: string | null) => void;
   openApp: (id: string) => void;
   setFocusApp: (id: string | null) => void;
-  /** A registry submission to show in Apps, Publish. */
-  focusSubmission: string | null;
-  /** An app draft (written by the assistant) to show in Apps, Drafts. */
+  /** An app draft (written by the assistant) to open over Apps. */
   focusDraft: string | null;
   openDraft: (id: string) => void;
   setFocusDraft: (id: string | null) => void;
@@ -90,8 +89,6 @@ interface UiState {
   memoryQuery: string | null;
   openMemorySearch: (q: string) => void;
   setMemoryQuery: (q: null) => void;
-  openSubmission: (id: string) => void;
-  setFocusSubmission: (id: string | null) => void;
   /** The notification inbox in the header (opened from the sphere's approval badge too). */
   inboxOpen: boolean;
   setInboxOpen: (open: boolean) => void;
@@ -133,7 +130,6 @@ export const useUi = create<UiState>((set) => ({
   importMethod: "archive",
   setImportMethod: (importMethod) => set({ importMethod }),
   focusApp: null,
-  focusSubmission: null,
   focusDraft: null,
   focusRequest: null,
   memoryQuery: null,
@@ -162,7 +158,6 @@ export const useUi = create<UiState>((set) => ({
       focusAutomation: null,
       focusFile: null,
       focusApp: null,
-      focusSubmission: null,
       focusDraft: null,
     }),
   closePanel: () => set({ panel: null }),
@@ -182,16 +177,12 @@ export const useUi = create<UiState>((set) => ({
   setFocusFile: (focusFile) => set({ focusFile }),
   openApp: (focusApp) => set({ panel: "apps", lastPanel: "apps", menuOpen: false, focusApp }),
   setFocusApp: (focusApp) => set({ focusApp }),
-  openSubmission: (focusSubmission) =>
-    set({ panel: "apps", lastPanel: "apps", menuOpen: false, focusApp: null, focusSubmission }),
-  setFocusSubmission: (focusSubmission) => set({ focusSubmission }),
   openDraft: (focusDraft) =>
     set({
       panel: "apps",
       lastPanel: "apps",
       menuOpen: false,
       focusApp: null,
-      focusSubmission: null,
       focusDraft,
     }),
   setFocusDraft: (focusDraft) => set({ focusDraft }),
@@ -219,7 +210,8 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);
   else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else if (subject.kind === "app" && subject.id) ui.openApp(subject.id);
-  else if (subject.kind === "app_submission" && subject.id) ui.openSubmission(subject.id);
+  // Submissions to an instance's own registry (ADR-0020) now live in the Apps screen.
+  else if (subject.kind === "app_submission") ui.openPanel("apps");
   else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);
   else if (subject.kind === "inbox_subject" && subject.id) ui.openInboxSubject(subject.id);
   else return false;

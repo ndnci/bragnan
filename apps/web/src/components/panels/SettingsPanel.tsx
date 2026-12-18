@@ -32,6 +32,7 @@ import { AccountsSettings } from "./AccountsSettings";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
 import { AuditLog } from "./AuditLog";
+import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
@@ -76,6 +77,7 @@ export const sections: Record<string, React.ComponentType> = {
   limits: InstanceLimitsSettings,
   voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
+  apps: AppsSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
   addressDomain: AddressesAdmin,

@@ -46,7 +46,6 @@ its Conventional Commits.
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
 ### Drives
-
 - **Your own drives next to Bragnan's files**: connect Google Drive, OneDrive, Dropbox, a
   Nextcloud or any WebDAV server, and S3 buckets in My Bragnan → Drives, then choose one above the
   files in Files to browse it, search it by name, open, download, upload, rename and delete, and
@@ -125,6 +124,30 @@ its Conventional Commits.
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.
 - Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
+- **Apps** is one place: a card per app, whether it is installed, on this instance, in the app
+  catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
+  Request, Publish). Search, pick a category, or show only installed apps or updates. A card opens
+  the app's page: its README, screenshots, versions with what changed, what it may do and its
+  settings. **Skills** have their own entry in the menu, and Python apps moved to Administration →
+  Apps (ADR-0065).
+- Members ask the administrators for an app with **Request**; administrators are notified, see
+  the requests on the app's page, and can let members install from the catalog up to a limit.
+- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
+  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
+  and place from one tab to the next, with a scrollbar that matches.
+- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- Messages show at the bottom right, over every window, and never over the composer on a phone.
+- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
+  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
+  are imported.
+- The setup page says when its link is missing, replaced or expired, and follows the right link
+  opened in the same tab.
+- How you know someone is a list in your language, and you can still type your own words.
+- Statistics mention the daily summary of old data only when the period you look at includes it.
+- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
+- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
@@ -151,7 +174,7 @@ its Conventional Commits.
 - **Connect OpenRouter** in one click: OpenRouter makes a key for Bragnan, saved encrypted. On a
   local-network address, paste the code OpenRouter shows. Typing a key still works.
 - Claude plans are listed as not available, with Anthropic's reason and the way to use a Claude
-  API key. The guide [Use a subscription you already have](docs/guide/subscriptions.md) says what
+  API key. The guide *Use a subscription you already have* says what
   each provider allows and why.
 - A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
   `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
@@ -327,6 +350,29 @@ its Conventional Commits.
   every run. Import and export them as a `.zip`; a single `SKILL.md` still works. Imported skills
   wait for your review, which shows every file (ADR-0053).
 
+### Apps
+- Package format 2: a README shown on the app's page, up to three categories, a cover, a
+  changelog, and the Bragnan versions the app works with, checked before every install and update.
+  Packages in format 1 still install (ADR-0065).
+- The app catalog: an instance searches it, installs from it only what the catalog signed for
+  that exact package, and publishes drafts to it signed by the instance; its reviewers accept or
+  refuse them. Its address comes from the build or the configuration, never from the interface.
+- Before writing an app, the assistant looks for one in the catalog and offers to install it, with
+  your approval. It can publish a draft when you ask, also with your approval.
+- Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
+  the server then downloads the Python runtime (about 21 MB) from its release and runs only the
+  exact file whose SHA-256 is written in its code. Turning them off deletes it. The new example
+  `examples/apps/expenses` is one. The assistant writes Python apps only when asked (ADR-0049).
+- The server compiles the JavaScript and Python app runtimes in the background when it starts and
+  when Python apps are turned on, so an app's first call no longer waits seconds for it.
+- Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
+  module, and the folder is the app, with no build. The server runs it in its own JavaScript
+  runtime, inside the same sandbox, limits and permissions as every app. The new example
+  `examples/apps/shopping` is one (ADR-0046).
+- The assistant writes its apps in JavaScript, with no build and no code sandbox: a draft is
+  checked and its tests (`tests.json`) run in seconds. Apps in Rust remain for when you ask for
+  them; the sandbox switch for them is now called **Apps in Rust** (ADR-0046).
+
 ### Code sandbox
 - The browser can attach a file from your Files to a form, such as a CV to a job application:
   the assistant finds it by name (`find_files`) or uses the one you attached, and asks you each
@@ -379,21 +425,6 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
-
-### Apps
-- Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
-  the server then downloads the Python runtime (about 21 MB) from its release and runs only the
-  exact file whose SHA-256 is written in its code. Turning them off deletes it. The new example
-  `examples/apps/expenses` is one. The assistant writes Python apps only when asked (ADR-0049).
-- The server compiles the JavaScript and Python app runtimes in the background when it starts and
-  when Python apps are turned on, so an app's first call no longer waits seconds for it.
-- Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
-  module, and the folder is the app, with no build. The server runs it in its own JavaScript
-  runtime, inside the same sandbox, limits and permissions as every app. The new example
-  `examples/apps/shopping` is one (ADR-0046).
-- The assistant writes its apps in JavaScript, with no build and no code sandbox: a draft is
-  checked and its tests (`tests.json`) run in seconds. Apps in Rust remain for when you ask for
-  them; the sandbox switch for them is now called **Apps in Rust** (ADR-0046).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
