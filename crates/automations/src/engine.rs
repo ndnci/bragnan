@@ -289,6 +289,8 @@ struct Claimed {
     disabled: bool,
     script_id: Option<Uuid>,
     script_state: Value,
+    /// `automation`, `reminder` or `alert` (ADR-0068).
+    purpose: String,
 }
 
 enum Outcome {
@@ -470,10 +472,16 @@ async fn run_one(
                 Some("low") => Priority::Low,
                 _ => Priority::Normal,
             };
+            // A reminder's message is filed under Reminders (ADR-0068).
+            let kind = if c.purpose == "reminder" {
+                "reminder.due"
+            } else {
+                "automation.notice"
+            };
             let id = notify_owner(
                 pool,
                 c,
-                "automation.notice",
+                kind,
                 cfg["title"].as_str().unwrap_or("").to_owned(),
                 cfg["body"].as_str().map(str::to_owned),
                 priority,
@@ -817,7 +825,7 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
         "SELECT r.id, r.tenant_id, r.user_id, r.automation_id, r.trigger, r.scheduled_for, r.attempt, r.input,
                 a.name, a.goal, a.workspace_id, a.status, a.action, a.action_config, a.concurrency, a.max_attempts,
                 a.monthly_budget_micros, a.timezone, u.disabled_at IS NOT NULL AS disabled,
-                a.script_id, a.script_state
+                a.script_id, a.script_state, a.purpose
          FROM automation_runs r JOIN automations a ON a.id = r.automation_id JOIN users u ON u.id = r.user_id
          WHERE r.id = ANY ($1) ORDER BY r.next_attempt_at",
     )
@@ -970,6 +978,33 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         .execute(pool)
         .await
         .map_err(db_err)?;
+        if status == "succeeded" {
+            // What the assistant answered is a message of the automation's subject (ADR-0068).
+            let answer: Option<String> = sqlx::query_scalar(
+                "SELECT m.content FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
+                 WHERE ar.id = $1 AND m.role = 'agent' ORDER BY m.created_at DESC LIMIT 1",
+            )
+            .bind(id)
+            .fetch_optional(pool)
+            .await
+            .map_err(db_err)?;
+            if let Some(answer) = answer.filter(|a| !a.trim().is_empty()) {
+                bragnan_notify::notify_system(
+                    pool,
+                    New {
+                        user_id: user,
+                        kind: "automation.result",
+                        title: name.clone(),
+                        body: Some(answer),
+                        subject: json!({ "kind": "automation", "id": automation }),
+                        priority: Priority::Normal,
+                        group_key: None,
+                        dedup_key: Some(format!("automation.result:{id}")),
+                    },
+                )
+                .await?;
+            }
+        }
         if status == "failed" {
             bragnan_notify::notify_system(
                 pool,

@@ -288,11 +288,13 @@ async fn insert_version(tx: &mut Tx, automation_id: Uuid, version: i32, d: &Draf
 
 /// Creates a script automation for the caller, written by the assistant: version 1 waits for the
 /// person's approval, and nothing runs before it. `d.action` is ignored (always `script`).
+/// `alert`: the program watches something and tells the person (ADR-0068).
 pub async fn create(
     tx: &mut Tx,
     d: &Definition,
     draft: &Draft,
     now: OffsetDateTime,
+    alert: bool,
 ) -> Result<(Automation, Version), Error> {
     let draft = check(draft)?;
     let mut d = d.clone();
@@ -303,7 +305,12 @@ pub async fn create(
     }
     let tz = crate::user_timezone(tx).await?;
     check_interval(&d, &tz, now)?;
-    let a = crate::create(tx, &d, true, now).await?;
+    let purpose = if alert {
+        crate::Purpose::Alert
+    } else {
+        crate::Purpose::Automation
+    };
+    let a = crate::create_for(tx, &d, true, now, purpose).await?;
     let v = insert_version(tx, a.id, 1, &draft).await?;
     Ok((a, v))
 }

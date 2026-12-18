@@ -430,6 +430,17 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route("/subjects", get(routes::subjects::list))
+        .route(
+            "/subjects/{id}",
+            get(routes::subjects::get).patch(routes::subjects::update),
+        )
+        .route("/subjects/{id}/read", post(routes::subjects::mark_read))
+        .route(
+            "/reminders",
+            get(routes::subjects::list_reminders).post(routes::subjects::create_reminder),
+        )
+        .route("/reminders/{id}", delete(routes::subjects::delete_reminder))
         .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),

@@ -14,6 +14,7 @@
 //! security); execution runs in the worker (see [`engine`]).
 
 pub mod engine;
+pub mod reminders;
 pub mod schedule;
 pub mod script;
 pub mod webhook;
@@ -185,6 +186,9 @@ pub struct Automation {
     pub script_version: Option<i32>,
     /// A version of the program waits for the person's approval.
     pub script_pending: bool,
+    /// `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
+    /// something), each with its messages in a subject of its own (ADR-0068).
+    pub purpose: String,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
@@ -200,7 +204,7 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
     EXISTS (SELECT 1 FROM automation_webhook_keys k WHERE k.id = a.id) AS has_webhook_secret,
     (SELECT s.version FROM automation_scripts s WHERE s.id = a.script_id) AS script_version,
     EXISTS (SELECT 1 FROM automation_scripts s WHERE s.automation_id = a.id AND s.status = 'pending') AS script_pending,
-    a.created_at, a.updated_at";
+    a.purpose, a.created_at, a.updated_at";
 
 /// A validated definition, ready to store.
 #[derive(Debug, Clone)]
@@ -696,12 +700,43 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Automation, Error> {
     .ok_or_else(Error::not_found)
 }
 
+/// What an automation is for (ADR-0068).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Purpose {
+    Automation,
+    /// Sends its text at its time, once or on a repeat (see [`reminders`]).
+    Reminder,
+    /// A program that watches something and tells the person.
+    Alert,
+}
+
+impl Purpose {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Purpose::Automation => "automation",
+            Purpose::Reminder => "reminder",
+            Purpose::Alert => "alert",
+        }
+    }
+}
+
 /// Creates an automation for the caller. `by_agent`: created by the agent after approval.
 pub async fn create(
     tx: &mut Tx,
     d: &Definition,
     by_agent: bool,
     now: OffsetDateTime,
+) -> Result<Automation, Error> {
+    create_for(tx, d, by_agent, now, Purpose::Automation).await
+}
+
+/// [`create`] with a purpose.
+pub async fn create_for(
+    tx: &mut Tx,
+    d: &Definition,
+    by_agent: bool,
+    now: OffsetDateTime,
+    purpose: Purpose,
 ) -> Result<Automation, Error> {
     let tz = user_timezone(tx).await?;
     let v = validate(d, &tz, now)?;
@@ -721,9 +756,9 @@ pub async fn create(
     sqlx::query(
         "INSERT INTO automations (id, tenant_id, workspace_id, user_id, name, description, goal, trigger, schedule_kind,
             schedule, timezone, starts_at, ends_at, run_at, event_kind, event_filter, action, action_config, concurrency,
-            catch_up, max_attempts, monthly_budget_micros, created_by_agent, next_run_at)
+            catch_up, max_attempts, monthly_budget_micros, created_by_agent, next_run_at, purpose)
          VALUES ($1, app_tenant(), $2, app_user(), $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17,
-                 $18, $19, $20, $21, $22)",
+                 $18, $19, $20, $21, $22, $23)",
     )
     .bind(id)
     .bind(ws)
@@ -747,6 +782,7 @@ pub async fn create(
     .bind(v.monthly_budget_micros)
     .bind(by_agent)
     .bind(next_run(&v, now))
+    .bind(purpose.as_str())
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

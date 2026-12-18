@@ -320,6 +320,15 @@ async fn agent_runs_budget_concurrency_events_and_webhooks() {
 
     // The agent run ends: the automation run takes its outcome and cost.
     sqlx::query(
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id)
+         SELECT gen_random_uuid(), tenant_id, conversation_id, user_id, 'agent', 'Two wins noted today.', id
+         FROM runs WHERE id = $1",
+    )
+    .bind(agent_run)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
         "UPDATE runs SET status = 'succeeded', cost_micros = 1500, finished_at = now() WHERE id = $1",
     )
     .bind(agent_run)
@@ -329,6 +338,22 @@ async fn agent_runs_budget_concurrency_events_and_webhooks() {
     assert_eq!(engine::reconcile(pool, now).await.unwrap(), 1);
     let run = &history(&db, ada, a.id).await[0];
     assert_eq!((run.status, run.cost_micros), (RunStatus::Succeeded, 1500));
+    // What the assistant answered reaches the person under the automation's subject (ADR-0068).
+    let (title, body, key): (String, Option<String>, String) = sqlx::query_as(
+        "SELECT n.title, n.body, s.key FROM notifications n JOIN subjects s ON s.id = n.subject_id
+         WHERE n.kind = 'automation.result'",
+    )
+    .fetch_one(pool)
+    .await
+    .unwrap();
+    assert_eq!(
+        (title.as_str(), body.as_deref(), key),
+        (
+            a.name.as_str(),
+            Some("Two wins noted today."),
+            format!("automation:{}", a.id)
+        )
+    );
 
     // Budget spent: the next one is skipped and the owner told once.
     let mut tx = db.scoped(ada).await.unwrap();
@@ -523,4 +548,96 @@ async fn calendar_lists_planned_runs_in_a_period() {
         .await
         .unwrap_err();
     assert!(format!("{err:?}").contains("out_of_range"));
+}
+
+#[tokio::test]
+async fn reminders_go_off_once_under_reminders_and_stay_personal() {
+    use bragnan_automations::reminders::{self, NewReminder, Repeat};
+
+    let db = fresh_db().await;
+    let pool = db.system();
+    let starter = Starter(db.clone());
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let (bob, _) = seed(&db, "bob@example.test").await;
+    let now = datetime!(2027-06-28 10:00 UTC);
+
+    // "Remind me Thursday at 9 to call the bank", and every weekday at 8 for the pills.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let bank = reminders::create(
+        &mut tx,
+        &NewReminder {
+            text: "Call the bank".into(),
+            at: "2027-07-01T09:00:00+02:00".into(),
+            repeat: Repeat::Never,
+            timezone: None,
+        },
+        true,
+        now,
+    )
+    .await
+    .unwrap();
+    let pills = reminders::create(
+        &mut tx,
+        &NewReminder {
+            text: "Take the pills".into(),
+            at: "2027-06-29T08:00:00+02:00".into(),
+            repeat: Repeat::Weekdays,
+            timezone: None,
+        },
+        false,
+        now,
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(bank.next_at, Some(datetime!(2027-07-01 07:00 UTC)));
+    assert_eq!(pills.repeat, Repeat::Weekdays);
+    assert_eq!(pills.next_at, Some(datetime!(2027-06-29 06:00 UTC)));
+    assert!(bank.created_by_agent);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let listed = reminders::list(&mut tx).await.unwrap();
+    assert_eq!(
+        listed.iter().map(|r| r.text.as_str()).collect::<Vec<_>>(),
+        ["Take the pills", "Call the bank"]
+    );
+    // Reminders are automations with their purpose, kept apart from the others.
+    let a = automations::get(&mut tx, bank.id).await.unwrap();
+    assert_eq!((a.purpose.as_str(), a.action), ("reminder", Action::Notify));
+    drop(tx);
+
+    // Nobody else sees or cancels them.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(reminders::list(&mut tx).await.unwrap().is_empty());
+    let err = reminders::delete(&mut tx, bank.id).await.unwrap_err();
+    assert_eq!(err.kind, bragnan_core::error::ErrorKind::NotFound);
+    drop(tx);
+
+    // Thursday 09:00 in Paris: the reminder goes off once, filed under Reminders.
+    let thursday = datetime!(2027-07-01 07:00:20 UTC);
+    engine::schedule_due(pool, thursday).await.unwrap();
+    engine::execute(&db, &starter, thursday).await.unwrap();
+    engine::schedule_due(pool, thursday).await.unwrap();
+    engine::execute(&db, &starter, thursday).await.unwrap();
+    let sent: Vec<(String, String, String)> = sqlx::query_as(
+        "SELECT n.kind, n.title, s.key FROM notifications n JOIN subjects s ON s.id = n.subject_id
+         WHERE n.user_id = $1 AND n.title = 'Call the bank'",
+    )
+    .bind(ada.user_id)
+    .fetch_all(pool)
+    .await
+    .unwrap();
+    assert_eq!(
+        sent,
+        [(
+            "reminder.due".to_owned(),
+            "Call the bank".to_owned(),
+            "reminders".to_owned()
+        )]
+    );
+    let mut tx = db.scoped(ada).await.unwrap();
+    let left = reminders::list(&mut tx).await.unwrap();
+    assert_eq!(left.len(), 1, "a one-time reminder is done once it went off");
+    reminders::delete(&mut tx, pills.id).await.unwrap();
+    assert!(reminders::list(&mut tx).await.unwrap().is_empty());
+    tx.commit().await.unwrap();
 }

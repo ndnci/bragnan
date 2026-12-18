@@ -22,6 +22,7 @@ pub mod files;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
+pub mod reminders;
 pub mod settings;
 pub mod skill_scripts;
 pub mod skills;
@@ -383,6 +384,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
+            .chain(reminders::all())
             .chain(credentials::all())
             .chain(files::all())
             .chain(skills::all())
@@ -457,6 +459,7 @@ mod tests {
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()
+                + reminders::all().len()
                 + credentials::all().len()
                 + files::all().len()
                 + skills::all().len()

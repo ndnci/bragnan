@@ -94,7 +94,11 @@ static CREATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         "timezone": { "type": "string", "maxLength": 64 },
         "run_at": { "type": "string", "maxLength": 40 },
         "monthly_budget_micros": { "type": "integer", "minimum": 0,
-            "description": "Spending cap for the runs the program wakes, in millionths of the user's currency" }
+            "description": "Spending cap for the runs the program wakes, in millionths of the user's currency" },
+        "alert": { "type": "boolean",
+            "description": "True when the program watches a condition and tells the person (a product back in \
+                            stock, a price under a limit): it is listed with their alerts. Its messages get \
+                            a subject of their own in the inbox either way." }
     });
     if let (Some(p), Some(m)) = (props.as_object_mut(), more.as_object()) {
         p.extend(m.clone());
@@ -338,7 +342,8 @@ impl Tool for CreateScript {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             refuse_in_automation(&mut tx, ctx.run_id).await?;
             let now = OffsetDateTime::now_utc();
-            let (a, v) = scripts::create(&mut tx, &d, &draft, now)
+            let alert = args.get("alert").and_then(Value::as_bool).unwrap_or(false);
+            let (a, v) = scripts::create(&mut tx, &d, &draft, now, alert)
                 .await
                 .map_err(tool_error)?;
             notify_pending(&mut tx, &ctx, &a.name, &v).await?;

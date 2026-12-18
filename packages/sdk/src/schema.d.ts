@@ -3714,6 +3714,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReminders"];
+        put?: never;
+        post: operations["createReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reminders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteReminder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs": {
         parameters: {
             query?: never;
@@ -4146,6 +4178,54 @@ export interface paths {
         get: operations["exportStats"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSubjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subjects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSubject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateSubject"];
+        trace?: never;
+    };
+    "/api/v1/subjects/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markSubjectRead"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5667,6 +5747,11 @@ export interface components {
             name: string;
             /** Format: date-time */
             next_run_at?: string | null;
+            /**
+             * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
+             *     something), each with its messages in a subject of its own (ADR-0068).
+             */
+            purpose: string;
             /** Format: date-time */
             run_at?: string | null;
             schedule?: string | null;
@@ -7514,6 +7599,15 @@ export interface components {
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
         };
+        NewPersonalReminder: {
+            /** @description RFC 3339 with an offset: the first (or only) time. */
+            at: string;
+            repeat?: components["schemas"]["ReminderRepeat"];
+            /** @description What to be reminded of, e.g. "Call the bank". */
+            text: string;
+            /** @description IANA zone of the repeat; defaults to the profile's. */
+            timezone?: string | null;
+        };
         NewPriceRequest: {
             /**
              * Format: int64
@@ -7599,6 +7693,11 @@ export interface components {
             /** Format: date-time */
             read_at?: string | null;
             subject: Record<string, never>;
+            /**
+             * Format: uuid
+             * @description The subject it is filed under (ADR-0068).
+             */
+            subject_id?: string | null;
             title: string;
         };
         /** @description Overrides for one kind; a missing value means "on". */
@@ -7801,6 +7900,21 @@ export interface components {
             remind_birthday: boolean;
             /** Format: date-time */
             updated_at: string;
+        };
+        PersonalReminder: {
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: date-time
+             * @description The next time it goes off (none once a one-time reminder went off).
+             */
+            next_at?: string | null;
+            repeat: components["schemas"]["ReminderRepeat"];
+            text: string;
+            timezone: string;
         };
         PhoneRegister: {
             /** @description A name for this phone, e.g. "Ada's phone". */
@@ -8278,6 +8392,8 @@ export interface components {
             /** Format: date-time */
             sent_at?: string | null;
         };
+        /** @enum {string} */
+        ReminderRepeat: "never" | "daily" | "weekdays" | "weekly" | "monthly";
         ReminderRequest: {
             /** @description RFC 3339. */
             remind_at: string;
@@ -8789,6 +8905,48 @@ export interface components {
              * @description Bytes of every version the caller uploaded (trash included).
              */
             used: number;
+        };
+        Subject: {
+            /**
+             * Format: uuid
+             * @description The automation, while it exists.
+             */
+            automation_id?: string | null;
+            delivery: components["schemas"]["SubjectDelivery"];
+            /** Format: int32 */
+            digest_hour: number;
+            /** Format: uuid */
+            id: string;
+            /** @description A theme (`approvals`, `reminders`, …) or `automation:<id>`. */
+            key: string;
+            /** Format: date-time */
+            last_at?: string | null;
+            last_title?: string | null;
+            /** @description The automation's name (automation subjects only; themes are named by the interface). */
+            name?: string | null;
+            /** @description `automation` or `alert`, while the automation exists. */
+            purpose?: string | null;
+            /** Format: int64 */
+            total: number;
+            /** Format: int64 */
+            unread: number;
+        };
+        /**
+         * @description How a subject's messages reach the person outside the inbox.
+         * @enum {string}
+         */
+        SubjectDelivery: "immediate" | "digest" | "silent";
+        SubjectRead: {
+            /** Format: int64 */
+            updated: number;
+        };
+        SubjectUpdate: {
+            delivery: components["schemas"]["SubjectDelivery"];
+            /**
+             * Format: int32
+             * @description Local hour of the daily digest (0–23); kept when omitted.
+             */
+            digest_hour?: number | null;
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
             /** @description Tasks waiting for this one. */
@@ -17061,6 +17219,8 @@ export interface operations {
                 unread?: boolean | null;
                 /** @description RFC 3339: older than this (paging). */
                 before?: string | null;
+                /** @description Only this subject's messages (ADR-0068). */
+                subject?: string | null;
                 limit?: number | null;
             };
             header?: never;
@@ -18358,6 +18518,83 @@ export interface operations {
             };
         };
     };
+    listReminders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalReminder"][];
+                };
+            };
+        };
+    };
+    createReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPersonalReminder"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalReminder"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRuns: {
         parameters: {
             query?: {
@@ -19371,6 +19608,124 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSubjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"][];
+                };
+            };
+        };
+    };
+    getSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubjectUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subject"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markSubjectRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectRead"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

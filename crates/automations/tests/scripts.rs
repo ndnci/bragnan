@@ -253,11 +253,11 @@ async fn a_program_runs_only_once_its_owner_approved_it() {
 
     // Every minute is too often for a program; every 15 minutes is fine.
     let mut tx = db.scoped(ada).await.unwrap();
-    let e = scripts::create(&mut tx, &every("* * * * *"), &program(0), now)
+    let e = scripts::create(&mut tx, &every("* * * * *"), &program(0), now, false)
         .await
         .unwrap_err();
     assert_eq!(e.fields[0].code, "too_frequent");
-    let (a, v1) = scripts::create(&mut tx, &every("*/15 * * * *"), &program(0), now)
+    let (a, v1) = scripts::create(&mut tx, &every("*/15 * * * *"), &program(0), now, false)
         .await
         .unwrap();
     tx.commit().await.unwrap();
@@ -368,7 +368,7 @@ async fn runs_reach_only_their_sites_keep_a_capped_state_and_wake_within_limits(
     let now = OffsetDateTime::now_utc();
 
     let mut tx = db.scoped(ada).await.unwrap();
-    let (a, _) = scripts::create(&mut tx, &every("*/30 * * * *"), &program(1), now)
+    let (a, _) = scripts::create(&mut tx, &every("*/30 * * * *"), &program(1), now, false)
         .await
         .unwrap();
     tx.commit().await.unwrap();
@@ -477,10 +477,10 @@ async fn runs_reach_only_their_sites_keep_a_capped_state_and_wake_within_limits(
 
     // 6. A program that may not wake the assistant cannot; a spent budget stops wakes too.
     let mut tx = db.scoped(ada).await.unwrap();
-    let (quiet, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now)
+    let (quiet, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now, false)
         .await
         .unwrap();
-    let (broke, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(3), now)
+    let (broke, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(3), now, false)
         .await
         .unwrap();
     tx.commit().await.unwrap();
@@ -515,7 +515,7 @@ async fn without_a_sandbox_a_program_fails_with_a_reason() {
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
     let now = OffsetDateTime::now_utc();
     let mut tx = db.scoped(ada).await.unwrap();
-    let (a, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now)
+    let (a, _) = scripts::create(&mut tx, &every("0 9 * * *"), &program(0), now, false)
         .await
         .unwrap();
     tx.commit().await.unwrap();

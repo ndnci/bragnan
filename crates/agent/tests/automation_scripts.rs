@@ -183,7 +183,7 @@ async fn a_wake_runs_the_assistant_and_its_permission_has_limits() {
     let now = OffsetDateTime::now_utc();
     let (d, draft) = job_watch();
     let mut tx = db.scoped(me).await.unwrap();
-    let (a, v) = scripts::create(&mut tx, &d, &draft, now).await.unwrap();
+    let (a, v) = scripts::create(&mut tx, &d, &draft, now, false).await.unwrap();
     scripts::approve(&mut tx, me, a.id, v.id, now).await.unwrap();
     automations::run_now(&mut tx, a.id, "manual", now).await.unwrap();
     tx.commit().await.unwrap();

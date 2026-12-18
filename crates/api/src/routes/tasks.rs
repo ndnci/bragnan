@@ -550,6 +550,8 @@ pub struct InboxQuery {
     pub unread: Option<bool>,
     /// RFC 3339: older than this (paging).
     pub before: Option<String>,
+    /// Only this subject's messages (ADR-0068).
+    pub subject: Option<Uuid>,
     pub limit: Option<i64>,
 }
 
@@ -584,6 +586,7 @@ pub async fn list_notifications(
         &InboxFilter {
             unread_only: q.unread.unwrap_or(false),
             before,
+            subject_id: q.subject,
             limit: q.limit.unwrap_or(50),
         },
     )

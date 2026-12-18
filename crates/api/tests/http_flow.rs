@@ -1329,6 +1329,7 @@ async fn automation_programs_wait_for_approval_and_change_schedule() {
         &serde_json::from_value(program).unwrap(),
         &draft,
         time::OffsetDateTime::now_utc(),
+        true,
     )
     .await
     .unwrap();
@@ -2455,4 +2456,185 @@ async fn invitations_accounts_roles_and_leaving() {
     )
     .await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn subjects_and_reminders_belong_to_their_person() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let as_user = |cookie: String, csrf: String| {
+        let app = app.clone();
+        move |method: &str, uri: &str, body: Value| {
+            let req = json_req(method, uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(if body.is_null() {
+                    Body::empty()
+                } else {
+                    Body::from(body.to_string())
+                })
+                .unwrap();
+            let app = app.clone();
+            async move { call(&app, req).await }
+        }
+    };
+    let ada = as_user(cookie, csrf);
+
+    // A message is filed under its subject; the inbox reads one subject at a time.
+    let (s, _, _) = ada("POST", "/api/v1/notifications/test", json!({})).await;
+    assert_eq!(s, StatusCode::CREATED);
+    let (s, _, subjects) = ada("GET", "/api/v1/subjects", Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{subjects}");
+    assert_eq!(subjects.as_array().unwrap().len(), 1);
+    let subject = subjects[0]["id"].as_str().unwrap().to_owned();
+    assert_eq!(subjects[0]["key"], "general");
+    assert_eq!(subjects[0]["unread"], 1);
+    assert_eq!(subjects[0]["delivery"], "immediate");
+    let (_, _, inbox) = ada(
+        "GET",
+        &format!("/api/v1/notifications?subject={subject}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(inbox["items"][0]["subject_id"], subject.as_str());
+    let (_, _, none) = ada(
+        "GET",
+        &format!("/api/v1/notifications?subject={}", uuid::Uuid::now_v7()),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(none["items"], json!([]));
+    let (s, _, changed) = ada(
+        "PATCH",
+        &format!("/api/v1/subjects/{subject}"),
+        json!({ "delivery": "digest", "digest_hour": 7 }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{changed}");
+    assert_eq!(
+        (changed["delivery"].as_str(), changed["digest_hour"].as_i64()),
+        (Some("digest"), Some(7))
+    );
+    let (s, _, err) = ada(
+        "PATCH",
+        &format!("/api/v1/subjects/{subject}"),
+        json!({ "delivery": "digest", "digest_hour": 24 }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(err["fields"][0]["code"], "invalid");
+    let (s, _, read) = ada("POST", &format!("/api/v1/subjects/{subject}/read"), json!({})).await;
+    assert_eq!((s, read["updated"].as_i64()), (StatusCode::OK, Some(1)));
+
+    // A reminder in one sentence's worth of fields.
+    let at = (time::OffsetDateTime::now_utc() + time::Duration::days(2))
+        .format(&time::format_description::well_known::Rfc3339)
+        .unwrap();
+    let (s, _, reminder) = ada(
+        "POST",
+        "/api/v1/reminders",
+        json!({ "text": "Call the bank", "at": at, "repeat": "weekdays" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{reminder}");
+    assert_eq!(reminder["repeat"], "weekdays");
+    assert!(reminder["next_at"].is_string());
+    let reminder_id = reminder["id"].as_str().unwrap().to_owned();
+    let (s, _, err) = ada(
+        "POST",
+        "/api/v1/reminders",
+        json!({ "text": " ", "at": "Thursday" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let codes: Vec<(String, String)> = err["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            (
+                e["field"].as_str().unwrap().into(),
+                e["code"].as_str().unwrap().into(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        codes,
+        [
+            ("text".into(), "required".into()),
+            ("at".into(), "invalid".into())
+        ]
+    );
+    // A reminder is not listed with the automations' own fields changed: it keeps its purpose.
+    let (_, _, automations) = ada("GET", "/api/v1/automations", Value::Null).await;
+    assert_eq!(automations[0]["purpose"], "reminder");
+
+    // Another account sees none of it and cannot change it.
+    let (_, _, ws) = ada(
+        "POST",
+        "/api/v1/workspaces",
+        json!({ "kind": "family", "name": "Home" }),
+    )
+    .await;
+    let (_, _, inv) = ada(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "bob@example.test", "workspace_id": ws["id"], "role": "member" }),
+    )
+    .await;
+    let token = inv["link"]
+        .as_str()
+        .unwrap()
+        .split("token=")
+        .nth(1)
+        .unwrap()
+        .to_owned();
+    let accept = json!({
+        "token": token, "display_name": "Bob", "password": "another long passphrase",
+        "locale": "en", "timezone": "UTC"
+    });
+    let (s, h, body) = call(
+        &app,
+        json_req("POST", "/api/v1/invitations/accept", accept.clone())
+            .body(Body::from(accept.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
+    let (bob_session, bob_csrf) = cookies(&h);
+    let bob = as_user(
+        format!("bragnan_session={bob_session}; bragnan_csrf={bob_csrf}"),
+        bob_csrf.clone(),
+    );
+    let (_, _, theirs) = bob("GET", "/api/v1/subjects", Value::Null).await;
+    assert_eq!(theirs, json!([]));
+    let (s, _, _) = bob("GET", &format!("/api/v1/subjects/{subject}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = bob(
+        "PATCH",
+        &format!("/api/v1/subjects/{subject}"),
+        json!({ "delivery": "silent" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = bob("POST", &format!("/api/v1/subjects/{subject}/read"), json!({})).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (_, _, inbox) = bob(
+        "GET",
+        &format!("/api/v1/notifications?subject={subject}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(inbox["items"], json!([]));
+    let (_, _, reminders) = bob("GET", "/api/v1/reminders", Value::Null).await;
+    assert_eq!(reminders, json!([]));
+    let (s, _, _) = bob("DELETE", &format!("/api/v1/reminders/{reminder_id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (_, _, still) = ada("GET", &format!("/api/v1/subjects/{subject}"), Value::Null).await;
+    assert_eq!(still["delivery"], "digest");
+
+    let (s, _, _) = ada("DELETE", &format!("/api/v1/reminders/{reminder_id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, mine) = ada("GET", "/api/v1/reminders", Value::Null).await;
+    assert_eq!(mine, json!([]));
 }

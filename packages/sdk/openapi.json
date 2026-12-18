@@ -10099,6 +10099,19 @@
             }
           },
           {
+            "name": "subject",
+            "in": "query",
+            "description": "Only this subject's messages (ADR-0068).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -11733,6 +11746,95 @@
         }
       }
     },
+    "/api/v1/reminders": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "listReminders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonalReminder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "createReminder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPersonalReminder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalReminder"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders/{id}": {
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "deleteReminder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs": {
       "get": {
         "tags": [
@@ -13150,6 +13252,162 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "listSubjects",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Subject"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{id}": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "getSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "updateSubject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subject"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{id}/read": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "markSubjectRead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectRead"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18320,6 +18578,7 @@
           "spent_micros",
           "has_webhook_secret",
           "script_pending",
+          "purpose",
           "created_at",
           "updated_at"
         ],
@@ -18406,6 +18665,10 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "purpose": {
+            "type": "string",
+            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068)."
           },
           "run_at": {
             "type": [
@@ -24163,6 +24426,33 @@
           }
         }
       },
+      "NewPersonalReminder": {
+        "type": "object",
+        "required": [
+          "text",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "RFC 3339 with an offset: the first (or only) time."
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/ReminderRepeat"
+          },
+          "text": {
+            "type": "string",
+            "description": "What to be reminded of, e.g. \"Call the bank\"."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone of the repeat; defaults to the profile's."
+          }
+        }
+      },
       "NewPriceRequest": {
         "type": "object",
         "required": [
@@ -24406,6 +24696,14 @@
           },
           "subject": {
             "type": "object"
+          },
+          "subject_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The subject it is filed under (ADR-0068)."
           },
           "title": {
             "type": "string"
@@ -25042,6 +25340,47 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "PersonalReminder": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "repeat",
+          "timezone",
+          "created_by_agent",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by_agent": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The next time it goes off (none once a one-time reminder went off)."
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/ReminderRepeat"
+          },
+          "text": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
           }
         }
       },
@@ -26613,6 +26952,16 @@
           }
         }
       },
+      "ReminderRepeat": {
+        "type": "string",
+        "enum": [
+          "never",
+          "daily",
+          "weekdays",
+          "weekly",
+          "monthly"
+        ]
+      },
       "ReminderRequest": {
         "type": "object",
         "required": [
@@ -28092,6 +28441,118 @@
             "type": "integer",
             "format": "int64",
             "description": "Bytes of every version the caller uploaded (trash included)."
+          }
+        }
+      },
+      "Subject": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "delivery",
+          "digest_hour",
+          "unread",
+          "total"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The automation, while it exists."
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/SubjectDelivery"
+          },
+          "digest_hour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "A theme (`approvals`, `reminders`, …) or `automation:<id>`."
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The automation's name (automation subjects only; themes are named by the interface)."
+          },
+          "purpose": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`automation` or `alert`, while the automation exists."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unread": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SubjectDelivery": {
+        "type": "string",
+        "description": "How a subject's messages reach the person outside the inbox.",
+        "enum": [
+          "immediate",
+          "digest",
+          "silent"
+        ]
+      },
+      "SubjectRead": {
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "SubjectUpdate": {
+        "type": "object",
+        "required": [
+          "delivery"
+        ],
+        "properties": {
+          "delivery": {
+            "$ref": "#/components/schemas/SubjectDelivery"
+          },
+          "digest_hour": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Local hour of the daily digest (0–23); kept when omitted."
           }
         }
       },
