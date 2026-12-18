@@ -432,10 +432,15 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("combobox", { name: "Provider 1" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
   await profile.getByRole("combobox", { name: "Model 1" }).fill("bragnan-offline-echo");
+  // A "Saved" toast of an earlier story may still show: the order is saved once its answer is in.
+  const routesSaved = page.waitForResponse(
+    (r) => r.request().method() === "PUT" && /\/models\/profiles\/[^/]+\/routes$/.test(r.url()),
+  );
   await profile.getByRole("button", { name: "Save order" }).click();
+  await routesSaved;
   await expect(page.getByText("Saved").first()).toBeVisible();
   await expect(profile.getByRole("button", { name: "Add a fallback" })).toBeVisible();
-  // A light model for simple questions.
+  // A light model for simple questions, added while nothing is saving: still there after a save.
   await profile.getByRole("button", { name: "Add a light model" }).click();
   await profile.getByRole("combobox", { name: "Light model provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
