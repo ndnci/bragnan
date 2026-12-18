@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
-import { useElementSize } from "@mantine/hooks";
+import { useElementSize, useMediaQuery } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -24,6 +24,7 @@ import { useDeepLinks } from "@/lib/deeplinks";
 import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { useUi } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
+import { shownPresence, speechTopics } from "@/lib/speech";
 import { OrbSpin } from "@/lib/orbSpin";
 import { signalUniverse } from "@/lib/universe";
 import { Composer, type OutgoingFile } from "./Composer";
@@ -35,6 +36,7 @@ import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
 import { RunResult } from "./RunResult";
 import { Orb } from "./sphere/Orb";
+import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
 import { sphereTargets, stateColors } from "./sphere/states";
 import { Universe } from "./universe/Universe";
 
@@ -72,6 +74,8 @@ export function Presence() {
   const spin = useRef(new OrbSpin());
   const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();
+  // Narrow, the bubble goes under the sphere: where a reply is, it would cover it.
+  const narrow = useMediaQuery("(max-width: 899px)") ?? false;
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
@@ -255,13 +259,33 @@ export function Presence() {
   }
 
   const name = me.data.user.display_name.split(" ")[0];
-  const stateColor = stateColors[theme][sphereTargets[presence].state];
+  // Without a model it cannot answer: said at rest, in red, never over what it is doing.
+  const unconfigured = !agent.ready && !agent.loading;
+  const shown = shownPresence(presence, unconfigured);
+  const stateColor = stateColors[theme][sphereTargets[shown].state];
+  const connectModel = () => useUi.getState().connectModel(me.data?.user.is_instance_admin ?? false);
+  const speech: Speech[] = speechTopics({ unconfigured, waiting, presence }).map((topic) =>
+    topic.kind === "noModel"
+      ? {
+          id: topic.id,
+          text: t("presence.speech.noModel"),
+          tone: "danger",
+          action: { label: t("presence.speech.connect"), onClick: connectModel },
+        }
+      : {
+          id: topic.id,
+          text: t("presence.speech.approvals", { count: topic.count }),
+          tone: "warn",
+          action: { label: t("presence.speech.see"), onClick: () => setInboxOpen(true) },
+          dismissible: true,
+        },
+  );
 
   return (
     <>
       <Header />
       <SubscriptionReturn />
-      <Universe state={presence} theme={theme} orb={orbButton} spin={spin} />
+      <Universe state={shown} theme={theme} orb={orbButton} spin={spin} />
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
@@ -287,7 +311,7 @@ export function Presence() {
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
-            <Orb ref={orbButton} spin={spin} state={presence} theme={theme} />
+            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} />
             {waiting > 0 && !menuOpen && (
               // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
               <Tooltip label={t("presence.approvals", { count: waiting })}>
@@ -306,11 +330,12 @@ export function Presence() {
               </Tooltip>
             )}
           </div>
+          <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || (narrow && run !== null)} />
           <RadialMenu areaSize={openSize} orbButton={orbButton} />
         </div>
         {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere. */}
         <div
-          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${presence === "idle" ? "sr-only" : "mt-3"}`}
+          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" ? "sr-only" : "mt-3"}`}
           role="status"
           aria-live="polite"
         >
@@ -318,7 +343,7 @@ export function Presence() {
             className="h-[7px] w-[7px] rounded-full"
             style={{ background: stateColor, boxShadow: `0 0 10px ${stateColor}` }}
           />
-          <span>{t(`presence.state.${presence}`)}</span>
+          <span>{t(`presence.state.${shown}`)}</span>
         </div>
         {run ? (
           <RunResult
@@ -340,6 +365,7 @@ export function Presence() {
       </main>
       <Composer
         canSend={agent.ready || agent.loading}
+        onUnavailable={connectModel}
         busy={running || startRun.isPending || uploading !== null}
         locale={locale}
         attachments

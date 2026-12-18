@@ -13,6 +13,19 @@ Each kind declares what it can do (tools, images, embeddings, audio). A request 
 something a model cannot do is refused before it is sent, with the reason. Calls go through the
 egress guard. A server on a private address is reached only if an administrator allowed it.
 
+### Adding one
+
+**My Bragnan → Models → Add a provider** (or **Administration → Shared models** for everyone)
+walks you through it: choose the service, make a key on its site (the dialog links to the page
+where keys are made), paste it. Bragnan **tests the key before saving it**, by asking the service
+for its list of models, a call that costs nothing. A key the service refuses, or one whose account
+has no credit left, is not saved, and a new key never replaces one that works until it passes the
+same test. A server of your own (Ollama, OpenAI-compatible) may just be switched off: if it does
+not answer, **Save anyway** keeps it, to test later.
+
+Until a model is connected, the sphere breathes a soft red and says so beside it, with a button
+that opens this dialog. A message sent meanwhile stays in the composer, and the same dialog opens.
+
 ### Sharing a provider
 
 A provider is yours alone unless an administrator shares it: then everyone on the instance can

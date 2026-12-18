@@ -36,9 +36,18 @@
       "humanControl": "You’re in control",
       "offline": "Offline — reconnecting",
       "error": "Something went wrong",
-      "success": "Done"
+      "success": "Done",
+      "unconfigured": "No model connected"
     },
-    "approvals": "{count, plural, one {# action waiting for your answer} other {# actions waiting for your answer}}"
+    "approvals": "{count, plural, one {# action waiting for your answer} other {# actions waiting for your answer}}",
+    "speech": {
+      "noModel": "I need a model to think with. Connect one and I can answer you.",
+      "connect": "Connect a model",
+      "approvals": "{count, plural, one {An action is waiting for your answer.} other {# actions are waiting for your answer.}}",
+      "see": "See",
+      "dismiss": "Hide this message",
+      "label": "Bragnan says"
+    }
   },
   "menu": {
     "open": "Open menu",
@@ -167,7 +176,8 @@
       "elapsed": "Time spent listening",
       "nothing": "Nothing was heard. Check the microphone and try again.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
-    }
+    },
+    "connect": "Connect a model"
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -406,6 +416,17 @@
             "connected": "OpenRouter connected. Its key is saved encrypted."
           }
         }
+      },
+      "guide": {
+        "choose": "Choose the service whose models you want to use.",
+        "key": "Make an API key on its site, then paste it here.",
+        "keyOwn": "Start your model server and give its address.",
+        "keyOffline": "Nothing to set up: this model runs offline.",
+        "check": "Bragnan checks the connection before saving.",
+        "keyLink": "Get a key on {provider}’s site",
+        "testAndSave": "Test and save",
+        "anyway": "Save anyway",
+        "anywayHelp": "Your server may just be switched off: you can save it now and test it later."
       }
     },
     "permissions": {
@@ -998,7 +1019,10 @@
       "use_domains": "Choose the main domain in Domains.",
       "mail_domain_set": "People's addresses are already on another domain.",
       "in_cloud": "Your hosting account manages the domains.",
-      "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown."
+      "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
+      "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
+      "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
+      "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment."
     },
     "payload_too_large": "This is larger than allowed."
   },

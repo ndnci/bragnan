@@ -9,7 +9,7 @@ use bragnan_agent::providers::{self, NewProvider, ProviderRow, ProviderUpdate};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_oauth::connections::Connection;
-use bragnan_providers::{ModelInfo, catalog};
+use bragnan_providers::{ModelInfo, ProviderConfig, ProviderKind, catalog};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -30,6 +30,8 @@ pub struct CatalogEntryDto {
     /// Whether a custom base URL can be set.
     pub custom_base_url: bool,
     pub default_base_url: Option<String>,
+    /// The vendor's page where an API key is made.
+    pub key_url: Option<String>,
     /// Runs on your own infrastructure.
     pub local: bool,
     pub capabilities: CapabilitiesDto,
@@ -86,6 +88,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 requires_key: c.requires_key,
                 custom_base_url: c.custom_base_url,
                 default_base_url: c.default_base_url.map(Into::into),
+                key_url: c.key_url.map(Into::into),
                 local: c.local,
                 capabilities: c.capabilities.into(),
             })
@@ -252,6 +255,91 @@ pub struct CreateProviderRequest {
     /// Allow private-network destinations such as a local Ollama (administrators only, shared providers).
     #[serde(default)]
     pub allow_private: bool,
+    /// Save without reaching the provider first: only for a server of your own (`ollama`,
+    /// `openai_compatible`), which may be switched off for now. Every other key is tested.
+    #[serde(default)]
+    pub skip_test: bool,
+}
+
+impl CreateProviderRequest {
+    fn new_provider(self) -> NewProvider {
+        NewProvider {
+            kind: self.kind,
+            label: self.label,
+            base_url: self.base_url,
+            api_key: self.api_key.map(Zeroizing::new),
+            default_model: self.default_model,
+            shared: self.shared,
+            allow_private: self.allow_private,
+        }
+    }
+}
+
+/// How long a key test may take before the provider counts as unreachable.
+const TEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// A refused test, as a field error: `api_key` `key_rejected` (the provider refused the key) or
+/// `key_no_credit` (no credit left); `provider_unreachable` (no answer, or one Bragnan could not
+/// read) on `base_url` for a server of your own, otherwise on `api_key`.
+fn test_failure(kind: ProviderKind, e: &bragnan_providers::ProviderError) -> Error {
+    use bragnan_providers::ErrorKind as K;
+    match e.kind {
+        K::Auth => Error::field("api_key", "key_rejected"),
+        K::Quota => Error::field("api_key", "key_no_credit"),
+        _ if kind.custom_base_url() => Error::field("base_url", "provider_unreachable"),
+        _ => Error::field("api_key", "provider_unreachable"),
+    }
+}
+
+/// Reaches the provider with `cfg` and returns its models: the free call that proves a key works.
+async fn reach(state: &AppState, mut cfg: ProviderConfig) -> Result<Vec<ModelInfo>, Error> {
+    let kind = cfg.kind;
+    // Tests send the vendors' own APIs to a stand-in; a server of one's own keeps its address.
+    let vendor = kind != ProviderKind::Fake && !kind.custom_base_url();
+    if let Some(url) = state.model_stand_in.as_ref().filter(|_| vendor) {
+        cfg.base_url = Some(url.clone());
+        cfg.allow_private = true;
+    }
+    let provider = bragnan_providers::build(cfg, state.cfg.mode).map_err(|e| test_failure(kind, &e))?;
+    let models = tokio::time::timeout(TEST_TIMEOUT, provider.models())
+        .await
+        .map_err(|_| {
+            test_failure(
+                kind,
+                &bragnan_providers::ProviderError::new(bragnan_providers::ErrorKind::Unavailable, "timeout"),
+            )
+        })?
+        .map_err(|e| {
+            tracing::info!(
+                kind = kind.as_str(),
+                error = e.kind.code(),
+                "provider key test refused"
+            );
+            test_failure(kind, &e)
+        })?;
+    Ok(models)
+}
+
+/// Whether a failed test may be skipped: only for a server of one's own.
+fn may_skip(kind: ProviderKind) -> bool {
+    !kind.requires_key() && kind != ProviderKind::Fake
+}
+
+/// Tests a provider's settings without saving anything: its model list is fetched with the key
+/// given. Refused with the field errors of `createProvider`.
+#[utoipa::path(post, operation_id = "testProvider", path = "/api/v1/providers/test", tag = "providers", request_body = CreateProviderRequest,
+    responses((status = 200, body = Vec<ModelDto>), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn test(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<CreateProviderRequest>,
+) -> ApiResult<Json<Vec<ModelDto>>> {
+    let cfg = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        providers::candidate(&mut tx, state.cfg.mode, &req.new_provider()).await?
+    };
+    let models = reach(&state, cfg).await?;
+    Ok(Json(models.into_iter().map(Into::into).collect()))
 }
 
 #[utoipa::path(post, operation_id = "createProvider", path = "/api/v1/providers", tag = "providers", request_body = CreateProviderRequest,
@@ -261,23 +349,27 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<CreateProviderRequest>,
 ) -> ApiResult<(StatusCode, Json<ProviderDto>)> {
+    let skip = req.skip_test;
+    let new = req.new_provider();
+    // Tested before anything is stored, outside any transaction: the provider may be slow.
+    let cfg = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        providers::candidate(&mut tx, state.cfg.mode, &new).await?
+    };
+    if skip && !may_skip(cfg.kind) {
+        return Err(Error::field("skip_test", "not_allowed").into());
+    }
+    let models = if skip {
+        None
+    } else {
+        Some(reach(&state, cfg).await?)
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let row = providers::create(
-        &mut tx,
-        &state.envelope,
-        ctx.scope(),
-        state.cfg.mode,
-        NewProvider {
-            kind: req.kind,
-            label: req.label,
-            base_url: req.base_url,
-            api_key: req.api_key.map(Zeroizing::new),
-            default_model: req.default_model,
-            shared: req.shared,
-            allow_private: req.allow_private,
-        },
-    )
-    .await?;
+    let mut row = providers::create(&mut tx, &state.envelope, ctx.scope(), state.cfg.mode, new).await?;
+    if let Some(models) = models {
+        providers::store_models(&mut tx, row.id, &models).await?;
+        row = providers::get(&mut tx, row.id).await?;
+    }
     let is_admin = admin(&mut tx).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok((StatusCode::CREATED, Json(dto(row, is_admin, None))))
@@ -307,6 +399,9 @@ pub struct UpdateProviderRequest {
     /// Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
     /// `private_address`.
     pub shared: Option<bool>,
+    /// Save a new key or address without reaching the provider first (a server of your own only).
+    #[serde(default)]
+    pub skip_test: bool,
 }
 
 #[utoipa::path(patch, operation_id = "updateProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
@@ -319,23 +414,33 @@ pub async fn update(
     Path(id): Path<Uuid>,
     Json(req): Json<UpdateProviderRequest>,
 ) -> ApiResult<Json<ProviderDto>> {
+    let up = ProviderUpdate {
+        label: req.label,
+        base_url: req.base_url,
+        api_key: req.api_key.filter(|k| !k.trim().is_empty()).map(Zeroizing::new),
+        default_model: req.default_model,
+        enabled: req.enabled,
+        is_default: req.is_default,
+        shared: req.shared,
+    };
+    // A new key or address is tested before it replaces the one that works.
+    let cfg = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        providers::updated_config(&mut tx, &state.envelope, ctx.scope(), id, &up).await?
+    };
+    let models = match cfg {
+        Some(cfg) if req.skip_test && !may_skip(cfg.kind) => {
+            return Err(Error::field("skip_test", "not_allowed").into());
+        }
+        Some(cfg) if !req.skip_test => Some(reach(&state, cfg).await?),
+        _ => None,
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let row = providers::update(
-        &mut tx,
-        &state.envelope,
-        ctx.scope(),
-        id,
-        ProviderUpdate {
-            label: req.label,
-            base_url: req.base_url,
-            api_key: req.api_key.filter(|k| !k.trim().is_empty()).map(Zeroizing::new),
-            default_model: req.default_model,
-            enabled: req.enabled,
-            is_default: req.is_default,
-            shared: req.shared,
-        },
-    )
-    .await?;
+    let mut row = providers::update(&mut tx, &state.envelope, ctx.scope(), id, up).await?;
+    if let Some(models) = models {
+        providers::store_models(&mut tx, id, &models).await?;
+        row = providers::get(&mut tx, id).await?;
+    }
     let is_admin = admin(&mut tx).await?;
     let connection = match row.oauth_connection_id {
         Some(id) => Some(bragnan_oauth::connections::get(&mut tx, id).await?),

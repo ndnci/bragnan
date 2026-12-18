@@ -36,9 +36,18 @@
       "humanControl": "Vous avez la main",
       "offline": "Hors ligne — reconnexion",
       "error": "Un problème est survenu",
-      "success": "Terminé"
+      "success": "Terminé",
+      "unconfigured": "Aucun modèle connecté"
     },
-    "approvals": "{count, plural, one {# action attend votre réponse} other {# actions attendent votre réponse}}"
+    "approvals": "{count, plural, one {# action attend votre réponse} other {# actions attendent votre réponse}}",
+    "speech": {
+      "noModel": "Il me faut un modèle pour réfléchir. Connectez-en un et je pourrai vous répondre.",
+      "connect": "Connecter un modèle",
+      "approvals": "{count, plural, one {Une action attend votre réponse.} other {# actions attendent votre réponse.}}",
+      "see": "Voir",
+      "dismiss": "Masquer ce message",
+      "label": "Bragnan dit"
+    }
   },
   "menu": {
     "open": "Ouvrir le menu",
@@ -167,7 +176,8 @@
       "elapsed": "Durée d’écoute",
       "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
       "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les Paramètres."
-    }
+    },
+    "connect": "Connecter un modèle"
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
@@ -406,6 +416,17 @@
             "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
           }
         }
+      },
+      "guide": {
+        "choose": "Choisissez le service dont vous voulez utiliser les modèles.",
+        "key": "Créez une clé d’API sur son site, puis collez-la ici.",
+        "keyOwn": "Démarrez votre serveur de modèles et indiquez son adresse.",
+        "keyOffline": "Rien à configurer : ce modèle fonctionne hors ligne.",
+        "check": "Bragnan vérifie la connexion avant d’enregistrer.",
+        "keyLink": "Obtenir une clé sur le site de {provider}",
+        "testAndSave": "Tester et enregistrer",
+        "anyway": "Enregistrer quand même",
+        "anywayHelp": "Votre serveur est peut-être simplement éteint : vous pouvez l’enregistrer maintenant et le tester plus tard."
       }
     },
     "permissions": {
@@ -998,7 +1019,10 @@
       "use_domains": "Choisissez le domaine principal dans Domaines.",
       "mail_domain_set": "Les adresses des personnes sont déjà sur un autre domaine.",
       "in_cloud": "Votre compte d'hébergement gère les domaines.",
-      "not_automatic": "Bragnan ne peut pas le faire lui-même ici : suivez les étapes indiquées."
+      "not_automatic": "Bragnan ne peut pas le faire lui-même ici : suivez les étapes indiquées.",
+      "key_rejected": "Le fournisseur a refusé cette clé. Vérifiez qu’elle est copiée en entier et toujours active.",
+      "key_no_credit": "Cette clé fonctionne, mais son compte n’a plus de crédit. Ajoutez-en chez le fournisseur, puis réessayez.",
+      "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },

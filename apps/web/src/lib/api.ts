@@ -136,6 +136,8 @@ export type NewProvider = {
   base_url?: string;
   shared?: boolean;
   allow_private?: boolean;
+  /** Save without reaching it first (a server of one's own only): it may be switched off. */
+  skip_test?: boolean;
 };
 
 export function useCreateProvider() {
