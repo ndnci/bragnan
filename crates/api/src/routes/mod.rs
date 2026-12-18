@@ -41,6 +41,7 @@ pub mod stats;
 pub mod subjects;
 pub mod subscriptions;
 pub mod tasks;
+pub mod team;
 pub mod two_factor;
 pub mod updates;
 pub mod vault;

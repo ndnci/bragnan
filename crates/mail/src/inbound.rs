@@ -207,10 +207,12 @@ pub async fn poll(
 }
 
 /// Accounts whose commands are due for a check, oldest check first (system path, all tenants).
+/// A deactivated person's mailbox is not read.
 pub async fn due(db: &Db, limit: i64) -> Result<Vec<(Scope, Uuid)>, Error> {
     let rows: Vec<(Uuid, Uuid, Uuid)> = sqlx::query_as(
-        "SELECT tenant_id, user_id, id FROM mail_accounts WHERE commands_enabled
-         ORDER BY commands_checked_at NULLS FIRST LIMIT $1",
+        "SELECT a.tenant_id, a.user_id, a.id FROM mail_accounts a JOIN users u ON u.id = a.user_id
+         WHERE a.commands_enabled AND u.disabled_at IS NULL
+         ORDER BY a.commands_checked_at NULLS FIRST LIMIT $1",
     )
     .bind(limit)
     .fetch_all(db.system())

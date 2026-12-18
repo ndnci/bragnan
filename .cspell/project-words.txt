@@ -257,6 +257,7 @@ MPLBACKEND
 MPLCONFIGDIR
 MPLE
 mrelease
+msword
 MTOK
 multiarch
 multiget
@@ -344,6 +345,7 @@ refreshtoken
 regconfig
 reindexing
 Relaynest
+rels
 replacen
 replayable
 reprompt
@@ -374,6 +376,7 @@ rustpython
 SAMEORIGIN
 Scaleway
 sccache
+SCIM
 seccomp
 sectiontitle
 securecode

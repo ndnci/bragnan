@@ -532,6 +532,7 @@ async fn add_document(
             mime: mime.into(),
             bytes,
             shared: false,
+            knowledge: false,
         },
     )
     .await?;

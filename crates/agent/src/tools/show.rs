@@ -79,6 +79,8 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.outgoing", "the email account this server sends from"),
     ("section.server", "the server's optional parts, backups and antivirus"),
     ("section.updates", "new versions"),
+    ("section.members", "accounts of the instance: deactivate or reactivate one"),
+    ("section.audit", "the audit log: who did what and when"),
 ];
 
 /// Places only an administrator has.

@@ -269,6 +269,7 @@ async fn ingestion_hybrid_search_isolation_and_cascade() {
             mime: "text/markdown".into(),
             bytes: doc.as_bytes().to_vec(),
             shared: false,
+            knowledge: false,
         },
     )
     .await
@@ -295,6 +296,7 @@ async fn ingestion_hybrid_search_isolation_and_cascade() {
             mime: "text/markdown".into(),
             bytes: doc.as_bytes().to_vec(),
             shared: false,
+            knowledge: false,
         },
     )
     .await

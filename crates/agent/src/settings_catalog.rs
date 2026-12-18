@@ -118,6 +118,8 @@ pub const CATALOG: &[Setting] = &[
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
+    setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
+    setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
 
 pub fn get(id: &str) -> Option<&'static Setting> {
@@ -128,7 +130,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn space(section: &str) -> &'static str {
     match section {
         "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" => "Administration",
+        | "server" | "members" | "audit" => "Administration",
         _ => "My Bragnan",
     }
 }

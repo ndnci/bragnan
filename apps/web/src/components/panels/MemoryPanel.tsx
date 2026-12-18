@@ -1,13 +1,21 @@
 "use client";
 
 import { Switch, Tabs } from "@mantine/core";
-import { IconBrain, IconFileText, IconHierarchy3, IconMessages, IconUsers } from "@tabler/icons-react";
+import {
+  IconBooks,
+  IconBrain,
+  IconFileText,
+  IconHierarchy3,
+  IconMessages,
+  IconUsers,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Documents } from "./memory/Documents";
 import { GraphView } from "./memory/GraphView";
+import { Knowledge } from "./memory/Knowledge";
 import { Memories } from "./memory/Memories";
 import { People } from "./memory/People";
 import { Topics } from "./memory/Topics";
@@ -38,6 +46,9 @@ export default function MemoryPanel() {
           <Tabs.Tab value="documents" leftSection={<IconFileText size={16} />}>
             {t("tabs.documents")}
           </Tabs.Tab>
+          <Tabs.Tab value="knowledge" leftSection={<IconBooks size={16} />}>
+            {t("tabs.knowledge")}
+          </Tabs.Tab>
           <Tabs.Tab value="graph" leftSection={<IconHierarchy3 size={16} />}>
             {t("tabs.graph")}
           </Tabs.Tab>
@@ -53,6 +64,9 @@ export default function MemoryPanel() {
         </Tabs.Panel>
         <Tabs.Panel value="documents">
           <Documents />
+        </Tabs.Panel>
+        <Tabs.Panel value="knowledge">
+          <Knowledge />
         </Tabs.Panel>
         <Tabs.Panel value="graph">
           <GraphView />

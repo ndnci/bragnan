@@ -154,6 +154,7 @@ pub async fn load(db: &Db, corpus: &Corpus, embedder: Option<&dyn Embedder>) -> 
                     mime: "text/markdown".into(),
                     bytes: d.markdown.as_bytes().to_vec(),
                     shared: false,
+                    knowledge: false,
                 },
             )
             .await?;
