@@ -71,14 +71,22 @@ export interface UsedMemory {
   sourceTitle: string | null;
 }
 
-/** Which model tier took the request (only when the profile has a light model). */
+/**
+ * Which model took the request: a tier of the profile (light, main), the performance models it
+ * moved to for code, or the model the person chose (ADR-0076).
+ */
 export interface ModelRouting {
-  tier: "light" | "main";
-  /** `simple`, `action`, `long_request`…, or `escalated` when the light model handed over. */
+  tier: "light" | "main" | "performance";
+  /**
+   * `simple`, `action`, `long_request`…, `escalated` when the light model handed over, `chosen`
+   * for a model the person chose, `writes_code` or `code_helper` for the performance models.
+   */
   reason: string;
   model: string;
-  /** The action that made the light model hand over. */
+  /** The action that made the run hand over. */
   tool: string | null;
+  /** Who chose the model: `message` (this message only) or `kept` (every message). */
+  chosenBy: string | null;
 }
 
 export interface RunView {
@@ -283,17 +291,19 @@ export function useRunStream(runId: string): RunView {
         reason?: string;
         model?: string;
         tool?: string | null;
+        chosen_by?: string | null;
       };
-      const escalated = p.reason === "escalated";
+      const handedOver = p.reason === "escalated" || p.reason === "writes_code";
       setView((v) => ({
         ...v,
-        // The light model's partial text is superseded by the main model's answer.
-        text: escalated ? "" : v.text,
+        // The partial text of the model that handed over is superseded by the next one's answer.
+        text: handedOver ? "" : v.text,
         routing: {
-          tier: p.tier === "light" ? "light" : "main",
+          tier: p.tier === "light" ? "light" : p.tier === "performance" ? "performance" : "main",
           reason: p.reason ?? "",
           model: p.model ?? "",
           tool: p.tool ?? null,
+          chosenBy: p.chosen_by ?? null,
         },
       }));
     });

@@ -2,7 +2,7 @@ import { ApiError } from "@bragnan/sdk";
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fieldErrors, shouldRetry } from "./errors";
+import { errorMessage, fieldErrors, shouldRetry } from "./errors";
 
 const root = join(__dirname, "../../../..");
 const messages = JSON.parse(readFileSync(join(root, "packages/i18n/messages/en.json"), "utf8")) as {
@@ -49,6 +49,19 @@ describe("field errors", () => {
       ],
     } as never);
     expect(fieldErrors(error, t)).toEqual({ a: "errors.fields.required", b: "errors.fields.invalid" });
+  });
+
+  it("a refused model choice says why, and that a kept one was removed", () => {
+    const t = Object.assign((key: string) => key, { has: () => true });
+    const refused = (field: string, code: string) =>
+      new ApiError(403, { code: "forbidden", fields: [{ field, code }] } as never);
+    expect(errorMessage(refused("model", "model_not_allowed"), t)).toBe("errors.fields.model_not_allowed");
+    expect(errorMessage(refused("kept_model", "model_unavailable"), t)).toBe(
+      "errors.fields.kept_model_cleared",
+    );
+    for (const code of ["model_choice_off", "model_not_allowed", "model_unavailable", "model_unknown"])
+      expect(code in messages.errors.fields).toBe(true);
+    expect("kept_model_cleared" in messages.errors.fields).toBe(true);
   });
 });
 

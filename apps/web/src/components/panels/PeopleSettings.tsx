@@ -23,6 +23,7 @@ import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
 import { Avatar } from "../Avatar";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
 import { WorkspaceForm } from "./WorkspaceForm";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -245,6 +246,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
       <FormModal opened={editing} onClose={() => setEditing(false)} title={tw("editWho", { name })} size="md">
         <WorkspaceForm workspace={workspace} onDone={() => setEditing(false)} />
       </FormModal>
+      {!personal && <WorkspaceModelChoice workspace={workspace} />}
       {personal ? null : members.isLoading ? (
         <Loader size="xs" />
       ) : (

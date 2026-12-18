@@ -427,6 +427,25 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/models/prices/{id}", delete(routes::billing::delete_price))
         .route(
+            "/models/choice",
+            get(routes::model_choice::get_choice)
+                .put(routes::model_choice::keep_choice)
+                .delete(routes::model_choice::clear_choice),
+        )
+        .route("/admin/models/settings", get(routes::model_choice::get_settings))
+        .route(
+            "/admin/models/choice",
+            put(routes::model_choice::set_instance_choice),
+        )
+        .route(
+            "/admin/models/code",
+            put(routes::model_choice::set_code_on_performance),
+        )
+        .route(
+            "/workspaces/{id}/model-choice",
+            get(routes::model_choice::get_workspace_choice).put(routes::model_choice::set_workspace_choice),
+        )
+        .route(
             "/budgets",
             get(routes::billing::list_budgets).post(routes::billing::create_budget),
         )

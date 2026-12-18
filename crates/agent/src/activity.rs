@@ -27,6 +27,11 @@ pub struct RunSummary {
     pub automation_id: Option<Uuid>,
     pub conversation_id: Uuid,
     pub model: Option<String>,
+    /// The person chose the model: `message` (this message only) or `kept` (every message).
+    pub model_chosen_by: Option<String>,
+    /// Why it, or one of its helpers, moved to the performance models: `writes_code` or
+    /// `code_helper` (ADR-0076).
+    pub performance_reason: Option<String>,
     pub tokens: i64,
     /// Millionths of the instance currency unit, helpers included.
     pub cost_micros: i64,
@@ -50,7 +55,9 @@ pub struct RunSummary {
 const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
     coalesce(nullif(left(m.content, 160), ''), a.name,
         (SELECT left(s.title, 160) FROM run_steps s WHERE s.run_id = r.id ORDER BY s.created_at, s.id LIMIT 1), '') AS title,
-    r.trigger, r.automation_id, r.conversation_id, r.model,
+    r.trigger, r.automation_id, r.conversation_id, r.model, r.model_chosen_by,
+    coalesce(r.performance_reason, (SELECT x.performance_reason FROM runs x
+        WHERE x.parent_run_id = r.id AND x.performance_reason IS NOT NULL LIMIT 1)) AS performance_reason,
     (SELECT coalesce(sum(x.tokens_in + x.tokens_out), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS tokens,
     (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS cost_micros,
     (SELECT count(*) FROM run_steps s WHERE s.run_id = r.id) AS steps,
