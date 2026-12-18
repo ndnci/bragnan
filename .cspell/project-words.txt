@@ -55,6 +55,7 @@ BYSETPOS
 BYWEEKNO
 BYYEARDAY
 caldav
+calendarlist
 calname
 cals
 cand
@@ -296,6 +297,7 @@ quicktime
 QUJD
 Qulcy
 qwen
+Radicale
 rdate
 rdates
 readyz

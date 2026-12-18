@@ -1049,7 +1049,10 @@ mod tests {
         );
         assert_eq!(fallback_label(Kind::Caldav, None), "CalDAV");
         assert_eq!(fallback_label(Kind::Google, None), "Google");
-        assert_eq!(clean_label("  Work ", "x").unwrap(), "Work");
-        assert_eq!(clean_label("", "caldav.icloud.com").unwrap(), "caldav.icloud.com");
+        assert_eq!(clean_label("  Work ", "x").ok().as_deref(), Some("Work"));
+        assert_eq!(
+            clean_label("", "caldav.icloud.com").ok().as_deref(),
+            Some("caldav.icloud.com")
+        );
     }
 }
