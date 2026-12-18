@@ -1000,7 +1000,8 @@
       "in_cloud": "Il tuo account di hosting gestisce i domini.",
       "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati."
     },
-    "payload_too_large": "Supera la dimensione consentita."
+    "payload_too_large": "Supera la dimensione consentita.",
+    "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
   },
   "run": {
     "you": "Tu",

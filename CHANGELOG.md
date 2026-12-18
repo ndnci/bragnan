@@ -6,7 +6,20 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Demo
+- **The demo keeps the language it shows**: My Bragnan said "English" while every screen was in
+  French, because the demo stored the new language beside the person instead of in their profile.
+- **Devices lists the demo's devices**, and the list of model providers is no longer empty: the
+  recording now keeps them, and the inbox and the composer's history too.
+- **The calendar and tasks of the demo work any day and in any time zone**: a day or a week
+  recorded for another date answers with the nearest recording, and a week never recorded is empty
+  rather than an error.
+- A screen the demo has no recording of says so at once ("Not part of the demo"), instead of a
+  skeleton for seven seconds and then "Something went wrong".
+
+### Interface
+- A read the server refused (4xx) is no longer tried again three times before the error shows.
+- "Drives" has its own name in French and German, no longer the same as "Storage".
 
 ## 0.3.1 — 2026-12-18
 

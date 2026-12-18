@@ -9,8 +9,17 @@ import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/
 
 /** Prefixes of the instance's tokens and keys (crates/core, crates/identity). */
 const SECRET = /\bbg[a-z]_[A-Za-z0-9_-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
-/** Answers the demo does not need, or that are about the browser's own session. */
-const SKIPPED = [/^\/api\/v1\/auth\//, /\/stream$/, /\/frames$/, /\/content$/];
+/**
+ * Answers the demo does not need, or that are about the browser's own session. Of sign-in, only
+ * the list of devices (Devices: names and dates) and whether single sign-on is on are kept.
+ */
+const SKIPPED = [/^\/api\/v1\/auth\/(?!sessions$|oidc$)/, /\/stream$/, /\/frames$/, /\/content$/];
+/**
+ * Reads the server makes for the first page (lib/server.ts `loadHome`): a static page cannot, so
+ * the browser reads them once while recording. Without them the demo's list of model providers
+ * was empty.
+ */
+const PRELOADED = ["/api/v1/providers/catalog", "/api/v1/setup/status"];
 
 function ours(page: Page, r: Response): URL | null {
   const url = new URL(r.url());
@@ -176,8 +185,25 @@ export async function tour(page: Page, view: Visit) {
   }
 }
 
+/**
+ * What the home screen opens outside the menu: the inbox and the composer's history. Opened and
+ * closed again, so the demo has what they read.
+ */
+export async function visitCorners(page: Page) {
+  for (const opener of ['[data-guide="inbox"]', '[data-testid="recent-requests"]']) {
+    await page.locator(opener).click({ timeout: CLICK });
+    await settle(page);
+    await page.keyboard.press("Escape");
+  }
+}
+
 /** Opens every screen of the menu and every tab in it, so their reads are recorded. */
 export async function visitEverything(page: Page) {
+  await page.goto("/");
+  await page.evaluate(async (paths) => {
+    await Promise.all(paths.map((p) => fetch(p, { credentials: "same-origin" })));
+  }, PRELOADED);
+  await visitCorners(page);
   await tour(page, async ([screen], dialog) => {
     if (screen !== "Activity") return;
     // The first runs of Activity: their details are read too.
