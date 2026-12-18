@@ -15,6 +15,7 @@ pub mod apps;
 pub mod automations;
 pub mod browser;
 pub mod builtin;
+pub mod calendar;
 pub mod code;
 pub mod credentials;
 pub mod files;
@@ -323,6 +324,16 @@ impl Registry {
         self
     }
 
+    /// Adds the calendar tools (ADR-0071), which need the instance's calendar settings.
+    pub fn with_calendar(mut self, settings: bragnan_calendar::Settings) -> Self {
+        for t in calendar::all(settings) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "calendar tool rejected");
+            }
+        }
+        self
+    }
+
     /// Adds the code tools, which run programs in the sandbox controller (X-003). The one with
     /// internet access is there too; whether it is offered is the instance's choice (ADR-0045),
     /// initially the client's.
@@ -490,6 +501,41 @@ mod tests {
                 ..
             })
         ));
+    }
+
+    #[test]
+    fn calendar_tools_register_cleanly() {
+        let r = Registry::builtin().with_calendar(bragnan_calendar::Settings::default());
+        assert_eq!(
+            r.defs().count(),
+            Registry::builtin().defs().count() + calendar::all(Default::default()).len()
+        );
+        let outside = r.outside_content_tools();
+        assert!(outside.contains(&calendar::LIST.to_owned()), "{outside:?}");
+        assert_eq!(
+            outside.len(),
+            Registry::builtin().outside_content_tools().len() + 1
+        );
+    }
+
+    /// Without an embedder only shared words count: asking about the calendar offers its tools.
+    #[tokio::test]
+    async fn calendar_requests_offer_the_calendar_tools() {
+        use crate::toolset::{MAX_OFFERED, VectorCache, select};
+        let r = Registry::builtin().with_calendar(bragnan_calendar::Settings::default());
+        for (request, tool) in [
+            ("What is on my calendar tomorrow?", calendar::LIST),
+            ("Find free time for a one hour meeting next week", calendar::FREE),
+            (
+                "Create a calendar event for the dentist on Friday at 3pm",
+                calendar::CREATE,
+            ),
+            ("Move my calendar event with Bob to Thursday", calendar::MOVE),
+            ("Delete the calendar event called standup", calendar::DELETE),
+        ] {
+            let offered = select(&r, request, None, &VectorCache::default(), MAX_OFFERED).await;
+            assert!(offered.contains(tool), "{request}: {offered:?}");
+        }
     }
 
     #[test]
