@@ -788,6 +788,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
 });
 
 test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
