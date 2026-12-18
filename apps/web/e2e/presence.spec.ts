@@ -2214,6 +2214,8 @@ test("avatars and spaces: a drawn avatar, a photo, a space renamed with its icon
   // The switcher in the avatar's menu: Files opens the chosen space.
   await avatar.click();
   await page.getByRole("menuitem", { name: "Lovelace family" }).click();
+  // The avatar's menu lists the same places: wait until it has closed.
+  await expect(page.getByRole("menuitem", { name: "Lovelace family" })).toHaveCount(0);
   await openMenuItem("Files");
   await expect(page.getByRole("heading", { name: "Lovelace family", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
