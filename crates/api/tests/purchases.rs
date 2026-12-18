@@ -326,3 +326,68 @@ async fn purchase_rules_are_written_by_the_person_and_private() {
     let (_, mine) = json_call(&i.app, get("/api/v1/vault/purchase-rules", &i.ada)).await;
     assert_eq!(mine, json!([]));
 }
+
+#[tokio::test]
+async fn card_limits_are_set_by_the_owner_of_the_card_only() {
+    let i = instance().await;
+    let (s, card) = json_call(
+        &i.app,
+        req(
+            "POST",
+            "/api/v1/vault/items",
+            &i.ada,
+            json!({ "kind": "card", "name": "Virtual card", "fields": {
+                "number": "4111 1111 1111 1111", "expiry": "1/30", "cvc": "123", "holder": "Ada Lovelace" } }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{card}");
+    let id = card["id"].as_str().unwrap().to_owned();
+    let path = format!("/api/v1/vault/cards/{id}/limits");
+
+    let (s, bad) = json_call(
+        &i.app,
+        req("PUT", &path, &i.ada, json!({ "currency": "EUR", "day": "-5" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{bad}");
+    assert!(bad.to_string().contains("\"day\""), "{bad}");
+
+    let (s, set) = json_call(
+        &i.app,
+        req(
+            "PUT",
+            &path,
+            &i.ada,
+            json!({ "currency": "eur", "payment": "50", "week": "120,5", "total": "" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{set}");
+    assert_eq!(
+        set,
+        json!({ "card_id": id, "currency": "EUR", "limits": [
+            { "period": "payment", "amount": "50.00", "spent": null },
+            { "period": "week", "amount": "120.50", "spent": "0.00" }
+        ] })
+    );
+    let (_, mine) = json_call(&i.app, get("/api/v1/vault/card-limits", &i.ada)).await;
+    assert_eq!(mine, json!([set]));
+
+    // Someone else can neither see nor set them.
+    let (_, theirs) = json_call(&i.app, get("/api/v1/vault/card-limits", &i.bob)).await;
+    assert_eq!(theirs, json!([]));
+    let (s, _) = json_call(
+        &i.app,
+        req("PUT", &path, &i.bob, json!({ "currency": "EUR", "day": "1000" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // No amount at all removes them.
+    let (s, cleared) = json_call(&i.app, req("PUT", &path, &i.ada, json!({ "currency": "EUR" }))).await;
+    assert_eq!(s, StatusCode::OK, "{cleared}");
+    assert_eq!(cleared["limits"], json!([]));
+    let (_, mine) = json_call(&i.app, get("/api/v1/vault/card-limits", &i.ada)).await;
+    assert_eq!(mine, json!([]));
+}

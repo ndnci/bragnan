@@ -134,6 +134,24 @@ test("a fresh instance with fictional data", async () => {
   ];
   for (const [content, context_id] of items) await api("POST", "/memory/items", { content, context_id });
   await api("POST", "/people", { name: "Sam Rivera", relationship: "friend" });
+  // A card (the payment networks' test number), a purchase rule and the card's limits.
+  const card = (await api("POST", "/vault/items", {
+    kind: "card",
+    name: "Shopping card",
+    fields: { number: "4111 1111 1111 1111", expiry: "12/30", cvc: "123", holder: "Demo User" },
+  })) as { id: string };
+  await api("POST", "/vault/purchase-rules", {
+    merchant: "books.example",
+    max_amount: "30",
+    currency: "EUR",
+    monthly_cap: "90",
+  });
+  await api("PUT", `/vault/cards/${card.id}/limits`, {
+    currency: "EUR",
+    payment: "50",
+    week: "120",
+    month: "300",
+  });
 
   // A few requests, so that Activity and Statistics have something to show.
   for (const text of REQUESTS) await send(text);

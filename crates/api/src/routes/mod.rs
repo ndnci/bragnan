@@ -25,6 +25,7 @@ pub mod mail;
 pub mod mcp;
 pub mod me;
 pub mod memory;
+pub mod model_choice;
 pub mod notifications;
 pub mod oauth;
 pub mod oidc;

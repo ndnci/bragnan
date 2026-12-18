@@ -35,6 +35,7 @@ fn attempt(run_id: Uuid, key: &str, merchant: &str, amount: &str, currency: &str
         product: "Printer ink".into(),
         amount: purchases::parse_amount(amount).unwrap(),
         currency: currency.into(),
+        card_id: None,
     }
 }
 
@@ -198,12 +199,12 @@ async fn every_attempt_is_recorded_once_with_what_decided_it() {
 
     let mut tx = db.scoped(ada).await.unwrap();
     // The person approved the second one: it goes through as approved, then is submitted.
-    purchases::begin(&mut tx, ada, &asked).await.unwrap();
-    purchases::begin(&mut tx, ada, &asked).await.unwrap();
+    purchases::begin(&mut tx, ada, &asked).await.unwrap().unwrap();
+    purchases::begin(&mut tx, ada, &asked).await.unwrap().unwrap();
     purchases::finish(&mut tx, &asked.call_key, purchases::Status::Submitted, None)
         .await
         .unwrap();
-    purchases::begin(&mut tx, ada, &by_rule).await.unwrap();
+    purchases::begin(&mut tx, ada, &by_rule).await.unwrap().unwrap();
     purchases::finish(
         &mut tx,
         &by_rule.call_key,
@@ -214,7 +215,7 @@ async fn every_attempt_is_recorded_once_with_what_decided_it() {
     .unwrap();
     // A call without a reservation (an approval given before any record) is recorded as approved.
     let direct = attempt(run, "c", "other.test", "5", "USD");
-    purchases::begin(&mut tx, ada, &direct).await.unwrap();
+    purchases::begin(&mut tx, ada, &direct).await.unwrap().unwrap();
     let list = purchases::attempts(&mut tx, 50).await.unwrap();
     tx.commit().await.unwrap();
     assert_eq!(list.len(), 3);

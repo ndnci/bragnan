@@ -131,6 +131,7 @@ export function Memories() {
             ]}
           />
           <Select
+            searchable={false}
             size="xs"
             className="w-44"
             aria-label={t("memories.layer")}
@@ -445,6 +446,7 @@ function AddMemory({ onDone }: { onDone: () => void }) {
           onChange={(e) => setContent(e.currentTarget.value)}
         />
         <Select
+          searchable={false}
           label={t("memories.layer")}
           value={layer}
           allowDeselect={false}

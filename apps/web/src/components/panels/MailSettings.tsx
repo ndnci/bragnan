@@ -373,6 +373,7 @@ function AddAccount({ onClose }: { onClose: () => void }) {
               onChange={(v) => set("imap_port", Number(v) || 0)}
             />
             <Select
+              searchable={false}
               label={t("securityLabel")}
               data={security}
               allowDeselect={false}
@@ -399,6 +400,7 @@ function AddAccount({ onClose }: { onClose: () => void }) {
               onChange={(v) => set("smtp_port", Number(v) || 0)}
             />
             <Select
+              searchable={false}
               label={t("securityLabel")}
               data={security}
               allowDeselect={false}

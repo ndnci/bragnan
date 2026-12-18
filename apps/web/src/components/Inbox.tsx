@@ -545,6 +545,7 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setAt(e.currentTarget.value)}
       />
       <Select
+        searchable={false}
         label={t("repeat")}
         value={repeat}
         allowDeselect={false}

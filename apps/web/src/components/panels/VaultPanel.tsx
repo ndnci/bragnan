@@ -69,39 +69,42 @@ export default function VaultPanel() {
               >
                 {t("new")}
               </Button>
-              <Tooltip label={t("transfer.open")}>
-                <ActionIcon
-                  size="md"
-                  variant="default"
-                  aria-label={t("transfer.open")}
-                  aria-pressed={mode.view === "transfer"}
-                  onClick={() => setMode({ view: "transfer" })}
-                >
-                  <IconArrowsTransferDown size={16} aria-hidden="true" />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("purchases.open")}>
-                <ActionIcon
-                  size="md"
-                  variant="default"
-                  aria-label={t("purchases.open")}
-                  aria-pressed={mode.view === "purchases"}
-                  onClick={() => setMode({ view: "purchases" })}
-                >
-                  <IconReceipt size={16} aria-hidden="true" />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("sources.open")}>
-                <ActionIcon
-                  size="md"
-                  variant="default"
-                  aria-label={t("sources.open")}
-                  aria-pressed={mode.view === "sources"}
-                  onClick={() => setMode({ view: "sources" })}
-                >
-                  <IconPlugConnected size={16} aria-hidden="true" />
-                </ActionIcon>
-              </Tooltip>
+              {/* Views of the vault: a group the screenshot tour walks through (data-views). */}
+              <div className="flex items-center gap-2" data-views>
+                <Tooltip label={t("transfer.open")}>
+                  <ActionIcon
+                    size="md"
+                    variant="default"
+                    aria-label={t("transfer.open")}
+                    aria-pressed={mode.view === "transfer"}
+                    onClick={() => setMode({ view: "transfer" })}
+                  >
+                    <IconArrowsTransferDown size={16} aria-hidden="true" />
+                  </ActionIcon>
+                </Tooltip>
+                <Tooltip label={t("purchases.open")}>
+                  <ActionIcon
+                    size="md"
+                    variant="default"
+                    aria-label={t("purchases.open")}
+                    aria-pressed={mode.view === "purchases"}
+                    onClick={() => setMode({ view: "purchases" })}
+                  >
+                    <IconReceipt size={16} aria-hidden="true" />
+                  </ActionIcon>
+                </Tooltip>
+                <Tooltip label={t("sources.open")}>
+                  <ActionIcon
+                    size="md"
+                    variant="default"
+                    aria-label={t("sources.open")}
+                    aria-pressed={mode.view === "sources"}
+                    onClick={() => setMode({ view: "sources" })}
+                  >
+                    <IconPlugConnected size={16} aria-hidden="true" />
+                  </ActionIcon>
+                </Tooltip>
+              </div>
             </div>
             <SegmentedControl
               size="xs"

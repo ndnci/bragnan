@@ -222,6 +222,7 @@ Jalr
 JBSWY
 jsqr
 Jxpf
+Kiritimati
 klass
 KLMNOP
 koalaman

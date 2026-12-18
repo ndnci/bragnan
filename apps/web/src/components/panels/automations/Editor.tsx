@@ -274,6 +274,7 @@ export function AutomationEditor({
               ) : (
                 <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
                   <Select
+                    searchable={false}
                     size="xs"
                     label={t("fields.syntax")}
                     data={[
@@ -325,6 +326,7 @@ export function AutomationEditor({
           {trigger === "event" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <Select
+                searchable={false}
                 size="xs"
                 label={t("fields.event")}
                 data={EVENTS.map((v) => ({ value: v, label: t(`events.${v.replace(".", "_")}`) }))}
@@ -338,6 +340,7 @@ export function AutomationEditor({
               />
               {!github ? (
                 <Select
+                  searchable={false}
                   size="xs"
                   label={t("fields.eventPriority")}
                   data={[
@@ -450,6 +453,7 @@ export function AutomationEditor({
               {action === "create_task" ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   <Select
+                    searchable={false}
                     size="xs"
                     label={t("fields.priority")}
                     data={[0, 1, 2, 3, 4].map((p) => ({
@@ -486,6 +490,7 @@ export function AutomationEditor({
                 </div>
               ) : (
                 <Select
+                  searchable={false}
                   size="xs"
                   className="sm:max-w-xs"
                   label={t("fields.priority")}
@@ -513,6 +518,7 @@ export function AutomationEditor({
         {options && (
           <div className="grid gap-3 sm:grid-cols-2">
             <Select
+              searchable={false}
               size="xs"
               label={t("fields.concurrency")}
               data={["skip", "queue", "parallel"].map((v) => ({ value: v, label: t(`concurrency.${v}`) }))}
@@ -521,6 +527,7 @@ export function AutomationEditor({
               onChange={(v) => setConcurrency(v ?? "skip")}
             />
             <Select
+              searchable={false}
               size="xs"
               label={t("fields.catchUp")}
               data={["skip", "latest", "all"].map((v) => ({ value: v, label: t(`catchUp.${v}`) }))}
@@ -610,6 +617,7 @@ export function SimpleBuilder({
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Select
+          searchable={false}
           size="xs"
           label={t("fields.repeat")}
           data={(["hourly", "daily", "weekly", "monthly"] as const).map((v) => ({

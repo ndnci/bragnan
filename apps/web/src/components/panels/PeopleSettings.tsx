@@ -23,6 +23,7 @@ import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
 import { Avatar } from "../Avatar";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
 import { WorkspaceForm } from "./WorkspaceForm";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -245,6 +246,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
       <FormModal opened={editing} onClose={() => setEditing(false)} title={tw("editWho", { name })} size="md">
         <WorkspaceForm workspace={workspace} onDone={() => setEditing(false)} />
       </FormModal>
+      {!personal && <WorkspaceModelChoice workspace={workspace} />}
       {personal ? null : members.isLoading ? (
         <Loader size="xs" />
       ) : (
@@ -265,6 +267,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                 <span className="flex items-center gap-2">
                   {editable ? (
                     <Select
+                      searchable={false}
                       size="xs"
                       w={130}
                       aria-label={t("roleOf", { name: m.display_name })}
@@ -427,6 +430,7 @@ function InviteForm({
         />
         {place && (
           <Select
+            searchable={false}
             label={t("role")}
             value={role}
             data={ROLES.map((r) => ({ value: r, label: t(`roles.${r}`) }))}

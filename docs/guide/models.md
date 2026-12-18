@@ -71,6 +71,50 @@ Your choice wins over your workspace's.
 For each profile you can list up to five models in order. The next one is tried only when a model
 fails before producing anything, and you see the switch. Fallbacks are never silent.
 
+## Choosing a model for a message
+
+The **+** button of the message box has **Choose a model**. The window lists the models you can
+choose, grouped by provider, with a search field; the one in use is marked. Pick one, then:
+- **For the next message only**: it answers your next message, then your settings choose again;
+- **For every message from now on**: it answers every message until you change it, on all your
+  devices;
+- **Use my settings**: back to your profile and its models.
+
+A chip above the message box shows the chosen model; its tooltip says for which messages, and ×
+goes back to your settings. The answer says which model you chose, and Activity marks the run
+"chosen by you".
+
+A chosen model answers as it is: no light model first, no other model when it fails, even in the
+local and private profile. If it cannot be used (its provider was removed or turned off, it is no
+longer offered or no longer allowed), the answer says so and offers **Choose another model** or
+**Use my settings**. A model you chose for every message that is no longer allowed is removed,
+and you are told once. Budgets apply as usual.
+
+### Who may choose
+
+- **Administration → Shared models → Choosing a model per message** (instance administrators):
+  **Nobody**, **Everyone, any model they can use** (the default) or **Everyone, from a list** of
+  model names, whatever provider people reach them through.
+- **People → a shared space's card** (its owners and administrators): the same three choices for
+  work in that space, off by default. The instance's setting applies too. Your personal space
+  follows the instance.
+
+When choosing is off, **Choose a model** in the **+** menu is shown off with the reason. A model
+you chose for every message that a space does not allow is kept, and simply not used while that
+space is open; the chip says so.
+
+## The performance models for code
+
+When a request runs code, writes an app or writes an automation's program, Bragnan moves to the
+models of your **performance** profile, if you have some (or your host names one), and stays there
+for the rest of the request. The answer says so. A helper the assistant starts for code works on
+the performance models from the start, while the assistant itself stays where it was.
+
+This never happens for a model you chose, in the local and private profile, or when your profile
+already is performance. An instance administrator turns it off in **Administration → Shared
+models → Use the performance models when Bragnan writes code**; it is shown off with the reason
+when nobody has performance models.
+
 ## Prices: entered, never invented
 
 Provider prices change and depend on your contract, so Bragnan ships none. In

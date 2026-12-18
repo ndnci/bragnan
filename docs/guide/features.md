@@ -143,8 +143,10 @@ provider's frame) without the model seeing it, and the assistant pays with a ded
 names the amount, the currency and the product; the page must show that amount. Each payment is
 asked first, unless a **purchase rule** you wrote under **Vault → Purchases** allows it: one shop's
 site, a largest amount in one currency, optionally a product the page must show, a monthly cap
-and an end date. When your bank asks you to confirm (3-D Secure, your banking app), the browser is
-handed to you. Every payment the assistant tried is listed there, with what allowed it. Give the
+and an end date. Each card can also have **limits** there: per payment, per day, per week, per
+month and in all, in any combination. A payment over one is refused, even if you would approve
+it; a card shared with someone binds them too. When your bank asks you to confirm (3-D Secure,
+your banking app), the browser is handed to you. Every payment the assistant tried is listed there, with what allowed it. Give the
 assistant a **virtual card with a spending limit** (many banks offer them) and rules as narrow as
 you need. Cards are kept when you import from Bitwarden, 1Password or Proton Pass.
 ([ADR-0054](../architecture/adr/0054-payment-cards-and-purchase-rules.md))

@@ -270,6 +270,8 @@ pub async fn create(
                 automation: None,
                 attachments: stored.iter().map(|f| f.id).collect(),
                 shows_guides: false,
+                model: None,
+                workspace_id: None,
             },
         )
         .await?;

@@ -109,6 +109,7 @@ export function ProfileSettings() {
         <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
       </div>
       <Select
+        searchable={false}
         label={t("profile")}
         value={profiles.data.profile ?? "inherit"}
         allowDeselect={false}
@@ -127,6 +128,7 @@ export function ProfileSettings() {
         <div className="flex flex-wrap items-center gap-2">
           <p className="m-0 text-sm font-medium">{t("modelsFor")}</p>
           <Select
+            searchable={false}
             size="xs"
             w={190}
             aria-label={t("modelsFor")}
