@@ -162,13 +162,16 @@ fn audit_entry<'a>(scope: Scope, action: &'a str, id: Uuid, meta: Value) -> Audi
     }
 }
 
-pub async fn create(
-    tx: &mut Tx,
-    env: &Envelope,
-    scope: Scope,
-    mode: Mode,
-    new: NewProvider,
-) -> Result<ProviderRow, Error> {
+/// A new provider's settings, checked as [`create`] checks them, without storing anything.
+struct Checked {
+    kind: ProviderKind,
+    base_url: Option<String>,
+    key: Option<Zeroizing<String>>,
+    label: String,
+    default_model: Option<String>,
+}
+
+async fn check_new(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<Checked, Error> {
     let kind = parse_kind(&new.kind, mode)?;
     let base_url = validate_base_url(kind, new.base_url.as_deref())?;
     if (new.shared || new.allow_private) && !is_admin(tx).await? {
@@ -181,7 +184,7 @@ pub async fn create(
     if kind == ProviderKind::Ollama && !new.allow_private && base_url.is_none() {
         return Err(Error::field("base_url", "local_requires_admin"));
     }
-    let key = new.api_key.filter(|k| !k.trim().is_empty());
+    let key = new.api_key.clone().filter(|k| !k.trim().is_empty());
     match &key {
         Some(k) => validate_key(k)?,
         None if kind.requires_key() => return Err(Error::field("api_key", "required")),
@@ -189,13 +192,50 @@ pub async fn create(
     }
     let label = new
         .label
-        .map(|l| l.trim().to_string())
+        .as_deref()
+        .map(str::trim)
         .filter(|l| !l.is_empty())
-        .unwrap_or_else(|| kind.label().to_string());
+        .map_or_else(|| kind.label().to_string(), str::to_string);
     if label.chars().count() > 80 {
         return Err(Error::field("label", "too_long"));
     }
     let default_model = new.default_model.as_deref().map(validate_model).transpose()?;
+    Ok(Checked {
+        kind,
+        base_url,
+        key,
+        label,
+        default_model,
+    })
+}
+
+/// The adapter configuration a new provider would have, checked as [`create`] checks it: what its
+/// key is tested with before anything is stored.
+pub async fn candidate(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<ProviderConfig, Error> {
+    let c = check_new(tx, mode, new).await?;
+    Ok(ProviderConfig {
+        kind: c.kind,
+        base_url: c.base_url,
+        api_key: c.key.map(|k| Zeroizing::new(k.trim().to_string())),
+        allow_private: new.allow_private,
+        token: None,
+    })
+}
+
+pub async fn create(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    mode: Mode,
+    new: NewProvider,
+) -> Result<ProviderRow, Error> {
+    let Checked {
+        kind,
+        base_url,
+        key,
+        label,
+        default_model,
+    } = check_new(tx, mode, &new).await?;
     let id = new_id();
     let sealed: Option<Sealed> = key
         .as_ref()
@@ -674,6 +714,36 @@ pub async fn config(
         token: None,
     };
     Ok((row, cfg))
+}
+
+/// The adapter configuration a provider would have once `up` is applied, when `up` changes how it
+/// is reached (its key or its address): what is tested before the change is stored. `None` when
+/// there is nothing to test.
+pub async fn updated_config(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+    up: &ProviderUpdate,
+) -> Result<Option<ProviderConfig>, Error> {
+    if up.api_key.is_none() && up.base_url.is_none() {
+        return Ok(None);
+    }
+    let (row, mut cfg) = config(tx, env, scope, id).await?;
+    if row.managed {
+        return Err(managed_is_fixed());
+    }
+    if cfg.kind == ProviderKind::Chatgpt {
+        return Ok(None);
+    }
+    if let Some(k) = &up.api_key {
+        validate_key(k)?;
+        cfg.api_key = Some(Zeroizing::new(k.trim().to_string()));
+    }
+    if let Some(u) = &up.base_url {
+        cfg.base_url = validate_base_url(cfg.kind, u.as_deref())?;
+    }
+    Ok(Some(cfg))
 }
 
 /// Stores a fetched model list (connectivity test result).

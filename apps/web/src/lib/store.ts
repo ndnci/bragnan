@@ -15,7 +15,9 @@ export type PresenceState =
   | "humanControl"
   | "offline"
   | "error"
-  | "success";
+  | "success"
+  /** No model is connected: it cannot answer yet (shown at rest, never in the demo). */
+  | "unconfigured";
 
 export type PanelId =
   | "activity"
@@ -108,6 +110,14 @@ interface UiState {
   automationTemplates: boolean;
   openAutomationTemplates: () => void;
   setAutomationTemplates: (open: boolean) => void;
+  /** The dialog that connects a model, asked for from the sphere or the composer. */
+  addProviderOpen: boolean;
+  setAddProviderOpen: (open: boolean) => void;
+  /**
+   * Opens where models are connected, with that dialog: Administration → Shared models for an
+   * administrator (for everyone), My Bragnan → Models otherwise.
+   */
+  connectModel: (admin: boolean) => void;
   /** The setup assistant (first visit, or reopened from My Bragnan → Assistant). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -143,6 +153,7 @@ export const useUi = create<UiState>((set) => ({
   openAutomationTemplates: () => set({ automationTemplates: true, panel: null, menuOpen: false }),
   setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
   onboardingOpen: false,
+  addProviderOpen: false,
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
   setPresence: (presence) => set({ presence }),
@@ -198,6 +209,12 @@ export const useUi = create<UiState>((set) => ({
   openInboxSubject: (inboxSubject) => set({ inboxSubject, inboxOpen: true, menuOpen: false }),
   setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
   setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
+  setAddProviderOpen: (addProviderOpen) => set({ addProviderOpen }),
+  connectModel: (admin) => {
+    const settingsTab = admin ? "providers" : "models";
+    const panel = panelOfSection(settingsTab);
+    set({ panel, lastPanel: panel, menuOpen: false, settingsTab, addProviderOpen: true });
+  },
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */

@@ -4787,6 +4787,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tests a provider's settings without saving anything: its model list is fetched with the key
+         *     given. Refused with the field errors of `createProvider`.
+         */
+        post: operations["testProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers/{id}": {
         parameters: {
             query?: never;
@@ -8017,6 +8037,8 @@ export interface components {
             /** @description Whether a custom base URL can be set. */
             custom_base_url: boolean;
             default_base_url?: string | null;
+            /** @description The vendor's page where an API key is made. */
+            key_url?: string | null;
             /** @description Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`). */
             kind: string;
             label: string;
@@ -8315,6 +8337,11 @@ export interface components {
             label?: string | null;
             /** @description Share with every user of the instance (administrators only). */
             shared?: boolean;
+            /**
+             * @description Save without reaching the provider first: only for a server of your own (`ollama`,
+             *     `openai_compatible`), which may be switched off for now. Every other key is tested.
+             */
+            skip_test?: boolean;
         };
         CreateRunRequest: {
             /** @description Files to attach (upload them to Files first). At most 10. */
@@ -11988,6 +12015,8 @@ export interface components {
              *     `private_address`.
              */
             shared?: boolean | null;
+            /** @description Save a new key or address without reaching the provider first (a server of your own only). */
+            skip_test?: boolean;
         };
         UpdateVaultItem: {
             /** Format: date-time */
@@ -24373,6 +24402,45 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateProviderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDto"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
