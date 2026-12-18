@@ -389,10 +389,7 @@ body {
  * what cannot be used keeps its usual sign.
  */
 @media (hover: hover) and (pointer: fine) {
-  :root[data-pointer="light"] {
-    --cursor-arrow: url("/cursors/arrow.svg") 5 3, default;
-    --cursor-hand: url("/cursors/hand.svg") 11 4, pointer;
-  }
+  /* --cursor-arrow and --cursor-hand are set by components/PointerLight.tsx, under the app's path. */
   :root[data-pointer="light"] body {
     cursor: var(--cursor-arrow);
   }

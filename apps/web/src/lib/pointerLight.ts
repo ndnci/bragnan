@@ -31,3 +31,14 @@ export function usePointerLight(): boolean {
     () => false,
   );
 }
+
+/**
+ * Our pointer's images, under the path the app is served from: the demo lives under `/demo`, and a
+ * CSS `url("/cursors/…")` would look for them at the site's root.
+ */
+export function cursorImages(base: string): Record<"--cursor-arrow" | "--cursor-hand", string> {
+  return {
+    "--cursor-arrow": `url("${base}/cursors/arrow.svg") 5 3, default`,
+    "--cursor-hand": `url("${base}/cursors/hand.svg") 11 4, pointer`,
+  };
+}

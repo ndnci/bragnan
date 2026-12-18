@@ -2,7 +2,9 @@
 
 import { useMediaQuery } from "@mantine/hooks";
 import { useEffect, useRef } from "react";
-import { usePointerLight } from "@/lib/pointerLight";
+import { cursorImages, usePointerLight } from "@/lib/pointerLight";
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
  * A soft light that follows the mouse, with our own pointer (globals.css). Nothing on touch
@@ -18,6 +20,8 @@ export function PointerLight({ color }: { color: string }) {
     if (!on) return;
     const root = document.documentElement;
     root.dataset.pointer = "light";
+    const images = Object.entries(cursorImages(base));
+    for (const [name, value] of images) root.style.setProperty(name, value);
     let frame = 0;
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -36,6 +40,7 @@ export function PointerLight({ color }: { color: string }) {
     root.addEventListener("pointerleave", onLeave);
     return () => {
       delete root.dataset.pointer;
+      for (const [name] of images) root.style.removeProperty(name);
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
