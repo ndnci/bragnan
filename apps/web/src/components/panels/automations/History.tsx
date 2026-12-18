@@ -2,6 +2,7 @@
 
 import { Button, Table } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
 import {
   useAutomationRunAction,
   useAutomationRuns,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
 import { InfoBadge } from "../../Explain";
+import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 const COLORS: Record<AutomationRun["status"], string> = {
@@ -31,6 +33,8 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
   const budgets = useBudgets();
   const act = useAutomationRunAction();
   const currency = budgets.data?.currency ?? "EUR";
+  // A script run's output, read in a window of its own.
+  const [log, setLog] = useState<AutomationRun | null>(null);
 
   return (
     <Card
@@ -84,10 +88,18 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                       >
                         {t(`statuses.${r.status}`)}
                       </InfoBadge>
-                      {r.error_code && r.status !== "cancelled" && (
+                      {r.ending && r.status !== "failed" && (
+                        <span className="text-muted">{t(`endings.${r.ending}`)}</span>
+                      )}
+                      {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
                         <span className="text-muted">
                           {t.has(`errors.${r.error_code}`) ? t(`errors.${r.error_code}`) : r.error_code}
                         </span>
+                      )}
+                      {r.log && (
+                        <Button size="compact-xs" variant="subtle" onClick={() => setLog(r)}>
+                          {t("log")}
+                        </Button>
                       )}
                     </span>
                   </Table.Td>
@@ -127,6 +139,25 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
           </Table>
         </Table.ScrollContainer>
       )}
+      <FormModal
+        opened={log !== null}
+        onClose={() => setLog(null)}
+        title={
+          log
+            ? t("logTitle", {
+                when: format.dateTime(new Date(log.scheduled_for), {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: a.timezone,
+                }),
+              })
+            : ""
+        }
+      >
+        <pre className="m-0 max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-surface p-3 text-xs">
+          {log?.log}
+        </pre>
+      </FormModal>
     </Card>
   );
 }

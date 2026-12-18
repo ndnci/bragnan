@@ -38,6 +38,7 @@ import { speechText } from "@/lib/voice";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
+import { ScriptReview } from "./panels/automations/Script";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
@@ -117,6 +118,19 @@ export function RunResult({
   const needsModels =
     view.error && ["no_model_provider", "no_model_selected", "no_local_model"].includes(view.error.code);
   const pending = view.approvals.filter((a) => a.status === "pending");
+  // Automations whose program the assistant wrote in this request, once per automation.
+  const scripts = [
+    ...new Set(
+      view.steps
+        .filter(
+          (s) =>
+            s.status === "succeeded" &&
+            s.subject?.kind === "automation" &&
+            (s.tool === "create_automation_script" || s.tool === "update_automation_script"),
+        )
+        .map((s) => s.subject?.id ?? ""),
+    ),
+  ].filter(Boolean);
   const onError = (e: unknown) =>
     notifications.show({
       message: errorMessage(e, tc),
@@ -304,6 +318,11 @@ export function RunResult({
           </div>
         )}
       </div>
+      {/* A program the assistant wrote waits for the person's approval, under the reply that
+          presents it (ADR-0066). */}
+      {scripts.map((id) => (
+        <ScriptReview key={id} automationId={id} inChat />
+      ))}
       {done && view.model && view.phase === "succeeded" && (
         <p className="m-0 shrink-0 text-[11px] text-muted">
           {t("usage", { model: view.model, tokens: view.tokens })}

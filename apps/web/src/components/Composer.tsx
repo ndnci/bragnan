@@ -16,6 +16,7 @@ import { errorMessage } from "@/lib/errors";
 import { MicrophoneError, record, type Recording } from "@/lib/recorder";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
+import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
 import { RecentRequests } from "./RecentRequests";
 
@@ -82,6 +83,20 @@ export function Composer({
   const listenRequest = useUi((s) => s.listenRequest);
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
+  const templates = useUi((s) => s.automationTemplates);
+  const setTemplates = useUi((s) => s.setAutomationTemplates);
+  const input = useRef<HTMLTextAreaElement>(null);
+  // A template was picked: its first blank is selected, to type over it.
+  const selectBlank = useRef(false);
+  useEffect(() => {
+    if (!selectBlank.current) return;
+    selectBlank.current = false;
+    const el = input.current;
+    if (!el) return;
+    el.focus();
+    const at = text.indexOf(BLANK);
+    if (at >= 0) el.setSelectionRange(at, at + BLANK.length);
+  }, [text]);
   const voice = useVoiceSettings();
   const mode = voice.data?.mode ?? "system";
   const conversation = voice.data?.conversation ?? false;
@@ -304,7 +319,19 @@ export function Composer({
         onSubmit={submit}
         className="pointer-events-auto w-full max-w-[680px] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
+        {templates && (
+          <AutomationTemplates
+            onPick={(value) => {
+              selectBlank.current = true;
+              setText(value);
+              setNewTopic(true);
+              setTemplates(false);
+            }}
+            onClose={() => setTemplates(false)}
+          />
+        )}
         <Textarea
+          ref={input}
           aria-label={t("label")}
           placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}

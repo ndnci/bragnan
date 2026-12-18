@@ -96,6 +96,10 @@ interface UiState {
   composerDraft: string | null;
   draftRequest: (text: string) => void;
   setComposerDraft: (text: null) => void;
+  /** Ideas of automations to fill in, shown above the composer ("New automation", ADR-0066). */
+  automationTemplates: boolean;
+  openAutomationTemplates: () => void;
+  setAutomationTemplates: (open: boolean) => void;
   /** The setup assistant (first visit, or reopened from Settings → Agent). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -123,6 +127,9 @@ export const useUi = create<UiState>((set) => ({
   composerDraft: null,
   draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
   setComposerDraft: (composerDraft) => set({ composerDraft }),
+  automationTemplates: false,
+  openAutomationTemplates: () => set({ automationTemplates: true, panel: null, menuOpen: false }),
+  setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
   onboardingOpen: false,
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),

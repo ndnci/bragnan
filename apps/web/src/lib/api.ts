@@ -1795,6 +1795,50 @@ export function useRotateWebhookSecret() {
   });
 }
 
+// Script automations (ADR-0066): the program's versions, approved or declined by the person.
+export type AutomationScript = Schemas["AutomationScript"];
+
+const scriptKeys = (id: string) => [...automationKeys.all, id, "script"] as const;
+
+export function useAutomationScripts(id: string | null) {
+  return useQuery({
+    queryKey: scriptKeys(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/automations/{id}/script", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useDecideAutomationScript() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, versionId, approve }: { id: string; versionId: string; approve: boolean }) => {
+      const path = { id, version_id: versionId };
+      if (approve) {
+        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/approve", { params: { path } }));
+      } else {
+        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/reject", { params: { path } }));
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useSetAutomationSchedule() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      schedule_kind: string;
+      schedule: string;
+      timezone?: string;
+    }) => unwrap(api.PUT("/api/v1/automations/{id}/schedule", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 // ── Files (S-001..S-003) ────────────────────────────────────────────────────
 
 export type FileEntry = Schemas["FileEntry"];

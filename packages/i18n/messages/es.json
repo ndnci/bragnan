@@ -657,7 +657,13 @@
       "no_local": "Este servidor no tiene servicio de voz.",
       "no_voice": "Este proveedor no ofrece voz.",
       "secret": "Contiene algo que parece un secreto. Quítalo primero.",
-      "locked": "La bóveda está bloqueada. Desbloquéala primero."
+      "locked": "La bóveda está bloqueada. Desbloquéala primero.",
+      "too_frequent": "Se ejecuta demasiado a menudo: deja al menos 5 minutos entre dos ejecuciones.",
+      "missing": "Aún no está configurado en este servidor.",
+      "not_a_script": "Esta automatización no ejecuta un programa.",
+      "tool": "Este permiso no se puede dar a un programa.",
+      "label": "Describe este permiso en pocas palabras.",
+      "needs_wakes": "Este permiso solo se usa cuando el programa despierta a Bragnan: deja que despierte a Bragnan al menos una vez al día."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1249,10 +1255,15 @@
       "automation": {
         "notice": "Automatización",
         "failed": "Falló una automatización",
-        "budget": "Presupuesto de automatización alcanzado"
+        "budget": "Presupuesto de automatización alcanzado",
+        "approval": "Programa por aprobar",
+        "wake_limit": "Automatización: límite de despertares alcanzado"
       },
       "file": {
         "quarantined": "Archivo en cuarentena"
+      },
+      "approval": {
+        "requested": "Aprobación necesaria"
       }
     },
     "allRead": "Lo has leído todo."
@@ -1312,9 +1323,9 @@
   },
   "automations": {
     "title": "Tus automatizaciones",
-    "intro": "Rutinas que se ejecutan según un horario, una sola vez, cuando ocurre algo o mediante un webhook firmado.",
+    "intro": "Bragnan las crea cuando pides algo que se repite o que hay que vigilar. Síguelas aquí: ponlas en pausa, ejecútalas ahora, cambia cuándo se ejecutan, lee su programa y lo que hizo cada ejecución.",
     "new": "Nueva automatización",
-    "empty": "Aún no hay automatizaciones. Crea una o pide a Bragnan que la configure.",
+    "empty": "Aún no hay automatizaciones. Pulsa Nueva automatización y di qué debe vigilar o repetir Bragnan.",
     "byAgent": "Configurada por Bragnan",
     "paused": "En pausa",
     "nextRun": "Próxima: {when}",
@@ -1343,7 +1354,8 @@
     "actions": {
       "agent_run": "Pedir a Bragnan",
       "create_task": "Crear una tarea",
-      "notify": "Avisarme"
+      "notify": "Avisarme",
+      "script": "Ejecuta un programa"
     },
     "modes": {
       "simple": "Sencillo",
@@ -1377,7 +1389,8 @@
       "custom": "Horario {rule}",
       "once": "Una vez",
       "webhook": "Mediante un webhook firmado",
-      "manual": "A mano"
+      "manual": "A mano",
+      "minutes": "{count, plural, one {Cada minuto} other {Cada # minutos}}"
     },
     "concurrency": {
       "skip": "Omitir si sigue en curso",
@@ -1502,7 +1515,20 @@
         "rate_limited": "demasiadas ejecuciones esta hora",
         "paused": "automatización en pausa",
         "user_disabled": "cuenta desactivada",
-        "failed": "la ejecución de Bragnan falló"
+        "failed": "la ejecución de Bragnan falló",
+        "not_approved": "programa no aprobado",
+        "script_error": "el programa se detuvo por un error",
+        "script_timeout": "el programa tardó demasiado",
+        "script_killed": "el programa usó demasiada memoria",
+        "result_invalid": "no se pudo leer su resultado",
+        "state_too_large": "guardó demasiados datos (16 KB como máximo)",
+        "wake_limit": "límite diario de despertares alcanzado",
+        "wake_not_allowed": "este programa no puede despertar a Bragnan",
+        "internet_off": "el entorno aislado no tiene acceso a internet",
+        "no_sandbox": "no hay entorno aislado de código en esta instancia",
+        "sandbox_unavailable": "no se pudo acceder al entorno aislado",
+        "script_invalid": "el entorno aislado rechazó el programa",
+        "forbidden": "no permitido en esta instancia"
       },
       "statusesInfo": {
         "queued": "Empieza en cuanto le llega el turno.",
@@ -1511,11 +1537,94 @@
         "failed": "Se ha detenido por un error. Puedes volver a lanzarla.",
         "skipped": "Esta ejecución no ha empezado. El motivo aparece al lado.",
         "cancelled": "Alguien ha detenido esta ejecución antes de que terminara."
+      },
+      "log": "Salida",
+      "logTitle": "Salida de la ejecución del {when}",
+      "endings": {
+        "nothing": "nada nuevo",
+        "notify": "te avisó",
+        "wake": "despertó a Bragnan"
       }
     },
     "byAgentInfo": "Tu asistente ha creado esta automatización. Puedes cambiarla o borrarla como las tuyas.",
     "pausedInfo": "No se ejecuta hasta que la vuelvas a activar.",
-    "runPaused": "Activa primero esta automatización."
+    "runPaused": "Activa primero esta automatización.",
+    "byHand": "Solicitud programada",
+    "byHandInfo": "Escribe tú una solicitud que Bragnan recibe según un horario. Para vigilar algo, Nueva automatización deja que Bragnan escriba un programa.",
+    "approval": "Por aprobar",
+    "approvalInfo": "Bragnan escribió un programa para esta automatización. Nada se ejecuta hasta que lo leas y lo apruebes.",
+    "on": "Activa",
+    "schedule": {
+      "change": "Cambiar",
+      "title": "Cuándo se ejecuta “{name}”",
+      "minutes": "Cada pocos minutos",
+      "calendar": "Según un calendario",
+      "everyMinutes": "Cada (minutos)",
+      "minimum": "Al menos 5 minutos entre dos ejecuciones.",
+      "save": "Guardar"
+    },
+    "script": {
+      "factsLabel": "Lo que puede hacer",
+      "sites": "Accede a:",
+      "noSites": "ningún sitio (sin acceso a internet)",
+      "wakes": "Despierta a Bragnan:",
+      "wakesPerDay": "{count, plural, one {como mucho una vez al día} other {como mucho # veces al día}}",
+      "noWakes": "nunca",
+      "wakePrompt": "Luego pide:",
+      "withoutAsking": "Sin preguntarte:",
+      "permission": "{label}, {count, plural, one {una vez al día} other {hasta # veces al día}}",
+      "showProgram": "Leer el programa ({language})",
+      "untested": "Sin probar",
+      "untestedInfo": "Bragnan aún no ha ejecutado esta versión. Puedes leerla y aprobarla igualmente.",
+      "tested": "Prueba superada",
+      "testedInfo": "Bragnan ejecutó esta versión una vez en el entorno aislado y terminó sin errores. Su salida está abajo.",
+      "testFailed": "Prueba fallida",
+      "testFailedInfo": "La última prueba de esta versión terminó con un error. Su salida está abajo: pide a Bragnan que la corrija.",
+      "approvedLine": "“{name}”: la versión {version} está aprobada y se ejecuta.",
+      "declinedLine": "“{name}”: ninguna versión espera tu aprobación.",
+      "open": "Abrir",
+      "approved": "Aprobado. Se ejecuta a partir de la próxima vez.",
+      "declined": "Rechazado. Esta versión nunca se ejecutará.",
+      "reviewTitle": "¿Apruebas el programa de “{name}”?",
+      "newVersionTitle": "“{name}”: ¿apruebas la versión {version}?",
+      "waiting": "Te espera",
+      "waitingInfo": "Nada nuevo se ejecuta antes de que apruebes. Mientras tanto, la versión ya aprobada, si la hay, sigue ejecutándose.",
+      "approveHint": "Al aprobar, este programa se ejecuta según su horario, accede solo a estos sitios y despierta a Bragnan como se indica arriba. Cada cambio te lo vuelve a preguntar.",
+      "approve": "Aprobar",
+      "decline": "Rechazar",
+      "runNotApproved": "Aprueba primero su programa.",
+      "version": "Programa, versión {version}",
+      "runs": "Activo",
+      "runsInfo": "Es la versión que se ejecuta. Una nueva versión solo la sustituye cuando la apruebas.",
+      "nothingApproved": "Ningún programa está aprobado: esta automatización no se ejecuta."
+    },
+    "templates": {
+      "title": "Nueva automatización",
+      "hint": "Elige una idea y sustituye cada {blank} por tus palabras. Bragnan escribe la automatización y te pide que la apruebes.",
+      "close": "Cerrar las ideas",
+      "items": {
+        "stock": {
+          "label": "De nuevo en stock",
+          "text": "Avísame en cuanto se pueda comprar {blank}."
+        },
+        "price": {
+          "label": "Bajada de precio",
+          "text": "Compra {blank} cuando su precio baje a {blank}."
+        },
+        "jobs": {
+          "label": "Ofertas de empleo",
+          "text": "Cada mañana, busca nuevas ofertas de empleo de {blank} en {blank} y postúlate por mí, como mucho {blank} al día."
+        },
+        "email": {
+          "label": "Correo semanal",
+          "text": "Cada miércoles, envía a {blank} un correo sobre {blank}."
+        },
+        "watch": {
+          "label": "Vigilar una página",
+          "text": "Vigila {blank} y avísame cuando cambie {blank}."
+        }
+      }
+    }
   },
   "files": {
     "title": "Archivos",

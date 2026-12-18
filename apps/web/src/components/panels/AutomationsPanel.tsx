@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Button, Switch, Tooltip } from "@mantine/core";
-import { IconPlayerPlay, IconPlus, IconTrash } from "@tabler/icons-react";
+import { IconMessagePlus, IconPlayerPlay, IconSparkles, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -15,20 +15,36 @@ import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
+import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
-/** Automations (T-002): routines on a schedule, once, on an event or a signed webhook. */
+/**
+ * Automations (T-002, ADR-0066). Bragnan sets them up from the chat: "New automation" opens the
+ * chat with ideas to fill in. Here the person follows them: pauses, runs now, changes when they
+ * run, reads their program and history, and approves a new program. A scheduled request written
+ * by hand stays possible, as a secondary option.
+ */
 export default function AutomationsPanel() {
   const t = useTranslations("automations");
   const list = useAutomations();
   const selected = useUi((s) => s.focusAutomation);
   const setSelected = useUi((s) => s.setFocusAutomation);
+  const openTemplates = useUi((s) => s.openAutomationTemplates);
   const [creating, setCreating] = useState(false);
   const current = list.data?.find((a) => a.id === selected) ?? null;
 
   if (!list.data) return <PanelSkeleton />;
+
+  if (current?.action === "script") {
+    return (
+      <div className="flex flex-col gap-4">
+        <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected(null)} />
+        <RunHistory automation={current} />
+      </div>
+    );
+  }
 
   if (creating || current) {
     return (
@@ -58,13 +74,25 @@ export default function AutomationsPanel() {
         title={t("title")}
         intro={t("intro")}
         actions={
-          <Button
-            size="compact-sm"
-            leftSection={<IconPlus size={14} aria-hidden="true" />}
-            onClick={() => setCreating(true)}
-          >
-            {t("new")}
-          </Button>
+          <>
+            <Tooltip label={t("byHandInfo")} multiline w={260}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconMessagePlus size={14} aria-hidden="true" />}
+                onClick={() => setCreating(true)}
+              >
+                {t("byHand")}
+              </Button>
+            </Tooltip>
+            <Button
+              size="compact-sm"
+              leftSection={<IconSparkles size={14} aria-hidden="true" />}
+              onClick={openTemplates}
+            >
+              {t("new")}
+            </Button>
+          </>
         }
       >
         {list.data.length === 0 ? (
@@ -89,6 +117,11 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
   const run = useRunAutomation();
   const remove = useDeleteAutomation();
   const active = a.status === "active";
+  const runReason = !active
+    ? t("runPaused")
+    : a.action === "script" && a.script_version == null
+      ? t("script.runNotApproved")
+      : null;
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <Switch
@@ -105,6 +138,11 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
           <span>{describeTrigger(a, t)}</span>
           <span aria-hidden="true">·</span>
           <span>{t(`actions.${a.action}`)}</span>
+          {a.action === "script" && (a.script_pending || a.script_version == null) && (
+            <InfoBadge info={t("approvalInfo")} size="xs" variant="light" color="yellow">
+              {t("approval")}
+            </InfoBadge>
+          )}
           {a.created_by_agent && (
             <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
               {t("byAgent")}
@@ -129,13 +167,13 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
         </span>
       </button>
       <div className="flex items-center gap-1">
-        <DisabledReason reason={active ? null : t("runPaused")}>
-          <Tooltip label={t("runNow")} disabled={!active}>
+        <DisabledReason reason={runReason}>
+          <Tooltip label={t("runNow")} disabled={runReason !== null}>
             <ActionIcon
               variant="subtle"
               color="gray"
               aria-label={t("runNowNamed", { name: a.name })}
-              disabled={!active}
+              disabled={runReason !== null}
               loading={run.isPending}
               onClick={() =>
                 run.mutate(a.id, { onSuccess: () => notify.saved(t("queued")), onError: notify.error })
