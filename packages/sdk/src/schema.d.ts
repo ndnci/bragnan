@@ -57,6 +57,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAddressesAdmin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/addresses/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkAddressesDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/addresses/domain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["setUpAddressesDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/agents/halt": {
         parameters: {
             query?: never;
@@ -195,6 +243,43 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["refreshAppRegistry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The instance's audit log, newest first, by pages (administrators only). Details say how
+         *     something was done, never what a person wrote or keeps.
+         */
+        get: operations["listAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The actions found in the audit log, for its filter (administrators only). */
+        get: operations["listAuditActions"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -686,6 +771,60 @@ export interface paths {
         get?: never;
         put: operations["setUpdateChecks"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The accounts of the instance: who they are and whether they can sign in (administrators only). */
+        get: operations["listAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deactivates an account: signing in is refused, its sessions, API tokens and share links are
+         *     revoked, its data is kept (administrators only; never yourself or the last administrator).
+         */
+        post: operations["deactivateAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lets a deactivated account sign in again (administrators only). */
+        post: operations["reactivateAccount"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1776,6 +1915,236 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/drives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDrives"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/oauth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signInDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/s3": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addS3Drive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/webdav": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addWebDavDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteDrive"];
+        options?: never;
+        head?: never;
+        patch: operations["updateDrive"];
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["downloadDriveItem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copies one of Bragnan's files into a folder of the drive. */
+        post: operations["exportToDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copies a drive's file into Bragnan's files (quota and malware scan apply). */
+        post: operations["importFromDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDriveItems"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteDriveItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/rename": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["renameDriveItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchDrive"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDriveShares"];
+        put: operations["setDriveShares"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["testDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drives/{id}/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Uploads a file into a folder of the drive, as the raw request body (at most
+         *     `BRAGNAN_MAX_UPLOAD_MB`).
+         */
+        post: operations["uploadToDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files": {
         parameters: {
             query?: never;
@@ -2682,6 +3051,87 @@ export interface paths {
         patch: operations["update_me"];
         trace?: never;
     };
+    "/api/v1/me/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnAddresses"];
+        put?: never;
+        post: operations["createOwnAddress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnMessages"];
+        put?: never;
+        post: operations["sendOwnMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOwnMessage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeOwnAddress"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Shows a drawn avatar or the initials of the caller. */
+        put: operations["setAvatar"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities": {
         parameters: {
             query?: never;
@@ -2852,6 +3302,26 @@ export interface paths {
         get?: never;
         /** Changes the caller's password, or chooses the first one. Their other sessions are signed out. */
         put: operations["setPassword"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Shows the caller's own picture: a PNG, JPEG or WebP file of at most 10 MB as the raw body.
+         *     It is cropped to a square, scaled down and encoded again; SVG is refused.
+         */
+        put: operations["setMyPicture"];
         post?: never;
         delete?: never;
         options?: never;
@@ -5040,6 +5510,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture of a person: the caller themself, or someone they share a workspace with. */
+        get: operations["getUserPicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/export": {
         parameters: {
             query?: never;
@@ -5481,6 +5968,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Renames a workspace (its owners and administrators). */
+        patch: operations["updateWorkspace"];
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/icon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Shows a symbol or the first letter of a workspace, in a colour (its owners and administrators). */
+        put: operations["setWorkspaceIcon"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The documents of a shared space's knowledge base (its members only). */
+        get: operations["getKnowledgeBase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Searches the knowledge base by meaning and words; each passage cites its document. */
+        get: operations["searchKnowledgeBase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Adds a document to the knowledge base as the raw request body (text, Markdown, HTML, email,
+         *     PDF, Word, Excel or PowerPoint; at most 25 MB). The space's administrators only.
+         */
+        post: operations["addKnowledgeDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a document from the knowledge base, with its earlier versions (administrators only). */
+        delete: operations["removeKnowledgeDocument"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/members": {
         parameters: {
             query?: never;
@@ -5512,6 +6104,27 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["setMemberRole"];
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture of a workspace, for its members. */
+        get: operations["getWorkspacePicture"];
+        /**
+         * Shows a picture for a workspace (its owners and administrators): a PNG, JPEG or WebP file of
+         *     at most 10 MB as the raw body, cropped to a square, scaled down and encoded again.
+         */
+        put: operations["setWorkspacePicture"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/healthz": {
@@ -5565,6 +6178,27 @@ export interface components {
             id?: string | null;
             /** @description From the link… */
             token?: string | null;
+        };
+        /**
+         * @description What the person may do with a space's knowledge base.
+         * @enum {string}
+         */
+        Access: "read" | "manage";
+        Account: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description When it was deactivated; none while it can sign in.
+             */
+            disabled_at?: string | null;
+            display_name: string;
+            email: string;
+            /** Format: uuid */
+            id: string;
+            is_instance_admin: boolean;
+            /** Format: date-time */
+            last_seen_at?: string | null;
         };
         /**
          * @description Which runs to list.
@@ -5683,6 +6317,29 @@ export interface components {
             /** @description False when the same content was already added (nothing new to index). */
             queued: boolean;
             source: components["schemas"]["Source"];
+        };
+        /** @description The domain, as an administrator sets it up. */
+        AddressesAdmin: {
+            domain?: components["schemas"]["MailDomain"] | null;
+            /** @description Relaynest was installed (Administration, Server). */
+            installed: boolean;
+            /** @description The mail providers it can send through, while no domain is set up. */
+            providers: components["schemas"]["MailProvider"][];
+            /** @description It answers with the installer's token. */
+            reachable: boolean;
+        };
+        AddressesDomainRequest: {
+            /**
+             * @description The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps
+             *     the secret ones encrypted; Bragnan keeps none of them.
+             */
+            config: unknown;
+            /** @description The domain (or subdomain) the addresses are at. */
+            domain: string;
+            /** @description One of the providers' `key`. */
+            provider: string;
+            /** @description Also receive mail at these addresses (the provider must be able to). */
+            receiving?: boolean;
         };
         AgentDto: {
             /** @description The user's kill switch is on (My Bragnan → Permissions). */
@@ -6267,6 +6924,40 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
+        AuditPage: {
+            entries: components["schemas"]["AuditRecord"][];
+            /**
+             * Format: int64
+             * @description Pass as `before` for the next page; none at the end.
+             */
+            next?: number | null;
+        };
+        AuditRecord: {
+            action: string;
+            /** Format: uuid */
+            actor_id?: string | null;
+            actor_name?: string | null;
+            /** @description `user`, `agent`, `system`, `anonymous` or `plugin`. */
+            actor_type: string;
+            /** Format: date-time */
+            at: string;
+            /** @description Details that say how, never what a person wrote or keeps (see [`DETAIL_KEYS`]). */
+            details: Record<string, never>;
+            /** Format: int64 */
+            id: number;
+            ip?: string | null;
+            /** @description `success`, `failure` or `denied`. */
+            outcome: string;
+            /** @description The account an entry concerns besides its target (a member whose role changed). */
+            subject_name?: string | null;
+            target_id?: string | null;
+            /**
+             * @description What the entry is about, by name, when that name is not private: an account, a shared
+             *     space, a knowledge base document, the space of an invitation.
+             */
+            target_name?: string | null;
+            target_type?: string | null;
+        };
         Automation: {
             action: components["schemas"]["AutomationAction"];
             action_config: Record<string, never>;
@@ -6494,6 +7185,13 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        /** @description What shows a person: their picture, else a drawn avatar, else their initials (neither set). */
+        Avatar: {
+            /** @description One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`. */
+            drawn?: string | null;
+            /** @description Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture. */
+            picture_url?: string | null;
+        };
         BackupSettings: {
             by_host: boolean;
             nightly: boolean;
@@ -6972,6 +7670,8 @@ export interface components {
             /** Format: int32 */
             end_offset?: number | null;
             heading?: string | null;
+            /** @description The document is in the knowledge base of `space`. */
+            knowledge: boolean;
             /** Format: uuid */
             message_id?: string | null;
             /** Format: date-time */
@@ -6982,6 +7682,8 @@ export interface components {
              */
             source_id?: string | null;
             source_title?: string | null;
+            /** @description The space a document is shared in (none for the person's own private documents). */
+            space?: string | null;
             /** Format: int32 */
             start_offset?: number | null;
         };
@@ -7275,6 +7977,136 @@ export interface components {
             /** @description `mobile`, `extension` or `cli`. */
             kind: string;
             label?: string | null;
+        };
+        /** @description A drive as its owner, or a member it is shared with, sees it: never its credentials. */
+        Drive: {
+            /** @description `owner`, `write` (shared, may change it) or `read` (shared, read only). */
+            access: string;
+            allow_private: boolean;
+            /** Format: date-time */
+            checked_at?: string | null;
+            /**
+             * @description Not secret: the address and user name (WebDAV), the bucket (S3), the account (others).
+             *     Null for a drive shared with the caller.
+             */
+            config: Record<string, never>;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description The last characters of the user name or access key. */
+            key_hint?: string | null;
+            kind: components["schemas"]["DriveKind"];
+            label: string;
+            last_error?: string | null;
+            /** @description Who shared it, for a drive shared with the caller. */
+            owner_name?: string | null;
+            /**
+             * Format: int64
+             * @description Workspaces it is shared with (owner only; 0 for others).
+             */
+            shares: number;
+            /** @description `active`, `needs_sign_in`, `unreachable` or `refused`. */
+            status: string;
+        };
+        /** @description A file or folder in a drive. */
+        DriveEntry: {
+            folder: boolean;
+            /**
+             * @description The item's id in this drive: a path from the root for WebDAV, S3 and Dropbox, the
+             *     service's id for Google Drive and OneDrive. Opaque: give it back as it is.
+             */
+            id: string;
+            /** @description The type the service reports (files only). */
+            mime?: string | null;
+            /** Format: date-time */
+            modified?: string | null;
+            name: string;
+            /** Format: int64 */
+            size?: number | null;
+        };
+        DriveExport: {
+            /**
+             * Format: uuid
+             * @description One of Bragnan's files.
+             */
+            file_id: string;
+            /** @description The drive's folder; the root when empty. */
+            folder?: string;
+        };
+        DriveImport: {
+            /** Format: uuid */
+            folder_id?: string | null;
+            item: string;
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        /** @enum {string} */
+        DriveKind: "google_drive" | "onedrive" | "dropbox" | "webdav" | "s3";
+        DriveKindInfo: {
+            /** @description Can be added on this instance. */
+            available: boolean;
+            kind: components["schemas"]["DriveKind"];
+            /** @description Why not: `not_configured` (the administrator has not registered an app at the service). */
+            reason?: string | null;
+            /**
+             * @description For administrators: the setting to fill in (`BRAGNAN_OAUTH_<SERVICE>_CLIENT_ID` and
+             *     `_CLIENT_SECRET`).
+             */
+            setting?: string | null;
+        };
+        DriveList: {
+            /** @description The caller's drives first, then those shared with them. */
+            drives: components["schemas"]["Drive"][];
+            /**
+             * @description Google Drive sign-ins ask for the whole drive (else only the files Bragnan creates or is
+             *     given).
+             */
+            google_full_access: boolean;
+            /** @description Every kind, and whether it can be added here. */
+            kinds: components["schemas"]["DriveKindInfo"][];
+        };
+        /** @description A folder's entries, or a search's matches. */
+        DriveListing: {
+            entries: components["schemas"]["DriveEntry"][];
+            /** @description More entries exist than were listed (see [`MAX_ENTRIES`], [`MAX_MATCHES`]). */
+            truncated: boolean;
+        };
+        DrivePatch: {
+            label: string;
+        };
+        DriveRemoved: {
+            /** @description The service confirmed that Bragnan's access is revoked (signed-in drives). */
+            revoked: boolean;
+        };
+        DriveRename: {
+            item: string;
+            name: string;
+        };
+        DriveShare: {
+            /** @description Members may upload, rename and delete too. */
+            can_write?: boolean;
+            /** Format: uuid */
+            workspace_id: string;
+            /** @description The workspace's name (in answers only). */
+            workspace_name?: string;
+        };
+        DriveSharesBody: {
+            /** @description The workspaces it is shared with from now on (none: shared with nobody). */
+            shares: components["schemas"]["DriveShare"][];
+        };
+        DriveSignIn: {
+            /**
+             * Format: uuid
+             * @description Sign an existing drive in again.
+             */
+            drive_id?: string | null;
+            /** @description `google_drive`, `onedrive` or `dropbox`. */
+            kind: components["schemas"]["DriveKind"];
+            label?: string;
         };
         DuplicatePair: {
             /** Format: uuid */
@@ -7848,6 +8680,11 @@ export interface components {
         InvitationToken: {
             token: string;
         };
+        KnowledgeBase: {
+            /** @description `manage` for the space's owners and administrators, `read` for its other members. */
+            access: components["schemas"]["Access"];
+            documents: components["schemas"]["Source"][];
+        };
         Label: {
             color: string;
             /** Format: uuid */
@@ -8110,6 +8947,36 @@ export interface components {
             status: string;
             subject: string;
         };
+        /** @description What a record of the domain looks like on the internet now. */
+        MailDnsCheck: components["schemas"]["MailDnsRecord"] & {
+            /** @description The record is published as it should be. */
+            found: boolean;
+            /** @description What the lookup found at that name and type (at most a few values). */
+            observed: string[];
+        };
+        /** @description A DNS record the domain needs. */
+        MailDnsRecord: {
+            name: string;
+            /** Format: int32 */
+            priority?: number | null;
+            /** @description verification, dkim, spf, dmarc, mx, mail_from_mx, mail_from_spf, return_path, tracking, other. */
+            purpose: string;
+            required?: boolean;
+            /** @description For SPF: what has to be in the record (`include:…`), which may hold other mechanisms. */
+            spf_mechanism?: string | null;
+            /** @description TXT, CNAME or MX. */
+            type: string;
+            value: string;
+        };
+        /** @description The domain, as an administrator sets it up. */
+        MailDomain: {
+            name: string;
+            /** @description Every required record is published. */
+            ready: boolean;
+            records: components["schemas"]["MailDnsCheck"][];
+            /** @description Relaynest's word for it: pending, verifying, verified or failed. */
+            status: string;
+        };
         MailOAuthStart: {
             /**
              * Format: uuid
@@ -8120,6 +8987,30 @@ export interface components {
             label?: string;
             /** @description `google` or `microsoft`. */
             provider: string;
+        };
+        /** @description A mail provider Relaynest can send through. */
+        MailProvider: {
+            config_fields?: components["schemas"]["MailProviderField"][];
+            description?: string | null;
+            display_name: string;
+            docs_url?: string | null;
+            key: string;
+            secret_fields?: string[];
+        };
+        /** @description One setting of a mail provider, as Relaynest describes it. */
+        MailProviderField: {
+            default?: unknown;
+            key: string;
+            label?: string | null;
+            options?: components["schemas"]["MailProviderFieldOption"][] | null;
+            placeholder?: string | null;
+            required?: boolean;
+            /** @description string, number, boolean, select or secret. */
+            type: string;
+        };
+        MailProviderFieldOption: {
+            label: string;
+            value: string;
         };
         MarkReadRequest: {
             /** @description Omit to mark everything read. */
@@ -8474,6 +9365,19 @@ export interface components {
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
         };
+        /** @description What a person asks for. */
+        NewOwnAddress: {
+            /**
+             * Format: int64
+             * @description How long a temporary address receives, in hours (1 to 720).
+             */
+            hours?: number | null;
+            kind: components["schemas"]["OwnAddressKind"];
+            /** @description Before the @, for the main address and aliases; chosen at random for a temporary address. */
+            local_part?: string | null;
+            /** @description A word to remember what it is for. */
+            note?: string | null;
+        };
         NewPersonalReminder: {
             /** @description RFC 3339 with an offset: the first (or only) time. */
             at: string;
@@ -8536,6 +9440,29 @@ export interface components {
             region: string;
             secret_key: string;
         };
+        NewS3Drive: {
+            access_key: string;
+            /** @description A private-network endpoint (instance administrators only). */
+            allow_private?: boolean;
+            bucket: string;
+            /** @description e.g. `https://s3.eu-west-3.amazonaws.com`. */
+            endpoint: string;
+            label: string;
+            path_style?: boolean;
+            /** @description Only keys below this prefix are shown. */
+            prefix?: string;
+            region: string;
+            secret_key: string;
+        };
+        NewWebDavDrive: {
+            /** @description A private-network address (instance administrators only). */
+            allow_private?: boolean;
+            label: string;
+            password: string;
+            /** @description The root of the drive, e.g. `https://cloud.example.org/remote.php/dav/files/ada/`. */
+            url: string;
+            username: string;
+        };
         Node: {
             /** Format: uuid */
             id: string;
@@ -8555,6 +9482,11 @@ export interface components {
             /** @description Markdown. */
             text: string;
             title?: string | null;
+            /**
+             * Format: uuid
+             * @description The space to share with; without it, the only shared space the person can share with.
+             */
+            workspace_id?: string | null;
         };
         Notification: {
             body?: string | null;
@@ -8651,9 +9583,9 @@ export interface components {
             issuer?: string | null;
             /** Format: date-time */
             last_used_at?: string | null;
-            /** @description `google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`. */
+            /** @description `google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`. */
             provider: string;
-            /** @description `mail`, `mcp` or `model`. */
+            /** @description `mail`, `mcp`, `model`, `calendar` or `drive`. */
             purpose: string;
             /** Format: date-time */
             refreshed_at?: string | null;
@@ -8661,7 +9593,7 @@ export interface components {
             scopes_requested: string[];
             /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
             status: string;
-            /** @description The email account, MCP server or model provider that uses it. */
+            /** @description The email account, MCP server, model provider, calendar account or drive that uses it. */
             used_by?: string | null;
         };
         OAuthProviders: {
@@ -8778,6 +9710,81 @@ export interface components {
             reason?: string | null;
             /** @description The mail server took the message for this address. */
             sent: boolean;
+        };
+        /** @description One of a person's addresses. */
+        OwnAddress: {
+            address: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["OwnAddressKind"];
+            note?: string | null;
+        };
+        /** @enum {string} */
+        OwnAddressKind: "main" | "alias" | "temporary";
+        OwnAddresses: {
+            addresses: components["schemas"]["OwnAddress"][];
+            domain?: string | null;
+            /** Format: int64 */
+            max_aliases: number;
+            /** Format: int64 */
+            max_hours: number;
+            /** Format: int64 */
+            max_temporary: number;
+            unavailable?: components["schemas"]["OwnAddressesUnavailable"] | null;
+        };
+        /**
+         * @description Why a person has no addresses yet.
+         * @enum {string}
+         */
+        OwnAddressesUnavailable: "not_installed" | "no_domain";
+        /** @description A message, as a person sees it in their list. */
+        OwnMessage: {
+            /** @description When it arrived or left, RFC 3339. */
+            at: string;
+            /** @description inbound or outbound. */
+            direction: string;
+            from?: string | null;
+            from_name?: string | null;
+            has_attachments: boolean;
+            /** Format: uuid */
+            id: string;
+            is_read: boolean;
+            snippet?: string | null;
+            status: string;
+            subject?: string | null;
+            to: string[];
+        };
+        /** @description A message, read. */
+        OwnMessageDetail: components["schemas"]["OwnMessage"] & {
+            /** @description Names of its attachments. */
+            attachments: string[];
+            cc: string[];
+            /** @description The text of the message (not its HTML), as sent. */
+            text?: string | null;
+        };
+        OwnMessageSend: {
+            /** @description One of the person's addresses; the main one when absent. */
+            from?: string | null;
+            subject: string;
+            text: string;
+            to: string[];
+        };
+        OwnMessageSent: {
+            from: string;
+            message: components["schemas"]["OwnMessage"];
+        };
+        OwnMessages: {
+            messages: components["schemas"]["OwnMessage"][];
+            /** Format: int64 */
+            page: number;
+            /** Format: int64 */
+            pages: number;
+            /** Format: int64 */
+            total: number;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -9707,7 +10714,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "sandbox";
+        ServerComponent: "antivirus" | "voice" | "sandbox" | "relaynest";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -9787,6 +10794,13 @@ export interface components {
             last_seen_at: string;
             user_agent?: string | null;
         };
+        SetAvatarRequest: {
+            /**
+             * @description One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture
+             *     the person had is deleted.
+             */
+            drawn?: string | null;
+        };
         SetPasswordRequest: {
             /**
              * @description The password in use. Left out by an account that has none yet (made by the sign-in
@@ -9816,12 +10830,27 @@ export interface components {
             /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
             decision: string;
         };
+        SetWorkspaceIconRequest: {
+            /** @description `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`. */
+            color?: string | null;
+            /**
+             * @description A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter
+             *     of the name. A picture the workspace had is deleted.
+             */
+            symbol?: string | null;
+        };
         SetupStatus: {
             /** @description `false` until the first administrator has been created. */
             initialized: boolean;
         };
         ShareRequest: {
             shared: boolean;
+            /**
+             * Format: uuid
+             * @description The space to share with (one the person belongs to, not as a viewer); without it, their
+             *     only such space. Ignored when `shared` is false: the document returns to their own space.
+             */
+            workspace_id?: string | null;
         };
         SignInStart: {
             /** @description Where to send the browser. */
@@ -9898,12 +10927,16 @@ export interface components {
             /** Format: date-time */
             indexed_at?: string | null;
             kind: string;
+            /** @description In the knowledge base of its space (ADR-0073): managed by the space's administrators. */
+            knowledge: boolean;
             /** Format: int64 */
             memories: number;
             metadata: Record<string, never>;
             mime: string;
             origin?: string | null;
             owned: boolean;
+            /** @description Who added it, when it is someone else's. */
+            owner_name?: string | null;
             shared: boolean;
             status: string;
             title: string;
@@ -10395,6 +11428,9 @@ export interface components {
             tags?: string[] | null;
             url?: string | null;
         };
+        UpdateWorkspaceRequest: {
+            name: string;
+        };
         UpdatesDto: {
             channel?: string | null;
             /** Format: date-time */
@@ -10476,6 +11512,7 @@ export interface components {
             unpriced_calls: number;
         };
         UserDto: {
+            avatar: components["schemas"]["Avatar"];
             display_name: string;
             email: string;
             /**
@@ -10684,6 +11721,7 @@ export interface components {
             queued: boolean;
         };
         VaultShare: {
+            avatar: components["schemas"]["Avatar"];
             /** Format: date-time */
             created_at: string;
             display_name: string;
@@ -10771,6 +11809,12 @@ export interface components {
             number?: string | null;
         };
         WorkspaceDto: {
+            /**
+             * @description A personal workspace that still has the name it was created with: apps show the word
+             *     "Personal" in the reader's language instead of `name`.
+             */
+            default_name: boolean;
+            icon: components["schemas"]["WorkspaceIcon"];
             /** Format: uuid */
             id: string;
             /** @description `personal`, `family` or `team`. */
@@ -10779,7 +11823,20 @@ export interface components {
             /** @description `owner`, `admin`, `member` or `viewer`. */
             role: string;
         };
+        /**
+         * @description What shows a workspace: its picture, else its symbol, else the first letter of its name. The
+         *     symbol and the letter take its colour (gray when none was chosen).
+         */
+        WorkspaceIcon: {
+            /** @description `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`. */
+            color?: string | null;
+            /** @description Where its picture is read (PNG or JPEG); it changes with every new picture. */
+            picture_url?: string | null;
+            /** @description A Tabler icon name from a short list (`home`, `briefcase`, `rocket`…). */
+            symbol?: string | null;
+        };
         WorkspaceMember: {
+            avatar: components["schemas"]["Avatar"];
             display_name: string;
             email: string;
             /** Format: date-time */
@@ -10863,6 +11920,131 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAddressesAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddressesAdmin"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkAddressesDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setUpAddressesDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddressesDomainRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11230,6 +12412,82 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAuditLog: {
+        parameters: {
+            query?: {
+                /** @description An action, or its first part (`auth` matches `auth.login`). */
+                action?: string | null;
+                actor_id?: string | null;
+                /** @description `success`, `failure` or `denied`. */
+                outcome?: string | null;
+                /** @description RFC 3339; entries at or after it. */
+                since?: string | null;
+                /** @description RFC 3339; entries before it. */
+                until?: string | null;
+                /** @description The previous page's `next`. */
+                before?: number | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAuditActions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12562,6 +13820,115 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deactivateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reactivateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15374,6 +16741,720 @@ export interface operations {
             };
         };
     };
+    listDrives: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    signInDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveSignIn"];
+            };
+        };
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addS3Drive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewS3Drive"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Drive"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addWebDavDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewWebDavDrive"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Drive"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveRemoved"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DrivePatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Drive"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadDriveItem: {
+        parameters: {
+            query: {
+                /** @description The item's id, as listed. */
+                item: string;
+                /** @description Always as an attachment. */
+                download?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportToDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveExport"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveEntry"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importFromDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveImport"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listDriveItems: {
+        parameters: {
+            query?: {
+                /** @description A folder's id; the root when absent. */
+                folder?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveListing"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteDriveItem: {
+        parameters: {
+            query: {
+                item: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameDriveItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveRename"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveEntry"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchDrive: {
+        parameters: {
+            query: {
+                /** @description Part of a name. */
+                q: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveListing"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listDriveShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveShare"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setDriveShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriveSharesBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveShare"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testDrive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The drive, with the outcome in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Drive"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    uploadToDrive: {
+        parameters: {
+            query: {
+                /** @description The folder to put the file in; the root when absent. */
+                folder?: string;
+                name: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriveEntry"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listFiles: {
         parameters: {
             query?: {
@@ -17673,6 +19754,267 @@ export interface operations {
             };
         };
     };
+    listOwnAddresses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnAddresses"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createOwnAddress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewOwnAddress"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnAddress"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOwnMessages: {
+        parameters: {
+            query?: {
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessages"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendOwnMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnMessageSend"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessageSent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getOwnMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnMessageDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeOwnAddress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAvatarRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listIdentities: {
         parameters: {
             query?: never;
@@ -18097,6 +20439,45 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setMyPicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19258,8 +21639,10 @@ export interface operations {
                 file_name: string;
                 title?: string | null;
                 context_id?: string | null;
-                /** @description Share with the workspace (read only for the other members). */
+                /** @description Share with a space (read only for its other members). */
                 shared?: boolean;
+                /** @description The space to share with; without it, the only shared space the person can share with. */
+                workspace_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -19437,6 +21820,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23327,6 +25718,35 @@ export interface operations {
             };
         };
     };
+    getUserPicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     exportVault: {
         parameters: {
             query?: never;
@@ -24448,6 +26868,268 @@ export interface operations {
             };
         };
     };
+    updateWorkspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWorkspaceRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setWorkspaceIcon: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWorkspaceIconRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getKnowledgeBase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeBase"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchKnowledgeBase: {
+        parameters: {
+            query: {
+                /** @description What to look for (2–500 characters). */
+                q: string;
+                /** @description 1–20, default 10. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Hit"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addKnowledgeDocument: {
+        parameters: {
+            query: {
+                /** @description The file's name (its extension helps recognise the format). */
+                file_name: string;
+                title?: string | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeKnowledgeDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listWorkspaceMembers: {
         parameters: {
             query?: never;
@@ -24536,6 +27218,90 @@ export interface operations {
                 content?: never;
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWorkspacePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setWorkspacePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };
