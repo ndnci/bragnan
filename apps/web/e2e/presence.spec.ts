@@ -3801,6 +3801,7 @@ test("settings: sections, theme and language", async () => {
     "Apps",
     "File storage",
     "Outgoing email",
+    "Domains",
     "Email domain",
     "Server",
     "Updates",
