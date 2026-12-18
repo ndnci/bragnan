@@ -13,6 +13,22 @@ const email = "e2e-admin@example.test";
 const password = `e2e-${Math.random().toString(36).slice(2)}-passphrase`;
 let page: Page;
 
+/**
+ * Axe on a still page: transitions and animations that end are let finish first, so a colour
+ * is never measured half way through a fade. Endless ones (the sphere's glow) are left running.
+ */
+async function still() {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
+  return new AxeBuilder({ page });
+}
+
 test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext({ permissions: ["notifications", "microphone"] })).newPage();
   page.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
@@ -111,7 +127,7 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
   ).toContainText(/This server: \d+ GB of memory, \d+ processor threads\./);
   await page.screenshot({ path: "e2e/.results/setup-assistant.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
@@ -152,7 +168,7 @@ test("presence screen: sphere, status, composer, guide", async () => {
   // It opens the panel the place is in, then leaves it for the next one.
   await expect(page.getByRole("dialog", { name: "Make it yours" })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Profile" })).toBeVisible();
-  const results = await new AxeBuilder({ page }).include('[data-testid="guide"]').analyze();
+  const results = await (await still()).include('[data-testid="guide"]').analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("dialog", { name: "Or just speak" })).toBeVisible();
@@ -211,17 +227,29 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
   await moving.goto("/");
   const orb = moving.locator('[data-guide="sphere"]');
   await expect(orb).toBeVisible();
-  /** The angle of each item, clockwise from 6 o'clock, while the menu opens or closes. */
+  /**
+   * The angle of each item, clockwise from 6 o'clock, while the menu opens or closes. The
+   * transitions are paused and moved through every 10 ms instead of raced: a slow machine sees
+   * the same frames as a fast one.
+   */
   const film = () =>
     orb.evaluate(async (el: HTMLElement) => {
       const items = [...document.querySelectorAll(".orbit-item")];
-      const frames: number[][] = [];
-      const started = performance.now();
+      const angles = () =>
+        items.map((i) => Number.parseFloat(getComputedStyle(i).getPropertyValue("--angle")));
+      const frames: number[][] = [angles()];
       el.click();
-      while (performance.now() - started < 1500) {
-        frames.push(items.map((i) => Number.parseFloat(getComputedStyle(i).getPropertyValue("--angle"))));
-        await new Promise((r) => requestAnimationFrame(r));
+      await new Promise((r) => requestAnimationFrame(r));
+      angles();
+      const animations = items.flatMap((i) => i.getAnimations());
+      for (const a of animations) a.pause();
+      const end = Math.max(0, ...animations.map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0)));
+      for (let t = 0; t <= end; t += 10) {
+        for (const a of animations) a.currentTime = t;
+        frames.push(angles());
       }
+      for (const a of animations) a.finish();
+      frames.push(angles());
       return frames;
     });
   const opening = await film();
@@ -583,7 +611,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("Connections", { exact: true })).toBeVisible();
   await expect(dialog.getByRole("radiogroup", { name: "Depth" })).toBeVisible();
   await dialog.getByRole("button", { name: "Zoom in" }).click();
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.screenshot({ path: "e2e/.results/memory-graph.png" });
@@ -639,7 +667,7 @@ test("history: reopen a past request from the composer and move it to another to
   ).toContainText("topic Weekend plans");
   // Checked once it has finished fading in: half-transparent text is not what the person reads.
   await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCSS("opacity", "1");
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -1273,7 +1301,7 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   await expect(timeline).toContainText("delete_task");
   await page.screenshot({ path: "e2e/.results/activity-timeline.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -1332,7 +1360,7 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   await dialog.getByRole("textbox", { name: "Search the vault" }).fill("exam");
   await expect(dialog.getByRole("list", { name: "Vault items" }).getByRole("button")).toHaveCount(1);
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1366,7 +1394,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   await expect(dialog.getByText("plain text", { exact: false }).first()).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/vault-import.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1461,7 +1489,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   const recovery = (await codes.first().textContent()) ?? "";
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/two-factor-codes.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await dialog.getByRole("button", { name: "I saved them" }).click();
@@ -1515,7 +1543,7 @@ test("devices: pair a command-line client with a one-time code", async () => {
   expect(code).toMatch(/^bgp_/);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/pairing.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1637,7 +1665,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
   await expect(dialog.getByRole("list", { name: "Your API tokens" })).toContainText("Dashboard script");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/api-tokens.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1683,7 +1711,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await expect(page.getByRole("dialog").getByRole("list", { name: "Linked accounts" })).toContainText(email);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/sso-linked.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1741,7 +1769,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
   await expect(list).toContainText("on one device");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/passkeys.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1783,7 +1811,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(dialog.getByRole("list").filter({ hasText: "byron@example.test" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/people.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1898,7 +1926,7 @@ test("stats: totals, day by day with a table view, breakdowns, everyone and a CS
   await expect(dialog.getByRole("columnheader", { name: "Person" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/stats.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1926,7 +1954,7 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/health.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -2474,7 +2502,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(tools.getByRole("listitem").filter({ hasText: "List tasks" })).toContainText("Read only");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/mcp.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -2551,7 +2579,7 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
   await page.screenshot({ path: "e2e/.results/connections.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   page.once("dialog", (d) => void d.accept());
@@ -2692,7 +2720,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await live.getByRole("button", { name: "Take control" }).click();
   await expect(live.getByTestId("live-status")).toContainText("You are in control");
   await expect(live.getByLabel("Type into the page")).toHaveAttribute("type", "password");
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
   // The person clicks on the page's picture: the click lands on the page.
   const box = (await shot.boundingBox())!;
@@ -2934,7 +2962,7 @@ test("settings: sections, theme and language", async () => {
 });
 
 test("accessibility: no serious axe violations on the presence screen", async () => {
-  const results = await new AxeBuilder({ page }).analyze();
+  const results = await (await still()).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 });
