@@ -713,3 +713,63 @@ async fn people_graph_and_export_import() {
     assert_eq!(list[0].row.birth_month, Some(3));
     tx.commit().await.unwrap();
 }
+
+/// An embedding service that does not answer.
+struct Down;
+
+impl bragnan_memory::embed::Embedder for Down {
+    fn model(&self) -> &str {
+        "provider:multilingual-e5-small"
+    }
+    fn dim(&self) -> usize {
+        384
+    }
+    fn local(&self) -> bool {
+        false
+    }
+    fn embed<'a>(
+        &'a self,
+        _: Vec<String>,
+        _: bragnan_memory::embed::EmbedKind,
+    ) -> bragnan_providers::BoxFuture<'a, Result<Vec<Vec<f32>>, bragnan_core::error::Error>> {
+        Box::pin(async {
+            Err(bragnan_core::error::Error::new(
+                bragnan_core::error::ErrorKind::Unavailable,
+                "the embedding service is down",
+            ))
+        })
+    }
+}
+
+#[tokio::test]
+async fn routing_by_words_while_the_embedder_is_down() {
+    // Words are judged with the thresholds of words, not those of the model that did not answer:
+    // otherwise every message opened a topic of its own.
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "down@example.org").await;
+    let route = |conv: Uuid, msg: Uuid, text: &str| RouteInput {
+        message_id: msg,
+        conversation_id: conv,
+        text: text.into(),
+        explicit_context: None,
+        consequential: false,
+    };
+    let first = "Let's plan the kitchen renovation: new tiles and a sink";
+    let (conv, m1) = message(&db, scope, ws, None, first).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r1 = router::route(&mut tx, scope, Some(&Down), &route(conv, m1, first))
+        .await
+        .unwrap();
+    assert!(r1.created);
+    tx.commit().await.unwrap();
+
+    age_messages(&db).await;
+    let back = "Which tiles did we choose for the kitchen?";
+    let (_, m2) = message(&db, scope, ws, Some(conv), back).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r2 = router::route(&mut tx, scope, Some(&Down), &route(conv, m2, back))
+        .await
+        .unwrap();
+    assert_eq!((r2.context_id, r2.created), (r1.context_id, false), "{r2:?}");
+    tx.commit().await.unwrap();
+}

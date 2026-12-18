@@ -223,6 +223,13 @@ pub fn decide(
     }
 }
 
+/// The model whose thresholds judge the scores: the embedder only when its vectors were used.
+/// When it did not answer, the scores are lexical and the lexical thresholds apply (with the
+/// embedder's, every message opened a topic of its own).
+fn judged_by<'a>(method: Option<&'static str>, embedder: Option<&'a dyn Embedder>) -> Option<&'a str> {
+    method.and(embedder.map(|e| e.model()))
+}
+
 async fn score(
     tx: &mut Tx,
     embedder: Option<&dyn Embedder>,
@@ -353,8 +360,8 @@ pub async fn route(
         None => match prev.filter(|(_, gap)| short && *gap < 5 * 60) {
             Some((p, _)) => (Some(p), Decision::Continuation, 0.9, false, Vec::new()),
             None => {
-                let (scored, _) = score(tx, embedder, &input.text, config).await?;
-                let th = thresholds(tx, embedder.map(|e| e.model())).await?;
+                let (scored, method) = score(tx, embedder, &input.text, config).await?;
+                let th = thresholds(tx, judged_by(method, embedder)).await?;
                 let (c, d, conf, ask) = decide(&scored, th, prev, input.consequential);
                 (c, d, conf, ask, scored.into_iter().take(3).collect())
             }
@@ -441,8 +448,8 @@ pub async fn route_text(
     let (chosen, decision, confidence, candidates) = if hits.len() == 1 {
         (Some(hits[0].0), Decision::Mention, 1.0, Vec::new())
     } else {
-        let (scored, _) = score(tx, embedder, text, config).await?;
-        let th = thresholds(tx, embedder.map(|e| e.model())).await?;
+        let (scored, method) = score(tx, embedder, text, config).await?;
+        let th = thresholds(tx, judged_by(method, embedder)).await?;
         let (c, d, conf, _) = decide(&scored, th, None, false);
         (c, d, conf, scored.into_iter().take(3).collect())
     };
