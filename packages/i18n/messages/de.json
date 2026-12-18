@@ -177,6 +177,11 @@
       "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
       "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
     },
+    "more": "Neues Thema, Modell…",
+    "model": "Modell wählen",
+    "modelOffInstance": "Ein Administrator hat die Modellwahl ausgeschaltet.",
+    "modelOffHere": "Die Eigentümer dieses Bereichs haben die Modellwahl für die Arbeit hier ausgeschaltet.",
+    "modelLoading": "Die wählbaren Modelle werden geladen…",
     "connect": "Modell verbinden"
   },
   "panel": {
@@ -1020,6 +1025,12 @@
       "mail_domain_set": "Die Adressen der Personen liegen bereits auf einer anderen Domain.",
       "in_cloud": "Ihr Hosting-Konto verwaltet die Domains.",
       "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten.",
+      "model_choice_off": "Die Modellwahl ist hier ausgeschaltet.",
+      "model_not_allowed": "Dieses Modell kann hier nicht gewählt werden.",
+      "model_unavailable": "Der Anbieter dieses Modells kann nicht mehr verwendet werden.",
+      "model_unknown": "Dieser Anbieter bietet dieses Modell nicht an.",
+      "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell.",
+      "personal": "Ein persönlicher Bereich folgt der Einstellung der Instanz.",
       "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
       "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
@@ -1146,7 +1157,21 @@
     "codeOmitted": "(Code auf dem Bildschirm)",
     "showMe": "Noch einmal zeigen",
     "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
-    "pauseNotNow": "Pausieren geht nur, während dein Assistent arbeitet."
+    "pauseNotNow": "Pausieren geht nur, während dein Assistent arbeitet.",
+    "chosen": "Von dir gewähltes Modell: {model} · {when}",
+    "chosenFor": {
+      "message": "nur diese Nachricht",
+      "kept": "jede Nachricht"
+    },
+    "writesCode": "Zum Leistungsmodell {model} gewechselt, um Code zu schreiben",
+    "codeHelper": "Ein Helfer hat Code auf dem Leistungsmodell {model} geschrieben",
+    "errors": {
+      "chosen_model_unusable": "Das gewählte Modell kann nicht verwendet werden: sein Anbieter ist weg oder ausgeschaltet, es wird nicht mehr angeboten oder ist nicht mehr erlaubt. Sende deine Nachricht erneut, um deine Einstellungen zu verwenden, oder wähle ein anderes Modell.",
+      "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell."
+    },
+    "chooseModel": "Anderes Modell wählen",
+    "useSettings": "Meine Einstellungen verwenden",
+    "settingsBack": "Deine Einstellungen wählen das Modell wieder."
   },
   "memory": {
     "tabs": {
@@ -2560,7 +2585,17 @@
       "makeApp": "Daraus eine App machen",
       "request": "Mach aus diesem Programm eine dauerhafte App, die ich in Apps erneut starten kann. Behalte bei, was es tut, und frag mich, was sich zwischen den Ausführungen ändern soll."
     },
-    "stopRequested": "Sie wird schon gestoppt."
+    "stopRequested": "Sie wird schon gestoppt.",
+    "chosen": "von dir gewählt",
+    "chosenInfo": {
+      "message": "Die Person hat dieses Modell für diese Nachricht gewählt.",
+      "kept": "Das Modell, das die Person für jede Nachricht gewählt hat, hat geantwortet."
+    },
+    "performance": "Leistungsmodelle",
+    "performanceInfo": {
+      "writes_code": "Es ist zu den Leistungsmodellen gewechselt, um Code zu schreiben.",
+      "code_helper": "Ein Helfer hat Code auf den Leistungsmodellen geschrieben."
+    }
   },
   "vault": {
     "search": "Tresor durchsuchen",
@@ -2884,6 +2919,45 @@
         "denied": "Du hast diese Zahlung abgelehnt: Es wurde nichts bezahlt.",
         "expired": "Niemand hat rechtzeitig geantwortet: Es wurde nichts bezahlt.",
         "cancelled": "Die Anfrage wurde vor der Zahlung gestoppt."
+      },
+      "overCardLimit": "abgelehnt: über einem Limit der Karte",
+      "cards": {
+        "title": "Kartenlimits",
+        "help": "Was der Assistent mit jeder deiner Karten zahlen darf, pro Zahlung, Tag, Woche, Monat oder insgesamt. Eine Zahlung über einem Limit wird abgelehnt, auch wenn du sie genehmigen würdest. Sobald eine Karte Limits hat, fragt der Assistent dich bei jeder Zahlung, deren Karte er nicht erkennt.",
+        "noCards": "Noch keine Karte gespeichert. Füge im Tresor eine hinzu, um ihr Limits zu geben.",
+        "none": "Kein Limit: Kaufregeln und deine Genehmigungen entscheiden.",
+        "set": "Limits festlegen",
+        "edit": "Limits ändern",
+        "editFor": "Limits von {card}",
+        "editTitle": "Limits von {card}",
+        "limitsOf": "Limits von {card}",
+        "perPayment": "Bis {amount} {currency} pro Zahlung",
+        "used": "{spent} von {amount} {currency}",
+        "usedLabel": "Verbraucht: {period}",
+        "period": {
+          "day": "Heute",
+          "week": "Diese Woche",
+          "month": "Diesen Monat",
+          "total": "Insgesamt"
+        },
+        "formHelp": "Lass ein Feld leer, um diesen Zeitraum nicht zu begrenzen. Tag, Woche und Monat folgen deiner Zeitzone; eine Woche beginnt am Montag.",
+        "currency": "Währung",
+        "field": {
+          "payment": "Pro Zahlung",
+          "day": "Pro Tag",
+          "week": "Pro Woche",
+          "month": "Pro Monat",
+          "total": "Insgesamt"
+        },
+        "fieldHelp": {
+          "payment": "Die größte einzelne Zahlung.",
+          "day": "Seit Mitternacht.",
+          "week": "Seit Montag.",
+          "month": "Seit dem Monatsersten.",
+          "total": "Alles, was mit dieser Karte gezahlt wurde."
+        },
+        "noLimit": "Kein Limit",
+        "save": "Limits speichern"
       }
     },
     "badgesInfo": {
@@ -5232,7 +5306,10 @@
       "admin_domains_mail": "Hat eine Domain für E-Mail gewählt",
       "admin_domains_main": "Hat die Hauptdomain geändert",
       "admin_domains_platform": "Hat eine Domain auf der Hosting-Plattform bereitgestellt",
-      "admin_domains_remove": "Hat eine Domain entfernt"
+      "admin_domains_remove": "Hat eine Domain entfernt",
+      "admin_models_choice": "Hat geändert, wer pro Nachricht ein Modell wählen darf",
+      "admin_models_code_on_performance": "Hat die Leistungsmodelle für Code ein- oder ausgeschaltet",
+      "workspace_models_choice": "Hat geändert, wer in einem Bereich ein Modell wählen darf"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -5559,6 +5636,61 @@
       "password": "Ihr Passwort",
       "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Ihr Passwort wird erneut abgefragt.",
       "start": "Zur Hauptdomain machen"
+    }
+  },
+  "modelChoice": {
+    "title": "Modell wählen",
+    "loading": "Modelle werden geladen",
+    "intro": "Das gewählte Modell antwortet so, wie es ist: kein leichtes Modell vorher, kein anderes Modell, wenn es scheitert.",
+    "search": "Modell suchen",
+    "models": "Modelle, die du wählen kannst",
+    "none": "Hier kann noch kein Modell gewählt werden. Modelle kommen von deinen Anbietern und den geteilten (Mein Bragnan, Modelle).",
+    "noMatch": "Kein Modell passt zu dieser Suche.",
+    "current": "In Gebrauch",
+    "currentInfo": "Das Modell, das deine nächste Nachricht beantwortet.",
+    "pickFirst": "Wähle zuerst ein Modell.",
+    "forNext": "Nur für die nächste Nachricht",
+    "forAll": "Für alle Nachrichten ab jetzt",
+    "useSettings": "Meine Einstellungen verwenden",
+    "keptSaved": "{model} beantwortet jede Nachricht, bis du es änderst.",
+    "resetDone": "Deine Einstellungen wählen das Modell wieder.",
+    "offInstance": "Ein Administrator hat die Modellwahl auf dieser Instanz ausgeschaltet: deine Einstellungen wählen das Modell.",
+    "offHere": "Die Eigentümer dieses Bereichs haben die Modellwahl für die Arbeit hier ausgeschaltet: deine Einstellungen wählen das Modell.",
+    "chip": {
+      "next": "Nur für die nächste Nachricht",
+      "kept": "Für jede Nachricht, bis du es änderst",
+      "notHere": "In diesem Bereich nicht verwendet, dessen Einstellung es nicht erlaubt. Anderswo gilt es weiter.",
+      "refused": "Dieses Modell kann nicht mehr gewählt werden: deine nächste Nachricht entfernt es. × kehrt sofort zu deinen Einstellungen zurück.",
+      "label": "Gewähltes Modell: {model} ({about}). Ändern"
+    },
+    "admin": {
+      "title": "Modellwahl pro Nachricht",
+      "intro": "Ob Personen im Nachrichtenfeld das Modell wählen dürfen, das eine Nachricht beantwortet, und welche. Jeder geteilte Bereich kann sie für die Arbeit dort ausschalten oder einschränken.",
+      "mode": "Wer wählen darf",
+      "modes": {
+        "off": "Niemand",
+        "all": "Alle, jedes nutzbare Modell",
+        "list": "Alle, aus einer Liste"
+      },
+      "models": "Wählbare Modelle",
+      "modelsHint": "Modellnamen so, wie ihre Anbieter sie schreiben, über jeden Anbieter, den die Person nutzen kann. Namen eingeben und Enter drücken.",
+      "modelsRequired": "Gib mindestens ein Modell an.",
+      "save": "Speichern",
+      "code": "Leistungsmodelle verwenden, wenn Bragnan Code schreibt",
+      "codeHint": "Wenn eine Anfrage Code ausführt, eine App oder ein Automatisierungsprogramm schreibt, wechselt Bragnan zu den Modellen des Profils Leistung, falls es welche gibt. Nie für ein Modell, das jemand gewählt hat, und nie im privaten Modus.",
+      "codeUnavailable": "Hier hat niemand Modelle für das Profil Leistung, und der Anbieter des Hostings nennt keine: das würde nichts ändern. Jede Person legt sie in ihrem Modellprofil fest (Mein Bragnan, Modelle)."
+    },
+    "workspace": {
+      "title": "Modellwahl pro Nachricht",
+      "info": "Für die Arbeit in diesem Bereich. Standardmäßig aus; die Einstellung der Instanz gilt ebenfalls.",
+      "edit": "Ändern",
+      "editLabel": "Ändern: Modellwahl in {name}",
+      "editWho": "Modellwahl in {name}",
+      "summary": {
+        "off": "Aus",
+        "all": "Jedes Modell",
+        "list": "{count, plural, one {# Modell} other {# Modelle}}"
+      }
     }
   }
 }

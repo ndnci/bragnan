@@ -508,6 +508,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/models/choice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setInstanceModelChoice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/models/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setCodeOnPerformance"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/models/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getModelSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/outgoing-email": {
         parameters: {
             query?: never;
@@ -4199,6 +4247,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/models/choice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getModelChoice"];
+        put: operations["keepModelChoice"];
+        post?: never;
+        delete: operations["clearModelChoice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/models/prices": {
         parameters: {
             query?: never;
@@ -5823,6 +5887,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/card-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCardLimits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/cards/{id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setCardLimits"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/export": {
         parameters: {
             query?: never;
@@ -6402,6 +6498,22 @@ export interface paths {
         patch: operations["setMemberRole"];
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/model-choice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkspaceModelChoice"];
+        put: operations["setWorkspaceModelChoice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/picture": {
         parameters: {
             query?: never;
@@ -6541,6 +6653,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             model?: string | null;
+            /** @description The person chose the model: `message` (this message only) or `kept` (every message). */
+            model_chosen_by?: string | null;
             /** Format: uuid */
             parent_run_id?: string | null;
             pause_requested: boolean;
@@ -6549,6 +6663,11 @@ export interface components {
              * @description Approvals waiting for an answer.
              */
             pending_approvals: number;
+            /**
+             * @description Why it, or one of its helpers, moved to the performance models: `writes_code` or
+             *     `code_helper` (ADR-0076).
+             */
+            performance_reason?: string | null;
             /** Format: date-time */
             started_at?: string | null;
             /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
@@ -8032,6 +8151,42 @@ export interface components {
             transcription: boolean;
             vision: boolean;
         };
+        /** @description One limit and what counts against it now. */
+        CardLimit: {
+            /** @description A decimal number. */
+            amount: string;
+            /** @description `payment`, `day`, `week`, `month` or `total`. */
+            period: string;
+            /** @description Paid or reserved with this card in the period so far; none for `payment`. */
+            spent?: string | null;
+        };
+        /** @description A card's limits. */
+        CardLimits: {
+            /** Format: uuid */
+            card_id: string;
+            /** @description ISO 4217 code of every limit of the card. */
+            currency: string;
+            /** @description In the order payment, day, week, month, total. */
+            limits: components["schemas"]["CardLimit"][];
+        };
+        /**
+         * @description What the assistant may pay with one card. Every period left out or empty has no limit; none
+         *     at all removes the card's limits. A payment over one is refused, never asked.
+         */
+        CardLimitsInput: {
+            /** @description ISO 4217 code of every limit, such as EUR. */
+            currency: string;
+            /** @description Since midnight, in the person's time zone. */
+            day?: string | null;
+            /** @description Since the first of the month. */
+            month?: string | null;
+            /** @description The largest single payment, a decimal number such as 30 or 24.90. */
+            payment?: string | null;
+            /** @description In all. */
+            total?: string | null;
+            /** @description Since Monday. */
+            week?: string | null;
+        };
         CatalogEntryDto: {
             capabilities: components["schemas"]["CapabilitiesDto"];
             /** @description Whether a custom base URL can be set. */
@@ -8124,6 +8279,20 @@ export interface components {
             telegram?: components["schemas"]["TelegramInfo"] | null;
             whatsapp?: components["schemas"]["WhatsAppInfo"] | null;
         };
+        ChoosableModelDto: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
+            provider_kind: string;
+            provider_label: string;
+            /** @description Lent to everyone by an administrator. */
+            shared: boolean;
+        };
+        ChosenModelRequest: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
+        };
         ChunkRef: {
             /** Format: int32 */
             end_offset: number;
@@ -8191,6 +8360,9 @@ export interface components {
              * @description Where to keep it (the personal workspace by default).
              */
             workspace_id?: string | null;
+        };
+        CodeOnPerformanceRequest: {
+            enabled: boolean;
         };
         ConnectPlatformRequest: {
             /**
@@ -8356,6 +8528,7 @@ export interface components {
              * @description Continue this conversation (defaults to the most recent one).
              */
             conversation_id?: string | null;
+            model?: components["schemas"]["ChosenModelRequest"] | null;
             /** @description Start a new conversation ("new topic"). */
             new_topic?: boolean;
             /**
@@ -8365,6 +8538,12 @@ export interface components {
             shows_guides?: boolean;
             /** @description What the user asked, as typed in the composer. */
             text: string;
+            /**
+             * Format: uuid
+             * @description The space the person is working in (the one open in the app), whose setting says whether
+             *     a model may be chosen. Defaults to their personal space.
+             */
+            workspace_id?: string | null;
         };
         CreateVaultItem: {
             /** Format: date-time */
@@ -9258,6 +9437,33 @@ export interface components {
         InvitationToken: {
             token: string;
         };
+        KeepChoiceRequest: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
+            /**
+             * Format: uuid
+             * @description The space the person is working in; its setting must allow the choice.
+             */
+            workspace_id?: string | null;
+        };
+        KeptChoiceDto: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
+            /** @description Null when the provider is gone. */
+            provider_label?: string | null;
+            /**
+             * @description Why it cannot be used here, if it cannot: `model_choice_off`, `model_not_allowed`,
+             *     `model_unavailable` or `model_unknown`.
+             */
+            refused?: string | null;
+            /**
+             * @description Refused only by this space's setting: it still applies elsewhere. Otherwise the next
+             *     message clears it and says so.
+             */
+            refused_here_only: boolean;
+        };
         KnowledgeBase: {
             /** @description `manage` for the space's owners and administrators, `read` for its other members. */
             access: components["schemas"]["Access"];
@@ -9839,6 +10045,24 @@ export interface components {
         MigrationActionRequest: {
             action: components["schemas"]["MigrationAction"];
         };
+        ModelChoiceDto: {
+            /** @description Choosing a model is allowed here. */
+            allowed: boolean;
+            kept?: components["schemas"]["KeptChoiceDto"] | null;
+            /** @description The models that can be chosen here, by provider. */
+            models: components["schemas"]["ChoosableModelDto"][];
+            /**
+             * @description Why it is not: `instance` (an administrator turned it off) or `workspace` (this space's
+             *     owners did).
+             */
+            off_by?: string | null;
+        };
+        ModelChoicePolicyDto: {
+            /** @description `off` (nobody chooses), `all` (any model the person may use) or `list` (only `models`). */
+            mode: string;
+            /** @description Model ids that may be chosen, through any provider the person may use (`list` only). */
+            models?: string[];
+        };
         ModelDto: {
             /** Format: int64 */
             context_window?: number | null;
@@ -9863,6 +10087,17 @@ export interface components {
             profile?: string | null;
             /** @description The user's and their workspaces' ordered models per profile. */
             routes: components["schemas"]["RouteDto"][];
+        };
+        ModelSettingsDto: {
+            /** @description Who may choose a model per message on this instance. */
+            choice: components["schemas"]["ModelChoicePolicyDto"];
+            /** @description Runs that write code move to the performance models. */
+            code_on_performance: boolean;
+            /**
+             * @description Someone here has performance models (their own, a space's, or the host's): without any,
+             *     `code_on_performance` changes nothing.
+             */
+            performance_configured: boolean;
         };
         /** @description Where to read from. */
         NewAgentImportRemote: {
@@ -10721,6 +10956,11 @@ export interface components {
             approval?: string | null;
             /** @description A rule covered it (it may have been removed since). */
             by_rule: boolean;
+            /**
+             * Format: uuid
+             * @description The vault card it was paid with, when known.
+             */
+            card_id?: string | null;
             /** Format: date-time */
             created_at: string;
             currency: string;
@@ -11142,12 +11382,22 @@ export interface components {
             last_seq: number;
             model?: string | null;
             /**
+             * @description The person chose the model: `message` (for this message only) or `kept` (their choice
+             *     for every message). Null: their profile decided.
+             */
+            model_chosen_by?: string | null;
+            /**
              * Format: uuid
              * @description Helper runs (delegation) point to the run that started them.
              */
             parent_run_id?: string | null;
             /** @description The user asked to pause; the run stops at its next checkpoint. */
             pause_requested: boolean;
+            /**
+             * @description Why the run moved to the performance models: `writes_code` (it wrote code) or
+             *     `code_helper` (a helper started for code).
+             */
+            performance_reason?: string | null;
             /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
             plan?: unknown;
             /** Format: date-time */
@@ -12451,6 +12701,12 @@ export interface components {
             /** Format: uuid */
             user_id: string;
         };
+        WorkspaceModelChoiceDto: {
+            /** @description The person may change it (the space's owners and administrators). */
+            can_manage: boolean;
+            /** @description Who may choose a model per message for work in this space. */
+            choice: components["schemas"]["ModelChoicePolicyDto"];
+        };
     };
     responses: never;
     parameters: never;
@@ -13753,6 +14009,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceModelChoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelChoicePolicyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setCodeOnPerformance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeOnPerformanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getModelSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelSettingsDto"];
                 };
             };
             403: {
@@ -23193,6 +23546,95 @@ export interface operations {
             };
         };
     };
+    getModelChoice: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The space the person is working in (the one open in the app); defaults to their personal
+                 *     space, which follows the instance's setting.
+                 */
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelChoiceDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    keepModelChoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeepChoiceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelChoiceDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    clearModelChoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listModelPrices: {
         parameters: {
             query?: never;
@@ -25106,6 +25548,22 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             422: {
@@ -27123,6 +27581,66 @@ export interface operations {
             };
         };
     };
+    listCardLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardLimits"][];
+                };
+            };
+        };
+    };
+    setCardLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CardLimitsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardLimits"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     exportVault: {
         parameters: {
             query?: never;
@@ -28594,6 +29112,92 @@ export interface operations {
                 content?: never;
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWorkspaceModelChoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceModelChoiceDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setWorkspaceModelChoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelChoicePolicyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceModelChoiceDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

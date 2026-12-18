@@ -2,8 +2,8 @@
 //! Paying with a saved card in a real browser (ADR-0054): the card is found by a handle and filled
 //! in the payment provider's frame without the model seeing it, page reads hide it, pictures are
 //! refused, only `pay` may click once it is there, `pay` checks the amount on the page, a bank's
-//! confirmation stops the assistant, a purchase rule covers what it says, and every attempt is
-//! recorded.
+//! confirmation stops the assistant, a purchase rule covers what it says, a card's limit refuses
+//! a payment over it before anyone is asked, and every attempt is recorded with its card.
 
 use std::sync::Arc;
 
@@ -116,7 +116,7 @@ async fn card(db: &Db, scope: Scope) -> Uuid {
 async fn a_saved_card_pays_a_checkout_only_through_pay() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
-    card(&db, ada).await;
+    let visa = card(&db, ada).await;
     let port = shop().await;
     let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
     let (client, _, _docker) = bragnan_sandbox::testing::controller_with(
@@ -270,6 +270,48 @@ async fn a_saved_card_pays_a_checkout_only_through_pay() {
     );
     assert_eq!(status("pay-wrong").map(|s| s.0), Some("failed".into()));
     assert_eq!(status("pay-not-shown").map(|s| s.0), Some("asked".into()));
+    // The payment knows its card: the one filled on this site.
+    let paid = list.iter().find(|a| a.call_key == format!("{run}:pay")).unwrap();
+    assert_eq!(paid.card_id, Some(visa));
+
+    // A daily limit on the card: another payment over it is refused before anyone is asked, and
+    // recorded; within it, the rule still covers.
+    let mut tx = db.scoped(ada).await.unwrap();
+    bragnan_agent::card_limits::set(
+        &mut tx,
+        ada,
+        visa,
+        bragnan_agent::card_limits::NewLimits {
+            currency: "EUR".into(),
+            day: Some("40".into()),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let refused = actor
+        .refusal(&ctx(&db, ada, run, "pay-again"), &pay_args("24.90"))
+        .await
+        .expect("over the daily limit");
+    assert!(refused.contains("40.00 EUR per day"), "{refused}");
+    assert!(
+        actor
+            .refusal(&ctx(&db, ada, run, "pay-small"), &pay_args("15"))
+            .await
+            .is_none()
+    );
+    let mut tx = db.scoped(ada).await.unwrap();
+    let list = purchases::attempts(&mut tx, 10).await.unwrap();
+    tx.commit().await.unwrap();
+    let again = list
+        .iter()
+        .find(|a| a.call_key == format!("{run}:pay-again"))
+        .unwrap();
+    assert_eq!(
+        (again.status.as_str(), again.reason.as_deref()),
+        ("failed", Some("card_limit"))
+    );
 
     call(browser::CLOSE, "close", json!({})).await.unwrap();
     let _ = std::fs::remove_dir_all(storage);

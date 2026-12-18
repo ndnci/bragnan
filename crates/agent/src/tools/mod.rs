@@ -208,6 +208,14 @@ pub trait Tool: Send + Sync {
         Box::pin(async { None })
     }
 
+    /// A limit the person wrote on screen that refuses this very call, whatever the policy and
+    /// whoever would approve it (a card's spending limit, ADR-0054): what the model is told. It is
+    /// asked before anything else, so a refused call is never put to the person. It may record the
+    /// call. Default: none.
+    fn refusal<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
     /// Whether a standing approval the person wrote on screen covers this very call, when the
     /// policy would ask: a purchase rule for a payment (ADR-0054). It may record the call. It is
     /// asked only when the answer would be "ask", so a blocked tool stays blocked; only rules the
@@ -617,6 +625,19 @@ mod tests {
         )
         .unwrap();
         let r = Registry::builtin().with_sandbox(Some(client.clone()));
+        // The code tools the sandbox brings move a run to the performance models (ADR-0076).
+        for n in [
+            code::RUN,
+            code::RUN_ONLINE,
+            automation_scripts::CREATE,
+            automation_scripts::UPDATE,
+            automation_scripts::TEST,
+        ] {
+            assert!(
+                r.get(n).is_some() && crate::tiering::WRITES_CODE.contains(&n),
+                "{n}"
+            );
+        }
         let def = r.get(code::RUN).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Low, Effect::Read));
         // The tool with internet access is there, off until internet access is on (ADR-0045).

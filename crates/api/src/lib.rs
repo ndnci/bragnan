@@ -374,6 +374,11 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/vault/purchase-rules/{id}", delete(routes::purchases::delete))
         .route("/vault/purchases", get(routes::purchases::attempts))
+        .route("/vault/card-limits", get(routes::purchases::card_limits))
+        .route(
+            "/vault/cards/{id}/limits",
+            put(routes::purchases::set_card_limits),
+        )
         .route(
             "/vault/sources",
             get(routes::vault_sources::list).post(routes::vault_sources::connect),
@@ -426,6 +431,25 @@ pub fn router(state: AppState) -> Router {
             get(routes::billing::list_prices).post(routes::billing::add_price),
         )
         .route("/models/prices/{id}", delete(routes::billing::delete_price))
+        .route(
+            "/models/choice",
+            get(routes::model_choice::get_choice)
+                .put(routes::model_choice::keep_choice)
+                .delete(routes::model_choice::clear_choice),
+        )
+        .route("/admin/models/settings", get(routes::model_choice::get_settings))
+        .route(
+            "/admin/models/choice",
+            put(routes::model_choice::set_instance_choice),
+        )
+        .route(
+            "/admin/models/code",
+            put(routes::model_choice::set_code_on_performance),
+        )
+        .route(
+            "/workspaces/{id}/model-choice",
+            get(routes::model_choice::get_workspace_choice).put(routes::model_choice::set_workspace_choice),
+        )
         .route(
             "/budgets",
             get(routes::billing::list_budgets).post(routes::billing::create_budget),

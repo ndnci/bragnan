@@ -15,6 +15,8 @@ use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use bragnan_vault::broker;
 use serde::Serialize;
+
+use crate::card_limits;
 use serde_json::json;
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -301,6 +303,8 @@ pub struct NewAttempt {
     /// In hundredths.
     pub amount: i64,
     pub currency: String,
+    /// The vault card filled for it, when the assistant filled exactly one on that site.
+    pub card_id: Option<Uuid>,
 }
 
 /// What became of a payment.
@@ -339,8 +343,8 @@ async fn insert(
 ) -> Result<(), Error> {
     sqlx::query(
         "INSERT INTO purchase_attempts
-             (id, tenant_id, user_id, run_id, call_key, merchant, product, amount, currency, rule_id, by_rule, status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+             (id, tenant_id, user_id, run_id, call_key, merchant, product, amount, currency, rule_id, by_rule, status, card_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
          ON CONFLICT (tenant_id, call_key) DO NOTHING",
     )
     .bind(new_id())
@@ -355,6 +359,7 @@ async fn insert(
     .bind(rule)
     .bind(rule.is_some())
     .bind(status.as_str())
+    .bind(a.card_id)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -364,8 +369,9 @@ async fn insert(
 /// Whether a rule covers this payment, and which: same site or a subdomain, same currency, amount
 /// at most its maximum, its product shown (`shown`), not expired, and room under its monthly cap
 /// for this amount. The covering rule is locked while the amount is reserved, so two runs never
-/// share the last room under a cap. Not covered, the payment is recorded as asked. A call asked
-/// again gets the answer it got the first time.
+/// share the last room under a cap. A rule never covers a payment its card's limits do not let
+/// through without asking (unknown card, other currency, over a limit). Not covered, the payment
+/// is recorded as asked. A call asked again gets the answer it got the first time.
 pub async fn reserve(
     tx: &mut Tx,
     scope: Scope,
@@ -380,6 +386,11 @@ pub async fn reserve(
             .map_err(db_err)?;
     if let Some((rule, by_rule, _)) = before {
         return Ok(rule.filter(|_| by_rule));
+    }
+    let card = card_limits::check(tx, a.card_id, &a.currency, a.amount, None, true).await?;
+    if !card.may_skip_asking() {
+        insert(tx, scope, a, None, Status::Asked).await?;
+        return Ok(None);
     }
     let rows: Vec<RuleRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {RULE_COLUMNS}, 0::bigint AS spent FROM purchase_rules r
@@ -423,8 +434,25 @@ pub async fn ask(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<(), Error>
     insert(tx, scope, a, None, Status::Asked).await
 }
 
-/// The payment is going ahead: recorded as approved by the person when no rule reserved it.
-pub async fn begin(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<(), Error> {
+/// A payment over one of its card's limits is refused, whoever approved it: recorded as failed
+/// (`card_limit`), with what the assistant is told. The limits stay locked until the transaction
+/// ends.
+pub async fn over_card_limit(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<Option<String>, Error> {
+    let card = card_limits::check(tx, a.card_id, &a.currency, a.amount, Some(&a.call_key), true).await?;
+    let Some(refused) = card.refusal() else {
+        return Ok(None);
+    };
+    insert(tx, scope, a, None, Status::Failed).await?;
+    finish(tx, &a.call_key, Status::Failed, Some(CARD_LIMIT)).await?;
+    Ok(Some(refused))
+}
+
+/// The payment is going ahead: recorded as approved by the person when no rule reserved it, once
+/// its card's limits are checked again (`Err` with what the assistant is told when over one).
+pub async fn begin(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<Result<(), String>, Error> {
+    if let Some(refused) = over_card_limit(tx, scope, a).await? {
+        return Ok(Err(refused));
+    }
     insert(tx, scope, a, None, Status::Approved).await?;
     sqlx::query(
         "UPDATE purchase_attempts SET status = 'approved', updated_at = now()
@@ -434,8 +462,11 @@ pub async fn begin(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<(), Erro
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    Ok(())
+    Ok(Ok(()))
 }
+
+/// The reason of a payment refused by its card's limits.
+pub const CARD_LIMIT: &str = "card_limit";
 
 /// What became of the payment of a call. `reason` is a short code, never page content.
 pub async fn finish(tx: &mut Tx, call_key: &str, status: Status, reason: Option<&str>) -> Result<(), Error> {
@@ -465,6 +496,8 @@ pub struct Attempt {
     pub amount: String,
     pub currency: String,
     pub rule_id: Option<Uuid>,
+    /// The vault card it was paid with, when known.
+    pub card_id: Option<Uuid>,
     /// A rule covered it (it may have been removed since).
     pub by_rule: bool,
     /// `asked`, `approved`, `submitted`, `bank_confirmation` or `failed`.
@@ -481,7 +514,7 @@ pub async fn attempts(tx: &mut Tx, limit: i64) -> Result<Vec<Attempt>, Error> {
     sqlx::query_as(
         "SELECT p.id, p.run_id, p.call_key, p.merchant, p.product,
                 to_char(p.amount / 100, 'FM999999999990') || '.' || to_char(p.amount % 100, 'FM00') AS amount,
-                p.currency, p.rule_id, p.by_rule, p.status, p.reason, ap.status::text AS approval, p.created_at
+                p.currency, p.rule_id, p.card_id, p.by_rule, p.status, p.reason, ap.status::text AS approval, p.created_at
          FROM purchase_attempts p
          LEFT JOIN approvals ap ON ap.run_id = p.run_id AND p.call_key = p.run_id::text || ':' || ap.tool_call_id
          ORDER BY p.created_at DESC LIMIT $1",

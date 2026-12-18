@@ -16,6 +16,7 @@ import { fieldErrors } from "@/lib/errors";
 import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { CardLimitsSection } from "./CardLimits";
 
 /**
  * Purchase rules and the record of purchases (ADR-0054): the payments the assistant may make
@@ -59,6 +60,7 @@ export function Purchases() {
           <RuleForm onDone={() => setAdding(false)} />
         </FormModal>
       </section>
+      <CardLimitsSection />
       <section className="flex flex-col gap-3" aria-labelledby="vault-purchases">
         <h3 id="vault-purchases" className="m-0 text-base font-semibold text-ink">
           {t("historyTitle")}
@@ -254,7 +256,13 @@ function AttemptRow({ attempt: a }: { attempt: PurchaseAttempt }) {
         <span className="truncate text-xs text-muted">
           {[
             a.product,
-            a.by_rule ? (a.rule_id ? t("byRule") : t("byRemovedRule")) : t("byYou"),
+            a.reason === "card_limit"
+              ? t("overCardLimit")
+              : a.by_rule
+                ? a.rule_id
+                  ? t("byRule")
+                  : t("byRemovedRule")
+                : t("byYou"),
             format.dateTime(new Date(a.created_at), { dateStyle: "medium", timeStyle: "short" }),
           ].join(" · ")}
         </span>

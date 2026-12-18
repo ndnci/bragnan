@@ -1671,6 +1671,119 @@
         }
       }
     },
+    "/api/v1/admin/models/choice": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "setInstanceModelChoice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelChoicePolicyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/models/code": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "setCodeOnPerformance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeOnPerformanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/models/settings": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "getModelSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/outgoing-email": {
       "get": {
         "tags": [
@@ -14071,6 +14184,103 @@
         }
       }
     },
+    "/api/v1/models/choice": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "getModelChoice",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "description": "The space the person is working in (the one open in the app); defaults to their personal\nspace, which follows the instance's setting.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelChoiceDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "keepModelChoice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepChoiceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelChoiceDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "clearModelChoice",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
     "/api/v1/models/prices": {
       "get": {
         "tags": [
@@ -16598,6 +16808,24 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -19434,6 +19662,86 @@
         }
       }
     },
+    "/api/v1/vault/card-limits": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listCardLimits",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CardLimits"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/cards/{id}/limits": {
+      "put": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "setCardLimits",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardLimitsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardLimits"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/export": {
       "post": {
         "tags": [
@@ -21386,6 +21694,119 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/model-choice": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "operationId": "getWorkspaceModelChoice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceModelChoiceDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "operationId": "setWorkspaceModelChoice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelChoicePolicyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceModelChoiceDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/picture": {
       "get": {
         "tags": [
@@ -21790,6 +22211,13 @@
               "null"
             ]
           },
+          "model_chosen_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The person chose the model: `message` (this message only) or `kept` (every message)."
+          },
           "parent_run_id": {
             "type": [
               "string",
@@ -21804,6 +22232,13 @@
             "type": "integer",
             "format": "int64",
             "description": "Approvals waiting for an answer."
+          },
+          "performance_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it, or one of its helpers, moved to the performance models: `writes_code` or\n`code_helper` (ADR-0076)."
           },
           "started_at": {
             "type": [
@@ -26308,6 +26743,105 @@
           }
         }
       },
+      "CardLimit": {
+        "type": "object",
+        "description": "One limit and what counts against it now.",
+        "required": [
+          "period",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "A decimal number."
+          },
+          "period": {
+            "type": "string",
+            "description": "`payment`, `day`, `week`, `month` or `total`."
+          },
+          "spent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Paid or reserved with this card in the period so far; none for `payment`."
+          }
+        }
+      },
+      "CardLimits": {
+        "type": "object",
+        "description": "A card's limits.",
+        "required": [
+          "card_id",
+          "currency",
+          "limits"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of every limit of the card."
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardLimit"
+            },
+            "description": "In the order payment, day, week, month, total."
+          }
+        }
+      },
+      "CardLimitsInput": {
+        "type": "object",
+        "description": "What the assistant may pay with one card. Every period left out or empty has no limit; none\nat all removes the card's limits. A payment over one is refused, never asked.",
+        "required": [
+          "currency"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of every limit, such as EUR."
+          },
+          "day": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since midnight, in the person's time zone."
+          },
+          "month": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since the first of the month."
+          },
+          "payment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The largest single payment, a decimal number such as 30 or 24.90."
+          },
+          "total": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In all."
+          },
+          "week": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since Monday."
+          }
+        }
+      },
       "CatalogEntryDto": {
         "type": "object",
         "required": [
@@ -26569,6 +27103,51 @@
           }
         }
       },
+      "ChoosableModelDto": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "provider_label",
+          "provider_kind",
+          "shared",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_kind": {
+            "type": "string"
+          },
+          "provider_label": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean",
+            "description": "Lent to everyone by an administrator."
+          }
+        }
+      },
+      "ChosenModelRequest": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "ChunkRef": {
         "type": "object",
         "required": [
@@ -26784,6 +27363,17 @@
             ],
             "format": "uuid",
             "description": "Where to keep it (the personal workspace by default)."
+          }
+        }
+      },
+      "CodeOnPerformanceRequest": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
           }
         }
       },
@@ -27262,6 +27852,17 @@
             "format": "uuid",
             "description": "Continue this conversation (defaults to the most recent one)."
           },
+          "model": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChosenModelRequest",
+                "description": "A model chosen for this message only; it is used as such, without fallback. Refused with\n`model_choice_off`, `model_not_allowed`, `model_unavailable` or `model_unknown` (field\n`model`). Without it, the person's kept choice applies, else their profile."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "new_topic": {
             "type": "boolean",
             "description": "Start a new conversation (\"new topic\")."
@@ -27273,6 +27874,14 @@
           "text": {
             "type": "string",
             "description": "What the user asked, as typed in the composer."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space the person is working in (the one open in the app), whose setting says whether\na model may be chosen. Defaults to their personal space."
           }
         }
       },
@@ -30047,6 +30656,65 @@
           }
         }
       },
+      "KeepChoiceRequest": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space the person is working in; its setting must allow the choice."
+          }
+        }
+      },
+      "KeptChoiceDto": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model",
+          "refused_here_only"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null when the provider is gone."
+          },
+          "refused": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it cannot be used here, if it cannot: `model_choice_off`, `model_not_allowed`,\n`model_unavailable` or `model_unknown`."
+          },
+          "refused_here_only": {
+            "type": "boolean",
+            "description": "Refused only by this space's setting: it still applies elsewhere. Otherwise the next\nmessage clears it and says so."
+          }
+        }
+      },
       "KnowledgeBase": {
         "type": "object",
         "required": [
@@ -31914,6 +32582,63 @@
           }
         }
       },
+      "ModelChoiceDto": {
+        "type": "object",
+        "required": [
+          "allowed",
+          "models"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "description": "Choosing a model is allowed here."
+          },
+          "kept": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/KeptChoiceDto",
+                "description": "The person's choice for every message."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChoosableModelDto"
+            },
+            "description": "The models that can be chosen here, by provider."
+          },
+          "off_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it is not: `instance` (an administrator turned it off) or `workspace` (this space's\nowners did)."
+          }
+        }
+      },
+      "ModelChoicePolicyDto": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "`off` (nobody chooses), `all` (any model the person may use) or `list` (only `models`)."
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Model ids that may be chosen, through any provider the person may use (`list` only)."
+          }
+        }
+      },
       "ModelDto": {
         "type": "object",
         "required": [
@@ -31991,6 +32716,28 @@
               "$ref": "#/components/schemas/RouteDto"
             },
             "description": "The user's and their workspaces' ordered models per profile."
+          }
+        }
+      },
+      "ModelSettingsDto": {
+        "type": "object",
+        "required": [
+          "choice",
+          "code_on_performance",
+          "performance_configured"
+        ],
+        "properties": {
+          "choice": {
+            "$ref": "#/components/schemas/ModelChoicePolicyDto",
+            "description": "Who may choose a model per message on this instance."
+          },
+          "code_on_performance": {
+            "type": "boolean",
+            "description": "Runs that write code move to the performance models."
+          },
+          "performance_configured": {
+            "type": "boolean",
+            "description": "Someone here has performance models (their own, a space's, or the host's): without any,\n`code_on_performance` changes nothing."
           }
         }
       },
@@ -34573,6 +35320,14 @@
             "type": "boolean",
             "description": "A rule covered it (it may have been removed since)."
           },
+          "card_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The vault card it was paid with, when known."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -35939,6 +36694,13 @@
               "null"
             ]
           },
+          "model_chosen_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The person chose the model: `message` (for this message only) or `kept` (their choice\nfor every message). Null: their profile decided."
+          },
           "parent_run_id": {
             "type": [
               "string",
@@ -35950,6 +36712,13 @@
           "pause_requested": {
             "type": "boolean",
             "description": "The user asked to pause; the run stops at its next checkpoint."
+          },
+          "performance_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the run moved to the performance models: `writes_code` (it wrote code) or\n`code_helper` (a helper started for code)."
           },
           "plan": {
             "description": "The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`."
@@ -39858,6 +40627,23 @@
           "user_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "WorkspaceModelChoiceDto": {
+        "type": "object",
+        "required": [
+          "choice",
+          "can_manage"
+        ],
+        "properties": {
+          "can_manage": {
+            "type": "boolean",
+            "description": "The person may change it (the space's owners and administrators)."
+          },
+          "choice": {
+            "$ref": "#/components/schemas/ModelChoicePolicyDto",
+            "description": "Who may choose a model per message for work in this space."
           }
         }
       }

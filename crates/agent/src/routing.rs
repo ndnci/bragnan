@@ -267,10 +267,121 @@ pub async fn choices(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Ch
     Ok(Choices { profile, main, light })
 }
 
+/// The performance profile's main models for work in `workspace_id`, resolved as [`choices`]
+/// resolves any profile (the person's routes, else the space's, else the default provider's model
+/// for that profile). `None` when there is none.
+pub async fn performance(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+) -> Result<Option<Vec<Choice>>, Error> {
+    let (_, main, _) = resolve_profile(tx, scope, workspace_id, Profile::Performance).await?;
+    Ok(main.ok().flatten().filter(|m| !m.is_empty()))
+}
+
+/// Whether the instance moves runs that write code to the performance models (ADR-0076).
+pub async fn code_on_performance(tx: &mut Tx) -> Result<bool, Error> {
+    sqlx::query_scalar("SELECT code_on_performance FROM instance_settings")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
+/// Turns it on or off, as an instance administrator (the database checks it).
+pub async fn set_code_on_performance(tx: &mut Tx, scope: Scope, on: bool) -> Result<(), Error> {
+    sqlx::query("SELECT set_code_on_performance($1)")
+        .bind(on)
+        .execute(&mut **tx)
+        .await
+        .map_err(admin_only)?;
+    let entry = bragnan_db::AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some("instance"),
+        metadata: serde_json::json!({ "code_on_performance": on }),
+        ..bragnan_db::AuditEntry::new("admin.models.code_on_performance", "success")
+    };
+    bragnan_db::audit(tx, entry).await
+}
+
+/// Whether anyone here has performance models (administrators only): a yes or no.
+pub async fn performance_configured(tx: &mut Tx) -> Result<bool, Error> {
+    sqlx::query_scalar("SELECT performance_models_configured()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(admin_only)
+}
+
+/// A refusal of a `SECURITY DEFINER` function for administrators becomes `Forbidden`.
+pub(crate) fn admin_only(e: sqlx::Error) -> Error {
+    match e.as_database_error().and_then(|d| d.code()) {
+        Some(code) if code == "42501" => {
+            Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.")
+        }
+        _ => db_err(e),
+    }
+}
+
+/// The models a run is given, by tier: the light model, the main models in order, then the
+/// performance models it moves to when it writes code.
+#[derive(Debug, Clone)]
+pub struct Plan {
+    pub light: Option<Choice>,
+    pub main: Vec<Choice>,
+    pub performance: Vec<Choice>,
+}
+
+/// What the run gets (ADR-0076). A model the person chose is used as such: no light model, no
+/// fallback, no move to other models. Otherwise the profile's models, and the performance ones
+/// for code when the instance allows it, the profile is neither performance (already there) nor
+/// local-private (they may leave the person's infrastructure), and they differ from the main ones.
+pub fn plan(
+    chosen: Option<Choice>,
+    profile: Profile,
+    main: Vec<Choice>,
+    light: Option<Choice>,
+    performance: Option<Vec<Choice>>,
+    code_on_performance: bool,
+) -> Plan {
+    if let Some(c) = chosen {
+        return Plan {
+            light: None,
+            main: vec![c],
+            performance: Vec::new(),
+        };
+    }
+    let same = |a: &Choice, b: &Choice| a.provider.id == b.provider.id && a.model == b.model;
+    let performance = performance
+        .filter(|_| code_on_performance)
+        .filter(|_| !matches!(profile, Profile::Performance | Profile::LocalPrivate))
+        .filter(|p| match (p.first(), main.first()) {
+            (Some(p), Some(m)) => !same(p, m),
+            (Some(_), None) => true,
+            (None, _) => false,
+        })
+        .unwrap_or_default();
+    Plan {
+        light,
+        main,
+        performance,
+    }
+}
+
 type Resolved = (Profile, Result<Option<Vec<Choice>>, NoModel>, Option<Choice>);
 
 async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolved, Error> {
     let profile = effective_profile(tx, scope, workspace_id).await?;
+    resolve_profile(tx, scope, workspace_id, profile).await
+}
+
+/// The models of `profile` for work in `workspace_id`, as [`choices`] resolves them.
+async fn resolve_profile(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+    profile: Profile,
+) -> Result<Resolved, Error> {
     let all: Vec<Route> = sqlx::query_as::<_, Route>(sqlx::AssertSqlSafe(format!(
         "SELECT {ROUTE_COLUMNS} FROM model_routes
          WHERE profile = $1::model_profile AND (user_id = $2 OR workspace_id = $3)
@@ -351,6 +462,92 @@ const NO_LOCAL: NoModel = NoModel {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn row(id: u128, model: &str) -> ProviderRow {
+        ProviderRow {
+            id: Uuid::from_u128(id),
+            owner_user_id: None,
+            kind: "openai".into(),
+            label: format!("P{id}"),
+            base_url: None,
+            allow_private: false,
+            key_hint: None,
+            has_key: true,
+            default_model: Some(model.into()),
+            enabled: true,
+            is_default: false,
+            managed: false,
+            profile_models: None,
+            models: None,
+            models_fetched_at: None,
+            created_at: time::OffsetDateTime::UNIX_EPOCH,
+            oauth_connection_id: None,
+        }
+    }
+
+    fn choice(id: u128, model: &str) -> Choice {
+        Choice {
+            provider: row(id, model),
+            model: model.into(),
+        }
+    }
+
+    fn models(p: &[Choice]) -> Vec<&str> {
+        p.iter().map(|c| c.model.as_str()).collect()
+    }
+
+    #[test]
+    fn a_chosen_model_is_used_alone() {
+        let p = plan(
+            Some(choice(9, "picked")),
+            Profile::Balanced,
+            vec![choice(1, "main"), choice(2, "backup")],
+            Some(choice(3, "light")),
+            Some(vec![choice(4, "big")]),
+            true,
+        );
+        // No light model, no fallback, no move to the performance models.
+        assert!(p.light.is_none());
+        assert_eq!(models(&p.main), ["picked"]);
+        assert!(p.performance.is_empty());
+    }
+
+    #[test]
+    fn without_a_choice_the_profile_decides() {
+        let p = plan(
+            None,
+            Profile::Balanced,
+            vec![choice(1, "main"), choice(2, "backup")],
+            Some(choice(3, "light")),
+            Some(vec![choice(4, "big")]),
+            true,
+        );
+        assert_eq!(p.light.map(|c| c.model).as_deref(), Some("light"));
+        assert_eq!(models(&p.main), ["main", "backup"]);
+        assert_eq!(models(&p.performance), ["big"]);
+    }
+
+    #[test]
+    fn performance_models_for_code_only_when_they_add_something() {
+        let main = || vec![choice(1, "main")];
+        let big = || Some(vec![choice(4, "big")]);
+        let perf = |profile, performance, on| plan(None, profile, main(), None, performance, on).performance;
+        assert!(perf(Profile::Balanced, big(), false).is_empty(), "turned off");
+        assert!(
+            perf(Profile::Performance, big(), true).is_empty(),
+            "already there"
+        );
+        assert!(
+            perf(Profile::LocalPrivate, big(), true).is_empty(),
+            "never leaves"
+        );
+        assert!(perf(Profile::Balanced, None, true).is_empty(), "none available");
+        assert!(
+            perf(Profile::Balanced, Some(main()), true).is_empty(),
+            "the same model"
+        );
+        assert_eq!(models(&perf(Profile::Economical, big(), true)), ["big"]);
+    }
 
     #[test]
     fn profiles_round_trip() {

@@ -177,6 +177,11 @@
       "nothing": "Nothing was heard. Check the microphone and try again.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
     },
+    "more": "New topic, model…",
+    "model": "Choose a model",
+    "modelOffInstance": "An administrator turned off choosing a model.",
+    "modelOffHere": "The owners of this space turned off choosing a model for work here.",
+    "modelLoading": "Loading the models you can choose…",
     "connect": "Connect a model"
   },
   "panel": {
@@ -1020,6 +1025,12 @@
       "mail_domain_set": "People's addresses are already on another domain.",
       "in_cloud": "Your hosting account manages the domains.",
       "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
+      "model_choice_off": "Choosing a model is turned off here.",
+      "model_not_allowed": "This model cannot be chosen here.",
+      "model_unavailable": "This model's provider can no longer be used.",
+      "model_unknown": "This provider does not offer this model.",
+      "kept_model_cleared": "The model you chose for every message can no longer be used, so that choice was removed. Send your message again: your settings choose the model.",
+      "personal": "A personal space follows the instance's setting.",
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
@@ -1146,7 +1157,21 @@
     "codeOmitted": "(code shown on screen)",
     "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
-    "pauseNotNow": "It can be paused only while your assistant is working."
+    "pauseNotNow": "It can be paused only while your assistant is working.",
+    "chosen": "Model chosen by you: {model} · {when}",
+    "chosenFor": {
+      "message": "this message only",
+      "kept": "every message"
+    },
+    "writesCode": "Moved to the performance model {model} to write code",
+    "codeHelper": "A helper wrote code on the performance model {model}",
+    "errors": {
+      "chosen_model_unusable": "The model you chose cannot be used: its provider is gone or off, it is no longer offered, or it is no longer allowed. Send your message again to use your settings, or choose another model.",
+      "kept_model_cleared": "The model you chose for every message can no longer be used, so that choice was removed. Send your message again: your settings choose the model."
+    },
+    "chooseModel": "Choose another model",
+    "useSettings": "Use my settings",
+    "settingsBack": "Your settings choose the model again."
   },
   "memory": {
     "tabs": {
@@ -2560,7 +2585,17 @@
       "makeApp": "Make it an app",
       "request": "Make this program a lasting app I can run again from Apps. Keep what it does, and ask me what should change between runs."
     },
-    "stopRequested": "It is already stopping."
+    "stopRequested": "It is already stopping.",
+    "chosen": "chosen by you",
+    "chosenInfo": {
+      "message": "The person chose this model for this message.",
+      "kept": "The person's model for every message answered."
+    },
+    "performance": "performance models",
+    "performanceInfo": {
+      "writes_code": "It moved to the performance models to write code.",
+      "code_helper": "A helper wrote code on the performance models."
+    }
   },
   "vault": {
     "search": "Search the vault",
@@ -2884,6 +2919,45 @@
         "denied": "You refused this payment: nothing was paid.",
         "expired": "Nobody answered in time: nothing was paid.",
         "cancelled": "The request was stopped before the payment."
+      },
+      "overCardLimit": "refused: over a limit of its card",
+      "cards": {
+        "title": "Card limits",
+        "help": "What the assistant may pay with each of your cards, per payment, day, week, month or in all. A payment over a limit is refused, even if you would approve it. Once a card has limits, a payment whose card the assistant cannot tell is asked.",
+        "noCards": "No saved card yet. Add one in the vault to give it limits.",
+        "none": "No limit: purchase rules and your approvals decide.",
+        "set": "Set limits",
+        "edit": "Change limits",
+        "editFor": "Limits of {card}",
+        "editTitle": "Limits of {card}",
+        "limitsOf": "Limits of {card}",
+        "perPayment": "Up to {amount} {currency} per payment",
+        "used": "{spent} of {amount} {currency}",
+        "usedLabel": "Used {period}",
+        "period": {
+          "day": "Today",
+          "week": "This week",
+          "month": "This month",
+          "total": "In all"
+        },
+        "formHelp": "Leave a field empty for no limit over that period. The day, week and month follow your time zone; a week starts on Monday.",
+        "currency": "Currency",
+        "field": {
+          "payment": "Per payment",
+          "day": "Per day",
+          "week": "Per week",
+          "month": "Per month",
+          "total": "In all"
+        },
+        "fieldHelp": {
+          "payment": "The largest single payment.",
+          "day": "Since midnight.",
+          "week": "Since Monday.",
+          "month": "Since the first of the month.",
+          "total": "Everything paid with this card."
+        },
+        "noLimit": "No limit",
+        "save": "Save the limits"
       }
     },
     "badgesInfo": {
@@ -5232,7 +5306,10 @@
       "admin_domains_mail": "Chose a domain for email",
       "admin_domains_main": "Changed the main domain",
       "admin_domains_platform": "Served a domain on the hosting platform",
-      "admin_domains_remove": "Removed a domain"
+      "admin_domains_remove": "Removed a domain",
+      "admin_models_choice": "Changed who may choose a model per message",
+      "admin_models_code_on_performance": "Turned the performance models for code on or off",
+      "workspace_models_choice": "Changed who may choose a model in a space"
     },
     "areas": {
       "admin": "administration",
@@ -5559,6 +5636,61 @@
       "password": "Your password",
       "passwordWhy": "Changing the address of Bragnan restarts it: your password is asked again.",
       "start": "Make it the main domain"
+    }
+  },
+  "modelChoice": {
+    "title": "Choose a model",
+    "loading": "Loading the models",
+    "intro": "The model you pick answers as it is: no lighter model first, no other model if it fails.",
+    "search": "Search models",
+    "models": "Models you can choose",
+    "none": "No model can be chosen here yet. Models come from your providers and the shared ones (My Bragnan, Models).",
+    "noMatch": "No model matches this search.",
+    "current": "In use",
+    "currentInfo": "The model that answers your next message.",
+    "pickFirst": "Pick a model first.",
+    "forNext": "For the next message only",
+    "forAll": "For every message from now on",
+    "useSettings": "Use my settings",
+    "keptSaved": "{model} answers every message until you change it.",
+    "resetDone": "Your settings choose the model again.",
+    "offInstance": "An administrator turned off choosing a model on this instance: your settings choose the model.",
+    "offHere": "The owners of this space turned off choosing a model for work here: your settings choose the model.",
+    "chip": {
+      "next": "For the next message only",
+      "kept": "For every message, until you change it",
+      "notHere": "Not used in this space, whose setting does not allow it. It still applies elsewhere.",
+      "refused": "This model can no longer be chosen: your next message removes it. × goes back to your settings now.",
+      "label": "Chosen model: {model} ({about}). Change it"
+    },
+    "admin": {
+      "title": "Choosing a model per message",
+      "intro": "Whether people may pick, from the message box, the model that answers a message, and which models. Each shared space can turn it off or narrow it for work in that space.",
+      "mode": "Who may choose",
+      "modes": {
+        "off": "Nobody",
+        "all": "Everyone, any model they can use",
+        "list": "Everyone, from a list"
+      },
+      "models": "Models that can be chosen",
+      "modelsHint": "Model names as their providers write them, through any provider the person can use. Type a name and press Enter.",
+      "modelsRequired": "Name at least one model.",
+      "save": "Save",
+      "code": "Use the performance models when Bragnan writes code",
+      "codeHint": "When a request runs code, writes an app or an automation program, Bragnan moves to the models of the Performance profile, if there are some. Never for a model someone chose, nor in private mode.",
+      "codeUnavailable": "Nobody here has models for the Performance profile, and the hosting provider names none: this would change nothing. Each person sets them in their model profile (My Bragnan, Models)."
+    },
+    "workspace": {
+      "title": "Choosing a model per message",
+      "info": "For work in this space. Off by default; the instance's setting applies too.",
+      "edit": "Change",
+      "editLabel": "Change choosing a model in {name}",
+      "editWho": "Choosing a model in {name}",
+      "summary": {
+        "off": "Off",
+        "all": "Any model",
+        "list": "{count, plural, one {# model} other {# models}}"
+      }
     }
   }
 }

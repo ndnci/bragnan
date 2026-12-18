@@ -6,6 +6,28 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Models
+- **Choose the model for a message.** The **+** menu of the message box has **Choose a model**:
+  pick one of the models you can use, for the next message only or for every message from now
+  on. A chip above the message box shows it, × goes back to your settings. A chosen model answers
+  as it is, with no lighter model first and no other model if it fails; the answer says so and
+  offers another choice.
+- Administrators decide who may choose, and which models, in **Administration → Shared models**
+  (on by default for any model); each shared space can allow it for work in it (off by default),
+  in **People**.
+- **Code is written by the performance models.** When a request runs code, writes an app or an
+  automation's program, Bragnan moves to the performance profile's models for the rest of the
+  request, and a helper started for code starts there. On by default where performance models
+  exist; administrators turn it off in **Administration → Shared models**.
+- New in the API: `/api/v1/models/choice`, `/api/v1/admin/models/settings`,
+  `/api/v1/admin/models/choice`, `/api/v1/admin/models/code`,
+  `/api/v1/workspaces/{id}/model-choice`, and `model` and `workspace_id` when starting a run.
+- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
+  call). A refused key, or an account without credit, is never saved, and a new key never
+  replaces one that works. A server of your own that does not answer can be saved anyway. The
+  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
+  and `skip_test` on creating and updating a provider.
+
 ### Memory
 - **Topics are filed more reliably.** When two topics are too close to call, or a message only
   half relates to one, the light model picks the topic (or a new one) in at most 2 seconds; the
@@ -14,6 +36,12 @@ its Conventional Commits.
   back to words with the thresholds of words.
 - The evaluation measures the router on close topics too, and CI fails when routing gets worse,
   with the default local model included.
+
+### Vault
+- **Limits per card.** Under **Vault → Purchases**, each card can have what the assistant may pay
+  with it per payment, per day, per week, per month and in all, in any combination. A payment
+  over one is refused before anyone is asked, even with your approval; a card shared with someone
+  binds them too. Each purchase now shows the card it was paid with.
 
 ### Presence
 - **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
@@ -31,13 +59,6 @@ its Conventional Commits.
   that it needs a model, with a button that opens a short guide to connect one. A message sent
   before that stays in the composer and opens the same guide. The bubble also says when actions
   are waiting for your answer.
-
-### Models
-- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
-  call). A refused key, or an account without credit, is never saved, and a new key never
-  replaces one that works. A server of your own that does not answer can be saved anyway. The
-  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
-  and `skip_test` on creating and updating a provider.
 
 ### Demo
 - **The demo keeps the language it shows**: My Bragnan said "English" while every screen was in
