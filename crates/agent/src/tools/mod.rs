@@ -17,6 +17,7 @@ pub mod browser;
 pub mod builtin;
 pub mod code;
 pub mod credentials;
+pub mod drives;
 pub mod files;
 pub mod mail;
 pub mod mcp;
@@ -378,6 +379,20 @@ impl Registry {
         for t in files::reading(stores) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools that use the person's connected drives (ADR-0072).
+    pub fn with_drives(
+        mut self,
+        service: Arc<bragnan_drives::service::Service>,
+        stores: Arc<bragnan_files::Stores>,
+    ) -> Self {
+        for t in drives::all(service, stores) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "drive tool rejected");
             }
         }
         self
