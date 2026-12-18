@@ -20,7 +20,8 @@
     "skip": "Salta",
     "done": "Fatto",
     "fillRequired": "Compila prima i campi necessari.",
-    "nothingChanged": "Non è ancora cambiato nulla."
+    "nothingChanged": "Non è ancora cambiato nulla.",
+    "noMatch": "Nessun risultato."
   },
   "presence": {
     "greeting": "A cosa stai pensando?",

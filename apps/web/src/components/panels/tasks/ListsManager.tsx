@@ -46,6 +46,7 @@ function ColorSelect({ value, onChange }: { value: string; onChange: (v: string)
   const t = useTranslations("tasks");
   return (
     <Select
+      searchable={false}
       label={t("lists.color")}
       data={COLORS.map((c) => ({ value: c, label: t(`colors.${c}`) }))}
       value={value}
@@ -231,6 +232,7 @@ function NewList({ onDone }: { onDone: () => void }) {
       />
       <div className="grid grid-cols-2 gap-3">
         <Select
+          searchable={false}
           label={t("lists.kind")}
           data={[
             { value: "list", label: t("lists.kinds.list") },

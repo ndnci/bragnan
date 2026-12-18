@@ -20,7 +20,8 @@
     "skip": "Passer",
     "done": "Terminé",
     "fillRequired": "Remplissez d’abord les champs nécessaires.",
-    "nothingChanged": "Rien n’a encore changé."
+    "nothingChanged": "Rien n’a encore changé.",
+    "noMatch": "Aucun résultat."
   },
   "presence": {
     "greeting": "À quoi pensez-vous ?",

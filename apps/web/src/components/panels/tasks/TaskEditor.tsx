@@ -223,6 +223,7 @@ function Fields({
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Select
+            searchable={false}
             size="xs"
             label={t("editor.status")}
             data={STATUSES.map((s) => ({ value: s, label: t(`statuses.${s}`) }))}
@@ -233,6 +234,7 @@ function Fields({
             onChange={(v) => setStatus(v ?? "todo")}
           />
           <Select
+            searchable={false}
             size="xs"
             label={t("editor.priority")}
             data={[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: t(`priorities.${p}`) }))}

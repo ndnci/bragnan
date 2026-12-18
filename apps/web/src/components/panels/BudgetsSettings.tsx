@@ -279,6 +279,7 @@ function NewBudget({
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select
+          searchable={false}
           label={t("scopeLabel")}
           value={scope}
           allowDeselect={false}
@@ -294,6 +295,7 @@ function NewBudget({
           />
         ) : (
           <Select
+            searchable={false}
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}
@@ -303,6 +305,7 @@ function NewBudget({
         )}
         {scope === "workspace" && (
           <Select
+            searchable={false}
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}

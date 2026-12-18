@@ -552,6 +552,7 @@ function NewLink({
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Select
+          searchable={false}
           label={t("links.expires")}
           data={EXPIRY.map((h) => ({ value: String(h), label: t("links.expiry", { hours: h }) }))}
           value={hours}

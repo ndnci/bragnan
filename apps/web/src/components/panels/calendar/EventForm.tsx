@@ -334,6 +334,7 @@ function Form({
       ) : (
         <DisabledReason className="block" reason={outlook ? t("form.repeatOutlook") : null}>
           <Select
+            searchable={false}
             label={t("form.repeat")}
             value={v.repeat}
             allowDeselect={false}

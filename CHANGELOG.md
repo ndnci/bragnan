@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Lists
+- **Every list that can get long is searched by typing**: providers, models, people, spaces,
+  task lists, calendars, addresses, voices, drives and the others; before, most of them could only
+  be scrolled. Short fixed lists (priority, period, role…) stay as they were, so that phones do
+  not open their keyboard for three choices.
+
 ### Presence
 - **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
   stays on every control, the sphere, switches and check boxes included; before, it appeared

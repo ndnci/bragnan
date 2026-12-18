@@ -203,6 +203,7 @@ function General() {
       <section className="rounded-2xl border border-line bg-bg p-4">
         <h3 className="mb-2 text-[15px] font-semibold">{t("settings.appearance")}</h3>
         <Select
+          searchable={false}
           label={t("settings.theme")}
           value={me.user.theme}
           data={(["system", "light", "dark"] as const).map((v) => ({
@@ -218,6 +219,7 @@ function General() {
           mb="sm"
         />
         <Select
+          searchable={false}
           label={t("settings.language")}
           value={me.user.locale}
           data={locales.map((l) => ({ value: l, label: localeNames[l] }))}

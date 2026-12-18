@@ -20,7 +20,8 @@
     "skip": "Skip",
     "done": "Done",
     "fillRequired": "Fill in the required fields first.",
-    "nothingChanged": "Nothing has changed yet."
+    "nothingChanged": "Nothing has changed yet.",
+    "noMatch": "Nothing matches."
   },
   "presence": {
     "greeting": "What’s on your mind?",

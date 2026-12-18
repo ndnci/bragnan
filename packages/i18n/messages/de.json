@@ -20,7 +20,8 @@
     "skip": "Überspringen",
     "done": "Fertig",
     "fillRequired": "Fülle zuerst die nötigen Felder aus.",
-    "nothingChanged": "Es hat sich noch nichts geändert."
+    "nothingChanged": "Es hat sich noch nichts geändert.",
+    "noMatch": "Keine Treffer."
   },
   "presence": {
     "greeting": "Was beschäftigt dich?",

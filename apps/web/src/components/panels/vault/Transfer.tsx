@@ -530,6 +530,7 @@ function ExportForm({ onDone }: { onDone: () => void }) {
         {t("exportWarning")}
       </Alert>
       <Select
+        searchable={false}
         label={t("format")}
         allowDeselect={false}
         value={format}

@@ -318,6 +318,7 @@ function RuleForm({
             error={errors.mime_prefix}
           />
           <Select
+            searchable={false}
             label={t("fields.source")}
             data={[
               { value: "", label: t("sources.any") },

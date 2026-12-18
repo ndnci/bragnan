@@ -187,6 +187,7 @@ function CreateForm({
         </span>
       </div>
       <Select
+        searchable={false}
         label={t("lifetime")}
         allowDeselect={false}
         value={days}
