@@ -49,6 +49,8 @@ its Conventional Commits.
 - How you know someone is a list in your language, and you can still type your own words.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
 
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.

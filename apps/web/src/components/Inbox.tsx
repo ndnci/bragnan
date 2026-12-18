@@ -35,6 +35,8 @@ export function Inbox() {
       onChange={setOpen}
       width={360}
       position="bottom-end"
+      // Fixed like the bar it hangs from, so that it never widens a phone's page (see Header).
+      floatingStrategy="fixed"
       shadow="md"
       radius="lg"
       // Opened from the sphere's badge too: focus moves in, so Escape closes it from the keyboard.

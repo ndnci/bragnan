@@ -38,6 +38,9 @@ export function Header() {
           radius="lg"
           shadow="md"
           offset={10}
+          // Fixed like the bar: while it is placed, a menu that starts past the right edge would
+          // widen a phone's page, and the bar with this button would slide out of view.
+          floatingStrategy="fixed"
         >
           <Menu.Target>
             <ActionIcon
