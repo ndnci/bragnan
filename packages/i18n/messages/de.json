@@ -261,7 +261,7 @@
       "outgoing": "Ausgehende E-Mails",
       "server": "Server",
       "calendars": "Kalender",
-      "drives": "Speicher",
+      "drives": "Cloud-Speicher",
       "members": "Mitglieder",
       "audit": "Audit-Protokoll",
       "addresses": "Meine Adressen",
@@ -1035,7 +1035,8 @@
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
       "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal."
     },
-    "payload_too_large": "Das ist größer als erlaubt."
+    "payload_too_large": "Das ist größer als erlaubt.",
+    "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
   },
   "run": {
     "you": "Du",
@@ -2223,7 +2224,7 @@
       "bragnan": "Bragnans Dateien",
       "none": "Deine Dateien in Google Drive, OneDrive, Dropbox, Nextcloud oder S3 können auch hier erscheinen.",
       "connect": "Speicher verbinden",
-      "manage": "Speicher"
+      "manage": "Cloud-Speicher"
     },
     "versions": {
       "title": "Versionen",
@@ -4939,7 +4940,7 @@
     }
   },
   "drives": {
-    "title": "Speicher",
+    "title": "Cloud-Speicher",
     "intro": "Deine eigenen Cloud-Speicher, neben Bragnans Dateien. Jeder gehört nur dir: Niemand sonst und auch nicht dessen Assistent sieht ihn, außer ein Administrator teilt seinen eigenen. Durchsuche sie unter Dateien; dein Assistent liest sie und fragt dich, bevor er etwas ändert.",
     "empty": "Noch kein Speicher verbunden. Füge unten einen hinzu.",
     "add": {

@@ -1196,6 +1196,7 @@ impl Digester {
                 &mut tx,
                 scope,
                 embedder,
+                None,
                 &bragnan_memory::router::RouteInput {
                     message_id: first.0,
                     conversation_id: conv,

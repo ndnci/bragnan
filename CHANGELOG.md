@@ -22,6 +22,20 @@ its Conventional Commits.
 - New in the API: `/api/v1/models/choice`, `/api/v1/admin/models/settings`,
   `/api/v1/admin/models/choice`, `/api/v1/admin/models/code`,
   `/api/v1/workspaces/{id}/model-choice`, and `model` and `workspace_id` when starting a run.
+- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
+  call). A refused key, or an account without credit, is never saved, and a new key never
+  replaces one that works. A server of your own that does not answer can be saved anyway. The
+  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
+  and `skip_test` on creating and updating a provider.
+
+### Memory
+- **Topics are filed more reliably.** When two topics are too close to call, or a message only
+  half relates to one, the light model picks the topic (or a new one) in at most 2 seconds; the
+  scores decide as before when it does not answer.
+- A message no longer opens a topic of its own when the embedding model is down: routing falls
+  back to words with the thresholds of words.
+- The evaluation measures the router on close topics too, and CI fails when routing gets worse,
+  with the default local model included.
 
 ### Presence
 - **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
@@ -40,12 +54,20 @@ its Conventional Commits.
   before that stays in the composer and opens the same guide. The bubble also says when actions
   are waiting for your answer.
 
-### Models
-- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
-  call). A refused key, or an account without credit, is never saved, and a new key never
-  replaces one that works. A server of your own that does not answer can be saved anyway. The
-  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
-  and `skip_test` on creating and updating a provider.
+### Demo
+- **The demo keeps the language it shows**: My Bragnan said "English" while every screen was in
+  French, because the demo stored the new language beside the person instead of in their profile.
+- **Devices lists the demo's devices**, and the list of model providers is no longer empty: the
+  recording now keeps them, and the inbox and the composer's history too.
+- **The calendar and tasks of the demo work any day and in any time zone**: a day or a week
+  recorded for another date answers with the nearest recording, and a week never recorded is empty
+  rather than an error.
+- A screen the demo has no recording of says so at once ("Not part of the demo"), instead of a
+  skeleton for seven seconds and then "Something went wrong".
+
+### Interface
+- A read the server refused (4xx) is no longer tried again three times before the error shows.
+- "Drives" has its own name in French and German, no longer the same as "Storage".
 
 ## 0.3.1 — 2026-12-18
 

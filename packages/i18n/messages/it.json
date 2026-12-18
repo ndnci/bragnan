@@ -1035,7 +1035,8 @@
       "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
       "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento."
     },
-    "payload_too_large": "Supera la dimensione consentita."
+    "payload_too_large": "Supera la dimensione consentita.",
+    "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
   },
   "run": {
     "you": "Tu",

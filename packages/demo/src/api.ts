@@ -9,6 +9,26 @@ import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
 const STREAM = /^\/api\/v1\/runs\/([^/]+)\/events\/stream$/;
+const DAY_MS = 86_400_000;
+const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+
+/** The time a query value names, when it is a date or an instant. */
+function instant(v: string): number | null {
+  if (!DATED.test(v)) return null;
+  const t = Date.parse(v.length === 10 ? `${v}T00:00:00Z` : v);
+  return Number.isNaN(t) ? null : t;
+}
+
+/** A recorded key with the dates of its query moved like those of its answer. */
+function shiftKey(k: string, days: number): string {
+  const at = k.indexOf("?");
+  if (days === 0 || at < 0) return k;
+  const [method, path] = k.slice(0, at).split(" ");
+  const url = new URL(`http://demo${path}${k.slice(at)}`);
+  for (const [n, v] of [...url.searchParams.entries()])
+    url.searchParams.set(n, shiftDates(v, days) as string);
+  return key(method!, url);
+}
 
 interface Entry {
   status: number;
@@ -94,7 +114,7 @@ export class DemoApi {
     for (const [k, r] of Object.entries(account.responses)) {
       const isJson = r.type.endsWith("json");
       const body = isJson ? shiftDates(parse(r.body), days) : r.body;
-      this.entries.set(k, { status: r.status, type: r.type, body });
+      this.entries.set(shiftKey(k, days), { status: r.status, type: r.type, body });
     }
     for (const run of runs) {
       const created = parse(run.created) as { run?: { id?: string } };
@@ -140,8 +160,13 @@ export class DemoApi {
     if (stream !== null) {
       return new Response(stream, { status: 200, headers: { "content-type": "text/event-stream" } });
     }
-    const entry = this.entries.get(key("GET", url)) ?? this.entries.get(`GET ${path}`);
-    if (!entry) return problem(404, "Not part of the demo.", "demo");
+    const entry = this.entries.get(key("GET", url)) ?? this.entries.get(`GET ${path}`) ?? this.nearest(url);
+    if (!entry) {
+      // Said where the demo's own tests look (apps/web/demo-e2e): a screen that reads something the
+      // recording lacks shows an error to every visitor.
+      console.warn(`[demo] not recorded: ${key("GET", url)}`);
+      return problem(404, "Not part of the demo.", "demo");
+    }
     if (typeof entry.body === "string") {
       return new Response(entry.body, { status: entry.status, headers: { "content-type": entry.type } });
     }
@@ -149,6 +174,38 @@ export class DemoApi {
       status: entry.status,
       headers: { "content-type": entry.type },
     });
+  }
+
+  /**
+   * A read with dates in its query (a day or a week of the calendar, tasks due after a time) that
+   * was recorded for other dates: another time zone moves midnight, and another week was never
+   * opened. The recording of the same question closest in time answers; one more than two days
+   * away answers its list empty, which is what an unrecorded week of a demo holds.
+   */
+  private nearest(url: URL): Entry | undefined {
+    const asked = [...url.searchParams.entries()];
+    const dated = asked.filter(([, v]) => instant(v) !== null);
+    if (dated.length === 0) return undefined;
+    let best: { entry: Entry; distance: number } | undefined;
+    for (const k of this.keysOf(url.pathname)) {
+      const params = new URLSearchParams(k.split("?")[1] ?? "");
+      const same =
+        [...params.keys()].length === asked.length &&
+        asked.every(([n, v]) => params.has(n) && (instant(v) !== null || params.get(n) === v));
+      if (!same) continue;
+      const distance = Math.max(
+        ...dated.map(([n, v]) => Math.abs(instant(v)! - (instant(params.get(n) ?? "") ?? Infinity))),
+      );
+      const entry = this.entries.get(k)!;
+      if (!best || distance < best.distance) best = { entry, distance };
+    }
+    if (!best || best.distance <= 2 * DAY_MS) return best?.entry;
+    const list = listOf(best.entry.body);
+    if (list === null) return undefined;
+    return {
+      ...best.entry,
+      body: Array.isArray(best.entry.body) ? [] : { ...(best.entry.body as Item), items: [] },
+    };
   }
 
   /** The event stream of a run, or `null` when the URL is not one. */
@@ -192,7 +249,11 @@ export class DemoApi {
     let result: unknown = patch;
     const own = this.entries.get(`GET ${path}`);
     if (own && isItem(own.body)) {
-      own.body = { ...own.body, ...patch };
+      // `/me` answers the person in `user`, next to their agent and spaces: what they change is theirs.
+      own.body =
+        path === "/api/v1/me" && isItem(own.body.user)
+          ? { ...own.body, user: { ...own.body.user, ...patch } }
+          : { ...own.body, ...patch };
       result = own.body;
     }
     const parent = this.parent(path);

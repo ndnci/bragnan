@@ -102,6 +102,60 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-yaml
           scripts/test-release.sh
 
+  # The topic router with the model a server uses by default: deterministic paths are held in the
+  # rust job; this one holds what the real model measures (crates/evals/tests/router_local_model.rs).
+  router:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: Topic router (default local model)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg17
+        env:
+          POSTGRES_PASSWORD: ci-superuser
+        ports: ["5432:5432"]
+        options: >-
+          --shm-size=256m
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://bragnan_owner:ci-owner@localhost:5432/bragnan
+      BRAGNAN_TEST_MODELS_DIR: ${{ github.workspace }}/.models
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: local-embeddings
+      - name: Database roles and extensions (same script as the compose files)
+        env:
+          PGHOST: localhost
+          PGPASSWORD: ci-superuser
+          POSTGRES_USER: postgres
+          POSTGRES_DB: postgres
+          BRAGNAN_DB_OWNER_PASSWORD: ci-owner
+        run: bash deploy/compose/initdb/01-roles.sh
+      - name: ONNX Runtime, the version and checksum of the server image
+        run: |
+          version=$(sed -n 's/^ARG ORT_VERSION=//p' deploy/docker/server.Dockerfile)
+          sum=$(sed -n 's/^ARG ORT_SHA256_AMD64=//p' deploy/docker/server.Dockerfile)
+          name="onnxruntime-linux-x64-$version"
+          curl -fsSL "https://github.com/microsoft/onnxruntime/releases/download/v$version/$name.tgz" -o "$RUNNER_TEMP/ort.tgz"
+          echo "$sum  $RUNNER_TEMP/ort.tgz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/ort.tgz"
+          echo "ORT_DYLIB_PATH=$RUNNER_TEMP/$name/lib/libonnxruntime.so.$version" >> "$GITHUB_ENV"
+      # The files are checked against the catalog's SHA-256 when installed, cached or not.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .models
+          key: embedding-models-${{ hashFiles('crates/memory/embedding-models.json') }}
+      - run: >-
+          cargo test --locked -p bragnan-evals --features local-embeddings --test router_local_model
+          -- --ignored --nocapture
+
   apps-sdk:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -189,8 +243,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The demo as published, from this branch's web app and the latest recording.
-      - run: scripts/demo-test.sh
+      # The demo as published, from this branch's web app and the latest recording. Whether every
+      # screen has its answers recorded is checked by the screenshots workflow, on the recording
+      # it makes from this tree (a new read has no answer in the published one yet).
+      - run: scripts/demo-test.sh -- --grep-invert @recording
       - name: Traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -309,7 +365,7 @@ jobs:
   # The required check of the main ruleset: one stable name, whatever jobs run above.
   ok:
     name: CI ok
-    needs: [changes, rust, apps-sdk, js, demo, e2e, images, install, spelling]
+    needs: [changes, rust, router, apps-sdk, js, demo, e2e, images, install, spelling]
     if: always()
     runs-on: ubuntu-latest
     permissions:
