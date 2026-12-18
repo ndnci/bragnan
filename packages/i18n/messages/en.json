@@ -2865,7 +2865,6 @@
       "open": "Purchases",
       "rulesTitle": "Purchase rules",
       "rulesHelp": "The assistant asks you before every payment, except those a rule here allows: on one shop’s site, up to an amount, optionally for one product, under a monthly cap and until a date. The page must show the amount paid. Your bank’s confirmation (3-D Secure) always comes back to you.",
-      "virtualCard": "Use a virtual card with a spending limit for the assistant’s purchases, and rules as narrow as you need.",
       "noRules": "No rule: every payment is asked.",
       "ruleLine": "{merchant}: up to {amount} {currency}",
       "product": "only “{product}”",
@@ -2953,6 +2952,149 @@
         },
         "noLimit": "No limit",
         "save": "Save the limits"
+      }
+    },
+    "issuers": {
+      "title": "Virtual cards",
+      "help": "Connect your card issuer and the assistant pays with a card made for each purchase: limited to its amount, working for that purchase only and closed afterwards. Bragnan never keeps the card’s number; it is read from the issuer when the checkout is filled. Each card is asked to you, unless a purchase rule covers the shop and the amount.",
+      "none": "No card issuer connected: the assistant pays with your saved cards.",
+      "connect": "Connect an issuer",
+      "connectedList": "Connected card issuers",
+      "connected": "Card issuer connected.",
+      "editTitle": "Edit {name}",
+      "editHelp": "A field left empty keeps what is saved. New credentials are checked with the issuer.",
+      "status": {
+        "active": "Ready",
+        "sign_in": "To allow",
+        "failed": "Not working"
+      },
+      "statusInfo": {
+        "active": "The issuer answered: the assistant can make cards there.",
+        "sign_in": "Allow Bragnan on the issuer’s site to finish connecting it.",
+        "failed": "The issuer refused the credentials or did not answer: no card is made there."
+      },
+      "sandbox": "Sandbox",
+      "sandboxInfo": "The issuer’s test environment: its cards pay nothing.",
+      "live": "Live",
+      "environment": "Environment",
+      "default": "Default",
+      "defaultInfo": "The issuer the assistant makes cards at.",
+      "allow": "Allow at {name}",
+      "check": "Check",
+      "checked": "The issuer answered.",
+      "makeDefault": "Make default",
+      "edit": "Edit",
+      "save": "Save",
+      "disconnect": "Disconnect",
+      "confirmDisconnect": "Disconnect {name}? Its open cards are closed first, and its cards leave this list.",
+      "errors": {
+        "unauthorized": "The issuer refused these credentials.",
+        "forbidden": "These credentials may not make cards: check their permissions at the issuer.",
+        "rejected": "The issuer refused the request.",
+        "not_found": "The issuer does not know this account or cardholder.",
+        "rate_limited": "The issuer asks to slow down. Try again in a few minutes.",
+        "denied": "The card was not approved in the issuer’s app.",
+        "unsupported": "This issuer cannot do that.",
+        "invalid_credentials": "A credential is not in the form the issuer gives.",
+        "not_allowed": "This issuer’s address cannot be reached from this instance.",
+        "unreachable": "The issuer did not answer. Try again later.",
+        "invalid_response": "The issuer answered something Bragnan does not understand.",
+        "unchecked": "Not checked yet.",
+        "not_kept": "The card could not be kept in the vault: it is being closed.",
+        "failed": "It did not work."
+      },
+      "cards": {
+        "title": "Cards made",
+        "line": "{amount} {currency} on {merchant}",
+        "ending": "ending {last4}",
+        "closesAt": "closes at {time}",
+        "closeRetry": "could not be closed yet: tried again soon",
+        "close": "Close",
+        "closeOne": "Close the card for {merchant}",
+        "state": {
+          "approval": "To approve",
+          "active": "Open",
+          "frozen": "Frozen",
+          "closed": "Closed",
+          "failed": "Not made"
+        },
+        "stateInfo": {
+          "approval": "Approve the card in your issuer’s app: the assistant waits for it.",
+          "active": "Usable for this purchase. It closes after the request, at the latest an hour after it was made.",
+          "frozen": "Stopped at the issuer: no payment goes through.",
+          "closed": "Closed at the issuer: no payment goes through.",
+          "failed": "The issuer did not make the card."
+        }
+      },
+      "capability": {
+        "fills": "Filled by the assistant",
+        "fillsInfo": "The issuer gives the number to Bragnan at the moment of the checkout: the assistant fills it in.",
+        "personFills": "Filled by you",
+        "personFillsInfo": "The issuer never gives card numbers to a server: the assistant hands the checkout over and you fill the card in from the issuer’s app.",
+        "singleUse": "Single use",
+        "singleUseInfo": "The card stops after one payment, whatever happens.",
+        "approval": "Approved in the app",
+        "approvalInfo": "You approve each new card in the issuer’s app before it works.",
+        "sandbox": "Sandbox",
+        "sandboxInfo": "The issuer has a test environment, to try it without paying."
+      },
+      "fields": {
+        "api_key": "API key",
+        "holder": "Cardholder’s email",
+        "signing_key": "Request signing key",
+        "client_id": "Client ID",
+        "client_secret": "Client secret",
+        "staging_token": "Sandbox token",
+        "secret_key": "Secret key",
+        "cardholder": "Cardholder ID",
+        "cardholder_id": "Cardholder ID"
+      },
+      "fieldHelp": {
+        "revolut": {
+          "holder": "The email of the team member the cards are made for.",
+          "signing_key": "Only if your API key requires signed requests: the private key in PEM."
+        },
+        "stripe": {
+          "cardholder": "The Issuing cardholder the cards belong to (ich_…)."
+        },
+        "airwallex": {
+          "cardholder_id": "The cardholder the cards belong to."
+        },
+        "qonto": {
+          "staging_token": "Given with your sandbox in Qonto’s developer portal."
+        }
+      },
+      "keepSaved": "Saved: leave empty to keep it",
+      "billingTitle": "Billing details",
+      "billingHelp": "What a checkout may ask with the card. Kept encrypted with the credentials; all optional.",
+      "billing": {
+        "holder": "Name on the card",
+        "address_line1": "Address",
+        "address_line2": "Address, line 2",
+        "postal_code": "Postal code",
+        "city": "City",
+        "region": "Region or state",
+        "country": "Country (two letters)"
+      },
+      "issuer": "Issuer",
+      "issuerPlaceholder": "Type to search",
+      "noIssuerFound": "No such issuer",
+      "where": "Where: {regions} · Cards in {currencies}",
+      "businessOnly": "For business accounts only: do not use it for personal spending.",
+      "personFillsHelp": "This issuer never gives card numbers to Bragnan: at the checkout, the assistant hands over and you fill the card in from the issuer’s app.",
+      "getCredentials": "Get credentials at {name}",
+      "docs": "API documentation",
+      "label": "Name",
+      "labelHelp": "How it shows in Bragnan.",
+      "signInNext": "Next, {name} asks you to allow Bragnan on its own site.",
+      "continue": "Continue",
+      "connectButton": "Connect",
+      "virtualItem": "virtual card, closes by itself",
+      "outcome": {
+        "connected": "Card issuer connected.",
+        "cancelled": "Connecting the card issuer was cancelled.",
+        "expired": "This link has expired: allow the card issuer again from the vault.",
+        "failed": "The card issuer could not be connected."
       }
     },
     "badgesInfo": {

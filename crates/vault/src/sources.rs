@@ -531,7 +531,8 @@ pub async fn sync(db: &bragnan_db::Db, env: &Envelope, scope: Scope, id: Uuid) -
 // ── Values ──────────────────────────────────────────────────────────────────
 
 /// The decrypted fields of an item, as JSON: from the vault for an item saved in Bragnan, from its
-/// password manager, read now, for one that comes from a source. `reason` is audited.
+/// password manager, read now, for one that comes from a source; from its card issuer for a virtual
+/// card. `reason` is audited.
 pub async fn reveal(
     tx: &mut Tx,
     env: &Envelope,
@@ -539,6 +540,10 @@ pub async fn reveal(
     id: Uuid,
     reason: &str,
 ) -> Result<Zeroizing<String>, Error> {
+    // A virtual card's number is read from its issuer, never kept (ADR-0079).
+    if let Some(issued) = crate::issued::reveal(tx, env, scope, id, reason).await? {
+        return Ok(issued);
+    }
     let row: Option<(Option<Uuid>, Option<String>)> =
         sqlx::query_as("SELECT source_id, source_ref FROM secrets WHERE id = $1")
             .bind(id)

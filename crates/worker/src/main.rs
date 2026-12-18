@@ -39,6 +39,7 @@ async fn serve() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+    bragnan_vault::issuers::start(&cfg.public_url, cfg.card_issuers_url.as_deref());
     // The model provider the host supplies, if any (ADR-0050); the API does the same at its start.
     match bragnan_agent::providers::ensure_managed(&db, &envelope, cfg.mode, cfg.managed_provider.as_ref())
         .await
@@ -166,6 +167,9 @@ async fn serve() -> anyhow::Result<()> {
         trash_days: cfg.files.trash_days,
     })
     .register(bragnan_worker::vault_jobs::SyncSources {
+        envelope: envelope.clone(),
+    })
+    .register(bragnan_worker::vault_jobs::CloseCards {
         envelope: envelope.clone(),
     })
     .register(bragnan_vault::rewrap::Rewrap {

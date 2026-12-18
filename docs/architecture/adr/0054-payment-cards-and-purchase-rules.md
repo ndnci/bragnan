@@ -2,6 +2,9 @@
 
 Status: Accepted · Date: 2026-12-14 · Amends ADR-0006, ADR-0009, ADR-0028 and ADR-0041
 
+Amended by ADR-0079: the assistant may also pay with a virtual card made at the person's card
+issuer for one purchase (`card_issue`), covered by the same purchase rules.
+
 ## Context
 The assistant can sign in on a site with a saved login it never sees (ADR-0041), but it cannot
 pay. A request such as "order more printer ink" stops at the checkout: the person takes over the

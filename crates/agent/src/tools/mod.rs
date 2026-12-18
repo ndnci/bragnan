@@ -32,6 +32,7 @@ pub mod show;
 pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
+pub mod virtual_cards;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -447,6 +448,7 @@ impl Registry {
             .chain(automations::all())
             .chain(reminders::all())
             .chain(credentials::all())
+            .chain(virtual_cards::all())
             .chain(files::all())
             .chain(skills::all())
             .chain(settings::all())
@@ -523,6 +525,7 @@ mod tests {
                 + automations::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
+                + virtual_cards::all().len()
                 + files::all().len()
                 + skills::all().len()
                 + settings::all().len()

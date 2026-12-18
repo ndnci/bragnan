@@ -200,7 +200,9 @@ impl Tool for FindCredentials {
                     // ask for another site's password by its name.
                     let by_query = !browser && str_arg(&args, "query").is_some();
                     // A card is not tied to a site: it is given for the shop's site.
-                    if (by_site || by_query || payment) && !expired {
+                    // A virtual card (ADR-0079) is made for one shop: never handed to another.
+                    let other_shop = item.meta.metadata.get("issued").is_some() && !by_site;
+                    if (by_site || by_query || payment) && !expired && !other_shop {
                         found.push(item);
                     }
                 }

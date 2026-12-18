@@ -60,6 +60,10 @@ interface UiState {
   /** How My Bragnan → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
   importMethod: "archive" | "ssh";
   setImportMethod: (method: "archive" | "ssh") => void;
+  /** The Vault opens on its payments (back from allowing a card issuer, ADR-0079). */
+  vaultPayments: boolean;
+  openVaultPayments: () => void;
+  setVaultPayments: (open: boolean) => void;
   /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
   focusApp: string | null;
   /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
@@ -165,6 +169,9 @@ export const useUi = create<UiState>((set) => ({
   setModelPicker: (modelPicker) => set({ modelPicker }),
   onboardingOpen: false,
   addProviderOpen: false,
+  vaultPayments: false,
+  openVaultPayments: () => set({ panel: "vault", lastPanel: "vault", menuOpen: false, vaultPayments: true }),
+  setVaultPayments: (vaultPayments) => set({ vaultPayments }),
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
   setPresence: (presence) => set({ presence }),

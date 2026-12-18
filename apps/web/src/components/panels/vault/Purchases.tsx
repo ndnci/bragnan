@@ -16,6 +16,7 @@ import { fieldErrors } from "@/lib/errors";
 import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { CardIssuersSection } from "./CardIssuers";
 import { CardLimitsSection } from "./CardLimits";
 
 /**
@@ -31,6 +32,7 @@ export function Purchases() {
   const tried = attempts.data ?? [];
   return (
     <div className="flex flex-col gap-6">
+      <CardIssuersSection />
       <section className="flex flex-col gap-3" aria-labelledby="vault-purchase-rules">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 id="vault-purchase-rules" className="m-0 text-base font-semibold text-ink">
@@ -45,7 +47,6 @@ export function Purchases() {
           </Button>
         </div>
         <p className="m-0 text-sm text-muted">{t("rulesHelp")}</p>
-        <p className="m-0 text-xs text-muted">{t("virtualCard")}</p>
         {rules.isSuccess && list.length === 0 && <p className="m-0 text-sm text-muted">{t("noRules")}</p>}
         {list.length > 0 && (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("rulesTitle")}>

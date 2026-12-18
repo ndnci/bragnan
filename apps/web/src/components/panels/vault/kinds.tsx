@@ -53,6 +53,9 @@ export const kindFields: Record<VaultKind, { key: string; secret: boolean; multi
   ],
 };
 
+/** The tag of a virtual card Bragnan made for one purchase (ADR-0079): it closes by itself. */
+export const VIRTUAL_CARD_TAG = "virtual-card";
+
 /** A card as it shows in clear: its brand and last four digits (ADR-0054). */
 export function cardLabel(
   card: { brand: string; last4: string } | null | undefined,

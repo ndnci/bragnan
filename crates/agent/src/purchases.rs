@@ -269,6 +269,21 @@ pub async fn covers_site(tx: &mut Tx, host: &str) -> Result<bool, Error> {
     Ok(merchants.iter().any(|m| broker::host_matches(m, host)))
 }
 
+/// Whether an active rule of the caller covers this amount on this site: a virtual card for it is
+/// made without asking (ADR-0079); the payment itself is checked again by [`reserve`].
+pub async fn covers(tx: &mut Tx, host: &str, currency: &str, amount: i64) -> Result<bool, Error> {
+    let merchants: Vec<String> = sqlx::query_scalar(
+        "SELECT merchant FROM purchase_rules
+         WHERE currency = $1 AND max_amount >= $2 AND (expires_at IS NULL OR expires_at > now())",
+    )
+    .bind(currency)
+    .bind(amount)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(merchants.iter().any(|m| broker::host_matches(m, host)))
+}
+
 /// The products of the active rules for this site, currency and amount: what the page must show
 /// for one of them to cover the payment.
 pub async fn products(tx: &mut Tx, host: &str, currency: &str, amount: i64) -> Result<Vec<String>, Error> {

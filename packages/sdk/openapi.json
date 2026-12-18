@@ -6730,6 +6730,455 @@
         }
       }
     },
+    "/api/v1/card-issuers": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listCardIssuers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CardIssuer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Connects an issuer. One that the person allows on its own site (`capabilities.sign_in`) waits\nin `sign_in` for that; any other is checked at once, and kept even when the check fails, with\nthe reason.",
+        "operationId": "connectCardIssuer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectCardIssuer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardIssuer"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/callback": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Where an issuer sends the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`#card-issuer=<outcome>`): `connected`, `cancelled`,\n`expired` or the failure's code.",
+        "operationId": "cardIssuerCallback",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set by the issuer when the person cancelled or it refused.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/catalog": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The issuers Bragnan can make cards at: who they are for, where they work, what they can do and\nwhat connecting one asks for.",
+        "operationId": "cardIssuerCatalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CardIssuerEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/{id}": {
+      "put": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "updateCardIssuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCardIssuer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardIssuer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Disconnects an issuer: its open cards are closed first, and it is kept while one cannot be.",
+        "operationId": "disconnectCardIssuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/{id}/billing": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The billing details kept on a connection, to edit them: never a credential.",
+        "operationId": "cardIssuerBilling",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/{id}/check": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Asks the issuer again whether the credentials work.",
+        "operationId": "checkCardIssuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardIssuer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/{id}/default": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The issuer the assistant uses when it makes a card.",
+        "operationId": "defaultCardIssuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardIssuer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/card-issuers/{id}/sign-in": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Starts allowing Bragnan on the issuer's site (OAuth), for issuers that work that way.",
+        "operationId": "signInCardIssuer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardIssuerSignIn"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/channels/telegram/webhook": {
       "post": {
         "tags": [
@@ -10551,6 +11000,78 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/issued-cards": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The cards made for the person's purchases, latest first: never a number.",
+        "operationId": "listIssuedCards",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IssuedCard"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/issued-cards/{id}/close": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Closes a card now, at its issuer.",
+        "operationId": "closeIssuedCard",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuedCard"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26726,6 +27247,238 @@
           }
         }
       },
+      "CardIssuer": {
+        "type": "object",
+        "description": "A connection, as the person sees it: never a credential.",
+        "required": [
+          "id",
+          "kind",
+          "environment",
+          "label",
+          "status",
+          "currencies",
+          "is_default",
+          "created_at"
+        ],
+        "properties": {
+          "account_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The account's name at the issuer."
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "type": "string",
+            "description": "`live` or `sandbox`."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last check failed: a stable code (`unauthorized`, `forbidden`, `unreachable`…)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "description": "The issuer, as in the catalog."
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`sign_in`, `active` or `failed`."
+          }
+        }
+      },
+      "CardIssuerAudience": {
+        "type": "string",
+        "description": "Who an issuer is for.",
+        "enum": [
+          "personal",
+          "both",
+          "business"
+        ]
+      },
+      "CardIssuerCapabilities": {
+        "type": "object",
+        "description": "What an issuer's cards and API allow.",
+        "required": [
+          "reveals_number",
+          "single_use",
+          "approval_per_card",
+          "sign_in",
+          "sandbox"
+        ],
+        "properties": {
+          "approval_per_card": {
+            "type": "boolean",
+            "description": "The person approves each new card in the issuer's app (strong customer authentication)."
+          },
+          "reveals_number": {
+            "type": "boolean",
+            "description": "The issuer gives the card's number and code to Bragnan, which fills the checkout. Without\nit, the person fills the card in from the issuer's app."
+          },
+          "sandbox": {
+            "type": "boolean",
+            "description": "The issuer has a sandbox where nothing is paid."
+          },
+          "sign_in": {
+            "type": "boolean",
+            "description": "The person allows Bragnan on the issuer's site (OAuth) after typing the app's credentials."
+          },
+          "single_use": {
+            "type": "boolean",
+            "description": "The card stops after one payment on its own."
+          }
+        }
+      },
+      "CardIssuerEntry": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "audience",
+          "regions",
+          "currencies",
+          "fields",
+          "capabilities",
+          "credentials_url",
+          "docs_url"
+        ],
+        "properties": {
+          "audience": {
+            "$ref": "#/components/schemas/CardIssuerAudience"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/CardIssuerCapabilities"
+          },
+          "credentials_url": {
+            "type": "string",
+            "description": "Where the person makes the credentials."
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The currencies its cards are made in."
+          },
+          "docs_url": {
+            "type": "string",
+            "description": "The issuer's API documentation."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardIssuerField"
+            }
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CardIssuerKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Where it works, in words of the issuer's own documentation (ISO country codes or regions)."
+          }
+        }
+      },
+      "CardIssuerEnvironment": {
+        "type": "string",
+        "description": "The issuer's real service, or its sandbox where nothing is paid.",
+        "enum": [
+          "live",
+          "sandbox"
+        ]
+      },
+      "CardIssuerField": {
+        "type": "object",
+        "description": "A credential the person types when connecting an issuer.",
+        "required": [
+          "key",
+          "secret",
+          "optional",
+          "multiline",
+          "sandbox_only"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key it is kept under, and its label's key in the web app."
+          },
+          "multiline": {
+            "type": "boolean",
+            "description": "Several lines (a key in PEM)."
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "sandbox_only": {
+            "type": "boolean",
+            "description": "Only asked for the sandbox."
+          },
+          "secret": {
+            "type": "boolean",
+            "description": "Hidden while typed and never shown again."
+          }
+        }
+      },
+      "CardIssuerKind": {
+        "type": "string",
+        "description": "The issuers Bragnan speaks to.",
+        "enum": [
+          "bunq",
+          "privacy",
+          "revolut_business",
+          "qonto",
+          "stripe_issuing",
+          "airwallex",
+          "lithic"
+        ]
+      },
+      "CardIssuerSignIn": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the browser: the issuer's own page, which sends it back here."
+          }
+        }
+      },
       "CardLimit": {
         "type": "object",
         "description": "One limit and what counts against it now.",
@@ -27357,6 +28110,48 @@
         "properties": {
           "enabled": {
             "type": "boolean"
+          }
+        }
+      },
+      "ConnectCardIssuer": {
+        "type": "object",
+        "description": "What the person typed: the issuer's credentials, as its catalog entry names them, and the\nbilling details a checkout may ask for. Wiped after the request.",
+        "required": [
+          "kind",
+          "environment",
+          "label",
+          "credentials"
+        ],
+        "properties": {
+          "billing": {
+            "type": "object",
+            "description": "`holder`, `address_line1`, `address_line2`, `postal_code`, `city`, `region`, `country`,\n`email`, `phone`: all optional.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "credentials": {
+            "type": "object",
+            "description": "The catalog entry's fields, by key.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "$ref": "#/components/schemas/CardIssuerEnvironment"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CardIssuerKind"
+          },
+          "label": {
+            "type": "string",
+            "description": "1 to 60 characters."
           }
         }
       },
@@ -30636,6 +31431,97 @@
         "properties": {
           "token": {
             "type": "string"
+          }
+        }
+      },
+      "IssuedCard": {
+        "type": "object",
+        "description": "A card, as the person and the assistant see it: never its number.",
+        "required": [
+          "id",
+          "issuer_id",
+          "issuer",
+          "kind",
+          "merchant",
+          "amount",
+          "currency",
+          "state",
+          "close_after",
+          "created_at"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "A decimal number."
+          },
+          "close_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was not made, or could not be closed: a stable code."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "The connection's label."
+          },
+          "issuer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "The issuer, as in the catalog."
+          },
+          "last4": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "secret_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The vault item a checkout is filled from, while the card is open."
+          },
+          "state": {
+            "type": "string",
+            "description": "`approval`, `active`, `frozen`, `closed` or `failed`."
           }
         }
       },
@@ -39167,6 +40053,33 @@
           "recovery_codes_left": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "UpdateCardIssuer": {
+        "type": "object",
+        "description": "New credentials (a key that changed), the billing details, or both. An empty secret field\nkeeps the saved value. Wiped after the request.",
+        "properties": {
+          "billing": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "credentials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },
