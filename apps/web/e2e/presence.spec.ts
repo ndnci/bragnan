@@ -253,7 +253,9 @@ test("the menu opens like the hand of a clock, and closes backwards", async ({ b
       return frames;
     });
   const opening = await film();
-  expect(opening.at(-1)!.map(Math.round)).toEqual(opening[0]!.map((_, i) => Math.round((i * 360) / 11)));
+  expect(opening.at(-1)!.map(Math.round)).toEqual(
+    opening[0]!.map((_, i, all) => Math.round((i * 360) / all.length)),
+  );
   // Half way, the items not yet at their place travel together with the hand.
   const middle = opening.find((f) => f[10]! > 60 && f[10]! < 280);
   expect(middle, "the items are seen on their way").toBeDefined();
