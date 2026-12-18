@@ -189,7 +189,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await orb.click();
   const items = page.getByRole("menuitem");
-  await expect(items).toHaveCount(12);
+  await expect(items).toHaveCount(13);
   const places = await items.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
   const orbBox = (await orb.boundingBox())!;
   const first = (await items.first().boundingBox())!;
@@ -199,7 +199,7 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await page.keyboard.press("ArrowRight");
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(items.nth(11)).toBeFocused();
+  await expect(items.nth(12)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
