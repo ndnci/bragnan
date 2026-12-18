@@ -639,7 +639,9 @@ test("memory search: install a model on this server with a button and follow it 
   await page.screenshot({ path: "e2e/.results/memory-search-installed.png" });
   // Words only stays one click away. The model is left in use: in test mode it gives the same
   // vectors as before the story, so the stories after this one search as they did.
-  await dialog.getByRole("radio", { name: "Words only" }).check({ force: true });
+  // The segmented control hides its inputs: click the label a person sees.
+  await dialog.locator("label").filter({ hasText: /^Words only$/ }).click();
+  await expect(dialog.getByRole("radio", { name: "Words only" })).toBeChecked();
   await expect(dialog.getByRole("button", { name: "Use words only" })).toBeEnabled();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -2074,7 +2076,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   if (await typed.isVisible()) await typed.fill(password);
   await job.getByRole("button", { name: "Start" }).click();
   await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
-  await job.getByRole("button", { name: "Close" }).click();
+  await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
 
   // A backup changes nothing that runs: no password.
@@ -2083,7 +2085,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(backup.getByLabel("Your password")).toHaveCount(0);
   await backup.getByRole("button", { name: "Start" }).click();
   await expect(backup.getByText("Done.")).toBeVisible({ timeout: 20_000 });
-  await backup.getByRole("button", { name: "Close" }).click();
+  await backup.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
 
   // An address where no ClamAV answers is refused, with the reason.
   await dialog.getByRole("button", { name: "Use a ClamAV server" }).click();
