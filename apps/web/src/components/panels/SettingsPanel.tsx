@@ -28,14 +28,21 @@ import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
+import { AccountsSettings } from "./AccountsSettings";
 import { ApiTokens } from "./ApiTokens";
+import { AvatarSettings } from "./AvatarSettings";
+import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
+import { CalendarSettings } from "./CalendarSettings";
+import { AddressesAdmin } from "./AddressesAdmin";
+import { MyAddresses } from "./MyAddresses";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
+import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
 import { McpSettings } from "./McpSettings";
 import { OutgoingSettings } from "./OutgoingSettings";
@@ -61,7 +68,10 @@ export const sections: Record<string, React.ComponentType> = {
   budgets: BudgetsSettings,
   permissions: PermissionsSettings,
   storage: StorageSettings,
+  drives: DrivesSettings,
   email: MailSettings,
+  calendars: CalendarSettings,
+  addresses: MyAddresses,
   instance: InstanceSettings,
   providers: SharedModelsSettings,
   limits: InstanceLimitsSettings,
@@ -70,8 +80,11 @@ export const sections: Record<string, React.ComponentType> = {
   apps: AppsSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
+  addressDomain: AddressesAdmin,
   server: ServerSettings,
   updates: UpdatesSettings,
+  members: AccountsSettings,
+  audit: AuditLog,
 };
 
 /** Sections on the left (across the top on small screens), one panel at a time. */
@@ -246,6 +259,7 @@ function ProfileForm(props: {
   const [tz, setTz] = useState(props.initialTz);
   return (
     <section className="rounded-2xl border border-line bg-bg p-4">
+      <AvatarSettings />
       <TextInput
         label={t("settings.displayName")}
         value={name}

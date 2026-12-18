@@ -412,6 +412,8 @@ async fn accounts_signed_in_with_oauth_send_with_xoauth2() {
         oauth: bragnan_oauth::Clients {
             google: Some(std::sync::Arc::new(fake.app())),
             microsoft: None,
+            dropbox: None,
+            google_drive_full: false,
             redirect_uri: "http://bragnan.invalid/api/v1/oauth/callback".into(),
             private_origins: std::sync::Arc::new(vec![fake.issuer.clone()]),
             subscriptions: Default::default(),

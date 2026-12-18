@@ -153,20 +153,27 @@ pub async fn forget_item(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
 
 /// Forgets a document (and its earlier versions): text, chunks, vectors and what was learned from it.
 pub async fn forget_source(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
-    let owner: Option<bool> = sqlx::query_scalar("SELECT user_id = app_user() FROM sources WHERE id = $1")
-        .bind(id)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    let owner: Option<(bool, bool)> =
+        sqlx::query_as("SELECT user_id = app_user(), knowledge FROM sources WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
     match owner {
         None => return Err(Error::not_found()),
-        Some(false) => {
+        Some((_, true)) => {
+            return Err(Error::new(
+                ErrorKind::Forbidden,
+                "This document is in a knowledge base: its space's administrators remove it there.",
+            ));
+        }
+        Some((false, _)) => {
             return Err(Error::new(
                 ErrorKind::Forbidden,
                 "Only its owner can delete this document.",
             ));
         }
-        Some(true) => {}
+        Some((true, false)) => {}
     }
     let sources: Vec<Uuid> = sqlx::query_scalar(
         "WITH RECURSIVE chain(id, replaces_id) AS (

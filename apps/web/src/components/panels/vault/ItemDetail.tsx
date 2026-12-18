@@ -12,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useDeleteVaultItem,
   useRevealVaultItem,
@@ -23,6 +24,7 @@ import {
   type VaultKind,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { Avatar, type AvatarLook } from "../../Avatar";
 import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
@@ -141,8 +143,13 @@ export function ItemDetail({
               color="red"
               leftSection={<IconTrash size={14} aria-hidden="true" />}
               loading={remove.isPending}
-              onClick={() => {
-                if (window.confirm(t("confirmDelete", { name: item.name })))
+              onClick={async () => {
+                if (
+                  await confirmAction({
+                    message: t("confirmDelete", { name: item.name }),
+                    confirmLabel: t("delete"),
+                  })
+                )
                   remove.mutate(id, { onSuccess: onDeleted, onError: notify.error });
               }}
             >
@@ -365,7 +372,7 @@ function Shares({
   candidates,
 }: {
   id: string;
-  shares: { user_id: string; display_name: string }[];
+  shares: { user_id: string; display_name: string; avatar?: AvatarLook }[];
   candidates: { user_id: string; display_name: string }[];
 }) {
   const t = useTranslations("vault");
@@ -397,7 +404,10 @@ function Shares({
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {shares.map((s) => (
             <li key={s.user_id} className="flex items-center justify-between gap-2 text-sm">
-              {s.display_name}
+              <span className="flex min-w-0 items-center gap-2">
+                <Avatar name={s.display_name} avatar={s.avatar} size={24} />
+                <span className="truncate">{s.display_name}</span>
+              </span>
               <Button
                 size="xs"
                 variant="subtle"

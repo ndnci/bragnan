@@ -4,6 +4,7 @@ import { Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/cor
 import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useActivateStorageBackend,
   useCreateStorageBackend,
@@ -189,10 +190,14 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
               leftSection={<IconCheck size={14} aria-hidden="true" />}
               loading={activate.isPending}
               disabled={b.kind === "s3" && b.last_test_ok !== true}
-              onClick={() => {
-                if (
-                  window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))
-                ) {
+              onClick={async () => {
+                const name = b.kind === "local" ? t("local") : b.label;
+                const asked = {
+                  message: t("activateConfirm", { name }),
+                  confirmLabel: t("activate"),
+                  danger: false,
+                };
+                if (await confirmAction(asked)) {
                   activate.mutate(b.id, {
                     onError: notify.error,
                     onSuccess: () => notify.saved(t("activated")),
@@ -211,8 +216,13 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
             color="red"
             leftSection={<IconTrash size={14} aria-hidden="true" />}
             loading={remove.isPending}
-            onClick={() => {
-              if (window.confirm(t("deleteConfirm", { name: b.label })))
+            onClick={async () => {
+              if (
+                await confirmAction({
+                  message: t("deleteConfirm", { name: b.label }),
+                  confirmLabel: t("delete"),
+                })
+              )
                 remove.mutate(b.id, { onError: notify.error });
             }}
           >

@@ -1,5 +1,5 @@
 //! OAuth connections (C-005, ADR-0024): the accounts a person signed in to elsewhere so that
-//! Bragnan may act there (email at Google or Microsoft, MCP servers). Sign-ins start from what
+//! Bragnan may act there (email and calendars at Google or Microsoft, MCP servers). Sign-ins start from what
 //! uses them (`/mail/accounts/oauth`, `/mcp/servers/sign-in`) and come back here, to
 //! `/oauth/callback`, in the browser of the person who started them. Tokens are never returned.
 
@@ -172,6 +172,20 @@ async fn finish(state: &AppState, scope: Scope, c: &Completed) -> (&'static str,
         ),
         // Model sign-ins come back to their own routes (`routes::subscriptions`), never here.
         Purpose::Model => ("connections", Failure::Expired.code().into()),
+        Purpose::Calendar => (
+            "calendars",
+            match super::calendar::finish_oauth(state, scope, c).await {
+                Ok(()) => "connected".into(),
+                Err(code) => code,
+            },
+        ),
+        Purpose::Drive => (
+            "drives",
+            match super::drives::finish_sign_in(state, scope, c).await {
+                Ok(()) => "connected".into(),
+                Err(code) => code,
+            },
+        ),
     }
 }
 

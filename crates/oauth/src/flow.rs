@@ -20,7 +20,7 @@ use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
 use crate::discovery::{AuthServer, Registered};
 use crate::http::{self, ClientAuth, Method, Secrets, TokenError};
-use crate::{ATTEMPT_PURPOSE, Clients, Failure, Provider, Purpose, TOKENS_PURPOSE, mail_scopes, scope_list};
+use crate::{ATTEMPT_PURPOSE, Clients, Failure, Provider, Purpose, TOKENS_PURPOSE, scope_list, scopes_for};
 
 const ATTEMPT_TTL: time::Duration = time::Duration::minutes(10);
 /// Sign-ins a person may have in progress at once.
@@ -109,10 +109,11 @@ pub async fn begin(
         (Provider::Mcp, None) => return Err(Failure::NotOAuth.into()),
         (p, _) => {
             let app = clients.app(p).ok_or(Failure::NotConfigured)?;
-            let scopes = match start.purpose {
-                Purpose::Mail => mail_scopes(p).0.iter().map(|s| (*s).to_owned()).collect(),
-                Purpose::Mcp | Purpose::Model => Vec::new(),
-            };
+            let scopes = scopes_for(start.purpose, p, clients.google_drive_full)
+                .0
+                .iter()
+                .map(|s| (*s).to_owned())
+                .collect();
             (app.auth_url.clone(), app.client_id.clone(), scopes, None, None)
         }
     };
@@ -194,6 +195,10 @@ pub async fn begin(
             q.append_pair("access_type", "offline")
                 .append_pair("prompt", "consent");
         }
+        if start.provider == Provider::Dropbox {
+            // A refresh token (Dropbox gives only a short-lived access token otherwise).
+            q.append_pair("token_access_type", "offline");
+        }
         if let Some(h) = start.login_hint.as_deref().filter(|h| h.len() <= 254) {
             q.append_pair("login_hint", h);
         }
@@ -227,7 +232,7 @@ pub async fn complete(
     let row: Option<AttemptRow> = sqlx::query_as(
         "UPDATE oauth_attempts SET consumed_at = now()
          WHERE state_hash = $1 AND consumed_at IS NULL AND expires_at > now()
-           AND provider IN ('google', 'microsoft', 'mcp')
+           AND provider IN ('google', 'microsoft', 'dropbox', 'mcp')
          RETURNING id, provider, purpose, target_id, context, key_version, wrapped_dek, ciphertext",
     )
     .bind(token::hash_token(state))
@@ -308,11 +313,13 @@ pub async fn complete(
         .as_deref()
         .map(scope_list)
         .unwrap_or_else(|| ctx.scopes.clone());
-    if purpose == Purpose::Mail {
-        let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
-        if !mail_scopes(provider).1.iter().all(|r| has(r)) {
-            return Err(Failure::MissingScopes);
-        }
+    let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
+    if !scopes_for(purpose, provider, clients.google_drive_full)
+        .1
+        .iter()
+        .all(|r| has(r))
+    {
+        return Err(Failure::MissingScopes);
     }
     let account = match provider {
         Provider::Mcp => ctx.account.clone().unwrap_or_else(|| "MCP server".into()),

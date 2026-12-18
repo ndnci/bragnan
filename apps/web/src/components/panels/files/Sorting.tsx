@@ -4,6 +4,7 @@ import { Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "
 import { IconArrowBackUp, IconCheck, IconPlayerPlay, IconPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useDecideFileSorting,
   useDeleteFileRule,
@@ -196,8 +197,13 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
         variant="subtle"
         color="red"
         loading={remove.isPending}
-        onClick={() => {
-          if (window.confirm(t("deleteConfirm", { name: rule.name }))) {
+        onClick={async () => {
+          if (
+            await confirmAction({
+              message: t("deleteConfirm", { name: rule.name }),
+              confirmLabel: t("delete"),
+            })
+          ) {
             remove.mutate(rule.id, { onError: notify.error });
           }
         }}

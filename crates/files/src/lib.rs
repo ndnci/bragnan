@@ -13,6 +13,7 @@ pub mod links;
 pub mod migrate;
 pub mod names;
 pub mod organize;
+pub mod picture;
 pub mod scan;
 pub mod sniff;
 

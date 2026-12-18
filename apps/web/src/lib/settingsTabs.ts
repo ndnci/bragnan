@@ -1,14 +1,18 @@
 import {
+  IconAt,
   IconApps,
   IconBell,
   IconBrain,
   IconBuildingWarehouse,
+  IconCalendar,
+  IconCloud,
   IconCoins,
   IconCpu,
   IconDatabase,
   IconDevices,
   IconFileImport,
   IconLink,
+  IconListSearch,
   IconLock,
   IconMessageCircle,
   IconMail,
@@ -21,6 +25,7 @@ import {
   IconShieldLock,
   IconSparkles,
   IconUser,
+  IconUserCog,
   IconUsers,
   type Icon,
 } from "@tabler/icons-react";
@@ -58,6 +63,7 @@ export const settingsTabs: SettingsTab[] = [
       "settings.language",
       "settings.timezone",
       "settings.displayName",
+      "avatar",
     ],
   },
   { id: "security", panel: "account", group: "you", icon: IconLock, search: ["security", "sso"] },
@@ -68,7 +74,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconDevices,
     search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing"],
   },
-  { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people"] },
+  { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people", "workspaces"] },
 
   {
     id: "agent",
@@ -108,10 +114,13 @@ export const settingsTabs: SettingsTab[] = [
     search: ["notificationSettings"],
   },
   { id: "email", panel: "account", group: "links", icon: IconMail, search: ["mail"] },
+  { id: "calendars", panel: "account", group: "links", icon: IconCalendar, search: ["calendars"] },
+  { id: "addresses", panel: "account", group: "links", icon: IconAt, search: ["addresses.mine"] },
   { id: "chats", panel: "account", group: "links", icon: IconMessageCircle, search: ["chats"] },
   { id: "connections", panel: "account", group: "links", icon: IconLink, search: ["oauth"] },
   { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
+  { id: "drives", panel: "account", group: "links", icon: IconCloud, search: ["drives"] },
   { id: "import", panel: "account", group: "links", icon: IconFileImport, search: ["agentImports"] },
 
   {
@@ -132,8 +141,11 @@ export const settingsTabs: SettingsTab[] = [
   { id: "apps", panel: "admin", icon: IconApps, search: ["apps.policy", "apps.python", "apps.admin"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "outgoing", panel: "admin", icon: IconMailForward, search: ["outgoing"] },
+  { id: "addressDomain", panel: "admin", icon: IconAt, search: ["addresses.admin"] },
   { id: "server", panel: "admin", icon: IconServerCog, search: ["server"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
+  { id: "members", panel: "admin", icon: IconUserCog, search: ["accounts"] },
+  { id: "audit", panel: "admin", icon: IconListSearch, search: ["audit"] },
 ];
 
 /** The panel a section opens in (unknown sections open My Bragnan). */

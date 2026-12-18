@@ -1,8 +1,15 @@
 "use client";
 
 import { Button } from "@mantine/core";
-import { IconBrandGoogle, IconBrandWindows, IconPlugConnected, IconRefresh } from "@tabler/icons-react";
+import {
+  IconBrandDropbox,
+  IconBrandGoogle,
+  IconBrandWindows,
+  IconPlugConnected,
+  IconRefresh,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { confirmAction } from "@/components/Confirm";
 import {
   useCheckOAuthConnection,
   useDeleteOAuthConnection,
@@ -17,8 +24,12 @@ import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 const providerIcon = {
   google: IconBrandGoogle,
   microsoft: IconBrandWindows,
+  dropbox: IconBrandDropbox,
   mcp: IconPlugConnected,
 } as const;
+
+/** Where to sign in again: what uses the connection says so. */
+const help = (purpose: string) => (purpose === "mcp" || purpose === "drive" ? purpose : "mail");
 
 /** My Bragnan → Connected accounts (C-005): sign-ins at other services that Bragnan keeps. */
 export function ConnectionsSettings() {
@@ -58,7 +69,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
   const Icon = providerIcon[c.provider as keyof typeof providerIcon] ?? IconPlugConnected;
   const active = c.status === "active";
   const provider = t(
-    `provider.${c.provider === "google" || c.provider === "microsoft" ? c.provider : "mcp"}`,
+    `provider.${c.provider === "google" || c.provider === "microsoft" || c.provider === "dropbox" ? c.provider : "mcp"}`,
   );
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
@@ -89,11 +100,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
             {t("scopes", { scopes: c.scopes_granted.join(", ") })}
           </small>
         )}
-        {!active && (
-          <small className="block text-[11px] text-red-600">
-            {t(`help.${c.purpose === "mcp" ? "mcp" : "mail"}`)}
-          </small>
-        )}
+        {!active && <small className="block text-[11px] text-red-600">{t(`help.${help(c.purpose)}`)}</small>}
       </div>
       <div className="flex gap-2">
         <Button
@@ -106,7 +113,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
               onSuccess: (r) =>
                 r.status === "active"
                   ? notify.saved(t("checkOk"))
-                  : notify.warn(t(`help.${r.purpose === "mcp" ? "mcp" : "mail"}`)),
+                  : notify.warn(t(`help.${help(r.purpose)}`)),
               onError: notify.error,
             })
           }
@@ -118,8 +125,12 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
           variant="subtle"
           color="red"
           loading={remove.isPending}
-          onClick={() => {
-            if (!window.confirm(t("disconnectConfirm", { account: c.account }))) return;
+          onClick={async () => {
+            const asked = {
+              message: t("disconnectConfirm", { account: c.account }),
+              confirmLabel: t("disconnect"),
+            };
+            if (!(await confirmAction(asked))) return;
             remove.mutate(c.id, {
               onSuccess: (r) =>
                 r.revoked ? notify.saved(t("disconnected")) : notify.warn(t("notRevoked", { provider })),

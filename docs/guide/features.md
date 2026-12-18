@@ -68,6 +68,12 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+Your own drives sit next to them: Google Drive, OneDrive, Dropbox, a Nextcloud or any WebDAV
+server, and S3 buckets. Connect them in My Bragnan → Drives, then pick one above the files to
+browse, search, open, upload, rename, delete, and copy files into Bragnan or back. Each drive is
+yours alone; an administrator can share one of theirs with a workspace. The assistant reads your
+drives and asks before changing them. ([Drives](../operations/drives.md))
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. Ask for something that
@@ -88,7 +94,12 @@ time; only there, and only you can give it.
 
 Connect mail accounts over IMAP and SMTP, or with Google or Microsoft sign-in. The agent reads,
 sorts and drafts. Sending is a tool like any other: it asks first unless you decide otherwise.
-([Email sign-in](../operations/oauth.md), [ADR-0021](../architecture/adr/0021-email.md))
+([Email accounts](email.md), [Email sign-in](../operations/oauth.md),
+[ADR-0021](../architecture/adr/0021-email.md))
+
+When the administrator has set it up, you also get addresses on your own domain in **My Bragnan →
+My addresses**: a main address, aliases and temporary addresses that stop receiving after a
+while. ([Addresses on your domain](../operations/own-addresses.md))
 
 ## Chat apps
 

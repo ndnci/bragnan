@@ -14,6 +14,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import { isLive, type ActivityGraph, type ActivityRun } from "@/lib/activityGraph";
 import {
   activityKeys,
@@ -295,8 +296,9 @@ function RunHeader({ graph, currency }: { graph: ActivityGraph; currency: string
                 leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
                 disabled={run.cancel_requested}
                 loading={cancel.isPending}
-                onClick={() => {
-                  if (window.confirm(t("confirmStop"))) cancel.mutate(run.id, after);
+                onClick={async () => {
+                  if (await confirmAction({ message: t("confirmStop"), confirmLabel: t("stop") }))
+                    cancel.mutate(run.id, after);
                 }}
               >
                 {t("stop")}

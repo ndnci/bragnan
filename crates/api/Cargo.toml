@@ -29,20 +29,25 @@ bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
 bragnan-automations.workspace = true
 bragnan-files.workspace = true
+bragnan-drives.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
+bragnan-calendar.workspace = true
+jiff.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-platforms.workspace = true
 bragnan-providers.workspace = true
 bragnan-manager.workspace = true
+bragnan-addresses.workspace = true
 bragnan-releases.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
 futures-core.workspace = true
+futures-util.workspace = true
 axum.workspace = true
 axum-extra.workspace = true
 tower.workspace = true
@@ -70,6 +75,8 @@ bragnan-apps = { workspace = true, features = ["fake-registry"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
 bragnan-platforms = { workspace = true, features = ["testing"] }
+bragnan-calendar = { workspace = true, features = ["testing"] }
+bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
 reqwest.workspace = true
 wat.workspace = true
@@ -77,3 +84,4 @@ http-body-util = "0.1"
 aws-lc-rs.workspace = true
 ciborium.workspace = true
 zip.workspace = true
+image.workspace = true

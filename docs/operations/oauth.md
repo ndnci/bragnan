@@ -1,8 +1,8 @@
-# OAuth connections: email at Google and Microsoft, MCP servers
+# OAuth connections: email and calendars at Google and Microsoft, MCP servers
 
 People can let Bragnan work in another service by signing in there, instead of giving it a
-password: their email at Google or Microsoft, and MCP servers that ask for a sign-in. Design:
-ADR-0024.
+password: their email and calendars at Google or Microsoft, and MCP servers that ask for a
+sign-in. Design: ADR-0024; calendars: ADR-0071 and docs/operations/calendars.md.
 
 Each person sees their connections in **My Bragnan → Connected accounts**: the service, the
 account, the permissions granted, what uses it, its state and when it was last used. **Check**
@@ -11,9 +11,12 @@ service to revoke Bragnan's access.
 
 ## Email sign-in with Google or Microsoft
 
-Off until the administrator registers Bragnan as an app at the provider. Then **My Bragnan → Email
-→ Add an account** shows "Sign in with Google" / "Sign in with Microsoft". The account is checked
-(IMAP and SMTP) before it is saved; no password is stored.
+Off until the administrator registers Bragnan as an app at the provider. Then choosing Gmail,
+Outlook.com or Microsoft 365 in **My Bragnan → Email → Add an account** shows "Sign in with
+Google" / "Sign in with Microsoft". Until then these entries say that the sign-in is not set up,
+and administrators read which variables to set. The account is checked (IMAP and SMTP) before it
+is saved; no password is stored. The other providers are listed in
+[Email accounts](../guide/email.md).
 
 The redirect URI to register is always:
 
@@ -53,6 +56,10 @@ BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE=/run/secrets/bragnan/microsoft-oauth-
 BRAGNAN_OAUTH_MICROSOFT_TENANT=common
 ```
 
+The same registration serves the calendar sign-in (**My Bragnan → Calendars**): add the
+calendar scopes listed in docs/operations/calendars.md. Each sign-in asks only for its own
+permissions, so an email connection never holds calendar access and the other way round.
+
 Microsoft offers no revocation endpoint: after **Disconnect**, people should also remove the app
 in their account's security settings. The page tells them.
 
@@ -61,6 +68,11 @@ in their account's security settings. The page tells them.
 `BRAGNAN_OAUTH_<PROVIDER>_AUTH_URL`, `_TOKEN_URL` and `_REVOKE_URL` replace the provider's
 endpoints (for example a test server). Outside production, an `http://` endpoint on the loopback
 is accepted. The client secret may be given directly (`_CLIENT_SECRET`) but a file is better.
+
+## Drives: Google Drive, OneDrive and Dropbox
+
+The same Google and Microsoft apps also sign people in to their drives, with the drive scopes
+added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/operations/drives.md.
 
 ## MCP servers
 
@@ -78,6 +90,7 @@ The outcome of a sign-in is shown when the browser comes back:
 | This sign-in expired or was already used | More than 10 minutes passed, the page was reloaded, or the browser was signed in to Bragnan as someone else. Start again. |
 | Some permissions were not granted | The person unticked a permission. Sign in again and allow all of them. |
 | Signed in, but the mail server refused the access | IMAP (or SMTP AUTH) is turned off for the mailbox. |
+| Signed in, but the calendar service refused the access | The Google Calendar API is not enabled for the project, or the Microsoft 365 account has no mailbox. |
 | Sign-in with this provider is not set up | The provider's client ID is not set. |
 
 A connection that the service stops accepting (password changed, access removed, refresh token

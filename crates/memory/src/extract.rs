@@ -1,4 +1,5 @@
-//! Text extractors: plain text, Markdown, HTML, email (RFC 5322) and PDF.
+//! Text extractors: plain text, Markdown, HTML, email (RFC 5322), PDF, and Word, Excel and
+//! PowerPoint files (see [`crate::office`]).
 //!
 //! Parsers of untrusted documents can crash or blow up; the worker runs [`extract`] in a separate
 //! process with CPU, memory and time limits (see `bragnan-worker extract`). Inputs and outputs are
@@ -22,7 +23,14 @@ pub enum Kind {
     Html,
     Email,
     Pdf,
+    Docx,
+    Xlsx,
+    Pptx,
 }
+
+const DOCX: &str = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+const XLSX: &str = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const PPTX: &str = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
 impl Kind {
     /// From a MIME type, or else from the file name's extension.
@@ -34,6 +42,9 @@ impl Kind {
             "text/html" | "application/xhtml+xml" => Some(Kind::Html),
             "message/rfc822" => Some(Kind::Email),
             "application/pdf" => Some(Kind::Pdf),
+            DOCX => Some(Kind::Docx),
+            XLSX => Some(Kind::Xlsx),
+            PPTX => Some(Kind::Pptx),
             _ => None,
         };
         let ext = file_name
@@ -45,6 +56,9 @@ impl Kind {
             Some("html" | "htm" | "xhtml") => Some(Kind::Html),
             Some("eml") => Some(Kind::Email),
             Some("pdf") => Some(Kind::Pdf),
+            Some("docx") => Some(Kind::Docx),
+            Some("xlsx") => Some(Kind::Xlsx),
+            Some("pptx") => Some(Kind::Pptx),
             _ => None,
         };
         // A precise extension beats a generic text/plain (e.g. notes.md sent as text/plain).
@@ -62,6 +76,9 @@ impl Kind {
             Kind::Html => "text/html",
             Kind::Email => "message/rfc822",
             Kind::Pdf => "application/pdf",
+            Kind::Docx => DOCX,
+            Kind::Xlsx => XLSX,
+            Kind::Pptx => PPTX,
         }
     }
 }
@@ -193,6 +210,20 @@ pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
                 .map_err(|e| ExtractError::Unreadable(e.to_string()))?;
             (text, false, None, json!({}))
         }
+        Kind::Docx => {
+            let (text, title) = crate::office::docx(bytes)?;
+            (text, true, title, json!({ "format": "docx" }))
+        }
+        Kind::Pptx => {
+            let (text, title) = crate::office::pptx(bytes)?;
+            (text, true, title, json!({ "format": "pptx" }))
+        }
+        Kind::Xlsx => (
+            crate::office::xlsx(bytes)?,
+            true,
+            None,
+            json!({ "format": "xlsx" }),
+        ),
     };
     let (text, truncated) = clean(&raw);
     if text.is_empty() {
@@ -279,6 +310,14 @@ mod tests {
             Some(Kind::Email)
         );
         assert_eq!(Kind::detect("image/png", Some("a.png")), None);
+        assert_eq!(
+            Kind::detect("application/octet-stream", Some("Handbook.DOCX")),
+            Some(Kind::Docx)
+        );
+        assert_eq!(Kind::detect(XLSX, None), Some(Kind::Xlsx));
+        assert_eq!(Kind::detect("", Some("deck.pptx")), Some(Kind::Pptx));
+        // Legacy binary formats are not read.
+        assert_eq!(Kind::detect("application/msword", Some("old.doc")), None);
     }
 
     #[test]

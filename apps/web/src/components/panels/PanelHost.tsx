@@ -13,6 +13,7 @@ import { useFormOpen } from "../FormModal";
 // Heavy modules are loaded only when their panel opens.
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
 const TasksPanel = dynamic(() => import("./TasksPanel"));
+const CalendarPanel = dynamic(() => import("./CalendarPanel"));
 const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
 const FilesPanel = dynamic(() => import("./FilesPanel"));
 const ActivityPanel = dynamic(() => import("./ActivityPanel"));
@@ -27,6 +28,7 @@ const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   memory: MemoryPanel,
   tasks: TasksPanel,
+  calendar: CalendarPanel,
   automations: AutomationsPanel,
   files: FilesPanel,
   activity: ActivityPanel,

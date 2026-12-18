@@ -128,6 +128,30 @@ pub fn router(state: AppState) -> Router {
         .route("/mail/accounts/oauth", post(routes::mail::start_oauth))
         .route("/mail/accounts/{id}/test", post(routes::mail::test))
         .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
+        .route(
+            "/calendar/accounts",
+            get(routes::calendar::list).post(routes::calendar::create),
+        )
+        .route("/calendar/accounts/oauth", post(routes::calendar::start_oauth))
+        .route(
+            "/calendar/accounts/{id}",
+            axum::routing::patch(routes::calendar::update).delete(routes::calendar::delete),
+        )
+        .route("/calendar/accounts/{id}/sync", post(routes::calendar::sync_now))
+        .route(
+            "/calendar/calendars/{id}",
+            axum::routing::patch(routes::calendar::update_calendar),
+        )
+        .route(
+            "/calendar/events",
+            get(routes::calendar::events).post(routes::calendar::create_event),
+        )
+        .route(
+            "/calendar/events/{id}",
+            get(routes::calendar::get_event)
+                .patch(routes::calendar::update_event)
+                .delete(routes::calendar::delete_event),
+        )
         .route("/chats", get(routes::chats::list))
         .route("/chats/codes", post(routes::chats::create_code))
         .route(
@@ -218,6 +242,19 @@ pub fn router(state: AppState) -> Router {
             "/admin/updates/checks",
             axum::routing::put(routes::updates::set_checks),
         )
+        .route("/admin/addresses", get(routes::addresses::admin_view))
+        .route("/admin/addresses/domain", post(routes::addresses::set_up_domain))
+        .route("/admin/addresses/check", post(routes::addresses::check_domain))
+        .route(
+            "/me/addresses",
+            get(routes::addresses::mine).post(routes::addresses::create),
+        )
+        .route("/me/addresses/{id}", delete(routes::addresses::remove))
+        .route(
+            "/me/addresses/messages",
+            get(routes::addresses::messages).post(routes::addresses::send),
+        )
+        .route("/me/addresses/messages/{id}", get(routes::addresses::message))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/jobs", post(routes::server::start_job))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
@@ -268,7 +305,25 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/me/two-factor/disable", post(routes::two_factor::disable))
         .route("/workspaces", post(routes::workspaces::create))
+        .route("/me/avatar", put(routes::avatars::set_avatar))
+        .route("/users/{id}/picture", get(routes::avatars::user_picture))
+        .route(
+            "/workspaces/{id}",
+            axum::routing::patch(routes::avatars::update_workspace),
+        )
+        .route("/workspaces/{id}/icon", put(routes::avatars::set_workspace_icon))
         .route("/workspaces/{id}/members", get(routes::invitations::members))
+        .route("/workspaces/{id}/knowledge", get(routes::team::list))
+        .route("/workspaces/{id}/knowledge/search", get(routes::team::search))
+        .route(
+            "/workspaces/{id}/knowledge/{source_id}",
+            delete(routes::team::remove),
+        )
+        .route("/admin/users", get(routes::team::accounts))
+        .route("/admin/users/{id}/deactivate", post(routes::team::deactivate))
+        .route("/admin/users/{id}/reactivate", post(routes::team::reactivate))
+        .route("/admin/audit", get(routes::team::audit_log))
+        .route("/admin/audit/actions", get(routes::team::audit_actions))
         .route(
             "/workspaces/{id}/members/{user_id}",
             axum::routing::patch(routes::invitations::set_role).delete(routes::invitations::remove),
@@ -580,6 +635,28 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route("/drives", get(routes::drives::list))
+        .route("/drives/webdav", post(routes::drives::add_webdav))
+        .route("/drives/s3", post(routes::drives::add_s3))
+        .route("/drives/oauth", post(routes::drives::sign_in))
+        .route(
+            "/drives/{id}",
+            axum::routing::patch(routes::drives::update).delete(routes::drives::delete),
+        )
+        .route("/drives/{id}/test", post(routes::drives::test))
+        .route(
+            "/drives/{id}/items",
+            get(routes::drives::items).delete(routes::drives::delete_item),
+        )
+        .route("/drives/{id}/search", get(routes::drives::search))
+        .route("/drives/{id}/content", get(routes::drives::content))
+        .route("/drives/{id}/rename", post(routes::drives::rename))
+        .route("/drives/{id}/import", post(routes::drives::import))
+        .route("/drives/{id}/export", post(routes::drives::export))
+        .route(
+            "/drives/{id}/shares",
+            get(routes::drives::shares).put(routes::drives::set_shares),
+        )
         .route("/files", get(routes::files::list))
         .route("/files/usage", get(routes::files::usage))
         .route(
@@ -742,10 +819,16 @@ pub fn router(state: AppState) -> Router {
     // Documents, memory imports and recordings are larger than ordinary requests.
     let large = Router::new()
         .route("/memory/sources/upload", post(routes::memory::upload_source))
+        .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
         .route("/voice/transcribe", post(routes::voice::transcribe))
+        // Incoming mail for Relaynest (ADR-0074), as large as Relaynest accepts.
+        .route(
+            "/relaynest/api/webhooks/{*rest}",
+            post(routes::addresses::webhook),
+        )
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(
@@ -756,6 +839,7 @@ pub fn router(state: AppState) -> Router {
     // File uploads are streamed to a staging file that enforces BRAGNAN_MAX_UPLOAD_MB itself.
     let uploads = Router::new()
         .route("/files/upload", post(routes::files::upload))
+        .route("/drives/{id}/upload", post(routes::drives::upload))
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
@@ -765,6 +849,23 @@ pub fn router(state: AppState) -> Router {
             Duration::from_secs(3600),
         ));
     let api = api.merge(uploads);
+
+    // Avatars and workspace pictures: read whole (they are small), then re-encoded.
+    let pictures = Router::new()
+        .route("/me/picture", put(routes::avatars::set_my_picture))
+        .route(
+            "/workspaces/{id}/picture",
+            get(routes::avatars::workspace_picture).put(routes::avatars::set_workspace_picture),
+        )
+        .layer(axum::extract::DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(
+            bragnan_files::picture::MAX_UPLOAD_BYTES,
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(120),
+        ));
+    let api = api.merge(pictures);
 
     // Imports from other agents (ADR-0055): archives are streamed like file uploads, and a run
     // copies many files, so both may take long.

@@ -1,7 +1,8 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
 # Optional, each with its profile: Caddy in front with automatic HTTPS (`tls`, needs
 # BRAGNAN_DOMAIN), the code sandbox (`sandbox`, docs/operations/sandbox.md), the voice service
-# (`voice`, docs/operations/voice.md), the antivirus (`antivirus`) and the manager, which updates,
+# (`voice`, docs/operations/voice.md), the antivirus (`antivirus`), Relaynest for addresses on the
+# instance's domain (`relaynest`, docs/operations/own-addresses.md) and the manager, which updates,
 # backs up and turns these parts on from the interface (`manager`, docs/operations/manager.md).
 #
 # Layout of the deployment directory (the installer creates it):
@@ -9,6 +10,7 @@
 #   .env                                 values below; mode 600, never committed
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
 #   manager/                             the manager's token, and what its last jobs said
+#   relaynest/                           Relaynest's own secrets and API token (owned by 1000)
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
 #                                        sandbox, voice and manager tokens)
@@ -113,6 +115,32 @@ x-server-env: &server-env
   # without it updates, backups and optional parts are handled with install.sh.
   BRAGNAN_MANAGER_URL: ${BRAGNAN_MANAGER_URL:-}
   BRAGNAN_MANAGER_TOKEN_FILE: ${BRAGNAN_MANAGER_TOKEN_FILE:-}
+  # Relaynest (docs/operations/own-addresses.md, ADR-0074): http://relaynest-api:3333 with
+  # `--profile relaynest`; without it people have no address on the instance's domain.
+  BRAGNAN_RELAYNEST_URL: ${BRAGNAN_RELAYNEST_URL:-}
+  BRAGNAN_RELAYNEST_TOKEN_FILE: ${BRAGNAN_RELAYNEST_TOKEN_FILE:-}
+
+x-relaynest-env: &relaynest-env
+  NODE_ENV: production
+  TZ: UTC
+  LOG_LEVEL: info
+  APP_URL: http://relaynest-api:3333
+  # Mail providers post incoming mail to <PUBLIC_URL>/api/webhooks/…: Bragnan's API passes what
+  # arrives under /api/v1/relaynest/api/webhooks/ on to Relaynest, and nothing else.
+  PUBLIC_URL: ${BRAGNAN_PUBLIC_URL:?set BRAGNAN_PUBLIC_URL in .env}/api/v1/relaynest
+  RELAYNEST_SECRETS_FILE: /bootstrap/relaynest.env
+  DB_HOST: relaynest-postgres
+  DB_PORT: 5432
+  DB_USER: relaynest
+  DB_PASSWORD: ${RELAYNEST_DB_PASSWORD:-}
+  DB_DATABASE: relaynest
+  REDIS_HOST: relaynest-redis
+  REDIS_PORT: 6379
+  SESSION_DRIVER: redis
+  LIMITER_STORE: redis
+  STORAGE_LOCAL_DIR: /data/storage
+  SIGNUP_MODE: closed
+  ALLOW_PRIVATE_NETWORK_TARGETS: "false"
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -321,6 +349,98 @@ services:
     mem_limit: ${BRAGNAN_ANTIVIRUS_MEMORY:-3g}
     pids_limit: 256
 
+  # Relaynest (ADR-0074): addresses on the instance's own domain, sent through a mail provider an
+  # administrator chooses. Only its API and its worker, without its web interface; Bragnan drives
+  # it through the API with the token in secrets/relaynest.token. Its database and Redis are its
+  # own, on a network nothing else joins. About 300 MB at rest, 600 MB at the peak of a small load.
+  relaynest-postgres:
+    profiles: [relaynest]
+    image: postgres:18-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: relaynest
+      POSTGRES_PASSWORD: ${RELAYNEST_DB_PASSWORD:-}
+      POSTGRES_DB: relaynest
+    volumes:
+      - relaynest_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relaynest -d relaynest"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [relaynest]
+    mem_limit: 192m
+    pids_limit: 128
+
+  relaynest-redis:
+    profiles: [relaynest]
+    image: redis:8-alpine
+    restart: unless-stopped
+    logging: *logging
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - relaynest_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [relaynest]
+    mem_limit: 64m
+    pids_limit: 64
+
+  relaynest-api:
+    profiles: [relaynest]
+    image: ${RELAYNEST_IMAGE:-ghcr.io/ndnci/relaynest-api:1.2.0}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      <<: *relaynest-env
+      RUN_MIGRATIONS: "true"
+      # The account Bragnan acts as, created at the first start with the token the installer wrote.
+      RELAYNEST_BOOTSTRAP_EMAIL: owner@relaynest.internal
+      RELAYNEST_BOOTSTRAP_PASSWORD_FILE: /bootstrap/password
+      RELAYNEST_BOOTSTRAP_TOKEN_FILE: /bootstrap/token
+    volumes:
+      - relaynest_storage:/data/storage
+      - ./relaynest:/bootstrap
+    depends_on:
+      relaynest-postgres: { condition: service_healthy }
+      relaynest-redis: { condition: service_healthy }
+    # relaynest: its database; internal: Bragnan's API; egress: the mail provider.
+    networks: [relaynest, internal, egress]
+    mem_limit: 384m
+    pids_limit: 256
+
+  relaynest-worker:
+    profiles: [relaynest]
+    image: ${RELAYNEST_IMAGE:-ghcr.io/ndnci/relaynest-api:1.2.0}
+    restart: unless-stopped
+    logging: *logging
+    environment: *relaynest-env
+    command: ["node", "ace.js", "relaynest:worker"]
+    volumes:
+      - relaynest_storage:/data/storage
+      - ./relaynest:/bootstrap:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const s=require('fs').statSync('/tmp/relaynest-worker-heartbeat');process.exit(Date.now()-s.mtimeMs<60000?0:1)",
+        ]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    depends_on:
+      relaynest-api: { condition: service_healthy }
+    networks: [relaynest, egress]
+    mem_limit: 384m
+    pids_limit: 256
+
   caddy:
     profiles: [tls]
     image: caddy:2.10
@@ -348,11 +468,17 @@ networks:
   egress: {}
   # Published services.
   edge: {}
+  # Relaynest's database and Redis, and only Relaynest.
+  relaynest:
+    internal: true
 
 volumes:
   pgdata:
   objects:
   voice_models:
   antivirus:
+  relaynest_pgdata:
+  relaynest_redis:
+  relaynest_storage:
   caddy_data:
   caddy_config:

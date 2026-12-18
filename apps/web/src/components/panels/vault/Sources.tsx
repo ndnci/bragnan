@@ -12,6 +12,7 @@ import {
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useConnectVaultSource,
   useDisconnectVaultSource,
@@ -201,9 +202,12 @@ function SourceRow({ source }: { source: VaultSource }) {
           color="red"
           loading={disconnect.isPending}
           leftSection={<IconTrash size={14} aria-hidden="true" />}
-          onClick={() => {
-            if (window.confirm(t("confirmDisconnect", { name: source.name })))
-              disconnect.mutate(source.id, { onError: (e) => notify.error(e) });
+          onClick={async () => {
+            const asked = {
+              message: t("confirmDisconnect", { name: source.name }),
+              confirmLabel: t("disconnect"),
+            };
+            if (await confirmAction(asked)) disconnect.mutate(source.id, { onError: (e) => notify.error(e) });
           }}
         >
           {t("disconnect")}

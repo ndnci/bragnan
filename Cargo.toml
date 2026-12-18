@@ -33,6 +33,7 @@ bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
 bragnan-storage = { path = "crates/storage" }
 bragnan-files = { path = "crates/files" }
+bragnan-drives = { path = "crates/drives" }
 bragnan-providers = { path = "crates/providers" }
 bragnan-memory = { path = "crates/memory" }
 bragnan-evals = { path = "crates/evals" }
@@ -47,7 +48,9 @@ bragnan-oauth = { path = "crates/oauth" }
 bragnan-sandbox = { path = "crates/sandbox" }
 bragnan-releases = { path = "crates/releases" }
 bragnan-manager = { path = "crates/manager" }
+bragnan-addresses = { path = "crates/addresses" }
 bragnan-platforms = { path = "crates/platforms" }
+bragnan-calendar = { path = "crates/calendar" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
@@ -71,6 +74,9 @@ http-body-util = "0.1"
 tar = { version = "0.4", default-features = false }
 # Imports from other agents (ADR-0055) also read .tar.gz archives.
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+# Avatars and workspace pictures (ADR-0067): PNG, JPEG and WebP are decoded and re-encoded in
+# memory-safe Rust, without the formats nobody needs for a small square picture.
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
 
 # Data
 serde = { version = "1.0", features = ["derive"] }
@@ -113,8 +119,8 @@ jiff = { version = "1.1", features = ["tzdb-bundle-always"] }
 
 # Apps: WebAssembly sandbox (no component model needed by the app ABI; WASI preview 1 for std
 # programs) and each app's own SQLite database (bundled SQLite, nothing from the host system).
-wasmtime = { version = "51", default-features = false, features = ["cranelift", "runtime", "async", "std", "wat", "parallel-compilation", "anyhow"] }
-wasmtime-wasi = { version = "51", default-features = false, features = ["p1"] }
+wasmtime = { version = "51.0.2", default-features = false, features = ["cranelift", "runtime", "async", "std", "wat", "parallel-compilation", "anyhow"] }
+wasmtime-wasi = { version = "51.0.2", default-features = false, features = ["p1"] }
 # Tests write app modules in the WebAssembly text format.
 wat = "1"
 rusqlite = { version = "0.43", features = ["bundled", "limits", "hooks", "backup"] }

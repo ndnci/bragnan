@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
-import { IconCopy, IconLogout2, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
+import { IconCopy, IconLogout2, IconPencil, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import {
@@ -19,25 +19,32 @@ import {
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { InfoBadge, SubmitButton } from "../Explain";
+import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
+import { Avatar } from "../Avatar";
+import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
+import { WorkspaceForm } from "./WorkspaceForm";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const ROLES = ["admin", "member", "viewer"] as const;
 const card = "flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4";
 
-type Workspace = { id: string; kind: string; name: string; role: string };
-const manages = (w: Workspace) => w.role === "owner" || w.role === "admin";
+type Workspace = WorkspaceLook;
 
-/** People (B-012): shared workspaces, their members and roles, and invitations. */
+/**
+ * People (B-012): the personal workspace and the shared ones, their names, icons, members and
+ * roles, and invitations.
+ */
 export function PeopleSettings() {
   const { data: me } = useMe();
   if (!me) return <PanelSkeleton />;
   const shared = me.workspaces.filter((w) => w.kind !== "personal");
+  const personal = me.workspaces.find((w) => w.kind === "personal");
   return (
     <div className="flex flex-col gap-4">
       <ForMe />
-      <Spaces shared={shared} me={me.user.id} />
+      <Spaces personal={personal} shared={shared} me={me.user.id} />
       <Invitations shared={shared.filter(manages)} instanceAdmin={me.user.is_instance_admin} />
     </div>
   );
@@ -101,7 +108,7 @@ function ForMe() {
   );
 }
 
-function Spaces({ shared, me }: { shared: Workspace[]; me: string }) {
+function Spaces({ personal, shared, me }: { personal?: Workspace; shared: Workspace[]; me: string }) {
   const t = useTranslations("people");
   const [creating, setCreating] = useState(false);
   return (
@@ -119,6 +126,7 @@ function Spaces({ shared, me }: { shared: Workspace[]; me: string }) {
         </Button>
       }
     >
+      {personal && <Space workspace={personal} me={me} />}
       {shared.length === 0 ? (
         <Empty>{t("noSpaces")}</Empty>
       ) : (
@@ -187,8 +195,13 @@ function NewSpace({ onDone }: { onDone: () => void }) {
 function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   const t = useTranslations("people");
   const tc = useTranslations();
+  const tw = useTranslations("workspaces");
+  const label = useWorkspaceLabel();
   const notify = useNotify();
-  const members = useWorkspaceMembers(workspace.id);
+  const [editing, setEditing] = useState(false);
+  const name = label(workspace);
+  const personal = workspace.kind === "personal";
+  const members = useWorkspaceMembers(personal ? "" : workspace.id);
   const setRole = useSetMemberRole(workspace.id);
   const remove = useRemoveMember(workspace.id);
   const canManage = manages(workspace);
@@ -198,41 +211,56 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
     label: t(`roles.${r}`),
   }));
   const failed = (e: unknown) => notify.warn(Object.values(fieldErrors(e, tc))[0] ?? errorMessage(e, tc));
+  const kind = workspace.kind as "personal" | "family" | "team";
 
   return (
     <div
       className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3"
       role="group"
-      aria-label={workspace.name}
+      aria-label={name}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-semibold">{workspace.name}</span>
-        <InfoBadge
-          info={t(`kindsInfo.${workspace.kind as "family" | "team"}`)}
-          variant="light"
-          color="gray"
-          size="sm"
-        >
-          {t(`kinds.${workspace.kind as "family" | "team"}`)}
+        <WorkspaceIcon workspace={workspace} size={28} />
+        <span className="min-w-0 truncate text-sm font-semibold">{name}</span>
+        <InfoBadge info={t(`kindsInfo.${kind}`)} variant="light" color="gray" size="sm">
+          {t(`kinds.${kind}`)}
         </InfoBadge>
-        <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
+        {!personal && (
+          <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
+        )}
+        <DisabledReason className="ml-auto inline-flex" reason={canManage ? null : tw("onlyManagers")}>
+          <Button
+            size="compact-xs"
+            variant="subtle"
+            color="gray"
+            leftSection={<IconPencil size={14} aria-hidden="true" />}
+            aria-label={tw("editWho", { name })}
+            disabled={!canManage}
+            onClick={() => setEditing(true)}
+          >
+            {tw("edit")}
+          </Button>
+        </DisabledReason>
       </div>
-      {members.isLoading ? (
+      <FormModal opened={editing} onClose={() => setEditing(false)} title={tw("editWho", { name })} size="md">
+        <WorkspaceForm workspace={workspace} onDone={() => setEditing(false)} />
+      </FormModal>
+      {personal ? null : members.isLoading ? (
         <Loader size="xs" />
       ) : (
-        <ul
-          className="m-0 flex list-none flex-col gap-1 p-0"
-          aria-label={t("members", { name: workspace.name })}
-        >
+        <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("members", { name })}>
           {members.data?.map((m) => {
             const self = m.user_id === me;
             // Admins manage members and viewers; only owners touch other owners and admins' roles above theirs.
             const editable = canManage && !self && (isOwner || m.role !== "owner");
             return (
               <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-2 py-1">
-                <span className="min-w-0 text-sm">
-                  <span className="font-medium">{m.display_name}</span>{" "}
-                  <span className="break-all text-muted">{m.email}</span>
+                <span className="flex min-w-0 items-center gap-2 text-sm">
+                  <Avatar name={m.display_name} avatar={m.avatar} size={28} />
+                  <span className="min-w-0">
+                    <span className="font-medium">{m.display_name}</span>{" "}
+                    <span className="break-all text-muted">{m.email}</span>
+                  </span>
                 </span>
                 <span className="flex items-center gap-2">
                   {editable ? (
@@ -265,7 +293,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                       leftSection={<IconLogout2 size={14} aria-hidden="true" />}
                       onClick={() =>
                         remove.mutate(m.user_id, {
-                          onSuccess: () => notify.saved(t("left", { place: workspace.name })),
+                          onSuccess: () => notify.saved(t("left", { place: name })),
                           onError: failed,
                         })
                       }

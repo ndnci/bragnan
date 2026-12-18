@@ -1,0 +1,182 @@
+//! Small square pictures: the avatar of a person, the icon of a workspace (ADR-0067).
+//!
+//! What a person uploads is never served as it came. Its type is read from its bytes (PNG, JPEG
+//! or WebP: never SVG, which can carry scripts), it is decoded within limits, turned upright,
+//! cropped to a centred square, scaled down to at most [`SIDE`] pixels and encoded again: JPEG
+//! when it is opaque, PNG when it has transparency. Whatever else the file held (metadata such
+//! as the place a photo was taken, extra chunks, a second payload) is gone.
+
+use std::io::Cursor;
+
+use bragnan_core::error::Error;
+use image::{
+    DynamicImage, ImageDecoder, ImageError, ImageFormat, ImageReader, Limits,
+    codecs::{jpeg::JpegEncoder, png::PngEncoder},
+    imageops::FilterType,
+    metadata::Orientation,
+};
+
+use crate::sniff;
+
+/// The largest file accepted (a photo straight from a phone fits).
+pub const MAX_UPLOAD_BYTES: usize = 10 * 1024 * 1024;
+/// The side of the stored square, in pixels: sharp at 96 px on a screen of density 2.
+pub const SIDE: u32 = 256;
+/// Wider or taller pictures are refused before they are decoded.
+const MAX_DIMENSION: u32 = 12_000;
+/// What decoding may allocate.
+const MAX_ALLOC: u64 = 256 * 1024 * 1024;
+/// Pictures larger than this are first reduced quickly, then scaled finely.
+const ROUGH_SIDE: u32 = 1024;
+const JPEG_QUALITY: u8 = 88;
+
+/// A picture ready to store and serve.
+#[derive(Debug, Clone)]
+pub struct Picture {
+    /// `image/png` or `image/jpeg`.
+    pub content_type: &'static str,
+    pub bytes: Vec<u8>,
+}
+
+fn refused(code: &str) -> Error {
+    Error::field("picture", code)
+}
+
+fn decode_error(e: &ImageError) -> Error {
+    match e {
+        ImageError::Limits(_) => refused("too_large"),
+        _ => refused("unreadable"),
+    }
+}
+
+/// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a
+/// blocking thread.
+pub fn normalize(raw: &[u8]) -> Result<Picture, Error> {
+    if raw.len() > MAX_UPLOAD_BYTES {
+        return Err(refused("too_large"));
+    }
+    let format = match sniff::sniff(raw, "") {
+        "image/png" => ImageFormat::Png,
+        "image/jpeg" => ImageFormat::Jpeg,
+        "image/webp" => ImageFormat::WebP,
+        _ => return Err(refused("not_image")),
+    };
+    let mut reader = ImageReader::with_format(Cursor::new(raw), format);
+    let mut limits = Limits::default();
+    limits.max_image_width = Some(MAX_DIMENSION);
+    limits.max_image_height = Some(MAX_DIMENSION);
+    limits.max_alloc = Some(MAX_ALLOC);
+    reader.limits(limits);
+    let mut decoder = reader.into_decoder().map_err(|e| decode_error(&e))?;
+    let orientation = decoder.orientation().unwrap_or(Orientation::NoTransforms);
+    let mut img = DynamicImage::from_decoder(decoder).map_err(|e| decode_error(&e))?;
+    img.apply_orientation(orientation);
+
+    let side = img.width().min(img.height());
+    if side == 0 {
+        return Err(refused("unreadable"));
+    }
+    let mut square = img.crop_imm((img.width() - side) / 2, (img.height() - side) / 2, side, side);
+    if side > ROUGH_SIDE {
+        square = square.thumbnail_exact(ROUGH_SIDE, ROUGH_SIDE);
+    }
+    let target = side.min(SIDE);
+    let square = square.resize_exact(target, target, FilterType::Lanczos3);
+
+    let rgba = square.to_rgba8();
+    let opaque = rgba.pixels().all(|p| p[3] == u8::MAX);
+    let mut bytes = Vec::new();
+    let content_type = if opaque {
+        DynamicImage::ImageRgb8(square.to_rgb8())
+            .write_with_encoder(JpegEncoder::new_with_quality(&mut bytes, JPEG_QUALITY))
+            .map_err(|_| refused("unreadable"))?;
+        "image/jpeg"
+    } else {
+        DynamicImage::ImageRgba8(rgba)
+            .write_with_encoder(PngEncoder::new(&mut bytes))
+            .map_err(|_| refused("unreadable"))?;
+        "image/png"
+    };
+    Ok(Picture { content_type, bytes })
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use image::{Rgb, RgbImage, Rgba, RgbaImage};
+
+    fn encode(img: DynamicImage, format: ImageFormat) -> Vec<u8> {
+        let mut out = Cursor::new(Vec::new());
+        img.write_to(&mut out, format).unwrap();
+        out.into_inner()
+    }
+
+    fn code(e: &Error) -> String {
+        e.fields.first().map(|f| f.code.clone()).unwrap_or_default()
+    }
+
+    fn decoded(p: &Picture) -> DynamicImage {
+        image::load_from_memory(&p.bytes).unwrap()
+    }
+
+    #[test]
+    fn a_photo_becomes_a_small_upright_square_jpeg() {
+        let photo = RgbImage::from_fn(900, 600, |x, _| Rgb([(x % 256) as u8, 120, 40]));
+        for format in [ImageFormat::Png, ImageFormat::Jpeg, ImageFormat::WebP] {
+            let p = normalize(&encode(DynamicImage::ImageRgb8(photo.clone()), format)).unwrap();
+            assert_eq!(p.content_type, "image/jpeg", "{format:?}");
+            assert!(p.bytes.starts_with(b"\xff\xd8\xff"));
+            let img = decoded(&p);
+            assert_eq!((img.width(), img.height()), (SIDE, SIDE));
+        }
+    }
+
+    #[test]
+    fn transparency_is_kept_in_a_png_and_small_pictures_are_not_enlarged() {
+        let logo = RgbaImage::from_fn(64, 80, |x, _| Rgba([200, 30, 90, if x < 32 { 0 } else { 255 }]));
+        let p = normalize(&encode(DynamicImage::ImageRgba8(logo), ImageFormat::Png)).unwrap();
+        assert_eq!(p.content_type, "image/png");
+        let img = decoded(&p);
+        assert_eq!((img.width(), img.height()), (64, 64));
+        assert!(img.to_rgba8().pixels().any(|px| px[3] == 0));
+    }
+
+    #[test]
+    fn only_png_jpeg_and_webp_are_accepted() {
+        let svg = br#"<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>"#;
+        assert_eq!(code(&normalize(svg).unwrap_err()), "not_image");
+        assert_eq!(
+            code(&normalize(b"GIF89a\x01\x00\x01\x00").unwrap_err()),
+            "not_image"
+        );
+        assert_eq!(code(&normalize(b"").unwrap_err()), "not_image");
+        // A PNG signature in front of something else.
+        let mut fake = b"\x89PNG\r\n\x1a\n".to_vec();
+        fake.extend_from_slice(b"<script>alert(1)</script>");
+        assert_eq!(code(&normalize(&fake).unwrap_err()), "unreadable");
+    }
+
+    #[test]
+    fn a_cut_file_and_a_huge_picture_are_refused() {
+        let photo = RgbImage::from_pixel(300, 300, Rgb([10, 20, 30]));
+        let png = encode(DynamicImage::ImageRgb8(photo), ImageFormat::Png);
+        assert_eq!(code(&normalize(&png[..png.len() / 2]).unwrap_err()), "unreadable");
+        // Small on disk, far too wide once decoded.
+        let wide = RgbImage::from_pixel(MAX_DIMENSION + 1, 1, Rgb([0, 0, 0]));
+        let png = encode(DynamicImage::ImageRgb8(wide), ImageFormat::Png);
+        assert_eq!(code(&normalize(&png).unwrap_err()), "too_large");
+        let big = vec![0u8; MAX_UPLOAD_BYTES + 1];
+        assert_eq!(code(&normalize(&big).unwrap_err()), "too_large");
+    }
+
+    #[test]
+    fn what_the_file_carried_besides_the_picture_is_dropped() {
+        let photo = RgbImage::from_pixel(40, 40, Rgb([10, 20, 30]));
+        let mut png = encode(DynamicImage::ImageRgb8(photo), ImageFormat::Png);
+        // Bytes after the end of the PNG (a classic way to smuggle a second file).
+        png.extend_from_slice(b"PK\x03\x04 hidden archive");
+        let p = normalize(&png).unwrap();
+        assert!(!p.bytes.windows(6).any(|w| w == b"hidden"));
+    }
+}

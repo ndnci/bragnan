@@ -1,0 +1,50 @@
+# Your profile and your spaces
+
+## Your picture
+
+Everyone on an instance is shown by a small round picture: in the menu of the avatar, in the
+lists of members of a space, next to the people a secret is shared with. Choose yours in
+**My Bragnan → Profile → Change picture**:
+
+- **Upload a photo**: a PNG, JPEG or WebP file of 10 MB at most. Bragnan crops it to a centred
+  square, turns it upright, scales it down and saves a new copy: what the file carried besides
+  the picture (the place a photo was taken, for example) is not kept. SVG files are refused.
+- **A drawn avatar**, if you prefer not to show a photo: ten of them, five feminine and five
+  masculine, with different skin tones and hair colours.
+- **Your initials**, the first letters of your name, until you choose something else.
+
+Only you change your picture. Your photo is seen by you and by the people you share a space with;
+someone who shares no space with you never receives it.
+
+## Your spaces
+
+A space holds files and secrets. Everyone has a personal space that only they see, and
+can create shared spaces for a family or a team (**My Bragnan → People**). The same page lists your
+personal space first, then the shared ones with their members and roles.
+
+### A name and an icon
+
+The owners and administrators of a space choose its name and its icon with **Edit**; other members
+see the button turned off, with the reason. An icon is either:
+
+- the first letter of the name, or one of 24 symbols (a house, a briefcase, a rocket…), in one of
+  ten colours that read well in the light and the dark theme;
+- or a picture, uploaded like a photo above. Its members see it, nobody else.
+
+Your personal space is called **Personal** in your language until you rename it; from then on it
+shows the name you gave it. Renaming it back to "Personal" brings the translated name back.
+
+### Switching spaces
+
+When you are in more than one space, the menu of the avatar lists them under **Spaces**. The one
+you choose is the one **Files** opens, and new secrets go there when you can write in it. The
+choice is kept on the device, so a phone and a computer can each have their own.
+
+## For developers
+
+The API is in the `profile` and `workspaces` groups of the [endpoints](/reference/api-endpoints):
+`PUT /api/v1/me/avatar` (a drawn avatar or the initials), `PUT /api/v1/me/picture` (the raw file
+as the body), `PATCH /api/v1/workspaces/{id}` (the name), `PUT /api/v1/workspaces/{id}/icon` and
+`PUT /api/v1/workspaces/{id}/picture`. `GET /api/v1/me` returns the `avatar` of the person and the
+`icon` and `default_name` of each space. Pictures are read from the `picture_url` given there; the
+address changes when the picture does. The decisions behind this are in ADR-0067.

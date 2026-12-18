@@ -132,6 +132,16 @@ pub struct Config {
     /// Origins (`scheme://host:port`) on private networks that MCP servers people add may use,
     /// also over HTTP (`BRAGNAN_MCP_PRIVATE`, comma-separated). Other servers must be public HTTPS.
     pub mcp_private: Vec<String>,
+    /// Origins (`scheme://host:port`) on private networks that calendar accounts (CalDAV servers,
+    /// ICS links) may use, also over HTTP (`BRAGNAN_CALENDAR_PRIVATE`, comma-separated). Other
+    /// addresses must be public HTTPS (ADR-0071).
+    pub calendar_private: Vec<String>,
+    /// The Google Calendar API (`BRAGNAN_CALENDAR_GOOGLE_API_URL`, default
+    /// `https://www.googleapis.com`) and Microsoft Graph (`BRAGNAN_CALENDAR_GRAPH_API_URL`, default
+    /// `https://graph.microsoft.com`): overridable for tests and proxies, HTTPS or loopback HTTP
+    /// outside production.
+    pub calendar_google_api: String,
+    pub calendar_graph_api: String,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -140,12 +150,26 @@ pub struct Config {
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
     pub oauth_microsoft: Option<OAuthAppConfig>,
+    /// The OAuth app registered at Dropbox, for personal drives (ADR-0072).
+    pub oauth_dropbox: Option<OAuthAppConfig>,
+    /// Google Drive sign-ins ask for the whole drive (`BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS=full`,
+    /// a restricted scope) instead of only the files Bragnan created or was given (`file`, the
+    /// default).
+    pub google_drive_full: bool,
+    /// Where the drive services' APIs are (ADR-0072).
+    pub drive_apis: DriveApis,
     /// The code sandbox controller (X-003, ADR-0025); code tools are off while
     /// `BRAGNAN_SANDBOX_URL` is unset.
     pub sandbox: Option<SandboxConfig>,
     /// The manager (ADR-0063): updates, backups and optional parts from the interface, where the
     /// installer put it (`BRAGNAN_MANAGER_URL`).
     pub manager: Option<ManagerConfig>,
+    /// Relaynest, which gives people addresses on the instance's own domain (ADR-0074), when the
+    /// installer added it (`BRAGNAN_RELAYNEST_URL`).
+    pub relaynest: Option<RelaynestConfig>,
+    /// Where DNS records are looked up to check a mail domain (`BRAGNAN_DNS_JSON_URL`, a DNS over
+    /// HTTPS JSON endpoint; Cloudflare's by default). Lookups go through the egress guard.
+    pub dns_json_url: String,
     /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
     /// not ask for any.
     pub backups_by_host: bool,
@@ -205,6 +229,19 @@ pub struct ManagerConfig {
     pub token: Secret<String>,
 }
 
+/// Relaynest (ADR-0074), a service beside the server on the internal network, driven through its
+/// API with the token the installer gave it.
+#[derive(Debug, Clone)]
+pub struct RelaynestConfig {
+    /// `BRAGNAN_RELAYNEST_URL`, for example `http://relaynest-api:3333`.
+    pub url: String,
+    /// Relaynest's API token (`BRAGNAN_RELAYNEST_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+}
+
+/// Cloudflare's DNS over HTTPS endpoint, which answers in JSON.
+pub const DNS_JSON_URL: &str = "https://cloudflare-dns.com/dns-query";
+
 /// Where the worker asks for code runs. The controller is a separate service, usually on the
 /// internal network; plain HTTP is accepted for that reason.
 #[derive(Debug, Clone)]
@@ -250,6 +287,32 @@ pub struct OAuthAppConfig {
     pub auth_url: String,
     pub token_url: String,
     pub revoke_url: Option<String>,
+}
+
+/// The addresses of the drive services' APIs (ADR-0072). The defaults are the services' own;
+/// `BRAGNAN_DRIVES_<SERVICE>_URL` overrides one for tests and proxies (HTTPS, or HTTP on loopback
+/// outside production).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DriveApis {
+    /// `https://www.googleapis.com` (`/drive/v3`, `/upload/drive/v3`).
+    pub google: String,
+    /// `https://graph.microsoft.com/v1.0`.
+    pub microsoft: String,
+    /// `https://api.dropboxapi.com`.
+    pub dropbox: String,
+    /// `https://content.dropboxapi.com` (downloads and uploads).
+    pub dropbox_content: String,
+}
+
+impl Default for DriveApis {
+    fn default() -> Self {
+        Self {
+            google: "https://www.googleapis.com".into(),
+            microsoft: "https://graph.microsoft.com/v1.0".into(),
+            dropbox: "https://api.dropboxapi.com".into(),
+            dropbox_content: "https://content.dropboxapi.com".into(),
+        }
+    }
 }
 
 /// The instance's Telegram bot (C-002, ADR-0022).
@@ -584,10 +647,25 @@ impl Config {
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
         let import_ssh_private_hosts = host_ports_from(&get, "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS")?;
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
+        let calendar_private = origins_from(&get, "BRAGNAN_CALENDAR_PRIVATE")?;
+        let calendar_google_api = api_url_from(
+            &get,
+            "BRAGNAN_CALENDAR_GOOGLE_API_URL",
+            "https://www.googleapis.com",
+            mode,
+        )?;
+        let calendar_graph_api = api_url_from(
+            &get,
+            "BRAGNAN_CALENDAR_GRAPH_API_URL",
+            "https://graph.microsoft.com",
+            mode,
+        )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
+        let relaynest = relaynest_from(&get)?;
+        let dns_json_url = api_url_from(&get, "BRAGNAN_DNS_JSON_URL", DNS_JSON_URL, mode)?;
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
@@ -653,6 +731,51 @@ impl Config {
             // Microsoft has no revocation endpoint: people revoke in their account settings.
             (format!("{ms_base}/authorize"), format!("{ms_base}/token"), None),
         )?;
+        let oauth_dropbox = oauth_app_from(
+            &get,
+            mode,
+            OAuthKeys {
+                client_id: "BRAGNAN_OAUTH_DROPBOX_CLIENT_ID",
+                secret: "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET",
+                secret_file: "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE",
+                auth: "BRAGNAN_OAUTH_DROPBOX_AUTH_URL",
+                token: "BRAGNAN_OAUTH_DROPBOX_TOKEN_URL",
+                revoke: "BRAGNAN_OAUTH_DROPBOX_REVOKE_URL",
+            },
+            // Dropbox revokes with the token itself (`/2/auth/token/revoke`), not RFC 7009: the
+            // drives code does it when a drive is removed.
+            (
+                "https://www.dropbox.com/oauth2/authorize".into(),
+                "https://api.dropboxapi.com/oauth2/token".into(),
+                None,
+            ),
+        )?;
+        let google_drive_full = match get("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS")
+            .map(|v| v.trim().to_ascii_lowercase())
+            .filter(|v| !v.is_empty())
+            .as_deref()
+        {
+            None | Some("file") => false,
+            Some("full") => true,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS",
+                    reason: "file or full".into(),
+                });
+            }
+        };
+        let apis = DriveApis::default();
+        let drive_apis = DriveApis {
+            google: api_url_from(&get, "BRAGNAN_DRIVES_GOOGLE_URL", &apis.google, mode)?,
+            microsoft: api_url_from(&get, "BRAGNAN_DRIVES_MICROSOFT_URL", &apis.microsoft, mode)?,
+            dropbox: api_url_from(&get, "BRAGNAN_DRIVES_DROPBOX_URL", &apis.dropbox, mode)?,
+            dropbox_content: api_url_from(
+                &get,
+                "BRAGNAN_DRIVES_DROPBOX_CONTENT_URL",
+                &apis.dropbox_content,
+                mode,
+            )?,
+        };
 
         Ok(Config {
             mode,
@@ -685,12 +808,20 @@ impl Config {
             mail_private_hosts,
             import_ssh_private_hosts,
             mcp_private,
+            calendar_private,
+            calendar_google_api,
+            calendar_graph_api,
             oauth_google,
             oauth_microsoft,
+            oauth_dropbox,
+            google_drive_full,
+            drive_apis,
             telegram,
             whatsapp,
             sandbox,
             manager,
+            relaynest,
+            dns_json_url,
             backups_by_host,
             platform,
             voice,
@@ -1109,6 +1240,43 @@ fn manager_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<ManagerC
     Ok(Some(ManagerConfig {
         url,
         token: Secret::new(token.trim().to_owned()),
+    }))
+}
+
+fn relaynest_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<RelaynestConfig>, ConfigError> {
+    let Some(url) = get("BRAGNAN_RELAYNEST_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    if !is_base_url(&url) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_RELAYNEST_URL",
+            reason: "must be Relaynest's base URL, such as http://relaynest-api:3333".into(),
+        });
+    }
+    let token = secret_from(get, "BRAGNAN_RELAYNEST_TOKEN", "BRAGNAN_RELAYNEST_TOKEN_FILE")?
+        .ok_or(ConfigError::Missing("BRAGNAN_RELAYNEST_TOKEN"))?;
+    // Relaynest's tokens: rn_, 10 letters or digits, _, 40 letters or digits.
+    let token = token.trim();
+    let parts: Vec<&str> = token.split('_').collect();
+    let well_formed = parts.len() == 3
+        && parts[0] == "rn"
+        && parts[1].len() == 10
+        && parts[2].len() == 40
+        && parts[1..]
+            .iter()
+            .all(|p| p.bytes().all(|b| b.is_ascii_alphanumeric()));
+    if !well_formed {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_RELAYNEST_TOKEN",
+            reason: "must be a Relaynest API token (rn_…)".into(),
+        });
+    }
+    Ok(Some(RelaynestConfig {
+        url,
+        token: Secret::new(token.to_owned()),
     }))
 }
 
@@ -1643,6 +1811,44 @@ mod tests {
     }
 
     #[test]
+    fn calendar_services_and_private_origins_are_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+        ];
+        let c = cfg(&base).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.calendar_google_api, "https://www.googleapis.com");
+        assert_eq!(c.calendar_graph_api, "https://graph.microsoft.com");
+        assert!(c.calendar_private.is_empty());
+        let with = |k: &'static str, v: &'static str| {
+            let mut pairs = base.to_vec();
+            pairs.push((k, v));
+            cfg(&pairs)
+        };
+        let c = with(
+            "BRAGNAN_CALENDAR_PRIVATE",
+            "http://192.168.1.5:5232/, https://nas.lan",
+        )
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.calendar_private,
+            vec!["http://192.168.1.5:5232", "https://nas.lan"]
+        );
+        assert!(with("BRAGNAN_CALENDAR_PRIVATE", "http://x/path").is_err());
+        // Plain HTTP only on this computer, and never in production.
+        assert!(with("BRAGNAN_CALENDAR_GOOGLE_API_URL", "http://127.0.0.1:9001").is_err());
+        let mut pairs = base.to_vec();
+        pairs.extend([
+            ("BRAGNAN_MODE", "test"),
+            ("BRAGNAN_CALENDAR_GOOGLE_API_URL", "http://127.0.0.1:9001"),
+        ]);
+        let c = cfg(&pairs).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.calendar_google_api, "http://127.0.0.1:9001");
+        pairs.push(("BRAGNAN_CALENDAR_GRAPH_API_URL", "http://graph.example.test"));
+        assert!(cfg(&pairs).is_err());
+    }
+
+    #[test]
     fn private_ssh_hosts_for_imports_are_checked() {
         let cfg = |v: &str| {
             Config::from_lookup(|k| match k {
@@ -2002,6 +2208,23 @@ mod tests {
             "https://login.microsoftonline.com/contoso.onmicrosoft.com/oauth2/v2.0/authorize"
         );
         assert!(m.revoke_url.is_none());
+        assert!(c.oauth_dropbox.is_none() && !c.google_drive_full);
+        assert_eq!(c.drive_apis, DriveApis::default());
+        let c = cfg(&[
+            ("BRAGNAN_OAUTH_DROPBOX_CLIENT_ID", "d-id"),
+            ("BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET", "d-secret"),
+            ("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS", "full"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let d = c.oauth_dropbox.unwrap_or_else(|| panic!("dropbox"));
+        assert_eq!(d.token_url, "https://api.dropboxapi.com/oauth2/token");
+        assert!(d.revoke_url.is_none() && c.google_drive_full);
+        for bad in [
+            vec![("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS", "everything")],
+            vec![("BRAGNAN_DRIVES_GOOGLE_URL", "http://drive.example")],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
         for bad in [
             vec![("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", "g-id")],
             vec![
@@ -2492,5 +2715,24 @@ mod tests {
         assert!(with(&[url, ("BRAGNAN_MANAGER_TOKEN", "short")]).is_err());
         let path = ("BRAGNAN_MANAGER_URL", "http://manager:8097/x");
         assert!(with(&[path, ("BRAGNAN_MANAGER_TOKEN", token)]).is_err());
+    }
+
+    #[test]
+    fn relaynest_needs_a_base_url_and_one_of_its_tokens() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+        ];
+        let with = |more: &[(&str, &str)]| cfg(&[&base[..], more].concat());
+        assert!(with(&[]).is_ok_and(|c| c.relaynest.is_none() && c.dns_json_url == DNS_JSON_URL));
+        let token = "rn_ABCDEFGHIJ_0123456789abcdefghij0123456789ABCDEFGHIJ";
+        let url = ("BRAGNAN_RELAYNEST_URL", "http://relaynest-api:3333");
+        assert!(with(&[url, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_ok_and(|c| c.relaynest.is_some()));
+        assert!(with(&[url]).is_err());
+        assert!(with(&[url, ("BRAGNAN_RELAYNEST_TOKEN", "rn_short_x")]).is_err());
+        let path = ("BRAGNAN_RELAYNEST_URL", "http://relaynest-api:3333/api");
+        assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
+        // DNS lookups go to an HTTPS endpoint in production.
+        assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
     }
 }

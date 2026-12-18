@@ -4,6 +4,7 @@ import { Button, Progress, Select } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction, type ConfirmOptions } from "@/components/Confirm";
 import { DisabledReason } from "@/components/Explain";
 import {
   useMigrationAction,
@@ -123,8 +124,10 @@ function Plan({ backends }: { backends: StorageBackend[] }) {
             leftSection={<IconArrowsExchange size={14} aria-hidden="true" />}
             disabled={!req || !preview.data || preview.data.objects === 0}
             loading={start.isPending}
-            onClick={() => {
-              if (req && window.confirm(t("startConfirm"))) start.mutate(req, { onError: notify.error });
+            onClick={async () => {
+              if (!req) return;
+              const asked = { message: t("startConfirm"), confirmLabel: t("start"), danger: false };
+              if (await confirmAction(asked)) start.mutate(req, { onError: notify.error });
             }}
           >
             {t("start")}
@@ -140,8 +143,11 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
   const notify = useNotify();
   const act = useMigrationAction();
   const pct = m.total_objects ? (m.copied_objects / m.total_objects) * 100 : 100;
-  const run = (action: "switch" | "retry" | "cancel" | "rollback" | "delete_source", confirm?: string) => {
-    if (confirm && !window.confirm(confirm)) return;
+  const run = async (
+    action: "switch" | "retry" | "cancel" | "rollback" | "delete_source",
+    confirm?: ConfirmOptions,
+  ) => {
+    if (confirm && !(await confirmAction(confirm))) return;
     act.mutate({ id: m.id, action }, { onError: notify.error });
   };
   return (
@@ -186,13 +192,19 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
             variant="subtle"
             color="gray"
             loading={act.isPending}
-            onClick={() => run("cancel", t("cancelConfirm"))}
+            onClick={() => run("cancel", { message: t("cancelConfirm"), confirmLabel: t("cancelMove") })}
           >
             {t("cancel")}
           </Button>
         )}
         {m.status === "ready" && (
-          <Button size="compact-sm" loading={act.isPending} onClick={() => run("switch", t("switchConfirm"))}>
+          <Button
+            size="compact-sm"
+            loading={act.isPending}
+            onClick={() =>
+              run("switch", { message: t("switchConfirm"), confirmLabel: t("switch"), danger: false })
+            }
+          >
             {t("switch")}
           </Button>
         )}
@@ -202,7 +214,7 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
               size="compact-sm"
               variant="default"
               loading={act.isPending}
-              onClick={() => run("rollback", t("rollbackConfirm"))}
+              onClick={() => run("rollback", { message: t("rollbackConfirm"), confirmLabel: t("rollback") })}
             >
               {t("rollback")}
             </Button>
@@ -210,7 +222,12 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
               size="compact-sm"
               color="red"
               loading={act.isPending}
-              onClick={() => run("delete_source", t("deleteSourceConfirm", { name: name(m.source_id) }))}
+              onClick={() =>
+                run("delete_source", {
+                  message: t("deleteSourceConfirm", { name: name(m.source_id) }),
+                  confirmLabel: t("deleteSource"),
+                })
+              }
             >
               {t("deleteSource")}
             </Button>

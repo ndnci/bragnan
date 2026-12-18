@@ -441,7 +441,12 @@ pub async fn start_oauth(
     Json(body): Json<OAuthStartBody>,
 ) -> ApiResult<(StatusCode, Json<crate::routes::oauth::StartDto>)> {
     let provider = bragnan_oauth::Provider::parse(&body.provider)
-        .filter(|p| *p != bragnan_oauth::Provider::Mcp)
+        .filter(|p| {
+            matches!(
+                p,
+                bragnan_oauth::Provider::Google | bragnan_oauth::Provider::Microsoft
+            )
+        })
         .ok_or_else(|| Error::field("provider", "invalid"))?;
     if state.oauth.app(provider).is_none() {
         return Err(Error::field("provider", "not_configured").into());

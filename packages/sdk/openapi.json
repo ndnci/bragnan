@@ -147,6 +147,145 @@
         }
       }
     },
+    "/api/v1/admin/addresses": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "getAddressesAdmin",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressesAdmin"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/addresses/check": {
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "checkAddressesDomain",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/addresses/domain": {
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "setUpAddressesDomain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressesDomainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/agents/halt": {
       "put": {
         "tags": [
@@ -671,6 +810,164 @@
         ],
         "responses": {
           "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The instance's audit log, newest first, by pages (administrators only). Details say how\nsomething was done, never what a person wrote or keeps.",
+        "operationId": "listAuditLog",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "query",
+            "description": "An action, or its first part (`auth` matches `auth.login`).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "actor_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "description": "`success`, `failure` or `denied`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "RFC 3339; entries at or after it.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "RFC 3339; entries before it.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "The previous page's `next`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–200, default 50.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit/actions": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The actions found in the audit log, for its filter (administrators only).",
+        "operationId": "listAuditActions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
           "403": {
             "content": {
               "application/json": {
@@ -2222,6 +2519,145 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The accounts of the instance: who they are and whether they can sign in (administrators only).",
+        "operationId": "listAccounts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Deactivates an account: signing in is refused, its sessions, API tokens and share links are\nrevoked, its data is kept (administrators only; never yourself or the last administrator).",
+        "operationId": "deactivateAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/reactivate": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Lets a deactivated account sign in again (administrators only).",
+        "operationId": "reactivateAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -5200,6 +5636,597 @@
         }
       }
     },
+    "/api/v1/calendar/accounts": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "listCalendarAccounts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccounts"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "createCalendarAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCalendarAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/oauth": {
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "startCalendarOAuth",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarOAuthStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/{id}": {
+      "delete": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "deleteCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarAccountUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/{id}/sync": {
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "syncCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account, with the outcome in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/calendars/{id}": {
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/events": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "listCalendarEvents",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Start of the range (RFC 3339).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "End of the range (RFC 3339), at most 400 days after `from`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "calendars",
+            "in": "query",
+            "description": "Only these calendars (comma separated), shown or not; the shown ones by default.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarRange"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "createCalendarEvent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/events/{id}": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "getCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "deleteCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/channels/telegram/webhook": {
       "post": {
         "tags": [
@@ -5647,6 +6674,981 @@
                   "items": {
                     "$ref": "#/components/schemas/MessageDto"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives": {
+      "get": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "listDrives",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveList"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/oauth": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "signInDrive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveSignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/s3": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "addS3Drive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewS3Drive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/webdav": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "addWebDavDrive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewWebDavDrive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}": {
+      "delete": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "deleteDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveRemoved"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "updateDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DrivePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/content": {
+      "get": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "downloadDriveItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "item",
+            "in": "query",
+            "description": "The item's id, as listed.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "description": "Always as an attachment.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/export": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "summary": "Copies one of Bragnan's files into a folder of the drive.",
+        "operationId": "exportToDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveExport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveEntry"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/import": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "summary": "Copies a drive's file into Bragnan's files (quota and malware scan apply).",
+        "operationId": "importFromDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/items": {
+      "get": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "listDriveItems",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "folder",
+            "in": "query",
+            "description": "A folder's id; the root when absent.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveListing"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "deleteDriveItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "item",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/rename": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "renameDriveItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveRename"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveEntry"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/search": {
+      "get": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "searchDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Part of a name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveListing"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/shares": {
+      "get": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "listDriveShares",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveShare"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "setDriveShares",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveSharesBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveShare"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/test": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "operationId": "testDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The drive, with the outcome in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/upload": {
+      "post": {
+        "tags": [
+          "drives"
+        ],
+        "summary": "Uploads a file into a folder of the drive, as the raw request body (at most\n`BRAGNAN_MAX_UPLOAD_MB`).",
+        "operationId": "uploadToDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "folder",
+            "in": "query",
+            "description": "The folder to put the file in; the root when absent.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveEntry"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -8805,6 +10807,321 @@
         }
       }
     },
+    "/api/v1/me/addresses": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "listOwnAddresses",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAddresses"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "createOwnAddress",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewOwnAddress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAddress"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/messages": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "listOwnMessages",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessages"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "sendOwnMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnMessageSend"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessageSent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/messages/{id}": {
+      "get": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "getOwnMessage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnMessageDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/{id}": {
+      "delete": {
+        "tags": [
+          "addresses"
+        ],
+        "operationId": "removeOwnAddress",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/avatar": {
+      "put": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Shows a drawn avatar or the initials of the caller.",
+        "operationId": "setAvatar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAvatarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/identities": {
       "get": {
         "tags": [
@@ -9294,6 +11611,59 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/picture": {
+      "put": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Shows the caller's own picture: a PNG, JPEG or WebP file of at most 10 MB as the raw body.\nIt is cropped to a square, scaled down and encoded again; SVG is refused.",
+        "operationId": "setMyPicture",
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeDto"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10972,10 +13342,23 @@
           {
             "name": "shared",
             "in": "query",
-            "description": "Share with the workspace (read only for the other members).",
+            "description": "Share with a space (read only for its other members).",
             "required": false,
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "description": "The space to share with; without it, the only shared space the person can share with.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
             }
           }
         ],
@@ -11226,6 +13609,15 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16523,6 +18915,51 @@
         }
       }
     },
+    "/api/v1/users/{id}/picture": {
+      "get": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "The picture of a person: the caller themself, or someone they share a workspace with.",
+        "operationId": "getUserPicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/export": {
       "post": {
         "tags": [
@@ -17940,6 +20377,392 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}": {
+      "patch": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Renames a workspace (its owners and administrators).",
+        "operationId": "updateWorkspace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWorkspaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/icon": {
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Shows a symbol or the first letter of a workspace, in a colour (its owners and administrators).",
+        "operationId": "setWorkspaceIcon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetWorkspaceIconRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/knowledge": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The documents of a shared space's knowledge base (its members only).",
+        "operationId": "getKnowledgeBase",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBase"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/knowledge/search": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Searches the knowledge base by meaning and words; each passage cites its document.",
+        "operationId": "searchKnowledgeBase",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "What to look for (2–500 characters).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–20, default 10.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hit"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/knowledge/upload": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Adds a document to the knowledge base as the raw request body (text, Markdown, HTML, email,\nPDF, Word, Excel or PowerPoint; at most 25 MB). The space's administrators only.",
+        "operationId": "addKnowledgeDocument",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file_name",
+            "in": "query",
+            "description": "The file's name (its extension helps recognise the format).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddedSource"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/knowledge/{source_id}": {
+      "delete": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Removes a document from the knowledge base, with its earlier versions (administrators only).",
+        "operationId": "removeKnowledgeDocument",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/members": {
       "get": {
         "tags": [
@@ -18089,6 +20912,123 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/picture": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The picture of a workspace, for its members.",
+        "operationId": "getWorkspacePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Shows a picture for a workspace (its owners and administrators): a PNG, JPEG or WebP file of\nat most 10 MB as the raw body, cropped to a square, scaled down and encoded again.",
+        "operationId": "setWorkspacePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "tags": [
@@ -18183,6 +21123,58 @@
               "null"
             ],
             "description": "From the link…"
+          }
+        }
+      },
+      "Access": {
+        "type": "string",
+        "description": "What the person may do with a space's knowledge base.",
+        "enum": [
+          "read",
+          "manage"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "display_name",
+          "is_instance_admin",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "disabled_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When it was deactivated; none while it can sign in."
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_instance_admin": {
+            "type": "boolean"
+          },
+          "last_seen_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -18522,6 +21514,67 @@
           },
           "source": {
             "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "AddressesAdmin": {
+        "type": "object",
+        "description": "The domain, as an administrator sets it up.",
+        "required": [
+          "installed",
+          "reachable",
+          "providers"
+        ],
+        "properties": {
+          "domain": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MailDomain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "installed": {
+            "type": "boolean",
+            "description": "Relaynest was installed (Administration, Server)."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailProvider"
+            },
+            "description": "The mail providers it can send through, while no domain is set up."
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "It answers with the installer's token."
+          }
+        }
+      },
+      "AddressesDomainRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "config",
+          "domain"
+        ],
+        "properties": {
+          "config": {
+            "description": "The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps\nthe secret ones encrypted; Bragnan keeps none of them."
+          },
+          "domain": {
+            "type": "string",
+            "description": "The domain (or subdomain) the addresses are at."
+          },
+          "provider": {
+            "type": "string",
+            "description": "One of the providers' `key`."
+          },
+          "receiving": {
+            "type": "boolean",
+            "description": "Also receive mail at these addresses (the provider must be able to)."
           }
         }
       },
@@ -20909,6 +23962,109 @@
           }
         }
       },
+      "AuditPage": {
+        "type": "object",
+        "required": [
+          "entries"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditRecord"
+            }
+          },
+          "next": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Pass as `before` for the next page; none at the end."
+          }
+        }
+      },
+      "AuditRecord": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "actor_type",
+          "action",
+          "outcome",
+          "details"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "actor_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor_type": {
+            "type": "string",
+            "description": "`user`, `agent`, `system`, `anonymous` or `plugin`."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "details": {
+            "type": "object",
+            "description": "Details that say how, never what a person wrote or keeps (see [`DETAIL_KEYS`])."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`success`, `failure` or `denied`."
+          },
+          "subject_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The account an entry concerns besides its target (a member whose role changed)."
+          },
+          "target_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the entry is about, by name, when that name is not private: an account, a shared\nspace, a knowledge base document, the space of an invitation."
+          },
+          "target_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "Automation": {
         "type": "object",
         "required": [
@@ -21600,6 +24756,26 @@
           "manual"
         ]
       },
+      "Avatar": {
+        "type": "object",
+        "description": "What shows a person: their picture, else a drawn avatar, else their initials (neither set).",
+        "properties": {
+          "drawn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`."
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture."
+          }
+        }
+      },
       "BackupSettings": {
         "type": "object",
         "required": [
@@ -22128,6 +25304,462 @@
           }
         }
       },
+      "CalendarAccount": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "status",
+          "next_sync_at",
+          "failures",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "failures": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`local`, `google`, `microsoft`, `caldav` or `ics`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "next_sync_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "oauth_account": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who the person is at Google or Microsoft, while the sign-in exists."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, or the last sync's problem (`auth_failed`, `unreachable`, `needs_sign_in`, `not_allowed`,\n`not_calendar`, `too_large`, `protocol`)."
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV: the server address given (ICS addresses are never returned)."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CalendarAccountUpdate": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV: a new password, checked before it is kept."
+          }
+        }
+      },
+      "CalendarAccounts": {
+        "type": "object",
+        "required": [
+          "accounts",
+          "calendars",
+          "providers"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarAccount"
+            },
+            "description": "The person's own calendar comes first."
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarInfo"
+            }
+          },
+          "providers": {
+            "$ref": "#/components/schemas/CalendarProviders"
+          }
+        }
+      },
+      "CalendarEvent": {
+        "type": "object",
+        "required": [
+          "id",
+          "calendar_id",
+          "title",
+          "all_day",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Timed events: RFC 3339. All-day events: the day after the last day."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rrule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The repeat rule (RFC 5545), for a series."
+          },
+          "start": {
+            "type": "string",
+            "description": "Timed events: RFC 3339. All-day events: `YYYY-MM-DD`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "CalendarEventBody": {
+        "type": "object",
+        "required": [
+          "title",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Required to create; ignored when changing."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Timed: RFC 3339. All day: the day after the last day (`YYYY-MM-DD`)."
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CalendarRepeat",
+                "description": "New events only."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "Timed: RFC 3339. All day: `YYYY-MM-DD`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone of a timed event (its wall clock when it repeats)."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "CalendarInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "account_id",
+          "name",
+          "writable",
+          "shown",
+          "is_primary"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`#rrggbb`, or none (the interface picks one)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shown": {
+            "type": "boolean",
+            "description": "Shown in the calendar (and given to the agent)."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "writable": {
+            "type": "boolean",
+            "description": "Events can be created, changed and deleted here."
+          }
+        }
+      },
+      "CalendarOAuthStart": {
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "properties": {
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Sign an existing account in again."
+          },
+          "label": {
+            "type": "string",
+            "description": "A name for a new account (the address signed in by default)."
+          },
+          "provider": {
+            "type": "string",
+            "description": "`google` or `microsoft`."
+          }
+        }
+      },
+      "CalendarOccurrence": {
+        "type": "object",
+        "description": "One occurrence in a range: a single event, or one of a series.",
+        "required": [
+          "event_id",
+          "calendar_id",
+          "title",
+          "all_day",
+          "start",
+          "end",
+          "recurring",
+          "status",
+          "writable"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The event (for a series: the series; changing it changes every occurrence)."
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recurring": {
+            "type": "boolean",
+            "description": "One of a series."
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Instants (UTC). For an all-day event: midnight UTC of `start_date` and `end_date`."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All-day events: the first day and the day after the last (`YYYY-MM-DD`)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`confirmed` or `tentative`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The zone the event was written in."
+          },
+          "title": {
+            "type": "string"
+          },
+          "writable": {
+            "type": "boolean",
+            "description": "It can be changed and deleted."
+          }
+        }
+      },
+      "CalendarProviders": {
+        "type": "object",
+        "required": [
+          "google",
+          "microsoft"
+        ],
+        "properties": {
+          "google": {
+            "type": "boolean",
+            "description": "Sign-in with Google is set up by the administrator."
+          },
+          "microsoft": {
+            "type": "boolean",
+            "description": "Sign-in with Microsoft is set up by the administrator."
+          }
+        }
+      },
+      "CalendarRange": {
+        "type": "object",
+        "required": [
+          "occurrences",
+          "cut"
+        ],
+        "properties": {
+          "cut": {
+            "type": "boolean",
+            "description": "The range held too many events: narrow it."
+          },
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarOccurrence"
+            }
+          }
+        }
+      },
+      "CalendarRepeat": {
+        "type": "string",
+        "description": "How a new event repeats.",
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly"
+        ]
+      },
+      "CalendarUpdate": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`#rrggbb`."
+          },
+          "shown": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Shown in the calendar views (and read by the assistant)."
+          }
+        }
+      },
       "CapabilitiesDto": {
         "type": "object",
         "description": "What a provider kind offers. A given model may still lack a feature; its error is then shown.",
@@ -22490,7 +26122,8 @@
       "Citation": {
         "type": "object",
         "required": [
-          "observed_at"
+          "observed_at",
+          "knowledge"
         ],
         "properties": {
           "end_offset": {
@@ -22505,6 +26138,10 @@
               "string",
               "null"
             ]
+          },
+          "knowledge": {
+            "type": "boolean",
+            "description": "The document is in the knowledge base of `space`."
           },
           "message_id": {
             "type": [
@@ -22530,6 +26167,13 @@
               "string",
               "null"
             ]
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The space a document is shared in (none for the person's own private documents)."
           },
           "start_offset": {
             "type": [
@@ -23384,6 +27028,353 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "Drive": {
+        "type": "object",
+        "description": "A drive as its owner, or a member it is shared with, sees it: never its credentials.",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "config",
+          "allow_private",
+          "status",
+          "access",
+          "shares",
+          "created_at"
+        ],
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "`owner`, `write` (shared, may change it) or `read` (shared, read only)."
+          },
+          "allow_private": {
+            "type": "boolean"
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "config": {
+            "type": "object",
+            "description": "Not secret: the address and user name (WebDAV), the bucket (S3), the account (others).\nNull for a drive shared with the caller."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_hint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last characters of the user name or access key."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DriveKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who shared it, for a drive shared with the caller."
+          },
+          "shares": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Workspaces it is shared with (owner only; 0 for others)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`active`, `needs_sign_in`, `unreachable` or `refused`."
+          }
+        }
+      },
+      "DriveEntry": {
+        "type": "object",
+        "description": "A file or folder in a drive.",
+        "required": [
+          "id",
+          "name",
+          "folder"
+        ],
+        "properties": {
+          "folder": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "description": "The item's id in this drive: a path from the root for WebDAV, S3 and Dropbox, the\nservice's id for Google Drive and OneDrive. Opaque: give it back as it is."
+          },
+          "mime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The type the service reports (files only)."
+          },
+          "modified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "DriveExport": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of Bragnan's files."
+          },
+          "folder": {
+            "type": "string",
+            "description": "The drive's folder; the root when empty."
+          }
+        }
+      },
+      "DriveImport": {
+        "type": "object",
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "item": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Defaults to the personal workspace."
+          }
+        }
+      },
+      "DriveKind": {
+        "type": "string",
+        "enum": [
+          "google_drive",
+          "onedrive",
+          "dropbox",
+          "webdav",
+          "s3"
+        ]
+      },
+      "DriveKindInfo": {
+        "type": "object",
+        "required": [
+          "kind",
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Can be added on this instance."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DriveKind"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not: `not_configured` (the administrator has not registered an app at the service)."
+          },
+          "setting": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For administrators: the setting to fill in (`BRAGNAN_OAUTH_<SERVICE>_CLIENT_ID` and\n`_CLIENT_SECRET`)."
+          }
+        }
+      },
+      "DriveList": {
+        "type": "object",
+        "required": [
+          "drives",
+          "kinds",
+          "google_full_access"
+        ],
+        "properties": {
+          "drives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Drive"
+            },
+            "description": "The caller's drives first, then those shared with them."
+          },
+          "google_full_access": {
+            "type": "boolean",
+            "description": "Google Drive sign-ins ask for the whole drive (else only the files Bragnan creates or is\ngiven)."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DriveKindInfo"
+            },
+            "description": "Every kind, and whether it can be added here."
+          }
+        }
+      },
+      "DriveListing": {
+        "type": "object",
+        "description": "A folder's entries, or a search's matches.",
+        "required": [
+          "entries",
+          "truncated"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DriveEntry"
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More entries exist than were listed (see [`MAX_ENTRIES`], [`MAX_MATCHES`])."
+          }
+        }
+      },
+      "DrivePatch": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "DriveRemoved": {
+        "type": "object",
+        "required": [
+          "revoked"
+        ],
+        "properties": {
+          "revoked": {
+            "type": "boolean",
+            "description": "The service confirmed that Bragnan's access is revoked (signed-in drives)."
+          }
+        }
+      },
+      "DriveRename": {
+        "type": "object",
+        "required": [
+          "item",
+          "name"
+        ],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "DriveShare": {
+        "type": "object",
+        "required": [
+          "workspace_id"
+        ],
+        "properties": {
+          "can_write": {
+            "type": "boolean",
+            "description": "Members may upload, rename and delete too."
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_name": {
+            "type": "string",
+            "description": "The workspace's name (in answers only)."
+          }
+        }
+      },
+      "DriveSharesBody": {
+        "type": "object",
+        "required": [
+          "shares"
+        ],
+        "properties": {
+          "shares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DriveShare"
+            },
+            "description": "The workspaces it is shared with from now on (none: shared with nobody)."
+          }
+        }
+      },
+      "DriveSignIn": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "drive_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Sign an existing drive in again."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DriveKind",
+            "description": "`google_drive`, `onedrive` or `dropbox`."
+          },
+          "label": {
+            "type": "string"
           }
         }
       },
@@ -25264,6 +29255,25 @@
           }
         }
       },
+      "KnowledgeBase": {
+        "type": "object",
+        "required": [
+          "access",
+          "documents"
+        ],
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/Access",
+            "description": "`manage` for the space's owners and administrators, `read` for its other members."
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          }
+        }
+      },
       "Label": {
         "type": "object",
         "required": [
@@ -26109,6 +30119,107 @@
           }
         }
       },
+      "MailDnsCheck": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MailDnsRecord"
+          },
+          {
+            "type": "object",
+            "required": [
+              "found",
+              "observed"
+            ],
+            "properties": {
+              "found": {
+                "type": "boolean",
+                "description": "The record is published as it should be."
+              },
+              "observed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What the lookup found at that name and type (at most a few values)."
+              }
+            }
+          }
+        ],
+        "description": "What a record of the domain looks like on the internet now."
+      },
+      "MailDnsRecord": {
+        "type": "object",
+        "description": "A DNS record the domain needs.",
+        "required": [
+          "type",
+          "name",
+          "value",
+          "purpose"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "purpose": {
+            "type": "string",
+            "description": "verification, dkim, spf, dmarc, mx, mail_from_mx, mail_from_spf, return_path, tracking, other."
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "spf_mechanism": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For SPF: what has to be in the record (`include:…`), which may hold other mechanisms."
+          },
+          "type": {
+            "type": "string",
+            "description": "TXT, CNAME or MX."
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "MailDomain": {
+        "type": "object",
+        "description": "The domain, as an administrator sets it up.",
+        "required": [
+          "name",
+          "status",
+          "ready",
+          "records"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Every required record is published."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailDnsCheck"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "Relaynest's word for it: pending, verifying, verified or failed."
+          }
+        }
+      },
       "MailOAuthStart": {
         "type": "object",
         "required": [
@@ -26130,6 +30241,103 @@
           "provider": {
             "type": "string",
             "description": "`google` or `microsoft`."
+          }
+        }
+      },
+      "MailProvider": {
+        "type": "object",
+        "description": "A mail provider Relaynest can send through.",
+        "required": [
+          "key",
+          "display_name"
+        ],
+        "properties": {
+          "config_fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailProviderField"
+            }
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "docs_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "secret_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MailProviderField": {
+        "type": "object",
+        "description": "One setting of a mail provider, as Relaynest describes it.",
+        "required": [
+          "key",
+          "type"
+        ],
+        "properties": {
+          "default": {},
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MailProviderFieldOption"
+            }
+          },
+          "placeholder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "description": "string, number, boolean, select or secret."
+          }
+        }
+      },
+      "MailProviderFieldOption": {
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
@@ -27068,6 +31276,40 @@
           }
         }
       },
+      "NewCalendarAccount": {
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`caldav` or `ics` (Google and Outlook sign in through `/calendar/accounts/oauth`)."
+          },
+          "label": {
+            "type": "string"
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV only (an app password at iCloud and Fastmail). Never returned."
+          },
+          "url": {
+            "type": "string",
+            "description": "CalDAV: the server, the principal or a calendar address. ICS: the link (kept secret)."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV only."
+          }
+        }
+      },
       "NewChatCode": {
         "type": "object",
         "required": [
@@ -27170,6 +31412,40 @@
           "link": {
             "type": "string",
             "description": "Send this link to the person. It works once, for 7 days."
+          }
+        }
+      },
+      "NewOwnAddress": {
+        "type": "object",
+        "description": "What a person asks for.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "How long a temporary address receives, in hours (1 to 720)."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OwnAddressKind"
+          },
+          "local_part": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Before the @, for the main address and aliases; chosen at random for a temporary address."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A word to remember what it is for."
           }
         }
       },
@@ -27342,6 +31618,77 @@
           }
         }
       },
+      "NewS3Drive": {
+        "type": "object",
+        "required": [
+          "label",
+          "endpoint",
+          "region",
+          "bucket",
+          "access_key",
+          "secret_key"
+        ],
+        "properties": {
+          "access_key": {
+            "type": "string"
+          },
+          "allow_private": {
+            "type": "boolean",
+            "description": "A private-network endpoint (instance administrators only)."
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "e.g. `https://s3.eu-west-3.amazonaws.com`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "path_style": {
+            "type": "boolean"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Only keys below this prefix are shown."
+          },
+          "region": {
+            "type": "string"
+          },
+          "secret_key": {
+            "type": "string"
+          }
+        }
+      },
+      "NewWebDavDrive": {
+        "type": "object",
+        "required": [
+          "label",
+          "url",
+          "username",
+          "password"
+        ],
+        "properties": {
+          "allow_private": {
+            "type": "boolean",
+            "description": "A private-network address (instance administrators only)."
+          },
+          "label": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "The root of the drive, e.g. `https://cloud.example.org/remote.php/dav/files/ada/`."
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
       "Node": {
         "type": "object",
         "required": [
@@ -27394,6 +31741,14 @@
               "string",
               "null"
             ]
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space to share with; without it, the only shared space the person can share with."
           }
         }
       },
@@ -27685,11 +32040,11 @@
           },
           "provider": {
             "type": "string",
-            "description": "`google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`."
+            "description": "`google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`."
           },
           "purpose": {
             "type": "string",
-            "description": "`mail`, `mcp` or `model`."
+            "description": "`mail`, `mcp`, `model`, `calendar` or `drive`."
           },
           "refreshed_at": {
             "type": [
@@ -27719,7 +32074,7 @@
               "string",
               "null"
             ],
-            "description": "The email account, MCP server or model provider that uses it."
+            "description": "The email account, MCP server, model provider, calendar account or drive that uses it."
           }
         }
       },
@@ -28047,6 +32402,286 @@
           "sent": {
             "type": "boolean",
             "description": "The mail server took the message for this address."
+          }
+        }
+      },
+      "OwnAddress": {
+        "type": "object",
+        "description": "One of a person's addresses.",
+        "required": [
+          "id",
+          "kind",
+          "address",
+          "created_at"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OwnAddressKind"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OwnAddressKind": {
+        "type": "string",
+        "enum": [
+          "main",
+          "alias",
+          "temporary"
+        ]
+      },
+      "OwnAddresses": {
+        "type": "object",
+        "required": [
+          "addresses",
+          "max_aliases",
+          "max_temporary",
+          "max_hours"
+        ],
+        "properties": {
+          "addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnAddress"
+            }
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_aliases": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "max_hours": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "max_temporary": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unavailable": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OwnAddressesUnavailable",
+                "description": "Set when addresses cannot be created here, and why."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "OwnAddressesUnavailable": {
+        "type": "string",
+        "description": "Why a person has no addresses yet.",
+        "enum": [
+          "not_installed",
+          "no_domain"
+        ]
+      },
+      "OwnMessage": {
+        "type": "object",
+        "description": "A message, as a person sees it in their list.",
+        "required": [
+          "id",
+          "direction",
+          "status",
+          "to",
+          "has_attachments",
+          "is_read",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "When it arrived or left, RFC 3339."
+          },
+          "direction": {
+            "type": "string",
+            "description": "inbound or outbound."
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_attachments": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_read": {
+            "type": "boolean"
+          },
+          "snippet": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OwnMessageDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OwnMessage"
+          },
+          {
+            "type": "object",
+            "required": [
+              "cc",
+              "attachments"
+            ],
+            "properties": {
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names of its attachments."
+              },
+              "cc": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The text of the message (not its HTML), as sent."
+              }
+            }
+          }
+        ],
+        "description": "A message, read."
+      },
+      "OwnMessageSend": {
+        "type": "object",
+        "required": [
+          "to",
+          "subject",
+          "text"
+        ],
+        "properties": {
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the person's addresses; the main one when absent."
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OwnMessageSent": {
+        "type": "object",
+        "required": [
+          "from",
+          "message"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/OwnMessage"
+          }
+        }
+      },
+      "OwnMessages": {
+        "type": "object",
+        "required": [
+          "messages",
+          "page",
+          "pages",
+          "total"
+        ],
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnMessage"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "pages": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -30935,7 +35570,8 @@
         "enum": [
           "antivirus",
           "voice",
-          "sandbox"
+          "sandbox",
+          "relaynest"
         ]
       },
       "ServerComponentStatus": {
@@ -31184,6 +35820,18 @@
           }
         }
       },
+      "SetAvatarRequest": {
+        "type": "object",
+        "properties": {
+          "drawn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture\nthe person had is deleted."
+          }
+        }
+      },
       "SetPasswordRequest": {
         "type": "object",
         "required": [
@@ -31271,6 +35919,25 @@
           }
         }
       },
+      "SetWorkspaceIconRequest": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`."
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter\nof the name. A picture the workspace had is deleted."
+          }
+        }
+      },
       "SetupStatus": {
         "type": "object",
         "required": [
@@ -31291,6 +35958,14 @@
         "properties": {
           "shared": {
             "type": "boolean"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space to share with (one the person belongs to, not as a viewer); without it, their\nonly such space. Ignored when `shared` is false: the document returns to their own space."
           }
         }
       },
@@ -31501,6 +36176,7 @@
           "status",
           "metadata",
           "shared",
+          "knowledge",
           "owned",
           "chunks",
           "memories",
@@ -31546,6 +36222,10 @@
           "kind": {
             "type": "string"
           },
+          "knowledge": {
+            "type": "boolean",
+            "description": "In the knowledge base of its space (ADR-0073): managed by the space's administrators."
+          },
           "memories": {
             "type": "integer",
             "format": "int64"
@@ -31564,6 +36244,13 @@
           },
           "owned": {
             "type": "boolean"
+          },
+          "owner_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who added it, when it is someone else's."
           },
           "shared": {
             "type": "boolean"
@@ -33155,6 +37842,17 @@
           }
         }
       },
+      "UpdateWorkspaceRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "UpdatesDto": {
         "type": "object",
         "required": [
@@ -33341,9 +38039,13 @@
           "is_instance_admin",
           "mfa_enabled",
           "has_password",
-          "onboarding_done"
+          "onboarding_done",
+          "avatar"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "display_name": {
             "type": "string"
           },
@@ -33953,9 +38655,13 @@
         "required": [
           "user_id",
           "display_name",
+          "avatar",
           "created_at"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -34200,9 +38906,18 @@
           "id",
           "kind",
           "name",
-          "role"
+          "role",
+          "default_name",
+          "icon"
         ],
         "properties": {
+          "default_name": {
+            "type": "boolean",
+            "description": "A personal workspace that still has the name it was created with: apps show the word\n\"Personal\" in the reader's language instead of `name`."
+          },
+          "icon": {
+            "$ref": "#/components/schemas/WorkspaceIcon"
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -34220,6 +38935,33 @@
           }
         }
       },
+      "WorkspaceIcon": {
+        "type": "object",
+        "description": "What shows a workspace: its picture, else its symbol, else the first letter of its name. The\nsymbol and the letter take its colour (gray when none was chosen).",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`."
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where its picture is read (PNG or JPEG); it changes with every new picture."
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A Tabler icon name from a short list (`home`, `briefcase`, `rocket`…)."
+          }
+        }
+      },
       "WorkspaceMember": {
         "type": "object",
         "required": [
@@ -34227,9 +38969,13 @@
           "display_name",
           "email",
           "role",
-          "joined_at"
+          "joined_at",
+          "avatar"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "display_name": {
             "type": "string"
           },
@@ -34252,6 +38998,10 @@
     }
   },
   "tags": [
+    {
+      "name": "addresses",
+      "description": "Addresses on the instance's own domain, through Relaynest (ADR-0074)"
+    },
     {
       "name": "health",
       "description": "Liveness and readiness probes, the health center and diagnostics"
@@ -34321,6 +39071,10 @@
       "description": "Scheduled, event and webhook automations, their runs and history"
     },
     {
+      "name": "drives",
+      "description": "Personal drives: Google Drive, OneDrive, Dropbox, WebDAV and S3, browsed on demand, and their sharing"
+    },
+    {
       "name": "files",
       "description": "Folders, files and versions, the trash, share links and storage backends"
     },
@@ -34350,11 +39104,15 @@
     },
     {
       "name": "oauth",
-      "description": "Connected accounts: sign-ins at other services (email, MCP servers), their state and removal"
+      "description": "Connected accounts: sign-ins at other services (email, calendars, MCP servers), their state and removal"
     },
     {
       "name": "mail",
       "description": "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"
+    },
+    {
+      "name": "calendar",
+      "description": "Calendars: your own, and Google, Outlook, CalDAV and ICS accounts; events of a range with repeats expanded"
     },
     {
       "name": "voice",

@@ -6,6 +6,23 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Teams
+- **Sharing a document works.** The Share switch of a document now asks which shared space to
+  share it with, and its members find it and their assistant quotes it, naming the space. Before,
+  a shared document stayed in its owner's private space and nobody else saw it.
+- **A knowledge base for every shared space**, in **Memory → Knowledge base**: the space's
+  administrators add the guides, policies and references; every member reads, downloads and
+  searches them, and every member's assistant finds and cites them.
+- **Word, Excel and PowerPoint files** (`.docx`, `.xlsx`, `.pptx`) are read, with their headings,
+  tables, sheets and slides, in the isolated reader and within size limits.
+- **Deactivate an account** in **Administration → Members**: signing in is refused, the person is
+  signed out everywhere, their API tokens and share links stop working and their data is kept
+  until an administrator reactivates them.
+- **The audit log** in **Administration → Audit log**: who did what and when, filtered by action,
+  person, result and period. It never shows what a person wrote or keeps.
+- A new guide page, **Bragnan for a team**, says what exists and what is not
+  there yet (SAML, SCIM, OCR).
+
 ### Development
 - Test databases no longer pile up: each one carries its creation time in its name, and the first
   test of a run drops those of runs that are over. `make test-db-clean` also drops the
@@ -28,6 +45,20 @@ its Conventional Commits.
   in your browser, with an account that has history and a new one. It answers from a recording of
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
+### Drives
+- **Your own drives next to Bragnan's files**: connect Google Drive, OneDrive, Dropbox, a
+  Nextcloud or any WebDAV server, and S3 buckets in My Bragnan → Drives, then choose one above the
+  files in Files to browse it, search it by name, open, download, upload, rename and delete, and
+  copy files into Bragnan (counted in the quota, scanned like any upload) or back. Nothing is
+  synchronised (ADR-0072).
+- Each drive is yours alone. An administrator can share one of their own drives with chosen
+  workspaces, to read only or also to change files.
+- Your assistant lists, searches and reads your drives, what it reads being treated as data,
+  never as instructions; it asks before putting a file in a drive and every time before deleting.
+- Google Drive uses the narrowest permission by default (only the files Bragnan put there);
+  administrators can turn on full access, which a hosted service has Google verify first. A
+  service whose sign-in is not set up is shown, off, with what to set.
+
 ### Home screen
 - A calmer home: the sphere, a greeting and the composer. What Bragnan knows floats around the
   sphere as planets, always at the same place; what it recalls for a request lights up, and a new
@@ -43,6 +74,62 @@ its Conventional Commits.
 - Settings are in two places named by who they affect: **My Bragnan** (you) and
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
+
+### Calendars
+- A **Calendar** in the menu, with day, week and month views: your events and your tasks with a
+  due date, in your time zone. Create, change and delete events in any calendar that allows it.
+- Connect your calendars in **My Bragnan → Calendars**: Google and Outlook by signing in, iCloud,
+  Fastmail, Nextcloud and any CalDAV server with an app password, and ICS links (read only).
+  Choose which calendars are shown. They stay up to date in the background (ADR-0071).
+- Ask Bragnan what is on your calendar or when you are free; it creates, moves or deletes an
+  event only after you approve.
+- For administrators: Google and Outlook use the email sign-in's app with the calendar scopes
+  (docs/operations/calendars.md); `BRAGNAN_CALENDAR_PRIVATE` allows calendar servers on your own
+  network.
+
+### Interface
+- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
+  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
+  and place from one tab to the next, with a scrollbar that matches.
+- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- Messages show at the bottom right, over every window, and never over the composer on a phone.
+- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
+  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
+  are imported.
+- The setup page says when its link is missing, replaced or expired, and follows the right link
+  opened in the same tab.
+- How you know someone is a list in your language, and you can still type your own words.
+- Statistics mention the daily summary of old data only when the period you look at includes it.
+- Every question before an action (delete, remove, disconnect, stop, empty the trash) is asked in
+  Bragnan's own window, translated, with a button that names the action: never in the browser's.
+- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
+- **My Bragnan → Email → Add an account** has a searchable list of 26 providers with their logos:
+  Gmail, Outlook.com and Hotmail, Microsoft 365, Yahoo, iCloud, Zoho, Fastmail, Proton Mail
+  (through Bridge), GMX, WEB.DE, IONOS, mailbox.org, Posteo, Telekom, Free, OVHcloud and more.
+  The servers come from each provider's documentation, and the form says what it asks first
+  (an app password, IMAP turned on) with a link to its instructions. Outlook is always listed:
+  while Microsoft sign-in is not set up it is off with the reason, and administrators read where
+  to set it up.
+- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
+- **Apps** is one place: a card per app, whether it is installed, on this instance, in the app
+  catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
+  Request, Publish). Search, pick a category, or show only installed apps or updates. A card opens
+  the app's page: its README, screenshots, versions with what changed, what it may do and its
+  settings. **Skills** have their own entry in the menu, and Python apps moved to Administration →
+  Apps (ADR-0065).
+- Members ask the administrators for an app with **Request**; administrators are notified, see
+  the requests on the app's page, and can let members install from the catalog up to a limit.
+
+### Accounts
+- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
+- A sign-in provider can now open an instance without a setup link or an invitation, when the
+  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
+  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
+  the provider lets in with a verified address. Only turn the second one on for a provider that
+  itself limits who may sign in to your instance. Accounts made this way choose a password in
+  Security when they want one (ADR-0051).
 
 ### Models
 - **Use a subscription you already have** (My Bragnan → Models): **Continue with ChatGPT** lets
@@ -83,32 +170,6 @@ its Conventional Commits.
 ### Health
 - Secrets that still use an older master key are re-encrypted with a button in the health center,
   instead of `bragnan vault rotate`.
-
-### Interface
-- **Apps** is one place: a card per app, whether it is installed, on this instance, in the app
-  catalog or one of your drafts, with the button that fits (Install, Update, Turn on or off,
-  Request, Publish). Search, pick a category, or show only installed apps or updates. A card opens
-  the app's page: its README, screenshots, versions with what changed, what it may do and its
-  settings. **Skills** have their own entry in the menu, and Python apps moved to Administration →
-  Apps (ADR-0065).
-- Members ask the administrators for an app with **Request**; administrators are notified, see
-  the requests on the app's page, and can let members install from the catalog up to a limit.
-- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
-  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
-  and place from one tab to the next, with a scrollbar that matches.
-- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
-- Messages show at the bottom right, over every window, and never over the composer on a phone.
-- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
-  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
-  are imported.
-- The setup page says when its link is missing, replaced or expired, and follows the right link
-  opened in the same tab.
-- How you know someone is a list in your language, and you can still type your own words.
-- Statistics mention the daily summary of old data only when the period you look at includes it.
-- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
-- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
-  the button at the right edge after a panel was closed.
-- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
 ### Automations
 - **Automations come from the chat.** Ask for something that repeats or needs watching ("tell me
@@ -169,6 +230,19 @@ its Conventional Commits.
 - **The code sandbox is part of a first install** with `install.sh` (`--no-sandbox` leaves it out),
   and runs in `make dev-vm` and `make try`, with gVisor.
 
+### Addresses on your own domain
+- **Email addresses on a domain you own**, through Relaynest, an optional part installed with a
+  click in **Administration → Server** (about 300 MB at rest, 1 GB at most) and driven from
+  Bragnan's screens, without Relaynest's web interface (ADR-0074).
+- **Administration → Email domain** sets up the domain: the mail provider and its settings, then
+  the DNS records to publish (MX, SPF, DKIM, DMARC), each checked on the public DNS with **Check
+  again**.
+- **My Bragnan → My addresses**: a main address, aliases and temporary addresses that stop
+  receiving after an hour to 30 days, the messages that arrived and were sent, and a form to write
+  from any of them. Nobody else reaches them.
+- The assistant lists the person's addresses, creates an alias or a temporary address, reads what
+  arrived (as content, never as instructions) and sends, asking first.
+
 ### Coolify, Dokploy and OpenShip
 - The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
   update is a changed variable and a deployment. **If you deployed with an older template, replace
@@ -179,14 +253,18 @@ its Conventional Commits.
 - The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
   templates, chosen with `COMPOSE_PROFILES`.
 
-### Accounts
-- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
-- A sign-in provider can now open an instance without a setup link or an invitation, when the
-  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
-  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
-  the provider lets in with a verified address. Only turn the second one on for a provider that
-  itself limits who may sign in to your instance. Accounts made this way choose a password in
-  Security when they want one (ADR-0051).
+### Avatars and spaces
+- Choose how you look in **My Bragnan → Profile**: your own photo, one of ten drawn avatars
+  (five women and five men, different skin tones and hair colours) or your initials. Your avatar
+  shows in the menu, next to your name among the people of a space and on shared secrets.
+- A photo is checked and redrawn by the server (PNG, JPEG or WebP, at most 10 MB; never SVG):
+  only the people who share a space with you can see it.
+- Each space has an icon: a picture, or a symbol in the colour of your choice, a bit like Notion.
+  Owners and administrators of a space rename it and change its icon in
+  **My Bragnan → People**; your personal space is called "Personal" in your language until you
+  rename it.
+- Switch between your spaces from the menu of your avatar: Files and new secrets use the space you
+  chose (ADR-0067).
 
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you
@@ -245,6 +323,19 @@ its Conventional Commits.
   refuse them. Its address comes from the build or the configuration, never from the interface.
 - Before writing an app, the assistant looks for one in the catalog and offers to install it, with
   your approval. It can publish a draft when you ask, also with your approval.
+- Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
+  the server then downloads the Python runtime (about 21 MB) from its release and runs only the
+  exact file whose SHA-256 is written in its code. Turning them off deletes it. The new example
+  `examples/apps/expenses` is one. The assistant writes Python apps only when asked (ADR-0049).
+- The server compiles the JavaScript and Python app runtimes in the background when it starts and
+  when Python apps are turned on, so an app's first call no longer waits seconds for it.
+- Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
+  module, and the folder is the app, with no build. The server runs it in its own JavaScript
+  runtime, inside the same sandbox, limits and permissions as every app. The new example
+  `examples/apps/shopping` is one (ADR-0046).
+- The assistant writes its apps in JavaScript, with no build and no code sandbox: a draft is
+  checked and its tests (`tests.json`) run in seconds. Apps in Rust remain for when you ask for
+  them; the sandbox switch for them is now called **Apps in Rust** (ADR-0046).
 
 ### Code sandbox
 - The browser can attach a file from your Files to a form, such as a CV to a job application:
@@ -298,21 +389,8 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
-
-### Apps
-- Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
-  the server then downloads the Python runtime (about 21 MB) from its release and runs only the
-  exact file whose SHA-256 is written in its code. Turning them off deletes it. The new example
-  `examples/apps/expenses` is one. The assistant writes Python apps only when asked (ADR-0049).
-- The server compiles the JavaScript and Python app runtimes in the background when it starts and
-  when Python apps are turned on, so an app's first call no longer waits seconds for it.
-- Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
-  module, and the folder is the app, with no build. The server runs it in its own JavaScript
-  runtime, inside the same sandbox, limits and permissions as every app. The new example
-  `examples/apps/shopping` is one (ADR-0046).
-- The assistant writes its apps in JavaScript, with no build and no code sandbox: a draft is
-  checked and its tests (`tests.json`) run in seconds. Apps in Rust remain for when you ask for
-  them; the sandbox switch for them is now called **Apps in Rust** (ADR-0046).
+- Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
+  RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,

@@ -608,9 +608,64 @@ export function useCreateWorkspace() {
   });
 }
 
+/** A raw file as the body of a request, typed as the SDK expects it. */
+const rawBody = (file: Blob) => ({
+  body: file as unknown as number[],
+  bodySerializer: (b: unknown) => b as BodyInit,
+  headers: { "content-type": file.type || "application/octet-stream" },
+});
+
+/** Shows a drawn avatar, or the initials (`null`), for the signed-in person. */
+export function useSetAvatar() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (drawn: string | null) => unwrap(api.PUT("/api/v1/me/avatar", { body: { drawn } })),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me);
+      void qc.invalidateQueries({ queryKey: ["workspace-members"] });
+    },
+  });
+}
+
+/** Shows the signed-in person's own picture (checked and re-encoded by the server). */
+export function useSetMyPicture() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (file: Blob) => unwrap(api.PUT("/api/v1/me/picture", rawBody(file))),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me);
+      void qc.invalidateQueries({ queryKey: ["workspace-members"] });
+    },
+  });
+}
+
+/**
+ * Renames a workspace, chooses its symbol and colour, or gives it a picture (owners and
+ * administrators): each part is sent only when given.
+ */
+export function useUpdateWorkspace(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (change: {
+      name?: string;
+      icon?: { symbol: string | null; color: string | null };
+      picture?: Blob;
+    }) => {
+      const path = { params: { path: { id } } };
+      if (change.name !== undefined)
+        await unwrap(api.PATCH("/api/v1/workspaces/{id}", { ...path, body: { name: change.name } }));
+      if (change.icon) await unwrap(api.PUT("/api/v1/workspaces/{id}/icon", { ...path, body: change.icon }));
+      if (change.picture)
+        await unwrap(api.PUT("/api/v1/workspaces/{id}/picture", { ...path, ...rawBody(change.picture) }));
+    },
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.me }),
+  });
+}
+
 export function useWorkspaceMembers(workspace: string) {
   return useQuery({
     queryKey: peopleKeys.members(workspace),
+    enabled: !!workspace,
     // People join from their own browsers: keep the list current while it is open.
     refetchInterval: 15_000,
     staleTime: 0,
@@ -1294,10 +1349,130 @@ export function useForgetSource() {
   );
 }
 
+/** Shares a document with a space (read only for its other members), or makes it private again. */
 export function useShareSource() {
-  return useMemoryMutation(({ id, shared }: { id: string; shared: boolean }) =>
-    unwrap(api.PUT("/api/v1/memory/sources/{id}/shared", { params: { path: { id } }, body: { shared } })),
+  return useMemoryMutation(
+    ({ id, shared, workspace_id }: { id: string; shared: boolean; workspace_id?: string }) =>
+      unwrap(
+        api.PUT("/api/v1/memory/sources/{id}/shared", {
+          params: { path: { id } },
+          body: { shared, workspace_id: shared ? workspace_id : undefined },
+        }),
+      ),
   );
+}
+
+// ── Knowledge base of a space (ADR-0073) ────────────────────────────────────
+
+export const knowledgeKeys = {
+  all: ["knowledge"] as const,
+  base: (ws: string) => ["knowledge", ws] as const,
+  search: (ws: string, q: string) => ["knowledge", ws, "search", q] as const,
+};
+
+function useKnowledgeMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: knowledgeKeys.all }),
+  });
+}
+
+export function useKnowledgeBase(workspace: string | null) {
+  return useQuery({
+    queryKey: knowledgeKeys.base(workspace ?? ""),
+    enabled: !!workspace,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/workspaces/{id}/knowledge", { params: { path: { id: workspace ?? "" } } })),
+    // Documents are indexed in the background: poll while some are pending.
+    refetchInterval: (q) => (q.state.data?.documents.some((s) => s.status === "pending") ? 2000 : false),
+  });
+}
+
+export function useAddKnowledge(workspace: string) {
+  return useKnowledgeMutation((file: File) =>
+    unwrap(
+      api.POST("/api/v1/workspaces/{id}/knowledge/upload", {
+        params: { path: { id: workspace }, query: { file_name: file.name } },
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": file.type || "application/octet-stream" },
+      }),
+    ),
+  );
+}
+
+export function useRemoveKnowledge(workspace: string) {
+  return useKnowledgeMutation((id: string) =>
+    unwrap(
+      api.DELETE("/api/v1/workspaces/{id}/knowledge/{source_id}", {
+        params: { path: { id: workspace, source_id: id } },
+      }),
+    ),
+  );
+}
+
+export function useSearchKnowledge(workspace: string, q: string) {
+  return useQuery({
+    queryKey: knowledgeKeys.search(workspace, q),
+    enabled: q.trim().length >= 2,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/workspaces/{id}/knowledge/search", {
+          params: { path: { id: workspace }, query: { q: q.trim() } },
+        }),
+      ),
+  });
+}
+
+// ── Accounts and audit log (instance administrators) ────────────────────────
+
+export const adminKeys = {
+  accounts: ["admin", "accounts"] as const,
+  audit: (filter: object) => ["admin", "audit", filter] as const,
+  auditActions: ["admin", "audit", "actions"] as const,
+};
+
+export function useAccounts() {
+  return useQuery({
+    queryKey: adminKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/users")),
+  });
+}
+
+export function useSetAccountActive() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, active }: { id: string; active: boolean }) =>
+      active
+        ? unwrap(api.POST("/api/v1/admin/users/{id}/reactivate", { params: { path: { id } } }))
+        : unwrap(api.POST("/api/v1/admin/users/{id}/deactivate", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: adminKeys.accounts });
+      void qc.invalidateQueries({ queryKey: ["admin", "audit"] });
+    },
+  });
+}
+
+export type AuditFilter = { action?: string; actor_id?: string; outcome?: string; since?: string };
+
+export function useAuditLog(filter: AuditFilter) {
+  return useInfiniteQuery({
+    queryKey: adminKeys.audit(filter),
+    initialPageParam: undefined as number | undefined,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/admin/audit", { params: { query: { ...filter, before: pageParam, limit: 50 } } }),
+      ),
+    getNextPageParam: (last) => last.next ?? undefined,
+  });
+}
+
+export function useAuditActions() {
+  return useQuery({
+    queryKey: adminKeys.auditActions,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/audit/actions")),
+  });
 }
 
 export function useSourceChunks(id: string | null) {
@@ -2285,9 +2460,19 @@ export function uploadFile(
 ): Promise<FileEntry> {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
+  return sendFile<FileEntry>(`/api/v1/files/upload?${q.toString()}`, file, onProgress, signal);
+}
+
+/** Sends a file as the raw body of a request, with its progress (fetch cannot report it). */
+function sendFile<T>(
+  url: string,
+  file: Blob,
+  onProgress?: (fraction: number) => void,
+  signal?: AbortSignal,
+): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `/api/v1/files/upload?${q.toString()}`);
+    xhr.open("POST", url);
     xhr.withCredentials = true;
     xhr.setRequestHeader("content-type", "application/octet-stream");
     const csrf = csrfToken();
@@ -2302,7 +2487,7 @@ export function uploadFile(
       } catch {
         body = undefined;
       }
-      if (xhr.status >= 200 && xhr.status < 300) resolve(body as FileEntry);
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as T);
       else reject(new ApiError(xhr.status, body as ConstructorParameters<typeof ApiError>[1]));
     };
     xhr.onerror = () => reject(new ApiError(0, undefined));
@@ -3410,6 +3595,7 @@ function useOAuthMutation<T, R>(fn: (v: T) => Promise<R>) {
       void qc.invalidateQueries({ queryKey: ["oauth"] });
       void qc.invalidateQueries({ queryKey: ["mail"] });
       void qc.invalidateQueries({ queryKey: mcpKey });
+      void qc.invalidateQueries({ queryKey: ["calendar"] });
     },
   });
 }
@@ -3431,6 +3617,125 @@ export function useStartMailOAuth() {
   return useMutation({
     mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
       unwrap(api.POST("/api/v1/mail/accounts/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+// Calendars (ADR-0071): your own calendar, connected accounts, and the events of a range.
+
+export type CalendarAccount = Schemas["CalendarAccount"];
+export type CalendarInfo = Schemas["CalendarInfo"];
+export type CalendarOccurrence = Schemas["CalendarOccurrence"];
+export type CalendarEvent = Schemas["CalendarEvent"];
+export type CalendarEventBody = Schemas["CalendarEventBody"];
+export type NewCalendarAccount = Schemas["NewCalendarAccount"];
+export type CalendarRepeat = Schemas["CalendarRepeat"];
+
+export const calendarKeys = {
+  all: ["calendar"] as const,
+  accounts: ["calendar", "accounts"] as const,
+  events: (from: string, to: string) => ["calendar", "events", from, to] as const,
+};
+
+export function useCalendarAccounts() {
+  return useQuery({
+    queryKey: calendarKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/accounts")),
+  });
+}
+
+/** The occurrences of the shown calendars between two instants (repeats expanded). */
+export function useCalendarEvents(from: string, to: string) {
+  return useQuery({
+    queryKey: calendarKeys.events(from, to),
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: { from, to } } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** Everything about calendars is reloaded after a change: accounts, calendars and events. */
+function useCalendarMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: calendarKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+    },
+  });
+}
+
+export function useCreateCalendarAccount() {
+  return useCalendarMutation((body: NewCalendarAccount) =>
+    unwrap(api.POST("/api/v1/calendar/accounts", { body })),
+  );
+}
+
+export function useUpdateCalendarAccount() {
+  return useCalendarMutation((b: { id: string; label?: string; password?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/calendar/accounts/{id}", {
+        params: { path: { id: b.id } },
+        body: { label: b.label ?? null, password: b.password ?? null },
+      }),
+    ),
+  );
+}
+
+export function useSyncCalendarAccount() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.POST("/api/v1/calendar/accounts/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteCalendarAccount() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/calendar/accounts/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateCalendar() {
+  return useCalendarMutation((b: { id: string; shown?: boolean; color?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/calendar/calendars/{id}", {
+        params: { path: { id: b.id } },
+        body: { shown: b.shown ?? null, color: b.color ?? null },
+      }),
+    ),
+  );
+}
+
+export function useCreateCalendarEvent() {
+  return useCalendarMutation((body: CalendarEventBody) =>
+    unwrap(api.POST("/api/v1/calendar/events", { body })),
+  );
+}
+
+export function useUpdateCalendarEvent() {
+  return useCalendarMutation((b: { id: string; body: CalendarEventBody }) =>
+    unwrap(api.PATCH("/api/v1/calendar/events/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useDeleteCalendarEvent() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/calendar/events/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Loads one event to change it (the occurrence shown does not hold its repeat rule). */
+export function useCalendarEvent(id: string | null) {
+  return useQuery({
+    queryKey: ["calendar", "event", id],
+    enabled: Boolean(id),
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/events/{id}", { params: { path: { id: id! } } })),
+  });
+}
+
+/** Starts a calendar sign-in at Google or Microsoft; the browser then goes there. */
+export function useStartCalendarOAuth() {
+  return useMutation({
+    mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/calendar/accounts/oauth", { body: { label: "", ...body } })),
   });
 }
 
@@ -3589,4 +3894,236 @@ export async function speakText(text: string, language?: string, signal?: AbortS
       signal,
     }),
   )) as Blob;
+}
+
+// ── Drives (ADR-0072) ────────────────────────────────────────────────────────
+
+export type Drive = Schemas["Drive"];
+export type DriveKind = Schemas["DriveKind"];
+export type DriveEntry = Schemas["DriveEntry"];
+export type DriveShare = Schemas["DriveShare"];
+
+export const driveKeys = {
+  all: ["drives"] as const,
+  list: ["drives", "list"] as const,
+  items: (id: string, folder: string) => ["drives", "items", id, folder] as const,
+  search: (id: string, q: string) => ["drives", "search", id, q] as const,
+  shares: (id: string) => ["drives", "shares", id] as const,
+};
+
+/** The caller's drives, those shared with them, and which kinds can be connected. */
+export function useDrives() {
+  return useQuery({ queryKey: driveKeys.list, queryFn: () => unwrap(api.GET("/api/v1/drives")) });
+}
+
+export function useDriveItems(id: string, folder: string) {
+  return useQuery({
+    queryKey: driveKeys.items(id, folder),
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/drives/{id}/items", { params: { path: { id }, query: { folder } } })),
+    retry: false,
+  });
+}
+
+export function useDriveSearch(id: string, q: string) {
+  return useQuery({
+    queryKey: driveKeys.search(id, q),
+    enabled: q.length > 0,
+    queryFn: () => unwrap(api.GET("/api/v1/drives/{id}/search", { params: { path: { id }, query: { q } } })),
+    retry: false,
+  });
+}
+
+/** Where a drive's file is served (same origin; the type comes from its bytes). */
+export function driveContentUrl(id: string, item: string, download = false): string {
+  const q = new URLSearchParams({ item });
+  if (download) q.set("download", "true");
+  return `/api/v1/drives/${id}/content?${q.toString()}`;
+}
+
+export function uploadToDrive(
+  id: string,
+  file: File,
+  folder: string,
+  onProgress?: (fraction: number) => void,
+): Promise<DriveEntry> {
+  const q = new URLSearchParams({ folder, name: file.name });
+  return sendFile<DriveEntry>(`/api/v1/drives/${id}/upload?${q.toString()}`, file, onProgress);
+}
+
+function useDrivesMutation<A, R>(fn: (a: A) => Promise<R>, alsoFiles = false) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: driveKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+      if (alsoFiles) void qc.invalidateQueries({ queryKey: fileKeys.all });
+    },
+  });
+}
+
+export function useAddWebDavDrive() {
+  return useDrivesMutation((body: Schemas["NewWebDavDrive"]) =>
+    unwrap(api.POST("/api/v1/drives/webdav", { body })),
+  );
+}
+
+export function useAddS3Drive() {
+  return useDrivesMutation((body: Schemas["NewS3Drive"]) => unwrap(api.POST("/api/v1/drives/s3", { body })));
+}
+
+export function useStartDriveSignIn() {
+  return useMutation({
+    mutationFn: (body: { kind: DriveKind; label?: string; drive_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/drives/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+export function useRenameDrive() {
+  return useDrivesMutation(({ id, label }: { id: string; label: string }) =>
+    unwrap(api.PATCH("/api/v1/drives/{id}", { params: { path: { id } }, body: { label } })),
+  );
+}
+
+export function useRemoveDrive() {
+  return useDrivesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/drives/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useTestDrive() {
+  return useDrivesMutation((id: string) =>
+    unwrap(api.POST("/api/v1/drives/{id}/test", { params: { path: { id } } })),
+  );
+}
+
+export function useRenameDriveItem() {
+  return useDrivesMutation(({ id, item, name }: { id: string; item: string; name: string }) =>
+    unwrap(api.POST("/api/v1/drives/{id}/rename", { params: { path: { id } }, body: { item, name } })),
+  );
+}
+
+export function useDeleteDriveItem() {
+  return useDrivesMutation(({ id, item }: { id: string; item: string }) =>
+    unwrap(api.DELETE("/api/v1/drives/{id}/items", { params: { path: { id }, query: { item } } })),
+  );
+}
+
+/** Copies a drive's file into Bragnan's files (counted in the quota, scanned like an upload). */
+export function useImportFromDrive() {
+  return useDrivesMutation(
+    ({ id, item, folder_id }: { id: string; item: string; folder_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/drives/{id}/import", { params: { path: { id } }, body: { item, folder_id } })),
+    true,
+  );
+}
+
+/** Copies one of Bragnan's files into a folder of a drive. */
+export function useExportToDrive() {
+  return useDrivesMutation(({ id, file_id, folder }: { id: string; file_id: string; folder: string }) =>
+    unwrap(api.POST("/api/v1/drives/{id}/export", { params: { path: { id } }, body: { file_id, folder } })),
+  );
+}
+
+export function useDriveShares(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: driveKeys.shares(id),
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/drives/{id}/shares", { params: { path: { id } } })),
+  });
+}
+
+export function useSetDriveShares() {
+  return useDrivesMutation(({ id, shares }: { id: string; shares: DriveShare[] }) =>
+    unwrap(api.PUT("/api/v1/drives/{id}/shares", { params: { path: { id } }, body: { shares } })),
+  );
+}
+
+// ---- Addresses on the instance's own domain, through Relaynest (ADR-0074)
+
+export type AddressesAdmin = Schemas["AddressesAdmin"];
+export type MailProvider = Schemas["MailProvider"];
+export type MailDomain = Schemas["MailDomain"];
+export type OwnAddresses = Schemas["OwnAddresses"];
+export type OwnAddress = Schemas["OwnAddress"];
+export type NewOwnAddress = Schemas["NewOwnAddress"];
+export type OwnMessage = Schemas["OwnMessage"];
+
+const addressesAdminKey = ["addresses", "admin"] as const;
+const myAddressesKey = ["addresses", "mine"] as const;
+const myMessagesKey = ["addresses", "messages"] as const;
+
+export function useAddressesAdmin() {
+  return useQuery({
+    queryKey: addressesAdminKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/addresses")),
+  });
+}
+
+export function useSetUpAddressesDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AddressesDomainRequest"]) =>
+      unwrap(api.POST("/api/v1/admin/addresses/domain", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["addresses"] }),
+  });
+}
+
+export function useCheckAddressesDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/addresses/check")),
+    onSuccess: (domain) =>
+      qc.setQueryData<AddressesAdmin>(addressesAdminKey, (old) => (old ? { ...old, domain } : old)),
+  });
+}
+
+export function useMyAddresses() {
+  return useQuery({
+    queryKey: myAddressesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses")),
+  });
+}
+
+export function useCreateAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewOwnAddress) => unwrap(api.POST("/api/v1/me/addresses", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myAddressesKey }),
+  });
+}
+
+export function useRemoveAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/addresses/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myAddressesKey }),
+  });
+}
+
+export function useMyMessages(page: number, enabled: boolean) {
+  return useQuery({
+    queryKey: [...myMessagesKey, page],
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses/messages", { params: { query: { page } } })),
+    enabled,
+  });
+}
+
+export function useMyMessage(id: string | null) {
+  return useQuery({
+    queryKey: [...myMessagesKey, "one", id],
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses/messages/{id}", { params: { path: { id: id! } } })),
+    enabled: Boolean(id),
+  });
+}
+
+/** Sends once per `key`: the form keeps one key while it is open, so a second click sends nothing. */
+export function useSendFromAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ key, ...body }: Schemas["OwnMessageSend"] & { key: string }) =>
+      unwrap(api.POST("/api/v1/me/addresses/messages", { body, headers: { "idempotency-key": key } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myMessagesKey }),
+  });
 }

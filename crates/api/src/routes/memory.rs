@@ -90,7 +90,7 @@ pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
            (SELECT count(*) FROM memory_items WHERE user_id = app_user() AND superseded_at IS NULL
               AND (conflicts_with IS NOT NULL OR status = 'hypothesis')),
            (SELECT count(*) FROM contexts WHERE user_id = app_user() AND merged_into IS NULL AND archived_at IS NULL),
-           (SELECT count(*) FROM sources s WHERE s.user_id = app_user()
+           (SELECT count(*) FROM sources s WHERE s.user_id = app_user() AND NOT s.knowledge
               AND NOT EXISTS (SELECT 1 FROM sources n WHERE n.replaces_id = s.id AND n.status = 'indexed')),
            (SELECT count(*) FROM people WHERE user_id = app_user())",
     )
@@ -707,9 +707,11 @@ pub struct UploadQuery {
     pub file_name: String,
     pub title: Option<String>,
     pub context_id: Option<Uuid>,
-    /// Share with the workspace (read only for the other members).
+    /// Share with a space (read only for its other members).
     #[serde(default)]
     pub shared: bool,
+    /// The space to share with; without it, the only shared space the person can share with.
+    pub workspace_id: Option<Uuid>,
 }
 
 /// Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB).
@@ -743,7 +745,7 @@ pub async fn upload_source(
         &state,
         &ctx,
         NewSource {
-            workspace_id: None,
+            workspace_id: q.shared.then_some(q.workspace_id).flatten(),
             context_id: q.context_id,
             kind: kind.into(),
             title: q.title.or(Some(file_name.clone())),
@@ -751,6 +753,7 @@ pub async fn upload_source(
             mime,
             bytes: body.to_vec(),
             shared: q.shared,
+            knowledge: false,
         },
     )
     .await?;
@@ -765,6 +768,8 @@ pub struct NoteRequest {
     pub context_id: Option<Uuid>,
     #[serde(default)]
     pub shared: bool,
+    /// The space to share with; without it, the only shared space the person can share with.
+    pub workspace_id: Option<Uuid>,
 }
 
 #[utoipa::path(post, operation_id = "addNote", path = "/api/v1/memory/sources/note", tag = "memory",
@@ -781,7 +786,7 @@ pub async fn add_note(
         &state,
         &ctx,
         NewSource {
-            workspace_id: None,
+            workspace_id: req.shared.then_some(req.workspace_id).flatten(),
             context_id: req.context_id,
             kind: "note".into(),
             title: req.title,
@@ -789,6 +794,7 @@ pub async fn add_note(
             mime: "text/markdown".into(),
             bytes: req.text.into_bytes(),
             shared: req.shared,
+            knowledge: false,
         },
     )
     .await?;
@@ -881,11 +887,14 @@ pub async fn source_original(
 #[derive(Deserialize, ToSchema)]
 pub struct ShareRequest {
     pub shared: bool,
+    /// The space to share with (one the person belongs to, not as a viewer); without it, their
+    /// only such space. Ignored when `shared` is false: the document returns to their own space.
+    pub workspace_id: Option<Uuid>,
 }
 
 #[utoipa::path(put, operation_id = "shareSource", path = "/api/v1/memory/sources/{id}/shared", tag = "memory",
     params(("id" = Uuid, Path)), request_body = ShareRequest,
-    responses((status = 200, body = Source), (status = 404, body = Problem)))]
+    responses((status = 200, body = Source), (status = 404, body = Problem), (status = 422, body = Problem)))]
 pub async fn share_source(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -893,7 +902,7 @@ pub async fn share_source(
     Json(req): Json<ShareRequest>,
 ) -> ApiResult<Json<Source>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let s = ingest::set_shared(&mut tx, id, req.shared).await?;
+    let s = ingest::set_shared(&mut tx, id, req.shared, req.workspace_id).await?;
     commit(tx).await?;
     Ok(Json(s))
 }

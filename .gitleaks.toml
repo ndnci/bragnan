@@ -11,7 +11,7 @@ description = "Sample keys: a plain sequence of digits or letters, which no serv
 regexTarget = "match"
 regexes = [
   '''0123456789''',
-  '''abcdefghijklmnop''',
+  '''abcdefghijklmno''',
 ]
 
 [[allowlists]]
