@@ -219,8 +219,8 @@ mod tests {
 
     #[test]
     fn dkim_cname_mx_and_dmarc() {
-        let dkim = rec("TXT", "dkim", "p=MIIBIjAN BgkqhkiG", None);
-        assert!(satisfied(&dkim, &["p=MIIBIjANBgkqhkiG".to_owned()]));
+        let dkim = rec("TXT", "dkim", "p=AB12 CD34", None);
+        assert!(satisfied(&dkim, &["p=AB12CD34".to_owned()]));
         let cname = rec("CNAME", "dkim", "abc.dkim.amazonses.com", None);
         assert!(satisfied(&cname, &["ABC.dkim.amazonses.com.".to_owned()]));
         assert!(!satisfied(&cname, &["other.test.".to_owned()]));

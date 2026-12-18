@@ -215,6 +215,7 @@ pub fn valid_local_part(local: &str) -> bool {
 
 /// A local part nobody would guess, for a temporary address.
 fn random_local_part() -> String {
+    // No l, o, 0 or 1, which are read wrongly. cspell:disable-next-line
     const ALPHABET: &[u8] = b"abcdefghijkmnpqrstuvwxyz23456789";
     bragnan_core::token::random_bytes::<12>()
         .iter()

@@ -485,10 +485,10 @@ async fn the_domain_is_set_up_and_its_records_are_looked_up() {
             )
         })
         .collect();
-    assert_eq!(found["mx"], true);
-    assert_eq!(found["spf"], true);
-    assert_eq!(found["dkim"], false);
-    assert_eq!(found["dmarc"], true);
+    assert!(found["mx"]);
+    assert!(found["spf"]);
+    assert!(!found["dkim"]);
+    assert!(found["dmarc"]);
     // A second domain is refused.
     let (s, _) = json_of(
         &app,
