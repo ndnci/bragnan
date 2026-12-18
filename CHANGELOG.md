@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Security
+
+- Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
+  RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
+
 ### Domains
 - **More than one domain** in **Administration → Domains**: add a domain, create the two DNS
   records shown (with copy buttons and what each one is for), and **Check now** says for each
