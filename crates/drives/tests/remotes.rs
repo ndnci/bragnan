@@ -125,7 +125,7 @@ async fn s3_drives() {
         remote.delete("Docs").await.err(),
         Some(DriveError::Unsupported("folder"))
     );
-    let other = bragnan_drives::s3::S3::connect(cfg("SOMEONEELSE"), true)
+    let other = bragnan_drives::s3::S3::connect(cfg("ANOTHER-KEY"), true)
         .await
         .unwrap();
     assert!(matches!(other.list("").await, Err(DriveError::Refused(_))));

@@ -232,7 +232,8 @@
       "import": "Importar",
       "providers": "Modelos compartidos",
       "limits": "Límites y precios",
-      "voices": "Modelos de voz"
+      "voices": "Modelos de voz",
+      "drives": "Unidades"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -742,7 +743,13 @@
       "no_local": "Este servidor no tiene servicio de voz.",
       "no_voice": "Este proveedor no ofrece voz.",
       "secret": "Contiene algo que parece un secreto. Quítalo primero.",
-      "locked": "La bóveda está bloqueada. Desbloquéala primero."
+      "locked": "La bóveda está bloqueada. Desbloquéala primero.",
+      "not_found": "No se encontró nada en esta dirección.",
+      "admin_only": "Solo un administrador puede hacerlo.",
+      "unsupported_folder": "Esta unidad no puede hacer eso con una carpeta.",
+      "unsupported_root": "La carpeta principal de una unidad no se puede cambiar.",
+      "unsupported_google_document": "Este tipo de documento de Google no se puede descargar. Ábrelo en Google Drive.",
+      "unsupported_download": "Este elemento no se puede descargar."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1683,7 +1690,12 @@
     },
     "sources": {
       "agent": "Creado por Bragnan",
-      "upload": "Subido"
+      "upload": "Subido",
+      "label": "Dónde están los archivos",
+      "bragnan": "Archivos de Bragnan",
+      "none": "Tus archivos de Google Drive, OneDrive, Dropbox, Nextcloud o S3 también pueden aparecer aquí.",
+      "connect": "Conectar una unidad",
+      "manage": "Unidades"
     },
     "versions": {
       "title": "Versiones",
@@ -3423,7 +3435,8 @@
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
-      "mcp": "Servidor MCP"
+      "mcp": "Servidor MCP",
+      "dropbox": "Dropbox"
     },
     "status": {
       "active": "Conectada",
@@ -3436,7 +3449,8 @@
     "scopes": "Permisos: {scopes}",
     "help": {
       "mail": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la cuenta de correo.",
-      "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras aplicaciones (MCP)."
+      "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras aplicaciones (MCP).",
+      "drive": "El servicio ya no acepta esta conexión. Usa «Iniciar sesión de nuevo» en la unidad, en Unidades."
     },
     "check": "Comprobar",
     "checkOk": "El servicio sigue aceptando esta conexión.",
@@ -3939,5 +3953,132 @@
       "cancelled": "Esta importación se canceló: no traerá nada más."
     },
     "platformInfo": "El asistente del que se importó esta conversación."
+  },
+  "drives": {
+    "title": "Unidades",
+    "intro": "Tus propias unidades en la nube, junto a los archivos de Bragnan. Cada una es solo tuya: nadie más, ni su asistente, la ve, salvo que un administrador comparta la suya. Explóralas en Archivos; tu asistente las lee y te pregunta antes de cambiar nada.",
+    "empty": "Todavía no hay ninguna unidad conectada. Añade una abajo.",
+    "add": {
+      "title": "Conectar una unidad",
+      "intro": "Inicia sesión en el servicio, o indica la dirección y la contraseña de tu servidor. No se copia nada: los archivos se leen y se cambian cuando lo pides.",
+      "notConfigured": "Todavía no está configurado en este servidor. Pregunta a tu administrador.",
+      "notConfiguredAdmin": "No está configurado en este servidor: define {setting} y su secreto, y reinicia la API y el worker. Consulta la página de unidades de la documentación de operaciones.",
+      "googleFileOnly": "Google Drive: Bragnan solo ve los archivos que ha puesto allí, lo que Google permite sin revisión. Un administrador puede darle acceso completo.",
+      "googleFull": "Google Drive: Bragnan puede ver todos tus archivos."
+    },
+    "kinds": {
+      "google_drive": "Google Drive",
+      "onedrive": "OneDrive",
+      "dropbox": "Dropbox",
+      "webdav": "WebDAV o Nextcloud",
+      "s3": "Almacenamiento S3"
+    },
+    "status": {
+      "active": "Conectada",
+      "needs_sign_in": "Inicia sesión de nuevo",
+      "unreachable": "No disponible",
+      "refused": "Rechazada"
+    },
+    "statusInfo": {
+      "active": "La unidad respondió la última vez que Bragnan la usó.",
+      "needs_sign_in": "El servicio ya no acepta el acceso de Bragnan. Inicia sesión de nuevo para usar la unidad.",
+      "unreachable": "La unidad no respondió la última vez. Puede que esté desconectada un tiempo.",
+      "refused": "El servidor rechazó el nombre de usuario, la contraseña o la clave."
+    },
+    "help": {
+      "active": "La unidad responde.",
+      "needs_sign_in": "Usa «Iniciar sesión de nuevo» para volver a dar acceso a Bragnan.",
+      "unreachable": "La unidad no respondió. Usa Comprobar para intentarlo más tarde.",
+      "refused": "El servidor rechazó el acceso. Quita esta unidad y conéctala de nuevo con la contraseña o la clave correcta."
+    },
+    "sharedRead": "Solo lectura",
+    "sharedReadInfo": "{name} comparte esta unidad con uno de tus espacios. Puedes abrir y copiar sus archivos, no cambiarlos.",
+    "sharedWrite": "Compartida",
+    "sharedWriteInfo": "{name} comparte esta unidad con uno de tus espacios. También puedes subir, renombrar y eliminar archivos.",
+    "sharedOut": "Compartida con {count, plural, one {# espacio} other {# espacios}}",
+    "sharedOutInfo": "Las personas de estos espacios pueden abrir esta unidad con tu acceso. Cámbialo con Compartir.",
+    "sharedBy": "compartida por {name}",
+    "fileOnly": "Solo archivos de Bragnan",
+    "fileOnlyInfo": "Bragnan solo ve los archivos que puso en este Google Drive, no tus otros archivos. Un administrador puede darle acceso completo.",
+    "browse": "Explorar",
+    "signInAgain": "Iniciar sesión de nuevo",
+    "more": "Más para {name}",
+    "check": "Comprobar",
+    "checkOk": "La unidad responde.",
+    "rename": "Renombrar",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar {name} de Bragnan? No se elimina nada en la unidad.",
+    "removed": "Quitada. Se retiró el acceso de Bragnan.",
+    "removedNotRevoked": "Quitada aquí. {service} no lo confirmó: quita también el acceso de Bragnan en tu cuenta allí.",
+    "added": "Unidad conectada.",
+    "share": {
+      "action": "Compartir",
+      "title": "Compartir {name}",
+      "intro": "Las personas de los espacios elegidos ven esta unidad en Archivos, y su asistente puede usarla, con tu acceso. Elige si también pueden cambiar archivos.",
+      "noWorkspace": "Todavía no estás en ningún espacio compartido.",
+      "pickFirst": "Elige primero el espacio.",
+      "canWrite": "Puede cambiar archivos",
+      "saved": "Uso compartido guardado."
+    },
+    "form": {
+      "label": "Nombre",
+      "url": "Dirección",
+      "urlHelp": "La dirección WebDAV de tus archivos. En Nextcloud: Archivos y luego Ajustes, abajo a la izquierda.",
+      "username": "Nombre de usuario",
+      "password": "Contraseña",
+      "passwordHelp": "Para Nextcloud es mejor una contraseña de aplicación (Ajustes, Seguridad). Se guarda cifrada.",
+      "private": "En una red privada",
+      "privateHelp": "El servidor tiene una dirección de red doméstica o de oficina.",
+      "privateAdminOnly": "Solo un administrador puede conectar un servidor en una red privada.",
+      "webdavIntro": "Nextcloud, ownCloud, un NAS o cualquier servidor WebDAV. Bragnan lo prueba antes de guardarlo.",
+      "s3Intro": "Amazon S3 o cualquier almacenamiento compatible con S3 (MinIO, Backblaze B2, Wasabi y otros). Bragnan lo prueba antes de guardarlo.",
+      "endpoint": "Punto de acceso",
+      "region": "Región",
+      "bucket": "Bucket",
+      "prefix": "Carpeta (opcional)",
+      "prefixHelp": "Solo se muestran los archivos de esta carpeta del bucket.",
+      "accessKey": "Clave de acceso",
+      "secretKey": "Clave secreta",
+      "pathStyle": "Bucket en la ruta",
+      "pathStyleHelp": "Necesario para MinIO y algunos otros servicios.",
+      "connect": "Conectar",
+      "refused": "El servidor rechazó este nombre de usuario y esta contraseña (o clave).",
+      "notAllowed": "Esta dirección está en una red privada: activa «En una red privada» (solo administradores)."
+    },
+    "browser": {
+      "results": "Resultados para «{q}»",
+      "search": "Buscar en esta unidad por nombre",
+      "clearSearch": "Borrar la búsqueda",
+      "path": "Ubicación en la unidad",
+      "readOnly": "Esta unidad se comparte contigo solo para lectura.",
+      "needsSignIn": "Esta unidad necesita un nuevo inicio de sesión.",
+      "openDrives": "Abrir Unidades",
+      "empty": "Esta carpeta está vacía.",
+      "noMatch": "No hay coincidencias.",
+      "truncated": "Solo se muestran los primeros elementos. Busca por nombre para encontrar los demás.",
+      "hint": "Los archivos se abren en una pestaña nueva. Una copia en los archivos de Bragnan cuenta en tu espacio y se analiza como cualquier subida.",
+      "copyFromFiles": "Copiar desde Archivos",
+      "copyFromFilesIntro": "La copia va a la carpeta abierta de la unidad. Un archivo con el mismo nombre nunca se reemplaza.",
+      "upload": "Subir",
+      "uploaded": "{count, plural, one {# archivo subido} other {# archivos subidos}}",
+      "copyToFiles": "Copiar en Archivos",
+      "copyToFilesNamed": "Copiar {name} en Archivos",
+      "copiedToFiles": "Copiado en Archivos.",
+      "download": "Descargar",
+      "downloadNamed": "Descargar {name}",
+      "renameNamed": "Renombrar {name}",
+      "deleteNamed": "Eliminar {name}",
+      "deleteConfirm": "¿Eliminar {name} de la unidad?",
+      "deleteFolderConfirm": "¿Eliminar la carpeta {name} y todo su contenido de la unidad?",
+      "deleted": "Eliminado.",
+      "rename": "Renombrar",
+      "name": "Nombre",
+      "modifiedOn": "Modificado el {date}",
+      "file": "Archivo",
+      "pickFile": "Elige un archivo",
+      "noFile": "No se encontró ningún archivo",
+      "copy": "Copiar",
+      "copiedToDrive": "Copiado en la unidad."
+    }
   }
 }

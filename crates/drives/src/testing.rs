@@ -132,7 +132,7 @@ impl Tree {
         id
     }
 
-    fn mkdirs(inner: &mut Inner, path: &str) -> String {
+    fn make_folders(inner: &mut Inner, path: &str) -> String {
         let mut at = "root".to_owned();
         for seg in path.split('/').filter(|s| !s.is_empty()) {
             at = match Self::child(inner, &at, seg) {
@@ -150,7 +150,7 @@ impl Tree {
 
     pub fn put_typed(&self, path: &str, data: &[u8], mime: &str) -> String {
         let mut inner = self.lock();
-        let parent = Self::mkdirs(&mut inner, crate::parent_of(path));
+        let parent = Self::make_folders(&mut inner, crate::parent_of(path));
         let name = crate::base_name(path);
         if let Some(id) = Self::child(&inner, &parent, name) {
             let n = inner.nodes.get_mut(&id).unwrap();
@@ -161,7 +161,7 @@ impl Tree {
     }
 
     pub fn mkdir(&self, path: &str) -> String {
-        Self::mkdirs(&mut self.lock(), path)
+        Self::make_folders(&mut self.lock(), path)
     }
 
     /// The id of the item at `path`.

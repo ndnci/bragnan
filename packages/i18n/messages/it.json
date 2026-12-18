@@ -232,7 +232,8 @@
       "import": "Importa",
       "providers": "Modelli condivisi",
       "limits": "Limiti e prezzi",
-      "voices": "Modelli vocali"
+      "voices": "Modelli vocali",
+      "drives": "Archivi cloud"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -742,7 +743,13 @@
       "no_local": "Questo server non ha un servizio vocale.",
       "no_voice": "Questo fornitore non gestisce la voce.",
       "secret": "Contiene quello che sembra un segreto. Prima rimuovilo.",
-      "locked": "La cassaforte è bloccata. Prima sbloccala."
+      "locked": "La cassaforte è bloccata. Prima sbloccala.",
+      "not_found": "Non è stato trovato nulla a questo indirizzo.",
+      "admin_only": "Solo un amministratore può farlo.",
+      "unsupported_folder": "Questo archivio non può farlo con una cartella.",
+      "unsupported_root": "La cartella principale di un archivio non può essere modificata.",
+      "unsupported_google_document": "Questo tipo di documento Google non si può scaricare. Aprilo in Google Drive.",
+      "unsupported_download": "Questo elemento non si può scaricare."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1683,7 +1690,12 @@
     },
     "sources": {
       "agent": "Creato da Bragnan",
-      "upload": "Caricato"
+      "upload": "Caricato",
+      "label": "Dove sono i file",
+      "bragnan": "File di Bragnan",
+      "none": "Anche i tuoi file in Google Drive, OneDrive, Dropbox, Nextcloud o S3 possono apparire qui.",
+      "connect": "Collega un archivio",
+      "manage": "Archivi cloud"
     },
     "versions": {
       "title": "Versioni",
@@ -3423,7 +3435,8 @@
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
-      "mcp": "Server MCP"
+      "mcp": "Server MCP",
+      "dropbox": "Dropbox"
     },
     "status": {
       "active": "Collegato",
@@ -3436,7 +3449,8 @@
     "scopes": "Permessi: {scopes}",
     "help": {
       "mail": "Il servizio non accetta più questo collegamento. Usa «Accedi di nuovo» sull'account email.",
-      "mcp": "Il server non accetta più questo collegamento. Usa «Accedi di nuovo» sul server in Altre app (MCP)."
+      "mcp": "Il server non accetta più questo collegamento. Usa «Accedi di nuovo» sul server in Altre app (MCP).",
+      "drive": "Il servizio non accetta più questa connessione. Usa «Accedi di nuovo» sull’archivio, in Archivi cloud."
     },
     "check": "Verifica",
     "checkOk": "Il servizio accetta ancora questo collegamento.",
@@ -3939,5 +3953,132 @@
       "cancelled": "Questa importazione è stata annullata: non porterà altro."
     },
     "platformInfo": "L’assistente da cui è stata importata questa conversazione."
+  },
+  "drives": {
+    "title": "Archivi cloud",
+    "intro": "I tuoi archivi cloud, accanto ai file di Bragnan. Ognuno è solo tuo: nessun altro, né il suo assistente, lo vede, a meno che un amministratore condivida il proprio. Sfogliali in File; il tuo assistente li legge e ti chiede prima di cambiare qualcosa.",
+    "empty": "Nessun archivio collegato. Aggiungine uno qui sotto.",
+    "add": {
+      "title": "Collega un archivio",
+      "intro": "Accedi al servizio, oppure indica l’indirizzo e la password del tuo server. Niente viene copiato: i file sono letti e modificati quando lo chiedi.",
+      "notConfigured": "Non ancora configurato su questo server. Chiedi al tuo amministratore.",
+      "notConfiguredAdmin": "Non configurato su questo server: imposta {setting} e il suo segreto, poi riavvia l’API e il worker. Vedi la pagina Archivi della documentazione operativa.",
+      "googleFileOnly": "Google Drive: Bragnan vede solo i file che ci ha messo da sé, cosa che Google consente senza verifica. Un amministratore può dargli l’accesso completo.",
+      "googleFull": "Google Drive: Bragnan può vedere tutti i tuoi file."
+    },
+    "kinds": {
+      "google_drive": "Google Drive",
+      "onedrive": "OneDrive",
+      "dropbox": "Dropbox",
+      "webdav": "WebDAV o Nextcloud",
+      "s3": "Archivio S3"
+    },
+    "status": {
+      "active": "Collegato",
+      "needs_sign_in": "Accedi di nuovo",
+      "unreachable": "Non raggiungibile",
+      "refused": "Rifiutato"
+    },
+    "statusInfo": {
+      "active": "L’archivio ha risposto l’ultima volta che Bragnan lo ha usato.",
+      "needs_sign_in": "Il servizio non accetta più l’accesso di Bragnan. Accedi di nuovo per usare l’archivio.",
+      "unreachable": "L’archivio non ha risposto l’ultima volta. Potrebbe essere offline per un po’.",
+      "refused": "Il server ha rifiutato il nome utente, la password o la chiave."
+    },
+    "help": {
+      "active": "L’archivio risponde.",
+      "needs_sign_in": "Usa «Accedi di nuovo» per ridare l’accesso a Bragnan.",
+      "unreachable": "L’archivio non ha risposto. Usa Verifica per riprovare più tardi.",
+      "refused": "Il server ha rifiutato l’accesso. Rimuovi questo archivio e collegalo di nuovo con la password o la chiave giusta."
+    },
+    "sharedRead": "Sola lettura",
+    "sharedReadInfo": "{name} condivide questo archivio con uno dei tuoi spazi. Puoi aprire e copiare i suoi file, non modificarli.",
+    "sharedWrite": "Condiviso",
+    "sharedWriteInfo": "{name} condivide questo archivio con uno dei tuoi spazi. Puoi anche caricare, rinominare ed eliminare file.",
+    "sharedOut": "Condiviso con {count, plural, one {# spazio} other {# spazi}}",
+    "sharedOutInfo": "Le persone di questi spazi possono aprire questo archivio con il tuo accesso. Cambialo con Condividi.",
+    "sharedBy": "condiviso da {name}",
+    "fileOnly": "Solo i file di Bragnan",
+    "fileOnlyInfo": "Bragnan vede solo i file che ha messo in questo Google Drive, non gli altri tuoi file. Un amministratore può dargli l’accesso completo.",
+    "browse": "Sfoglia",
+    "signInAgain": "Accedi di nuovo",
+    "more": "Altro per {name}",
+    "check": "Verifica",
+    "checkOk": "L’archivio risponde.",
+    "rename": "Rinomina",
+    "remove": "Rimuovi",
+    "removeConfirm": "Rimuovere {name} da Bragnan? Nell’archivio non viene eliminato nulla.",
+    "removed": "Rimosso. L’accesso di Bragnan è stato revocato.",
+    "removedNotRevoked": "Rimosso qui. {service} non ha confermato: revoca l’accesso di Bragnan anche nel tuo account lì.",
+    "added": "Archivio collegato.",
+    "share": {
+      "action": "Condividi",
+      "title": "Condividi {name}",
+      "intro": "Le persone degli spazi scelti vedono questo archivio in File e il loro assistente può usarlo, con il tuo accesso. Scegli se possono anche modificare i file.",
+      "noWorkspace": "Non fai ancora parte di nessuno spazio condiviso.",
+      "pickFirst": "Scegli prima lo spazio.",
+      "canWrite": "Può modificare i file",
+      "saved": "Condivisione salvata."
+    },
+    "form": {
+      "label": "Nome",
+      "url": "Indirizzo",
+      "urlHelp": "L’indirizzo WebDAV dei tuoi file. In Nextcloud: File, poi Impostazioni in basso a sinistra.",
+      "username": "Nome utente",
+      "password": "Password",
+      "passwordHelp": "Per Nextcloud è meglio una password per app (Impostazioni, Sicurezza). Viene conservata cifrata.",
+      "private": "Su una rete privata",
+      "privateHelp": "Il server ha un indirizzo di rete di casa o d’ufficio.",
+      "privateAdminOnly": "Solo un amministratore può collegare un server su una rete privata.",
+      "webdavIntro": "Nextcloud, ownCloud, un NAS o qualsiasi server WebDAV. Bragnan lo prova prima di salvarlo.",
+      "s3Intro": "Amazon S3 o qualsiasi archivio compatibile con S3 (MinIO, Backblaze B2, Wasabi e altri). Bragnan lo prova prima di salvarlo.",
+      "endpoint": "Endpoint",
+      "region": "Regione",
+      "bucket": "Bucket",
+      "prefix": "Cartella (facoltativa)",
+      "prefixHelp": "Sono mostrati solo i file in questa cartella del bucket.",
+      "accessKey": "Chiave di accesso",
+      "secretKey": "Chiave segreta",
+      "pathStyle": "Bucket nel percorso",
+      "pathStyleHelp": "Necessario per MinIO e alcuni altri servizi.",
+      "connect": "Collega",
+      "refused": "Il server ha rifiutato questo nome utente e questa password (o chiave).",
+      "notAllowed": "Questo indirizzo è su una rete privata: attiva «Su una rete privata» (solo amministratori)."
+    },
+    "browser": {
+      "results": "Risultati per «{q}»",
+      "search": "Cerca in questo archivio per nome",
+      "clearSearch": "Cancella la ricerca",
+      "path": "Posizione nell’archivio",
+      "readOnly": "Questo archivio è condiviso con te in sola lettura.",
+      "needsSignIn": "Questo archivio richiede un nuovo accesso.",
+      "openDrives": "Apri Archivi cloud",
+      "empty": "Questa cartella è vuota.",
+      "noMatch": "Nessun risultato.",
+      "truncated": "Sono mostrati solo i primi elementi. Cerca per nome per trovare gli altri.",
+      "hint": "I file si aprono in una nuova scheda. Una copia nei file di Bragnan conta nel tuo spazio ed è controllata come ogni caricamento.",
+      "copyFromFiles": "Copia da File",
+      "copyFromFilesIntro": "La copia va nella cartella aperta dell’archivio. Un file con lo stesso nome non viene mai sostituito.",
+      "upload": "Carica",
+      "uploaded": "{count, plural, one {# file caricato} other {# file caricati}}",
+      "copyToFiles": "Copia in File",
+      "copyToFilesNamed": "Copia {name} in File",
+      "copiedToFiles": "Copiato in File.",
+      "download": "Scarica",
+      "downloadNamed": "Scarica {name}",
+      "renameNamed": "Rinomina {name}",
+      "deleteNamed": "Elimina {name}",
+      "deleteConfirm": "Eliminare {name} dall’archivio?",
+      "deleteFolderConfirm": "Eliminare la cartella {name} e tutto il suo contenuto dall’archivio?",
+      "deleted": "Eliminato.",
+      "rename": "Rinomina",
+      "name": "Nome",
+      "modifiedOn": "Modificato il {date}",
+      "file": "File",
+      "pickFile": "Scegli un file",
+      "noFile": "Nessun file trovato",
+      "copy": "Copia",
+      "copiedToDrive": "Copiato nell’archivio."
+    }
   }
 }

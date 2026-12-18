@@ -28,6 +28,7 @@ AUTHENTICATIONFAILED
 authori
 Authserv
 autopush
+autorename
 averylongservern
 Axyz
 Backblaze
@@ -102,6 +103,7 @@ dokploy
 domcontentloaded
 dotenvy
 DPEHPK
+dropboxapi
 DTSTART
 dups
 DWHISPER
@@ -137,6 +139,9 @@ Fruntime
 FSIZE
 ftyp
 gapless
+getcontentlength
+getcontenttype
+getlastmodified
 getpid
 getrandom
 GEZD
@@ -164,6 +169,7 @@ hosters
 Hostinger
 hotp
 hsts
+httpdate
 iconbtn
 idlen
 IHDR
@@ -202,6 +208,7 @@ MAXTIME
 memsize
 messageformat
 Meteo
+MKCOL
 mmin
 MMYY
 modalhead
@@ -212,6 +219,7 @@ MPLE
 mrelease
 MTOK
 multiarch
+multistatus
 mynotes
 MZXW
 navicon
@@ -240,6 +248,7 @@ notif
 numnode
 officedocument
 ollama
+onedrive
 oneline
 onepassword
 oneshot
@@ -266,6 +275,7 @@ preopened
 presentationml
 Pressable
 PROPFIND
+propstat
 protonpass
 pyfunction
 pymodule
@@ -287,6 +297,7 @@ replayable
 reprompt
 reqs
 reqwest
+resourcetype
 restic
 riccardo
 RIFFAUDIO
@@ -296,6 +307,7 @@ Rnbzlw
 rolname
 Rootfs
 ROWTYPE
+roxmltree
 rposition
 RRULE
 RRULEs
@@ -371,6 +383,7 @@ wamid
 wasip
 Wasmtime
 webauthn
+webdav
 webmock
 webpush
 whsec

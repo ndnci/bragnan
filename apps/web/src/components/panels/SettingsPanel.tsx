@@ -35,6 +35,7 @@ import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
+import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
 import { McpSettings } from "./McpSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
@@ -58,6 +59,7 @@ export const sections: Record<string, React.ComponentType> = {
   budgets: BudgetsSettings,
   permissions: PermissionsSettings,
   storage: StorageSettings,
+  drives: DrivesSettings,
   email: MailSettings,
   instance: InstanceSettings,
   providers: SharedModelsSettings,

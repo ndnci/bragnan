@@ -407,7 +407,7 @@ async fn a_webdav_drive_is_browsed_changed_and_copied_both_ways() {
     assert_eq!(s, StatusCode::OK, "{v}");
     assert_eq!(v["entries"][0]["id"], "Docs/hi.txt", "{v}");
     let (s, v) = ada
-        .send("GET", &format!("/drives/{id}/items?folder=..%2Fetc"), Value::Null)
+        .send("GET", &format!("/drives/{id}/items?folder=..%2F.."), Value::Null)
         .await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
 

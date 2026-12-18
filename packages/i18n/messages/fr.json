@@ -232,7 +232,8 @@
       "import": "Importer",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
-      "voices": "Modèles vocaux"
+      "voices": "Modèles vocaux",
+      "drives": "Stockages"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -742,7 +743,13 @@
       "no_local": "Ce serveur n’a pas de service vocal.",
       "no_voice": "Ce fournisseur ne gère pas la voix.",
       "secret": "Il contient ce qui ressemble à un secret. Retirez-le d’abord.",
-      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord."
+      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord.",
+      "not_found": "Rien n’a été trouvé à cette adresse.",
+      "admin_only": "Seul un administrateur peut faire cela.",
+      "unsupported_folder": "Ce stockage ne peut pas faire cela avec un dossier.",
+      "unsupported_root": "Le dossier principal d’un stockage ne peut pas être modifié.",
+      "unsupported_google_document": "Ce type de document Google ne peut pas être téléchargé. Ouvrez-le dans Google Drive.",
+      "unsupported_download": "Cet élément ne peut pas être téléchargé."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1683,7 +1690,12 @@
     },
     "sources": {
       "agent": "Créé par Bragnan",
-      "upload": "Importé"
+      "upload": "Importé",
+      "label": "Emplacement des fichiers",
+      "bragnan": "Fichiers de Bragnan",
+      "none": "Vos fichiers dans Google Drive, OneDrive, Dropbox, Nextcloud ou S3 peuvent aussi apparaître ici.",
+      "connect": "Connecter un stockage",
+      "manage": "Stockages"
     },
     "versions": {
       "title": "Versions",
@@ -3423,7 +3435,8 @@
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
-      "mcp": "Serveur MCP"
+      "mcp": "Serveur MCP",
+      "dropbox": "Dropbox"
     },
     "status": {
       "active": "Connecté",
@@ -3436,7 +3449,8 @@
     "scopes": "Autorisations : {scopes}",
     "help": {
       "mail": "Le service n'accepte plus cette connexion. Utilisez « Se reconnecter » sur le compte e-mail.",
-      "mcp": "Le serveur n'accepte plus cette connexion. Utilisez « Se reconnecter » sur le serveur dans Autres applications (MCP)."
+      "mcp": "Le serveur n'accepte plus cette connexion. Utilisez « Se reconnecter » sur le serveur dans Autres applications (MCP).",
+      "drive": "Le service n’accepte plus cette connexion. Utilisez « Se reconnecter » sur le stockage, dans Stockages."
     },
     "check": "Vérifier",
     "checkOk": "Le service accepte toujours cette connexion.",
@@ -3939,5 +3953,132 @@
       "cancelled": "Cet import a été annulé : il n’apportera plus rien."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée."
+  },
+  "drives": {
+    "title": "Stockages",
+    "intro": "Vos propres stockages en ligne, à côté des fichiers de Bragnan. Chacun n’appartient qu’à vous : personne d’autre, ni son assistant, ne le voit, sauf si un administrateur partage le sien. Parcourez-les dans Fichiers ; votre assistant les lit et vous demande avant de modifier quoi que ce soit.",
+    "empty": "Aucun stockage connecté pour l’instant. Ajoutez-en un ci-dessous.",
+    "add": {
+      "title": "Connecter un stockage",
+      "intro": "Connectez-vous au service, ou indiquez l’adresse et le mot de passe de votre serveur. Rien n’est copié : les fichiers sont lus et modifiés quand vous le demandez.",
+      "notConfigured": "Pas encore configuré sur ce serveur. Demandez à votre administrateur.",
+      "notConfiguredAdmin": "Pas configuré sur ce serveur : définissez {setting} et son secret, puis redémarrez l’API et le worker. Voir la page Stockages de la documentation d’exploitation.",
+      "googleFileOnly": "Google Drive : Bragnan ne voit que les fichiers qu’il y a mis lui-même, ce que Google permet sans examen. Un administrateur peut lui donner un accès complet.",
+      "googleFull": "Google Drive : Bragnan peut voir tous vos fichiers."
+    },
+    "kinds": {
+      "google_drive": "Google Drive",
+      "onedrive": "OneDrive",
+      "dropbox": "Dropbox",
+      "webdav": "WebDAV ou Nextcloud",
+      "s3": "Stockage S3"
+    },
+    "status": {
+      "active": "Connecté",
+      "needs_sign_in": "À reconnecter",
+      "unreachable": "Injoignable",
+      "refused": "Refusé"
+    },
+    "statusInfo": {
+      "active": "Le stockage a répondu la dernière fois que Bragnan l’a utilisé.",
+      "needs_sign_in": "Le service n’accepte plus l’accès de Bragnan. Reconnectez-vous pour utiliser ce stockage.",
+      "unreachable": "Le stockage n’a pas répondu la dernière fois. Il est peut-être hors ligne pour un moment.",
+      "refused": "Le serveur a refusé le nom d’utilisateur, le mot de passe ou la clé."
+    },
+    "help": {
+      "active": "Le stockage répond.",
+      "needs_sign_in": "Utilisez « Se reconnecter » pour redonner l’accès à Bragnan.",
+      "unreachable": "Le stockage n’a pas répondu. Utilisez Vérifier pour réessayer plus tard.",
+      "refused": "Le serveur a refusé l’accès. Retirez ce stockage et connectez-le à nouveau avec le bon mot de passe ou la bonne clé."
+    },
+    "sharedRead": "Lecture seule",
+    "sharedReadInfo": "{name} partage ce stockage avec l’un de vos espaces. Vous pouvez ouvrir et copier ses fichiers, pas les modifier.",
+    "sharedWrite": "Partagé",
+    "sharedWriteInfo": "{name} partage ce stockage avec l’un de vos espaces. Vous pouvez aussi envoyer, renommer et supprimer des fichiers.",
+    "sharedOut": "Partagé avec {count, plural, one {# espace} other {# espaces}}",
+    "sharedOutInfo": "Les membres de ces espaces peuvent ouvrir ce stockage avec votre accès. Modifiez-le avec Partager.",
+    "sharedBy": "partagé par {name}",
+    "fileOnly": "Fichiers de Bragnan seulement",
+    "fileOnlyInfo": "Bragnan ne voit que les fichiers qu’il a mis dans ce Google Drive, pas vos autres fichiers. Un administrateur peut lui donner un accès complet.",
+    "browse": "Parcourir",
+    "signInAgain": "Se reconnecter",
+    "more": "Plus pour {name}",
+    "check": "Vérifier",
+    "checkOk": "Le stockage répond.",
+    "rename": "Renommer",
+    "remove": "Retirer",
+    "removeConfirm": "Retirer {name} de Bragnan ? Rien n’est supprimé dans le stockage.",
+    "removed": "Retiré. L’accès de Bragnan a été retiré.",
+    "removedNotRevoked": "Retiré ici. {service} n’a pas confirmé : retirez aussi l’accès de Bragnan dans votre compte là-bas.",
+    "added": "Stockage connecté.",
+    "share": {
+      "action": "Partager",
+      "title": "Partager {name}",
+      "intro": "Les membres des espaces choisis voient ce stockage dans Fichiers, et leur assistant peut l’utiliser, avec votre accès. Choisissez s’ils peuvent aussi modifier les fichiers.",
+      "noWorkspace": "Vous n’êtes encore dans aucun espace partagé.",
+      "pickFirst": "Choisissez d’abord l’espace.",
+      "canWrite": "Peut modifier les fichiers",
+      "saved": "Partage enregistré."
+    },
+    "form": {
+      "label": "Nom",
+      "url": "Adresse",
+      "urlHelp": "L’adresse WebDAV de vos fichiers. Dans Nextcloud : Fichiers, puis Paramètres en bas à gauche.",
+      "username": "Nom d’utilisateur",
+      "password": "Mot de passe",
+      "passwordHelp": "Pour Nextcloud, un mot de passe d’application est préférable (Paramètres, Sécurité). Il est conservé chiffré.",
+      "private": "Sur un réseau privé",
+      "privateHelp": "Le serveur a une adresse de réseau domestique ou de bureau.",
+      "privateAdminOnly": "Seul un administrateur peut connecter un serveur sur un réseau privé.",
+      "webdavIntro": "Nextcloud, ownCloud, un NAS ou tout serveur WebDAV. Bragnan l’essaie avant de l’enregistrer.",
+      "s3Intro": "Amazon S3 ou tout stockage compatible S3 (MinIO, Backblaze B2, Wasabi et d’autres). Bragnan l’essaie avant de l’enregistrer.",
+      "endpoint": "Point d’accès",
+      "region": "Région",
+      "bucket": "Bucket",
+      "prefix": "Dossier (facultatif)",
+      "prefixHelp": "Seuls les fichiers de ce dossier du bucket sont affichés.",
+      "accessKey": "Clé d’accès",
+      "secretKey": "Clé secrète",
+      "pathStyle": "Bucket dans le chemin",
+      "pathStyleHelp": "Nécessaire pour MinIO et quelques autres services.",
+      "connect": "Connecter",
+      "refused": "Le serveur a refusé ce nom d’utilisateur et ce mot de passe (ou cette clé).",
+      "notAllowed": "Cette adresse est sur un réseau privé : activez « Sur un réseau privé » (administrateurs seulement)."
+    },
+    "browser": {
+      "results": "Résultats pour « {q} »",
+      "search": "Chercher dans ce stockage par nom",
+      "clearSearch": "Effacer la recherche",
+      "path": "Emplacement dans le stockage",
+      "readOnly": "Ce stockage est partagé avec vous en lecture seule.",
+      "needsSignIn": "Ce stockage demande une nouvelle connexion.",
+      "openDrives": "Ouvrir Stockages",
+      "empty": "Ce dossier est vide.",
+      "noMatch": "Aucun résultat.",
+      "truncated": "Seuls les premiers éléments sont affichés. Cherchez par nom pour trouver les autres.",
+      "hint": "Les fichiers s’ouvrent dans un nouvel onglet. Une copie dans les fichiers de Bragnan compte dans votre espace et est analysée comme tout envoi.",
+      "copyFromFiles": "Copier depuis Fichiers",
+      "copyFromFilesIntro": "La copie va dans le dossier ouvert du stockage. Un fichier du même nom n’y est jamais remplacé.",
+      "upload": "Envoyer",
+      "uploaded": "{count, plural, one {# fichier envoyé} other {# fichiers envoyés}}",
+      "copyToFiles": "Copier dans Fichiers",
+      "copyToFilesNamed": "Copier {name} dans Fichiers",
+      "copiedToFiles": "Copié dans Fichiers.",
+      "download": "Télécharger",
+      "downloadNamed": "Télécharger {name}",
+      "renameNamed": "Renommer {name}",
+      "deleteNamed": "Supprimer {name}",
+      "deleteConfirm": "Supprimer {name} du stockage ?",
+      "deleteFolderConfirm": "Supprimer le dossier {name} et tout son contenu du stockage ?",
+      "deleted": "Supprimé.",
+      "rename": "Renommer",
+      "name": "Nom",
+      "modifiedOn": "Modifié le {date}",
+      "file": "Fichier",
+      "pickFile": "Choisissez un fichier",
+      "noFile": "Aucun fichier trouvé",
+      "copy": "Copier",
+      "copiedToDrive": "Copié dans le stockage."
+    }
   }
 }

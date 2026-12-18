@@ -47,6 +47,11 @@ interface UiState {
   focusAutomation: string | null;
   /** A file to show in the Files panel (from a notification). */
   focusFile: string | null;
+  /** What the Files panel shows: Bragnan's files (null) or a connected drive (its id). */
+  fileSource: string | null;
+  setFileSource: (id: string | null) => void;
+  /** Opens Files on a connected drive. */
+  openDrive: (id: string) => void;
   /** How My Bragnan → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
   importMethod: "archive" | "ssh";
   setImportMethod: (method: "archive" | "ssh") => void;
@@ -111,6 +116,10 @@ export const useUi = create<UiState>((set) => ({
   settingsTab: null,
   focusAutomation: null,
   focusFile: null,
+  fileSource: null,
+  setFileSource: (fileSource) => set({ fileSource }),
+  openDrive: (fileSource) =>
+    set({ panel: "files", lastPanel: "files", menuOpen: false, focusFile: null, fileSource }),
   importMethod: "archive",
   setImportMethod: (importMethod) => set({ importMethod }),
   focusApp: null,

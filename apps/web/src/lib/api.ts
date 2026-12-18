@@ -2020,9 +2020,19 @@ export function uploadFile(
 ): Promise<FileEntry> {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
+  return sendFile<FileEntry>(`/api/v1/files/upload?${q.toString()}`, file, onProgress, signal);
+}
+
+/** Sends a file as the raw body of a request, with its progress (fetch cannot report it). */
+function sendFile<T>(
+  url: string,
+  file: Blob,
+  onProgress?: (fraction: number) => void,
+  signal?: AbortSignal,
+): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `/api/v1/files/upload?${q.toString()}`);
+    xhr.open("POST", url);
     xhr.withCredentials = true;
     xhr.setRequestHeader("content-type", "application/octet-stream");
     const csrf = csrfToken();
@@ -2037,7 +2047,7 @@ export function uploadFile(
       } catch {
         body = undefined;
       }
-      if (xhr.status >= 200 && xhr.status < 300) resolve(body as FileEntry);
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as T);
       else reject(new ApiError(xhr.status, body as ConstructorParameters<typeof ApiError>[1]));
     };
     xhr.onerror = () => reject(new ApiError(0, undefined));
@@ -3174,4 +3184,148 @@ export async function speakText(text: string, language?: string, signal?: AbortS
       signal,
     }),
   )) as Blob;
+}
+
+// ── Drives (ADR-0072) ────────────────────────────────────────────────────────
+
+export type Drive = Schemas["Drive"];
+export type DriveKind = Schemas["DriveKind"];
+export type DriveEntry = Schemas["DriveEntry"];
+export type DriveShare = Schemas["DriveShare"];
+
+export const driveKeys = {
+  all: ["drives"] as const,
+  list: ["drives", "list"] as const,
+  items: (id: string, folder: string) => ["drives", "items", id, folder] as const,
+  search: (id: string, q: string) => ["drives", "search", id, q] as const,
+  shares: (id: string) => ["drives", "shares", id] as const,
+};
+
+/** The caller's drives, those shared with them, and which kinds can be connected. */
+export function useDrives() {
+  return useQuery({ queryKey: driveKeys.list, queryFn: () => unwrap(api.GET("/api/v1/drives")) });
+}
+
+export function useDriveItems(id: string, folder: string) {
+  return useQuery({
+    queryKey: driveKeys.items(id, folder),
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/drives/{id}/items", { params: { path: { id }, query: { folder } } })),
+    retry: false,
+  });
+}
+
+export function useDriveSearch(id: string, q: string) {
+  return useQuery({
+    queryKey: driveKeys.search(id, q),
+    enabled: q.length > 0,
+    queryFn: () => unwrap(api.GET("/api/v1/drives/{id}/search", { params: { path: { id }, query: { q } } })),
+    retry: false,
+  });
+}
+
+/** Where a drive's file is served (same origin; the type comes from its bytes). */
+export function driveContentUrl(id: string, item: string, download = false): string {
+  const q = new URLSearchParams({ item });
+  if (download) q.set("download", "true");
+  return `/api/v1/drives/${id}/content?${q.toString()}`;
+}
+
+export function uploadToDrive(
+  id: string,
+  file: File,
+  folder: string,
+  onProgress?: (fraction: number) => void,
+): Promise<DriveEntry> {
+  const q = new URLSearchParams({ folder, name: file.name });
+  return sendFile<DriveEntry>(`/api/v1/drives/${id}/upload?${q.toString()}`, file, onProgress);
+}
+
+function useDrivesMutation<A, R>(fn: (a: A) => Promise<R>, alsoFiles = false) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: driveKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+      if (alsoFiles) void qc.invalidateQueries({ queryKey: fileKeys.all });
+    },
+  });
+}
+
+export function useAddWebDavDrive() {
+  return useDrivesMutation((body: Schemas["NewWebDavDrive"]) =>
+    unwrap(api.POST("/api/v1/drives/webdav", { body })),
+  );
+}
+
+export function useAddS3Drive() {
+  return useDrivesMutation((body: Schemas["NewS3Drive"]) => unwrap(api.POST("/api/v1/drives/s3", { body })));
+}
+
+export function useStartDriveSignIn() {
+  return useMutation({
+    mutationFn: (body: { kind: DriveKind; label?: string; drive_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/drives/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+export function useRenameDrive() {
+  return useDrivesMutation(({ id, label }: { id: string; label: string }) =>
+    unwrap(api.PATCH("/api/v1/drives/{id}", { params: { path: { id } }, body: { label } })),
+  );
+}
+
+export function useRemoveDrive() {
+  return useDrivesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/drives/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useTestDrive() {
+  return useDrivesMutation((id: string) =>
+    unwrap(api.POST("/api/v1/drives/{id}/test", { params: { path: { id } } })),
+  );
+}
+
+export function useRenameDriveItem() {
+  return useDrivesMutation(({ id, item, name }: { id: string; item: string; name: string }) =>
+    unwrap(api.POST("/api/v1/drives/{id}/rename", { params: { path: { id } }, body: { item, name } })),
+  );
+}
+
+export function useDeleteDriveItem() {
+  return useDrivesMutation(({ id, item }: { id: string; item: string }) =>
+    unwrap(api.DELETE("/api/v1/drives/{id}/items", { params: { path: { id }, query: { item } } })),
+  );
+}
+
+/** Copies a drive's file into Bragnan's files (counted in the quota, scanned like an upload). */
+export function useImportFromDrive() {
+  return useDrivesMutation(
+    ({ id, item, folder_id }: { id: string; item: string; folder_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/drives/{id}/import", { params: { path: { id } }, body: { item, folder_id } })),
+    true,
+  );
+}
+
+/** Copies one of Bragnan's files into a folder of a drive. */
+export function useExportToDrive() {
+  return useDrivesMutation(({ id, file_id, folder }: { id: string; file_id: string; folder: string }) =>
+    unwrap(api.POST("/api/v1/drives/{id}/export", { params: { path: { id } }, body: { file_id, folder } })),
+  );
+}
+
+export function useDriveShares(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: driveKeys.shares(id),
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/drives/{id}/shares", { params: { path: { id } } })),
+  });
+}
+
+export function useSetDriveShares() {
+  return useDrivesMutation(({ id, shares }: { id: string; shares: DriveShare[] }) =>
+    unwrap(api.PUT("/api/v1/drives/{id}/shares", { params: { path: { id } }, body: { shares } })),
+  );
 }

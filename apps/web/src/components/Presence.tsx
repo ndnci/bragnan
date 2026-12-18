@@ -195,7 +195,7 @@ export function Presence() {
     });
   }, [me.data, t]);
 
-  // Back from signing in at another service (email provider, MCP server): `#oauth=…&section=…`.
+  // Back from signing in at another service (email provider, MCP server, drive): `#oauth=…&section=…`.
   useEffect(() => {
     if (!me.data) return;
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -203,7 +203,11 @@ export function Presence() {
     if (!outcome) return;
     window.history.replaceState(null, "", window.location.pathname);
     const section = params.get("section");
-    useUi.getState().openSettings(section === "email" || section === "mcp" ? section : "connections");
+    useUi
+      .getState()
+      .openSettings(
+        section === "email" || section === "mcp" || section === "drives" ? section : "connections",
+      );
     const connected = outcome === "connected";
     const key = `oauth.outcome.${outcome}`;
     notifications.show({
