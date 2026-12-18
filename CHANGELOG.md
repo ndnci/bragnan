@@ -6,7 +6,22 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Models
+- **Choose the model for a message.** The **+** menu of the message box has **Choose a model**:
+  pick one of the models you can use, for the next message only or for every message from now
+  on. A chip above the message box shows it, × goes back to your settings. A chosen model answers
+  as it is, with no lighter model first and no other model if it fails; the answer says so and
+  offers another choice.
+- Administrators decide who may choose, and which models, in **Administration → Shared models**
+  (on by default for any model); each shared space can allow it for work in it (off by default),
+  in **People**.
+- **Code is written by the performance models.** When a request runs code, writes an app or an
+  automation's program, Bragnan moves to the performance profile's models for the rest of the
+  request, and a helper started for code starts there. On by default where performance models
+  exist; administrators turn it off in **Administration → Shared models**.
+- New in the API: `/api/v1/models/choice`, `/api/v1/admin/models/settings`,
+  `/api/v1/admin/models/choice`, `/api/v1/admin/models/code`,
+  `/api/v1/workspaces/{id}/model-choice`, and `model` and `workspace_id` when starting a run.
 
 ## 0.3.1 — 2026-12-18
 
