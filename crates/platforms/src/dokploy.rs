@@ -3,6 +3,10 @@
 //! the rest is sent back as it was.
 //!
 //! API keys have no scopes: a key does what its user may do.
+//!
+//! Domains (ADR-0075): those of the `web` service are listed with `domain.byComposeId`, added with
+//! `domain.create` and removed with `domain.delete`; Dokploy writes them into the Compose file's
+//! labels at the next deployment. `BRAGNAN_PUBLIC_URL` follows the main one.
 
 use bragnan_core::redact::Secret;
 use bragnan_net::reqwest::Method;
@@ -12,7 +16,13 @@ use time::format_description::well_known::Rfc3339;
 use time::{Duration, OffsetDateTime};
 
 use crate::http::{Auth, Http, by_status};
-use crate::{Deployment, Error, PlatformApi, Resource, Result, State, VERSION, Variable, valid_resource};
+use crate::{
+    Deployment, Domains, Error, PlatformApi, Resource, Result, State, VERSION, Variable, valid_resource,
+};
+
+/// The template's service that has the domains, and its port.
+const WEB: &str = "web";
+const WEB_PORT: u16 = 3000;
 
 /// A variable the template always sets: an environment without it is not the one to write back.
 const LANDMARK: &str = "BRAGNAN_PUBLIC_URL";
@@ -193,6 +203,74 @@ impl PlatformApi for Dokploy {
                 id: None,
                 requested_at,
             })
+        })
+    }
+
+    fn domains<'a>(&'a self, domains: &'a Domains) -> BoxFuture<'a, Result<Deployment>> {
+        Box::pin(async move {
+            let compose = self.compose().await?;
+            let env = Self::environment(&compose)?.to_owned();
+            let listed = call(
+                &self.http,
+                Method::GET,
+                "domain.byComposeId",
+                &[("composeId", &self.id)],
+                None,
+            )
+            .await?;
+            let web: Vec<(String, String)> = listed
+                .as_array()
+                .ok_or(Error::Unexpected)?
+                .iter()
+                .filter(|d| d["serviceName"] == WEB)
+                .filter_map(|d| {
+                    Some((
+                        d["domainId"].as_str()?.to_owned(),
+                        d["host"].as_str()?.to_ascii_lowercase(),
+                    ))
+                })
+                .collect();
+            for host in domains.all() {
+                if web.iter().any(|(_, h)| h == host) {
+                    continue;
+                }
+                call(
+                    &self.http,
+                    Method::POST,
+                    "domain.create",
+                    &[],
+                    Some(&json!({
+                        "host": host, "path": "/", "port": WEB_PORT, "https": true,
+                        "certificateType": "letsencrypt", "composeId": self.id,
+                        "serviceName": WEB, "domainType": "compose",
+                    })),
+                )
+                .await?;
+            }
+            for (id, host) in &web {
+                if !domains.all().any(|h| h == host) && valid_resource(id) {
+                    call(
+                        &self.http,
+                        Method::POST,
+                        "domain.delete",
+                        &[],
+                        Some(&json!({ "domainId": id })),
+                    )
+                    .await?;
+                }
+            }
+            let url = format!("https://{}", domains.main());
+            if read(&env, LANDMARK) != Some(url.as_str()) {
+                call(
+                    &self.http,
+                    Method::POST,
+                    "compose.saveEnvironment",
+                    &[],
+                    Some(&json!({ "composeId": self.id, "env": write(&env, LANDMARK, &url) })),
+                )
+                .await?;
+            }
+            self.deploy().await
         })
     }
 

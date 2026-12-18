@@ -1,8 +1,10 @@
 //! The self-hosting platform Bragnan runs on (ADR-0064): changing its version and its optional
 //! services through the platform's own API, with an administrator's token.
 //!
-//! - Only two things can change: the version and which optional services run ([`Variable`]). There
-//!   is no way to set another variable, the Compose file or anything else of the platform.
+//! - Only two variables can change: the version and which optional services run ([`Variable`]).
+//!   Besides, the domains of the web service can be set ([`PlatformApi::domains`], ADR-0075), from
+//!   host names checked again here. There is no way to set another variable, the Compose file or
+//!   anything else of the platform.
 //! - Requests go through the egress guard to the one address the administrator typed, with a
 //!   token that is never logged; redirects are refused, and answers are size-limited.
 //! - What a platform answers is data: only known fields are read, and callers get stable codes.
@@ -156,6 +158,53 @@ pub trait PlatformApi: Send + Sync {
     fn set(&self, variables: Vec<Variable>) -> BoxFuture<'_, Result<()>>;
     fn deploy(&self) -> BoxFuture<'_, Result<Deployment>>;
     fn deployment<'a>(&'a self, deployment: &'a Deployment) -> BoxFuture<'a, Result<State>>;
+    /// Serves exactly these domains with the web service, `main` first (it becomes
+    /// `BRAGNAN_PUBLIC_URL`), then redeploys so the platform's proxy routes them (ADR-0075).
+    /// Refused by a platform whose API cannot do it.
+    fn domains<'a>(&'a self, _domains: &'a Domains) -> BoxFuture<'a, Result<Deployment>> {
+        Box::pin(async { Err(Error::Refused) })
+    }
+}
+
+/// The domains a platform serves Bragnan's web app at: host names in their stored form only
+/// (`bragnan_core::hostname`), so nothing else can reach the platform's configuration.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Domains {
+    main: String,
+    extra: Vec<String>,
+}
+
+impl Domains {
+    pub fn new(main: &str, extra: &[String]) -> Result<Self> {
+        let ok = |h: &str| bragnan_core::hostname::is_normalized(h);
+        if !ok(main) || !extra.iter().all(|h| ok(h)) || extra.len() > 50 {
+            return Err(Error::Refused);
+        }
+        let mut seen = vec![main.to_owned()];
+        for h in extra {
+            if !seen.contains(h) {
+                seen.push(h.clone());
+            }
+        }
+        Ok(Self {
+            main: main.to_owned(),
+            extra: seen.split_off(1),
+        })
+    }
+
+    pub fn main(&self) -> &str {
+        &self.main
+    }
+
+    /// Every host, the main one first.
+    pub fn all(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.main.as_str()).chain(self.extra.iter().map(String::as_str))
+    }
+}
+
+/// Whether the platform's API can set the domains of the web service.
+pub fn sets_domains(platform: Platform) -> bool {
+    matches!(platform, Platform::Coolify | Platform::Dokploy)
 }
 
 /// The client of `platform` at `address`, for the deployment `resource`.
@@ -254,6 +303,32 @@ mod tests {
             assert_eq!(Variable::version(bad), Err(Error::Refused), "{bad:?}");
         }
         assert!(Variable::version("10.20.30").is_ok());
+    }
+
+    #[test]
+    fn only_host_names_reach_a_platform_as_domains() {
+        let d = Domains::new(
+            "b.example.org",
+            &["a.example".into(), "b.example.org".into(), "a.example".into()],
+        )
+        .unwrap();
+        assert_eq!(d.all().collect::<Vec<_>>(), ["b.example.org", "a.example"]);
+        for bad in [
+            "",
+            "B.example.org",
+            "203.0.113.7",
+            "a.example,https://evil.example",
+            "a.example\nX=1",
+        ] {
+            assert_eq!(Domains::new(bad, &[]), Err(Error::Refused), "{bad:?}");
+            assert_eq!(
+                Domains::new("b.example.org", &[bad.into()]),
+                Err(Error::Refused),
+                "{bad:?}"
+            );
+        }
+        assert!(sets_domains(Platform::Coolify) && sets_domains(Platform::Dokploy));
+        assert!(!sets_domains(Platform::Openship));
     }
 
     #[test]
