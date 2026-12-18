@@ -2143,6 +2143,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await form.getByRole("button", { name: "Test and save" }).click();
   await expect(form.getByText("No ClamAV answered at this address.")).toBeVisible({ timeout: 15_000 });
   await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
