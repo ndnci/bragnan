@@ -23,6 +23,7 @@ export type PanelId =
   | "memory"
   | "vault"
   | "tasks"
+  | "calendar"
   | "automations"
   | "stats"
   | "apps"

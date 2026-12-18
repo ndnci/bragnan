@@ -203,9 +203,12 @@ export function Presence() {
     if (!outcome) return;
     window.history.replaceState(null, "", window.location.pathname);
     const section = params.get("section");
-    useUi.getState().openSettings(section === "email" || section === "mcp" ? section : "connections");
+    const known = section === "email" || section === "mcp" || section === "calendars";
+    useUi.getState().openSettings(known ? section : "connections");
     const connected = outcome === "connected";
-    const key = `oauth.outcome.${outcome}`;
+    // A calendar sign-in has words of its own for what the calendar service answered.
+    const own = `calendars.outcome.${outcome}`;
+    const key = section === "calendars" && t.has(own) ? own : `oauth.outcome.${outcome}`;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
       color: connected ? "accent" : "red",

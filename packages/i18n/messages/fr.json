@@ -86,6 +86,10 @@
       "admin": {
         "label": "Administration",
         "description": "Ce qui s’applique à tout le monde sur cette instance"
+      },
+      "calendar": {
+        "label": "Agenda",
+        "description": "Vos événements et vos échéances"
       }
     },
     "turn": "Faites-la glisser ou utilisez les flèches pour la tourner"
@@ -232,7 +236,8 @@
       "import": "Importer",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
-      "voices": "Modèles vocaux"
+      "voices": "Modèles vocaux",
+      "calendars": "Agendas"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -742,7 +747,8 @@
       "no_local": "Ce serveur n’a pas de service vocal.",
       "no_voice": "Ce fournisseur ne gère pas la voix.",
       "secret": "Il contient ce qui ressemble à un secret. Retirez-le d’abord.",
-      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord."
+      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord.",
+      "not_calendar": "Aucun agenda n’a été trouvé à cette adresse."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -3939,5 +3945,183 @@
       "cancelled": "Cet import a été annulé : il n’apportera plus rien."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée."
+  },
+  "calendar": {
+    "untitled": "(Sans titre)",
+    "views": {
+      "day": "Jour",
+      "week": "Semaine",
+      "month": "Mois"
+    },
+    "view": "Affichage",
+    "previous": {
+      "day": "Jour précédent",
+      "week": "Semaine précédente",
+      "month": "Mois précédent"
+    },
+    "next": {
+      "day": "Jour suivant",
+      "week": "Semaine suivante",
+      "month": "Mois suivant"
+    },
+    "today": "Aujourd’hui",
+    "todayShown": "Aujourd’hui est déjà affiché.",
+    "new": "Nouvel événement",
+    "noWritable": "Aucun de vos agendas n’accepte de nouvel événement.",
+    "cut": "Trop d’événements pour tout afficher : choisissez une vue plus courte.",
+    "zone": "Heures en {zone}",
+    "loadFailed": "Les événements n’ont pas pu être chargés.",
+    "manage": "Gérer les agendas",
+    "calendars": "Agendas",
+    "calendarsHidden": "Agendas ({count, plural, one {# masqué} other {# masqués}})",
+    "hiddenCount": "({count, plural, one {# masqué} other {# masqués}})",
+    "shownTitle": "Agendas affichés",
+    "openDay": "Afficher le {day}",
+    "less": "Afficher moins",
+    "more": "{count, plural, one {# de plus} other {# de plus}}",
+    "task": "Tâche à échéance : {title}",
+    "taskDone": "Tâche terminée : {title}",
+    "eventAt": "{title} à {time}",
+    "eventAllDay": "{title}, toute la journée",
+    "allDayOf": "Toute la journée, {day}",
+    "eventFromTo": "{title}, de {start} à {end}",
+    "form": {
+      "newTitle": "Nouvel événement",
+      "editTitle": "Événement",
+      "gone": "Cet événement n’existe plus.",
+      "readOnly": "Lecture seule",
+      "readOnlyInfo": "Cet agenda peut être lu mais pas modifié depuis Bragnan : modifiez l’événement là où il a été créé.",
+      "repeats": "Répété",
+      "repeatsInfo": "Cet événement revient selon un rythme régulier.",
+      "needsTitle": "Donnez d’abord un titre à l’événement.",
+      "needsCalendar": "Choisissez d’abord un agenda.",
+      "saved": "Événement enregistré.",
+      "created": "Événement créé.",
+      "deleted": "Événement supprimé.",
+      "title": "Titre",
+      "calendar": "Agenda",
+      "calendarFixed": "Un événement reste dans l’agenda où il a été créé.",
+      "allDay": "Toute la journée",
+      "startDate": "Date de début",
+      "startTime": "Heure de début",
+      "endDate": "Date de fin",
+      "endTime": "Heure de fin",
+      "lastDay": "Dernier jour",
+      "series": "Cet événement se répète : le modifier modifie toutes ses occurrences.",
+      "seriesOutlook": "Cet événement se répète : dans Outlook, seule cette occurrence est modifiée.",
+      "repeat": "Répétition",
+      "repeatOutlook": "Pour l’instant, les événements répétés se créent dans Outlook.",
+      "repeatOptions": {
+        "none": "Ne se répète pas",
+        "daily": "Tous les jours",
+        "weekly": "Toutes les semaines",
+        "monthly": "Tous les mois",
+        "yearly": "Tous les ans"
+      },
+      "location": "Lieu",
+      "description": "Notes",
+      "zone": "Les heures sont en {zone}, votre fuseau horaire.",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer cet événement ?",
+      "deleteSeriesConfirm": "Supprimer cet événement et toutes ses répétitions ?",
+      "create": "Créer"
+    }
+  },
+  "calendars": {
+    "title": "Agendas",
+    "intro": "Votre agenda Bragnan, et les agendas que vous connectez. Votre assistant lit ceux qui sont affichés ; il crée, déplace ou supprime un événement seulement après votre accord.",
+    "notSetUp": "La connexion à ce service n’est pas encore configurée sur cette instance.",
+    "add": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "Lien ICS"
+    },
+    "adminSetUp": "Pour proposer Google ou Outlook, enregistrez Bragnan comme application chez le fournisseur, définissez {variables} pour l’API et le worker, puis redémarrez-les. Étapes : {page}.",
+    "askAdmin": "Google et Outlook nécessitent qu’un administrateur configure la connexion sur cette instance. CalDAV et les liens ICS fonctionnent déjà.",
+    "empty": "Aucun agenda pour l’instant.",
+    "problems": {
+      "auth_failed": "Le service a refusé cet identifiant et ce mot de passe. Utilisez un mot de passe d’application.",
+      "unreachable": "Le service n’a pas répondu. Bragnan réessaiera plus tard.",
+      "needs_sign_in": "La connexion a pris fin : reconnectez-vous pour garder cet agenda à jour.",
+      "not_allowed": "Cette adresse n’est pas autorisée depuis ce serveur.",
+      "not_calendar": "Aucun agenda n’a été trouvé à cette adresse.",
+      "too_large": "Cet agenda est trop volumineux pour être lu.",
+      "protocol": "Le service a répondu de façon inattendue.",
+      "refused": "Le service a refusé la demande.",
+      "other": "La dernière synchronisation a échoué."
+    },
+    "kinds": {
+      "local": "Conservé dans Bragnan",
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "Lien ICS"
+    },
+    "own": "Votre agenda Bragnan",
+    "synced": "synchronisé {date}",
+    "status": {
+      "ok": "Fonctionne",
+      "error": "Problème"
+    },
+    "statusInfo": {
+      "ok": "La dernière synchronisation a fonctionné. Bragnan resynchronise toutes les quelques minutes.",
+      "error": "La dernière synchronisation a échoué. Bragnan attend plus longtemps après chaque échec, jusqu’à douze heures, puis réessaie."
+    },
+    "readOnly": "Lecture seule",
+    "readOnlyInfo": "Un lien ICS peut être lu, jamais modifié : ses événements viennent de qui le publie.",
+    "readOnlyCalendarInfo": "Vous pouvez lire cet agenda mais pas le modifier (il vous est partagé ainsi).",
+    "signInAgain": "Se reconnecter",
+    "syncNow": "Synchroniser",
+    "syncedNow": "Synchronisé.",
+    "edit": "Modifier",
+    "delete": "Retirer",
+    "deleteConfirm": "Retirer {name} de Bragnan ? Les agendas chez le service ne sont pas modifiés.",
+    "calendarsOf": "Agendas de {name}",
+    "shown": "Affiché",
+    "label": "Nom dans Bragnan",
+    "labelHint": "Permet de dire « dans mon agenda pro ».",
+    "checkAndAdd": "Vérifier et ajouter",
+    "added": "Agenda ajouté.",
+    "editTitle": "Modifier {name}",
+    "newPassword": "Nouveau mot de passe d’application",
+    "newPasswordHint": "Laissez vide pour garder l’actuel. Le serveur vérifie d’abord le nouveau.",
+    "caldav": {
+      "title": "Ajouter un agenda CalDAV",
+      "service": "Service",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Un autre serveur CalDAV"
+      },
+      "help": {
+        "icloud": "Utilisez l’e-mail de votre compte Apple et un mot de passe pour application créé sur account.apple.com, dans Connexion et sécurité.",
+        "fastmail": "Utilisez votre identifiant Fastmail et un mot de passe d’application créé dans Paramètres, Confidentialité et sécurité, avec accès aux agendas.",
+        "nextcloud": "Utilisez votre nom d’utilisateur Nextcloud et un mot de passe d’application créé dans Paramètres personnels, Sécurité.",
+        "other": "Indiquez l’adresse du serveur (ou celle d’un agenda), votre nom d’utilisateur et un mot de passe. Bragnan trouve les agendas."
+      },
+      "url": "Adresse du serveur",
+      "urlHint": "Le serveur, votre principal ou un agenda.",
+      "nextcloudUrl": "Votre adresse Nextcloud suivie de /remote.php/dav",
+      "username": "Nom d’utilisateur",
+      "icloudUser": "L’e-mail de votre compte Apple.",
+      "password": "Mot de passe d’application",
+      "passwordHint": "Conservé chiffré, jamais réaffiché."
+    },
+    "ics": {
+      "title": "Ajouter un lien ICS",
+      "intro": "Un agenda publié sous forme de lien (vacances scolaires, planning d’équipe, sport) : en lecture seule, vérifié toutes les demi-heures.",
+      "url": "Lien",
+      "urlHint": "Commence par https:// ou webcal://. Conservé chiffré : ces liens servent souvent de mot de passe.",
+      "labelHint": "Le nom de l’agenda par défaut."
+    },
+    "outcome": {
+      "auth_failed": "Connecté, mais le service d’agenda a refusé l’accès.",
+      "unreachable": "Connecté, mais le service d’agenda n’a pas répondu. Réessayez plus tard.",
+      "needs_sign_in": "Le service d’agenda n’a pas accepté la connexion. Réessayez.",
+      "protocol": "Connecté, mais le service d’agenda a répondu de façon inattendue.",
+      "too_many": "Vous avez connecté autant de comptes d’agenda que permis."
+    }
   }
 }

@@ -2995,6 +2995,7 @@ function useOAuthMutation<T, R>(fn: (v: T) => Promise<R>) {
       void qc.invalidateQueries({ queryKey: ["oauth"] });
       void qc.invalidateQueries({ queryKey: ["mail"] });
       void qc.invalidateQueries({ queryKey: mcpKey });
+      void qc.invalidateQueries({ queryKey: ["calendar"] });
     },
   });
 }
@@ -3016,6 +3017,125 @@ export function useStartMailOAuth() {
   return useMutation({
     mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
       unwrap(api.POST("/api/v1/mail/accounts/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+// Calendars (ADR-0071): your own calendar, connected accounts, and the events of a range.
+
+export type CalendarAccount = Schemas["CalendarAccount"];
+export type CalendarInfo = Schemas["CalendarInfo"];
+export type CalendarOccurrence = Schemas["CalendarOccurrence"];
+export type CalendarEvent = Schemas["CalendarEvent"];
+export type CalendarEventBody = Schemas["CalendarEventBody"];
+export type NewCalendarAccount = Schemas["NewCalendarAccount"];
+export type CalendarRepeat = Schemas["CalendarRepeat"];
+
+export const calendarKeys = {
+  all: ["calendar"] as const,
+  accounts: ["calendar", "accounts"] as const,
+  events: (from: string, to: string) => ["calendar", "events", from, to] as const,
+};
+
+export function useCalendarAccounts() {
+  return useQuery({
+    queryKey: calendarKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/accounts")),
+  });
+}
+
+/** The occurrences of the shown calendars between two instants (repeats expanded). */
+export function useCalendarEvents(from: string, to: string) {
+  return useQuery({
+    queryKey: calendarKeys.events(from, to),
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: { from, to } } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** Everything about calendars is reloaded after a change: accounts, calendars and events. */
+function useCalendarMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: calendarKeys.all });
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+    },
+  });
+}
+
+export function useCreateCalendarAccount() {
+  return useCalendarMutation((body: NewCalendarAccount) =>
+    unwrap(api.POST("/api/v1/calendar/accounts", { body })),
+  );
+}
+
+export function useUpdateCalendarAccount() {
+  return useCalendarMutation((b: { id: string; label?: string; password?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/calendar/accounts/{id}", {
+        params: { path: { id: b.id } },
+        body: { label: b.label ?? null, password: b.password ?? null },
+      }),
+    ),
+  );
+}
+
+export function useSyncCalendarAccount() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.POST("/api/v1/calendar/accounts/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteCalendarAccount() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/calendar/accounts/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateCalendar() {
+  return useCalendarMutation((b: { id: string; shown?: boolean; color?: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/calendar/calendars/{id}", {
+        params: { path: { id: b.id } },
+        body: { shown: b.shown ?? null, color: b.color ?? null },
+      }),
+    ),
+  );
+}
+
+export function useCreateCalendarEvent() {
+  return useCalendarMutation((body: CalendarEventBody) =>
+    unwrap(api.POST("/api/v1/calendar/events", { body })),
+  );
+}
+
+export function useUpdateCalendarEvent() {
+  return useCalendarMutation((b: { id: string; body: CalendarEventBody }) =>
+    unwrap(api.PATCH("/api/v1/calendar/events/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useDeleteCalendarEvent() {
+  return useCalendarMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/calendar/events/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Loads one event to change it (the occurrence shown does not hold its repeat rule). */
+export function useCalendarEvent(id: string | null) {
+  return useQuery({
+    queryKey: ["calendar", "event", id],
+    enabled: Boolean(id),
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/events/{id}", { params: { path: { id: id! } } })),
+  });
+}
+
+/** Starts a calendar sign-in at Google or Microsoft; the browser then goes there. */
+export function useStartCalendarOAuth() {
+  return useMutation({
+    mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/calendar/accounts/oauth", { body: { label: "", ...body } })),
   });
 }
 

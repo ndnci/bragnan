@@ -1,6 +1,7 @@
 import {
   IconApps,
   IconBrain,
+  IconCalendar,
   IconChartBar,
   IconChecklist,
   IconClockPlay,
@@ -31,6 +32,7 @@ export const menuItems: MenuItem[] = [
   { id: "memory", icon: IconBrain },
   { id: "vault", icon: IconLock },
   { id: "tasks", icon: IconChecklist },
+  { id: "calendar", icon: IconCalendar },
   { id: "automations", icon: IconClockPlay },
   { id: "stats", icon: IconChartBar },
   { id: "apps", icon: IconApps },

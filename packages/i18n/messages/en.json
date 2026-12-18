@@ -86,6 +86,10 @@
       "admin": {
         "label": "Administration",
         "description": "What applies to everyone on this instance"
+      },
+      "calendar": {
+        "label": "Calendar",
+        "description": "Your events and what is due"
       }
     },
     "turn": "Drag it or press the arrow keys to turn it"
@@ -232,7 +236,8 @@
       "import": "Import",
       "providers": "Shared models",
       "limits": "Limits & prices",
-      "voices": "Voice models"
+      "voices": "Voice models",
+      "calendars": "Calendars"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -742,7 +747,8 @@
       "no_local": "This server has no voice service.",
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
-      "locked": "The vault is locked. Unlock it first."
+      "locked": "The vault is locked. Unlock it first.",
+      "not_calendar": "No calendar was found at this address."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -3939,5 +3945,183 @@
       "cancelled": "This import was cancelled: nothing more comes from it."
     },
     "platformInfo": "The assistant this conversation was imported from."
+  },
+  "calendar": {
+    "untitled": "(No title)",
+    "views": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
+    "view": "View",
+    "previous": {
+      "day": "Previous day",
+      "week": "Previous week",
+      "month": "Previous month"
+    },
+    "next": {
+      "day": "Next day",
+      "week": "Next week",
+      "month": "Next month"
+    },
+    "today": "Today",
+    "todayShown": "Today is already on screen.",
+    "new": "New event",
+    "noWritable": "None of your calendars allows new events.",
+    "cut": "Too many events to show them all: choose a shorter view.",
+    "zone": "Times in {zone}",
+    "loadFailed": "The events could not be loaded.",
+    "manage": "Manage calendars",
+    "calendars": "Calendars",
+    "calendarsHidden": "Calendars ({count, plural, one {# hidden} other {# hidden}})",
+    "hiddenCount": "({count, plural, one {# hidden} other {# hidden}})",
+    "shownTitle": "Calendars shown",
+    "openDay": "Show {day}",
+    "less": "Show less",
+    "more": "{count, plural, one {# more} other {# more}}",
+    "task": "Task due: {title}",
+    "taskDone": "Task done: {title}",
+    "eventAt": "{title} at {time}",
+    "eventAllDay": "{title}, all day",
+    "allDayOf": "All day, {day}",
+    "eventFromTo": "{title}, from {start} to {end}",
+    "form": {
+      "newTitle": "New event",
+      "editTitle": "Event",
+      "gone": "This event no longer exists.",
+      "readOnly": "Read only",
+      "readOnlyInfo": "This calendar can be read but not changed from Bragnan: change the event where it was made.",
+      "repeats": "Repeats",
+      "repeatsInfo": "This event comes back on a schedule.",
+      "needsTitle": "Give the event a title first.",
+      "needsCalendar": "Choose a calendar first.",
+      "saved": "Event saved.",
+      "created": "Event created.",
+      "deleted": "Event deleted.",
+      "title": "Title",
+      "calendar": "Calendar",
+      "calendarFixed": "An event stays in the calendar it was made in.",
+      "allDay": "All day",
+      "startDate": "Start date",
+      "startTime": "Start time",
+      "endDate": "End date",
+      "endTime": "End time",
+      "lastDay": "Last day",
+      "series": "This event repeats: changing it changes every occurrence.",
+      "seriesOutlook": "This event repeats: in Outlook, only this occurrence changes.",
+      "repeat": "Repeat",
+      "repeatOutlook": "Repeating events are made in Outlook itself for now.",
+      "repeatOptions": {
+        "none": "Does not repeat",
+        "daily": "Every day",
+        "weekly": "Every week",
+        "monthly": "Every month",
+        "yearly": "Every year"
+      },
+      "location": "Place",
+      "description": "Notes",
+      "zone": "Times are in {zone}, your time zone.",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this event?",
+      "deleteSeriesConfirm": "Delete this event and every time it repeats?",
+      "create": "Create"
+    }
+  },
+  "calendars": {
+    "title": "Calendars",
+    "intro": "Your own Bragnan calendar, and the calendars you connect. Your assistant reads the shown ones; it creates, moves or deletes an event only after you approve.",
+    "notSetUp": "Sign-in with this service is not set up on this instance yet.",
+    "add": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "ICS link"
+    },
+    "adminSetUp": "To offer Google or Outlook, register Bragnan as an app at the provider, set {variables} for the API and the worker, then restart them. Steps: {page}.",
+    "askAdmin": "Google and Outlook need an administrator to set up sign-in on this instance. CalDAV and ICS links work now.",
+    "empty": "No calendar yet.",
+    "problems": {
+      "auth_failed": "The service refused this user name and password. Use an app password.",
+      "unreachable": "The service did not answer. Bragnan tries again later.",
+      "needs_sign_in": "The sign-in ended: sign in again to keep this calendar up to date.",
+      "not_allowed": "This address is not allowed from this server.",
+      "not_calendar": "No calendar was found at this address.",
+      "too_large": "This calendar is too large to be read.",
+      "protocol": "The service answered in an unexpected way.",
+      "refused": "The service refused the request.",
+      "other": "The last sync failed."
+    },
+    "kinds": {
+      "local": "Kept in Bragnan",
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "ICS link"
+    },
+    "own": "Your Bragnan calendar",
+    "synced": "synced {date}",
+    "status": {
+      "ok": "Working",
+      "error": "Problem"
+    },
+    "statusInfo": {
+      "ok": "The last sync worked. Bragnan syncs again every few minutes.",
+      "error": "The last sync failed. Bragnan waits longer after each failure, up to twelve hours, then tries again."
+    },
+    "readOnly": "Read only",
+    "readOnlyInfo": "An ICS link can be read, never changed: its events come from whoever publishes it.",
+    "readOnlyCalendarInfo": "You may read this calendar but not change it (it is shared with you that way).",
+    "signInAgain": "Sign in again",
+    "syncNow": "Sync now",
+    "syncedNow": "Synced.",
+    "edit": "Edit",
+    "delete": "Remove",
+    "deleteConfirm": "Remove {name} from Bragnan? The calendars at the service are not changed.",
+    "calendarsOf": "Calendars of {name}",
+    "shown": "Shown",
+    "label": "Name in Bragnan",
+    "labelHint": "Lets you say “in my work calendar”.",
+    "checkAndAdd": "Check and add",
+    "added": "Calendar added.",
+    "editTitle": "Edit {name}",
+    "newPassword": "New app password",
+    "newPasswordHint": "Leave empty to keep the current one. The server checks the new one first.",
+    "caldav": {
+      "title": "Add a CalDAV calendar",
+      "service": "Service",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Another CalDAV server"
+      },
+      "help": {
+        "icloud": "Use your Apple Account email and an app-specific password made at account.apple.com, under Sign-In and Security.",
+        "fastmail": "Use your Fastmail login and an app password made in Settings, Privacy & Security, with access to calendars.",
+        "nextcloud": "Use your Nextcloud user name and an app password made in Personal settings, Security.",
+        "other": "Give the server's address (or that of one calendar), your user name and a password. Bragnan finds the calendars."
+      },
+      "url": "Server address",
+      "urlHint": "The server, your principal or one calendar.",
+      "nextcloudUrl": "Your Nextcloud address followed by /remote.php/dav",
+      "username": "User name",
+      "icloudUser": "Your Apple Account email.",
+      "password": "App password",
+      "passwordHint": "Kept encrypted, never shown again."
+    },
+    "ics": {
+      "title": "Add an ICS link",
+      "intro": "A calendar published as a link (school holidays, a team's schedule, sports): read only, checked every half hour.",
+      "url": "Link",
+      "urlHint": "Starts with https:// or webcal://. Kept encrypted: such links often work as a password.",
+      "labelHint": "The calendar's own name by default."
+    },
+    "outcome": {
+      "auth_failed": "Signed in, but the calendar service refused the access.",
+      "unreachable": "Signed in, but the calendar service did not answer. Try again later.",
+      "needs_sign_in": "The calendar service did not accept the sign-in. Try again.",
+      "protocol": "Signed in, but the calendar service answered in an unexpected way.",
+      "too_many": "You have connected as many calendar accounts as allowed."
+    }
   }
 }
