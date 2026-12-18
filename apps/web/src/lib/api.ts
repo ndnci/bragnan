@@ -1257,10 +1257,130 @@ export function useForgetSource() {
   );
 }
 
+/** Shares a document with a space (read only for its other members), or makes it private again. */
 export function useShareSource() {
-  return useMemoryMutation(({ id, shared }: { id: string; shared: boolean }) =>
-    unwrap(api.PUT("/api/v1/memory/sources/{id}/shared", { params: { path: { id } }, body: { shared } })),
+  return useMemoryMutation(
+    ({ id, shared, workspace_id }: { id: string; shared: boolean; workspace_id?: string }) =>
+      unwrap(
+        api.PUT("/api/v1/memory/sources/{id}/shared", {
+          params: { path: { id } },
+          body: { shared, workspace_id: shared ? workspace_id : undefined },
+        }),
+      ),
   );
+}
+
+// ── Knowledge base of a space (ADR-0073) ────────────────────────────────────
+
+export const knowledgeKeys = {
+  all: ["knowledge"] as const,
+  base: (ws: string) => ["knowledge", ws] as const,
+  search: (ws: string, q: string) => ["knowledge", ws, "search", q] as const,
+};
+
+function useKnowledgeMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: knowledgeKeys.all }),
+  });
+}
+
+export function useKnowledgeBase(workspace: string | null) {
+  return useQuery({
+    queryKey: knowledgeKeys.base(workspace ?? ""),
+    enabled: !!workspace,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/workspaces/{id}/knowledge", { params: { path: { id: workspace ?? "" } } })),
+    // Documents are indexed in the background: poll while some are pending.
+    refetchInterval: (q) => (q.state.data?.documents.some((s) => s.status === "pending") ? 2000 : false),
+  });
+}
+
+export function useAddKnowledge(workspace: string) {
+  return useKnowledgeMutation((file: File) =>
+    unwrap(
+      api.POST("/api/v1/workspaces/{id}/knowledge/upload", {
+        params: { path: { id: workspace }, query: { file_name: file.name } },
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": file.type || "application/octet-stream" },
+      }),
+    ),
+  );
+}
+
+export function useRemoveKnowledge(workspace: string) {
+  return useKnowledgeMutation((id: string) =>
+    unwrap(
+      api.DELETE("/api/v1/workspaces/{id}/knowledge/{source_id}", {
+        params: { path: { id: workspace, source_id: id } },
+      }),
+    ),
+  );
+}
+
+export function useSearchKnowledge(workspace: string, q: string) {
+  return useQuery({
+    queryKey: knowledgeKeys.search(workspace, q),
+    enabled: q.trim().length >= 2,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/workspaces/{id}/knowledge/search", {
+          params: { path: { id: workspace }, query: { q: q.trim() } },
+        }),
+      ),
+  });
+}
+
+// ── Accounts and audit log (instance administrators) ────────────────────────
+
+export const adminKeys = {
+  accounts: ["admin", "accounts"] as const,
+  audit: (filter: object) => ["admin", "audit", filter] as const,
+  auditActions: ["admin", "audit", "actions"] as const,
+};
+
+export function useAccounts() {
+  return useQuery({
+    queryKey: adminKeys.accounts,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/users")),
+  });
+}
+
+export function useSetAccountActive() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, active }: { id: string; active: boolean }) =>
+      active
+        ? unwrap(api.POST("/api/v1/admin/users/{id}/reactivate", { params: { path: { id } } }))
+        : unwrap(api.POST("/api/v1/admin/users/{id}/deactivate", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: adminKeys.accounts });
+      void qc.invalidateQueries({ queryKey: ["admin", "audit"] });
+    },
+  });
+}
+
+export type AuditFilter = { action?: string; actor_id?: string; outcome?: string; since?: string };
+
+export function useAuditLog(filter: AuditFilter) {
+  return useInfiniteQuery({
+    queryKey: adminKeys.audit(filter),
+    initialPageParam: undefined as number | undefined,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/admin/audit", { params: { query: { ...filter, before: pageParam, limit: 50 } } }),
+      ),
+    getNextPageParam: (last) => last.next ?? undefined,
+  });
+}
+
+export function useAuditActions() {
+  return useQuery({
+    queryKey: adminKeys.auditActions,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/audit/actions")),
+  });
 }
 
 export function useSourceChunks(id: string | null) {

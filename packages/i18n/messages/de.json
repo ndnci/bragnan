@@ -232,7 +232,9 @@
       "import": "Importieren",
       "providers": "Geteilte Modelle",
       "limits": "Limits und Preise",
-      "voices": "Sprachmodelle"
+      "voices": "Sprachmodelle",
+      "members": "Mitglieder",
+      "audit": "Audit-Protokoll"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -742,7 +744,10 @@
       "no_local": "Dieser Server hat keinen Sprachdienst.",
       "no_voice": "Dieser Anbieter bietet keine Sprache an.",
       "secret": "Darin steckt etwas, das wie ein Geheimnis aussieht. Entferne es zuerst.",
-      "locked": "Der Tresor ist gesperrt. Entsperre ihn zuerst."
+      "locked": "Der Tresor ist gesperrt. Entsperre ihn zuerst.",
+      "not_a_member": "Du bist kein Mitglied dieses Bereichs oder nur Leser.",
+      "no_space": "Du bist in keinem geteilten Bereich, in dem du etwas hinzufügen kannst.",
+      "last_admin": "Diese Instanz braucht mindestens einen aktiven Administrator."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -867,7 +872,8 @@
       "topics": "Themen",
       "documents": "Dokumente",
       "graph": "Graph",
-      "people": "Personen"
+      "people": "Personen",
+      "knowledge": "Wissensdatenbank"
     },
     "counts": {
       "items": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
@@ -1002,7 +1008,7 @@
     },
     "documents": {
       "title": "Dokumente",
-      "intro": "Texte, Markdown, Webseiten, E-Mails und PDFs, die Bragnan durchsuchen und zitieren kann. Je höchstens 25 MB.",
+      "intro": "Texte, Markdown, Webseiten, E-Mails, PDF sowie Word-, Excel- und PowerPoint-Dateien, die Bragnan durchsuchen und zitieren kann. Bis zu 25 MB pro Datei.",
       "tooLarge": "Diese Datei ist größer als 25 MB.",
       "queued": "Hinzugefügt; wird gerade gelesen.",
       "unchanged": "Dieses Dokument wurde bereits hinzugefügt.",
@@ -1021,7 +1027,16 @@
         "pending": "Bragnan liest dieses Dokument noch. Die Passagen folgen, sobald es fertig ist.",
         "indexed": "Bragnan hat es gelesen und kann es finden und zitieren.",
         "failed": "Bragnan hat in diesem Dokument keinen lesbaren Text gefunden."
-      }
+      },
+      "noSpace": "Du bist in keinem geteilten Bereich, in dem du etwas hinzufügen kannst. Erstelle einen oder tritt einem bei unter Mein Bragnan, unter Personen.",
+      "sharedIn": "Geteilt in {space}",
+      "sharedInfo": "Die anderen Mitglieder von {space} können es lesen und ihr Bragnan kann es zitieren. Ändern können sie es nicht.",
+      "sharedByInfo": "{name} hat es mit den Mitgliedern von {space} geteilt: Du kannst es lesen, aber nicht ändern.",
+      "shareTitle": "Ein Dokument teilen",
+      "shareIntro": "Die Mitglieder des gewählten Bereichs können „{title}“ lesen und ihr Bragnan kann es zitieren. Was Bragnan daraus gelernt hat, bleibt deins.",
+      "shareWith": "Teilen mit",
+      "shareButton": "Teilen",
+      "sharedDone": "In {space} geteilt."
     },
     "notes": {
       "title": "Notiz schreiben",
@@ -1121,6 +1136,32 @@
       "confirmed": "Du hast es gesagt oder bestätigt. Bragnan überschreibt es nie von sich aus.",
       "inferred": "Bragnan hat es aus deinen Worten geschlossen. Korrigiere es, wenn es falsch ist.",
       "hypothesis": "Bragnan ist sich nicht sicher. Bestätige, korrigiere oder lösche es."
+    },
+    "knowledge": {
+      "title": "Wissensdatenbank",
+      "titleOf": "Wissensdatenbank von {space}",
+      "intro": "Dokumente, die die Administratoren des Bereichs für alle hinzufügen: Jedes Mitglied kann sie lesen und durchsuchen, und sein Bragnan findet und zitiert sie.",
+      "noSpace": "Du bist noch in keinem geteilten Bereich. Ein Team- oder Familienbereich hat eine Wissensdatenbank; erstelle einen oder tritt einem bei unter Mein Bragnan, unter Personen.",
+      "space": "Bereich",
+      "tooLarge": "Diese Datei ist größer als 25 MB.",
+      "added": "Hinzugefügt; es wird jetzt gelesen.",
+      "unchanged": "Dieses Dokument ist schon in der Wissensdatenbank.",
+      "onlyAdmins": "Nur die Administratoren dieses Bereichs fügen Dokumente hinzu und entfernen sie.",
+      "add": "Dokument hinzufügen",
+      "emptyAdmin": "Noch keine Dokumente. Füge die Leitfäden, Regeln und Unterlagen hinzu, die alle im Bereich finden sollen.",
+      "empty": "Noch keine Dokumente. Die Administratoren des Bereichs fügen sie hinzu.",
+      "documents": "Dokumente der Wissensdatenbank",
+      "search": "Wissensdatenbank durchsuchen",
+      "searchIntro": "Nach Bedeutung und nach Wörtern; jede Stelle nennt ihr Dokument.",
+      "searchPlaceholder": "z. B. wie viele Urlaubstage haben wir?",
+      "noResults": "Nichts in der Wissensdatenbank passt.",
+      "results": "Gefundene Stellen",
+      "addedBy": "Hinzugefügt von {name} am {date}",
+      "you": "dir",
+      "remove": "Entfernen",
+      "removeTitle": "Aus der Wissensdatenbank entfernen",
+      "removeConfirm": "„{title}“ und seine früheren Versionen entfernen? Niemand im Bereich findet es dann noch.",
+      "removed": "Aus der Wissensdatenbank entfernt."
     }
   },
   "tasks": {
@@ -3939,5 +3980,67 @@
       "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu."
     },
     "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde."
+  },
+  "accounts": {
+    "title": "Konten",
+    "intro": "Alle, die ein Konto auf dieser Instanz haben. Deaktiviere das Konto von jemandem, der gegangen ist: Die Anmeldung wird abgelehnt, die Person wird überall abgemeldet, ihre API-Tokens und Freigabelinks funktionieren nicht mehr, und ihre Daten bleiben erhalten, bis du sie wieder aktivierst. Was sie aufbewahrt, siehst du nie.",
+    "you": "du",
+    "admin": "Administrator",
+    "adminInfo": "Verwaltet, was für alle auf dieser Instanz gilt, unter Administration.",
+    "active": "Aktiv",
+    "activeInfo": "Diese Person kann sich anmelden.",
+    "deactivated": "Deaktiviert",
+    "deactivatedInfo": "Die Anmeldung wird abgelehnt und für diese Person läuft nichts. Ihre Daten bleiben erhalten.",
+    "lastSeen": "Zuletzt gesehen {when}",
+    "neverSeen": "Nie angemeldet",
+    "notYourself": "Du kannst dein eigenes Konto nicht deaktivieren.",
+    "deactivate": "Deaktivieren",
+    "reactivate": "Reaktivieren",
+    "deactivateTitle": "Ein Konto deaktivieren",
+    "reactivateTitle": "Ein Konto reaktivieren",
+    "deactivateConfirm": "Das Konto von {name} deaktivieren? Die Person wird überall abgemeldet und kann sich nicht anmelden, ihre API-Tokens und Freigabelinks funktionieren nicht mehr, und für sie läuft nichts. Ihre Daten bleiben erhalten: Du kannst das Konto später reaktivieren.",
+    "reactivateConfirm": "{name} wieder anmelden lassen? Die Person findet alles wieder, was sie hatte. Ihre alten API-Tokens und Freigabelinks bleiben widerrufen.",
+    "reactivated": "{name} kann sich wieder anmelden.",
+    "deactivatedDone": "Das Konto von {name} ist deaktiviert."
+  },
+  "audit": {
+    "title": "Audit-Protokoll",
+    "intro": "Wer hat was wann auf dieser Instanz getan, das Neueste zuerst. Die Details sagen, wie etwas getan wurde, nie, was eine Person geschrieben hat oder aufbewahrt.",
+    "filters": "Filter",
+    "action": "Aktion",
+    "all": "Alle",
+    "person": "Person",
+    "everyone": "Alle",
+    "outcome": "Ergebnis",
+    "period": "Zeitraum",
+    "anyTime": "Jederzeit",
+    "periods": {
+      "day": "Letzte 24 Stunden",
+      "week": "Letzte 7 Tage",
+      "month": "Letzte 30 Tage"
+    },
+    "none": "Nichts passt zu diesen Filtern.",
+    "entries": "Protokolleinträge",
+    "more": "Ältere Einträge zeigen",
+    "formerAccount": "ein Konto",
+    "actors": {
+      "user": "eine Person",
+      "agent": "ein Assistent",
+      "system": "Bragnan selbst",
+      "anonymous": "jemand ohne Anmeldung",
+      "plugin": "eine App"
+    },
+    "outcomes": {
+      "success": "Erledigt",
+      "failure": "Fehlgeschlagen",
+      "denied": "Abgelehnt"
+    },
+    "outcomesInfo": {
+      "success": "Es wurde getan.",
+      "failure": "Es wurde versucht und hat nicht geklappt (ein falsches Passwort, ein Fehler).",
+      "denied": "Es wurde abgelehnt: Regeln oder Berechtigungen erlaubten es nicht."
+    },
+    "by": "Von {who}",
+    "on": "an {what} {id}"
   }
 }

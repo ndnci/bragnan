@@ -8,6 +8,7 @@ import {
   IconDevices,
   IconFileImport,
   IconLink,
+  IconListSearch,
   IconLock,
   IconMessageCircle,
   IconMail,
@@ -18,6 +19,7 @@ import {
   IconShieldLock,
   IconSparkles,
   IconUser,
+  IconUserCog,
   IconUsers,
   type Icon,
 } from "@tabler/icons-react";
@@ -128,6 +130,8 @@ export const settingsTabs: SettingsTab[] = [
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
+  { id: "members", panel: "admin", icon: IconUserCog, search: ["accounts"] },
+  { id: "audit", panel: "admin", icon: IconListSearch, search: ["audit"] },
 ];
 
 /** The panel a section opens in (unknown sections open My Bragnan). */

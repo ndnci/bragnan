@@ -21,6 +21,7 @@ pub mod extract;
 pub mod forget;
 pub mod graph;
 pub mod ingest;
+pub mod knowledge;
 pub mod lang;
 pub mod office;
 pub mod people;

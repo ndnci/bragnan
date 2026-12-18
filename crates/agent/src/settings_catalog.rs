@@ -114,6 +114,8 @@ pub const CATALOG: &[Setting] = &[
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
+    setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
+    setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
 
 pub fn get(id: &str) -> Option<&'static Setting> {
@@ -123,9 +125,8 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
     match section {
-        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" => {
-            "Administration"
-        }
+        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" | "members"
+        | "audit" => "Administration",
         _ => "My Bragnan",
     }
 }

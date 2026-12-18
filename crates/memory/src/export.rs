@@ -325,6 +325,7 @@ pub async fn import(tx: &mut Tx, scope: Scope, e: Export) -> Result<ImportReport
                 },
                 bytes: text.as_bytes().to_vec(),
                 shared: false,
+                knowledge: false,
             },
         )
         .await;

@@ -232,7 +232,9 @@
       "import": "Importer",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
-      "voices": "Modèles vocaux"
+      "voices": "Modèles vocaux",
+      "members": "Membres",
+      "audit": "Journal d’audit"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -742,7 +744,10 @@
       "no_local": "Ce serveur n’a pas de service vocal.",
       "no_voice": "Ce fournisseur ne gère pas la voix.",
       "secret": "Il contient ce qui ressemble à un secret. Retirez-le d’abord.",
-      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord."
+      "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord.",
+      "not_a_member": "Vous n’êtes pas membre de cet espace, ou seulement lecteur.",
+      "no_space": "Vous n’êtes dans aucun espace partagé où vous pouvez ajouter quelque chose.",
+      "last_admin": "Cette instance a besoin d’au moins un administrateur actif."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -867,7 +872,8 @@
       "topics": "Sujets",
       "documents": "Documents",
       "graph": "Graphe",
-      "people": "Personnes"
+      "people": "Personnes",
+      "knowledge": "Base de connaissances"
     },
     "counts": {
       "items": "{count, plural, one {# souvenir} other {# souvenirs}}",
@@ -1002,7 +1008,7 @@
     },
     "documents": {
       "title": "Documents",
-      "intro": "Textes, Markdown, pages web, e-mails et PDF que Bragnan peut chercher et citer. 25 Mo maximum chacun.",
+      "intro": "Textes, Markdown, pages web, e-mails, PDF, fichiers Word, Excel et PowerPoint que Bragnan peut chercher et citer. Jusqu’à 25 Mo chacun.",
       "tooLarge": "Ce fichier dépasse 25 Mo.",
       "queued": "Ajouté ; lecture en cours.",
       "unchanged": "Ce document avait déjà été ajouté.",
@@ -1021,7 +1027,16 @@
         "pending": "Bragnan lit encore ce document. Ses passages arriveront à la fin.",
         "indexed": "Bragnan l’a lu : il peut le retrouver et le citer.",
         "failed": "Bragnan n’a trouvé aucun texte lisible dans ce document."
-      }
+      },
+      "noSpace": "Vous n’êtes dans aucun espace partagé où vous pouvez ajouter quelque chose. Créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
+      "sharedIn": "Partagé dans {space}",
+      "sharedInfo": "Les autres membres de {space} peuvent le lire et leur Bragnan peut le citer. Ils ne peuvent pas le modifier.",
+      "sharedByInfo": "{name} l’a partagé avec les membres de {space} : vous pouvez le lire, pas le modifier.",
+      "shareTitle": "Partager un document",
+      "shareIntro": "Les membres de l’espace choisi pourront lire « {title} » et leur Bragnan pourra le citer. Ce que Bragnan en a appris reste à vous.",
+      "shareWith": "Partager avec",
+      "shareButton": "Partager",
+      "sharedDone": "Partagé dans {space}."
     },
     "notes": {
       "title": "Écrire une note",
@@ -1121,6 +1136,32 @@
       "confirmed": "Vous l’avez dit ou confirmé. Bragnan ne l’écrase jamais de lui-même.",
       "inferred": "Bragnan l’a déduit de ce que vous avez dit. Corrigez-le si c’est faux.",
       "hypothesis": "Bragnan n’en est pas sûr. Confirmez-le, corrigez-le ou supprimez-le."
+    },
+    "knowledge": {
+      "title": "Base de connaissances",
+      "titleOf": "Base de connaissances de {space}",
+      "intro": "Les documents que les administrateurs de l’espace ajoutent pour tous : chaque membre peut les lire et y chercher, et son Bragnan les trouve et les cite.",
+      "noSpace": "Vous n’êtes encore dans aucun espace partagé. Un espace d’équipe ou de famille a une base de connaissances ; créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
+      "space": "Espace",
+      "tooLarge": "Ce fichier dépasse 25 Mo.",
+      "added": "Ajouté ; il est en cours de lecture.",
+      "unchanged": "Ce document est déjà dans la base de connaissances.",
+      "onlyAdmins": "Seuls les administrateurs de cet espace ajoutent et retirent des documents.",
+      "add": "Ajouter un document",
+      "emptyAdmin": "Aucun document pour l’instant. Ajoutez les guides, règles et références que tout l’espace doit retrouver.",
+      "empty": "Aucun document pour l’instant. Les administrateurs de l’espace les ajoutent.",
+      "documents": "Documents de la base de connaissances",
+      "search": "Chercher dans la base de connaissances",
+      "searchIntro": "Par le sens et par les mots ; chaque passage indique son document.",
+      "searchPlaceholder": "p. ex. combien de jours de congé avons-nous ?",
+      "noResults": "Rien dans la base de connaissances ne correspond.",
+      "results": "Passages trouvés",
+      "addedBy": "Ajouté par {name} le {date}",
+      "you": "vous",
+      "remove": "Retirer",
+      "removeTitle": "Retirer de la base de connaissances",
+      "removeConfirm": "Retirer « {title} » et ses versions précédentes ? Plus personne dans l’espace ne le trouvera.",
+      "removed": "Retiré de la base de connaissances."
     }
   },
   "tasks": {
@@ -3939,5 +3980,67 @@
       "cancelled": "Cet import a été annulé : il n’apportera plus rien."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée."
+  },
+  "accounts": {
+    "title": "Comptes",
+    "intro": "Toutes les personnes qui ont un compte sur cette instance. Désactivez le compte d’une personne partie : la connexion est refusée, elle est déconnectée partout, ses jetons d’API et liens de partage cessent de fonctionner, et ses données sont conservées jusqu’à ce que vous la réactiviez. Vous ne voyez jamais ce qu’elle garde.",
+    "you": "vous",
+    "admin": "Administrateur",
+    "adminInfo": "Gère ce qui s’applique à tous sur cette instance, dans Administration.",
+    "active": "Actif",
+    "activeInfo": "Cette personne peut se connecter.",
+    "deactivated": "Désactivé",
+    "deactivatedInfo": "La connexion est refusée et rien ne s’exécute pour cette personne. Ses données sont conservées.",
+    "lastSeen": "Vu pour la dernière fois {when}",
+    "neverSeen": "Jamais connecté",
+    "notYourself": "Vous ne pouvez pas désactiver votre propre compte.",
+    "deactivate": "Désactiver",
+    "reactivate": "Réactiver",
+    "deactivateTitle": "Désactiver un compte",
+    "reactivateTitle": "Réactiver un compte",
+    "deactivateConfirm": "Désactiver le compte de {name} ? Cette personne est déconnectée partout et ne peut plus se connecter, ses jetons d’API et liens de partage cessent de fonctionner, et rien ne s’exécute pour elle. Ses données sont conservées : vous pourrez réactiver le compte plus tard.",
+    "reactivateConfirm": "Permettre à {name} de se connecter à nouveau ? Cette personne retrouve tout ce qu’elle avait. Ses anciens jetons d’API et liens de partage restent révoqués.",
+    "reactivated": "{name} peut à nouveau se connecter.",
+    "deactivatedDone": "Le compte de {name} est désactivé."
+  },
+  "audit": {
+    "title": "Journal d’audit",
+    "intro": "Qui a fait quoi et quand sur cette instance, du plus récent au plus ancien. Les détails disent comment une chose a été faite, jamais ce qu’une personne a écrit ou garde.",
+    "filters": "Filtres",
+    "action": "Action",
+    "all": "Toutes",
+    "person": "Personne",
+    "everyone": "Tout le monde",
+    "outcome": "Résultat",
+    "period": "Période",
+    "anyTime": "Toute période",
+    "periods": {
+      "day": "Dernières 24 heures",
+      "week": "7 derniers jours",
+      "month": "30 derniers jours"
+    },
+    "none": "Rien ne correspond à ces filtres.",
+    "entries": "Entrées du journal",
+    "more": "Afficher les entrées plus anciennes",
+    "formerAccount": "un compte",
+    "actors": {
+      "user": "une personne",
+      "agent": "un assistant",
+      "system": "Bragnan lui-même",
+      "anonymous": "une personne non connectée",
+      "plugin": "une app"
+    },
+    "outcomes": {
+      "success": "Fait",
+      "failure": "Échoué",
+      "denied": "Refusé"
+    },
+    "outcomesInfo": {
+      "success": "Cela a été fait.",
+      "failure": "Cela a été tenté sans succès (un mauvais mot de passe, une erreur).",
+      "denied": "Cela a été refusé : les règles ou les autorisations ne le permettaient pas."
+    },
+    "by": "Par {who}",
+    "on": "sur {what} {id}"
   }
 }

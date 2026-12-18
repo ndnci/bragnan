@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Select, Switch, Textarea, TextInput } from "@mantine/core";
 import {
   IconDownload,
   IconFileText,
@@ -15,6 +15,7 @@ import { useState } from "react";
 import {
   useAddNote,
   useForgetSource,
+  useMe,
   useShareSource,
   useSourceChunks,
   useSources,
@@ -25,9 +26,19 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Source = Schemas["Source"];
-const ACCEPT =
-  ".txt,.md,.markdown,.html,.htm,.eml,.pdf,.csv,.log,text/plain,text/markdown,text/html,message/rfc822,application/pdf";
-const MAX_BYTES = 25 * 1024 * 1024;
+/** What can be read: text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint. */
+export const ACCEPT =
+  ".txt,.md,.markdown,.html,.htm,.eml,.pdf,.csv,.log,.docx,.xlsx,.pptx,text/plain,text/markdown,text/html,message/rfc822,application/pdf," +
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document," +
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet," +
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+export const MAX_BYTES = 25 * 1024 * 1024;
+
+/** Shared spaces the person can add to (not as a viewer). */
+function useShareableSpaces() {
+  const { data: me } = useMe();
+  return (me?.workspaces ?? []).filter((w) => w.kind !== "personal" && w.role !== "viewer");
+}
 
 function statusColor(s: string) {
   return s === "indexed" ? "accent" : s === "failed" ? "red" : "yellow";
@@ -110,7 +121,11 @@ function SourceRow({ source: s }: { source: Source }) {
   const share = useShareSource();
   const notify = useNotify();
   const [open, setOpen] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const chunks = useSourceChunks(open ? s.id : null);
+  const spaces = useShareableSpaces();
+  const { data: me } = useMe();
+  const space = me?.workspaces.find((w) => w.id === s.workspace_id);
 
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-2">
@@ -135,6 +150,19 @@ function SourceRow({ source: s }: { source: Source }) {
               </>
             )}
             {s.version > 1 && <span>· {t("memories.version", { n: s.version })}</span>}
+            {s.shared && space && (
+              <InfoBadge
+                info={t(s.owned ? "documents.sharedInfo" : "documents.sharedByInfo", {
+                  space: space.name,
+                  name: s.owner_name ?? "",
+                })}
+                size="xs"
+                variant="outline"
+                color="gray"
+              >
+                {t("documents.sharedIn", { space: space.name })}
+              </InfoBadge>
+            )}
             <span aria-hidden="true">·</span>
             <span>{format.dateTime(new Date(s.created_at), { dateStyle: "medium" })}</span>
           </div>
@@ -142,15 +170,19 @@ function SourceRow({ source: s }: { source: Source }) {
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {s.owned && (
-            <Switch
-              size="xs"
-              color="accent"
-              label={t("documents.share")}
-              checked={s.shared}
-              onChange={(e) =>
-                share.mutate({ id: s.id, shared: e.currentTarget.checked }, { onError: notify.error })
-              }
-            />
+            <DisabledReason reason={!s.shared && spaces.length === 0 ? t("documents.noSpace") : null}>
+              <Switch
+                size="xs"
+                color="accent"
+                label={t("documents.share")}
+                checked={s.shared}
+                disabled={!s.shared && spaces.length === 0}
+                onChange={(e) => {
+                  if (e.currentTarget.checked) setSharing(true);
+                  else share.mutate({ id: s.id, shared: false }, { onError: notify.error });
+                }}
+              />
+            </DisabledReason>
           )}
           <DisabledReason reason={s.status === "indexed" ? null : t(`documents.statusesInfo.${s.status}`)}>
             <ActionIcon
@@ -186,6 +218,9 @@ function SourceRow({ source: s }: { source: Source }) {
           )}
         </div>
       </div>
+      <FormModal opened={sharing} onClose={() => setSharing(false)} title={t("documents.shareTitle")}>
+        <ShareForm source={s} onDone={() => setSharing(false)} />
+      </FormModal>
       {open && (
         <div className="flex max-h-72 flex-col gap-2 overflow-y-auto border-t border-line pt-3">
           {!chunks.data ? (
@@ -251,5 +286,51 @@ function AddNote({ onDone }: { onDone: () => void }) {
         </FormActions>
       </form>
     </div>
+  );
+}
+
+/** Shares a document with one of the person's shared spaces. */
+function ShareForm({ source, onDone }: { source: Source; onDone: () => void }) {
+  const t = useTranslations("memory");
+  const share = useShareSource();
+  const notify = useNotify();
+  const spaces = useShareableSpaces();
+  const [space, setSpace] = useState<string | null>(spaces.length === 1 ? spaces[0]!.id : null);
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("documents.shareTitle")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!space) return;
+        share.mutate(
+          { id: source.id, shared: true, workspace_id: space },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved(
+                t("documents.sharedDone", { space: spaces.find((w) => w.id === space)?.name ?? "" }),
+              );
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <p className="m-0 text-sm text-muted">{t("documents.shareIntro", { title: source.title })}</p>
+      <Select
+        data-autofocus
+        label={t("documents.shareWith")}
+        data={spaces.map((w) => ({ value: w.id, label: w.name }))}
+        value={space}
+        onChange={setSpace}
+        allowDeselect={false}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!space} loading={share.isPending}>
+          {t("documents.shareButton")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }

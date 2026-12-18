@@ -33,6 +33,7 @@ pub mod setup;
 pub mod skills;
 pub mod stats;
 pub mod tasks;
+pub mod team;
 pub mod two_factor;
 pub mod updates;
 pub mod vault;

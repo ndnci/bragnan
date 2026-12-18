@@ -218,10 +218,12 @@ pub async fn redeem(
     Ok(Some(link))
 }
 
-/// The link of a chat (system path), noting that the person just wrote.
+/// The link of a chat (system path), noting that the person just wrote. A deactivated account's
+/// chat is not linked to anything while it stays deactivated.
 pub async fn find(db: &Db, channel: Channel, external_id: &str) -> Result<Option<Link>, Error> {
     let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "UPDATE chat_links SET last_inbound_at = now() WHERE channel = $1 AND external_id = $2
+           AND EXISTS (SELECT 1 FROM users u WHERE u.id = chat_links.user_id AND u.disabled_at IS NULL)
          RETURNING {COLUMNS}"
     )))
     .bind(channel.as_str())

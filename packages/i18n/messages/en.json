@@ -232,7 +232,9 @@
       "import": "Import",
       "providers": "Shared models",
       "limits": "Limits & prices",
-      "voices": "Voice models"
+      "voices": "Voice models",
+      "members": "Members",
+      "audit": "Audit log"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -742,7 +744,10 @@
       "no_local": "This server has no voice service.",
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
-      "locked": "The vault is locked. Unlock it first."
+      "locked": "The vault is locked. Unlock it first.",
+      "not_a_member": "You are not a member of this space, or only a viewer.",
+      "no_space": "You are in no shared space you can add to.",
+      "last_admin": "This instance needs at least one active administrator."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -867,7 +872,8 @@
       "topics": "Topics",
       "documents": "Documents",
       "graph": "Graph",
-      "people": "People"
+      "people": "People",
+      "knowledge": "Knowledge base"
     },
     "counts": {
       "items": "{count, plural, one {# memory} other {# memories}}",
@@ -1002,7 +1008,7 @@
     },
     "documents": {
       "title": "Documents",
-      "intro": "Text, Markdown, web pages, emails and PDFs Bragnan can search and quote. Up to 25 MB each.",
+      "intro": "Text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint files Bragnan can search and quote. Up to 25 MB each.",
       "tooLarge": "This file is larger than 25 MB.",
       "queued": "Added; it is being read now.",
       "unchanged": "This document was already added.",
@@ -1021,7 +1027,16 @@
         "pending": "Bragnan is still reading this document. Its passages come when it is done.",
         "indexed": "Bragnan read it: it can find it and quote it.",
         "failed": "Bragnan found no readable text in this document."
-      }
+      },
+      "noSpace": "You are in no shared space you can add to. Create one, or join one, in My Bragnan, under People.",
+      "sharedIn": "Shared in {space}",
+      "sharedInfo": "The other members of {space} can read it and their Bragnan can quote it. They cannot change it.",
+      "sharedByInfo": "{name} shared it with the members of {space}: you can read it, not change it.",
+      "shareTitle": "Share a document",
+      "shareIntro": "The members of the space you choose can read “{title}” and their Bragnan can quote it. What Bragnan learned from it stays yours.",
+      "shareWith": "Share with",
+      "shareButton": "Share",
+      "sharedDone": "Shared in {space}."
     },
     "notes": {
       "title": "Write a note",
@@ -1121,6 +1136,32 @@
       "confirmed": "You said it or confirmed it. Bragnan never overwrites it by itself.",
       "inferred": "Bragnan worked it out from what you said. Correct it if it is wrong.",
       "hypothesis": "Bragnan is not sure of it. Confirm it, correct it or delete it."
+    },
+    "knowledge": {
+      "title": "Knowledge base",
+      "titleOf": "Knowledge base of {space}",
+      "intro": "Documents the administrators of the space add for everyone: every member can read and search them, and their Bragnan finds and quotes them.",
+      "noSpace": "You are in no shared space yet. A team or family space has a knowledge base; create one or join one in My Bragnan, under People.",
+      "space": "Space",
+      "tooLarge": "This file is larger than 25 MB.",
+      "added": "Added; it is being read now.",
+      "unchanged": "This document is already in the knowledge base.",
+      "onlyAdmins": "Only the administrators of this space add and remove documents.",
+      "add": "Add a document",
+      "emptyAdmin": "No documents yet. Add the guides, policies and references everyone in the space should find.",
+      "empty": "No documents yet. The administrators of the space add them.",
+      "documents": "Documents of the knowledge base",
+      "search": "Search the knowledge base",
+      "searchIntro": "By meaning and by words; each passage names its document.",
+      "searchPlaceholder": "e.g. how many days off do we get?",
+      "noResults": "Nothing in the knowledge base matches.",
+      "results": "Passages found",
+      "addedBy": "Added by {name} on {date}",
+      "you": "you",
+      "remove": "Remove",
+      "removeTitle": "Remove from the knowledge base",
+      "removeConfirm": "Remove “{title}” and its earlier versions? Nobody in the space will find it any more.",
+      "removed": "Removed from the knowledge base."
     }
   },
   "tasks": {
@@ -3939,5 +3980,67 @@
       "cancelled": "This import was cancelled: nothing more comes from it."
     },
     "platformInfo": "The assistant this conversation was imported from."
+  },
+  "accounts": {
+    "title": "Accounts",
+    "intro": "Everyone who has an account on this instance. Deactivate the account of someone who left: signing in is refused, they are signed out everywhere, their API tokens and share links stop working, and their data is kept until you reactivate them. You never see what they keep.",
+    "you": "you",
+    "admin": "Administrator",
+    "adminInfo": "Manages what applies to everyone on this instance, in Administration.",
+    "active": "Active",
+    "activeInfo": "This person can sign in.",
+    "deactivated": "Deactivated",
+    "deactivatedInfo": "Signing in is refused and nothing runs for this person. Their data is kept.",
+    "lastSeen": "Last seen {when}",
+    "neverSeen": "Never signed in",
+    "notYourself": "You cannot deactivate your own account.",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "deactivateTitle": "Deactivate an account",
+    "reactivateTitle": "Reactivate an account",
+    "deactivateConfirm": "Deactivate {name}’s account? They are signed out everywhere and cannot sign in, their API tokens and share links stop working, and nothing runs for them. Their data is kept: you can reactivate the account later.",
+    "reactivateConfirm": "Let {name} sign in again? They find everything they had. Their old API tokens and share links stay revoked.",
+    "reactivated": "{name} can sign in again.",
+    "deactivatedDone": "{name}’s account is deactivated."
+  },
+  "audit": {
+    "title": "Audit log",
+    "intro": "Who did what and when on this instance, newest first. Details say how something was done, never what a person wrote or keeps.",
+    "filters": "Filters",
+    "action": "Action",
+    "all": "All",
+    "person": "Person",
+    "everyone": "Everyone",
+    "outcome": "Result",
+    "period": "Period",
+    "anyTime": "Any time",
+    "periods": {
+      "day": "Last 24 hours",
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "none": "Nothing matches these filters.",
+    "entries": "Audit entries",
+    "more": "Show older entries",
+    "formerAccount": "an account",
+    "actors": {
+      "user": "a person",
+      "agent": "an assistant",
+      "system": "Bragnan itself",
+      "anonymous": "someone not signed in",
+      "plugin": "an app"
+    },
+    "outcomes": {
+      "success": "Done",
+      "failure": "Failed",
+      "denied": "Refused"
+    },
+    "outcomesInfo": {
+      "success": "It was done.",
+      "failure": "It was tried and did not work (a wrong password, an error).",
+      "denied": "It was refused: the rules or permissions did not allow it."
+    },
+    "by": "By {who}",
+    "on": "on {what} {id}"
   }
 }

@@ -74,6 +74,8 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
     ("section.updates", "new versions"),
+    ("section.members", "accounts of the instance: deactivate or reactivate one"),
+    ("section.audit", "the audit log: who did what and when"),
 ];
 
 /// Places only an administrator has.

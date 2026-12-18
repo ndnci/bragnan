@@ -34,7 +34,11 @@ pub struct Source {
     #[schema(value_type = Object)]
     pub metadata: Value,
     pub shared: bool,
+    /// In the knowledge base of its space (ADR-0073): managed by the space's administrators.
+    pub knowledge: bool,
     pub owned: bool,
+    /// Who added it, when it is someone else's.
+    pub owner_name: Option<String>,
     pub chunks: i64,
     pub memories: i64,
     #[serde(with = "time::serde::rfc3339")]
@@ -43,9 +47,10 @@ pub struct Source {
     pub indexed_at: Option<OffsetDateTime>,
 }
 
-const COLUMNS: &str =
+pub(crate) const COLUMNS: &str =
     "s.id, s.workspace_id, s.context_id, s.kind::text AS kind, s.title, s.origin, s.mime, s.bytes,
-    s.version, s.status::text AS status, s.error, s.metadata, s.shared, (s.user_id = app_user()) AS owned,
+    s.version, s.status::text AS status, s.error, s.metadata, s.shared, s.knowledge, (s.user_id = app_user()) AS owned,
+    CASE WHEN s.user_id <> app_user() THEN (SELECT u.display_name FROM users u WHERE u.id = s.user_id) END AS owner_name,
     (SELECT count(*) FROM chunks c WHERE c.source_id = s.id) AS chunks,
     (SELECT count(*) FROM memory_items m WHERE m.source_id = s.id AND m.superseded_at IS NULL) AS memories,
     s.created_at, s.indexed_at";
@@ -61,7 +66,11 @@ pub struct NewSource {
     pub origin: Option<String>,
     pub mime: String,
     pub bytes: Vec<u8>,
+    /// Shared with a space: `workspace_id` names it, or else the only space the person can share
+    /// with (see [`share_space`]).
     pub shared: bool,
+    /// For the knowledge base of `workspace_id` (callers check the person administers it).
+    pub knowledge: bool,
 }
 
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -95,7 +104,7 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Source, Error> {
 pub async fn list(tx: &mut Tx, context_id: Option<Uuid>, limit: i64) -> Result<Vec<Source>, Error> {
     sqlx::query_as::<_, Source>(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM sources s
-         WHERE ($1::uuid IS NULL OR s.context_id = $1)
+         WHERE ($1::uuid IS NULL OR s.context_id = $1) AND NOT s.knowledge
            AND NOT EXISTS (SELECT 1 FROM sources n WHERE n.replaces_id = s.id AND n.status = 'indexed')
          ORDER BY s.created_at DESC LIMIT $2"
     )))
@@ -163,39 +172,55 @@ pub async fn add(tx: &mut Tx, scope: Scope, s: NewSource) -> Result<Added, Error
             "Private mode is on: documents are not added to memory.",
         ));
     }
+    let workspace_id = if s.knowledge {
+        s.workspace_id
+            .ok_or_else(|| Error::field("workspace_id", "required"))?
+    } else if s.shared {
+        share_space(tx, s.workspace_id).await?
+    } else {
+        match s.workspace_id {
+            Some(w) => w,
+            None => crate::store::personal_workspace(tx).await?,
+        }
+    };
+    // Who the document is "the same" for: its owner, or the space for a knowledge base.
+    let same = if s.knowledge {
+        "workspace_id = $2 AND knowledge"
+    } else {
+        "user_id = app_user() AND NOT knowledge AND $2::uuid IS NOT NULL"
+    };
     let hash = sha256_hex(&s.bytes);
-    let existing: Option<Uuid> =
-        sqlx::query_scalar("SELECT id FROM sources WHERE user_id = app_user() AND content_hash = $1")
-            .bind(&hash)
-            .fetch_optional(&mut **tx)
-            .await
-            .map_err(db_err)?;
+    let existing: Option<Uuid> = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "SELECT id FROM sources WHERE {same} AND content_hash = $1"
+    )))
+    .bind(&hash)
+    .bind(workspace_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
     if let Some(id) = existing {
         return Ok(Added::Unchanged {
             source: Box::new(get(tx, id).await?),
         });
     }
     let previous: Option<(Uuid, i32)> = match &s.origin {
-        Some(o) => sqlx::query_as(
-            "SELECT id, version FROM sources WHERE user_id = app_user() AND origin = $1
+        Some(o) => sqlx::query_as(sqlx::AssertSqlSafe(format!(
+            "SELECT id, version FROM sources WHERE {same} AND origin = $1
              AND NOT EXISTS (SELECT 1 FROM sources n WHERE n.replaces_id = sources.id)
-             ORDER BY version DESC LIMIT 1",
-        )
+             ORDER BY version DESC LIMIT 1"
+        )))
         .bind(o)
+        .bind(workspace_id)
         .fetch_optional(&mut **tx)
         .await
         .map_err(db_err)?,
         None => None,
     };
-    let workspace_id = match s.workspace_id {
-        Some(w) => w,
-        None => crate::store::personal_workspace(tx).await?,
-    };
     let id = new_id();
     sqlx::query(
         "INSERT INTO sources (id, tenant_id, workspace_id, user_id, context_id, kind, title, origin, mime, bytes,
-                              content_hash, version, replaces_id, raw, shared)
-         VALUES ($1, $2, $3, $4, $5, $6::source_kind, $7, $8, $9, $10, $11, $12, $13, $14, $15)",
+                              content_hash, version, replaces_id, raw, shared, knowledge)
+         VALUES ($1, $2, $3, $4, $5, $6::source_kind, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)",
     )
     .bind(id)
     .bind(scope.tenant_id)
@@ -211,7 +236,8 @@ pub async fn add(tx: &mut Tx, scope: Scope, s: NewSource) -> Result<Added, Error
     .bind(previous.map(|(_, v)| v + 1).unwrap_or(1))
     .bind(previous.map(|(p, _)| p))
     .bind(&s.bytes)
-    .bind(s.shared)
+    .bind(s.shared || s.knowledge)
+    .bind(s.knowledge)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -312,7 +338,9 @@ pub async fn index(
         .await
         .map_err(db_err)?;
     if let Some(old) = replaced {
-        sqlx::query("DELETE FROM sources WHERE id = $1 AND user_id = app_user()")
+        // Row-level security limits this to the person's own documents, or to a knowledge base
+        // they administer.
+        sqlx::query("DELETE FROM sources WHERE id = $1")
             .bind(old)
             .execute(&mut **tx)
             .await
@@ -353,24 +381,65 @@ pub async fn original(tx: &mut Tx, id: Uuid) -> Result<(String, String, Vec<u8>)
     Ok((title, mime, raw.ok_or_else(Error::not_found)?))
 }
 
-pub async fn set_shared(tx: &mut Tx, id: Uuid, shared: bool) -> Result<Source, Error> {
-    let n = sqlx::query("UPDATE sources SET shared = $2 WHERE id = $1 AND user_id = app_user()")
-        .bind(id)
-        .bind(shared)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?
-        .rows_affected();
+/// The space a document is shared with: the one named, which must be a shared space the person
+/// belongs to with more than read access, or else the only such space they have.
+pub async fn share_space(tx: &mut Tx, requested: Option<Uuid>) -> Result<Uuid, Error> {
+    let spaces: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT w.id FROM workspaces w JOIN memberships m ON m.workspace_id = w.id
+         WHERE m.user_id = app_user() AND w.kind <> 'personal' AND m.role <> 'viewer'
+         ORDER BY w.created_at, w.id",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    match requested {
+        Some(ws) if spaces.contains(&ws) => Ok(ws),
+        Some(_) => Err(Error::field("workspace_id", "not_a_member")),
+        None => match spaces.as_slice() {
+            [only] => Ok(*only),
+            [] => Err(Error::field("workspace_id", "no_space")),
+            _ => Err(Error::field("workspace_id", "required")),
+        },
+    }
+}
+
+/// Shares one of the person's documents with a space (see [`share_space`]), or makes it private
+/// again in their own space. Its passages and vectors follow it; what was learned from it stays
+/// private.
+pub async fn set_shared(
+    tx: &mut Tx,
+    id: Uuid,
+    shared: bool,
+    workspace_id: Option<Uuid>,
+) -> Result<Source, Error> {
+    let target = if shared {
+        share_space(tx, workspace_id).await?
+    } else {
+        crate::store::personal_workspace(tx).await?
+    };
+    let n = sqlx::query(
+        "UPDATE sources SET shared = $2, workspace_id = $3
+         WHERE id = $1 AND user_id = app_user() AND NOT knowledge",
+    )
+    .bind(id)
+    .bind(shared)
+    .bind(target)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
     if n == 0 {
         return Err(Error::not_found());
     }
     for sql in [
-        "UPDATE chunks SET shared = $2 WHERE source_id = $1",
-        "UPDATE embeddings SET shared = $2 WHERE target_kind = 'chunk' AND target_id IN (SELECT id FROM chunks WHERE source_id = $1)",
+        "UPDATE chunks SET shared = $2, workspace_id = $3 WHERE source_id = $1 AND user_id = app_user()",
+        "UPDATE embeddings SET shared = $2, workspace_id = $3 WHERE target_kind = 'chunk' AND user_id = app_user()
+           AND target_id IN (SELECT id FROM chunks WHERE source_id = $1)",
     ] {
         sqlx::query(sql)
             .bind(id)
             .bind(shared)
+            .bind(target)
             .execute(&mut **tx)
             .await
             .map_err(db_err)?;

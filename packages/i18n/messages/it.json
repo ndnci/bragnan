@@ -232,7 +232,9 @@
       "import": "Importa",
       "providers": "Modelli condivisi",
       "limits": "Limiti e prezzi",
-      "voices": "Modelli vocali"
+      "voices": "Modelli vocali",
+      "members": "Membri",
+      "audit": "Registro di audit"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -742,7 +744,10 @@
       "no_local": "Questo server non ha un servizio vocale.",
       "no_voice": "Questo fornitore non gestisce la voce.",
       "secret": "Contiene quello che sembra un segreto. Prima rimuovilo.",
-      "locked": "La cassaforte è bloccata. Prima sbloccala."
+      "locked": "La cassaforte è bloccata. Prima sbloccala.",
+      "not_a_member": "Non sei membro di questo spazio, o solo lettore.",
+      "no_space": "Non sei in nessuno spazio condiviso in cui puoi aggiungere qualcosa.",
+      "last_admin": "Questa istanza ha bisogno di almeno un amministratore attivo."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -867,7 +872,8 @@
       "topics": "Argomenti",
       "documents": "Documenti",
       "graph": "Grafo",
-      "people": "Persone"
+      "people": "Persone",
+      "knowledge": "Base di conoscenza"
     },
     "counts": {
       "items": "{count, plural, one {# ricordo} other {# ricordi}}",
@@ -1002,7 +1008,7 @@
     },
     "documents": {
       "title": "Documenti",
-      "intro": "Testi, Markdown, pagine web, email e PDF che Bragnan può cercare e citare. Massimo 25 MB ciascuno.",
+      "intro": "Testi, Markdown, pagine web, email, PDF, file Word, Excel e PowerPoint che Bragnan può cercare e citare. Fino a 25 MB ciascuno.",
       "tooLarge": "Questo file supera i 25 MB.",
       "queued": "Aggiunto; lettura in corso.",
       "unchanged": "Questo documento era già stato aggiunto.",
@@ -1021,7 +1027,16 @@
         "pending": "Bragnan sta ancora leggendo questo documento. I passaggi arriveranno alla fine.",
         "indexed": "Bragnan l’ha letto: può ritrovarlo e citarlo.",
         "failed": "Bragnan non ha trovato testo leggibile in questo documento."
-      }
+      },
+      "noSpace": "Non sei in nessuno spazio condiviso in cui puoi aggiungere qualcosa. Creane uno o unisciti a uno in Il mio Bragnan, sotto Persone.",
+      "sharedIn": "Condiviso in {space}",
+      "sharedInfo": "Gli altri membri di {space} possono leggerlo e il loro Bragnan può citarlo. Non possono modificarlo.",
+      "sharedByInfo": "{name} l’ha condiviso con i membri di {space}: puoi leggerlo, non modificarlo.",
+      "shareTitle": "Condividi un documento",
+      "shareIntro": "I membri dello spazio che scegli potranno leggere «{title}» e il loro Bragnan potrà citarlo. Ciò che Bragnan ne ha imparato resta tuo.",
+      "shareWith": "Condividi con",
+      "shareButton": "Condividi",
+      "sharedDone": "Condiviso in {space}."
     },
     "notes": {
       "title": "Scrivi una nota",
@@ -1121,6 +1136,32 @@
       "confirmed": "Lo hai detto o confermato tu. Bragnan non lo sovrascrive mai da solo.",
       "inferred": "Bragnan l’ha dedotto da ciò che hai detto. Correggilo se è sbagliato.",
       "hypothesis": "Bragnan non ne è sicuro. Confermalo, correggilo o eliminalo."
+    },
+    "knowledge": {
+      "title": "Base di conoscenza",
+      "titleOf": "Base di conoscenza di {space}",
+      "intro": "Documenti che gli amministratori dello spazio aggiungono per tutti: ogni membro può leggerli e cercarvi, e il suo Bragnan li trova e li cita.",
+      "noSpace": "Non sei ancora in nessuno spazio condiviso. Uno spazio di team o di famiglia ha una base di conoscenza; creane uno o unisciti a uno in Il mio Bragnan, sotto Persone.",
+      "space": "Spazio",
+      "tooLarge": "Questo file supera i 25 MB.",
+      "added": "Aggiunto; lo sto leggendo ora.",
+      "unchanged": "Questo documento è già nella base di conoscenza.",
+      "onlyAdmins": "Solo gli amministratori di questo spazio aggiungono e rimuovono documenti.",
+      "add": "Aggiungi un documento",
+      "emptyAdmin": "Ancora nessun documento. Aggiungi le guide, le regole e i riferimenti che tutti nello spazio devono trovare.",
+      "empty": "Ancora nessun documento. Li aggiungono gli amministratori dello spazio.",
+      "documents": "Documenti della base di conoscenza",
+      "search": "Cerca nella base di conoscenza",
+      "searchIntro": "Per significato e per parole; ogni passaggio indica il suo documento.",
+      "searchPlaceholder": "es. quanti giorni di ferie abbiamo?",
+      "noResults": "Niente nella base di conoscenza corrisponde.",
+      "results": "Passaggi trovati",
+      "addedBy": "Aggiunto da {name} il {date}",
+      "you": "te",
+      "remove": "Rimuovi",
+      "removeTitle": "Rimuovi dalla base di conoscenza",
+      "removeConfirm": "Rimuovere «{title}» e le sue versioni precedenti? Nessuno nello spazio lo troverà più.",
+      "removed": "Rimosso dalla base di conoscenza."
     }
   },
   "tasks": {
@@ -3939,5 +3980,67 @@
       "cancelled": "Questa importazione è stata annullata: non porterà altro."
     },
     "platformInfo": "L’assistente da cui è stata importata questa conversazione."
+  },
+  "accounts": {
+    "title": "Account",
+    "intro": "Tutte le persone che hanno un account su questa istanza. Disattiva l’account di chi se n’è andato: l’accesso viene rifiutato, viene disconnesso ovunque, i suoi token API e link di condivisione smettono di funzionare e i suoi dati restano finché non lo riattivi. Non vedi mai ciò che conserva.",
+    "you": "tu",
+    "admin": "Amministratore",
+    "adminInfo": "Gestisce ciò che vale per tutti su questa istanza, in Amministrazione.",
+    "active": "Attivo",
+    "activeInfo": "Questa persona può accedere.",
+    "deactivated": "Disattivato",
+    "deactivatedInfo": "L’accesso viene rifiutato e nulla viene eseguito per questa persona. I suoi dati restano.",
+    "lastSeen": "Visto l’ultima volta {when}",
+    "neverSeen": "Mai entrato",
+    "notYourself": "Non puoi disattivare il tuo account.",
+    "deactivate": "Disattiva",
+    "reactivate": "Riattiva",
+    "deactivateTitle": "Disattiva un account",
+    "reactivateTitle": "Riattiva un account",
+    "deactivateConfirm": "Disattivare l’account di {name}? Viene disconnesso ovunque e non può più accedere, i suoi token API e link di condivisione smettono di funzionare e nulla viene eseguito per lui. I suoi dati restano: potrai riattivare l’account più tardi.",
+    "reactivateConfirm": "Permettere a {name} di accedere di nuovo? Ritrova tutto ciò che aveva. I vecchi token API e link di condivisione restano revocati.",
+    "reactivated": "{name} può accedere di nuovo.",
+    "deactivatedDone": "L’account di {name} è disattivato."
+  },
+  "audit": {
+    "title": "Registro di audit",
+    "intro": "Chi ha fatto cosa e quando su questa istanza, dal più recente. I dettagli dicono come è stato fatto qualcosa, mai cosa una persona ha scritto o conserva.",
+    "filters": "Filtri",
+    "action": "Azione",
+    "all": "Tutte",
+    "person": "Persona",
+    "everyone": "Tutti",
+    "outcome": "Esito",
+    "period": "Periodo",
+    "anyTime": "Qualsiasi momento",
+    "periods": {
+      "day": "Ultime 24 ore",
+      "week": "Ultimi 7 giorni",
+      "month": "Ultimi 30 giorni"
+    },
+    "none": "Niente corrisponde a questi filtri.",
+    "entries": "Voci del registro",
+    "more": "Mostra le voci più vecchie",
+    "formerAccount": "un account",
+    "actors": {
+      "user": "una persona",
+      "agent": "un assistente",
+      "system": "Bragnan stesso",
+      "anonymous": "qualcuno non autenticato",
+      "plugin": "un’app"
+    },
+    "outcomes": {
+      "success": "Fatto",
+      "failure": "Non riuscito",
+      "denied": "Rifiutato"
+    },
+    "outcomesInfo": {
+      "success": "È stato fatto.",
+      "failure": "È stato tentato senza successo (una password sbagliata, un errore).",
+      "denied": "È stato rifiutato: le regole o i permessi non lo consentivano."
+    },
+    "by": "Da {who}",
+    "on": "su {what} {id}"
   }
 }

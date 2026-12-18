@@ -210,6 +210,7 @@ MPLBACKEND
 MPLCONFIGDIR
 MPLE
 mrelease
+msword
 MTOK
 multiarch
 mynotes
@@ -283,6 +284,7 @@ refreshtoken
 regconfig
 reindexing
 Relaynest
+rels
 replayable
 reprompt
 reqs

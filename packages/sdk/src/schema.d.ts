@@ -201,6 +201,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The instance's audit log, newest first, by pages (administrators only). Details say how
+         *     something was done, never what a person wrote or keeps.
+         */
+        get: operations["listAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The actions found in the audit log, for its filter (administrators only). */
+        get: operations["listAuditActions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/currency": {
         parameters: {
             query?: never;
@@ -427,6 +464,60 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["checkUpdates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The accounts of the instance: who they are and whether they can sign in (administrators only). */
+        get: operations["listAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deactivates an account: signing in is refused, its sessions, API tokens and share links are
+         *     revoked, its data is kept (administrators only; never yourself or the last administrator).
+         */
+        post: operations["deactivateAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lets a deactivated account sign in again (administrators only). */
+        post: operations["reactivateAccount"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4797,6 +4888,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The documents of a shared space's knowledge base (its members only). */
+        get: operations["getKnowledgeBase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Searches the knowledge base by meaning and words; each passage cites its document. */
+        get: operations["searchKnowledgeBase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Adds a document to the knowledge base as the raw request body (text, Markdown, HTML, email,
+         *     PDF, Word, Excel or PowerPoint; at most 25 MB). The space's administrators only.
+         */
+        post: operations["addKnowledgeDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/knowledge/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a document from the knowledge base, with its earlier versions (administrators only). */
+        delete: operations["removeKnowledgeDocument"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/members": {
         parameters: {
             query?: never;
@@ -4881,6 +5043,27 @@ export interface components {
             id?: string | null;
             /** @description From the link… */
             token?: string | null;
+        };
+        /**
+         * @description What the person may do with a space's knowledge base.
+         * @enum {string}
+         */
+        Access: "read" | "manage";
+        Account: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description When it was deactivated; none while it can sign in.
+             */
+            disabled_at?: string | null;
+            display_name: string;
+            email: string;
+            /** Format: uuid */
+            id: string;
+            is_instance_admin: boolean;
+            /** Format: date-time */
+            last_seen_at?: string | null;
         };
         /**
          * @description Which runs to list.
@@ -5572,6 +5755,33 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
+        AuditPage: {
+            entries: components["schemas"]["AuditRecord"][];
+            /**
+             * Format: int64
+             * @description Pass as `before` for the next page; none at the end.
+             */
+            next?: number | null;
+        };
+        AuditRecord: {
+            action: string;
+            /** Format: uuid */
+            actor_id?: string | null;
+            actor_name?: string | null;
+            /** @description `user`, `agent`, `system`, `anonymous` or `plugin`. */
+            actor_type: string;
+            /** Format: date-time */
+            at: string;
+            /** @description Details that say how, never what a person wrote or keeps (see [`DETAIL_KEYS`]). */
+            details: Record<string, never>;
+            /** Format: int64 */
+            id: number;
+            ip?: string | null;
+            /** @description `success`, `failure` or `denied`. */
+            outcome: string;
+            target_id?: string | null;
+            target_type?: string | null;
+        };
         Automation: {
             action: components["schemas"]["AutomationAction"];
             action_config: Record<string, never>;
@@ -6002,6 +6212,8 @@ export interface components {
             /** Format: int32 */
             end_offset?: number | null;
             heading?: string | null;
+            /** @description The document is in the knowledge base of `space`. */
+            knowledge: boolean;
             /** Format: uuid */
             message_id?: string | null;
             /** Format: date-time */
@@ -6012,6 +6224,8 @@ export interface components {
              */
             source_id?: string | null;
             source_title?: string | null;
+            /** @description The space a document is shared in (none for the person's own private documents). */
+            space?: string | null;
             /** Format: int32 */
             start_offset?: number | null;
         };
@@ -6839,6 +7053,11 @@ export interface components {
         InvitationToken: {
             token: string;
         };
+        KnowledgeBase: {
+            /** @description `manage` for the space's owners and administrators, `read` for its other members. */
+            access: components["schemas"]["Access"];
+            documents: components["schemas"]["Source"][];
+        };
         Label: {
             color: string;
             /** Format: uuid */
@@ -7467,6 +7686,11 @@ export interface components {
             /** @description Markdown. */
             text: string;
             title?: string | null;
+            /**
+             * Format: uuid
+             * @description The space to share with; without it, the only shared space the person can share with.
+             */
+            workspace_id?: string | null;
         };
         Notification: {
             body?: string | null;
@@ -8421,6 +8645,12 @@ export interface components {
         };
         ShareRequest: {
             shared: boolean;
+            /**
+             * Format: uuid
+             * @description The space to share with (one the person belongs to, not as a viewer); without it, their
+             *     only such space. Ignored when `shared` is false: the document returns to their own space.
+             */
+            workspace_id?: string | null;
         };
         SignedUrl: {
             /** Format: date-time */
@@ -8493,12 +8723,16 @@ export interface components {
             /** Format: date-time */
             indexed_at?: string | null;
             kind: string;
+            /** @description In the knowledge base of its space (ADR-0073): managed by the space's administrators. */
+            knowledge: boolean;
             /** Format: int64 */
             memories: number;
             metadata: Record<string, never>;
             mime: string;
             origin?: string | null;
             owned: boolean;
+            /** @description Who added it, when it is someone else's. */
+            owner_name?: string | null;
             shared: boolean;
             status: string;
             title: string;
@@ -9776,6 +10010,82 @@ export interface operations {
             };
         };
     };
+    listAuditLog: {
+        parameters: {
+            query?: {
+                /** @description An action, or its first part (`auth` matches `auth.login`). */
+                action?: string | null;
+                actor_id?: string | null;
+                /** @description `success`, `failure` or `denied`. */
+                outcome?: string | null;
+                /** @description RFC 3339; entries at or after it. */
+                since?: string | null;
+                /** @description RFC 3339; entries before it. */
+                until?: string | null;
+                /** @description The previous page's `next`. */
+                before?: number | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAuditActions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setInstanceCurrency: {
         parameters: {
             query?: never;
@@ -10339,6 +10649,115 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deactivateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reactivateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16399,8 +16818,10 @@ export interface operations {
                 file_name: string;
                 title?: string | null;
                 context_id?: string | null;
-                /** @description Share with the workspace (read only for the other members). */
+                /** @description Share with a space (read only for its other members). */
                 shared?: boolean;
+                /** @description The space to share with; without it, the only shared space the person can share with. */
+                workspace_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -16578,6 +16999,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21117,6 +21546,174 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getKnowledgeBase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeBase"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchKnowledgeBase: {
+        parameters: {
+            query: {
+                /** @description What to look for (2–500 characters). */
+                q: string;
+                /** @description 1–20, default 10. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Hit"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addKnowledgeDocument: {
+        parameters: {
+            query: {
+                /** @description The file's name (its extension helps recognise the format). */
+                file_name: string;
+                title?: string | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeKnowledgeDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

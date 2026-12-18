@@ -28,7 +28,9 @@ import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
+import { AccountsSettings } from "./AccountsSettings";
 import { ApiTokens } from "./ApiTokens";
+import { AuditLog } from "./AuditLog";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
@@ -66,6 +68,8 @@ export const sections: Record<string, React.ComponentType> = {
   memory: EmbeddingsSettings,
   locations: StorageLocations,
   updates: UpdatesSettings,
+  members: AccountsSettings,
+  audit: AuditLog,
 };
 
 /** Sections on the left (across the top on small screens), one panel at a time. */

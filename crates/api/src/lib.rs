@@ -224,6 +224,17 @@ pub fn router(state: AppState) -> Router {
         .route("/me/two-factor/disable", post(routes::two_factor::disable))
         .route("/workspaces", post(routes::workspaces::create))
         .route("/workspaces/{id}/members", get(routes::invitations::members))
+        .route("/workspaces/{id}/knowledge", get(routes::team::list))
+        .route("/workspaces/{id}/knowledge/search", get(routes::team::search))
+        .route(
+            "/workspaces/{id}/knowledge/{source_id}",
+            delete(routes::team::remove),
+        )
+        .route("/admin/users", get(routes::team::accounts))
+        .route("/admin/users/{id}/deactivate", post(routes::team::deactivate))
+        .route("/admin/users/{id}/reactivate", post(routes::team::reactivate))
+        .route("/admin/audit", get(routes::team::audit_log))
+        .route("/admin/audit/actions", get(routes::team::audit_actions))
         .route(
             "/workspaces/{id}/members/{user_id}",
             axum::routing::patch(routes::invitations::set_role).delete(routes::invitations::remove),
@@ -623,6 +634,7 @@ pub fn router(state: AppState) -> Router {
     // Documents, memory imports and recordings are larger than ordinary requests.
     let large = Router::new()
         .route("/memory/sources/upload", post(routes::memory::upload_source))
+        .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
