@@ -26,10 +26,12 @@ pub enum Component {
     Voice,
     /// The code sandbox; gVisor must already be on the machine.
     Sandbox,
+    /// Relaynest, which gives people addresses on the instance's own domain (ADR-0074).
+    Relaynest,
 }
 
 impl Component {
-    pub const ALL: [Self; 3] = [Self::Antivirus, Self::Voice, Self::Sandbox];
+    pub const ALL: [Self; 4] = [Self::Antivirus, Self::Voice, Self::Sandbox, Self::Relaynest];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
     pub fn name(self) -> &'static str {
@@ -37,6 +39,15 @@ impl Component {
             Self::Antivirus => "antivirus",
             Self::Voice => "voice",
             Self::Sandbox => "sandbox",
+            Self::Relaynest => "relaynest",
+        }
+    }
+
+    /// Its Compose service that says whether it runs.
+    pub fn service(self) -> &'static str {
+        match self {
+            Self::Relaynest => "relaynest-api",
+            other => other.name(),
         }
     }
 }
@@ -131,3 +142,27 @@ pub struct Status {
 
 /// The shortest token accepted between the API and the manager.
 pub const MIN_TOKEN: usize = 32;
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    use super::*;
+
+    #[test]
+    fn relaynest_is_an_optional_part_like_the_others() {
+        let action: Action = serde_json::from_str(r#"{"kind":"install","component":"relaynest"}"#).unwrap();
+        assert_eq!(
+            action,
+            Action::Install {
+                component: Component::Relaynest
+            }
+        );
+        assert_eq!(Component::Relaynest.name(), "relaynest");
+        // Its API is the service whose health says whether it runs.
+        assert_eq!(Component::Relaynest.service(), "relaynest-api");
+        assert_eq!(Component::Antivirus.service(), "antivirus");
+        assert!(Component::ALL.contains(&Component::Relaynest));
+        assert!(serde_json::from_str::<Action>(r#"{"kind":"install","component":"mailserver"}"#).is_err());
+    }
+}
