@@ -115,7 +115,10 @@ export function CalendarSettings() {
         }
       >
         {notSetUp.length > 0 && (
-          <p className="m-0 rounded-xl border border-line p-3 text-xs text-muted [overflow-wrap:anywhere]" role="note">
+          <p
+            className="m-0 rounded-xl border border-line p-3 text-xs text-muted [overflow-wrap:anywhere]"
+            role="note"
+          >
             {admin
               ? t("adminSetUp", {
                   variables: notSetUp
