@@ -20,7 +20,7 @@ its Conventional Commits.
   until an administrator reactivates them.
 - **The audit log** in **Administration → Audit log**: who did what and when, filtered by action,
   person, result and period. It never shows what a person wrote or keeps.
-- A new guide page, [Bragnan for a team](docs/guide/team.md), says what exists and what is not
+- A new guide page, **Bragnan for a team**, says what exists and what is not
   there yet (SAML, SCIM, OCR).
 
 ### Development
