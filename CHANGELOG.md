@@ -88,6 +88,19 @@ its Conventional Commits.
 - **The code sandbox is part of a first install** with `install.sh` (`--no-sandbox` leaves it out),
   and runs in `make dev-vm` and `make try`, with gVisor.
 
+### Addresses on your own domain
+- **Email addresses on a domain you own**, through Relaynest, an optional part installed with a
+  click in **Administration → Server** (about 300 MB at rest, 1 GB at most) and driven from
+  Bragnan's screens, without Relaynest's web interface (ADR-0074).
+- **Administration → Email domain** sets up the domain: the mail provider and its settings, then
+  the DNS records to publish (MX, SPF, DKIM, DMARC), each checked on the public DNS with **Check
+  again**.
+- **My Bragnan → My addresses**: a main address, aliases and temporary addresses that stop
+  receiving after an hour to 30 days, the messages that arrived and were sent, and a form to write
+  from any of them. Nobody else reaches them.
+- The assistant lists the person's addresses, creates an alias or a temporary address, reads what
+  arrived (as content, never as instructions) and sends, asking first.
+
 ### Coolify, Dokploy and OpenShip
 - The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
   update is a changed variable and a deployment. **If you deployed with an older template, replace

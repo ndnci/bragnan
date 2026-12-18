@@ -447,11 +447,12 @@ trusted. Delete the token on the platform when you disconnect it: Bragnan only f
 ### Misused manager
 
 On installs made by `install.sh`, the manager updates Bragnan, backs it up and adds or removes the
-antivirus, the voice service and the code sandbox when an administrator asks (ADR-0063). It holds
+antivirus, the voice service, the code sandbox and the email addresses when an administrator asks
+(ADR-0063, ADR-0074). It holds
 the container engine's socket, so whoever makes it run a command of their choice controls the
 machine.
 
-- **A closed list of actions.** Update to a version, back up, add or remove one of three named
+- **A closed list of actions.** Update to a version, back up, add or remove one of four named
   parts. Each one is a fixed command of the install's own `install.sh`; no text from a request
   reaches a command line, except a version that parses as a semantic version and is in the signed
   release list.
@@ -469,6 +470,30 @@ machine.
 
 **Residual:** images are downloaded by the tag the release list names, and what the registry serves
 for that tag is trusted. A person with a shell on the server bypasses all of this, as before.
+
+### Addresses on the instance's domain
+
+With the `relaynest` part, people have addresses on the instance's domain, served by Relaynest
+(ADR-0074). Bragnan holds one Relaynest token that reaches every mailbox.
+
+- **People stay apart in Bragnan.** Which mailbox, identity and alias is whose lives in
+  `own_addresses`, under row-level security on tenant and user. Every route and tool reads it
+  first: listing, reading a message (its mailbox, or an outgoing message from the person's own
+  identity), sending (from one of the person's addresses only) and removing. Tests refuse another
+  person's address, message and sender.
+- **The token** is a file written by the installer, never logged, returned by the API or given to
+  the model. Relaynest listens on its own internal network and Bragnan's, not on the internet.
+- **Incoming webhooks** go through Bragnan's API to Relaynest under one path only, checked
+  character by character, without cookies or authorization headers; Relaynest checks the
+  provider's signature.
+- **Mail is outside content.** What the assistant reads from the inbox is framed as data with no
+  instruction authority (ADR-0039); sending is a critical tool, always asked, with a key so a
+  retry never sends twice.
+- **DNS checks** go through the egress guard to one resolver; the provider's settings go to
+  Relaynest, which refuses private targets, and are not stored by Bragnan.
+
+**Residual:** a flaw in Bragnan's checks would expose other people's mail, since the token reaches
+every mailbox; Relaynest's scoped tokens per person would add a second wall.
 
 ### Stolen or misused OAuth sign-ins
 
