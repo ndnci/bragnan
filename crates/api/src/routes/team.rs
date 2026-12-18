@@ -99,19 +99,21 @@ pub async fn upload(
             queued: false,
         },
     };
-    audit(
-        &mut tx,
-        AuditEntry {
-            tenant_id: Some(scope.tenant_id),
-            actor_type: "user",
-            actor_id: Some(scope.user_id),
-            target_type: Some("knowledge_document"),
-            target_id: Some(out.source.id.to_string()),
-            metadata: serde_json::json!({ "workspace_id": id, "version": out.source.version }),
-            ..AuditEntry::new("knowledge.added", "success")
-        },
-    )
-    .await?;
+    if out.queued {
+        audit(
+            &mut tx,
+            AuditEntry {
+                tenant_id: Some(scope.tenant_id),
+                actor_type: "user",
+                actor_id: Some(scope.user_id),
+                target_type: Some("knowledge_document"),
+                target_id: Some(out.source.id.to_string()),
+                metadata: serde_json::json!({ "workspace_id": id, "version": out.source.version }),
+                ..AuditEntry::new("knowledge.added", "success")
+            },
+        )
+        .await?;
+    }
     commit(tx).await?;
     Ok((StatusCode::CREATED, Json(out)))
 }

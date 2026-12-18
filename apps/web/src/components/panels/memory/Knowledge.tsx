@@ -21,6 +21,11 @@ import { ACCEPT, MAX_BYTES } from "./Documents";
 
 type Source = Schemas["Source"];
 
+/** A passage without its Markdown heading lines: its document and section are named above it. */
+export function passage(content: string) {
+  return content.replace(/^#{1,6} .*$/gm, "").trim();
+}
+
 function statusColor(s: string) {
   return s === "indexed" ? "accent" : s === "failed" ? "red" : "yellow";
 }
@@ -144,7 +149,7 @@ function Search({ workspace }: { workspace: string }) {
                   {h.citation.source_title}
                   {h.citation.heading ? ` · ${h.citation.heading}` : ""}
                 </p>
-                <p className="m-0 mt-1 line-clamp-4 whitespace-pre-wrap">{h.content}</p>
+                <p className="m-0 mt-1 line-clamp-4 whitespace-pre-wrap">{passage(h.content)}</p>
               </li>
             ))}
           </ol>
@@ -164,8 +169,8 @@ function Row({ source: s, workspace, manage }: { source: Source; workspace: stri
   const chunks = useSourceChunks(open ? s.id : null);
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="min-w-[10rem] flex-1">
           <p className="m-0 truncate text-sm font-medium">{s.title}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
             <InfoBadge

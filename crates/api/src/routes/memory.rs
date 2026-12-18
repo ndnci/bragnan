@@ -87,7 +87,7 @@ pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
            (SELECT count(*) FROM memory_items WHERE user_id = app_user() AND superseded_at IS NULL
               AND (conflicts_with IS NOT NULL OR status = 'hypothesis')),
            (SELECT count(*) FROM contexts WHERE user_id = app_user() AND merged_into IS NULL AND archived_at IS NULL),
-           (SELECT count(*) FROM sources s WHERE s.user_id = app_user()
+           (SELECT count(*) FROM sources s WHERE s.user_id = app_user() AND NOT s.knowledge
               AND NOT EXISTS (SELECT 1 FROM sources n WHERE n.replaces_id = s.id AND n.status = 'indexed')),
            (SELECT count(*) FROM people WHERE user_id = app_user())",
     )

@@ -387,6 +387,9 @@ async fn a_knowledge_base_is_managed_by_administrators_and_read_by_members() {
     assert_ne!(id, mine["source"]["id"].as_str().unwrap());
     assert_eq!(added["source"]["knowledge"], true);
     index(&t.db, &t.ada, &id).await;
+    // Ada's own documents count hers only.
+    let (_, status) = t.ada.send("GET", "/memory/status", Value::Null).await;
+    assert_eq!(status["sources"], 1, "{status}");
 
     // A member reads it; it is not one of his own documents.
     let (s, v) = t.bob.send("GET", &kb, Value::Null).await;
