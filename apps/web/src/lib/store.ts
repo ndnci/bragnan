@@ -1,5 +1,6 @@
 "use client";
 
+import type { NextModel } from "./modelChoice";
 import { create } from "zustand";
 import { panelOfSection } from "./settingsTabs";
 
@@ -108,6 +109,12 @@ interface UiState {
   automationTemplates: boolean;
   openAutomationTemplates: () => void;
   setAutomationTemplates: (open: boolean) => void;
+  /** The model chosen for the next message only (ADR-0076); sent with it, then forgotten. */
+  nextModel: NextModel | null;
+  setNextModel: (model: NextModel | null) => void;
+  /** The window that chooses a model, opened from the composer or from a run that failed. */
+  modelPicker: boolean;
+  setModelPicker: (open: boolean) => void;
   /** The setup assistant (first visit, or reopened from My Bragnan → Assistant). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -142,6 +149,10 @@ export const useUi = create<UiState>((set) => ({
   automationTemplates: false,
   openAutomationTemplates: () => set({ automationTemplates: true, panel: null, menuOpen: false }),
   setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
+  nextModel: null,
+  setNextModel: (nextModel) => set({ nextModel }),
+  modelPicker: false,
+  setModelPicker: (modelPicker) => set({ modelPicker }),
   onboardingOpen: false,
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),

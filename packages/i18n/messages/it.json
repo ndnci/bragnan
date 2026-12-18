@@ -167,7 +167,12 @@
       "elapsed": "Tempo di ascolto",
       "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
       "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
-    }
+    },
+    "more": "Nuovo argomento, modello…",
+    "model": "Scegli un modello",
+    "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
+    "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
+    "modelLoading": "Caricamento dei modelli che puoi scegliere…"
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -998,7 +1003,13 @@
       "use_domains": "Scegli il dominio principale in Domini.",
       "mail_domain_set": "Gli indirizzi delle persone sono già su un altro dominio.",
       "in_cloud": "Il tuo account di hosting gestisce i domini.",
-      "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati."
+      "not_automatic": "Bragnan non può farlo da sé qui: segui i passaggi indicati.",
+      "model_choice_off": "La scelta del modello è disattivata qui.",
+      "model_not_allowed": "Questo modello non può essere scelto qui.",
+      "model_unavailable": "Il fornitore di questo modello non può più essere usato.",
+      "model_unknown": "Questo fornitore non offre questo modello.",
+      "kept_model_cleared": "Il modello scelto per ogni messaggio non può più essere usato, quindi la scelta è stata rimossa. Invia di nuovo il messaggio: le tue impostazioni scelgono il modello.",
+      "personal": "Uno spazio personale segue l'impostazione dell'istanza."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1115,7 +1126,21 @@
     "codeOmitted": "(codice mostrato sullo schermo)",
     "showMe": "Mostrami di nuovo",
     "pauseRequested": "Si ferma appena termina il passaggio in corso.",
-    "pauseNotNow": "Si può mettere in pausa solo mentre il tuo assistente lavora."
+    "pauseNotNow": "Si può mettere in pausa solo mentre il tuo assistente lavora.",
+    "chosen": "Modello scelto da te: {model} · {when}",
+    "chosenFor": {
+      "message": "solo questo messaggio",
+      "kept": "ogni messaggio"
+    },
+    "writesCode": "Passato al modello performante {model} per scrivere codice",
+    "codeHelper": "Un aiutante ha scritto codice sul modello performante {model}",
+    "errors": {
+      "chosen_model_unusable": "Il modello scelto non può essere usato: il suo fornitore non c'è più o è disattivato, non è più offerto, o non è più consentito. Invia di nuovo il messaggio per usare le tue impostazioni, o scegli un altro modello.",
+      "kept_model_cleared": "Il modello scelto per ogni messaggio non può più essere usato, quindi la scelta è stata rimossa. Invia di nuovo il messaggio: le tue impostazioni scelgono il modello."
+    },
+    "chooseModel": "Scegli un altro modello",
+    "useSettings": "Usa le mie impostazioni",
+    "settingsBack": "Le tue impostazioni scelgono di nuovo il modello."
   },
   "memory": {
     "tabs": {
@@ -2529,7 +2554,17 @@
       "makeApp": "Trasformalo in un'app",
       "request": "Trasforma questo programma in un'app duratura che posso rieseguire da App. Mantieni quello che fa e chiedimi cosa deve cambiare tra un'esecuzione e l'altra."
     },
-    "stopRequested": "Si sta già fermando."
+    "stopRequested": "Si sta già fermando.",
+    "chosen": "scelto da te",
+    "chosenInfo": {
+      "message": "La persona ha scelto questo modello per questo messaggio.",
+      "kept": "Ha risposto il modello scelto dalla persona per ogni messaggio."
+    },
+    "performance": "modelli performanti",
+    "performanceInfo": {
+      "writes_code": "È passato ai modelli performanti per scrivere codice.",
+      "code_helper": "Un aiutante ha scritto codice sui modelli performanti."
+    }
   },
   "vault": {
     "search": "Cerca nella cassaforte",
@@ -5183,7 +5218,10 @@
       "admin_domains_mail": "Ha scelto un dominio per l'email",
       "admin_domains_main": "Ha cambiato il dominio principale",
       "admin_domains_platform": "Ha servito un dominio sulla piattaforma di hosting",
-      "admin_domains_remove": "Ha rimosso un dominio"
+      "admin_domains_remove": "Ha rimosso un dominio",
+      "admin_models_choice": "Ha cambiato chi può scegliere un modello per messaggio",
+      "admin_models_code_on_performance": "Ha attivato o disattivato i modelli performanti per il codice",
+      "workspace_models_choice": "Ha cambiato chi può scegliere un modello in uno spazio"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -5510,6 +5548,60 @@
       "password": "La tua password",
       "passwordWhy": "Cambiare l'indirizzo di Bragnan lo riavvia: la password viene chiesta di nuovo.",
       "start": "Rendilo principale"
+    }
+  },
+  "modelChoice": {
+    "title": "Scegli un modello",
+    "loading": "Caricamento dei modelli",
+    "intro": "Il modello scelto risponde così com'è: nessun modello leggero prima, nessun altro modello se non riesce.",
+    "search": "Cerca un modello",
+    "models": "Modelli che puoi scegliere",
+    "none": "Nessun modello può ancora essere scelto qui. I modelli vengono dai tuoi fornitori e da quelli condivisi (Il mio Bragnan, Modelli).",
+    "noMatch": "Nessun modello corrisponde a questa ricerca.",
+    "current": "In uso",
+    "currentInfo": "Il modello che risponderà al tuo prossimo messaggio.",
+    "pickFirst": "Scegli prima un modello.",
+    "forNext": "Solo per il prossimo messaggio",
+    "forAll": "Per tutti i messaggi da ora in poi",
+    "useSettings": "Usa le mie impostazioni",
+    "keptSaved": "{model} risponde a ogni messaggio finché non lo cambi.",
+    "resetDone": "Le tue impostazioni scelgono di nuovo il modello.",
+    "offInstance": "Un amministratore ha disattivato la scelta del modello su questa istanza: le tue impostazioni scelgono il modello.",
+    "offHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui: le tue impostazioni scelgono il modello.",
+    "chip": {
+      "next": "Solo per il prossimo messaggio",
+      "kept": "Per ogni messaggio, finché non lo cambi",
+      "notHere": "Non usato in questo spazio, la cui impostazione non lo consente. Vale ancora altrove.",
+      "refused": "Questo modello non può più essere scelto: il tuo prossimo messaggio lo rimuove. × torna subito alle tue impostazioni.",
+      "label": "Modello scelto: {model} ({about}). Cambialo"
+    },
+    "admin": {
+      "title": "Scelta del modello per messaggio",
+      "intro": "Se le persone possono scegliere, dalla casella del messaggio, il modello che risponde a un messaggio, e quali. Ogni spazio condiviso può disattivarla o restringerla per il lavoro in quello spazio.",
+      "mode": "Chi può scegliere",
+      "modes": {
+        "off": "Nessuno",
+        "all": "Tutti, qualsiasi modello utilizzabile",
+        "list": "Tutti, da un elenco"
+      },
+      "models": "Modelli che si possono scegliere",
+      "modelsHint": "Nomi dei modelli come li scrivono i loro fornitori, tramite qualsiasi fornitore che la persona può usare. Scrivi un nome e premi Invio.",
+      "modelsRequired": "Indica almeno un modello.",
+      "save": "Salva",
+      "code": "Usa i modelli performanti quando Bragnan scrive codice",
+      "codeHint": "Quando una richiesta esegue codice, scrive un'app o un programma di automazione, Bragnan passa ai modelli del profilo Prestazioni, se ce ne sono. Mai per un modello scelto da qualcuno, né in modalità privata.",
+      "codeUnavailable": "Nessuno qui ha modelli per il profilo Prestazioni e il fornitore dell'hosting non ne indica: non cambierebbe nulla. Ognuno li imposta nel proprio profilo dei modelli (Il mio Bragnan, Modelli)."
+    },
+    "workspace": {
+      "title": "Scelta del modello per messaggio",
+      "info": "Per il lavoro in questo spazio. Disattivata per impostazione predefinita; vale anche l'impostazione dell'istanza.",
+      "edit": "Modifica",
+      "editWho": "Scelta del modello in {name}",
+      "summary": {
+        "off": "Disattivata",
+        "all": "Qualsiasi modello",
+        "list": "{count, plural, one {# modello} other {# modelli}}"
+      }
     }
   }
 }

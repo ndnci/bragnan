@@ -167,7 +167,12 @@
       "elapsed": "Tiempo de escucha",
       "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
       "failed": "El reconocimiento de voz del navegador no ha respondido. Inténtalo de nuevo o elige otra voz en Ajustes."
-    }
+    },
+    "more": "Tema nuevo, modelo…",
+    "model": "Elegir un modelo",
+    "modelOffInstance": "Un administrador desactivó la elección del modelo.",
+    "modelOffHere": "Los propietarios de este espacio desactivaron la elección del modelo para el trabajo aquí.",
+    "modelLoading": "Cargando los modelos que puedes elegir…"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -998,7 +1003,13 @@
       "use_domains": "Elige el dominio principal en Dominios.",
       "mail_domain_set": "Las direcciones de las personas ya están en otro dominio.",
       "in_cloud": "Tu cuenta de alojamiento gestiona los dominios.",
-      "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados."
+      "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados.",
+      "model_choice_off": "La elección del modelo está desactivada aquí.",
+      "model_not_allowed": "Este modelo no se puede elegir aquí.",
+      "model_unavailable": "El proveedor de este modelo ya no se puede usar.",
+      "model_unknown": "Este proveedor no ofrece este modelo.",
+      "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo.",
+      "personal": "Un espacio personal sigue el ajuste de la instancia."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1115,7 +1126,21 @@
     "codeOmitted": "(código mostrado en pantalla)",
     "showMe": "Mostrármelo otra vez",
     "pauseRequested": "Se detiene en cuanto termine el paso actual.",
-    "pauseNotNow": "Solo se puede pausar mientras tu asistente trabaja."
+    "pauseNotNow": "Solo se puede pausar mientras tu asistente trabaja.",
+    "chosen": "Modelo elegido por ti: {model} · {when}",
+    "chosenFor": {
+      "message": "solo este mensaje",
+      "kept": "cada mensaje"
+    },
+    "writesCode": "Pasó al modelo de alto rendimiento {model} para escribir código",
+    "codeHelper": "Un ayudante escribió código en el modelo de alto rendimiento {model}",
+    "errors": {
+      "chosen_model_unusable": "El modelo elegido no se puede usar: su proveedor ya no está o está desactivado, ya no se ofrece, o ya no está permitido. Vuelve a enviar tu mensaje para usar tus ajustes, o elige otro modelo.",
+      "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo."
+    },
+    "chooseModel": "Elegir otro modelo",
+    "useSettings": "Usar mis ajustes",
+    "settingsBack": "Tus ajustes vuelven a elegir el modelo."
   },
   "memory": {
     "tabs": {
@@ -2529,7 +2554,17 @@
       "makeApp": "Convertirlo en una app",
       "request": "Convierte este programa en una app duradera que pueda volver a ejecutar desde Apps. Conserva lo que hace y pregúntame qué debe cambiar entre ejecuciones."
     },
-    "stopRequested": "Ya se está deteniendo."
+    "stopRequested": "Ya se está deteniendo.",
+    "chosen": "elegido por ti",
+    "chosenInfo": {
+      "message": "La persona eligió este modelo para este mensaje.",
+      "kept": "Respondió el modelo que la persona eligió para cada mensaje."
+    },
+    "performance": "modelos de alto rendimiento",
+    "performanceInfo": {
+      "writes_code": "Pasó a los modelos de alto rendimiento para escribir código.",
+      "code_helper": "Un ayudante escribió código en los modelos de alto rendimiento."
+    }
   },
   "vault": {
     "search": "Buscar en la bóveda",
@@ -5183,7 +5218,10 @@
       "admin_domains_mail": "Eligió un dominio para el correo",
       "admin_domains_main": "Cambió el dominio principal",
       "admin_domains_platform": "Sirvió un dominio en la plataforma de alojamiento",
-      "admin_domains_remove": "Quitó un dominio"
+      "admin_domains_remove": "Quitó un dominio",
+      "admin_models_choice": "Cambió quién puede elegir un modelo por mensaje",
+      "admin_models_code_on_performance": "Activó o desactivó los modelos de alto rendimiento para el código",
+      "workspace_models_choice": "Cambió quién puede elegir un modelo en un espacio"
     },
     "areas": {
       "admin": "la administración",
@@ -5510,6 +5548,60 @@
       "password": "Tu contraseña",
       "passwordWhy": "Cambiar la dirección de Bragnan lo reinicia: se vuelve a pedir tu contraseña.",
       "start": "Convertirlo en el principal"
+    }
+  },
+  "modelChoice": {
+    "title": "Elegir un modelo",
+    "loading": "Cargando los modelos",
+    "intro": "El modelo elegido responde tal cual: sin un modelo ligero antes, sin otro modelo si falla.",
+    "search": "Buscar un modelo",
+    "models": "Modelos que puedes elegir",
+    "none": "Todavía no se puede elegir ningún modelo aquí. Los modelos vienen de tus proveedores y de los compartidos (Mi Bragnan, Modelos).",
+    "noMatch": "Ningún modelo coincide con esta búsqueda.",
+    "current": "En uso",
+    "currentInfo": "El modelo que responderá a tu próximo mensaje.",
+    "pickFirst": "Elige primero un modelo.",
+    "forNext": "Solo para el próximo mensaje",
+    "forAll": "Para todos los mensajes a partir de ahora",
+    "useSettings": "Usar mis ajustes",
+    "keptSaved": "{model} responde a cada mensaje hasta que lo cambies.",
+    "resetDone": "Tus ajustes vuelven a elegir el modelo.",
+    "offInstance": "Un administrador desactivó la elección del modelo en esta instancia: tus ajustes eligen el modelo.",
+    "offHere": "Los propietarios de este espacio desactivaron la elección del modelo para el trabajo aquí: tus ajustes eligen el modelo.",
+    "chip": {
+      "next": "Solo para el próximo mensaje",
+      "kept": "Para cada mensaje, hasta que lo cambies",
+      "notHere": "No se usa en este espacio, cuyo ajuste no lo permite. Sigue valiendo en otros lugares.",
+      "refused": "Este modelo ya no se puede elegir: tu próximo mensaje lo quita. × vuelve ahora a tus ajustes.",
+      "label": "Modelo elegido: {model} ({about}). Cambiarlo"
+    },
+    "admin": {
+      "title": "Elección del modelo por mensaje",
+      "intro": "Si las personas pueden elegir, desde el cuadro de mensaje, el modelo que responde a un mensaje, y cuáles. Cada espacio compartido puede desactivarla o restringirla para el trabajo en ese espacio.",
+      "mode": "Quién puede elegir",
+      "modes": {
+        "off": "Nadie",
+        "all": "Todos, cualquier modelo que puedan usar",
+        "list": "Todos, de una lista"
+      },
+      "models": "Modelos que se pueden elegir",
+      "modelsHint": "Nombres de modelos tal como los escriben sus proveedores, a través de cualquier proveedor que la persona pueda usar. Escribe un nombre y pulsa Intro.",
+      "modelsRequired": "Indica al menos un modelo.",
+      "save": "Guardar",
+      "code": "Usar los modelos de alto rendimiento cuando Bragnan escribe código",
+      "codeHint": "Cuando una solicitud ejecuta código, escribe una app o un programa de automatización, Bragnan pasa a los modelos del perfil Rendimiento, si los hay. Nunca para un modelo que alguien eligió, ni en modo privado.",
+      "codeUnavailable": "Nadie aquí tiene modelos para el perfil Rendimiento y el proveedor del alojamiento no indica ninguno: no cambiaría nada. Cada persona los configura en su perfil de modelos (Mi Bragnan, Modelos)."
+    },
+    "workspace": {
+      "title": "Elección del modelo por mensaje",
+      "info": "Para el trabajo en este espacio. Desactivada por defecto; el ajuste de la instancia también se aplica.",
+      "edit": "Cambiar",
+      "editWho": "Elección del modelo en {name}",
+      "summary": {
+        "off": "Desactivada",
+        "all": "Cualquier modelo",
+        "list": "{count, plural, one {# modelo} other {# modelos}}"
+      }
     }
   }
 }

@@ -22,6 +22,7 @@ import { providerKind } from "@/lib/providers";
 import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { ModelChoiceAdmin } from "./ModelChoiceSettings";
 import { ProfileSettings } from "./ProfileSettings";
 import { ProviderSharing } from "./ProviderSharing";
 import { Subscriptions } from "./Subscriptions";
@@ -98,6 +99,7 @@ export function SharedModelsSettings() {
       ) : (
         <ProviderList providers={lent} manage />
       )}
+      <ModelChoiceAdmin />
     </div>
   );
 }
