@@ -1857,6 +1857,116 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("team: a knowledge base, a shared document, an account deactivated and the audit log", async ({
+  browser,
+}) => {
+  // Ada keeps the knowledge base of the space made in the story above.
+  await openMenuItem("Memory");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Knowledge base" }).click();
+  await expect(dialog.getByRole("heading", { name: "Knowledge base of Lovelace family" })).toBeVisible();
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "house-rules.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from("# House rules\n\nThe library at Newstead Abbey is open to guests after six.\n"),
+  });
+  const documents = dialog.getByRole("list", { name: "Documents of the knowledge base" });
+  await expect(documents).toContainText("house-rules.md");
+  await expect(documents.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await dialog.getByRole("textbox", { name: "Search the knowledge base" }).fill("library guests");
+  await expect(dialog.getByRole("list", { name: "Passages found" })).toContainText(
+    "open to guests after six",
+  );
+  await page.screenshot({ path: "e2e/.results/knowledge-base.png" });
+
+  // A personal document goes to the space only when shared, in a Bragnan window.
+  await dialog.getByRole("tab", { name: "Documents" }).click();
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "menu.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from("# Menu\n\nRoast partridge on Sunday.\n"),
+  });
+  const row = dialog.getByRole("listitem").filter({ hasText: "menu.md" });
+  await expect(row.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await row.getByRole("switch", { name: "Share" }).click({ force: true });
+  const share = page.getByRole("form", { name: "Share a document" });
+  await expect(share.getByRole("combobox", { name: "Share with" })).toHaveValue("Lovelace family");
+  await share.getByRole("button", { name: "Share", exact: true }).click();
+  await expect(row.getByText("Shared in Lovelace family")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Lord Byron, a member of the space, finds both.
+  const byron = await (await browser.newContext()).newPage();
+  const signIn = async () => {
+    await byron.goto("/login");
+    await byron.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+    await byron
+      .getByRole("textbox", { name: "Password", exact: true })
+      .fill("a long passphrase for the poet");
+    const answer = byron.waitForResponse((r) => r.url().includes("/api/v1/auth/login"));
+    await byron.getByRole("button", { name: "Sign in", exact: true }).click();
+    return (await answer).status();
+  };
+  expect(await signIn()).toBe(200);
+  await byron.getByRole("button", { name: /Open menu|Close menu/ }).click();
+  await byron.getByRole("menuitem", { name: "Memory" }).click();
+  const memory = byron.getByRole("dialog");
+  await memory.getByRole("tab", { name: "Knowledge base" }).click();
+  await expect(memory.getByRole("list", { name: "Documents of the knowledge base" })).toContainText(
+    "Added by Ada Lovelace",
+  );
+  await memory.getByRole("tab", { name: "Documents" }).click();
+  await expect(memory.getByText("menu.md")).toBeVisible();
+  await byron.context().close();
+
+  // Administration: Lord Byron's account is deactivated, then reactivated, after a confirmation.
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Members" }).click();
+  const accounts = page.getByRole("list", { name: "Accounts" });
+  const account = accounts.getByRole("listitem").filter({ hasText: "byron@example.test" });
+  await expect(accounts.getByRole("listitem").filter({ hasText: email }).getByRole("button")).toBeDisabled();
+  await account.getByRole("button", { name: "Deactivate" }).click();
+  const confirm = page.getByRole("dialog", { name: "Deactivate an account" });
+  await confirm.getByRole("button", { name: "Deactivate" }).click();
+  await expect(page.getByText("Lord Byron’s account is deactivated.")).toBeVisible();
+  await expect(account.getByText("Deactivated", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/accounts.png" });
+
+  const refused = await (await browser.newContext()).newPage();
+  await refused.goto("/login");
+  await refused.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+  await refused
+    .getByRole("textbox", { name: "Password", exact: true })
+    .fill("a long passphrase for the poet");
+  const answer = refused.waitForResponse((r) => r.url().includes("/api/v1/auth/login"));
+  await refused.getByRole("button", { name: "Sign in", exact: true }).click();
+  expect((await answer).status()).toBe(401);
+  await expect(refused).toHaveURL(/\/login$/);
+  await refused.context().close();
+
+  await account.getByRole("button", { name: "Reactivate" }).click();
+  await page
+    .getByRole("dialog", { name: "Reactivate an account" })
+    .getByRole("button", { name: "Reactivate" })
+    .click();
+  await expect(page.getByText("Lord Byron can sign in again.")).toBeVisible();
+
+  // The audit log says who did it, filtered by action.
+  await page.getByRole("tab", { name: "Audit log" }).click();
+  await page.getByRole("combobox", { name: "Action" }).click();
+  await page.getByRole("option", { name: "admin.user.deactivated" }).click();
+  const entries = page.getByRole("list", { name: "Audit entries" });
+  await expect(entries).toContainText("By Ada Lovelace");
+  await expect(entries.getByRole("listitem")).toHaveCount(1);
+  await page.screenshot({ path: "e2e/.results/audit-log.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections, files, requests and memories; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");
