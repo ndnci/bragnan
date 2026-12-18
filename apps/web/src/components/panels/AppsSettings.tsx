@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, NumberInput, Switch } from "@mantine/core";
+import { Button, NumberInput, Radio, Switch } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAppInstallPolicy, useApps, useSetAppInstallPolicy } from "@/lib/api";
@@ -11,14 +11,15 @@ import { PythonAppsCard } from "./apps/PythonAppsCard";
 import { Card, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
 
 /**
- * Administration, Apps (ADR-0065): who installs apps, apps written in Python, and the packages and
- * blocks of this instance.
+ * Administration, Apps (ADR-0065): who installs apps, who sends them to the catalog (ADR-0076), apps
+ * written in Python, and the packages and blocks of this instance.
  */
 export function AppsSettings() {
   const apps = useApps();
   return (
     <div className="flex flex-col gap-4">
       <InstallPolicyCard />
+      <PublishPolicyCard />
       <PythonAppsCard />
       {apps.data ? <AppAdmin list={apps.data} /> : <PanelSkeleton rows={2} />}
     </div>
@@ -80,6 +81,51 @@ function InstallPolicyCard() {
               onCancel={() => setEditing(false)}
             />
           </FormModal>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+const PUBLISHERS = ["admins", "everyone", "nobody"] as const;
+
+/** Who may send apps written here to the public catalog, whose reviewers are people. */
+function PublishPolicyCard() {
+  const t = useTranslations("apps.publishing");
+  const notify = useNotify();
+  const policy = useAppInstallPolicy(true);
+  const save = useSetAppInstallPolicy();
+  const p = policy.data;
+  return (
+    <Card id="apps-publishing" title={t("title")} intro={t("intro")}>
+      {!p ? (
+        <ListSkeleton rows={1} />
+      ) : (
+        <div className="flex flex-col gap-3">
+          <Radio.Group
+            value={p.publishers}
+            aria-label={t("title")}
+            onChange={(publishers) =>
+              save.mutate(
+                { members_install: p.members_install, member_limit: p.member_limit, publishers },
+                { onSuccess: () => notify.saved(), onError: notify.error },
+              )
+            }
+          >
+            <div className="flex flex-col gap-2.5">
+              {PUBLISHERS.map((who) => (
+                <Radio
+                  key={who}
+                  value={who}
+                  color="accent"
+                  disabled={save.isPending}
+                  label={t(`${who}.label`)}
+                  description={t(`${who}.hint`)}
+                />
+              ))}
+            </div>
+          </Radio.Group>
+          <p className="m-0 text-xs text-muted">{t("quotas")}</p>
         </div>
       )}
     </Card>

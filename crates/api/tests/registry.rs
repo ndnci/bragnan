@@ -458,6 +458,25 @@ async fn submissions_are_checked_reviewed_and_read_by_other_instances() {
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
 
+    // Three waiting for review per person (ADR-0076); the reviewers' queue stays readable.
+    for v in ["1.2.0", "1.3.0", "1.4.0"] {
+        let (s, sub) = json_call(&reg.app, submit(&bob, package(v, Some(&publisher)).0, "")).await;
+        assert_eq!(
+            (s, &sub["status"]),
+            (StatusCode::CREATED, &json!("pending")),
+            "{sub}"
+        );
+    }
+    let (s, v) = json_call(&reg.app, submit(&bob, package("1.5.0", Some(&publisher)).0, "")).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::TOO_MANY_REQUESTS, Some("person_pending_limit"))
+    );
+    sqlx::query("UPDATE registry_submissions SET status = 'withdrawn' WHERE status = 'pending'")
+        .execute(reg.db.system())
+        .await
+        .unwrap();
+
     // Another instance reads the registry over HTTP.
     let addr = serve(reg.app.clone()).await;
     let url = format!("http://{addr}/api/v1/registry/");

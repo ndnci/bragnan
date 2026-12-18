@@ -457,6 +457,7 @@ pub async fn submit(
     let m = &pkg.manifest;
     let id = Uuid::now_v7();
     let mut tx = db.scoped(scope).await?;
+    crate::limits::check_submission(&mut tx).await?;
     let live: Option<String> = sqlx::query_scalar(
         "SELECT status FROM registry_submissions WHERE app_id = $1 AND version = $2 AND status IN ('pending', 'published')",
     )

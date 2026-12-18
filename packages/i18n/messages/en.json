@@ -998,7 +998,13 @@
       "use_domains": "Choose the main domain in Domains.",
       "mail_domain_set": "People's addresses are already on another domain.",
       "in_cloud": "Your hosting account manages the domains.",
-      "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown."
+      "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown.",
+      "publishing_off": "Sending apps to the catalog is turned off on this instance.",
+      "publishing_admins_only": "Only administrators send apps to the catalog here.",
+      "person_daily_limit": "You sent 3 apps to the catalog in the last 24 hours, the most a day. Try again later.",
+      "person_pending_limit": "3 of your apps are already waiting for review. Send the next one once they are reviewed.",
+      "instance_daily_limit": "This instance sent 10 apps to the catalog in the last 24 hours, the most a day. Try again later.",
+      "instance_pending_limit": "10 apps from this instance are already waiting for review. Try again once some are reviewed."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -3618,6 +3624,23 @@
       "limit": "Limit",
       "limitHint": "How many different apps members may bring onto this instance, all together. New versions of an app already here do not count.",
       "limitRange": "Enter a whole number from 0 to 1000."
+    },
+    "publishing": {
+      "title": "Who sends apps to the catalog",
+      "intro": "Apps written here can be sent to the public catalog, where people review each one before anyone can install it. Keep it to those you trust, so this instance never floods them.",
+      "admins": {
+        "label": "Administrators",
+        "hint": "The default. Members keep their apps for themselves."
+      },
+      "everyone": {
+        "label": "Everyone on this instance",
+        "hint": "Every member can send their own apps."
+      },
+      "nobody": {
+        "label": "Nobody",
+        "hint": "Apps written here stay on this instance."
+      },
+      "quotas": "In any case, each person sends at most 3 apps a day, with 3 waiting for review, and the whole instance 10 a day, with 10 waiting."
     }
   },
   "skills": {
