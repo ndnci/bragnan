@@ -169,9 +169,10 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh restore FILE` | restore a backup |
 | `./install.sh status` | containers, health checks and `bragnan doctor` |
 | `./install.sh setup-link` | a new one-time setup link |
+| `./install.sh main-domain NAME` | make `https://NAME` the address of Bragnan, and Caddy's domain ([Domains](domains.md)) |
 | `./install.sh uninstall` | remove the containers; the data stays |
 
-`--dry-run` shows what install, update, restore or uninstall would change without changing it.
+`--dry-run` shows what install, update, restore, main-domain or uninstall would change without changing it.
 Questions are asked on the terminal; without one, `--yes` is needed and answers yes, except to
 installing software: that takes `--install-deps`.
 

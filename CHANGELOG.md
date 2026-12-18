@@ -6,6 +6,21 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Domains
+- **More than one domain** in **Administration → Domains**: add a domain, create the two DNS
+  records shown (with copy buttons and what each one is for), and **Check now** says for each
+  record whether it is found, missing or different. A verified domain sends its visitors to the
+  main domain, same page; it is checked again every day, and administrators hear about one that
+  stops working.
+- With the installer's Caddy a verified domain gets its certificate by itself, and only a
+  verified one does. Coolify and Dokploy add it when you choose **Serve on …**; behind another
+  proxy the web app redirects by itself and the screen says what to add there.
+- **Make a domain the main one**, after a window that lists what changes (passkeys, sign-in return
+  addresses, webhooks; the old domain keeps redirecting). The manager runs the new
+  `./install.sh main-domain NAME`; Coolify and Dokploy are changed through their API.
+- **Use for email** offers a verified domain to the email domain's assistant.
+- New guide page **Your own domain** and operations page **Domains**.
+
 ### Teams
 - **Sharing a document works.** The Share switch of a document now asks which shared space to
   share it with, and its members find it and their assistant quotes it, naming the space. Before,

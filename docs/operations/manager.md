@@ -26,9 +26,12 @@ The manager knows a closed list of actions. Each one runs one fixed command of t
 | Install or remove the voice service | `./install.sh component add voice` (or `remove`) |
 | Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
 | Install or remove the email addresses | `./install.sh component add relaynest` (see [Addresses on your domain](own-addresses.md)) |
+| Make a verified domain the main one | `./install.sh main-domain NAME` (see [Domains](domains.md)) |
 
 It accepts nothing else. No text from a request reaches a command line, except a version that is
-in the signed release list.
+in the signed release list and a host name (lower-case letters, digits, hyphens and dots, checked
+again by the manager and by `install.sh`). The main domain is changed from **Administration →
+Domains** only, never from the Server tab.
 
 ## Where to find it
 
