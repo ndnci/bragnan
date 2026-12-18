@@ -180,6 +180,7 @@ async fn serve() -> anyhow::Result<()> {
         tools: bragnan_agent::tools::Registry::builtin()
             .with_files(stores.clone())
             .with_mail(mail_settings.clone())
+            .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                 &cfg,

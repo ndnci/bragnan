@@ -18,6 +18,7 @@ local-embeddings = ["bragnan-memory/local-embeddings"]
 bragnan-core.workspace = true
 bragnan-apps.workspace = true
 bragnan-mail.workspace = true
+bragnan-addresses.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
