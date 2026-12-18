@@ -68,8 +68,9 @@ static SEARCH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: SEARCH,
     title: "Search email",
     description: "Searches the person's email inbox or another mailbox folder (newest first) and lists \
-                  matching emails: folder, uid, date, sender, subject and whether it is unread. Use mail_read \
-                  with the uid to read one. Nothing is marked read.",
+                  matching emails: folder, uid, date, sender, subject and whether it is unread. Use it to \
+                  find whether they got an email from someone or in a period (\"did I get an email from \
+                  the bank this week?\"). Use mail_read with the uid to read one. Nothing is marked read.",
     parameters: json!({
         "type": "object",
         "properties": {
