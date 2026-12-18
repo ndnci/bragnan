@@ -68,6 +68,7 @@ its Conventional Commits.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.
+- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
 ### Server and updates
 - **Update from the app.** Installs made with `install.sh` get a manager, a small service that
