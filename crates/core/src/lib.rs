@@ -4,6 +4,7 @@ pub mod config;
 pub mod error;
 pub mod ids;
 pub mod isolation;
+pub mod platform;
 pub mod redact;
 pub mod telemetry;
 pub mod token;

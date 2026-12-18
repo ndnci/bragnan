@@ -122,7 +122,7 @@ impl std::fmt::Debug for Credentials {
 }
 
 /// A connection problem, with a stable code for the interface: `not_allowed`, `tls_required`,
-/// `unreachable`, `tls`, `auth_failed`, `protocol`.
+/// `unreachable`, `tls`, `auth_failed`, `rejected` (a message, not the sign-in), `protocol`.
 pub fn fail(code: &'static str) -> Error {
     let message = match code {
         "not_allowed" => "This mail server is on a private network that is not allowed.",
@@ -130,6 +130,7 @@ pub fn fail(code: &'static str) -> Error {
         "unreachable" => "The mail server did not answer.",
         "tls" => "A secure connection to the mail server could not be made.",
         "auth_failed" => "The mail server refused the sign-in.",
+        "rejected" => "The mail server refused the message.",
         _ => "The mail server answered something unexpected.",
     };
     let mut e = Error::new(ErrorKind::Unavailable, message);

@@ -40,12 +40,17 @@ pub struct AppState {
     pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
     /// Telegram and WhatsApp, when configured.
     pub chats: bragnan_channels::Clients,
+    /// The instance's outgoing email, from the environment or set by an administrator.
+    pub outgoing: bragnan_notify::outgoing::Outgoing,
     /// OAuth sign-in for email and MCP servers (C-005).
     pub oauth: bragnan_oauth::Clients,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// The instance's voice service, when configured (ADR-0031).
     pub voice: Option<bragnan_agent::voice_local::LocalVoice>,
+    /// The manager the installer set up (ADR-0063): it updates, backs up and adds the optional
+    /// parts. `None` on other installs.
+    pub manager: Option<bragnan_manager::ManagerClient>,
 }
 
 impl AppState {
@@ -88,14 +93,15 @@ impl AppState {
                     &cfg,
                     files.clone(),
                 )),
+            outgoing: bragnan_notify::outgoing::Outgoing::from_config(&cfg).unwrap_or_else(|e| {
+                tracing::error!(error = %e.message, "outgoing email is unavailable");
+                bragnan_notify::outgoing::Outgoing::default()
+            }),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
-            embedders: bragnan_agent::memory::Embedders::new(
-                envelope.clone(),
-                cfg.mode,
-                cfg.storage_dir.join("models").join("embeddings"),
-            ),
+            manager: bragnan_manager::ManagerClient::from_config(&cfg),
+            embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
             files,
             url_signer: Arc::new(tokio::sync::OnceCell::new()),
             oidc: cfg.oidc.clone().map(|o| {

@@ -50,7 +50,9 @@ on macOS nothing is needed; on Windows, run it in WSL 2.
   `make dev`, or the [all-in-one image](operations/all-in-one.md). `VM_CPUS`, `VM_MEMORY` and
   `VM_DISK` (GiB) choose other sizes, `make vm-status` shows them.
 - **`make try` resumes**: the VM and the instance's data are kept, and only what changed is
-  rebuilt. `VM_SANDBOX=1 make try` turns the code sandbox on, with gVisor.
+  rebuilt.
+- **The code sandbox is on** in `make dev-vm` and `make try`, with gVisor, as on a server
+  installed by `install.sh`; `VM_SANDBOX=0` leaves it out.
 
 The server itself enforces this ([ADR-0037](architecture/adr/0037-dev-vm-and-real-model-guard.md)):
 in development and demo modes outside the VM, real providers are listed but disabled with the

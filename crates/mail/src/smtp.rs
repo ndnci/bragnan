@@ -9,7 +9,7 @@ use crate::{Credentials, Security, Server, Settings, TIMEOUT, fail};
 
 async fn transport(
     server: &Server,
-    creds: &Credentials,
+    creds: Option<&Credentials>,
     settings: &Settings,
 ) -> Result<AsyncSmtpTransport<Tokio1Executor>, Error> {
     let addrs = crate::resolve(server, settings).await?;
@@ -28,11 +28,12 @@ async fn transport(
             }
         }
     };
-    Ok(
-        AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(ip.to_string())
-            .port(server.port)
-            .tls(tls)
-            .timeout(Some(TIMEOUT))
+    let mut builder = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(ip.to_string())
+        .port(server.port)
+        .tls(tls)
+        .timeout(Some(TIMEOUT));
+    if let Some(creds) = creds {
+        builder = builder
             .credentials(SmtpCredentials::new(
                 creds.username.clone(),
                 creds.password.as_str().to_owned(),
@@ -41,9 +42,9 @@ async fn transport(
                 vec![Mechanism::Xoauth2]
             } else {
                 vec![Mechanism::Plain, Mechanism::Login]
-            })
-            .build(),
-    )
+            });
+    }
+    Ok(builder.build())
 }
 
 fn classify(e: &lettre::transport::smtp::Error) -> Error {
@@ -58,9 +59,14 @@ fn classify(e: &lettre::transport::smtp::Error) -> Error {
     }
 }
 
-/// Checks that the server answers and accepts the sign-in.
-pub async fn test(server: &Server, creds: &Credentials, settings: &Settings) -> Result<(), Error> {
-    let t = transport(server, creds, settings).await?;
+/// Checks that the server answers and accepts the sign-in (none with `None`: a relay that asks for
+/// no user name).
+pub async fn test<'a>(
+    server: &Server,
+    creds: impl Into<Option<&'a Credentials>>,
+    settings: &Settings,
+) -> Result<(), Error> {
+    let t = transport(server, creds.into(), settings).await?;
     match t.test_connection().await {
         Ok(true) => Ok(()),
         Ok(false) => Err(fail("unreachable")),
@@ -68,13 +74,20 @@ pub async fn test(server: &Server, creds: &Credentials, settings: &Settings) -> 
     }
 }
 
-/// Sends a message; returns the server's acceptance line (no content).
-pub async fn send(
+/// Sends a message. A server that takes the sign-in but not the message answers `rejected`.
+pub async fn send<'a>(
     server: &Server,
-    creds: &Credentials,
+    creds: impl Into<Option<&'a Credentials>>,
     settings: &Settings,
     message: Message,
 ) -> Result<(), Error> {
-    let t = transport(server, creds, settings).await?;
-    t.send(message).await.map(|_| ()).map_err(|e| classify(&e))
+    let t = transport(server, creds.into(), settings).await?;
+    t.send(message).await.map(|_| ()).map_err(|e| {
+        let error = classify(&e);
+        if e.is_permanent() && error.fields.iter().any(|f| f.code == "protocol") {
+            fail("rejected")
+        } else {
+            error
+        }
+    })
 }

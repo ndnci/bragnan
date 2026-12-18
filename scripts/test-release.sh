@@ -59,10 +59,11 @@ check "with them, the installer and the templates link to the project's document
 check "an address that is not https is refused" fails env BRAGNAN_DOCS_URL=http://docs.example.org \
   scripts/fill-template.sh --version "$version" --repository-url "https://github.com/$repo" deploy/install/install.sh
 check "the installer is valid shell and runs" bash -c "bash -n '$out/install.sh' && bash '$out/install.sh' help >/dev/null"
+# Coolify and Dokploy take the version from BRAGNAN_VERSION, the release's by default.
 check "the templates point at the release's images" bash -c "
-  grep -q 'ghcr.io/example-owner/bragnan-server:$version' '$out/bragnan-coolify-$version.yaml' &&
-  grep -q 'ghcr.io/example-owner/bragnan-server:$version' '$out/bragnan-openship-$version.json' &&
-  grep -q 'ghcr.io/example-owner/bragnan-web:$version' '$tmp/unpacked/bragnan-dokploy-$version/docker-compose.yml'"
+  grep -qF 'ghcr.io/example-owner/bragnan-server:\${BRAGNAN_VERSION:-$version}' '$out/bragnan-coolify-$version.yaml' &&
+  grep -qF 'ghcr.io/example-owner/bragnan-server:$version' '$out/bragnan-openship-$version.json' &&
+  grep -qF 'ghcr.io/example-owner/bragnan-web:\${BRAGNAN_VERSION:-$version}' '$tmp/unpacked/bragnan-dokploy-$version/docker-compose.yml'"
 check "the templates still parse (YAML, JSON, TOML)" python3 -c "
 import json, sys, tomllib, yaml
 d = sys.argv[1]

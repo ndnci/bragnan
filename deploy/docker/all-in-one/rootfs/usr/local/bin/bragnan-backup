@@ -14,7 +14,18 @@ dir=/data/backups
 recipient="${BACKUP_AGE_RECIPIENT:-}"
 umask 077
 work="$(mktemp -d "$dir/.work-XXXXXX")"
-trap 'rm -rf "$work"' EXIT
+
+# Health shows the last backup (backup_runs); an older database has no such table.
+record() { # ok bytes encrypted
+  s6-setuidgid postgres psql -h /run/postgresql -U postgres -d bragnan -q -c \
+    "INSERT INTO backup_runs (ok, bytes, encrypted) VALUES ($1, $2, $3)" >/dev/null 2>&1 || true
+}
+done=0
+finish() {
+  [ "$done" = 1 ] || record false 0 false
+  rm -rf "$work"
+}
+trap finish EXIT
 
 s6-setuidgid postgres pg_dump -h /run/postgresql -U postgres -d bragnan -Fc >"$work/database.dump"
 [ -s "$work/database.dump" ] || { echo "bragnan-backup: the database dump is empty" >&2; exit 1; }
@@ -35,6 +46,8 @@ else
   tar -C "$work" -cf "$out" .
 fi
 (cd "$dir" && sha256sum "$(basename "$out")" >"$(basename "$out").sha256")
+done=1
+record true "$(stat -c %s "$out")" "$key"
 echo "backup written: $out ($(du -h "$out" | cut -f1))"
 if [ -z "$recipient" ]; then
   echo "note: not encrypted, and the vault master key is left out: keep a copy of /data/secrets/master.key"

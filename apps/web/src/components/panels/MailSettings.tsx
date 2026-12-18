@@ -27,48 +27,11 @@ import {
   type MailAccount,
   type MailAccountInput,
 } from "@/lib/api";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { errorMessage } from "@/lib/errors";
+import { mailServers, useMailErrors, useServerError } from "@/lib/mailServers";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
-
-type Security = "tls" | "starttls" | "none";
-
-/** Well-known servers, to fill the form; every value stays editable. */
-const presets: Record<string, { imap: [string, number, Security]; smtp: [string, number, Security] }> = {
-  gmail: { imap: ["imap.gmail.com", 993, "tls"], smtp: ["smtp.gmail.com", 465, "tls"] },
-  icloud: { imap: ["imap.mail.me.com", 993, "tls"], smtp: ["smtp.mail.me.com", 587, "starttls"] },
-  fastmail: { imap: ["imap.fastmail.com", 993, "tls"], smtp: ["smtp.fastmail.com", 465, "tls"] },
-};
-
-/** Connection failures the servers can report (field `imap` or `smtp`). */
-const SERVER_ERRORS = new Set([
-  "auth_failed",
-  "unreachable",
-  "tls",
-  "not_allowed",
-  "tls_required",
-  "protocol",
-]);
-
-function useServerError() {
-  const t = useTranslations("mail");
-  return (code: string) => (SERVER_ERRORS.has(code) ? t(`errors.${code}`) : null);
-}
-
-/** Field errors, with server failures in the words of this screen. */
-function useMailErrors(err: unknown) {
-  const tc = useTranslations();
-  const serverError = useServerError();
-  const errs = fieldErrors(err, tc);
-  if (err instanceof ApiError) {
-    for (const f of err.fields) {
-      const own = serverError(f.code);
-      if (own) errs[f.field] = own;
-    }
-  }
-  return errs;
-}
 
 export function MailSettings() {
   const t = useTranslations("mail");
@@ -220,6 +183,9 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
   );
 }
 
+/** Providers with a mailbox to read, not only a server to send from. */
+const mailboxes = Object.entries(mailServers).filter(([, p]) => p.imap);
+
 const blank: MailAccountInput = {
   label: "",
   address: "",
@@ -323,24 +289,24 @@ function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void 
           value={preset}
           allowDeselect={false}
           data={[
-            { value: "gmail", label: "Gmail" },
-            { value: "icloud", label: "iCloud" },
-            { value: "fastmail", label: "Fastmail" },
+            ...mailboxes.map(([value, { label }]) => ({ value, label })),
             { value: "other", label: t("otherProvider") },
           ]}
           onChange={(v) => {
-            const p = v ? presets[v] : undefined;
+            const p = v ? mailServers[v] : undefined;
             setPreset(v ?? "other");
-            if (p)
+            if (p?.imap) {
+              const { imap, smtp } = p;
               setForm((f) => ({
                 ...f,
-                imap_host: p.imap[0],
-                imap_port: p.imap[1],
-                imap_security: p.imap[2],
-                smtp_host: p.smtp[0],
-                smtp_port: p.smtp[1],
-                smtp_security: p.smtp[2],
+                imap_host: imap[0],
+                imap_port: imap[1],
+                imap_security: imap[2],
+                smtp_host: smtp[0],
+                smtp_port: smtp[1],
+                smtp_security: smtp[2],
               }));
+            }
           }}
         />
         {preset !== "other" && <p className="m-0 text-xs text-muted">{t("appPassword")}</p>}

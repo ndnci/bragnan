@@ -232,7 +232,9 @@
       "import": "Import",
       "providers": "Shared models",
       "limits": "Limits & prices",
-      "voices": "Voice models"
+      "voices": "Voice models",
+      "outgoing": "Outgoing email",
+      "server": "Server"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -501,34 +503,130 @@
       "noSharedModel": "Share a model first, in Shared models."
     },
     "embeddings": {
-      "title": "Semantic search",
+      "title": "Memory search",
       "adminOnly": "Only an administrator can change how memory search works.",
-      "intro": "Embeddings let memory search understand meaning, not just words. A local model keeps your text on this server.",
-      "state": "Model in use:",
-      "unavailable": "None (words only)",
+      "intro": "Search can find your memories and documents by what they mean, not only by the words you type. For that, a model turns every text into numbers that capture its meaning.",
+      "state": "Search now uses:",
+      "unavailable": "Words only",
       "local": "On this server",
       "remote": "Remote",
-      "active": "Search uses it.",
-      "switching": "Indexing; search switches to it when done.",
+      "switching": "Your texts are being indexed again with {model}, in the background. Search switches to it once this is done.",
       "coverage": "Indexing progress",
       "covered": "{done} of {total} texts indexed",
       "modes": {
-        "local": "Local model",
+        "local": "On this server",
         "provider": "A provider",
         "off": "Words only"
       },
-      "localModel": "Installed model",
-      "noneInstalled": "No local model is installed. An administrator installs one on the server with `bragnan embeddings install`.",
-      "installHelp": "Models are installed on the server with `bragnan embeddings install`.",
       "provider": "Shared provider",
       "model": "Embedding model",
       "allowRemote": "Allow sending private text to this provider",
       "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
-      "save": "Save",
-      "modelInfo": "The model that lets search understand the meaning of your texts.",
+      "modelInfo": "The model that lets search understand what your texts mean.",
       "unavailableInfo": "Without a model, search only finds the exact words you type.",
       "localInfo": "Your texts are read here and sent to nobody.",
-      "remoteInfo": "Your texts are sent to this provider, which turns them into an index."
+      "remoteInfo": "Your texts are sent to this provider, which turns them into an index.",
+      "indexing": "Your texts are being indexed with this model, in the background. Search finds them by meaning once this is done.",
+      "localIntro": "Install a model with one button: the worker downloads it, checks every file and runs it here. Your texts are never sent anywhere.",
+      "engine": {
+        "worker": "The worker, which downloads and runs the models, is not running right now. What you install waits for it.",
+        "build": "This server’s build cannot run models. The published Bragnan images can; until then, choose a provider.",
+        "library": "The engine that runs the models is missing on this server. The published Bragnan images include it; until then, choose a provider."
+      },
+      "machine": "This server: {cores} cores, {memory} of memory, {disk} free for models.",
+      "multilingual": "Many languages",
+      "memoryNeed": "needs {memory} of memory",
+      "tiers": {
+        "recommended": "Recommended",
+        "small": "Light",
+        "precise": "Precise"
+      },
+      "tierInfo": {
+        "recommended": "The best choice for most servers: good results in many languages, with moderate memory.",
+        "small": "Light and fast, for small servers. It understands English only.",
+        "precise": "Finds better matches, but needs more memory and time."
+      },
+      "byHand": "Added by hand",
+      "byHandInfo": "An operator placed this model on the server; it is not in Bragnan’s list.",
+      "rating": {
+        "suited": "Suited",
+        "limited": "Limited",
+        "not_recommended": "Not recommended"
+      },
+      "ratingInfo": {
+        "suited": "This server has enough power for this model.",
+        "limited": "It works on this server, but not comfortably. The reasons are listed below it.",
+        "not_recommended": "This server is too small for this model. The reasons are listed below it."
+      },
+      "reasons": {
+        "memory_low": "Not enough memory for this model.",
+        "memory_tight": "Memory is tight: other work may slow it down.",
+        "cpu_few": "Few processor cores: indexing will be slow.",
+        "disk_low": "Not enough free disk space."
+      },
+      "inUse": "In use",
+      "inUseInfo": "Memory search uses this model.",
+      "installed": "Installed",
+      "installedInfo": "This model is on the server, ready to use.",
+      "use": "Use",
+      "install": "Install",
+      "retry": "Try again",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeBlocked": {
+        "in_use": "Memory search uses this model. Choose another model or words only first.",
+        "installing": "Wait for the installation to end, or cancel it."
+      },
+      "downloadProgress": "Download of {name}",
+      "waiting": "Waiting for the worker to start the download.",
+      "waitingWorker": "Waiting for the worker, which is not running right now.",
+      "receiving": "Downloading: {percent} % ({done} of {total})",
+      "failed": {
+        "no_answer": "The model’s host did not answer. Try again later.",
+        "source": "The model’s host refused a file. Try again later.",
+        "interrupted": "The download was cut off. Try again: what already arrived is kept.",
+        "checksum": "A file was not the expected one, so it was deleted. Try again later.",
+        "disk_full": "There is not enough free disk space on this server.",
+        "disk": "The files could not be written on this server’s disk.",
+        "busy": "Another installation of this model was running. Try again.",
+        "stopped": "The worker stopped during the download. Try again.",
+        "unknown": "This model is no longer in the list.",
+        "other": "The installation failed. Try again."
+      },
+      "installTitle": "Install {name}?",
+      "installWhat": "The worker downloads the model from {host} and checks every file against its published checksum. Nothing is downloaded before you confirm.",
+      "facts": {
+        "size": "Download",
+        "memory": "Memory while in use",
+        "languages": "Languages",
+        "license": "Licence",
+        "source": "Source"
+      },
+      "installThenUsed": "Memory search uses it as soon as it is installed, and indexes your texts in the background.",
+      "installThenChoose": "Once it is installed, choose Use to switch memory search to it.",
+      "notRecommendedWarning": "This server is too small for this model: it may be very slow or fail.",
+      "installConfirm": "Download {size}",
+      "useTitle": "Use {name}?",
+      "useWhat": "Your texts are indexed again with this model, in the background. Until this is done, search keeps working as it does now.",
+      "useConfirm": "Use this model",
+      "removeTitle": "Remove {name}?",
+      "removeWhat": "Its files are deleted from this server. You can install it again later.",
+      "removeWhatByHand": "Its files are deleted from this server. It is not in Bragnan’s list, so it cannot be installed again from here.",
+      "providerIntro": "A provider shared on this server turns your texts into numbers. A provider outside your network receives your texts.",
+      "noShared": "No provider is shared yet. Share one in Administration, under Shared models.",
+      "useProvider": "Use this provider",
+      "wordsIntro": "Search finds only the words you type. No model is needed and nothing is indexed.",
+      "wordsChosen": "Search already uses words only.",
+      "useWords": "Use words only",
+      "problems": {
+        "not_installed": "The chosen model is not on this server. Install it again, or choose another.",
+        "engine": "This server cannot run models.",
+        "worker": "The worker, which runs the model, is not running right now.",
+        "incomplete": "Choose a provider and its embedding model.",
+        "provider": "The chosen provider cannot be used: it is no longer shared, or its settings are wrong.",
+        "remote_refused": "The provider is outside your network, and sending private texts to it is not allowed.",
+        "failed": "The model could not be loaded on this server."
+      }
     },
     "sectionsOf": {
       "account": "My Bragnan sections",
@@ -742,7 +840,34 @@
       "no_local": "This server has no voice service.",
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
-      "locked": "The vault is locked. Unlock it first."
+      "locked": "The vault is locked. Unlock it first.",
+      "platform_unauthorized": "The platform does not accept this token. It may be expired or deleted.",
+      "platform_forbidden": "This token is missing a permission. The documentation lists the ones it needs.",
+      "platform_api_disabled": "The platform’s API is turned off. Turn it on in Coolify: Settings, Advanced.",
+      "platform_unreachable": "The platform did not answer at this address.",
+      "platform_https_required": "A public address must start with https://, or your token would travel unprotected.",
+      "platform_redirected": "This address leads to another one. Copy the address your browser shows when the dashboard is open.",
+      "platform_not_found": "The platform does not know this deployment, or this token cannot see it.",
+      "platform_refused": "The platform cannot make this change to this deployment. Look at it in the platform’s dashboard.",
+      "platform_unexpected": "The answer is not one of this platform. Check the address.",
+      "platform_deployment_failed": "The deployment failed on the platform. Its log there says why.",
+      "platform_not_applied": "The platform finished, but Bragnan did not change. Check the deployment’s variables there.",
+      "platform_timed_out": "Nothing changed within an hour. Look at the deployment on the platform.",
+      "platform_not_connected": "Connect Bragnan to the platform first.",
+      "platform_change_running": "Another change is in progress. Wait until it is finished.",
+      "platform_old_template": "Bragnan was deployed with an older template, which the platform cannot update by itself.",
+      "platform_custom_profiles": "This deployment runs services of your own. Change COMPOSE_PROFILES on the platform.",
+      "platform_no_services": "This platform cannot turn these services on.",
+      "not_on_platform": "Bragnan does not run on Coolify, Dokploy or OpenShip here.",
+      "unknown_release": "This version is not among the available updates.",
+      "no_channel": "Notifications cannot reach you yet: turn on this browser or another channel first.",
+      "model_in_use": "Memory search uses this model. Choose another one first.",
+      "model_installing": "This model is being installed. Wait for the end, or cancel it first.",
+      "not_installed": "This model is not installed on this server.",
+      "not_offered": "This version is not in the signed list of releases.",
+      "no_manager": "This needs the manager, which this server does not have.",
+      "not_clamav": "No ClamAV answered at this address.",
+      "rejected": "The mail server refused this message."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1345,7 +1470,6 @@
   },
   "notificationSettings": {
     "test": "Send a test",
-    "testSent": "Test notification sent.",
     "browser": {
       "title": "This browser",
       "intro": "Get notifications on this device, even when Bragnan is closed.",
@@ -1368,17 +1492,19 @@
     },
     "channels": {
       "title": "Where notifications go",
-      "intro": "The inbox always keeps every notification. Choose what also reaches your devices and your email.",
+      "intro": "These settings are yours alone. The inbox keeps every notification: choose what also reaches your devices and your email, {address}.",
       "push": "Push notifications",
       "email": "Email",
-      "emailUnavailable": "Email is not set up on this server.",
+      "emailUnavailable": "This server cannot send email yet. Ask an administrator to set up its outgoing email.",
       "kind": "Notification",
       "pushShort": "Push",
       "emailShort": "Email",
       "chat": "Chat apps",
       "chatHint": "Your linked Telegram and WhatsApp chats.",
       "chatShort": "Chat",
-      "channelOff": "{channel} is off: turn it on above first."
+      "channelOff": "{channel} is off: turn it on above first.",
+      "emailUnavailableAdmin": "This server has no account to send email from yet.",
+      "emailSetUp": "Set up outgoing email"
     },
     "quiet": {
       "title": "Quiet hours",
@@ -1394,6 +1520,35 @@
       "enable": "Send a daily digest",
       "hour": "Time",
       "needsEmail": "The digest is sent by email: turn email on first, in Where notifications go."
+    },
+    "try": {
+      "title": "Do they arrive?",
+      "intro": "A test goes through everything that is on, right away.",
+      "nothing": "Not possible yet: notifications are off everywhere. Turn them on in this browser first, or turn on another channel below and save.",
+      "results": "Result of the test",
+      "thisBrowser": "{name} (this browser)",
+      "waiting": "Sending…",
+      "late": "Not sent: the part of Bragnan that works in the background did not answer. An administrator can look at Health.",
+      "arrived": "Arrived.",
+      "delivered": {
+        "push": "Handed to the push service.",
+        "email": "Sent to {address}.",
+        "chat": "Sent."
+      },
+      "unseen": "Nothing on screen? Your computer or phone is hiding it: look at its notification settings and at “Do not disturb”.",
+      "unseenEmail": "Email not there? Look in your spam folder.",
+      "reasons": {
+        "expired": "This device no longer takes notifications, so it was removed. Turn them on there again.",
+        "unauthorized": "The push service refused this server (answer {status}). Turn notifications off and on again on that device.",
+        "rejected": "The push service refused the message (answer {status}).",
+        "serverError": "The push service has a problem (answer {status}). Try again later.",
+        "unreachable": "This server could not reach the push service. Check its Internet connection and its firewall.",
+        "rateLimited": "Too many in the last hour. Try again later.",
+        "mailAccount": "The server's outgoing email does not work. An administrator can test it in Administration, Outgoing email.",
+        "mailRefused": "The mail server refused the message for {address}.",
+        "window": "WhatsApp only lets Bragnan write within 24 hours of your last message. Write to it first.",
+        "other": "It could not be delivered."
+      }
     }
   },
   "automations": {
@@ -2667,8 +2822,10 @@
       "vault_keys": {
         "title": "Vault keys",
         "ok": "Every secret uses master key version {key_version}.",
-        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Run “bragnan vault rotate” to re-encrypt them.",
-        "unknown": "Bragnan could not check this. It is not counted as OK."
+        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Re-encrypt them with the current key; it runs in the background.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "rotating": "{outdated, plural, one {# secret is} other {# secrets are}} being re-encrypted with master key version {key_version}, in the background.",
+        "action": "Re-encrypt now"
       },
       "admins_sign_in": {
         "title": "Administrator sign-in",
@@ -2692,18 +2849,26 @@
       },
       "backups": {
         "title": "Backups",
-        "unknown": "Backups are made outside Bragnan, so it cannot see them. Make sure “make backup” or your host's backups run regularly, and test a restore."
+        "unknown": "Backups are made outside Bragnan, so it cannot see them. Make sure “make backup” or your host's backups run regularly, and test a restore.",
+        "ok": "{days, plural, =0 {The last backup was made today.} one {The last backup was made yesterday.} other {The last backup was made # days ago.}}",
+        "old": "The last backup is {days} days old. Make one now, and set them to run every night.",
+        "never": "No backup has been made yet. A lost disk would lose everything.",
+        "failed": "The last backup failed. Look at its messages in Administration, Server.",
+        "byHost": "Your host backs this server up. Test a restore from time to time.",
+        "action": "Open backups"
       },
       "email": {
         "title": "Email",
         "ok": "Email sending is set up.",
-        "off": "Email sending is not set up. Bragnan works without it; set the BRAGNAN_SMTP_* settings to send emails."
+        "off": "This server has no outgoing email yet, so it cannot send notifications by email. Bragnan works without it.",
+        "action": "Set up outgoing email"
       },
       "malware_scan": {
         "title": "Malware scan",
         "ok": "The malware scanner answers.",
         "warning": "The malware scanner does not answer at its address. New files are marked as not scanned until it does.",
-        "off": "No malware scanner is set up; new files are marked as not scanned. Set BRAGNAN_CLAMAV_ADDR to use ClamAV."
+        "off": "No antivirus is set up; new files are marked as not scanned.",
+        "action": "Set up the antivirus"
       },
       "code_sandbox": {
         "title": "Code sandbox",
@@ -2711,8 +2876,9 @@
         "container": "Code runs in standard containers without gVisor, because BRAGNAN_SANDBOX_RUNTIME=runc says so. They share the host's kernel: install gVisor (install.sh install --sandbox) and remove that line.",
         "engine": "The sandbox controller answers, but its container engine does not. Code cannot run until it does.",
         "unreachable": "The sandbox controller does not answer at its address. Code cannot run until it does.",
-        "off": "No code sandbox is set up; the assistant cannot run code. Set BRAGNAN_SANDBOX_URL to enable it.",
-        "browser": "The browser tools are on, but the sandbox controller has no browser: set BRAGNAN_SANDBOX_BROWSER_IMAGE on the sandbox service."
+        "off": "No code sandbox is set up; the assistant cannot run code.",
+        "browser": "The browser tools are on, but the sandbox controller has no browser: set BRAGNAN_SANDBOX_BROWSER_IMAGE on the sandbox service.",
+        "action": "Install the sandbox"
       },
       "single_sign_on": {
         "title": "Single sign-on",
@@ -2730,10 +2896,11 @@
       "voice": {
         "title": "Voice service",
         "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
-        "off": "No voice service on this server; people use their browser’s speech or a model provider. Set BRAGNAN_VOICE_URL to add one.",
+        "off": "No voice service on this server; people use their browser’s speech or a model provider.",
         "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
         "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Administration <arrow></arrow> Voice models.",
-        "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model."
+        "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model.",
+        "actionOff": "Install the voice service"
       }
     }
   },
@@ -2800,8 +2967,8 @@
     "title": "Updates",
     "current": "This instance runs Bragnan {version}.",
     "checkNow": "Check now",
-    "off": "Update checks are off.",
-    "offHow": "To be told about new versions, set BRAGNAN_UPDATE_MANIFEST_URL and BRAGNAN_UPDATE_PUBLIC_KEY (the release signing key). Bragnan then reads the signed release list every six hours. It never installs anything by itself.",
+    "off": "Update checks are not set up on this server.",
+    "offHow": "Published images check the project’s signed release list by themselves. This one was built without it, or BRAGNAN_UPDATE_MANIFEST_URL is off. To follow a list, set BRAGNAN_UPDATE_MANIFEST_URL and BRAGNAN_UPDATE_PUBLIC_KEY.",
     "available": "Bragnan {version} is available.",
     "upToDate": "You are up to date.",
     "never": "Not checked yet.",
@@ -2817,13 +2984,66 @@
     "noNotes": "No notes for this version.",
     "breaking": "This version has changes that need your attention before you update. Read the full notes first.",
     "howTitle": "How to update",
-    "howIntro": "Bragnan never updates itself. With the Docker Compose deployment:",
-    "stepBackup": "Make a backup, and keep it until the new version runs well:",
+    "howIntro": "This install has no manager and no platform connection, so the update is done on the server.",
+    "stepBackup": "Make a backup, and keep it until the new version runs well.",
     "stepVersion": "In your .env, set the new version ({version}):",
     "stepPull": "Pull the images and restart:",
     "stepCheck": "Open Health and check that everything is OK.",
     "rollbackSafe": "Going back is safe: set BRAGNAN_VERSION={version} again and restart.",
-    "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again."
+    "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again.",
+    "checkNowOff": "Turn the checks on first.",
+    "checksLabel": "Look for new versions",
+    "checksHelp": "Every six hours, Bragnan reads the signed list of releases. Nothing is installed without you.",
+    "availableMany": "Bragnan {version} is available, {count} versions after yours. What each one changes is below.",
+    "noBundle": "This version does not list its deployment files: update it by hand.",
+    "managerSilent": "The manager does not answer. Check that its container runs.",
+    "managerBusy": "Another job is running. Wait until it is finished.",
+    "updateTitle": "Update to {version}",
+    "managerIntro": "The manager backs up, updates, checks that the new version answers, and goes back if it does not.",
+    "updateNow": "Update",
+    "managerSteps": "Bragnan {version} is checked against the signed release list, then a backup is made, the new version is downloaded and started.",
+    "stepInstaller": "Installed with install.sh: run, in its folder,",
+    "otherwise": "Otherwise, with Docker Compose:",
+    "platform": {
+      "names": {
+        "coolify": "Coolify",
+        "dokploy": "Dokploy",
+        "openship": "OpenShip"
+      },
+      "title": "Bragnan on {platform}",
+      "connected": "Connected to {name} on {address}.",
+      "notConnected": "Bragnan runs on {platform}. Connect it to update from here.",
+      "test": "Test",
+      "testOk": "The platform answers and accepts the token.",
+      "testFailed": "The test did not work: the reason is on the page.",
+      "disconnect": "Disconnect",
+      "change": "Change",
+      "connect": "Connect",
+      "connectTitle": "Connect to {platform}",
+      "how": {
+        "coolify": "In Coolify, turn on API access (Settings, Advanced), then create a token with read, write and deploy, limited to the Bragnan service if your version allows it (Keys & Tokens). Leave out root and read:sensitive.",
+        "dokploy": "In Dokploy (0.29 or newer), invite a member with access to Bragnan’s project and service only and to API/CLI, then create an API key in that member’s profile.",
+        "openship": "In OpenShip, create an access token limited to the Bragnan project, with read and write (Settings, Access tokens)."
+      },
+      "address": "Address of the dashboard",
+      "addressHelp": "Any page of it: only the address of the site is kept.",
+      "token": "Token",
+      "tokenHelp": "Kept encrypted. It can deploy on the platform, so only administrators can set it.",
+      "tokenKept": "Leave empty to keep the saved token (…{hint}).",
+      "resource": "Id of this deployment on the platform",
+      "resourceHelp": "Only if Bragnan cannot find it by itself: it is in the address of the deployment’s page.",
+      "password": "Your password",
+      "passwordHelp": "The token acts on the platform, so your password is asked again.",
+      "testAndSave": "Test and connect",
+      "saved": "Bragnan is connected to the platform.",
+      "intro": "{platform} deploys the new version: it pulls the images and restarts Bragnan.",
+      "connectFirst": "Connect Bragnan to the platform first, above.",
+      "running": "The platform is deploying {version}…",
+      "succeeded": "Bragnan {version} runs.",
+      "failed": "The last change did not work.",
+      "confirm": "{platform} will deploy Bragnan {version}. Bragnan stops for a minute or two meanwhile.",
+      "backupFirst": "Back up first with the platform’s own backups: the database changes with the new version."
+    }
   },
   "apps": {
     "installed": {
@@ -3939,5 +4159,126 @@
       "cancelled": "This import was cancelled: nothing more comes from it."
     },
     "platformInfo": "The assistant this conversation was imported from."
+  },
+  "outgoing": {
+    "title": "Outgoing email",
+    "intro": "The account this server sends notifications and daily digests from, for everyone here.",
+    "empty": "No account yet: notifications cannot go out by email.",
+    "setUp": "Set up",
+    "edit": "Edit",
+    "remove": "Remove",
+    "removeConfirm": "Remove this account? This server will no longer send any email.",
+    "test": "Send a test",
+    "sent": "Sent to {address}. Not there in a minute? Look in the spam folder.",
+    "notSent": "Not sent. {reason}",
+    "rejected": "The server refused the message. Is the sender address allowed to send from this account?",
+    "environment": "Set by the server",
+    "environmentInfo": "Whoever runs this server set it in its configuration (BRAGNAN_SMTP_*), which always wins. Change it there.",
+    "fromAddress": "Sender address",
+    "fromName": "Sender name",
+    "usernameHint": "Usually the email address. Empty if the server asks for no sign-in.",
+    "keepPassword": "Leave empty to keep the current one.",
+    "save": "Check and save"
+  },
+  "server": {
+    "manager": {
+      "none": "This install has no manager, so these parts are added with a command on the server.",
+      "silent": "The manager does not answer. Check that its container runs: ./install.sh status",
+      "busy": "Another job is running. Wait until it is finished."
+    },
+    "parts": {
+      "title": "Optional parts",
+      "onPlatform": "{platform} runs these services. Turning one on or off deploys Bragnan again there.",
+      "machine": "This server has {memory} of memory, {free} free now, and {disk} free on its disk.",
+      "needs": "Uses up to {need} of memory.",
+      "memory": "It uses up to {need} of memory; {free} are free now.",
+      "short": "That is more than is free: the server may become slow, or stop other services.",
+      "running": "Running",
+      "stopped": "Stopped",
+      "install": "Install",
+      "remove": "Remove",
+      "antivirus": {
+        "name": "Antivirus (ClamAV)",
+        "what": "Checks every file that is added for known malware.",
+        "removing": "New files will be marked as not scanned. Files already checked keep their result."
+      },
+      "voice": {
+        "name": "Voice service",
+        "what": "Speech to text and voices on this server: audio never leaves it.",
+        "removing": "People will use their browser’s speech or a model provider instead. Installed voice models are removed."
+      },
+      "sandbox": {
+        "name": "Code sandbox",
+        "what": "Lets the assistant run code and a browser, isolated from the rest of the server with gVisor.",
+        "removing": "The assistant will no longer run code or use a browser.",
+        "noGvisor": "gVisor is not on this server. Install it once with: ./install.sh install --sandbox"
+      },
+      "blocked": {
+        "old_template": "Bragnan was deployed with an older template: replace it once to change services here.",
+        "custom_profiles": "This deployment runs services of your own. Change COMPOSE_PROFILES on the platform.",
+        "not_supported": "This platform cannot turn these services on.",
+        "not_connected": "Connect Bragnan to the platform first, in Administration, Updates."
+      },
+      "runningInfo": "It is installed and answering.",
+      "stoppedInfo": "It is installed but not running. Health says why; installing it again restarts it."
+    },
+    "backups": {
+      "title": "Backups",
+      "intro": "The database, the files and, when backups are encrypted, the vault key.",
+      "now": "Back up now",
+      "busy": "Another job is running. Wait until it is finished.",
+      "last": "Last backup: {time}, {size}.",
+      "encrypted": "Encrypted, with the vault key.",
+      "plain": "Not encrypted: keep a copy of the vault key (secrets/master.key) yourself.",
+      "never": "No backup has been made yet.",
+      "byHostNone": "Your host makes the backups: Bragnan does not see them.",
+      "failed": "The last attempt failed, {time}.",
+      "byHand": "On the server:",
+      "nightly": "Back up every night",
+      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest seven (BACKUP_KEEP) and removes older ones.",
+      "nightlyNeedsManager": "Needs the manager, which this install does not have.",
+      "byHost": "My host backs this server up",
+      "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
+      "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile."
+    },
+    "antivirus": {
+      "title": "Antivirus address",
+      "intro": "Use the antivirus installed above, or a ClamAV server you already run.",
+      "choose": "Use a ClamAV server",
+      "turnOff": "Turn scanning off",
+      "turnedOff": "New files are no longer scanned.",
+      "usingChosen": "Files are checked by {address}, chosen here.",
+      "usingEnv": "Files are checked by {address}, set on the server.",
+      "none": "No antivirus: new files are marked as not scanned.",
+      "address": "Address of the ClamAV server",
+      "addressHelp": "host:port of its clamd, reachable from Bragnan. Usually port 3310.",
+      "testAndSave": "Test and save",
+      "saved": "The antivirus answers: new files are checked by it."
+    },
+    "job": {
+      "update": "Update to {version}",
+      "backup": "Back up now",
+      "install": "Install: {part}",
+      "uninstall": "Remove: {part}",
+      "signInAgain": "Sign out and in again first: this acts on the whole server.",
+      "password": "Your password",
+      "passwordWhy": "This acts on the whole server.",
+      "start": "Start",
+      "done": "Done.",
+      "failed": "It did not work.",
+      "log": "What the installer said last",
+      "restartNote": "Bragnan restarts near the end: this page may stop answering for a minute.",
+      "reload": "Reload Bragnan",
+      "hide": "Hide (it goes on)",
+      "close": "Close",
+      "steps": {
+        "preparing": "Preparing…",
+        "verifying": "Checking the signed release and its files",
+        "backing_up": "Backing up",
+        "downloading": "Downloading the new version",
+        "starting": "Starting it and checking that it answers",
+        "going_back": "It did not start: going back to the previous version"
+      }
+    }
   }
 }

@@ -1,0 +1,268 @@
+//! The signed release list (H-003, ADR-0063): the worker reads it to tell administrators what is
+//! new, and the manager reads it again before it updates anything, so that neither has to trust
+//! what the other says.
+
+use std::collections::BTreeMap;
+use std::time::Duration;
+
+use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
+use base64::Engine as _;
+use bragnan_core::config::UpdateConfig;
+use serde::{Deserialize, Serialize};
+
+/// The list is small; anything larger is refused unread.
+const MAX_BYTES: usize = 4 * 1024 * 1024;
+const TIMEOUT: Duration = Duration::from_secs(20);
+
+/// The signed release list.
+#[derive(Debug, Deserialize)]
+pub struct Manifest {
+    pub schema: u32,
+    pub releases: Vec<Release>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Release {
+    pub version: String,
+    /// `stable` or `beta`.
+    #[serde(default = "stable")]
+    pub channel: String,
+    /// Release date, `YYYY-MM-DD`.
+    pub date: String,
+    /// Release notes by language (`en`, `fr`, …), in Markdown.
+    #[serde(default)]
+    pub notes: BTreeMap<String, String>,
+    /// Image digests (`sha256:…`) by image name (`server`, `web`), to pin what you pull.
+    #[serde(default)]
+    pub images: BTreeMap<String, String>,
+    /// The deployment files of this version; without them, only an update by hand is possible.
+    #[serde(default)]
+    pub bundle: Option<Bundle>,
+    /// A page with the full notes (HTTPS).
+    #[serde(default)]
+    pub url: Option<String>,
+    /// Whether going back to the previous version is safe (`safe`), or needs restoring the backup
+    /// made before updating (`restore`), because the database changes are one-way.
+    #[serde(default = "restore")]
+    pub rollback: String,
+    /// Changes that need attention before updating (settings, removed features).
+    #[serde(default)]
+    pub breaking: bool,
+}
+
+/// `bragnan-deploy-<version>.tar.gz`: the installer and the Compose files.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Bundle {
+    /// HTTPS address.
+    pub url: String,
+    /// SHA-256, 64 lowercase hexadecimal digits.
+    pub sha256: String,
+}
+
+fn stable() -> String {
+    "stable".into()
+}
+fn restore() -> String {
+    "restore".into()
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CheckError {
+    Unreachable,
+    BadSignature,
+    InvalidManifest,
+}
+
+impl CheckError {
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Unreachable => "unreachable",
+            Self::BadSignature => "bad_signature",
+            Self::InvalidManifest => "invalid_manifest",
+        }
+    }
+}
+
+fn is_hex(s: &str, len: usize) -> bool {
+    s.len() == len && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+}
+
+/// Links are HTTPS; a digest ends up in an image reference and a checksum is compared, so both are
+/// exactly what they claim to be.
+fn valid(r: &Release) -> bool {
+    let https = |u: &str| u.starts_with("https://");
+    r.url.as_deref().is_none_or(https)
+        && r.bundle
+            .as_ref()
+            .is_none_or(|b| https(&b.url) && is_hex(&b.sha256, 64))
+        && r.images
+            .values()
+            .all(|d| d.strip_prefix("sha256:").is_some_and(|h| is_hex(h, 64)))
+}
+
+/// Reads a list whose origin is already trusted (a verified signature, or a list about to be
+/// signed), with each release's parsed version.
+pub fn parse(manifest: &[u8]) -> Result<Vec<(semver::Version, Release)>, CheckError> {
+    let m: Manifest = serde_json::from_slice(manifest).map_err(|_| CheckError::InvalidManifest)?;
+    if m.schema != 1 {
+        return Err(CheckError::InvalidManifest);
+    }
+    m.releases
+        .into_iter()
+        .map(|r| {
+            let v = semver::Version::parse(&r.version).map_err(|_| CheckError::InvalidManifest)?;
+            if valid(&r) {
+                Ok((v, r))
+            } else {
+                Err(CheckError::InvalidManifest)
+            }
+        })
+        .collect()
+}
+
+/// Verifies `signature` (base64 text) over `manifest` with `public_key`, then returns the releases
+/// newer than `current` on `channel`, newest first. Unverified bytes are never parsed.
+pub fn verify_and_select(
+    manifest: &[u8],
+    signature: &[u8],
+    public_key: &[u8; 32],
+    current: &str,
+    channel: &str,
+) -> Result<Vec<Release>, CheckError> {
+    let sig = base64::engine::general_purpose::STANDARD
+        .decode(String::from_utf8_lossy(signature).trim())
+        .map_err(|_| CheckError::BadSignature)?;
+    UnparsedPublicKey::new(&ED25519, public_key)
+        .verify(manifest, &sig)
+        .map_err(|_| CheckError::BadSignature)?;
+    let current = semver::Version::parse(current).map_err(|_| CheckError::InvalidManifest)?;
+    // A channel this version does not know is not offered.
+    let offered = |v: &semver::Version, r: &Release| match r.channel.as_str() {
+        "stable" => channel == "beta" || v.pre.is_empty(),
+        "beta" => channel == "beta",
+        _ => false,
+    };
+    let mut newer: Vec<(semver::Version, Release)> = parse(manifest)?
+        .into_iter()
+        .filter(|(v, r)| *v > current && offered(v, r))
+        .collect();
+    newer.sort_by(|a, b| b.0.cmp(&a.0));
+    Ok(newer.into_iter().map(|(_, r)| r).collect())
+}
+
+/// Downloads the list and its signature, and returns the releases newer than `current`.
+pub async fn newer(cfg: &UpdateConfig, production: bool, current: &str) -> Result<Vec<Release>, CheckError> {
+    // Production only reaches public HTTPS hosts; a test instance may read a local list.
+    let policy = if production {
+        bragnan_net::Policy::PublicOnly
+    } else {
+        bragnan_net::Policy::AllowPrivate
+    };
+    let get = async |url: &str| {
+        bragnan_net::download(url, policy, TIMEOUT, MAX_BYTES)
+            .await
+            .map_err(|e| match e {
+                bragnan_net::DownloadError::TooLarge => CheckError::InvalidManifest,
+                _ => CheckError::Unreachable,
+            })
+    };
+    let manifest = get(&cfg.manifest_url).await?;
+    let signature = get(&format!("{}.sig", cfg.manifest_url)).await?;
+    verify_and_select(&manifest, &signature, &cfg.public_key, current, &cfg.channel)
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use aws_lc_rs::{
+        rand::SystemRandom,
+        signature::{Ed25519KeyPair, KeyPair},
+    };
+
+    use super::*;
+
+    fn keypair() -> Ed25519KeyPair {
+        let pkcs8 = Ed25519KeyPair::generate_pkcs8(&SystemRandom::new()).unwrap();
+        Ed25519KeyPair::from_pkcs8(pkcs8.as_ref()).unwrap()
+    }
+
+    fn public(key: &Ed25519KeyPair) -> [u8; 32] {
+        key.public_key().as_ref().try_into().unwrap()
+    }
+
+    fn sign(key: &Ed25519KeyPair, body: &[u8]) -> Vec<u8> {
+        base64::engine::general_purpose::STANDARD
+            .encode(key.sign(body).as_ref())
+            .into_bytes()
+    }
+
+    fn list() -> String {
+        format!(
+            r#"{{"schema":1,"releases":[
+        {{"version":"0.1.0","date":"2026-12-01"}},
+        {{"version":"0.3.0-beta.1","channel":"beta","date":"2027-02-01"}},
+        {{"version":"0.2.0","date":"2027-01-10","notes":{{"en":"Faster search."}},
+         "images":{{"server":"sha256:{0}"}},"url":"https://example.test/0.2.0","rollback":"safe",
+         "bundle":{{"url":"https://example.test/b.tar.gz","sha256":"{0}"}}}},
+        {{"version":"0.1.5","date":"2026-12-20"}},
+        {{"version":"0.9.0","channel":"nightly","date":"2027-03-01"}}
+    ]}}"#,
+            "ab".repeat(32)
+        )
+    }
+
+    #[test]
+    fn verified_newer_releases_newest_first_per_channel() {
+        let key = keypair();
+        let pk = public(&key);
+        let list = list();
+        let sig = sign(&key, list.as_bytes());
+        let stable = verify_and_select(list.as_bytes(), &sig, &pk, "0.1.0", "stable").unwrap();
+        let versions: Vec<&str> = stable.iter().map(|r| r.version.as_str()).collect();
+        assert_eq!(versions, ["0.2.0", "0.1.5"]);
+        assert_eq!(stable[0].rollback, "safe");
+        assert!(stable[0].bundle.is_some());
+        assert_eq!(stable[1].rollback, "restore", "one-way by default");
+        assert!(stable[1].bundle.is_none());
+        let beta = verify_and_select(list.as_bytes(), &sig, &pk, "0.1.0", "beta").unwrap();
+        assert_eq!(beta[0].version, "0.3.0-beta.1");
+        let none = verify_and_select(list.as_bytes(), &sig, &pk, "0.2.0", "stable").unwrap();
+        assert!(none.is_empty());
+    }
+
+    #[test]
+    fn tampering_or_another_key_is_refused_before_parsing() {
+        let key = keypair();
+        let pk = public(&key);
+        let list = list();
+        let sig = sign(&key, list.as_bytes());
+        let check = |body: &str, sig: &[u8], pk: &[u8; 32]| {
+            verify_and_select(body.as_bytes(), sig, pk, "0.1.0", "stable").unwrap_err()
+        };
+        assert_eq!(
+            check(&list.replace("0.2.0", "9.9.9"), &sig, &pk),
+            CheckError::BadSignature
+        );
+        assert_eq!(check(&list, &sig, &public(&keypair())), CheckError::BadSignature);
+        assert_eq!(check(&list, b"not base64!", &pk), CheckError::BadSignature);
+    }
+
+    #[test]
+    fn a_signed_list_with_unusable_values_is_refused() {
+        let hex = "ab".repeat(32);
+        for extra in [
+            r#""url":"http://x""#.to_owned(),
+            format!(r#""bundle":{{"url":"http://x/b.tar.gz","sha256":"{hex}"}}"#),
+            r#""bundle":{"url":"https://x/b.tar.gz","sha256":"; rm"}"#.to_owned(),
+            r#""images":{"server":"latest"}"#.to_owned(),
+        ] {
+            let list = format!(r#"{{"schema":1,"releases":[{{"version":"0.2.0","date":"x",{extra}}}]}}"#);
+            assert_eq!(
+                parse(list.as_bytes()).unwrap_err(),
+                CheckError::InvalidManifest,
+                "{extra}"
+            );
+        }
+    }
+}

@@ -50,6 +50,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Docker Compose", link: "/operations/docker-compose" },
         { text: "Coolify, Dokploy, OpenShip", link: "/operations/platforms" },
         { text: "Updates", link: "/operations/updates" },
+        { text: "The manager", link: "/operations/manager" },
         { text: "Health center", link: "/operations/health" },
         { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },

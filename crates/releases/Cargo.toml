@@ -1,0 +1,20 @@
+[package]
+name = "bragnan-releases"
+description = "The signed list of Bragnan releases: fetching it, verifying it, choosing what is newer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-net.workspace = true
+aws-lc-rs.workspace = true
+base64.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true

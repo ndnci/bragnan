@@ -73,22 +73,34 @@ export async function subscribe(publicKey: string): Promise<SubscriptionKeys> {
   const reg = await registration();
   await navigator.serviceWorker.ready;
   const key = fromBase64Url(publicKey);
-  let sub = await reg.pushManager.getSubscription();
-  // A subscription made with another key (e.g. a reinstalled instance) cannot be reused.
-  if (sub && sub.options.applicationServerKey) {
-    const old = new Uint8Array(sub.options.applicationServerKey);
-    if (old.length !== key.length || old.some((b, i) => b !== key[i])) {
-      await sub.unsubscribe();
-      sub = null;
-    }
-  }
-  sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  // Always a fresh subscription: the server does not know the old one, or the push service may have
+  // ended it without telling the browser, which would hand the same dead address back for ever.
+  const old = await reg.pushManager.getSubscription();
+  if (old) await old.unsubscribe();
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   return {
     endpoint: sub.endpoint,
     p256dh: toBase64Url(sub.getKey("p256dh")),
     auth: toBase64Url(sub.getKey("auth")),
     label: browserLabel(),
   };
+}
+
+/** How the server names this browser's endpoint in the list of devices (`PushDevice.fingerprint`). */
+export async function fingerprint(endpoint: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint));
+  return Array.from(new Uint8Array(digest).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Calls back with the id of each notification this browser's service worker receives. */
+export function onPushArrived(callback: (id: string) => void): () => void {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return () => {};
+  const listen = (e: MessageEvent) => {
+    const data = e.data as { type?: string; id?: string } | null;
+    if (data?.type === "bragnan:push" && typeof data.id === "string") callback(data.id);
+  };
+  navigator.serviceWorker.addEventListener("message", listen);
+  return () => navigator.serviceWorker.removeEventListener("message", listen);
 }
 
 /** Removes this browser's subscription; returns its endpoint so the server can forget it. */

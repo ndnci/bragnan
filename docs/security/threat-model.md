@@ -14,6 +14,7 @@ it is. A mitigation listed as **planned** does not exist yet; the plan item that
 | Secrets: vault items, model provider keys, connector tokens, TOTP seeds | PostgreSQL, sealed with envelope encryption (ADR-0006); the master key stays outside the database |
 | Accounts and sessions | Password hashes (Argon2id), hashed session and refresh tokens, passkey public keys (ADR-0017) |
 | The host and its network | The machine running Bragnan, its LAN and the cloud metadata service |
+| The container engine | Reached only by the manager (ADR-0063), on installs made by `install.sh` |
 | Money | Model provider spending, bounded by budgets (ADR-0010) |
 | Integrity of actions | What the agent does outside Bragnan: emails, API calls, purchases |
 
@@ -123,6 +124,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   connected password managers, which are also rate limited per person). Public targets require HTTPS.
 - Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
   `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
+  The instance's own outgoing email follows the same rules. Only administrators read or change it,
+  its password is sealed and never returned, and a saved password is not reused for another server
+  or user name (ADR-0061).
 - Imports over SSH go through the same checks: a private server must be listed by `host:port` in
   `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`. The host key fingerprint is confirmed by the person before
   the import's key is offered; the key is made for one import, sealed, limited on the server to
@@ -131,6 +135,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
   production (ADR-0022).
+- The address of the self-hosting platform (ADR-0064) is typed by an administrator and may be
+  private, because the platform is usually on the same machine. Only the scheme, host and port are
+  kept and the paths are fixed in the code; redirects are refused and the interface gets a code,
+  never the text of the answer. A public address must use HTTPS.
 - MCP server addresses people add go through the same guard: public HTTPS only, unless an
   administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
 - Addresses an MCP server announces for its sign-in (metadata, authorization, token,
@@ -412,6 +420,55 @@ error result, another person's server, a read-only token, a foreign origin, a ba
 unsupported version, the kill switch; for programs: no sandbox, a reserved variable, a program
 that stops, network without the instance's switch, sealed values never returned, requests from
 the program refused, and containers removed.
+
+### Stolen platform token
+
+On Coolify, Dokploy or OpenShip, an administrator can give Bragnan a token of the platform, so that
+Bragnan updates itself and turns optional services on (ADR-0064). Whoever gets that token acts on
+the platform without Bragnan.
+
+- **What a leaked token allows.** Coolify (`read`, `write`, `deploy`, limited to the service): change
+  the service's variables and Compose file and deploy it, so run any container on the server. Dokploy:
+  everything the key's user may do, and reading the service's passwords. OpenShip (`read`, `write`
+  on the project): change the project's images and deploy them. In every case, treat it as control
+  of the server that runs Bragnan: the documentation asks for the smallest token and an expiry.
+- The token is sealed by the vault, readable by instance administrators only (RLS), never returned
+  by the API, logged, audited or given to the model, and never sent to another address than the
+  one it was typed for: a new address needs the token again.
+- Saving a connection needs the account password, and a test that succeeds.
+- **What a stolen administrator session allows.** Updating to a newer release of the signed list and
+  turning the two known services on or off, nothing else: the variables and their values are fixed
+  in the code. Every change is in the audit log.
+- The assistant has no tool that reaches the platform, so no content it reads can start an update.
+
+**Residual:** the platform downloads an image by its tag; what the registry serves for that tag is
+trusted. Delete the token on the platform when you disconnect it: Bragnan only forgets it.
+
+### Misused manager
+
+On installs made by `install.sh`, the manager updates Bragnan, backs it up and adds or removes the
+antivirus, the voice service and the code sandbox when an administrator asks (ADR-0063). It holds
+the container engine's socket, so whoever makes it run a command of their choice controls the
+machine.
+
+- **A closed list of actions.** Update to a version, back up, add or remove one of three named
+  parts. Each one is a fixed command of the install's own `install.sh`; no text from a request
+  reaches a command line, except a version that parses as a semantic version and is in the signed
+  release list.
+- **It trusts nobody's word for a version.** The manager downloads and verifies the signed release
+  list itself, then the deployment files against the SHA-256 that the list gives, before it changes
+  anything. A tampered list, a wrong signature or a different file stops the update.
+- **Only the API reaches it.** It listens on the internal network only, and every request but its
+  health check needs a token of its own, at least 32 characters, compared in constant time, that
+  the installer writes in a file readable by the manager and the API only. The token is never
+  logged, returned by an API or given to the model.
+- **What a stolen administrator session allows.** Asking for one of these actions after typing the
+  account's password again (or signing in again, for accounts without a password); a backup alone
+  needs no password because it changes nothing that runs. Every request is in the audit log.
+- The assistant has no tool that reaches the manager, so no content it reads can start an update.
+
+**Residual:** images are downloaded by the tag the release list names, and what the registry serves
+for that tag is trusted. A person with a shell on the server bypasses all of this, as before.
 
 ### Stolen or misused OAuth sign-ins
 

@@ -63,6 +63,7 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
     .await
     .unwrap_or_default();
     let checks = health_center::run(&state, ctx.scope(), true).await;
+    let smtp = state.outgoing.is_set(state.db.system()).await.unwrap_or_default();
     let doc: Value = json!({
         "generated_at": now(),
         "version": env!("CARGO_PKG_VERSION"),
@@ -74,7 +75,7 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
             "trust_proxy_headers": cfg.trust_proxy_headers,
             "api_rate_limit": cfg.api_rate_limit,
             "metrics": cfg.metrics_enabled,
-            "smtp": set(cfg.smtp.is_some()),
+            "smtp": set(smtp),
             "oidc": set(cfg.oidc.is_some()),
             "clamav": set(cfg.files.clamav_addr.is_some()),
             "max_upload_bytes": cfg.files.max_upload_bytes,
@@ -96,5 +97,47 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
             (header::CONTENT_DISPOSITION, name),
         ],
         serde_json::to_string_pretty(&doc).unwrap_or_default(),
+    ))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct VaultRotationDto {
+    /// A new re-encryption was queued; false when one was already queued or running.
+    pub queued: bool,
+}
+
+/// Re-encrypts, in the background, the secrets that still use an older master key (administrators).
+/// The health center shows it running; asking again meanwhile changes nothing.
+#[utoipa::path(post, operation_id = "rotateVaultKeys", path = "/api/v1/admin/vault/rotate", tag = "health",
+    responses((status = 202, body = VaultRotationDto), (status = 403, body = Problem)))]
+pub async fn rotate_vault_keys(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<(axum::http::StatusCode, Json<VaultRotationDto>)> {
+    if !ctx.is_instance_admin {
+        return Err(Error::forbidden().into());
+    }
+    let queued = bragnan_vault::rewrap::start(&state.db, &state.envelope).await?;
+    if queued.created {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        bragnan_db::audit(
+            &mut tx,
+            bragnan_db::AuditEntry {
+                tenant_id: Some(ctx.tenant_id),
+                actor_type: "user",
+                actor_id: Some(ctx.user_id),
+                target_type: Some("vault_keys"),
+                target_id: Some(state.envelope.keyring().current_version().to_string()),
+                ..bragnan_db::AuditEntry::new("vault.rotate", "success")
+            },
+        )
+        .await?;
+        tx.commit().await.map_err(Error::internal)?;
+    }
+    Ok((
+        axum::http::StatusCode::ACCEPTED,
+        Json(VaultRotationDto {
+            queued: queued.created,
+        }),
     ))
 }

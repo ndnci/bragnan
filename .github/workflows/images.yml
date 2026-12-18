@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice]
+        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager]
         arch: [amd64, arm64]
         include:
           - arch: amd64
@@ -66,6 +66,8 @@ jobs:
           # The server downloads the Python app runtime from this repository's release (ADR-0049).
           build-args: |
             BRAGNAN_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
+            BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=${{ vars.BRAGNAN_UPDATE_MANIFEST_URL }}
+            BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=${{ vars.BRAGNAN_UPDATE_PUBLIC_KEY }}
             UPDATES_OF=${{ env.TODAY }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
@@ -177,7 +179,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, aio]
+        image:
+          [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager, aio]
     steps:
       - name: Image name
         env:
@@ -224,3 +227,76 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign the image (by digest, which every tag points to)
         run: cosign sign --yes "$IMAGE@$DIGEST"
+
+  # The signed release list instances read to offer this version (ADR-0063,
+  # docs/operations/updates.md): written once the images exist, because it names their digests,
+  # and the deployment files of release.yml, which it waits for. Published with the release.
+  release-list:
+    name: release list
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      packages: read
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: The deployment files of this release, once release.yml published them
+        run: |
+          version="${TAG#v}"
+          for _ in $(seq 60); do
+            if gh release download "$TAG" --pattern "bragnan-deploy-$version.tar.gz" --dir "$RUNNER_TEMP/release" 2>/dev/null; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::the release $TAG has no bragnan-deploy-$version.tar.gz after 30 minutes"
+          exit 1
+      - name: Write the list
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          version="${TAG#v}"
+          args=()
+          for image in server web voice manager sandbox-runtime; do
+            digest="$(docker buildx imagetools inspect "ghcr.io/${OWNER,,}/bragnan-$image:$version" --format '{{json .Manifest}}' | jq -r .digest)"
+            args+=(--image "$image=$digest")
+          done
+          # The newest earlier list keeps the files of older versions.
+          for t in $(gh release list --limit 30 --json tagName --jq '.[].tagName'); do
+            [ "$t" != "$TAG" ] || continue
+            if gh release download "$t" --pattern releases.json --dir "$RUNNER_TEMP/previous" 2>/dev/null; then
+              break
+            fi
+          done
+          if [ -f "$RUNNER_TEMP/previous/releases.json" ]; then
+            args+=(--previous "$RUNNER_TEMP/previous/releases.json")
+          fi
+          scripts/release-list.sh "$TAG" --bundle "$RUNNER_TEMP/release/bragnan-deploy-$version.tar.gz" \
+            "${args[@]}" > "$RUNNER_TEMP/releases.json"
+      - name: Sign it and publish it with the release
+        env:
+          # The private key from `bragnan release keygen`; its public key is the repository variable
+          # BRAGNAN_UPDATE_PUBLIC_KEY, which the build above compiles in.
+          SIGNING_KEY: ${{ secrets.BRAGNAN_UPDATE_SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::warning::BRAGNAN_UPDATE_SIGNING_KEY is not set: no release list, so instances will not offer $TAG"
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/release.key"
+          cargo run --quiet --release --locked -p bragnan-cli -- release sign \
+            "$RUNNER_TEMP/releases.json" --key "$RUNNER_TEMP/release.key"
+          rm -f "$RUNNER_TEMP/release.key"
+          gh release upload "$TAG" "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/releases.json.sig" --clobber

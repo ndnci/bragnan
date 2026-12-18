@@ -54,10 +54,12 @@ The platforms do not run an install script and cannot place files on the server,
 - **One network.** The platforms give each deployment a network of its own and connect their
   proxy to it. The installer keeps the database on a network without a route out; here the
   database is reachable from the platform's proxy network, though never published.
-- **No sandbox, no voice service.** These need the container engine or extra images; use the
-  [installer](install.md) for them.
-- **Settings.** Mail (`BRAGNAN_SMTP_*`) and single sign-on (`BRAGNAN_OIDC_*`) can be set in the
-  platform's environment editor. Other settings of [`.env.example`](../../.env.example) need a
+- **No sandbox.** It needs the container engine; use the [installer](install.md) for it. The
+  antivirus and the voice service are [optional services](#optional-services) on Coolify and
+  Dokploy.
+- **Settings.** Outgoing email is set in the app (Administration → Outgoing email). Single sign-on
+  (`BRAGNAN_OIDC_*`), and mail too (`BRAGNAN_SMTP_*`), can be set in the platform's environment
+  editor. Other settings of [`.env.example`](../../.env.example) need a
   line in the template's service environment.
 - **On OpenShip**, the read-only file systems, dropped capabilities and memory limits of the other
   templates cannot be expressed in the catalogue format, so the containers run without them.
@@ -114,6 +116,105 @@ needs OpenShip 0.9.2 or newer, for `entrypointArgv`. Then open the setup link fr
 [Download](@RELEASE_DOWNLOAD@/bragnan-openship-<version>.json) ·
 [Source on GitHub](@RELEASE_SOURCE@/deploy/platforms/openship/bragnan.json)
 
+## Updating
+
+The Coolify and Dokploy templates take the version of every Bragnan image from one variable,
+`BRAGNAN_VERSION`. Make a [backup](#backups) and read the release's notes first, then either let
+Bragnan do it or do it yourself.
+
+**By hand**
+
+- **Coolify**: in the service's **Environment Variables**, set `BRAGNAN_VERSION` to the new
+  version, save, and **Restart**.
+- **Dokploy**: in the service's **Environment**, change the line `BRAGNAN_VERSION=…`, save, and
+  **Deploy**.
+- **OpenShip**: in each service whose image is `bragnan-server` or `bragnan-web`, change the
+  version at the end of the image, then deploy the project.
+
+**From Bragnan**
+
+Once an administrator has [connected Bragnan to the platform](#connecting-bragnan-to-the-platform), Bragnan sets the version and deploys
+through the platform's API. It only offers newer releases of the signed list, so
+[update checks](updates.md#turning-update-checks-on) must be on: set
+`BRAGNAN_UPDATE_MANIFEST_URL` and `BRAGNAN_UPDATE_PUBLIC_KEY` on the platform. Bragnan restarts
+during the update and is away for a minute or two. Going back to an older version is done by hand.
+
+### Deployed with an older template
+
+If your Compose file has the version written in it (`bragnan-server:0.2.0`), replace it once:
+
+1. Make a backup.
+2. Paste the current file of this page over the old one. Keep the names of the volumes and all the
+   variables you have; your data stays in its volumes.
+3. Add `BRAGNAN_VERSION` with the version you want and an empty `COMPOSE_PROFILES`. Coolify adds
+   both by itself.
+4. Deploy.
+
+The [all-in-one image](#the-quickest-way-one-docker-image) has no such variable: change the tag of
+the image on the platform.
+
+## Connecting Bragnan to the platform
+
+Bragnan asks for two things, only when it runs on one of these platforms: the address of the
+dashboard and a token. Give the token as few rights as the platform allows. Bragnan encrypts it,
+never shows it again, and uses it only to set `BRAGNAN_VERSION` and `COMPOSE_PROFILES` (on
+OpenShip, the version of its own images), to deploy, and to read how the deployment goes.
+
+**The address** is the one your browser shows when the dashboard is open. A public address must use
+https. If the dashboard has no domain, use the server's private address: from a container, the
+server is usually `http://172.17.0.1`, followed by the port of the dashboard (`:8000` for Coolify,
+`:3000` for Dokploy). A firewall on the server can block that.
+
+### Token for Coolify
+
+1. In **Settings → Advanced**, turn on **API access** (an administrator of Coolify). If **Allowed
+   IPs** is filled in, add the address Bragnan calls from.
+2. In **Keys & Tokens → API Tokens**, choose the permissions **read**, **write** and **deploy**.
+   Leave out `root` and `read:sensitive`: Bragnan does not need to see your secrets.
+3. With Coolify 4.6.0 or newer, limit the token to the Bragnan service.
+4. Choose an expiry, and note it: once expired, Bragnan says the token is not accepted.
+
+Coolify tells its containers which service they are, so there is nothing else to fill in.
+
+### Token for Dokploy
+
+A Dokploy API key does everything its user can do, so make a user for Bragnan:
+
+1. Invite a user with the role **member**. In its permissions, give access to the project, the
+   environment and the service of Bragnan only, and turn on **Access to API/CLI**.
+2. Sign in as that user and create an API key in its profile.
+
+This needs Dokploy 0.29.0 or newer. Bragnan finds its service by the name Dokploy gave it. If it
+cannot, copy the id from the address of the service's page (the last part, after `compose/`).
+
+A key of an owner or an administrator works too, but whoever has it controls every service of the
+platform. Dokploy's answers hold the whole environment of the service, its passwords included;
+Bragnan sends it back with two lines changed and keeps none of it.
+
+### Token for OpenShip
+
+In **Settings → Access tokens**, create a token limited to the Bragnan project, with **read** and
+**write**. Bragnan finds the project by its images; if the token sees several, copy the project's
+id (`proj_…`).
+
+## Optional services
+
+On Coolify and Dokploy, the variable `COMPOSE_PROFILES` chooses extra services: `antivirus`,
+`voice`, or `antivirus,voice`. Change it like the version, by hand or from Bragnan. The server
+uses the ones that are on without another setting.
+
+| Service | What it does | What it needs |
+|---|---|---|
+| `antivirus` | [ClamAV](files.md) checks every file added | about 1.5 GB of memory, more while it reads new signatures, and a few minutes on the first start |
+| `voice` | [speech](voice.md) on your server, with the models an administrator installs | up to 2 GB of memory |
+
+- **Turning one off on Dokploy** leaves its container running, unused, until you **Stop** and
+  **Deploy** the service. Coolify removes it.
+- **On OpenShip** this is not possible: its format has no services that can be off. Use the
+  [installer](install.md) if you need them.
+- With the installer, the voice service has no route to the internet. The platforms give a
+  deployment one network, so here it has one.
+
 ## Backups
 
 Back up three volumes: the database, the files and the secrets. Or back up the database with your
@@ -131,6 +232,9 @@ local Docker with the images of `make docker-build`. It does what the platform d
   validator does;
 - for OpenShip, it validates the file against the published schema and turns it into services.
 
+For Coolify and Dokploy it also checks that every Bragnan image follows `BRAGNAN_VERSION` and that
+`COMPOSE_PROFILES` starts the optional services.
+
 Then it waits for the health checks, creates the first administrator through the setup link,
 restarts the database and the server, signs in again and checks the vault key did not change.
 
@@ -145,6 +249,10 @@ None of the three has been submitted or run on the platform itself:
   the author must have tested.
 - **OpenShip** reviews catalogue apps as pull requests and lists them only when `available` is
   true; it is false here until the template has run on OpenShip.
+
+Updates and optional services through the platforms' APIs were written from their sources (Coolify
+4.7.12, Dokploy 0.31.12, OpenShip 2.1.2) and tested against stand-ins, not on the platforms. If
+something differs on yours, change the variable by hand and tell us.
 
 The tests above show the templates are valid Compose (and, for OpenShip, valid against the
 published schema) and that the stack they describe works. They do not show that each platform

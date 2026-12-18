@@ -1,0 +1,103 @@
+//! The manager's HTTP API, for Bragnan's API only: `GET /healthz`, and behind a bearer token
+//! `GET /v1/status`, `POST /v1/jobs` and `GET /v1/jobs/log`.
+
+use std::sync::Arc;
+
+use axum::{
+    Json, Router,
+    extract::{DefaultBodyLimit, Request, State},
+    http::{StatusCode, header},
+    middleware::Next,
+    response::{IntoResponse, Response},
+    routing::{get, post},
+};
+use serde_json::json;
+use tokio::sync::Mutex;
+use zeroize::Zeroizing;
+
+use crate::install::{self, Install};
+use crate::job::{self, StartError};
+use crate::{Action, Status};
+
+/// The end of the log is what explains a failure.
+const LOG_TAIL: usize = 64 * 1024;
+
+pub struct Manager {
+    pub install: Install,
+    pub token: Zeroizing<String>,
+    /// One start at a time; the job's container is the real lock.
+    pub starting: Mutex<()>,
+}
+
+pub fn router(m: Arc<Manager>) -> Router {
+    Router::new()
+        .route("/v1/status", get(status))
+        .route("/v1/jobs", post(start))
+        .route("/v1/jobs/log", get(log))
+        .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
+        .route("/healthz", get(|| async { StatusCode::OK }))
+        .layer(DefaultBodyLimit::max(4096))
+        .with_state(m)
+}
+
+async fn with_token(State(m): State<Arc<Manager>>, req: Request, next: Next) -> Response {
+    let ok = req
+        .headers()
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "))
+        .is_some_and(|t| bragnan_core::token::ct_eq(t.trim().as_bytes(), m.token.as_bytes()));
+    if ok {
+        next.run(req).await
+    } else {
+        problem(StatusCode::UNAUTHORIZED, "unauthorized")
+    }
+}
+
+fn problem(status: StatusCode, detail: &str) -> Response {
+    (status, Json(json!({ "detail": detail }))).into_response()
+}
+
+async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
+    let (memory_bytes, memory_available_bytes, disk_free_bytes) = install::machine(&m.install.dir);
+    Json(Status {
+        components: m.install.components().await,
+        memory_bytes,
+        memory_available_bytes,
+        disk_free_bytes,
+        gvisor: install::has_gvisor().await,
+        backups_encrypted: m.install.setting("BACKUP_AGE_RECIPIENT").is_some(),
+        job: job::current(&m.install).await,
+    })
+}
+
+async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Response {
+    let Ok(action) = serde_json::from_slice::<Action>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "unknown action");
+    };
+    if let Action::Update { version } = &action
+        && semver::Version::parse(version).is_err()
+    {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version");
+    }
+    let _one = m.starting.lock().await;
+    tracing::warn!(?action, "job asked for by an administrator");
+    match job::start(&m.install, action).await {
+        Ok(job) => (StatusCode::ACCEPTED, Json(job)).into_response(),
+        Err(StartError::Busy) => problem(StatusCode::CONFLICT, "another job is running"),
+        Err(StartError::Failed(e)) => {
+            tracing::error!(error = %e, "the job could not start");
+            problem(StatusCode::INTERNAL_SERVER_ERROR, &e)
+        }
+    }
+}
+
+async fn log(State(m): State<Arc<Manager>>) -> Response {
+    match tokio::fs::read(job::log_file(&m.install)).await {
+        Ok(bytes) => {
+            let tail = &bytes[bytes.len().saturating_sub(LOG_TAIL)..];
+            String::from_utf8_lossy(tail).into_owned().into_response()
+        }
+        Err(_) => String::new().into_response(),
+    }
+}

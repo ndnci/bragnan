@@ -11,8 +11,9 @@ read or changed. No language model is called and nothing is downloaded.
   environment, as for `bragnan db migrate`).
 - A database role allowed to create databases (the owner role used for migrations), and the
   `vector`, `pgcrypto` and `citext` extensions available (see the install guide).
-- To measure a local embedding model: a CLI built with `--features local-embeddings`, the ONNX
-  Runtime library (`ORT_DYLIB_PATH`), and the model installed with `bragnan embeddings install`.
+- To measure a local embedding model: the CLI of the server image (or one built with
+  `--features local-embeddings` and the ONNX Runtime library in `ORT_DYLIB_PATH`), and the model
+  installed from **Administration → Memory search** or with `bragnan embeddings install`.
 
 ## Run
 

@@ -1,8 +1,8 @@
 //! Embeddings.
 //!
 //! An [`Embedder`] turns texts into vectors. Three kinds exist:
-//! - local (feature `local-embeddings`): a multilingual model run on this machine's CPU with ONNX
-//!   Runtime; model files are installed on disk by an administrator (`bragnan embeddings install`);
+//! - local (feature `local-embeddings`): a model run on this machine's CPU with ONNX Runtime; an
+//!   administrator installs its files from the app (see [`crate::local_models`]);
 //! - provider: a configured model provider's embedding endpoint (local providers by default; a
 //!   remote one only when an administrator allows private content to leave the instance);
 //! - the hashed bag-of-words embedder, for test and demo modes only.
@@ -141,6 +141,54 @@ impl Embedder for ProviderEmbedder {
     }
 }
 
+// ── One question ahead ──────────────────────────────────────────────────────
+
+/// An embedder that already knows the vector of one question.
+struct Ahead {
+    inner: SharedEmbedder,
+    text: String,
+    vector: Vec<f32>,
+}
+
+/// Computes the vector of `text` as a question now, so that nobody waits for the model while
+/// holding a database transaction. `None` when the model fails: search then uses words only.
+pub async fn ahead(inner: SharedEmbedder, text: &str) -> Option<SharedEmbedder> {
+    match inner.embed(vec![text.to_owned()], EmbedKind::Query).await {
+        Ok(mut v) => Some(Arc::new(Ahead {
+            vector: v.pop()?,
+            text: text.to_owned(),
+            inner,
+        })),
+        Err(e) => {
+            tracing::warn!(error = %e.message, "query embedding failed; words only");
+            None
+        }
+    }
+}
+
+impl Embedder for Ahead {
+    fn model(&self) -> &str {
+        self.inner.model()
+    }
+    fn dim(&self) -> usize {
+        self.vector.len()
+    }
+    fn local(&self) -> bool {
+        self.inner.local()
+    }
+    fn embed<'a>(
+        &'a self,
+        texts: Vec<String>,
+        kind: EmbedKind,
+    ) -> BoxFuture<'a, Result<Vec<Vec<f32>>, Error>> {
+        if kind == EmbedKind::Query && texts.len() == 1 && texts[0] == self.text {
+            let v = self.vector.clone();
+            return Box::pin(async move { Ok(vec![v]) });
+        }
+        self.inner.embed(texts, kind)
+    }
+}
+
 // ── Test / demo ─────────────────────────────────────────────────────────────
 
 /// Hashed bag of words (exact word overlap only). Test and demo modes only: it is not a semantic
@@ -190,19 +238,12 @@ mod local {
     use std::sync::Mutex;
 
     use fastembed::{
-        InitOptionsUserDefined, Pooling, TextEmbedding, TokenizerFiles, UserDefinedEmbeddingModel,
+        AutoDevicePolicy, InitOptionsUserDefined, Pooling, TextEmbedding, TokenizerFiles,
+        UserDefinedEmbeddingModel,
     };
 
     use super::*;
-
-    /// Files expected in the model directory (from the model's ONNX export).
-    pub const FILES: [&str; 5] = [
-        "model.onnx",
-        "tokenizer.json",
-        "config.json",
-        "special_tokens_map.json",
-        "tokenizer_config.json",
-    ];
+    use crate::local_models::FILES;
 
     pub struct LocalEmbedder {
         engine: Arc<Mutex<TextEmbedding>>,
@@ -211,8 +252,10 @@ mod local {
     }
 
     impl LocalEmbedder {
-        /// Loads `dir` (see [`FILES`]). `name` and `version` identify the model in stored vectors.
-        pub fn load(dir: &Path, name: &str, version: &str, threads: usize) -> Result<Self, Error> {
+        /// Loads `dir` (see [`FILES`]), which takes seconds. `name` and `version` identify the
+        /// model in stored vectors.
+        pub fn load(dir: &Path, name: &str, version: &str) -> Result<Self, Error> {
+            crate::local_models::engine().map_err(|_| unavailable("This server cannot run local models."))?;
             let read = |f: &str| {
                 std::fs::read(dir.join(f))
                     .map_err(|e| unavailable(format!("Local embedding model file {f} is missing: {e}")))
@@ -227,12 +270,16 @@ mod local {
                 },
             )
             .with_pooling(Pooling::Mean);
-            // ONNX Runtime picks its own thread count; operators can cap it with
-            // ORT_INTRA_OP_NUM_THREADS in the worker environment.
-            let _ = threads;
-            let mut engine =
-                TextEmbedding::try_new_from_user_defined(model, InitOptionsUserDefined::default())
-                    .map_err(|e| unavailable(format!("The local embedding model could not start: {e}")))?;
+            // Four threads at most, asleep between two texts, and no memory kept for the next one:
+            // the model shares the machine with everything else.
+            let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
+            let options = InitOptionsUserDefined::default()
+                .with_intra_threads(threads)
+                .with_auto_device(AutoDevicePolicy::PreferCPU)
+                .with_session_config("session.intra_op.allow_spinning", "0")
+                .with_session_config("session.enable_cpu_mem_arena", "0");
+            let mut engine = TextEmbedding::try_new_from_user_defined(model, options)
+                .map_err(|e| unavailable(format!("The local embedding model could not start: {e}")))?;
             let probe = engine
                 .embed(vec!["passage: dimension probe"], None)
                 .map_err(|e| unavailable(format!("The local embedding model failed: {e}")))?;
@@ -259,7 +306,8 @@ mod local {
             true
         }
         fn max_batch(&self) -> usize {
-            16
+            // A larger batch is no faster on a processor and needs much more memory.
+            4
         }
         fn embed<'a>(
             &'a self,

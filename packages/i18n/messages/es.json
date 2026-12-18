@@ -232,7 +232,9 @@
       "import": "Importar",
       "providers": "Modelos compartidos",
       "limits": "Límites y precios",
-      "voices": "Modelos de voz"
+      "voices": "Modelos de voz",
+      "outgoing": "Correo saliente",
+      "server": "Servidor"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -501,34 +503,130 @@
       "noSharedModel": "Primero comparte un modelo, en Modelos compartidos."
     },
     "embeddings": {
-      "title": "Búsqueda semántica",
+      "title": "Búsqueda en la memoria",
       "adminOnly": "Solo un administrador puede cambiar cómo funciona la búsqueda en la memoria.",
-      "intro": "Los embeddings permiten que la búsqueda entienda el sentido, no solo las palabras. Un modelo local mantiene tus textos en este servidor.",
-      "state": "Modelo en uso:",
-      "unavailable": "Ninguno (solo palabras)",
+      "intro": "La búsqueda puede encontrar tus recuerdos y documentos por su significado, no solo por las palabras que escribes. Para ello, un modelo convierte cada texto en números que captan su significado.",
+      "state": "La búsqueda usa ahora:",
+      "unavailable": "Solo palabras",
       "local": "En este servidor",
       "remote": "Remoto",
-      "active": "La búsqueda lo usa.",
-      "switching": "Indexando; la búsqueda cambiará a este modelo al terminar.",
+      "switching": "Tus textos se vuelven a indexar con {model}, en segundo plano. La búsqueda pasará a este modelo cuando termine.",
       "coverage": "Progreso de la indexación",
       "covered": "{done} de {total} textos indexados",
       "modes": {
-        "local": "Modelo local",
+        "local": "En este servidor",
         "provider": "Un proveedor",
         "off": "Solo palabras"
       },
-      "localModel": "Modelo instalado",
-      "noneInstalled": "No hay ningún modelo local instalado. Un administrador lo instala en el servidor con `bragnan embeddings install`.",
-      "installHelp": "Los modelos se instalan en el servidor con `bragnan embeddings install`.",
       "provider": "Proveedor compartido",
       "model": "Modelo de embeddings",
       "allowRemote": "Permitir enviar textos privados a este proveedor",
       "allowRemoteHelp": "Necesario para proveedores fuera de tu red. Tus recuerdos y documentos saldrían de este servidor.",
-      "save": "Guardar",
       "modelInfo": "El modelo que permite a la búsqueda entender el significado de tus textos.",
       "unavailableInfo": "Sin un modelo, la búsqueda solo encuentra las palabras exactas que escribes.",
       "localInfo": "Tus textos se leen aquí y no se envían a nadie.",
-      "remoteInfo": "Tus textos se envían a este proveedor, que los convierte en un índice."
+      "remoteInfo": "Tus textos se envían a este proveedor, que los convierte en un índice.",
+      "indexing": "Tus textos se indexan con este modelo, en segundo plano. Cuando termine, la búsqueda los encontrará por su significado.",
+      "localIntro": "Instala un modelo con un clic: el worker lo descarga, comprueba cada archivo y lo ejecuta aquí. Tus textos nunca se envían a ningún sitio.",
+      "engine": {
+        "worker": "El worker, que descarga y ejecuta los modelos, no está funcionando ahora. Lo que instales lo espera.",
+        "build": "Esta compilación del servidor no puede ejecutar modelos. Las imágenes publicadas de Bragnan sí; mientras tanto, elige un proveedor.",
+        "library": "Falta en este servidor el motor que ejecuta los modelos. Las imágenes publicadas de Bragnan lo incluyen; mientras tanto, elige un proveedor."
+      },
+      "machine": "Este servidor: {cores} núcleos, {memory} de memoria, {disk} libres para modelos.",
+      "multilingual": "Muchos idiomas",
+      "memoryNeed": "necesita {memory} de memoria",
+      "tiers": {
+        "recommended": "Recomendado",
+        "small": "Ligero",
+        "precise": "Preciso"
+      },
+      "tierInfo": {
+        "recommended": "La mejor opción para la mayoría de los servidores: buenos resultados en muchos idiomas, con poca memoria.",
+        "small": "Ligero y rápido, para servidores pequeños. Solo entiende inglés.",
+        "precise": "Encuentra mejores coincidencias, pero necesita más memoria y tiempo."
+      },
+      "byHand": "Añadido a mano",
+      "byHandInfo": "Un operador puso este modelo en el servidor; no está en la lista de Bragnan.",
+      "rating": {
+        "suited": "Adecuado",
+        "limited": "Limitado",
+        "not_recommended": "No recomendado"
+      },
+      "ratingInfo": {
+        "suited": "Este servidor tiene potencia suficiente para este modelo.",
+        "limited": "Funciona en este servidor, pero sin margen. Los motivos se indican debajo.",
+        "not_recommended": "Este servidor es demasiado pequeño para este modelo. Los motivos se indican debajo."
+      },
+      "reasons": {
+        "memory_low": "No hay memoria suficiente para este modelo.",
+        "memory_tight": "La memoria es justa: otras tareas pueden ralentizarlo.",
+        "cpu_few": "Pocos núcleos de procesador: la indexación será lenta.",
+        "disk_low": "No hay suficiente espacio libre en disco."
+      },
+      "inUse": "En uso",
+      "inUseInfo": "La búsqueda en la memoria usa este modelo.",
+      "installed": "Instalado",
+      "installedInfo": "Este modelo está en el servidor, listo para usar.",
+      "use": "Usar",
+      "install": "Instalar",
+      "retry": "Reintentar",
+      "cancel": "Cancelar",
+      "remove": "Eliminar",
+      "removeBlocked": {
+        "in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro modelo o solo palabras.",
+        "installing": "Espera a que termine la instalación, o cancélala."
+      },
+      "downloadProgress": "Descarga de {name}",
+      "waiting": "Esperando a que el worker empiece la descarga.",
+      "waitingWorker": "Esperando al worker, que no está funcionando ahora.",
+      "receiving": "Descargando: {percent} % ({done} de {total})",
+      "failed": {
+        "no_answer": "El servidor del modelo no respondió. Vuelve a intentarlo más tarde.",
+        "source": "El servidor del modelo rechazó un archivo. Vuelve a intentarlo más tarde.",
+        "interrupted": "La descarga se cortó. Vuelve a intentarlo: lo que ya llegó se conserva.",
+        "checksum": "Un archivo no era el esperado, así que se eliminó. Vuelve a intentarlo más tarde.",
+        "disk_full": "No hay suficiente espacio libre en el disco de este servidor.",
+        "disk": "No se pudieron escribir los archivos en el disco de este servidor.",
+        "busy": "Había otra instalación de este modelo en curso. Vuelve a intentarlo.",
+        "stopped": "El worker se detuvo durante la descarga. Vuelve a intentarlo.",
+        "unknown": "Este modelo ya no está en la lista.",
+        "other": "La instalación falló. Vuelve a intentarlo."
+      },
+      "installTitle": "¿Instalar {name}?",
+      "installWhat": "El worker descarga el modelo desde {host} y comprueba cada archivo con su suma de verificación publicada. No se descarga nada antes de que confirmes.",
+      "facts": {
+        "size": "Descarga",
+        "memory": "Memoria durante el uso",
+        "languages": "Idiomas",
+        "license": "Licencia",
+        "source": "Origen"
+      },
+      "installThenUsed": "La búsqueda en la memoria lo usa en cuanto se instala e indexa tus textos en segundo plano.",
+      "installThenChoose": "Una vez instalado, elige Usar para que la búsqueda en la memoria pase a este modelo.",
+      "notRecommendedWarning": "Este servidor es demasiado pequeño para este modelo: puede ser muy lento o fallar.",
+      "installConfirm": "Descargar {size}",
+      "useTitle": "¿Usar {name}?",
+      "useWhat": "Tus textos se vuelven a indexar con este modelo, en segundo plano. Mientras tanto, la búsqueda sigue funcionando como ahora.",
+      "useConfirm": "Usar este modelo",
+      "removeTitle": "¿Eliminar {name}?",
+      "removeWhat": "Sus archivos se eliminan de este servidor. Podrás volver a instalarlo más tarde.",
+      "removeWhatByHand": "Sus archivos se eliminan de este servidor. No está en la lista de Bragnan, así que no podrá reinstalarse desde aquí.",
+      "providerIntro": "Un proveedor compartido en este servidor convierte tus textos en números. Un proveedor fuera de tu red recibe tus textos.",
+      "noShared": "Todavía no hay ningún proveedor compartido. Comparte uno en Administración, en Modelos compartidos.",
+      "useProvider": "Usar este proveedor",
+      "wordsIntro": "La búsqueda solo encuentra las palabras que escribes. No hace falta ningún modelo y no se indexa nada.",
+      "wordsChosen": "La búsqueda ya usa solo palabras.",
+      "useWords": "Usar solo palabras",
+      "problems": {
+        "not_installed": "El modelo elegido no está en este servidor. Vuelve a instalarlo o elige otro.",
+        "engine": "Este servidor no puede ejecutar modelos.",
+        "worker": "El worker, que ejecuta el modelo, no está funcionando ahora.",
+        "incomplete": "Elige un proveedor y su modelo de embeddings.",
+        "provider": "El proveedor elegido no se puede usar: ya no está compartido o su configuración es incorrecta.",
+        "remote_refused": "El proveedor está fuera de tu red y no se permite enviarle textos privados.",
+        "failed": "No se pudo cargar el modelo en este servidor."
+      }
     },
     "sectionsOf": {
       "account": "Secciones de Mi Bragnan",
@@ -742,7 +840,34 @@
       "no_local": "Este servidor no tiene servicio de voz.",
       "no_voice": "Este proveedor no ofrece voz.",
       "secret": "Contiene algo que parece un secreto. Quítalo primero.",
-      "locked": "La bóveda está bloqueada. Desbloquéala primero."
+      "locked": "La bóveda está bloqueada. Desbloquéala primero.",
+      "platform_unauthorized": "La plataforma no acepta este token. Puede que haya caducado o se haya borrado.",
+      "platform_forbidden": "A este token le falta un permiso. La documentación indica los que necesita.",
+      "platform_api_disabled": "La API de la plataforma está desactivada. Actívala en Coolify: Settings, Advanced.",
+      "platform_unreachable": "La plataforma no respondió en esta dirección.",
+      "platform_https_required": "Una dirección pública debe empezar por https://; si no, tu token viajaría sin protección.",
+      "platform_redirected": "Esta dirección lleva a otra. Copia la que muestra tu navegador con el panel abierto.",
+      "platform_not_found": "La plataforma no conoce este despliegue, o este token no puede verlo.",
+      "platform_refused": "La plataforma no puede hacer este cambio en este despliegue. Míralo en su panel.",
+      "platform_unexpected": "La respuesta no es la de esta plataforma. Comprueba la dirección.",
+      "platform_deployment_failed": "El despliegue falló en la plataforma. Su registro, allí, dice por qué.",
+      "platform_not_applied": "La plataforma terminó, pero Bragnan no cambió. Comprueba allí las variables del despliegue.",
+      "platform_timed_out": "No cambió nada en una hora. Mira el despliegue en la plataforma.",
+      "platform_not_connected": "Primero conecta Bragnan a la plataforma.",
+      "platform_change_running": "Hay otro cambio en curso. Espera a que termine.",
+      "platform_old_template": "Bragnan se desplegó con una plantilla antigua, que la plataforma no puede actualizar sola.",
+      "platform_custom_profiles": "Este despliegue tiene servicios que has añadido. Cambia COMPOSE_PROFILES en la plataforma.",
+      "platform_no_services": "Esta plataforma no puede activar estos servicios.",
+      "not_on_platform": "Aquí Bragnan no funciona sobre Coolify, Dokploy ni OpenShip.",
+      "unknown_release": "Esta versión no está entre las actualizaciones disponibles.",
+      "no_channel": "Las notificaciones aún no pueden llegarte: activa primero este navegador u otro canal.",
+      "model_in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro.",
+      "model_installing": "Este modelo se está instalando. Espera a que termine o cancélalo antes.",
+      "not_installed": "Este modelo no está instalado en este servidor.",
+      "not_offered": "Esta versión no está en la lista firmada de versiones.",
+      "no_manager": "Hace falta el manager, que este servidor no tiene.",
+      "not_clamav": "Ningún ClamAV respondió en esta dirección.",
+      "rejected": "El servidor de correo rechazó este mensaje."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1345,7 +1470,6 @@
   },
   "notificationSettings": {
     "test": "Enviar una prueba",
-    "testSent": "Notificación de prueba enviada.",
     "browser": {
       "title": "Este navegador",
       "intro": "Recibe notificaciones en este dispositivo, incluso con Bragnan cerrado.",
@@ -1368,17 +1492,19 @@
     },
     "channels": {
       "title": "Adónde van las notificaciones",
-      "intro": "La bandeja de entrada guarda siempre cada notificación. Elige qué llega también a tus dispositivos y a tu correo.",
+      "intro": "Estos ajustes son solo tuyos. La bandeja guarda cada notificación: elige qué llega también a tus dispositivos y a tu correo, {address}.",
       "push": "Notificaciones push",
       "email": "Correo",
-      "emailUnavailable": "El correo no está configurado en este servidor.",
+      "emailUnavailable": "Este servidor aún no puede enviar correos. Pide a un administrador que configure su correo saliente.",
       "kind": "Notificación",
       "pushShort": "Push",
       "emailShort": "Correo",
       "chat": "Mensajería",
       "chatHint": "Tus chats vinculados de Telegram y WhatsApp.",
       "chatShort": "Chat",
-      "channelOff": "{channel} está desactivado: actívalo primero arriba."
+      "channelOff": "{channel} está desactivado: actívalo primero arriba.",
+      "emailUnavailableAdmin": "Este servidor aún no tiene una cuenta desde la que enviar correos.",
+      "emailSetUp": "Configurar el correo saliente"
     },
     "quiet": {
       "title": "Horas de silencio",
@@ -1394,6 +1520,35 @@
       "enable": "Enviar un resumen diario",
       "hour": "Hora",
       "needsEmail": "El resumen se envía por correo: activa primero el correo, en la tarjeta de canales de arriba."
+    },
+    "try": {
+      "title": "¿Llegan?",
+      "intro": "Una prueba pasa enseguida por todo lo que está activado.",
+      "nothing": "Aún no es posible: las notificaciones están desactivadas en todas partes. Actívalas primero en este navegador o activa otro canal abajo y guarda.",
+      "results": "Resultado de la prueba",
+      "thisBrowser": "{name} (este navegador)",
+      "waiting": "Enviando…",
+      "late": "No enviada: la parte de Bragnan que trabaja en segundo plano no respondió. Un administrador puede mirar Salud.",
+      "arrived": "Ha llegado.",
+      "delivered": {
+        "push": "Entregada al servicio push.",
+        "email": "Enviada a {address}.",
+        "chat": "Enviada."
+      },
+      "unseen": "¿No ves nada? Tu ordenador o tu teléfono la oculta: mira sus ajustes de notificaciones y «No molestar».",
+      "unseenEmail": "¿No está el correo? Mira en la carpeta de spam.",
+      "reasons": {
+        "expired": "Este dispositivo ya no acepta notificaciones, así que se ha quitado. Vuelve a activarlas en él.",
+        "unauthorized": "El servicio push rechazó este servidor (respuesta {status}). Desactiva y vuelve a activar las notificaciones en ese dispositivo.",
+        "rejected": "El servicio push rechazó el mensaje (respuesta {status}).",
+        "serverError": "El servicio push tiene un problema (respuesta {status}). Inténtalo más tarde.",
+        "unreachable": "Este servidor no pudo llegar al servicio push. Comprueba su conexión a Internet y su cortafuegos.",
+        "rateLimited": "Demasiadas en la última hora. Inténtalo más tarde.",
+        "mailAccount": "El correo saliente del servidor no funciona. Un administrador puede probarlo en Administración, Correo saliente.",
+        "mailRefused": "El servidor de correo rechazó el mensaje para {address}.",
+        "window": "WhatsApp solo deja que Bragnan escriba en las 24 horas siguientes a tu último mensaje. Escríbele primero.",
+        "other": "No se pudo entregar."
+      }
     }
   },
   "automations": {
@@ -2667,8 +2822,10 @@
       "vault_keys": {
         "title": "Claves de la bóveda",
         "ok": "Todos los secretos usan la versión {key_version} de la clave maestra.",
-        "warning": "{outdated, plural, one {# secreto aún usa} other {# secretos aún usan}} una clave maestra antigua. Ejecuta «bragnan vault rotate» para volver a cifrarlos.",
-        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK."
+        "warning": "{outdated, plural, one {# secreto usa} other {# secretos usan}} todavía una clave maestra antigua. Vuelve a cifrarlos con la clave actual; se hace en segundo plano.",
+        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
+        "rotating": "{outdated, plural, one {# secreto se está} other {# secretos se están}} volviendo a cifrar con la versión {key_version} de la clave maestra, en segundo plano.",
+        "action": "Volver a cifrar ahora"
       },
       "admins_sign_in": {
         "title": "Acceso de administradores",
@@ -2692,18 +2849,26 @@
       },
       "backups": {
         "title": "Copias de seguridad",
-        "unknown": "Las copias se hacen fuera de Bragnan, así que no puede verlas. Asegúrate de que «make backup» o las copias de tu proveedor se ejecuten con regularidad, y prueba una restauración."
+        "unknown": "Las copias se hacen fuera de Bragnan, así que no puede verlas. Asegúrate de que «make backup» o las copias de tu proveedor se ejecuten con regularidad, y prueba una restauración.",
+        "ok": "{days, plural, =0 {La última copia es de hoy.} one {La última copia es de ayer.} other {La última copia es de hace # días.}}",
+        "old": "La última copia tiene {days} días. Haz una ahora y prográmalas cada noche.",
+        "never": "Aún no se ha hecho ninguna copia. Un disco perdido lo perdería todo.",
+        "failed": "La última copia falló. Mira sus mensajes en Administración, Servidor.",
+        "byHost": "Tu proveedor hace copias de este servidor. Prueba una restauración de vez en cuando.",
+        "action": "Abrir las copias"
       },
       "email": {
         "title": "Correo",
         "ok": "El envío de correo está configurado.",
-        "off": "El envío de correo no está configurado. Bragnan funciona sin él; define los ajustes BRAGNAN_SMTP_* para enviar correos."
+        "off": "Este servidor aún no tiene correo saliente, así que no puede enviar notificaciones por correo. Bragnan funciona sin él.",
+        "action": "Configurar el correo saliente"
       },
       "malware_scan": {
         "title": "Análisis antivirus",
         "ok": "El antivirus responde.",
         "warning": "El antivirus no responde en su dirección. Los archivos nuevos se marcan como no analizados mientras tanto.",
-        "off": "No hay antivirus configurado; los archivos nuevos se marcan como no analizados. Define BRAGNAN_CLAMAV_ADDR para usar ClamAV."
+        "off": "No hay ningún antivirus configurado; los archivos nuevos se marcan como no analizados.",
+        "action": "Configurar el antivirus"
       },
       "code_sandbox": {
         "title": "Sandbox de código",
@@ -2711,8 +2876,9 @@
         "container": "El código se ejecuta en contenedores estándar sin gVisor, porque BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Comparten el kernel del host: instale gVisor (install.sh install --sandbox) y quite esa línea.",
         "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
         "unreachable": "El controlador de la sandbox no responde en su dirección. No se puede ejecutar código hasta que responda.",
-        "off": "No hay ninguna sandbox de código configurada; el asistente no puede ejecutar código. Defina BRAGNAN_SANDBOX_URL para activarla.",
-        "browser": "Las herramientas de navegador están activadas, pero el controlador del sandbox no tiene navegador: define BRAGNAN_SANDBOX_BROWSER_IMAGE en el servicio sandbox."
+        "off": "No hay entorno aislado de código; el asistente no puede ejecutar código.",
+        "browser": "Las herramientas de navegador están activadas, pero el controlador del sandbox no tiene navegador: define BRAGNAN_SANDBOX_BROWSER_IMAGE en el servicio sandbox.",
+        "action": "Instalar el entorno aislado"
       },
       "single_sign_on": {
         "title": "Inicio de sesión único",
@@ -2730,10 +2896,11 @@
       "voice": {
         "title": "Servicio de voz",
         "ok": "La transcripción y las voces funcionan en este servidor ({stt} y {tts} instalados); el audio no sale de él.",
-        "off": "No hay servicio de voz en este servidor; cada persona usa la voz de su navegador o un proveedor de modelos. Define BRAGNAN_VOICE_URL para añadir uno.",
+        "off": "No hay servicio de voz en este servidor; se usa la voz del navegador o un proveedor de modelos.",
         "unreachable": "El servicio de voz no responde en su dirección. Mientras tanto, la voz pasa por el navegador o un proveedor.",
         "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Administración <arrow></arrow> Modelos de voz.",
-        "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño."
+        "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño.",
+        "actionOff": "Instalar el servicio de voz"
       }
     }
   },
@@ -2800,8 +2967,8 @@
     "title": "Actualizaciones",
     "current": "Esta instancia usa Bragnan {version}.",
     "checkNow": "Comprobar ahora",
-    "off": "La comprobación de actualizaciones está desactivada.",
-    "offHow": "Para enterarte de las nuevas versiones, define BRAGNAN_UPDATE_MANIFEST_URL y BRAGNAN_UPDATE_PUBLIC_KEY (la clave de firma de las versiones). Bragnan leerá la lista firmada de versiones cada seis horas. Nunca instala nada por sí mismo.",
+    "off": "La comprobación de actualizaciones no está configurada en este servidor.",
+    "offHow": "Las imágenes publicadas consultan por sí solas la lista firmada de versiones del proyecto. Esta se construyó sin ella, o BRAGNAN_UPDATE_MANIFEST_URL es off. Para seguir una lista, configura BRAGNAN_UPDATE_MANIFEST_URL y BRAGNAN_UPDATE_PUBLIC_KEY.",
     "available": "Bragnan {version} está disponible.",
     "upToDate": "Estás al día.",
     "never": "Aún no comprobado.",
@@ -2817,13 +2984,66 @@
     "noNotes": "No hay notas para esta versión.",
     "breaking": "Esta versión tiene cambios que debes revisar antes de actualizar. Lee primero las notas completas.",
     "howTitle": "Cómo actualizar",
-    "howIntro": "Bragnan nunca se actualiza solo. Con el despliegue Docker Compose:",
-    "stepBackup": "Haz una copia de seguridad y guárdala hasta que la nueva versión funcione bien:",
+    "howIntro": "Esta instalación no tiene gestor ni conexión a una plataforma: la actualización se hace en el servidor.",
+    "stepBackup": "Haz una copia y guárdala hasta que la nueva versión funcione bien.",
     "stepVersion": "En tu .env, indica la nueva versión ({version}):",
     "stepPull": "Descarga las imágenes y reinicia:",
     "stepCheck": "Abre Salud y comprueba que todo está OK.",
     "rollbackSafe": "Volver atrás es seguro: vuelve a poner BRAGNAN_VERSION={version} y reinicia.",
-    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: para volver a {version}, restaura la copia hecha antes (make restore) y vuelve a iniciar {version}."
+    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: para volver a {version}, restaura la copia hecha antes (make restore) y vuelve a iniciar {version}.",
+    "checkNowOff": "Activa primero la comprobación.",
+    "checksLabel": "Buscar nuevas versiones",
+    "checksHelp": "Cada seis horas, Bragnan lee la lista firmada de versiones. No se instala nada sin ti.",
+    "availableMany": "Bragnan {version} está disponible, {count} versiones después de la tuya. Lo que cambia cada una está abajo.",
+    "noBundle": "Esta versión no indica sus archivos de despliegue: actualízala a mano.",
+    "managerSilent": "El gestor no responde. Comprueba que su contenedor está en marcha.",
+    "managerBusy": "Hay otra tarea en curso. Espera a que termine.",
+    "updateTitle": "Actualizar a {version}",
+    "managerIntro": "El gestor hace una copia, actualiza, comprueba que la nueva versión responde y vuelve atrás si no.",
+    "updateNow": "Actualizar",
+    "managerSteps": "Bragnan {version} se comprueba con la lista firmada de versiones; después se hace una copia y se descarga y arranca la nueva versión.",
+    "stepInstaller": "Instalado con install.sh: ejecuta, en su carpeta,",
+    "otherwise": "Si no, con Docker Compose:",
+    "platform": {
+      "names": {
+        "coolify": "Coolify",
+        "dokploy": "Dokploy",
+        "openship": "OpenShip"
+      },
+      "title": "Bragnan en {platform}",
+      "connected": "Conectado a {name} en {address}.",
+      "notConnected": "Bragnan funciona en {platform}. Conéctalo para actualizar desde aquí.",
+      "test": "Probar",
+      "testOk": "La plataforma responde y acepta el token.",
+      "testFailed": "La prueba no funcionó: el motivo está en la página.",
+      "disconnect": "Desconectar",
+      "change": "Cambiar",
+      "connect": "Conectar",
+      "connectTitle": "Conectar a {platform}",
+      "how": {
+        "coolify": "En Coolify, activa el acceso a la API (Settings, Advanced) y crea un token con read, write y deploy, limitado al servicio Bragnan si tu versión lo permite (Keys & Tokens). Deja fuera root y read:sensitive.",
+        "dokploy": "En Dokploy (0.29 o posterior), invita a un miembro con acceso solo al proyecto y al servicio de Bragnan y a API/CLI, y crea una clave de API en el perfil de ese miembro.",
+        "openship": "En OpenShip, crea un token de acceso limitado al proyecto Bragnan, con read y write (Settings, Access tokens)."
+      },
+      "address": "Dirección del panel",
+      "addressHelp": "Cualquier página: solo se guarda la dirección del sitio.",
+      "token": "Token",
+      "tokenHelp": "Se guarda cifrado. Puede desplegar en la plataforma: solo los administradores pueden configurarlo.",
+      "tokenKept": "Déjalo vacío para conservar el token guardado (…{hint}).",
+      "resource": "Id de este despliegue en la plataforma",
+      "resourceHelp": "Solo si Bragnan no lo encuentra solo: está en la dirección de la página del despliegue.",
+      "password": "Tu contraseña",
+      "passwordHelp": "El token actúa en la plataforma, así que se vuelve a pedir tu contraseña.",
+      "testAndSave": "Probar y conectar",
+      "saved": "Bragnan está conectado a la plataforma.",
+      "intro": "{platform} despliega la nueva versión: descarga las imágenes y reinicia Bragnan.",
+      "connectFirst": "Conecta primero Bragnan a la plataforma, arriba.",
+      "running": "La plataforma está desplegando {version}…",
+      "succeeded": "Bragnan {version} está en marcha.",
+      "failed": "El último cambio no funcionó.",
+      "confirm": "{platform} desplegará Bragnan {version}. Bragnan se detiene uno o dos minutos mientras tanto.",
+      "backupFirst": "Haz antes una copia con las de la plataforma: la base de datos cambia con la nueva versión."
+    }
   },
   "apps": {
     "installed": {
@@ -3939,5 +4159,126 @@
       "cancelled": "Esta importación se canceló: no traerá nada más."
     },
     "platformInfo": "El asistente del que se importó esta conversación."
+  },
+  "outgoing": {
+    "title": "Correo saliente",
+    "intro": "La cuenta desde la que este servidor envía las notificaciones y los resúmenes diarios, para todos.",
+    "empty": "Aún no hay cuenta: las notificaciones no pueden salir por correo.",
+    "setUp": "Configurar",
+    "edit": "Editar",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar esta cuenta? Este servidor dejará de enviar correos.",
+    "test": "Enviar una prueba",
+    "sent": "Enviado a {address}. ¿No está en un minuto? Mira en la carpeta de spam.",
+    "notSent": "No enviado. {reason}",
+    "rejected": "El servidor rechazó el mensaje. ¿Puede la dirección del remitente enviar desde esta cuenta?",
+    "environment": "Definido por el servidor",
+    "environmentInfo": "Quien gestiona este servidor lo definió en su configuración (BRAGNAN_SMTP_*), que siempre manda. Cámbialo allí.",
+    "fromAddress": "Dirección del remitente",
+    "fromName": "Nombre del remitente",
+    "usernameHint": "Normalmente la dirección de correo. Vacío si el servidor no pide iniciar sesión.",
+    "keepPassword": "Déjala vacía para mantener la actual.",
+    "save": "Comprobar y guardar"
+  },
+  "server": {
+    "manager": {
+      "none": "Esta instalación no tiene gestor: estas partes se añaden con un comando en el servidor.",
+      "silent": "El gestor no responde. Comprueba que su contenedor está en marcha: ./install.sh status",
+      "busy": "Hay otra tarea en curso. Espera a que termine."
+    },
+    "parts": {
+      "title": "Partes opcionales",
+      "onPlatform": "{platform} ejecuta estos servicios. Activar o desactivar uno vuelve a desplegar Bragnan allí.",
+      "machine": "Este servidor tiene {memory} de memoria, {free} libre ahora, y {disk} libres en su disco.",
+      "needs": "Usa hasta {need} de memoria.",
+      "memory": "Usa hasta {need} de memoria; ahora hay {free} libres.",
+      "short": "Es más de lo que está libre: el servidor puede volverse lento o detener otros servicios.",
+      "running": "En marcha",
+      "stopped": "Detenido",
+      "install": "Instalar",
+      "remove": "Quitar",
+      "antivirus": {
+        "name": "Antivirus (ClamAV)",
+        "what": "Analiza cada archivo que se añade en busca de malware conocido.",
+        "removing": "Los archivos nuevos se marcarán como no analizados. Los ya analizados conservan su resultado."
+      },
+      "voice": {
+        "name": "Servicio de voz",
+        "what": "Voz a texto y voces en este servidor: el audio nunca sale de él.",
+        "removing": "Se usará en su lugar la voz del navegador o un proveedor de modelos. Los modelos de voz instalados se eliminan."
+      },
+      "sandbox": {
+        "name": "Entorno aislado de código",
+        "what": "Permite al asistente ejecutar código y un navegador, aislados del resto del servidor con gVisor.",
+        "removing": "El asistente ya no ejecutará código ni usará un navegador.",
+        "noGvisor": "gVisor no está en este servidor. Instálalo una vez con: ./install.sh install --sandbox"
+      },
+      "blocked": {
+        "old_template": "Bragnan se desplegó con una plantilla antigua: sustitúyela una vez para cambiar los servicios aquí.",
+        "custom_profiles": "Este despliegue tiene servicios propios. Cambia COMPOSE_PROFILES en la plataforma.",
+        "not_supported": "Esta plataforma no puede activar estos servicios.",
+        "not_connected": "Conecta primero Bragnan a la plataforma, en Administración, Actualizaciones."
+      },
+      "runningInfo": "Está instalado y responde.",
+      "stoppedInfo": "Está instalado pero no se está ejecutando. Salud explica por qué; reinstalarlo lo reinicia."
+    },
+    "backups": {
+      "title": "Copias de seguridad",
+      "intro": "La base de datos, los archivos y, cuando las copias están cifradas, la clave de la caja fuerte.",
+      "now": "Hacer copia ahora",
+      "busy": "Hay otra tarea en curso. Espera a que termine.",
+      "last": "Última copia: {time}, {size}.",
+      "encrypted": "Cifrada, con la clave de la caja fuerte.",
+      "plain": "Sin cifrar: guarda tú una copia de la clave de la caja fuerte (secrets/master.key).",
+      "never": "Aún no se ha hecho ninguna copia.",
+      "byHostNone": "Tu proveedor hace las copias: Bragnan no las ve.",
+      "failed": "El último intento falló, {time}.",
+      "byHand": "En el servidor:",
+      "nightly": "Copia cada noche",
+      "nightlyHelp": "A las 3:00, hora del servidor. Cada copia, nocturna o no, conserva las siete últimas (BACKUP_KEEP) y elimina las más antiguas.",
+      "nightlyNeedsManager": "Necesita el gestor, que esta instalación no tiene.",
+      "byHost": "Mi proveedor hace copias de este servidor",
+      "byHostHelp": "Salud deja entonces de pedir copias. Prueba una restauración de vez en cuando.",
+      "what": "La copia va a la carpeta backups de la instalación. Bragnan sigue funcionando mientras tanto."
+    },
+    "antivirus": {
+      "title": "Dirección del antivirus",
+      "intro": "Usa el antivirus instalado arriba, o un servidor ClamAV que ya tengas.",
+      "choose": "Usar un servidor ClamAV",
+      "turnOff": "Desactivar el análisis",
+      "turnedOff": "Los archivos nuevos ya no se analizan.",
+      "usingChosen": "Los archivos los analiza {address}, elegido aquí.",
+      "usingEnv": "Los archivos los analiza {address}, configurado en el servidor.",
+      "none": "Sin antivirus: los archivos nuevos se marcan como no analizados.",
+      "address": "Dirección del servidor ClamAV",
+      "addressHelp": "host:puerto de su clamd, accesible desde Bragnan. Normalmente el puerto 3310.",
+      "testAndSave": "Probar y guardar",
+      "saved": "El antivirus responde: los archivos nuevos los analiza él."
+    },
+    "job": {
+      "update": "Actualizar a {version}",
+      "backup": "Hacer copia ahora",
+      "install": "Instalar: {part}",
+      "uninstall": "Quitar: {part}",
+      "signInAgain": "Cierra sesión y vuelve a entrar primero: esto actúa sobre todo el servidor.",
+      "password": "Tu contraseña",
+      "passwordWhy": "Esto actúa sobre todo el servidor.",
+      "start": "Empezar",
+      "done": "Hecho.",
+      "failed": "No ha funcionado.",
+      "log": "Lo último que dijo el instalador",
+      "restartNote": "Bragnan se reinicia casi al final: esta página puede dejar de responder durante un minuto.",
+      "reload": "Recargar Bragnan",
+      "hide": "Ocultar (sigue)",
+      "close": "Cerrar",
+      "steps": {
+        "preparing": "Preparando…",
+        "verifying": "Comprobando la versión firmada y sus archivos",
+        "backing_up": "Haciendo la copia",
+        "downloading": "Descargando la nueva versión",
+        "starting": "Arrancándola y comprobando que responde",
+        "going_back": "No arrancó: volviendo a la versión anterior"
+      }
+    }
   }
 }

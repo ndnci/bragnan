@@ -730,6 +730,613 @@
         }
       }
     },
+    "/api/v1/admin/embeddings/models/{id}": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Installs a model of the catalog on this server, in the background (administrators). The files\ncome from the catalog's fixed addresses and are kept only when their checksums match. Asking\nagain while it downloads changes nothing.",
+        "operationId": "installEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Removes a model from this server (administrators), unless memory search is set to it.",
+        "operationId": "removeEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/embeddings/models/{id}/cancel": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Stops the installation of a model (administrators).",
+        "operationId": "cancelEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/outgoing-email": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "getOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Saves the account once its server answered and took the sign-in. A connection failure is\nanswered with field `server` and its code (`auth_failed`, `unreachable`, `tls`…).",
+        "operationId": "putOutgoingEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutgoingEmailInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Forgets the account: the instance sends no email any more.",
+        "operationId": "deleteOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/outgoing-email/test": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Sends a message to the administrator's own address, and says whether the server took it.",
+        "operationId": "testOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmailTest"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getPlatform",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "description": "Tests the address and the token, then saves them. Nothing is saved when the test fails.",
+        "operationId": "connectPlatform",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectPlatformRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "health"
+        ],
+        "description": "Forgets the address and the token. Delete the token on the platform too.",
+        "operationId": "disconnectPlatform",
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/change": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "description": "Asks the platform where the last change stands. It has succeeded once this server is the new one.",
+        "operationId": "getPlatformChange",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlatformChange"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/services": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "description": "Chooses the optional services on the platform and deploys. Follow it with getPlatformChange. Nothing happens when they are the ones that run.",
+        "operationId": "setPlatformServices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformServices"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/test": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "description": "Tests the saved connection; the outcome is in `connection.last_test_error`.",
+        "operationId": "testPlatform",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/update": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "description": "Sets the version on the platform and deploys it. Follow it with getPlatformChange: Bragnan restarts on the way, so requests fail for a moment.",
+        "operationId": "updateWithPlatform",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox": {
       "get": {
         "tags": [
@@ -839,6 +1446,239 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/server": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServer",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerInfo"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/server/antivirus": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "setAntivirus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AntivirusChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerInfo"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/server/backups": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "setBackupSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackupSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerInfo"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/server/jobs": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "startServerJob",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerJobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerJob"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/server/jobs/log": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerJobLog",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -1241,6 +2081,73 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/updates/checks": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "setUpdateChecks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateChecks"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatesDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/vault/rotate": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Re-encrypts, in the background, the secrets that still use an older master key (administrators).\nThe health center shows it running; asking again meanwhile changes nothing.",
+        "operationId": "rotateVaultKeys",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultRotationDto"
+                }
+              }
+            }
+          },
+          "403": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10204,7 +11111,7 @@
         "tags": [
           "notifications"
         ],
-        "summary": "Sends a high-priority test notification to oneself, through every channel that is on.",
+        "summary": "Sends a test notification to oneself, through every channel that can reach the caller; refused\nwhen none can (field `channels`, code `no_channel`). The worker delivers it right away:\n`getNotificationDeliveries` tells what happened.",
         "operationId": "sendTestNotification",
         "responses": {
           "201": {
@@ -10212,6 +11119,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TestSent"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -10238,6 +11154,49 @@
         ],
         "responses": {
           "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/deliveries": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "What became of one of the caller's notifications on each channel and device.",
+        "operationId": "getNotificationDeliveries",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationDelivery"
+                  }
+                }
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -17151,6 +18110,38 @@
           }
         }
       },
+      "AntivirusChoice": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`host:port` of an existing ClamAV daemon; `null` to scan nothing."
+          }
+        }
+      },
+      "AntivirusInfo": {
+        "type": "object",
+        "description": "The antivirus that checks uploaded files.",
+        "required": [
+          "chosen"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`host:port` of the ClamAV daemon in use, if any."
+          },
+          "chosen": {
+            "type": "boolean",
+            "description": "The address was chosen here (else it is the environment's, or none)."
+          }
+        }
+      },
       "ApiToken": {
         "type": "object",
         "required": [
@@ -18605,6 +19596,68 @@
           "manual"
         ]
       },
+      "BackupSettings": {
+        "type": "object",
+        "required": [
+          "nightly",
+          "by_host"
+        ],
+        "properties": {
+          "by_host": {
+            "type": "boolean"
+          },
+          "nightly": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BackupsInfo": {
+        "type": "object",
+        "description": "The last backups, as the backup scripts recorded them.",
+        "required": [
+          "nightly",
+          "by_host"
+        ],
+        "properties": {
+          "by_host": {
+            "type": "boolean",
+            "description": "The host makes the backups with its own tools."
+          },
+          "failed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The last attempt failed, after the last good one."
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Size of the last good backup, in bytes."
+          },
+          "last_encrypted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "nightly": {
+            "type": "boolean",
+            "description": "Back up every night (needs the manager)."
+          }
+        }
+      },
       "Benchmark": {
         "type": "object",
         "required": [
@@ -19169,7 +20222,7 @@
           },
           "email": {
             "type": "boolean",
-            "description": "The instance can send email (SMTP is configured)."
+            "description": "The instance can send email (an administrator set its outgoing email)."
           },
           "mobile_push": {
             "type": "boolean",
@@ -19487,6 +20540,37 @@
             ],
             "format": "uuid",
             "description": "Where to keep it (the personal workspace by default)."
+          }
+        }
+      },
+      "ConnectPlatformRequest": {
+        "type": "object",
+        "required": [
+          "address",
+          "password"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The address of the platform's dashboard. Any page of it works: only the scheme, the host\nand the port are kept."
+          },
+          "password": {
+            "type": "string",
+            "description": "The account password: the token acts on the platform."
+          },
+          "resource_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "This deployment's id on the platform, when Bragnan cannot find it by itself."
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "May be left out to keep the saved token, when the address stays the same."
           }
         }
       },
@@ -20126,6 +21210,54 @@
           }
         }
       },
+      "DeliveryOutcome": {
+        "type": "object",
+        "description": "What happened on one device, chat or mailbox.",
+        "required": [
+          "delivered"
+        ],
+        "properties": {
+          "delivered": {
+            "type": "boolean",
+            "description": "The service took the message: the push service, the mail server or the chat app."
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The device or chat, for a channel that has several."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its name, e.g. \"Firefox · Linux\" or \"Telegram\"."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not, as a stable code (`expired`, `unauthorized`, `unreachable`, `auth_failed`…)."
+          },
+          "removed": {
+            "type": "boolean",
+            "description": "The device was forgotten: notifications have to be turned on there again."
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The HTTP status a push service refused with.",
+            "minimum": 0
+          }
+        }
+      },
       "DependencyRequest": {
         "type": "object",
         "required": [
@@ -20273,7 +21405,14 @@
               "string",
               "null"
             ],
-            "description": "Why embeddings are unavailable."
+            "description": "The same, in English."
+          },
+          "reason_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why there is no model: `off`, `not_installed`, `engine`, `worker`, `incomplete`,\n`provider`, `remote_refused` or `failed`."
           }
         }
       },
@@ -20282,7 +21421,7 @@
         "required": [
           "mode",
           "allow_remote",
-          "installed",
+          "local",
           "state",
           "covered",
           "total"
@@ -20297,12 +21436,9 @@
             "format": "int64",
             "description": "Texts with a vector for the configured model, out of all texts."
           },
-          "installed": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Local models installed on the server."
+          "local": {
+            "$ref": "#/components/schemas/LocalModelsDto",
+            "description": "The models that run on this server."
           },
           "mode": {
             "type": "string",
@@ -22351,6 +23487,136 @@
           }
         }
       },
+      "LocalModelDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "languages",
+          "size",
+          "state",
+          "received",
+          "in_use"
+        ],
+        "properties": {
+          "assessment": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Assessment",
+                "description": "How well the machine runs it, when it is known."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last installation failed: `no_answer`, `source`, `interrupted`, `checksum`,\n`disk_full`, `disk`, `busy`, `stopped`, `unknown` or `other`."
+          },
+          "id": {
+            "type": "string"
+          },
+          "in_use": {
+            "type": "boolean",
+            "description": "Memory search is set to this model: it cannot be removed."
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Language codes, or `multi`."
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "memory_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Memory it takes while memory search uses it.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "received": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes received so far.",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Download size in bytes.",
+            "minimum": 0
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model's page."
+          },
+          "state": {
+            "type": "string",
+            "description": "`available`, `waiting`, `downloading`, `failed` or `installed`."
+          },
+          "tier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`recommended`, `small` or `precise`; nothing for a model installed by hand."
+          }
+        }
+      },
+      "LocalModelsDto": {
+        "type": "object",
+        "required": [
+          "engine",
+          "takes_next",
+          "models"
+        ],
+        "properties": {
+          "engine": {
+            "type": "string",
+            "description": "`ready`, or why this server cannot run models: `worker` (the worker is not running),\n`build` or `library` (this build lacks what they need)."
+          },
+          "machine": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ModelMachineDto",
+                "description": "The machine the models run on, when the worker has said it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelDto"
+            },
+            "description": "The catalog, and what an operator installed by hand."
+          },
+          "takes_next": {
+            "type": "boolean",
+            "description": "Memory search has no model: the next one installed is used at once."
+          }
+        }
+      },
       "LocalStatus": {
         "type": "object",
         "required": [
@@ -23557,6 +24823,34 @@
           }
         }
       },
+      "ModelMachineDto": {
+        "type": "object",
+        "required": [
+          "cores",
+          "memory_mb"
+        ],
+        "properties": {
+          "cores": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "disk_free_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Free space for models, when it can be read.",
+            "minimum": 0
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "ModelProfilesDto": {
         "type": "object",
         "required": [
@@ -24047,6 +25341,38 @@
           }
         }
       },
+      "NotificationDelivery": {
+        "type": "object",
+        "description": "One channel of a notification.",
+        "required": [
+          "channel",
+          "status",
+          "outcomes"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "`push`, `email` or `chat`."
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryOutcome"
+            }
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed or was skipped, when that is about the whole channel."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `digest`, `sent`, `failed` or `skipped`."
+          }
+        }
+      },
       "NotificationKindChannels": {
         "type": "object",
         "description": "Overrides for one kind; a missing value means \"on\".",
@@ -24070,6 +25396,36 @@
             ]
           }
         }
+      },
+      "NotificationReach": {
+        "type": "object",
+        "required": [
+          "push",
+          "email",
+          "chat"
+        ],
+        "properties": {
+          "chat": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          },
+          "email": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          },
+          "push": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          }
+        }
+      },
+      "NotificationReadiness": {
+        "type": "string",
+        "description": "Whether a channel can reach the person, or what is missing.",
+        "enum": [
+          "ready",
+          "off",
+          "no_device",
+          "no_chat",
+          "not_configured"
+        ]
       },
       "NotificationSettings": {
         "type": "object",
@@ -24135,15 +25491,25 @@
         "required": [
           "settings",
           "available",
+          "reach",
+          "email_address",
           "push_public_key"
         ],
         "properties": {
           "available": {
             "$ref": "#/components/schemas/ChannelAvailability"
           },
+          "email_address": {
+            "type": "string",
+            "description": "Where their email goes: the address they sign in with."
+          },
           "push_public_key": {
             "type": "string",
             "description": "The instance's VAPID public key (base64url), for `PushManager.subscribe`."
+          },
+          "reach": {
+            "$ref": "#/components/schemas/NotificationReach",
+            "description": "What can reach the person right now with the saved settings, and what is missing."
           },
           "settings": {
             "$ref": "#/components/schemas/NotificationSettings"
@@ -24326,6 +25692,158 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
+          }
+        }
+      },
+      "OutgoingEmail": {
+        "type": "object",
+        "required": [
+          "test_address"
+        ],
+        "properties": {
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutgoingEmailAccount",
+                "description": "`None`: the instance cannot send email."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "test_address": {
+            "type": "string",
+            "description": "Where the test goes: the administrator's own address."
+          }
+        }
+      },
+      "OutgoingEmailAccount": {
+        "type": "object",
+        "description": "The account in use, without its password.",
+        "required": [
+          "source",
+          "host",
+          "port",
+          "security",
+          "from_address"
+        ],
+        "properties": {
+          "from_address": {
+            "type": "string"
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "security": {
+            "type": "string",
+            "description": "`tls`, `starttls` or `none`."
+          },
+          "source": {
+            "$ref": "#/components/schemas/OutgoingEmailSource",
+            "description": "`environment`: set by whoever runs the server, read-only here."
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`None`: the server asks for no sign-in."
+          }
+        }
+      },
+      "OutgoingEmailInput": {
+        "type": "object",
+        "required": [
+          "host",
+          "port",
+          "security",
+          "from_address"
+        ],
+        "properties": {
+          "from_address": {
+            "type": "string"
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`None` keeps the current one, for the same server and user name only."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "security": {
+            "type": "string",
+            "description": "`tls`, `starttls`, or `none` for a server of the local network the operator allowed."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty: the server asks for no sign-in."
+          }
+        }
+      },
+      "OutgoingEmailSource": {
+        "type": "string",
+        "description": "Where the account in use comes from.",
+        "enum": [
+          "environment",
+          "app"
+        ]
+      },
+      "OutgoingEmailTest": {
+        "type": "object",
+        "required": [
+          "sent",
+          "address"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not (`auth_failed`, `unreachable`, `tls`, `rejected`, `not_allowed`…)."
+          },
+          "sent": {
+            "type": "boolean",
+            "description": "The mail server took the message for this address."
           }
         }
       },
@@ -24712,6 +26230,205 @@
           "claude_code",
           "chatgpt"
         ]
+      },
+      "PlatformChange": {
+        "type": "object",
+        "description": "The last change Bragnan asked the platform for.",
+        "required": [
+          "kind",
+          "target",
+          "state",
+          "requested_at"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, or why its state cannot be read now: a code of the platform connection, or\n`deployment_failed` (the platform's own log says why), `not_applied` (the platform\nfinished, but this server did not change), `timed_out`."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PlatformChangeKind"
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/PlatformChangeState"
+          },
+          "target": {
+            "type": "string",
+            "description": "The version, or the optional services with commas between them (empty: none)."
+          }
+        }
+      },
+      "PlatformChangeKind": {
+        "type": "string",
+        "enum": [
+          "update",
+          "services"
+        ]
+      },
+      "PlatformChangeState": {
+        "type": "string",
+        "enum": [
+          "running",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "PlatformConnection": {
+        "type": "object",
+        "description": "The connection as administrators see it: never its token.",
+        "required": [
+          "address",
+          "resource_id",
+          "resource_name"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "last_test_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_test_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last test failed; absent when it went well."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "This deployment on the platform, and the name it has there."
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "token_hint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The token's last characters."
+          }
+        }
+      },
+      "PlatformServices": {
+        "type": "object",
+        "description": "Which optional services run, or should run.",
+        "required": [
+          "antivirus",
+          "voice"
+        ],
+        "properties": {
+          "antivirus": {
+            "type": "boolean",
+            "description": "ClamAV, which checks every file added."
+          },
+          "voice": {
+            "type": "boolean",
+            "description": "Speech on this server."
+          }
+        }
+      },
+      "PlatformSettings": {
+        "type": "object",
+        "description": "The platform this instance runs on, what Bragnan can do through it, and the connection.",
+        "required": [
+          "current_version",
+          "services",
+          "stops_services"
+        ],
+        "properties": {
+          "change": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformChange",
+                "description": "The last change asked for through the platform."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "connection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformConnection",
+                "description": "Absent until an administrator connects the platform."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_version": {
+            "type": "string"
+          },
+          "known_resource_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "This deployment's id when the platform gave it: no need to ask for it."
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing\nelse here applies."
+          },
+          "services": {
+            "$ref": "#/components/schemas/PlatformServices",
+            "description": "The optional services that are on now."
+          },
+          "services_blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why optional services cannot be changed here: `old_template`, `custom_profiles` (somebody\nadded profiles to `COMPOSE_PROFILES`) or `not_supported` (OpenShip). Absent when they can."
+          },
+          "stops_services": {
+            "type": "boolean",
+            "description": "Whether turning a service off also stops its container. Dokploy leaves it running, unused,\nuntil somebody stops the deployment there."
+          },
+          "update_blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the platform cannot update Bragnan for you: `old_template` (deployed with a template\nwithout `BRAGNAN_VERSION`, or with the all-in-one image). Absent when it can."
+          }
+        }
+      },
+      "PlatformUpdateRequest": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "One of the releases of `getUpdates`."
+          }
+        }
       },
       "PriceDto": {
         "type": "object",
@@ -25214,6 +26931,13 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "fingerprint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first 32 hexadecimal digits of the SHA-256 of a browser's endpoint, so that a browser\nrecognizes itself; none for a phone."
           },
           "id": {
             "type": "string",
@@ -26063,6 +27787,17 @@
           "breaking": {
             "type": "boolean"
           },
+          "bundle": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ReleaseBundle",
+                "description": "The installer bundle of this version: what the manager downloads to update."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "channel": {
             "type": "string"
           },
@@ -26101,6 +27836,21 @@
             ]
           },
           "version": {
+            "type": "string"
+          }
+        }
+      },
+      "ReleaseBundle": {
+        "type": "object",
+        "required": [
+          "url",
+          "sha256"
+        ],
+        "properties": {
+          "sha256": {
+            "type": "string"
+          },
+          "url": {
             "type": "string"
           }
         }
@@ -26814,6 +28564,288 @@
           "login",
           "note"
         ]
+      },
+      "ServerAction": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Moves to a newer version of the signed release list, after a backup.",
+            "required": [
+              "version",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "update"
+                ]
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Backs up the database, the files and, when backups are encrypted, the vault key.",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "backup"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "component",
+              "kind"
+            ],
+            "properties": {
+              "component": {
+                "$ref": "#/components/schemas/ServerComponent"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "install"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "component",
+              "kind"
+            ],
+            "properties": {
+              "component": {
+                "$ref": "#/components/schemas/ServerComponent"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "uninstall"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "Everything the manager can do."
+      },
+      "ServerComponent": {
+        "type": "string",
+        "description": "Optional parts of an install, turned on and off with a click.",
+        "enum": [
+          "antivirus",
+          "voice",
+          "sandbox"
+        ]
+      },
+      "ServerComponentStatus": {
+        "type": "object",
+        "description": "Where an optional part stands.",
+        "required": [
+          "component",
+          "installed",
+          "running"
+        ],
+        "properties": {
+          "component": {
+            "$ref": "#/components/schemas/ServerComponent"
+          },
+          "installed": {
+            "type": "boolean"
+          },
+          "running": {
+            "type": "boolean",
+            "description": "Its container runs (and is healthy, when it says so)."
+          }
+        }
+      },
+      "ServerInfo": {
+        "type": "object",
+        "required": [
+          "manager",
+          "needs_password",
+          "has_password",
+          "backups",
+          "antivirus"
+        ],
+        "properties": {
+          "antivirus": {
+            "$ref": "#/components/schemas/AntivirusInfo"
+          },
+          "backups": {
+            "$ref": "#/components/schemas/BackupsInfo"
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "manager": {
+            "type": "boolean",
+            "description": "The installer set up the manager, so the buttons below can work."
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Actions need the password typed again (the sign-in is not recent). Accounts without a\npassword sign in again instead."
+          },
+          "status": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerStatus",
+                "description": "What the manager sees; `None` when it is not set up or does not answer."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ServerJob": {
+        "type": "object",
+        "description": "One job, as kept in the install's `manager` folder.",
+        "required": [
+          "id",
+          "action",
+          "state",
+          "step",
+          "started_at"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ServerAction"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, in one line (what the installer said last)."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ServerJobState"
+          },
+          "step": {
+            "$ref": "#/components/schemas/ServerJobStep"
+          }
+        }
+      },
+      "ServerJobRequest": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ServerAction"
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The administrator's password, when their sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
+      "ServerJobState": {
+        "type": "string",
+        "enum": [
+          "running",
+          "done",
+          "failed"
+        ]
+      },
+      "ServerJobStep": {
+        "type": "string",
+        "description": "What a job is doing, or was doing when it stopped.",
+        "enum": [
+          "preparing",
+          "verifying",
+          "backing_up",
+          "downloading",
+          "starting",
+          "going_back"
+        ]
+      },
+      "ServerStatus": {
+        "type": "object",
+        "description": "What the manager sees of the machine and the install.",
+        "required": [
+          "components",
+          "memory_bytes",
+          "memory_available_bytes",
+          "disk_free_bytes",
+          "gvisor",
+          "backups_encrypted"
+        ],
+        "properties": {
+          "backups_encrypted": {
+            "type": "boolean",
+            "description": "Backups are encrypted, with the vault key inside."
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerComponentStatus"
+            }
+          },
+          "disk_free_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "gvisor": {
+            "type": "boolean",
+            "description": "gVisor is on the machine, so the code sandbox can be installed."
+          },
+          "job": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerJob",
+                "description": "The job that runs, or the last one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_available_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Memory of the machine, and what is free on the disk of the install, in bytes.",
+            "minimum": 0
+          }
+        }
       },
       "SessionDto": {
         "type": "object",
@@ -28204,14 +30236,21 @@
       },
       "TestSent": {
         "type": "object",
+        "required": [
+          "id",
+          "deliveries"
+        ],
         "properties": {
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotificationDelivery"
+            },
+            "description": "The channels it goes through, waiting for the worker."
+          },
           "id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "description": "`None` when a test was already sent this minute."
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -28392,6 +30431,17 @@
           "recovery_codes_left": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "UpdateChecks": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean"
           }
         }
       },
@@ -28674,6 +30724,8 @@
         "type": "object",
         "required": [
           "enabled",
+          "checks_on",
+          "manager",
           "current_version",
           "releases"
         ],
@@ -28691,12 +30743,16 @@
             ],
             "format": "date-time"
           },
+          "checks_on": {
+            "type": "boolean",
+            "description": "The administrators' switch: checks run every six hours while it is on."
+          },
           "current_version": {
             "type": "string"
           },
           "enabled": {
             "type": "boolean",
-            "description": "Whether update checks are set up (`BRAGNAN_UPDATE_MANIFEST_URL`)."
+            "description": "Whether this build knows where to check (a release list and its key, built in or set)."
           },
           "error": {
             "type": [
@@ -28704,6 +30760,10 @@
               "null"
             ],
             "description": "Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`."
+          },
+          "manager": {
+            "type": "boolean",
+            "description": "The manager can install an update here (an install made by install.sh)."
           },
           "releases": {
             "type": "array",
@@ -29438,6 +31498,18 @@
           "purpose": {
             "type": "string",
             "description": "`reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history."
+          }
+        }
+      },
+      "VaultRotationDto": {
+        "type": "object",
+        "required": [
+          "queued"
+        ],
+        "properties": {
+          "queued": {
+            "type": "boolean",
+            "description": "A new re-encryption was queued; false when one was already queued or running."
           }
         }
       },

@@ -14,13 +14,19 @@ self.addEventListener("push", (event) => {
   const title = typeof data.title === "string" && data.title ? data.title : "Bragnan";
   const url = typeof data.url === "string" ? data.url : "/";
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body: typeof data.body === "string" ? data.body : undefined,
-      tag: typeof data.tag === "string" ? data.tag : undefined,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/badge-96.png",
-      data: { url },
-    }),
+    (async () => {
+      await self.registration.showNotification(title, {
+        body: typeof data.body === "string" ? data.body : undefined,
+        tag: typeof data.tag === "string" ? data.tag : undefined,
+        icon: "/icons/icon-192.png",
+        badge: "/icons/badge-96.png",
+        data: { url },
+      });
+      // An open page that just sent a test can say that it came all the way.
+      if (typeof data.id !== "string") return;
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) client.postMessage({ type: "bragnan:push", id: data.id });
+    })(),
   );
 });
 

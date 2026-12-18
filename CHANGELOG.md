@@ -35,6 +35,23 @@ its Conventional Commits.
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
 
+### Memory search
+- **Install a model on your server with one button.** Administration → Memory search lists three
+  models (multilingual recommended, a light English one, a precise one), rated for your server.
+  The confirmation says the size, where the files come from and the licence; the worker downloads
+  them, checks each file and shows its progress. The first model is used at once; switching
+  re-indexes in the background while search keeps working. Failures are explained, a retry keeps
+  what already arrived, and a model in use cannot be removed (ADR-0062).
+- The published server image can run these models on amd64 and arm64: no feature to build, no
+  library to install, no command to type. The model runs once, in the worker; the API asks it for
+  the meaning of each search.
+- `bragnan embeddings install` downloads a model of the same list with the same checks, and
+  `bragnan embeddings remove` removes one.
+
+### Health
+- Secrets that still use an older master key are re-encrypted with a button in the health center,
+  instead of `bragnan vault rotate`.
+
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
@@ -52,6 +69,47 @@ its Conventional Commits.
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.
 - Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
+
+### Server and updates
+- **Update from the app.** Installs made with `install.sh` get a manager, a small service that
+  updates, backs up and adds or removes the antivirus, the voice service and the code sandbox when
+  an administrator clicks. It checks every version against the signed release list itself, backs up
+  first, and goes back to the previous version when the new one does not start (ADR-0063).
+  `--no-manager` leaves it out.
+- **Update checks are on by default** in published images, which know the project's signed release
+  list. Administrators can switch them off in **Administration → Updates**, which shows what each
+  newer version changes.
+- **Administration → Server**: the optional parts, the last backup with **Back up now** and a nightly
+  backup, and the address of a ClamAV server you already run, tested before it is kept.
+- Health says how old the last backup is, and each item that needs a fix has a button to the page
+  that fixes it. `make backup` and the all-in-one image record their backups too.
+- Releases publish `releases.json`, signed, with the notes of every version and the digests of its
+  images.
+- **The code sandbox is part of a first install** with `install.sh` (`--no-sandbox` leaves it out),
+  and runs in `make dev-vm` and `make try`, with gVisor.
+
+### Coolify, Dokploy and OpenShip
+- The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
+  update is a changed variable and a deployment. **If you deployed with an older template, replace
+  it once** (see `docs/operations/platforms.md`).
+- Bragnan knows when it runs on one of these platforms. An administrator can connect it with the
+  platform's address and a token, and Bragnan then updates itself to the releases of the signed
+  list through the platform (ADR-0064).
+- The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
+  templates, chosen with `COMPOSE_PROFILES`.
+
+### Notifications
+- **Send a test** tells the truth: it is off, with the reason, when nothing is turned on; otherwise
+  it goes out at once and shows the result for each browser, phone, chat and email address. You can
+  send another one right away (ADR-0061).
+- Set the account Bragnan sends email from in **Administration → Outgoing email**, with a test and
+  without a restart. `BRAGNAN_SMTP_*` still works and wins.
+- The notifications page says that its settings are yours alone and which address email goes to, and
+  leads an administrator to the outgoing email when it is missing.
+- Fixed: push services could refuse every message of an instance on `localhost` or without HTTPS,
+  because the contact they were given was not one they accept. Set `BRAGNAN_PUSH_CONTACT` to give
+  yours.
+- Fixed: turning notifications on again in a browser could keep an address that no longer worked.
 
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.

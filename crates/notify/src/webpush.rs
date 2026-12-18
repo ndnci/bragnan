@@ -184,23 +184,24 @@ pub struct Message<'a> {
     pub ttl_secs: u32,
 }
 
-/// Sends one encrypted message. `policy` is `PublicOnly` in production; tests use a local server.
-pub async fn send(vapid: &Vapid, contact: &str, policy: Policy, m: &Message<'_>) -> Outcome {
+/// Sends one encrypted message; returns what happened and the status the push service answered
+/// with. `policy` is `PublicOnly` in production; tests use a local server.
+pub async fn send(vapid: &Vapid, contact: &str, policy: Policy, m: &Message<'_>) -> (Outcome, Option<u16>) {
     let Ok(url) = bragnan_net::validate_url(m.endpoint) else {
-        return Outcome::Failed("invalid_endpoint");
+        return (Outcome::Failed("invalid_endpoint"), None);
     };
     let audience = url.origin().ascii_serialization();
     let Ok(body) = encrypt(m.p256dh, m.auth, m.payload) else {
-        return Outcome::Failed("encryption");
+        return (Outcome::Failed("encryption"), None);
     };
     let now = time::OffsetDateTime::now_utc().unix_timestamp();
     let Ok(authorization) = vapid.authorization(&audience, contact, now) else {
-        return Outcome::Failed("signature");
+        return (Outcome::Failed("signature"), None);
     };
     let client = match bragnan_net::client_for(&url, policy, Duration::from_secs(15)).await {
         Ok(c) => c,
-        Err(bragnan_net::NetError::Unresolvable) => return Outcome::Retry("unresolvable"),
-        Err(_) => return Outcome::Failed("forbidden_endpoint"),
+        Err(bragnan_net::NetError::Unresolvable) => return (Outcome::Retry("unreachable"), None),
+        Err(_) => return (Outcome::Failed("forbidden_endpoint"), None),
     };
     let urgency = match m.urgency {
         Urgency::Low => "low",
@@ -219,8 +220,25 @@ pub async fn send(vapid: &Vapid, contact: &str, policy: Policy, m: &Message<'_>)
         req = req.header("Topic", t.as_str());
     }
     match req.send().await {
-        Ok(r) => classify(r.status()),
-        Err(_) => Outcome::Retry("network"),
+        Ok(r) => {
+            let status = r.status();
+            if !status.is_success() {
+                // Apple names the problem with the request; nothing personal is in it.
+                let problem = r.json::<serde_json::Value>().await.ok();
+                let problem = problem
+                    .as_ref()
+                    .and_then(|p| p["reason"].as_str())
+                    .filter(|p| p.len() <= 60 && p.chars().all(|c| c.is_ascii_alphanumeric()));
+                tracing::warn!(
+                    service = audience,
+                    status = status.as_u16(),
+                    problem,
+                    "push service refused a message"
+                );
+            }
+            (classify(status), Some(status.as_u16()))
+        }
+        Err(_) => (Outcome::Retry("unreachable"), None),
     }
 }
 
