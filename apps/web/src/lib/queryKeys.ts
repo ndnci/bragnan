@@ -10,6 +10,7 @@ export const keys = {
 export const providerKeys = {
   list: ["providers"] as const,
   catalog: ["providers", "catalog"] as const,
+  subscriptions: ["providers", "subscriptions"] as const,
   sharing: (id: string) => ["providers", "sharing", id] as const,
 };
 

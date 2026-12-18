@@ -42,6 +42,8 @@ const config: NextConfig = {
       { source: "/healthz", destination: `${apiUrl}/healthz` },
       { source: "/readyz", destination: `${apiUrl}/readyz` },
       { source: "/.well-known/bragnan", destination: `${apiUrl}/.well-known/bragnan` },
+      // OpenAI sends a ChatGPT sign-in back to http://127.0.0.1:<this port>/auth/callback (ADR-0070).
+      { source: "/auth/callback", destination: `${apiUrl}/api/v1/providers/chatgpt/callback` },
     ];
   },
   async headers() {

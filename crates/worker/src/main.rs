@@ -75,6 +75,8 @@ async fn serve() -> anyhow::Result<()> {
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
     let oauth = bragnan_oauth::Clients::from_config(&cfg);
+    // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
+    bragnan_agent::providers::set_sign_in_clients(oauth.clone());
     let mail_settings = bragnan_mail::Settings {
         private_hosts: cfg.mail_private_hosts.clone(),
         oauth: oauth.clone(),

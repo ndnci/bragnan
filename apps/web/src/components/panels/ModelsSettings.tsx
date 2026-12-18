@@ -1,8 +1,8 @@
 "use client";
 
-import { Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
+import { IconExternalLink, IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
@@ -13,6 +13,8 @@ import {
   useProviderCatalog,
   useProviders,
   useRefreshModels,
+  useStartChatgptSignIn,
+  useSubscriptions,
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
@@ -22,6 +24,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProfileSettings } from "./ProfileSettings";
 import { ProviderSharing } from "./ProviderSharing";
+import { Subscriptions } from "./Subscriptions";
 import { PanelSkeleton, useNotify } from "./ui";
 
 type Provider = Schemas["ProviderDto"];
@@ -75,6 +78,7 @@ export function ModelsSettings() {
           }
         />
       )}
+      <Subscriptions />
       {all.length > 0 && <ProfileSettings />}
     </div>
   );
@@ -267,7 +271,13 @@ function ProviderCard({
         )}
         {!p.managed && manage && (
           <span className="ml-auto text-xs text-muted">
-            {p.has_key ? t("keyHint", { hint: p.key_hint ?? "" }) : entry?.requires_key ? t("noKey") : null}
+            {p.connection
+              ? p.connection.account && t("subs.card.account", { email: p.connection.account })
+              : p.has_key
+                ? t("keyHint", { hint: p.key_hint ?? "" })
+                : entry?.requires_key
+                  ? t("noKey")
+                  : null}
           </span>
         )}
       </div>
@@ -351,13 +361,14 @@ function ProviderCard({
               {t("test")}
             </Button>
           </div>
+          {p.kind === "chatgpt" && <PlanStatus provider={p} />}
           <div className="flex flex-wrap items-center gap-3">
             <Switch
               label={t("enabled")}
               checked={p.enabled}
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
-            {isAdmin && <ProviderSharing provider={p} />}
+            {isAdmin && !p.connection && <ProviderSharing provider={p} />}
             {!p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
                 {t("makeDefault")}
@@ -386,7 +397,13 @@ function ProviderCard({
                 remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) });
               }}
             >
-              {confirm ? t("confirmDelete") : t("delete")}
+              {p.connection
+                ? confirm
+                  ? t("subs.card.confirmDisconnect")
+                  : t("subs.card.disconnect")
+                : confirm
+                  ? t("confirmDelete")
+                  : t("delete")}
             </Button>
           </div>
           <FormModal
@@ -400,6 +417,57 @@ function ProviderCard({
         </div>
       )}
     </li>
+  );
+}
+
+/**
+ * A provider that answers with a ChatGPT plan: where its usage is seen, and a new sign-in when
+ * OpenAI no longer accepts the last one.
+ */
+function PlanStatus({ provider: p }: { provider: Provider }) {
+  const t = useTranslations("settings.models.subs");
+  const subs = useSubscriptions();
+  const start = useStartChatgptSignIn();
+  const notify = useNotify();
+  const account = subs.data?.chatgpt.accounts.find((a) => a.email && a.email === p.connection?.account);
+  const lost = p.connection && p.connection.status !== "active";
+  return (
+    <div className="-mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+      {lost ? (
+        <p role="status" className="m-0 flex-1 basis-64 text-danger">
+          {t("card.signInAgainWhy")}
+        </p>
+      ) : (
+        <p className="m-0 text-muted">{t("card.using")}</p>
+      )}
+      {lost && (
+        <Button
+          size="compact-sm"
+          variant="light"
+          loading={start.isPending}
+          onClick={() =>
+            start.mutate(account?.id ?? null, {
+              onSuccess: (r) => window.location.assign(r.url),
+              onError: notify.error,
+            })
+          }
+        >
+          {t("card.signInAgain")}
+        </Button>
+      )}
+      {subs.data && (
+        <Anchor
+          href={subs.data.chatgpt.usage_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          size="xs"
+          className="inline-flex items-center gap-1"
+        >
+          {t("card.manageUsage")}
+          <IconExternalLink size={12} aria-hidden="true" />
+        </Anchor>
+      )}
+    </div>
   );
 }
 
@@ -496,11 +564,13 @@ function AddProvider({
       <Select
         label={t("provider")}
         placeholder={t("providerPlaceholder")}
-        data={catalog.map((c) => ({
-          value: c.kind,
-          label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
-          disabled: Boolean(c.unavailable),
-        }))}
+        data={catalog
+          .filter((c) => c.sign_in !== "chatgpt")
+          .map((c) => ({
+            value: c.kind,
+            label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
+            disabled: Boolean(c.unavailable),
+          }))}
         value={kind}
         onChange={(v) => {
           setKind(v);

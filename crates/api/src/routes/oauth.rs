@@ -170,6 +170,8 @@ async fn finish(state: &AppState, scope: Scope, c: &Completed) -> (&'static str,
                 Err(code) => code,
             },
         ),
+        // Model sign-ins come back to their own routes (`routes::subscriptions`), never here.
+        Purpose::Model => ("connections", Failure::Expired.code().into()),
     }
 }
 

@@ -390,6 +390,13 @@ use crate::{error, routes};
         routes::providers::sharing,
         routes::providers::delete,
         routes::providers::refresh_models,
+        routes::subscriptions::info,
+        routes::subscriptions::chatgpt_start,
+        routes::subscriptions::chatgpt_callback,
+        routes::subscriptions::chatgpt_finish,
+        routes::subscriptions::openrouter_start,
+        routes::subscriptions::openrouter_callback,
+        routes::subscriptions::openrouter_finish,
     ),
     components(schemas(error::Problem, error::ProblemField, bragnan_agent::activity::Filter)),
     tags(

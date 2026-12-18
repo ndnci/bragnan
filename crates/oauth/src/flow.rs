@@ -111,7 +111,7 @@ pub async fn begin(
             let app = clients.app(p).ok_or(Failure::NotConfigured)?;
             let scopes = match start.purpose {
                 Purpose::Mail => mail_scopes(p).0.iter().map(|s| (*s).to_owned()).collect(),
-                Purpose::Mcp => Vec::new(),
+                Purpose::Mcp | Purpose::Model => Vec::new(),
             };
             (app.auth_url.clone(), app.client_id.clone(), scopes, None, None)
         }
@@ -227,6 +227,7 @@ pub async fn complete(
     let row: Option<AttemptRow> = sqlx::query_as(
         "UPDATE oauth_attempts SET consumed_at = now()
          WHERE state_hash = $1 AND consumed_at IS NULL AND expires_at > now()
+           AND provider IN ('google', 'microsoft', 'mcp')
          RETURNING id, provider, purpose, target_id, context, key_version, wrapped_dek, ciphertext",
     )
     .bind(token::hash_token(state))
@@ -329,6 +330,7 @@ pub async fn complete(
         access_token: t.access_token.clone(),
         refresh_token: t.refresh_token.clone(),
         client_secret: secrets.client_secret.clone(),
+        id_token: None,
     };
 
     let mut tx = db.scoped(scope).await.map_err(|_| Failure::Expired)?;
@@ -423,4 +425,120 @@ pub async fn complete(
         extra: ctx.extra,
         renewed: existing.is_some(),
     })
+}
+
+/// An attempt recorded by another sign-in of this crate ([`crate::chatgpt`], [`crate::openrouter`]).
+pub(crate) struct Attempt {
+    pub id: Uuid,
+    pub context: Value,
+    /// What was sealed with it, opened.
+    pub secrets: Zeroizing<Vec<u8>>,
+}
+
+/// Records an attempt of `provider` for `purpose`, its `secrets` sealed; returns the plaintext
+/// `state` (only its hash is stored).
+pub(crate) async fn record(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    provider: Provider,
+    purpose: Purpose,
+    context: &Value,
+    secrets: &[u8],
+) -> Result<String, Error> {
+    let state = token::issue(STATE_PREFIX);
+    let id = bragnan_core::ids::new_id();
+    let sealed = env.seal(scope.tenant_id, id, ATTEMPT_PURPOSE, secrets)?;
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("DELETE FROM oauth_attempts WHERE expires_at < now()")
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let open: i64 = sqlx::query_scalar("SELECT count(*) FROM oauth_attempts WHERE consumed_at IS NULL")
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    if open >= MAX_OPEN_ATTEMPTS {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many sign-ins in progress. Try again in a few minutes.",
+        ));
+    }
+    sqlx::query(
+        "INSERT INTO oauth_attempts (id, tenant_id, user_id, state_hash, provider, purpose, target_id, context,
+                                     key_version, wrapped_dek, ciphertext, expires_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&state.hash)
+    .bind(provider.as_str())
+    .bind(purpose.as_str())
+    .bind(None::<Uuid>)
+    .bind(sqlx::types::Json(context))
+    .bind(sealed.key_version as i32)
+    .bind(&sealed.wrapped_dek)
+    .bind(&sealed.ciphertext)
+    .bind(OffsetDateTime::now_utc() + ATTEMPT_TTL)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(state.plaintext.expose().clone())
+}
+
+/// An attempt as stored: id, context, and its sealed secrets (key version, wrapped key, text).
+type SealedAttempt = (Uuid, sqlx::types::Json<Value>, i32, Vec<u8>, Vec<u8>);
+
+/// Consumes the attempt of `provider` that `state` names, in the scope of the person who comes
+/// back: unknown, used, expired, another person's or another provider's attempts are all
+/// [`Failure::Expired`]. Single use: consumed before anything else, even if the rest fails.
+pub(crate) async fn consume(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    provider: Provider,
+    state: &str,
+) -> Result<Attempt, Failure> {
+    if state.is_empty() || state.len() > 200 {
+        return Err(Failure::Expired);
+    }
+    let mut tx = db.scoped(scope).await.map_err(|_| Failure::Expired)?;
+    let row: Option<SealedAttempt> = sqlx::query_as(
+        "UPDATE oauth_attempts SET consumed_at = now()
+         WHERE state_hash = $1 AND provider = $2 AND consumed_at IS NULL AND expires_at > now()
+         RETURNING id, context, key_version, wrapped_dek, ciphertext",
+    )
+    .bind(token::hash_token(state))
+    .bind(provider.as_str())
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(|_| Failure::Expired)?;
+    tx.commit().await.map_err(|_| Failure::Expired)?;
+    let (id, context, v, dek, ct) = row.ok_or(Failure::Expired)?;
+    let secrets = env
+        .open(
+            scope.tenant_id,
+            id,
+            ATTEMPT_PURPOSE,
+            &Sealed {
+                key_version: v as u32,
+                wrapped_dek: dek,
+                ciphertext: ct,
+            },
+        )
+        .map_err(|_| Failure::Expired)?;
+    Ok(Attempt {
+        id,
+        context: context.0,
+        secrets,
+    })
+}
+
+/// A fresh PKCE verifier and its S256 challenge.
+pub(crate) fn pkce() -> (Zeroizing<String>, String) {
+    let verifier = Zeroizing::new(URL_SAFE_NO_PAD.encode(token::random_bytes::<32>()));
+    let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));
+    (verifier, challenge)
 }

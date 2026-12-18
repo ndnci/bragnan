@@ -322,7 +322,71 @@
       "lent": "Shared with everyone here",
       "manageLent": "Manage in Administration",
       "lentIntro": "Everyone on this instance can use these models. What they use is billed to the keys entered here, which nobody can read.",
-      "noneLent": "No shared model yet. Everyone needs a provider of their own until you add one."
+      "noneLent": "No shared model yet. Everyone needs a provider of their own until you add one.",
+      "subs": {
+        "title": "Use a subscription you already have",
+        "intro": "Some plans you already pay for can answer for Bragnan, without an API key.",
+        "devVmOnly": "On your own computer in development, real models run only in the dev VM.",
+        "chatgpt": {
+          "name": "ChatGPT plan",
+          "what": "Bragnan answers with your ChatGPT plan (Plus, Pro, Business...) instead of an API key. What it uses counts towards your plan's limits.",
+          "next": "OpenAI's page opens in this tab. Sign in and allow Bragnan, then you come back here.",
+          "button": "Continue with ChatGPT",
+          "again": "Continue as {email}",
+          "another": "Use another account",
+          "signedIn": "Signed in as {email}. Your ChatGPT plan is listed with your providers.",
+          "thisComputer": "This computer only",
+          "unavailable": {
+            "loopback_only": "OpenAI sends you back only to the computer Bragnan runs on. Open Bragnan on that computer, at http://localhost or http://127.0.0.1, to sign in.",
+            "dev_vm_only": "On your own computer in development, real models run only in the dev VM."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Connect your OpenRouter account in one click: OpenRouter makes a key for Bragnan, paid from your OpenRouter credits.",
+          "next": "OpenRouter's page opens in this tab. After you approve, you come back here with the key saved. You can revoke it on OpenRouter at any time.",
+          "nextPaste": "OpenRouter's page opens in a new tab and shows a code after you approve: you paste it here.",
+          "button": "Connect OpenRouter",
+          "pasteIntro": "This server's address is on your local network, so OpenRouter cannot send you back to it. Open OpenRouter, approve, then paste the code it shows.",
+          "open": "Open OpenRouter",
+          "code": "Code from OpenRouter",
+          "codeFirst": "Paste the code OpenRouter shows first.",
+          "finish": "Connect",
+          "connected": "OpenRouter connected. Its key is saved encrypted."
+        },
+        "claude": {
+          "name": "Claude plan (Pro, Max)",
+          "badge": "Not available",
+          "info": "Anthropic does not allow other apps to use Claude plans.",
+          "what": "Anthropic's terms let only its own apps use Claude Pro and Max plans. To use Claude here, add Anthropic as a provider with an API key from the Claude Console.",
+          "getKey": "Get an API key"
+        },
+        "card": {
+          "account": "ChatGPT account {email}",
+          "manageUsage": "Manage usage",
+          "signInAgain": "Sign in again",
+          "signInAgainWhy": "OpenAI no longer accepts this sign-in, or the plan was not allowed. Sign in again to keep using your plan.",
+          "disconnect": "Disconnect",
+          "confirmDisconnect": "Click again to disconnect",
+          "using": "Using ChatGPT plan: answers count towards your plan's limits."
+        },
+        "welcome": {
+          "title": "You're using your ChatGPT plan",
+          "body": "Bragnan now answers with your ChatGPT plan. What it uses counts towards your plan's limits, as when you use ChatGPT. You can see your usage, and turn this off, in ChatGPT's settings at any time.",
+          "gotIt": "Got it"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Signed in to ChatGPT. Bragnan uses your plan again.",
+            "plan_off": "You signed in, but Bragnan was not allowed to use your plan. Continue with ChatGPT again and allow it.",
+            "account_mismatch": "OpenAI answered for another ChatGPT account than the one chosen. Sign in with that account, or use another account.",
+            "loopback_only": "OpenAI sends you back only to the computer Bragnan runs on. Open Bragnan on that computer, at http://localhost or http://127.0.0.1, to sign in."
+          },
+          "openrouter": {
+            "connected": "OpenRouter connected. Its key is saved encrypted."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Stop Bragnan",
@@ -736,7 +800,7 @@
       "needs_reconnect": "This account must be connected again.",
       "needs_sign_in": "Sign in to this account again first.",
       "oauth": "This one signs in through its provider, without a password.",
-      "sign_in_required": "This server asks you to sign in.",
+      "sign_in_required": "This provider is added by signing in, not with a key.",
       "empty": "There is nothing in it.",
       "needs_speak_replies": "Turn on reading answers aloud first.",
       "no_local": "This server has no voice service.",
@@ -748,7 +812,10 @@
       "not_a_script": "This automation doesn’t run a program.",
       "tool": "This permission can’t be given to a program.",
       "label": "Describe this permission in a few words.",
-      "needs_wakes": "This permission is only used when the program wakes Bragnan: let it wake Bragnan at least once a day."
+      "needs_wakes": "This permission is only used when the program wakes Bragnan: let it wake Bragnan at least once a day.",
+      "personal_only": "A ChatGPT plan is personal: it cannot be shared.",
+      "loopback_only": "Open Bragnan on the computer it runs on, at http://localhost, to sign in with ChatGPT.",
+      "account_mismatch": "OpenAI answered for another ChatGPT account than the one chosen."
     },
     "payload_too_large": "This is larger than allowed."
   },

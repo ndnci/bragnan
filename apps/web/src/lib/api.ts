@@ -190,6 +190,41 @@ export function useRefreshModels() {
   });
 }
 
+/** Subscriptions you already pay for (ChatGPT plan, OpenRouter): what can be used here (ADR-0070). */
+export function useSubscriptions(enabled = true) {
+  return useQuery({
+    queryKey: providerKeys.subscriptions,
+    queryFn: () => unwrap(api.GET("/api/v1/providers/subscriptions")),
+    enabled,
+  });
+}
+
+/** Starts "Continue with ChatGPT": the URL of OpenAI's sign-in page. */
+export function useStartChatgptSignIn() {
+  return useMutation({
+    mutationFn: (accountId: string | null) =>
+      unwrap(api.POST("/api/v1/providers/chatgpt/sign-in", { body: { account_id: accountId } })),
+  });
+}
+
+/** Starts connecting OpenRouter: where to send the person, and how the code comes back. */
+export function useStartOpenRouter() {
+  return useMutation({
+    mutationFn: (body: { label?: string; shared?: boolean }) =>
+      unwrap(api.POST("/api/v1/providers/openrouter/connect", { body: { shared: false, ...body } })),
+  });
+}
+
+/** Finishes connecting OpenRouter with the code its page showed. */
+export function useFinishOpenRouter() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { state: string; code: string }) =>
+      unwrap(api.POST("/api/v1/providers/openrouter/finish", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+  });
+}
+
 /**
  * Whether a request can be sent: an enabled provider with a model, or the offline model that the
  * server provides in test/demo mode (listed in the catalog only in those modes).

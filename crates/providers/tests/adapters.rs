@@ -159,6 +159,7 @@ fn cfg(kind: ProviderKind, base: String, key: Option<&str>) -> ProviderConfig {
         base_url: Some(base),
         api_key: key.map(|k| Zeroizing::new(k.into())),
         allow_private: true,
+        token: None,
     }
 }
 
@@ -352,6 +353,7 @@ async fn fake_provider_only_in_test_or_demo() {
                 base_url: None,
                 api_key: None,
                 allow_private: false,
+                token: None,
             },
             mode,
         )
@@ -509,6 +511,7 @@ async fn fake_provider_covers_every_capability() {
             base_url: None,
             api_key: None,
             allow_private: false,
+            token: None,
         },
         Mode::Test,
     )

@@ -15,11 +15,13 @@ TELEGRAM_PORT=18091
 MCP_OAUTH_PORT=18092
 SANDBOX_PORT=18093
 SITE_PORT=18094
+SUBSCRIPTIONS_PORT=18095
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
 telegram_pid=""
 mcp_oauth_pid=""
+subscriptions_pid=""
 sandbox_pid=""
 site_pid=""
 worker_pid=""
@@ -31,6 +33,7 @@ cleanup() {
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
+  [ -n "$subscriptions_pid" ] && kill "$subscriptions_pid" 2>/dev/null || true
   # The controller closes its sessions (containers) as it stops: wait for it.
   [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
@@ -70,6 +73,13 @@ export BRAGNAN_APPS_ALLOW_UNSIGNED=true
 PORT=$MCP_OAUTH_PORT node apps/web/e2e/fake-mcp-oauth.mjs >"$LOG_DIR/mcp-oauth.log" 2>&1 &
 mcp_oauth_pid=$!
 export BRAGNAN_MCP_PRIVATE="http://127.0.0.1:$API_PORT,http://127.0.0.1:$MCP_OAUTH_PORT"
+# The subscriptions story signs in to a stand-in of OpenAI and OpenRouter
+# (apps/web/e2e/fake-subscriptions.mjs); the configuration refuses moving them in production.
+PORT=$SUBSCRIPTIONS_PORT node apps/web/e2e/fake-subscriptions.mjs >"$LOG_DIR/subscriptions.log" 2>&1 &
+subscriptions_pid=$!
+export BRAGNAN_CHATGPT_ISSUER="http://127.0.0.1:$SUBSCRIPTIONS_PORT" \
+  BRAGNAN_CHATGPT_API_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT/v1" \
+  BRAGNAN_OPENROUTER_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then

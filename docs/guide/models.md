@@ -4,9 +4,10 @@
 
 | Kind | What it is |
 |---|---|
-| OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter | hosted services, with your API key |
+| OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter | hosted services, with your API key (OpenRouter also in one click) |
 | OpenAI-compatible | any server that speaks the OpenAI chat completions API: vLLM, LM Studio, LiteLLM… |
 | Ollama | models on your own hardware |
+| ChatGPT plan | your ChatGPT plan, after you sign in with ChatGPT: see [Use a subscription you already have](subscriptions.md) |
 
 Each kind declares what it can do (tools, images, embeddings, audio). A request that needs
 something a model cannot do is refused before it is sent, with the reason. Calls go through the

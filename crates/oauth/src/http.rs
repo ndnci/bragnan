@@ -232,6 +232,9 @@ pub(crate) struct Secrets {
     pub refresh_token: Option<String>,
     /// A secret the MCP server's authorization server gave the client Bragnan registered.
     pub client_secret: Option<String>,
+    /// The last ID token (ChatGPT), kept as OpenAI asks so the account can be recognized again.
+    #[serde(default)]
+    pub id_token: Option<String>,
 }
 
 /// Claims read from an ID token received directly from the token endpoint over TLS (OpenID

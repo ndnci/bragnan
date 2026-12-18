@@ -322,7 +322,71 @@
       "lent": "Partagés avec tout le monde ici",
       "manageLent": "Gérer dans Administration",
       "lentIntro": "Tout le monde sur cette instance peut utiliser ces modèles. L’usage est facturé aux clés saisies ici, que personne ne peut lire.",
-      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas."
+      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas.",
+      "subs": {
+        "title": "Utiliser un abonnement que vous avez déjà",
+        "intro": "Certains abonnements que vous payez déjà peuvent répondre pour Bragnan, sans clé d'API.",
+        "devVmOnly": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement.",
+        "chatgpt": {
+          "name": "Abonnement ChatGPT",
+          "what": "Bragnan répond avec votre abonnement ChatGPT (Plus, Pro, Business...) au lieu d'une clé d'API. Ce qu'il utilise compte dans les limites de votre abonnement.",
+          "next": "La page d'OpenAI s'ouvre dans cet onglet. Connectez-vous et autorisez Bragnan, puis vous revenez ici.",
+          "button": "Continuer avec ChatGPT",
+          "again": "Continuer en tant que {email}",
+          "another": "Utiliser un autre compte",
+          "signedIn": "Connecté en tant que {email}. Votre abonnement ChatGPT figure parmi vos fournisseurs.",
+          "thisComputer": "Cet ordinateur seulement",
+          "unavailable": {
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter.",
+            "dev_vm_only": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Connectez votre compte OpenRouter en un clic : OpenRouter crée une clé pour Bragnan, payée avec vos crédits OpenRouter.",
+          "next": "La page d'OpenRouter s'ouvre dans cet onglet. Après votre accord, vous revenez ici avec la clé enregistrée. Vous pouvez la révoquer sur OpenRouter à tout moment.",
+          "nextPaste": "La page d'OpenRouter s'ouvre dans un nouvel onglet et affiche un code après votre accord : vous le collez ici.",
+          "button": "Connecter OpenRouter",
+          "pasteIntro": "L'adresse de ce serveur est sur votre réseau local : OpenRouter ne peut donc pas vous y renvoyer. Ouvrez OpenRouter, donnez votre accord, puis collez le code affiché.",
+          "open": "Ouvrir OpenRouter",
+          "code": "Code d'OpenRouter",
+          "codeFirst": "Collez d'abord le code affiché par OpenRouter.",
+          "finish": "Connecter",
+          "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+        },
+        "claude": {
+          "name": "Abonnement Claude (Pro, Max)",
+          "badge": "Non disponible",
+          "info": "Anthropic n'autorise pas les autres applications à utiliser les abonnements Claude.",
+          "what": "Les conditions d'Anthropic réservent les abonnements Claude Pro et Max à ses propres applications. Pour utiliser Claude ici, ajoutez Anthropic comme fournisseur avec une clé d'API de la Claude Console.",
+          "getKey": "Obtenir une clé d'API"
+        },
+        "card": {
+          "account": "Compte ChatGPT {email}",
+          "manageUsage": "Gérer l'utilisation",
+          "signInAgain": "Se reconnecter",
+          "signInAgainWhy": "OpenAI n'accepte plus cette connexion, ou l'abonnement n'a pas été autorisé. Reconnectez-vous pour continuer à utiliser votre abonnement.",
+          "disconnect": "Déconnecter",
+          "confirmDisconnect": "Cliquez à nouveau pour déconnecter",
+          "using": "Utilise l'abonnement ChatGPT : les réponses comptent dans les limites de votre abonnement."
+        },
+        "welcome": {
+          "title": "Vous utilisez votre abonnement ChatGPT",
+          "body": "Bragnan répond désormais avec votre abonnement ChatGPT. Ce qu'il utilise compte dans les limites de votre abonnement, comme lorsque vous utilisez ChatGPT. Vous pouvez voir votre utilisation, et désactiver cet accès, dans les paramètres de ChatGPT à tout moment.",
+          "gotIt": "J'ai compris"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Connecté à ChatGPT. Bragnan utilise de nouveau votre abonnement.",
+            "plan_off": "Vous vous êtes connecté, mais Bragnan n'a pas été autorisé à utiliser votre abonnement. Continuez à nouveau avec ChatGPT et autorisez-le.",
+            "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi. Connectez-vous avec ce compte, ou utilisez un autre compte.",
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter."
+          },
+          "openrouter": {
+            "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Arrêter Bragnan",
@@ -736,7 +800,7 @@
       "needs_reconnect": "Ce compte doit être reconnecté.",
       "needs_sign_in": "Reconnectez d’abord ce compte.",
       "oauth": "Celui-ci se connecte chez son fournisseur, sans mot de passe.",
-      "sign_in_required": "Ce serveur vous demande de vous connecter.",
+      "sign_in_required": "Ce fournisseur s'ajoute en se connectant, pas avec une clé.",
       "empty": "Il n’y a rien dedans.",
       "needs_speak_replies": "Activez d’abord la lecture des réponses à voix haute.",
       "no_local": "Ce serveur n’a pas de service vocal.",
@@ -748,7 +812,10 @@
       "not_a_script": "Cette automatisation n’exécute pas de programme.",
       "tool": "Cette permission ne peut pas être donnée à un programme.",
       "label": "Décrivez cette permission en quelques mots.",
-      "needs_wakes": "Cette permission ne sert que lorsque le programme réveille Bragnan : laissez-le réveiller Bragnan au moins une fois par jour."
+      "needs_wakes": "Cette permission ne sert que lorsque le programme réveille Bragnan : laissez-le réveiller Bragnan au moins une fois par jour.",
+      "personal_only": "Un abonnement ChatGPT est personnel : il ne peut pas être partagé.",
+      "loopback_only": "Ouvrez Bragnan sur l'ordinateur où il fonctionne, à l'adresse http://localhost, pour vous connecter avec ChatGPT.",
+      "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },

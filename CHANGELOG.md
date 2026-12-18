@@ -35,6 +35,18 @@ its Conventional Commits.
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
 
+### Models
+- **Use a subscription you already have** (My Bragnan → Models): **Continue with ChatGPT** lets
+  Bragnan answer with your ChatGPT plan instead of an API key, through OpenAI's sign-in for
+  open-source apps, when Bragnan runs on your own computer. The plan is yours alone, its tokens
+  are encrypted and renewed by themselves, **Manage usage** opens ChatGPT's usage settings and
+  **Disconnect** revokes the access (ADR-0070).
+- **Connect OpenRouter** in one click: OpenRouter makes a key for Bragnan, saved encrypted. On a
+  local-network address, paste the code OpenRouter shows. Typing a key still works.
+- Claude plans are listed as not available, with Anthropic's reason and the way to use a Claude
+  API key. The guide [Use a subscription you already have](docs/guide/subscriptions.md) says what
+  each provider allows and why.
+
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size

@@ -2727,6 +2727,55 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then disconnected", async () => {
+  // scripts/e2e.sh moves OpenAI and OpenRouter to a stand-in (apps/web/e2e/fake-subscriptions.mjs).
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
+  const subs = page.getByRole("region", { name: "Use a subscription you already have" });
+  await expect(subs).toContainText("Claude plan (Pro, Max)");
+  await expect(subs.getByRole("link", { name: "Get an API key" })).toBeVisible();
+  const chatgpt = subs.getByRole("button", { name: "Continue with ChatGPT" });
+  await expect(chatgpt).toHaveAttribute("data-oai-siwc-button", "");
+  await page.screenshot({ path: "e2e/.results/settings-subscriptions.png" });
+  await chatgpt.click();
+  // OpenAI's page, then back through 127.0.0.1 to the address Bragnan is opened at.
+  await page.getByRole("button", { name: "Allow" }).click();
+  const welcome = page.getByRole("dialog", { name: "You're using your ChatGPT plan" });
+  await expect(welcome).toBeVisible({ timeout: 30_000 });
+  expect(page.url()).not.toContain("#");
+  await expect(welcome.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await welcome.getByRole("button", { name: "Got it" }).click();
+  await expect(welcome).toBeHidden();
+  const plan = page.getByRole("listitem", { name: "ChatGPT plan" });
+  await expect(plan).toContainText("ChatGPT account ada@example.org");
+  await expect(plan).toContainText("gpt-test-sol");
+  await expect(plan.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await expect(subs).toContainText("Signed in as ada@example.org");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-chatgpt-plan.png" });
+
+  // OpenRouter in one click: it makes a key, sealed like any other.
+  await subs.getByRole("button", { name: "Connect OpenRouter" }).click();
+  await page.getByRole("button", { name: "Authorize" }).click();
+  await expect(page.getByText("OpenRouter connected. Its key is saved encrypted.")).toBeVisible({
+    timeout: 30_000,
+  });
+  const router = page.getByRole("listitem", { name: "OpenRouter" });
+  await expect(router).toContainText("openrouter/test-model");
+
+  // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
+  const disconnect = plan.getByRole("button", { name: "Disconnect" });
+  await disconnect.click();
+  await plan.getByRole("button", { name: "Click again to disconnect" }).click();
+  await expect(plan).toHaveCount(0);
+  await expect(subs.getByRole("button", { name: "Continue as ada@example.org" })).toBeVisible();
+  await router.getByRole("button", { name: "Remove" }).click();
+  await router.getByRole("button", { name: "Click again to remove" }).click();
+  await expect(router).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 /** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
 const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
 
