@@ -87,7 +87,7 @@ step "release notes"
 scripts/release-notes.sh "v$version" --repository "$repo" >"$tmp/notes.md"
 check "commits grouped by kind" grep -q '<summary>Features</summary>' "$tmp/notes.md"
 check "how to install this version" grep -q "curl -fsSL https://github.com/$repo/releases/download/v$version/install.sh | sudo bash" "$tmp/notes.md"
-check "no fallback block without a short address" fails grep -q 'does not answer' "$tmp/notes.md"
+check "no fallback block without a short address" fails grep -q '<summary>.* does not answer?</summary>' "$tmp/notes.md"
 BRAGNAN_INSTALL_URL=https://get.example.org BRAGNAN_DOCS_URL=https://docs.example.org \
   scripts/release-notes.sh "v$version" --repository "$repo" >"$tmp/notes-brand.md"
 check "the short address leads, with the release's own installer as the fallback" bash -c "

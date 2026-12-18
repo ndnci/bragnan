@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.3.0 — 2026-12-18
+
 ### Domains
 - **More than one domain** in **Administration → Domains**: add a domain, create the two DNS
   records shown (with copy buttons and what each one is for), and **Check now** says for each

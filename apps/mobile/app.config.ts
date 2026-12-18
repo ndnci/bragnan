@@ -9,7 +9,7 @@ const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
   scheme: "bragnan",
-  version: "0.2.0",
+  version: "0.3.0",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   // Made from docs/assets/brand by scripts/brand-assets.mjs.
