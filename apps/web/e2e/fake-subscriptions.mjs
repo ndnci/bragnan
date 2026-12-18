@@ -7,7 +7,7 @@
 import { createHash, generateKeyPairSync, randomBytes, sign } from "node:crypto";
 import { createServer } from "node:http";
 
-const port = Number(process.env.PORT ?? 18095);
+const port = Number(process.env.PORT ?? 18097);
 const base = `http://127.0.0.1:${port}`;
 const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
 const jwk = { ...publicKey.export({ format: "jwk" }), kid: "k1", use: "sig", alg: "ES256" };
