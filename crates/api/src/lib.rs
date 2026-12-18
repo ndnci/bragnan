@@ -469,6 +469,28 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route("/drives", get(routes::drives::list))
+        .route("/drives/webdav", post(routes::drives::add_webdav))
+        .route("/drives/s3", post(routes::drives::add_s3))
+        .route("/drives/oauth", post(routes::drives::sign_in))
+        .route(
+            "/drives/{id}",
+            axum::routing::patch(routes::drives::update).delete(routes::drives::delete),
+        )
+        .route("/drives/{id}/test", post(routes::drives::test))
+        .route(
+            "/drives/{id}/items",
+            get(routes::drives::items).delete(routes::drives::delete_item),
+        )
+        .route("/drives/{id}/search", get(routes::drives::search))
+        .route("/drives/{id}/content", get(routes::drives::content))
+        .route("/drives/{id}/rename", post(routes::drives::rename))
+        .route("/drives/{id}/import", post(routes::drives::import))
+        .route("/drives/{id}/export", post(routes::drives::export))
+        .route(
+            "/drives/{id}/shares",
+            get(routes::drives::shares).put(routes::drives::set_shares),
+        )
         .route("/files", get(routes::files::list))
         .route("/files/usage", get(routes::files::usage))
         .route(
@@ -637,6 +659,7 @@ pub fn router(state: AppState) -> Router {
     // File uploads are streamed to a staging file that enforces BRAGNAN_MAX_UPLOAD_MB itself.
     let uploads = Router::new()
         .route("/files/upload", post(routes::files::upload))
+        .route("/drives/{id}/upload", post(routes::drives::upload))
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),

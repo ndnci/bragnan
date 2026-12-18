@@ -21,6 +21,7 @@ pub struct Drive {
     pub kind: Kind,
     pub label: String,
     /// Not secret: the address and user name (WebDAV), the bucket (S3), the account (others).
+    /// Null for a drive shared with the caller.
     #[schema(value_type = Object)]
     pub config: Value,
     pub allow_private: bool,
@@ -60,17 +61,23 @@ struct Row {
 
 impl Row {
     fn into_drive(self) -> Option<Drive> {
+        let access = self.access?;
         Some(Drive {
             id: self.id,
             kind: Kind::parse(&self.kind)?,
             label: self.label,
-            config: self.config,
+            // Where the drive lives and which account it uses are the owner's business.
+            config: if access == "owner" {
+                self.config
+            } else {
+                Value::Null
+            },
             allow_private: self.allow_private,
-            key_hint: self.key_hint,
+            key_hint: self.key_hint.filter(|_| access == "owner"),
             status: self.status,
             last_error: self.last_error,
             checked_at: self.checked_at,
-            access: self.access?,
+            access,
             owner_name: self.owner_name,
             shares: self.shares,
             created_at: self.created_at,

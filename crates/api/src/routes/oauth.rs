@@ -170,6 +170,13 @@ async fn finish(state: &AppState, scope: Scope, c: &Completed) -> (&'static str,
                 Err(code) => code,
             },
         ),
+        Purpose::Drive => (
+            "drives",
+            match super::drives::finish_sign_in(state, scope, c).await {
+                Ok(()) => "connected".into(),
+                Err(code) => code,
+            },
+        ),
     }
 }
 

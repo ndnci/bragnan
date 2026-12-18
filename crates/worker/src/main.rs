@@ -74,6 +74,7 @@ async fn serve() -> anyhow::Result<()> {
         })),
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
+    let drives = bragnan_drives::Service::from_config(&cfg, envelope.clone());
     let oauth = bragnan_oauth::Clients::from_config(&cfg);
     let mail_settings = bragnan_mail::Settings {
         private_hosts: cfg.mail_private_hosts.clone(),
@@ -174,6 +175,7 @@ async fn serve() -> anyhow::Result<()> {
         mode: cfg.mode,
         tools: bragnan_agent::tools::Registry::builtin()
             .with_files(stores.clone())
+            .with_drives(drives, stores.clone())
             .with_mail(mail_settings.clone())
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
