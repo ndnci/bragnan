@@ -93,6 +93,7 @@ pub const CATALOG: &[Setting] = &[
     setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
     setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
     // In Settings only.
+    setting("avatar", "general", "avatar.title", "The person's photo, drawn avatar or initials.", SCREEN),
     setting("permissions", "permissions", "settings.tabs.permissions", "What Bragnan may do on its own, ask first or never do.", SCREEN),
     setting("kill_switch", "permissions", "settings.permissions.killTitle", "Stop Bragnan at once.", SCREEN),
     setting("two_step_sign_in", "security", "security.title", "A code after the password at sign-in.", SCREEN),
@@ -105,7 +106,7 @@ pub const CATALOG: &[Setting] = &[
     setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
-    setting("people", "people", "settings.tabs.people", "People the person shares workspaces with.", SCREEN),
+    setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
     // Administration.
     setting("shared_models", "providers", "settings.tabs.providers", "Administrators: model providers everyone can use.", SCREEN),
     setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
