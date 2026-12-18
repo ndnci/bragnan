@@ -322,7 +322,71 @@
       "lent": "Condivisi con tutti qui",
       "manageLent": "Gestisci in Amministrazione",
       "lentIntro": "Tutti su questa istanza possono usare questi modelli. L’uso è addebitato alle chiavi inserite qui, che nessuno può leggere.",
-      "noneLent": "Ancora nessun modello condiviso. Finché non ne aggiungi uno, ognuno ha bisogno di un proprio fornitore."
+      "noneLent": "Ancora nessun modello condiviso. Finché non ne aggiungi uno, ognuno ha bisogno di un proprio fornitore.",
+      "subs": {
+        "title": "Usa un abbonamento che hai già",
+        "intro": "Alcuni piani che paghi già possono rispondere per Bragnan, senza una chiave API.",
+        "devVmOnly": "In sviluppo sul tuo computer, i modelli reali funzionano solo nella VM di sviluppo.",
+        "chatgpt": {
+          "name": "Piano ChatGPT",
+          "what": "Bragnan risponde con il tuo piano ChatGPT (Plus, Pro, Business...) invece di una chiave API. Quello che usa conta nei limiti del tuo piano.",
+          "next": "La pagina di OpenAI si apre in questa scheda. Accedi e autorizza Bragnan, poi torni qui.",
+          "button": "Continua con ChatGPT",
+          "again": "Continua come {email}",
+          "another": "Usa un altro account",
+          "signedIn": "Accesso effettuato come {email}. Il tuo piano ChatGPT è tra i tuoi fornitori.",
+          "thisComputer": "Solo questo computer",
+          "unavailable": {
+            "loopback_only": "OpenAI ti rimanda solo al computer su cui gira Bragnan. Apri Bragnan su quel computer, all'indirizzo http://localhost o http://127.0.0.1, per accedere.",
+            "dev_vm_only": "In sviluppo sul tuo computer, i modelli reali funzionano solo nella VM di sviluppo."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Collega il tuo account OpenRouter con un clic: OpenRouter crea una chiave per Bragnan, pagata con i tuoi crediti OpenRouter.",
+          "next": "La pagina di OpenRouter si apre in questa scheda. Dopo che approvi, torni qui con la chiave salvata. Puoi revocarla su OpenRouter in qualsiasi momento.",
+          "nextPaste": "La pagina di OpenRouter si apre in una nuova scheda e mostra un codice dopo che approvi: lo incolli qui.",
+          "button": "Collega OpenRouter",
+          "pasteIntro": "L'indirizzo di questo server è sulla tua rete locale, quindi OpenRouter non può rimandarti qui. Apri OpenRouter, approva, poi incolla il codice che mostra.",
+          "open": "Apri OpenRouter",
+          "code": "Codice di OpenRouter",
+          "codeFirst": "Incolla prima il codice che mostra OpenRouter.",
+          "finish": "Collega",
+          "connected": "OpenRouter collegato. La sua chiave è salvata cifrata."
+        },
+        "claude": {
+          "name": "Piano Claude (Pro, Max)",
+          "badge": "Non disponibile",
+          "info": "Anthropic non permette ad altre app di usare i piani Claude.",
+          "what": "I termini di Anthropic riservano i piani Claude Pro e Max alle sue app. Per usare Claude qui, aggiungi Anthropic come fornitore con una chiave API della Claude Console.",
+          "getKey": "Ottieni una chiave API"
+        },
+        "card": {
+          "account": "Account ChatGPT {email}",
+          "manageUsage": "Gestisci l'utilizzo",
+          "signInAgain": "Accedi di nuovo",
+          "signInAgainWhy": "OpenAI non accetta più questo accesso, oppure il piano non è stato autorizzato. Accedi di nuovo per continuare a usare il tuo piano.",
+          "disconnect": "Disconnetti",
+          "confirmDisconnect": "Fai di nuovo clic per disconnettere",
+          "using": "Usa il piano ChatGPT: le risposte contano nei limiti del tuo piano."
+        },
+        "welcome": {
+          "title": "Stai usando il tuo piano ChatGPT",
+          "body": "Ora Bragnan risponde con il tuo piano ChatGPT. Quello che usa conta nei limiti del tuo piano, come quando usi ChatGPT. Puoi vedere il tuo utilizzo, e disattivare questo accesso, nelle impostazioni di ChatGPT in qualsiasi momento.",
+          "gotIt": "Ho capito"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Accesso a ChatGPT effettuato. Bragnan usa di nuovo il tuo piano.",
+            "plan_off": "Hai effettuato l'accesso, ma Bragnan non è stato autorizzato a usare il tuo piano. Continua di nuovo con ChatGPT e autorizzalo.",
+            "account_mismatch": "OpenAI ha risposto per un account ChatGPT diverso da quello scelto. Accedi con quell'account, oppure usa un altro account.",
+            "loopback_only": "OpenAI ti rimanda solo al computer su cui gira Bragnan. Apri Bragnan su quel computer, all'indirizzo http://localhost o http://127.0.0.1, per accedere."
+          },
+          "openrouter": {
+            "connected": "OpenRouter collegato. La sua chiave è salvata cifrata."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Ferma Bragnan",
@@ -736,13 +800,16 @@
       "needs_reconnect": "Questo account va ricollegato.",
       "needs_sign_in": "Prima accedi di nuovo a questo account.",
       "oauth": "Questo accede tramite il suo fornitore, senza password.",
-      "sign_in_required": "Questo server chiede di accedere.",
+      "sign_in_required": "Questo fornitore si aggiunge accedendo, non con una chiave.",
       "empty": "Non contiene nulla.",
       "needs_speak_replies": "Prima attiva la lettura delle risposte ad alta voce.",
       "no_local": "Questo server non ha un servizio vocale.",
       "no_voice": "Questo fornitore non gestisce la voce.",
       "secret": "Contiene quello che sembra un segreto. Prima rimuovilo.",
-      "locked": "La cassaforte è bloccata. Prima sbloccala."
+      "locked": "La cassaforte è bloccata. Prima sbloccala.",
+      "personal_only": "Un piano ChatGPT è personale: non può essere condiviso.",
+      "loopback_only": "Apri Bragnan sul computer su cui gira, all'indirizzo http://localhost, per accedere con ChatGPT.",
+      "account_mismatch": "OpenAI ha risposto per un account ChatGPT diverso da quello scelto."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },

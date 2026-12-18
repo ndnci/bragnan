@@ -29,6 +29,7 @@ import { Composer, type OutgoingFile } from "./Composer";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { SubscriptionReturn } from "./panels/Subscriptions";
 import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
 import { RunResult } from "./RunResult";
@@ -248,6 +249,7 @@ export function Presence() {
   return (
     <>
       <Header />
+      <SubscriptionReturn />
       <Universe state={presence} theme={theme} orb={orbButton} spin={spin} />
       <main
         data-sky
