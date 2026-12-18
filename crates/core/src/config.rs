@@ -150,6 +150,14 @@ pub struct Config {
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
     pub oauth_microsoft: Option<OAuthAppConfig>,
+    /// The OAuth app registered at Dropbox, for personal drives (ADR-0072).
+    pub oauth_dropbox: Option<OAuthAppConfig>,
+    /// Google Drive sign-ins ask for the whole drive (`BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS=full`,
+    /// a restricted scope) instead of only the files Bragnan created or was given (`file`, the
+    /// default).
+    pub google_drive_full: bool,
+    /// Where the drive services' APIs are (ADR-0072).
+    pub drive_apis: DriveApis,
     /// The code sandbox controller (X-003, ADR-0025); code tools are off while
     /// `BRAGNAN_SANDBOX_URL` is unset.
     pub sandbox: Option<SandboxConfig>,
@@ -260,6 +268,32 @@ pub struct OAuthAppConfig {
     pub auth_url: String,
     pub token_url: String,
     pub revoke_url: Option<String>,
+}
+
+/// The addresses of the drive services' APIs (ADR-0072). The defaults are the services' own;
+/// `BRAGNAN_DRIVES_<SERVICE>_URL` overrides one for tests and proxies (HTTPS, or HTTP on loopback
+/// outside production).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DriveApis {
+    /// `https://www.googleapis.com` (`/drive/v3`, `/upload/drive/v3`).
+    pub google: String,
+    /// `https://graph.microsoft.com/v1.0`.
+    pub microsoft: String,
+    /// `https://api.dropboxapi.com`.
+    pub dropbox: String,
+    /// `https://content.dropboxapi.com` (downloads and uploads).
+    pub dropbox_content: String,
+}
+
+impl Default for DriveApis {
+    fn default() -> Self {
+        Self {
+            google: "https://www.googleapis.com".into(),
+            microsoft: "https://graph.microsoft.com/v1.0".into(),
+            dropbox: "https://api.dropboxapi.com".into(),
+            dropbox_content: "https://content.dropboxapi.com".into(),
+        }
+    }
 }
 
 /// The instance's Telegram bot (C-002, ADR-0022).
@@ -664,6 +698,51 @@ impl Config {
             // Microsoft has no revocation endpoint: people revoke in their account settings.
             (format!("{ms_base}/authorize"), format!("{ms_base}/token"), None),
         )?;
+        let oauth_dropbox = oauth_app_from(
+            &get,
+            mode,
+            OAuthKeys {
+                client_id: "BRAGNAN_OAUTH_DROPBOX_CLIENT_ID",
+                secret: "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET",
+                secret_file: "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE",
+                auth: "BRAGNAN_OAUTH_DROPBOX_AUTH_URL",
+                token: "BRAGNAN_OAUTH_DROPBOX_TOKEN_URL",
+                revoke: "BRAGNAN_OAUTH_DROPBOX_REVOKE_URL",
+            },
+            // Dropbox revokes with the token itself (`/2/auth/token/revoke`), not RFC 7009: the
+            // drives code does it when a drive is removed.
+            (
+                "https://www.dropbox.com/oauth2/authorize".into(),
+                "https://api.dropboxapi.com/oauth2/token".into(),
+                None,
+            ),
+        )?;
+        let google_drive_full = match get("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS")
+            .map(|v| v.trim().to_ascii_lowercase())
+            .filter(|v| !v.is_empty())
+            .as_deref()
+        {
+            None | Some("file") => false,
+            Some("full") => true,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS",
+                    reason: "file or full".into(),
+                });
+            }
+        };
+        let apis = DriveApis::default();
+        let drive_apis = DriveApis {
+            google: api_url_from(&get, "BRAGNAN_DRIVES_GOOGLE_URL", &apis.google, mode)?,
+            microsoft: api_url_from(&get, "BRAGNAN_DRIVES_MICROSOFT_URL", &apis.microsoft, mode)?,
+            dropbox: api_url_from(&get, "BRAGNAN_DRIVES_DROPBOX_URL", &apis.dropbox, mode)?,
+            dropbox_content: api_url_from(
+                &get,
+                "BRAGNAN_DRIVES_DROPBOX_CONTENT_URL",
+                &apis.dropbox_content,
+                mode,
+            )?,
+        };
 
         Ok(Config {
             mode,
@@ -701,6 +780,9 @@ impl Config {
             calendar_graph_api,
             oauth_google,
             oauth_microsoft,
+            oauth_dropbox,
+            google_drive_full,
+            drive_apis,
             telegram,
             whatsapp,
             sandbox,
@@ -1995,6 +2077,23 @@ mod tests {
             "https://login.microsoftonline.com/contoso.onmicrosoft.com/oauth2/v2.0/authorize"
         );
         assert!(m.revoke_url.is_none());
+        assert!(c.oauth_dropbox.is_none() && !c.google_drive_full);
+        assert_eq!(c.drive_apis, DriveApis::default());
+        let c = cfg(&[
+            ("BRAGNAN_OAUTH_DROPBOX_CLIENT_ID", "d-id"),
+            ("BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET", "d-secret"),
+            ("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS", "full"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let d = c.oauth_dropbox.unwrap_or_else(|| panic!("dropbox"));
+        assert_eq!(d.token_url, "https://api.dropboxapi.com/oauth2/token");
+        assert!(d.revoke_url.is_none() && c.google_drive_full);
+        for bad in [
+            vec![("BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS", "everything")],
+            vec![("BRAGNAN_DRIVES_GOOGLE_URL", "http://drive.example")],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
         for bad in [
             vec![("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", "g-id")],
             vec![

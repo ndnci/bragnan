@@ -28,6 +28,7 @@ AUTHENTICATIONFAILED
 authori
 Authserv
 autopush
+autorename
 averylongservern
 Axyz
 Backblaze
@@ -111,6 +112,7 @@ dokploy
 domcontentloaded
 dotenvy
 DPEHPK
+dropboxapi
 dtend
 dtstamp
 DTSTART
@@ -152,8 +154,11 @@ FSIZE
 ftyp
 gapless
 geminicli
+getcontentlength
+getcontenttype
 getctag
 getetag
+getlastmodified
 getpid
 getrandom
 GEZD
@@ -184,6 +189,7 @@ Hostinger
 hotp
 hrefs
 hsts
+httpdate
 huggingface
 ical
 iconbtn
@@ -242,6 +248,7 @@ messageformat
 Meteo
 MILTERD
 minilm
+MKCOL
 mmin
 MMYY
 modalhead
@@ -284,6 +291,7 @@ numnode
 oaiapp
 officedocument
 ollama
+onedrive
 oneline
 onepassword
 oneshot
@@ -306,8 +314,8 @@ PGPASSWORD
 pgvector
 plainto
 plpgsql
-posteo
 Posteo
+posteo
 preopened
 presentationml
 Pressable
@@ -419,10 +427,10 @@ TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
 trimpath
-tuta
 Tuta
-tutanota
+tuta
 Tutanota
+tutanota
 tzdb
 Ulimits
 Unconfigured
@@ -450,6 +458,7 @@ wasip
 Wasmtime
 webauthn
 webcal
+webdav
 webde
 webmock
 webpush

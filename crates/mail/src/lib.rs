@@ -108,7 +108,8 @@ pub fn oauth_servers(provider: bragnan_oauth::Provider) -> Option<(Server, Serve
             s("outlook.office365.com", 993, Security::Tls),
             s("smtp.office365.com", 587, Security::StartTls),
         )),
-        bragnan_oauth::Provider::Mcp
+        bragnan_oauth::Provider::Dropbox
+        | bragnan_oauth::Provider::Mcp
         | bragnan_oauth::Provider::Chatgpt
         | bragnan_oauth::Provider::Openrouter => None,
     }

@@ -28,6 +28,7 @@ bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
 bragnan-automations.workspace = true
 bragnan-files.workspace = true
+bragnan-drives.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
 bragnan-mail.workspace = true
@@ -44,6 +45,7 @@ bragnan-releases.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
 futures-core.workspace = true
+futures-util.workspace = true
 axum.workspace = true
 axum-extra.workspace = true
 tower.workspace = true
@@ -71,6 +73,7 @@ bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
 bragnan-platforms = { workspace = true, features = ["testing"] }
 bragnan-calendar = { workspace = true, features = ["testing"] }
+bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
 reqwest.workspace = true
 wat.workspace = true

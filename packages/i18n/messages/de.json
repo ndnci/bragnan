@@ -239,7 +239,8 @@
       "voices": "Sprachmodelle",
       "outgoing": "Ausgehende E-Mails",
       "server": "Server",
-      "calendars": "Kalender"
+      "calendars": "Kalender",
+      "drives": "Speicher"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -947,7 +948,13 @@
       "not_clamav": "Unter dieser Adresse hat kein ClamAV geantwortet.",
       "rejected": "Der Mailserver hat diese Nachricht abgelehnt.",
       "not_image": "Wähle ein PNG-, JPEG- oder WebP-Bild.",
-      "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden."
+      "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden.",
+      "not_found": "Unter dieser Adresse wurde nichts gefunden.",
+      "admin_only": "Nur ein Administrator kann das tun.",
+      "unsupported_folder": "Dieser Speicher kann das mit einem Ordner nicht tun.",
+      "unsupported_root": "Der oberste Ordner eines Speichers kann nicht geändert werden.",
+      "unsupported_google_document": "Diese Art von Google-Dokument kann nicht heruntergeladen werden. Öffne es in Google Drive.",
+      "unsupported_download": "Dieses Element kann nicht heruntergeladen werden."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -2082,7 +2089,12 @@
     },
     "sources": {
       "agent": "Von Bragnan erstellt",
-      "upload": "Hochgeladen"
+      "upload": "Hochgeladen",
+      "label": "Wo die Dateien liegen",
+      "bragnan": "Bragnans Dateien",
+      "none": "Deine Dateien in Google Drive, OneDrive, Dropbox, Nextcloud oder S3 können auch hier erscheinen.",
+      "connect": "Speicher verbinden",
+      "manage": "Speicher"
     },
     "versions": {
       "title": "Versionen",
@@ -3920,7 +3932,8 @@
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
-      "mcp": "MCP-Server"
+      "mcp": "MCP-Server",
+      "dropbox": "Dropbox"
     },
     "status": {
       "active": "Verbunden",
@@ -3933,7 +3946,8 @@
     "scopes": "Berechtigungen: {scopes}",
     "help": {
       "mail": "Der Dienst akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim E-Mail-Konto.",
-      "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim Server unter Andere Apps (MCP)."
+      "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim Server unter Andere Apps (MCP).",
+      "drive": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Neu anmelden“ beim Speicher unter Speicher."
     },
     "check": "Prüfen",
     "checkOk": "Der Dienst akzeptiert diese Verbindung weiterhin.",
@@ -4802,6 +4816,133 @@
       "needs_sign_in": "Der Kalenderdienst hat die Anmeldung nicht angenommen. Versuche es noch einmal.",
       "protocol": "Angemeldet, aber der Kalenderdienst hat unerwartet geantwortet.",
       "too_many": "Du hast so viele Kalenderkonten verbunden, wie erlaubt sind."
+    }
+  },
+  "drives": {
+    "title": "Speicher",
+    "intro": "Deine eigenen Cloud-Speicher, neben Bragnans Dateien. Jeder gehört nur dir: Niemand sonst und auch nicht dessen Assistent sieht ihn, außer ein Administrator teilt seinen eigenen. Durchsuche sie unter Dateien; dein Assistent liest sie und fragt dich, bevor er etwas ändert.",
+    "empty": "Noch kein Speicher verbunden. Füge unten einen hinzu.",
+    "add": {
+      "title": "Speicher verbinden",
+      "intro": "Melde dich beim Dienst an oder gib Adresse und Passwort deines Servers an. Nichts wird kopiert: Dateien werden gelesen und geändert, wenn du es verlangst.",
+      "notConfigured": "Auf diesem Server noch nicht eingerichtet. Frag deinen Administrator.",
+      "notConfiguredAdmin": "Auf diesem Server nicht eingerichtet: Setze {setting} und sein Geheimnis und starte dann API und Worker neu. Siehe die Seite zu Speichern in der Betriebsdokumentation.",
+      "googleFileOnly": "Google Drive: Bragnan sieht nur die Dateien, die es selbst dort abgelegt hat, was Google ohne Prüfung erlaubt. Ein Administrator kann ihm vollen Zugriff geben.",
+      "googleFull": "Google Drive: Bragnan kann alle deine Dateien dort sehen."
+    },
+    "kinds": {
+      "google_drive": "Google Drive",
+      "onedrive": "OneDrive",
+      "dropbox": "Dropbox",
+      "webdav": "WebDAV oder Nextcloud",
+      "s3": "S3-Speicher"
+    },
+    "status": {
+      "active": "Verbunden",
+      "needs_sign_in": "Neu anmelden",
+      "unreachable": "Nicht erreichbar",
+      "refused": "Abgelehnt"
+    },
+    "statusInfo": {
+      "active": "Der Speicher hat beim letzten Zugriff durch Bragnan geantwortet.",
+      "needs_sign_in": "Der Dienst akzeptiert Bragnans Zugriff nicht mehr. Melde dich neu an, um den Speicher zu nutzen.",
+      "unreachable": "Der Speicher hat beim letzten Mal nicht geantwortet. Vielleicht ist er eine Weile offline.",
+      "refused": "Der Server hat Benutzername, Passwort oder Schlüssel abgelehnt."
+    },
+    "help": {
+      "active": "Der Speicher antwortet.",
+      "needs_sign_in": "Nutze „Neu anmelden“, um Bragnan wieder Zugriff zu geben.",
+      "unreachable": "Der Speicher hat nicht geantwortet. Nutze Prüfen, um es später erneut zu versuchen.",
+      "refused": "Der Server hat den Zugriff abgelehnt. Entferne diesen Speicher und verbinde ihn erneut mit dem richtigen Passwort oder Schlüssel."
+    },
+    "sharedRead": "Nur lesen",
+    "sharedReadInfo": "{name} teilt diesen Speicher mit einem deiner Bereiche. Du kannst seine Dateien öffnen und kopieren, aber nicht ändern.",
+    "sharedWrite": "Geteilt",
+    "sharedWriteInfo": "{name} teilt diesen Speicher mit einem deiner Bereiche. Du kannst auch Dateien hochladen, umbenennen und löschen.",
+    "sharedOut": "Geteilt mit {count, plural, one {# Bereich} other {# Bereichen}}",
+    "sharedOutInfo": "Personen in diesen Bereichen können diesen Speicher mit deinem Zugang öffnen. Ändere es mit Teilen.",
+    "sharedBy": "geteilt von {name}",
+    "fileOnly": "Nur Bragnans Dateien",
+    "fileOnlyInfo": "Bragnan sieht nur die Dateien, die es in diesem Google Drive abgelegt hat, nicht deine anderen Dateien. Ein Administrator kann ihm vollen Zugriff geben.",
+    "browse": "Durchsuchen",
+    "signInAgain": "Neu anmelden",
+    "more": "Mehr für {name}",
+    "check": "Prüfen",
+    "checkOk": "Der Speicher antwortet.",
+    "rename": "Umbenennen",
+    "remove": "Entfernen",
+    "removeConfirm": "{name} aus Bragnan entfernen? Im Speicher wird nichts gelöscht.",
+    "removed": "Entfernt. Bragnans Zugriff wurde zurückgezogen.",
+    "removedNotRevoked": "Hier entfernt. {service} hat es nicht bestätigt: Entferne Bragnans Zugriff auch in deinem Konto dort.",
+    "added": "Speicher verbunden.",
+    "share": {
+      "action": "Teilen",
+      "title": "{name} teilen",
+      "intro": "Personen in den gewählten Bereichen sehen diesen Speicher unter Dateien, und ihr Assistent kann ihn nutzen, mit deinem Zugang. Wähle, ob sie auch Dateien ändern dürfen.",
+      "noWorkspace": "Du bist noch in keinem geteilten Bereich.",
+      "pickFirst": "Wähle zuerst den Bereich.",
+      "canWrite": "Darf Dateien ändern",
+      "saved": "Freigabe gespeichert."
+    },
+    "form": {
+      "label": "Name",
+      "url": "Adresse",
+      "urlHelp": "Die WebDAV-Adresse deiner Dateien. In Nextcloud: Dateien, dann Einstellungen unten links.",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "passwordHelp": "Für Nextcloud ist ein App-Passwort am besten (Einstellungen, Sicherheit). Es wird verschlüsselt gespeichert.",
+      "private": "In einem privaten Netzwerk",
+      "privateHelp": "Der Server hat eine Adresse im Heim- oder Büronetzwerk.",
+      "privateAdminOnly": "Nur ein Administrator kann einen Server in einem privaten Netzwerk verbinden.",
+      "webdavIntro": "Nextcloud, ownCloud, ein NAS oder ein beliebiger WebDAV-Server. Bragnan probiert ihn vor dem Speichern aus.",
+      "s3Intro": "Amazon S3 oder ein beliebiger S3-kompatibler Speicher (MinIO, Backblaze B2, Wasabi und andere). Bragnan probiert ihn vor dem Speichern aus.",
+      "endpoint": "Endpunkt",
+      "region": "Region",
+      "bucket": "Bucket",
+      "prefix": "Ordner (optional)",
+      "prefixHelp": "Nur die Dateien in diesem Ordner des Buckets werden gezeigt.",
+      "accessKey": "Zugriffsschlüssel",
+      "secretKey": "Geheimer Schlüssel",
+      "pathStyle": "Bucket im Pfad",
+      "pathStyleHelp": "Für MinIO und einige andere Dienste nötig.",
+      "connect": "Verbinden",
+      "refused": "Der Server hat diesen Benutzernamen und dieses Passwort (oder diesen Schlüssel) abgelehnt.",
+      "notAllowed": "Diese Adresse liegt in einem privaten Netzwerk: Schalte „In einem privaten Netzwerk“ ein (nur Administratoren)."
+    },
+    "browser": {
+      "results": "Ergebnisse für „{q}“",
+      "search": "Diesen Speicher nach Namen durchsuchen",
+      "clearSearch": "Suche löschen",
+      "path": "Ort im Speicher",
+      "readOnly": "Dieser Speicher ist nur zum Lesen mit dir geteilt.",
+      "needsSignIn": "Dieser Speicher braucht eine neue Anmeldung.",
+      "openDrives": "Speicher öffnen",
+      "empty": "Dieser Ordner ist leer.",
+      "noMatch": "Keine Treffer.",
+      "truncated": "Nur die ersten Einträge werden gezeigt. Suche nach Namen, um die anderen zu finden.",
+      "hint": "Dateien öffnen sich in einem neuen Tab. Eine Kopie in Bragnans Dateien zählt zu deinem Speicherplatz und wird wie jeder Upload auf Schadsoftware geprüft.",
+      "copyFromFiles": "Aus Dateien kopieren",
+      "copyFromFilesIntro": "Die Kopie landet im geöffneten Ordner des Speichers. Eine Datei mit gleichem Namen wird dort nie ersetzt.",
+      "upload": "Hochladen",
+      "uploaded": "{count, plural, one {# Datei hochgeladen} other {# Dateien hochgeladen}}",
+      "copyToFiles": "In Dateien kopieren",
+      "copyToFilesNamed": "{name} in Dateien kopieren",
+      "copiedToFiles": "In Dateien kopiert.",
+      "download": "Herunterladen",
+      "downloadNamed": "{name} herunterladen",
+      "renameNamed": "{name} umbenennen",
+      "deleteNamed": "{name} löschen",
+      "deleteConfirm": "{name} aus dem Speicher löschen?",
+      "deleteFolderConfirm": "Den Ordner {name} mit allem Inhalt aus dem Speicher löschen?",
+      "deleted": "Gelöscht.",
+      "rename": "Umbenennen",
+      "name": "Name",
+      "modifiedOn": "Geändert am {date}",
+      "file": "Datei",
+      "pickFile": "Wähle eine Datei",
+      "noFile": "Keine Datei gefunden",
+      "copy": "Kopieren",
+      "copiedToDrive": "In den Speicher kopiert."
     }
   }
 }

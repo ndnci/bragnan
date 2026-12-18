@@ -50,6 +50,8 @@ fn clients(fake: &FakeAuth, more: &[&str]) -> Clients {
     Clients {
         google: Some(Arc::new(fake.app())),
         microsoft: None,
+        dropbox: None,
+        google_drive_full: false,
         redirect_uri: "http://bragnan.invalid/api/v1/oauth/callback".into(),
         private_origins: Arc::new(private),
         subscriptions: Arc::default(),

@@ -28,6 +28,21 @@ its Conventional Commits.
   in your browser, with an account that has history and a new one. It answers from a recording of
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
+### Drives
+
+- **Your own drives next to Bragnan's files**: connect Google Drive, OneDrive, Dropbox, a
+  Nextcloud or any WebDAV server, and S3 buckets in My Bragnan → Drives, then choose one above the
+  files in Files to browse it, search it by name, open, download, upload, rename and delete, and
+  copy files into Bragnan (counted in the quota, scanned like any upload) or back. Nothing is
+  synchronised (ADR-0072).
+- Each drive is yours alone. An administrator can share one of their own drives with chosen
+  workspaces, to read only or also to change files.
+- Your assistant lists, searches and reads your drives, what it reads being treated as data,
+  never as instructions; it asks before putting a file in a drive and every time before deleting.
+- Google Drive uses the narrowest permission by default (only the files Bragnan put there);
+  administrators can turn on full access, which a hosted service has Google verify first. A
+  service whose sign-in is not set up is shown, off, with what to set.
+
 ### Home screen
 - A calmer home: the sphere, a greeting and the composer. What Bragnan knows floats around the
   sphere as planets, always at the same place; what it recalls for a request lights up, and a new

@@ -69,6 +69,11 @@ in their account's security settings. The page tells them.
 endpoints (for example a test server). Outside production, an `http://` endpoint on the loopback
 is accepted. The client secret may be given directly (`_CLIENT_SECRET`) but a file is better.
 
+## Drives: Google Drive, OneDrive and Dropbox
+
+The same Google and Microsoft apps also sign people in to their drives, with the drive scopes
+added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/operations/drives.md.
+
 ## MCP servers
 
 Nothing to configure. When a server asks for a sign-in, the person clicks **Sign in** in the

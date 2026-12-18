@@ -109,7 +109,7 @@ pub async fn begin(
         (Provider::Mcp, None) => return Err(Failure::NotOAuth.into()),
         (p, _) => {
             let app = clients.app(p).ok_or(Failure::NotConfigured)?;
-            let scopes = scopes_for(start.purpose, p)
+            let scopes = scopes_for(start.purpose, p, clients.google_drive_full)
                 .0
                 .iter()
                 .map(|s| (*s).to_owned())
@@ -194,6 +194,10 @@ pub async fn begin(
             // A refresh token, every time (Google only gives one on consent).
             q.append_pair("access_type", "offline")
                 .append_pair("prompt", "consent");
+        }
+        if start.provider == Provider::Dropbox {
+            // A refresh token (Dropbox gives only a short-lived access token otherwise).
+            q.append_pair("token_access_type", "offline");
         }
         if let Some(h) = start.login_hint.as_deref().filter(|h| h.len() <= 254) {
             q.append_pair("login_hint", h);
@@ -310,7 +314,7 @@ pub async fn complete(
         .map(scope_list)
         .unwrap_or_else(|| ctx.scopes.clone());
     let has = |r: &str| granted.iter().any(|g| g.eq_ignore_ascii_case(r));
-    if !scopes_for(purpose, provider).1.iter().all(|r| has(r)) {
+    if !scopes_for(purpose, provider, clients.google_drive_full).1.iter().all(|r| has(r)) {
         return Err(Failure::MissingScopes);
     }
     let account = match provider {

@@ -1,0 +1,50 @@
+[package]
+name = "bragnan-drives"
+description = "Personal drives: Google Drive, OneDrive, Dropbox, WebDAV and S3, browsed and changed on demand."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-files.workspace = true
+bragnan-net.workspace = true
+bragnan-oauth.workspace = true
+bragnan-storage.workspace = true
+bragnan-vault.workspace = true
+base64.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+# WebDAV and S3 answers are XML: a read-only parser without DTDs (no entity expansion).
+roxmltree = "0.21.3"
+# WebDAV `getlastmodified` is an HTTP date (RFC 9110).
+httpdate = "1.0.3"
+percent-encoding = "2.3.2"
+
+axum = { workspace = true, optional = true }
+
+[dev-dependencies]
+bragnan-drives = { workspace = true, features = ["testing"] }
+bragnan-oauth = { workspace = true, features = ["testing"] }
+
+[features]
+# Stand-in servers for each kind of drive, for other crates' tests.
+testing = ["dep:axum"]

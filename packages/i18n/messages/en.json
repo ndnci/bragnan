@@ -239,7 +239,8 @@
       "voices": "Voice models",
       "outgoing": "Outgoing email",
       "server": "Server",
-      "calendars": "Calendars"
+      "calendars": "Calendars",
+      "drives": "Drives"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -947,7 +948,13 @@
       "not_clamav": "No ClamAV answered at this address.",
       "rejected": "The mail server refused this message.",
       "not_image": "Choose a PNG, JPEG or WebP picture.",
-      "not_calendar": "No calendar was found at this address."
+      "not_calendar": "No calendar was found at this address.",
+      "not_found": "Nothing was found at this address.",
+      "admin_only": "Only an administrator can do this.",
+      "unsupported_folder": "This drive cannot do that with a folder.",
+      "unsupported_root": "The top folder of a drive cannot be changed.",
+      "unsupported_google_document": "This kind of Google document cannot be downloaded. Open it in Google Drive.",
+      "unsupported_download": "This item cannot be downloaded."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -2082,7 +2089,12 @@
     },
     "sources": {
       "agent": "Created by Bragnan",
-      "upload": "Uploaded"
+      "upload": "Uploaded",
+      "label": "Where the files are",
+      "bragnan": "Bragnan’s files",
+      "none": "Your files in Google Drive, OneDrive, Dropbox, Nextcloud or S3 can show here too.",
+      "connect": "Connect a drive",
+      "manage": "Drives"
     },
     "versions": {
       "title": "Versions",
@@ -3920,7 +3932,8 @@
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
-      "mcp": "MCP server"
+      "mcp": "MCP server",
+      "dropbox": "Dropbox"
     },
     "status": {
       "active": "Connected",
@@ -3933,7 +3946,8 @@
     "scopes": "Permissions: {scopes}",
     "help": {
       "mail": "The service no longer accepts this connection. Use “Sign in again” on the email account.",
-      "mcp": "The server no longer accepts this connection. Use “Sign in again” on the server under Other apps (MCP)."
+      "mcp": "The server no longer accepts this connection. Use “Sign in again” on the server under Other apps (MCP).",
+      "drive": "The service no longer accepts this connection. Use “Sign in again” on the drive under Drives."
     },
     "check": "Check",
     "checkOk": "The service still accepts this connection.",
@@ -4802,6 +4816,133 @@
       "needs_sign_in": "The calendar service did not accept the sign-in. Try again.",
       "protocol": "Signed in, but the calendar service answered in an unexpected way.",
       "too_many": "You have connected as many calendar accounts as allowed."
+    }
+  },
+  "drives": {
+    "title": "Drives",
+    "intro": "Your own cloud drives, next to Bragnan’s files. Each one is yours alone: nobody else, nor their assistant, sees it unless an administrator shares their own. Browse them in Files; your assistant reads them and asks you before changing anything.",
+    "empty": "No drive connected yet. Add one below.",
+    "add": {
+      "title": "Connect a drive",
+      "intro": "Sign in at the service, or give the address and password of your server. Nothing is copied: files are read and changed when you ask.",
+      "notConfigured": "Not set up on this server yet. Ask your administrator.",
+      "notConfiguredAdmin": "Not set up on this server: set {setting} and its secret, then restart the API and the worker. See the Drives page of the operations documentation.",
+      "googleFileOnly": "Google Drive: Bragnan sees only the files it put there itself, which Google allows without a review. An administrator can give it full access.",
+      "googleFull": "Google Drive: Bragnan can see all your files there."
+    },
+    "kinds": {
+      "google_drive": "Google Drive",
+      "onedrive": "OneDrive",
+      "dropbox": "Dropbox",
+      "webdav": "WebDAV or Nextcloud",
+      "s3": "S3 storage"
+    },
+    "status": {
+      "active": "Connected",
+      "needs_sign_in": "Sign in again",
+      "unreachable": "Not reachable",
+      "refused": "Refused"
+    },
+    "statusInfo": {
+      "active": "The drive answered the last time Bragnan used it.",
+      "needs_sign_in": "The service no longer accepts Bragnan’s access. Sign in again to use the drive.",
+      "unreachable": "The drive did not answer the last time. It may be offline for a while.",
+      "refused": "The server refused the user name, password or key."
+    },
+    "help": {
+      "active": "The drive answers.",
+      "needs_sign_in": "Use “Sign in again” to give Bragnan access once more.",
+      "unreachable": "The drive did not answer. Use Check to try again later.",
+      "refused": "The server refused the access. Remove this drive and connect it again with the right password or key."
+    },
+    "sharedRead": "Read only",
+    "sharedReadInfo": "{name} shares this drive with one of your workspaces. You can open and copy its files, not change them.",
+    "sharedWrite": "Shared",
+    "sharedWriteInfo": "{name} shares this drive with one of your workspaces. You can also upload, rename and delete files.",
+    "sharedOut": "Shared with {count, plural, one {# workspace} other {# workspaces}}",
+    "sharedOutInfo": "People in these workspaces can open this drive with your access. Change it with Share.",
+    "sharedBy": "shared by {name}",
+    "fileOnly": "Bragnan’s files only",
+    "fileOnlyInfo": "Bragnan sees only the files it put in this Google Drive, not your other files. An administrator can give it full access.",
+    "browse": "Browse",
+    "signInAgain": "Sign in again",
+    "more": "More for {name}",
+    "check": "Check",
+    "checkOk": "The drive answers.",
+    "rename": "Rename",
+    "remove": "Remove",
+    "removeConfirm": "Remove {name} from Bragnan? Nothing is deleted in the drive.",
+    "removed": "Removed. Bragnan’s access was withdrawn.",
+    "removedNotRevoked": "Removed here. {service} did not confirm: remove Bragnan’s access in your account there as well.",
+    "added": "Drive connected.",
+    "share": {
+      "action": "Share",
+      "title": "Share {name}",
+      "intro": "People in the chosen workspaces see this drive in Files, and their assistant can use it, through your access. Choose whether they may change files too.",
+      "noWorkspace": "You are in no shared workspace yet.",
+      "pickFirst": "Choose the workspace first.",
+      "canWrite": "Can change files",
+      "saved": "Sharing saved."
+    },
+    "form": {
+      "label": "Name",
+      "url": "Address",
+      "urlHelp": "The WebDAV address of your files. In Nextcloud: Files, then Settings at the bottom left.",
+      "username": "User name",
+      "password": "Password",
+      "passwordHelp": "For Nextcloud, an app password is best (Settings, Security). It is kept encrypted.",
+      "private": "On a private network",
+      "privateHelp": "The server has a home or office network address.",
+      "privateAdminOnly": "Only an administrator can connect a server on a private network.",
+      "webdavIntro": "Nextcloud, ownCloud, a NAS or any WebDAV server. Bragnan tries it before saving it.",
+      "s3Intro": "Amazon S3 or any S3-compatible storage (MinIO, Backblaze B2, Wasabi and others). Bragnan tries it before saving it.",
+      "endpoint": "Endpoint",
+      "region": "Region",
+      "bucket": "Bucket",
+      "prefix": "Folder (optional)",
+      "prefixHelp": "Only the files in this folder of the bucket are shown.",
+      "accessKey": "Access key",
+      "secretKey": "Secret key",
+      "pathStyle": "Bucket in the path",
+      "pathStyleHelp": "Needed by MinIO and some other services.",
+      "connect": "Connect",
+      "refused": "The server refused this user name and password (or key).",
+      "notAllowed": "This address is on a private network: turn on “On a private network” (administrators only)."
+    },
+    "browser": {
+      "results": "Results for “{q}”",
+      "search": "Search this drive by name",
+      "clearSearch": "Clear the search",
+      "path": "Location in the drive",
+      "readOnly": "This drive is shared with you to read only.",
+      "needsSignIn": "This drive needs a new sign-in.",
+      "openDrives": "Open Drives",
+      "empty": "This folder is empty.",
+      "noMatch": "Nothing matches.",
+      "truncated": "Only the first items are shown. Search by name to find the others.",
+      "hint": "Files open in a new tab. A copy into Bragnan’s files counts toward your storage and is checked for malware like any upload.",
+      "copyFromFiles": "Copy from Files",
+      "copyFromFilesIntro": "The copy goes into the folder open in the drive. A file of the same name there is never replaced.",
+      "upload": "Upload",
+      "uploaded": "{count, plural, one {# file uploaded} other {# files uploaded}}",
+      "copyToFiles": "Copy into Files",
+      "copyToFilesNamed": "Copy {name} into Files",
+      "copiedToFiles": "Copied into Files.",
+      "download": "Download",
+      "downloadNamed": "Download {name}",
+      "renameNamed": "Rename {name}",
+      "deleteNamed": "Delete {name}",
+      "deleteConfirm": "Delete {name} from the drive?",
+      "deleteFolderConfirm": "Delete the folder {name} and everything in it from the drive?",
+      "deleted": "Deleted.",
+      "rename": "Rename",
+      "name": "Name",
+      "modifiedOn": "Modified {date}",
+      "file": "File",
+      "pickFile": "Choose a file",
+      "noFile": "No file found",
+      "copy": "Copy",
+      "copiedToDrive": "Copied to the drive."
     }
   }
 }

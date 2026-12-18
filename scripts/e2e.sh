@@ -19,6 +19,7 @@ MODELS_PORT=18095
 MANAGER_PORT=18096
 SUBSCRIPTIONS_PORT=18097
 CALENDAR_PORT=18098
+WEBDAV_PORT=18100
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -30,6 +31,7 @@ site_pid=""
 models_pid=""
 manager_pid=""
 calendar_pid=""
+webdav_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -46,6 +48,7 @@ cleanup() {
   [ -n "$models_pid" ] && kill "$models_pid" 2>/dev/null || true
   [ -n "$manager_pid" ] && kill "$manager_pid" 2>/dev/null || true
   [ -n "$calendar_pid" ] && kill "$calendar_pid" 2>/dev/null || true
+  [ -n "$webdav_pid" ] && kill "$webdav_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -53,7 +56,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -106,6 +109,10 @@ export BRAGNAN_CHATGPT_ISSUER="http://127.0.0.1:$SUBSCRIPTIONS_PORT" \
 PORT=$CALENDAR_PORT node apps/web/e2e/fake-calendar.mjs >"$LOG_DIR/calendar.log" 2>&1 &
 calendar_pid=$!
 export BRAGNAN_CALENDAR_PRIVATE="http://127.0.0.1:$CALENDAR_PORT"
+# The drives story connects a test-only WebDAV server (apps/web/e2e/fake-webdav.mjs) on the
+# loopback: the administrator allows its private address in the form.
+PORT=$WEBDAV_PORT PASSWORD=drive-pass node apps/web/e2e/fake-webdav.mjs >"$LOG_DIR/webdav.log" 2>&1 &
+webdav_pid=$!
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
@@ -195,6 +202,7 @@ fi
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e CALENDAR_PORT="$CALENDAR_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e WEBDAV_PORT="$WEBDAV_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

@@ -68,6 +68,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.connections", "accounts of other services"),
     ("section.mcp", "MCP servers"),
     ("section.storage", "space used"),
+    ("section.drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3"),
     ("section.import", "import from another assistant"),
     ("section.instance", "instance permissions, sandbox"),
     ("section.providers", "AI models shared with everyone"),

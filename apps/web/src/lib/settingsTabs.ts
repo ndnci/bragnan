@@ -3,6 +3,7 @@ import {
   IconBrain,
   IconBuildingWarehouse,
   IconCalendar,
+  IconCloud,
   IconCoins,
   IconCpu,
   IconDatabase,
@@ -114,6 +115,7 @@ export const settingsTabs: SettingsTab[] = [
   { id: "connections", panel: "account", group: "links", icon: IconLink, search: ["oauth"] },
   { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
+  { id: "drives", panel: "account", group: "links", icon: IconCloud, search: ["drives"] },
   { id: "import", panel: "account", group: "links", icon: IconFileImport, search: ["agentImports"] },
 
   {

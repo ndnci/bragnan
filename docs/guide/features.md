@@ -68,6 +68,12 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+Your own drives sit next to them: Google Drive, OneDrive, Dropbox, a Nextcloud or any WebDAV
+server, and S3 buckets. Connect them in My Bragnan → Drives, then pick one above the files to
+browse, search, open, upload, rename, delete, and copy files into Bragnan or back. Each drive is
+yours alone; an administrator can share one of theirs with a workspace. The assistant reads your
+drives and asks before changing them. ([Drives](../operations/drives.md))
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. Ask for something that

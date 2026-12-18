@@ -8,11 +8,21 @@ import {
   FileButton,
   Progress,
   SegmentedControl,
+  Select,
   TextInput,
   Tooltip,
 } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconFolderPlus, IconRestore, IconSearch, IconTrash, IconUpload, IconX } from "@tabler/icons-react";
+import {
+  IconCloudPlus,
+  IconFolder,
+  IconFolderPlus,
+  IconRestore,
+  IconSearch,
+  IconTrash,
+  IconUpload,
+  IconX,
+} from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
@@ -20,17 +30,21 @@ import {
   fileKeys,
   uploadFile,
   useCreateFolder,
+  useDrives,
   useEmptyTrash,
   useFiles,
   useFileSorting,
   useMe,
   useStorageUsage,
+  type Drive,
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../WorkspaceIcon";
+import { DriveIcon } from "./DrivesSettings";
+import { DriveBrowser } from "./files/DriveBrowser";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
@@ -64,6 +78,8 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
   const t = useTranslations("files");
   const focus = useUi((s) => s.focusFile);
   const setFocus = useUi((s) => s.setFocusFile);
+  const source = useUi((s) => s.fileSource);
+  const drives = useDrives();
   const [view, setView] = useState<View>("all");
   const [folder, setFolder] = useState<string | undefined>();
   const [search, setSearch] = useState("");
@@ -99,12 +115,23 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
     );
   }
 
+  const drive = source ? drives.data?.drives.find((d) => d.id === source) : undefined;
+  if (drive) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Sources drives={drives.data?.drives ?? []} />
+        <DriveBrowser key={drive.id} drive={drive} />
+      </div>
+    );
+  }
+
   const listing = list.data;
   const empty = listing && listing.folders.length === 0 && listing.files.length === 0;
   const inFolder = view === "all" && !q;
 
   return (
     <div className="flex flex-col gap-4">
+      <Sources drives={drives.data?.drives ?? []} />
       <Card
         id="files-title"
         title={
@@ -220,6 +247,59 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
       </Card>
       {view === "sorting" && <Sorting workspace={listing?.workspace_id} />}
       <UsageBar />
+    </div>
+  );
+}
+
+/** Where the files come from: Bragnan's own files, or one of the connected drives (ADR-0072). */
+function Sources({ drives }: { drives: Drive[] }) {
+  const t = useTranslations("files.sources");
+  const source = useUi((s) => s.fileSource);
+  const setSource = useUi((s) => s.setFileSource);
+  const openSettings = useUi((s) => s.openSettings);
+  const current = drives.find((d) => d.id === source);
+  if (drives.length === 0) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted">
+        <span>{t("none")}</span>
+        <Button
+          size="compact-xs"
+          variant="subtle"
+          color="accent"
+          leftSection={<IconCloudPlus size={14} aria-hidden="true" />}
+          onClick={() => openSettings("drives")}
+        >
+          {t("connect")}
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="flex items-center gap-2 px-1">
+      <Select
+        size="xs"
+        className="min-w-0 flex-1 sm:max-w-xs"
+        aria-label={t("label")}
+        allowDeselect={false}
+        value={current?.id ?? "bragnan"}
+        onChange={(v) => setSource(v && v !== "bragnan" ? v : null)}
+        data={[
+          { value: "bragnan", label: t("bragnan") },
+          ...drives.map((d) => ({ value: d.id, label: d.label })),
+        ]}
+        leftSection={
+          current ? <DriveIcon kind={current.kind} size={14} /> : <IconFolder size={14} aria-hidden="true" />
+        }
+      />
+      <Button
+        size="compact-xs"
+        variant="subtle"
+        color="gray"
+        leftSection={<IconCloudPlus size={14} aria-hidden="true" />}
+        onClick={() => openSettings("drives")}
+      >
+        {t("manage")}
+      </Button>
     </div>
   );
 }

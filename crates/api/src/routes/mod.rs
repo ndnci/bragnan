@@ -11,6 +11,7 @@ pub mod browser;
 pub mod calendar;
 pub mod chats;
 pub mod clips;
+pub mod drives;
 pub mod files;
 pub mod health;
 pub mod health_center;

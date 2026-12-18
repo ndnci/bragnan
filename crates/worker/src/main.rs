@@ -71,6 +71,7 @@ async fn serve() -> anyhow::Result<()> {
         })),
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
+    let drives = bragnan_drives::Service::from_config(&cfg, envelope.clone());
     let oauth = bragnan_oauth::Clients::from_config(&cfg);
     // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
     bragnan_agent::providers::set_sign_in_clients(oauth.clone());
@@ -189,6 +190,7 @@ async fn serve() -> anyhow::Result<()> {
         mode: cfg.mode,
         tools: bragnan_agent::tools::Registry::builtin()
             .with_files(stores.clone())
+            .with_drives(drives, stores.clone())
             .with_mail(mail_settings.clone())
             .with_calendar(calendar_settings.clone())
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))

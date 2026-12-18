@@ -1503,6 +1503,55 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   }
 });
 
+test("drives: a WebDAV drive is connected, browsed in Files, searched and copied into Bragnan", async () => {
+  const address = `http://127.0.0.1:${process.env.WEBDAV_PORT ?? "18100"}/dav/files/ada/`;
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Drives" }).click();
+  const settings = page.getByRole("dialog");
+  // A service whose sign-in is not set up is shown, off, with the reason.
+  await expect(settings.getByRole("button", { name: "Google Drive" })).toBeDisabled();
+
+  await settings.getByRole("button", { name: "WebDAV or Nextcloud" }).click();
+  const form = page.getByRole("form", { name: "WebDAV or Nextcloud" });
+  await form.getByRole("textbox", { name: "Name", exact: true }).fill("Home cloud");
+  await form.getByRole("textbox", { name: "Address" }).fill(address);
+  await form.getByRole("textbox", { name: "User name" }).fill("ada");
+  await form.getByLabel("Password", { exact: true }).fill("not-the-password");
+  await form.getByRole("switch", { name: /^On a private network/ }).click({ force: true });
+  await form.getByRole("button", { name: "Connect" }).click();
+  // Tried before it is saved.
+  await expect(form).toContainText("The server refused this user name and password");
+  await form.getByLabel("Password", { exact: true }).fill("drive-pass");
+  await form.getByRole("button", { name: "Connect" }).click();
+  await expect(form).toHaveCount(0);
+  const drives = settings.getByRole("list", { name: "Drives" });
+  await expect(drives.getByRole("listitem").filter({ hasText: "Home cloud" })).toContainText("Connected");
+  expect(await drives.textContent()).not.toContain("drive-pass");
+
+  // Browsed in Files.
+  await drives.getByRole("button", { name: "Browse" }).click();
+  const files = page.getByRole("dialog");
+  const drive = files.getByRole("list", { name: "Home cloud" });
+  await expect(drive).toContainText("Welcome.md");
+  await drive.getByRole("button", { name: /^Projects/ }).click();
+  await expect(drive).toContainText("Garden plan.txt");
+  await drive.getByRole("button", { name: "Copy Garden plan.txt into Files" }).click();
+  await expect(page.getByText("Copied into Files.")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/drives-browse.png", fullPage: true });
+
+  // Searched by name.
+  await files.getByRole("textbox", { name: "Search this drive by name" }).fill("budget");
+  await expect(files.getByRole("list", { name: "Home cloud" })).toContainText("Budget.csv");
+
+  // The copy is among Bragnan's files.
+  await files.getByRole("combobox", { name: "Where the files are" }).click();
+  await page.getByRole("option", { name: "Bragnan’s files" }).click();
+  await files.getByRole("textbox", { name: "Search by name" }).fill("Garden");
+  await expect(files.getByRole("list", { name: "Files" })).toContainText("Garden plan.txt");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("activity: find a past run, follow its map and timeline, inspect a step", async () => {
   await openMenuItem("Activity");
   const dialog = page.getByRole("dialog");

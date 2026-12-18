@@ -70,6 +70,8 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Automations", link: "/operations/automations" },
         { text: "Email and calendar sign-in (OAuth)", link: "/operations/oauth" },
         { text: "Calendars", link: "/operations/calendars" },
+        { text: "Email sign-in (OAuth)", link: "/operations/oauth" },
+        { text: "Drives", link: "/operations/drives" },
         { text: "Notifications", link: "/operations/notifications" },
         { text: "Chat apps", link: "/operations/chat-apps" },
         { text: "MCP servers", link: "/operations/mcp" },
