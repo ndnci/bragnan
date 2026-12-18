@@ -98,11 +98,20 @@ pub enum ScanError {
 
 const CHUNK: usize = 64 * 1024;
 
-/// Streams `path` to clamd at `addr` (`host:port`) and returns its verdict.
+/// Streams `path` to clamd at `addr` (`host:port`) and returns its verdict. The name is resolved
+/// and checked again at each scan, so that it cannot later point at a cloud metadata address.
 pub async fn clamd(addr: &str, path: &Path) -> Result<Verdict, ScanError> {
     let io = |e: std::io::Error| ScanError::Unavailable(e.to_string());
     let run = async {
-        let mut stream = TcpStream::connect(addr).await.map_err(io)?;
+        let addrs: Vec<std::net::SocketAddr> = tokio::net::lookup_host(addr).await.map_err(io)?.collect();
+        if addrs.is_empty()
+            || addrs
+                .iter()
+                .any(|a| bragnan_net::check_ip(a.ip(), bragnan_net::Policy::AllowPrivate).is_err())
+        {
+            return Err(ScanError::Unavailable("the address is not allowed".into()));
+        }
+        let mut stream = TcpStream::connect(&addrs[..]).await.map_err(io)?;
         let mut file = tokio::fs::File::open(path).await.map_err(io)?;
         stream.write_all(b"zINSTREAM\0").await.map_err(io)?;
         let mut buf = vec![0u8; CHUNK];
@@ -148,6 +157,18 @@ fn parse(reply: &[u8]) -> Result<Verdict, ScanError> {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn a_scan_never_reaches_a_metadata_address() {
+        let file = std::env::temp_dir().join(format!("bragnan-scan-{}", std::process::id()));
+        std::fs::write(&file, b"x").unwrap_or_else(|e| panic!("{e}"));
+        let verdict = clamd("169.254.169.254:3310", &file).await;
+        let _ = std::fs::remove_file(&file);
+        assert!(
+            matches!(&verdict, Err(ScanError::Unavailable(m)) if m.contains("not allowed")),
+            "{verdict:?}"
+        );
+    }
 
     #[test]
     fn the_administrators_choice_comes_before_the_environment() {
