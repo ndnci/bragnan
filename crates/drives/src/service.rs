@@ -259,10 +259,13 @@ impl Service {
         let name = Self::name(name)?;
         let d = self.open(db, scope, id, Need::Write).await?;
         Self::item(d.kind, item)?;
-        match d.remote.rename(item, &name).await {
-            Ok(e) => Ok(e),
-            Err(e) => Err(self.failed(db, id, e).await),
-        }
+        let e = match d.remote.rename(item, &name).await {
+            Ok(e) => e,
+            Err(e) => return Err(self.failed(db, id, e).await),
+        };
+        self.audit(db, scope, "drive.item.renamed", id, Value::Null)
+            .await?;
+        Ok(e)
     }
 
     pub async fn delete(&self, db: &Db, scope: Scope, id: Uuid, item: &str) -> Result<(), Error> {

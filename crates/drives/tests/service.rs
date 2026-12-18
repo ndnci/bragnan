@@ -340,6 +340,16 @@ async fn administrators_share_their_drives_with_chosen_workspaces() {
         .await
         .unwrap();
     assert_eq!(e.id, "Docs/plan v2.txt");
+    // Recorded under the member's name, like every change.
+    let renamed: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM audit_log WHERE action = 'drive.item.renamed' AND actor_id = $1 AND target_id = $2",
+    )
+    .bind(w.member.user_id)
+    .bind(d.id.to_string())
+    .fetch_one(w.db.system())
+    .await
+    .unwrap();
+    assert_eq!(renamed, 1);
 
     // Stopping the share hides it again.
     set_shares(&w, w.admin, true, d.id, &[]).await.unwrap();
