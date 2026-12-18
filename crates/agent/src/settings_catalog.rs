@@ -102,6 +102,7 @@ pub const CATALOG: &[Setting] = &[
     setting("models", "models", "settings.tabs.models", "Model providers, their keys, and which model answers.", SCREEN),
     setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
+    setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
     setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
