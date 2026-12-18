@@ -26,6 +26,8 @@ export function DisabledReason({
       multiline
       w="max-content"
       maw={280}
+      // A long name (a setting, an address) wraps instead of leaving the bubble.
+      style={{ overflowWrap: "anywhere" }}
       events={{ hover: true, focus: true, touch: true }}
     >
       <span

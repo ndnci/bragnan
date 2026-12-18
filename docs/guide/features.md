@@ -88,7 +88,8 @@ time; only there, and only you can give it.
 
 Connect mail accounts over IMAP and SMTP, or with Google or Microsoft sign-in. The agent reads,
 sorts and drafts. Sending is a tool like any other: it asks first unless you decide otherwise.
-([Email sign-in](../operations/oauth.md), [ADR-0021](../architecture/adr/0021-email.md))
+([Email accounts](email.md), [Email sign-in](../operations/oauth.md),
+[ADR-0021](../architecture/adr/0021-email.md))
 
 ## Chat apps
 

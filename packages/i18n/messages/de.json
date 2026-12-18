@@ -3657,8 +3657,7 @@
     "deleteConfirm": "{address} entfernen? Das Postfach selbst wird nicht verändert.",
     "added": "Konto hinzugefügt.",
     "provider": "Anbieter",
-    "otherProvider": "Anderer Anbieter",
-    "appPassword": "Verwende ein App-Passwort aus den Sicherheitseinstellungen deines Kontos, nicht dein übliches Passwort.",
+    "otherProvider": "Andere (IMAP/SMTP)",
     "address": "E-Mail-Adresse",
     "displayName": "Name für Empfänger",
     "username": "Benutzername",
@@ -3720,24 +3719,56 @@
     },
     "oauth": {
       "title": "Mit Ihrem Anbieter anmelden",
-      "intro": "Empfohlen: Es wird kein Passwort gespeichert, und Sie können den Zugang jederzeit entziehen.",
+      "intro": "Empfohlen: Es wird kein Passwort gespeichert, und du kannst den Zugang jederzeit entziehen.",
       "with": {
         "google": "Mit Google anmelden",
         "microsoft": "Mit Microsoft anmelden"
       },
-      "orPassword": "Oder richten Sie das Konto mit einem Passwort ein (bei den meisten Anbietern ein App-Passwort):",
+      "orPassword": "Oder richte das Konto mit einem App-Passwort ein:",
       "via": {
         "google": "Google-Anmeldung",
         "microsoft": "Microsoft-Anmeldung"
       },
       "again": "Erneut anmelden",
       "noPassword": "Dieses Konto meldet sich über seinen Anbieter an: Hier gibt es kein Passwort zu ändern.",
-      "viaInfo": "Über die Anmeldeseite des Anbieters verbunden: Bragnan speichert kein Passwort."
+      "viaInfo": "Über die Anmeldeseite des Anbieters verbunden: Bragnan speichert kein Passwort.",
+      "only": "Microsoft nimmt für diese Postfächer keine Passwörter anderer Apps an: Du meldest dich auf der Seite von Microsoft an, und Bragnan speichert kein Passwort.",
+      "checking": "Prüfe, was dieser Server anbietet.",
+      "notConfigured": {
+        "google": "Die Anmeldung mit Google ist auf diesem Server nicht eingerichtet.",
+        "microsoft": "Die Anmeldung mit Microsoft ist auf diesem Server nicht eingerichtet."
+      },
+      "adminHint": {
+        "google": "Als Administrator registrierst du Bragnan bei Google und setzt BRAGNAN_OAUTH_GOOGLE_CLIENT_ID und das Geheimnis auf dem Server: Die Seite Email sign-in (OAuth) der Dokumentation erklärt, wie.",
+        "microsoft": "Als Administrator registrierst du Bragnan bei Microsoft und setzt BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID und das Geheimnis auf dem Server: Die Seite Email sign-in (OAuth) der Dokumentation erklärt, wie."
+      }
     },
     "statusInfo": {
       "ok": "Bragnan hat dieses Postfach bei der letzten Prüfung erreicht.",
       "unchecked": "Das Passwort hat sich seit der letzten Prüfung geändert. Prüfe das Postfach, um es zu testen.",
       "error": "Bragnan kann dieses Postfach gerade nicht nutzen. Der Grund steht unter dem Namen."
+    },
+    "otherProviderHint": "Jeder andere Server: Du gibst seine Einstellungen selbst ein.",
+    "providerHint": "Suche nach Name oder Adresse. Jeder Wert bleibt änderbar.",
+    "providerSearch": "Anbieter suchen",
+    "providerHelp": "Anleitung von {provider}",
+    "editServers": "Ändern",
+    "needs": {
+      "appPassword": "Verwende ein App-Passwort aus den Sicherheitseinstellungen deines Kontos, nicht dein übliches Passwort.",
+      "enableImap": "Schalte zuerst den IMAP-Zugriff in den Einstellungen deines Postfachs ein."
+    },
+    "bridge": "Proton Mail hat kein eigenes IMAP: Es läuft über Proton Mail Bridge, eine App der bezahlten Tarife, die dort laufen muss, wo dieser Server sie erreicht. Übernimm Server, Port, Sicherheit, Benutzername und Passwort aus den Postfachdetails in Bridge (nicht dein Proton-Passwort). Deine Administration muss die Adresse von Bridge erlauben und ihrem Zertifikat vertrauen.",
+    "unsupported": {
+      "tuta": "Tuta bietet kein IMAP an: Es müsste deine E-Mails entschlüsselt herausgeben."
+    },
+    "providerNotes": {
+      "gmail": "App-Passwörter brauchen die Bestätigung in zwei Schritten in deinem Google-Konto, und Arbeits- oder Schulkonten bieten sie eventuell nicht an: Melde dich stattdessen mit Google an.",
+      "icloud": "App-spezifische Passwörter brauchen die Zwei-Faktor-Authentifizierung für deinen Apple Account. Lass deine vollständige Adresse als Benutzernamen.",
+      "ionos": "Diese Server stammen aus der internationalen Hilfe von IONOS. Nennt die IONOS-Hilfe deines Landes andere Server, nimm diese.",
+      "telekom": "Telekom verlangt hier dein Passwort für E-Mail-Programme. Laut Telekom funktionieren E-Mails im Ausland nur in der eigenen App und im E-Mail Center.",
+      "mail-com": "mail.com bietet IMAP nur für Premium-Postfächer an.",
+      "zoho": "Für private und kostenlose Konten. Zoho zeigt die genauen Server deines Kontos und deiner Region in seinen Einstellungen unter Mail Accounts. Mit Zwei-Faktor-Authentifizierung nimm ein anwendungsspezifisches Passwort.",
+      "zoho-pro": "Für bezahlte Organisationskonten mit eigener Domain. Zoho zeigt die genauen Server deines Kontos und deiner Region in seinen Einstellungen unter Mail Accounts. Mit Zwei-Faktor-Authentifizierung nimm ein anwendungsspezifisches Passwort."
     }
   },
   "chats": {

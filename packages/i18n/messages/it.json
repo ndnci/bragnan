@@ -3657,8 +3657,7 @@
     "deleteConfirm": "Rimuovere {address}? La casella in sé non viene modificata.",
     "added": "Account aggiunto.",
     "provider": "Provider",
-    "otherProvider": "Altro provider",
-    "appPassword": "Usa una password per le app creata nelle impostazioni di sicurezza del tuo account, non la tua password abituale.",
+    "otherProvider": "Altro (IMAP/SMTP)",
     "address": "Indirizzo email",
     "displayName": "Nome mostrato ai destinatari",
     "username": "Nome utente",
@@ -3725,19 +3724,51 @@
         "google": "Accedi con Google",
         "microsoft": "Accedi con Microsoft"
       },
-      "orPassword": "Oppure configura l'account con una password (una password per le app presso la maggior parte dei fornitori):",
+      "orPassword": "Oppure configura l'account con una password per le app:",
       "via": {
         "google": "Accesso Google",
         "microsoft": "Accesso Microsoft"
       },
       "again": "Accedi di nuovo",
       "noPassword": "Questo account accede tramite il suo fornitore: qui non c'è nessuna password da cambiare.",
-      "viaInfo": "Collegata dalla pagina di accesso del fornitore: Bragnan non conserva alcuna password."
+      "viaInfo": "Collegata dalla pagina di accesso del fornitore: Bragnan non conserva alcuna password.",
+      "only": "Microsoft non accetta password da altre app per queste caselle: accedi invece sulla pagina di Microsoft, e Bragnan non conserva alcuna password.",
+      "checking": "Verifica di ciò che offre questo server.",
+      "notConfigured": {
+        "google": "L'accesso con Google non è configurato su questo server.",
+        "microsoft": "L'accesso con Microsoft non è configurato su questo server."
+      },
+      "adminHint": {
+        "google": "Come amministratore, registra Bragnan presso Google e imposta BRAGNAN_OAUTH_GOOGLE_CLIENT_ID e il suo segreto sul server: la pagina Email sign-in (OAuth) della documentazione spiega come.",
+        "microsoft": "Come amministratore, registra Bragnan presso Microsoft e imposta BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID e il suo segreto sul server: la pagina Email sign-in (OAuth) della documentazione spiega come."
+      }
     },
     "statusInfo": {
       "ok": "All’ultima verifica Bragnan ha raggiunto questa casella.",
       "unchecked": "La password è cambiata dall’ultima verifica. Verifica la casella per provarla.",
       "error": "Bragnan non può usare questa casella adesso. Il motivo è sotto il nome."
+    },
+    "otherProviderHint": "Qualsiasi altro server: ne inserisci tu le impostazioni.",
+    "providerHint": "Cerca per nome o per indirizzo. Ogni valore resta modificabile.",
+    "providerSearch": "Cerca un provider",
+    "providerHelp": "Istruzioni di {provider}",
+    "editServers": "Modifica",
+    "needs": {
+      "appPassword": "Usa una password per le app creata nelle impostazioni di sicurezza del tuo account, non la tua password abituale.",
+      "enableImap": "Attiva prima l'accesso IMAP nelle impostazioni della tua casella."
+    },
+    "bridge": "Proton Mail non ha un IMAP proprio: funziona tramite Proton Mail Bridge, un'app dei piani a pagamento che deve girare dove questo server può raggiungerla. Copia server, porta, sicurezza, nome utente e password dai dettagli della casella in Bridge (non la tua password Proton). Il tuo amministratore deve consentire l'indirizzo di Bridge e fidarsi del suo certificato.",
+    "unsupported": {
+      "tuta": "Tuta non offre IMAP: dovrebbe consegnare la tua posta decifrata."
+    },
+    "providerNotes": {
+      "gmail": "Le password per le app richiedono la verifica in due passaggi sul tuo account Google, e gli account di lavoro o della scuola potrebbero non offrirle: accedi invece con Google.",
+      "icloud": "Le password specifiche per le app richiedono l'autenticazione a due fattori sul tuo Account Apple. Lascia l'indirizzo completo come nome utente.",
+      "ionos": "Questi server vengono dall'assistenza internazionale di IONOS. Se l'assistenza IONOS del tuo paese indica altri server, usa quelli.",
+      "telekom": "Telekom chiede qui la tua password per i programmi di posta. Precisa che all'estero la posta funziona solo nella sua app e nell'E-Mail Center.",
+      "mail-com": "mail.com offre IMAP solo alle caselle Premium.",
+      "zoho": "Per gli account personali e gratuiti. Zoho mostra i server esatti del tuo account e della tua regione nelle sue impostazioni, in Mail Accounts. Con l'autenticazione a due fattori, usa una password specifica per l'app.",
+      "zoho-pro": "Per gli account di organizzazioni a pagamento con un proprio dominio. Zoho mostra i server esatti del tuo account e della tua regione nelle sue impostazioni, in Mail Accounts. Con l'autenticazione a due fattori, usa una password specifica per l'app."
     }
   },
   "chats": {

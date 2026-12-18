@@ -2687,9 +2687,32 @@ test("email: add an account checked against its servers, a draft, a send after a
   await expect(panel.getByText("No email account yet.")).toBeVisible();
   await panel.getByRole("button", { name: "Add an account" }).click();
   const form = page.getByRole("dialog", { name: "Add an account" });
+  // The provider list is searched by name or address; what Bragnan cannot use says why.
+  const provider = form.getByRole("combobox", { name: "Provider" });
+  await provider.fill("hotmail");
+  const outlook = page.getByRole("option", { name: /Outlook\.com, Hotmail, Live/ });
+  await expect(outlook).toBeDisabled();
+  await expect(outlook).toContainText("Sign-in with Microsoft is not set up on this server.");
+  await expect(outlook).toContainText("BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID");
+  await provider.fill("tutanota");
+  await expect(page.getByRole("option", { name: /Tuta/ })).toBeDisabled();
+  await provider.fill("fastmail");
+  await page.getByRole("option", { name: /Fastmail/ }).click();
+  // A preset fills the servers from the provider's documentation and says what it asks first.
+  await expect(
+    form.getByText("Use an app password created in your account's security settings"),
+  ).toBeVisible();
+  await expect(form.getByRole("link", { name: "Instructions from Fastmail" })).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.fastmail\.com\//,
+  );
+  await expect(form.getByText("imap.fastmail.com:993 · TLS")).toBeVisible();
+  await form.getByRole("button", { name: "Change" }).click();
   await form.getByLabel("Email address").fill(address);
   await form.getByLabel("Password or app password").fill("not-the-password");
   const incoming = form.getByRole("group", { name: "Incoming mail (IMAP)" });
+  await expect(incoming.getByLabel("Server")).toHaveValue("imap.fastmail.com");
+  // Every value stays editable: here, the development stack's test mail server.
   await incoming.getByLabel("Server").fill("127.0.0.1");
   await incoming.getByLabel("Port").fill(process.env.MAIL_IMAP_PORT ?? "53143");
   await incoming.getByRole("combobox", { name: "Security" }).click();

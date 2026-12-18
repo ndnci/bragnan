@@ -11,9 +11,12 @@ service to revoke Bragnan's access.
 
 ## Email sign-in with Google or Microsoft
 
-Off until the administrator registers Bragnan as an app at the provider. Then **My Bragnan → Email
-→ Add an account** shows "Sign in with Google" / "Sign in with Microsoft". The account is checked
-(IMAP and SMTP) before it is saved; no password is stored.
+Off until the administrator registers Bragnan as an app at the provider. Then choosing Gmail,
+Outlook.com or Microsoft 365 in **My Bragnan → Email → Add an account** shows "Sign in with
+Google" / "Sign in with Microsoft". Until then these entries say that the sign-in is not set up,
+and administrators read which variables to set. The account is checked (IMAP and SMTP) before it
+is saved; no password is stored. The other providers are listed in
+[Email accounts](../guide/email.md).
 
 The redirect URI to register is always:
 

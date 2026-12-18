@@ -3657,8 +3657,7 @@
     "deleteConfirm": "¿Quitar {address}? El buzón en sí no cambia.",
     "added": "Cuenta añadida.",
     "provider": "Proveedor",
-    "otherProvider": "Otro proveedor",
-    "appPassword": "Usa una contraseña de aplicación creada en los ajustes de seguridad de tu cuenta, no tu contraseña habitual.",
+    "otherProvider": "Otro (IMAP/SMTP)",
     "address": "Dirección de correo",
     "displayName": "Nombre que ven los destinatarios",
     "username": "Nombre de usuario",
@@ -3725,19 +3724,51 @@
         "google": "Iniciar sesión con Google",
         "microsoft": "Iniciar sesión con Microsoft"
       },
-      "orPassword": "O configura la cuenta con una contraseña (una contraseña de aplicación en la mayoría de proveedores):",
+      "orPassword": "O configura la cuenta con una contraseña de aplicación:",
       "via": {
         "google": "Inicio de sesión de Google",
         "microsoft": "Inicio de sesión de Microsoft"
       },
       "again": "Volver a iniciar sesión",
       "noPassword": "Esta cuenta inicia sesión con su proveedor: aquí no hay contraseña que cambiar.",
-      "viaInfo": "Conectado en la página del proveedor: Bragnan no guarda ninguna contraseña."
+      "viaInfo": "Conectado en la página del proveedor: Bragnan no guarda ninguna contraseña.",
+      "only": "Microsoft no acepta contraseñas de otras aplicaciones para estos buzones: inicias sesión en la página de Microsoft y Bragnan no guarda ninguna contraseña.",
+      "checking": "Comprobando lo que ofrece este servidor.",
+      "notConfigured": {
+        "google": "El inicio de sesión con Google no está configurado en este servidor.",
+        "microsoft": "El inicio de sesión con Microsoft no está configurado en este servidor."
+      },
+      "adminHint": {
+        "google": "Como administrador, registra Bragnan en Google y define BRAGNAN_OAUTH_GOOGLE_CLIENT_ID y su secreto en el servidor: la página Email sign-in (OAuth) de la documentación explica cómo.",
+        "microsoft": "Como administrador, registra Bragnan en Microsoft y define BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID y su secreto en el servidor: la página Email sign-in (OAuth) de la documentación explica cómo."
+      }
     },
     "statusInfo": {
       "ok": "Bragnan accedió a este buzón en la última comprobación.",
       "unchecked": "La contraseña cambió desde la última comprobación. Comprueba el buzón para probarla.",
       "error": "Bragnan no puede usar este buzón ahora. El motivo está bajo su nombre."
+    },
+    "otherProviderHint": "Cualquier otro servidor: escribes tú sus ajustes.",
+    "providerHint": "Busca por nombre o por dirección. Todos los valores se pueden cambiar.",
+    "providerSearch": "Buscar un proveedor",
+    "providerHelp": "Instrucciones de {provider}",
+    "editServers": "Cambiar",
+    "needs": {
+      "appPassword": "Usa una contraseña de aplicación creada en los ajustes de seguridad de tu cuenta, no tu contraseña habitual.",
+      "enableImap": "Activa primero el acceso IMAP en los ajustes de tu buzón."
+    },
+    "bridge": "Proton Mail no tiene IMAP propio: funciona a través de Proton Mail Bridge, una aplicación de los planes de pago que debe ejecutarse donde este servidor pueda alcanzarla. Copia el servidor, el puerto, la seguridad, el nombre de usuario y la contraseña de los detalles del buzón en Bridge (no tu contraseña de Proton). Tu administrador debe permitir la dirección de Bridge y confiar en su certificado.",
+    "unsupported": {
+      "tuta": "Tuta no ofrece IMAP: tendría que entregar tu correo descifrado."
+    },
+    "providerNotes": {
+      "gmail": "Las contraseñas de aplicación requieren la verificación en dos pasos en tu cuenta de Google, y las cuentas de trabajo o de centro educativo pueden no ofrecerlas: inicia sesión con Google en su lugar.",
+      "icloud": "Las contraseñas específicas de app requieren la autenticación de doble factor en tu cuenta de Apple. Deja tu dirección completa como nombre de usuario.",
+      "ionos": "Estos servidores vienen de la ayuda internacional de IONOS. Si la ayuda de IONOS de tu país indica otros servidores, usa esos.",
+      "telekom": "Telekom pide aquí tu contraseña para programas de correo. Indica que en el extranjero el correo solo funciona en su app y en el E-Mail Center.",
+      "mail-com": "mail.com solo ofrece IMAP a los buzones Premium.",
+      "zoho": "Para cuentas personales y gratuitas. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de aplicación.",
+      "zoho-pro": "Para cuentas de organización de pago con dominio propio. Zoho muestra los servidores exactos de tu cuenta y tu región en sus ajustes, en Mail Accounts. Con la autenticación de dos factores, usa una contraseña específica de aplicación."
     }
   },
   "chats": {

@@ -1,16 +1,7 @@
 "use client";
 
-import {
-  Button,
-  Modal,
-  NumberInput,
-  PasswordInput,
-  Select,
-  Switch,
-  TagsInput,
-  TextInput,
-} from "@mantine/core";
-import { IconBrandGoogle, IconBrandWindows, IconMail } from "@tabler/icons-react";
+import { Button, NumberInput, PasswordInput, Select, Switch, TagsInput, TextInput } from "@mantine/core";
+import { IconBrandGoogle, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -28,9 +19,12 @@ import {
   type MailAccountInput,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { mailServers, useMailErrors, useServerError } from "@/lib/mailServers";
+import { useMailErrors, useServerError } from "@/lib/mailServers";
 import { useRelativeTime } from "@/lib/time";
-import { InfoBadge } from "../Explain";
+import { findProvider, providerOfAccount } from "@/lib/mailProviders";
+import { DisabledReason, InfoBadge } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
+import { ProviderAdvice, ProviderLogo, ProviderSelect, useOAuthOff } from "./MailProviders";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 export function MailSettings() {
@@ -70,7 +64,9 @@ export function MailSettings() {
           </ul>
         )}
       </Card>
-      <AddAccount opened={adding} onClose={() => setAdding(false)} />
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <AddAccount onClose={() => setAdding(false)} />
+      </FormModal>
       {editing && (
         <EditAccount
           key={editing.id}
@@ -97,7 +93,7 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
   const needsSignIn = a.status === "needs_sign_in";
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <IconMail size={20} className="text-accent" aria-hidden="true" />
+      <ProviderLogo provider={providerOfAccount(a)} />
       <div className="min-w-0 flex-1">
         <b className="block truncate text-[13px] font-medium">{a.label}</b>
         <small className="block truncate text-[11px] text-muted">
@@ -183,9 +179,6 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
   );
 }
 
-/** Providers with a mailbox to read, not only a server to send from. */
-const mailboxes = Object.entries(mailServers).filter(([, p]) => p.imap);
-
 const blank: MailAccountInput = {
   label: "",
   address: "",
@@ -200,216 +193,241 @@ const blank: MailAccountInput = {
   smtp_security: "tls",
 };
 
-function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void }) {
+/** The form starts on the provider list; the servers come from the chosen provider. */
+function AddAccount({ onClose }: { onClose: () => void }) {
   const t = useTranslations("mail");
-  const tc = useTranslations("common");
   const create = useCreateMailAccount();
   const notify = useNotify();
-  const providers = useOAuthProviders();
   const start = useStartMailOAuth();
+  const oauthOff = useOAuthOff();
   const [form, setForm] = useState<MailAccountInput>(blank);
-  const [preset, setPreset] = useState("other");
+  // No provider yet: the list opens at its top, and the form is the one for another server.
+  const [preset, setPreset] = useState("");
+  const [editServers, setEditServers] = useState(false);
   const errs = useMailErrors(create.error);
+  const provider = findProvider(preset);
   const set = <K extends keyof MailAccountInput>(k: K, v: MailAccountInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
   const security = (["tls", "starttls", "none"] as const).map((v) => ({
     value: v,
     label: t(`security.${v}`),
   }));
-  const close = () => {
-    setForm(blank);
-    setPreset("other");
+  const choose = (id: string) => {
+    const p = findProvider(id);
+    setPreset(id);
+    setEditServers(false);
     create.reset();
-    onClose();
+    if (p?.kind === "password")
+      setForm((f) => ({
+        ...f,
+        imap_host: p.imap.host,
+        imap_port: p.imap.port,
+        imap_security: p.imap.security,
+        smtp_host: p.smtp.host,
+        smtp_port: p.smtp.port,
+        smtp_security: p.smtp.security,
+      }));
+    // Bridge shows its own servers: they are copied from it, only its default ports are known.
+    if (p?.kind === "bridge")
+      setForm((f) => ({
+        ...f,
+        imap_host: "",
+        imap_port: p.ports.imap,
+        smtp_host: "",
+        smtp_port: p.ports.smtp,
+      }));
   };
+  const signIn = (p: "google" | "microsoft") =>
+    start.mutate(
+      { provider: p, label: form.label ?? "" },
+      { onSuccess: (r) => goToSignIn(r.url), onError: notify.error },
+    );
+  const oauth = provider?.kind === "oauth" || provider?.kind === "password" ? provider.oauth : undefined;
+  const serverError = Boolean(
+    errs.imap || errs.smtp || errs.imap_host || errs.smtp_host || errs.imap_security || errs.smtp_security,
+  );
+  const showServers = provider?.kind !== "password" || editServers || serverError;
+  const label = (
+    <TextInput
+      label={t("label")}
+      description={t("labelHint")}
+      value={form.label ?? ""}
+      error={errs.label}
+      onChange={(e) => set("label", e.currentTarget.value)}
+    />
+  );
+
+  if (provider?.kind === "oauth") {
+    const off = oauthOff(provider.oauth);
+    return (
+      <div className="flex flex-col gap-3">
+        <ProviderSelect value={preset} onChange={choose} />
+        <ProviderAdvice provider={provider} />
+        {label}
+        <FormActions onCancel={onClose}>
+          <DisabledReason reason={off}>
+            <Button disabled={off !== null} loading={start.isPending} onClick={() => signIn(provider.oauth)}>
+              {t(`oauth.with.${provider.oauth}`)}
+            </Button>
+          </DisabledReason>
+        </FormActions>
+      </div>
+    );
+  }
+
   return (
-    <Modal
-      opened={opened}
-      onClose={close}
-      title={t("add")}
-      size="lg"
-      centered
-      closeButtonProps={{ "aria-label": tc("close") }}
-    >
-      <form
-        className="flex flex-col gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          create.mutate(
-            { ...form, username: form.username.trim() || form.address.trim() },
-            {
-              onSuccess: () => {
-                notify.saved(t("added"));
-                close();
-              },
-              onError: (err) => {
-                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
-              },
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          { ...form, username: form.username.trim() || form.address.trim() },
+          {
+            onSuccess: () => {
+              notify.saved(t("added"));
+              onClose();
             },
-          );
-        }}
-      >
-        {(providers.data?.google || providers.data?.microsoft) && (
-          <section className="flex flex-col gap-2" aria-labelledby="mail-oauth">
-            <h4 id="mail-oauth" className="m-0 text-[13px] font-semibold">
-              {t("oauth.title")}
-            </h4>
-            <p className="m-0 text-xs text-muted">{t("oauth.intro")}</p>
-            <div className="flex flex-wrap gap-2">
-              {(["google", "microsoft"] as const)
-                .filter((p) => providers.data?.[p])
-                .map((p) => (
-                  <Button
-                    key={p}
-                    variant="default"
-                    leftSection={
-                      p === "google" ? (
-                        <IconBrandGoogle size={16} aria-hidden="true" />
-                      ) : (
-                        <IconBrandWindows size={16} aria-hidden="true" />
-                      )
-                    }
-                    loading={start.isPending && start.variables?.provider === p}
-                    onClick={() =>
-                      start.mutate(
-                        { provider: p, label: form.label ?? "" },
-                        { onSuccess: (r) => goToSignIn(r.url), onError: notify.error },
-                      )
-                    }
-                  >
-                    {t(`oauth.with.${p}`)}
-                  </Button>
-                ))}
-            </div>
-            <p className="m-0 text-xs text-muted">{t("oauth.orPassword")}</p>
-          </section>
-        )}
-        <Select
-          label={t("provider")}
-          value={preset}
-          allowDeselect={false}
-          data={[
-            ...mailboxes.map(([value, { label }]) => ({ value, label })),
-            { value: "other", label: t("otherProvider") },
-          ]}
-          onChange={(v) => {
-            const p = v ? mailServers[v] : undefined;
-            setPreset(v ?? "other");
-            if (p?.imap) {
-              const { imap, smtp } = p;
-              setForm((f) => ({
-                ...f,
-                imap_host: imap[0],
-                imap_port: imap[1],
-                imap_security: imap[2],
-                smtp_host: smtp[0],
-                smtp_port: smtp[1],
-                smtp_security: smtp[2],
-              }));
-            }
-          }}
-        />
-        {preset !== "other" && <p className="m-0 text-xs text-muted">{t("appPassword")}</p>}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <TextInput
-            label={t("address")}
-            type="email"
-            required
-            value={form.address}
-            error={errs.address}
-            onChange={(e) => set("address", e.currentTarget.value)}
-          />
-          <TextInput
-            label={t("displayName")}
-            value={form.display_name ?? ""}
-            error={errs.display_name}
-            onChange={(e) => set("display_name", e.currentTarget.value)}
-          />
-          <TextInput
-            label={t("username")}
-            description={t("usernameHint")}
-            value={form.username}
-            error={errs.username}
-            onChange={(e) => set("username", e.currentTarget.value)}
-          />
-          <PasswordInput
-            label={t("password")}
-            required
-            autoComplete="new-password"
-            value={form.password}
-            error={errs.password}
-            onChange={(e) => set("password", e.currentTarget.value)}
-          />
-        </div>
-        <fieldset className="m-0 grid gap-3 border-0 p-0 sm:grid-cols-[1fr_110px_150px]">
-          <legend className="mb-1 text-[13px] font-medium">{t("incoming")}</legend>
-          <TextInput
-            label={t("host")}
-            required
-            value={form.imap_host}
-            error={errs.imap ?? errs.imap_host}
-            onChange={(e) => set("imap_host", e.currentTarget.value)}
-          />
-          <NumberInput
-            label={t("port")}
-            min={1}
-            max={65535}
-            required
-            value={form.imap_port}
-            onChange={(v) => set("imap_port", Number(v) || 0)}
-          />
-          <Select
-            label={t("securityLabel")}
-            data={security}
-            allowDeselect={false}
-            value={form.imap_security}
-            error={errs.imap_security}
-            onChange={(v) => v && set("imap_security", v)}
-          />
-        </fieldset>
-        <fieldset className="m-0 grid gap-3 border-0 p-0 sm:grid-cols-[1fr_110px_150px]">
-          <legend className="mb-1 text-[13px] font-medium">{t("outgoing")}</legend>
-          <TextInput
-            label={t("host")}
-            required
-            value={form.smtp_host}
-            error={errs.smtp ?? errs.smtp_host}
-            onChange={(e) => set("smtp_host", e.currentTarget.value)}
-          />
-          <NumberInput
-            label={t("port")}
-            min={1}
-            max={65535}
-            required
-            value={form.smtp_port}
-            onChange={(v) => set("smtp_port", Number(v) || 0)}
-          />
-          <Select
-            label={t("securityLabel")}
-            data={security}
-            allowDeselect={false}
-            value={form.smtp_security}
-            error={errs.smtp_security}
-            onChange={(v) => v && set("smtp_security", v)}
-          />
-        </fieldset>
+            onError: (err) => {
+              if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+            },
+          },
+        );
+      }}
+    >
+      <ProviderSelect value={preset} onChange={choose} />
+      {oauth && (
+        <section className="flex flex-col gap-2" aria-labelledby="mail-oauth">
+          <h4 id="mail-oauth" className="m-0 text-[13px] font-semibold">
+            {t("oauth.title")}
+          </h4>
+          <p className="m-0 text-xs text-muted">{t("oauth.intro")}</p>
+          <DisabledReason reason={oauthOff(oauth)} className="inline-flex self-start">
+            <Button
+              variant="default"
+              leftSection={<IconBrandGoogle size={16} aria-hidden="true" />}
+              disabled={oauthOff(oauth) !== null}
+              loading={start.isPending}
+              onClick={() => signIn(oauth)}
+            >
+              {t(`oauth.with.${oauth}`)}
+            </Button>
+          </DisabledReason>
+          <p className="m-0 text-xs text-muted">{t("oauth.orPassword")}</p>
+        </section>
+      )}
+      {provider && <ProviderAdvice provider={provider} />}
+      <div className="grid gap-3 sm:grid-cols-2">
         <TextInput
-          label={t("label")}
-          description={t("labelHint")}
-          value={form.label ?? ""}
-          error={errs.label}
-          onChange={(e) => set("label", e.currentTarget.value)}
+          label={t("address")}
+          type="email"
+          required
+          value={form.address}
+          error={errs.address}
+          onChange={(e) => set("address", e.currentTarget.value)}
         />
-        <div className="flex justify-end gap-2">
-          <Button variant="default" onClick={close}>
-            {tc("cancel")}
-          </Button>
-          <Button type="submit" loading={create.isPending}>
-            {t("checkAndAdd")}
+        <TextInput
+          label={t("displayName")}
+          value={form.display_name ?? ""}
+          error={errs.display_name}
+          onChange={(e) => set("display_name", e.currentTarget.value)}
+        />
+        <TextInput
+          label={t("username")}
+          description={t("usernameHint")}
+          value={form.username}
+          error={errs.username}
+          onChange={(e) => set("username", e.currentTarget.value)}
+        />
+        <PasswordInput
+          label={t("password")}
+          required
+          autoComplete="new-password"
+          value={form.password}
+          error={errs.password}
+          onChange={(e) => set("password", e.currentTarget.value)}
+        />
+      </div>
+      {showServers ? (
+        <>
+          <fieldset className="m-0 grid gap-3 border-0 p-0 sm:grid-cols-[1fr_110px_150px]">
+            <legend className="mb-1 text-[13px] font-medium">{t("incoming")}</legend>
+            <TextInput
+              label={t("host")}
+              required
+              value={form.imap_host}
+              error={errs.imap ?? errs.imap_host}
+              onChange={(e) => set("imap_host", e.currentTarget.value)}
+            />
+            <NumberInput
+              label={t("port")}
+              min={1}
+              max={65535}
+              required
+              value={form.imap_port}
+              onChange={(v) => set("imap_port", Number(v) || 0)}
+            />
+            <Select
+              label={t("securityLabel")}
+              data={security}
+              allowDeselect={false}
+              value={form.imap_security}
+              error={errs.imap_security}
+              onChange={(v) => v && set("imap_security", v)}
+            />
+          </fieldset>
+          <fieldset className="m-0 grid gap-3 border-0 p-0 sm:grid-cols-[1fr_110px_150px]">
+            <legend className="mb-1 text-[13px] font-medium">{t("outgoing")}</legend>
+            <TextInput
+              label={t("host")}
+              required
+              value={form.smtp_host}
+              error={errs.smtp ?? errs.smtp_host}
+              onChange={(e) => set("smtp_host", e.currentTarget.value)}
+            />
+            <NumberInput
+              label={t("port")}
+              min={1}
+              max={65535}
+              required
+              value={form.smtp_port}
+              onChange={(v) => set("smtp_port", Number(v) || 0)}
+            />
+            <Select
+              label={t("securityLabel")}
+              data={security}
+              allowDeselect={false}
+              value={form.smtp_security}
+              error={errs.smtp_security}
+              onChange={(v) => v && set("smtp_security", v)}
+            />
+          </fieldset>
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2 text-xs">
+          <dl className="m-0 grid min-w-0 flex-1 gap-x-3 gap-y-0.5 sm:grid-cols-[auto_1fr]">
+            <dt className="text-muted">{t("incoming")}</dt>
+            <dd className="m-0 truncate">
+              {form.imap_host}:{form.imap_port} ·{" "}
+              {security.find((o) => o.value === form.imap_security)?.label}
+            </dd>
+            <dt className="text-muted">{t("outgoing")}</dt>
+            <dd className="m-0 truncate">
+              {form.smtp_host}:{form.smtp_port} ·{" "}
+              {security.find((o) => o.value === form.smtp_security)?.label}
+            </dd>
+          </dl>
+          <Button size="compact-xs" variant="default" onClick={() => setEditServers(true)}>
+            {t("editServers")}
           </Button>
         </div>
-      </form>
-    </Modal>
+      )}
+      {label}
+      <FormActions onCancel={onClose}>
+        <Button type="submit" loading={create.isPending}>
+          {t("checkAndAdd")}
+        </Button>
+      </FormActions>
+    </form>
   );
 }
 
@@ -428,14 +446,7 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
   const [senders, setSenders] = useState<string[]>(a.command_senders);
   const [authserv, setAuthserv] = useState(a.authserv_id ?? "");
   return (
-    <Modal
-      opened
-      onClose={onClose}
-      title={a.address}
-      size="lg"
-      centered
-      closeButtonProps={{ "aria-label": tc("close") }}
-    >
+    <FormModal opened onClose={onClose} title={a.address}>
       <form
         className="flex flex-col gap-3"
         onSubmit={(e) => {
@@ -541,15 +552,12 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
             </ul>
           )}
         </section>
-        <div className="flex justify-end gap-2">
-          <Button variant="default" onClick={onClose}>
-            {tc("cancel")}
-          </Button>
+        <FormActions onCancel={onClose}>
           <Button type="submit" loading={update.isPending}>
             {tc("save")}
           </Button>
-        </div>
+        </FormActions>
       </form>
-    </Modal>
+    </FormModal>
   );
 }
