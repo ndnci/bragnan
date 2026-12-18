@@ -2913,6 +2913,45 @@
         "denied": "Rechazaste este pago: no se pagó nada.",
         "expired": "Nadie respondió a tiempo: no se pagó nada.",
         "cancelled": "La petición se detuvo antes del pago."
+      },
+      "overCardLimit": "rechazado: supera un límite de su tarjeta",
+      "cards": {
+        "title": "Límites de las tarjetas",
+        "help": "Lo que el asistente puede pagar con cada una de tus tarjetas, por pago, día, semana, mes o en total. Un pago que supera un límite se rechaza, aunque lo aprobaras. En cuanto una tarjeta tiene límites, se te pregunta por cualquier pago cuya tarjeta el asistente no pueda identificar.",
+        "noCards": "Aún no hay tarjetas guardadas. Añade una en la caja fuerte para ponerle límites.",
+        "none": "Sin límite: deciden las reglas de compra y tus aprobaciones.",
+        "set": "Poner límites",
+        "edit": "Cambiar límites",
+        "editFor": "Límites de {card}",
+        "editTitle": "Límites de {card}",
+        "limitsOf": "Límites de {card}",
+        "perPayment": "Hasta {amount} {currency} por pago",
+        "used": "{spent} de {amount} {currency}",
+        "usedLabel": "Usado: {period}",
+        "period": {
+          "day": "Hoy",
+          "week": "Esta semana",
+          "month": "Este mes",
+          "total": "En total"
+        },
+        "formHelp": "Deja un campo vacío para no limitar ese periodo. El día, la semana y el mes siguen tu zona horaria; la semana empieza el lunes.",
+        "currency": "Moneda",
+        "field": {
+          "payment": "Por pago",
+          "day": "Por día",
+          "week": "Por semana",
+          "month": "Por mes",
+          "total": "En total"
+        },
+        "fieldHelp": {
+          "payment": "El pago más grande.",
+          "day": "Desde medianoche.",
+          "week": "Desde el lunes.",
+          "month": "Desde el día 1 del mes.",
+          "total": "Todo lo pagado con esta tarjeta."
+        },
+        "noLimit": "Sin límite",
+        "save": "Guardar los límites"
       }
     },
     "badgesInfo": {

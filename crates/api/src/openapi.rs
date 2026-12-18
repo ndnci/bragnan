@@ -369,6 +369,8 @@ use crate::{error, routes};
         routes::purchases::create,
         routes::purchases::delete,
         routes::purchases::attempts,
+        routes::purchases::card_limits,
+        routes::purchases::set_card_limits,
         routes::automations::sign_ins,
         routes::automations::add_sign_in,
         routes::automations::remove_sign_in,

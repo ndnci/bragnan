@@ -5887,6 +5887,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/card-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCardLimits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/cards/{id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setCardLimits"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/export": {
         parameters: {
             query?: never;
@@ -8112,6 +8144,42 @@ export interface components {
             tools: boolean;
             transcription: boolean;
             vision: boolean;
+        };
+        /** @description One limit and what counts against it now. */
+        CardLimit: {
+            /** @description A decimal number. */
+            amount: string;
+            /** @description `payment`, `day`, `week`, `month` or `total`. */
+            period: string;
+            /** @description Paid or reserved with this card in the period so far; none for `payment`. */
+            spent?: string | null;
+        };
+        /** @description A card's limits. */
+        CardLimits: {
+            /** Format: uuid */
+            card_id: string;
+            /** @description ISO 4217 code of every limit of the card. */
+            currency: string;
+            /** @description In the order payment, day, week, month, total. */
+            limits: components["schemas"]["CardLimit"][];
+        };
+        /**
+         * @description What the assistant may pay with one card. Every period left out or empty has no limit; none
+         *     at all removes the card's limits. A payment over one is refused, never asked.
+         */
+        CardLimitsInput: {
+            /** @description ISO 4217 code of every limit, such as EUR. */
+            currency: string;
+            /** @description Since midnight, in the person's time zone. */
+            day?: string | null;
+            /** @description Since the first of the month. */
+            month?: string | null;
+            /** @description The largest single payment, a decimal number such as 30 or 24.90. */
+            payment?: string | null;
+            /** @description In all. */
+            total?: string | null;
+            /** @description Since Monday. */
+            week?: string | null;
         };
         CatalogEntryDto: {
             capabilities: components["schemas"]["CapabilitiesDto"];
@@ -10882,6 +10950,11 @@ export interface components {
             approval?: string | null;
             /** @description A rule covered it (it may have been removed since). */
             by_rule: boolean;
+            /**
+             * Format: uuid
+             * @description The vault card it was paid with, when known.
+             */
+            card_id?: string | null;
             /** Format: date-time */
             created_at: string;
             currency: string;
@@ -27493,6 +27566,66 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCardLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardLimits"][];
+                };
+            };
+        };
+    };
+    setCardLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CardLimitsInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardLimits"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

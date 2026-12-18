@@ -2913,6 +2913,45 @@
         "denied": "Du hast diese Zahlung abgelehnt: Es wurde nichts bezahlt.",
         "expired": "Niemand hat rechtzeitig geantwortet: Es wurde nichts bezahlt.",
         "cancelled": "Die Anfrage wurde vor der Zahlung gestoppt."
+      },
+      "overCardLimit": "abgelehnt: über einem Limit der Karte",
+      "cards": {
+        "title": "Kartenlimits",
+        "help": "Was der Assistent mit jeder deiner Karten zahlen darf, pro Zahlung, Tag, Woche, Monat oder insgesamt. Eine Zahlung über einem Limit wird abgelehnt, auch wenn du sie genehmigen würdest. Sobald eine Karte Limits hat, fragt der Assistent dich bei jeder Zahlung, deren Karte er nicht erkennt.",
+        "noCards": "Noch keine Karte gespeichert. Füge im Tresor eine hinzu, um ihr Limits zu geben.",
+        "none": "Kein Limit: Kaufregeln und deine Genehmigungen entscheiden.",
+        "set": "Limits festlegen",
+        "edit": "Limits ändern",
+        "editFor": "Limits von {card}",
+        "editTitle": "Limits von {card}",
+        "limitsOf": "Limits von {card}",
+        "perPayment": "Bis {amount} {currency} pro Zahlung",
+        "used": "{spent} von {amount} {currency}",
+        "usedLabel": "Verbraucht: {period}",
+        "period": {
+          "day": "Heute",
+          "week": "Diese Woche",
+          "month": "Diesen Monat",
+          "total": "Insgesamt"
+        },
+        "formHelp": "Lass ein Feld leer, um diesen Zeitraum nicht zu begrenzen. Tag, Woche und Monat folgen deiner Zeitzone; eine Woche beginnt am Montag.",
+        "currency": "Währung",
+        "field": {
+          "payment": "Pro Zahlung",
+          "day": "Pro Tag",
+          "week": "Pro Woche",
+          "month": "Pro Monat",
+          "total": "Insgesamt"
+        },
+        "fieldHelp": {
+          "payment": "Die größte einzelne Zahlung.",
+          "day": "Seit Mitternacht.",
+          "week": "Seit Montag.",
+          "month": "Seit dem Monatsersten.",
+          "total": "Alles, was mit dieser Karte gezahlt wurde."
+        },
+        "noLimit": "Kein Limit",
+        "save": "Limits speichern"
       }
     },
     "badgesInfo": {

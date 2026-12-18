@@ -167,6 +167,14 @@ impl Shared {
             .current_site(ctx)
             .await?
             .ok_or_else(|| ToolError::Invalid("Open the checkout page first.".into()))?;
+        let card_id = {
+            let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+            let card = crate::card_limits::card_of_run(&mut tx, ctx.run_id, &merchant)
+                .await
+                .map_err(failed)?;
+            tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+            card
+        };
         let attempt = purchases::NewAttempt {
             run_id: ctx.run_id,
             call_key: ctx.idempotency_key.clone(),
@@ -174,6 +182,7 @@ impl Shared {
             product: req.product,
             amount: req.amount,
             currency: req.currency,
+            card_id,
         };
         Ok((attempt, req.target))
     }
@@ -233,6 +242,17 @@ impl Shared {
         Ok(rule.is_some())
     }
 
+    /// A payment over a limit of its card: refused before anyone is asked, and recorded.
+    async fn pay_refusal(&self, ctx: &ToolCtx, args: &Value) -> Result<Option<String>, ToolError> {
+        let (a, _) = self.payment(ctx, args).await?;
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        let refused = purchases::over_card_limit(&mut tx, ctx.scope, &a)
+            .await
+            .map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        Ok(refused)
+    }
+
     /// A card fill on a site a purchase rule is for.
     async fn card_fill_covered(&self, ctx: &ToolCtx, args: &Value) -> Result<bool, ToolError> {
         let Some(handle) = args["secret"]["handle"].as_str() else {
@@ -259,8 +279,9 @@ impl Shared {
     async fn pay(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
         let (a, target) = self.payment(ctx, args).await?;
         let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
-        purchases::begin(&mut tx, ctx.scope, &a).await.map_err(failed)?;
+        let begun = purchases::begin(&mut tx, ctx.scope, &a).await.map_err(failed)?;
         tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        begun.map_err(ToolError::Failed)?;
         let mut params = target;
         params["host"] = json!(a.merchant);
         params["amount"] = json!(a.amount);
@@ -1151,6 +1172,16 @@ impl Tool for BrowserTool {
                 Kind::Act if args["action"].as_str() == Some("pay") => self.shared.pay_note(ctx, args).await,
                 _ => None,
             }
+        })
+    }
+
+    /// A payment over a limit of its card is refused (ADR-0054).
+    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            if !matches!(self.kind, Kind::Act) || args["action"].as_str() != Some("pay") {
+                return None;
+            }
+            self.shared.pay_refusal(ctx, args).await.ok().flatten()
         })
     }
 

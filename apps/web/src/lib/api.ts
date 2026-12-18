@@ -507,6 +507,24 @@ export function useDeletePurchaseRule() {
   );
 }
 
+export type CardLimits = Schemas["CardLimits"];
+export type CardLimitsInput = Schemas["CardLimitsInput"];
+
+/** The spending limits of the caller's cards that have some. */
+export function useCardLimits() {
+  return useQuery({
+    queryKey: ["vault", "card-limits"],
+    queryFn: () => unwrap(api.GET("/api/v1/vault/card-limits")),
+  });
+}
+
+/** Replaces a card's limits; no amount at all removes them. */
+export function useSetCardLimits() {
+  return useVaultMutation(({ id, body }: { id: string; body: CardLimitsInput }) =>
+    unwrap(api.PUT("/api/v1/vault/cards/{id}/limits", { params: { path: { id } }, body })),
+  );
+}
+
 /** The payments the assistant tried, newest first. */
 export function usePurchases() {
   return useQuery({
