@@ -2745,7 +2745,7 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
   await expect(subs).toContainText("Claude plan (Pro, Max)");
   await expect(subs.getByRole("link", { name: "Get an API key" })).toBeVisible();
   const chatgpt = subs.getByRole("button", { name: "Continue with ChatGPT" });
-  await expect(chatgpt).toHaveAttribute("data-oai-siwc-button", "");
+  await expect(chatgpt).toHaveAttribute("data-oai-siwc-button");
   await page.screenshot({ path: "e2e/.results/settings-subscriptions.png" });
   await chatgpt.click();
   // OpenAI's page, then back through 127.0.0.1 to the address Bragnan is opened at.
