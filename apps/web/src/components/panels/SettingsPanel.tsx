@@ -27,6 +27,7 @@ import { PermissionsSettings } from "./PermissionsSettings";
 import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { ApiTokens } from "./ApiTokens";
+import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
@@ -59,6 +60,7 @@ export const sections: Record<string, React.ComponentType> = {
   email: MailSettings,
   instance: InstanceSettings,
   memory: EmbeddingsSettings,
+  apps: AppsSettings,
   locations: StorageLocations,
   updates: UpdatesSettings,
 };

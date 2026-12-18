@@ -74,7 +74,7 @@
       },
       "apps": {
         "label": "Apps",
-        "description": "Verbindungen und Erweiterungen"
+        "description": "Apps finden, installieren und verwalten"
       },
       "health": {
         "label": "Zustand",
@@ -91,6 +91,10 @@
       "admin": {
         "label": "Verwaltung",
         "description": "Einstellungen für alle auf dieser Instanz"
+      },
+      "skills": {
+        "label": "Fähigkeiten",
+        "description": "Arbeitsweisen, die du Bragnan beibringst"
       }
     }
   },
@@ -200,7 +204,8 @@
       "mcp": "Andere Apps (MCP)",
       "connections": "Verbundene Konten",
       "voice": "Sprache",
-      "import": "Importieren"
+      "import": "Importieren",
+      "apps": "Apps"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -657,7 +662,22 @@
       "no_local": "Dieser Server hat keinen Sprachdienst.",
       "no_voice": "Dieser Anbieter bietet keine Sprache an.",
       "secret": "Darin steckt etwas, das wie ein Geheimnis aussieht. Entferne es zuerst.",
-      "locked": "Der Tresor ist gesperrt. Entsperre ihn zuerst."
+      "locked": "Der Tresor ist gesperrt. Entsperre ihn zuerst.",
+      "members_cannot_install": "Neue Apps installieren hier nur Administratoren. Nutze stattdessen Anfragen.",
+      "member_app_limit": "Mitglieder haben schon so viele Apps hinzugefügt wie erlaubt. Nutze stattdessen Anfragen.",
+      "blocked": "Deine Administratoren haben diese App gesperrt.",
+      "incompatible": "Diese Bragnan-Version kann diese App nicht ausführen.",
+      "already_requested": "Du hast diese App schon angefragt.",
+      "up_to_date": "Diese App ist schon auf dem neuesten Stand.",
+      "not_publishable": "Dieser Entwurf kann noch nicht veröffentlicht werden: Er braucht ein README, mindestens eine Kategorie und die passenden Bragnan-Versionen.",
+      "catalog_unreachable": "Der App-Katalog ist nicht erreichbar. Versuch es gleich noch einmal.",
+      "catalog_too_large": "Der App-Katalog hat mehr gesendet, als diese Instanz annimmt.",
+      "catalog_invalid_response": "Der App-Katalog hat eine Antwort gesendet, die diese Instanz nicht versteht.",
+      "catalog_not_found": "Der App-Katalog hat diese App oder Version nicht.",
+      "catalog_bad_signature": "Die Signatur des App-Katalogs stimmt nicht: Es wurde nichts installiert.",
+      "catalog_mismatch": "Das empfangene Paket weicht von dem ab, was der Katalog angekündigt hat: Es wurde nichts installiert.",
+      "catalog_refused": "Der App-Katalog hat sie abgelehnt.",
+      "catalog_off": "Auf dieser Instanz ist kein App-Katalog eingerichtet."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -2742,9 +2762,6 @@
   },
   "apps": {
     "installed": {
-      "title": "Deine Apps",
-      "intro": "Apps, die du für dich installiert hast. Ihre Werkzeuge stehen Bragnan mit deinen üblichen Berechtigungen zur Verfügung.",
-      "empty": "Noch keine App installiert. Wähle eine aus dem Katalog unten.",
       "settings": "Einstellungen",
       "enabled": "Aktiviert",
       "enabledHint": "Ausgeschaltet sind Werkzeuge und Oberfläche nicht verfügbar; die Daten bleiben erhalten.",
@@ -2758,33 +2775,23 @@
       "eraseData": "Auch ihre Daten löschen",
       "eraseDataHint": "Sonst bleiben sie erhalten und kommen bei einer Neuinstallation zurück."
     },
-    "catalogue": {
-      "title": "Auf dieser Instanz verfügbar",
-      "intro": "Von deiner Administration hinzugefügte Apps. Jede läuft in einer Sandbox und tut nur, was du erlaubst.",
-      "empty": "Im Moment gibt es nichts weiter zu installieren. Bitte deine Administration, Apps hinzuzufügen.",
-      "emptyAdmin": "Nichts weiter zu installieren. Füge unten ein Paket hinzu."
-    },
     "badges": {
       "blocked": "Gesperrt",
       "off": "Aus",
-      "update": "Update",
-      "verified": "Verifizierter Herausgeber",
-      "unknownPublisher": "Unbekannter Herausgeber",
-      "unsigned": "Nicht signiert",
-      "draft": "Dein Entwurf"
+      "draft": "Dein Entwurf",
+      "incompatible": "Braucht ein anderes Bragnan",
+      "installed": "Installiert",
+      "updateTo": "Update {version}",
+      "published": "Veröffentlicht",
+      "refused": "Nicht angenommen",
+      "requests": "{count, plural, one {# Anfrage} other {# Anfragen}}",
+      "yourVersion": "Deine Version"
     },
     "details": {
       "back": "Alle Apps",
-      "backToApp": "Zurück zu {name}",
       "open": "Öffnen",
-      "install": "Installieren",
-      "author": "Von",
-      "version": "Version",
-      "license": "Lizenz",
       "homepage": "Website",
       "blockedTitle": "Von deiner Administration gesperrt",
-      "screenshot": "Bildschirmfoto von {name}",
-      "canTitle": "Was sie darf",
       "canIntro": "Alles andere ist gesperrt: kein Zugriff auf deine Dateien, dein Gedächtnis, den Tresor, andere Apps oder andere Websites.",
       "tools": "Hinzugefügte Werkzeuge"
     },
@@ -2792,12 +2799,6 @@
       "read": "liest",
       "write": "ändert ihre Daten",
       "external": "handelt nach außen"
-    },
-    "update": {
-      "title": "Version {version} ist verfügbar",
-      "morePermissions": "Sie verlangt mehr als deine aktuelle Version: vor dem Update prüfen.",
-      "samePermissions": "Sie verlangt nicht mehr als deine aktuelle Version.",
-      "apply": "Prüfen und aktualisieren"
     },
     "review": {
       "intro": "Diese App darf dann:",
@@ -2864,12 +2865,6 @@
       "block": "Sperren",
       "blockedInfo": "Niemand kann diese Version installieren oder starten, bis die Sperre aufgehoben ist."
     },
-    "tabs": {
-      "apps": "Apps",
-      "drafts": "Entwürfe",
-      "skills": "Skills",
-      "publish": "Veröffentlichen"
-    },
     "python": {
       "title": "Python-Apps",
       "intro": "Apps können außer in JavaScript auch in Python geschrieben werden. Ihre Laufzeit (etwa 21 MB) wird beim Einschalten aus dem Release dieser Version heruntergeladen, geprüft und beim Ausschalten gelöscht.",
@@ -2886,16 +2881,119 @@
     "badgesInfo": {
       "blocked": "Deine Administration hat diese App gesperrt: Derzeit kann sie niemand installieren oder nutzen.",
       "off": "Du hast sie ausgeschaltet: Werkzeuge und Oberfläche sind nicht verfügbar, die Daten bleiben erhalten.",
-      "update": "Es gibt eine neuere Version. Öffne die App, um die Änderungen zu sehen und sie zu aktualisieren.",
-      "verified": "Signiert von einem Herausgeber, dem diese Instanz vertraut, und seitdem unverändert.",
-      "unknownPublisher": "Sie ist signiert, aber diese Instanz kennt den Herausgeber nicht. Installiere sie nur, wenn du ihrer Herkunft vertraust.",
-      "unsigned": "Niemand hat sie signiert, ihre Herkunft lässt sich also nicht prüfen. Installiere sie nur, wenn du ihr vertraust.",
-      "draft": "Dein Assistent hat diese App für dich geschrieben. Niemand sonst hat diese Version."
+      "update": "Es gibt eine neuere Version. Aktualisiere sie über ihre Karte oder ihre Seite.",
+      "draft": "Dein Assistent hat diese App für dich geschrieben. Niemand sonst hat diese Version.",
+      "incompatible": "Diese Bragnan-Version kann sie nicht ausführen. Ein Update von Bragnan oder der App macht sie verfügbar.",
+      "installed": "Du hast sie installiert: Ihre Werkzeuge stehen Bragnan zur Verfügung, nur für dich.",
+      "published": "Die Prüfer des Katalogs haben sie angenommen: Alle können sie finden und installieren.",
+      "refused": "Die Prüfer des Katalogs haben diese Version nicht angenommen. Öffne die App, um den Grund zu lesen.",
+      "requests": "Mitglieder dieser Instanz haben diese App angefragt. Wenn du sie installierst, können sie sie nutzen.",
+      "yourVersion": "Die Version, die du nutzt.",
+      "needsBragnan": "Sie braucht Bragnan {range}."
     },
     "effectsInfo": {
       "read": "Dieses Werkzeug schaut nur nach.",
       "write": "Dieses Werkzeug ändert nur die eigenen Daten der App.",
       "external": "Dieses Werkzeug handelt außerhalb der App, auf einer Website oder in einem anderen Dienst."
+    },
+    "search": "Apps suchen",
+    "category": "Kategorie",
+    "allCategories": "Alle Kategorien",
+    "filter": {
+      "all": "Alle",
+      "installed": "Installiert",
+      "updates": "Updates"
+    },
+    "listLabel": "Apps",
+    "more": "Mehr anzeigen",
+    "catalogDown": "Der App-Katalog ist nicht erreichbar",
+    "catalogDownBody": "Nur die Apps, die schon auf dieser Instanz sind, werden angezeigt. Versuch es gleich noch einmal.",
+    "noCatalog": "Auf dieser Instanz ist kein App-Katalog eingerichtet: Nur ihre eigenen Apps werden angezeigt.",
+    "membersAsk": "Neue Apps installieren deine Administratoren. Nutze Anfragen bei einer App, die du brauchst: Sie werden benachrichtigt.",
+    "empty": {
+      "all": "Noch keine App. Bitte Bragnan, eine für dich zu schreiben.",
+      "noCatalog": "Noch keine App auf dieser Instanz und kein Katalog eingerichtet. Bitte Bragnan, eine für dich zu schreiben.",
+      "search": "Keine App passt zu dieser Suche.",
+      "installed": "Du hast noch keine App installiert.",
+      "updates": "Deine Apps sind auf dem neuesten Stand."
+    },
+    "openPage": "Über {name}",
+    "byLine": "{author} · {version}",
+    "versionLine": "Version {version}",
+    "categoriesLabel": "Kategorien",
+    "categories": {
+      "productivity": "Produktivität",
+      "communication": "Kommunikation",
+      "writing": "Schreiben",
+      "finance": "Finanzen",
+      "shopping": "Einkaufen",
+      "health": "Gesundheit",
+      "home": "Zuhause",
+      "travel": "Reisen",
+      "learning": "Lernen",
+      "media": "Medien",
+      "developer": "Entwicklertools",
+      "data": "Daten",
+      "utilities": "Werkzeuge"
+    },
+    "actions": {
+      "install": "Installieren",
+      "update": "Aktualisieren",
+      "enable": "Einschalten",
+      "disable": "Ausschalten",
+      "request": "Anfragen",
+      "requested": "Angefragt",
+      "requestedWhy": "Du hast deine Administratoren darum gebeten: Du wirst benachrichtigt, sobald sie bereit ist.",
+      "publish": "Veröffentlichen",
+      "in_review": "In Prüfung",
+      "in_reviewWhy": "Die Prüfer des Katalogs sehen sich diese Version an. Du wirst über ihre Entscheidung benachrichtigt."
+    },
+    "page": {
+      "gone": "Diese App ist nicht mehr verfügbar.",
+      "tabs": {
+        "about": "Über",
+        "screenshotsCount": "Screenshots ({count})",
+        "versions": "Versionen",
+        "permissions": "Berechtigungen",
+        "settings": "Einstellungen",
+        "draft": "Dein Entwurf",
+        "requests": "Anfragen",
+        "requestsCount": "Anfragen ({count})"
+      },
+      "screenshot": "Screenshot {n} von {name}",
+      "noVersions": "Keine Version aufgeführt.",
+      "noNotes": "Keine Hinweise zu dieser Version.",
+      "updateAsks": "Das Update möchte außerdem:",
+      "requestsIntro": "Diese Mitglieder haben diese App angefragt. Wenn du sie installierst, kommt sie auf diese Instanz und sie werden benachrichtigt; auch eine Ablehnung wird ihnen mitgeteilt.",
+      "someone": "Ein Mitglied",
+      "decline": "Anfragen ablehnen",
+      "declined": "Die Anfragen wurden abgelehnt."
+    },
+    "toast": {
+      "enabled": "{name} ist eingeschaltet.",
+      "disabled": "{name} ist ausgeschaltet. Ihre Daten bleiben erhalten.",
+      "installed": "{name} {version} ist installiert.",
+      "updated": "{name} ist jetzt auf Version {version}."
+    },
+    "requestForm": {
+      "title": "{name} anfragen",
+      "intro": "Neue Apps auf dieser Instanz installieren deine Administratoren. Sie werden über deine Anfrage benachrichtigt, und du, sobald sie entscheiden.",
+      "note": "Wofür du sie brauchst",
+      "noteHint": "Optional. Wird deinen Administratoren angezeigt.",
+      "send": "Anfrage senden",
+      "sent": "Deine Administratoren haben deine Anfrage für {name} erhalten."
+    },
+    "policy": {
+      "title": "Wer Apps installiert",
+      "intro": "Administratoren holen Apps aus dem Katalog auf diese Instanz. Ist eine App da, installiert jedes Mitglied sie für sich selbst; was ein Mitglied damit macht, erreicht nie ein anderes.",
+      "members": "Auch Mitglieder können Apps aus dem Katalog installieren",
+      "membersHint": "Sonst fragen sie dich mit Anfragen, und du wirst benachrichtigt.",
+      "used": "Mitglieder haben {used} von {limit} erlaubten Apps hinzugefügt.",
+      "change": "Limit ändern",
+      "limitTitle": "Apps, die Mitglieder hinzufügen dürfen",
+      "limit": "Limit",
+      "limitHint": "Wie viele verschiedene Apps Mitglieder insgesamt auf diese Instanz holen dürfen. Neue Versionen einer schon vorhandenen App zählen nicht.",
+      "limitRange": "Gib eine ganze Zahl von 0 bis 1000 ein."
     }
   },
   "skills": {
@@ -2973,57 +3071,6 @@
     "needs": "Gib einen Namen an, sage, wann er passt, und schreibe die Schritte."
   },
   "registry": {
-    "title": "App-Registry",
-    "intro": "Diese Instanz betreibt eine Registry: Personen reichen signierte Apps ein, Administratoren prüfen sie, und nur freigegebene Versionen kommen in den signierten Index, den andere Instanzen lesen.",
-    "counts": "{published, plural, =0 {Noch nichts veröffentlicht} one {# Version veröffentlicht} other {# Versionen veröffentlicht}} · Index {serial}",
-    "pendingCount": "{n, plural, one {# wartet auf Prüfung} other {# warten auf Prüfung}}",
-    "configure": "Andere Instanzen lesen diese Registry mit:",
-    "copy": "Kopieren",
-    "copied": "Kopiert",
-    "back": "Alle Einreichungen",
-    "gone": "Diese Einreichung gibt es nicht, oder Sie dürfen sie nicht sehen.",
-    "off": {
-      "title": "Eine App veröffentlichen",
-      "intro": "Diese Instanz betreibt keine App-Registry.",
-      "submitElsewhere": "Um eine App zu veröffentlichen, reichen Sie ihr signiertes Paket bei einer Instanz mit Registry ein, über deren Seite Veröffentlichen oder von Ihrem Computer:",
-      "serve": "Administratoren können auf dieser Instanz eine Registry betreiben, indem sie BRAGNAN_REGISTRY_KEY (ein Schlüssel von `bragnan app keygen`) und BRAGNAN_REGISTRY_NAME setzen."
-    },
-    "submit": {
-      "title": "Eine App einreichen",
-      "intro": "Ein signiertes .bragnan-Paket mit Screenshots, einer Lizenz und einem Link zum Autor oder Projekt. Automatische Prüfungen laufen sofort; danach prüft ein Administrator.",
-      "choose": "Paket wählen",
-      "none": "Kein Paket gewählt",
-      "notes": "Hinweise für die Prüfer",
-      "notesHint": "Was sich geändert hat, wie man sie ausprobiert, wozu sie ihre Berechtigungen braucht.",
-      "send": "Zur Prüfung einreichen",
-      "sent": "Eingereicht: sie wartet jetzt auf Prüfung.",
-      "checksFailed": "Die automatischen Prüfungen sind fehlgeschlagen: sehen Sie, was zu beheben ist.",
-      "needs": "Wähle zuerst ein Paket."
-    },
-    "mine": {
-      "title": "Ihre Einreichungen",
-      "intro": "Ihr Prüfstatus und die Antworten der Prüfer.",
-      "empty": "Sie haben noch nichts eingereicht."
-    },
-    "review": {
-      "title": "Prüfung",
-      "intro": "Einreichungen, die auf eine Entscheidung warten, und veröffentlichte Versionen, die Sie entfernen können.",
-      "empty": "Nichts zu prüfen."
-    },
-    "status": {
-      "pending": "Wartet auf Prüfung",
-      "published": "Veröffentlicht",
-      "rejected": "Nicht veröffentlicht",
-      "withdrawn": "Zurückgezogen",
-      "unpublished": "Entfernt"
-    },
-    "reasonTitle": "Grund",
-    "notesTitle": "Hinweise der einreichenden Person",
-    "approve": "Veröffentlichen",
-    "reject": "Ablehnen",
-    "unpublish": "Zurückziehen",
-    "withdraw": "Zurückziehen",
-    "publishedToast": "{name} ist veröffentlicht.",
     "checks": {
       "title": "Automatische Prüfungen",
       "intro": "Beim Einreichen und erneut vor dem Veröffentlichen. Eine Warnung braucht die Aufmerksamkeit eines Prüfers; ein Fehler verhindert die Veröffentlichung.",
@@ -3042,62 +3089,11 @@
         "size": "Größe"
       }
     },
-    "permissionsTitle": "Was sie darf",
-    "permissionsSince": "Neues seit {version} ist markiert.",
-    "permissionsFirst": "Erste Version in dieser Registry: alle Berechtigungen sind neu.",
-    "newBadge": "Neu",
-    "tools": "Werkzeuge: {list}",
-    "noPermissions": "Keine Berechtigungen.",
-    "screenshots": "Screenshots",
-    "screenshotAlt": "Screenshot von {name} ({path})",
-    "files": {
-      "title": "Dateien",
-      "intro": "Alles im Paket (Prüfsumme {checksum}…). Dokumente öffnen sich als Text."
-    },
-    "rejectTitle": "Diese Einreichung ablehnen",
-    "unpublishTitle": "Aus der Registry entfernen",
-    "rejectBody": "Die einreichende Person sieht Ihren Grund und kann ein korrigiertes Paket einreichen.",
-    "unpublishBody": "Sie verlässt den Index sofort. Instanzen, die sie schon hinzugefügt haben, behalten sie, bis ihre Administratoren sie sperren.",
-    "reason": "Grund",
-    "reasonHint": "Etwas, worauf die einreichende Person reagieren kann.",
-    "sources": {
-      "title": "Registries",
-      "intro": "App-Registries, die diese Instanz liest. Aktualisieren Sie eine, um ihre geprüften Apps zu sehen, und fügen Sie dann eine Version zum Katalog hinzu.",
-      "none": "Keine Registry konfiguriert. Administratoren tragen sie in BRAGNAN_APP_REGISTRIES als '<URL>'|'<öffentlicher Schlüssel>' ein.",
-      "readAt": "gelesen {date}",
-      "notRead": "noch nicht gelesen",
-      "refresh": "Aktualisieren",
-      "refreshed": "Registry gelesen.",
-      "errors": {
-        "unreachable": "Die Registry ist nicht erreichbar.",
-        "too_large": "Die Registry hat mehr als erwartet gesendet.",
-        "bad_signature": "Die Signatur des Index passt nicht zum konfigurierten Schlüssel: nichts wurde geändert.",
-        "invalid_index": "Der Index der Registry ist ungültig.",
-        "stale_index": "Die Registry hat einen älteren Index als den zuletzt gelesenen gesendet: er wurde abgelehnt."
-      },
-      "empty": "Diese Registry listet keine Apps.",
-      "appsOf": "Apps in {name}",
-      "inCatalogue": "Im Katalog",
-      "add": "Zum Katalog hinzufügen",
-      "added": "{name} wurde zum Katalog hinzugefügt.",
-      "noPermissions": "Keine Berechtigungen",
-      "inCatalogueInfo": "Personen auf dieser Instanz können sie unter Apps schon installieren."
-    },
-    "checksFailed": "Eine automatische Prüfung ist fehlgeschlagen: Sie muss vor dem Veröffentlichen behoben werden.",
     "checksInfo": {
       "pass": "Keine Auffälligkeiten.",
       "warn": "Jemand sollte das vor der Veröffentlichung prüfen.",
       "fail": "Das muss behoben werden, bevor die App veröffentlicht werden kann."
-    },
-    "statusInfo": {
-      "pending": "Vor der Veröffentlichung muss sie jemand aus dieser Registry prüfen.",
-      "published": "Instanzen, die dieser Registry folgen, können sie installieren.",
-      "rejected": "Sie wurde bei der Prüfung abgelehnt. Der Grund steht in der Einreichung.",
-      "withdrawn": "Wer sie eingereicht hat, hat sie zurückgezogen.",
-      "unpublished": "Sie war veröffentlicht und wurde dann aus der Registry genommen."
-    },
-    "newInfo": "Die zuvor veröffentlichte Version verlangte das nicht.",
-    "needsReason": "Schreibe zuerst den Grund: Die einreichende Person liest ihn."
+    }
   },
   "mail": {
     "title": "E-Mail-Konten",
@@ -3532,11 +3528,7 @@
     "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein."
   },
   "drafts": {
-    "title": "Apps, die dein Assistent geschrieben hat",
-    "intro": "Bitte deinen Assistenten um eine App: Er schreibt den Code, testet ihn in der Sandbox und macht Screenshots. Du entscheidest, ob du sie für dich installierst oder veröffentlichst.",
-    "empty": "Noch keine Entwürfe. Frag deinen Assistenten zum Beispiel: „Mach mir eine App, um meine Lektüre zu verfolgen.“",
     "untitled": "App ohne Titel",
-    "line": "{id} · Revision {revision} · {when}",
     "detailLine": "{id} {version} · Revision {revision}",
     "status": {
       "built": "Gebaut und getestet",
@@ -3558,7 +3550,6 @@
       "title": "Sieht nach einem Geheimnis aus",
       "body": "Diese Zeilen sehen nach einem Schlüssel oder Passwort aus, daher kann diese App nicht veröffentlicht werden: {lines}. Bitte deinen Assistenten, sie zu entfernen; eine App fragt bei der Installation nach ihren Schlüsseln."
     },
-    "submitted": "An die Registry gesendet: Verfolge die Prüfung unter Veröffentlichen.",
     "deleteTitle": "{name} löschen?",
     "deleteBody": "Der Entwurf und seine Builds werden gelöscht. Hast du die App installiert, bleibt sie installiert.",
     "build": {
@@ -3583,7 +3574,7 @@
       "empty": "Noch keine Dateien."
     },
     "publishTitle": "{name} veröffentlichen?",
-    "publishIntro": "Die App wird mit deinem Herausgeberschlüssel signiert und an die Registry dieser Instanz gesendet. Deren Administration prüft sie, bevor andere sie installieren können.",
+    "publishIntro": "Die App wird mit dem Schlüssel dieser Instanz signiert und an den App-Katalog gesendet. Die Prüfer sehen sie sich an, bevor andere sie installieren können; du wirst über ihre Entscheidung benachrichtigt.",
     "notes": "Hinweise für die Prüfung",
     "notesHint": "Was die App tut und wie man sie ausprobiert.",
     "reviewed": "Ich habe ihre {files} Dateien gelesen: Sie enthalten keine Geheimnisse und nichts Privates, und ich möchte sie veröffentlichen.",
@@ -3594,7 +3585,9 @@
       "failed": "Der Build oder seine Tests schlugen fehl. Bitte deinen Assistenten, es zu beheben.",
       "notBuilt": "Die letzten Änderungen wurden noch nicht gebaut. Bitte deinen Assistenten, sie zu bauen und zu testen."
     },
-    "needsReviewed": "Hake zuerst das Kästchen oben an, um zu bestätigen, dass du sie geprüft hast."
+    "needsReviewed": "Hake zuerst das Kästchen oben an, um zu bestätigen, dass du sie geprüft hast.",
+    "publishSent": "{name} wurde an die Prüfer des Katalogs gesendet.",
+    "modalTitle": "Eine App, die Bragnan für dich geschrieben hat"
   },
   "demo": {
     "badge": "Demo",

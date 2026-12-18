@@ -23,6 +23,6 @@ describe("orbital menu geometry", () => {
   it("starts with Activity (eye) and ends with Settings", () => {
     expect(menuItems[0]?.id).toBe("activity");
     expect(menuItems.at(-1)?.id).toBe("settings");
-    expect(menuItems).toHaveLength(10);
+    expect(menuItems).toHaveLength(11);
   });
 });

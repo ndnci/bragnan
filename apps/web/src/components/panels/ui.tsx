@@ -4,7 +4,7 @@ import { Skeleton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, fieldErrors } from "@/lib/errors";
 
 /** A titled section of a panel. Every card uses the same padding and gaps (spacing consistency). */
 export function Card({
@@ -48,9 +48,10 @@ export function Empty({ children }: { children: ReactNode }) {
 export function useNotify() {
   const tc = useTranslations();
   return {
+    // A refusal about one field (an app another version of Bragnan needs…) says what it is.
     error: (e: unknown) =>
       notifications.show({
-        message: errorMessage(e, tc),
+        message: Object.values(fieldErrors(e, tc))[0] ?? errorMessage(e, tc),
         color: "red",
         closeButtonProps: { "aria-label": tc("common.close") },
       }),

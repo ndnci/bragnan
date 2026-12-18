@@ -9,83 +9,43 @@ import {
   draftPackageUrl,
   draftScreenshotUrl,
   useAppDraft,
-  useAppDrafts,
   useDeleteAppDraft,
   useInstallAppDraft,
-  useSubmitAppDraft,
+  usePublishAppDraft,
   type AppDraft,
   type AppDraftDetail,
 } from "@/lib/api";
-import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { PermissionReview } from "./PermissionReview";
 
 /**
- * Drafts (PL-007): apps the assistant wrote for the person. The assistant builds and tests them in
- * the sandbox; only the person installs one (for themselves) or sends one to the registry.
+ * A draft (PL-007): an app the assistant wrote for the person. The assistant builds and tests it in
+ * the sandbox; only the person installs it (for themselves) or sends it to the catalog.
  */
-export function DraftsView() {
-  const focus = useUi((s) => s.focusDraft);
-  const setFocus = useUi((s) => s.setFocusDraft);
-  if (focus) return <DraftDetails id={focus} onBack={() => setFocus(null)} />;
-  return <DraftList onOpen={setFocus} />;
-}
-
 function status(d: AppDraft): { key: string; color: string } {
   if (d.built) return { key: "built", color: "green" };
   if (d.build) return { key: "failed", color: "red" };
   return { key: "notBuilt", color: "gray" };
 }
 
-function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
-  const t = useTranslations("drafts");
-  const drafts = useAppDrafts();
-  const ago = useRelativeTime();
-  if (!drafts.data) return <PanelSkeleton rows={2} />;
-  return (
-    <Card id="drafts" title={t("title")} intro={t("intro")}>
-      {drafts.data.drafts.length === 0 ? (
-        <Empty>{t("empty")}</Empty>
-      ) : (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
-          {drafts.data.drafts.map((d) => {
-            const s = status(d);
-            return (
-              <li key={d.id}>
-                <button
-                  type="button"
-                  onClick={() => onOpen(d.id)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-left"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm">{d.name ?? d.app_id ?? t("untitled")}</span>
-                    <span className="block truncate text-xs text-muted">
-                      {t("line", {
-                        id: d.app_id ?? "—",
-                        revision: d.revision,
-                        when: ago(d.updated_at),
-                      })}
-                    </span>
-                  </span>
-                  <InfoBadge info={t(`statusInfo.${s.key}`)} size="xs" variant="light" color={s.color}>
-                    {t(`status.${s.key}`)}
-                  </InfoBadge>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Card>
-  );
-}
-
-function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
+export function DraftDetails({
+  id,
+  catalog,
+  onBack,
+  onGone,
+}: {
+  id: string;
+  /** A catalog is set up: the draft can be published. */
+  catalog: boolean;
+  /** Shown as a Back button when the draft is opened on its own. */
+  onBack?: () => void;
+  /** After it was deleted. */
+  onGone: () => void;
+}) {
   const t = useTranslations("drafts");
   const tc = useTranslations("common");
   const draft = useAppDraft(id);
-  const list = useAppDrafts();
   const notify = useNotify();
   const install = useInstallAppDraft();
   const remove = useDeleteAppDraft();
@@ -96,7 +56,7 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
   if (draft.isError)
     return (
       <div className="flex flex-col gap-4">
-        <BackButton onBack={onBack} />
+        {onBack && <BackButton onBack={onBack} />}
         <Empty>{t("gone")}</Empty>
       </div>
     );
@@ -104,13 +64,12 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
   if (!d) return <PanelSkeleton rows={4} />;
   const name = d.name ?? d.app_id ?? t("untitled");
   const s = status(d);
-  const registry = list.data?.registry ?? false;
 
   const shareBlocked = !d.built ? t("needsBuild") : d.secret_lines.length > 0 ? t("holdsSecrets") : null;
 
   return (
     <div className="flex flex-col gap-4">
-      <BackButton onBack={onBack} />
+      {onBack && <BackButton onBack={onBack} />}
       <Card
         id="draft-summary"
         title={name}
@@ -136,7 +95,7 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
               {t("install")}
             </Button>
           </DisabledReason>
-          {registry && (
+          {catalog && (
             <DisabledReason reason={shareBlocked}>
               <Button
                 size="compact-sm"
@@ -176,7 +135,6 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
             {t("secrets.body", { lines: d.secret_lines.join(", ") })}
           </Alert>
         )}
-        {d.submission_id && <p className="m-0 text-xs text-muted">{t("submitted")}</p>}
       </Card>
 
       {d.build && <BuildCard draft={d} />}
@@ -223,7 +181,7 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
                 remove.mutate(d.id, {
                   onSuccess: () => {
                     setDeleting(false);
-                    onBack();
+                    onGone();
                   },
                   onError: notify.error,
                 })
@@ -362,7 +320,7 @@ function FilesCard({ draft }: { draft: AppDraftDetail }) {
   );
 }
 
-function PublishModal({
+export function PublishModal({
   draft,
   name,
   onClose,
@@ -374,8 +332,7 @@ function PublishModal({
   const t = useTranslations("drafts");
   const tc = useTranslations("common");
   const notify = useNotify();
-  const submit = useSubmitAppDraft();
-  const openSubmission = useUi((s) => s.openSubmission);
+  const publish = usePublishAppDraft();
   const [notes, setNotes] = useState("");
   const [reviewed, setReviewed] = useState(false);
   return (
@@ -409,14 +366,14 @@ function PublishModal({
           <DisabledReason reason={reviewed ? null : t("needsReviewed")}>
             <Button
               disabled={!reviewed}
-              loading={submit.isPending}
+              loading={publish.isPending}
               onClick={() =>
-                submit.mutate(
+                publish.mutate(
                   { id: draft.id, notes },
                   {
-                    onSuccess: (s) => {
+                    onSuccess: () => {
                       onClose();
-                      openSubmission(s.id);
+                      notify.saved(t("publishSent", { name }));
                     },
                     onError: notify.error,
                   },

@@ -16,6 +16,18 @@ export function useFormOpen() {
 }
 
 /**
+ * A modal over a panel takes Escape for itself while it is open, so that closing it does not close
+ * the panel behind it.
+ */
+export function useHoldsEscape(opened: boolean) {
+  useEffect(() => {
+    if (!opened) return;
+    useOpenForms.setState((s) => ({ count: s.count + 1 }));
+    return () => useOpenForms.setState((s) => ({ count: s.count - 1 }));
+  }, [opened]);
+}
+
+/**
  * The second modal of a panel, opened by a button: forms are never on screen before someone asks
  * for them. Its content is mounted only while it is open, so a form always starts clean.
  */
@@ -36,11 +48,7 @@ export function FormModal({
   children: ReactNode;
 }) {
   const t = useTranslations("common");
-  useEffect(() => {
-    if (!opened) return;
-    useOpenForms.setState((s) => ({ count: s.count + 1 }));
-    return () => useOpenForms.setState((s) => ({ count: s.count - 1 }));
-  }, [opened]);
+  useHoldsEscape(opened);
   return (
     <Modal
       opened={opened}

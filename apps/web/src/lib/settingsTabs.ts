@@ -1,4 +1,5 @@
 import {
+  IconApps,
   IconBell,
   IconBrain,
   IconBuildingWarehouse,
@@ -84,6 +85,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
     search: ["settings.permissions.instanceTitle", "settings.sandbox"],
   },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
+  { id: "apps", panel: "admin", icon: IconApps, search: ["apps.policy", "apps.python", "apps.admin"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
 ];

@@ -1,6 +1,7 @@
 import {
   IconApps,
   IconBrain,
+  IconBulb,
   IconChartBar,
   IconChecklist,
   IconClockPlay,
@@ -23,6 +24,7 @@ export const menuItems: { id: PanelId; icon: Icon }[] = [
   { id: "automations", icon: IconClockPlay },
   { id: "stats", icon: IconChartBar },
   { id: "apps", icon: IconApps },
+  { id: "skills", icon: IconBulb },
   { id: "health", icon: IconHeartbeat },
   { id: "settings", icon: IconSettings },
 ];
