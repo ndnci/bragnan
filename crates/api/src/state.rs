@@ -51,6 +51,8 @@ pub struct AppState {
     /// The manager the installer set up (ADR-0063): it updates, backs up and adds the optional
     /// parts. `None` on other installs.
     pub manager: Option<bragnan_manager::ManagerClient>,
+    /// Addresses on the instance's own domain, through Relaynest (ADR-0074).
+    pub addresses: bragnan_addresses::Addresses,
 }
 
 impl AppState {
@@ -88,6 +90,7 @@ impl AppState {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: bragnan_oauth::Clients::from_config(&cfg),
                 })
+                .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                     &cfg,
@@ -101,6 +104,7 @@ impl AppState {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
+            addresses: bragnan_addresses::Addresses::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
             files,
             url_signer: Arc::new(tokio::sync::OnceCell::new()),

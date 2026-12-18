@@ -202,6 +202,19 @@ pub fn router(state: AppState) -> Router {
             "/admin/updates/checks",
             axum::routing::put(routes::updates::set_checks),
         )
+        .route("/admin/addresses", get(routes::addresses::admin_view))
+        .route("/admin/addresses/domain", post(routes::addresses::set_up_domain))
+        .route("/admin/addresses/check", post(routes::addresses::check_domain))
+        .route(
+            "/me/addresses",
+            get(routes::addresses::mine).post(routes::addresses::create),
+        )
+        .route("/me/addresses/{id}", delete(routes::addresses::remove))
+        .route(
+            "/me/addresses/messages",
+            get(routes::addresses::messages).post(routes::addresses::send),
+        )
+        .route("/me/addresses/messages/{id}", get(routes::addresses::message))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/jobs", post(routes::server::start_job))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
@@ -678,6 +691,11 @@ pub fn router(state: AppState) -> Router {
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
         .route("/voice/transcribe", post(routes::voice::transcribe))
+        // Incoming mail for Relaynest (ADR-0074), as large as Relaynest accepts.
+        .route(
+            "/relaynest/api/webhooks/{*rest}",
+            post(routes::addresses::webhook),
+        )
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(

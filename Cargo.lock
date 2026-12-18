@@ -498,11 +498,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
+name = "bragnan-addresses"
+version = "0.2.0"
+dependencies = [
+ "axum",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
 name = "bragnan-agent"
 version = "0.2.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
+ "bragnan-addresses",
  "bragnan-apps",
  "bragnan-automations",
  "bragnan-channels",
@@ -558,6 +577,7 @@ dependencies = [
  "axum",
  "axum-extra",
  "base64 0.23.1",
+ "bragnan-addresses",
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",
@@ -1150,6 +1170,7 @@ dependencies = [
  "aws-lc-rs",
  "axum",
  "base64 0.23.1",
+ "bragnan-addresses",
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",

@@ -47,6 +47,7 @@ bragnan-oauth = { path = "crates/oauth" }
 bragnan-sandbox = { path = "crates/sandbox" }
 bragnan-releases = { path = "crates/releases" }
 bragnan-manager = { path = "crates/manager" }
+bragnan-addresses = { path = "crates/addresses" }
 bragnan-platforms = { path = "crates/platforms" }
 
 # Async / web
