@@ -179,7 +179,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager, aio]
+        image:
+          [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager, aio]
     steps:
       - name: Image name
         env:
