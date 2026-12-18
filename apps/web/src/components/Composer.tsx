@@ -97,6 +97,7 @@ export function Composer({
   const nextModel = useUi((s) => s.nextModel);
   const setNextModel = useUi((s) => s.setNextModel);
   const setModelPicker = useUi((s) => s.setModelPicker);
+  const [moreOpen, setMoreOpen] = useState(false);
   const chosen = activeChoice(nextModel, choice.data?.kept);
   const choiceOff = choice.data
     ? choice.data.allowed
@@ -492,9 +493,10 @@ export function Composer({
               </ActionIcon>
             </Tooltip>
           )}
-          <Menu position="top-start" withinPortal>
-            {/* The tooltip wraps the target: the menu's own handlers reach the button. */}
-            <Tooltip label={newTopic ? t("newTopicActive") : t("more")}>
+          <Menu position="top-start" withinPortal opened={moreOpen} onChange={setMoreOpen}>
+            {/* The tooltip wraps the target: the menu's own handlers reach the button. It stays
+                hidden while the menu is open, which it would otherwise cover. */}
+            <Tooltip label={newTopic ? t("newTopicActive") : t("more")} disabled={moreOpen}>
               <Menu.Target>
                 <ActionIcon
                   variant={newTopic ? "light" : "subtle"}

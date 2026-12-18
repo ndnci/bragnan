@@ -575,6 +575,21 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(item).toContainText("An administrator turned off choosing a model.");
   // The menu has faded in before the picture.
   await expect(item).toBeVisible();
+  // The + button's tooltip does not cover its open menu, and toasts keep clear of the composer.
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  const box = await composer.locator("xpath=ancestor::form[1]").boundingBox();
+  const toasts = page.locator(".mantine-Notification-root");
+  expect(await toasts.count()).toBeGreaterThan(0);
+  for (const toast of await toasts.all()) {
+    const t = await toast.boundingBox();
+    if (!box || !t) continue;
+    const apart =
+      t.x >= box.x + box.width ||
+      t.x + t.width <= box.x ||
+      t.y >= box.y + box.height ||
+      t.y + t.height <= box.y;
+    expect(apart, "a toast covers the composer").toBe(true);
+  }
   await still();
   await page.screenshot({ path: "e2e/.results/model-choice-off.png" });
   await page.keyboard.press("Escape");

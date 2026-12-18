@@ -164,10 +164,11 @@ html:root[data-mantine-color-scheme] {
 }
 
 /*
- * Toasts come up from the bottom right, above every modal (providers.tsx). On narrow screens the composer takes the
- * whole width, so they stay above it (Composer.tsx publishes its height).
+ * Toasts come up from the bottom right, above every modal (providers.tsx). They stay above the
+ * composer (Composer.tsx publishes its height) whenever they would reach it: the composer is at
+ * most 680px wide and centred, a toast 360px wide 16px from the edge, so below 1432px they meet.
  */
-@media (max-width: 1100px) {
+@media (max-width: 1440px) {
   .mantine-Notifications-root[data-position="bottom-right"] {
     bottom: calc(var(--composer-height, 0px) + 16px);
   }
