@@ -301,7 +301,9 @@ async fn needs_private_address(row: &ProviderRow) -> bool {
 fn cannot_unshare(code: &'static str) -> Error {
     let message = match code {
         "managed" => "This provider comes with your hosting: it stays shared.",
-        "memory_search" => "Memory search uses this provider. Choose another one in Settings → Memory first.",
+        "memory_search" => {
+            "Memory search uses this provider. Choose another one in Administration → Memory search first."
+        }
         _ => "This provider is on a private address, which only shared providers may use.",
     };
     Error {

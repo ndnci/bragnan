@@ -59,6 +59,7 @@ export default function AutomationsPanel() {
         intro={t("intro")}
         actions={
           <Button
+            data-guide="automations.add"
             size="compact-sm"
             leftSection={<IconPlus size={14} aria-hidden="true" />}
             onClick={() => setCreating(true)}

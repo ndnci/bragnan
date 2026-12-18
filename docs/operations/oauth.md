@@ -4,14 +4,14 @@ People can let Bragnan work in another service by signing in there, instead of g
 password: their email at Google or Microsoft, and MCP servers that ask for a sign-in. Design:
 ADR-0024.
 
-Each person sees their connections in **Your account → Connected accounts**: the service, the
+Each person sees their connections in **My Bragnan → Connected accounts**: the service, the
 account, the permissions granted, what uses it, its state and when it was last used. **Check**
 asks the service whether it still accepts the connection; **Disconnect** removes it and asks the
 service to revoke Bragnan's access.
 
 ## Email sign-in with Google or Microsoft
 
-Off until the administrator registers Bragnan as an app at the provider. Then **Settings → Email
+Off until the administrator registers Bragnan as an app at the provider. Then **My Bragnan → Email
 → Add an account** shows "Sign in with Google" / "Sign in with Microsoft". The account is checked
 (IMAP and SMTP) before it is saved; no password is stored.
 

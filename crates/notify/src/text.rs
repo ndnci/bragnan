@@ -36,7 +36,7 @@ pub struct Texts {
 
 static EN: Texts = Texts {
     open_link: "Open Bragnan: {url}",
-    email_footer: "You receive this email because email notifications are on. Change it in Settings, Notifications.",
+    email_footer: "You receive this email because email notifications are on. Change it in My Bragnan, Notifications.",
     digest_subject: "Bragnan: {n} notifications",
     digest_intro: "Here is what happened since your last digest:",
     birthday_today: "{name}'s birthday is today",
@@ -58,7 +58,7 @@ static EN: Texts = Texts {
 
 static FR: Texts = Texts {
     open_link: "Ouvrir Bragnan : {url}",
-    email_footer: "Vous recevez cet e-mail parce que les notifications par e-mail sont activées. Modifiez-les dans Réglages, Notifications.",
+    email_footer: "Vous recevez cet e-mail parce que les notifications par e-mail sont activées. Modifiez-les dans Mon Bragnan, Notifications.",
     digest_subject: "Bragnan : {n} notifications",
     digest_intro: "Voici ce qui s'est passé depuis votre dernier résumé :",
     birthday_today: "C'est l'anniversaire de {name} aujourd'hui",
@@ -80,7 +80,7 @@ static FR: Texts = Texts {
 
 static DE: Texts = Texts {
     open_link: "Bragnan öffnen: {url}",
-    email_footer: "Sie erhalten diese E-Mail, weil E-Mail-Benachrichtigungen aktiviert sind. Ändern Sie das unter Einstellungen, Benachrichtigungen.",
+    email_footer: "Sie erhalten diese E-Mail, weil E-Mail-Benachrichtigungen aktiviert sind. Ändern Sie das unter Mein Bragnan, Benachrichtigungen.",
     digest_subject: "Bragnan: {n} Benachrichtigungen",
     digest_intro: "Das ist seit Ihrer letzten Zusammenfassung passiert:",
     birthday_today: "{name} hat heute Geburtstag",
@@ -102,7 +102,7 @@ static DE: Texts = Texts {
 
 static ES: Texts = Texts {
     open_link: "Abrir Bragnan: {url}",
-    email_footer: "Recibes este correo porque las notificaciones por correo están activadas. Cámbialo en Ajustes, Notificaciones.",
+    email_footer: "Recibes este correo porque las notificaciones por correo están activadas. Cámbialo en Mi Bragnan, Notificaciones.",
     digest_subject: "Bragnan: {n} notificaciones",
     digest_intro: "Esto es lo que ha pasado desde tu último resumen:",
     birthday_today: "Hoy es el cumpleaños de {name}",
@@ -124,7 +124,7 @@ static ES: Texts = Texts {
 
 static IT: Texts = Texts {
     open_link: "Apri Bragnan: {url}",
-    email_footer: "Ricevi questa email perché le notifiche via email sono attive. Puoi cambiarlo in Impostazioni, Notifiche.",
+    email_footer: "Ricevi questa email perché le notifiche via email sono attive. Puoi cambiarlo in Il mio Bragnan, Notifiche.",
     digest_subject: "Bragnan: {n} notifiche",
     digest_intro: "Ecco cosa è successo dall'ultimo riepilogo:",
     birthday_today: "Oggi è il compleanno di {name}",

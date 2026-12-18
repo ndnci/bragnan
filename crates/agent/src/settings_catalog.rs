@@ -1,6 +1,6 @@
 //! The settings catalog (ADR-0040): the settings a person can ask about in the chat, where each
-//! one is in Settings and, for comfort settings, how to read and change it. The `find_settings`
-//! and `change_setting` tools use it. Changes go through the same functions as the Settings
+//! one is in the app and, for comfort settings, how to read and change it. The `find_settings`
+//! and `change_setting` tools use it. Changes go through the same functions as the
 //! screens, with the same checks.
 //!
 //! Settings that guard the account or other people are listed so Bragnan can say where they are,
@@ -35,7 +35,7 @@ pub enum Kind {
     TimeZone,
     /// A daily span `HH:MM-HH:MM` in the person's time zone, or `off`.
     Hours,
-    /// Changed in Settings by the person, never from the chat.
+    /// Changed on its screen by the person, never from the chat.
     ScreenOnly,
 }
 
@@ -106,10 +106,28 @@ pub const CATALOG: &[Setting] = &[
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with.", SCREEN),
+    // Administration.
+    setting("shared_models", "providers", "settings.tabs.providers", "Administrators: model providers everyone can use.", SCREEN),
+    setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
+    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
+    setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
+    setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
+    setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
+    setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
 ];
 
 pub fn get(id: &str) -> Option<&'static Setting> {
     CATALOG.iter().find(|s| s.id == id)
+}
+
+/// The space of the app a section is in (`panel` in `settingsTabs.ts`).
+pub fn space(section: &str) -> &'static str {
+    match section {
+        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" => {
+            "Administration"
+        }
+        _ => "My Bragnan",
+    }
 }
 
 /// Settings matching `query` (words of the id or description), best first; all of them when
@@ -170,7 +188,7 @@ fn hhmm(minutes: i16) -> String {
 }
 
 impl Snapshot {
-    /// The current value of setting `id`; `None` for settings changed in Settings only.
+    /// The current value of setting `id`; `None` for settings changed on their screen only.
     pub fn value(&self, id: &str) -> Option<Value> {
         let u = &self.me.user;
         let n = &self.notify;
@@ -236,7 +254,7 @@ pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
     match s.kind {
         Kind::ScreenOnly => Err(Error::new(
             ErrorKind::Forbidden,
-            format!("{id} is changed by the person in Settings, never from the chat."),
+            format!("{id} is changed by the person on its screen, never from the chat."),
         )),
         Kind::Text { max } => {
             let t = text.ok_or_else(bad)?;
@@ -289,7 +307,7 @@ pub struct Changed {
     pub after: Value,
 }
 
-/// Changes setting `id` for the person, through the same functions as the Settings screens.
+/// Changes setting `id` for the person, through the same functions as the app.
 pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Changed, Error> {
     let Some(setting) = get(id) else {
         return Err(invalid(format!("There is no setting “{id}”.")));
@@ -445,7 +463,14 @@ mod tests {
         let en: Value = serde_json::from_str(&en).unwrap();
         for s in CATALOG {
             let section = format!("id: \"{}\"", s.section);
-            assert!(tabs.contains(&section), "{section}");
+            let at = tabs.find(&section).unwrap_or_else(|| panic!("{section}"));
+            let panel = if space(s.section) == "Administration" {
+                "admin"
+            } else {
+                "account"
+            };
+            let declared = tabs[at..].split("panel: \"").nth(1).unwrap_or_default();
+            assert!(declared.starts_with(panel), "{section} is in {panel}");
             let found = s.label.split('.').try_fold(&en, |v, k| v.get(k));
             assert!(found.is_some_and(Value::is_string), "label {}", s.label);
         }

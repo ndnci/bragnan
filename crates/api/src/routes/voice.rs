@@ -82,7 +82,7 @@ pub struct TranscriptDto {
 fn browser_mode() -> Error {
     Error::new(
         ErrorKind::Conflict,
-        "Your browser handles speech in this mode: choose the instance's voice or a provider in Settings → Voice.",
+        "Your browser handles speech in this mode: choose the instance's voice or a provider in My Bragnan → Voice.",
     )
 }
 

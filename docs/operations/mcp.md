@@ -5,7 +5,7 @@ servers distributed as a program (stdio) in the code sandbox. Design: ADR-0023, 
 
 ## Connecting an MCP server
 
-Each person adds servers in Settings → Other apps (MCP): a name, the server's address (the
+Each person adds servers in My Bragnan → Other apps (MCP): a name, the server's address (the
 Streamable HTTP endpoint the app documents, often ending in `/mcp`) and, if the server needs one,
 an access token sent as `Authorization: Bearer`. Bragnan checks the server before saving it and
 lists its tools.
@@ -65,16 +65,16 @@ each tool call starts it again, in a new container, and stops it after the answe
 
 ## Using Bragnan from another app
 
-The MCP address is shown in Settings → Other apps (MCP):
+The MCP address is shown in My Bragnan → Other apps (MCP):
 `BRAGNAN_PUBLIC_URL/api/v1/mcp`.
 
-1. In Your account → Devices, create an API token. **Read only** offers only tools that read;
+1. In My Bragnan → Devices, create an API token. **Read only** offers only tools that read;
    **Read and change** offers the others too.
 2. In the other app, add an MCP server of type "Streamable HTTP" (sometimes called "HTTP") with
    that address and the header `Authorization: Bearer <token>`.
 
 The app sees the person's tools that the permissions allow **without asking**: anything that
-would need an approval is not offered, so allow it in Settings → Permissions first if the app
+would need an approval is not offered, so allow it in My Bragnan → Permissions first if the app
 should use it. Critical tools, internal tools and tools of other MCP servers are never offered.
 Each call is checked again, appears in Activity as "Another app (MCP)" and is audited; the
 assistant's off switch stops them too. Revoking the token cuts the app off.

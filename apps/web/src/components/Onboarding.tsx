@@ -4,9 +4,9 @@ import { Button, Modal, Progress, SegmentedControl } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useHardware, useMe, useUpdateMe } from "@/lib/api";
+import { tour, tourDone, useGuide } from "@/lib/guide";
 import { useUi } from "@/lib/store";
 import { useFormOpen } from "./FormModal";
-import { guideDone } from "./Guide";
 import { sections } from "./panels/SettingsPanel";
 
 type Mode = "simple" | "advanced";
@@ -29,14 +29,14 @@ const STEPS: { id: string; advanced?: boolean; admin?: boolean }[] = [
   { id: "security" },
 ];
 
-/** The setup assistant (first visit, reopened from Settings → Agent): simple or advanced. */
+/** The setup assistant (first visit, reopened from My Bragnan → Assistant): simple or advanced. */
 export default function Onboarding() {
   const t = useTranslations("onboarding");
   const tSettings = useTranslations("settings");
   const tCommon = useTranslations("common");
   const open = useUi((s) => s.onboardingOpen);
   const setOpen = useUi((s) => s.setOnboardingOpen);
-  const setGuideStep = useUi((s) => s.setGuideStep);
+  const startGuide = useGuide((s) => s.start);
   const me = useMe();
   const update = useUpdateMe();
   const formOpen = useFormOpen();
@@ -58,7 +58,7 @@ export default function Onboarding() {
     setCurrent("general");
     if (me.data && !me.data.user.onboarding_done) {
       update.mutate({ onboarding_done: true });
-      if (!guideDone()) setGuideStep(0);
+      if (!tourDone()) startGuide(tour);
     }
   };
 

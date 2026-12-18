@@ -8,6 +8,7 @@ import {
   useBenchmarkVoiceModel,
   useInstallVoiceModel,
   useLocalVoice,
+  useMe,
   useProviderCatalog,
   useProviderName,
   useProviders,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { speaker } from "@/lib/speaker";
+import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 
@@ -34,13 +36,10 @@ export function VoiceSettings() {
   const { data } = useVoiceSettings();
   if (!data) return <ListSkeleton rows={2} />;
   return (
-    <div className="flex flex-col gap-4">
-      <VoiceForm
-        key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
-        initial={data}
-      />
-      <LocalModels />
-    </div>
+    <VoiceForm
+      key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
+      initial={data}
+    />
   );
 }
 
@@ -72,6 +71,8 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const providerName = useProviderName();
   const local = useLocalVoice(initial.local_available);
   const browserVoices = useBrowserVoices();
+  const me = useMe();
+  const openSettings = useUi((s) => s.openSettings);
   const [mode, setMode] = useState<Mode>(initial.mode);
   const [providerId, setProviderId] = useState<string | null>(initial.provider_id ?? null);
   const [sttModel, setSttModel] = useState(initial.stt_model ?? "");
@@ -127,7 +128,18 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
     });
 
   return (
-    <Card id="voice-settings" title={t("title")} intro={t("intro")}>
+    <Card
+      id="voice-settings"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        me.data?.user.is_instance_admin && (
+          <Button size="xs" variant="subtle" onClick={() => openSettings("voices")}>
+            {t("manageModels")}
+          </Button>
+        )
+      }
+    >
       <Radio.Group label={t("mode")} value={mode} onChange={(v) => changeMode(v as Mode)} error={errs.mode}>
         <div className="mt-2 flex flex-col gap-3">
           <Radio value="system" label={t("modes.system")} description={t("modes.systemHint")} />
@@ -288,18 +300,14 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   );
 }
 
-/** The instance's voice service: the machine, the catalog and what is installed. */
-function LocalModels() {
+/** Administration → Voice models: the instance's voice service, its machine and what is installed. */
+export function VoiceModelsSettings() {
   const t = useTranslations("voice.local");
   const format = useFormatter();
   const { data } = useLocalVoice();
-  if (!data) return null;
+  if (!data) return <ListSkeleton rows={2} />;
   if (!data.configured) {
-    return data.can_manage ? (
-      <Card id="voice-local" title={t("title")} intro={t("notConfigured")}>
-        <span />
-      </Card>
-    ) : null;
+    return <Card id="voice-local" title={t("title")} intro={t("notConfigured")} />;
   }
   const hw = data.status?.hardware;
   const gb = (mb: number) =>

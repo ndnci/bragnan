@@ -17,10 +17,10 @@ use uuid::Uuid;
 use crate::approvals::{self, Remember};
 use crate::runs::{self, StartRun};
 
-const NOT_LINKED: &str = "This chat is not linked to a Bragnan account. In Bragnan, open Your account → \
+const NOT_LINKED: &str = "This chat is not linked to a Bragnan account. In Bragnan, open My Bragnan → \
                           Chats, make a link code and send it here.";
 const BAD_CODE: &str =
-    "This code is not valid or has expired. Make a new one in Bragnan: Your account → Chats.";
+    "This code is not valid or has expired. Make a new one in Bragnan: My Bragnan → Chats.";
 const LINKED: &str = "This chat is now linked to your Bragnan account. Write here to talk to your assistant. \
                       Send /stop to unlink it.";
 const UNLINKED: &str = "This chat is no longer linked to Bragnan.";

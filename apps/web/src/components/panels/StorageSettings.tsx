@@ -21,7 +21,7 @@ import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
 import { Card, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
 
-/** Settings → Storage: how much of your space you use (S-001). */
+/** My Bragnan → Storage: how much of your space you use (S-001). */
 export function StorageSettings() {
   return <UsageCard />;
 }

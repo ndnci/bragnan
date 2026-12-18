@@ -235,7 +235,7 @@ pub async fn engine(
             let id = s.provider_id.ok_or_else(|| {
                 Error::new(
                     ErrorKind::Validation,
-                    "Choose a model provider for voice in Settings → Voice.",
+                    "Choose a model provider for voice in My Bragnan → Voice.",
                 )
             })?;
             let (row, cfg) =
@@ -246,7 +246,7 @@ pub async fn engine(
                         ErrorKind::NotFound => Error::new(
                             ErrorKind::Validation,
                             "The provider chosen for voice is no longer available. Choose another in \
-                         Settings → Voice.",
+                         My Bragnan → Voice.",
                         ),
                         _ => e,
                     })?;
@@ -296,7 +296,7 @@ pub async fn transcribe_with(
         .ok_or_else(|| {
             Error::new(
                 ErrorKind::Validation,
-                "Choose a transcription model in Settings → Voice.",
+                "Choose a transcription model in My Bragnan → Voice.",
             )
         })?;
     let t = provider
@@ -322,7 +322,7 @@ pub async fn transcribe_local(
     let model = crate::voice_local::pick_stt(&status, s.stt_model.as_deref()).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,
-            "No speech-to-text model is installed on this instance: an administrator can add one in Settings → Voice.",
+            "No speech-to-text model is installed on this instance: an administrator can add one in My Bragnan → Voice.",
         )
     })?;
     service.transcribe(&model, audio, language).await
@@ -339,7 +339,7 @@ pub async fn speak_local(
     let voice = crate::voice_local::pick_voice(&status, s.voice.as_deref(), language).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,
-            "No voice is installed on this instance: an administrator can add one in Settings → Voice.",
+            "No voice is installed on this instance: an administrator can add one in My Bragnan → Voice.",
         )
     })?;
     service.speak(&voice, text, s.rate).await

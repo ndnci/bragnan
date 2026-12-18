@@ -26,7 +26,7 @@ type Channel = "telegram" | "whatsapp";
 
 const ICONS = { telegram: IconBrandTelegram, whatsapp: IconBrandWhatsapp } as const;
 
-/** Your account → Chats (C-002): talk to the assistant from Telegram or WhatsApp. */
+/** My Bragnan → Chats (C-002): talk to the assistant from Telegram or WhatsApp. */
 export function ChatsSettings() {
   const t = useTranslations("chats");
   const chats = useChats();

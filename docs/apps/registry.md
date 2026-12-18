@@ -20,7 +20,7 @@ list), `index.json.sig` (its signature) and `packages/<checksum>.bragnan`.
    Keep `publisher.key`: every later version of the app must be signed with the same key.
 
 2. Submit it to an instance that serves a registry, from its **Apps → Publish** page, or from
-   your computer with an API token of your account there (Your account → Devices → API tokens,
+   your computer with an API token of your account there (My Bragnan → Devices → API tokens,
    full access):
 
    ```sh

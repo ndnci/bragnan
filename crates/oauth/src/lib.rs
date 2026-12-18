@@ -268,7 +268,7 @@ impl From<Failure> for Error {
         match f {
             Failure::NeedsReconnect | Failure::MissingScopes => Error::new(
                 ErrorKind::Conflict,
-                "This connected account needs a new sign-in (Your account → Connected accounts).",
+                "This connected account needs a new sign-in (My Bragnan → Connected accounts).",
             ),
             Failure::NotConfigured => Error::new(
                 ErrorKind::Unavailable,

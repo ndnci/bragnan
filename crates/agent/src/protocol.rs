@@ -162,6 +162,9 @@ pub enum EventType {
     /// The profile's light model took a simple request, or the run escalated to the main models.
     #[serde(rename = "model.routed")]
     ModelRouted,
+    /// Places of the app the agent shows, with its words (`show_in_app`, ADR-0059).
+    #[serde(rename = "guide.shown")]
+    GuideShown,
 }
 
 impl EventType {
@@ -180,6 +183,7 @@ impl EventType {
             EventType::ContextRouted => "context.routed",
             EventType::MemoryUsed => "memory.used",
             EventType::ModelRouted => "model.routed",
+            EventType::GuideShown => "guide.shown",
         }
     }
 }

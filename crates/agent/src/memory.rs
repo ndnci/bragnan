@@ -365,6 +365,24 @@ pub async fn recall(db: &Db, embedders: &Embedders, scope: Scope, run: &Run, hel
     }
 }
 
+/// The topics, documents and entities behind what was found, without repeats.
+async fn graph_nodes(tx: &mut Tx, hits: &[Hit], memories: &[Uuid]) -> Result<Vec<Uuid>, Error> {
+    let mut nodes: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT DISTINCT entity_id FROM memory_mentions WHERE memory_id = ANY($1) LIMIT 20",
+    )
+    .bind(memories)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for h in hits {
+        nodes.extend(h.context_id);
+        nodes.extend(h.citation.source_id);
+    }
+    nodes.sort_unstable();
+    nodes.dedup();
+    Ok(nodes)
+}
+
 async fn try_recall(
     db: &Db,
     embedders: &Embedders,
@@ -451,6 +469,8 @@ async fn try_recall(
         store::mark_used(&mut tx, &used).await?;
     }
     if !hits.is_empty() {
+        // What these passages are about, as nodes of the memory graph: the home screen lights them.
+        let nodes = graph_nodes(&mut tx, &hits, &used).await?;
         events::append(
             &mut tx,
             scope.tenant_id,
@@ -460,6 +480,7 @@ async fn try_recall(
             json!({
                 "strategy": if emb.is_some() { "hybrid" } else { "lexical" },
                 "items": hits.iter().map(hit_payload).collect::<Vec<_>>(),
+                "nodes": nodes,
             }),
         )
         .await?;

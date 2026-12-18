@@ -127,7 +127,7 @@ homepage or author link). See [Registries](registry.md) to publish an app to man
 
 ## Install
 
-An admin adds the package (Settings → Apps, or `bragnan app add my-app.bragnan --admin <email>`).
+An admin adds the package (Apps → Python apps, or `bragnan app add my-app.bragnan --admin <email>`).
 Then each person installs it for themselves, after reviewing what it may do. An update that asks
 for more (a new host, a secret, a write tool) waits until the person accepts it; they can roll
 back to the previous version, and admins can block an app, a version or a publisher at any time.

@@ -77,6 +77,7 @@ uniform vec4 uHigh;   // rgb + alpha
 uniform vec4 uRim;    // rgb + alpha
 uniform vec3 uDotHsl; // saturation, base lightness, lightness range
 uniform vec3 uState;
+uniform float uFlash;  // a message has just arrived
 varying vec3 vNormalW;
 varying vec3 vPosO;
 varying vec3 vViewDir;
@@ -130,7 +131,10 @@ void main() {
   // Softly lit body: radial gradient from a key light at the upper left (view space).
   float s = length(n.xy - vec2(-0.36, 0.36));
   vec3 col = gradient4(s);
-  col = mix(col, col * (0.75 + 0.5 * uState), uStateMix * 0.25);
+  // The body takes the colour of the state and keeps its own light and shade.
+  float shadeOfBody = dot(col, vec3(0.299, 0.587, 0.114));
+  float shadeOfState = max(dot(uState, vec3(0.299, 0.587, 0.114)), 0.05);
+  col = mix(col, uState * shadeOfBody / shadeOfState, uStateMix * 0.72);
 
   // Stipple: brightness follows two crossing travelling waves.
   vec3 seed;
@@ -167,6 +171,8 @@ void main() {
   col = mix(col, uHigh.rgb, uHigh.a * (1.0 - hs));
   float rim = 1.0 - smoothstep(0.0, max(fwidth(facing) * 1.6, 0.02), facing);
   col = mix(col, uRim.rgb, rim * uRim.a);
+
+  col += uFlash * (0.16 + 0.34 * (1.0 - facing)) * mix(uState, vec3(1.0), 0.35);
 
   float gray = dot(col, vec3(0.3333));
   col = mix(col, vec3(gray) * 0.7, uDim);

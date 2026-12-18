@@ -3,26 +3,17 @@
 import { ActionIcon, CloseButton, Kbd, UnstyledButton } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { createSpotlight, Spotlight } from "@mantine/spotlight";
-import {
-  IconBrain,
-  IconChecklist,
-  IconFile,
-  IconHistory,
-  IconSearch,
-  IconServerCog,
-  IconUser,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { IconBrain, IconChecklist, IconFile, IconHistory, IconSearch, IconUser } from "@tabler/icons-react";
 import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { api, useMe } from "@/lib/api";
-import { menuItems } from "@/lib/menu";
+import { menuFor } from "@/lib/menu";
 import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { settingsTabs } from "@/lib/settingsTabs";
-import { useUi, type PanelId } from "@/lib/store";
+import { useUi } from "@/lib/store";
 
 const [store, spotlight] = createSpotlight();
 
@@ -50,12 +41,8 @@ export function Search() {
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 200);
   const live = q.length >= MIN_LIVE;
-  const admin = Boolean(useMe().data?.user.is_instance_admin);
-  // Panels opened from the account menu are places too (Administration for administrators only).
-  const accountPlaces: { id: PanelId; icon: typeof IconUser }[] = [
-    { id: "account", icon: IconUserCircle },
-    ...(admin ? [{ id: "admin" as PanelId, icon: IconServerCog }] : []),
-  ];
+  const me = useMe().data?.user;
+  const admin = Boolean(me?.is_instance_admin);
 
   const files = useQuery({
     queryKey: ["search", "files", q],
@@ -88,7 +75,7 @@ export function Search() {
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    [...menuItems, ...accountPlaces]
+    menuFor(me)
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),
@@ -180,6 +167,7 @@ export function Search() {
   return (
     <>
       <UnstyledButton
+        data-guide="search"
         onClick={spotlight.open}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
@@ -194,6 +182,7 @@ export function Search() {
         size={40}
         radius={13}
         aria-label={t("open")}
+        data-guide="search"
         onClick={spotlight.open}
         className="sm:hidden"
       >

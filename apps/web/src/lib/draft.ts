@@ -1,0 +1,159 @@
+/**
+ * What a message being written carries besides its text: files picked, dropped or pasted, and long
+ * pasted texts kept aside as text files. Pure functions, so they can be tested without a browser.
+ */
+
+/** Files one message takes (`MAX_ATTACHMENTS` in crates/agent/src/runs.rs). */
+export const MAX_ATTACHMENTS = 10;
+/** Characters one message takes (`MAX_INPUT_CHARS` in crates/agent/src/runs.rs). */
+export const MAX_CHARACTERS = 32_000;
+/** A pasted text longer than this becomes an attachment. */
+export const LONG_PASTE = 4_000;
+
+export interface DraftItem {
+  /** Unique in the draft, whatever the file is called. */
+  key: number;
+  /** What people see, and how the message refers to a pasted text. */
+  label: string;
+  file: File;
+  /** It had no name of its own: a pasted text, or a picture from the clipboard. */
+  pasted: boolean;
+  /** The contents of a pasted text, to put them back in the message. */
+  text?: string;
+}
+
+export interface Draft {
+  items: DraftItem[];
+  /** Counters: a number is never given twice in a draft, even after removing an item. */
+  keys: number;
+  texts: number;
+  images: number;
+}
+
+export const emptyDraft: Draft = { items: [], keys: 0, texts: 0, images: 0 };
+
+/** Length as the server counts it: characters, not UTF-16 units (an emoji is one). */
+export function characters(text: string): number {
+  let n = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 0xd800 && c < 0xdc00 && i + 1 < text.length) i++;
+    n++;
+  }
+  return n;
+}
+
+export type Paste = { kind: "files"; files: File[] } | { kind: "text"; text: string } | null;
+
+/**
+ * What a paste becomes, or null to let the browser insert it. Office programs put a picture of the
+ * copied cells or words next to the text itself: the text is what the person meant.
+ */
+export function pasteOf(clip: { files: File[]; text: string; html: boolean }): Paste {
+  const officeText = clip.html && clip.text.trim() !== "" && clip.files.every((f) => isImage(f));
+  if (clip.files.length > 0 && !officeText) return { kind: "files", files: clip.files };
+  const text = clip.text.replace(/\r\n?/g, "\n");
+  return characters(text) > LONG_PASTE ? { kind: "text", text } : null;
+}
+
+const isImage = (f: File) => f.type.startsWith("image/");
+/** The name browsers give to a picture that has none. */
+const isUnnamed = (f: File) => isImage(f) && /^(image|unknown|blob)?(\.\w+)?$/i.test(f.name);
+
+/**
+ * Adds files. The very same file added twice is kept once; pictures from the clipboard are all
+ * called `image.png`, so each gets its own number and none is taken for another.
+ */
+export function addFiles(
+  draft: Draft,
+  files: File[],
+  /** Names a pasted picture; null for files picked or dropped, which keep their own names. */
+  imageLabel: ((n: number) => string) | null,
+): Draft {
+  const next = { ...draft, items: [...draft.items] };
+  for (const file of files) {
+    const unnamed = imageLabel !== null && isUnnamed(file);
+    if (
+      !unnamed &&
+      next.items.some(
+        ({ file: f }) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified,
+      )
+    )
+      continue;
+    next.items.push({
+      key: next.keys++,
+      label: unnamed ? imageLabel(++next.images) : file.name,
+      file,
+      pasted: unnamed,
+    });
+  }
+  return next;
+}
+
+/** Keeps a long pasted text aside, as a text file. */
+export function addText(draft: Draft, text: string, label: (n: number) => string): Draft {
+  const name = label(draft.texts + 1);
+  const file = new File([text], `${name}.txt`, { type: "text/plain" });
+  return {
+    ...draft,
+    keys: draft.keys + 1,
+    texts: draft.texts + 1,
+    items: [...draft.items, { key: draft.keys, label: name, file, pasted: true, text }],
+  };
+}
+
+export function removeItem(draft: Draft, key: number): Draft {
+  return { ...draft, items: draft.items.filter((i) => i.key !== key) };
+}
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * The name a file gets in Files. Pasted things have no name of their own and their numbers start
+ * again with each message: the date keeps "Pasted text 1" of today apart from yesterday's.
+ */
+export function uploadName(item: DraftItem, now: Date): string {
+  if (!item.pasted) return item.file.name;
+  const ext = /\.\w+$/.exec(item.file.name)?.[0] ?? `.${item.file.type.split("/")[1] ?? "bin"}`;
+  const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  return `${item.label} - ${day} ${two(now.getHours())}.${two(now.getMinutes())}${ext}`;
+}
+
+/** The message as it is sent: the words, then a line for each text kept aside. */
+export function withReferences(text: string, items: DraftItem[], see: (label: string) => string): string {
+  const refs = items.filter((i) => i.text !== undefined).map((i) => see(i.label));
+  return [text.trim(), refs.join("\n")].filter(Boolean).join("\n\n");
+}
+
+/** How far over the limits a message is (0 when it fits). */
+export function excess(message: string, items: DraftItem[]): { characters: number; files: number } {
+  return {
+    characters: Math.max(0, characters(message) - MAX_CHARACTERS),
+    files: Math.max(0, items.length - MAX_ATTACHMENTS),
+  };
+}
+
+/** `insert` in place of the selection, and where the cursor goes after it. */
+export function insertAt(
+  text: string,
+  insert: string,
+  start: number,
+  end: number,
+): { text: string; cursor: number } {
+  const from = Math.min(Math.max(0, start), text.length);
+  const to = Math.min(Math.max(from, end), text.length);
+  return { text: text.slice(0, from) + insert + text.slice(to), cursor: from + insert.length };
+}
+
+/** Files read as text whatever type the system gives them (often none, or a wrong one). */
+const TEXT_EXTENSION =
+  /\.(txt|text|log|md|markdown|csv|tsv|json|jsonl|xml|ya?ml|toml|ini|conf|env|html?|css|scss|m?[jt]sx?|py|rb|rs|go|java|kt|c|h|cpp|hpp|cs|php|sh|sql|srt|vtt|ics|vcf|diff|patch)$/i;
+
+/** How a file can be shown before it is sent. */
+export function viewOf(file: { name: string; type: string }): "image" | "pdf" | "text" | null {
+  // Pictures browsers draw; others (HEIC, TIFF) would show a broken image.
+  if (/^image\/(png|jpeg|gif|webp|avif|bmp|svg\+xml)$/.test(file.type)) return "image";
+  if (file.type === "application/pdf") return "pdf";
+  if (/^text\/|^application\/(json|xml)$/.test(file.type) || TEXT_EXTENSION.test(file.name)) return "text";
+  return null;
+}

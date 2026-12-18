@@ -15,7 +15,7 @@ egress guard. A server on a private address is reached only if an administrator 
 ### Sharing a provider
 
 A provider is yours alone unless an administrator shares it: then everyone on the instance can
-use it, on the administrator's key, without seeing it. In **Settings → Models**, an administrator
+use it, on the administrator's key, without seeing it. In **Administration → Shared models**, an administrator
 turns **Share with everyone** on or off for their own and the shared providers at any time.
 
 Turning it off makes the provider the administrator's own. Bragnan first says how many other
@@ -27,7 +27,7 @@ shared providers may reach one), and the one included by your host.
 
 ### A provider included by your host
 
-Whoever hosts your instance can include model access. Settings → Models then shows a provider
+Whoever hosts your instance can include model access. My Bragnan → Models then shows a provider
 marked **Included**: it works without a key of yours, and nobody changes or removes it from the
 interface. You can still add your own provider, which is then used for you instead.
 
@@ -41,7 +41,7 @@ To spare people the choice of a model, name one for each profile below with
 `BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`, `BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED` and
 `BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE` (one left out uses `BRAGNAN_MANAGED_PROVIDER_MODEL`),
 and a light model for simple requests with `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT`. They apply to
-everyone who chose no models of their own; Settings → Models shows them.
+everyone who chose no models of their own; My Bragnan → Models shows them.
 
 ## Profiles and fallbacks
 
@@ -60,7 +60,8 @@ fails before producing anything, and you see the switch. Fallbacks are never sil
 ## Prices: entered, never invented
 
 Provider prices change and depend on your contract, so Bragnan ships none. In
-**Settings → Models**, enter the price per million tokens of the models you use (input, output,
+**My Bragnan → Usage & budgets** for your own models, or **Administration → Limits & prices** for
+the shared ones, enter the price per million tokens of the models you use (input, output,
 and cached input when the provider discounts it), with the date it applies from. Each call is
 priced with the price in force when it happened.
 

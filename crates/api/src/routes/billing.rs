@@ -1,5 +1,7 @@
 //! Model profiles, prices, usage and budgets (ADR-0010).
 
+use std::collections::HashMap;
+
 use axum::{
     Json,
     extract::{Path, Query, State},
@@ -291,6 +293,10 @@ pub struct BudgetDto {
     pub period_start: String,
     /// Whether the caller may change or remove it.
     pub editable: bool,
+    /// Whether it limits the caller. Administrators also see the limits of others.
+    pub applies_to_you: bool,
+    /// Name of the workspace or of the person it limits, when that is not the caller.
+    pub subject: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -307,13 +313,25 @@ async fn budgets_view(
     let mut tx = state.db.scoped(scope).await?;
     let currency = usage::instance_currency(&mut tx).await?;
     let rows = budgets::list(&mut tx).await?;
-    let admin_ws: Vec<Uuid> = sqlx::query_scalar(
-        "SELECT workspace_id FROM memberships WHERE user_id = $1 AND role IN ('owner', 'admin')",
+    let workspaces: Vec<(Uuid, bool)> =
+        sqlx::query_as("SELECT workspace_id, role IN ('owner', 'admin') FROM memberships WHERE user_id = $1")
+            .bind(scope.user_id)
+            .fetch_all(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let names: HashMap<Uuid, String> = sqlx::query_as(
+        "SELECT b.id, coalesce(w.name, u.display_name) FROM budgets b
+         LEFT JOIN workspaces w ON w.id = b.workspace_id
+         LEFT JOIN agents a ON a.id = b.agent_id
+         LEFT JOIN users u ON u.id = coalesce(b.user_id, a.owner_user_id) AND u.id <> $1
+         WHERE coalesce(w.name, u.display_name) IS NOT NULL",
     )
     .bind(scope.user_id)
     .fetch_all(&mut *tx)
     .await
-    .map_err(db_err)?;
+    .map_err(db_err)?
+    .into_iter()
+    .collect();
     let own_agent: Option<Uuid> = sqlx::query_scalar("SELECT id FROM agents WHERE owner_user_id = $1")
         .bind(scope.user_id)
         .fetch_optional(&mut *tx)
@@ -324,11 +342,17 @@ async fn budgets_view(
         ctx.is_instance_admin
             || (!b.set_by_admin
                 && match b.scope.as_str() {
-                    "workspace" => b.workspace_id.is_some_and(|w| admin_ws.contains(&w)),
+                    "workspace" => b.workspace_id.is_some_and(|w| workspaces.contains(&(w, true))),
                     "user" => b.user_id == Some(scope.user_id),
                     "agent" => b.agent_id.is_some() && b.agent_id == own_agent,
                     _ => false,
                 })
+    };
+    let applies = |b: &Budget| match b.scope.as_str() {
+        "instance" => true,
+        "workspace" => workspaces.iter().any(|(w, _)| Some(*w) == b.workspace_id),
+        "user" => b.user_id == Some(scope.user_id),
+        _ => b.agent_id.is_some() && b.agent_id == own_agent,
     };
     Ok(BudgetsDto {
         currency,
@@ -336,6 +360,8 @@ async fn budgets_view(
             .into_iter()
             .map(|b| BudgetDto {
                 editable: editable(&b),
+                applies_to_you: applies(&b),
+                subject: names.get(&b.id).cloned(),
                 id: b.id,
                 scope: b.scope,
                 workspace_id: b.workspace_id,

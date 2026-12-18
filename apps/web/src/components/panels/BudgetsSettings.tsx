@@ -73,7 +73,7 @@ export function CurrencySettings() {
   );
 }
 
-/** Usage, spending limits and model prices (P-003, P-005, P-006). */
+/** My Bragnan → Usage & budgets: your limits, what you used, the prices of your own models (P-003, P-005, P-006). */
 export function BudgetsSettings() {
   return (
     <div className="flex flex-col gap-4">
@@ -84,7 +84,18 @@ export function BudgetsSettings() {
   );
 }
 
-function Budgets() {
+/** Administration → Limits and prices: limits on everyone, prices of the shared models, the currency. */
+export function InstanceLimitsSettings() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Budgets everyone />
+      <Prices everyone />
+      <CurrencySettings />
+    </div>
+  );
+}
+
+function Budgets({ everyone = false }: { everyone?: boolean }) {
   const t = useTranslations("settings.budgets");
   const format = useFormatter();
   const budgets = useBudgets();
@@ -96,13 +107,16 @@ function Budgets() {
 
   if (!budgets.data || !me.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
-  const admin = me.data.user.is_instance_admin;
+  // Yours first; an administrator sees everyone's limits in Administration only.
+  const shown = budgets.data.budgets.filter((b) => everyone || b.applies_to_you);
+  const who = (b: (typeof shown)[number]) =>
+    b.subject ?? (b.applies_to_you ? t(`scope.${b.scope}`) : t("someone"));
 
   return (
     <Card
       id="budgets-title"
       title={t("title")}
-      intro={t("intro")}
+      intro={everyone ? t("everyoneIntro") : t("intro")}
       actions={
         <Button
           size="xs"
@@ -113,11 +127,11 @@ function Budgets() {
         </Button>
       }
     >
-      {budgets.data.budgets.length === 0 ? (
+      {shown.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
-          {budgets.data.budgets.map((b) => {
+          {shown.map((b) => {
             const moneyPct = b.limit_micros ? (b.spent_micros / b.limit_micros) * 100 : null;
             const tokenPct = b.limit_tokens ? (b.spent_tokens / b.limit_tokens) * 100 : null;
             const pct = Math.max(moneyPct ?? 0, tokenPct ?? 0);
@@ -130,7 +144,7 @@ function Budgets() {
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium">
-                    {t("label", { scope: t(`scope.${b.scope}`), period: t(`period.${b.period}`) })}
+                    {t("label", { scope: who(b), period: t(`period.${b.period}`) })}
                   </span>
                   <InfoBadge
                     info={b.hard_stop ? t("hardHelp") : t("softHelp")}
@@ -145,7 +159,7 @@ function Budgets() {
                       {t("byAdmin")}
                     </InfoBadge>
                   )}
-                  {b.editable && (
+                  {b.editable && (everyone || b.scope !== "instance") && (
                     <div className="ml-auto flex items-center gap-2">
                       <Switch
                         size="xs"
@@ -197,7 +211,7 @@ function Budgets() {
       <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
         <NewBudget
           currency={cur}
-          admin={admin}
+          everyone={everyone}
           workspaces={me.data.workspaces}
           onDone={() => setAdding(false)}
         />
@@ -208,12 +222,12 @@ function Budgets() {
 
 function NewBudget({
   currency,
-  admin,
+  everyone,
   workspaces,
   onDone,
 }: {
   currency: string;
-  admin: boolean;
+  everyone: boolean;
   workspaces: { id: string; name: string; role: string }[];
   onDone: () => void;
 }) {
@@ -221,7 +235,7 @@ function NewBudget({
   const tc = useTranslations();
   const create = useCreateBudget();
   const notify = useNotify();
-  const [scope, setScope] = useState("user");
+  const [scope, setScope] = useState(everyone ? "instance" : "user");
   const [workspace, setWorkspace] = useState<string | null>(null);
   const [period, setPeriod] = useState("month");
   const [money, setMoney] = useState<string | number>("");
@@ -230,7 +244,7 @@ function NewBudget({
   const [hard, setHard] = useState(true);
   const errs = fieldErrors(create.error, tc);
   const managed = workspaces.filter((w) => w.role === "owner" || w.role === "admin");
-  const scopes = ["user", "agent", ...(managed.length ? ["workspace"] : []), ...(admin ? ["instance"] : [])];
+  const scopes = [...(everyone ? ["instance"] : ["user", "agent"]), ...(managed.length ? ["workspace"] : [])];
   const moneyMicros = money === "" ? null : toMicros(money);
   const tokenLimit = tokens === "" ? null : Number(tokens);
   const valid = (moneyMicros || tokenLimit) && (scope !== "workspace" || workspace);
@@ -266,7 +280,7 @@ function NewBudget({
           label={t("scopeLabel")}
           value={scope}
           allowDeselect={false}
-          onChange={(v) => setScope(v ?? "user")}
+          onChange={(v) => v && setScope(v)}
           data={scopes.map((s) => ({ value: s, label: t(`scope.${s}`) }))}
         />
         {scope === "workspace" ? (
@@ -430,7 +444,7 @@ function UsageTable() {
   );
 }
 
-function Prices() {
+function Prices({ everyone = false }: { everyone?: boolean }) {
   const t = useTranslations("settings.prices");
   const format = useFormatter();
   const prices = usePrices();
@@ -443,31 +457,39 @@ function Prices() {
 
   if (!prices.data || !providers.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
+  const provider = (id: string) => providers.data.find((x) => x.id === id);
   const label = (id: string) => {
-    const p = providers.data.find((x) => x.id === id);
+    const p = provider(id);
     return p ? providerName(p) : "—";
   };
+  // Yours are set here, those of the shared models in Administration; you see both.
+  const priced = providers.data.filter((p) => p.shared === everyone);
+  const shown = everyone ? prices.data.filter((p) => provider(p.provider_id)?.shared) : prices.data;
+  const nothingToPrice = everyone ? t("noSharedModel") : t("noOwnModel");
 
   return (
     <Card
       id="prices-title"
-      title={t("title")}
+      title={everyone ? t("sharedTitle") : t("title")}
       intro={t("intro", { currency: cur })}
       actions={
-        <Button
-          size="xs"
-          leftSection={<IconPlus size={14} aria-hidden="true" />}
-          onClick={() => setAdding(true)}
-        >
-          {t("add")}
-        </Button>
+        <DisabledReason reason={priced.length === 0 ? nothingToPrice : null}>
+          <Button
+            size="xs"
+            leftSection={<IconPlus size={14} aria-hidden="true" />}
+            disabled={priced.length === 0}
+            onClick={() => setAdding(true)}
+          >
+            {t("add")}
+          </Button>
+        </DisabledReason>
       }
     >
-      {prices.data.length === 0 ? (
+      {shown.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {prices.data.map((p) => (
+          {shown.map((p) => (
             <li
               key={p.id}
               className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2"
@@ -490,22 +512,24 @@ function Prices() {
                 {t("since", { date: format.dateTime(new Date(p.effective_from), { dateStyle: "medium" }) })}
                 {p.note && ` · ${p.note}`}
               </span>
-              <ActionIcon
-                className="ml-auto"
-                variant="subtle"
-                color="gray"
-                aria-label={t("delete", { model: p.model })}
-                loading={del.isPending && del.variables === p.id}
-                onClick={() => del.mutate(p.id, { onError: notify.error })}
-              >
-                <IconTrash size={16} />
-              </ActionIcon>
+              {provider(p.provider_id)?.shared === everyone && (
+                <ActionIcon
+                  className="ml-auto"
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("delete", { model: p.model })}
+                  loading={del.isPending && del.variables === p.id}
+                  onClick={() => del.mutate(p.id, { onError: notify.error })}
+                >
+                  <IconTrash size={16} />
+                </ActionIcon>
+              )}
             </li>
           ))}
         </ul>
       )}
       <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
-        <NewPrice currency={cur} providers={providers.data} onDone={() => setAdding(false)} />
+        <NewPrice currency={cur} providers={priced} onDone={() => setAdding(false)} />
       </FormModal>
     </Card>
   );

@@ -27,8 +27,7 @@ export type PanelId =
   | "stats"
   | "apps"
   | "health"
-  | "settings"
-  // Opened from the account menu, not the orbital menu.
+  // Two spaces: what is yours, and what applies to everyone on the instance.
   | "account"
   | "admin";
 
@@ -38,18 +37,17 @@ interface UiState {
   panel: PanelId | null;
   /** Last opened panel, kept while the modal plays its exit transition (title stays labelled). */
   lastPanel: PanelId | null;
-  guideStep: number | null;
   /** The task open in the Tasks panel (set from a notification too). */
   focusTask: string | null;
   /** The person to show in the Memory panel (from a birthday notification). */
   focusPerson: string | null;
-  /** The section to show when Your account, Settings or Administration opens. */
+  /** The section to show when My Bragnan or Administration opens. */
   settingsTab: string | null;
   /** The automation open in the Automations panel (set from a notification too). */
   focusAutomation: string | null;
   /** A file to show in the Files panel (from a notification). */
   focusFile: string | null;
-  /** How Settings → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
+  /** How My Bragnan → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
   importMethod: "archive" | "ssh";
   setImportMethod: (method: "archive" | "ssh") => void;
   /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
@@ -61,7 +59,6 @@ interface UiState {
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
   closePanel: () => void;
-  setGuideStep: (step: number | null) => void;
   openTask: (id: string) => void;
   setFocusTask: (id: string | null) => void;
   openPerson: (id: string) => void;
@@ -92,11 +89,14 @@ interface UiState {
   /** The notification inbox in the header (opened from the sphere's approval badge too). */
   inboxOpen: boolean;
   setInboxOpen: (open: boolean) => void;
+  /** The menu of the avatar. */
+  avatarOpen: boolean;
+  setAvatarOpen: (open: boolean) => void;
   /** A request prepared elsewhere (Activity's "Make it an app"), put in the composer to read and send. */
   composerDraft: string | null;
   draftRequest: (text: string) => void;
   setComposerDraft: (text: null) => void;
-  /** The setup assistant (first visit, or reopened from Settings → Agent). */
+  /** The setup assistant (first visit, or reopened from My Bragnan → Assistant). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
 }
@@ -106,7 +106,6 @@ export const useUi = create<UiState>((set) => ({
   menuOpen: false,
   panel: null,
   lastPanel: null,
-  guideStep: null,
   focusTask: null,
   focusPerson: null,
   settingsTab: null,
@@ -120,6 +119,7 @@ export const useUi = create<UiState>((set) => ({
   focusRequest: null,
   memoryQuery: null,
   inboxOpen: false,
+  avatarOpen: false,
   composerDraft: null,
   draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
   setComposerDraft: (composerDraft) => set({ composerDraft }),
@@ -143,12 +143,11 @@ export const useUi = create<UiState>((set) => ({
       focusDraft: null,
     }),
   closePanel: () => set({ panel: null }),
-  setGuideStep: (guideStep) => set({ guideStep }),
   openTask: (focusTask) => set({ panel: "tasks", lastPanel: "tasks", menuOpen: false, focusTask }),
   setFocusTask: (focusTask) => set({ focusTask }),
   openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
   setFocusPerson: (focusPerson) => set({ focusPerson }),
-  // Opens a section wherever it lives (Your account, Settings or Administration).
+  // Opens a section wherever it lives (My Bragnan or Administration).
   openSettings: (settingsTab) => {
     const panel = panelOfSection(settingsTab);
     set({ panel, lastPanel: panel, menuOpen: false, settingsTab });
@@ -180,6 +179,7 @@ export const useUi = create<UiState>((set) => ({
     set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
   setInboxOpen: (inboxOpen) => set({ inboxOpen }),
+  setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
   setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
 }));
 

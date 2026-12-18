@@ -1,6 +1,6 @@
 # Voice
 
-Each person chooses, in **Settings → Voice**, how the assistant hears and speaks to them. Design:
+Each person chooses, in **My Bragnan → Voice**, how the assistant hears and speaks to them. Design:
 ADR-0031.
 
 - **Your browser** (the default): the browser's own speech recognition and voices. Free and
@@ -54,7 +54,7 @@ Resources:
    docker compose --profile voice up -d
    ```
 
-4. In **Settings → Voice → This server's voice**, an administrator installs a speech-to-text
+4. In **Administration → Voice models**, an administrator installs a speech-to-text
    model and at least one voice. Nothing is downloaded before that.
 
 The image is `ghcr.io/OWNER/bragnan-voice` (amd64 and arm64), or build it yourself:

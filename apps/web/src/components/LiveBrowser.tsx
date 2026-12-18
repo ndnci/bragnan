@@ -8,6 +8,7 @@ import { type KeyboardEvent, type MouseEvent, type WheelEvent, useEffect, useRef
 import { sendBrowserInput, useBrowserControl, useRunBrowser } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { keyFor } from "@/lib/liveBrowser";
+import { useUi } from "@/lib/store";
 
 interface Frame {
   src: string;
@@ -45,6 +46,15 @@ export function LiveBrowser({
   const surface = useRef<HTMLDivElement>(null);
   const wheel = useRef(0);
   const mine = state.data?.control === "person";
+  // The sphere says who drives; given back, Bragnan goes on working.
+  useEffect(() => {
+    if (!mine) return;
+    useUi.getState().setPresence("humanControl");
+    return () => {
+      const { presence, setPresence } = useUi.getState();
+      if (presence === "humanControl") setPresence("working");
+    };
+  }, [mine]);
 
   useEffect(() => {
     if (!opened) return;

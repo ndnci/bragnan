@@ -269,6 +269,7 @@ pub async fn create(
                 context_id: None,
                 automation: None,
                 attachments: stored.iter().map(|f| f.id).collect(),
+                shows_guides: false,
             },
         )
         .await?;
