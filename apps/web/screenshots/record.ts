@@ -1,4 +1,11 @@
-import { expect, type APIRequestContext, type Locator, type Page, type Response } from "@playwright/test";
+import {
+  expect,
+  type APIRequestContext,
+  type Locator,
+  type Page,
+  type Request,
+  type Response,
+} from "@playwright/test";
 import { key } from "../../../packages/demo/src/api";
 import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/src/types";
 
@@ -66,9 +73,35 @@ async function closeDialogs(page: Page) {
     await page.keyboard.press("Escape");
 }
 
-/** Lets the screen's reads finish (live streams stay open, so "network idle" never comes). */
+/** The API reads of each page still waiting for their answer (live streams left out). */
+const inFlight = new WeakMap<Page, Set<Request>>();
+
+function pending(page: Page): Set<Request> {
+  let reads = inFlight.get(page);
+  if (!reads) {
+    const open = new Set<Request>();
+    const done = (r: Request) => open.delete(r);
+    page.on("request", (r) => {
+      if (r.resourceType() !== "eventsource" && new URL(r.url()).pathname.startsWith("/api/")) open.add(r);
+    });
+    page.on("requestfinished", done);
+    page.on("requestfailed", done);
+    inFlight.set(page, open);
+    reads = open;
+  }
+  return reads;
+}
+
+/**
+ * Lets the screen's reads finish: live streams stay open, so "network idle" never comes; the
+ * reads a screen makes once its first ones answered (a list under another) are waited for too.
+ */
 async function settle(page: Page) {
+  const reads = pending(page);
   await page.waitForTimeout(400);
+  for (const until = Date.now() + 5_000; reads.size > 0 && Date.now() < until;) {
+    await page.waitForTimeout(100);
+  }
 }
 
 /** A new account's first visit opens the setup assistant, then the guide: both are closed. */
@@ -155,10 +188,11 @@ type Visit = (path: ViewPath, dialog: Locator) => Promise<void>;
  * Opens every screen of the menus and every tab in it, calling `view` on each view: a screen
  * without tabs once, a screen with tabs once per tab, and once per choice of a view switch. All
  * of it is read from the page, so a new screen, tab or view is visited without changing this
- * file. A view that does not open is reported and skipped.
+ * file. A view that does not open is reported and skipped. `start` is the home page (the static
+ * demo lives under its own path).
  */
-export async function tour(page: Page, view: Visit) {
-  await page.goto("/");
+export async function tour(page: Page, view: Visit, start = "/") {
+  await page.goto(start);
   await settle(page);
   await leaveFirstVisit(page);
   for (const { menu, name: screen } of await menuScreens(page)) {
@@ -187,9 +221,10 @@ export async function tour(page: Page, view: Visit) {
 
 /**
  * What the home screen opens outside the menu: the inbox and the composer's history. Opened and
- * closed again, so the demo has what they read.
+ * closed again, so the demo has what they read; a first visit's assistant is closed before.
  */
 export async function visitCorners(page: Page) {
+  await leaveFirstVisit(page);
   for (const opener of ['[data-guide="inbox"]', '[data-testid="recent-requests"]']) {
     await page.locator(opener).click({ timeout: CLICK });
     await settle(page);
@@ -199,10 +234,14 @@ export async function visitCorners(page: Page) {
 
 /** Opens every screen of the menu and every tab in it, so their reads are recorded. */
 export async function visitEverything(page: Page) {
+  pending(page);
   await page.goto("/");
+  // Each answer is read to its end here, so that the page moving on cannot drop its body.
+  const answered = PRELOADED.map((path) => page.waitForResponse((r) => new URL(r.url()).pathname === path));
   await page.evaluate(async (paths) => {
-    await Promise.all(paths.map((p) => fetch(p, { credentials: "same-origin" })));
+    await Promise.all(paths.map((p) => fetch(p, { credentials: "same-origin" }).then((r) => r.text())));
   }, PRELOADED);
+  await Promise.all((await Promise.all(answered)).map((r) => r.text()));
   await visitCorners(page);
   await tour(page, async ([screen], dialog) => {
     if (screen !== "Activity") return;

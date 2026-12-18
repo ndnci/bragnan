@@ -1,6 +1,7 @@
 // Sample text in other languages, on purpose. cspell:ignore Démo Installer
 // The static demo, as published: what a visitor sees first. Runs without a server (ADR-0047).
 import { expect, test, type Page } from "@playwright/test";
+import { tour, visitCorners } from "../screenshots/record";
 
 const LOCALES = ["en", "fr", "de", "es", "it"] as const;
 // The places of the menu around the sphere (lib/menu.ts).
@@ -162,3 +163,24 @@ test("the sphere grows back in one movement, the clock menu around it", async ({
   await expect(page.locator(".orbit[data-open='true']")).toBeVisible();
   await page.context().close();
 });
+
+// Tagged: it needs the recording made from this very tree (the screenshots workflow), since a
+// screen that reads something new has no answer in the last published one.
+for (const account of ["lived", "fresh"] as const) {
+  test(`every screen of the ${account} account has its answers recorded @recording`, async ({ page }) => {
+    test.setTimeout(240_000);
+    const missing = new Set<string>();
+    const crashes: string[] = [];
+    page.on("console", (m) => {
+      const said = /^\[demo\] not recorded: (.+)$/.exec(m.text());
+      if (said) missing.add(said[1]!);
+    });
+    page.on("pageerror", (e) => crashes.push(e.message));
+    await page.addInitScript((a) => sessionStorage.setItem("bragnan-demo-account", a), account);
+    await visit(page);
+    await visitCorners(page);
+    await tour(page, async () => {}, "./");
+    expect([...missing], "reads the recording has no answer for").toEqual([]);
+    expect(crashes).toEqual([]);
+  });
+}
