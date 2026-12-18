@@ -563,6 +563,14 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(admin.getByRole("radio", { name: "Everyone, any model they can use" })).toBeChecked();
   // No performance models yet: the code setting is off, with its reason.
   await expect(admin.getByRole("switch", { name: /Use the performance models/ })).toBeDisabled();
+  // A list: the models are suggested under the provider that offers them, and found by typing.
+  await admin.getByRole("radio", { name: "Everyone, from a list" }).check();
+  const list = admin.getByRole("combobox", { name: "Models that can be chosen" });
+  await list.fill("echo");
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByText("Offline test model")).toBeVisible();
+  await expect(suggestions.getByRole("option", { name: "bragnan-offline-echo" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/model-choice-admin-list.png" });
   await admin.getByRole("radio", { name: "Nobody" }).check();
   await admin.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();

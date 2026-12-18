@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import {
   useModelSettings,
+  useProviderName,
   useProviders,
   useSetCodeOnPerformance,
   useSetInstanceModelChoice,
@@ -14,6 +15,7 @@ import {
   useWorkspaceModelChoice,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { modelSuggestions } from "@/lib/modelChoice";
 import type { WorkspaceLook } from "@/lib/workspaces";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -25,21 +27,11 @@ type Policy = Schemas["ModelChoicePolicyDto"];
 const MODES = ["off", "all", "list"] as const;
 const MAX_MODELS = 200;
 
-/** Model names the providers this person sees offer, to suggest while typing a list. */
+/** Model names the providers this person sees offer, by provider, to suggest while typing a list. */
 function useModelSuggestions() {
   const providers = useProviders();
-  return useMemo(
-    () =>
-      [
-        ...new Set(
-          (providers.data ?? []).flatMap((p) => [
-            ...(p.models ?? []).map((m) => m.id),
-            ...(p.default_model ? [p.default_model] : []),
-          ]),
-        ),
-      ].sort(),
-    [providers.data],
-  );
+  const name = useProviderName();
+  return useMemo(() => modelSuggestions(providers.data ?? [], name), [providers.data, name]);
 }
 
 /** Who may choose a model per message, and from which models (ADR-0076). */
@@ -76,6 +68,8 @@ function PolicyFields({
           value={models}
           data={suggestions}
           maxTags={MAX_MODELS}
+          maxDropdownHeight={280}
+          comboboxProps={{ withinPortal: true }}
           clearable
           error={errors.models}
           onChange={(m) => onChange({ ...policy, models: m })}

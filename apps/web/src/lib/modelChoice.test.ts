@@ -4,6 +4,7 @@ import {
   currentKey,
   groupModels,
   modelKey,
+  modelSuggestions,
   stillChoosable,
   type ChoosableModel,
 } from "./modelChoice";
@@ -58,5 +59,27 @@ describe("model choice", () => {
     expect(stillChoosable(next, undefined)).toBe(next);
     // The same name through another provider is another choice.
     expect(stillChoosable({ ...next, provider_id: "b" }, models)).toBeNull();
+  });
+});
+
+describe("modelSuggestions", () => {
+  it("groups the models by provider and suggests each name once", () => {
+    const groups = modelSuggestions(
+      [
+        {
+          label: "Team",
+          kind: "openai",
+          default_model: "gpt-mini",
+          models: [{ id: "gpt-big" }, { id: "gpt-mini" }],
+        },
+        { label: "Router", kind: "openrouter", models: [{ id: "gpt-big" }, { id: "anthropic/claude" }] },
+        { label: "Empty", kind: "mistral", models: [] },
+      ],
+      (p) => `${p.label} (${p.kind})`,
+    );
+    expect(groups).toEqual([
+      { group: "Team (openai)", items: ["gpt-big", "gpt-mini"] },
+      { group: "Router (openrouter)", items: ["anthropic/claude"] },
+    ]);
   });
 });
