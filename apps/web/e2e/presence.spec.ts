@@ -1279,6 +1279,7 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   test.setTimeout(180_000);
   const bucket = await fakeBucket();
   buckets.push(bucket);
+  // The files of the stories above: five, and the long text sent from the composer.
   page.on("dialog", (d) => void d.accept());
   try {
     await openAccount("Administration");
@@ -1306,11 +1307,11 @@ test("storage: add a bucket, then move every file there with checks, a switch an
     await wizard.getByRole("combobox", { name: "To" }).click();
     await page.getByRole("option", { name: "Office bucket" }).click();
     await wizard.getByRole("button", { name: "Check" }).click();
-    await expect(wizard.getByRole("status")).toContainText("5 file versions");
+    await expect(wizard.getByRole("status")).toContainText("6 file versions");
     await wizard.getByRole("button", { name: "Start copying" }).click();
     await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-    await expect(wizard).toContainText("5 of 5 copied");
-    expect(bucket.objects.size).toBe(5);
+    await expect(wizard).toContainText("6 of 6 copied");
+    expect(bucket.objects.size).toBe(6);
     await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
     await wizard.getByRole("button", { name: "Switch now" }).click();
     await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
@@ -1933,7 +1934,7 @@ test("search: Ctrl K finds settings sections, files, requests and memories; sett
   await page.keyboard.press("Enter");
   await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true");
   // Notifications are about you: they live in My Bragnan.
-  const sections = page.getByRole("tablist", { name: "Account sections" });
+  const sections = page.getByRole("tablist", { name: "My Bragnan sections" });
   await expect(sections).toHaveAttribute("aria-orientation", "vertical");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
@@ -3052,7 +3053,9 @@ test("settings: sections, theme and language", async () => {
   // The theme is a small switch in the menu of the avatar.
   const theme = async (name: string) => {
     await page.getByRole("button", { name: /^Account menu for / }).click();
-    await page.getByRole("radio", { name }).check({ force: true });
+    // The radio itself is hidden: people click its label, as here.
+    await page.getByRole("radiogroup", { name: "Theme" }).locator("label").filter({ hasText: name }).click();
+    await expect(page.getByRole("radio", { name })).toBeChecked();
     await page.keyboard.press("Escape");
   };
   const html = page.locator("html");

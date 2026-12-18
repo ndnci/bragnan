@@ -26,6 +26,7 @@ else ifeq ($(CARGO_MODE),native)
   CARGO := $(or $(shell command -v cargo 2>/dev/null),$(HOME)/.cargo/bin/cargo)
 else
   CARGO := $(ROOT)/scripts/cargo-docker.sh
+  export BRAGNAN_CARGO_DOCKER := 1
 endif
 
 ifneq ($(NODE_BIN),)

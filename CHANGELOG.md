@@ -6,6 +6,16 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Development
+
+- Test databases no longer pile up: each one carries its creation time in its name, and the first
+  test of a run drops those of runs that are over. `make test-db-clean` also drops the
+  evaluations' databases and leaves alone the ones still in use.
+- Rust builds stay on the computer: `scripts/cargo-docker.sh` refuses to run where cargo works
+  natively (`BRAGNAN_CARGO_DOCKER=1` to insist), a Claude Code hook stops AI agents from building
+  in a container or keeping build output in a Docker volume, and `make doctor` reports free space,
+  `target/`, such volumes and the number of test databases.
+
 ### Documentation
 - **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
   in your browser, with an account that has history and a new one. It answers from a recording of
@@ -56,6 +66,8 @@ its Conventional Commits.
 - How you know someone is a list in your language, and you can still type your own words.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
 
 ### Server and updates
 - **Update from the app.** Installs made with `install.sh` get a manager, a small service that
