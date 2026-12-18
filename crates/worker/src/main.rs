@@ -193,6 +193,7 @@ async fn serve() -> anyhow::Result<()> {
             .with_drives(drives, stores.clone())
             .with_mail(mail_settings.clone())
             .with_calendar(calendar_settings.clone())
+            .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                 &cfg,

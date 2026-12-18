@@ -61,7 +61,7 @@ impl Install {
         let mut out = Vec::new();
         for component in Component::ALL {
             let installed = self.installed(component);
-            let running = installed && service_running(&project, component.name()).await;
+            let running = installed && service_running(&project, component.service()).await;
             out.push(ComponentStatus {
                 component,
                 installed,

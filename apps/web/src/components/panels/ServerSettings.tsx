@@ -21,7 +21,7 @@ import { ServerJobModal } from "./server/ServerJob";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 /** Memory each optional part may use, in GiB (its limit in compose.yml). */
-const memoryOf: Record<ServerComponent, number> = { antivirus: 3, voice: 2, sandbox: 1 };
+const memoryOf: Record<ServerComponent, number> = { antivirus: 3, voice: 2, sandbox: 1, relaynest: 1 };
 
 function Command({ children }: { children: string }) {
   return <code className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs break-all">{children}</code>;
@@ -134,7 +134,7 @@ function Parts({
         intro={server.manager ? t("manager.silent") : t("manager.none")}
       >
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-          {(["antivirus", "voice", "sandbox"] as const).map((part) => (
+          {(["antivirus", "voice", "sandbox", "relaynest"] as const).map((part) => (
             <li key={part} className="flex flex-col gap-1">
               <b>{t(`parts.${part}.name`)}</b>
               <span className="text-muted">{t(`parts.${part}.what`)}</span>

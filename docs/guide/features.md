@@ -97,6 +97,10 @@ sorts and drafts. Sending is a tool like any other: it asks first unless you dec
 ([Email accounts](email.md), [Email sign-in](../operations/oauth.md),
 [ADR-0021](../architecture/adr/0021-email.md))
 
+When the administrator has set it up, you also get addresses on your own domain in **My Bragnan →
+My addresses**: a main address, aliases and temporary addresses that stop receiving after a
+while. ([Addresses on your domain](../operations/own-addresses.md))
+
 ## Chat apps
 
 Talk to Bragnan from Telegram or WhatsApp, after linking your account from the web app.

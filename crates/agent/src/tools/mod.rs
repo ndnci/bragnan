@@ -10,6 +10,7 @@
 //! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
 //! is never retried automatically.
 
+pub mod addresses;
 pub mod app_drafts;
 pub mod apps;
 pub mod automation_scripts;
@@ -337,6 +338,20 @@ impl Registry {
         self
     }
 
+    /// Adds the tools for the person's addresses on the instance's own domain (ADR-0074), when
+    /// Relaynest is installed.
+    pub fn with_addresses(mut self, addresses: bragnan_addresses::Addresses) -> Self {
+        if addresses.relaynest.is_none() {
+            return self;
+        }
+        for t in addresses::all(addresses) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "address tool rejected");
+            }
+        }
+        self
+    }
+
     /// Adds the code tools, which run programs in the sandbox controller (X-003). The one with
     /// internet access is there too; whether it is offered is the instance's choice (ADR-0045),
     /// initially the client's.
@@ -557,6 +572,36 @@ mod tests {
             let offered = select(&r, request, None, &VectorCache::default(), MAX_OFFERED).await;
             assert!(offered.contains(tool), "{request}: {offered:?}");
         }
+    }
+
+    #[test]
+    fn address_tools_register_only_with_relaynest() {
+        let none = bragnan_addresses::Addresses {
+            relaynest: None,
+            dns_json_url: String::new(),
+        };
+        assert_eq!(
+            Registry::builtin().with_addresses(none).defs().count(),
+            Registry::builtin().defs().count()
+        );
+        let some = bragnan_addresses::Addresses {
+            relaynest: bragnan_addresses::Relaynest::new(
+                "http://relaynest-api:3333",
+                "rn_ABCDEFGHIJ_0123456789abcdefghij0123456789ABCDEFGHIJ",
+            ),
+            dns_json_url: String::new(),
+        };
+        let r = Registry::builtin().with_addresses(some);
+        assert_eq!(r.defs().count(), Registry::builtin().defs().count() + 5);
+        let risk = |n: &str| r.get(n).map(|t| (t.def().risk, t.def().effect));
+        assert_eq!(risk(addresses::SEND), Some((Risk::Critical, Effect::External)));
+        assert_eq!(risk(addresses::CREATE), Some((Risk::Sensitive, Effect::External)));
+        assert_eq!(risk(addresses::READ), Some((Risk::Low, Effect::Read)));
+        // What arrives by mail is outside content (ADR-0039).
+        for n in [addresses::INBOX, addresses::READ] {
+            assert!(r.get(n).is_some_and(|t| t.outside_content()), "{n}");
+        }
+        assert!(r.get(addresses::LIST).is_some_and(|t| !t.outside_content()));
     }
 
     #[test]

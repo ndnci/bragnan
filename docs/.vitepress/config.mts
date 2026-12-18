@@ -78,6 +78,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "MCP servers", link: "/operations/mcp" },
         { text: "Code sandbox and browser", link: "/operations/sandbox" },
         { text: "Voice", link: "/operations/voice" },
+        { text: "Addresses on your domain", link: "/operations/own-addresses" },
         { text: "Local embeddings", link: "/operations/local-embeddings" },
         { text: "Memory evaluation", link: "/operations/evaluation" },
       ],

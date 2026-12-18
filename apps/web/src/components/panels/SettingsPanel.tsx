@@ -37,6 +37,8 @@ import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
+import { AddressesAdmin } from "./AddressesAdmin";
+import { MyAddresses } from "./MyAddresses";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
@@ -68,6 +70,7 @@ export const sections: Record<string, React.ComponentType> = {
   drives: DrivesSettings,
   email: MailSettings,
   calendars: CalendarSettings,
+  addresses: MyAddresses,
   instance: InstanceSettings,
   providers: SharedModelsSettings,
   limits: InstanceLimitsSettings,
@@ -75,6 +78,7 @@ export const sections: Record<string, React.ComponentType> = {
   memory: EmbeddingsSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
+  addressDomain: AddressesAdmin,
   server: ServerSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,

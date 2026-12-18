@@ -164,6 +164,12 @@ pub struct Config {
     /// The manager (ADR-0063): updates, backups and optional parts from the interface, where the
     /// installer put it (`BRAGNAN_MANAGER_URL`).
     pub manager: Option<ManagerConfig>,
+    /// Relaynest, which gives people addresses on the instance's own domain (ADR-0074), when the
+    /// installer added it (`BRAGNAN_RELAYNEST_URL`).
+    pub relaynest: Option<RelaynestConfig>,
+    /// Where DNS records are looked up to check a mail domain (`BRAGNAN_DNS_JSON_URL`, a DNS over
+    /// HTTPS JSON endpoint; Cloudflare's by default). Lookups go through the egress guard.
+    pub dns_json_url: String,
     /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
     /// not ask for any.
     pub backups_by_host: bool,
@@ -222,6 +228,19 @@ pub struct ManagerConfig {
     /// Shared with the manager (`BRAGNAN_MANAGER_TOKEN` or `_FILE`, at least 32 characters).
     pub token: Secret<String>,
 }
+
+/// Relaynest (ADR-0074), a service beside the server on the internal network, driven through its
+/// API with the token the installer gave it.
+#[derive(Debug, Clone)]
+pub struct RelaynestConfig {
+    /// `BRAGNAN_RELAYNEST_URL`, for example `http://relaynest-api:3333`.
+    pub url: String,
+    /// Relaynest's API token (`BRAGNAN_RELAYNEST_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+}
+
+/// Cloudflare's DNS over HTTPS endpoint, which answers in JSON.
+pub const DNS_JSON_URL: &str = "https://cloudflare-dns.com/dns-query";
 
 /// Where the worker asks for code runs. The controller is a separate service, usually on the
 /// internal network; plain HTTP is accepted for that reason.
@@ -633,6 +652,8 @@ impl Config {
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
+        let relaynest = relaynest_from(&get)?;
+        let dns_json_url = api_url_from(&get, "BRAGNAN_DNS_JSON_URL", DNS_JSON_URL, mode)?;
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
@@ -787,6 +808,8 @@ impl Config {
             whatsapp,
             sandbox,
             manager,
+            relaynest,
+            dns_json_url,
             backups_by_host,
             platform,
             voice,
@@ -1146,6 +1169,43 @@ fn manager_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<ManagerC
     Ok(Some(ManagerConfig {
         url,
         token: Secret::new(token.trim().to_owned()),
+    }))
+}
+
+fn relaynest_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<RelaynestConfig>, ConfigError> {
+    let Some(url) = get("BRAGNAN_RELAYNEST_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    if !is_base_url(&url) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_RELAYNEST_URL",
+            reason: "must be Relaynest's base URL, such as http://relaynest-api:3333".into(),
+        });
+    }
+    let token = secret_from(get, "BRAGNAN_RELAYNEST_TOKEN", "BRAGNAN_RELAYNEST_TOKEN_FILE")?
+        .ok_or(ConfigError::Missing("BRAGNAN_RELAYNEST_TOKEN"))?;
+    // Relaynest's tokens: rn_, 10 letters or digits, _, 40 letters or digits.
+    let token = token.trim();
+    let parts: Vec<&str> = token.split('_').collect();
+    let well_formed = parts.len() == 3
+        && parts[0] == "rn"
+        && parts[1].len() == 10
+        && parts[2].len() == 40
+        && parts[1..]
+            .iter()
+            .all(|p| p.bytes().all(|b| b.is_ascii_alphanumeric()));
+    if !well_formed {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_RELAYNEST_TOKEN",
+            reason: "must be a Relaynest API token (rn_…)".into(),
+        });
+    }
+    Ok(Some(RelaynestConfig {
+        url,
+        token: Secret::new(token.to_owned()),
     }))
 }
 
@@ -2537,5 +2597,24 @@ mod tests {
         assert!(with(&[url, ("BRAGNAN_MANAGER_TOKEN", "short")]).is_err());
         let path = ("BRAGNAN_MANAGER_URL", "http://manager:8097/x");
         assert!(with(&[path, ("BRAGNAN_MANAGER_TOKEN", token)]).is_err());
+    }
+
+    #[test]
+    fn relaynest_needs_a_base_url_and_one_of_its_tokens() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+        ];
+        let with = |more: &[(&str, &str)]| cfg(&[&base[..], more].concat());
+        assert!(with(&[]).is_ok_and(|c| c.relaynest.is_none() && c.dns_json_url == DNS_JSON_URL));
+        let token = "rn_ABCDEFGHIJ_0123456789abcdefghij0123456789ABCDEFGHIJ";
+        let url = ("BRAGNAN_RELAYNEST_URL", "http://relaynest-api:3333");
+        assert!(with(&[url, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_ok_and(|c| c.relaynest.is_some()));
+        assert!(with(&[url]).is_err());
+        assert!(with(&[url, ("BRAGNAN_RELAYNEST_TOKEN", "rn_short_x")]).is_err());
+        let path = ("BRAGNAN_RELAYNEST_URL", "http://relaynest-api:3333/api");
+        assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
+        // DNS lookups go to an HTTPS endpoint in production.
+        assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
     }
 }

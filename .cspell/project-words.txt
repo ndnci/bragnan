@@ -7,6 +7,7 @@ ABCDEFGHJKLMNPQRSTUVWXYZ
 accesstoken
 activitygrid
 addrs
+adkim
 adrs
 agentskills
 ahosts
@@ -18,10 +19,13 @@ AKTEST
 Alfama
 alikes
 altzone
+amazonses
 anchore
 apikey
 appdb
+appendonly
 asimd
+aspf
 assignables
 authenticat
 AUTHENTICATIONFAILED
@@ -109,6 +113,7 @@ Dgreenmail
 dmarc
 Dockerfiles
 dokploy
+domainkey
 domcontentloaded
 dotenvy
 DPEHPK
@@ -241,6 +246,7 @@ MAKEFLAGS
 Malo
 MASTERKEY
 mawk
+maxmemory
 maxpagesize
 MAXTIME
 memsize
@@ -280,6 +286,7 @@ nocapture
 NOCASE
 noconfirm
 nodev
+noeviction
 NOFILE
 nomic
 nonnulls
@@ -289,6 +296,7 @@ nosuid
 notesplain
 notif
 numnode
+NXDOMAIN
 oaiapp
 officedocument
 ollama
@@ -315,8 +323,8 @@ PGPASSWORD
 pgvector
 plainto
 plpgsql
-Posteo
 posteo
+Posteo
 preopened
 presentationml
 Pressable
@@ -407,6 +415,7 @@ statfs
 strs
 stty
 subsec
+svix
 swapfile
 swapon
 Swatinem
@@ -430,8 +439,8 @@ TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
 trimpath
-Tuta
 tuta
+Tuta
 Tutanota
 tutanota
 tzdb

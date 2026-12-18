@@ -242,7 +242,9 @@
       "calendars": "Calendarios",
       "drives": "Unidades",
       "members": "Miembros",
-      "audit": "Registro de auditoría"
+      "audit": "Registro de auditoría",
+      "addresses": "Mis direcciones",
+      "addressDomain": "Dominio de correo"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -959,7 +961,13 @@
       "unsupported_download": "Este elemento no se puede descargar.",
       "not_a_member": "No eres miembro de este espacio, o solo lector.",
       "no_space": "No estás en ningún espacio compartido en el que puedas añadir algo.",
-      "last_admin": "Esta instancia necesita al menos un administrador activo."
+      "last_admin": "Esta instancia necesita al menos un administrador activo.",
+      "existing_mx": "Este dominio ya recibe correo en otro sitio (tiene un registro MX). Desactiva la recepción o usa un subdominio.",
+      "cannot_receive": "Este proveedor solo puede enviar. Desactiva la recepción o elige otro proveedor.",
+      "blocked": "Esta dirección apunta a una red privada, lo que no está permitido.",
+      "main_exists": "Ya tienes una dirección principal.",
+      "main_first": "Elige primero tu dirección principal.",
+      "not_yours": "Solo puedes enviar desde tus propias direcciones."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -4552,7 +4560,12 @@
         "not_connected": "Conecta primero Bragnan a la plataforma, en Administración, Actualizaciones."
       },
       "runningInfo": "Está instalado y responde.",
-      "stoppedInfo": "Está instalado pero no se está ejecutando. Salud explica por qué; reinstalarlo lo reinicia."
+      "stoppedInfo": "Está instalado pero no se está ejecutando. Salud explica por qué; reinstalarlo lo reinicia.",
+      "relaynest": {
+        "name": "Direcciones de correo (Relaynest)",
+        "what": "Da a cada persona direcciones en tu propio dominio, con alias y direcciones temporales, enviadas a través del proveedor de correo que elijas. Tiene su propia base de datos.",
+        "removing": "Las direcciones dejan de recibir y enviar correo. Sus mensajes se quedan en el disco y vuelven si lo instalas de nuevo."
+      }
     },
     "backups": {
       "title": "Copias de seguridad",
@@ -5197,6 +5210,161 @@
       "role": "Rol: {role}",
       "count": "{count, plural, one {# elemento} other {# elementos}}",
       "person": "Persona: {name}"
+    }
+  },
+  "addresses": {
+    "admin": {
+      "title": "Direcciones en tu dominio",
+      "notInstalled": "La parte Direcciones de correo no está instalada. Instálala en Servidor y vuelve aquí para elegir el dominio.",
+      "openServer": "Abrir Servidor",
+      "silent": "El servicio de correo está instalado pero no responde. Puede que esté arrancando: espera un minuto. Si sigue así, Salud dice por qué.",
+      "intro": "Cada persona recibe direcciones en un dominio tuyo. El correo sale a través del proveedor que elijas, firmado para tu dominio.",
+      "setUp": "Configurar el dominio",
+      "steps": {
+        "provider": "Elige el proveedor de correo e introduce sus ajustes.",
+        "domain": "Indica el dominio (o un subdominio) de las direcciones.",
+        "records": "Añade en el registrador de tu dominio los registros DNS que aparecen aquí y compruébalos."
+      },
+      "provider": "Proveedor de correo",
+      "providerHelp": "Envía el correo, y lo recibe cuando puede.",
+      "providerDocs": "Cómo obtener los ajustes de {provider}",
+      "secretHelp": "El servicio de correo lo guarda cifrado; Bragnan no lo guarda.",
+      "providerRefused": "Se rechazaron los ajustes del proveedor.",
+      "domain": "Dominio",
+      "domainHelp": "Un dominio tuyo. Un subdominio como mail.example.com mantiene aparte tu otro correo.",
+      "receiving": "Recibir también correo",
+      "receivingHelp": "El registro MX del dominio apuntará al proveedor. Déjalo desactivado si el dominio ya recibe correo en otro sitio.",
+      "create": "Configurar",
+      "saved": "El dominio está configurado. Ahora añade sus registros DNS.",
+      "ready": "Todos los registros necesarios están publicados: cada persona puede elegir sus direcciones.",
+      "notReady": "Faltan registros. Mientras no se publiquen, el correo puede rechazarse o marcarse como spam.",
+      "check": "Comprobar de nuevo",
+      "records": "Añade estos registros en el registrador o el proveedor DNS de tu dominio:",
+      "recordsList": "Registros DNS",
+      "afterRecords": "Un cambio puede tardar de unos minutos a un día en verse en todas partes. La comprobación consulta el DNS público.",
+      "type": "Tipo",
+      "name": "Nombre",
+      "value": "Valor",
+      "priority": "prioridad {priority}",
+      "spfMerge": "Puede que tu dominio ya tenga un registro SPF: añádele {mechanism} en lugar de crear otro.",
+      "found": "Encontrado",
+      "foundInfo": "El DNS público muestra este registro como debe ser.",
+      "missing": "Falta",
+      "missingInfo": "El DNS público aún no lo muestra. Es necesario para enviar o recibir correo.",
+      "optional": "Recomendado",
+      "optionalInfo": "Aún no publicado. El correo funciona sin él, pero ayuda a que no se marque como spam.",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "status": {
+        "verified": "Verificado",
+        "verifiedInfo": "El proveedor de correo confirmó el dominio.",
+        "verifying": "En verificación",
+        "verifyingInfo": "El proveedor de correo está comprobando los registros. Puede tardar un poco después de publicarlos.",
+        "pending": "Esperando los registros",
+        "pendingInfo": "El proveedor de correo aún no ha visto los registros.",
+        "failed": "Fallido",
+        "failedInfo": "El proveedor de correo no pudo verificar el dominio. Revisa los registros y vuelve a comprobar."
+      },
+      "purpose": {
+        "mx": "Recepción (MX)",
+        "spf": "Remitentes autorizados (SPF)",
+        "dkim": "Firma (DKIM)",
+        "dmarc": "Política (DMARC)",
+        "verification": "Propiedad",
+        "mail_from_mx": "Rebotes (MX)",
+        "mail_from_spf": "Rebotes (SPF)",
+        "return_path": "Ruta de retorno",
+        "other": "Otro"
+      }
+    },
+    "mine": {
+      "title": "Mis direcciones",
+      "unavailable": {
+        "not_installed": "Las direcciones en el dominio de este servidor no están disponibles: primero un administrador tiene que instalarlas.",
+        "not_installedAdmin": "Las direcciones en el dominio de este servidor aún no están instaladas. Instala la parte Direcciones de correo en Servidor.",
+        "no_domain": "Las direcciones están instaladas, pero un administrador aún no ha configurado su dominio.",
+        "no_domainAdmin": "Las direcciones están instaladas. Configura su dominio para que cada persona elija sus direcciones."
+      },
+      "openServer": "Abrir Servidor",
+      "openDomain": "Configurar el dominio",
+      "chooseIntro": "Elige tu dirección en {domain}. Tus alias y direcciones temporales llegarán al mismo buzón.",
+      "choose": "Elegir mi dirección",
+      "intro": "El correo enviado a estas direcciones en {domain} llega aquí abajo. Bragnan puede leerlo y, con tu aprobación, responder.",
+      "mainIntro": "Tu dirección principal: tus mensajes salen desde ella, con tu nombre. La eliges una vez.",
+      "aliasIntro": "Otro nombre para el mismo buzón, por ejemplo para dárselo a una tienda.",
+      "temporaryIntro": "Una dirección elegida al azar que deja de recibir tras el tiempo que elijas.",
+      "localPart": "Antes de la @",
+      "localPartHelp": "Letras minúsculas, cifras, puntos, guiones y guiones bajos.",
+      "preview": "Será {address}",
+      "lifetime": "Recibe durante",
+      "lifetimeHelp": "Después, el correo que reciba se rechaza y la dirección se elimina.",
+      "lifetimes": {
+        "1": "1 hora",
+        "24": "1 día",
+        "168": "1 semana",
+        "720": "30 días"
+      },
+      "note": "Nota",
+      "noteHelp": "Para qué sirve, para recordarlo (solo la ves tú).",
+      "create": {
+        "main": "Crear mi dirección",
+        "alias": "Añadir el alias",
+        "temporary": "Crear la dirección"
+      },
+      "created": "{address} está lista.",
+      "addAlias": "Añadir un alias",
+      "addTemporary": "Dirección temporal",
+      "tooManyAliases": "Ya tienes {max} alias: elimina uno primero.",
+      "tooManyTemporary": "Ya tienes {max} direcciones temporales: elimina una primero.",
+      "list": "Tus direcciones",
+      "kinds": {
+        "main": "Principal",
+        "mainInfo": "Tus mensajes salen desde esta dirección, con tu nombre.",
+        "alias": "Alias",
+        "aliasInfo": "Otro nombre para tu buzón. También puedes enviar desde él.",
+        "temporary": "Temporal",
+        "temporaryInfo": "Deja de recibir a la hora indicada y luego desaparece."
+      },
+      "until": "recibe hasta el {when}",
+      "mainLast": "Elimina primero tus alias y direcciones temporales.",
+      "remove": "Eliminar {address}",
+      "removeTitle": "¿Eliminar esta dirección?",
+      "removeConfirm": "A partir de ahora se rechazará el correo enviado a {address}. Los mensajes ya recibidos se quedan en tu buzón.",
+      "removeButton": "Eliminar",
+      "removed": "{address} se ha eliminado.",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    },
+    "inbox": {
+      "title": "Mensajes",
+      "intro": "El correo recibido en tus direcciones y enviado desde ellas, primero lo más reciente.",
+      "write": "Escribir",
+      "empty": "Todavía no hay mensajes.",
+      "list": "Mensajes",
+      "toList": "Para {to}",
+      "unknownSender": "Remitente desconocido",
+      "attachments": "Tiene adjuntos",
+      "attachmentsList": "Adjuntos: {names}",
+      "noSubject": "(sin asunto)",
+      "noText": "Este mensaje no tiene texto (puede que solo tenga HTML o adjuntos).",
+      "sent": "Enviado",
+      "received": "Recibido",
+      "message": "Mensaje",
+      "from": "De",
+      "to": "Para",
+      "toHelp": "Una o varias direcciones, separadas por comas.",
+      "cc": "Cc",
+      "date": "Fecha",
+      "subject": "Asunto",
+      "text": "Mensaje",
+      "send": "Enviar",
+      "sentNow": "Mensaje enviado.",
+      "pages": {
+        "first": "Primera página",
+        "previous": "Página anterior",
+        "next": "Página siguiente",
+        "last": "Última página"
+      }
     }
   }
 }

@@ -242,7 +242,9 @@
       "calendars": "Calendari",
       "drives": "Archivi cloud",
       "members": "Membri",
-      "audit": "Registro di audit"
+      "audit": "Registro di audit",
+      "addresses": "I miei indirizzi",
+      "addressDomain": "Dominio email"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -959,7 +961,13 @@
       "unsupported_download": "Questo elemento non si può scaricare.",
       "not_a_member": "Non sei membro di questo spazio, o solo lettore.",
       "no_space": "Non sei in nessuno spazio condiviso in cui puoi aggiungere qualcosa.",
-      "last_admin": "Questa istanza ha bisogno di almeno un amministratore attivo."
+      "last_admin": "Questa istanza ha bisogno di almeno un amministratore attivo.",
+      "existing_mx": "Questo dominio riceve già email altrove (ha un record MX). Disattiva la ricezione o usa un sottodominio.",
+      "cannot_receive": "Questo fornitore può solo inviare. Disattiva la ricezione o scegli un altro fornitore.",
+      "blocked": "Questo indirizzo porta a una rete privata, che non è consentita.",
+      "main_exists": "Hai già un indirizzo principale.",
+      "main_first": "Scegli prima il tuo indirizzo principale.",
+      "not_yours": "Puoi inviare solo dai tuoi indirizzi."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -4552,7 +4560,12 @@
         "not_connected": "Collega prima Bragnan alla piattaforma, in Amministrazione, Aggiornamenti."
       },
       "runningInfo": "È installato e risponde.",
-      "stoppedInfo": "È installato ma non è in esecuzione. Salute spiega perché; reinstallarlo lo riavvia."
+      "stoppedInfo": "È installato ma non è in esecuzione. Salute spiega perché; reinstallarlo lo riavvia.",
+      "relaynest": {
+        "name": "Indirizzi email (Relaynest)",
+        "what": "Dà a ogni persona indirizzi sul tuo dominio, con alias e indirizzi temporanei, inviati tramite un fornitore email che scegli tu. Ha un proprio database.",
+        "removing": "Gli indirizzi smettono di ricevere e inviare email. I loro messaggi restano sul disco e tornano se lo reinstalli."
+      }
     },
     "backups": {
       "title": "Backup",
@@ -5197,6 +5210,161 @@
       "role": "Ruolo: {role}",
       "count": "{count, plural, one {# elemento} other {# elementi}}",
       "person": "Persona: {name}"
+    }
+  },
+  "addresses": {
+    "admin": {
+      "title": "Indirizzi sul tuo dominio",
+      "notInstalled": "La parte Indirizzi email non è installata. Installala in Server, poi torna qui per scegliere il dominio.",
+      "openServer": "Apri Server",
+      "silent": "Il servizio email è installato ma non risponde. Forse si sta avviando: aspetta un minuto. Se continua, la pagina Salute dice perché.",
+      "intro": "Ognuno riceve indirizzi su un dominio di tua proprietà. Le email partono tramite un fornitore che scegli tu, firmate per il tuo dominio.",
+      "setUp": "Configura il dominio",
+      "steps": {
+        "provider": "Scegli il fornitore email e inserisci le sue impostazioni.",
+        "domain": "Indica il dominio (o un sottodominio) degli indirizzi.",
+        "records": "Aggiungi presso il registrar del dominio i record DNS mostrati qui, poi verificali."
+      },
+      "provider": "Fornitore email",
+      "providerHelp": "Invia le email, e le riceve quando può.",
+      "providerDocs": "Come ottenere le impostazioni di {provider}",
+      "secretHelp": "Conservato cifrato dal servizio email; Bragnan non lo conserva.",
+      "providerRefused": "Le impostazioni del fornitore sono state rifiutate.",
+      "domain": "Dominio",
+      "domainHelp": "Un dominio di tua proprietà. Un sottodominio come mail.example.com tiene separate le altre email.",
+      "receiving": "Ricevi anche le email",
+      "receivingHelp": "Il record MX del dominio punterà al fornitore. Lascialo spento se il dominio riceve già email altrove.",
+      "create": "Configura",
+      "saved": "Il dominio è configurato. Ora aggiungi i suoi record DNS.",
+      "ready": "Tutti i record richiesti sono pubblicati: ognuno può scegliere i propri indirizzi.",
+      "notReady": "Mancano alcuni record. Finché non sono pubblicati, le email possono essere rifiutate o finire nello spam.",
+      "check": "Verifica di nuovo",
+      "records": "Aggiungi questi record presso il registrar o il provider DNS del dominio:",
+      "recordsList": "Record DNS",
+      "afterRecords": "Una modifica può richiedere da pochi minuti a un giorno per essere visibile ovunque. La verifica interroga il DNS pubblico.",
+      "type": "Tipo",
+      "name": "Nome",
+      "value": "Valore",
+      "priority": "priorità {priority}",
+      "spfMerge": "Il dominio potrebbe avere già un record SPF: aggiungi {mechanism} a quello invece di crearne un secondo.",
+      "found": "Trovato",
+      "foundInfo": "Il DNS pubblico mostra questo record come deve essere.",
+      "missing": "Mancante",
+      "missingInfo": "Il DNS pubblico non lo mostra ancora. Serve per inviare o ricevere email.",
+      "optional": "Consigliato",
+      "optionalInfo": "Non ancora pubblicato. Le email funzionano anche senza, ma aiuta a non finire nello spam.",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "status": {
+        "verified": "Verificato",
+        "verifiedInfo": "Il fornitore email ha confermato il dominio.",
+        "verifying": "In verifica",
+        "verifyingInfo": "Il fornitore email sta controllando i record. Può richiedere un po’ dopo la pubblicazione.",
+        "pending": "In attesa dei record",
+        "pendingInfo": "Il fornitore email non ha ancora visto i record.",
+        "failed": "Non riuscito",
+        "failedInfo": "Il fornitore email non è riuscito a verificare il dominio. Controlla i record, poi verifica di nuovo."
+      },
+      "purpose": {
+        "mx": "Ricezione (MX)",
+        "spf": "Mittenti autorizzati (SPF)",
+        "dkim": "Firma (DKIM)",
+        "dmarc": "Criterio (DMARC)",
+        "verification": "Proprietà",
+        "mail_from_mx": "Rimbalzi (MX)",
+        "mail_from_spf": "Rimbalzi (SPF)",
+        "return_path": "Percorso di ritorno",
+        "other": "Altro"
+      }
+    },
+    "mine": {
+      "title": "I miei indirizzi",
+      "unavailable": {
+        "not_installed": "Gli indirizzi sul dominio di questo server non sono disponibili: prima un amministratore deve installarli.",
+        "not_installedAdmin": "Gli indirizzi sul dominio di questo server non sono ancora installati. Installa la parte Indirizzi email in Server.",
+        "no_domain": "Gli indirizzi sono installati, ma un amministratore non ha ancora configurato il dominio.",
+        "no_domainAdmin": "Gli indirizzi sono installati. Configura il dominio perché ognuno possa scegliere i propri indirizzi."
+      },
+      "openServer": "Apri Server",
+      "openDomain": "Configura il dominio",
+      "chooseIntro": "Scegli il tuo indirizzo su {domain}. Alias e indirizzi temporanei arriveranno nella stessa casella.",
+      "choose": "Scegli il mio indirizzo",
+      "intro": "Le email inviate a questi indirizzi su {domain} arrivano qui sotto. Bragnan può leggerle e, con la tua approvazione, rispondere.",
+      "mainIntro": "Il tuo indirizzo principale: i tuoi messaggi partono da lì, con il tuo nome. Lo scegli una volta.",
+      "aliasIntro": "Un altro nome per la stessa casella, ad esempio da dare a un negozio.",
+      "temporaryIntro": "Un indirizzo scelto a caso che smette di ricevere dopo il tempo che scegli.",
+      "localPart": "Prima della @",
+      "localPartHelp": "Lettere minuscole, cifre, punti, trattini e trattini bassi.",
+      "preview": "Sarà {address}",
+      "lifetime": "Riceve per",
+      "lifetimeHelp": "Dopo, le email inviate vengono rifiutate e l’indirizzo viene rimosso.",
+      "lifetimes": {
+        "1": "1 ora",
+        "24": "1 giorno",
+        "168": "1 settimana",
+        "720": "30 giorni"
+      },
+      "note": "Nota",
+      "noteHelp": "A cosa serve, per ricordartelo (la vedi solo tu).",
+      "create": {
+        "main": "Crea il mio indirizzo",
+        "alias": "Aggiungi l’alias",
+        "temporary": "Crea l’indirizzo"
+      },
+      "created": "{address} è pronto.",
+      "addAlias": "Aggiungi un alias",
+      "addTemporary": "Indirizzo temporaneo",
+      "tooManyAliases": "Hai già {max} alias: rimuovine uno prima.",
+      "tooManyTemporary": "Hai già {max} indirizzi temporanei: rimuovine uno prima.",
+      "list": "I tuoi indirizzi",
+      "kinds": {
+        "main": "Principale",
+        "mainInfo": "I tuoi messaggi partono da questo indirizzo, con il tuo nome.",
+        "alias": "Alias",
+        "aliasInfo": "Un altro nome per la tua casella. Puoi anche inviare da lì.",
+        "temporary": "Temporaneo",
+        "temporaryInfo": "Smette di ricevere all’ora indicata, poi scompare."
+      },
+      "until": "riceve fino al {when}",
+      "mainLast": "Rimuovi prima alias e indirizzi temporanei.",
+      "remove": "Rimuovi {address}",
+      "removeTitle": "Rimuovere questo indirizzo?",
+      "removeConfirm": "Da ora le email inviate a {address} saranno rifiutate. I messaggi già ricevuti restano nella casella.",
+      "removeButton": "Rimuovi",
+      "removed": "{address} è stato rimosso.",
+      "copy": "Copia",
+      "copied": "Copiato"
+    },
+    "inbox": {
+      "title": "Messaggi",
+      "intro": "Le email ricevute sui tuoi indirizzi e inviate da essi, dalle più recenti.",
+      "write": "Scrivi",
+      "empty": "Ancora nessun messaggio.",
+      "list": "Messaggi",
+      "toList": "A {to}",
+      "unknownSender": "Mittente sconosciuto",
+      "attachments": "Ha allegati",
+      "attachmentsList": "Allegati: {names}",
+      "noSubject": "(senza oggetto)",
+      "noText": "Questo messaggio non ha testo (forse ha solo HTML o allegati).",
+      "sent": "Inviato",
+      "received": "Ricevuto",
+      "message": "Messaggio",
+      "from": "Da",
+      "to": "A",
+      "toHelp": "Uno o più indirizzi, separati da virgole.",
+      "cc": "Cc",
+      "date": "Data",
+      "subject": "Oggetto",
+      "text": "Messaggio",
+      "send": "Invia",
+      "sentNow": "Messaggio inviato.",
+      "pages": {
+        "first": "Prima pagina",
+        "previous": "Pagina precedente",
+        "next": "Pagina successiva",
+        "last": "Ultima pagina"
+      }
     }
   }
 }

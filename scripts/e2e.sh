@@ -20,6 +20,7 @@ MANAGER_PORT=18096
 SUBSCRIPTIONS_PORT=18097
 CALENDAR_PORT=18098
 WEBDAV_PORT=18100
+RELAYNEST_PORT=18101
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -32,6 +33,7 @@ models_pid=""
 manager_pid=""
 calendar_pid=""
 webdav_pid=""
+relaynest_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -49,6 +51,7 @@ cleanup() {
   [ -n "$manager_pid" ] && kill "$manager_pid" 2>/dev/null || true
   [ -n "$calendar_pid" ] && kill "$calendar_pid" 2>/dev/null || true
   [ -n "$webdav_pid" ] && kill "$webdav_pid" 2>/dev/null || true
+  [ -n "$relaynest_pid" ] && kill "$relaynest_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -56,7 +59,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT $RELAYNEST_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -113,6 +116,14 @@ export BRAGNAN_CALENDAR_PRIVATE="http://127.0.0.1:$CALENDAR_PORT"
 # loopback: the administrator allows its private address in the form.
 PORT=$WEBDAV_PORT PASSWORD=drive-pass node apps/web/e2e/fake-webdav.mjs >"$LOG_DIR/webdav.log" 2>&1 &
 webdav_pid=$!
+# A test-only Relaynest with its DNS over HTTPS resolver (apps/web/e2e/fake-relaynest.mjs) for the
+# addresses story (ADR-0074): it answers like Relaynest's API, sends nothing and publishes the
+# domain's records itself.
+BRAGNAN_RELAYNEST_TOKEN="$(node -e 'const c=require("crypto"),a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",r=(n)=>Array.from(c.randomBytes(n),(b)=>a[b%62]).join("");console.log(`rn_${r(10)}_${r(40)}`)')"
+PORT=$RELAYNEST_PORT TOKEN="$BRAGNAN_RELAYNEST_TOKEN" node apps/web/e2e/fake-relaynest.mjs >"$LOG_DIR/relaynest.log" 2>&1 &
+relaynest_pid=$!
+export BRAGNAN_RELAYNEST_URL="http://127.0.0.1:$RELAYNEST_PORT" BRAGNAN_RELAYNEST_TOKEN \
+  BRAGNAN_DNS_JSON_URL="http://127.0.0.1:$RELAYNEST_PORT/dns-query"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then

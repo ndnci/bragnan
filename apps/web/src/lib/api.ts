@@ -4031,4 +4031,90 @@ export function useSetDriveShares() {
   return useDrivesMutation(({ id, shares }: { id: string; shares: DriveShare[] }) =>
     unwrap(api.PUT("/api/v1/drives/{id}/shares", { params: { path: { id } }, body: { shares } })),
   );
+// ---- Addresses on the instance's own domain, through Relaynest (ADR-0074)
+
+export type AddressesAdmin = Schemas["AddressesAdmin"];
+export type MailProvider = Schemas["MailProvider"];
+export type MailDomain = Schemas["MailDomain"];
+export type OwnAddresses = Schemas["OwnAddresses"];
+export type OwnAddress = Schemas["OwnAddress"];
+export type NewOwnAddress = Schemas["NewOwnAddress"];
+export type OwnMessage = Schemas["OwnMessage"];
+
+const addressesAdminKey = ["addresses", "admin"] as const;
+const myAddressesKey = ["addresses", "mine"] as const;
+const myMessagesKey = ["addresses", "messages"] as const;
+
+export function useAddressesAdmin() {
+  return useQuery({
+    queryKey: addressesAdminKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/addresses")),
+  });
+}
+
+export function useSetUpAddressesDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AddressesDomainRequest"]) =>
+      unwrap(api.POST("/api/v1/admin/addresses/domain", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["addresses"] }),
+  });
+}
+
+export function useCheckAddressesDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/addresses/check")),
+    onSuccess: (domain) =>
+      qc.setQueryData<AddressesAdmin>(addressesAdminKey, (old) => (old ? { ...old, domain } : old)),
+  });
+}
+
+export function useMyAddresses() {
+  return useQuery({
+    queryKey: myAddressesKey,
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses")),
+  });
+}
+
+export function useCreateAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewOwnAddress) => unwrap(api.POST("/api/v1/me/addresses", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myAddressesKey }),
+  });
+}
+
+export function useRemoveAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/addresses/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myAddressesKey }),
+  });
+}
+
+export function useMyMessages(page: number, enabled: boolean) {
+  return useQuery({
+    queryKey: [...myMessagesKey, page],
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses/messages", { params: { query: { page } } })),
+    enabled,
+  });
+}
+
+export function useMyMessage(id: string | null) {
+  return useQuery({
+    queryKey: [...myMessagesKey, "one", id],
+    queryFn: () => unwrap(api.GET("/api/v1/me/addresses/messages/{id}", { params: { path: { id: id! } } })),
+    enabled: Boolean(id),
+  });
+}
+
+/** Sends once per `key`: the form keeps one key while it is open, so a second click sends nothing. */
+export function useSendFromAddress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ key, ...body }: Schemas["OwnMessageSend"] & { key: string }) =>
+      unwrap(api.POST("/api/v1/me/addresses/messages", { body, headers: { "idempotency-key": key } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: myMessagesKey }),
+  });
 }

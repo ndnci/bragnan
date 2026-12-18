@@ -2524,6 +2524,80 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("addresses: the domain and its DNS records, then an address, a temporary one, a message read and one sent", async () => {
+  // Administration: Relaynest (the stand-in) is there; the domain is set up with its provider.
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  await expect(dialog.getByTestId("part-relaynest")).toContainText("1 GB");
+  await dialog.getByRole("tab", { name: "Email domain" }).click();
+  await dialog.getByRole("button", { name: "Set up the domain" }).click();
+  const setup = page.getByRole("dialog", { name: "Set up the domain" });
+  await setup.getByLabel("Api key").fill("re_e2e_not_a_real_key");
+  await setup.getByLabel(/^Domain/).fill("mail.example.test");
+  await setup.getByRole("button", { name: "Set up", exact: true }).click();
+  await expect(setup).toHaveCount(0);
+  // Everything is published but the signature, until the check finds it.
+  await expect(dialog.getByTestId("record-spf")).toContainText("Found");
+  await expect(dialog.getByTestId("record-dkim")).toContainText("Missing");
+  await expect(dialog.getByTestId("record-dkim")).toContainText("resend._domainkey.mail.example.test");
+  await dialog.getByRole("button", { name: "Check again" }).click();
+  await expect(dialog.getByTestId("record-dkim")).toContainText("Found");
+  await expect(dialog.getByText("Verified")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/addresses-domain.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // My Bragnan: a main address, a temporary one, a message read and an answer sent.
+  await openAccount("My Bragnan");
+  await dialog.getByRole("tab", { name: "My addresses" }).click();
+  await dialog.getByRole("button", { name: "Choose my address" }).click();
+  const choose = page.getByRole("dialog", { name: "Choose my address" });
+  await choose.getByLabel("Before the @").fill("e2e.admin");
+  await expect(choose.getByText("It will be e2e.admin@mail.example.test")).toBeVisible();
+  await choose.getByRole("button", { name: "Create my address" }).click();
+  await expect(dialog.getByTestId("address-main")).toContainText("e2e.admin@mail.example.test");
+
+  await dialog.getByRole("button", { name: "Temporary address" }).click();
+  const temporary = page.getByRole("dialog", { name: "Temporary address" });
+  await temporary.getByLabel("Note").fill("Newsletter trial");
+  await temporary.getByRole("button", { name: "Create the address" }).click();
+  await expect(dialog.getByTestId("address-temporary")).toContainText("receives until");
+  await expect(dialog.getByTestId("address-temporary")).toContainText("Newsletter trial");
+
+  await dialog.getByRole("button", { name: /Dinner on Friday\?/ }).click();
+  const message = page.getByRole("dialog", { name: "Message" });
+  await expect(message).toContainText("Lina Ortiz <lina.ortiz@example.org>");
+  await expect(message).toContainText("near the river");
+  await page.keyboard.press("Escape");
+  await expect(message).toHaveCount(0);
+
+  await dialog.getByRole("button", { name: "Write" }).click();
+  const write = page.getByRole("dialog", { name: "Write" });
+  await write.getByLabel(/^To/).fill("lina.ortiz@example.org");
+  await write.getByLabel("Subject").fill("Re: Dinner on Friday?");
+  await write.getByLabel("Message").fill("Yes, Friday works for me.");
+  await write.getByRole("button", { name: "Send" }).click();
+  await expect(write).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: /To lina\.ortiz@example\.org/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/addresses-mine.png" });
+
+  // Removing asks first, in a Bragnan window.
+  await dialog
+    .getByTestId("address-temporary")
+    .getByRole("button", { name: /^Remove / })
+    .click();
+  const remove = page.getByRole("dialog", { name: "Remove this address?" });
+  await remove.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(dialog.getByTestId("address-temporary")).toHaveCount(0);
+
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("apps: add a package, review its permissions, install it and use its interface", async () => {
   const pkg = process.env.APP_PACKAGE;
   test.skip(!pkg, "example apps were not built (no wasm32 toolchain)");

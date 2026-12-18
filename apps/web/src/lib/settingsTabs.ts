@@ -1,4 +1,5 @@
 import {
+  IconAt,
   IconBell,
   IconBrain,
   IconBuildingWarehouse,
@@ -113,6 +114,7 @@ export const settingsTabs: SettingsTab[] = [
   },
   { id: "email", panel: "account", group: "links", icon: IconMail, search: ["mail"] },
   { id: "calendars", panel: "account", group: "links", icon: IconCalendar, search: ["calendars"] },
+  { id: "addresses", panel: "account", group: "links", icon: IconAt, search: ["addresses.mine"] },
   { id: "chats", panel: "account", group: "links", icon: IconMessageCircle, search: ["chats"] },
   { id: "connections", panel: "account", group: "links", icon: IconLink, search: ["oauth"] },
   { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
@@ -137,6 +139,7 @@ export const settingsTabs: SettingsTab[] = [
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "outgoing", panel: "admin", icon: IconMailForward, search: ["outgoing"] },
+  { id: "addressDomain", panel: "admin", icon: IconAt, search: ["addresses.admin"] },
   { id: "server", panel: "admin", icon: IconServerCog, search: ["server"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
   { id: "members", panel: "admin", icon: IconUserCog, search: ["accounts"] },

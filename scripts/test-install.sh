@@ -105,6 +105,10 @@ check "the manager answers" manager_up
 check "its token is private (600)" test "$(stat -c %a "$dir/manager/token")" = 600
 check "the server has its own copy of it" test -s "$dir/secrets/manager.token"
 check "an unknown part is refused" bash -c "! '$dir/install.sh' component add everything >/dev/null 2>&1"
+env_before="$(sha256sum <"$dir/.env")"
+"$dir/install.sh" component add relaynest --dry-run --yes >"$log" 2>&1
+check "adding Relaynest says what it would set" grep -q "BRAGNAN_RELAYNEST_URL=http://relaynest-api:3333" "$log"
+check "a dry run changes nothing" test "$(sha256sum <"$dir/.env")" = "$env_before"
 
 step "install again: nothing changes"
 env_before="$(sha256sum <"$dir/.env")"
