@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Apps
+- The published images come with the project's app catalog: **Apps** lists and installs from it,
+  and publishing from an instance sends to it. 0.3.0 was built before the catalog was online.
+
 ### Releases
 - The documentation shows a new version as soon as its release is published. Before, the build
   started by the release commit could run before the version tag existed and keep showing the
