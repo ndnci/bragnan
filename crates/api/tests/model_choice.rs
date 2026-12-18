@@ -215,6 +215,42 @@ async fn the_instance_setting_decides_who_chooses_and_which_models() {
         (StatusCode::UNPROCESSABLE_ENTITY, ("model", "model_unavailable"))
     );
 
+    // Another person's own provider is out of reach, for a message and for every message: it is
+    // refused exactly like one that does not exist, so its existence is not revealed either.
+    let (s, v) = ada
+        .send(
+            "POST",
+            "/providers",
+            json!({ "kind": "openai", "api_key": "sk-0123456789abcdef", "default_model": "ada-model" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let adas = v["id"].as_str().unwrap().to_owned();
+    let (s, v) = bob.ask(pick(&adas, "ada-model")).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("model", "model_unavailable"))
+    );
+    let (s, v) = bob
+        .send(
+            "PUT",
+            "/models/choice",
+            json!({ "provider_id": adas, "model": "ada-model" }),
+        )
+        .await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("model", "model_unavailable"))
+    );
+    assert!(
+        bob.choice(None).await["models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|m| m["model"] != "ada-model"),
+        "another person's models are not offered"
+    );
+
     // Only administrators read and change the instance's setting.
     for (method, uri, body) in [
         ("GET", "/admin/models/settings", Value::Null),
