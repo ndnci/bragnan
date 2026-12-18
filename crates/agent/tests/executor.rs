@@ -69,6 +69,9 @@ async fn model_server() -> String {
     format!("http://{addr}")
 }
 
+/// Told when the slow model has sent its first chunk (a permit waits if nobody listens yet).
+static SLOW_STARTED: tokio::sync::Notify = tokio::sync::Notify::const_new();
+
 /// Ten chunks, 300 ms apart.
 fn async_stream_body() -> Body {
     let (tx, rx) = tokio::sync::mpsc::channel::<Result<String, std::io::Error>>(4);
@@ -77,6 +80,9 @@ fn async_stream_body() -> Body {
             let line = format!("data: {{\"choices\":[{{\"delta\":{{\"content\":\"part{i} \"}}}}]}}\n\n");
             if tx.send(Ok(line)).await.is_err() {
                 return;
+            }
+            if i == 0 {
+                SLOW_STARTED.notify_one();
             }
             tokio::time::sleep(Duration::from_millis(300)).await;
         }
@@ -273,7 +279,12 @@ async fn cancellation_mid_stream_keeps_partial_answer() {
         )
         .await
     });
-    tokio::time::sleep(Duration::from_millis(900)).await;
+    // Cancelled once the answer has begun: a fixed delay raced the run's start on a busy machine
+    // and sometimes cancelled before the first word.
+    tokio::time::timeout(Duration::from_secs(20), SLOW_STARTED.notified())
+        .await
+        .expect("the model starts answering");
+    tokio::time::sleep(Duration::from_millis(450)).await;
     runs::cancel(&db, ada, job.run_id).await.unwrap();
     // Generous bound for loaded CI machines; the partial answer below proves the stream stopped.
     tokio::time::timeout(Duration::from_secs(20), task)

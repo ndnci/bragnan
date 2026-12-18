@@ -805,6 +805,7 @@ dependencies = [
  "bragnan-core",
  "bragnan-db",
  "bragnan-memory",
+ "bragnan-net",
  "serde",
  "serde_json",
  "sqlx",

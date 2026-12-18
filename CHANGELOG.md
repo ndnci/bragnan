@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Memory
+- **Topics are filed more reliably.** When two topics are too close to call, or a message only
+  half relates to one, the light model picks the topic (or a new one) in at most 2 seconds; the
+  scores decide as before when it does not answer.
+- A message no longer opens a topic of its own when the embedding model is down: routing falls
+  back to words with the thresholds of words.
+- The evaluation measures the router on close topics too, and CI fails when routing gets worse,
+  with the default local model included.
+
 ### Presence
 - **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
   stays on every control, the sphere, switches and check boxes included; before, it appeared

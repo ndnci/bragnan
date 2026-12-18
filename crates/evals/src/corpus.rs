@@ -573,8 +573,10 @@ const GARDEN: [(&str, [(&str, &str); 2]); 5] = [
     ),
 ];
 
-/// Conversation topics for the router: messages per language.
-const TOPICS: [(&str, [[&str; 4]; 5]); 3] = [
+/// Conversation topics for the router: messages per language. The last three are close to the
+/// first three (another room to renovate, another endurance sport, another file for the bank),
+/// sharing words and situations with them: the hard cases of routing.
+const TOPICS: [(&str, [[&str; 4]; 5]); 6] = [
     (
         "kitchen_renovation",
         [
@@ -680,6 +682,111 @@ const TOPICS: [(&str, [[&str; 4]; 5]); 3] = [
             ],
         ],
     ),
+    (
+        "bathroom_renovation",
+        [
+            [
+                "The bathroom needs renovating too, the shower leaks.",
+                "Should we put a walk-in shower instead of the bathtub?",
+                "The bathroom tiles are cracked around the mirror.",
+                "We need a ventilation fan in the bathroom.",
+            ],
+            [
+                "La salle de bain aussi a besoin de travaux, la douche fuit.",
+                "On met une douche à l'italienne à la place de la baignoire ?",
+                "Le carrelage de la salle de bain est fissuré autour du miroir.",
+                "Il nous faut une ventilation dans la salle de bain.",
+            ],
+            [
+                "Anche il bagno va ristrutturato, la doccia perde.",
+                "Mettiamo una doccia a filo pavimento al posto della vasca?",
+                "Le piastrelle del bagno sono crepate intorno allo specchio.",
+                "Ci serve un aspiratore nel bagno.",
+            ],
+            [
+                "El baño también necesita una reforma, la ducha gotea.",
+                "¿Ponemos un plato de ducha en lugar de la bañera?",
+                "Los azulejos del baño están agrietados alrededor del espejo.",
+                "Necesitamos un extractor en el baño.",
+            ],
+            [
+                "Das Bad muss auch renoviert werden, die Dusche ist undicht.",
+                "Sollen wir statt der Badewanne eine bodengleiche Dusche einbauen?",
+                "Die Fliesen im Bad haben Risse um den Spiegel.",
+                "Wir brauchen einen Lüfter im Bad.",
+            ],
+        ],
+    ),
+    (
+        "cycling_race",
+        [
+            [
+                "I want to ride a hundred kilometre cycling race in June.",
+                "How many hours on the bike per week should my training plan have?",
+                "My knee hurts after climbing hills on the bike.",
+                "Which bike saddle is comfortable for long rides?",
+            ],
+            [
+                "Je veux faire une course cycliste de cent kilomètres en juin.",
+                "Combien d'heures de vélo par semaine dans mon plan d'entraînement ?",
+                "J'ai mal au genou après les montées à vélo.",
+                "Quelle selle de vélo est confortable pour les longues sorties ?",
+            ],
+            [
+                "Voglio fare una gara ciclistica di cento chilometri a giugno.",
+                "Quante ore in bici a settimana dovrebbe avere il mio piano di allenamento?",
+                "Mi fa male il ginocchio dopo le salite in bici.",
+                "Quale sella da bici è comoda per le uscite lunghe?",
+            ],
+            [
+                "Quiero hacer una carrera ciclista de cien kilómetros en junio.",
+                "¿Cuántas horas de bici por semana debería tener mi plan de entrenamiento?",
+                "Me duele la rodilla después de las subidas en bici.",
+                "¿Qué sillín de bici es cómodo para salidas largas?",
+            ],
+            [
+                "Ich möchte im Juni ein Radrennen über hundert Kilometer fahren.",
+                "Wie viele Stunden auf dem Rad pro Woche sollte mein Trainingsplan haben?",
+                "Nach den Anstiegen mit dem Rad tut mir das Knie weh.",
+                "Welcher Fahrradsattel ist für lange Touren bequem?",
+            ],
+        ],
+    ),
+    (
+        "home_loan",
+        [
+            [
+                "We are applying for a mortgage to buy the flat.",
+                "The bank wants three months of payslips for the loan.",
+                "Is a fixed rate better than a variable rate for the mortgage?",
+                "The notary needs the loan offer before the signing.",
+            ],
+            [
+                "On fait une demande de prêt immobilier pour acheter l'appartement.",
+                "La banque veut trois mois de fiches de paie pour le prêt.",
+                "Un taux fixe vaut-il mieux qu'un taux variable pour le crédit immobilier ?",
+                "Le notaire a besoin de l'offre de prêt avant la signature.",
+            ],
+            [
+                "Stiamo chiedendo un mutuo per comprare l'appartamento.",
+                "La banca vuole tre buste paga per il mutuo.",
+                "Per il mutuo è meglio un tasso fisso o variabile?",
+                "Il notaio ha bisogno dell'offerta di mutuo prima del rogito.",
+            ],
+            [
+                "Estamos pidiendo una hipoteca para comprar el piso.",
+                "El banco quiere tres nóminas para el préstamo.",
+                "¿Es mejor un tipo fijo que uno variable para la hipoteca?",
+                "El notario necesita la oferta del préstamo antes de la firma.",
+            ],
+            [
+                "Wir beantragen einen Kredit für den Kauf der Wohnung.",
+                "Die Bank will drei Gehaltsabrechnungen für das Darlehen.",
+                "Ist ein fester Zinssatz besser als ein variabler für die Baufinanzierung?",
+                "Der Notar braucht das Kreditangebot vor der Unterzeichnung.",
+            ],
+        ],
+    ),
 ];
 
 fn lang_index(lang: &str) -> usize {
@@ -752,6 +859,8 @@ pub struct Spec {
     /// Personal facts per user (at most the number of fact kinds).
     pub facts_per_user: usize,
     pub noise_per_user: usize,
+    /// Topics of each conversation: 3 distinct ones, up to 6 with the three close to them.
+    pub topics: usize,
 }
 
 impl Default for Spec {
@@ -761,6 +870,7 @@ impl Default for Spec {
             users: 5,
             facts_per_user: 8,
             noise_per_user: 12,
+            topics: 3,
         }
     }
 }
@@ -864,9 +974,10 @@ fn user(rng: &mut Rng, lang: &str, spec: Spec) -> UserCorpus {
     }
 
     // Blocks of two or three messages per topic, revisiting topics.
+    let topics = spec.topics.clamp(2, TOPICS.len());
     let mut conversation = Vec::new();
-    let mut next = [0usize; 3];
-    let mut topic = rng.below(TOPICS.len());
+    let mut next = vec![0usize; topics];
+    let mut topic = rng.below(topics);
     while next.iter().any(|n| *n < 4) {
         if next[topic] < 4 {
             let block = 2 + rng.below(2);
@@ -882,7 +993,7 @@ fn user(rng: &mut Rng, lang: &str, spec: Spec) -> UserCorpus {
                 next[topic] += 1;
             }
         }
-        topic = (topic + 1 + rng.below(TOPICS.len() - 1)) % TOPICS.len();
+        topic = (topic + 1 + rng.below(topics - 1)) % topics;
     }
 
     UserCorpus {
@@ -924,6 +1035,23 @@ mod tests {
             serde_json::to_string(&a).unwrap_or_default(),
             serde_json::to_string(&c).unwrap_or_default()
         );
+    }
+
+    #[test]
+    fn close_topics_double_the_conversation_and_keep_the_first_ones() {
+        let usual = generate(Spec::default());
+        let close = generate(Spec {
+            topics: 6,
+            ..Spec::default()
+        });
+        for (u, c) in usual.users.iter().zip(&close.users) {
+            assert_eq!(c.conversation.len(), 24);
+            let mut names: Vec<&str> = c.conversation.iter().map(|t| t.topic.as_str()).collect();
+            names.sort_unstable();
+            names.dedup();
+            assert_eq!(names.len(), 6);
+            assert_eq!(u.facts.len(), c.facts.len());
+        }
     }
 
     #[test]

@@ -471,6 +471,7 @@ async fn eval(action: EvalAction) -> anyhow::Result<()> {
             users: args.users,
             facts_per_user: args.facts,
             noise_per_user: args.noise,
+            ..bragnan_evals::corpus::Spec::default()
         },
         calibrate,
     };
