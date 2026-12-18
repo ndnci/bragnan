@@ -148,12 +148,17 @@ async fn instance() -> (Db, Person, Person, String, String) {
     let bob = person(&db, &app, &h, "bob@example.test").await;
     let key = "sk-0123456789abcdef";
     let mut ids = Vec::new();
-    for (kind, model) in [("openai", "team-model"), ("mistral", "other-model")] {
+    // Servers of the instance's own, saved without reaching them (no network in these tests).
+    for (base, model) in [
+        ("https://1.1.1.1/v1", "team-model"),
+        ("https://1.0.0.1/v1", "other-model"),
+    ] {
         let (s, v) = ada
             .send(
                 "POST",
                 "/providers",
-                json!({ "kind": kind, "api_key": key, "default_model": model, "shared": true }),
+                json!({ "kind": "openai_compatible", "base_url": base, "api_key": key,
+                        "default_model": model, "shared": true, "skip_test": true }),
             )
             .await;
         assert_eq!(s, StatusCode::CREATED, "{v}");
@@ -221,7 +226,8 @@ async fn the_instance_setting_decides_who_chooses_and_which_models() {
         .send(
             "POST",
             "/providers",
-            json!({ "kind": "openai", "api_key": "sk-0123456789abcdef", "default_model": "ada-model" }),
+            json!({ "kind": "openai_compatible", "base_url": "https://8.8.8.8/v1", "api_key": "sk-0123456789abcdef",
+                    "default_model": "ada-model", "skip_test": true }),
         )
         .await;
     assert_eq!(s, StatusCode::CREATED, "{v}");
