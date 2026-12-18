@@ -127,7 +127,7 @@ export default function CalendarPanel() {
             year: "numeric",
             timeZone: "UTC",
           })
-        : format.dateTime(utc(anchor), { dateStyle: "full", timeZone: "UTC" });
+        : format.dateTime(utc(anchor), { dateStyle: narrow ? "medium" : "full", timeZone: "UTC" });
   const showsToday = days.includes(today) && (view !== "month" || anchor.slice(0, 7) === today.slice(0, 7));
   const viewLabel = (v: View, Icon: typeof IconCalendarEvent) => ({
     value: v,
@@ -202,6 +202,7 @@ export default function CalendarPanel() {
           today={today}
           items={items}
           tz={tz}
+          compact={narrow}
           onOpen={open}
           onDay={(day) => {
             setAnchor(day);

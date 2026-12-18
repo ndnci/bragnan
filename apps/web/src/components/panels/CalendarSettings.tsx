@@ -115,7 +115,7 @@ export function CalendarSettings() {
         }
       >
         {notSetUp.length > 0 && (
-          <p className="m-0 rounded-xl border border-line p-3 text-xs text-muted" role="note">
+          <p className="m-0 rounded-xl border border-line p-3 text-xs text-muted [overflow-wrap:anywhere]" role="note">
             {admin
               ? t("adminSetUp", {
                   variables: notSetUp
@@ -204,7 +204,8 @@ function AccountRow({
     <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3 py-2">
       <div className="flex flex-wrap items-center gap-3">
         <Icon size={20} className="text-accent" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
+        {/* Wide enough for its name: on a phone, the badges and buttons go below. */}
+        <div className="min-w-[10rem] flex-1">
           <b className="block truncate text-[13px] font-medium">{local ? t("own") : a.label}</b>
           <small className="block truncate text-[11px] text-muted">
             {detail}

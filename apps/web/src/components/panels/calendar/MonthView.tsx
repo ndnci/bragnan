@@ -9,14 +9,20 @@ import { byDay, type Item } from "./layout";
 
 /** Entries shown in a day before "+N more". */
 const PER_DAY = 3;
+/** Dots shown in a day of a compact month. */
+const DOTS = 4;
 
-/** A month: whole weeks, each day with its events and tasks. */
+/**
+ * A month: whole weeks, each day with its events and tasks. On a phone (`compact`) a day shows
+ * a dot per entry and opens as a day view, so the month fits the screen.
+ */
 export function MonthView({
   days,
   month,
   today,
   items,
   tz,
+  compact = false,
   onOpen,
   onDay,
 }: {
@@ -25,6 +31,7 @@ export function MonthView({
   today: string;
   items: Item[];
   tz: string;
+  compact?: boolean;
   onOpen: (item: Item) => void;
   onDay: (day: string) => void;
 }) {
@@ -41,7 +48,10 @@ export function MonthView({
 
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="calendar-title">
-      <table aria-labelledby="calendar-title" className="w-full min-w-[640px] table-fixed border-collapse">
+      <table
+        aria-labelledby="calendar-title"
+        className={`w-full table-fixed border-collapse ${compact ? "" : "min-w-[640px]"}`}
+      >
         <thead>
           <tr>
             {weekdays.map((w) => (
@@ -60,6 +70,38 @@ export function MonthView({
                 const shown = open ? entries : entries.slice(0, PER_DAY);
                 const outside = day.slice(0, 7) !== month;
                 const dayLabel = format.dateTime(utc(day), { dateStyle: "full", timeZone: "UTC" });
+                if (compact)
+                  return (
+                    <td
+                      key={day}
+                      aria-current={day === today ? "date" : undefined}
+                      className={`h-14 border border-line p-0 align-top ${outside ? "bg-bg/40 text-muted" : ""}`}
+                    >
+                      <button
+                        type="button"
+                        aria-label={t("openDayWith", { day: dayLabel, count: entries.length })}
+                        onClick={() => onDay(day)}
+                        className="flex h-full w-full flex-col items-center gap-1 p-1 hover:bg-surface"
+                      >
+                        <span
+                          className={`inline-grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] ${
+                            day === today ? "bg-[var(--accent)] font-semibold text-[var(--bg)]" : ""
+                          }`}
+                        >
+                          {Number(day.slice(8))}
+                        </span>
+                        <span aria-hidden="true" className="flex flex-wrap justify-center gap-[3px]">
+                          {entries.slice(0, DOTS).map((item) => (
+                            <span
+                              key={item.key}
+                              className={`h-1.5 w-1.5 rounded-full ${item.kind === "task" ? "border border-current" : ""}`}
+                              style={item.kind === "event" ? { background: item.color } : undefined}
+                            />
+                          ))}
+                        </span>
+                      </button>
+                    </td>
+                  );
                 return (
                   <td
                     key={day}

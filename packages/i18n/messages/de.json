@@ -4025,7 +4025,8 @@
       "deleteConfirm": "Diesen Termin löschen?",
       "deleteSeriesConfirm": "Diesen Termin mit allen Wiederholungen löschen?",
       "create": "Erstellen"
-    }
+    },
+    "openDayWith": "{day} anzeigen ({count, plural, one {# Eintrag} other {# Einträge}})"
   },
   "calendars": {
     "title": "Kalender",

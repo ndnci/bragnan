@@ -57,7 +57,7 @@ export function TimeGrid({
       tabIndex={0}
     >
       <div className={minWidth}>
-        <div className="grid border-b border-line" style={grid}>
+        <div className="grid overflow-y-hidden border-b border-line [scrollbar-gutter:stable]" style={grid}>
           <span />
           {days.map((day) => {
             const allDay = (map.get(day) ?? []).filter((i) => i.allDay);
@@ -94,7 +94,7 @@ export function TimeGrid({
             );
           })}
         </div>
-        <div ref={scroller} className="max-h-[min(60vh,560px)] overflow-y-auto">
+        <div ref={scroller} className="max-h-[min(60vh,560px)] overflow-y-auto [scrollbar-gutter:stable]">
           <div className="relative grid" style={{ ...grid, height: 24 * HOUR }}>
             <div aria-hidden="true">
               {hours.map((h) => (

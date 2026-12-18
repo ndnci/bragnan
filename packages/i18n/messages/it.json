@@ -4025,7 +4025,8 @@
       "deleteConfirm": "Eliminare questo evento?",
       "deleteSeriesConfirm": "Eliminare questo evento e tutte le sue ripetizioni?",
       "create": "Crea"
-    }
+    },
+    "openDayWith": "Mostra {day} ({count, plural, one {# elemento} other {# elementi}})"
   },
   "calendars": {
     "title": "Calendari",
