@@ -668,7 +668,10 @@ test("memory search: install a model on this server with a button and follow it 
   // Words only stays one click away. The model is left in use: in test mode it gives the same
   // vectors as before the story, so the stories after this one search as they did.
   // The segmented control hides its inputs: click the label a person sees.
-  await dialog.locator("label").filter({ hasText: /^Words only$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Words only$/ })
+    .click();
   await expect(dialog.getByRole("radio", { name: "Words only" })).toBeChecked();
   await expect(dialog.getByRole("button", { name: "Use words only" })).toBeEnabled();
   await page.keyboard.press("Escape");
@@ -890,7 +893,12 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   // Email can now be turned on; the test says what became of it, and works again at once.
   await openAccount("My Bragnan");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
-  await channels.getByRole("switch", { name: "Email", exact: true }).click({ force: true });
+  // The page may first show what it knew before the email account was set: wait for the switch.
+  // A click on the hidden input itself: messages at the bottom right may lie over it.
+  const emailSwitch = channels.getByRole("switch", { name: "Email", exact: true });
+  await expect(emailSwitch).toBeEnabled();
+  await emailSwitch.dispatchEvent("click");
+  await expect(emailSwitch).toBeChecked();
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   const testButton = attempt.getByRole("button", { name: "Send a test" });
   await expect(testButton).toBeEnabled();
@@ -919,7 +927,8 @@ test("notifications: channels, outgoing email, a test that tells the truth and w
   await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
 
   // The next stories run without email.
-  await channels.getByRole("switch", { name: "Email", exact: true }).click({ force: true });
+  await emailSwitch.dispatchEvent("click");
+  await expect(emailSwitch).not.toBeChecked();
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(testButton).toBeDisabled();
   await page.keyboard.press("Escape");
@@ -1898,6 +1907,8 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
+  // Two browsers and a new account: more than the default time on a busy machine.
+  test.setTimeout(60_000);
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "People" }).click();
   const dialog = page.getByRole("dialog");
@@ -1947,7 +1958,10 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   // Ada sees the new member and makes them an admin.
   await page.getByRole("tab", { name: "Security" }).click();
   await page.getByRole("tab", { name: "People" }).click();
-  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Lord Byron");
+  // The list is asked again when the tab opens, and every 15 seconds while it is open.
+  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Lord Byron", {
+    timeout: 20_000,
+  });
   await space.getByRole("combobox", { name: "Role of Lord Byron" }).click();
   await page.getByRole("option", { name: "Admin" }).click();
   await expect(page.getByText("Role changed.")).toBeVisible();
