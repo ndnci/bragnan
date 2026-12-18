@@ -349,7 +349,7 @@ pub fn zone(tzid: &str) -> Option<(String, TimeZone)> {
     None
 }
 
-fn civil_datetime(v: &str) -> Option<DateTime> {
+pub(crate) fn civil_datetime(v: &str) -> Option<DateTime> {
     let v = v.trim();
     let (d, t) = v.split_once(['T', 't'])?;
     let date = civil_date(d)?;

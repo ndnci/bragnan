@@ -4,6 +4,7 @@
 //!
 //! - [`ical`]: iCalendar text, read and written (untrusted, bounded).
 //! - [`recur`]: recurring events expanded for display, in their own time zone.
+//! - [`rrule`]: recurrence rules (RFC 5545), read and expanded on wall-clock time.
 //! - [`google`], [`graph`], [`caldav`], [`ics`]: the services, each synced incrementally where it
 //!   allows (sync tokens, delta links, sync-collection, ETags).
 //! - [`store`]: accounts, calendars and events (row-level security: the person's own only).
@@ -23,6 +24,7 @@ mod http;
 pub mod ical;
 pub mod ics;
 pub mod recur;
+pub mod rrule;
 pub mod store;
 pub mod sync;
 #[cfg(feature = "testing")]

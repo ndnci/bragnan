@@ -18,11 +18,9 @@ bragnan-oauth.workspace = true
 bragnan-vault.workspace = true
 base64.workspace = true
 futures-util.workspace = true
+# Time zones and civil dates; recurrence rules are expanded by our own RFC 5545 code
+# (src/rrule.rs) on top of it (ADR-0071).
 jiff.workspace = true
-# RRULE expansion (RFC 5545 §3.3.10), pinned: the series are expanded in wall-clock time and
-# placed in their time zone with jiff (ADR-0071).
-rrule = "=0.14.0"
-chrono = { version = "0.4", default-features = false, features = ["std"] }
 # WebDAV/CalDAV multistatus answers (read only, no DTD, no entities).
 roxmltree = "0.21"
 serde.workspace = true
