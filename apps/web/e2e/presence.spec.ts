@@ -717,7 +717,9 @@ test("inbox: one subject per source, how each reaches you, and a reminder set in
   page.once("dialog", (d) => void d.accept());
   await coming.getByRole("button", { name: "Cancel the reminder Call the bank" }).click();
   await expect(coming).toContainText("No coming reminder.");
-  await page.keyboard.press("Escape");
+  // The bell closes the inbox again.
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Reminders" })).toHaveCount(0);
 });
 
 test("automations: a scheduled request by hand, with its preview, a manual run and a webhook secret", async () => {
