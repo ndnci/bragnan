@@ -1,4 +1,4 @@
-.PHONY: test test-unit test-integration test-e2e test-js test-install test-aio test-templates test-release measure
+.PHONY: test test-unit test-integration test-e2e test-demo test-js test-install test-aio test-templates test-release measure
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
@@ -13,6 +13,9 @@ test-js: ## JS/TS unit tests
 
 test-e2e: ## Playwright end-to-end tests of the web app (starts API + web)
 	@scripts/e2e.sh
+
+test-demo: ## Playwright tests of the static demo, built with the latest published recording
+	@scripts/demo-test.sh
 
 test-install: ## The installer end to end: install, back up, restore, update, uninstall (needs `make docker-build`)
 	@scripts/test-install.sh

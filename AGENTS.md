@@ -59,6 +59,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make check` | `cargo check` + TS typecheck (fast feedback) |
 | `make fmt` / `make lint` | rustfmt + prettier / clippy (-D warnings) + eslint |
 | `make test` | unit + integration tests (integration needs `make up`) |
+| `make test-demo` | the static demo's Playwright tests (pointer, section names in 5 languages, sphere) |
 | `make db-migrate` / `make db-status` | apply / show migrations |
 | `make doctor` | environment diagnostics |
 | `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |
