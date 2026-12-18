@@ -6,11 +6,6 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Security
-
-- Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
-  RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
-
 ### Teams
 - **Sharing a document works.** The Share switch of a document now asks which shared space to
   share it with, and its members find it and their assistant quotes it, naming the space. Before,
@@ -401,6 +396,8 @@ its Conventional Commits.
   pulled in the unmaintained `chrono`. Values are quoted or sent as literals (a password or a
   search with accents included), line breaks in them are refused, a command reads at most 26 MB,
   and bytes slipped in before a STARTTLS upgrade end the connection (ADR-0021).
+- Apps run on Wasmtime 51.0.2, which fixes three security advisories (RUSTSEC-2026-0691,
+  RUSTSEC-2026-0692 and RUSTSEC-2026-0693); an app could otherwise crash the server.
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
