@@ -424,7 +424,13 @@ services:
       - relaynest_storage:/data/storage
       - ./relaynest:/bootstrap:ro
     healthcheck:
-      test: ["CMD", "node", "-e", "const s=require('fs').statSync('/tmp/relaynest-worker-heartbeat');process.exit(Date.now()-s.mtimeMs<60000?0:1)"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const s=require('fs').statSync('/tmp/relaynest-worker-heartbeat');process.exit(Date.now()-s.mtimeMs<60000?0:1)",
+        ]
       interval: 20s
       timeout: 5s
       start_period: 30s

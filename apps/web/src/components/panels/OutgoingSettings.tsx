@@ -258,7 +258,7 @@ function Fields({ account, onClose }: { account: OutgoingEmailAccount | null; on
         />
         <PasswordInput
           label={tm("password")}
-          description={keeps ? t("keepPassword") : preset !== "other" ? tm("appPassword") : undefined}
+          description={keeps ? t("keepPassword") : preset !== "other" ? tm("needs.appPassword") : undefined}
           inputWrapperOrder={["label", "input", "description", "error"]}
           autoComplete="new-password"
           value={password}

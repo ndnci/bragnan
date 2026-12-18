@@ -416,7 +416,9 @@ pub(crate) async fn finish_oauth(
     let kind = match c.provider {
         Provider::Google => Kind::Google,
         Provider::Microsoft => Kind::Microsoft,
-        Provider::Mcp => return Err("invalid_response".into()),
+        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => {
+            return Err("invalid_response".into());
+        }
     };
     let checked = match bragnan_oauth::connections::access_token(
         &state.db,

@@ -4031,6 +4031,8 @@ export function useSetDriveShares() {
   return useDrivesMutation(({ id, shares }: { id: string; shares: DriveShare[] }) =>
     unwrap(api.PUT("/api/v1/drives/{id}/shares", { params: { path: { id } }, body: { shares } })),
   );
+}
+
 // ---- Addresses on the instance's own domain, through Relaynest (ADR-0074)
 
 export type AddressesAdmin = Schemas["AddressesAdmin"];
