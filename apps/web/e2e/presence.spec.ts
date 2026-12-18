@@ -2362,7 +2362,7 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
   await cards.getByRole("button", { name: "About Habits" }).click();
   const about = page.getByRole("dialog", { name: "Habits", exact: true });
   await about.getByRole("tab", { name: "Versions" }).click();
-  await expect(about.getByRole("list", { name: "Versions" })).toContainText("1.1.0");
+  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.1.0");
   await about.getByRole("button", { name: "Update · Habits" }).click();
   const review = page.getByRole("dialog", { name: "Update Habits to 1.1.0" });
   await review.getByRole("button", { name: "Update", exact: true }).click();
