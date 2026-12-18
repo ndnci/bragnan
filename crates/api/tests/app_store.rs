@@ -683,6 +683,25 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
             .unwrap()
     );
 
+    // Publishing is for administrators until one opens it to everyone (ADR-0077).
+    let list = store(&i, &i.bob, "").await;
+    assert_eq!(card(&list, "org.example.tally")["actions"], json!([]));
+    assert_eq!(list["policy"]["may_publish"], false);
+    let uri = format!("/api/v1/apps/drafts/{}/publish", d.id);
+    let (s, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true}))).await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, "publishing_admins_only")
+    );
+    let open = json!({"members_install": false, "member_limit": 10, "publishers": "everyone"});
+    let (s, v) = call(
+        &i.app,
+        req("PUT", "/api/v1/admin/apps/policy", &i.bob, open.clone()),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN, "{v}");
+    let (s, v) = call(&i.app, req("PUT", "/api/v1/admin/apps/policy", &i.ada, open)).await;
+    assert_eq!((s, &v["publishers"]), (StatusCode::OK, &json!("everyone")), "{v}");
     let list = store(&i, &i.bob, "").await;
     assert_eq!(card(&list, "org.example.tally")["actions"], json!(["publish"]));
     assert!(
@@ -694,7 +713,6 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
         "a draft is its author's alone"
     );
 
-    let uri = format!("/api/v1/apps/drafts/{}/publish", d.id);
     let (s, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": false}))).await;
     assert_eq!(
         (s, field_code(&v).as_str()),
@@ -737,4 +755,63 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
     );
     let (_, ada_sees) = call(&i.app, get("/api/v1/apps/publications", &i.ada)).await;
     assert_eq!(ada_sees, json!([]));
+
+    // Quotas: three a day per person, ten for the instance; the refused one counts.
+    let ada = scope_of(&i.db, "ada@example.test").await;
+    let past = |who: Scope, n: i64, status: &'static str| {
+        let db = i.db.clone();
+        async move {
+            sqlx::query(
+                "INSERT INTO app_publications (id, tenant_id, user_id, app_id, version, registry, remote_id, status)
+                 SELECT gen_random_uuid(), $1, $2, 'org.example.other', '1.0.0', 'test', 'r' || g, $3
+                 FROM generate_series(1, $4) g",
+            )
+            .bind(who.tenant_id)
+            .bind(who.user_id)
+            .bind(status)
+            .bind(n)
+            .execute(db.system())
+            .await
+            .unwrap();
+        }
+    };
+    let publish = || call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true})));
+    past(bob, 2, "accepted").await;
+    let (s, v) = publish().await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::TOO_MANY_REQUESTS, "person_daily_limit")
+    );
+    assert!(v["title"].as_str().unwrap().contains("possible after"), "{v}");
+    assert_eq!(fake.publications().len(), 1, "nothing more reached the catalog");
+    sqlx::query("UPDATE app_publications SET created_at = now() - interval '25 hours'")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    past(ada, 10, "accepted").await;
+    let (s, v) = publish().await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::TOO_MANY_REQUESTS, "instance_daily_limit")
+    );
+    sqlx::query("UPDATE app_publications SET created_at = now() - interval '25 hours'")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    past(bob, 3, "pending").await;
+    let (s, v) = publish().await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::TOO_MANY_REQUESTS, "person_pending_limit")
+    );
+
+    // Closed to everyone: administrators too.
+    let closed = json!({"members_install": false, "member_limit": 10, "publishers": "nobody"});
+    let (s, _) = call(&i.app, req("PUT", "/api/v1/admin/apps/policy", &i.ada, closed)).await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = publish().await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, "publishing_off")
+    );
 }

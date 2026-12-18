@@ -92,6 +92,10 @@ pub struct PolicyDto {
     pub member_apps: i32,
     /// The caller may bring one more app from the catalog now.
     pub may_install: bool,
+    /// Who may send apps to the catalog: `admins` (the default), `everyone` or `nobody`.
+    pub publishers: String,
+    /// The caller may send apps to the catalog (each person and the instance also have quotas).
+    pub may_publish: bool,
     pub admin: bool,
 }
 
@@ -356,7 +360,7 @@ fn item(
     if let Some(d) = draft {
         if publication.as_deref() == Some("pending") {
             actions.push("in_review".into());
-        } else if d.built() && catalog_on {
+        } else if d.built() && catalog_on && c.policy.may_publish(c.admin) {
             actions.push("publish".into());
         }
     }
@@ -401,6 +405,8 @@ fn policy_dto(c: &Context) -> PolicyDto {
         member_limit: c.policy.member_limit,
         member_apps: c.policy.member_apps,
         may_install: c.may_bring(),
+        publishers: c.policy.publishers.as_str().into(),
+        may_publish: c.policy.may_publish(c.admin),
         admin: c.admin,
     }
 }
@@ -1011,6 +1017,8 @@ pub struct PolicyBody {
     pub members_install: bool,
     /// 0 to 1000.
     pub member_limit: i32,
+    /// Who may send apps to the catalog: `admins`, `everyone` or `nobody`. Unchanged when absent.
+    pub publishers: Option<String>,
 }
 
 #[utoipa::path(put, operation_id = "setAppInstallPolicy", path = "/api/v1/admin/apps/policy", tag = "apps",
@@ -1024,7 +1032,21 @@ pub async fn set_policy(
     if !ctx.is_instance_admin {
         return Err(Error::forbidden().into());
     }
-    market::set_policy(&state.db, ctx.scope(), body.members_install, body.member_limit).await?;
+    let publishers = body
+        .publishers
+        .as_deref()
+        .map(|p| {
+            bragnan_apps::limits::Publishers::parse(p).ok_or_else(|| Error::field("publishers", "invalid"))
+        })
+        .transpose()?;
+    market::set_policy(
+        &state.db,
+        ctx.scope(),
+        body.members_install,
+        body.member_limit,
+        publishers,
+    )
+    .await?;
     let c = context(&state, &ctx).await?;
     Ok(Json(policy_dto(&c)))
 }

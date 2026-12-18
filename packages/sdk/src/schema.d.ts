@@ -7472,6 +7472,8 @@ export interface components {
             admin: boolean;
             /** @description The caller may bring one more app from the catalog now. */
             may_install: boolean;
+            /** @description The caller may send apps to the catalog (each person and the instance also have quotas). */
+            may_publish: boolean;
             /**
              * Format: int32
              * @description How many they brought.
@@ -7484,6 +7486,8 @@ export interface components {
             member_limit: number;
             /** @description Members may install apps the instance does not have yet. */
             members_install: boolean;
+            /** @description Who may send apps to the catalog: `admins` (the default), `everyone` or `nobody`. */
+            publishers: string;
         };
         AppInstallPolicyBody: {
             /**
@@ -7492,6 +7496,8 @@ export interface components {
              */
             member_limit: number;
             members_install: boolean;
+            /** @description Who may send apps to the catalog: `admins`, `everyone` or `nobody`. Unchanged when absent. */
+            publishers?: string | null;
         };
         AppPublication: {
             app_id: string;
