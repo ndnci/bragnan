@@ -38,6 +38,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const KINDS: DriveKind[] = ["google_drive", "onedrive", "dropbox", "webdav", "s3"];
@@ -101,11 +102,7 @@ export function DrivesSettings() {
           {KINDS.map((kind) => {
             const info = kinds.find((k) => k.kind === kind);
             const off = info && !info.available;
-            const reason = off
-              ? info.setting
-                ? t("add.notConfiguredAdmin", { setting: info.setting })
-                : t("add.notConfigured")
-              : null;
+            const reason = off ? t(info.setting ? "add.notConfiguredAdmin" : "add.notConfigured") : null;
             return (
               <DisabledReason key={kind} reason={reason}>
                 <Button
@@ -127,6 +124,7 @@ export function DrivesSettings() {
             );
           })}
         </div>
+        {kinds.some((k) => !k.available && k.setting) && <OpenOption section="services" />}
         <p className="m-0 text-xs text-muted">
           {data?.google_full_access ? t("add.googleFull") : t("add.googleFileOnly")}
         </p>

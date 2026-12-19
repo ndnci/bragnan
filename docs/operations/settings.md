@@ -1,0 +1,79 @@
+# Settings: in the app or on the server
+
+Nearly everything is set in the app, by an administrator, and applies at once: nothing has to be
+restarted. A few settings stay on the server, in its environment. Design:
+[ADR-0083](../architecture/adr/0083-settings-of-the-instance-in-the-app.md).
+
+## What is set in the app
+
+| Screen of Administration | What it sets |
+|---|---|
+| **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in |
+| **Single sign-on** (`/admin/sign-on`) | The [identity provider](single-sign-on.md) people sign in to Bragnan with |
+| **Chat apps and phones** (`/admin/chat-apps`) | The [Telegram bot and the WhatsApp number](chat-apps.md), and [notifications on phones](mobile.md#notifications-on-phones) |
+| **Limits and retention** (`/admin/retention`) | The largest file, the space per person, the trash, how long a sign-in or a paired device lasts, the details of model calls, requests per minute, the contact given to push services |
+| **Network and trust** (`/admin/network`) | The servers of your network Bragnan may reach, app catalogs and trusted publishers |
+| **Updates** (`/admin/updates`) | Whether beta versions are offered |
+| **Outgoing email** (`/admin/outgoing`) | The account Bragnan sends its own [email](notifications.md#outgoing-email) from |
+
+Each service has the steps to follow there, the address to copy and a link to its console. What you
+enter is checked before it is saved, with the service itself when there is one: a wrong secret is
+refused on the spot.
+
+Secrets are sealed with the vault's key and never shown again, not even to administrators. Settings
+that decide who can sign in or what Bragnan can reach ask for your password again, unless you have
+just signed in. Every change is in the audit log, without the values.
+
+## Setting them on the server instead
+
+Each of these settings can also be a variable of the environment, for an install that is described
+in files. **A variable always wins**: the app then shows the setting as "Set on the server", with the
+name of the variable, and nobody can change it there. Give a variable to **both the API and the
+worker**, then restart them. Secrets also have a `_FILE` form: the path of a file holding the value.
+
+| Setting | Variables |
+|---|---|
+| Google | `BRAGNAN_OAUTH_GOOGLE_CLIENT_ID`, `BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS` (`file` or `full`) |
+| Microsoft | `BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID`, `BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_MICROSOFT_TENANT` |
+| Dropbox | `BRAGNAN_OAUTH_DROPBOX_CLIENT_ID`, `BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE` |
+| Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
+| Telegram | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE`, `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE` |
+| WhatsApp | `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID`, `BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE`, `BRAGNAN_WHATSAPP_APP_SECRET_FILE`, `BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE`, `BRAGNAN_WHATSAPP_NUMBER`, `BRAGNAN_WHATSAPP_TEMPLATE` |
+| Notifications on phones | `BRAGNAN_MOBILE_PUSH` (`off` or `expo`), `BRAGNAN_EXPO_ACCESS_TOKEN_FILE` |
+| Largest file, space per person (MB) | `BRAGNAN_MAX_UPLOAD_MB`, `BRAGNAN_STORAGE_QUOTA_MB` |
+| Days in the trash, days of model calls in detail | `BRAGNAN_TRASH_DAYS`, `BRAGNAN_USAGE_DETAIL_DAYS` |
+| Sign-in (hours), paired devices (days) | `BRAGNAN_SESSION_TTL_HOURS`, `BRAGNAN_DEVICE_TTL_DAYS` |
+| Requests per minute | `BRAGNAN_API_RATE_LIMIT` |
+| Contact for browser notifications | `BRAGNAN_PUSH_CONTACT` |
+| Servers on your network | `BRAGNAN_MAIL_PRIVATE_HOSTS`, `BRAGNAN_CALENDAR_PRIVATE`, `BRAGNAN_MCP_PRIVATE`, `BRAGNAN_VAULT_IMPORT_PRIVATE`, `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS` |
+| App catalogs, trusted publishers | `BRAGNAN_APP_REGISTRIES`, `BRAGNAN_APP_PUBLISHER_KEYS` |
+| Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
+
+A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
+files passed one for every setting, and those installs can be set in the app too.
+
+## What stays on the server
+
+These are needed before Bragnan can read its database, or decide what is trusted to run on the
+machine. An administrator's account in the app must not be enough to change them:
+
+- the database, the vault's master key, the mode, the public address and the addresses the services
+  listen on;
+- the [code sandbox](sandbox.md), the [voice service](voice.md), the antivirus and the
+  [manager](manager.md), which run beside Bragnan;
+- the release list updates come from and the key it is signed with ([Updates](updates.md));
+- unsigned apps (`BRAGNAN_APPS_ALLOW_UNSIGNED`), and the registry this instance serves.
+
+## When a hosting service runs this Bragnan
+
+Single sign-on, limits and network settings then belong to that service, which answers for the
+space, the load and its own network. The app shows them without letting anyone change them.
+
+## When something goes wrong
+
+- **A setting was refused.** The message is under the field. "The service did not answer" means
+  nothing was saved: try again.
+- **Nobody can sign in after a change of single sign-on.** Signing in with a password still works. If
+  no administrator has one, set the `BRAGNAN_OIDC_*` variables on the server: they win.
+- **The vault's key was lost.** Saved secrets cannot be read any more; the settings that need them are
+  left out, the log says which, and Bragnan starts. Enter them again.

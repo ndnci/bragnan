@@ -14,7 +14,7 @@ service to revoke Bragnan's access.
 Off until the administrator registers Bragnan as an app at the provider. Then choosing Gmail,
 Outlook.com or Microsoft 365 in **My Bragnan → Email → Add an account** shows "Sign in with
 Google" / "Sign in with Microsoft". Until then these entries say that the sign-in is not set up,
-and administrators read which variables to set. The account is checked (IMAP and SMTP) before it
+and administrators have a button to set it up. The account is checked (IMAP and SMTP) before it
 is saved; no password is stored. The other providers are listed in
 [Email accounts](../guide/email.md).
 
@@ -24,8 +24,10 @@ The redirect URI to register is always:
 <BRAGNAN_PUBLIC_URL>/api/v1/oauth/callback
 ```
 
-Set the variables in the environment of **both the API and the worker** (the worker reads and
-sends the mail), then restart them.
+Enter the client ID and the secret in **Administration → Connected services**, where this address
+can be copied: they are checked with the provider, sealed, and used at once. Or set the variables
+below in the environment of **both the API and the worker**, then restart them: they win over the app
+([Settings](settings.md)).
 
 ### Google
 

@@ -48,9 +48,9 @@ link when mail is not configured). Each person gets their own agent, memory and 
 workspace; shared workspaces are for what a group works on together. Nobody, administrators
 included, reads another person's personal workspace.
 
-When the instance signs people in with a provider that itself decides who may use it, the
-operator can let that provider create the accounts instead (`BRAGNAN_OIDC_CREATE_ACCOUNTS`,
-ADR-0051): people then need no invitation, and choose a password in **My Bragnan → Security** if
+When the instance signs people in with a provider that itself decides who may use it, an
+administrator can let that provider create the accounts instead (**Administration → [Single
+sign-on](../operations/single-sign-on.md)**): people then need no invitation, and choose a password in **My Bragnan → Security** if
 they want one.
 
 ## Secure the accounts

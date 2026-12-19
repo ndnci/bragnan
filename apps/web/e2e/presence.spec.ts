@@ -2692,6 +2692,87 @@ test("updates: off until a signed release list is set up, with how to turn them 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("settings of the server: a service and a limit set in the app, used at once, and what the server decides", async () => {
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog").first();
+  const sections = dialog.getByRole("tablist", { name: "Administration sections" });
+
+  // A limit has its value in words, and goes back to its default.
+  await sections.getByRole("tab", { name: "Limits and retention" }).click();
+  const trash = dialog.getByTestId("option-trash");
+  await expect(trash).toContainText("30 days");
+  await trash.getByRole("button", { name: "Change: Trash" }).click();
+  const limit = page.getByRole("dialog", { name: "Trash" });
+  await expect(limit).toContainText("Between 1 and 3650. Default: 30.");
+  await limit.getByRole("textbox", { name: "Trash" }).fill("0");
+  await limit.getByRole("button", { name: "Save" }).click();
+  await expect(limit).toContainText("This number is out of range.");
+  await limit.getByRole("textbox", { name: "Trash" }).fill("7");
+  await limit.getByRole("button", { name: "Save" }).click();
+  await expect(limit).toHaveCount(0);
+  await expect(trash).toContainText("7 days");
+  await page.screenshot({ path: "e2e/.results/settings-limits.png" });
+  await trash.getByRole("button", { name: "Back to default: Trash" }).click();
+  await limit.getByRole("button", { name: "Back to default" }).click();
+  await expect(trash).toContainText("30 days");
+
+  // A service comes with its steps and the address to copy; a wrong secret is not saved.
+  await sections.getByRole("tab", { name: "Connected services" }).click();
+  const dropbox = dialog.getByTestId("option-dropbox");
+  await expect(dropbox).toContainText("Not set up");
+  await dropbox.getByRole("button", { name: "Set up: Dropbox" }).click();
+  const form = page.getByRole("dialog", { name: "Dropbox" });
+  await expect(form).toContainText("/api/v1/oauth/callback");
+  await expect(form.getByRole("link", { name: "Open Dropbox App Console" })).toBeVisible();
+  await expect(form.getByRole("button", { name: "Save" })).toBeDisabled();
+  await form.getByRole("textbox", { name: "App key" }).fill("bragnan-e2e");
+  await form.getByLabel("App secret").fill("wrong");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toContainText("The service refused this.");
+  await page.screenshot({ path: "e2e/.results/settings-service.png" });
+  let results = await (await still()).include('[role="dialog"]').analyze();
+  let serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await form.getByLabel("App secret").fill("e2e-secret");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(dropbox.getByText("Set up", { exact: true })).toBeVisible();
+  // The secret never comes back: it is kept unless another one is typed.
+  await dropbox.getByRole("button", { name: "Change: Dropbox" }).click();
+  await expect(form.getByLabel("App secret")).toHaveValue("");
+  await expect(form).toContainText("One is saved. Leave empty to keep it.");
+  await form.getByRole("button", { name: "Cancel" }).click();
+  await expect(form).toHaveCount(0);
+
+  // What the server's configuration sets is shown, and cannot be changed here.
+  await sections.getByRole("tab", { name: "Single sign-on" }).click();
+  const oidc = dialog.getByTestId("option-oidc");
+  await expect(oidc).toContainText("Set on the server");
+  await expect(oidc.getByRole("button")).toHaveCount(0);
+  await sections.getByRole("tab", { name: "Network and trust" }).click();
+  await expect(dialog.getByTestId("option-private_mail")).toContainText("Set on the server");
+  await page.screenshot({ path: "e2e/.results/settings-network.png" });
+  results = await (await still()).include('[role="dialog"]').analyze();
+  serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Nothing was restarted: people can already connect their Dropbox, and no longer once it is removed.
+  await openAccount("My Bragnan");
+  const mine = page.getByRole("dialog");
+  await mine.getByRole("tab", { name: "Drives" }).click();
+  await expect(mine.getByRole("button", { name: "Dropbox", exact: true })).toBeEnabled();
+  // Google is not set up: an administrator has a button to the screen where it is.
+  await mine.getByRole("button", { name: "Set it up" }).click();
+  await expect(page).toHaveURL(/\/admin\/services$/);
+  await dropbox.getByRole("button", { name: "Remove: Dropbox" }).click();
+  await form.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(dropbox).toContainText("Not set up");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("server: add the antivirus through the manager, back up, and keep a ClamAV address only when it answers", async () => {
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
@@ -2911,8 +2992,8 @@ test("apps: add a package, review its permissions, install it and use its interf
   // Administrators add packages in Administration, Apps.
   await page.getByRole("button", { name: /Account menu/ }).click();
   await page.getByRole("menuitem", { name: "Administration" }).click();
-  await page.getByRole("tab", { name: "Apps" }).click();
-  const admin = page.getByRole("tabpanel", { name: "Apps" });
+  await page.getByRole("tab", { name: "Apps", exact: true }).click();
+  const admin = page.getByRole("tabpanel", { name: "Apps", exact: true });
   await expect(admin.getByRole("switch", { name: /Members can install apps/ })).not.toBeChecked();
   const chooser = page.waitForEvent("filechooser");
   await admin.getByRole("button", { name: "Add a package" }).click();
@@ -3005,8 +3086,8 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
   // Administrators decide whether members may bring apps from the catalog, and how many.
   await page.getByRole("button", { name: /Account menu/ }).click();
   await page.getByRole("menuitem", { name: "Administration" }).click();
-  await page.getByRole("tab", { name: "Apps" }).click();
-  const admin = page.getByRole("tabpanel", { name: "Apps" });
+  await page.getByRole("tab", { name: "Apps", exact: true }).click();
+  const admin = page.getByRole("tabpanel", { name: "Apps", exact: true });
   await admin.getByRole("switch", { name: /Members can install apps/ }).click({ force: true });
   await expect(admin.getByText("Members brought 0 of the 10 apps they may add.")).toBeVisible();
   await admin.getByRole("button", { name: "Change the limit" }).click();
@@ -3223,7 +3304,7 @@ test("email: add an account checked against its servers, a draft, a send after a
   const outlook = page.getByRole("option", { name: /Outlook\.com, Hotmail, Live/ });
   await expect(outlook).toBeDisabled();
   await expect(outlook).toContainText("Sign-in with Microsoft is not set up on this server.");
-  await expect(outlook).toContainText("BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID");
+  await expect(outlook).toContainText("Administration, Connected services");
   await search.fill("tutanota");
   await expect(page.getByRole("option", { name: /Tuta/ })).toBeDisabled();
   await search.fill("fastmail");
@@ -3320,7 +3401,7 @@ test("calendars: an ICS link and a CalDAV account, their events in the calendar,
   const panel = page.getByRole("tabpanel", { name: "Calendars" });
   // Google and Outlook are not set up on this instance: shown, disabled, and the reason given.
   await expect(panel.getByRole("button", { name: "Google" })).toBeDisabled();
-  await expect(panel.getByRole("note")).toContainText("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID");
+  await expect(panel.getByRole("note")).toContainText("Administration, Connected services");
 
   await panel.getByRole("button", { name: "ICS link" }).click();
   const ics = page.getByRole("dialog", { name: "Add an ICS link" });
@@ -3987,18 +4068,23 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Members",
     "Instance",
+    "Single sign-on",
     "Audit log",
     "Shared models",
     "Limits & prices",
     "Voice models",
     "Memory search",
     "Apps",
+    "Connected services",
+    "Chat apps and phones",
     "GitHub",
     "Domains",
     "Email domain",
     "Outgoing email",
     "Server",
     "File storage",
+    "Limits and retention",
+    "Network and trust",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

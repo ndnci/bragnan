@@ -785,6 +785,18 @@ async fn connect() -> anyhow::Result<(Config, Db)> {
     Ok((cfg, db))
 }
 
+/// The configuration with the settings saved in the app (ADR-0083), as the server runs with. Those
+/// cannot be read without the vault key: the environment alone is used then.
+async fn with_saved_settings(cfg: Config, db: &Db) -> anyhow::Result<Config> {
+    let Ok(ring) = bragnan_vault::Keyring::load(&cfg.master_key_file) else {
+        return Ok(cfg);
+    };
+    let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(ring));
+    Ok(bragnan_settings::Environment::default()
+        .load(db.system(), &envelope)
+        .await?)
+}
+
 /// Like `connect`, for commands that read the schema: refuses while migrations are pending.
 async fn connect_migrated() -> anyhow::Result<(Config, Db)> {
     let (cfg, db) = connect().await?;
@@ -795,7 +807,7 @@ async fn connect_migrated() -> anyhow::Result<(Config, Db)> {
             pending.len()
         );
     }
-    Ok((cfg, db))
+    Ok((with_saved_settings(cfg, &db).await?, db))
 }
 
 /// Minimal HTTP/1.1 GET without extra dependencies (status line check only).

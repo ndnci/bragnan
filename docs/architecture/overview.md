@@ -93,6 +93,7 @@ limits.
 |---|---|
 | `crates/core` | Configuration, error model, identifiers, redaction, telemetry |
 | `crates/db` | Pool, migrations (`crates/db/migrations`), tenant-scoped transactions, audit |
+| `crates/settings` | Settings of the instance changed in the app, merged with the environment, and the signal that applies them without a restart |
 | `crates/queue` | Durable job queue, outbox, worker runtime |
 | `crates/identity` | Users, bootstrap, passwords, sessions, two-step sign-in, passkeys, OIDC, device tokens, pairing, workspaces, invitations, API tokens |
 | `crates/vault` | Envelope encryption, keyring, vault items, TOTP, import/export, secret broker |

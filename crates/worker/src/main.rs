@@ -38,7 +38,16 @@ async fn serve() -> anyhow::Result<()> {
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
-    bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+    // With the settings an administrator saved in the app (ADR-0083).
+    let environment = bragnan_settings::Environment::default();
+    let saved = bragnan_settings::version(db.system())
+        .await
+        .map_err(|e| anyhow::anyhow!(e.message))?;
+    let cfg = environment
+        .load(db.system(), &envelope)
+        .await
+        .map_err(|e| anyhow::anyhow!(e.message))
+        .context("the saved settings could not be read")?;
     bragnan_vault::issuers::start(&cfg.public_url, cfg.card_issuers_url.as_deref());
     // The model provider the host supplies, if any (ADR-0050); the API does the same at its start.
     match bragnan_agent::providers::ensure_managed(&db, &envelope, cfg.mode, cfg.managed_provider.as_ref())
@@ -47,49 +56,11 @@ async fn serve() -> anyhow::Result<()> {
         Ok(outcome) => tracing::info!(?outcome, "managed model provider"),
         Err(e) => tracing::error!(error = %e.message, "the managed model provider could not be set up"),
     }
-    let outgoing =
-        bragnan_notify::outgoing::Outgoing::from_config(&cfg).map_err(|e| anyhow::anyhow!(e.message))?;
-    let chats = bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
-        .map_err(|e| anyhow::anyhow!(e.message))?;
-    let channels = std::sync::Arc::new(
-        bragnan_notify::deliver::Channels::new(
-            None,
-            envelope.clone(),
-            cfg.public_url.clone(),
-            cfg.push_contact.clone(),
-        )
-        .with_outgoing(outgoing)
-        .with_chats(chats.clone())
-        .with_mobile(cfg.mobile_push.as_ref().map(|m| bragnan_notify::expo::ExpoPush {
-            url: m.url.clone(),
-            access_token: m.access_token.clone(),
-            // Configuration allows plain HTTP for loopback test servers only, outside production.
-            policy: if m.url.starts_with("http://") {
-                bragnan_net::Policy::AllowPrivate
-            } else {
-                bragnan_net::Policy::PublicOnly
-            },
-        })),
-    );
-    let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
-    let drives = bragnan_drives::Service::from_config(&cfg, envelope.clone());
-    let oauth = bragnan_oauth::Clients::from_config(&cfg);
-    // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
-    bragnan_agent::providers::set_sign_in_clients(oauth.clone());
-    let calendar_settings = bragnan_calendar::Settings::from_config(&cfg);
-    let mail_settings = bragnan_mail::Settings {
-        private_hosts: cfg.mail_private_hosts.clone(),
-        oauth: oauth.clone(),
-    };
-    let chat_db = db.clone();
-    let queue = Queue::new(db);
+    let queue = Queue::new(db.clone());
     let embedders = bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone());
     if let Err(e) = bragnan_agent::embedding_models::clean(queue.db(), embedders.store()).await {
         tracing::warn!(error = %e.message, "unfinished model installations were not cleaned up");
     }
-
-    let question_embedders = embedders.clone();
-
     let app_runtime = std::sync::Arc::new(
         bragnan_apps::runtime::Runtime::new()
             .context("cannot start the app sandbox")?
@@ -99,148 +70,23 @@ async fn serve() -> anyhow::Result<()> {
     app_runtime.keep_warm();
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
-    let worker_id = format!("{host}-{}", std::process::id());
-    // App writing (ADR-0032): JavaScript apps always (ADR-0046); Rust apps when the sandbox can
-    // build them and the instance allows it (ADR-0045).
-    let app_authoring = Some(bragnan_agent::tools::app_drafts::AppAuthoring {
-        builder: bragnan_agent::app_build::Builder {
-            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
-            runtime: app_runtime.clone(),
-        },
-        data_dir: cfg.apps.data_dir.clone(),
-        catalog: cfg.apps.catalog.clone(),
-        production: cfg.mode == bragnan_core::config::Mode::Production,
-    });
-    let worker = Worker::new(
-        queue.clone(),
-        WorkerConfig {
-            machine: bragnan_agent::embedding_models::machine_report(embedders.store()),
-            ..WorkerConfig::new(
-                worker_id,
-                vec![
-                    bragnan_agent::RUN_QUEUE.into(),
-                    DEFAULT_QUEUE.into(),
-                    MAINTENANCE_QUEUE.into(),
-                    bragnan_agent::memory::MEMORY_QUEUE.into(),
-                ],
-            )
-        },
-    )
-    .register(maintenance::Purge {
-        usage_detail_days: cfg.usage_detail_days,
-    })
-    .register(bragnan_worker::task_jobs::Reminders)
-    .register(bragnan_worker::sandbox_jobs::BuildImage {
-        sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
-        initial: bragnan_agent::sandbox_features::Features::from_config(&cfg),
-    })
-    .register(bragnan_worker::app_jobs::PythonRuntime {
-        apps_dir: cfg.apps.data_dir.clone(),
-        production: cfg.mode == bragnan_core::config::Mode::Production,
-    })
-    .register(bragnan_worker::updates::Check::from_config(&cfg))
-    .register(bragnan_worker::server_jobs::NightlyBackup::from_config(&cfg))
-    .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(&cfg))
-    .register(bragnan_worker::notify_jobs::Deliver { channels })
-    .register(bragnan_worker::notify_jobs::Birthdays)
-    .register(bragnan_worker::automation_jobs::Tick {
-        sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
-        initial: bragnan_agent::sandbox_features::Features::from_config(&cfg),
-    })
-    .register(bragnan_worker::mail_jobs::Commands {
+    let process = Process {
+        worker_id: format!("{host}-{}", std::process::id()),
+        stores: bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone()),
+        slots: std::sync::Arc::new(tokio::sync::Semaphore::new(CONCURRENCY)),
+        queue: queue.clone(),
         envelope: envelope.clone(),
-        settings: mail_settings.clone(),
-    })
-    .register(bragnan_worker::calendar_jobs::Sync {
-        envelope: envelope.clone(),
-        settings: calendar_settings.clone(),
-    })
-    .register(bragnan_worker::github_jobs::PushDrafts {
-        envelope: envelope.clone(),
-        settings: bragnan_github::Settings::from_config(&cfg),
-    })
-    .register(bragnan_worker::file_jobs::Scan {
-        stores: stores.clone(),
-        clamd: cfg.files.clamav_addr.clone(),
-    })
-    .register(bragnan_worker::file_jobs::Migrate {
-        stores: stores.clone(),
-    })
-    .register(bragnan_worker::file_jobs::Purge {
-        stores: stores.clone(),
-        trash_days: cfg.files.trash_days,
-    })
-    .register(bragnan_worker::vault_jobs::SyncSources {
-        envelope: envelope.clone(),
-    })
-    .register(bragnan_worker::vault_jobs::CloseCards {
-        envelope: envelope.clone(),
-    })
-    .register(bragnan_vault::rewrap::Rewrap {
-        envelope: envelope.clone(),
-    })
-    .register(memory_jobs::Ingest)
-    .register(memory_jobs::Embed {
         embedders: embedders.clone(),
-    })
-    .register(memory_jobs::Sweep {
-        embedders: embedders.clone(),
-    })
-    .register(bragnan_agent::embedding_models::Install {
-        embedders: embedders.clone(),
-    })
-    // Reading what was imported (ADR-0056), one segment per job.
-    .register(bragnan_agent::imports::digest::Digester {
-        envelope: envelope.clone(),
-        mode: cfg.mode,
-        embedders: embedders.clone(),
-    })
-    .register(bragnan_agent::executor::RunExecutor {
-        envelope,
-        mode: cfg.mode,
-        tools: bragnan_agent::tools::Registry::builtin()
-            .with_files(stores.clone())
-            .with_drives(drives, stores.clone())
-            .with_mail(mail_settings.clone())
-            .with_calendar(calendar_settings.clone())
-            .with_github(bragnan_github::Settings::from_config(&cfg))
-            .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
-            .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
-            .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
-                &cfg,
-                stores.clone(),
-            ))
-            .with_app_authoring(app_authoring),
-        embedders,
-        files: Some(stores.clone()),
-        apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
-            runtime: app_runtime.clone(),
-            data_dir: cfg.apps.data_dir.clone(),
-        })),
-        mcp: Some(bragnan_agent::tools::mcp::McpAccess {
-            private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
-            oauth: oauth.clone(),
-            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
-        }),
-    })
-    .register(bragnan_agent::approvals::ExpireApprovals)
-    .register(bragnan_agent::voice_local::Install {
-        voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
-    });
+        app_runtime,
+    };
 
     let shutdown = CancellationToken::new();
     let questions = tokio::spawn(bragnan_agent::query_vectors::serve(
-        chat_db.clone(),
-        question_embedders,
+        db.clone(),
+        embedders,
         shutdown.clone(),
     ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
-    let chat_loop = tokio::spawn(bragnan_worker::chat_jobs::run(
-        chat_db,
-        chats,
-        cfg.public_url.clone(),
-        shutdown.clone(),
-    ));
     let signal = {
         let shutdown = shutdown.clone();
         tokio::spawn(async move {
@@ -248,13 +94,278 @@ async fn serve() -> anyhow::Result<()> {
             shutdown.cancel();
         })
     };
-    worker.run(shutdown.clone()).await;
-    shutdown.cancel();
+    let changed = std::sync::Arc::new(tokio::sync::Notify::new());
+    let watching = tokio::spawn(bragnan_settings::watch(
+        db.system().clone(),
+        saved,
+        shutdown.clone(),
+        {
+            let changed = changed.clone();
+            move || {
+                changed.notify_one();
+                std::future::ready(())
+            }
+        },
+    ));
+
+    // What runs with the settings of the moment. When they change, another one takes the next jobs
+    // while the jobs already running finish with the settings they started with.
+    let mut workers = tokio::task::JoinSet::new();
+    let mut current = process.with(&cfg)?;
+    loop {
+        let replaced = CancellationToken::new();
+        let chats_stop = shutdown.child_token();
+        let chats = tokio::spawn(bragnan_worker::chat_jobs::run(
+            db.clone(),
+            current.chats,
+            cfg.public_url.clone(),
+            chats_stop.clone(),
+        ));
+        workers.spawn(
+            current
+                .worker
+                .run_until_replaced(shutdown.clone(), replaced.clone()),
+        );
+        let next = next_settings(&process, &environment, &db, &changed, &shutdown).await;
+        // One loop at a time talks to the chat apps: Telegram refuses two.
+        chats_stop.cancel();
+        let _ = chats.await;
+        replaced.cancel();
+        while workers.try_join_next().is_some() {}
+        match next {
+            Some(n) => current = n,
+            None => break,
+        }
+    }
+    while workers.join_next().await.is_some() {}
     let _ = schedule.await;
-    let _ = chat_loop.await;
     let _ = questions.await;
+    let _ = watching.await;
     signal.abort();
     Ok(())
+}
+
+/// Waits for settings that changed and can be used; `None` when the worker stops.
+async fn next_settings(
+    process: &Process,
+    environment: &bragnan_settings::Environment,
+    db: &Db,
+    changed: &tokio::sync::Notify,
+    shutdown: &CancellationToken,
+) -> Option<Configured> {
+    loop {
+        tokio::select! {
+            _ = shutdown.cancelled() => return None,
+            _ = changed.notified() => {}
+        }
+        let made = match environment.load(db.system(), &process.envelope).await {
+            Ok(cfg) => process.with(&cfg).map_err(|e| format!("{e:#}")),
+            Err(e) => Err(e.message),
+        };
+        match made {
+            Ok(next) => {
+                tracing::info!("settings read again");
+                return Some(next);
+            }
+            Err(e) => tracing::error!(error = %e, "the new settings could not be taken up"),
+        }
+    }
+}
+
+/// Jobs running at the same time.
+const CONCURRENCY: usize = 4;
+
+/// What stays for as long as the process runs.
+struct Process {
+    worker_id: String,
+    queue: Queue,
+    envelope: bragnan_vault::Envelope,
+    stores: std::sync::Arc<bragnan_files::Stores>,
+    embedders: bragnan_agent::memory::Embedders,
+    app_runtime: std::sync::Arc<bragnan_apps::runtime::Runtime>,
+    slots: std::sync::Arc<tokio::sync::Semaphore>,
+}
+
+/// What is made from the configuration.
+struct Configured {
+    worker: Worker,
+    chats: bragnan_channels::Clients,
+}
+
+impl Process {
+    fn with(&self, cfg: &Config) -> anyhow::Result<Configured> {
+        let Process {
+            envelope,
+            stores,
+            embedders,
+            app_runtime,
+            ..
+        } = self;
+        bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+        let outgoing =
+            bragnan_notify::outgoing::Outgoing::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
+        let chats = bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
+            .map_err(|e| anyhow::anyhow!(e.message))?;
+        let channels = std::sync::Arc::new(
+            bragnan_notify::deliver::Channels::new(
+                None,
+                envelope.clone(),
+                cfg.public_url.clone(),
+                cfg.push_contact.clone(),
+            )
+            .with_outgoing(outgoing)
+            .with_chats(chats.clone())
+            .with_mobile(cfg.mobile_push.as_ref().map(|m| bragnan_notify::expo::ExpoPush {
+                url: m.url.clone(),
+                access_token: m.access_token.clone(),
+                // Configuration allows plain HTTP for loopback test servers only, outside production.
+                policy: if m.url.starts_with("http://") {
+                    bragnan_net::Policy::AllowPrivate
+                } else {
+                    bragnan_net::Policy::PublicOnly
+                },
+            })),
+        );
+        let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
+        let oauth = bragnan_oauth::Clients::from_config(cfg);
+        // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
+        bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        let calendar_settings = bragnan_calendar::Settings::from_config(cfg);
+        let mail_settings = bragnan_mail::Settings {
+            private_hosts: cfg.mail_private_hosts.clone(),
+            oauth: oauth.clone(),
+        };
+        // App writing (ADR-0032): JavaScript apps always (ADR-0046); Rust apps when the sandbox can
+        // build them and the instance allows it (ADR-0045).
+        let app_authoring = Some(bragnan_agent::tools::app_drafts::AppAuthoring {
+            builder: bragnan_agent::app_build::Builder {
+                sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+                runtime: app_runtime.clone(),
+            },
+            data_dir: cfg.apps.data_dir.clone(),
+            catalog: cfg.apps.catalog.clone(),
+            production: cfg.mode == bragnan_core::config::Mode::Production,
+        });
+        let worker = Worker::new(
+            self.queue.clone(),
+            WorkerConfig {
+                concurrency: CONCURRENCY,
+                machine: bragnan_agent::embedding_models::machine_report(embedders.store()),
+                ..WorkerConfig::new(
+                    self.worker_id.clone(),
+                    vec![
+                        bragnan_agent::RUN_QUEUE.into(),
+                        DEFAULT_QUEUE.into(),
+                        MAINTENANCE_QUEUE.into(),
+                        bragnan_agent::memory::MEMORY_QUEUE.into(),
+                    ],
+                )
+            },
+        )
+        .with_slots(self.slots.clone())
+        .register(maintenance::Purge {
+            usage_detail_days: cfg.usage_detail_days,
+        })
+        .register(bragnan_worker::task_jobs::Reminders)
+        .register(bragnan_worker::sandbox_jobs::BuildImage {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+        })
+        .register(bragnan_worker::app_jobs::PythonRuntime {
+            apps_dir: cfg.apps.data_dir.clone(),
+            production: cfg.mode == bragnan_core::config::Mode::Production,
+        })
+        .register(bragnan_worker::updates::Check::from_config(cfg))
+        .register(bragnan_worker::server_jobs::NightlyBackup::from_config(cfg))
+        .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
+        .register(bragnan_worker::notify_jobs::Deliver { channels })
+        .register(bragnan_worker::notify_jobs::Birthdays)
+        .register(bragnan_worker::automation_jobs::Tick {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+        })
+        .register(bragnan_worker::mail_jobs::Commands {
+            envelope: envelope.clone(),
+            settings: mail_settings.clone(),
+        })
+        .register(bragnan_worker::calendar_jobs::Sync {
+            envelope: envelope.clone(),
+            settings: calendar_settings.clone(),
+        })
+        .register(bragnan_worker::github_jobs::PushDrafts {
+            envelope: envelope.clone(),
+            settings: bragnan_github::Settings::from_config(cfg),
+        })
+        .register(bragnan_worker::file_jobs::Scan {
+            stores: stores.clone(),
+            clamd: cfg.files.clamav_addr.clone(),
+        })
+        .register(bragnan_worker::file_jobs::Migrate {
+            stores: stores.clone(),
+        })
+        .register(bragnan_worker::file_jobs::Purge {
+            stores: stores.clone(),
+            trash_days: cfg.files.trash_days,
+        })
+        .register(bragnan_worker::vault_jobs::SyncSources {
+            envelope: envelope.clone(),
+        })
+        .register(bragnan_worker::vault_jobs::CloseCards {
+            envelope: envelope.clone(),
+        })
+        .register(bragnan_vault::rewrap::Rewrap {
+            envelope: envelope.clone(),
+        })
+        .register(memory_jobs::Ingest)
+        .register(memory_jobs::Embed {
+            embedders: embedders.clone(),
+        })
+        .register(memory_jobs::Sweep {
+            embedders: embedders.clone(),
+        })
+        .register(bragnan_agent::embedding_models::Install {
+            embedders: embedders.clone(),
+        })
+        // Reading what was imported (ADR-0056), one segment per job.
+        .register(bragnan_agent::imports::digest::Digester {
+            envelope: envelope.clone(),
+            mode: cfg.mode,
+            embedders: embedders.clone(),
+        })
+        .register(bragnan_agent::executor::RunExecutor {
+            envelope: envelope.clone(),
+            mode: cfg.mode,
+            tools: bragnan_agent::tools::Registry::builtin()
+                .with_files(stores.clone())
+                .with_drives(drives, stores.clone())
+                .with_mail(mail_settings.clone())
+                .with_calendar(calendar_settings.clone())
+                .with_github(bragnan_github::Settings::from_config(cfg))
+                .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
+                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
+                .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
+                    cfg,
+                    stores.clone(),
+                ))
+                .with_app_authoring(app_authoring),
+            embedders: embedders.clone(),
+            files: Some(stores.clone()),
+            apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
+                runtime: app_runtime.clone(),
+                data_dir: cfg.apps.data_dir.clone(),
+            })),
+            mcp: Some(bragnan_agent::tools::mcp::McpAccess {
+                private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                oauth: oauth.clone(),
+                sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            }),
+        })
+        .register(bragnan_agent::approvals::ExpireApprovals)
+        .register(bragnan_agent::voice_local::Install {
+            voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
+        });
+        Ok(Configured { worker, chats })
+    }
 }
 
 async fn wait_for_signal() {

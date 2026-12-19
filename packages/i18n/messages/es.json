@@ -272,7 +272,12 @@
       "addressDomain": "Dominio de correo",
       "apps": "Apps",
       "github": "GitHub",
-      "githubApp": "GitHub"
+      "githubApp": "GitHub",
+      "services": "Servicios conectados",
+      "signOn": "Inicio de sesión único",
+      "chatApps": "Mensajería y teléfonos",
+      "retention": "Límites y conservación",
+      "network": "Red y confianza"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -1051,7 +1056,8 @@
       "person_daily_limit": "Enviaste 3 apps al catálogo en las últimas 24 horas, el máximo diario. Inténtalo más tarde.",
       "person_pending_limit": "3 de tus apps ya esperan revisión. Envía la siguiente cuando estén revisadas.",
       "instance_daily_limit": "Esta instancia envió 10 apps al catálogo en las últimas 24 horas, el máximo diario. Inténtalo más tarde.",
-      "instance_pending_limit": "10 apps de esta instancia ya esperan revisión. Inténtalo cuando algunas estén revisadas."
+      "instance_pending_limit": "10 apps de esta instancia ya esperan revisión. Inténtalo cuando algunas estén revisadas.",
+      "by_host": "El servicio que aloja este Bragnan se ocupa de este ajuste."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2857,7 +2863,7 @@
         "url": "Dirección",
         "token": "Token de Connect",
         "allowed": "Direcciones locales permitidas por tu administrador: {origins}. Las demás fuentes deben usar una dirección HTTPS pública.",
-        "publicOnly": "Solo se pueden leer direcciones HTTPS públicas. Para leer un servidor de tu red, un administrador puede permitirlo (BRAGNAN_VAULT_IMPORT_PRIVATE).",
+        "publicOnly": "Solo se pueden leer direcciones HTTPS públicas. Para leer un servidor de tu red, un administrador puede permitirlo en Administración, Red y confianza.",
         "read": "Leer elementos",
         "found": "{count, plural, one {# elemento encontrado} other {# elementos encontrados}}.",
         "previewTable": "Elementos del gestor de contraseñas",
@@ -4109,7 +4115,7 @@
       "unreachable": "El servidor no respondió en esta dirección y puerto.",
       "tls": "No se pudo establecer una conexión segura con este servidor.",
       "not_allowed": "Este servidor está en una red privada que tu administrador no ha permitido.",
-      "tls_required": "Hay que conectarse a este servidor con TLS o STARTTLS. Tu administrador puede permitir sin ello un servidor de tu red (BRAGNAN_MAIL_PRIVATE_HOSTS).",
+      "tls_required": "Hay que conectarse a este servidor con TLS o STARTTLS. Un administrador puede permitir sin ello un servidor de tu red, en Administración, Red y confianza.",
       "protocol": "El servidor respondió de forma inesperada."
     },
     "commands": {
@@ -4157,8 +4163,8 @@
         "microsoft": "El inicio de sesión con Microsoft no está configurado en este servidor."
       },
       "adminHint": {
-        "google": "Como administrador, registra Bragnan en Google y define BRAGNAN_OAUTH_GOOGLE_CLIENT_ID y su secreto en el servidor: la página Email sign-in (OAuth) de la documentación explica cómo.",
-        "microsoft": "Como administrador, registra Bragnan en Microsoft y define BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID y su secreto en el servidor: la página Email sign-in (OAuth) de la documentación explica cómo."
+        "google": "Como administrador, puedes registrar Bragnan en Google desde Administración, Servicios conectados: allí están los pasos.",
+        "microsoft": "Como administrador, puedes registrar Bragnan en Microsoft desde Administración, Servicios conectados: allí están los pasos."
       }
     },
     "statusInfo": {
@@ -4855,7 +4861,7 @@
       },
       "cancel": "Borrar esta clave",
       "errors": {
-        "not_allowed": "Este servidor está en una red privada. La administración debe permitirlo (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "not_allowed": "Este servidor está en una red privada. Un administrador debe permitirlo en Administración, Red y confianza.",
         "unreachable": "No se pudo llegar al servidor. Revisa su nombre, su puerto y que SSH esté abierto.",
         "not_ssh": "Ningún servidor SSH respondió en este puerto.",
         "host_key_changed": "El servidor muestra otra huella que la que confirmaste. Vuelve a comprobar el servidor antes de seguir.",
@@ -5161,7 +5167,7 @@
       "caldav": "CalDAV",
       "ics": "Enlace ICS"
     },
-    "adminSetUp": "Para ofrecer Google u Outlook, registra Bragnan como aplicación en el proveedor, define {variables} para la API y el worker y reinícialos. Pasos: {page}.",
+    "adminSetUp": "Google y Outlook se pueden ofrecer aquí cuando este Bragnan esté registrado con ellos, algo que haces una sola vez, en Administración, Servicios conectados. CalDAV y los enlaces ICS ya funcionan.",
     "askAdmin": "Google y Outlook necesitan que un administrador configure el inicio de sesión en esta instancia. CalDAV y los enlaces ICS ya funcionan.",
     "empty": "Aún no hay calendarios.",
     "problems": {
@@ -5256,7 +5262,7 @@
       "title": "Conectar una unidad",
       "intro": "Inicia sesión en el servicio, o indica la dirección y la contraseña de tu servidor. No se copia nada: los archivos se leen y se cambian cuando lo pides.",
       "notConfigured": "Todavía no está configurado en este servidor. Pregunta a tu administrador.",
-      "notConfiguredAdmin": "No está configurado en este servidor: define {setting} y su secreto, y reinicia la API y el worker. Consulta la página de unidades de la documentación de operaciones.",
+      "notConfiguredAdmin": "Todavía no está configurado en este servidor. Como administrador, puedes hacerlo en Administración, Servicios conectados: allí están los pasos.",
       "googleFileOnly": "Google Drive: Bragnan solo ve los archivos que ha puesto allí, lo que Google permite sin revisión. Un administrador puede darle acceso completo.",
       "googleFull": "Google Drive: Bragnan puede ver todos tus archivos."
     },
@@ -6345,5 +6351,263 @@
     "title": "Esta página no existe",
     "body": "Puede que la dirección esté mal escrita o que se haya borrado lo que mostraba.",
     "home": "Abrir Bragnan"
+  },
+  "options": {
+    "save": "Guardar",
+    "edit": "Cambiar",
+    "setUp": "Configurar",
+    "remove": "Quitar",
+    "reset": "Volver al valor predeterminado",
+    "removeConfirm": "¿Quitar {name} de este servidor? Lo que se haya conectado con este servicio dejará de funcionar hasta que se configure de nuevo.",
+    "resetConfirm": "¿Volver al valor predeterminado de «{name}»?",
+    "environment": "Fijado en el servidor",
+    "environmentInfo": "Quien gestiona este servidor lo fijó en su configuración ({variables}), que siempre tiene prioridad. Cámbielo allí.",
+    "on": "Configurado",
+    "off": "Sin configurar",
+    "changed": "Cambiado {when}",
+    "byHost": "El servicio que aloja este Bragnan se ocupa de estos ajustes. Pídale que cambie uno.",
+    "live": "Un cambio se aplica al momento. No hay que reiniciar nada.",
+    "keepSecret": "Hay un valor guardado. Déjelo vacío para conservarlo.",
+    "optional": "Opcional",
+    "guide": "Leer la guía",
+    "console": "Abrir {name}",
+    "password": "Su contraseña",
+    "passwordWhy": "Este ajuste decide quién puede entrar o a qué puede acceder Bragnan.",
+    "signInAgain": "Cierre la sesión y vuelva a entrar primero: este ajuste decide quién puede entrar o a qué puede acceder Bragnan.",
+    "listHint": "Uno por línea.",
+    "noLimit": "0 significa sin límite.",
+    "range": "Entre {min} y {max}.",
+    "default": "Predeterminado: {value}.",
+    "errors": {
+      "required": "Rellene este campo.",
+      "invalid": "No tiene la forma esperada.",
+      "too_long": "Es demasiado largo.",
+      "out_of_range": "Este número está fuera de los límites.",
+      "refused": "El servicio lo rechazó. Compruebe que se copió entero.",
+      "unreachable": "El servicio no respondió, así que no se guardó nada. Inténtelo de nuevo en un momento.",
+      "not_allowed": "No se puede acceder a esta dirección desde este servidor.",
+      "managed": "Está fijado en la configuración del servidor. Cámbielo allí.",
+      "by_host": "El servicio que aloja este Bragnan se ocupa de este ajuste."
+    },
+    "services": {
+      "title": "Servicios conectados",
+      "intro": "Con Google, Microsoft y Dropbox, cada persona conecta su correo, sus calendarios y sus archivos iniciando sesión, sin dar una contraseña. Cada servicio le pide registrar este Bragnan como aplicación una sola vez; después, todos aquí pueden usarlo.",
+      "callback": "Dirección que debe darles",
+      "callbackInfo": "Adonde el servicio devuelve a la persona después de iniciar sesión. Péguela tal cual en los ajustes de la aplicación, como dirección de redirección (redirect URI)."
+    },
+    "signOn": {
+      "title": "Inicio de sesión único",
+      "intro": "Se entra en Bragnan con la cuenta que ya se tiene en su proveedor de identidad (Keycloak, Authentik, Microsoft Entra, Google Workspace o cualquier proveedor OpenID Connect). La contraseña se queda allí."
+    },
+    "chatApps": {
+      "title": "Mensajería y teléfonos",
+      "intro": "Cada persona puede hablar con Bragnan desde Telegram o WhatsApp y recibir sus avisos en el teléfono. Usted conecta cada servicio una vez; después, cada persona vincula su propia cuenta en Mi Bragnan."
+    },
+    "retention": {
+      "title": "Límites y conservación",
+      "intro": "Cuánto puede guardar cada persona, cuánto tiempo se conservan las cosas y cuánto dura una sesión."
+    },
+    "network": {
+      "title": "Red y confianza",
+      "intro": "Bragnan solo accede a direcciones públicas, para que nadie lo use para explorar su red. Indique aquí los servidores de su red a los que puede acceder y los editores en los que confía.",
+      "private": "Servidores de su red",
+      "trusted": "Fuentes de aplicaciones de confianza"
+    },
+    "units": {
+      "google": {
+        "name": "Google",
+        "about": "Gmail, Google Calendar y Google Drive.",
+        "open": "la consola de Google Cloud",
+        "steps": [
+          "En la consola de Google Cloud, cree un proyecto y un cliente de OAuth de tipo Aplicación web.",
+          "Añada la dirección de abajo como URI de redirección autorizado.",
+          "Active las API de Gmail, Google Calendar y Google Drive que quiera ofrecer.",
+          "Copie aquí el ID de cliente y el secreto del cliente."
+        ],
+        "client_id": "ID de cliente",
+        "client_secret": "Secreto del cliente",
+        "drive_access": "Acceso a Google Drive",
+        "drive_accessHint": "Para acceder a todo Drive, Google exige una revisión cuando lo usan personas ajenas a su organización.",
+        "drive_access_file": "Solo los archivos que Bragnan puso allí",
+        "drive_access_full": "Todo Drive"
+      },
+      "microsoft": {
+        "name": "Microsoft",
+        "about": "Outlook, los calendarios de Microsoft 365 y OneDrive.",
+        "open": "el centro de administración de Microsoft Entra",
+        "steps": [
+          "En el centro de administración de Microsoft Entra, registre una aplicación.",
+          "Añada la dirección de abajo como URI de redirección de tipo Web.",
+          "Cree un secreto de cliente y copie su valor, no su ID.",
+          "Copie aquí el ID de aplicación (cliente) y el secreto."
+        ],
+        "client_id": "ID de aplicación (cliente)",
+        "client_secret": "Secreto de cliente",
+        "tenant": "Quién puede conectarse",
+        "tenantHint": "common: cuentas profesionales, educativas y personales. organizations: solo profesionales y educativas. O el ID o el dominio de su organización."
+      },
+      "dropbox": {
+        "name": "Dropbox",
+        "about": "Los archivos guardados en Dropbox.",
+        "open": "la consola de aplicaciones de Dropbox",
+        "steps": [
+          "En la consola de aplicaciones de Dropbox, cree una aplicación con acceso limitado (scoped access).",
+          "Añada la dirección de abajo como URI de redirección.",
+          "En Permissions, permita leer y escribir los archivos y sus metadatos.",
+          "Copie aquí la clave (App key) y el secreto (App secret)."
+        ],
+        "client_id": "Clave de la aplicación (App key)",
+        "client_secret": "Secreto de la aplicación (App secret)"
+      },
+      "oidc": {
+        "name": "Proveedor de identidad",
+        "about": "La página de inicio de sesión muestra entonces «Continuar con {provider}».",
+        "steps": [
+          "En su proveedor, registre Bragnan como cliente web confidencial con el flujo «authorization code».",
+          "Dele la dirección de abajo como URI de redirección.",
+          "Copie aquí la dirección del emisor (issuer), el ID de cliente y el secreto. Bragnan los comprueba antes de guardar."
+        ],
+        "callback": "Dirección que debe dar a su proveedor",
+        "issuer": "Dirección del emisor (issuer)",
+        "issuerHint": "Tal como la anuncia el proveedor, por ejemplo https://id.example.com/realms/home.",
+        "client_id": "ID de cliente",
+        "client_secret": "Secreto del cliente",
+        "client_secretHint": "Déjelo vacío para un cliente público.",
+        "name_": "Nombre en el botón",
+        "nameHint": "Se muestra como «Continuar con …».",
+        "scopes": "Permisos solicitados (scopes)",
+        "scopesHint": "Lo que Bragnan pide al proveedor. Debe incluir openid.",
+        "link_by_email": "Reconocer a las personas por su correo",
+        "link_by_emailHint": "La primera vez, una persona cuya dirección verificada es la de una cuenta de aquí entra en esa cuenta. Actívelo solo si su proveedor verifica las direcciones: de lo contrario, cualquiera podría quedarse con una cuenta. Desactivado, cada persona vincula su cuenta en Mi Bragnan, Seguridad.",
+        "create_accounts": "Crear cuentas para personas nuevas",
+        "create_accountsHint": "Toda persona a la que su proveedor deja entrar recibe una cuenta aquí en su primer inicio de sesión. Actívelo solo con un proveedor que limite quién puede usar este cliente."
+      },
+      "telegram": {
+        "name": "Telegram",
+        "about": "Un bot al que cada persona escribe en privado.",
+        "open": "BotFather",
+        "steps": [
+          "En Telegram, escriba a @BotFather y envíe /newbot.",
+          "Elija un nombre y copie aquí el token que le dé."
+        ],
+        "bot_token": "Token del bot",
+        "webhook_secret": "Secreto del webhook",
+        "webhook_secretHint": "Solo para un servidor accesible desde internet: Telegram le entrega entonces los mensajes, firmados con este secreto (de 16 a 256 letras, cifras, - o _). Vacío, Bragnan pide él mismo los mensajes nuevos a Telegram, lo que funciona en todas partes."
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "about": "Un número de WhatsApp Business, mediante la API de la nube de Meta.",
+        "open": "Meta for Developers",
+        "steps": [
+          "En Meta for Developers, cree una aplicación de tipo Business y añádale WhatsApp.",
+          "Cree un usuario del sistema y dele un token sin caducidad, con el permiso whatsapp_business_messaging.",
+          "Rellene esto y guarde; después dé a Meta la dirección del webhook de abajo con la misma palabra de verificación, y suscríbase a messages."
+        ],
+        "callback": "Dirección del webhook que debe dar a Meta",
+        "phone_number_id": "ID del número de teléfono",
+        "phone_number_idHint": "El número largo que aparece en WhatsApp, Configuración de la API. No es el número de teléfono.",
+        "access_token": "Token de acceso",
+        "app_secret": "Clave secreta de la aplicación",
+        "app_secretHint": "En la configuración básica de la aplicación. Demuestra que los mensajes vienen de Meta.",
+        "verify_token": "Palabra de verificación",
+        "verify_tokenHint": "Una palabra que usted elija. Escriba la misma en Meta.",
+        "number": "Número de teléfono",
+        "numberHint": "Se muestra para que se le pueda escribir, solo cifras, con el prefijo del país.",
+        "template": "Plantilla de mensaje",
+        "templateHint": "WhatsApp solo deja que una empresa escriba primero con una plantilla aprobada. Nombre e idioma, por ejemplo bragnan_notice:es, con una variable de texto."
+      },
+      "mobile_push": {
+        "name": "Avisos en los teléfonos",
+        "about": "Para la aplicación móvil de Bragnan, mediante Expo, que los entrega a Apple y Google. Dicen que algo espera, nunca qué.",
+        "service": "Enviar avisos a los teléfonos",
+        "service_off": "No",
+        "service_expo": "Sí, mediante Expo",
+        "access_token": "Token de acceso de Expo",
+        "access_tokenHint": "Solo si su proyecto de Expo lo exige para enviar avisos."
+      },
+      "max_upload": {
+        "name": "Archivo más grande",
+        "about": "El tamaño de un archivo que se puede subir, en megabytes."
+      },
+      "storage_quota": {
+        "name": "Espacio por persona",
+        "about": "Cuánto puede guardar cada persona en Archivos, en megabytes."
+      },
+      "trash": {
+        "name": "Papelera",
+        "about": "Días durante los que aún se puede recuperar un archivo eliminado, antes de que desaparezca para siempre."
+      },
+      "usage_detail": {
+        "name": "Detalle de las llamadas a los modelos",
+        "about": "Días durante los que cada llamada a un modelo se guarda una por una. Las más antiguas se suman por día; los totales y los costes se conservan."
+      },
+      "session": {
+        "name": "Sesión en la web",
+        "about": "Horas antes de que un navegador tenga que volver a iniciar sesión. Se aplica a partir del próximo inicio de sesión."
+      },
+      "device": {
+        "name": "Dispositivos vinculados",
+        "about": "Días que un teléfono, una extensión del navegador o un terminal puede pasar sin usarse antes de tener que vincularse de nuevo."
+      },
+      "api_rate": {
+        "name": "Solicitudes por minuto",
+        "about": "Cuántas solicitudes puede hacer una misma dirección a Bragnan en un minuto. Frena a quien intente sobrecargarlo."
+      },
+      "push_contact": {
+        "name": "Contacto para los avisos del navegador",
+        "about": "Los servicios que llevan los avisos a los navegadores (Google, Mozilla, Apple) lo usan para contactar con usted si algo va mal. Una dirección como mailto:usted@example.com o https://example.com. Vacío, Bragnan da su propia dirección."
+      },
+      "private_mail": {
+        "name": "Servidores de correo",
+        "about": "Servidores de correo de su red que se pueden conectar, incluso sin cifrado.",
+        "example": "mail.lan:993"
+      },
+      "private_calendars": {
+        "name": "Servidores de calendario",
+        "about": "Servidores CalDAV y enlaces de calendario de su red, como Nextcloud o Radicale.",
+        "example": "http://nextcloud.lan:8080"
+      },
+      "private_mcp": {
+        "name": "Servidores de herramientas (MCP)",
+        "about": "Servidores MCP de su red que cada persona puede añadir a su asistente.",
+        "example": "http://tools.lan:3001"
+      },
+      "private_vaults": {
+        "name": "Gestores de contraseñas",
+        "about": "Gestores de contraseñas de su red que se pueden leer, como 1Password Connect o Vaultwarden.",
+        "example": "http://vault.lan:8087"
+      },
+      "private_ssh": {
+        "name": "Servidores desde los que importar",
+        "about": "Servidores SSH de su red desde los que se puede traer la memoria de otro asistente.",
+        "example": "nas.lan:22"
+      },
+      "app_registries": {
+        "name": "Catálogos de aplicaciones",
+        "about": "Catálogos en los que los administradores pueden elegir aplicaciones: la dirección, una barra vertical y la clave pública del catálogo.",
+        "example": "https://apps.example.com/|clave pública en base64"
+      },
+      "app_publishers": {
+        "name": "Editores de confianza",
+        "about": "Claves públicas de editores. Las aplicaciones firmadas con una de ellas se marcan como de confianza.",
+        "example": "clave pública en base64"
+      },
+      "update_channel": {
+        "name": "Versiones ofrecidas",
+        "about": "Las versiones beta llegan antes y aún pueden tener problemas. Nunca se instala nada sin usted.",
+        "value_stable": "Versiones estables",
+        "value_beta": "Versiones estables y beta"
+      }
+    },
+    "amounts": {
+      "mb": "{n, number} MB",
+      "days": "{n, plural, one {# día} other {# días}}",
+      "hours": "{n, plural, one {# hora} other {# horas}}",
+      "perMinute": "{n, number} por minuto"
+    },
+    "unlimited": "Sin límite",
+    "none": "Ninguno",
+    "goSetUp": "Configurar",
+    "goAllow": "Permitir un servidor"
   }
 }

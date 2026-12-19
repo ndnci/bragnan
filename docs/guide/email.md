@@ -21,7 +21,7 @@ sign-ins work once an administrator registered Bragnan with Google or Microsoft
 reason, and administrators also read where to set them up.
 
 For any other server choose **Other (IMAP/SMTP)** and type its settings. A server on your own
-network is reached only if an administrator allowed it (`BRAGNAN_MAIL_PRIVATE_HOSTS`).
+network is reached only if an administrator allowed it, in **Administration → Network and trust**.
 
 ## Providers
 
@@ -68,7 +68,7 @@ A few notes:
 - **Proton Mail** has no IMAP of its own. Proton Mail Bridge, an app for paid plans, gives one on
   the computer it runs on: it must run where the Bragnan server can reach it. Copy the server,
   port, security, user name and password from the mailbox details in Bridge. Its address is on a
-  private network, so an administrator must allow it (`BRAGNAN_MAIL_PRIVATE_HOSTS`), and the
+  private network, so an administrator must allow it (**Administration → Network and trust**), and the
   server must trust Bridge's own certificate (Bridge can export it).
 - **Tuta** keeps mail end-to-end encrypted and offers no IMAP, so Bragnan cannot read it.
 

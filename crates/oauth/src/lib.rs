@@ -363,6 +363,32 @@ impl Clients {
         }
     }
 
+    /// Whether the service knows the app an administrator registered there: a made-up code is
+    /// exchanged, which it refuses in any case, for another reason when the app's ID or secret is
+    /// wrong. Microsoft may refuse the code before it looks at the secret: a sign-in then tells.
+    pub async fn check_app(&self, p: Provider) -> Result<(), Failure> {
+        let app = self.app(p).ok_or(Failure::NotConfigured)?;
+        let auth = http::ClientAuth {
+            client_id: app.client_id.clone(),
+            secret: Some(zeroize::Zeroizing::new(app.client_secret.expose().clone())),
+            method: http::Method::Post,
+        };
+        let params = [
+            ("grant_type", "authorization_code"),
+            ("code", "bragnan-settings-check"),
+            ("redirect_uri", self.redirect_uri.as_str()),
+        ];
+        match http::token(self, &app.token_url, &auth, &params).await {
+            Err(http::TokenError::Rejected(code))
+                if matches!(code.as_str(), "invalid_client" | "unauthorized_client") =>
+            {
+                Err(Failure::Refused(code))
+            }
+            Err(http::TokenError::Failed(e)) => Err(e),
+            Ok(_) | Err(http::TokenError::Rejected(_)) => Ok(()),
+        }
+    }
+
     /// Checks an address before any request: a valid `http(s)` URL without credentials or
     /// fragment, public HTTPS unless its origin is allowed on a private network.
     pub(crate) fn checked(&self, raw: &str) -> Result<(Url, Policy), Failure> {

@@ -29,6 +29,7 @@ bragnan-db = { path = "crates/db" }
 bragnan-queue = { path = "crates/queue" }
 bragnan-identity = { path = "crates/identity" }
 bragnan-vault = { path = "crates/vault" }
+bragnan-settings = { path = "crates/settings" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
 bragnan-storage = { path = "crates/storage" }

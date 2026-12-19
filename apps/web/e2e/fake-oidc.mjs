@@ -1,7 +1,7 @@
 // Test-only OpenID Connect provider for the end-to-end run (scripts/e2e.sh starts it on
 // 127.0.0.1:$PORT). Its sign-in page asks for nothing but who to be; it implements just enough of
-// the protocol for Bragnan's authorization code flow: discovery, keys (ES256), PKCE and a
-// client_secret_basic token endpoint. Never use it outside tests.
+// the protocol for Bragnan's authorization code flow: discovery, keys (ES256), PKCE and a token
+// endpoint, which also stands for a service an administrator registers Bragnan with. Never use it outside tests.
 import { createHash, generateKeyPairSync, randomBytes, sign } from "node:crypto";
 import { createServer } from "node:http";
 
@@ -76,8 +76,10 @@ createServer(async (req, res) => {
   }
   if (url.pathname === "/token" && req.method === "POST") {
     const expected = `Basic ${Buffer.from(`${encodeURIComponent(clientId)}:${encodeURIComponent(clientSecret)}`).toString("base64")}`;
-    if (req.headers.authorization !== expected) return json(res, 401, { error: "invalid_client" });
     const f = await readBody(req);
+    // In the header, as for single sign-on, or in the body, as Bragnan asks Google and the others.
+    const named = f.get("client_id") === clientId && f.get("client_secret") === clientSecret;
+    if (req.headers.authorization !== expected && !named) return json(res, 401, { error: "invalid_client" });
     const grant = codes.get(f.get("code") ?? "");
     codes.delete(f.get("code") ?? "");
     const verifier = f.get("code_verifier") ?? "";

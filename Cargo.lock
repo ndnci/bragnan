@@ -549,6 +549,7 @@ dependencies = [
  "bragnan-queue",
  "bragnan-releases",
  "bragnan-sandbox",
+ "bragnan-settings",
  "bragnan-storage",
  "bragnan-tasks",
  "bragnan-vault",
@@ -726,6 +727,7 @@ dependencies = [
  "bragnan-memory",
  "bragnan-net",
  "bragnan-queue",
+ "bragnan-settings",
  "bragnan-vault",
  "clap",
  "dotenvy",
@@ -1187,6 +1189,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-settings"
+version = "0.3.1"
+dependencies = [
+ "base64 0.23.1",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-vault",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "utoipa",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "bragnan-storage"
 version = "0.3.1"
 dependencies = [
@@ -1283,6 +1305,7 @@ dependencies = [
  "bragnan-queue",
  "bragnan-releases",
  "bragnan-sandbox",
+ "bragnan-settings",
  "bragnan-tasks",
  "bragnan-vault",
  "dotenvy",

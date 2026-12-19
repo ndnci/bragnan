@@ -2738,6 +2738,184 @@
         }
       }
     },
+    "/api/v1/admin/settings": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "getInstanceSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings/{unit}": {
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Saves a setting once it is valid and the service it names accepted it. Errors name the field\n(`required`, `invalid`, `out_of_range`, `refused`), or `setting` when the service did not answer\n(`unreachable`) or the setting is not the administrator's to change (`managed`, `by_host`).",
+        "operationId": "putInstanceSetting",
+        "parameters": [
+          {
+            "name": "unit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceSettingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Forgets a setting: its default applies again.",
+        "operationId": "deleteInstanceSetting",
+        "parameters": [
+          {
+            "name": "unit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceSettingRemoval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage": {
       "get": {
         "tags": [
@@ -32434,6 +32612,236 @@
             "description": "The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single\nsign-on provider: they move with the main domain."
           }
         }
+      },
+      "InstanceSetting": {
+        "type": "object",
+        "description": "What is set together: a service, or one limit.",
+        "required": [
+          "id",
+          "source",
+          "variables",
+          "sensitive",
+          "fields"
+        ],
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceSettingField"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "Changing it needs a recent sign-in or the password."
+          },
+          "source": {
+            "$ref": "#/components/schemas/InstanceSettingSource"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The variables that set it, when the environment does."
+          }
+        }
+      },
+      "InstanceSettingField": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "set",
+          "required",
+          "choices",
+          "zero"
+        ],
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What a `choice` accepts."
+          },
+          "default": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "description": "`text`, `secret`, `toggle`, `choice`, `number` or `list`."
+          },
+          "max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The smallest and largest `number`.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "set": {
+            "type": "boolean",
+            "description": "For a secret: one is set."
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The value in use, or its default. Never for a secret. A list has one entry per comma."
+          },
+          "zero": {
+            "type": "boolean",
+            "description": "Zero is accepted too, and means \"no limit\"."
+          }
+        }
+      },
+      "InstanceSettingInput": {
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "values": {
+            "type": "object",
+            "description": "By field name. A field left out or empty goes back to its default; a secret left out is kept\nas long as it is for the same service, and one sent empty is removed.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "InstanceSettingRemoval": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceSettingSource": {
+        "type": "string",
+        "description": "Where the value in use comes from.",
+        "enum": [
+          "environment",
+          "app",
+          "default"
+        ]
+      },
+      "InstanceSettings": {
+        "type": "object",
+        "required": [
+          "groups",
+          "oauth_callback",
+          "oidc_callback",
+          "whatsapp_webhook",
+          "needs_password",
+          "has_password"
+        ],
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceSettingsGroup"
+            }
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "The session is not recent: sensitive settings ask for the password."
+          },
+          "oauth_callback": {
+            "type": "string",
+            "description": "The address to give Google, Microsoft and Dropbox for coming back after a sign-in."
+          },
+          "oidc_callback": {
+            "type": "string",
+            "description": "The same, for the single sign-on provider."
+          },
+          "whatsapp_webhook": {
+            "type": "string",
+            "description": "Where Meta sends WhatsApp messages."
+          }
+        }
+      },
+      "InstanceSettingsGroup": {
+        "type": "object",
+        "required": [
+          "id",
+          "by_host",
+          "settings"
+        ],
+        "properties": {
+          "by_host": {
+            "type": "boolean",
+            "description": "These settings belong to the hosting service that runs this instance."
+          },
+          "id": {
+            "$ref": "#/components/schemas/InstanceSettingsGroupId"
+          },
+          "settings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceSetting"
+            }
+          }
+        }
+      },
+      "InstanceSettingsGroupId": {
+        "type": "string",
+        "description": "The screen a setting is on.",
+        "enum": [
+          "services",
+          "sign_in",
+          "messaging",
+          "limits",
+          "network"
+        ]
       },
       "Invitation": {
         "type": "object",

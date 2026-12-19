@@ -93,7 +93,7 @@ another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
    deleted from Bragnan once the folder is here; remove the line from `authorized_keys` too.
 
 A server on your own network (a `192.168.…` address, for example) is refused unless the
-administrator lists it in `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`. Links in the folder are left out. A
+administrator lists it in **Administration → Network and trust**. Links in the folder are left out. A
 key you do not use is deleted after a day; **Delete this key** does it at once.
 
 ## Good to know

@@ -58,7 +58,7 @@ likely to set:
   or `127.0.0.1`. Put your reverse proxy (or your platform's) in front of port 3000.
 - Mail, when you do not set it in the app (Administration → Outgoing email): `BRAGNAN_SMTP_HOST`, `BRAGNAN_SMTP_PORT`, `BRAGNAN_SMTP_USERNAME`, `BRAGNAN_SMTP_FROM`
   and `BRAGNAN_SMTP_PASSWORD_FILE`.
-- Single sign-on: `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`.
+- Single sign-on, when you prefer it here to Administration ([Settings](settings.md)): `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`.
 
 Settings ending in `_FILE` name a file. Put it under `/data/secrets` and let the server's user
 (uid 10001) read it, for example

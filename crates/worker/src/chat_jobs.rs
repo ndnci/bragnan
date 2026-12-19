@@ -48,7 +48,13 @@ pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: Cancell
             let _ = bragnan_channels::prune_updates(&db).await;
         }
     }
-    if let Some(p) = poller {
+    // It lets go of the lock by itself; one that does not answer in time is dropped with its
+    // connection, which lets go of it too.
+    if let Some(mut p) = poller
+        && tokio::time::timeout(Duration::from_secs(10), &mut p)
+            .await
+            .is_err()
+    {
         p.abort();
     }
 }
@@ -82,6 +88,8 @@ async fn poll_telegram(db: &Db, clients: &Clients, shutdown: &CancellationToken)
                 _ = tokio::time::sleep(Duration::from_secs(30)) => continue,
             }
         }
+        // The lock belongs to this connection: it never goes back to the pool still holding it.
+        conn.close_on_drop();
         // Polling needs the webhook removed (it may be left from an earlier configuration).
         if let Err(e) = t.set_webhook(None).await {
             tracing::warn!(error = %e.message, "Telegram is unavailable");

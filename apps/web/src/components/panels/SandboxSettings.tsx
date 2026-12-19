@@ -10,7 +10,7 @@ import {
   useSetSandboxFeatures,
   useSetSandboxSites,
 } from "@/lib/api";
-import { DisabledReason, InfoBadge } from "../Explain";
+import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Feature = keyof SandboxFeatures;
@@ -35,6 +35,7 @@ export function SandboxSettings() {
     return (
       <Card id="sandbox-title" title={t("title")} intro={t("notConfigured")}>
         <p className="m-0 text-xs text-muted">{t("notConfiguredHow")}</p>
+        <GuideLink page="docs/operations/sandbox" />
       </Card>
     );
   }
@@ -80,6 +81,9 @@ export function SandboxSettings() {
             </div>
           );
         })}
+        {controller !== null && FEATURES.some((f) => !controller[f.needs]) && (
+          <GuideLink page="docs/operations/sandbox#settings" />
+        )}
         {!s.chosen && <p className="m-0 text-xs text-muted">{t("initial")}</p>}
         {s.features.internet && (
           <Sites

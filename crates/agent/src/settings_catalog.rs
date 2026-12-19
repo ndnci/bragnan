@@ -122,7 +122,12 @@ pub const CATALOG: &[Setting] = &[
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
     setting("address_domain", "addressDomain", "settings.tabs.addressDomain", "Administrators: the domain people's own addresses are at, its mail provider and DNS records.", SCREEN),
     setting("domains", "domains", "settings.tabs.domains", "Administrators: the domains that open this Bragnan (proved through DNS), which one is the main one, and which one people's addresses use.", SCREEN),
-    setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
+    setting("connected_services", "services", "settings.tabs.services", "Administrators: register this Bragnan with Google, Microsoft and Dropbox, so that people can connect their email, calendars and drives by signing in.", SCREEN),
+    setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
+    setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
+    setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
+    setting("network", "network", "settings.tabs.network", "Administrators: servers of the private network Bragnan may reach (mail, calendars, MCP, password managers, SSH), app catalogs and trusted publishers.", SCREEN),
+    setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
     setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
@@ -137,9 +142,8 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn space(section: &str) -> &'static str {
     match section {
         "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" | "githubApp" => {
-            "Administration"
-        }
+        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" | "githubApp"
+        | "services" | "signOn" | "chatApps" | "retention" | "network" => "Administration",
         _ => "My Bragnan",
     }
 }

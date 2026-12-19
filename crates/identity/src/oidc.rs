@@ -275,11 +275,13 @@ impl Provider {
         Ok(c.keys.clone())
     }
 
-    async fn exchange(&self, meta: &Metadata, code: &str, verifier: &str) -> Result<String, Error> {
-        #[derive(Deserialize)]
-        struct TokenResponse {
-            id_token: Option<String>,
-        }
+    /// Sends a code to the token endpoint: whether it accepted it, and what it answered.
+    async fn token_request(
+        &self,
+        meta: &Metadata,
+        code: &str,
+        verifier: &str,
+    ) -> Result<(bool, Vec<u8>), Error> {
         let url = self.checked_url(&meta.token_endpoint)?;
         let client = bragnan_net::client_for(&url, bragnan_net::Policy::AllowPrivate, HTTP_TIMEOUT)
             .await
@@ -310,15 +312,50 @@ impl Provider {
             .send()
             .await
             .map_err(|_| provider_error("token request failed"))?;
-        if !res.status().is_success() {
-            return Err(provider_error("the provider refused the authorization code"));
-        }
+        let accepted = res.status().is_success();
         let bytes = res
             .bytes()
             .await
             .map_err(|_| provider_error("token response unreadable"))?;
         if bytes.len() > MAX_RESPONSE {
             return Err(provider_error("token response too large"));
+        }
+        Ok((accepted, bytes.to_vec()))
+    }
+
+    /// Before an administrator's settings are saved: the provider answers at this address, and
+    /// knows this client. A made-up code is sent, which it refuses in any case, with
+    /// `invalid_client` when the client ID or its secret is wrong (RFC 6749 §5.2).
+    pub async fn check(&self) -> Result<(), Error> {
+        let meta = self
+            .metadata()
+            .await
+            .map_err(|_| Error::field("issuer", "unreachable"))?;
+        let (_, bytes) = self
+            .token_request(&meta, "bragnan-settings-check", "bragnan-settings-check")
+            .await
+            .map_err(|_| Error::field("issuer", "unreachable"))?;
+        #[derive(Deserialize)]
+        struct Refusal {
+            error: Option<String>,
+        }
+        let code = serde_json::from_slice::<Refusal>(&bytes)
+            .ok()
+            .and_then(|r| r.error);
+        match code.as_deref() {
+            Some("invalid_client" | "unauthorized_client") => Err(Error::field("client_id", "refused")),
+            _ => Ok(()),
+        }
+    }
+
+    async fn exchange(&self, meta: &Metadata, code: &str, verifier: &str) -> Result<String, Error> {
+        #[derive(Deserialize)]
+        struct TokenResponse {
+            id_token: Option<String>,
+        }
+        let (accepted, bytes) = self.token_request(meta, code, verifier).await?;
+        if !accepted {
+            return Err(provider_error("the provider refused the authorization code"));
         }
         let body: TokenResponse =
             serde_json::from_slice(&bytes).map_err(|_| provider_error("token response is not valid JSON"))?;

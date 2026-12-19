@@ -21,6 +21,7 @@ pub mod github;
 pub mod health;
 pub mod health_center;
 pub mod imports;
+pub mod instance_settings;
 pub mod invitations;
 pub mod mail;
 pub mod mcp;

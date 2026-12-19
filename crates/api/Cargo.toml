@@ -32,6 +32,7 @@ bragnan-files.workspace = true
 bragnan-drives.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
+bragnan-settings.workspace = true
 bragnan-cards.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true

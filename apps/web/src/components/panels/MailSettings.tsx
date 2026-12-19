@@ -26,6 +26,7 @@ import { findProvider, providerOfAccount } from "@/lib/mailProviders";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProviderAdvice, ProviderLogo, ProviderSelect, useOAuthOff } from "./MailProviders";
+import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 
@@ -319,6 +320,7 @@ function AddAccount({ onClose }: { onClose: () => void }) {
               {t(`oauth.with.${oauth}`)}
             </Button>
           </DisabledReason>
+          {oauthOff(oauth) !== null && <OpenOption section="services" />}
           <p className="m-0 text-xs text-muted">{t("oauth.orPassword")}</p>
         </section>
       )}
@@ -427,6 +429,9 @@ function AddAccount({ onClose }: { onClose: () => void }) {
             {t("editServers")}
           </Button>
         </div>
+      )}
+      {create.error instanceof ApiError && create.error.fields.some((f) => f.code === "tls_required") && (
+        <OpenOption section="network" allow />
       )}
       {label}
       <FormActions onCancel={onClose}>

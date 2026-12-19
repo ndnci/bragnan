@@ -19,8 +19,9 @@ lists its tools.
 - A server or any of its tools can be turned off. Every call appears in Activity.
 
 **Private servers.** Addresses must be public `https` by default. To let people add a server on
-your network, list its origin (`scheme://host:port`, comma-separated for several) in
-`BRAGNAN_MCP_PRIVATE`, in the environment of **both the API and the worker**:
+your network, list its origin (`scheme://host:port`) in **Administration → Network and trust**, one per
+line, or in `BRAGNAN_MCP_PRIVATE`, comma-separated, in the environment of **both the API and the
+worker**:
 
 ```
 BRAGNAN_MCP_PRIVATE=http://127.0.0.1:8931,https://tools.lan

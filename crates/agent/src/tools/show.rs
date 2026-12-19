@@ -88,6 +88,11 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.audit", "the audit log: who did what and when"),
     ("section.apps", "who may install apps, Python apps"),
     ("section.githubApp", "the instance's GitHub App: create, test or remove it"),
+    ("section.services", "Google, Microsoft and Dropbox sign-in for everyone: register Bragnan there"),
+    ("section.signOn", "single sign-on with an identity provider (OpenID Connect)"),
+    ("section.chatApps", "this server's Telegram bot, WhatsApp number and phone notifications"),
+    ("section.retention", "file sizes, space per person, trash, how long a sign-in lasts, request limit"),
+    ("section.network", "servers of the private network that may be reached, app catalogs, trusted publishers"),
 ];
 
 /// Places only an administrator has.

@@ -1,0 +1,100 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { InstanceSetting, InstanceSettingField } from "./api";
+import {
+  AMOUNTS,
+  asLines,
+  draftOf,
+  fromLines,
+  isMissing,
+  isOn,
+  keepsSecret,
+  OPTION_CARDS,
+  SERVICES,
+  valuesOf,
+} from "./instanceOptions";
+
+const root = join(__dirname, "../../../..");
+const catalog = readFileSync(join(root, "crates/settings/src/catalog.rs"), "utf8");
+const texts = JSON.parse(readFileSync(join(root, "packages/i18n/messages/en.json"), "utf8")).options;
+
+const field = (name: string, kind: string, of: Partial<InstanceSettingField> = {}): InstanceSettingField => ({
+  name,
+  kind,
+  set: false,
+  required: false,
+  choices: [],
+  zero: false,
+  ...of,
+});
+const google = (of: Partial<InstanceSetting> = {}): InstanceSetting => ({
+  id: "google",
+  source: "app",
+  variables: [],
+  sensitive: false,
+  fields: [
+    field("client_id", "text", { value: "one", required: true }),
+    field("client_secret", "secret", { set: true, required: true }),
+    field("drive_access", "choice", { value: "file", choices: ["file", "full"] }),
+  ],
+  ...of,
+});
+
+describe("settings of the server", () => {
+  it("every one the server has is on a screen, with its texts", () => {
+    // `service("google", …)`, `alone("trash", …)` and `id: "oidc"` in the catalog of the server.
+    const units = [...catalog.matchAll(/(?:service|alone)\(\s*"(\w+)"|\bid: "(\w+)"/g)].map(
+      (m) => m[1] ?? m[2]!,
+    );
+    expect(units.length).toBeGreaterThan(20);
+    const shown: string[] = Object.values(OPTION_CARDS).flat();
+    expect([...shown].sort()).toEqual([...new Set(units)].sort());
+    expect(Object.keys(texts.units).sort()).toEqual([...shown].sort());
+    for (const id of shown) {
+      expect(texts.units[id].name, id).toBeTruthy();
+      expect(texts.units[id].about, id).toBeTruthy();
+    }
+    expect([...Object.keys(AMOUNTS), ...Object.keys(SERVICES)].filter((id) => !shown.includes(id))).toEqual(
+      [],
+    );
+  });
+
+  it("keeps a saved secret only for the client it was given for", () => {
+    const s = google();
+    const secret = s.fields[1]!;
+    const draft = draftOf(s);
+    expect(draft).toEqual({ client_id: "one", client_secret: "", drive_access: "file" });
+    expect(keepsSecret(s, secret, draft)).toBe(true);
+    expect(isMissing(s, draft)).toBe(false);
+    expect(keepsSecret(s, secret, { ...draft, client_id: "two" })).toBe(false);
+    expect(isMissing(s, { ...draft, client_id: "two" })).toBe(true);
+    expect(isMissing(s, { ...draft, client_id: "two", client_secret: "new" })).toBe(false);
+    expect(isMissing(s, { ...draft, client_id: " " })).toBe(true);
+  });
+
+  it("sends a secret only when one was typed, or taken away", () => {
+    const s = google();
+    const draft = draftOf(s);
+    expect(valuesOf(s, draft, new Set())).toEqual({ client_id: "one", drive_access: "file" });
+    expect(valuesOf(s, draft, new Set(["client_secret"]))).toMatchObject({ client_secret: "" });
+    expect(valuesOf(s, { ...draft, client_secret: "new" }, new Set(["client_secret"]))).toMatchObject({
+      client_secret: "new",
+    });
+  });
+
+  it("writes a list one entry per line", () => {
+    expect(asLines("http://a.lan:1, http://b.lan:2,")).toBe("http://a.lan:1\nhttp://b.lan:2");
+    expect(fromLines(" http://a.lan:1\n\nhttp://b.lan:2 ")).toBe("http://a.lan:1,http://b.lan:2");
+    expect(asLines(undefined)).toBe("");
+  });
+
+  it("a service that is saved as off is not set up", () => {
+    expect(isOn(google())).toBe(true);
+    expect(isOn(google({ source: "default" }))).toBe(false);
+    const push = (value: string) =>
+      google({ id: "mobile_push", fields: [field("service", "choice", { value })] });
+    expect(isOn(push("expo"))).toBe(true);
+    expect(isOn(push("off"))).toBe(false);
+  });
+});

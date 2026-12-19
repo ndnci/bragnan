@@ -26,14 +26,16 @@ can be connected by an **administrator** only, who ticks "On a private network" 
 ## Google Drive, OneDrive and Dropbox
 
 Off until the administrator registers Bragnan as an app at the service. Until then the button
-is shown, off, with the reason; administrators see which setting is missing. The redirect URI to
+is shown, off, with the reason; administrators have a button to set it up. The redirect URI to
 register is always:
 
 ```
 <BRAGNAN_PUBLIC_URL>/api/v1/oauth/callback
 ```
 
-Set the variables in the environment of **both the API and the worker**, then restart them. The
+Enter the client ID and the secret in **Administration → Connected services**: they are checked,
+sealed, and used at once. Or set the variables below in the environment of **both the API and the
+worker**, then restart them: they win over the app ([Settings](settings.md)). The
 same Google and Microsoft apps serve email sign-in (docs/operations/oauth.md): add the drive
 scopes to them.
 
@@ -53,7 +55,8 @@ BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE=/run/secrets/bragnan/google-oauth-secret
 but Bragnan then sees **only the files it put in the drive itself**. The page says so next to
 the drive.
 
-To let Bragnan see every file, set `BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS=full`: Bragnan then asks
+To let Bragnan see every file, choose **The whole drive** under Google in Connected services (or set
+`BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS=full`): Bragnan then asks
 for `https://www.googleapis.com/auth/drive`. That scope is **restricted**: until Google verifies
 the app, only the test users listed on the consent screen can sign in, which suits a personal or
 family instance. **A hosted service open to others needs Google's restricted scope verification,

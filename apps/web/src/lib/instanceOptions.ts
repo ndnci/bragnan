@@ -1,0 +1,123 @@
+import type { InstanceSetting, InstanceSettingField } from "./api";
+
+/** The units each card shows; a unit the server knows and the app does not is left out. */
+export const OPTION_CARDS = {
+  services: ["google", "microsoft", "dropbox"],
+  signOn: ["oidc"],
+  chatApps: ["telegram", "whatsapp", "mobile_push"],
+  retention: [
+    "max_upload",
+    "storage_quota",
+    "trash",
+    "usage_detail",
+    "session",
+    "device",
+    "api_rate",
+    "push_contact",
+  ],
+  private: ["private_mail", "private_calendars", "private_mcp", "private_vaults", "private_ssh"],
+  trusted: ["app_registries", "app_publishers"],
+  updates: ["update_channel"],
+} as const;
+
+export type OptionCardId = keyof typeof OPTION_CARDS;
+
+/** What a number counts: how it is written. */
+export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute"> = {
+  max_upload: "mb",
+  storage_quota: "mb",
+  trash: "days",
+  usage_detail: "days",
+  session: "hours",
+  device: "days",
+  api_rate: "perMinute",
+};
+
+/** Where to register Bragnan at the service, and the page that explains it all. */
+export const SERVICES: Record<string, { console?: string; guide: `docs/${string}` }> = {
+  google: {
+    console: "https://console.cloud.google.com/apis/credentials",
+    guide: "docs/operations/oauth#google",
+  },
+  microsoft: {
+    console: "https://entra.microsoft.com/",
+    guide: "docs/operations/oauth#microsoft-outlook-com-microsoft-365",
+  },
+  dropbox: { console: "https://www.dropbox.com/developers/apps", guide: "docs/operations/drives#dropbox" },
+  oidc: { guide: "docs/operations/single-sign-on" },
+  telegram: { console: "https://t.me/BotFather", guide: "docs/operations/chat-apps#telegram" },
+  whatsapp: {
+    console: "https://developers.facebook.com/apps/",
+    guide: "docs/operations/chat-apps#whatsapp-cloud-api",
+  },
+  mobile_push: { guide: "docs/operations/mobile#notifications-on-phones" },
+};
+
+/** A service is set up or not; anything else has a value. */
+export const isService = (setting: InstanceSetting) => setting.id in SERVICES;
+
+/** Set up, and not only there to say that it is off. */
+export function isOn(setting: InstanceSetting): boolean {
+  return (
+    setting.source !== "default" && setting.fields.every((f) => f.name !== "service" || f.value !== "off")
+  );
+}
+
+/**
+ * The field saying whom the secrets were given for: they are asked again when it changes, as the
+ * server does, so that a saved secret never goes to somebody else.
+ */
+export function anchorOf(setting: InstanceSetting): InstanceSettingField | undefined {
+  return setting.fields.find((f) => f.kind === "text" && f.required);
+}
+
+/** The entries of a list, as they are typed: one per line. */
+export const asLines = (value: string | null | undefined) =>
+  (value ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .join("\n");
+
+/** Lines as the server takes a list. */
+export const fromLines = (text: string) =>
+  text
+    .split(/[\n,]/)
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .join(",");
+
+export type Draft = Record<string, string>;
+
+/** What a form starts with; a secret is never sent back, so it starts empty. */
+export function draftOf(setting: InstanceSetting): Draft {
+  return Object.fromEntries(
+    setting.fields.map((f) => [
+      f.name,
+      f.kind === "secret" ? "" : f.kind === "list" ? asLines(f.value) : (f.value ?? ""),
+    ]),
+  );
+}
+
+/** Whether a saved secret stays as it is when nothing is typed. */
+export function keepsSecret(setting: InstanceSetting, field: InstanceSettingField, draft: Draft): boolean {
+  if (field.kind !== "secret" || !field.set) return false;
+  const anchor = anchorOf(setting);
+  return !anchor || (draft[anchor.name] ?? "").trim() === (anchor.value ?? "");
+}
+
+/** The first required field left empty keeps the form from being sent. */
+export function isMissing(setting: InstanceSetting, draft: Draft): boolean {
+  return setting.fields.some((f) => f.required && !draft[f.name]?.trim() && !keepsSecret(setting, f, draft));
+}
+
+/** What is sent: a secret left empty is not (it is kept), unless it was taken away on purpose. */
+export function valuesOf(setting: InstanceSetting, draft: Draft, removed: ReadonlySet<string>) {
+  return Object.fromEntries(
+    setting.fields.flatMap((f): [string, string][] => {
+      const value = draft[f.name] ?? "";
+      if (f.kind === "secret" && !value.trim()) return removed.has(f.name) ? [[f.name, ""]] : [];
+      return [[f.name, f.kind === "list" ? fromLines(value) : value.trim()]];
+    }),
+  );
+}

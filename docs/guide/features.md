@@ -212,5 +212,7 @@ instance with a one-time code and check its signed key; no third-party account i
 - [Health center](../operations/health.md) and diagnostics
 - [Statistics](../operations/statistics.md) and budgets
 - [Updates](../operations/updates.md): notices from a signed release list, never automatic
-- People, invitations, single sign-on (OIDC) and API tokens
+- People, invitations, [single sign-on](../operations/single-sign-on.md) (OIDC) and API tokens
+- [Settings](../operations/settings.md) of the server in the app: connected services, chat apps,
+  limits, network, with nothing to restart
 - The [command line](../operations/cli.md)

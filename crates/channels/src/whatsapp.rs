@@ -145,6 +145,25 @@ impl WhatsApp {
         out
     }
 
+    /// Whether Meta knows this phone number and takes the token for it.
+    pub async fn check(&self) -> Result<(), Error> {
+        let client = self.api.client().await?;
+        let res = client
+            .get(self.api.url(&format!("/{}?fields=id", self.phone_number_id)))
+            .bearer_auth(&self.token)
+            .send()
+            .await
+            .map_err(|_| unavailable("WhatsApp"))?;
+        match res.status().as_u16() {
+            200..=299 => Ok(()),
+            400..=499 => Err(Error::new(
+                ErrorKind::Forbidden,
+                "WhatsApp refused the number or the token.",
+            )),
+            _ => Err(unavailable("WhatsApp")),
+        }
+    }
+
     async fn post(&self, body: Value) -> Result<String, Error> {
         let client = self.api.client().await?;
         let res = client

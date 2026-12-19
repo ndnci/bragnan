@@ -41,6 +41,21 @@ its Conventional Commits.
 - The demo's account with a history has a fuller one: more topics, people, memories and documents, and
   a request that follows a plan step by step.
 
+### Settings of the server, in the app
+- **Nothing to edit on the server any more to connect a service.** Administration has new screens:
+  Connected services (Google, Microsoft, Dropbox), Single sign-on, Chat apps and phones (Telegram,
+  WhatsApp, phone notifications), Limits and retention, Network and trust. Each service has its
+  steps, the address to copy and a link to its console.
+- **Changes apply at once, without a restart**, and are checked with the service before they are
+  saved. Secrets are sealed and never shown again.
+- What is set on the server still wins, and the app shows it as such. Beta versions are chosen in
+  Updates.
+- Where the app used to name a variable to set, administrators have a button to the right screen, or a
+  link to the page of the guide.
+- The official compose file now passes settings it left out, which had no effect before: Dropbox, full
+  access to Google Drive, private calendar servers, accounts created by single sign-on, the owner of
+  a new instance, and models supplied with the hosting.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened

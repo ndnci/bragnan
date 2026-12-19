@@ -74,6 +74,7 @@ impl WorkerConfig {
 pub struct Worker {
     queue: Queue,
     cfg: WorkerConfig,
+    slots: Arc<Semaphore>,
     handlers: HashMap<&'static str, Arc<dyn Handler>>,
 }
 
@@ -81,9 +82,17 @@ impl Worker {
     pub fn new(queue: Queue, cfg: WorkerConfig) -> Self {
         Self {
             queue,
+            slots: Arc::new(Semaphore::new(cfg.concurrency)),
             cfg,
             handlers: HashMap::new(),
         }
+    }
+
+    /// Shares the places for running jobs with another worker of this process: the one it replaces
+    /// may still be finishing its own.
+    pub fn with_slots(mut self, slots: Arc<Semaphore>) -> Self {
+        self.slots = slots;
+        self
     }
 
     pub fn register(mut self, handler: impl Handler) -> Self {
@@ -93,10 +102,16 @@ impl Worker {
 
     /// Runs until `shutdown` is cancelled, then waits up to `shutdown_grace` for in-flight jobs.
     pub async fn run(self, shutdown: CancellationToken) {
+        self.run_until_replaced(shutdown, CancellationToken::new()).await;
+    }
+
+    /// Like [`Worker::run`], and also stops taking jobs once `replaced` is cancelled: another worker
+    /// takes the next ones. Jobs already running then have all the time they need.
+    pub async fn run_until_replaced(self, shutdown: CancellationToken, replaced: CancellationToken) {
         let cfg = self.cfg.clone();
         let handlers = Arc::new(self.handlers);
         let queue = self.queue;
-        let semaphore = Arc::new(Semaphore::new(cfg.concurrency));
+        let semaphore = self.slots;
         let jobs_cancel = CancellationToken::new();
         let mut tasks = JoinSet::new();
 
@@ -118,7 +133,7 @@ impl Worker {
         let mut last_reap = Instant::now() - cfg.reap_interval;
 
         loop {
-            if shutdown.is_cancelled() {
+            if shutdown.is_cancelled() || replaced.is_cancelled() {
                 break;
             }
             while tasks.try_join_next().is_some() {}
@@ -174,13 +189,17 @@ impl Worker {
             if claimed_count > 0 && claimed_count == available {
                 tokio::select! {
                     _ = shutdown.cancelled() => break,
+                    _ = replaced.cancelled() => break,
                     _ = tasks.join_next(), if !tasks.is_empty() => {}
+                    // A place may also be freed by the worker this one replaced.
+                    _ = tokio::time::sleep(cfg.poll_interval) => {}
                 }
                 continue;
             }
 
             tokio::select! {
                 _ = shutdown.cancelled() => break,
+                _ = replaced.cancelled() => break,
                 _ = tokio::time::sleep(cfg.poll_interval) => {}
                 n = async {
                     match listener.as_mut() {
@@ -199,6 +218,18 @@ impl Worker {
             in_flight = tasks.len(),
             "worker stopping; waiting for in-flight jobs"
         );
+        // Replaced: nothing hurries, until the process itself stops.
+        while !shutdown.is_cancelled() {
+            tokio::select! {
+                _ = shutdown.cancelled() => {}
+                finished = tasks.join_next() => {
+                    if finished.is_none() {
+                        info!("worker replaced");
+                        return;
+                    }
+                }
+            }
+        }
         let graceful = tokio::time::timeout(cfg.shutdown_grace, async {
             while tasks.join_next().await.is_some() {}
         })

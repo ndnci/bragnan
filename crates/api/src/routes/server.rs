@@ -124,6 +124,31 @@ pub(crate) async fn sign_in(
     Ok((OffsetDateTime::now_utc() - created < RECENT_SIGN_IN, has_password))
 }
 
+/// Before something that changes what Bragnan runs or trusts: a recent sign-in, or the password.
+pub(crate) async fn confirm(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    password: Option<String>,
+) -> Result<(), Error> {
+    let (recent, _) = sign_in(state, ctx).await?;
+    if recent {
+        return Ok(());
+    }
+    if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again later.",
+        ));
+    }
+    let password = password
+        .filter(|p| !p.is_empty())
+        .ok_or_else(|| Error::field("password", "required"))?;
+    if !bragnan_identity::password::verify_user(&state.db, ctx.user_id, password).await? {
+        return Err(Error::field("password", "incorrect"));
+    }
+    Ok(())
+}
+
 async fn view(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<ServerDto, Error> {
     let status = match &state.manager {
         Some(m) => m.status().await.ok(),
@@ -186,19 +211,7 @@ pub async fn start_job(
     }
     // A backup changes nothing that runs; everything else needs a recent sign-in or the password.
     if req.action != Action::Backup {
-        let (recent, _) = sign_in(&state, &ctx).await?;
-        if !recent {
-            if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
-                return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
-            }
-            let password = req
-                .password
-                .filter(|p| !p.is_empty())
-                .ok_or_else(|| Error::field("password", "required"))?;
-            if !bragnan_identity::password::verify_user(&state.db, ctx.user_id, password).await? {
-                return Err(Error::field("password", "incorrect").into());
-            }
-        }
+        confirm(&state, &ctx, req.password).await?;
     }
     if let Action::Update { version } = &req.action {
         let offered: bool = sqlx::query_scalar(

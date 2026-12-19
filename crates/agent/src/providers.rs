@@ -352,17 +352,24 @@ pub async fn point_to(tx: &mut Tx, id: Uuid, base_url: &str) -> Result<(), Error
     Ok(())
 }
 
-static SIGN_IN_CLIENTS: std::sync::OnceLock<bragnan_oauth::Clients> = std::sync::OnceLock::new();
+static SIGN_IN_CLIENTS: std::sync::RwLock<Option<bragnan_oauth::Clients>> = std::sync::RwLock::new(None);
 
-/// Sets, once per process, how sign-in tokens are renewed (the egress rules of the instance's
-/// configuration). Without it the defaults apply: the services' public HTTPS addresses only.
+/// Sets how this process renews sign-in tokens (the egress rules of the instance's configuration),
+/// again when the instance's settings change. Without it the defaults apply: the services' public
+/// HTTPS addresses only.
 pub fn set_sign_in_clients(clients: bragnan_oauth::Clients) {
-    let _ = SIGN_IN_CLIENTS.set(clients);
+    if let Ok(mut c) = SIGN_IN_CLIENTS.write() {
+        *c = Some(clients);
+    }
 }
 
 /// What [`set_sign_in_clients`] set, or the defaults.
 pub fn sign_in_clients() -> bragnan_oauth::Clients {
-    SIGN_IN_CLIENTS.get().cloned().unwrap_or_default()
+    SIGN_IN_CLIENTS
+        .read()
+        .ok()
+        .and_then(|c| c.clone())
+        .unwrap_or_default()
 }
 
 /// Whether a subscription provider points at the stand-in of its service that the configuration

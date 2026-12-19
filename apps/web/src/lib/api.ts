@@ -2266,6 +2266,48 @@ export function useTestOutgoingEmail() {
   return useMutation({ mutationFn: () => unwrap(api.POST("/api/v1/admin/outgoing-email/test")) });
 }
 
+// ── Settings of the instance (administrators, ADR-0083) ─────────────────────
+
+export type InstanceSettings = Schemas["InstanceSettings"];
+export type InstanceSetting = Schemas["InstanceSetting"];
+export type InstanceSettingField = Schemas["InstanceSettingField"];
+
+const instanceSettingsKey = ["instance-settings"] as const;
+
+export function useInstanceSettings() {
+  return useQuery({
+    queryKey: instanceSettingsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/settings")),
+  });
+}
+
+/** A setting changes what other screens offer (a sign-in, a chat app, a limit): they are asked again. */
+function useInstanceSettingsChanged() {
+  const qc = useQueryClient();
+  return (now: InstanceSettings) => {
+    qc.setQueryData(instanceSettingsKey, now);
+    void qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== instanceSettingsKey[0] });
+  };
+}
+
+export function useSaveInstanceSetting() {
+  const changed = useInstanceSettingsChanged();
+  return useMutation({
+    mutationFn: ({ unit, ...body }: { unit: string } & Schemas["InstanceSettingInput"]) =>
+      unwrap(api.PUT("/api/v1/admin/settings/{unit}", { params: { path: { unit } }, body })),
+    onSuccess: changed,
+  });
+}
+
+export function useRemoveInstanceSetting() {
+  const changed = useInstanceSettingsChanged();
+  return useMutation({
+    mutationFn: ({ unit, password }: { unit: string; password: string | null }) =>
+      unwrap(api.DELETE("/api/v1/admin/settings/{unit}", { params: { path: { unit } }, body: { password } })),
+    onSuccess: changed,
+  });
+}
+
 // ── Automations (T-002) ─────────────────────────────────────────────────────
 
 export type Automation = Schemas["Automation"];

@@ -249,3 +249,88 @@ async fn worker_runs_jobs_retries_and_shuts_down() {
     }
     assert_eq!(status(&queue, unknown.id).await.0, "dead");
 }
+
+/// A job that runs until it is told to finish.
+struct Waiting {
+    started: Arc<AtomicUsize>,
+    finish: CancellationToken,
+}
+
+impl Handler for Waiting {
+    fn kind(&self) -> &'static str {
+        "wait"
+    }
+    fn handle(&self, _: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (started, finish) = (self.started.clone(), self.finish.clone());
+        Box::pin(async move {
+            started.fetch_add(1, Ordering::SeqCst);
+            tokio::select! {
+                _ = finish.cancelled() => Ok(()),
+                _ = ctx.cancel.cancelled() => Err(JobError::Retryable("cancelled".into())),
+            }
+        })
+    }
+}
+
+async fn until(what: &str, done: impl AsyncFn() -> bool) {
+    for _ in 0..200 {
+        if done().await {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    panic!("{what} did not happen in time");
+}
+
+#[tokio::test]
+async fn a_replaced_worker_finishes_its_job_while_the_next_one_takes_the_others() {
+    let queue = Queue::new(fresh_db().await);
+    let slots = Arc::new(tokio::sync::Semaphore::new(2));
+    let shutdown = CancellationToken::new();
+    let start = |finish: &CancellationToken, replaced: &CancellationToken| {
+        let mut cfg = WorkerConfig::new("worker-test", q("w"));
+        cfg.poll_interval = Duration::from_millis(50);
+        // Being replaced never hurries a job, whatever the time allowed when the process stops.
+        cfg.shutdown_grace = Duration::ZERO;
+        let started = Arc::new(AtomicUsize::new(0));
+        let worker = Worker::new(queue.clone(), cfg)
+            .with_slots(slots.clone())
+            .register(Waiting {
+                started: started.clone(),
+                finish: finish.clone(),
+            });
+        let run = tokio::spawn(worker.run_until_replaced(shutdown.clone(), replaced.clone()));
+        (started, run)
+    };
+    let job = async || {
+        let job = NewJob::new("w", "wait", json!({}));
+        queue.enqueue(job).await.expect("enqueue").id
+    };
+
+    let (old_may_finish, replaced) = (CancellationToken::new(), CancellationToken::new());
+    let (old_started, old) = start(&old_may_finish, &replaced);
+    let first = job().await;
+    until("the first job", async || old_started.load(Ordering::SeqCst) == 1).await;
+    replaced.cancel();
+    let (new_may_finish, never) = (CancellationToken::new(), CancellationToken::new());
+    let (new_started, new) = start(&new_may_finish, &never);
+    let second = job().await;
+    let third = job().await;
+    until("the second job", async || new_started.load(Ordering::SeqCst) == 1).await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    // Two places for both: the third job waits for the first to end.
+    assert_eq!(old_started.load(Ordering::SeqCst), 1);
+    assert_eq!(new_started.load(Ordering::SeqCst), 1);
+    assert_eq!(status(&queue, first).await.0, "running");
+    old_may_finish.cancel();
+    old.await.expect("old worker");
+    assert_eq!(status(&queue, first).await, ("succeeded".into(), 1));
+    until("the third job", async || new_started.load(Ordering::SeqCst) == 2).await;
+    new_may_finish.cancel();
+    until("the end", async || {
+        status(&queue, second).await.0 == "succeeded" && status(&queue, third).await.0 == "succeeded"
+    })
+    .await;
+    shutdown.cancel();
+    new.await.expect("new worker");
+}

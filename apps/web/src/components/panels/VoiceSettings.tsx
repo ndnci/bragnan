@@ -22,7 +22,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
-import { InfoBadge } from "../Explain";
+import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 
@@ -309,7 +309,11 @@ export function VoiceModelsSettings() {
   const { data } = useLocalVoice();
   if (!data) return <ListSkeleton rows={2} />;
   if (!data.configured) {
-    return <Card id="voice-local" title={t("title")} intro={t("notConfigured")} />;
+    return (
+      <Card id="voice-local" title={t("title")} intro={t("notConfigured")}>
+        <GuideLink page="docs/operations/voice#turn-it-on-docker-compose" />
+      </Card>
+    );
   }
   const hw = data.status?.hardware;
   const gb = (mb: number) =>

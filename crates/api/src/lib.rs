@@ -3,6 +3,7 @@
 pub mod auth;
 pub mod error;
 pub mod health_center;
+pub mod live;
 pub mod metrics;
 pub mod openapi;
 pub mod ratelimit;
@@ -659,6 +660,11 @@ pub fn router(state: AppState) -> Router {
             get(routes::outgoing::get_outgoing)
                 .put(routes::outgoing::put_outgoing)
                 .delete(routes::outgoing::delete_outgoing),
+        )
+        .route("/admin/settings", get(routes::instance_settings::get_all))
+        .route(
+            "/admin/settings/{unit}",
+            put(routes::instance_settings::put_unit).delete(routes::instance_settings::delete_unit),
         )
         .route(
             "/admin/outgoing-email/test",

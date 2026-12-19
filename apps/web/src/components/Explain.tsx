@@ -1,9 +1,10 @@
 "use client";
 
 import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
-import type { Icon as TablerIcon } from "@tabler/icons-react";
+import { IconBook2, type Icon as TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { docsUrl } from "@/lib/docs";
 
 /**
  * Wraps a control that may be disabled and says why on hover, focus or touch. A disabled control
@@ -91,6 +92,25 @@ export function Fact({
         {children}
       </span>
     </Tooltip>
+  );
+}
+
+/** The page of the documentation that explains what is set outside of the app. */
+export function GuideLink({ page }: { page: `docs/${string}` }) {
+  const t = useTranslations("options");
+  return (
+    <Button
+      component="a"
+      href={docsUrl(page)}
+      target="_blank"
+      rel="noopener noreferrer"
+      size="xs"
+      variant="default"
+      className="self-start"
+      leftSection={<IconBook2 size={14} aria-hidden="true" />}
+    >
+      {t("guide")}
+    </Button>
   );
 }
 

@@ -29,6 +29,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("agent_import_remotes", "import.ssh_key"),
     ("platform_connections", "platform.token"),
     ("instance_mail", "instance.mail"),
+    ("instance_options", "instance.option"),
     ("calendar_accounts", "calendar.secret"),
     ("drives", "drive.credentials"),
     ("github_apps", "github.app"),

@@ -66,6 +66,10 @@ pub struct AppState {
     /// Where keys for the vendors' own APIs (OpenAI, Anthropic...) are tested instead: a stand-in
     /// service on loopback, set only by tests. `None` in every running instance.
     pub model_stand_in: Option<String>,
+    /// What whoever runs the server set, which wins over the settings saved in the app (ADR-0083).
+    pub environment: bragnan_settings::Environment,
+    /// The server this state answers for, told to read its settings again when they change.
+    pub live: std::sync::Weak<crate::live::Live>,
 }
 
 impl AppState {
@@ -86,16 +90,90 @@ impl AppState {
     }
 
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
-        // Connected password managers on private networks (ADR-0048), as for live imports.
-        bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
         bragnan_vault::issuers::start(&cfg.public_url, cfg.card_issuers_url.as_deref());
-        // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
-        bragnan_agent::providers::set_sign_in_clients(bragnan_oauth::Clients::from_config(&cfg));
         let files = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
-        let drives = bragnan_drives::Service::from_config(&cfg, envelope.clone());
+        let set = Configured::new(&cfg, &envelope, &files);
         Self {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
+            chats: set.chats,
+            tools: set.tools,
+            outgoing: set.outgoing,
+            oauth: set.oauth,
+            calendar: set.calendar,
+            drives: set.drives,
+            oidc: set.oidc,
+            api_limiter: set.api_limiter,
+            github: bragnan_github::Settings::from_config(&cfg),
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
+            voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
+            manager: bragnan_manager::ManagerClient::from_config(&cfg),
+            addresses: bragnan_addresses::Addresses::from_config(&cfg),
+            model_stand_in: None,
+            embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
+            files,
+            url_signer: Arc::new(tokio::sync::OnceCell::new()),
+            envelope,
+            db,
+            // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
+            auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
+            domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
+            domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
+            metrics: Arc::default(),
+            apps: Arc::default(),
+            environment: bragnan_settings::Environment::default(),
+            live: std::sync::Weak::new(),
+            cfg: Arc::new(cfg),
+        }
+    }
+
+    /// The same process with other settings (ADR-0083): what an administrator can change in the
+    /// app is made again, everything else (the database, live events, counters, caches) is kept.
+    pub fn reconfigured(&self, cfg: Config) -> Self {
+        let set = Configured::new(&cfg, &self.envelope, &self.files);
+        let same_rate = cfg.api_rate_limit == self.cfg.api_rate_limit;
+        Self {
+            chats: set.chats,
+            tools: set.tools,
+            outgoing: set.outgoing,
+            oauth: set.oauth,
+            calendar: set.calendar,
+            drives: set.drives,
+            oidc: set.oidc,
+            api_limiter: if same_rate {
+                self.api_limiter.clone()
+            } else {
+                set.api_limiter
+            },
+            cfg: Arc::new(cfg),
+            ..self.clone()
+        }
+    }
+}
+
+/// What depends on settings an administrator can change in the app.
+struct Configured {
+    chats: bragnan_channels::Clients,
+    tools: Registry,
+    outgoing: bragnan_notify::outgoing::Outgoing,
+    oauth: bragnan_oauth::Clients,
+    calendar: bragnan_calendar::Settings,
+    drives: Arc<bragnan_drives::Service>,
+    oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    api_limiter: Option<Arc<RateLimiter>>,
+}
+
+impl Configured {
+    fn new(cfg: &Config, envelope: &Envelope, files: &Arc<bragnan_files::Stores>) -> Self {
+        // Connected password managers on private networks (ADR-0048), as for live imports.
+        bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+        let oauth = bragnan_oauth::Clients::from_config(cfg);
+        // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
+        bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
+        let calendar = bragnan_calendar::Settings::from_config(cfg);
+        Self {
             chats: bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
                 .unwrap_or_else(|e| {
                     tracing::error!(error = %e, "chat apps unavailable");
@@ -106,32 +184,23 @@ impl AppState {
                 .with_drives(drives.clone(), files.clone())
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
-                    oauth: bragnan_oauth::Clients::from_config(&cfg),
+                    oauth: oauth.clone(),
                 })
-                .with_calendar(bragnan_calendar::Settings::from_config(&cfg))
-                .with_github(bragnan_github::Settings::from_config(&cfg))
-                .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
-                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
+                .with_calendar(calendar.clone())
+                .with_github(bragnan_github::Settings::from_config(cfg))
+                .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
+                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
-                    &cfg,
+                    cfg,
                     files.clone(),
                 )),
-            outgoing: bragnan_notify::outgoing::Outgoing::from_config(&cfg).unwrap_or_else(|e| {
+            outgoing: bragnan_notify::outgoing::Outgoing::from_config(cfg).unwrap_or_else(|e| {
                 tracing::error!(error = %e.message, "outgoing email is unavailable");
                 bragnan_notify::outgoing::Outgoing::default()
             }),
-            oauth: bragnan_oauth::Clients::from_config(&cfg),
-            calendar: bragnan_calendar::Settings::from_config(&cfg),
-            github: bragnan_github::Settings::from_config(&cfg),
-            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
-            voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
-            manager: bragnan_manager::ManagerClient::from_config(&cfg),
-            addresses: bragnan_addresses::Addresses::from_config(&cfg),
-            model_stand_in: None,
-            embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
+            oauth,
+            calendar,
             drives,
-            files,
-            url_signer: Arc::new(tokio::sync::OnceCell::new()),
             oidc: cfg.oidc.clone().map(|o| {
                 Arc::new(bragnan_identity::oidc::Provider::new(
                     o,
@@ -139,18 +208,8 @@ impl AppState {
                     cfg.mode == bragnan_core::config::Mode::Production,
                 ))
             }),
-            envelope,
-            db,
-            // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
-            auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
-            app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
-            domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
-            domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
-            metrics: Arc::default(),
-            apps: Arc::default(),
-            cfg: Arc::new(cfg),
         }
     }
 }

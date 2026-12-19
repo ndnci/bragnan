@@ -4,6 +4,10 @@ People keep files in the Files panel; the agent can produce files there too. Des
 
 ## Configuration
 
+The largest file, the space per person and the days in the trash are set in **Administration → Limits
+and retention**. The variables below do the same on the server, and win over the app
+([Settings](settings.md)); the folder and the antivirus are set only there.
+
 | Variable | Default | Meaning |
 |---|---|---|
 | `BRAGNAN_STORAGE_DIR` | `./data/objects` | Local files (`files/`), staged uploads (`tmp/`) and local models. Give the API and the worker the **same** directory. |
@@ -12,7 +16,7 @@ People keep files in the Files panel; the agent can produce files there too. Des
 | `BRAGNAN_TRASH_DAYS` | `30` | How long the trash keeps files before they are deleted for good (1 to 3650). |
 | `BRAGNAN_CLAMAV_ADDR` | unset | `host:port` of a clamd daemon. When set, every new version is scanned. |
 
-A reverse proxy in front of Bragnan must accept request bodies up to `BRAGNAN_MAX_UPLOAD_MB` and
+A reverse proxy in front of Bragnan must accept request bodies up to the largest file allowed and
 should not buffer them (for nginx: `client_max_body_size` and `proxy_request_buffering off`).
 Uploads have a one-hour timeout; other requests keep the 60-second one.
 
