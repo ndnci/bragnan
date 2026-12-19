@@ -9,6 +9,7 @@ import { sendBrowserInput, useBrowserControl, useRunBrowser } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { keyFor } from "@/lib/liveBrowser";
 import { useUi } from "@/lib/store";
+import { useHoldsEscape } from "./FormModal";
 
 interface Frame {
   src: string;
@@ -39,6 +40,7 @@ export function LiveBrowser({
   const tc = useTranslations();
   const format = useFormatter();
   const state = useRunBrowser(runId, opened);
+  useHoldsEscape(opened);
   const control = useBrowserControl(runId);
   const [frame, setFrame] = useState<Frame | null>(null);
   const [ended, setEnded] = useState(false);
