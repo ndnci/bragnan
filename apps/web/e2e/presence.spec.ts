@@ -2714,7 +2714,7 @@ test("domains: add one with its DNS records, check it, use it for email, make it
   await row.getByRole("button", { name: "Use for email" }).click();
   await dialog.getByRole("button", { name: "Set up the domain" }).click();
   const setup = page.getByRole("dialog", { name: "Set up the domain" });
-  await expect(setup.getByLabel(/^Domain/)).toHaveValue("www.example.test");
+  await expect(setup.getByRole("combobox", { name: "Domain" })).toContainText("www.example.test");
   await page.keyboard.press("Escape");
   await expect(setup).toHaveCount(0);
   await dialog.getByRole("tab", { name: "Domains" }).click();
