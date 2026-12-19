@@ -20,7 +20,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | F-008 | pnpm workspace, strict TypeScript, Prettier, ESLint | done (no Turborepo: `pnpm -r` is enough with one web app; revisit with mobile and extension) | `pnpm-workspace.yaml`, `tsconfig.base.json`, `apps/web/eslint.config.mjs` | CI | — |
 | F-009 | Makefile with every required target | done | `Makefile`, `make/build.mk` | — | `AGENTS.md` |
 | F-010 | Dev and production Compose | done | `deploy/compose` | local smoke run | `docs/operations/docker-compose.md` |
-| F-011 | CI (Rust, JS, E2E, images) | done | `.github/workflows/ci.yml` | — | — |
+| F-011 | CI (Rust, JS, E2E, images) | done | `.github/workflows/ci.yml` | — | `docs/architecture/adr/0080-ci-caches.md` |
 | F-012 | Build cleanup | done | `scripts/prune-build.sh` | — | `AGENTS.md` |
 
 ## Backend core and identity
