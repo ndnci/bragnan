@@ -14,6 +14,7 @@ import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
@@ -94,16 +95,23 @@ export const sections: Record<string, React.ComponentType> = {
 
 /** Sections on the left (across the top on small screens), one panel at a time. */
 export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
-  const t = useTranslations("settings");
   // A notification or the search may open a given section (e.g. the test notification opens Notifications).
   const settingsTab = useUi((s) => s.settingsTab);
-  const narrow = useMediaQuery("(max-width: 640px)") ?? false;
   const tabs = settingsTabs.filter((tab) => tab.panel === panel);
   const initial = tabs.some((tab) => tab.id === settingsTab) ? settingsTab! : tabs[0]!.id;
+  return <Sections key={initial} panel={panel} initial={initial} />;
+}
+
+function Sections({ panel, initial }: { panel: SectionsPanelId; initial: string }) {
+  const t = useTranslations("settings");
+  const narrow = useMediaQuery("(max-width: 640px)") ?? false;
+  const tabs = settingsTabs.filter((tab) => tab.panel === panel);
+  const [section, setSection] = useState(initial);
+  usePanelPage(1, section);
   return (
     <Tabs
-      key={initial}
-      defaultValue={initial}
+      value={section}
+      onChange={(id) => id && setSection(id)}
       variant="pills"
       radius="md"
       // A section loads (and refreshes) when it is shown, not every section when the panel opens.

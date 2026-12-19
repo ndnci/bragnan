@@ -16,6 +16,7 @@ import {
 } from "@/lib/api";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
+import { usePanelPage } from "@/lib/scrollMemory";
 
 /**
  * Skills (PL-006): procedures the agent follows. They grant nothing; a skill folder's scripts run
@@ -28,6 +29,8 @@ export function SkillsView() {
   const list = useSkills();
   const importFile = useImportSkill();
   const [open, setOpen] = useState<string | "new" | null>(null);
+
+  usePanelPage(1, open ?? "list");
 
   if (!list.data) return <PanelSkeleton rows={3} />;
   const current = list.data.find((s) => s.id === open);

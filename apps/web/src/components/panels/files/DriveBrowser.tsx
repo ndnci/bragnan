@@ -42,6 +42,7 @@ import {
   type Drive,
   type DriveEntry,
 } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../../Explain";
@@ -74,6 +75,7 @@ export function DriveBrowser({ drive }: { drive: Drive }) {
   const [trail, setTrail] = useState<Crumb[]>([]);
   const folder = trail.at(-1)?.id ?? "";
   const [search, setSearch] = useState("");
+  usePanelPage(2, folder || "top");
   const [q] = useDebouncedValue(search.trim(), 300);
   const items = useDriveItems(drive.id, folder);
   const found = useDriveSearch(drive.id, q);

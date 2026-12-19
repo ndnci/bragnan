@@ -40,6 +40,7 @@ import {
   type Drive,
   type FileQuery,
 } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -100,6 +101,8 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
   const list = useFiles(query);
   const sorting = useFileSorting(list.data?.workspace_id);
   const suggestions = sorting.data?.filter((a) => a.status === "suggested").length ?? 0;
+
+  usePanelPage(1, focus ?? (source ? `drive/${source}` : `${view}/${view === "all" ? (folder ?? "") : ""}`));
 
   if (focus) {
     return (

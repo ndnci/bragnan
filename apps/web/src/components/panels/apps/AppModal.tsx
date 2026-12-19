@@ -5,6 +5,7 @@ import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useApps, useAppStorePage, useDeclineAppRequests, type AppStorePage } from "@/lib/api";
 import { Markdown } from "@/lib/markdown";
 import { useHoldsEscape } from "../../FormModal";
@@ -98,9 +99,10 @@ function Page({
     ...(page.requests.length > 0 ? (["requests"] as const) : []),
   ];
   const [tab, setTab] = useState<Tab>("about");
+  const scroll = useScrollMemoryAround<HTMLDivElement>(`app/${item.app_id}/${tab}`);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div ref={scroll} className="flex flex-col gap-4">
       {page.cover_url && (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, behind the session
         <img

@@ -6,6 +6,16 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Pages and the demo
+- **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
+  top, and going back resumes where you were, also after a reload; before, the new page opened
+  scrolled like the last one.
+- **The demo no longer breaks when you change a setting** (a permission, for instance): every change
+  is shown as on a real instance, and what needs one (a sign-in, a key, a file) says so. A file you
+  pick in the demo never leaves your browser.
+- The demo's requests to try, and the reply to them, are in the language shown. Its two accounts say
+  what they hold, and on a phone its card is centred just above the message box.
+
 ### GitHub
 - **Connect GitHub.** An administrator creates the instance's GitHub App from Administration in
   two clicks, nothing to copy; everyone then connects their own account and installs the app on

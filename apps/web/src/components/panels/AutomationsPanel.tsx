@@ -12,6 +12,7 @@ import {
   useSetAutomationPaused,
   type Automation,
 } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { AutomationEditor } from "./automations/Editor";
@@ -37,6 +38,8 @@ export default function AutomationsPanel() {
   const current = list.data?.find((a) => a.id === selected) ?? null;
   // Reminders are kept in the inbox, under Reminders (ADR-0068).
   const shown = list.data?.filter((a) => a.purpose !== "reminder") ?? [];
+
+  usePanelPage(1, creating ? "new" : (selected ?? "list"));
 
   if (!list.data) return <PanelSkeleton />;
 

@@ -10,7 +10,9 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Documents } from "./memory/Documents";
@@ -23,59 +25,61 @@ import { PanelSkeleton, useNotify } from "./ui";
 
 /** Memory: what the agent knows, where it comes from, and the user's control over it (M-001…M-008). */
 export default function MemoryPanel() {
-  const t = useTranslations("memory");
   // A birthday notification opens the person: start on the People tab.
   const focusPerson = useUi((s) => s.focusPerson);
   return (
     <div className="flex flex-col gap-4">
       <StatusBar />
-      <Tabs
-        key={focusPerson ?? "default"}
-        defaultValue={focusPerson ? "people" : "memories"}
-        variant="pills"
-        radius="md"
-        keepMounted={false}
-      >
-        <Tabs.List mb="md">
-          <Tabs.Tab value="memories" leftSection={<IconBrain size={16} />}>
-            {t("tabs.memories")}
-          </Tabs.Tab>
-          <Tabs.Tab value="topics" leftSection={<IconMessages size={16} />}>
-            {t("tabs.topics")}
-          </Tabs.Tab>
-          <Tabs.Tab value="documents" leftSection={<IconFileText size={16} />}>
-            {t("tabs.documents")}
-          </Tabs.Tab>
-          <Tabs.Tab value="knowledge" leftSection={<IconBooks size={16} />}>
-            {t("tabs.knowledge")}
-          </Tabs.Tab>
-          <Tabs.Tab value="graph" leftSection={<IconHierarchy3 size={16} />}>
-            {t("tabs.graph")}
-          </Tabs.Tab>
-          <Tabs.Tab value="people" leftSection={<IconUsers size={16} />}>
-            {t("tabs.people")}
-          </Tabs.Tab>
-        </Tabs.List>
-        <Tabs.Panel value="memories">
-          <Memories />
-        </Tabs.Panel>
-        <Tabs.Panel value="topics">
-          <Topics />
-        </Tabs.Panel>
-        <Tabs.Panel value="documents">
-          <Documents />
-        </Tabs.Panel>
-        <Tabs.Panel value="knowledge">
-          <Knowledge />
-        </Tabs.Panel>
-        <Tabs.Panel value="graph">
-          <GraphView />
-        </Tabs.Panel>
-        <Tabs.Panel value="people">
-          <People />
-        </Tabs.Panel>
-      </Tabs>
+      <Sections key={focusPerson ?? "default"} initial={focusPerson ? "people" : "memories"} />
     </div>
+  );
+}
+
+function Sections({ initial }: { initial: string }) {
+  const t = useTranslations("memory");
+  const [tab, setTab] = useState(initial);
+  usePanelPage(1, tab);
+  return (
+    <Tabs value={tab} onChange={(v) => v && setTab(v)} variant="pills" radius="md" keepMounted={false}>
+      <Tabs.List mb="md">
+        <Tabs.Tab value="memories" leftSection={<IconBrain size={16} />}>
+          {t("tabs.memories")}
+        </Tabs.Tab>
+        <Tabs.Tab value="topics" leftSection={<IconMessages size={16} />}>
+          {t("tabs.topics")}
+        </Tabs.Tab>
+        <Tabs.Tab value="documents" leftSection={<IconFileText size={16} />}>
+          {t("tabs.documents")}
+        </Tabs.Tab>
+        <Tabs.Tab value="knowledge" leftSection={<IconBooks size={16} />}>
+          {t("tabs.knowledge")}
+        </Tabs.Tab>
+        <Tabs.Tab value="graph" leftSection={<IconHierarchy3 size={16} />}>
+          {t("tabs.graph")}
+        </Tabs.Tab>
+        <Tabs.Tab value="people" leftSection={<IconUsers size={16} />}>
+          {t("tabs.people")}
+        </Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="memories">
+        <Memories />
+      </Tabs.Panel>
+      <Tabs.Panel value="topics">
+        <Topics />
+      </Tabs.Panel>
+      <Tabs.Panel value="documents">
+        <Documents />
+      </Tabs.Panel>
+      <Tabs.Panel value="knowledge">
+        <Knowledge />
+      </Tabs.Panel>
+      <Tabs.Panel value="graph">
+        <GraphView />
+      </Tabs.Panel>
+      <Tabs.Panel value="people">
+        <People />
+      </Tabs.Panel>
+    </Tabs>
   );
 }
 

@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useGuide } from "@/lib/guide";
 import { menuItems } from "@/lib/menu";
+import { usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, type PanelId } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
@@ -87,9 +88,15 @@ export function PanelHost() {
         )
       }
     >
+      {panel && <PanelScroll panel={panel} resume={!guided} />}
       {Body ? <Body /> : <Unavailable />}
     </Modal>
   );
+}
+
+/** Keeps the scroll of each page of the panel (lib/scrollMemory.ts). */
+function PanelScroll({ panel, resume }: { panel: PanelId; resume: boolean }) {
+  return <span hidden ref={useScrollMemoryAround(usePanelPlace(panel), resume)} />;
 }
 
 function Unavailable() {

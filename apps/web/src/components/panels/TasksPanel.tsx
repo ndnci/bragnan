@@ -5,6 +5,7 @@ import { IconCalendarMonth, IconLayoutKanban, IconList, IconPlus, IconSearch } f
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateTask, useTaskLists, useTasks, type TaskQuery } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { SubmitButton } from "../Explain";
 import { Board } from "./tasks/Board";
@@ -28,6 +29,8 @@ export default function TasksPanel() {
   // The open task lives in the store so a notification can open it.
   const selected = useUi((s) => s.focusTask);
   const setSelected = useUi((s) => s.setFocusTask);
+  // An open task is shown above the list: its own page.
+  usePanelPage(1, selected ?? `${place}/${view}`);
   const lists = useTaskLists();
 
   const base: TaskQuery =
