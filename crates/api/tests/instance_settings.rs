@@ -296,6 +296,44 @@ async fn a_service_is_asked_before_it_is_saved_and_its_secret_never_comes_back()
 }
 
 #[tokio::test]
+async fn only_the_checks_of_a_service_are_counted() {
+    let db = fresh_db().await;
+    let url = services().await;
+    let live = server(&db, environment(&[("BRAGNAN_TELEGRAM_API_URL", &url)])).await;
+    let app = live.service();
+    let ada = administrator(&app, &db, "ada@example.org").await;
+
+    // An administrator who sets everything up in one go is not stopped halfway.
+    let trash = format!("{ALL}/trash");
+    for days in 1..=12 {
+        let (status, all) = ask(
+            &app,
+            &ada,
+            "PUT",
+            &trash,
+            set(json!({ "value": days.to_string() })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{all}");
+    }
+    // Guessing the key of a service is.
+    let telegram = format!("{ALL}/telegram");
+    let mut last = StatusCode::OK;
+    for _ in 0..11 {
+        assert_ne!(last, StatusCode::TOO_MANY_REQUESTS);
+        (last, _) = ask(
+            &app,
+            &ada,
+            "PUT",
+            &telegram,
+            set(json!({ "bot_token": "41:bad" })),
+        )
+        .await;
+    }
+    assert_eq!(last, StatusCode::TOO_MANY_REQUESTS);
+}
+
+#[tokio::test]
 async fn the_environment_and_the_host_come_first() {
     let db = fresh_db().await;
     let live = server(&db, environment(&[("BRAGNAN_TRASH_DAYS", "90")])).await;

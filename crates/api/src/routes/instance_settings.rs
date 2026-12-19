@@ -22,7 +22,6 @@ use utoipa::ToSchema;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
-    routes::mail::limit,
     state::AppState,
 };
 
@@ -227,6 +226,29 @@ fn checked(state: &AppState, next: &Stored, unit: &Unit) -> Result<Config, Error
     })
 }
 
+/// Settings whose service is asked before they are saved (`answers`).
+fn has_service(unit: &Unit) -> bool {
+    matches!(
+        unit.id,
+        "google" | "microsoft" | "dropbox" | "oidc" | "telegram" | "whatsapp"
+    )
+}
+
+/// Each check sends a secret to another service: limited like sign-in attempts, apart from the
+/// other checks of this person.
+fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
+    if !state
+        .auth_limiter
+        .check(&format!("instance-setting|{}", ctx.user_id))
+    {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    Ok(())
+}
+
 /// Asks the service itself, with the new values, before they are saved.
 async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
     use bragnan_oauth::{Clients, Failure, Provider};
@@ -309,7 +331,6 @@ pub async fn put_unit(
     Json(body): Json<InstanceSettingInput>,
 ) -> ApiResult<Json<InstanceSettings>> {
     admin(&ctx)?;
-    limit(&state, &ctx)?;
     let unit = editable(&state, &unit)?;
     let stored = stored(&state).await?;
     let values = bragnan_settings::read(unit, &body.values, &stored)?;
@@ -317,7 +338,8 @@ pub async fn put_unit(
     if unit.sensitive {
         super::server::confirm(&state, &ctx, body.password).await?;
     }
-    if !values.is_empty() {
+    if !values.is_empty() && has_service(unit) {
+        limit(&state, &ctx)?;
         answers(&cfg, unit).await?;
     }
     Ok(Json(change(&state, &ctx, unit, Some(values)).await?))
@@ -341,7 +363,6 @@ pub async fn delete_unit(
     Json(body): Json<InstanceSettingRemoval>,
 ) -> ApiResult<Json<InstanceSettings>> {
     admin(&ctx)?;
-    limit(&state, &ctx)?;
     let unit = editable(&state, &unit)?;
     if unit.sensitive {
         super::server::confirm(&state, &ctx, body.password).await?;
