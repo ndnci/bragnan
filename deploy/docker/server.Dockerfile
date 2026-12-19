@@ -34,8 +34,53 @@ RUN set -eu; \
     cp "/tmp/$name/lib/libonnxruntime.so.$ORT_VERSION" /out/lib/libonnxruntime.so; \
     cp "/tmp/$name/LICENSE" "/tmp/$name/ThirdPartyNotices.txt" /out/doc/
 
-FROM ${RUST_IMAGE} AS build
+# The dependencies are compiled in a layer of their own (cargo-chef), which changes only with the
+# manifests, the lock file or the toolchain: with a build cache, only Bragnan's own crates are left
+# to compile. cargo-chef is the official release, checked against its checksum.
+FROM ${RUST_IMAGE} AS chef
+ARG TARGETARCH
+ARG CARGO_CHEF_VERSION=0.1.78
+# sha256 of cargo-chef-{x86_64,aarch64}-unknown-linux-gnu.tar.xz, published on the release page.
+ARG CARGO_CHEF_SHA256_AMD64=70ef940ef90d04d122f0176fdb8d6c39069191b484a1eaa29b327370c2e1c3c0
+ARG CARGO_CHEF_SHA256_ARM64=a47e13fba89c2895f5a5c3d0844acd2a5fd416eceb3a6f9dfb26e28155099f4e
+RUN set -eu; \
+    case "${TARGETARCH:-amd64}" in \
+      amd64) arch=x86_64; sum="$CARGO_CHEF_SHA256_AMD64" ;; \
+      arm64) arch=aarch64; sum="$CARGO_CHEF_SHA256_ARM64" ;; \
+      *) echo "unsupported architecture ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    name="cargo-chef-$arch-unknown-linux-gnu"; \
+    curl -fsSL "https://github.com/LukeMathWalker/cargo-chef/releases/download/v$CARGO_CHEF_VERSION/$name.tar.xz" -o /tmp/chef.tar.xz; \
+    echo "$sum  /tmp/chef.tar.xz" | sha256sum -c -; \
+    tar -C /tmp -xJf /tmp/chef.tar.xz; \
+    install -m 0755 "/tmp/$name/cargo-chef" /usr/local/cargo/bin/cargo-chef; \
+    rm -rf /tmp/chef.tar.xz "/tmp/$name"
+WORKDIR /src
+
+# What the dependencies depend on: the manifests (without the workspace's version) and the lock file.
+FROM chef AS recipe
+COPY . .
+RUN cargo chef prepare --recipe-path /recipe.json
+
+FROM chef AS build
 ARG FEATURES="local-embeddings"
+COPY --from=recipe /recipe.json /recipe.json
+# The same four builds as below: each one enables its own features of the shared dependencies.
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    set -eu; \
+    worker_features=""; cli_features=""; \
+    if [ -n "$FEATURES" ]; then worker_features="--features bragnan-worker/$FEATURES"; cli_features="--features bragnan-cli/$FEATURES"; fi; \
+    cook() { cargo chef cook --release --locked --recipe-path /recipe.json "$@"; }; \
+    cook -p bragnan-api; \
+    cook -p bragnan-worker $worker_features; \
+    cook -p bragnan-cli $cli_features; \
+    cook -p bragnan-sandbox
+# The JavaScript app runtime is a workspace of its own, built by crates/apps/build.rs in this folder.
+COPY runtimes/js/ runtimes/js/
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    cargo build --release --locked --target wasm32-wasip1 --manifest-path runtimes/js/Cargo.toml \
+      --target-dir target/release/js-runtime
+# Declared after the dependencies, which do not read them: other values do not compile them again.
 ARG BRAGNAN_REPOSITORY_URL=""
 ARG BRAGNAN_DEFAULT_APP_REGISTRY_URL=""
 ARG BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=""
@@ -43,10 +88,8 @@ ARG BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=""
 # compiled in, so update checks need no setting. Empty: no update checks unless configured.
 ARG BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=""
 ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
-WORKDIR /src
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,target=/src/target,sharing=locked \
     set -eu; \
     worker_features=""; cli_features=""; \
     if [ -n "$FEATURES" ]; then worker_features="--features bragnan-worker/$FEATURES"; cli_features="--features bragnan-cli/$FEATURES"; fi; \
