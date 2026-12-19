@@ -223,11 +223,7 @@ describe("the chat", () => {
       unknownReply: () => "",
       recordedRequest: (t) => (t === "Mes tâches de la semaine ?" ? run.request : undefined),
     });
-    const r = api.handle(
-      "POST",
-      at("/api/v1/runs"),
-      JSON.stringify({ text: "Mes tâches de la semaine ?" }),
-    );
+    const r = api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "Mes tâches de la semaine ?" }));
     expect(await body(r)).toMatchObject({
       run: { id: "r1" },
       message: { content: "Mes tâches de la semaine ?" },
