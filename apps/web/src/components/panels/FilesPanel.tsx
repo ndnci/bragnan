@@ -87,7 +87,10 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
   if (!focus && from !== at) setFrom(at);
   const { drive: source, folder, view = "all" } = focus ? from : at;
   const drives = useDrives();
-  const setView = (v: View) => go({ panel: "files", view: v });
+  // "All files" goes back to the folder that was left for the trash or the favorites.
+  const [left, setLeft] = useState<string | undefined>();
+  if (!focus && !source && view === "all" && left !== folder) setLeft(folder);
+  const setView = (v: View) => go({ panel: "files", view: v, folder: v === "all" ? left : undefined });
   const setFolder = (id?: string) => go({ panel: "files", folder: id });
   const setFocus = (file: string) => go({ panel: "files", file });
   const [search, setSearch] = useState("");
