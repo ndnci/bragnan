@@ -1,8 +1,9 @@
 /** Interface language: the person's choice on the instance, otherwise this phone's language. */
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { I18nManager } from "react-native";
 import { getLocales } from "expo-localization";
 import { IntlProvider } from "use-intl";
-import { defaultLocale, isLocale, localeOf, type Locale } from "@bragnan/i18n";
+import { defaultLocale, direction, isLocale, localeOf, type Locale } from "@bragnan/i18n";
 import ar from "@bragnan/i18n/messages/mobile/ar.json";
 import az from "@bragnan/i18n/messages/mobile/az.json";
 import da from "@bragnan/i18n/messages/mobile/da.json";
@@ -61,6 +62,13 @@ export function deviceLocale(): Locale {
 
 export function I18n({ locale, children }: { locale?: string | null; children: ReactNode }) {
   const chosen: Locale = isLocale(locale) ? locale : deviceLocale();
+  // The phone lays its screens out once, as the app starts: a change of side shows the next time.
+  useEffect(() => {
+    const rtl = direction(chosen) === "rtl";
+    if (I18nManager.isRTL === rtl) return;
+    I18nManager.allowRTL(rtl);
+    I18nManager.forceRTL(rtl);
+  }, [chosen]);
   return (
     <IntlProvider
       locale={chosen}

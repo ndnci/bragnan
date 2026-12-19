@@ -93,6 +93,15 @@ the build fails on any dead link. `BRAGNAN_DOCS_URL` and `BRAGNAN_INSTALL_URL` a
 own addresses (below); without them, pages show the GitHub ones. Only the home page and the quickstart are translated (into
 French, under `fr/`); write other pages in English.
 
+The application itself is in the 22 languages of `crates/core/src/locale.rs`. A text is written in
+English first, in `packages/i18n/messages/en.json` (and its `mobile` and `extension` folders) or
+`crates/notify/messages/en.json` for the emails and notifications of the server; the tests refuse a
+catalog where it is missing. `make translate` writes the missing texts of every language with
+[translify](https://github.com/ndnci/translify) and a model of OpenRouter (your key in
+`OPENROUTER_TRANSLATION_API_KEY`), and keeps those already there. Read what it wrote: corrections by
+people who speak the language are very welcome, straight in the catalogs. ADR-0084 says how a
+language is added.
+
 The screenshots of the README and this site are real screens of a fresh demo instance with
 fictional data, in English, light and dark, taken by GitHub Actions and stored on the
 [`screenshots` branch](https://github.com/ndnci/bragnan/tree/screenshots), kept as a single commit

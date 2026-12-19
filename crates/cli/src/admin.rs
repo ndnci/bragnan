@@ -709,7 +709,10 @@ pub fn explain(e: &bragnan_core::Error) -> String {
             ("password", "contains_email") => "the password must not contain the email address".to_owned(),
             ("password", "too_repetitive") => "the password needs at least 4 different characters".to_owned(),
             ("email", _) => "the email address is not valid".to_owned(),
-            ("locale", _) => "the language must be en, fr, de, es or it".to_owned(),
+            ("locale", _) => format!(
+                "the language must be one of {}",
+                bragnan_core::locale::codes().collect::<Vec<_>>().join(", ")
+            ),
             ("timezone", _) => "the time zone is not a known IANA name (e.g. Europe/Paris)".to_owned(),
             (field, "required") => format!("{field} is required"),
             (field, "too_long") => format!("{field} is too long"),

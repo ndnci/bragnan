@@ -428,7 +428,7 @@ mod tests {
 
     #[test]
     fn the_catalog_is_read_and_every_file_is_pinned() {
-        assert!(catalog().len() >= 13);
+        assert!(catalog().len() >= 25);
         for m in catalog() {
             for f in &m.files {
                 assert!(f.url.starts_with("https://"), "{}", f.url);

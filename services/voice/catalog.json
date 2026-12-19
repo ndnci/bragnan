@@ -304,6 +304,306 @@
           "size": 4161
         }
       ]
+    },
+    {
+      "id": "piper-nl_BE-nathalie-medium",
+      "kind": "tts",
+      "name": "Nathalie",
+      "languages": ["nl"],
+      "gender": "female",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_BE/nathalie/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium.onnx",
+          "sha256": "49cf48023861f9fd42e13a8632f068fee67d1ce244a6ee38f29595afbf0a6be4",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium.onnx.json",
+          "sha256": "4704af2736022e910a3f32672480d5530dd39da5c2bcc079f315f604166ff0de",
+          "size": 4879
+        }
+      ]
+    },
+    {
+      "id": "piper-nl_NL-pim-medium",
+      "kind": "tts",
+      "name": "Pim",
+      "languages": ["nl"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_NL/pim/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_NL/pim/medium/nl_NL-pim-medium.onnx",
+          "sha256": "403e58c3675c394f505c2428117bf34cc56e9542dcf6eadbdd3a84706c12e048",
+          "size": 63516050
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/nl/nl_NL/pim/medium/nl_NL-pim-medium.onnx.json",
+          "sha256": "08b58456ca00cf77123826b1712758f99d5fd19ddfb7ec7da8e1a715b047f642",
+          "size": 5037
+        }
+      ]
+    },
+    {
+      "id": "piper-pt_PT-tugao-medium",
+      "kind": "tts",
+      "name": "Tugão",
+      "languages": ["pt"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/pt/pt_PT/tug%C3%A3o/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx",
+          "sha256": "223a7aaca69a155c61897e8ada7c3b13bc306e16c72dbb9c2fed733e2b0927d4",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx.json",
+          "sha256": "fe0918dfc0f1a89264a6eea4afe8e95d8e9fed3cc6c81b5c2f87fcb2b50c7320",
+          "size": 5026
+        }
+      ]
+    },
+    {
+      "id": "piper-sv_SE-alma-medium",
+      "kind": "tts",
+      "name": "Alma",
+      "languages": ["sv"],
+      "gender": "female",
+      "license": "CC BY 4.0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/c6f97394e50f7b497d4c739188a49a0f1b532767/sv/sv_SE/alma/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/sv/sv_SE/alma/medium/sv_SE-alma-medium.onnx",
+          "sha256": "f75455eb6afeb1db9e2905d5bd7e4115afcd3710e0d399b6a40981766d32fedc",
+          "size": 63434611
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/sv/sv_SE/alma/medium/sv_SE-alma-medium.onnx.json",
+          "sha256": "6924380892f769afa92fc6b28ff91d558690d7fb4e3ef8cbf821cefadc8f38fe",
+          "size": 6059
+        }
+      ]
+    },
+    {
+      "id": "piper-sv_SE-nst-medium",
+      "kind": "tts",
+      "name": "NST",
+      "languages": ["sv"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/sv/sv_SE/nst/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/sv/sv_SE/nst/medium/sv_SE-nst-medium.onnx",
+          "sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+          "size": 63104526
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/sv/sv_SE/nst/medium/sv_SE-nst-medium.onnx.json",
+          "sha256": "d45dd74cbb4eca58694bf04a97e243044092476f28a55ae26424f0653086980a",
+          "size": 4157
+        }
+      ]
+    },
+    {
+      "id": "piper-da_DK-talesyntese-medium",
+      "kind": "tts",
+      "name": "Talesyntese",
+      "languages": ["da"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/da/da_DK/talesyntese/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/da/da_DK/talesyntese/medium/da_DK-talesyntese-medium.onnx",
+          "sha256": "b9271efd25f7b8494bbd28d48dd675c8c119daa284f3ee488008935f515f1241",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/da/da_DK/talesyntese/medium/da_DK-talesyntese-medium.onnx.json",
+          "sha256": "89fe13bd251406cc0088570d103ea7ac35823211d8466faf913268ab8506f41b",
+          "size": 4878
+        }
+      ]
+    },
+    {
+      "id": "piper-no_NO-talesyntese-medium",
+      "kind": "tts",
+      "name": "Talesyntese",
+      "languages": ["nb"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/no/no_NO/talesyntese/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx",
+          "sha256": "b763aebe02e72c4628c4074c4b8b448f05ffe523b975bfcd58e2c5d531270c13",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx.json",
+          "sha256": "b0eb0491fc8bf9843d2beac8acf8773b6cf59274316406b36ff579ae8a1909d5",
+          "size": 4880
+        }
+      ]
+    },
+    {
+      "id": "piper-fi_FI-harri-medium",
+      "kind": "tts",
+      "name": "Harri",
+      "languages": ["fi"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/fi/fi_FI/harri/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fi/fi_FI/harri/medium/fi_FI-harri-medium.onnx",
+          "sha256": "a44167faa34caed940e4fcad139fcc35922266b2593bcebe77701774c0fb2389",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fi/fi_FI/harri/medium/fi_FI-harri-medium.onnx.json",
+          "sha256": "3f9c9f76f74adf1fbe7279e41eea17d6610757e45effd6808bbea6be74b8916d",
+          "size": 4873
+        }
+      ]
+    },
+    {
+      "id": "piper-tr_TR-fahrettin-medium",
+      "kind": "tts",
+      "name": "Fahrettin",
+      "languages": ["tr"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/tr/tr_TR/fahrettin/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/tr/tr_TR/fahrettin/medium/tr_TR-fahrettin-medium.onnx",
+          "sha256": "39081c47270180e8a0dfac69b07bf329fb6d039fcc1279dbe26c2daf2848b190",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/tr/tr_TR/fahrettin/medium/tr_TR-fahrettin-medium.onnx.json",
+          "sha256": "93741b234acc5f123430a0e343f619e01cfda6b1dc0970ee80bce7da22b1a09b",
+          "size": 5022
+        }
+      ]
+    },
+    {
+      "id": "piper-ru_RU-denis-medium",
+      "kind": "tts",
+      "name": "Denis",
+      "languages": ["ru"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/375a0fe641dea077c2a47b4e9a056d6da521eed3/ru/ru_RU/denis/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+          "sha256": "15fab56e11a097858ee115545d0f697fc2a316c41a291a5362349fb870411b0a",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+          "sha256": "831c860dac0b5073eaa81610a0a638ec23d90a6cf8e5f871b4485c2cec3767c8",
+          "size": 4823
+        }
+      ]
+    },
+    {
+      "id": "piper-uk_UA-tetiana-high",
+      "kind": "tts",
+      "name": "Tetiana",
+      "languages": ["uk"],
+      "gender": "female",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/tetiana/high",
+      "ram_mb": 400,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/tetiana/high/uk_UA-tetiana-high.onnx",
+          "sha256": "1206d8447b99632badeb63d6132241f76cf551874e5254eb8836db36aed7c85c",
+          "size": 114204024
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/tetiana/high/uk_UA-tetiana-high.onnx.json",
+          "sha256": "c96a051028976afc74269f73470651384deb6872431f890cad3b6424d09e812b",
+          "size": 4905
+        }
+      ]
+    },
+    {
+      "id": "piper-uk_UA-mykyta-high",
+      "kind": "tts",
+      "name": "Mykyta",
+      "languages": ["uk"],
+      "gender": "male",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/mykyta/high",
+      "ram_mb": 400,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx",
+          "sha256": "081d253cd246d7d4d698c6dd147b74cad498dafd213527887a3a490519138243",
+          "size": 114204024
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c6f97394e50f7b497d4c739188a49a0f1b532767/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json",
+          "sha256": "b5db6b4efb02d4a0e8f128253fd64e82dfa72d1105e9060b0c6fd9610eec6a4f",
+          "size": 4904
+        }
+      ]
     }
   ]
 }

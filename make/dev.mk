@@ -34,3 +34,7 @@ dev-worker: ## Run only the worker (uses .env)
 
 dev-web: ## Run only the web app (Next.js dev server on :3000)
 	@pnpm --filter @bragnan/web dev
+
+.PHONY: translate
+translate: ## Write the texts missing from the other languages (LOCALE=code for one; needs an OpenRouter key)
+	node scripts/translate.mjs $(LOCALE)

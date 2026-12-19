@@ -102,8 +102,15 @@ Compose limits the service to 2 GB of memory and 2 CPUs. Change these with
 - each file's size and SHA-256;
 - its licence.
 
-The voices are two per language of the interface (English, French, German, Spanish, Italian), a
-female one and a male one. All are under licences that allow any use.
+| Languages | Voices |
+|---|---|
+| English, French, German, Spanish, Italian, Dutch, Swedish, Ukrainian | a female one and a male one |
+| Portuguese, Danish, Norwegian, Finnish, Turkish, Russian | a male one |
+| Chinese, Japanese, Korean, Arabic, Hindi, Azerbaijani, Armenian, Georgian | none yet |
+
+All are under licences that allow any use. The languages without a voice have none that meets this
+condition and that the service can speak; for them, use the voice of the browser or a provider's.
+Understanding speech works in every language: the Whisper models are multilingual.
 
 When an administrator presses Install:
 1. The worker downloads each file over HTTPS through the egress guard. The worker needs internet

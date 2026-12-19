@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { locales, negotiateLocale } from "./index";
+import { direction, localeNames, locales, negotiateLocale } from "./index";
 
 type Tree = { [k: string]: string | Tree };
 
@@ -19,7 +19,8 @@ function flatten(tree: Tree, prefix = ""): Map<string, string> {
   return out;
 }
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+// Once each: a language may need a value in more of its plural forms than English.
+const placeholders = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
 
 for (const app of ["mobile", "extension"]) {
   describe(`${app} catalogs`, () => {
@@ -58,11 +59,30 @@ describe("translation catalogs", () => {
   });
 });
 
+describe("languages", () => {
+  it("are the ones of the server, in the same order", () => {
+    const rust = readFileSync(
+      join(__dirname, "..", "..", "..", "crates", "core", "src", "locale.rs"),
+      "utf8",
+    );
+    const list = rust.slice(rust.indexOf("pub const LOCALES"), rust.indexOf("];"));
+    expect([...list.matchAll(/\("([a-z]{2})", "/g)].map((m) => m[1])).toEqual([...locales]);
+  });
+
+  it("have a name of their own and a direction", () => {
+    expect(new Set(Object.values(localeNames)).size).toBe(locales.length);
+    expect(locales.filter((l) => direction(l) === "rtl")).toEqual(["ar"]);
+  });
+});
+
 describe("negotiateLocale", () => {
   it("picks the best supported language", () => {
     expect(negotiateLocale("fr-FR,fr;q=0.9,en;q=0.8")).toBe("fr");
-    expect(negotiateLocale("pt-BR,de;q=0.5")).toBe("de");
-    expect(negotiateLocale("ja")).toBe("en");
+    expect(negotiateLocale("pt-BR,de;q=0.5")).toBe("pt");
+    expect(negotiateLocale("pl,de;q=0.5")).toBe("de");
+    expect(negotiateLocale("no,en;q=0.5")).toBe("nb");
+    expect(negotiateLocale("zh-Hant-TW")).toBe("zh");
+    expect(negotiateLocale("pl")).toBe("en");
     expect(negotiateLocale(undefined)).toBe("en");
   });
 });

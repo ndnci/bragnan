@@ -256,11 +256,16 @@ html:root[data-mantine-color-scheme] {
   font-size: 0.9em;
 }
 /* Code, commands and addresses read from left to right in every language. */
-pre,
+.markdown pre,
 code,
 kbd {
   direction: ltr;
   unicode-bidi: isolate;
+}
+/* What people and the assistant write keeps the direction of its own language, line by line. */
+.whitespace-pre-wrap,
+textarea {
+  unicode-bidi: plaintext;
 }
 /* An arrow points the way the page is read. */
 [dir="rtl"]

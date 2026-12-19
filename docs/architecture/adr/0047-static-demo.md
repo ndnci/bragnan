@@ -64,7 +64,7 @@ unchanged if something in the browser answers those requests.
   relative links in the documentation so no domain is written in it.
 - **Its own tests.** `apps/web/demo-e2e` runs against the built demo, served under `/demo` as on
   the site (`scripts/demo-test.sh`, `make test-demo`, the CI job "Static demo"): the pointer, the
-  section names in the five languages, the card and the sphere. They need no server, so they check
+  section names in every language, the card and the sphere. They need no server, so they check
   what every language looks like at little cost.
 
 ## Consequences

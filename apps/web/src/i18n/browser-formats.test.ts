@@ -1,0 +1,28 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { missingFormats } from "./browser-formats";
+
+describe("formats missing from the browser", () => {
+  const native = { NumberFormat: Intl.NumberFormat, DateTimeFormat: Intl.DateTimeFormat };
+  afterEach(() => {
+    Object.assign(Intl, native);
+    vi.resetModules();
+  });
+
+  it("asks for nothing when the browser knows the language", () => {
+    expect(missingFormats("en")).toBeUndefined();
+    expect(missingFormats("ru")).toBeUndefined();
+  });
+
+  it("brings numbers and dates to a browser that writes them in English, and leaves the others alone", async () => {
+    // Chromium's answer to a language it has no data for.
+    Intl.NumberFormat = new Proxy(native.NumberFormat, {
+      construct: (target, [, options]) => new target("en", options as Intl.NumberFormatOptions),
+    });
+    const { missingFormats: fresh } = await import("./browser-formats");
+    await fresh("ka");
+    const day = (locale: string) =>
+      new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(new Date("2026-12-19"));
+    expect(day("ka")).toBe("დეკემბერი"); // cspell:disable-line
+    expect(day("fr")).toBe("décembre");
+  });
+});

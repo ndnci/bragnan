@@ -91,10 +91,14 @@ How it uses resources:
 ### Models: a pinned catalog, installed only on request
 `services/voice/catalog.json` lists the models. The service and the server read the same file.
 - **Speech to text:** whisper tiny, base and small (multilingual, MIT).
-- **Voices:** two Piper voices per language of the interface (en, fr, de, es, it), a female one
-  and a male one, all under licences that allow any use:
+- **Voices:** Piper voices for the languages of the interface that have some, a female one and a
+  male one where both exist (the list is in `docs/operations/voice.md`), all under licences that
+  allow any use:
   - public domain, CC0, CC BY 4.0, Apache-2.0, or the M-AILABS licence;
-  - voices whose data is non-commercial (CC BY-NC) or AGPL are left out.
+  - voices whose data is non-commercial (CC BY-NC) or AGPL are left out;
+  - a voice is added only after the pinned Piper has spoken with it: the voices trained again in
+    2026 use sounds written with two characters, which Piper 2023.11.14-2 refuses to load, so the
+    catalog keeps the revisions made before.
 
 Every file has:
 - an address pinned to a repository revision (a commit hash, not a branch);
