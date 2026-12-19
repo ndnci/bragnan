@@ -63,6 +63,7 @@ flate2.workspace = true
 rusqlite.workspace = true
 
 [dev-dependencies]
+bragnan-cards = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-github = { workspace = true, features = ["testing"] }
 bragnan-mcp = { workspace = true, features = ["testing"] }

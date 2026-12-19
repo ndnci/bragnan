@@ -17,6 +17,14 @@ its Conventional Commits.
 - Review requests, assignments and mentions arrive under their own **GitHub** subject in the inbox,
   and pushes, pull requests, issues and comments can start automations.
 
+### Virtual cards
+- **The assistant can pay with a card made for one purchase**: connect your card issuer in
+  Vault → Purchases (bunq, Privacy.com, Revolut Business, Qonto, Stripe Issuing, Airwallex or
+  Lithic) and each card is limited to the purchase's amount and closed after the request, at the
+  latest an hour after it was made. Its number is read from the issuer when the checkout is filled
+  and never kept. With bunq and Qonto, which never give card numbers to a server, you fill the
+  card in from their app. Every card made is listed, and you can close one yourself (ADR-0079).
+
 ### Lists
 - **Every list that can get long is searched by typing**: providers, models, people, spaces,
   task lists, calendars, addresses, voices, drives and the others; before, most of them could only

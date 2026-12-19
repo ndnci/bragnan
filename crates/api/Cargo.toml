@@ -32,6 +32,7 @@ bragnan-files.workspace = true
 bragnan-drives.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
+bragnan-cards.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
@@ -72,6 +73,7 @@ anyhow.workspace = true
 jsonschema.workspace = true
 sha2.workspace = true
 futures-util.workspace = true
+bragnan-cards = { workspace = true, features = ["testing"] }
 bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-apps = { workspace = true, features = ["fake-registry"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }

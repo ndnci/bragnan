@@ -308,7 +308,8 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool) -> Prompt {
          find_credentials and pass it to call_api; to sign in on a page, get one for the browser and \
          fill it with browser_act. To sign up somewhere, save the new login with create_credential: \
          the server makes the password. To pay, get a card handle with find_credentials (for \
-         payment), fill it with browser_act and pay with its pay action; never type a card number."
+         payment), or a virtual card for this one purchase with card_issue when the user has a card \
+         issuer, fill it with browser_act and pay with its pay action; never type a card number."
     } else {
         ""
     };

@@ -149,20 +149,28 @@ fn validate_fields(fields: &str) -> Result<(), Error> {
     }
 }
 
-/// Items read from a password manager (ADR-0048) change there, not in Bragnan.
+/// Items read from a password manager (ADR-0048) change there, not in Bragnan; a virtual card
+/// (ADR-0079) is made and closed by Bragnan alone.
 async fn refuse_linked(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
-    let linked: Option<bool> = sqlx::query_scalar("SELECT source_id IS NOT NULL FROM secrets WHERE id = $1")
-        .bind(id)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    if linked == Some(true) {
-        return Err(Error::new(
+    let linked: Option<(bool, bool)> = sqlx::query_as(
+        "SELECT source_id IS NOT NULL, EXISTS (SELECT 1 FROM issued_cards c WHERE c.secret_id = s.id)
+           FROM secrets s WHERE s.id = $1",
+    )
+    .bind(id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    match linked {
+        Some((true, _)) => Err(Error::new(
             ErrorKind::Conflict,
             "This item comes from a password manager: change it there.",
-        ));
+        )),
+        Some((_, true)) => Err(Error::new(
+            ErrorKind::Conflict,
+            "This virtual card closes by itself: close it from Payments.",
+        )),
+        _ => Ok(()),
     }
-    Ok(())
 }
 
 fn audit_entry<'a>(scope: Scope, action: &'a str, id: Uuid, metadata: Value) -> AuditEntry<'a> {

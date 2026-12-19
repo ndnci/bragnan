@@ -59,6 +59,14 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(sources).await {
             tracing::warn!(error = %e, "could not schedule the password manager sync");
         }
+        // Virtual cards whose purchase is over, closed at their issuer every minute (ADR-0079).
+        let cards = NewJob::new(DEFAULT_QUEUE, vault_jobs::CLOSE_CARDS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("vault.cards_close:{}", now.unix_timestamp() / 60))
+            .priority(5)
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(cards).await {
+            tracing::warn!(error = %e, "could not schedule closing virtual cards");
+        }
         // The Python app runtime, kept in step with the administrators' switch (ADR-0049).
         let python = NewJob::new(
             DEFAULT_QUEUE,

@@ -413,6 +413,25 @@ pub fn router(state: AppState) -> Router {
         .route("/vault/sources/vaults", post(routes::vault_sources::vaults))
         .route("/vault/sources/{id}", delete(routes::vault_sources::disconnect))
         .route("/vault/sources/{id}/sync", post(routes::vault_sources::sync))
+        .route("/card-issuers/catalog", get(routes::card_issuers::catalog))
+        .route("/card-issuers/callback", get(routes::card_issuers::callback))
+        .route(
+            "/card-issuers",
+            get(routes::card_issuers::list).post(routes::card_issuers::connect),
+        )
+        .route(
+            "/card-issuers/{id}",
+            put(routes::card_issuers::update).delete(routes::card_issuers::disconnect),
+        )
+        .route("/card-issuers/{id}/check", post(routes::card_issuers::check))
+        .route(
+            "/card-issuers/{id}/default",
+            post(routes::card_issuers::make_default),
+        )
+        .route("/card-issuers/{id}/sign-in", post(routes::card_issuers::sign_in))
+        .route("/card-issuers/{id}/billing", get(routes::card_issuers::billing))
+        .route("/issued-cards", get(routes::card_issuers::cards))
+        .route("/issued-cards/{id}/close", post(routes::card_issuers::close))
         .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
         .route("/vault/items/{id}/code", post(routes::vault::code))
         .route("/vault/items/{id}/shares", post(routes::vault::share))

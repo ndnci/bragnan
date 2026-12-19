@@ -53,6 +53,7 @@ bragnan-domains = { path = "crates/domains" }
 bragnan-platforms = { path = "crates/platforms" }
 bragnan-calendar = { path = "crates/calendar" }
 bragnan-github = { path = "crates/github" }
+bragnan-cards = { path = "crates/cards" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }

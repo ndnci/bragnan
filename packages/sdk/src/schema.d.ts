@@ -2178,6 +2178,153 @@ export interface paths {
         patch: operations["updateCalendarEvent"];
         trace?: never;
     };
+    "/api/v1/card-issuers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCardIssuers"];
+        put?: never;
+        /**
+         * Connects an issuer. One that the person allows on its own site (`capabilities.sign_in`) waits
+         *     in `sign_in` for that; any other is checked at once, and kept even when the check fails, with
+         *     the reason.
+         */
+        post: operations["connectCardIssuer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where an issuer sends the browser back. Always answers with a redirect into the web app; the
+         *     outcome travels in the URL fragment (`#card-issuer=<outcome>`): `connected`, `cancelled`,
+         *     `expired` or the failure's code.
+         */
+        get: operations["cardIssuerCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The issuers Bragnan can make cards at: who they are for, where they work, what they can do and
+         *     what connecting one asks for.
+         */
+        get: operations["cardIssuerCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateCardIssuer"];
+        post?: never;
+        /** Disconnects an issuer: its open cards are closed first, and it is kept while one cannot be. */
+        delete: operations["disconnectCardIssuer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/{id}/billing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The billing details kept on a connection, to edit them: never a credential. */
+        get: operations["cardIssuerBilling"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Asks the issuer again whether the credentials work. */
+        post: operations["checkCardIssuer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/{id}/default": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The issuer the assistant uses when it makes a card. */
+        post: operations["defaultCardIssuer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/card-issuers/{id}/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts allowing Bragnan on the issuer's site (OAuth), for issuers that work that way. */
+        post: operations["signInCardIssuer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/channels/telegram/webhook": {
         parameters: {
             query?: never;
@@ -3390,6 +3537,40 @@ export interface paths {
         post?: never;
         /** Revoke an invitation you sent or administer, or decline one addressed to you. */
         delete: operations["revokeInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issued-cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The cards made for the person's purchases, latest first: never a number. */
+        get: operations["listIssuedCards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issued-cards/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Closes a card now, at its issuer. */
+        post: operations["closeIssuedCard"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8381,6 +8562,90 @@ export interface components {
             transcription: boolean;
             vision: boolean;
         };
+        /** @description A connection, as the person sees it: never a credential. */
+        CardIssuer: {
+            /** @description The account's name at the issuer. */
+            account_name?: string | null;
+            /** Format: date-time */
+            checked_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            currencies: string[];
+            /** @description `live` or `sandbox`. */
+            environment: string;
+            /** @description Why the last check failed: a stable code (`unauthorized`, `forbidden`, `unreachable`…). */
+            error?: string | null;
+            /** Format: uuid */
+            id: string;
+            is_default: boolean;
+            /** @description The issuer, as in the catalog. */
+            kind: string;
+            label: string;
+            /** @description `sign_in`, `active` or `failed`. */
+            status: string;
+        };
+        /**
+         * @description Who an issuer is for.
+         * @enum {string}
+         */
+        CardIssuerAudience: "personal" | "both" | "business";
+        /** @description What an issuer's cards and API allow. */
+        CardIssuerCapabilities: {
+            /** @description The person approves each new card in the issuer's app (strong customer authentication). */
+            approval_per_card: boolean;
+            /**
+             * @description The issuer gives the card's number and code to Bragnan, which fills the checkout. Without
+             *     it, the person fills the card in from the issuer's app.
+             */
+            reveals_number: boolean;
+            /** @description The issuer has a sandbox where nothing is paid. */
+            sandbox: boolean;
+            /** @description The person allows Bragnan on the issuer's site (OAuth) after typing the app's credentials. */
+            sign_in: boolean;
+            /** @description The card stops after one payment on its own. */
+            single_use: boolean;
+        };
+        CardIssuerEntry: {
+            audience: components["schemas"]["CardIssuerAudience"];
+            capabilities: components["schemas"]["CardIssuerCapabilities"];
+            /** @description Where the person makes the credentials. */
+            credentials_url: string;
+            /** @description The currencies its cards are made in. */
+            currencies: string[];
+            /** @description The issuer's API documentation. */
+            docs_url: string;
+            fields: components["schemas"]["CardIssuerField"][];
+            kind: components["schemas"]["CardIssuerKind"];
+            name: string;
+            /** @description Where it works, in words of the issuer's own documentation (ISO country codes or regions). */
+            regions: string[];
+        };
+        /**
+         * @description The issuer's real service, or its sandbox where nothing is paid.
+         * @enum {string}
+         */
+        CardIssuerEnvironment: "live" | "sandbox";
+        /** @description A credential the person types when connecting an issuer. */
+        CardIssuerField: {
+            /** @description The key it is kept under, and its label's key in the web app. */
+            key: string;
+            /** @description Several lines (a key in PEM). */
+            multiline: boolean;
+            optional: boolean;
+            /** @description Only asked for the sandbox. */
+            sandbox_only: boolean;
+            /** @description Hidden while typed and never shown again. */
+            secret: boolean;
+        };
+        /**
+         * @description The issuers Bragnan speaks to.
+         * @enum {string}
+         */
+        CardIssuerKind: "bunq" | "privacy" | "revolut_business" | "qonto" | "stripe_issuing" | "airwallex" | "lithic";
+        CardIssuerSignIn: {
+            /** @description Where to send the browser: the issuer's own page, which sends it back here. */
+            url: string;
+        };
         /** @description One limit and what counts against it now. */
         CardLimit: {
             /** @description A decimal number. */
@@ -8593,6 +8858,27 @@ export interface components {
         };
         CodeOnPerformanceRequest: {
             enabled: boolean;
+        };
+        /**
+         * @description What the person typed: the issuer's credentials, as its catalog entry names them, and the
+         *     billing details a checkout may ask for. Wiped after the request.
+         */
+        ConnectCardIssuer: {
+            /**
+             * @description `holder`, `address_line1`, `address_line2`, `postal_code`, `city`, `region`, `country`,
+             *     `email`, `phone`: all optional.
+             */
+            billing?: {
+                [key: string]: string;
+            };
+            /** @description The catalog entry's fields, by key. */
+            credentials: {
+                [key: string]: string;
+            };
+            environment: components["schemas"]["CardIssuerEnvironment"];
+            kind: components["schemas"]["CardIssuerKind"];
+            /** @description 1 to 60 characters. */
+            label: string;
         };
         ConnectPlatformRequest: {
             /**
@@ -9771,6 +10057,39 @@ export interface components {
         };
         InvitationToken: {
             token: string;
+        };
+        /** @description A card, as the person and the assistant see it: never its number. */
+        IssuedCard: {
+            /** @description A decimal number. */
+            amount: string;
+            /** Format: date-time */
+            close_after: string;
+            /** Format: date-time */
+            closed_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            currency: string;
+            /** @description Why it was not made, or could not be closed: a stable code. */
+            error?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description The connection's label. */
+            issuer: string;
+            /** Format: uuid */
+            issuer_id: string;
+            /** @description The issuer, as in the catalog. */
+            kind: string;
+            last4?: string | null;
+            merchant: string;
+            /** Format: uuid */
+            run_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The vault item a checkout is filled from, while the card is open.
+             */
+            secret_id?: string | null;
+            /** @description `approval`, `active`, `frozen`, `closed` or `failed`. */
+            state: string;
         };
         KeepChoiceRequest: {
             model: string;
@@ -12542,6 +12861,18 @@ export interface components {
             enabled_at?: string | null;
             /** Format: int64 */
             recovery_codes_left: number;
+        };
+        /**
+         * @description New credentials (a key that changed), the billing details, or both. An empty secret field
+         *     keeps the saved value. Wiped after the request.
+         */
+        UpdateCardIssuer: {
+            billing?: {
+                [key: string]: string;
+            } | null;
+            credentials?: {
+                [key: string]: string;
+            };
         };
         UpdateChecks: {
             on: boolean;
@@ -18671,6 +19002,340 @@ export interface operations {
             };
         };
     };
+    listCardIssuers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuer"][];
+                };
+            };
+        };
+    };
+    connectCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectCardIssuer"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuer"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cardIssuerCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description Set by the issuer when the person cancelled or it refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cardIssuerCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuerEntry"][];
+                };
+            };
+        };
+    };
+    updateCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCardIssuer"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disconnectCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cardIssuerBilling: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    defaultCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuer"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    signInCardIssuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardIssuerSignIn"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     telegramWebhook: {
         parameters: {
             query?: never;
@@ -21680,6 +22345,62 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listIssuedCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssuedCard"][];
+                };
+            };
+        };
+    };
+    closeIssuedCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssuedCard"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };

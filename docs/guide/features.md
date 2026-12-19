@@ -146,9 +146,10 @@ site, a largest amount in one currency, optionally a product the page must show,
 and an end date. Each card can also have **limits** there: per payment, per day, per week, per
 month and in all, in any combination. A payment over one is refused, even if you would approve
 it; a card shared with someone binds them too. When your bank asks you to confirm (3-D Secure,
-your banking app), the browser is handed to you. Every payment the assistant tried is listed there, with what allowed it. Give the
-assistant a **virtual card with a spending limit** (many banks offer them) and rules as narrow as
-you need. Cards are kept when you import from Bitwarden, 1Password or Proton Pass.
+your banking app), the browser is handed to you. Every payment the assistant tried is listed there, with what allowed it. Better
+still, connect your **card issuer** (bunq, Privacy.com, Revolut Business, Qonto, Stripe Issuing,
+Airwallex or Lithic) and the assistant pays with a [virtual card](virtual-cards.md) made for each
+purchase, limited to its amount and closed afterwards. Cards are kept when you import from Bitwarden, 1Password or Proton Pass.
 ([ADR-0054](../architecture/adr/0054-payment-cards-and-purchase-rules.md))
 
 A 1Password vault can stay where it is: connect it through 1Password Connect and Bragnan lists

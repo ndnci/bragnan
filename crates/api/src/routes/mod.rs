@@ -11,6 +11,7 @@ pub mod avatars;
 pub mod billing;
 pub mod browser;
 pub mod calendar;
+pub mod card_issuers;
 pub mod chats;
 pub mod clips;
 pub mod domains;

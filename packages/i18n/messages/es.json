@@ -2903,7 +2903,6 @@
       "open": "Compras",
       "rulesTitle": "Reglas de compra",
       "rulesHelp": "El asistente te pregunta antes de cada pago, salvo los que permite una regla de aquí: en el sitio de una tienda, hasta un importe, opcionalmente para un producto, bajo un tope mensual y hasta una fecha. La página debe mostrar el importe pagado. La confirmación de tu banco (3-D Secure) siempre vuelve a ti.",
-      "virtualCard": "Usa una tarjeta virtual con límite de gasto para las compras del asistente, y reglas tan estrechas como necesites.",
       "noRules": "Ninguna regla: se te pregunta cada pago.",
       "ruleLine": "{merchant}: hasta {amount} {currency}",
       "product": "solo «{product}»",
@@ -2991,6 +2990,149 @@
         },
         "noLimit": "Sin límite",
         "save": "Guardar los límites"
+      }
+    },
+    "issuers": {
+      "title": "Tarjetas virtuales",
+      "help": "Conecta tu emisor de tarjetas y el asistente paga con una tarjeta creada para cada compra: limitada a su importe, válida solo para esa compra y cerrada después. Bragnan nunca guarda el número de la tarjeta; se lee en el emisor al rellenar el pago. Cada tarjeta se te pide, salvo que una regla de compra cubra la tienda y el importe.",
+      "none": "Ningún emisor de tarjetas conectado: el asistente paga con tus tarjetas guardadas.",
+      "connect": "Conectar un emisor",
+      "connectedList": "Emisores de tarjetas conectados",
+      "connected": "Emisor de tarjetas conectado.",
+      "editTitle": "Editar {name}",
+      "editHelp": "Un campo vacío conserva lo guardado. Las credenciales nuevas se comprueban con el emisor.",
+      "status": {
+        "active": "Listo",
+        "sign_in": "Por autorizar",
+        "failed": "No funciona"
+      },
+      "statusInfo": {
+        "active": "El emisor respondió: el asistente puede crear tarjetas allí.",
+        "sign_in": "Autoriza a Bragnan en el sitio del emisor para terminar de conectarlo.",
+        "failed": "El emisor rechazó las credenciales o no respondió: no se crea ninguna tarjeta allí."
+      },
+      "sandbox": "Sandbox",
+      "sandboxInfo": "El entorno de pruebas del emisor: sus tarjetas no pagan nada.",
+      "live": "Real",
+      "environment": "Entorno",
+      "default": "Predeterminado",
+      "defaultInfo": "El emisor en el que el asistente crea las tarjetas.",
+      "allow": "Autorizar en {name}",
+      "check": "Comprobar",
+      "checked": "El emisor respondió.",
+      "makeDefault": "Predeterminar",
+      "edit": "Editar",
+      "save": "Guardar",
+      "disconnect": "Desconectar",
+      "confirmDisconnect": "¿Desconectar {name}? Sus tarjetas abiertas se cierran primero y sus tarjetas salen de esta lista.",
+      "errors": {
+        "unauthorized": "El emisor rechazó estas credenciales.",
+        "forbidden": "Estas credenciales no pueden crear tarjetas: revisa sus permisos en el emisor.",
+        "rejected": "El emisor rechazó la solicitud.",
+        "not_found": "El emisor no conoce esta cuenta o este titular.",
+        "rate_limited": "El emisor pide ir más despacio. Vuelve a intentarlo en unos minutos.",
+        "denied": "La tarjeta no se aprobó en la app del emisor.",
+        "unsupported": "Este emisor no puede hacer eso.",
+        "invalid_credentials": "Una credencial no tiene la forma que da el emisor.",
+        "not_allowed": "La dirección de este emisor no es accesible desde esta instancia.",
+        "unreachable": "El emisor no respondió. Vuelve a intentarlo más tarde.",
+        "invalid_response": "El emisor respondió algo que Bragnan no entiende.",
+        "unchecked": "Aún no comprobado.",
+        "not_kept": "La tarjeta no se pudo guardar en la bóveda: se está cerrando.",
+        "failed": "No funcionó."
+      },
+      "cards": {
+        "title": "Tarjetas creadas",
+        "line": "{amount} {currency} en {merchant}",
+        "ending": "terminada en {last4}",
+        "closesAt": "se cierra a las {time}",
+        "closeRetry": "aún no se pudo cerrar: nuevo intento pronto",
+        "close": "Cerrar",
+        "closeOne": "Cerrar la tarjeta para {merchant}",
+        "state": {
+          "approval": "Por aprobar",
+          "active": "Abierta",
+          "frozen": "Congelada",
+          "closed": "Cerrada",
+          "failed": "No creada"
+        },
+        "stateInfo": {
+          "approval": "Aprueba la tarjeta en la app de tu emisor: el asistente la espera.",
+          "active": "Utilizable para esta compra. Se cierra tras la solicitud, como tarde una hora después de crearse.",
+          "frozen": "Detenida en el emisor: no pasa ningún pago.",
+          "closed": "Cerrada en el emisor: no pasa ningún pago.",
+          "failed": "El emisor no creó la tarjeta."
+        }
+      },
+      "capability": {
+        "fills": "La rellena el asistente",
+        "fillsInfo": "El emisor da el número a Bragnan en el momento del pago: el asistente lo rellena.",
+        "personFills": "La rellenas tú",
+        "personFillsInfo": "El emisor nunca da números de tarjeta a un servidor: el asistente te pasa el pago y rellenas la tarjeta desde la app del emisor.",
+        "singleUse": "Un solo uso",
+        "singleUseInfo": "La tarjeta deja de funcionar tras un pago, pase lo que pase.",
+        "approval": "Aprobada en la app",
+        "approvalInfo": "Apruebas cada tarjeta nueva en la app del emisor antes de que funcione.",
+        "sandbox": "Sandbox",
+        "sandboxInfo": "El emisor tiene un entorno de pruebas, para probar sin pagar."
+      },
+      "fields": {
+        "api_key": "Clave de API",
+        "holder": "Correo del titular",
+        "signing_key": "Clave de firma de solicitudes",
+        "client_id": "ID de cliente",
+        "client_secret": "Secreto de cliente",
+        "staging_token": "Token del sandbox",
+        "secret_key": "Clave secreta",
+        "cardholder": "ID del titular",
+        "cardholder_id": "ID del titular"
+      },
+      "fieldHelp": {
+        "revolut": {
+          "holder": "El correo del miembro del equipo para quien se crean las tarjetas.",
+          "signing_key": "Solo si tu clave de API exige solicitudes firmadas: la clave privada en PEM."
+        },
+        "stripe": {
+          "cardholder": "El titular de Issuing al que pertenecen las tarjetas (ich_…)."
+        },
+        "airwallex": {
+          "cardholder_id": "El titular al que pertenecen las tarjetas."
+        },
+        "qonto": {
+          "staging_token": "Viene con tu sandbox en el portal para desarrolladores de Qonto."
+        }
+      },
+      "keepSaved": "Guardado: déjalo vacío para conservarlo",
+      "billingTitle": "Datos de facturación",
+      "billingHelp": "Lo que un pago puede pedir con la tarjeta. Se guardan cifrados con las credenciales; todos opcionales.",
+      "billing": {
+        "holder": "Nombre en la tarjeta",
+        "address_line1": "Dirección",
+        "address_line2": "Dirección, línea 2",
+        "postal_code": "Código postal",
+        "city": "Ciudad",
+        "region": "Región o estado",
+        "country": "País (dos letras)"
+      },
+      "issuer": "Emisor",
+      "issuerPlaceholder": "Escribe para buscar",
+      "noIssuerFound": "Ningún emisor con ese nombre",
+      "where": "Dónde: {regions} · Tarjetas en {currencies}",
+      "businessOnly": "Solo para cuentas de empresa: no lo uses para gastos personales.",
+      "personFillsHelp": "Este emisor nunca da números de tarjeta a Bragnan: en el pago, el asistente te pasa el control y rellenas la tarjeta desde la app del emisor.",
+      "getCredentials": "Obtener credenciales en {name}",
+      "docs": "Documentación de la API",
+      "label": "Nombre",
+      "labelHelp": "Cómo aparece en Bragnan.",
+      "signInNext": "Después, {name} te pide autorizar a Bragnan en su propio sitio.",
+      "continue": "Continuar",
+      "connectButton": "Conectar",
+      "virtualItem": "tarjeta virtual, se cierra sola",
+      "outcome": {
+        "connected": "Emisor de tarjetas conectado.",
+        "cancelled": "Se canceló la conexión del emisor de tarjetas.",
+        "expired": "Este enlace ha caducado: vuelve a autorizar el emisor de tarjetas desde la bóveda.",
+        "failed": "No se pudo conectar el emisor de tarjetas."
       }
     },
     "badgesInfo": {

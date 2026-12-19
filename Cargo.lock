@@ -467,6 +467,7 @@ dependencies = [
  "bragnan-apps",
  "bragnan-automations",
  "bragnan-calendar",
+ "bragnan-cards",
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
@@ -527,6 +528,7 @@ dependencies = [
  "bragnan-apps",
  "bragnan-automations",
  "bragnan-calendar",
+ "bragnan-cards",
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
@@ -661,6 +663,26 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+ "url",
+ "utoipa",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "bragnan-cards"
+version = "0.3.1"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "base64 0.23.1",
+ "bragnan-net",
+ "futures-util",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
  "url",
  "utoipa",
  "uuid",
@@ -1208,6 +1230,7 @@ version = "0.3.1"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
+ "bragnan-cards",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -1224,6 +1247,7 @@ dependencies = [
  "tokio",
  "tracing",
  "url",
+ "utoipa",
  "uuid",
  "zeroize",
  "zip",

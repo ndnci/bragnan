@@ -15,7 +15,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
-import { cardLabel } from "./kinds";
+import { cardLabel, VIRTUAL_CARD_TAG } from "./kinds";
 
 const PERIODS = ["payment", "day", "week", "month", "total"] as const;
 type Period = (typeof PERIODS)[number];
@@ -30,7 +30,8 @@ export function CardLimitsSection() {
   const cards = useVaultItems({ kind: "card" });
   const limits = useCardLimits();
   // Limits are set by the card's owner: a card shared with the person is bound by its owner's.
-  const own = (cards.data ?? []).filter((c) => !c.shared_with_me);
+  // A virtual card (ADR-0079) is limited to its purchase by its issuer: it has no limits here.
+  const own = (cards.data ?? []).filter((c) => !c.shared_with_me && !c.tags.includes(VIRTUAL_CARD_TAG));
   const [editing, setEditing] = useState<VaultItem | null>(null);
   const of = (id: string) => limits.data?.find((l) => l.card_id === id);
   return (

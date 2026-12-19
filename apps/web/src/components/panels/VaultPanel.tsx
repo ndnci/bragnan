@@ -11,8 +11,9 @@ import {
   IconSearch,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
@@ -39,7 +40,13 @@ export default function VaultPanel() {
   const [kind, setKind] = useState("all");
   const [q, setQ] = useState("");
   const [debounced] = useDebouncedValue(q.trim(), 250);
-  const [mode, setMode] = useState<Mode>({ view: "none" });
+  // Back from allowing a card issuer: the payments, where it is listed (ADR-0079).
+  const [mode, setMode] = useState<Mode>(() =>
+    useUi.getState().vaultPayments ? { view: "purchases" } : { view: "none" },
+  );
+  useEffect(() => {
+    if (useUi.getState().vaultPayments) useUi.getState().setVaultPayments(false);
+  }, []);
   const items = useVaultItems({ kind: kind === "all" ? undefined : kind, q: debounced || undefined });
   const list = items.data ?? [];
   const selected = mode.view === "item" || mode.view === "edit" ? mode.id : null;
