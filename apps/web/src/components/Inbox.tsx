@@ -418,6 +418,8 @@ function DeliveryChoice({ subject }: { subject: Subject }) {
             data={digestHours()}
             allowDeselect={false}
             disabled={save.isPending}
+            // Inside the inbox, which a click outside of it closes.
+            comboboxProps={{ withinPortal: false }}
             onChange={(v) => v && change("digest", Number(v))}
           />
         )}

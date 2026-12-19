@@ -8,4 +8,8 @@ describe("the built-in tools", () => {
     const grouped = Object.values(TOOL_GROUPS).flat();
     expect([...grouped].sort()).toEqual(Object.keys(en.tools.names).sort());
   });
+
+  it("each say what they do", () => {
+    expect(Object.keys(en.tools.about)).toEqual(Object.keys(en.tools.names));
+  });
 });

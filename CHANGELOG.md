@@ -13,8 +13,9 @@ its Conventional Commits.
   so do the numbers under a memory topic. Buttons beside a field are as tall as the field.
 - **Lists have their own search.** Open a list, then search at its top, by any word and without
   accents; nothing is typed over what is chosen any more. Short lists go to the option a key starts.
-- **The tools of a skill are chosen from a list**, by subject and by what they do, and the
-  assistant's tools have a name in every language, in permissions, approvals and Activity too.
+- **The tools of a skill are chosen from a list**, by subject, each with a sentence saying what it
+  does. The assistant's tools have a name in every language, in approvals and Activity too, and
+  Permissions explains them in that language instead of in technical English.
 - Time zones are a list by city, with today's offset. Themes have an icon, languages their flag, and
   the language can be changed before signing in.
 - Activity opens on its most recent run instead of an empty side.

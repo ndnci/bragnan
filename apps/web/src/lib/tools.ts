@@ -107,7 +107,16 @@ export function useToolTitle(): (tool: string | null | undefined, title: string)
   return (tool, title) => (tool && groupOf.has(tool) ? t(tool as Name) : title);
 }
 
-type Listed = { name: string; title: string };
+/**
+ * What a tool does, in one sentence and in the language being read. `description` is what the model
+ * reads, in English: it is shown only for a tool that an app or an MCP server brings.
+ */
+export function useToolAbout(): (tool: string, description: string) => string {
+  const t = useTranslations("tools.about");
+  return (tool, description) => (groupOf.has(tool) ? t(tool as Name) : description);
+}
+
+type Listed = { name: string; title: string; description: string };
 
 /**
  * `tools` by subject, as the options of a list: the built-in ones first, then those of installed
@@ -116,7 +125,13 @@ type Listed = { name: string; title: string };
 export function useToolOptions(tools: readonly Listed[], chosen: readonly string[]) {
   const t = useTranslations();
   const title = useToolTitle();
-  const option = (x: Listed) => ({ value: x.name, label: title(x.name, x.title), hint: x.name });
+  const about = useToolAbout();
+  const option = (x: Listed) => ({
+    value: x.name,
+    label: title(x.name, x.title),
+    hint: about(x.name, x.description),
+    keywords: x.name,
+  });
   const groups = (Object.keys(TOOL_GROUPS) as ToolGroup[]).map((g) => ({
     group: t(`tools.groups.${g}`),
     items: TOOL_GROUPS[g].flatMap((n) => tools.filter((x) => x.name === n)).map(option),
@@ -127,7 +142,7 @@ export function useToolOptions(tools: readonly Listed[], chosen: readonly string
     { group: t("tools.groups.installed"), items: tools.filter((x) => !groupOf.has(x.name)).map(option) },
     {
       group: t("skills.fields.toolMissing"),
-      items: missing.map((n) => option({ name: n, title: n })),
+      items: missing.map((n) => option({ name: n, title: n, description: "" })),
     },
   ].filter((g) => g.items.length > 0);
 }

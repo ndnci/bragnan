@@ -488,6 +488,9 @@ test("a skill's tools are chosen from a list, by what they do", async ({ page })
   const search = page.getByRole("textbox", { name: "Search this list" });
   await search.fill("calendar event");
   await page.getByRole("option", { name: /^Create a calendar event/ }).click();
+  // Each says what it does, and is found by those words or by its technical name.
+  await search.fill("by list, date or status");
+  await expect(page.getByRole("option")).toHaveText([/^List tasks.*Reads your tasks and the shared ones/]);
   await search.fill("list_tasks");
   await page.getByRole("option", { name: /^List tasks/ }).click();
   await page.keyboard.press("Escape");
