@@ -337,6 +337,19 @@
         "speech": "Synthèse vocale"
       },
       "providerPlaceholder": "Choisissez un fournisseur",
+      "groups": {
+        "lab": "Ils créent leurs propres modèles",
+        "gateway": "Une seule clé pour les modèles de plusieurs services",
+        "host": "Ils hébergent des modèles ouverts",
+        "own": "Votre propre serveur"
+      },
+      "notice": {
+        "token_pass": "Fonctionne avec vos crédits AI Gateway et avec un Token Pass. Avec un pass, ses modèles mis en avant l’utilisent d’abord, puis vos crédits.",
+        "token_pass_shared": "Vercel interdit de revendre un Token Pass ou de le prêter à d’autres. Ne partagez ce fournisseur que si les personnes d’ici font partie de votre équipe, ou utilisez seulement des crédits.",
+        "opencode_zen": "Vous payez ce que vous utilisez, avec vos crédits OpenCode. Ses modèles gratuits ne répondent que dans OpenCode : choisissez-en un payant ici.",
+        "opencode_go": "Un abonnement mensuel pensé pour les agents de code. Il marche aussi avec Bragnan, mais OpenCode surveille les usages inhabituels et peut les limiter.",
+        "opencode_go_shared": "Un abonnement Go est prévu pour une personne. Si tout le monde l’utilise ici, ses limites seront vite atteintes et OpenCode peut y voir un abus."
+      },
       "devVmOnly": "En développement sur votre propre ordinateur, les vrais modèles sont désactivés : avec un vrai modèle, Bragnan pourrait agir sur vos fichiers et vos comptes. Le modèle hors ligne fonctionne ici ; lancez make dev-vm pour utiliser de vrais modèles dans la VM de développement jetable.",
       "devVmOnlyShort": "VM de dev uniquement",
       "sharing": {

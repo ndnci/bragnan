@@ -30,7 +30,7 @@ featureCards:
     link: /operations/install
   - icon: cpu
     title: N’importe quel modèle
-    details: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, tout serveur compatible OpenAI, ou Ollama sur votre matériel. Des budgets qui arrêtent vraiment.
+    details: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter, Vercel AI Gateway, Groq et bien d’autres, tout serveur compatible OpenAI, ou Ollama sur votre matériel. Des budgets qui arrêtent vraiment.
     link: /guide/models
   - icon: brain
     title: Il se souvient, et oublie sur demande

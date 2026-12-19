@@ -4,7 +4,9 @@
 
 | Kind | What it is |
 |---|---|
-| OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter | hosted services, with your API key (OpenRouter also in one click) |
+| They make their own models | OpenAI, Anthropic, Gemini, Mistral, DeepSeek, xAI (Grok), Moonshot AI (Kimi), Z.AI (GLM), MiniMax, Cohere |
+| One key for the models of many | OpenRouter (also in one click), Vercel AI Gateway, OpenCode Zen and Go, Hugging Face |
+| They run open models | Groq, Cerebras, Together AI, Fireworks AI, DeepInfra, NVIDIA, Novita AI, Venice AI, Ollama Cloud, Scaleway, OVHcloud, Nebius |
 | OpenAI-compatible | any server that speaks the OpenAI chat completions API: vLLM, LM Studio, LiteLLM… |
 | Ollama | models on your own hardware |
 | ChatGPT plan | your ChatGPT plan, after you sign in with ChatGPT: see [Use a subscription you already have](subscriptions.md) |
@@ -18,13 +20,29 @@ egress guard. A server on a private address is reached only if an administrator 
 **My Bragnan → Models → Add a provider** (or **Administration → Shared models** for everyone)
 walks you through it: choose the service, make a key on its site (the dialog links to the page
 where keys are made), paste it. Bragnan **tests the key before saving it**, by asking the service
-for its list of models, a call that costs nothing. A key the service refuses, or one whose account
+for its list of models, a call that costs nothing. Some services (OpenRouter, Hugging Face, NVIDIA,
+Novita AI, Venice AI, Ollama Cloud) show that list to anybody: Bragnan then also sends them a
+request without any message, which they refuse for free once they have read the key. A key the service refuses, or one whose account
 has no credit left, is not saved, and a new key never replaces one that works until it passes the
 same test. A server of your own (Ollama, OpenAI-compatible) may just be switched off: if it does
 not answer, **Save anyway** keeps it, to test later.
 
 Until a model is connected, the sphere breathes a soft red and says so beside it, with a button
 that opens this dialog. A message sent meanwhile stays in the composer, and the same dialog opens.
+
+### Plans with rules of their own
+
+- **Vercel AI Gateway.** Your gateway key works with your credits and with a
+  [Token Pass](https://vercel.com/docs/ai-gateway/token-pass). Vercel ends a pass that is resold,
+  pooled or lent to others: do not share such a provider with people outside your own team.
+- **OpenCode Zen** is paid from your OpenCode credits. Its free models answer only inside OpenCode.
+- **OpenCode Go** is a monthly plan for coding agents that send typical traffic. Bragnan says which
+  conversation a request belongs to, as OpenCode asks, with an id that means nothing outside your
+  server. A Go plan is for one person: keep it for yourself.
+
+Plans sold for coding tools alone (Z.AI, Alibaba and Kimi coding plans) are not offered: use the
+API key of the same service. Any other service that speaks the OpenAI API works as
+**OpenAI-compatible server**, with its address.
 
 ### Sharing a provider
 

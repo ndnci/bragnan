@@ -337,6 +337,19 @@
         "speech": "Sprachausgabe"
       },
       "providerPlaceholder": "Anbieter wählen",
+      "groups": {
+        "lab": "Eigene Modelle",
+        "gateway": "Ein Schlüssel für die Modelle vieler Anbieter",
+        "host": "Hosten offene Modelle",
+        "own": "Eigener Server"
+      },
+      "notice": {
+        "token_pass": "Funktioniert mit deinem AI-Gateway-Guthaben und mit einem Token Pass. Mit einem Pass nutzen dessen hervorgehobene Modelle zuerst den Pass, dann dein Guthaben.",
+        "token_pass_shared": "Vercel erlaubt nicht, einen Token Pass weiterzuverkaufen oder anderen zu überlassen. Teile diesen Anbieter nur, wenn die Personen hier zu deinem eigenen Team gehören, oder nutze nur Guthaben.",
+        "opencode_zen": "Du zahlst, was du nutzt, aus deinem OpenCode-Guthaben. Die kostenlosen Modelle antworten nur innerhalb von OpenCode: Wähle hier ein kostenpflichtiges.",
+        "opencode_go": "Ein Monatsabo für Coding-Agenten. Es funktioniert auch mit Bragnan, aber OpenCode achtet auf ungewöhnliche Nutzung und kann sie begrenzen.",
+        "opencode_go_shared": "Ein Go-Abo ist für eine Person gedacht. Wenn alle hier es nutzen, sind die Limits schnell erreicht und OpenCode kann das als Missbrauch werten."
+      },
       "devVmOnly": "In der Entwicklung auf deinem eigenen Computer sind echte Modelle ausgeschaltet: Mit einem echten Modell könnte Bragnan auf deine Dateien und Konten zugreifen. Das Offline-Modell funktioniert hier; starte make dev-vm, um echte Modelle in der Wegwerf-Entwicklungs-VM zu nutzen.",
       "devVmOnlyShort": "nur Entwicklungs-VM",
       "sharing": {

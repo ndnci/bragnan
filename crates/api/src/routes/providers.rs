@@ -34,6 +34,11 @@ pub struct CatalogEntryDto {
     pub key_url: Option<String>,
     /// Runs on your own infrastructure.
     pub local: bool,
+    /// Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
+    /// models of many), `host` (runs open models), `own` (your server) or `plan` (a subscription).
+    pub group: String,
+    /// Something to know before using it: `token_pass`, `opencode_zen` or `opencode_go`.
+    pub notice: Option<String>,
     pub capabilities: CapabilitiesDto,
     /// Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
     /// `openrouter` (a key OpenRouter makes; pasting one still works).
@@ -90,6 +95,8 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 default_base_url: c.default_base_url.map(Into::into),
                 key_url: c.key_url.map(Into::into),
                 local: c.local,
+                group: c.group.as_str().into(),
+                notice: c.notice.map(Into::into),
                 capabilities: c.capabilities.into(),
             })
             .collect(),
@@ -291,7 +298,7 @@ fn test_failure(kind: ProviderKind, e: &bragnan_providers::ProviderError) -> Err
     }
 }
 
-/// Reaches the provider with `cfg` and returns its models: the free call that proves a key works.
+/// Reaches the provider with `cfg` and returns its models, with free calls that prove a key works.
 async fn reach(state: &AppState, mut cfg: ProviderConfig) -> Result<Vec<ModelInfo>, Error> {
     let kind = cfg.kind;
     // Tests send the vendors' own APIs to a stand-in; a server of one's own keeps its address.
@@ -301,7 +308,7 @@ async fn reach(state: &AppState, mut cfg: ProviderConfig) -> Result<Vec<ModelInf
         cfg.allow_private = true;
     }
     let provider = bragnan_providers::build(cfg, state.cfg.mode).map_err(|e| test_failure(kind, &e))?;
-    let models = tokio::time::timeout(TEST_TIMEOUT, provider.models())
+    let models = tokio::time::timeout(TEST_TIMEOUT, provider.check_key())
         .await
         .map_err(|_| {
             test_failure(
@@ -530,7 +537,7 @@ pub async fn refresh_models(
     };
     let provider = bragnan_providers::build(cfg, state.cfg.mode)
         .map_err(|e| Error::new(ErrorKind::Validation, e.message))?;
-    let models = provider.models().await.map_err(|e| {
+    let models = provider.check_key().await.map_err(|e| {
         Error::new(
             ErrorKind::Unavailable,
             format!("The provider could not be reached: {}", e.message),

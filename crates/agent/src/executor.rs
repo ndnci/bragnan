@@ -1568,6 +1568,7 @@ impl AgentLoop<'_> {
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
+                session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: messages.clone(),
                 max_tokens: MAX_OUTPUT_TOKENS,
                 temperature: None,

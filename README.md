@@ -96,8 +96,9 @@ At rest the four services use about 150 MiB of memory together; see
 - **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
   events or on signed webhooks, mail accounts, files with versions and share links. Anything
   with an effect outside (sending, deleting, spending) waits for your decision.
-- **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, any
-  OpenAI-compatible server, or Ollama. Fallbacks between models, prices you set, and spending
+- **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
+  OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
+  Ollama. Fallbacks between models, prices you set, and spending
   limits checked in the database before each call.
 - **Every step visible.** Each request is a run whose steps stream live and stay in Activity, as
   a map or a timeline, with the model, tokens and cost of each.

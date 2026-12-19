@@ -28526,6 +28526,7 @@
           "requires_key",
           "custom_base_url",
           "local",
+          "group",
           "capabilities"
         ],
         "properties": {
@@ -28541,6 +28542,10 @@
               "string",
               "null"
             ]
+          },
+          "group": {
+            "type": "string",
+            "description": "Where it stands among the others: `lab` (makes its models), `gateway` (one key for the\nmodels of many), `host` (runs open models), `own` (your server) or `plan` (a subscription)."
           },
           "key_url": {
             "type": [
@@ -28559,6 +28564,13 @@
           "local": {
             "type": "boolean",
             "description": "Runs on your own infrastructure."
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Something to know before using it: `token_pass`, `opencode_zen` or `opencode_go`."
           },
           "requires_key": {
             "type": "boolean"

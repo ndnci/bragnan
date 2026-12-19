@@ -211,6 +211,24 @@ function CapabilityList({ entry }: { entry?: CatalogEntry }) {
   );
 }
 
+const NOTICES = ["token_pass", "opencode_zen", "opencode_go"] as const;
+
+/** What the service asks of those who use it, before a key is made there. */
+function ServiceNotice({ entry, shared }: { entry: CatalogEntry; shared: boolean }) {
+  const t = useTranslations("settings.models.notice");
+  const notice = NOTICES.find((n) => n === entry.notice);
+  if (!notice) return null;
+  return (
+    <div role="note" className="rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 text-[13px]">
+      <p className="m-0">{t(notice)}</p>
+      {shared && notice !== "opencode_zen" && <p className="m-0 mt-1.5 text-warn">{t(`${notice}_shared`)}</p>}
+    </div>
+  );
+}
+
+/** The services of the list, by what they are; the families keep this order. */
+const GROUPS = ["lab", "gateway", "host", "own"] as const;
+
 function ProviderCard({
   provider: p,
   entry,
@@ -368,7 +386,7 @@ function ProviderCard({
               checked={p.enabled}
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
-            {isAdmin && !p.connection && <ProviderSharing provider={p} />}
+            {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
             {!p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
                 {t("makeDefault")}
@@ -577,13 +595,16 @@ function AddProvider({
       <Select
         label={t("provider")}
         placeholder={t("providerPlaceholder")}
-        data={catalog
-          .filter((c) => c.sign_in !== "chatgpt")
-          .map((c) => ({
-            value: c.kind,
-            label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
-            disabled: Boolean(c.unavailable),
-          }))}
+        data={GROUPS.map((group) => ({
+          group: t(`groups.${group}`),
+          items: catalog
+            .filter((c) => c.group === group)
+            .map((c) => ({
+              value: c.kind,
+              label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
+              disabled: Boolean(c.unavailable),
+            })),
+        }))}
         value={kind}
         onChange={(v) => {
           setKind(v);
@@ -597,6 +618,7 @@ function AddProvider({
       {entry && (
         <>
           <CapabilityList entry={entry} />
+          <ServiceNotice entry={entry} shared={shared} />
           <TextInput
             label={t("label")}
             placeholder={entry.label}

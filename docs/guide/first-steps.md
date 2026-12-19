@@ -28,7 +28,8 @@ provider only lists its models, which costs nothing.
 ## Add a model provider
 
 In **My Bragnan → Models**, add a provider:
-- a hosted service with your API key: OpenAI, Anthropic, Gemini, Mistral, DeepSeek or OpenRouter;
+- a hosted service with your API key: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter,
+  Vercel AI Gateway, Groq and [many more](models.md#providers);
 - any server that speaks the OpenAI API (vLLM, LM Studio, LiteLLM…);
 - Ollama on your own hardware.
 

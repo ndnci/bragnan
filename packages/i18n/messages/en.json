@@ -337,6 +337,19 @@
         "speech": "Speech"
       },
       "providerPlaceholder": "Choose a provider",
+      "groups": {
+        "lab": "They make their own models",
+        "gateway": "One key for the models of many",
+        "host": "They run open models",
+        "own": "Your own server"
+      },
+      "notice": {
+        "token_pass": "Works with your AI Gateway credits and with a Token Pass. With a pass, its featured models use it first, then your credits.",
+        "token_pass_shared": "Vercel does not allow a Token Pass to be resold or lent to others. Share this provider only if the people here belong to your own team, or use credits alone.",
+        "opencode_zen": "You pay for what you use, from your OpenCode credits. Its free models answer only inside OpenCode: choose a paid one here.",
+        "opencode_go": "A monthly plan made for coding agents. It also works with Bragnan, but OpenCode watches for unusual use and may limit it.",
+        "opencode_go_shared": "A Go plan is for one person. If everyone here uses it, its limits run out quickly and OpenCode may see it as misuse."
+      },
       "devVmOnly": "In development on your own computer, real models are off: with a real model, Bragnan could act on your files and accounts. The offline model works here; run make dev-vm to use real models in the disposable dev VM.",
       "devVmOnlyShort": "dev VM only",
       "sharing": {

@@ -103,6 +103,7 @@ impl LightArbiter<'_> {
             system: Some(INSTRUCTIONS.into()),
             context: None,
             reuse_history: false,
+            session: Some(self.run.conversation_id.to_string()),
             messages: vec![ChatMessage::text(Role::User, prompt)],
             max_tokens: MAX_ANSWER_TOKENS,
             temperature: Some(0.0),

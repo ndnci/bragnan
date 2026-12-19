@@ -414,6 +414,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            session: None,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,

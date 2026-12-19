@@ -38,7 +38,8 @@ archive file and shows what it found:
   on with a topic, start a new conversation, the memory you imported comes with you.
 - **Secrets** found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed by
   name with their value hidden. Nothing is imported unless you tick it. A key of OpenAI,
-  Anthropic, Gemini, DeepSeek, Mistral or OpenRouter can become one of your **model providers**.
+  Anthropic, Gemini, DeepSeek, Mistral, OpenRouter, Groq, xAI and the other services named after
+  their variable can become one of your **model providers**.
   A Telegram, Discord or Slack bot token is not used as a bot: Bragnan reaches you through this
   server's own bot once you link your chat in **My Bragnan → Chats**.
 - **Sign-ins to a subscription** (Claude Code's login, Hermes Agent's `auth.json`, OpenClaw's
