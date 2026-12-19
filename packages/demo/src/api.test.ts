@@ -302,7 +302,9 @@ describe("every write of the API", () => {
     const id = named === null || named.has(kind(schema)) ? ID : OTHER;
     for (const [k, p] of Object.entries(properties)) {
       if (typeof item[k] === "object" && item[k] !== null) item[k] = sample(p, named);
-      else if (typeof item[k] === "string" && /(^|_)id$|^name$|^profile$|^checksum$/.test(k)) item[k] = id;
+      else if (typeof item[k] !== "string" || !/(^|_)id$|^name$|^profile$|^checksum$/.test(k)) continue;
+      // A name from a fixed list stays one of them.
+      else if (contract.problem(p, id) === null) item[k] = id;
     }
     return item;
   };
