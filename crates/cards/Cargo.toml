@@ -1,0 +1,41 @@
+[package]
+name = "bragnan-cards"
+description = "Virtual cards (ADR-0079): connectors to the card issuers a person may use, behind one interface."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-net.workspace = true
+# RSA keys and signatures (bunq), Ed25519 signatures (Revolut Business), randomness.
+aws-lc-rs.workspace = true
+base64.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+axum = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[dev-dependencies]
+axum.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[features]
+# A stand-in for every issuer's API, for this crate's and other crates' tests.
+testing = ["dep:axum", "dep:tokio"]
+
+[[example]]
+name = "stand_in"
+required-features = ["testing"]

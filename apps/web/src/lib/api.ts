@@ -533,6 +533,89 @@ export function usePurchases() {
   });
 }
 
+// ── Card issuers and virtual cards (ADR-0079) ───────────────────────────────
+
+export type CardIssuer = Schemas["CardIssuer"];
+export type CardIssuerEntry = Schemas["CardIssuerEntry"];
+export type IssuedCard = Schemas["IssuedCard"];
+
+/** The issuers Bragnan can make cards at: fixed with the version. */
+export function useCardIssuerCatalog() {
+  return useQuery({
+    queryKey: ["vault", "card-issuers", "catalog"],
+    queryFn: () => unwrap(api.GET("/api/v1/card-issuers/catalog")),
+    staleTime: Infinity,
+  });
+}
+
+export function useCardIssuers() {
+  return useQuery({
+    queryKey: ["vault", "card-issuers"],
+    queryFn: () => unwrap(api.GET("/api/v1/card-issuers")),
+  });
+}
+
+export function useConnectCardIssuer() {
+  return useVaultMutation((body: Schemas["ConnectCardIssuer"]) =>
+    unwrap(api.POST("/api/v1/card-issuers", { body })),
+  );
+}
+
+export function useUpdateCardIssuer() {
+  return useVaultMutation(({ id, body }: { id: string; body: Schemas["UpdateCardIssuer"] }) =>
+    unwrap(api.PUT("/api/v1/card-issuers/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useCheckCardIssuer() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.POST("/api/v1/card-issuers/{id}/check", { params: { path: { id } } })),
+  );
+}
+
+export function useDefaultCardIssuer() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.POST("/api/v1/card-issuers/{id}/default", { params: { path: { id } } })),
+  );
+}
+
+/** Where to send the browser to allow Bragnan at the issuer (OAuth). */
+export function useSignInCardIssuer() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/card-issuers/{id}/sign-in", { params: { path: { id } } })),
+  });
+}
+
+/** The billing details kept on a connection, to edit them. */
+export function useCardIssuerBilling(id: string | null) {
+  return useQuery({
+    queryKey: ["vault", "card-issuers", id, "billing"],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/card-issuers/{id}/billing", { params: { path: { id: id ?? "" } } })),
+    enabled: id !== null,
+  });
+}
+
+export function useDisconnectCardIssuer() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/card-issuers/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useIssuedCards() {
+  return useQuery({
+    queryKey: ["vault", "issued-cards"],
+    queryFn: () => unwrap(api.GET("/api/v1/issued-cards")),
+  });
+}
+
+export function useCloseIssuedCard() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.POST("/api/v1/issued-cards/{id}/close", { params: { path: { id } } })),
+  );
+}
+
 // ── Connected password managers (ADR-0048) ──────────────────────────────────
 
 export type VaultSource = Schemas["VaultSource"];

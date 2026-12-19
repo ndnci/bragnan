@@ -2871,7 +2871,6 @@
       "open": "Achats",
       "rulesTitle": "Règles d’achat",
       "rulesHelp": "L’assistant vous demande avant chaque paiement, sauf ceux qu’une règle ici permet : sur le site d’une boutique, jusqu’à un montant, éventuellement pour un produit, sous un plafond mensuel et jusqu’à une date. La page doit afficher le montant payé. La confirmation de votre banque (3-D Secure) vous revient toujours.",
-      "virtualCard": "Utilisez une carte virtuelle avec un plafond pour les achats de l’assistant, et des règles aussi étroites que nécessaire.",
       "noRules": "Aucune règle : chaque paiement vous est demandé.",
       "ruleLine": "{merchant} : jusqu’à {amount} {currency}",
       "product": "seulement « {product} »",
@@ -2959,6 +2958,149 @@
         },
         "noLimit": "Aucune limite",
         "save": "Enregistrer les limites"
+      }
+    },
+    "issuers": {
+      "title": "Cartes virtuelles",
+      "help": "Connectez votre émetteur de cartes et l’assistant paie avec une carte créée pour chaque achat : limitée à son montant, valable pour cet achat seulement et fermée ensuite. Bragnan ne garde jamais le numéro de la carte ; il est lu chez l’émetteur au moment de remplir le paiement. Chaque carte vous est demandée, sauf si une règle d’achat couvre la boutique et le montant.",
+      "none": "Aucun émetteur de cartes connecté : l’assistant paie avec vos cartes enregistrées.",
+      "connect": "Connecter un émetteur",
+      "connectedList": "Émetteurs de cartes connectés",
+      "connected": "Émetteur de cartes connecté.",
+      "editTitle": "Modifier {name}",
+      "editHelp": "Un champ laissé vide garde ce qui est enregistré. De nouveaux identifiants sont vérifiés auprès de l’émetteur.",
+      "status": {
+        "active": "Prêt",
+        "sign_in": "À autoriser",
+        "failed": "Ne fonctionne pas"
+      },
+      "statusInfo": {
+        "active": "L’émetteur a répondu : l’assistant peut y créer des cartes.",
+        "sign_in": "Autorisez Bragnan sur le site de l’émetteur pour terminer la connexion.",
+        "failed": "L’émetteur a refusé les identifiants ou n’a pas répondu : aucune carte n’y est créée."
+      },
+      "sandbox": "Bac à sable",
+      "sandboxInfo": "L’environnement de test de l’émetteur : ses cartes ne paient rien.",
+      "live": "Réel",
+      "environment": "Environnement",
+      "default": "Par défaut",
+      "defaultInfo": "L’émetteur chez qui l’assistant crée les cartes.",
+      "allow": "Autoriser chez {name}",
+      "check": "Vérifier",
+      "checked": "L’émetteur a répondu.",
+      "makeDefault": "Par défaut",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "disconnect": "Déconnecter",
+      "confirmDisconnect": "Déconnecter {name} ? Ses cartes ouvertes sont d’abord fermées, et ses cartes quittent cette liste.",
+      "errors": {
+        "unauthorized": "L’émetteur a refusé ces identifiants.",
+        "forbidden": "Ces identifiants ne peuvent pas créer de cartes : vérifiez leurs permissions chez l’émetteur.",
+        "rejected": "L’émetteur a refusé la demande.",
+        "not_found": "L’émetteur ne connaît pas ce compte ou ce titulaire.",
+        "rate_limited": "L’émetteur demande de ralentir. Réessayez dans quelques minutes.",
+        "denied": "La carte n’a pas été approuvée dans l’application de l’émetteur.",
+        "unsupported": "Cet émetteur ne sait pas faire cela.",
+        "invalid_credentials": "Un identifiant n’a pas la forme donnée par l’émetteur.",
+        "not_allowed": "L’adresse de cet émetteur n’est pas joignable depuis cette instance.",
+        "unreachable": "L’émetteur n’a pas répondu. Réessayez plus tard.",
+        "invalid_response": "L’émetteur a répondu quelque chose que Bragnan ne comprend pas.",
+        "unchecked": "Pas encore vérifié.",
+        "not_kept": "La carte n’a pas pu être gardée dans le coffre : elle est en cours de fermeture.",
+        "failed": "Cela n’a pas fonctionné."
+      },
+      "cards": {
+        "title": "Cartes créées",
+        "line": "{amount} {currency} sur {merchant}",
+        "ending": "se terminant par {last4}",
+        "closesAt": "fermée à {time}",
+        "closeRetry": "pas encore fermée : nouvel essai bientôt",
+        "close": "Fermer",
+        "closeOne": "Fermer la carte pour {merchant}",
+        "state": {
+          "approval": "À approuver",
+          "active": "Ouverte",
+          "frozen": "Gelée",
+          "closed": "Fermée",
+          "failed": "Non créée"
+        },
+        "stateInfo": {
+          "approval": "Approuvez la carte dans l’application de votre émetteur : l’assistant l’attend.",
+          "active": "Utilisable pour cet achat. Elle se ferme après la demande, au plus tard une heure après sa création.",
+          "frozen": "Arrêtée chez l’émetteur : aucun paiement ne passe.",
+          "closed": "Fermée chez l’émetteur : aucun paiement ne passe.",
+          "failed": "L’émetteur n’a pas créé la carte."
+        }
+      },
+      "capability": {
+        "fills": "Remplie par l’assistant",
+        "fillsInfo": "L’émetteur donne le numéro à Bragnan au moment du paiement : l’assistant le remplit.",
+        "personFills": "Remplie par vous",
+        "personFillsInfo": "L’émetteur ne donne jamais les numéros de carte à un serveur : l’assistant vous passe la main et vous remplissez la carte depuis l’application de l’émetteur.",
+        "singleUse": "Usage unique",
+        "singleUseInfo": "La carte s’arrête après un paiement, quoi qu’il arrive.",
+        "approval": "Approuvée dans l’app",
+        "approvalInfo": "Vous approuvez chaque nouvelle carte dans l’application de l’émetteur avant qu’elle fonctionne.",
+        "sandbox": "Bac à sable",
+        "sandboxInfo": "L’émetteur a un environnement de test, pour essayer sans payer."
+      },
+      "fields": {
+        "api_key": "Clé d’API",
+        "holder": "E-mail du titulaire",
+        "signing_key": "Clé de signature des requêtes",
+        "client_id": "ID client",
+        "client_secret": "Secret client",
+        "staging_token": "Jeton du bac à sable",
+        "secret_key": "Clé secrète",
+        "cardholder": "ID du titulaire",
+        "cardholder_id": "ID du titulaire"
+      },
+      "fieldHelp": {
+        "revolut": {
+          "holder": "L’e-mail du membre de l’équipe pour qui les cartes sont créées.",
+          "signing_key": "Seulement si votre clé d’API exige des requêtes signées : la clé privée en PEM."
+        },
+        "stripe": {
+          "cardholder": "Le titulaire Issuing à qui appartiennent les cartes (ich_…)."
+        },
+        "airwallex": {
+          "cardholder_id": "Le titulaire à qui appartiennent les cartes."
+        },
+        "qonto": {
+          "staging_token": "Donné avec votre bac à sable dans le portail développeur de Qonto."
+        }
+      },
+      "keepSaved": "Enregistré : laissez vide pour le garder",
+      "billingTitle": "Coordonnées de facturation",
+      "billingHelp": "Ce qu’un paiement peut demander avec la carte. Gardées chiffrées avec les identifiants ; toutes facultatives.",
+      "billing": {
+        "holder": "Nom sur la carte",
+        "address_line1": "Adresse",
+        "address_line2": "Adresse, ligne 2",
+        "postal_code": "Code postal",
+        "city": "Ville",
+        "region": "Région ou État",
+        "country": "Pays (deux lettres)"
+      },
+      "issuer": "Émetteur",
+      "issuerPlaceholder": "Tapez pour chercher",
+      "noIssuerFound": "Aucun émetteur de ce nom",
+      "where": "Où : {regions} · Cartes en {currencies}",
+      "businessOnly": "Pour les comptes professionnels seulement : ne l’utilisez pas pour des dépenses personnelles.",
+      "personFillsHelp": "Cet émetteur ne donne jamais les numéros de carte à Bragnan : au paiement, l’assistant vous passe la main et vous remplissez la carte depuis l’application de l’émetteur.",
+      "getCredentials": "Obtenir des identifiants chez {name}",
+      "docs": "Documentation de l’API",
+      "label": "Nom",
+      "labelHelp": "Comment il apparaît dans Bragnan.",
+      "signInNext": "Ensuite, {name} vous demande d’autoriser Bragnan sur son propre site.",
+      "continue": "Continuer",
+      "connectButton": "Connecter",
+      "virtualItem": "carte virtuelle, se ferme d’elle-même",
+      "outcome": {
+        "connected": "Émetteur de cartes connecté.",
+        "cancelled": "La connexion de l’émetteur de cartes a été annulée.",
+        "expired": "Ce lien a expiré : autorisez à nouveau l’émetteur de cartes depuis le coffre.",
+        "failed": "L’émetteur de cartes n’a pas pu être connecté."
       }
     },
     "badgesInfo": {

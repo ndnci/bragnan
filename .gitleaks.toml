@@ -20,3 +20,8 @@ condition = "AND"
 paths = ['''^docs/architecture/adr/0057-imports-over-ssh\.md$''']
 regexTarget = "line"
 regexes = ['''curve25519 key exchange''']
+
+[[allowlists]]
+description = "A PEM frame around a format placeholder: the key is made by the test when it runs"
+regexTarget = "match"
+regexes = ['''-----BEGIN [A-Z ]*PRIVATE KEY-----\\n\{\}\\n''']

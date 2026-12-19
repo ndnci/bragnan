@@ -6,6 +6,8 @@
 //! - [`store`] persists ciphertext only, under RLS (owner + explicit shares).
 //! - [`rewrap::Rewrap`] is the background job that moves DEKs to the current master key version.
 //! - [`sources`] connects password managers: items listed in Bragnan, values read at use (ADR-0048).
+//! - [`issuers`] and [`issued`]: card issuers a person connects, and the virtual cards made there for
+//!   one purchase, their numbers read from the issuer at use (ADR-0079).
 //!
 //! Bragnan is not zero-knowledge: the server can decrypt to act for its users. Plaintext is returned in
 //! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
@@ -15,6 +17,8 @@ pub mod cards;
 pub mod created;
 pub mod crypto;
 pub mod generate;
+pub mod issued;
+pub mod issuers;
 pub mod items;
 pub mod keyring;
 pub mod live;

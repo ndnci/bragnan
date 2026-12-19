@@ -2871,7 +2871,6 @@
       "open": "Acquisti",
       "rulesTitle": "Regole di acquisto",
       "rulesHelp": "L’assistente ti chiede prima di ogni pagamento, tranne quelli consentiti da una regola qui: sul sito di un negozio, fino a un importo, facoltativamente per un prodotto, sotto un tetto mensile e fino a una data. La pagina deve mostrare l’importo pagato. La conferma della tua banca (3-D Secure) torna sempre a te.",
-      "virtualCard": "Usa una carta virtuale con limite di spesa per gli acquisti dell’assistente, e regole strette quanto serve.",
       "noRules": "Nessuna regola: ogni pagamento ti viene chiesto.",
       "ruleLine": "{merchant}: fino a {amount} {currency}",
       "product": "solo «{product}»",
@@ -2959,6 +2958,149 @@
         },
         "noLimit": "Nessun limite",
         "save": "Salva i limiti"
+      }
+    },
+    "issuers": {
+      "title": "Carte virtuali",
+      "help": "Collega il tuo emittente di carte e l’assistente paga con una carta creata per ogni acquisto: limitata al suo importo, valida solo per quell’acquisto e chiusa dopo. Bragnan non conserva mai il numero della carta; viene letto dall’emittente quando si compila il pagamento. Ogni carta ti viene chiesta, a meno che una regola d’acquisto copra il negozio e l’importo.",
+      "none": "Nessun emittente di carte collegato: l’assistente paga con le tue carte salvate.",
+      "connect": "Collega un emittente",
+      "connectedList": "Emittenti di carte collegati",
+      "connected": "Emittente di carte collegato.",
+      "editTitle": "Modifica {name}",
+      "editHelp": "Un campo lasciato vuoto conserva quanto salvato. Le nuove credenziali vengono verificate con l’emittente.",
+      "status": {
+        "active": "Pronto",
+        "sign_in": "Da autorizzare",
+        "failed": "Non funziona"
+      },
+      "statusInfo": {
+        "active": "L’emittente ha risposto: l’assistente può crearvi carte.",
+        "sign_in": "Autorizza Bragnan sul sito dell’emittente per completare il collegamento.",
+        "failed": "L’emittente ha rifiutato le credenziali o non ha risposto: lì non viene creata nessuna carta."
+      },
+      "sandbox": "Sandbox",
+      "sandboxInfo": "L’ambiente di prova dell’emittente: le sue carte non pagano nulla.",
+      "live": "Reale",
+      "environment": "Ambiente",
+      "default": "Predefinito",
+      "defaultInfo": "L’emittente presso cui l’assistente crea le carte.",
+      "allow": "Autorizza su {name}",
+      "check": "Verifica",
+      "checked": "L’emittente ha risposto.",
+      "makeDefault": "Rendi predefinito",
+      "edit": "Modifica",
+      "save": "Salva",
+      "disconnect": "Scollega",
+      "confirmDisconnect": "Scollegare {name}? Le sue carte aperte vengono prima chiuse e le sue carte escono da questo elenco.",
+      "errors": {
+        "unauthorized": "L’emittente ha rifiutato queste credenziali.",
+        "forbidden": "Queste credenziali non possono creare carte: controlla i loro permessi presso l’emittente.",
+        "rejected": "L’emittente ha rifiutato la richiesta.",
+        "not_found": "L’emittente non conosce questo conto o questo titolare.",
+        "rate_limited": "L’emittente chiede di rallentare. Riprova tra qualche minuto.",
+        "denied": "La carta non è stata approvata nell’app dell’emittente.",
+        "unsupported": "Questo emittente non può farlo.",
+        "invalid_credentials": "Una credenziale non ha la forma data dall’emittente.",
+        "not_allowed": "L’indirizzo di questo emittente non è raggiungibile da questa istanza.",
+        "unreachable": "L’emittente non ha risposto. Riprova più tardi.",
+        "invalid_response": "L’emittente ha risposto qualcosa che Bragnan non capisce.",
+        "unchecked": "Non ancora verificato.",
+        "not_kept": "La carta non è stata conservata nella cassaforte: è in chiusura.",
+        "failed": "Non ha funzionato."
+      },
+      "cards": {
+        "title": "Carte create",
+        "line": "{amount} {currency} su {merchant}",
+        "ending": "che termina con {last4}",
+        "closesAt": "si chiude alle {time}",
+        "closeRetry": "non ancora chiusa: nuovo tentativo a breve",
+        "close": "Chiudi",
+        "closeOne": "Chiudi la carta per {merchant}",
+        "state": {
+          "approval": "Da approvare",
+          "active": "Aperta",
+          "frozen": "Congelata",
+          "closed": "Chiusa",
+          "failed": "Non creata"
+        },
+        "stateInfo": {
+          "approval": "Approva la carta nell’app del tuo emittente: l’assistente la aspetta.",
+          "active": "Utilizzabile per questo acquisto. Si chiude dopo la richiesta, al più tardi un’ora dopo la creazione.",
+          "frozen": "Fermata presso l’emittente: nessun pagamento passa.",
+          "closed": "Chiusa presso l’emittente: nessun pagamento passa.",
+          "failed": "L’emittente non ha creato la carta."
+        }
+      },
+      "capability": {
+        "fills": "Compilata dall’assistente",
+        "fillsInfo": "L’emittente dà il numero a Bragnan al momento del pagamento: l’assistente lo compila.",
+        "personFills": "Compilata da te",
+        "personFillsInfo": "L’emittente non dà mai i numeri di carta a un server: l’assistente ti passa il pagamento e compili la carta dall’app dell’emittente.",
+        "singleUse": "Monouso",
+        "singleUseInfo": "La carta smette di funzionare dopo un pagamento, qualunque cosa accada.",
+        "approval": "Approvata nell’app",
+        "approvalInfo": "Approvi ogni nuova carta nell’app dell’emittente prima che funzioni.",
+        "sandbox": "Sandbox",
+        "sandboxInfo": "L’emittente ha un ambiente di prova, per provare senza pagare."
+      },
+      "fields": {
+        "api_key": "Chiave API",
+        "holder": "Email del titolare",
+        "signing_key": "Chiave di firma delle richieste",
+        "client_id": "ID client",
+        "client_secret": "Segreto client",
+        "staging_token": "Token della sandbox",
+        "secret_key": "Chiave segreta",
+        "cardholder": "ID del titolare",
+        "cardholder_id": "ID del titolare"
+      },
+      "fieldHelp": {
+        "revolut": {
+          "holder": "L’email del membro del team per cui vengono create le carte.",
+          "signing_key": "Solo se la tua chiave API richiede richieste firmate: la chiave privata in PEM."
+        },
+        "stripe": {
+          "cardholder": "Il titolare Issuing a cui appartengono le carte (ich_…)."
+        },
+        "airwallex": {
+          "cardholder_id": "Il titolare a cui appartengono le carte."
+        },
+        "qonto": {
+          "staging_token": "Fornito con la tua sandbox nel portale sviluppatori di Qonto."
+        }
+      },
+      "keepSaved": "Salvato: lascia vuoto per mantenerlo",
+      "billingTitle": "Dati di fatturazione",
+      "billingHelp": "Ciò che un pagamento può chiedere con la carta. Conservati cifrati con le credenziali; tutti facoltativi.",
+      "billing": {
+        "holder": "Nome sulla carta",
+        "address_line1": "Indirizzo",
+        "address_line2": "Indirizzo, riga 2",
+        "postal_code": "CAP",
+        "city": "Città",
+        "region": "Regione o stato",
+        "country": "Paese (due lettere)"
+      },
+      "issuer": "Emittente",
+      "issuerPlaceholder": "Digita per cercare",
+      "noIssuerFound": "Nessun emittente con questo nome",
+      "where": "Dove: {regions} · Carte in {currencies}",
+      "businessOnly": "Solo per conti aziendali: non usarlo per spese personali.",
+      "personFillsHelp": "Questo emittente non dà mai i numeri di carta a Bragnan: al pagamento, l’assistente ti passa il controllo e compili la carta dall’app dell’emittente.",
+      "getCredentials": "Ottieni le credenziali su {name}",
+      "docs": "Documentazione dell’API",
+      "label": "Nome",
+      "labelHelp": "Come appare in Bragnan.",
+      "signInNext": "Poi {name} ti chiede di autorizzare Bragnan sul suo sito.",
+      "continue": "Continua",
+      "connectButton": "Collega",
+      "virtualItem": "carta virtuale, si chiude da sola",
+      "outcome": {
+        "connected": "Emittente di carte collegato.",
+        "cancelled": "Il collegamento dell’emittente di carte è stato annullato.",
+        "expired": "Questo link è scaduto: autorizza di nuovo l’emittente di carte dalla cassaforte.",
+        "failed": "Non è stato possibile collegare l’emittente di carte."
       }
     },
     "badgesInfo": {

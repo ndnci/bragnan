@@ -12,6 +12,7 @@ adrs
 agentskills
 ahosts
 AILABS
+Airwallex
 AKIA
 AKIAIOSFODNN
 AKIDEXAMPLE
@@ -49,6 +50,7 @@ browserbar
 browserbottom
 browserdots
 BTBZ
+bunq
 BYDAY
 BYHOUR
 BYMINUTE
@@ -261,6 +263,7 @@ MKCOL
 mmin
 MMYY
 modalhead
+Monzo
 mountinfo
 MPLBACKEND
 MPLCONFIGDIR
@@ -308,6 +311,7 @@ onedrive
 oneline
 onepassword
 oneshot
+onhold
 onmicrosoft
 openclaw
 opendocument
@@ -343,6 +347,7 @@ pymodule
 PYTHONDONTWRITEBYTECODE
 pythonhosted
 PYTHONSTARTUP
+Qonto
 quicktime
 QUJD
 Qulcy

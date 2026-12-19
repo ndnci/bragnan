@@ -2871,7 +2871,6 @@
       "open": "Käufe",
       "rulesTitle": "Kaufregeln",
       "rulesHelp": "Der Assistent fragt dich vor jeder Zahlung, außer bei denen, die eine Regel hier erlaubt: auf der Website eines Shops, bis zu einem Betrag, optional für ein Produkt, unter einem Monatslimit und bis zu einem Datum. Die Seite muss den gezahlten Betrag zeigen. Die Bestätigung deiner Bank (3-D Secure) bleibt immer bei dir.",
-      "virtualCard": "Nutze für die Käufe des Assistenten eine virtuelle Karte mit Ausgabelimit und so enge Regeln wie nötig.",
       "noRules": "Keine Regel: Jede Zahlung wird erfragt.",
       "ruleLine": "{merchant}: bis zu {amount} {currency}",
       "product": "nur „{product}“",
@@ -2959,6 +2958,149 @@
         },
         "noLimit": "Kein Limit",
         "save": "Limits speichern"
+      }
+    },
+    "issuers": {
+      "title": "Virtuelle Karten",
+      "help": "Verbinde deinen Kartenaussteller und der Assistent zahlt mit einer Karte, die für jeden Kauf erstellt wird: auf dessen Betrag begrenzt, nur für diesen Kauf gültig und danach geschlossen. Bragnan speichert die Kartennummer nie; sie wird beim Ausfüllen der Zahlung beim Aussteller gelesen. Jede Karte wird dir vorgelegt, außer eine Kaufregel deckt den Shop und den Betrag ab.",
+      "none": "Kein Kartenaussteller verbunden: Der Assistent zahlt mit deinen gespeicherten Karten.",
+      "connect": "Aussteller verbinden",
+      "connectedList": "Verbundene Kartenaussteller",
+      "connected": "Kartenaussteller verbunden.",
+      "editTitle": "{name} bearbeiten",
+      "editHelp": "Ein leeres Feld behält den gespeicherten Wert. Neue Zugangsdaten werden beim Aussteller geprüft.",
+      "status": {
+        "active": "Bereit",
+        "sign_in": "Zu erlauben",
+        "failed": "Funktioniert nicht"
+      },
+      "statusInfo": {
+        "active": "Der Aussteller hat geantwortet: Der Assistent kann dort Karten erstellen.",
+        "sign_in": "Erlaube Bragnan auf der Website des Ausstellers, um die Verbindung abzuschließen.",
+        "failed": "Der Aussteller hat die Zugangsdaten abgelehnt oder nicht geantwortet: Dort wird keine Karte erstellt."
+      },
+      "sandbox": "Sandbox",
+      "sandboxInfo": "Die Testumgebung des Ausstellers: Ihre Karten zahlen nichts.",
+      "live": "Live",
+      "environment": "Umgebung",
+      "default": "Standard",
+      "defaultInfo": "Der Aussteller, bei dem der Assistent Karten erstellt.",
+      "allow": "Bei {name} erlauben",
+      "check": "Prüfen",
+      "checked": "Der Aussteller hat geantwortet.",
+      "makeDefault": "Als Standard",
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "disconnect": "Trennen",
+      "confirmDisconnect": "{name} trennen? Offene Karten werden zuerst geschlossen, und seine Karten verschwinden aus dieser Liste.",
+      "errors": {
+        "unauthorized": "Der Aussteller hat diese Zugangsdaten abgelehnt.",
+        "forbidden": "Diese Zugangsdaten dürfen keine Karten erstellen: Prüfe ihre Berechtigungen beim Aussteller.",
+        "rejected": "Der Aussteller hat die Anfrage abgelehnt.",
+        "not_found": "Der Aussteller kennt dieses Konto oder diesen Karteninhaber nicht.",
+        "rate_limited": "Der Aussteller bittet um weniger Anfragen. Versuche es in ein paar Minuten erneut.",
+        "denied": "Die Karte wurde in der App des Ausstellers nicht bestätigt.",
+        "unsupported": "Dieser Aussteller kann das nicht.",
+        "invalid_credentials": "Eine Angabe hat nicht die Form, die der Aussteller vorgibt.",
+        "not_allowed": "Die Adresse dieses Ausstellers ist von dieser Instanz aus nicht erreichbar.",
+        "unreachable": "Der Aussteller hat nicht geantwortet. Versuche es später erneut.",
+        "invalid_response": "Der Aussteller hat etwas geantwortet, das Bragnan nicht versteht.",
+        "unchecked": "Noch nicht geprüft.",
+        "not_kept": "Die Karte konnte nicht im Tresor abgelegt werden: Sie wird geschlossen.",
+        "failed": "Das hat nicht geklappt."
+      },
+      "cards": {
+        "title": "Erstellte Karten",
+        "line": "{amount} {currency} bei {merchant}",
+        "ending": "endet auf {last4}",
+        "closesAt": "schließt um {time}",
+        "closeRetry": "noch nicht geschlossen: neuer Versuch in Kürze",
+        "close": "Schließen",
+        "closeOne": "Karte für {merchant} schließen",
+        "state": {
+          "approval": "Zu bestätigen",
+          "active": "Offen",
+          "frozen": "Eingefroren",
+          "closed": "Geschlossen",
+          "failed": "Nicht erstellt"
+        },
+        "stateInfo": {
+          "approval": "Bestätige die Karte in der App deines Ausstellers: Der Assistent wartet darauf.",
+          "active": "Für diesen Kauf nutzbar. Sie schließt nach der Anfrage, spätestens eine Stunde nach ihrer Erstellung.",
+          "frozen": "Beim Aussteller gestoppt: Keine Zahlung geht durch.",
+          "closed": "Beim Aussteller geschlossen: Keine Zahlung geht durch.",
+          "failed": "Der Aussteller hat die Karte nicht erstellt."
+        }
+      },
+      "capability": {
+        "fills": "Vom Assistenten ausgefüllt",
+        "fillsInfo": "Der Aussteller gibt Bragnan die Nummer im Moment der Zahlung: Der Assistent füllt sie aus.",
+        "personFills": "Von dir ausgefüllt",
+        "personFillsInfo": "Der Aussteller gibt Kartennummern nie an einen Server: Der Assistent übergibt dir die Zahlung und du füllst die Karte aus der App des Ausstellers aus.",
+        "singleUse": "Einmalig",
+        "singleUseInfo": "Die Karte endet nach einer Zahlung, was auch passiert.",
+        "approval": "In der App bestätigt",
+        "approvalInfo": "Du bestätigst jede neue Karte in der App des Ausstellers, bevor sie funktioniert.",
+        "sandbox": "Sandbox",
+        "sandboxInfo": "Der Aussteller hat eine Testumgebung, um es ohne Zahlung auszuprobieren."
+      },
+      "fields": {
+        "api_key": "API-Schlüssel",
+        "holder": "E-Mail des Karteninhabers",
+        "signing_key": "Schlüssel zum Signieren der Anfragen",
+        "client_id": "Client-ID",
+        "client_secret": "Client-Secret",
+        "staging_token": "Sandbox-Token",
+        "secret_key": "Geheimer Schlüssel",
+        "cardholder": "Karteninhaber-ID",
+        "cardholder_id": "Karteninhaber-ID"
+      },
+      "fieldHelp": {
+        "revolut": {
+          "holder": "Die E-Mail des Teammitglieds, für das die Karten erstellt werden.",
+          "signing_key": "Nur wenn dein API-Schlüssel signierte Anfragen verlangt: der private Schlüssel als PEM."
+        },
+        "stripe": {
+          "cardholder": "Der Issuing-Karteninhaber, dem die Karten gehören (ich_…)."
+        },
+        "airwallex": {
+          "cardholder_id": "Der Karteninhaber, dem die Karten gehören."
+        },
+        "qonto": {
+          "staging_token": "Kommt mit deiner Sandbox im Entwicklerportal von Qonto."
+        }
+      },
+      "keepSaved": "Gespeichert: leer lassen, um es zu behalten",
+      "billingTitle": "Rechnungsangaben",
+      "billingHelp": "Was eine Zahlung mit der Karte abfragen kann. Verschlüsselt mit den Zugangsdaten gespeichert; alles optional.",
+      "billing": {
+        "holder": "Name auf der Karte",
+        "address_line1": "Adresse",
+        "address_line2": "Adresse, Zeile 2",
+        "postal_code": "Postleitzahl",
+        "city": "Ort",
+        "region": "Region oder Bundesland",
+        "country": "Land (zwei Buchstaben)"
+      },
+      "issuer": "Aussteller",
+      "issuerPlaceholder": "Zum Suchen tippen",
+      "noIssuerFound": "Kein solcher Aussteller",
+      "where": "Wo: {regions} · Karten in {currencies}",
+      "businessOnly": "Nur für Geschäftskonten: Nutze es nicht für private Ausgaben.",
+      "personFillsHelp": "Dieser Aussteller gibt Kartennummern nie an Bragnan: Bei der Zahlung übergibt der Assistent an dich und du füllst die Karte aus der App des Ausstellers aus.",
+      "getCredentials": "Zugangsdaten bei {name} holen",
+      "docs": "API-Dokumentation",
+      "label": "Name",
+      "labelHelp": "Wie er in Bragnan angezeigt wird.",
+      "signInNext": "Danach bittet dich {name}, Bragnan auf seiner eigenen Website zu erlauben.",
+      "continue": "Weiter",
+      "connectButton": "Verbinden",
+      "virtualItem": "virtuelle Karte, schließt von selbst",
+      "outcome": {
+        "connected": "Kartenaussteller verbunden.",
+        "cancelled": "Das Verbinden des Kartenausstellers wurde abgebrochen.",
+        "expired": "Dieser Link ist abgelaufen: Erlaube den Kartenaussteller erneut im Tresor.",
+        "failed": "Der Kartenaussteller konnte nicht verbunden werden."
       }
     },
     "badgesInfo": {

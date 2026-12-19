@@ -186,6 +186,9 @@ pub struct Config {
     pub mobile_push: Option<MobilePushConfig>,
     /// Where the services of subscriptions people already pay for are (ADR-0070).
     pub subscriptions: SubscriptionsConfig,
+    /// Every card issuer at one stand-in, `{url}/{issuer}` (`BRAGNAN_CARD_ISSUERS_URL`, ADR-0079):
+    /// tests and local trials only, refused in production.
+    pub card_issuers_url: Option<String>,
 }
 
 /// The services behind "use a subscription you already have" (ADR-0070). Always the real ones in
@@ -688,6 +691,10 @@ impl Config {
             value => value,
         })?;
         let mobile_push = mobile_push_from(&get, mode)?;
+        let card_issuers_url = match get("BRAGNAN_CARD_ISSUERS_URL").filter(|v| !v.trim().is_empty()) {
+            Some(_) => Some(subscription_url_from(&get, "BRAGNAN_CARD_ISSUERS_URL", "", mode)?),
+            None => None,
+        };
         let subscriptions = SubscriptionsConfig {
             chatgpt_issuer: subscription_url_from(&get, "BRAGNAN_CHATGPT_ISSUER", CHATGPT_ISSUER, mode)?,
             chatgpt_api_url: subscription_url_from(&get, "BRAGNAN_CHATGPT_API_URL", CHATGPT_API_URL, mode)?,
@@ -836,6 +843,7 @@ impl Config {
             voice,
             mobile_push,
             subscriptions,
+            card_issuers_url,
         })
     }
 
@@ -1936,6 +1944,15 @@ mod tests {
             ])
             .is_err()
         );
+        // Card issuers (ADR-0079): at the real issuers unless a test moves them all to a stand-in.
+        assert_eq!(c.card_issuers_url, None);
+        assert!(cfg(&[("BRAGNAN_CARD_ISSUERS_URL", "https://issuers.example.org")]).is_err());
+        let c = cfg(&[
+            ("BRAGNAN_MODE", "test"),
+            ("BRAGNAN_CARD_ISSUERS_URL", "http://127.0.0.1:9003/"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.card_issuers_url.as_deref(), Some("http://127.0.0.1:9003"));
     }
 
     #[test]

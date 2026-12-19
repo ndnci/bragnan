@@ -28,7 +28,7 @@ import { Avatar, type AvatarLook } from "../../Avatar";
 import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
-import { kindFields } from "./kinds";
+import { kindFields, VIRTUAL_CARD_TAG } from "./kinds";
 
 /** Copies text, telling the person whether it worked (the browser may refuse). */
 function useCopy() {
@@ -80,6 +80,8 @@ export function ItemDetail({
   const owner = !item.shared_with_me;
   // Read from a connected password manager (ADR-0048): changed there, not here.
   const linked = item.source_id != null;
+  // A virtual card (ADR-0079) is made and closed by Bragnan: closed from Payments, never edited.
+  const virtual = item.kind === "card" && item.tags.includes(VIRTUAL_CARD_TAG);
   const fields = item.managed ? [] : (kindFields[item.kind as VaultKind] ?? []);
 
   const copy = (key: string) =>
@@ -104,6 +106,7 @@ export function ItemDetail({
             <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>
             {item.shared_with_me && <span>· {t("sharedBy", { name: item.owner_name ?? "?" })}</span>}
             {linked && <span>· {t("sources.from", { name: item.source_name ?? "?" })}</span>}
+            {virtual && <span>· {t("issuers.virtualItem")}</span>}
             {item.last_used_at && <span>· {t("lastUsed", { when: ago(item.last_used_at) })}</span>}
           </p>
           {item.url && (
@@ -127,7 +130,7 @@ export function ItemDetail({
             </div>
           )}
         </div>
-        {owner && !item.managed && !linked && (
+        {owner && !item.managed && !linked && !virtual && (
           <div className="flex gap-2">
             <Button
               size="xs"
@@ -255,7 +258,9 @@ export function ItemDetail({
       )}
 
       {linked && <p className="m-0 text-xs text-muted">{t("sources.readOnly")}</p>}
-      {owner && !item.managed && !linked && <Shares id={id} shares={shares} candidates={candidates} />}
+      {owner && !item.managed && !linked && !virtual && (
+        <Shares id={id} shares={shares} candidates={candidates} />
+      )}
 
       <Card
         id="vault-history"

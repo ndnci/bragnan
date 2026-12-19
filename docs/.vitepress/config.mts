@@ -43,6 +43,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Your own domain", link: "/guide/domains" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
         { text: "A tour of the features", link: "/guide/features" },
+        { text: "Virtual cards", link: "/guide/virtual-cards" },
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },
         { text: "Calendars", link: "/guide/calendars" },
         { text: "Bragnan for a team", link: "/guide/team" },

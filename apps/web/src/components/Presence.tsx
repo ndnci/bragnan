@@ -244,6 +244,22 @@ export function Presence() {
     });
   }, [me.data, t]);
 
+  // Back from allowing a card issuer (ADR-0079): `#card-issuer=…`.
+  useEffect(() => {
+    if (!me.data) return;
+    const outcome = new URLSearchParams(window.location.hash.slice(1)).get("card-issuer");
+    if (!outcome) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    useUi.getState().openVaultPayments();
+    const connected = outcome === "connected";
+    const key = `vault.issuers.outcome.${outcome}`;
+    notifications.show({
+      message: t.has(key) ? t(key) : t("vault.issuers.outcome.failed"),
+      color: connected ? "accent" : "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+  }, [me.data, t]);
+
   // Offline indicator.
   useEffect(() => {
     const sync = () => setPresence(navigator.onLine ? "idle" : "offline");
