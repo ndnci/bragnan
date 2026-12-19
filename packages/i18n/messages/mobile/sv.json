@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Avbryt",
+    "retry": "Försök igen",
+    "save": "Spara",
+    "back": "Tillbaka",
+    "error": "Något gick fel.",
+    "offline": "Kan inte nå {host}. Kontrollera din anslutning.",
+    "done": "Klar"
+  },
+  "connect": {
+    "title": "Para ihop den här telefonen",
+    "intro": "Bragnan ansluter direkt till din egen instans, utan konto någon annanstans. I Bragnan på din dator, öppna Inställningar, Enheter, Para en enhet, skanna sedan koden.",
+    "scan": "Skanna koden",
+    "scanning": "Rikta kameran mot koden",
+    "paste": "Klistra in en parningslänk",
+    "pasteLabel": "Parningslänk",
+    "manual": "Skriv adressen och koden",
+    "url": "Instansadress",
+    "code": "Parningskod",
+    "check": "Kontrollera instansen",
+    "deviceName": "Namn på den här telefonen",
+    "fingerprintTitle": "Jämför instansnyckeln",
+    "fingerprintBody": "Den måste matcha nyckeln som din instans visar bredvid koden. Om den inte gör det svarar någon annan: fortsätt inte.",
+    "confirm": "Den matchar, para",
+    "pairing": "Parar…",
+    "cameraDenied": "Tillåt kameran att skanna koden, eller klistra in länken istället.",
+    "errors": {
+      "invalid_link": "Detta är inte en Bragnan-parningslänk.",
+      "insecure_url": "Adressen måste börja med https://.",
+      "unreachable": "Instansen svarar inte. Kontrollera adressen och din anslutning.",
+      "not_bragnan": "Denna adress svarar inte som en Bragnan-instans.",
+      "wrong_instance": "Servern kan inte bevisa att det är instansen som skapade denna kod. Ingenting skickades till den.",
+      "code_refused": "Koden avvisades: den kan ha upphört att gälla eller använts. Skapa en ny.",
+      "rate_limited": "För många försök. Vänta lite och försök sedan igen."
+    }
+  },
+  "tabs": {
+    "chat": "Assistent",
+    "inbox": "Inkorg",
+    "tasks": "Uppgifter",
+    "files": "Filer",
+    "more": "Mer"
+  },
+  "chat": {
+    "placeholder": "Fråga vad som helst, eller säg vad jag ska göra…",
+    "send": "Skicka",
+    "stop": "Stoppa",
+    "newTopic": "Nytt ämne",
+    "hello": "Vad tänker du på, {name}?",
+    "working": "Arbetar…",
+    "waiting": "Väntar på ditt svar",
+    "failed": "Det fungerade inte: {error}",
+    "cancelled": "Stoppad.",
+    "talk": "Håll för att prata",
+    "listening": "Lyssnar… släpp för att skicka",
+    "transcribing": "Omvandlar din röst till text…",
+    "dictate": "Använd ditt tangentbords mikrofon för att diktera.",
+    "micDenied": "Tillåt mikrofonen för att prata med din assistent."
+  },
+  "approval": {
+    "title": "Tillåt: {title}?",
+    "allow": "Tillåt",
+    "deny": "Neka",
+    "always": "Tillåt alltid",
+    "critical": "Kritiska åtgärder frågar varje gång.",
+    "status": {
+      "approved": "Tillåten",
+      "denied": "Nekad",
+      "expired": "Utgången",
+      "pending": "Väntar"
+    }
+  },
+  "inbox": {
+    "approvals": "Väntar på ditt svar",
+    "notifications": "Notiser",
+    "empty": "Inget nytt.",
+    "markAll": "Markera alla som lästa",
+    "openUnread": "{name}, {count, plural, =0 {inget nytt} one {# oläst} other {# olästa}}",
+    "unreadItem": "Oläst: {title}",
+    "markOneHint": "Markerar detta meddelande som läst",
+    "markRead": "Markera detta ämne som läst",
+    "themes": {
+      "approvals": "Väntar på dig",
+      "reminders": "Påminnelser",
+      "tasks": "Uppgifter",
+      "people": "Personer",
+      "files": "Filer",
+      "apps": "Appar",
+      "system": "Administration",
+      "general": "Övrigt"
+    },
+    "delivery": {
+      "label": "Hur dessa meddelanden når dig",
+      "immediate": "Omedelbart",
+      "digest": "Daglig sammanfattning",
+      "silent": "Tyst",
+      "digestAt": "Daglig sammanfattning kl. {hour}",
+      "immediateInfo": "Varje meddelande kommer när det kommer, på den här telefonen och även i dina chattar. Tysta timmar gäller fortfarande.",
+      "digestInfo": "Ett meddelande om dagen kl. {hour} med allt nytt, istället för ett per händelse.",
+      "silentInfo": "Endast i den här inkorgen: ingen notis på den här telefonen, dina chattar eller e-post.",
+      "earlier": "En timme tidigare",
+      "later": "En timme senare"
+    }
+  },
+  "tasks": {
+    "add": "Lägg till en uppgift",
+    "placeholder": "Köp bröd",
+    "empty": "Ingen uppgift att göra.",
+    "due": "Senast {date}",
+    "complete": "Markera {title} som klar",
+    "reopen": "Markera {title} som inte klar",
+    "showDone": "Visa klara uppgifter",
+    "hideDone": "Dölj klara uppgifter"
+  },
+  "files": {
+    "upload": "Ladda upp",
+    "uploaded": "{name} uppladdad.",
+    "empty": "Inga filer här.",
+    "root": "Filer",
+    "open": "Öppna {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Minne",
+    "search": "Sök i ditt minne",
+    "empty": "Inget hittat.",
+    "recent": "Senast inlärda",
+    "forget": "Glöm",
+    "forgetTitle": "Glöm detta?",
+    "forgetBody": "Den tas bort med alla sina versioner. Din assistent kommer inte att använda den igen.",
+    "forgotten": "Glömt."
+  },
+  "settings": {
+    "title": "Inställningar",
+    "instances": "Instanser",
+    "inUse": "Används",
+    "use": "Använd {name}",
+    "add": "Koppla en annan instans",
+    "forget": "Glöm på denna telefon",
+    "forgetBody": "Denna telefons session på {host} avslutas och dess tokens raderas här.",
+    "notifications": "Notiser",
+    "notify": "Notifiera mig på denna telefon",
+    "pushPrivacy": "Notiser säger bara att något hände. Du läser dem i appen, direkt från din instans.",
+    "pushUnavailable": "Denna instans skickar inte notiser till telefoner. Dess administratör kan aktivera dem.",
+    "pushNoBuild": "Denna version av appen kan inte ta emot notiser.",
+    "pushDenied": "Notiser är blockerade för Bragnan i denna telefons inställningar.",
+    "voice": "Röst",
+    "voiceMode": {
+      "system": "Denna telefons röst",
+      "local": "Din instans röst",
+      "provider": "En modellleverantör"
+    },
+    "speakReplies": "Läs upp svar",
+    "about": "Bragnan {version}",
+    "moved": "{host} svarar nu på {url}. Dess nyckel bevisar att det är samma instans. Använd den nya adressen?",
+    "useAddress": "Använd den nya adressen",
+    "untrusted": "Servern på {host} kan inte bevisa att det är din instans. Ingenting skickas till den förrän den kan.",
+    "signedOut": "Denna telefon loggades ut från {host}. Koppla den igen för att fortsätta."
+  }
+}

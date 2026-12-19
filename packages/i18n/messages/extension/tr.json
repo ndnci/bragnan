@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Bir şeyler yanlış gitti.",
+    "cancel": "İptal",
+    "close": "Kapat"
+  },
+  "pair": {
+    "title": "Bragnan'ınızla eşleştirin",
+    "intro": "Bragnan'da Ayarlar, Cihazlar, Cihaz eşle, Tarayıcı uzantısı'nı seçin, ardından gösterdiği adresi ve kodu girin.",
+    "url": "Örnek adresi",
+    "code": "Eşleştirme kodu",
+    "deviceName": "Bu tarayıcının adı",
+    "check": "Örneği kontrol et",
+    "permission": "Tarayıcınız, uzantının bu adrese ve yalnızca bu adrese erişmesine izin vermenizi isteyecek.",
+    "denied": "Bu adrese erişim olmadan uzantı, örneğinize ulaşamaz.",
+    "fingerprintTitle": "Örnek anahtarını karşılaştırın",
+    "fingerprintBody": "Kodun yanında gösterilen anahtarla eşleşmelidir. Eşleşmezse, başka biri yanıt veriyordur: devam etmeyin.",
+    "confirm": "Eşleşiyor, eşleştir",
+    "pairing": "Eşleştiriliyor…",
+    "errors": {
+      "invalid_link": "Adresi ve kodu kontrol edin.",
+      "insecure_url": "Adres https:// ile başlamalıdır.",
+      "unreachable": "Örnek yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
+      "not_bragnan": "Bu adres bir Bragnan örneği olarak yanıt vermiyor.",
+      "wrong_instance": "Sunucu, bu kodu oluşturan örnek olduğunu kanıtlayamıyor. Ona hiçbir şey gönderilmedi.",
+      "code_refused": "Kod reddedildi: süresi dolmuş veya kullanılmış olabilir. Yeni bir tane oluşturun.",
+      "rate_limited": "Çok fazla deneme yapıldı. Biraz bekleyin, sonra tekrar deneyin."
+    },
+    "paired": "Eşleştirildi. Paylaşmak için araç çubuğundaki Bragnan düğmesini kullanın veya bir sayfaya sağ tıklayın."
+  },
+  "share": {
+    "title": "Bragnan ile Paylaş",
+    "to": "{name} adresine",
+    "what": "Ne gönderilecek",
+    "address": "Adres ve başlık",
+    "selection": "Seçili metin",
+    "text": "Sayfanın metni",
+    "screenshot": "Görünür kısmın ekran görüntüsü",
+    "chars": "{count} karakter",
+    "noSelection": "Sayfada hiçbir şey seçili değil.",
+    "restricted": "Uzantılar bu sayfayı okuyamaz. Yine de adresini paylaşabilirsiniz.",
+    "unsupported": "Yalnızca web sayfaları (http veya https) paylaşılabilir.",
+    "workspace": "Nerede saklansın",
+    "note": "Asistanınız bununla ne yapsın?",
+    "notePlaceholder": "Özetle, takvimime tarihleri ekle…",
+    "ask": "Asistanıma gönder",
+    "keep": "Yalnızca Dosyalar'da sakla",
+    "sending": "Gönderiliyor…",
+    "sent": "Gönderildi. Asistanınız ilgileniyor.",
+    "kept": "Dosyalar'da, “Tarayıcıdan” klasöründe saklandı.",
+    "open": "Bragnan'ı Aç",
+    "privacy": "Siz seçene kadar hiçbir şey bu tarayıcıdan çıkmaz. Yalnızca bu sayfa okunur, geçmişiniz veya çerezleriniz asla okunmaz."
+  },
+  "settings": {
+    "title": "Örnekler",
+    "inUse": "Kullanımda",
+    "use": "Kullan",
+    "forget": "Unut",
+    "add": "Başka bir örnek eşle",
+    "signedOut": "Bu tarayıcı {host} adresinden çıkış yaptı. Devam etmek için tekrar eşleştirin.",
+    "moved": "{host} artık {url} adresinde yanıt veriyor. Anahtarı aynı örnek olduğunu kanıtlıyor. Yeni adresi kullanmak ister misiniz?",
+    "useAddress": "Yeni adresi kullan",
+    "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez."
+  }
+}

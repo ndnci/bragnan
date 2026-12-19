@@ -1,3 +1,4 @@
+import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,8 +20,21 @@ function flatten(tree: Tree, prefix = ""): Map<string, string> {
   return out;
 }
 
-// Once each: a language may need a value in more of its plural forms than English.
-const placeholders = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
+/** The values a text asks for, once each: a language may need one in more of its plural forms. */
+function values(text: string): string[] {
+  const found = new Set<string>();
+  const walk = (parts: MessageFormatElement[]) => {
+    for (const part of parts) {
+      if (part.type === TYPE.literal || part.type === TYPE.pound) continue;
+      found.add(part.value);
+      if (part.type === TYPE.tag) walk(part.children);
+      if (part.type === TYPE.plural || part.type === TYPE.select)
+        for (const option of Object.values(part.options)) walk(option.value);
+    }
+  };
+  walk(parse(text));
+  return [...found].sort();
+}
 
 for (const app of ["mobile", "extension"]) {
   describe(`${app} catalogs`, () => {
@@ -31,7 +45,7 @@ for (const app of ["mobile", "extension"]) {
         expect([...cat.keys()].sort()).toEqual([...reference.keys()].sort());
         for (const [key, value] of cat) {
           expect(value.trim(), `${locale}:${key}`).not.toBe("");
-          expect(placeholders(value), `${locale}:${key}`).toEqual(placeholders(reference.get(key) ?? ""));
+          expect(values(value), `${locale}:${key}`).toEqual(values(reference.get(key) ?? ""));
         }
       });
     }
@@ -47,7 +61,7 @@ describe("translation catalogs", () => {
       expect([...cat.keys()].sort()).toEqual([...reference.keys()].sort());
       for (const [key, value] of cat) {
         expect(value.trim(), `${locale}:${key}`).not.toBe("");
-        expect(placeholders(value), `${locale}:${key}`).toEqual(placeholders(reference.get(key) ?? ""));
+        expect(values(value), `${locale}:${key}`).toEqual(values(reference.get(key) ?? ""));
       }
     });
   }

@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "İptal",
+    "retry": "Tekrar dene",
+    "save": "Kaydet",
+    "back": "Geri",
+    "error": "Bir şeyler ters gitti.",
+    "offline": "{host} adresine ulaşılamıyor. Bağlantınızı kontrol edin.",
+    "done": "Tamam"
+  },
+  "connect": {
+    "title": "Bu telefonu eşle",
+    "intro": "Bragnan, başka bir hesap olmadan doğrudan kendi örneğinize bağlanır. Bilgisayarınızda Bragnan'da Ayarlar, Cihazlar, Bir cihazı eşle'yi açın ve ardından kodu tarayın.",
+    "scan": "Kodu tara",
+    "scanning": "Kamerayı koda doğrultun",
+    "paste": "Bir eşleme bağlantısı yapıştır",
+    "pasteLabel": "Eşleme bağlantısı",
+    "manual": "Adresi ve kodu yazın",
+    "url": "Örnek adresi",
+    "code": "Eşleme kodu",
+    "check": "Örneği kontrol et",
+    "deviceName": "Bu telefonun adı",
+    "fingerprintTitle": "Örnek anahtarını karşılaştırın",
+    "fingerprintBody": "Bu, örneğinizin kodun yanında gösterdiği anahtarla eşleşmelidir. Eşleşmiyorsa, başka biri yanıt veriyordur: devam etmeyin.",
+    "confirm": "Eşleşiyor, eşle",
+    "pairing": "Eşleme yapılıyor…",
+    "cameraDenied": "Kodu taramak için kameraya izin verin veya bağlantıyı yapıştırın.",
+    "errors": {
+      "invalid_link": "Bu bir Bragnan eşleme bağlantısı değil.",
+      "insecure_url": "Adres https:// ile başlamalıdır.",
+      "unreachable": "Örnek yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
+      "not_bragnan": "Bu adres bir Bragnan örneği olarak yanıt vermiyor.",
+      "wrong_instance": "Sunucu, bu kodu oluşturan örnek olduğunu kanıtlayamıyor. Ona hiçbir şey gönderilmedi.",
+      "code_refused": "Kod reddedildi: süresi dolmuş veya kullanılmış olabilir. Yeni bir tane oluşturun.",
+      "rate_limited": "Çok fazla deneme. Biraz bekleyin, ardından tekrar deneyin."
+    }
+  },
+  "tabs": {
+    "chat": "Asistan",
+    "inbox": "Gelen Kutusu",
+    "tasks": "Görevler",
+    "files": "Dosyalar",
+    "more": "Daha Fazla"
+  },
+  "chat": {
+    "placeholder": "Bir şey sorun veya ne yapmamı söyleyin…",
+    "send": "Gönder",
+    "stop": "Durdur",
+    "newTopic": "Yeni konu",
+    "hello": "Aklında ne var, {name}?",
+    "working": "Çalışıyor…",
+    "waiting": "Cevabınız bekleniyor",
+    "failed": "İşe yaramadı: {error}",
+    "cancelled": "Durduruldu.",
+    "talk": "Konuşmak için basılı tutun",
+    "listening": "Dinleniyor… göndermek için bırakın",
+    "transcribing": "Sesiniz metne dönüştürülüyor…",
+    "dictate": "Dikte etmek için klavyenizin mikrofonunu kullanın.",
+    "micDenied": "Asistanınızla konuşmak için mikrofona izin verin."
+  },
+  "approval": {
+    "title": "İzin ver: {title}?",
+    "allow": "İzin Ver",
+    "deny": "Reddet",
+    "always": "Her zaman izin ver",
+    "critical": "Kritik işlemler her seferinde sorar.",
+    "status": {
+      "approved": "İzin Verildi",
+      "denied": "Reddedildi",
+      "expired": "Süresi Doldu",
+      "pending": "Bekliyor"
+    }
+  },
+  "inbox": {
+    "approvals": "Cevabınızı bekliyor",
+    "notifications": "Bildirimler",
+    "empty": "Yeni bir şey yok.",
+    "markAll": "Tümünü okundu olarak işaretle",
+    "openUnread": "{name}, {count, plural, =0 {yeni bir şey yok} one {# okunmamış} other {# okunmamış}}",
+    "unreadItem": "Okunmamış: {title}",
+    "markOneHint": "Bu mesajı okundu olarak işaretler",
+    "markRead": "Bu konuyu okundu olarak işaretle",
+    "themes": {
+      "approvals": "Sizi bekliyor",
+      "reminders": "Hatırlatıcılar",
+      "tasks": "Görevler",
+      "people": "Kişiler",
+      "files": "Dosyalar",
+      "apps": "Uygulamalar",
+      "system": "Yönetim",
+      "general": "Diğer"
+    },
+    "delivery": {
+      "label": "Bu mesajlar size nasıl ulaşır",
+      "immediate": "Hemen",
+      "digest": "Günlük özet",
+      "silent": "Sessiz",
+      "digestAt": "Günlük özet {hour}",
+      "immediateInfo": "Her mesaj geldiği anda ulaşır, bu telefona ve sohbetlerinize de. Sessiz saatler hala geçerlidir.",
+      "digestInfo": "Her gün {hour} saatinde tüm yeniliklerle birlikte tek bir mesaj, her olay için bir mesaj yerine.",
+      "silentInfo": "Yalnızca bu gelen kutusunda tutulur: bu telefona, sohbetlerinize veya e-postanıza bildirim gelmez.",
+      "earlier": "Bir saat önce",
+      "later": "Bir saat sonra"
+    }
+  },
+  "tasks": {
+    "add": "Görev ekle",
+    "placeholder": "Ekmek al",
+    "empty": "Yapılacak görev yok.",
+    "due": "Son tarih {date}",
+    "complete": "{title} tamamlandı olarak işaretle",
+    "reopen": "{title} tamamlanmadı olarak işaretle",
+    "showDone": "Tamamlanan görevleri göster",
+    "hideDone": "Tamamlanan görevleri gizle"
+  },
+  "files": {
+    "upload": "Yükle",
+    "uploaded": "{name} yüklendi.",
+    "empty": "Burada dosya yok.",
+    "root": "Dosyalar",
+    "open": "{name} dosyasını aç",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Hafıza",
+    "search": "Hafızanızda ara",
+    "empty": "Hiçbir şey bulunamadı.",
+    "recent": "Yakın zamanda öğrenilenler",
+    "forget": "Unut",
+    "forgetTitle": "Bunu unut?",
+    "forgetBody": "Tüm sürümleriyle birlikte silinir. Asistanınız onu bir daha kullanmaz.",
+    "forgotten": "Unutuldu."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "instances": "Örnekler",
+    "inUse": "Kullanımda",
+    "use": "{name} kullan",
+    "add": "Başka bir örnek eşle",
+    "forget": "Bu telefonda unut",
+    "forgetBody": "Bu telefonun {host} üzerindeki oturumu sonlandırılır ve token'ları burada silinir.",
+    "notifications": "Bildirimler",
+    "notify": "Bu telefonda beni bildir",
+    "pushPrivacy": "Bildirimler yalnızca bir şey olduğunu söyler. Bunları uygulamada, doğrudan örneğinizden okursunuz.",
+    "pushUnavailable": "Bu örnek, telefonlara bildirim göndermez. Yöneticisi bunları etkinleştirebilir.",
+    "pushNoBuild": "Uygulamanın bu sürümü bildirim alamaz.",
+    "pushDenied": "Bu telefonun ayarlarında Bragnan için bildirimler engellenmiş.",
+    "voice": "Ses",
+    "voiceMode": {
+      "system": "Bu telefonun konuşması",
+      "local": "Örneğinizin sesi",
+      "provider": "Bir model sağlayıcısı"
+    },
+    "speakReplies": "Yanıtları sesli oku",
+    "about": "Bragnan {version}",
+    "moved": "{host} artık {url} adresinde yanıt veriyor. Anahtarı, aynı örnek olduğunu kanıtlıyor. Yeni adresi kullan?",
+    "useAddress": "Yeni adresi kullan",
+    "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez.",
+    "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin."
+  }
+}

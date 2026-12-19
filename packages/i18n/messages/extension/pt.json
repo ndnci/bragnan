@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Algo correu mal.",
+    "cancel": "Cancelar",
+    "close": "Fechar"
+  },
+  "pair": {
+    "title": "Emparelhar com o seu Bragnan",
+    "intro": "No Bragnan, abra Definições, Dispositivos, Emparelhar um dispositivo, escolha Extensão do navegador, depois introduza o endereço e o código que mostra.",
+    "url": "Endereço da instância",
+    "code": "Código de emparelhamento",
+    "deviceName": "Nome deste navegador",
+    "check": "Verificar a instância",
+    "permission": "O seu navegador irá pedir permissão para a extensão aceder a este endereço, e apenas a este.",
+    "denied": "Sem acesso a este endereço, a extensão não consegue alcançar a sua instância.",
+    "fingerprintTitle": "Comparar a chave da instância",
+    "fingerprintBody": "Deve corresponder à chave mostrada ao lado do código. Se não corresponder, alguém está a responder: não continue.",
+    "confirm": "Corresponde, emparelhar",
+    "pairing": "A emparelhar…",
+    "errors": {
+      "invalid_link": "Verifique o endereço e o código.",
+      "insecure_url": "O endereço deve começar com https://.",
+      "unreachable": "A instância não responde. Verifique o endereço e a sua ligação.",
+      "not_bragnan": "Este endereço não responde como uma instância Bragnan.",
+      "wrong_instance": "O servidor não pode provar que é a instância que criou este código. Nada foi enviado para ele.",
+      "code_refused": "O código foi recusado: pode ter expirado ou sido utilizado. Crie um novo.",
+      "rate_limited": "Muitas tentativas. Espere um pouco e tente novamente."
+    },
+    "paired": "Emparelhado. Use o botão Bragnan na barra de ferramentas ou clique com o botão direito numa página para a partilhar."
+  },
+  "share": {
+    "title": "Partilhar com Bragnan",
+    "to": "Para {name}",
+    "what": "O que enviar",
+    "address": "Endereço e título",
+    "selection": "Texto selecionado",
+    "text": "Texto da página",
+    "screenshot": "Captura de ecrã da parte visível",
+    "chars": "{count} caracteres",
+    "noSelection": "Nada está selecionado na página.",
+    "restricted": "Extensões não podem ler esta página. Pode ainda partilhar o seu endereço.",
+    "unsupported": "Apenas páginas web (http ou https) podem ser partilhadas.",
+    "workspace": "Manter em",
+    "note": "O que o seu assistente deve fazer com isso?",
+    "notePlaceholder": "Resumir, adicionar as datas ao meu calendário…",
+    "ask": "Enviar para o meu assistente",
+    "keep": "Apenas manter em Ficheiros",
+    "sending": "A enviar…",
+    "sent": "Enviado. O seu assistente está a cuidar disso.",
+    "kept": "Mantido em Ficheiros, em “Do navegador”.",
+    "open": "Abrir Bragnan",
+    "privacy": "Nada sai deste navegador até que o utilizador escolha. Apenas esta página é lida, nunca o seu histórico ou os seus cookies."
+  },
+  "settings": {
+    "title": "Instâncias",
+    "inUse": "Em uso",
+    "use": "Usar",
+    "forget": "Esquecer",
+    "add": "Parear outra instância",
+    "signedOut": "Este navegador terminou a sessão em {host}. Pareie novamente para continuar.",
+    "moved": "{host} agora responde em {url}. A sua chave prova que é a mesma instância. Usar o novo endereço?",
+    "useAddress": "Usar o novo endereço",
+    "untrusted": "O servidor em {host} não pode provar que é a sua instância. Nada é enviado a ele até que possa."
+  }
+}

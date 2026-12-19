@@ -106,6 +106,7 @@ for (const locale of LOCALES) {
             const text = label?.getBoundingClientRect();
             return (
               box.right > list.right + 0.5 ||
+              box.left < list.left - 0.5 ||
               (text !== undefined && text.right > box.right + 0.5) ||
               (label !== null && label.scrollWidth > label.clientWidth + 0.5)
             );
@@ -118,6 +119,18 @@ for (const locale of LOCALES) {
     }
   });
 }
+
+test("Arabic reads from right to left, on a wide screen and on a phone", async ({ page }) => {
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await visit(page, "ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const avatar = (await page.locator('[data-guide="avatar"]').boundingBox())!;
+    expect(avatar.x).toBeLessThan(width / 2);
+    await openPlace(page, "admin");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
 
 test("the demo card: a short note, the accounts and ideas, then the docs and the install", async ({
   page,

@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Annuller",
+    "retry": "Prøv igen",
+    "save": "Gem",
+    "back": "Tilbage",
+    "error": "Noget gik galt.",
+    "offline": "Kan ikke nå {host}. Tjek din forbindelse.",
+    "done": "Færdig"
+  },
+  "connect": {
+    "title": "Par denne telefon",
+    "intro": "Bragnan opretter direkte forbindelse til din egen instans, uden konto andre steder. I Bragnan på din computer skal du åbne Indstillinger, Enheder, Par en enhed, og derefter scanne koden.",
+    "scan": "Scan koden",
+    "scanning": "Ret kameraet mod koden",
+    "paste": "Indsæt et parringslink",
+    "pasteLabel": "Parringslink",
+    "manual": "Indtast adressen og koden",
+    "url": "Instansadresse",
+    "code": "Parringskode",
+    "check": "Tjek instansen",
+    "deviceName": "Navn på denne telefon",
+    "fingerprintTitle": "Sammenlign instansnøglen",
+    "fingerprintBody": "Den skal matche nøglen, som din instans viser ved siden af koden. Hvis den ikke gør det, svarer en anden: fortsæt ikke.",
+    "confirm": "Den matcher, par",
+    "pairing": "Parring…",
+    "cameraDenied": "Tillad kameraet for at scanne koden, eller indsæt linket i stedet.",
+    "errors": {
+      "invalid_link": "Dette er ikke et Bragnan-parringslink.",
+      "insecure_url": "Adressen skal starte med https://.",
+      "unreachable": "Instansen svarer ikke. Tjek adressen og din forbindelse.",
+      "not_bragnan": "Denne adresse svarer ikke som en Bragnan-instans.",
+      "wrong_instance": "Serveren kan ikke bevise, at det er instansen, der har lavet denne kode. Intet blev sendt til den.",
+      "code_refused": "Koden blev afvist: den kan være udløbet eller brugt. Lav en ny.",
+      "rate_limited": "For mange forsøg. Vent lidt, og prøv igen."
+    }
+  },
+  "tabs": {
+    "chat": "Assistent",
+    "inbox": "Indbakke",
+    "tasks": "Opgaver",
+    "files": "Filer",
+    "more": "Mere"
+  },
+  "chat": {
+    "placeholder": "Spørg om hvad som helst, eller fortæl mig hvad jeg skal gøre…",
+    "send": "Send",
+    "stop": "Stop",
+    "newTopic": "Nyt emne",
+    "hello": "Hvad har du på sinde, {name}?",
+    "working": "Arbejder…",
+    "waiting": "Venter på dit svar",
+    "failed": "Det virkede ikke: {error}",
+    "cancelled": "Stoppet.",
+    "talk": "Hold for at tale",
+    "listening": "Lytter… slip for at sende",
+    "transcribing": "Konverterer din stemme til tekst…",
+    "dictate": "Brug dit tastaturs mikrofon til at diktere.",
+    "micDenied": "Tillad mikrofonen for at tale med din assistent."
+  },
+  "approval": {
+    "title": "Tillad: {title}?",
+    "allow": "Tillad",
+    "deny": "Afvis",
+    "always": "Tillad altid",
+    "critical": "Kritiske handlinger spørger hver gang.",
+    "status": {
+      "approved": "Tilladt",
+      "denied": "Afvist",
+      "expired": "Udløbet",
+      "pending": "Venter"
+    }
+  },
+  "inbox": {
+    "approvals": "Venter på dit svar",
+    "notifications": "Notifikationer",
+    "empty": "Intet nyt.",
+    "markAll": "Markér alle som læst",
+    "openUnread": "{name}, {count, plural, =0 {intet nyt} one {# ulæst} other {# ulæste}}",
+    "unreadItem": "Ulæst: {title}",
+    "markOneHint": "Markér denne besked som læst",
+    "markRead": "Markér dette emne som læst",
+    "themes": {
+      "approvals": "Venter på dig",
+      "reminders": "Påmindelser",
+      "tasks": "Opgaver",
+      "people": "Personer",
+      "files": "Filer",
+      "apps": "Apps",
+      "system": "Administration",
+      "general": "Andet"
+    },
+    "delivery": {
+      "label": "Hvordan disse beskeder når dig",
+      "immediate": "Med det samme",
+      "digest": "Daglig opsummering",
+      "silent": "Stille",
+      "digestAt": "Daglig opsummering kl. {hour}",
+      "immediateInfo": "Hver besked ankommer, som den kommer, på denne telefon og også i dine chats. Stille timer gælder stadig.",
+      "digestInfo": "Én besked om dagen kl. {hour} med alt nyt, i stedet for én pr. hændelse.",
+      "silentInfo": "Kun i denne indbakke: ingen notifikation på denne telefon, dine chats eller e-mail.",
+      "earlier": "En time tidligere",
+      "later": "En time senere"
+    }
+  },
+  "tasks": {
+    "add": "Tilføj en opgave",
+    "placeholder": "Køb brød",
+    "empty": "Ingen opgave at gøre.",
+    "due": "Forfalder {date}",
+    "complete": "Markér {title} som udført",
+    "reopen": "Markér {title} som ikke udført",
+    "showDone": "Vis udførte opgaver",
+    "hideDone": "Skjul udførte opgaver"
+  },
+  "files": {
+    "upload": "Upload",
+    "uploaded": "{name} uploadet.",
+    "empty": "Ingen filer her.",
+    "root": "Filer",
+    "open": "Åbn {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Hukommelse",
+    "search": "Søg i din hukommelse",
+    "empty": "Intet fundet.",
+    "recent": "Nyligt lært",
+    "forget": "Glem",
+    "forgetTitle": "Glem dette?",
+    "forgetBody": "Det slettes med alle dets versioner. Din assistent vil ikke bruge det igen.",
+    "forgotten": "Glemt."
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "instances": "Instanser",
+    "inUse": "I brug",
+    "use": "Brug {name}",
+    "add": "Par en anden instans",
+    "forget": "Glem på denne telefon",
+    "forgetBody": "Denne telefons session på {host} er afsluttet, og dens tokens er slettet her.",
+    "notifications": "Notifikationer",
+    "notify": "Giv mig besked på denne telefon",
+    "pushPrivacy": "Notifikationer siger kun, at der er sket noget. Du læser dem i appen, direkte fra din instans.",
+    "pushUnavailable": "Denne instans sender ikke notifikationer til telefoner. Dens administrator kan slå dem til.",
+    "pushNoBuild": "Denne version af appen kan ikke modtage notifikationer.",
+    "pushDenied": "Notifikationer er blokeret for Bragnan i denne telefons indstillinger.",
+    "voice": "Stemme",
+    "voiceMode": {
+      "system": "Denne telefons tale",
+      "local": "Din instans' stemme",
+      "provider": "En modeludbyder"
+    },
+    "speakReplies": "Læs svar højt",
+    "about": "Bragnan {version}",
+    "moved": "{host} svarer nu på {url}. Dets nøgle beviser, at det er den samme instans. Brug den nye adresse?",
+    "useAddress": "Brug den nye adresse",
+    "untrusted": "Serveren på {host} kan ikke bevise, at det er din instans. Intet sendes til den, før den kan.",
+    "signedOut": "Denne telefon blev logget ud af {host}. Par den igen for at fortsætte."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "open_link": "Öppna Bragnan: {url}",
-  "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Mitt Bragnan, Aviseringar.",
+  "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Min Bragnan, Aviseringar.",
   "digest_subject": "Bragnan: {n} aviseringar",
   "digest_intro": "Här är vad som har hänt sedan din senaste sammanfattning:",
   "birthday_today": "{name} har födelsedag idag",
@@ -53,5 +53,5 @@
   "github_assigned_title": "{repository}: tilldelad dig",
   "github_mentioned_title": "{repository}: du är omnämnd",
   "github_removed_title": "GitHub: {account} är inte längre ansluten",
-  "github_removed_body": "Bragnan kan inte längre nå sina arkiv. Lägg till det igen i Mitt Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan inte längre nå sina arkiv. Lägg till det igen i Min Bragnan, GitHub."
 }

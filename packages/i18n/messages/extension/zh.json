@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "出了点问题。",
+    "cancel": "取消",
+    "close": "关闭"
+  },
+  "pair": {
+    "title": "与您的 Bragnan 配对",
+    "intro": "在 Bragnan 中，打开“设置”、“设备”、“配对设备”，选择“浏览器扩展”，然后输入显示的地址和代码。",
+    "url": "实例地址",
+    "code": "配对代码",
+    "deviceName": "此浏览器的名称",
+    "check": "检查实例",
+    "permission": "您的浏览器将请求允许扩展程序访问此地址，且仅此地址。",
+    "denied": "如果无法访问此地址，扩展程序将无法连接到您的实例。",
+    "fingerprintTitle": "比较实例密钥",
+    "fingerprintBody": "它必须与代码旁边显示的密钥匹配。如果不匹配，则说明是其他人在响应：请勿继续。",
+    "confirm": "匹配，配对",
+    "pairing": "正在配对…",
+    "errors": {
+      "invalid_link": "请检查地址和代码。",
+      "insecure_url": "地址必须以 https:// 开头。",
+      "unreachable": "实例无响应。请检查地址和您的网络连接。",
+      "not_bragnan": "此地址未以 Bragnan 实例的身份响应。",
+      "wrong_instance": "服务器无法证明它是生成此代码的实例。未向其发送任何内容。",
+      "code_refused": "代码被拒绝：可能已过期或已被使用。请生成一个新的。",
+      "rate_limited": "尝试次数过多。请稍等片刻，然后重试。"
+    },
+    "paired": "已配对。使用工具栏中的 Bragnan 按钮，或右键点击页面，即可分享。"
+  },
+  "share": {
+    "title": "通过 Bragnan 分享",
+    "to": "发送给 {name}",
+    "what": "发送内容",
+    "address": "地址和标题",
+    "selection": "选中的文本",
+    "text": "页面文本",
+    "screenshot": "可见部分的截图",
+    "chars": "{count} 个字符",
+    "noSelection": "页面上未选中任何内容。",
+    "restricted": "扩展程序无法读取此页面。您仍然可以分享其地址。",
+    "unsupported": "只能分享网页（http 或 https）。",
+    "workspace": "保存在",
+    "note": "您希望您的助手如何处理它？",
+    "notePlaceholder": "总结它，将日期添加到我的日历…",
+    "ask": "发送给我的助手",
+    "keep": "仅保存在文件中",
+    "sending": "发送中…",
+    "sent": "已发送。您的助手正在处理。",
+    "kept": "已保存在文件中的“来自浏览器”文件夹。",
+    "open": "打开 Bragnan",
+    "privacy": "在您选择之前，没有任何信息离开此浏览器。仅读取此页面，绝不会读取您的历史记录或 Cookie。"
+  },
+  "settings": {
+    "title": "实例",
+    "inUse": "使用中",
+    "use": "使用",
+    "forget": "忘记",
+    "add": "配对另一个实例",
+    "signedOut": "此浏览器已从 {host} 登出。请重新配对以继续。",
+    "moved": "{host} 现在在 {url} 响应。其密钥证明它是同一实例。是否使用新地址？",
+    "useAddress": "使用新地址",
+    "untrusted": "{host} 的服务器无法证明它是您的实例。在它能够证明之前，不会向其发送任何内容。"
+  }
+}

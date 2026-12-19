@@ -1,6 +1,6 @@
 {
   "open_link": "Åbn Bragnan: {url}",
-  "email_footer": "Du modtager denne e-mail, fordi e-mailnotifikationer er slået til. Skift det i Mit Bragnan, Notifikationer.",
+  "email_footer": "Du modtager denne e-mail, fordi e-mailnotifikationer er slået til. Skift det i Min Bragnan, Notifikationer.",
   "digest_subject": "Bragnan: {n} notifikationer",
   "digest_intro": "Her er, hvad der er sket siden din sidste oversigt:",
   "birthday_today": "{name} har fødselsdag i dag",
@@ -53,5 +53,5 @@
   "github_assigned_title": "{repository}: tildelt til dig",
   "github_mentioned_title": "{repository}: du er nævnt",
   "github_removed_title": "GitHub: {account} er ikke længere forbundet",
-  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Mit Bragnan, GitHub."
+  "github_removed_body": "Bragnan kan ikke længere få adgang til sine repositories. Tilføj det igen i Min Bragnan, GitHub."
 }

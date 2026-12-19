@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Noe gikk galt.",
+    "cancel": "Avbryt",
+    "close": "Lukk"
+  },
+  "pair": {
+    "title": "Koble til Bragnan",
+    "intro": "I Bragnan, åpne Innstillinger, Enheter, Koble til en enhet, velg Nettleserutvidelse, og skriv deretter inn adressen og koden som vises.",
+    "url": "Instansadresse",
+    "code": "Paringskode",
+    "deviceName": "Navn på denne nettleseren",
+    "check": "Sjekk instansen",
+    "permission": "Nettleseren din vil spørre om tillatelse til å la utvidelsen nå denne adressen, og bare denne.",
+    "denied": "Uten tilgang til denne adressen kan ikke utvidelsen nå instansen din.",
+    "fingerprintTitle": "Sammenlign instansnøkkelen",
+    "fingerprintBody": "Den må samsvare med nøkkelen som vises ved siden av koden. Hvis den ikke gjør det, svarer noen andre: ikke fortsett.",
+    "confirm": "Den stemmer, koble til",
+    "pairing": "Kobler til…",
+    "errors": {
+      "invalid_link": "Sjekk adressen og koden.",
+      "insecure_url": "Adressen må starte med https://.",
+      "unreachable": "Instansen svarer ikke. Sjekk adressen og tilkoblingen din.",
+      "not_bragnan": "Denne adressen svarer ikke som en Bragnan-instans.",
+      "wrong_instance": "Serveren kan ikke bevise at det er instansen som laget denne koden. Ingenting ble sendt til den.",
+      "code_refused": "Koden ble avvist: den kan ha utløpt eller blitt brukt. Lag en ny.",
+      "rate_limited": "For mange forsøk. Vent litt, og prøv igjen."
+    },
+    "paired": "Sammenkoblet. Bruk Bragnan-knappen i verktøylinjen, eller høyreklikk på en side, for å dele den."
+  },
+  "share": {
+    "title": "Del med Bragnan",
+    "to": "Til {name}",
+    "what": "Hva skal sendes",
+    "address": "Adresse og tittel",
+    "selection": "Valgt tekst",
+    "text": "Sidetekst",
+    "screenshot": "Skjermbilde av den synlige delen",
+    "chars": "{count} tegn",
+    "noSelection": "Ingenting er valgt på siden.",
+    "restricted": "Utvidelser kan ikke lese denne siden. Du kan fortsatt dele adressen.",
+    "unsupported": "Bare nettsider (http eller https) kan deles.",
+    "workspace": "Oppbevar i",
+    "note": "Hva skal assistenten din gjøre med det?",
+    "notePlaceholder": "Oppsummer det, legg datoene i kalenderen min…",
+    "ask": "Send til assistenten min",
+    "keep": "Bare oppbevar i Filer",
+    "sending": "Sender…",
+    "sent": "Sendt. Assistenten din jobber med det.",
+    "kept": "Oppbevart i Filer, under «Fra nettleseren».",
+    "open": "Åpne Bragnan",
+    "privacy": "Ingenting forlater denne nettleseren før du velger det. Bare denne siden leses, aldri historikken eller informasjonskapslene dine."
+  },
+  "settings": {
+    "title": "Instanser",
+    "inUse": "I bruk",
+    "use": "Bruk",
+    "forget": "Glem",
+    "add": "Koble til en annen instans",
+    "signedOut": "Denne nettleseren ble logget ut av {host}. Koble den sammen igjen for å fortsette.",
+    "moved": "{host} svarer nå på {url}. Nøkkelen beviser at det er samme instans. Bruk den nye adressen?",
+    "useAddress": "Bruk den nye adressen",
+    "untrusted": "Serveren på {host} kan ikke bevise at det er din instans. Ingenting sendes til den før den kan."
+  }
+}

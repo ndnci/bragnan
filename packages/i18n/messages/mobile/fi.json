@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Peruuta",
+    "retry": "Yritä uudelleen",
+    "save": "Tallenna",
+    "back": "Takaisin",
+    "error": "Jotain meni pieleen.",
+    "offline": "Ei yhteyttä kohteeseen {host}. Tarkista verkkoyhteys.",
+    "done": "Valmis"
+  },
+  "connect": {
+    "title": "Yhdistä tämä puhelin",
+    "intro": "Bragnan yhdistää suoraan omaan instanssiisi ilman erillistä tiliä. Avaa Bragnan tietokoneellasi, mene Asetukset, Laitteet, Yhdistä laite ja skannaa koodi.",
+    "scan": "Skannaa koodi",
+    "scanning": "Osoita kameraa koodiin",
+    "paste": "Liitä yhdistämislinkki",
+    "pasteLabel": "Yhdistämislinkki",
+    "manual": "Kirjoita osoite ja koodi",
+    "url": "Instanssin osoite",
+    "code": "Yhdistämiskoodi",
+    "check": "Tarkista instanssi",
+    "deviceName": "Tämän puhelimen nimi",
+    "fingerprintTitle": "Vertaa instanssin avainta",
+    "fingerprintBody": "Sen on vastattava avainta, jonka instanssi näyttää koodin vieressä. Jos se ei vastaa, joku muu vastaa: älä jatka.",
+    "confirm": "Se vastaa, yhdistä",
+    "pairing": "Yhdistetään…",
+    "cameraDenied": "Salli kamera skannataksesi koodin tai liitä linkki sen sijaan.",
+    "errors": {
+      "invalid_link": "Tämä ei ole Bragnan-yhdistämislinkki.",
+      "insecure_url": "Osoitteen on alettava https://.",
+      "unreachable": "Instanssi ei vastaa. Tarkista osoite ja verkkoyhteys.",
+      "not_bragnan": "Tämä osoite ei vastaa Bragnan-instanssina.",
+      "wrong_instance": "Palvelin ei voi todistaa olevansa se instanssi, joka loi tämän koodin. Mitään ei lähetetty sille.",
+      "code_refused": "Koodi hylättiin: se on saattanut vanhentua tai tulla käytetyksi. Luo uusi.",
+      "rate_limited": "Liian monta yritystä. Odota hetki ja yritä uudelleen."
+    }
+  },
+  "tabs": {
+    "chat": "Avustaja",
+    "inbox": "Saapuneet",
+    "tasks": "Tehtävät",
+    "files": "Tiedostot",
+    "more": "Lisää"
+  },
+  "chat": {
+    "placeholder": "Kysy mitä tahansa tai kerro mitä tehdä…",
+    "send": "Lähetä",
+    "stop": "Pysäytä",
+    "newTopic": "Uusi aihe",
+    "hello": "Mitä mielessäsi on, {name}?",
+    "working": "Työstetään…",
+    "waiting": "Odotetaan vastaustasi",
+    "failed": "Se ei onnistunut: {error}",
+    "cancelled": "Pysäytetty.",
+    "talk": "Pidä painettuna puhuaksesi",
+    "listening": "Kuunnellaan… vapauta lähettääksesi",
+    "transcribing": "Muunnetaan ääntäsi tekstiksi…",
+    "dictate": "Käytä näppäimistön mikrofonia saneluun.",
+    "micDenied": "Salli mikrofoni puhuaksesi avustajallesi."
+  },
+  "approval": {
+    "title": "Sallitaanko: {title}?",
+    "allow": "Salli",
+    "deny": "Estä",
+    "always": "Salli aina",
+    "critical": "Kriittiset toiminnot kysyvät aina.",
+    "status": {
+      "approved": "Sallittu",
+      "denied": "Estetty",
+      "expired": "Vanhentunut",
+      "pending": "Odottaa"
+    }
+  },
+  "inbox": {
+    "approvals": "Odottaa vastaustasi",
+    "notifications": "Ilmoitukset",
+    "empty": "Ei mitään uutta.",
+    "markAll": "Merkitse kaikki luetuiksi",
+    "openUnread": "{name}, {count, plural, =0 {ei mitään uutta} one {# lukematon} other {# lukematonta}}",
+    "unreadItem": "Lukematon: {title}",
+    "markOneHint": "Merkitsee tämän viestin luetuksi",
+    "markRead": "Merkitse tämä aihe luetuksi",
+    "themes": {
+      "approvals": "Odottaa sinua",
+      "reminders": "Muistutukset",
+      "tasks": "Tehtävät",
+      "people": "Ihmiset",
+      "files": "Tiedostot",
+      "apps": "Sovellukset",
+      "system": "Hallinta",
+      "general": "Muut"
+    },
+    "delivery": {
+      "label": "Miten nämä viestit tavoittavat sinut",
+      "immediate": "Välittömästi",
+      "digest": "Päivittäinen kooste",
+      "silent": "Hiljainen",
+      "digestAt": "Päivittäinen kooste klo {hour}",
+      "immediateInfo": "Jokainen viesti saapuu heti, tähän puhelimeen ja myös keskusteluihisi. Hiljaiset tunnit ovat silti voimassa.",
+      "digestInfo": "Yksi viesti päivässä klo {hour} kaikesta uudesta, yhden tapahtumakohtaisen viestin sijaan.",
+      "silentInfo": "Säilytetään vain tässä saapuneet-kansiossa: ei ilmoitusta tähän puhelimeen, keskusteluihisi tai sähköpostiin.",
+      "earlier": "Tunti aikaisemmin",
+      "later": "Tunti myöhemmin"
+    }
+  },
+  "tasks": {
+    "add": "Lisää tehtävä",
+    "placeholder": "Osta leipää",
+    "empty": "Ei tehtäviä.",
+    "due": "Eräpäivä {date}",
+    "complete": "Merkitse {title} tehdyksi",
+    "reopen": "Merkitse {title} tekemättömäksi",
+    "showDone": "Näytä tehdyt tehtävät",
+    "hideDone": "Piilota tehdyt tehtävät"
+  },
+  "files": {
+    "upload": "Lataa",
+    "uploaded": "{name} ladattu.",
+    "empty": "Ei tiedostoja täällä.",
+    "root": "Tiedostot",
+    "open": "Avaa {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Muisti",
+    "search": "Hae muististasi",
+    "empty": "Mitään ei löytynyt.",
+    "recent": "Äskettäin opittu",
+    "forget": "Unohda",
+    "forgetTitle": "Unohda tämä?",
+    "forgetBody": "Se poistetaan kaikkine versioineen. Avustajasi ei käytä sitä enää.",
+    "forgotten": "Unohdettu."
+  },
+  "settings": {
+    "title": "Asetukset",
+    "instances": "Instanssit",
+    "inUse": "Käytössä",
+    "use": "Käytä {name}",
+    "add": "Yhdistä toinen instanssi",
+    "forget": "Unohda tässä puhelimessa",
+    "forgetBody": "Tämän puhelimen istunto {host}-palvelimella päättyy ja sen tunnukset poistetaan täältä.",
+    "notifications": "Ilmoitukset",
+    "notify": "Ilmoita minulle tässä puhelimessa",
+    "pushPrivacy": "Ilmoitukset kertovat vain, että jotain tapahtui. Luet ne sovelluksessa suoraan instanssistasi.",
+    "pushUnavailable": "Tämä instanssi ei lähetä ilmoituksia puhelimiin. Sen ylläpitäjä voi ottaa ne käyttöön.",
+    "pushNoBuild": "Tämä sovellusversio ei voi vastaanottaa ilmoituksia.",
+    "pushDenied": "Ilmoitukset on estetty Bragnanille tämän puhelimen asetuksissa.",
+    "voice": "Ääni",
+    "voiceMode": {
+      "system": "Tämän puhelimen puhe",
+      "local": "Instanssisi ääni",
+      "provider": "Mallin tarjoaja"
+    },
+    "speakReplies": "Lue vastaukset ääneen",
+    "about": "Bragnan {version}",
+    "moved": "{host} vastaa nyt osoitteessa {url}. Sen avain todistaa, että se on sama instanssi. Käytä uutta osoitetta?",
+    "useAddress": "Käytä uutta osoitetta",
+    "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään, ennen kuin se voi.",
+    "signedOut": "Tämä puhelin on kirjattu ulos {host}-palvelimelta. Yhdistä se uudelleen jatkaaksesi."
+  }
+}

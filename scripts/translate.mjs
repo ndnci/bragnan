@@ -20,7 +20,7 @@ const KEY = "OPENROUTER_TRANSLATION_API_KEY";
 const CONFIG = `translations:
   default_language: en
   files:
-    - messages/**/*.json
+    - messages/*.json
 ai:
   provider: openrouter
   model: deepseek/deepseek-v4-flash
@@ -69,22 +69,33 @@ function likeEnglish(english, value) {
   return Object.fromEntries(Object.entries(english).map(([k, v]) => [k, likeEnglish(v, value?.[k])]));
 }
 
+/** How many texts of the English catalog the translation lacks. */
+function missing(english, value) {
+  if (english === null || typeof english !== "object") return value === undefined ? 1 : 0;
+  return Object.entries(english).reduce((sum, [k, v]) => sum + missing(v, value?.[k]), 0);
+}
+
+// One catalog at a time, each in a folder of its own: given several, translify writes the texts of
+// the largest into all of them.
 const work = mkdtempSync(join(tmpdir(), "bragnan-translate-"));
 try {
   mkdirSync(join(work, ".translify"));
   writeFileSync(join(work, ".translify/config.yml"), CONFIG);
-  for (const [name, dir] of Object.entries(CATALOGS)) {
-    mkdirSync(join(work, "messages", name), { recursive: true });
-    for (const code of ["en", ...locales]) {
-      write(join(work, "messages", name, `${code}.json`), toObjects(read(join(ROOT, dir, `${code}.json`))));
-    }
-  }
   for (const code of asked.length > 0 ? asked : locales) {
-    const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
-    execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
     for (const [name, dir] of Object.entries(CATALOGS)) {
       const english = read(join(ROOT, dir, "en.json"));
-      const translated = read(join(work, "messages", name, `${code}.json`));
+      const before = toObjects(read(join(ROOT, dir, `${code}.json`)));
+      const count = missing(toObjects(english), before);
+      if (count === 0) continue;
+      console.log(`${code}, ${name}: ${count} missing`);
+      const messages = join(work, "messages");
+      rmSync(messages, { recursive: true, force: true });
+      mkdirSync(messages);
+      write(join(messages, "en.json"), toObjects(english));
+      write(join(messages, `${code}.json`), before);
+      const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
+      execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
+      const translated = read(join(messages, `${code}.json`));
       write(join(ROOT, dir, `${code}.json`), likeEnglish(english, translated));
     }
   }

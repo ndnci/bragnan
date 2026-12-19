@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Något gick fel.",
+    "cancel": "Avbryt",
+    "close": "Stäng"
+  },
+  "pair": {
+    "title": "Koppla till din Bragnan",
+    "intro": "I Bragnan, öppna Inställningar, Enheter, Koppla en enhet, välj Webbläsartillägg, ange sedan adressen och koden som visas.",
+    "url": "Instansadress",
+    "code": "Kopplingskod",
+    "deviceName": "Namn på denna webbläsare",
+    "check": "Kontrollera instansen",
+    "permission": "Din webbläsare kommer att fråga om att låta tillägget nå denna adress, och endast denna.",
+    "denied": "Utan åtkomst till denna adress kan tillägget inte nå din instans.",
+    "fingerprintTitle": "Jämför instansnyckeln",
+    "fingerprintBody": "Den måste matcha nyckeln som visas bredvid koden. Om den inte gör det svarar någon annan: fortsätt inte.",
+    "confirm": "Den matchar, koppla",
+    "pairing": "Kopplar…",
+    "errors": {
+      "invalid_link": "Kontrollera adressen och koden.",
+      "insecure_url": "Adressen måste börja med https://.",
+      "unreachable": "Instansen svarar inte. Kontrollera adressen och din anslutning.",
+      "not_bragnan": "Denna adress svarar inte som en Bragnan-instans.",
+      "wrong_instance": "Servern kan inte bevisa att det är instansen som skapade denna kod. Ingenting skickades till den.",
+      "code_refused": "Koden avvisades: den kan ha upphört att gälla eller använts. Skapa en ny.",
+      "rate_limited": "För många försök. Vänta lite och försök igen."
+    },
+    "paired": "Parat. Använd Bragnan-knappen i verktygsfältet, eller högerklicka på en sida, för att dela den."
+  },
+  "share": {
+    "title": "Dela med Bragnan",
+    "to": "Till {name}",
+    "what": "Vad som ska skickas",
+    "address": "Adress och titel",
+    "selection": "Markerade text",
+    "text": "Sidans text",
+    "screenshot": "Skärmdump av den synliga delen",
+    "chars": "{count} tecken",
+    "noSelection": "Inget är markerat på sidan.",
+    "restricted": "Tillägg kan inte läsa denna sida. Du kan fortfarande dela dess adress.",
+    "unsupported": "Endast webbsidor (http eller https) kan delas.",
+    "workspace": "Behåll i",
+    "note": "Vad ska din assistent göra med det?",
+    "notePlaceholder": "Sammanfatta det, lägg till datumen i min kalender…",
+    "ask": "Skicka till min assistent",
+    "keep": "Behåll endast i Filer",
+    "sending": "Skickar…",
+    "sent": "Skickat. Din assistent arbetar med det.",
+    "kept": "Sparat i Filer, under “Från webbläsaren”.",
+    "open": "Öppna Bragnan",
+    "privacy": "Inget lämnar denna webbläsare förrän du väljer. Endast denna sida läses, aldrig din historik eller cookies."
+  },
+  "settings": {
+    "title": "Instanser",
+    "inUse": "Används",
+    "use": "Använd",
+    "forget": "Glöm",
+    "add": "Para ihop en annan instans",
+    "signedOut": "Denna webbläsare loggades ut från {host}. Para ihop den igen för att fortsätta.",
+    "moved": "{host} svarar nu på {url}. Dess nyckel bevisar att det är samma instans. Använd den nya adressen?",
+    "useAddress": "Använd den nya adressen",
+    "untrusted": "Servern på {host} kan inte bevisa att det är din instans. Inget skickas till den förrän den kan."
+  }
+}

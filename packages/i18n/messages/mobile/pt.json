@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "retry": "Tentar novamente",
+    "save": "Guardar",
+    "back": "Voltar",
+    "error": "Algo correu mal.",
+    "offline": "Não é possível contactar {host}. Verifique a sua ligação.",
+    "done": "Concluído"
+  },
+  "connect": {
+    "title": "Emparelhar este telemóvel",
+    "intro": "O Bragnan liga-se diretamente à sua própria instância, sem conta noutro local. No Bragnan do seu computador, vá a Definições, Dispositivos, Emparelhar um dispositivo e, em seguida, leia o código.",
+    "scan": "Leia o código",
+    "scanning": "Aponte a câmara para o código",
+    "paste": "Colar uma ligação de emparelhamento",
+    "pasteLabel": "Ligação de emparelhamento",
+    "manual": "Escreva o endereço e o código",
+    "url": "Endereço da instância",
+    "code": "Código de emparelhamento",
+    "check": "Verificar a instância",
+    "deviceName": "Nome deste telemóvel",
+    "fingerprintTitle": "Compare a chave da instância",
+    "fingerprintBody": "Deve corresponder à chave que a sua instância mostra ao lado do código. Se não corresponder, outra pessoa está a responder: não continue.",
+    "confirm": "Corresponde, emparelhar",
+    "pairing": "A emparelhar…",
+    "cameraDenied": "Permita o acesso à câmara para ler o código ou cole a ligação.",
+    "errors": {
+      "invalid_link": "Esta não é uma ligação de emparelhamento do Bragnan.",
+      "insecure_url": "O endereço deve começar com https://.",
+      "unreachable": "A instância não responde. Verifique o endereço e a sua ligação.",
+      "not_bragnan": "Este endereço não responde como uma instância do Bragnan.",
+      "wrong_instance": "O servidor não pode provar que é a instância que gerou este código. Nada foi enviado para ele.",
+      "code_refused": "O código foi recusado: pode ter expirado ou sido utilizado. Crie um novo.",
+      "rate_limited": "Demasiadas tentativas. Aguarde um pouco e tente novamente."
+    }
+  },
+  "tabs": {
+    "chat": "Assistente",
+    "inbox": "Caixa de entrada",
+    "tasks": "Tarefas",
+    "files": "Ficheiros",
+    "more": "Mais"
+  },
+  "chat": {
+    "placeholder": "Pergunte qualquer coisa ou diga o que fazer…",
+    "send": "Enviar",
+    "stop": "Parar",
+    "newTopic": "Novo tópico",
+    "hello": "O que pensa, {name}?",
+    "working": "A trabalhar…",
+    "waiting": "A aguardar a sua resposta",
+    "failed": "Não funcionou: {error}",
+    "cancelled": "Parado.",
+    "talk": "Prima para falar",
+    "listening": "A ouvir… solte para enviar",
+    "transcribing": "A transformar a sua voz em texto…",
+    "dictate": "Use o microfone do seu teclado para ditar.",
+    "micDenied": "Permita o acesso ao microfone para falar com o seu assistente."
+  },
+  "approval": {
+    "title": "Permitir: {title}?",
+    "allow": "Permitir",
+    "deny": "Negar",
+    "always": "Permitir sempre",
+    "critical": "Ações críticas perguntam sempre.",
+    "status": {
+      "approved": "Permitido",
+      "denied": "Negado",
+      "expired": "Expirado",
+      "pending": "A aguardar"
+    }
+  },
+  "inbox": {
+    "approvals": "A aguardar a sua resposta",
+    "notifications": "Notificações",
+    "empty": "Nada de novo.",
+    "markAll": "Marcar tudo como lido",
+    "openUnread": "{name}, {count, plural, =0 {nada de novo} one {# não lido} other {# não lidos}}",
+    "unreadItem": "Não lido: {title}",
+    "markOneHint": "Marca esta mensagem como lida",
+    "markRead": "Marcar este assunto como lido",
+    "themes": {
+      "approvals": "A aguardar por si",
+      "reminders": "Lembretes",
+      "tasks": "Tarefas",
+      "people": "Pessoas",
+      "files": "Ficheiros",
+      "apps": "Aplicações",
+      "system": "Administração",
+      "general": "Outros"
+    },
+    "delivery": {
+      "label": "Como estas mensagens chegam até si",
+      "immediate": "Imediatamente",
+      "digest": "Resumo diário",
+      "silent": "Silencioso",
+      "digestAt": "Resumo diário às {hour}",
+      "immediateInfo": "Cada mensagem chega assim que é enviada, neste telemóvel e também nos seus chats. Os horários de silêncio continuam a aplicar-se.",
+      "digestInfo": "Uma mensagem por dia às {hour} com tudo de novo, em vez de uma por evento.",
+      "silentInfo": "Mantido apenas nesta caixa de entrada: nenhuma notificação neste telemóvel, nos seus chats ou por e-mail.",
+      "earlier": "Uma hora antes",
+      "later": "Uma hora depois"
+    }
+  },
+  "tasks": {
+    "add": "Adicionar uma tarefa",
+    "placeholder": "Comprar pão",
+    "empty": "Nenhuma tarefa a fazer.",
+    "due": "Vence em {date}",
+    "complete": "Marcar {title} como concluída",
+    "reopen": "Marcar {title} como não concluída",
+    "showDone": "Mostrar tarefas concluídas",
+    "hideDone": "Ocultar tarefas concluídas"
+  },
+  "files": {
+    "upload": "Carregar",
+    "uploaded": "{name} carregado.",
+    "empty": "Nenhum ficheiro aqui.",
+    "root": "Ficheiros",
+    "open": "Abrir {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Memória",
+    "search": "Pesquisar na sua memória",
+    "empty": "Nada encontrado.",
+    "recent": "Aprendido recentemente",
+    "forget": "Esquecer",
+    "forgetTitle": "Esquecer isto?",
+    "forgetBody": "Será eliminado com todas as suas versões. O seu assistente não o voltará a utilizar.",
+    "forgotten": "Esquecido."
+  },
+  "settings": {
+    "title": "Definições",
+    "instances": "Instâncias",
+    "inUse": "Em uso",
+    "use": "Usar {name}",
+    "add": "Emparelhar outra instância",
+    "forget": "Esquecer neste telemóvel",
+    "forgetBody": "A sessão deste telemóvel em {host} terminou e os seus tokens foram eliminados aqui.",
+    "notifications": "Notificações",
+    "notify": "Notificar-me neste telemóvel",
+    "pushPrivacy": "As notificações apenas indicam que algo aconteceu. Lê-as na aplicação, diretamente da sua instância.",
+    "pushUnavailable": "Esta instância não envia notificações para telemóveis. O seu administrador pode ativá-las.",
+    "pushNoBuild": "Esta versão da aplicação não pode receber notificações.",
+    "pushDenied": "As notificações estão bloqueadas para o Bragnan nas definições deste telemóvel.",
+    "voice": "Voz",
+    "voiceMode": {
+      "system": "Voz deste telemóvel",
+      "local": "Voz da sua instância",
+      "provider": "Um fornecedor de modelo"
+    },
+    "speakReplies": "Ler respostas em voz alta",
+    "about": "Bragnan {version}",
+    "moved": "{host} agora responde em {url}. A sua chave prova que é a mesma instância. Usar o novo endereço?",
+    "useAddress": "Usar o novo endereço",
+    "untrusted": "O servidor em {host} não pode provar que é a sua instância. Nada é enviado para ele até que o possa fazer.",
+    "signedOut": "A sessão deste telemóvel foi terminada em {host}. Emparelhe-o novamente para continuar."
+  }
+}
