@@ -70,13 +70,13 @@ describe("where the app is", () => {
 
 describe("links sent before screens had their own address", () => {
   it("open what they did", () => {
-    const old = (query: string) => oldLink("/", new URLSearchParams(query));
+    const old = (query: string) => oldLink(`/?${query}`);
     expect(old(`task=${ID}`)).toBe(`/tasks/${ID}`);
     expect(old(`subject=${ID}`)).toBe(`/inbox/${ID}`);
     expect(old("app=org.example.weather")).toBe("/apps/org.example.weather");
     for (const bad of ["task=../../admin", "task=//evil.example", "other=1", ""])
       expect(old(bad), bad).toBeNull();
-    expect(oldLink("/tasks", new URLSearchParams(`task=${ID}`))).toBeNull();
+    expect(oldLink(`/tasks?task=${ID}`)).toBeNull();
   });
 });
 

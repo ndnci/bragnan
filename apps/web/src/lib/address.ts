@@ -16,7 +16,7 @@ export function routeAt(address: string, base = BASE, demo = DEMO): Route | null
   const url = new URL(address, "http://local");
   const pathname = url.pathname.startsWith(`${base}/`) ? url.pathname.slice(base.length) : "/";
   const at = demo ? url.searchParams.get("at") : null;
-  const old = oldLink(pathname, url.searchParams);
+  const old = oldLink(pathname + url.search);
   return routeOf(at ?? old ?? pathname + url.search);
 }
 

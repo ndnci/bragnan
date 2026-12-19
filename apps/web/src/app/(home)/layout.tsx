@@ -2,6 +2,7 @@ import { HydrationBoundary } from "@tanstack/react-query";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { Presence } from "@/components/Presence";
+import { oldLink } from "@/lib/oldLinks";
 import { routeOf, signInPath } from "@/lib/routes";
 import { loadHome } from "@/lib/server";
 
@@ -13,6 +14,9 @@ const demo = process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1";
 // and loads on the client.
 export default async function HomeLayout({ children }: { children: React.ReactNode }) {
   const asked = demo ? "/" : ((await headers()).get("x-bragnan-path") ?? "/");
+  // Relative, so here rather than in the proxy, which would need this server's public address.
+  const old = oldLink(asked);
+  if (old) redirect(old);
   // Before asking the API anything: the robots that try every address cost nothing.
   const route = routeOf(asked);
   if (!route) notFound();
