@@ -632,6 +632,28 @@ async fn low_risk_tool_runs_and_its_result_reaches_the_model() {
 }
 
 #[tokio::test]
+async fn a_plan_keeps_what_dresses_its_steps_and_drops_an_unknown_icon() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let ask = r#"Plan a trip [[tool:update_plan {"steps":[
+        {"title":"Find trains","about":"Prices and hours","icon":"search","status":"in_progress"},
+        {"title":"Tell Sam","icon":"rocket","status":"pending"}]}]]"#
+        .replace('\n', "");
+    let job = run_job(&db, ada, &ask).await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded");
+    // An icon the app does not have never makes a plan fail: the step goes without it.
+    assert_eq!(
+        run.plan.unwrap(),
+        serde_json::json!([
+            { "title": "Find trains", "about": "Prices and hours", "icon": "search", "status": "in_progress" },
+            { "title": "Tell Sam", "status": "pending" },
+        ])
+    );
+}
+
+#[tokio::test]
 async fn invalid_arguments_are_explained_to_the_model() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;

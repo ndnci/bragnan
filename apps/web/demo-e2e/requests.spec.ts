@@ -1,0 +1,227 @@
+// What a request looks like on screen (ADR-0082): its steps, what the sphere says of it, its
+// answer and its details. The demo's recording is played with other events, one story per test.
+import { expect, test, type Page } from "@playwright/test";
+
+type Event = [type: string, payload: unknown];
+type Status = "pending" | "in_progress" | "done";
+
+const started: Event[] = [
+  ["run.status", { status: "queued" }],
+  ["run.status", { status: "running" }],
+];
+const answer = (content: string): Event => ["message.created", { role: "agent", content }];
+const succeeded: Event = ["run.status", { status: "succeeded" }];
+const action = (id: string, tool: string, title: string): Event => [
+  "step.created",
+  { step_id: id, kind: "tool", tool, title, status: "running" },
+];
+const acted = (id: string, summary = "Done."): Event => [
+  "step.updated",
+  { step_id: id, status: "succeeded", summary },
+];
+const plan = (titles: string[], at: number): Event => [
+  "plan.updated",
+  {
+    steps: titles.map((title, i) => ({
+      title,
+      about: "A few words about it",
+      icon: ["search", "calendar", "compare", "write"][i % 4],
+      status: (i < at ? "done" : i === at ? "in_progress" : "pending") satisfies Status,
+    })),
+  },
+];
+const many = (n: number) => Array.from({ length: n }, (_, i) => `Part ${i + 1}`);
+const question: Event = [
+  "approval.requested",
+  {
+    approval_id: "a1",
+    tool: "mail_send",
+    title: "Send an email",
+    risk: "sensitive",
+    summary: "To Sam Rivera <sam@example.org>\nSubject: Lisbon\n\nThe train leaves at 9:12. See you there!",
+    can_remember: true,
+    reason: null,
+    expires_at: 4_000_000_000,
+  },
+];
+
+/** One the demo has an answer to. */
+const REQUEST = "What should I prepare before the trip to Lisbon?";
+
+/** Opens the demo, where every request goes as `events` say, and sends one. */
+async function ask(page: Page, events: Event[]) {
+  await page.route("**/demo-data.json", async (route) => {
+    const response = await route.fetch();
+    const data = (await response.json()) as { runs: { events: string }[] };
+    const stream = events
+      .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
+      .join("");
+    for (const run of data.runs) run.events = stream;
+    await route.fulfill({ response, json: data });
+  });
+  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
+  await page.goto("./");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+}
+
+const steps = (page: Page) => page.getByRole("list", { name: "Steps of your request" });
+const step = (page: Page, name: string) => steps(page).getByRole("button", { name });
+const says = (page: Page) => page.getByTestId("run-speech");
+
+/** How many steps are in sight, and whether they stay within the composer's width. */
+async function inSight(page: Page) {
+  const row = (await steps(page).boundingBox())!;
+  const boxes = await steps(page)
+    .getByRole("listitem")
+    .evaluateAll((items) =>
+      items.map((i) => i.getBoundingClientRect()).map((r) => [r.left, r.right] as const),
+    );
+  const seen = boxes.filter(([l, r]) => l >= row.x - 2 && r <= row.x + row.width + 2).length;
+  const composer = (await page.locator('[data-guide="composer"]').boundingBox())!;
+  const whole = (await page.getByTestId("run-stages").boundingBox())!;
+  expect(whole.width).toBeLessThanOrEqual(composer.width + 1);
+  return seen;
+}
+
+test("a simple question: understood, then answered in the page", async ({ page }) => {
+  await ask(page, [...started, answer("Pack light: it is warm in May."), succeeded]);
+  await expect(page.getByTestId("agent-reply")).toHaveText("Pack light: it is warm in May.");
+  await expect(step(page, "Understanding, done")).toBeVisible();
+  await expect(step(page, "Answer, done")).toBeVisible();
+  await expect(says(page)).toContainText("Done.");
+  await expect(steps(page).getByRole("listitem")).toHaveCount(2);
+});
+
+test("without a plan, the actions on a subject are one step", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    action("1", "calendar_list_events", "List calendar events"),
+    acted("1"),
+    action("2", "calendar_find_free_time", "Find free time"),
+    acted("2"),
+    action("3", "mail_search", "Search email"),
+  ]);
+  await expect(step(page, "Calendar, done")).toBeVisible();
+  await expect(step(page, "Search email, in progress")).toBeVisible();
+  await expect(steps(page).getByRole("listitem")).toHaveCount(4);
+  await expect(says(page)).toContainText("Search email…");
+  // It can be paused from there.
+  await expect(says(page).getByRole("button", { name: "Pause" })).toBeVisible();
+});
+
+test("the plan is followed, and what is added to it shows up", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    plan(["Find trains", "Compare prices"], 0),
+    plan(["Find trains", "Compare prices", "Book a seat"], 1),
+  ]);
+  await expect(step(page, "Find trains, done")).toBeVisible();
+  await expect(step(page, "Compare prices, in progress")).toBeVisible();
+  await expect(step(page, "Book a seat, to do")).toBeVisible();
+  await expect(says(page)).toContainText("Compare prices…");
+  expect(await inSight(page)).toBe(5);
+});
+
+test("a long plan is a row that follows the current step and stops at its ends", async ({ page }) => {
+  await ask(page, [...started, plan(many(12), 0), plan(many(12), 8)]);
+  const now = step(page, "Part 9, in progress");
+  await expect(now).toBeInViewport({ ratio: 0.9 });
+  await expect.poll(() => inSight(page)).toBe(6);
+  const stages = page.getByTestId("run-stages");
+  await stages.getByRole("button", { name: "First step" }).click();
+  await expect(step(page, "Understanding, done")).toBeInViewport({ ratio: 0.9 });
+  await expect(stages.getByRole("button", { name: "Previous steps" })).toHaveCount(0);
+  await stages.getByRole("button", { name: "Next steps" }).click();
+  await expect(step(page, "Part 5, done")).toBeInViewport({ ratio: 0.9 });
+  await stages.getByRole("button", { name: "Last step" }).click();
+  await expect(step(page, "Answer, to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(stages.getByRole("button", { name: "Next steps" })).toHaveCount(0);
+});
+
+test("an action to approve is asked by the sphere, beside it, over nothing", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    plan(["Find trains", "Tell Sam"], 1),
+    action("1", "mail_send", "Send an email"),
+    ["step.updated", { step_id: "1", status: "waiting_user" }],
+    question,
+    ["run.status", { status: "waiting_user" }],
+  ]);
+  await expect(step(page, "Tell Sam, waiting for you")).toBeVisible();
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Allow: Send an email?");
+  await expect(card.getByRole("button", { name: "Allow" })).toBeVisible();
+  const bubble = (await says(page).boundingBox())!;
+  const row = (await steps(page).boundingBox())!;
+  expect(bubble.y + bubble.height).toBeLessThanOrEqual(row.y + 1);
+  expect(bubble.y).toBeGreaterThanOrEqual(0);
+});
+
+test("a pause and a failure say so, with what to do", async ({ page }) => {
+  await ask(page, [...started, plan(["Find trains", "Tell Sam"], 0), ["run.status", { status: "paused" }]]);
+  await expect(step(page, "Find trains, paused")).toBeVisible();
+  await expect(says(page).getByRole("button", { name: "Resume" })).toBeVisible();
+
+  await page.unrouteAll();
+  await ask(page, [
+    ...started,
+    [
+      "run.status",
+      { status: "failed", error: { code: "no_model_selected", message: "No model is chosen." } },
+    ],
+  ]);
+  await expect(step(page, "Understanding, failed")).toBeVisible();
+  await expect(says(page)).toContainText("No model is chosen.");
+  await expect(says(page).getByRole("button", { name: "Open model settings" })).toBeVisible();
+});
+
+test("on a phone the sphere speaks in the page, and three steps fit", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await ask(page, [...started, plan(many(5), 2), answer("Here is the plan. ".repeat(60)), succeeded]);
+  await expect(says(page)).toContainText("Done.");
+  expect(await inSight(page)).toBe(3);
+  const bubble = (await says(page).boundingBox())!;
+  const row = (await steps(page).boundingBox())!;
+  const reply = (await page.getByTestId("agent-reply").boundingBox())!;
+  expect(bubble.y + bubble.height).toBeLessThanOrEqual(row.y + 1);
+  expect(row.y + row.height).toBeLessThanOrEqual(reply.y + 1);
+  await expect(page.getByTestId("run-now")).toHaveCSS("visibility", "visible");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("see everything: the details of this request, at their own address", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    plan(["Find trains", "Tell Sam"], 1),
+    action("1", "mail_search", "Search email"),
+    acted("1", "Found 3 emails."),
+    answer("All set."),
+    succeeded,
+  ]);
+  await expect(page.getByTestId("agent-reply")).toBeVisible();
+  await says(page).getByRole("button", { name: "See everything" }).click();
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/details\/?$/);
+  const details = page.getByRole("dialog", { name: "This request" });
+  await expect(details).toContainText(REQUEST);
+  await expect(details.getByTestId("run-steps")).toContainText("Search email · done · Found 3 emails.");
+  // In the order it happened the steps are the list: it is not there twice.
+  await details.getByText("Timeline").click();
+  await expect(details.getByTestId("run-steps")).toHaveCount(0);
+  await details.getByText("Map", { exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveCount(0);
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/?$/);
+  await expect(page.getByTestId("agent-reply")).toBeVisible();
+});
+
+test("with motion reduced, nothing turns or breathes", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await ask(page, [...started, plan(["Find trains"], 0)]);
+  await expect(step(page, "Find trains, in progress")).toBeVisible();
+  const moving = await steps(page).evaluate(
+    (list) => list.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+  );
+  expect(moving).toBe(0);
+});

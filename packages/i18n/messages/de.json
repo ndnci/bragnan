@@ -1183,7 +1183,41 @@
     },
     "chooseModel": "Anderes Modell wählen",
     "useSettings": "Meine Einstellungen verwenden",
-    "settingsBack": "Deine Einstellungen wählen das Modell wieder."
+    "settingsBack": "Deine Einstellungen wählen das Modell wieder.",
+    "request": "Deine Anfrage",
+    "stage": {
+      "label": "Schritte deiner Anfrage",
+      "understand": "Verstehen",
+      "understandAbout": "Deine Nachricht und meine Erinnerungen",
+      "answer": "Antwort",
+      "answerAbout": "Was ich gefunden oder getan habe",
+      "helper": "Hilfe eines Kollegen",
+      "previous": "Vorherige Schritte",
+      "next": "Nächste Schritte",
+      "first": "Erster Schritt",
+      "last": "Letzter Schritt",
+      "state": {
+        "todo": "offen",
+        "now": "läuft",
+        "waiting": "wartet auf dich",
+        "paused": "pausiert",
+        "done": "erledigt",
+        "failed": "fehlgeschlagen",
+        "stopped": "gestoppt"
+      }
+    },
+    "say": {
+      "queued": "Ich lese deine Nachricht.",
+      "doing": "{what}…",
+      "answering": "Ich schreibe die Antwort.",
+      "done": "{count, plural, one {Fertig nach einer Aktion.} other {Fertig nach # Aktionen.}}",
+      "more": "{count, plural, one {Danach folgt noch eine Frage.} other {Danach folgen noch # Fragen.}}",
+      "all": "Alles anzeigen"
+    },
+    "details": {
+      "title": "Diese Anfrage"
+    },
+    "success": "Fertig."
   },
   "memory": {
     "tabs": {

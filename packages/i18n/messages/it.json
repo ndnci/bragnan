@@ -1183,7 +1183,41 @@
     },
     "chooseModel": "Scegli un altro modello",
     "useSettings": "Usa le mie impostazioni",
-    "settingsBack": "Le tue impostazioni scelgono di nuovo il modello."
+    "settingsBack": "Le tue impostazioni scelgono di nuovo il modello.",
+    "request": "La tua richiesta",
+    "stage": {
+      "label": "Passaggi della tua richiesta",
+      "understand": "Comprensione",
+      "understandAbout": "Il tuo messaggio e i miei ricordi",
+      "answer": "Risposta",
+      "answerAbout": "Ciò che ho trovato o fatto",
+      "helper": "Aiuto di un collega",
+      "previous": "Passaggi precedenti",
+      "next": "Passaggi successivi",
+      "first": "Primo passaggio",
+      "last": "Ultimo passaggio",
+      "state": {
+        "todo": "da fare",
+        "now": "in corso",
+        "waiting": "ti aspetta",
+        "paused": "in pausa",
+        "done": "fatto",
+        "failed": "non riuscito",
+        "stopped": "interrotto"
+      }
+    },
+    "say": {
+      "queued": "Sto leggendo il tuo messaggio.",
+      "doing": "{what}…",
+      "answering": "Sto scrivendo la risposta.",
+      "done": "{count, plural, one {Fatto in un’azione.} other {Fatto in # azioni.}}",
+      "more": "{count, plural, one {Dopo questa c’è un’altra domanda.} other {Dopo questa ci sono altre # domande.}}",
+      "all": "Vedi tutto"
+    },
+    "details": {
+      "title": "Questa richiesta"
+    },
+    "success": "Fatto."
   },
   "memory": {
     "tabs": {

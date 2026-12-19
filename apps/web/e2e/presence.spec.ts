@@ -365,8 +365,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await card.getByRole("button", { name: "Allow" }).click();
   await expect(card).toHaveCount(0);
   await expect(badge).toHaveCount(0);
-  const steps = page.getByTestId("run-steps");
-  await expect(steps).toContainText("Deleted the task “Old draft”.", { timeout: 30_000 });
+  await did("Deleted the task “Old draft”.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/approval-done.png" });
 
@@ -499,15 +498,15 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // A priced run shows its cost.
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("How much does this cost?");
-  await page.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(page.getByText(/bragnan-offline-echo · \d+ tokens · \$0\.\d{4}/)).toBeVisible({
-    timeout: 30_000,
+  await send("How much does this cost?");
+  await inDetails(async (details) => {
+    await expect(details.getByText(/\d+ tokens · \$0\.\d{4}/)).toBeVisible({ timeout: 30_000 });
+    await expect(details.getByText("bragnan-offline-echo").first()).toBeVisible();
+    // A simple question: the light model answered, and the details say so.
+    await expect(details.getByTestId("run-routing")).toContainText("answered by the light model");
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/run-cost.png" });
   });
-  // A simple question: the light model answered, and the card says so.
-  await expect(page.getByTestId("run-routing")).toContainText("answered by the light model");
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
 test("model choice: a model for the next message, for every message, and the administrator's setting", async () => {
@@ -532,16 +531,17 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(picker).toHaveCount(0);
   await expect(chip).toContainText("bragnan-offline-echo");
   await expect(chip.getByRole("button", { name: /For the next message only/ })).toBeVisible();
-  await composer.fill("Which model answers?");
-  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await send("Which model answers?");
   // The light model is skipped: the chosen one answers as it is.
-  await expect(page.getByTestId("run-routing")).toContainText(
-    "Model chosen by you: bragnan-offline-echo · this message only",
-    { timeout: 30_000 },
-  );
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-routing")).toContainText(
+      "Model chosen by you: bragnan-offline-echo · this message only",
+      { timeout: 30_000 },
+    );
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/model-choice-run.png" });
+  });
   await expect(chip).toHaveCount(0);
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: "e2e/.results/model-choice-run.png" });
 
   // For every message: kept on the server, still there after a reload, × goes back to the settings.
   await more.click();
@@ -555,9 +555,10 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(chip.getByRole("button", { name: /For every message, until you change it/ })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/model-choice-kept.png" });
-  await composer.fill("And now?");
-  await page.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(page.getByTestId("run-routing")).toContainText("every message", { timeout: 30_000 });
+  await send("And now?");
+  await inDetails((d) =>
+    expect(d.getByTestId("run-routing")).toContainText("every message", { timeout: 30_000 }),
+  );
   await expect(chip).toBeVisible();
   await chip.getByRole("button", { name: "Use my settings" }).click();
   await expect(chip).toHaveCount(0);
@@ -656,30 +657,55 @@ function totp(base32: string, offset = 0): string {
 
 async function send(text: string) {
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill(text);
+  // Once the server took it, what is on screen is this request and no longer the one before.
+  const taken = page.waitForResponse(
+    (r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/api/v1/runs",
+  );
   await page.getByRole("button", { name: "Send", exact: true }).click();
+  await taken;
 }
+
+/**
+ * What the request on screen did, its topic, the memories used, the model that answered: its
+ * details, opened from what the sphere says of it, then closed.
+ */
+async function inDetails(check: (details: Locator) => Promise<void>) {
+  await page.getByRole("button", { name: "See everything" }).click();
+  const details = page.getByRole("dialog", { name: "This request" });
+  await check(details);
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveCount(0);
+}
+
+/** The details say this of an action the request did. */
+const did = (text: string, timeout = 30_000) =>
+  inDetails((d) => expect(d.getByTestId("run-steps")).toContainText(text, { timeout }));
 
 test("memory: remember, recall, documents, topics, graph, people and private mode", async () => {
   // The agent saves what the user says, under a new topic.
   await send(
     'I live in Lyon now. [[tool:remember {"content":"The user lives in Lyon","layer":"profile","fact_key":"user.city","user_stated":true}]]',
   );
-  await expect(page.getByTestId("run-steps")).toContainText("Saved something to memory.", {
-    timeout: 30_000,
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-steps")).toContainText("Saved something to memory.", {
+      timeout: 30_000,
+    });
+    // Filed under a topic (a new one, or the conversation's current one).
+    await expect(details.getByTestId("run-memory")).toContainText(/Topic: /i);
   });
-  // Filed under a topic (a new one, or the conversation's current one).
-  await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
   // A later question brings it back, and says so.
   await send("Which city do I live in?");
-  const used = page.getByTestId("run-memory");
-  await expect(used).toContainText("used 1 memory", { timeout: 30_000 });
-  await used.locator("summary").click();
-  await expect(used).toContainText("The user lives in Lyon");
+  await inDetails(async (details) => {
+    const used = details.getByTestId("run-memory");
+    await expect(used).toContainText("used 1 memory", { timeout: 30_000 });
+    await used.locator("summary").click();
+    await expect(used).toContainText("The user lives in Lyon");
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/run-memory.png" });
+  });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: "e2e/.results/run-memory.png" });
 
   await openMenuItem("Memory");
   const dialog = page.getByRole("dialog");
@@ -755,7 +781,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await send('[[tool:remember {"content":"The user likes jazz","layer":"profile","user_stated":true}]]');
-  await expect(page.getByTestId("run-steps")).toContainText("Not saved: private mode.", { timeout: 30_000 });
+  await did("Not saved: private mode.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await openMenuItem("Memory");
   await expect(page.getByRole("dialog").getByText("The user likes jazz")).toHaveCount(0);
@@ -812,7 +838,6 @@ test("memory search: install a model on this server with a button and follow it 
 
 test("history: reopen a past request from the composer and move it to another topic", async () => {
   await send("Plan a picnic for Sunday");
-  await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await send("What time is it in Tokyo?");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
@@ -827,13 +852,16 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
 
   // Filed under the wrong topic: moved to a new one, as the person's decision.
-  await page.getByRole("button", { name: "Change topic" }).click();
-  const change = page.getByRole("dialog", { name: "Change topic" });
-  await change.getByRole("textbox", { name: "Or a new topic" }).fill("Weekend plans");
-  await change.getByRole("button", { name: "Create and move" }).click();
-  await expect(page.getByTestId("run-memory")).toContainText("New topic: Weekend plans");
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: "e2e/.results/change-topic.png" });
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });
+    await details.getByRole("button", { name: "Change topic" }).click();
+    const change = page.getByRole("dialog", { name: "Change topic" });
+    await change.getByRole("textbox", { name: "Or a new topic" }).fill("Weekend plans");
+    await change.getByRole("button", { name: "Create and move" }).click();
+    await expect(details.getByTestId("run-memory")).toContainText("New topic: Weekend plans");
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: "e2e/.results/change-topic.png" });
+  });
   await page.getByRole("button", { name: "Recent requests" }).click();
   await expect(
     page.getByRole("dialog", { name: "Recent requests" }).getByRole("button", { name: /^Plan a picnic/ }),
@@ -852,10 +880,11 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await send(
     'My passport expires soon. [[tool:create_task {"title":"Renew the passport","user_requested":false}]]',
   );
-  await expect(page.getByTestId("run-steps")).toContainText("Proposed the task", { timeout: 30_000 });
+  await did("Proposed the task");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  // The result links to what the agent made: the task opens in its editor.
+  // The details link to what the agent made: the task opens in its editor.
+  await page.getByRole("button", { name: "See everything" }).click();
   await page
     .getByTestId("run-steps")
     .getByRole("button", { name: /^Open the task/ })
@@ -3071,17 +3100,12 @@ mod tests {
   ];
   // The assistant writes the draft, then builds and tests it in the sandbox (no network).
   await send(`Make me a quotes app [[tool:app_draft_write ${JSON.stringify({ files })}]]`);
-  await expect(page.getByTestId("run-steps")).toContainText("Started an app draft org.example.quotes", {
-    timeout: 60_000,
-  });
+  await did("Started an app draft org.example.quotes", 60_000);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
   const list = await page.request.get("/api/v1/apps/drafts");
   const draftId = ((await list.json()) as { drafts: { id: string }[] }).drafts[0]!.id;
   await send(`Build it [[tool:app_draft_build {"draft_id":"${draftId}"}]]`);
-  await expect(page.getByTestId("run-steps")).toContainText(
-    "Built and tested the app draft org.example.quotes",
-    { timeout: 240_000 },
-  );
+  await did("Built and tested the app draft org.example.quotes", 240_000);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
 
   // The person finds it in Apps, as a card; its page has the draft: tests, screenshot, files.
@@ -3250,8 +3274,7 @@ test("email: add an account checked against its servers, a draft, a send after a
   await send(
     `Write an email draft for me to review. [[tool:mail_draft {"account":"Work","to":["${address}"],"subject":"Draft from e2e","body":"Kept for review."}]]`,
   );
-  const steps = page.getByTestId("run-steps");
-  await expect(steps).toContainText("Saved an email draft", { timeout: 30_000 });
+  await did("Saved an email draft");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await send(
     `Send an email to myself. [[tool:mail_send {"account":"Work","to":["${address}"],"subject":"Hello from e2e","body":"Sent after approval."}]]`,
@@ -3261,13 +3284,13 @@ test("email: add an account checked against its servers, a draft, a send after a
   await expect(card).toContainText("Send an email");
   await expect(card).toContainText(address);
   await card.getByRole("button", { name: "Allow" }).click();
-  await expect(steps).toContainText("Sent the email", { timeout: 30_000 });
+  await did("Sent the email");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   // The message arrived: the agent finds it.
   await send(
     'Did I get an email saying hello? [[tool:mail_search {"account":"Work","subject":"Hello from e2e"}]]',
   );
-  await expect(steps).toContainText("1 message(s)", { timeout: 30_000 });
+  await did("1 message(s)");
 });
 
 test("calendars: an ICS link and a CalDAV account, their events in the calendar, an event written back", async () => {
@@ -3499,9 +3522,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
 
   // The assistant uses a tool of the server: a reading one runs without asking.
   await send("Which tasks do I have in the other app? [[tool:mcp_myself_list_tasks {}]]");
-  await expect(page.getByTestId("run-steps")).toContainText("Myself: List tasks answered.", {
-    timeout: 30_000,
-  });
+  await did("Myself: List tasks answered.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
   // The call it made is in Activity, as a request from another app.
@@ -3552,9 +3573,7 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   await send("What is in the team notes? [[tool:mcp_teamnotes_list_notes {}]]");
-  await expect(page.getByTestId("run-steps")).toContainText("Team notes: List notes answered.", {
-    timeout: 30_000,
-  });
+  await did("Team notes: List notes answered.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
   // My Bragnan lists the connection; disconnecting revokes it at the service.
@@ -3694,7 +3713,7 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
 
   // The assistant uses its tool; the program got the sealed variable.
   await send('Greet Grace with the greeter [[tool:mcp_greeter_greet {"name":"Grace"}]]');
-  await expect(page.getByTestId("run-steps")).toContainText("Greeter: Greet answered.", { timeout: 60_000 });
+  await did("Greeter: Greet answered.", 60_000);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
 
   // New values replace the old ones once the program started with them; then it is removed.
@@ -3774,21 +3793,18 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 
   // Done: the assistant gets the page back as the person left it.
   await card.getByRole("button", { name: "Done, continue" }).click();
-  await expect(page.getByTestId("run-steps")).toContainText(
-    "The person took over the browser on localhost.",
-    {
-      timeout: 60_000,
-    },
-  );
+  await did("The person took over the browser on localhost.", 60_000);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Welcome back/).first()).toBeVisible();
-  // The live view stays at hand while the browser is open.
-  await page.getByRole("button", { name: "Watch the browser" }).click();
-  await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
-  await page.keyboard.press("Escape");
-  await expect(live).toHaveCount(0);
-  // The opening step kept a picture of the page; it can be deleted for good from the settings.
-  await expect(page.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
+  await inDetails(async (details) => {
+    // The live view stays at hand while the browser is open.
+    await details.getByRole("button", { name: "Watch the browser" }).click();
+    await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
+    await page.keyboard.press("Escape");
+    await expect(live).toHaveCount(0);
+    // The opening step kept a picture of the page; it can be deleted for good from the settings.
+    await expect(details.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
+  });
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Assistant" }).click();
   await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("1 picture kept");

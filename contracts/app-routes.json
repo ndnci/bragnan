@@ -2,6 +2,7 @@
   "paths": [
     "/",
     "/requests/{id}",
+    "/requests/{id}/details",
     "/inbox",
     "/inbox/{id}",
     "/activity",

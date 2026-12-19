@@ -98,6 +98,11 @@ const groupOf = new Map<string, ToolGroup>(
   (Object.keys(TOOL_GROUPS) as ToolGroup[]).flatMap((g) => TOOL_GROUPS[g].map((n) => [n, g] as const)),
 );
 
+/** The subject of a built-in tool; undefined for those of installed apps. */
+export function subjectOfTool(tool: string | null | undefined): ToolGroup | undefined {
+  return tool ? groupOf.get(tool) : undefined;
+}
+
 /**
  * What a tool is called in the language being read. A tool that an app or an MCP server brings has
  * its own title, and so does a step that is not a tool.

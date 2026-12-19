@@ -81,12 +81,12 @@ choose, grouped by provider, with a search field; the one in use is marked. Pick
 - **Use my settings**: back to your profile and its models.
 
 A chip above the message box shows the chosen model; its tooltip says for which messages, and ×
-goes back to your settings. The answer says which model you chose, and Activity marks the run
-"chosen by you".
+goes back to your settings. **See everything** says which model you chose, and Activity marks the
+run "chosen by you".
 
 A chosen model answers as it is: no light model first, no other model when it fails, even in the
 local and private profile. If it cannot be used (its provider was removed or turned off, it is no
-longer offered or no longer allowed), the answer says so and offers **Choose another model** or
+longer offered or no longer allowed), the sphere says so and offers **Choose another model** or
 **Use my settings**. A model you chose for every message that is no longer allowed is removed,
 and you are told once. Budgets apply as usual.
 
@@ -107,7 +107,7 @@ space is open; the chip says so.
 
 When a request runs code, writes an app or writes an automation's program, Bragnan moves to the
 models of your **performance** profile, if you have some (or your host names one), and stays there
-for the rest of the request. The answer says so. A helper the assistant starts for code works on
+for the rest of the request. **See everything** says so. A helper the assistant starts for code works on
 the performance models from the start, while the assistant itself stays where it was.
 
 This never happens for a model you chose, in the local and private profile, or when your profile
