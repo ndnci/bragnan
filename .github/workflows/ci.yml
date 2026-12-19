@@ -65,6 +65,8 @@ jobs:
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --all -- --check
+      - name: WebAssembly modules of the example apps (a test includes one)
+        run: scripts/build-example-apps.sh --modules
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Release tooling (files, notes and version bumps in a throwaway clone)
         run: |
