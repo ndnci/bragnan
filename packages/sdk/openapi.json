@@ -24603,6 +24603,8 @@
           "member_limit",
           "member_apps",
           "may_install",
+          "publishers",
+          "may_publish",
           "admin"
         ],
         "properties": {
@@ -24612,6 +24614,10 @@
           "may_install": {
             "type": "boolean",
             "description": "The caller may bring one more app from the catalog now."
+          },
+          "may_publish": {
+            "type": "boolean",
+            "description": "The caller may send apps to the catalog (each person and the instance also have quotas)."
           },
           "member_apps": {
             "type": "integer",
@@ -24626,6 +24632,10 @@
           "members_install": {
             "type": "boolean",
             "description": "Members may install apps the instance does not have yet."
+          },
+          "publishers": {
+            "type": "string",
+            "description": "Who may send apps to the catalog: `admins` (the default), `everyone` or `nobody`."
           }
         }
       },
@@ -24643,6 +24653,13 @@
           },
           "members_install": {
             "type": "boolean"
+          },
+          "publishers": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who may send apps to the catalog: `admins`, `everyone` or `nobody`. Unchanged when absent."
           }
         }
       },

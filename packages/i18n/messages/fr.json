@@ -1034,7 +1034,13 @@
       "personal": "Un espace personnel suit le réglage de l’instance.",
       "key_rejected": "Le fournisseur a refusé cette clé. Vérifiez qu’elle est copiée en entier et toujours active.",
       "key_no_credit": "Cette clé fonctionne, mais son compte n’a plus de crédit. Ajoutez-en chez le fournisseur, puis réessayez.",
-      "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant."
+      "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant.",
+      "publishing_off": "L’envoi d’apps au catalogue est désactivé sur cette instance.",
+      "publishing_admins_only": "Ici, seuls les administrateurs envoient des apps au catalogue.",
+      "person_daily_limit": "Vous avez envoyé 3 apps au catalogue ces dernières 24 heures, le maximum par jour. Réessayez plus tard.",
+      "person_pending_limit": "3 de vos apps attendent déjà d’être relues. Envoyez la suivante une fois qu’elles le sont.",
+      "instance_daily_limit": "Cette instance a envoyé 10 apps au catalogue ces dernières 24 heures, le maximum par jour. Réessayez plus tard.",
+      "instance_pending_limit": "10 apps de cette instance attendent déjà d’être relues. Réessayez quand certaines le seront."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -3860,6 +3866,23 @@
       "limit": "Limite",
       "limitHint": "Combien d'apps différentes les membres peuvent ajouter à cette instance, tous ensemble. Les nouvelles versions d'une app déjà présente ne comptent pas.",
       "limitRange": "Saisissez un nombre entier de 0 à 1000."
+    },
+    "publishing": {
+      "title": "Qui envoie des apps au catalogue",
+      "intro": "Les apps écrites ici peuvent être envoyées au catalogue public, où des personnes relisent chacune avant que quiconque puisse l’installer. Réservez-le à qui vous faites confiance, pour que cette instance ne les submerge jamais.",
+      "admins": {
+        "label": "Les administrateurs",
+        "hint": "Par défaut. Les membres gardent leurs apps pour eux."
+      },
+      "everyone": {
+        "label": "Tout le monde sur cette instance",
+        "hint": "Chaque membre peut envoyer ses propres apps."
+      },
+      "nobody": {
+        "label": "Personne",
+        "hint": "Les apps écrites ici restent sur cette instance."
+      },
+      "quotas": "Dans tous les cas, chaque personne envoie au plus 3 apps par jour, avec 3 en attente de relecture, et l’instance entière 10 par jour, avec 10 en attente."
     }
   },
   "skills": {

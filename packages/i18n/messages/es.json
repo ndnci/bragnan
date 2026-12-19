@@ -1034,7 +1034,13 @@
       "personal": "Un espacio personal sigue el ajuste de la instancia.",
       "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
       "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
-      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento."
+      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento.",
+      "publishing_off": "El envío de apps al catálogo está desactivado en esta instancia.",
+      "publishing_admins_only": "Aquí solo los administradores envían apps al catálogo.",
+      "person_daily_limit": "Enviaste 3 apps al catálogo en las últimas 24 horas, el máximo diario. Inténtalo más tarde.",
+      "person_pending_limit": "3 de tus apps ya esperan revisión. Envía la siguiente cuando estén revisadas.",
+      "instance_daily_limit": "Esta instancia envió 10 apps al catálogo en las últimas 24 horas, el máximo diario. Inténtalo más tarde.",
+      "instance_pending_limit": "10 apps de esta instancia ya esperan revisión. Inténtalo cuando algunas estén revisadas."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -3860,6 +3866,23 @@
       "limit": "Límite",
       "limitHint": "Cuántas apps distintas pueden traer los miembros a esta instancia, en total. Las nuevas versiones de una app ya presente no cuentan.",
       "limitRange": "Introduce un número entero de 0 a 1000."
+    },
+    "publishing": {
+      "title": "Quién envía apps al catálogo",
+      "intro": "Las apps escritas aquí pueden enviarse al catálogo público, donde personas revisan cada una antes de que nadie pueda instalarla. Resérvalo a quien confíes, para que esta instancia nunca las desborde.",
+      "admins": {
+        "label": "Los administradores",
+        "hint": "La opción por defecto. Los miembros guardan sus apps para sí."
+      },
+      "everyone": {
+        "label": "Todos en esta instancia",
+        "hint": "Cada miembro puede enviar sus propias apps."
+      },
+      "nobody": {
+        "label": "Nadie",
+        "hint": "Las apps escritas aquí se quedan en esta instancia."
+      },
+      "quotas": "En cualquier caso, cada persona envía como máximo 3 apps al día, con 3 en espera de revisión, y toda la instancia 10 al día, con 10 en espera."
     }
   },
   "skills": {

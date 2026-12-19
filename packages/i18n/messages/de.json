@@ -1034,7 +1034,13 @@
       "personal": "Ein persönlicher Bereich folgt der Einstellung der Instanz.",
       "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
-      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal."
+      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
+      "publishing_off": "Das Senden von Apps an den Katalog ist auf dieser Instanz ausgeschaltet.",
+      "publishing_admins_only": "Hier senden nur Administratoren Apps an den Katalog.",
+      "person_daily_limit": "Du hast in den letzten 24 Stunden 3 Apps an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
+      "person_pending_limit": "3 deiner Apps warten bereits auf ihre Prüfung. Sende die nächste, sobald sie geprüft sind.",
+      "instance_daily_limit": "Diese Instanz hat in den letzten 24 Stunden 10 Apps an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
+      "instance_pending_limit": "10 Apps dieser Instanz warten bereits auf ihre Prüfung. Versuche es erneut, sobald einige geprüft sind."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -3860,6 +3866,23 @@
       "limit": "Limit",
       "limitHint": "Wie viele verschiedene Apps Mitglieder insgesamt auf diese Instanz holen dürfen. Neue Versionen einer schon vorhandenen App zählen nicht.",
       "limitRange": "Gib eine ganze Zahl von 0 bis 1000 ein."
+    },
+    "publishing": {
+      "title": "Wer Apps an den Katalog sendet",
+      "intro": "Hier geschriebene Apps können an den öffentlichen Katalog gesendet werden, wo Menschen jede prüfen, bevor jemand sie installieren kann. Beschränke das auf Leute, denen du vertraust, damit diese Instanz sie nie überflutet.",
+      "admins": {
+        "label": "Administratoren",
+        "hint": "Die Voreinstellung. Mitglieder behalten ihre Apps für sich."
+      },
+      "everyone": {
+        "label": "Alle auf dieser Instanz",
+        "hint": "Jedes Mitglied kann seine eigenen Apps senden."
+      },
+      "nobody": {
+        "label": "Niemand",
+        "hint": "Hier geschriebene Apps bleiben auf dieser Instanz."
+      },
+      "quotas": "In jedem Fall sendet jede Person höchstens 3 Apps am Tag, mit 3 in Prüfung, und die ganze Instanz 10 am Tag, mit 10 in Prüfung."
     }
   },
   "skills": {

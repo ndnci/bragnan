@@ -3303,7 +3303,7 @@ export function useAppInstallPolicy(enabled: boolean) {
 }
 
 export function useSetAppInstallPolicy() {
-  return useStoreMutation((b: { members_install: boolean; member_limit: number }) =>
+  return useStoreMutation((b: { members_install: boolean; member_limit: number; publishers?: string }) =>
     unwrap(api.PUT("/api/v1/admin/apps/policy", { body: b })),
   );
 }
