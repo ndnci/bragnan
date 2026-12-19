@@ -18,6 +18,7 @@ import {
   type AppStoreItem,
   type AppStorePage,
 } from "@/lib/api";
+import type { RouteOf } from "@/lib/routes";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { SubmitButton } from "../Explain";
@@ -50,10 +51,15 @@ export default function AppsPanel() {
   const [category, setCategory] = useState<string | null>(null);
   const at = usePanelRoute("apps");
   const go = useUi((s) => s.go);
-  const { draft: focusDraft, filter = "all" } = at;
+  const focusDraft = at.draft;
+  // An app is shown above the list it was opened from, which is there again once it closes.
+  const item = at.app ?? focusDraft;
+  const [from, setFrom] = useState<RouteOf<"apps">>({ panel: "apps" });
+  if (!item && from !== at) setFrom(at);
+  const { filter = "all" } = item ? from : at;
   const focus = at.open ? null : at.app;
   const running = at.open ? at.app : null;
-  const setFocus = (app: string | null) => go({ panel: "apps", app: app ?? undefined });
+  const setFocus = (app: string | null) => go(app ? { panel: "apps", app } : from);
   const store = useAppStore({ q, category, filter });
   const flags = useUpdateAppFlags();
   const [pending, setPending] = useState<Pending | null>(null);
