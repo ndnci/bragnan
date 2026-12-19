@@ -108,11 +108,12 @@ export function useToolTitle(): (tool: string | null | undefined, title: string)
 }
 
 /**
- * What a tool does, in one sentence and in the language being read. `description` is what the model
- * reads, in English: it is shown only for a tool that an app or an MCP server brings.
+ * What a tool does, in the language being read: one sentence for a list (`about`), or everything a
+ * person needs to decide what it may do (`details`). `description` is what the model reads, in
+ * English: it is shown only for a tool that an app or an MCP server brings.
  */
-export function useToolAbout(): (tool: string, description: string) => string {
-  const t = useTranslations("tools.about");
+export function useToolText(length: "about" | "details"): (tool: string, description: string) => string {
+  const t = useTranslations(`tools.${length}`);
   return (tool, description) => (groupOf.has(tool) ? t(tool as Name) : description);
 }
 
@@ -125,7 +126,7 @@ type Listed = { name: string; title: string; description: string };
 export function useToolOptions(tools: readonly Listed[], chosen: readonly string[]) {
   const t = useTranslations();
   const title = useToolTitle();
-  const about = useToolAbout();
+  const about = useToolText("about");
   const option = (x: Listed) => ({
     value: x.name,
     label: title(x.name, x.title),

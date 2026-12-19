@@ -8,7 +8,7 @@ import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { InfoBadge } from "../Explain";
 import { PanelSkeleton } from "./ui";
-import { useToolAbout, useToolTitle } from "@/lib/tools";
+import { useToolText, useToolTitle } from "@/lib/tools";
 
 type Choice = "default" | "allow" | "ask" | "deny";
 
@@ -23,7 +23,7 @@ export function PermissionsSettings() {
   const format = useFormatter();
   const tools = useTools();
   const title = useToolTitle();
-  const about = useToolAbout();
+  const details = useToolText("details");
   const setPolicy = useSetToolPolicy();
   const haltAgent = useSetHalted("agent");
 
@@ -75,7 +75,7 @@ export function PermissionsSettings() {
                   </span>
                 </div>
                 <p className="m-0 mt-1 text-xs text-muted [overflow-wrap:anywhere]">
-                  {about(tool.name, tool.description)}
+                  {details(tool.name, tool.description)}
                 </p>
                 <SegmentedControl
                   mt="xs"

@@ -96,10 +96,12 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
    what is chosen. An option has an icon, a hint or other words to find it when they help; models
    from several providers are grouped by provider. Languages and time zones have their own lists
    (`LanguageSelect`, `TimeZoneSelect`).
-10. **Tools**: what people read of an agent tool is in the catalogs: its name (`tools.names`) and one
-    sentence saying what it does (`tools.about`). A new tool needs both in every language, the
-    English name equal to its Rust title (`crates/agent/tests/tool_names.rs`), and a subject in
-    `apps/web/src/lib/tools.ts`.
+10. **Tools**: what people read of an agent tool is in the catalogs: its name (`tools.names`), one
+    sentence saying what it does, for lists (`tools.about`), and everything they need to decide what
+    it may do, for Permissions (`tools.details`): its limits, what asks them first, what is for good,
+    what it never sees. The description in Rust is for the model, not for people. A new tool needs
+    all three in every language, the English name equal to its Rust title
+    (`crates/agent/tests/tool_names.rs`), and a subject in `apps/web/src/lib/tools.ts`.
 
 ## Disk space
 

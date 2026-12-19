@@ -15,7 +15,8 @@ its Conventional Commits.
   accents; nothing is typed over what is chosen any more. Short lists go to the option a key starts.
 - **The tools of a skill are chosen from a list**, by subject, each with a sentence saying what it
   does. The assistant's tools have a name in every language, in approvals and Activity too, and
-  Permissions explains them in that language instead of in technical English.
+  Permissions explains in that language, in full, what each may do: its limits, what asks you first,
+  what is for good.
 - Time zones are a list by city, with today's offset. Themes have an icon, languages their flag, and
   the language can be changed before signing in.
 - Activity opens on its most recent run instead of an empty side.
