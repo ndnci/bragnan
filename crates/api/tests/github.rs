@@ -247,7 +247,7 @@ async fn make_app(i: &Instance, github: &Standin) {
     assert_eq!(s, StatusCode::SEE_OTHER);
     assert_eq!(
         location,
-        "http://localhost:3000/#github=forbidden&section=githubApp"
+        "http://localhost:3000/admin/github-app#github=forbidden"
     );
     let (_, location, _, _) = i
         .visit(
@@ -255,10 +255,7 @@ async fn make_app(i: &Instance, github: &Standin) {
             "/api/v1/admin/github/manifest?owner=organization&organization=-bad&name=x",
         )
         .await;
-    assert_eq!(
-        location,
-        "http://localhost:3000/#github=invalid&section=githubApp"
-    );
+    assert_eq!(location, "http://localhost:3000/admin/github-app#github=invalid");
 
     // The page posts the manifest to GitHub, and only there.
     let (s, _, h, html) = i
@@ -315,10 +312,7 @@ async fn make_app(i: &Instance, github: &Standin) {
             &format!("/api/v1/github/manifest/callback?code=wrong&state={state}"),
         )
         .await;
-    assert_eq!(
-        location,
-        "http://localhost:3000/#github=expired&section=githubApp"
-    );
+    assert_eq!(location, "http://localhost:3000/admin/github-app#github=expired");
     let (_, location, _, html) = i
         .visit(
             &i.ada,
@@ -344,10 +338,7 @@ async fn make_app(i: &Instance, github: &Standin) {
             ),
         )
         .await;
-    assert_eq!(
-        location,
-        "http://localhost:3000/#github=created&section=githubApp"
-    );
+    assert_eq!(location, "http://localhost:3000/admin/github-app#github=created");
     // Used once.
     let (_, location, _, _) = i
         .visit(
@@ -358,10 +349,7 @@ async fn make_app(i: &Instance, github: &Standin) {
             ),
         )
         .await;
-    assert_eq!(
-        location,
-        "http://localhost:3000/#github=expired&section=githubApp"
-    );
+    assert_eq!(location, "http://localhost:3000/admin/github-app#github=expired");
 
     let (_, v) = i.ada("GET", "/api/v1/admin/github", Value::Null).await;
     assert_eq!(v["app"]["slug"], "bragnan-standin");
@@ -418,15 +406,15 @@ async fn an_administrator_makes_the_app_and_people_connect_with_their_own_token(
 
     // A wrong state, or a code replayed, is refused.
     let (_, location, _, _) = i.visit(&i.ada, "/api/v1/github/callback?code=x&state=nope").await;
-    assert_eq!(location, "http://localhost:3000/#github=expired&section=github");
+    assert_eq!(location, "http://localhost:3000/account/github#github=expired");
     let (_, location, _, _) = i
         .visit(&i.ada, "/api/v1/github/callback?error=access_denied")
         .await;
-    assert_eq!(location, "http://localhost:3000/#github=denied&section=github");
+    assert_eq!(location, "http://localhost:3000/account/github#github=denied");
 
     assert_eq!(
         connect(&i, &github, &i.ada).await,
-        "http://localhost:3000/#github=connected&section=github"
+        "http://localhost:3000/account/github#github=connected"
     );
     let (_, v) = i.ada("GET", "/api/v1/github", Value::Null).await;
     assert_eq!(v["account"]["login"], gh::LOGIN);
@@ -476,7 +464,7 @@ async fn an_administrator_makes_the_app_and_people_connect_with_their_own_token(
             "/api/v1/github/setup?installation_id=999999&setup_action=install",
         )
         .await;
-    assert_eq!(location, "http://localhost:3000/#github=installed&section=github");
+    assert_eq!(location, "http://localhost:3000/account/github#github=installed");
     let (_, v) = i.ada("GET", "/api/v1/github", Value::Null).await;
     assert!(
         v["installations"]

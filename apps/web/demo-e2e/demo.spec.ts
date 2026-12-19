@@ -281,7 +281,11 @@ test("each page keeps its own scroll, and a new one starts at the top", async ({
   await openPlace(page, "admin");
   await expect.poll(top).toBe(0);
   await page.waitForTimeout(300);
+  // The same screen is there after a reload: its address says so.
   await page.reload();
+  await expect(page.locator('[data-guide="section.members"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await openPlace(page, "account");
   await section("notifications");
   await expect.poll(top).toBe(120);
@@ -498,4 +502,53 @@ test("a skill's tools are chosen from a list, by what they do", async ({ page })
   await tools.press("Backspace");
   await expect(dialog.getByText("List tasks")).toHaveCount(0);
   await expect(dialog.getByText("Create a calendar event")).toBeVisible();
+});
+
+test("each screen has its address: reloading, going back and sharing it come to the same place", async ({
+  page,
+}) => {
+  await visit(page);
+  const path = () => new URL(page.url()).pathname.replace(/^\/demo/, "");
+  const dialog = page.getByRole("dialog");
+  await openPlace(page, "account");
+  expect(path()).toBe("/account/general/");
+  await dialog.getByRole("tab", { name: "Voice" }).click();
+  expect(path()).toBe("/account/voice/");
+  await page.reload();
+  await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");
+
+  // A button that leads to another screen: a way back appears, and the browser's own does the same.
+  await dialog.getByRole("button", { name: "Voice models of this server" }).click();
+  await expect(dialog.getByRole("tab", { name: "Voice models" })).toHaveAttribute("aria-selected", "true");
+  expect(path()).toBe("/admin/voices/");
+  await dialog.getByRole("tab", { name: "Domains" }).click();
+  expect(path()).toBe("/admin/domains/");
+  await dialog.getByRole("button", { name: "Back to My Bragnan" }).click();
+  await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");
+  expect(path()).toBe("/account/voice/");
+  await page.goForward();
+  await expect(dialog.getByRole("tab", { name: "Voice models" })).toHaveAttribute("aria-selected", "true");
+  await page.goBack();
+  expect(path()).toBe("/account/voice/");
+
+  // Closing leaves the address of the presence screen.
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  expect(path()).toBe("/");
+  await page.goBack();
+  await expect(dialog).toBeVisible();
+
+  // An address opened cold, one of something the account holds, and one that does not exist.
+  await page.goto("./memory/graph/");
+  await expect(dialog.getByRole("tab", { name: "Graph" })).toHaveAttribute("aria-selected", "true");
+  await page.goto("./tasks/board/?list=inbox");
+  await expect(dialog.getByRole("radio", { name: "Board" })).toBeChecked();
+  await page.goto("./activity/");
+  await dialog.getByRole("list", { name: "Runs" }).getByRole("button").nth(1).click();
+  const run = path();
+  expect(run).toMatch(/^\/activity\/[0-9a-f-]{36}\/$/);
+  const title = await dialog.locator('button[aria-current="true"]').innerText();
+  await page.goto(`.${run}`);
+  await expect(dialog.locator('button[aria-current="true"]')).toHaveText(title, { useInnerText: true });
+  expect(path()).toBe(run);
 });

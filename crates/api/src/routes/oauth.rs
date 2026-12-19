@@ -9,7 +9,7 @@ use axum::{
     http::StatusCode,
     response::{IntoResponse, Redirect, Response},
 };
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::{Scope, db_err};
 use bragnan_oauth::connections::{self, Connection};
 use bragnan_oauth::flow::{self, Completed};
@@ -112,7 +112,7 @@ pub struct CallbackQuery {
 }
 
 /// Where services send the browser back. Always answers with a redirect into the web app; the
-/// outcome travels in the URL fragment (`#oauth=<outcome>&section=<settings section>`).
+/// outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
 #[utoipa::path(get, operation_id = "oauthCallback", path = "/api/v1/oauth/callback", tag = "oauth",
     params(CallbackQuery), responses((status = 303, description = "Back into the web app")))]
 pub async fn callback(
@@ -122,7 +122,8 @@ pub async fn callback(
 ) -> Response {
     let base = state.cfg.public_url.trim_end_matches('/').to_owned();
     let back = |section: &str, outcome: &str| {
-        Redirect::to(&format!("{base}/#oauth={outcome}&section={section}")).into_response()
+        let path = app_links::section(section).unwrap_or("/account/connections");
+        Redirect::to(&format!("{base}{path}#oauth={outcome}")).into_response()
     };
     // Only the person who started the sign-in can finish it: their session finds the attempt.
     let Ok(Authed(ctx)) = auth else {

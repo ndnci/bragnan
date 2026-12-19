@@ -40,7 +40,8 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
+import { type RouteOf } from "@/lib/routes";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../WorkspaceIcon";
@@ -78,12 +79,20 @@ export default function FilesPanel() {
 
 function Files({ workspace, rootName }: { workspace?: string; rootName?: string }) {
   const t = useTranslations("files");
-  const focus = useUi((s) => s.focusFile);
-  const setFocus = useUi((s) => s.setFocusFile);
-  const source = useUi((s) => s.fileSource);
+  const at = usePanelRoute("files");
+  const go = useUi((s) => s.go);
+  const focus = at.file;
+  // An open file takes the place of the folder or the view it was opened from.
+  const [from, setFrom] = useState<RouteOf<"files">>({ panel: "files" });
+  if (!focus && from !== at) setFrom(at);
+  const { drive: source, folder, view = "all" } = focus ? from : at;
   const drives = useDrives();
-  const [view, setView] = useState<View>("all");
-  const [folder, setFolder] = useState<string | undefined>();
+  // "All files" goes back to the folder that was left for the trash or the favorites.
+  const [left, setLeft] = useState<string | undefined>();
+  if (!focus && !source && view === "all" && left !== folder) setLeft(folder);
+  const setView = (v: View) => go({ panel: "files", view: v, folder: v === "all" ? left : undefined });
+  const setFolder = (id?: string) => go({ panel: "files", folder: id });
+  const setFocus = (file: string) => go({ panel: "files", file });
   const [search, setSearch] = useState("");
   const [q] = useDebouncedValue(search.trim(), 250);
 
@@ -108,10 +117,8 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
     return (
       <FileDetails
         id={focus}
-        onClose={() => setFocus(null)}
+        onClose={() => go(from)}
         onOpenFolder={(id) => {
-          setFocus(null);
-          setView("all");
           setSearch("");
           setFolder(id ?? undefined);
         }}
@@ -260,8 +267,8 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
 /** Where the files come from: Bragnan's own files, or one of the connected drives (ADR-0072). */
 function Sources({ drives }: { drives: Drive[] }) {
   const t = useTranslations("files.sources");
-  const source = useUi((s) => s.fileSource);
-  const setSource = useUi((s) => s.setFileSource);
+  const { drive: source } = usePanelRoute("files");
+  const go = useUi((s) => s.go);
   const openSettings = useUi((s) => s.openSettings);
   const current = drives.find((d) => d.id === source);
   if (drives.length === 0) {
@@ -288,7 +295,7 @@ function Sources({ drives }: { drives: Drive[] }) {
         aria-label={t("label")}
         allowDeselect={false}
         value={current?.id ?? "bragnan"}
-        onChange={(v) => setSource(v && v !== "bragnan" ? v : null)}
+        onChange={(v) => go({ panel: "files", drive: v && v !== "bragnan" ? v : undefined })}
         data={[
           { value: "bragnan", label: t("bragnan"), icon: <IconFolder size={14} aria-hidden="true" /> },
           ...drives.map((d) => ({

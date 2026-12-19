@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "routes:write": "WRITE_ROUTES=1 vitest run src/lib/routes.test.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

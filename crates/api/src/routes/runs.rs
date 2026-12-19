@@ -102,6 +102,9 @@ pub struct RunDto {
     pub started_at: Option<String>,
     #[schema(format = DateTime)]
     pub finished_at: Option<String>,
+    /// What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub question: Option<String>,
 }
 
 fn rfc3339(t: time::OffsetDateTime) -> String {
@@ -133,6 +136,7 @@ impl From<Run> for RunDto {
             created_at: rfc3339(r.created_at),
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
+            question: None,
         }
     }
 }
@@ -286,7 +290,12 @@ pub async fn get(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    Ok(Json(runs::get(&mut tx, id).await?.into()))
+    let run = runs::get(&mut tx, id).await?;
+    let question = runs::question(&mut tx, &run).await?;
+    Ok(Json(RunDto {
+        question,
+        ..run.into()
+    }))
 }
 
 #[utoipa::path(post, operation_id = "cancelRun", path = "/api/v1/runs/{id}/cancel", tag = "runs", params(("id" = Uuid, Path)),

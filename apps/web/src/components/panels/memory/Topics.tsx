@@ -25,6 +25,7 @@ import {
   useUpdateContext,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { usePanelRoute, useUi } from "@/lib/store";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
@@ -36,7 +37,8 @@ export function Topics() {
   const t = useTranslations("memory");
   const [archived, setArchived] = useState(false);
   const contexts = useContexts(archived);
-  const [open, setOpen] = useState<string | null>(null);
+  const { id: open } = usePanelRoute("memory");
+  const go = useUi((s) => s.go);
   const create = useCreateContext();
   const notify = useNotify();
   const [title, setTitle] = useState("");
@@ -69,7 +71,7 @@ export function Topics() {
                 context={c}
                 others={contexts.data.filter((o) => o.id !== c.id)}
                 open={open === c.id}
-                onToggle={() => setOpen(open === c.id ? null : c.id)}
+                onToggle={() => go({ panel: "memory", tab: "topics", id: open === c.id ? undefined : c.id })}
               />
             ))}
           </ul>

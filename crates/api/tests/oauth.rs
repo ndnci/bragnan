@@ -179,12 +179,12 @@ async fn mcp_servers_sign_in_through_the_browser() {
 
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=connected&section=mcp"
+        "http://localhost:3000/account/mcp#oauth=connected"
     );
     // The same answer twice is refused.
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=expired&section=connections"
+        "http://localhost:3000/account/connections#oauth=expired"
     );
 
     let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
@@ -259,7 +259,7 @@ async fn mcp_servers_sign_in_through_the_browser() {
     let back = fake.consent(v["url"].as_str().unwrap()).await;
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=connected&section=mcp"
+        "http://localhost:3000/account/mcp#oauth=connected"
     );
     let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
     assert_eq!(list["servers"][0]["status"], "ok");
@@ -320,7 +320,7 @@ async fn email_sign_in_is_offered_only_for_configured_providers() {
     let back = fake.consent(url).await;
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=denied&section=connections"
+        "http://localhost:3000/account/connections#oauth=denied"
     );
     let (_, _, conns) = call(&i.app, i.web("GET", "/api/v1/oauth/connections", Value::Null)).await;
     assert_eq!(conns, json!([]));

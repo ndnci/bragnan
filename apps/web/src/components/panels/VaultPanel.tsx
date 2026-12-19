@@ -14,7 +14,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
 import { usePanelPage, useScrollMemory } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
+import { pathOf } from "@/lib/routes";
 import { InfoBadge } from "../Explain";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
@@ -31,7 +32,7 @@ type Mode =
   | { view: "edit"; id: string }
   | { view: "transfer" }
   | { view: "sources" }
-  | { view: "purchases" };
+  | { view: "payments" };
 
 /** Vault (W-009): logins, API keys, secure notes, one-time codes and payment cards, encrypted at
  * rest; purchase rules and the record of purchases (ADR-0054). */
@@ -41,13 +42,28 @@ export default function VaultPanel() {
   const [kind, setKind] = useState("all");
   const [q, setQ] = useState("");
   const [debounced] = useDebouncedValue(q.trim(), 250);
-  // Back from allowing a card issuer: the payments, where it is listed (ADR-0079).
-  const [mode, setMode] = useState<Mode>(() =>
-    useUi.getState().vaultPayments ? { view: "purchases" } : { view: "none" },
-  );
-  useEffect(() => {
-    if (useUi.getState().vaultPayments) useUi.getState().setVaultPayments(false);
-  }, []);
+  // What is open is in the address; a form is not: it has nothing to come back to.
+  const at = usePanelRoute("vault");
+  const go = useUi((s) => s.go);
+  const [form, setForm] = useState<"new" | "edit" | null>(null);
+  const here = pathOf(at);
+  const [formAt, setFormAt] = useState(here);
+  if (formAt !== here) {
+    setFormAt(here);
+    setForm(null);
+  }
+  const mode: Mode =
+    form === "new"
+      ? { view: "new" }
+      : at.item
+        ? { view: form === "edit" ? "edit" : "item", id: at.item }
+        : { view: at.view ?? "none" };
+  const setMode = (to: Mode) => {
+    setForm(to.view === "new" || to.view === "edit" ? to.view : null);
+    if (to.view === "new") return;
+    if ("id" in to) go({ panel: "vault", item: to.id });
+    else go({ panel: "vault", view: to.view === "none" ? undefined : to.view });
+  };
   usePanelPage(1, "id" in mode ? `${mode.view}/${mode.id}` : mode.view);
   const listBox = useScrollMemory<HTMLUListElement>(`vault/items/${kind}`);
   const items = useVaultItems({ kind: kind === "all" ? undefined : kind, q: debounced || undefined });
@@ -97,8 +113,8 @@ export default function VaultPanel() {
                     size="md"
                     variant="default"
                     aria-label={t("purchases.open")}
-                    aria-pressed={mode.view === "purchases"}
-                    onClick={() => setMode({ view: "purchases" })}
+                    aria-pressed={mode.view === "payments"}
+                    onClick={() => setMode({ view: "payments" })}
                   >
                     <IconReceipt size={16} aria-hidden="true" />
                   </ActionIcon>
@@ -177,7 +193,7 @@ export default function VaultPanel() {
             )}
             {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
             {mode.view === "sources" && <Sources onImported={() => setMode({ view: "none" })} />}
-            {mode.view === "purchases" && <Purchases />}
+            {mode.view === "payments" && <Purchases />}
             {mode.view === "edit" && (
               <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
             )}

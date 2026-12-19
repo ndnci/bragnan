@@ -315,7 +315,7 @@ async fn link_then_sign_in_with_the_provider() {
         &format!("{ada_cookie}; bragnan_oidc={binding}"),
     )
     .await;
-    assert_eq!(to, "http://localhost:3000/#oidc=linked");
+    assert_eq!(to, "http://localhost:3000/account/security#oidc=linked");
     let (_, _, ids) = call(&app, authed("GET", "/api/v1/me/identities", Value::Null)).await;
     assert_eq!(ids.as_array().unwrap().len(), 1, "{ids}");
     assert_eq!(ids[0]["email"], "ada@example.test");
@@ -440,7 +440,7 @@ async fn link_then_sign_in_with_the_provider() {
         &format!("{bob_cookie}; bragnan_oidc={binding}"),
     )
     .await;
-    assert_eq!(to, "http://localhost:3000/#oidc=taken");
+    assert_eq!(to, "http://localhost:3000/account/security#oidc=taken");
 
     // Unlinking stops provider sign-in; the password still works.
     let id = ids[0]["id"].as_str().unwrap();

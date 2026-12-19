@@ -2208,7 +2208,7 @@ export interface paths {
         };
         /**
          * Where an issuer sends the browser back. Always answers with a redirect into the web app; the
-         *     outcome travels in the URL fragment (`#card-issuer=<outcome>`): `connected`, `cancelled`,
+         *     outcome travels in the URL fragment (`/vault/payments#card-issuer=<outcome>`): `connected`, `cancelled`,
          *     `expired` or the failure's code.
          */
         get: operations["cardIssuerCallback"];
@@ -4951,7 +4951,7 @@ export interface paths {
         };
         /**
          * Where services send the browser back. Always answers with a redirect into the web app; the
-         *     outcome travels in the URL fragment (`#oauth=<outcome>&section=<settings section>`).
+         *     outcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).
          */
         get: operations["oauthCallback"];
         put?: never;
@@ -12054,6 +12054,8 @@ export interface components {
             performance_reason?: string | null;
             /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
             plan?: unknown;
+            /** @description What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address). */
+            question?: string | null;
             /** Format: date-time */
             started_at?: string | null;
             /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */

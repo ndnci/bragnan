@@ -102,6 +102,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     what it never sees. The description in Rust is for the model, not for people. A new tool needs
     all three in every language, the English name equal to its Rust title
     (`crates/agent/tests/tool_names.rs`), and a subject in `apps/web/src/lib/tools.ts`.
+11. **Addresses**: every screen, tab and section has its line in `apps/web/src/lib/routes.ts`
+    (ADR-0081), and is opened through the store (`go`, `openSettings`…), never by a state of its own.
+    After a change to the table: `pnpm --filter @bragnan/web routes:write`. Links the server sends
+    come from `bragnan_core::app_links`. `node scripts/check-app-links.mjs` finds dead links.
 
 ## Disk space
 

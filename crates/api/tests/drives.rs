@@ -620,7 +620,7 @@ async fn google_onedrive_and_dropbox_sign_in_through_the_browser() {
         assert_eq!(s, StatusCode::SEE_OTHER);
         assert_eq!(
             h[header::LOCATION],
-            "http://localhost:3000/#oauth=connected&section=drives",
+            "http://localhost:3000/account/drives#oauth=connected",
             "{kind}"
         );
 

@@ -8,13 +8,14 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   uploadFile,
   useAgentReady,
   useCancelRun,
   useInboxCount,
   useMe,
+  useRequest,
   useSetupStatus,
   useStartRun,
   useSteerRun,
@@ -22,10 +23,12 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
-import { useDeepLinks } from "@/lib/deeplinks";
+import { useAddress } from "@/lib/address";
 import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
-import { useUi } from "@/lib/store";
+import { takeNext } from "@/lib/nextPage";
+import { HOME, routeOf, signInPath } from "@/lib/routes";
+import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
 import { OrbSpin } from "@/lib/orbSpin";
@@ -51,13 +54,16 @@ const Onboarding = dynamic(() => import("./Onboarding"));
 /** The sphere's area at its full size: smaller when the composer is tall or the window low, so the greeting stays above it. */
 const OPEN_SIZE = "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]";
 
-export function Presence() {
+const noopSubscribe = () => () => {};
+
+/** `opening`: the request the address asked the server for, until the app has read the address. */
+export function Presence({ opening }: { opening?: string }) {
   const t = useTranslations();
   const router = useRouter();
   const locale = useLocale();
   const me = useMe();
   const setup = useSetupStatus();
-  useDeepLinks(!!me.data);
+  useAddress();
   const presence = useUi((s) => s.presence);
   const setPresence = useUi((s) => s.setPresence);
   const menuOpen = useUi((s) => s.menuOpen);
@@ -84,28 +90,43 @@ export function Presence() {
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
-  // The exchange on screen; the next message continues its conversation.
-  const [run, setRun] = useState<{
-    id: string;
-    question: string;
-    files: string[];
-    conversationId: string;
-    /** Sent from here just now: its answer may be read aloud. */
-    fresh?: boolean;
-  } | null>(null);
+  // The exchange on screen, the one of the address; the next message continues its conversation.
+  // One sent or picked here is known already; one opened by its address alone is asked for.
+  const requestId = useUi((s) => s.home.request);
+  const known = useUi((s) => s.request);
+  const isKnown = known !== null && known.id === requestId;
+  const asked = useRequest(me.data && !isKnown ? requestId : undefined);
+  const run: ShownRequest | null = isKnown
+    ? known
+    : asked.data && asked.data.id === requestId
+      ? {
+          id: asked.data.id,
+          question: asked.data.question ?? "",
+          conversationId: asked.data.conversation_id,
+        }
+      : null;
+  const setRun = useUi((s) => s.openRequest);
+  const read = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const waitingForRun = !run && (read ? !!requestId && !asked.isError : !!opening);
+  // A request that is not there (or not theirs): said, then the presence screen.
+  useEffect(() => {
+    if (!asked.error) return;
+    notifications.show({
+      message: errorMessage(asked.error, t),
+      color: "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+    const { route, home, go } = useUi.getState();
+    if (route === home) go(HOME, { replace: true });
+    else useUi.setState({ home: HOME });
+  }, [asked.error, t]);
   // Attachments go to Files first (progress 0..1), then ride with the message.
   const [uploading, setUploading] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
-  // A past request opened from the search.
-  useEffect(
-    () =>
-      useUi.subscribe((state) => {
-        if (!state.focusRequest) return;
-        setRun({ ...state.focusRequest, files: [] });
-        state.setFocusRequest(null);
-      }),
-    [],
-  );
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
   // The sphere shows when an answer is being read aloud.
   const speaking = useSpeaking();
@@ -184,7 +205,8 @@ export function Presence() {
   // Route unauthenticated visitors to setup (fresh instance) or sign-in.
   useEffect(() => {
     if (me.error instanceof ApiError && me.error.status === 401 && setup.data) {
-      router.replace(setup.data.initialized ? "/login" : "/setup");
+      const { pathname, search } = window.location;
+      router.replace(setup.data.initialized ? signInPath(pathname + search) : "/setup");
     }
   }, [me.error, setup.data, router]);
 
@@ -209,12 +231,20 @@ export function Presence() {
     }
   }, [me.data, locale, router, setColorScheme, setOnboardingOpen]);
 
+  // Back from single sign-on, which only knows the home page: to the address asked for before it.
+  const signedIn = !!me.data;
+  useEffect(() => {
+    if (!signedIn || useUi.getState().route !== HOME) return;
+    const next = takeNext();
+    const route = next ? routeOf(next) : null;
+    if (route) useUi.getState().go(route, { replace: true });
+  }, [signedIn]);
+
   // Back from linking an account at the sign-in provider (the outcome is in the URL fragment).
   useEffect(() => {
     if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
     const outcome = takeFragment("oidc")?.get("oidc");
     if (!outcome) return;
-    useUi.getState().openSettings("security");
     const linked = outcome === "linked";
     notifications.show({
       message: t(linked ? "sso.linked" : outcome === "taken" ? "sso.taken" : "sso.failed"),
@@ -223,19 +253,18 @@ export function Presence() {
     });
   }, [me.data, locale, t]);
 
-  // Back from signing in at another service (email provider, MCP server, drive): `#oauth=…&section=…`.
+  // Back from signing in at another service (email provider, MCP server, drive): `/account/<section>#oauth=…`.
   useEffect(() => {
     if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
     const params = takeFragment("oauth");
     const outcome = params?.get("oauth");
     if (!params || !outcome) return;
-    const section = params.get("section");
-    const known = section === "email" || section === "mcp" || section === "calendars" || section === "drives";
-    useUi.getState().openSettings(known ? section : "connections");
+    const { route } = useUi.getState();
+    const calendars = route.panel === "account" && route.section === "calendars";
     const connected = outcome === "connected";
     // A calendar sign-in has words of its own for what the calendar service answered.
     const own = `calendars.outcome.${outcome}`;
-    const key = section === "calendars" && t.has(own) ? own : `oauth.outcome.${outcome}`;
+    const key = calendars && t.has(own) ? own : `oauth.outcome.${outcome}`;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
       color: connected ? "accent" : "red",
@@ -243,13 +272,12 @@ export function Presence() {
     });
   }, [me.data, locale, t]);
 
-  // Back from GitHub (ADR-0078): the app registered, or the person's connection, `#github=…&section=…`.
+  // Back from GitHub (ADR-0078): the app registered, or the person's connection, `#github=…`.
   useEffect(() => {
     if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
     const params = takeFragment("github");
     const outcome = params?.get("github");
     if (!params || !outcome) return;
-    useUi.getState().openSettings(params.get("section") === "githubApp" ? "githubApp" : "github");
     // Back from the page that sends the manifest, without going to GitHub: nothing happened.
     if (outcome === "back") return;
     const good = outcome === "created" || outcome === "connected" || outcome === "installed";
@@ -267,7 +295,6 @@ export function Presence() {
     const outcome = new URLSearchParams(window.location.hash.slice(1)).get("card-issuer");
     if (!outcome) return;
     window.history.replaceState(null, "", window.location.pathname);
-    useUi.getState().openVaultPayments();
     const connected = outcome === "connected";
     const key = `vault.issuers.outcome.${outcome}`;
     notifications.show({
@@ -402,7 +429,7 @@ export function Presence() {
             onPhase={onPhase}
             speak={run.fresh}
           />
-        ) : (
+        ) : waitingForRun ? null : (
           <h1
             data-sky
             className="m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]"
@@ -420,7 +447,7 @@ export function Presence() {
         uploading={uploading}
         onSend={send}
         onOpenRecent={(r) =>
-          setRun({ id: r.run_id, question: r.question, files: [], conversationId: r.conversation_id })
+          setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id })
         }
         onStop={() => run && cancelRun.mutate(run.id)}
         onSteer={(text) =>

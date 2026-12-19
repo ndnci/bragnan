@@ -40,7 +40,12 @@ createServer(async (req, res) => {
     join(root, normalize(decodeURIComponent(url.pathname.slice(base.length))).replace(/^(\.\.[/\\])+/, "")),
   );
   if (!path) {
-    res.writeHead(404).end();
+    // An address that depends on what the account holds: the documentation site's 404 page hands
+    // it to the demo (docs/.vitepress/theme/components/DemoAddress.vue).
+    const at = url.pathname.slice(base.length) + url.search;
+    if (extname(url.pathname) === "" || /\/apps\//.test(url.pathname))
+      res.writeHead(302, { location: `${base}/?at=${encodeURIComponent(at)}` }).end();
+    else res.writeHead(404).end();
     return;
   }
   res.writeHead(200, { "content-type": types[extname(path)] ?? "application/octet-stream" });

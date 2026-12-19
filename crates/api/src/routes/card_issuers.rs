@@ -12,8 +12,8 @@ use axum::{
 };
 use bragnan_cards::catalog::{self, Entry};
 use bragnan_cards::{Environment, Kind};
-use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
+use bragnan_core::{Error, app_links};
 use bragnan_db::db_err;
 use bragnan_vault::issued::{self, IssuedCard};
 use bragnan_vault::issuers::{self, Connection, NewConnection};
@@ -181,7 +181,7 @@ pub struct CallbackQuery {
 }
 
 /// Where an issuer sends the browser back. Always answers with a redirect into the web app; the
-/// outcome travels in the URL fragment (`#card-issuer=<outcome>`): `connected`, `cancelled`,
+/// outcome travels in the URL fragment (`/vault/payments#card-issuer=<outcome>`): `connected`, `cancelled`,
 /// `expired` or the failure's code.
 #[utoipa::path(get, operation_id = "cardIssuerCallback", path = "/api/v1/card-issuers/callback", tag = "vault",
     params(CallbackQuery), responses((status = 303, description = "Back into the web app")))]
@@ -191,7 +191,9 @@ pub async fn callback(
     Query(mut q): Query<CallbackQuery>,
 ) -> Response {
     let base = state.cfg.public_url.trim_end_matches('/').to_owned();
-    let back = |outcome: &str| Redirect::to(&format!("{base}/#card-issuer={outcome}")).into_response();
+    let back = |outcome: &str| {
+        Redirect::to(&format!("{base}{}#card-issuer={outcome}", app_links::PAYMENTS)).into_response()
+    };
     // Only the person who started the sign-in can finish it: their session finds the attempt.
     let Ok(Authed(ctx)) = auth else {
         return Redirect::to(&format!("{base}/login")).into_response();

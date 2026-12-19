@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
-import { useUi } from "@/lib/store";
+import { pathOf } from "@/lib/routes";
 
 /**
  * `/import` (ADR-0055): the link the hosted service may give a new customer. It opens My Bragnan →
@@ -19,11 +19,9 @@ export default function ImportPage() {
 
 function OpenImport() {
   const router = useRouter();
-  const method = useSearchParams().get("method") === "ssh" ? "ssh" : "archive";
+  const view = useSearchParams().get("method") === "ssh" ? "ssh" : undefined;
   useEffect(() => {
-    useUi.getState().setImportMethod(method);
-    useUi.getState().openSettings("import");
-    router.replace("/");
-  }, [router, method]);
+    router.replace(pathOf({ panel: "account", section: "import", view }));
+  }, [router, view]);
   return null;
 }

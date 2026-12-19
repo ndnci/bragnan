@@ -2525,6 +2525,48 @@ test("search: Ctrl K finds settings sections, files, requests and memories; sett
   await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
 });
 
+test("addresses: a link opens its screen, also after signing in; a reload keeps it; an unknown one says so", async ({
+  browser,
+}) => {
+  const id = await newTask("Renew the domain name");
+  const dialog = page.getByRole("dialog");
+  // A link of an old email becomes the address the task has now.
+  await page.goto(`/?task=${id}`);
+  await expect(page).toHaveURL(new RegExp(`/tasks/${id}$`));
+  await expect(dialog.getByRole("textbox", { name: "Title", exact: true })).toHaveValue(
+    "Renew the domain name",
+  );
+  await page.reload();
+  await expect(dialog.getByRole("textbox", { name: "Title", exact: true })).toHaveValue(
+    "Renew the domain name",
+  );
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  // A request keeps its address, with what was asked.
+  await send("Where does a reload bring me?");
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.reload();
+  await expect(page.getByText("Where does a reload bring me?", { exact: true })).toBeVisible();
+
+  // Someone signed out comes back to the address they asked for.
+  const guest = await (await browser.newContext()).newPage();
+  await guest.goto("/admin/domains");
+  await expect(guest).toHaveURL(`/login?next=${encodeURIComponent("/admin/domains")}`);
+  await guest.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  await guest.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await guest.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(guest).toHaveURL(/\/admin\/domains$/);
+  await expect(guest.getByRole("tab", { name: "Domains" })).toHaveAttribute("aria-selected", "true");
+
+  const missing = await guest.goto("/admin/nowhere");
+  expect(missing?.status()).toBe(404);
+  await expect(guest.getByRole("heading", { name: "This page does not exist" })).toBeVisible();
+  await guest.context().close();
+  await page.goto("/");
+});
+
 test("stats: totals, day by day with a table view, breakdowns, everyone and a CSV export", async () => {
   await openMenuItem("Statistics");
   const dialog = page.getByRole("dialog");

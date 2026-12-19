@@ -11,7 +11,7 @@ use axum::{
 };
 use bragnan_agent::providers::{self, NewProvider};
 use bragnan_core::config::{CHATGPT_API_URL, OPENROUTER_URL};
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::{Scope, db_err};
 use bragnan_oauth::Failure;
 use bragnan_oauth::chatgpt::{self, Callback, Registration};
@@ -182,7 +182,8 @@ pub async fn chatgpt_callback(
 /// Back into the web app, the outcome in the fragment: `#models=<outcome>&provider=<kind>`.
 fn back(state: &AppState, provider: &str, outcome: &str) -> Response {
     let base = state.cfg.public_url.trim_end_matches('/');
-    Redirect::to(&format!("{base}/#models={outcome}&provider={provider}")).into_response()
+    let path = app_links::section("models").unwrap_or("/");
+    Redirect::to(&format!("{base}{path}#models={outcome}&provider={provider}")).into_response()
 }
 
 /// Finishes a ChatGPT sign-in in the session that started it: the code is exchanged, the ID token

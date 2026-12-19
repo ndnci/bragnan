@@ -18,8 +18,9 @@ import {
   type AppStoreItem,
   type AppStorePage,
 } from "@/lib/api";
+import type { RouteOf } from "@/lib/routes";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { AppFrame } from "./apps/AppFrame";
@@ -48,15 +49,20 @@ export default function AppsPanel() {
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 300);
   const [category, setCategory] = useState<string | null>(null);
-  const [filter, setFilter] = useState<AppStoreFilter>("all");
+  const at = usePanelRoute("apps");
+  const go = useUi((s) => s.go);
+  const focusDraft = at.draft;
+  // An app is shown above the list it was opened from, which is there again once it closes.
+  const item = at.app ?? focusDraft;
+  const [from, setFrom] = useState<RouteOf<"apps">>({ panel: "apps" });
+  if (!item && from !== at) setFrom(at);
+  const { filter = "all" } = item ? from : at;
+  const focus = at.open ? null : at.app;
+  const running = at.open ? at.app : null;
+  const setFocus = (app: string | null) => go(app ? { panel: "apps", app } : from);
   const store = useAppStore({ q, category, filter });
-  const focus = useUi((s) => s.focusApp);
-  const setFocus = useUi((s) => s.setFocusApp);
-  const focusDraft = useUi((s) => s.focusDraft);
-  const setFocusDraft = useUi((s) => s.setFocusDraft);
   const flags = useUpdateAppFlags();
   const [pending, setPending] = useState<Pending | null>(null);
-  const [running, setRunning] = useState<string | null>(null);
 
   const first = store.data?.pages[0];
   const seen = new Set<string>();
@@ -68,10 +74,8 @@ export default function AppsPanel() {
     const name = localized(item.name, locale);
     if (action === "install" || action === "update") setPending({ kind: action, item, page });
     else if (action === "request" || action === "publish") setPending({ kind: action, item });
-    else if (action === "open") {
-      setFocus(null);
-      setRunning(item.app_id);
-    } else
+    else if (action === "open") go({ panel: "apps", app: item.app_id, open: true });
+    else
       flags.mutate(
         { app_id: item.app_id, enabled: action === "enable" },
         {
@@ -83,7 +87,7 @@ export default function AppsPanel() {
   };
 
   usePanelPage(1, running ? `open/${running}` : filter);
-  if (running) return <Running appId={running} onBack={() => setRunning(null)} />;
+  if (running) return <Running appId={running} onBack={() => setFocus(null)} />;
 
   const policy = first?.policy;
   const catalog = first?.catalog;
@@ -111,7 +115,7 @@ export default function AppsPanel() {
         <SegmentedControl
           data-views
           value={filter}
-          onChange={(v) => setFilter(v as AppStoreFilter)}
+          onChange={(v) => go({ panel: "apps", filter: v as AppStoreFilter })}
           data={[
             { value: "all", label: t("filter.all") },
             { value: "installed", label: t("filter.installed") },
@@ -181,11 +185,7 @@ export default function AppsPanel() {
         />
       )}
       {focusDraft && (
-        <DraftModal
-          id={focusDraft}
-          catalog={catalog?.configured ?? false}
-          onClose={() => setFocusDraft(null)}
-        />
+        <DraftModal id={focusDraft} catalog={catalog?.configured ?? false} onClose={() => setFocus(null)} />
       )}
       {pending && (pending.kind === "install" || pending.kind === "update") && (
         <Review pending={pending} onClose={() => setPending(null)} />

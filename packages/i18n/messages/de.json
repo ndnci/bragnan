@@ -189,7 +189,8 @@
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
-    "unavailableBody": "Dieses Modul gehört zu Bragnan und wird gerade umgesetzt. Hier wird nichts simuliert."
+    "unavailableBody": "Dieses Modul gehört zu Bragnan und wird gerade umgesetzt. Hier wird nichts simuliert.",
+    "backTo": "Zurück zu {screen}"
   },
   "setup": {
     "title": "Willkommen bei Bragnan",
@@ -6287,5 +6288,10 @@
       "update_task": "Ändert eine deiner Aufgaben: Titel, Notizen, Status, Priorität, Datum, Fortschritt oder Liste. Eine Aufgabe, die auf andere wartet, kann nicht vor ihnen erledigt werden.",
       "use_skill": "Liest eine deiner genehmigten Fähigkeiten samt ihren Referenzdateien, bevor es ihr folgt. Ihre Programme laufen getrennt, mit deiner Genehmigung."
     }
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht",
+    "body": "Vielleicht ist die Adresse falsch geschrieben oder ihr Inhalt wurde gelöscht.",
+    "home": "Bragnan öffnen"
   }
 }

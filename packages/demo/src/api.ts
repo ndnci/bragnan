@@ -114,8 +114,11 @@ export class DemoApi {
       this.entries.set(shiftKey(k, days), { status: r.status, type: r.type, body });
     }
     for (const run of runs) {
-      const created = parse(run.created) as { run?: { id?: string } };
-      if (created.run?.id) this.streams.set(created.run.id, run.events);
+      const created = parse(run.created) as { run?: Item };
+      if (typeof created.run?.id !== "string") continue;
+      this.streams.set(created.run.id, run.events);
+      // Opened by its address after a reload, it says what was asked, like a real one.
+      this.keep({ ...created.run, question: run.request });
     }
   }
 
@@ -330,7 +333,7 @@ export class DemoApi {
       const created = parse(recorded.created) as { run?: Item; message?: Item };
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
-      this.keep(created.run);
+      if (created.run) this.keep({ ...created.run, question: text });
       if (created.run?.id) this.streams.set(String(created.run.id), this.translated(recorded.events));
       return json(201, created);
     }
@@ -361,7 +364,7 @@ export class DemoApi {
         at,
       ),
     );
-    this.keep(created.run);
+    this.keep({ ...created.run, question: text });
     return json(201, created);
   }
 

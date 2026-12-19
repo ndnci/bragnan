@@ -312,7 +312,7 @@ async fn google_and_outlook_sign_in_sync_and_write() {
     let back = fake.consent(&url).await;
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=connected&section=calendars"
+        "http://localhost:3000/account/calendars#oauth=connected"
     );
     let (_, v) = i.ada("GET", "/api/v1/calendar/accounts", Value::Null).await;
     let google = v["accounts"]
@@ -465,7 +465,7 @@ async fn google_and_outlook_sign_in_sync_and_write() {
     let back = fake.consent(&url).await;
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=connected&section=calendars"
+        "http://localhost:3000/account/calendars#oauth=connected"
     );
     let (_, v) = i.ada("GET", "/api/v1/calendar/accounts", Value::Null).await;
     let outlook = v["accounts"]
@@ -563,7 +563,7 @@ async fn a_sign_in_without_the_calendar_scopes_is_refused() {
     let back = fake.consent(v["url"].as_str().unwrap()).await;
     assert_eq!(
         i.come_back(&back).await,
-        "http://localhost:3000/#oauth=missing_scopes&section=connections"
+        "http://localhost:3000/account/connections#oauth=missing_scopes"
     );
     let (_, v) = i.ada("GET", "/api/v1/calendar/accounts", Value::Null).await;
     assert_eq!(v["accounts"].as_array().unwrap().len(), 1, "{v}");

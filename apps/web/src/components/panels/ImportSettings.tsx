@@ -27,7 +27,7 @@ import {
   type AgentImportCost,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { SshImport } from "./ImportSsh";
@@ -95,8 +95,11 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
   const t = useTranslations("agentImports");
   const tc = useTranslations();
   const upload = useUploadAgentImport();
-  const method = useUi((s) => s.importMethod);
-  const setMethod = useUi((s) => s.setImportMethod);
+  const { section, view } = usePanelRoute("account");
+  const go = useUi((s) => s.go);
+  const method = view === "ssh" ? "ssh" : "archive";
+  const setMethod = (to: "archive" | "ssh") =>
+    go({ panel: "account", section, view: to === "ssh" ? "ssh" : undefined });
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 

@@ -408,7 +408,7 @@ async fn silent_subjects_stay_in_the_inbox_and_digests_go_once_a_day() {
         assert_eq!(
             body,
             format!(
-                "*Job applications*\n• Applied at Acme — Details\n• Applied at Orchard — Details\n\nhttps://b.example/?subject={jobs_subject}"
+                "*Job applications*\n• Applied at Acme — Details\n• Applied at Orchard — Details\n\nhttps://b.example/inbox/{jobs_subject}"
             )
         );
     }

@@ -189,7 +189,8 @@
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
-    "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated."
+    "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated.",
+    "backTo": "Back to {screen}"
   },
   "setup": {
     "title": "Welcome to Bragnan",
@@ -6287,5 +6288,10 @@
       "update_task": "Changes one of your tasks: title, notes, status, priority, date, progress or list. A task that waits for others cannot be marked done before them.",
       "use_skill": "Reads one of the skills you approved, with its reference files, before following it. Its programs run separately, with your approval."
     }
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "body": "The address may be mistyped, or what it showed was deleted.",
+    "home": "Open Bragnan"
   }
 }

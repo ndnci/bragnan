@@ -36,6 +36,7 @@ import { Timeline } from "./activity/Timeline";
 import { useLiveRun } from "./activity/useLiveRun";
 import { Empty, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
 import { usePanelPage, useScrollMemory } from "@/lib/scrollMemory";
+import { usePanelRoute, useUi } from "@/lib/store";
 
 type FilterValue = ActivityFilter | "all";
 
@@ -47,8 +48,10 @@ export default function ActivityPanel() {
   const [filter, setFilter] = useState<FilterValue>("all");
   const [q, setQ] = useState("");
   const [debounced] = useDebouncedValue(q.trim(), 250);
-  const [selected, setSelected] = useState<string | null>(null);
-  usePanelPage(1, selected ?? "list");
+  const { run: asked } = usePanelRoute("activity");
+  const go = useUi((s) => s.go);
+  const setSelected = (run?: string) => go({ panel: "activity", run });
+  const [pinned, setPinned] = useState<string | null>(null);
   const listBox = useScrollMemory<HTMLUListElement>(`activity/runs/${filter}`);
   const runs = useActivityRuns(filter === "all" ? null : filter, debounced);
   const list = runs.data?.pages.flat() ?? [];
@@ -56,7 +59,9 @@ export default function ActivityPanel() {
   // Beside the list there is room for a run: the first one, rather than nothing. It stays the one
   // shown when newer runs come in above it.
   const first = list[0]?.id;
-  if (!narrow && selected === null && first) setSelected(first);
+  if (!narrow && !asked && pinned === null && first) setPinned(first);
+  const selected = asked ?? (narrow ? null : pinned);
+  usePanelPage(1, selected ?? "list");
 
   const showList = !narrow || selected === null;
   const showDetail = !narrow || selected !== null;
@@ -120,7 +125,7 @@ export default function ActivityPanel() {
               variant="subtle"
               className="self-start"
               leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
-              onClick={() => setSelected(null)}
+              onClick={() => setSelected()}
             >
               {t("back")}
             </Button>

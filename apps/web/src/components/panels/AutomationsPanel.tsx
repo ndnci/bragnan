@@ -13,7 +13,7 @@ import {
   type Automation,
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
@@ -31,8 +31,9 @@ import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 export default function AutomationsPanel() {
   const t = useTranslations("automations");
   const list = useAutomations();
-  const selected = useUi((s) => s.focusAutomation);
-  const setSelected = useUi((s) => s.setFocusAutomation);
+  const { automation: selected } = usePanelRoute("automations");
+  const go = useUi((s) => s.go);
+  const setSelected = (automation?: string) => go({ panel: "automations", automation });
   const openTemplates = useUi((s) => s.openAutomationTemplates);
   const [creating, setCreating] = useState(false);
   const current = list.data?.find((a) => a.id === selected) ?? null;
@@ -46,7 +47,7 @@ export default function AutomationsPanel() {
   if (current?.action === "script") {
     return (
       <div className="flex flex-col gap-4">
-        <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected(null)} />
+        <ScriptAutomation key={current.id} automation={current} onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
     );
@@ -64,7 +65,7 @@ export default function AutomationsPanel() {
           }}
           onClose={() => {
             setCreating(false);
-            setSelected(null);
+            setSelected();
           }}
         />
         {current && <SignIns automation={current} />}

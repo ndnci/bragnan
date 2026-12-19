@@ -1,0 +1,309 @@
+// Every address of the app, in one table: which path shows which screen, in both directions. The
+// address bar is the truth about what is on screen (ADR-0081): reloading, sharing a link and the
+// browser's back button all come back to the same place. `contracts/app-routes.json` is written
+// from this table; the links the server sends (emails, sign-ins) and the documentation are checked
+// against it, so none of them can lead nowhere.
+
+import { settingsTabs, type SectionsPanelId } from "./settingsTabs";
+
+export const PANELS = [
+  "activity",
+  "files",
+  "memory",
+  "vault",
+  "tasks",
+  "calendar",
+  "automations",
+  "stats",
+  "apps",
+  "skills",
+  "health",
+  // Two spaces: what is yours, and what applies to everyone on the instance.
+  "account",
+  "admin",
+] as const;
+
+export type PanelId = (typeof PANELS)[number];
+
+export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "graph" | "people";
+export type FilesView = "all" | "favorites" | "trash" | "sorting";
+export type TasksView = "list" | "board" | "calendar";
+export type CalendarView = "day" | "week" | "month";
+export type AppsFilter = "all" | "installed" | "updates";
+export type VaultView = "transfer" | "sources" | "payments";
+
+/** The presence screen: the sphere, a request and its answer, or the open inbox. */
+export interface HomeRoute {
+  panel: null;
+  /** The request shown under the sphere. */
+  request?: string;
+  /** The inbox is open: on its list (true) or on a subject (its id). */
+  inbox?: true | string;
+}
+
+export type PanelRoute =
+  | { panel: "activity"; run?: string }
+  | { panel: "files"; view?: FilesView; folder?: string; file?: string; drive?: string; trail?: string[] }
+  /** `id`: the topic, the shared space (knowledge) or the person that is open. */
+  | { panel: "memory"; tab?: MemoryTab; id?: string }
+  | { panel: "vault"; view?: VaultView; item?: string }
+  /** `list`: one of the person's lists (its id), or `inbox` for the tasks in no list. */
+  | { panel: "tasks"; view?: TasksView; list?: string; task?: string }
+  /** Without a view, the one that fits the screen; without a date, today. */
+  | { panel: "calendar"; view?: CalendarView; date?: string }
+  | { panel: "automations"; automation?: string }
+  | { panel: "stats" }
+  | { panel: "health" }
+  /** `open`: the app's own page, not its card. */
+  | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
+  | { panel: "skills"; skill?: string }
+  | { panel: SectionsPanelId; section: string; view?: string };
+
+export type Route = HomeRoute | PanelRoute;
+export type RouteOf<P extends PanelId> = Extract<PanelRoute, { panel: P }>;
+
+export const HOME: HomeRoute = { panel: null };
+
+const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+/** An app id: a reverse domain such as `org.example.weather`. */
+const APP_ID = /^[a-z0-9-]+(\.[a-z0-9-]+){1,7}$/;
+const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+/** What each `{name}` of a path accepts; `{trail...}` takes the rest of the path, whatever it is. */
+const PARAMS: Record<string, (value: string) => boolean> = {
+  id: (v) => ID.test(v),
+  app: (v) => v.length <= 200 && APP_ID.test(v),
+  date: (v) => DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)),
+};
+
+type Params = { id: string; app: string; date: string; trail: string[] };
+type Entry = { path: string; read: (p: Params, query: URLSearchParams) => Route };
+
+/** A section's name in an address: `githubApp` → `github-app`. */
+function slugOf(section: string): string {
+  return section.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+}
+
+/** The section a space opens on. */
+export function firstSection(panel: SectionsPanelId): string {
+  return settingsTabs.find((t) => t.panel === panel)!.id;
+}
+
+/** Views inside a section that have an address of their own. */
+const SECTION_VIEWS: Record<string, readonly string[]> = { import: ["ssh"] };
+
+function tasksList(query: URLSearchParams): { list?: string } {
+  const list = query.get("list");
+  return list && (list === "inbox" || ID.test(list)) ? { list } : {};
+}
+
+const ENTRIES: Entry[] = [
+  { path: "/", read: () => HOME },
+  { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
+  { path: "/inbox", read: () => ({ panel: null, inbox: true }) },
+  { path: "/inbox/{id}", read: ({ id }) => ({ panel: null, inbox: id }) },
+
+  { path: "/activity", read: () => ({ panel: "activity" }) },
+  { path: "/activity/{id}", read: ({ id }) => ({ panel: "activity", run: id }) },
+
+  { path: "/files", read: () => ({ panel: "files" }) },
+  ...(["favorites", "trash", "sorting"] as const).map((view): Entry => ({
+    path: `/files/${view}`,
+    read: () => ({ panel: "files", view }),
+  })),
+  { path: "/files/folders/{id}", read: ({ id }) => ({ panel: "files", folder: id }) },
+  { path: "/files/drives/{id}", read: ({ id }) => ({ panel: "files", drive: id }) },
+  {
+    path: "/files/drives/{id}/{trail...}",
+    read: ({ id, trail }) => ({ panel: "files", drive: id, trail }),
+  },
+  { path: "/files/{id}", read: ({ id }) => ({ panel: "files", file: id }) },
+
+  { path: "/memory", read: () => ({ panel: "memory" }) },
+  ...(["topics", "documents", "knowledge", "graph", "people"] as const).map((tab): Entry => ({
+    path: `/memory/${tab}`,
+    read: () => ({ panel: "memory", tab }),
+  })),
+  ...(["topics", "knowledge", "people"] as const).map((tab): Entry => ({
+    path: `/memory/${tab}/{id}`,
+    read: ({ id }) => ({ panel: "memory", tab, id }),
+  })),
+
+  { path: "/vault", read: () => ({ panel: "vault" }) },
+  ...(["transfer", "sources", "payments"] as const).map((view): Entry => ({
+    path: `/vault/${view}`,
+    read: () => ({ panel: "vault", view }),
+  })),
+  { path: "/vault/{id}", read: ({ id }) => ({ panel: "vault", item: id }) },
+
+  { path: "/tasks", read: (_, q) => ({ panel: "tasks", ...tasksList(q) }) },
+  ...(["board", "calendar"] as const).map((view): Entry => ({
+    path: `/tasks/${view}`,
+    read: (_, q) => ({ panel: "tasks", view, ...tasksList(q) }),
+  })),
+  { path: "/tasks/{id}", read: ({ id }) => ({ panel: "tasks", task: id }) },
+
+  { path: "/calendar", read: () => ({ panel: "calendar" }) },
+  ...(["day", "week", "month"] as const).flatMap((view): Entry[] => [
+    { path: `/calendar/${view}`, read: () => ({ panel: "calendar", view }) },
+    { path: `/calendar/${view}/{date}`, read: ({ date }) => ({ panel: "calendar", view, date }) },
+  ]),
+
+  { path: "/automations", read: () => ({ panel: "automations" }) },
+  { path: "/automations/{id}", read: ({ id }) => ({ panel: "automations", automation: id }) },
+  { path: "/stats", read: () => ({ panel: "stats" }) },
+
+  { path: "/apps", read: () => ({ panel: "apps" }) },
+  ...(["installed", "updates"] as const).map((filter): Entry => ({
+    path: `/apps/${filter}`,
+    read: () => ({ panel: "apps", filter }),
+  })),
+  { path: "/apps/drafts/{id}", read: ({ id }) => ({ panel: "apps", draft: id }) },
+  { path: "/apps/{app}", read: ({ app }) => ({ panel: "apps", app }) },
+  { path: "/apps/{app}/open", read: ({ app }) => ({ panel: "apps", app, open: true }) },
+
+  { path: "/skills", read: () => ({ panel: "skills" }) },
+  { path: "/skills/{id}", read: ({ id }) => ({ panel: "skills", skill: id }) },
+  { path: "/health", read: () => ({ panel: "health" }) },
+
+  ...(["account", "admin"] as const).map((panel): Entry => ({
+    path: `/${panel}`,
+    read: () => ({ panel, section: firstSection(panel) }),
+  })),
+  ...settingsTabs.flatMap(({ id, panel }): Entry[] => [
+    { path: `/${panel}/${slugOf(id)}`, read: () => ({ panel, section: id }) },
+    ...(SECTION_VIEWS[id] ?? []).map((view): Entry => ({
+      path: `/${panel}/${slugOf(id)}/${view}`,
+      read: () => ({ panel, section: id, view }),
+    })),
+  ]),
+];
+
+/** The pages outside the presence screen: signing in, a new instance, an invitation, importing. */
+export const PAGES = ["/login", "/setup", "/invite", "/import"] as const;
+
+/** Every path of the app, as `contracts/app-routes.json` lists them. */
+export const PATHS: readonly string[] = ENTRIES.map((e) => e.path);
+
+/**
+ * A folder of a connected drive in an address. Some drives name folders by their whole path:
+ * `/` becomes `~`, because servers on the way may read an encoded slash as a separator.
+ */
+function encodePart(id: string): string {
+  return encodeURIComponent(id).replace(/~/g, "%7E").replace(/%2F/gi, "~");
+}
+
+function decodePart(part: string): string | null {
+  try {
+    return decodeURIComponent(part.replace(/~/g, "%2F"));
+  } catch {
+    return null;
+  }
+}
+
+function match(pattern: string, parts: readonly string[]): Params | null {
+  const wanted = pattern.split("/").filter(Boolean);
+  const params: Params = { id: "", app: "", date: "", trail: [] };
+  for (const [i, want] of wanted.entries()) {
+    if (want === "{trail...}") {
+      const rest = parts.slice(i).map(decodePart);
+      if (rest.length === 0 || rest.some((p) => !p)) return null;
+      params.trail = rest as string[];
+      return params;
+    }
+    const part = parts[i];
+    if (part === undefined) return null;
+    const name = /^\{(id|app|date)\}$/.exec(want)?.[1] as "id" | "app" | "date" | undefined;
+    if (!name) {
+      if (part !== want) return null;
+    } else {
+      if (!PARAMS[name]!(part)) return null;
+      params[name] = part;
+    }
+  }
+  return parts.length === wanted.length ? params : null;
+}
+
+/** What a path (with its query) shows, or null when the app has no such address. */
+export function routeOf(address: string): Route | null {
+  // A path of this app only: never another site's address.
+  if (!address.startsWith("/") || address.startsWith("//") || address.includes("\\")) return null;
+  let url: URL;
+  try {
+    url = new URL(address, "http://local");
+  } catch {
+    return null;
+  }
+  const parts = url.pathname.split("/").filter(Boolean);
+  for (const entry of ENTRIES) {
+    const params = match(entry.path, parts);
+    if (params) return entry.read(params, url.searchParams);
+  }
+  return null;
+}
+
+function join(...parts: (string | undefined)[]): string {
+  return `/${parts.filter(Boolean).join("/")}`;
+}
+
+/** The address of what a route shows: one address per place. */
+export function pathOf(route: Route): string {
+  switch (route.panel) {
+    case null:
+      if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
+      return route.request ? join("requests", route.request) : "/";
+    case "activity":
+      return join("activity", route.run);
+    case "files":
+      if (route.file) return join("files", route.file);
+      if (route.drive) return join("files", "drives", route.drive, ...(route.trail ?? []).map(encodePart));
+      if (route.folder) return join("files", "folders", route.folder);
+      return join("files", route.view === "all" ? undefined : route.view);
+    case "memory":
+      return route.tab && route.tab !== "memories" ? join("memory", route.tab, route.id) : "/memory";
+    case "vault":
+      return join("vault", route.item ?? route.view);
+    case "tasks": {
+      if (route.task) return join("tasks", route.task);
+      const path = join("tasks", route.view === "list" ? undefined : route.view);
+      return route.list ? `${path}?list=${route.list}` : path;
+    }
+    case "calendar":
+      return route.view ? join("calendar", route.view, route.date) : "/calendar";
+    case "automations":
+      return join("automations", route.automation);
+    case "apps":
+      if (route.draft) return join("apps", "drafts", route.draft);
+      if (route.app) return join("apps", route.app, route.open && "open");
+      return join("apps", route.filter === "all" ? undefined : route.filter);
+    case "skills":
+      return join("skills", route.skill);
+    case "account":
+    case "admin":
+      return join(route.panel, slugOf(route.section), route.view);
+    default:
+      return join(route.panel);
+  }
+}
+
+/** What a place of the menus opens on. */
+export function routeOfPanel(panel: PanelId): PanelRoute {
+  return panel === "account" || panel === "admin"
+    ? { panel, section: firstSection(panel) }
+    : ({ panel } as PanelRoute);
+}
+
+/**
+ * Where to go after signing in: the address that was asked for, when it is one of the app's. What
+ * comes back is written from the route, so a made-up `next` cannot send anybody elsewhere.
+ */
+export function afterSignIn(next: string | null | undefined): string {
+  const route = next ? routeOf(next) : null;
+  return route ? pathOf(route) : "/";
+}
+
+/** The sign-in page, remembering the address that was asked for. */
+export function signInPath(asked: string | null | undefined): string {
+  const next = afterSignIn(asked);
+  return next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`;
+}

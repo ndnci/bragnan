@@ -20,6 +20,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { ACCEPT, MAX_BYTES } from "./Documents";
 import { usePanelPage } from "@/lib/scrollMemory";
+import { usePanelRoute, useUi } from "@/lib/store";
 import { Select } from "../../Select";
 
 type Source = Schemas["Source"];
@@ -33,7 +34,8 @@ export function Knowledge() {
   const t = useTranslations("memory.knowledge");
   const { data: me } = useMe();
   const spaces = (me?.workspaces ?? []).filter((w) => w.kind !== "personal");
-  const [chosen, setChosen] = useState<string | null>(null);
+  const { id: chosen } = usePanelRoute("memory");
+  const go = useUi((s) => s.go);
   usePanelPage(2, chosen ?? "first");
   if (!me) return <ListSkeleton />;
   if (spaces.length === 0) {
@@ -51,7 +53,7 @@ export function Knowledge() {
           label={t("space")}
           data={spaces.map((w) => ({ value: w.id, label: w.name }))}
           value={space.id}
-          onChange={setChosen}
+          onChange={(id) => id && go({ panel: "memory", tab: "knowledge", id })}
           allowDeselect={false}
           className="max-w-xs"
         />
