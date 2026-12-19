@@ -10,9 +10,11 @@ on:
 permissions:
   contents: read
 
+# A new commit replaces the run of its pull request. A run of main always finishes: it is the only
+# one that saves the Rust caches, which every pull request reads.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -45,10 +47,34 @@ jobs:
             echo "code=false" >> "$GITHUB_OUTPUT"
           fi
 
-  rust:
+  # Caches of the Rust jobs: saved by main only (save-if), read by pull requests. A cache saved by a
+  # pull request serves that one alone and pushes main's out of the repository's 10 GB.
+  rust-lint:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    name: Rust (fmt, clippy, tests)
+    name: Rust (fmt, clippy, release tooling)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the release tooling test writes notes from the history
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Release tooling (files, notes and version bumps in a throwaway clone)
+        run: |
+          sudo apt-get install -y --no-install-recommends python3-yaml
+          scripts/test-release.sh
+
+  rust-test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: Rust (tests)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     services:
@@ -73,11 +99,11 @@ jobs:
       TEST_DATABASE_URL: postgres://bragnan_owner:ci-owner@localhost:5432/bragnan
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # the release tooling test writes notes from the history
       - name: Toolchain from rust-toolchain.toml
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Database roles and extensions (same script as the compose files)
         env:
           PGHOST: localhost
@@ -86,24 +112,31 @@ jobs:
           POSTGRES_DB: postgres
           BRAGNAN_DB_OWNER_PASSWORD: ci-owner
         run: bash deploy/compose/initdb/01-roles.sh
-      - run: cargo fmt --all -- --check
       - name: Example apps (the app tests load the built habits app)
         run: scripts/build-example-apps.sh
+      # Built again whenever one of its sources changes; the release always builds it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: python-runtime
+        with:
+          path: target/python-runtime
+          key: python-runtime-${{ hashFiles('runtimes/python/**', 'scripts/python-runtime.sh', 'scripts/lib.sh') }}
       - name: Python app runtime, built reproducibly and checked against its pinned SHA-256
-        run: scripts/python-runtime.sh
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        env:
+          CACHED: ${{ steps.python-runtime.outputs.cache-hit }}
+        run: |
+          if [ "$CACHED" = true ]; then
+            scripts/python-runtime.sh --check
+          else
+            scripts/python-runtime.sh
+          fi
       - run: cargo test --workspace --locked
       - name: The OpenAPI document matches the code
         run: |
           cargo run -q --locked -p bragnan-cli -- openapi > packages/sdk/openapi.json
           git diff --exit-code -- packages/sdk/openapi.json
-      - name: Release tooling (files, notes and version bumps in a throwaway clone)
-        run: |
-          sudo apt-get install -y --no-install-recommends python3-yaml
-          scripts/test-release.sh
 
   # The topic router with the model a server uses by default: deterministic paths are held in the
-  # rust job; this one holds what the real model measures (crates/evals/tests/router_local_model.rs).
+  # rust-test job; this one holds what the real model measures (crates/evals/tests/router_local_model.rs).
   router:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -130,6 +163,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: local-embeddings
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Database roles and extensions (same script as the compose files)
         env:
           PGHOST: localhost
@@ -171,6 +205,7 @@ jobs:
           workspaces: |
             . -> target
             examples/apps -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --check --manifest-path sdk/rust/Cargo.toml
       - run: cargo clippy --manifest-path sdk/rust/Cargo.toml --all-targets --locked -- -D warnings
       - run: cargo test --manifest-path sdk/rust/Cargo.toml --locked
@@ -256,14 +291,20 @@ jobs:
           retention-days: 7
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: End-to-end (Playwright)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    needs: [rust, js]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install
+      # The screenshots workflow builds the same servers and reads this cache (same key, and the
+      # same CARGO_* variables, which are part of it).
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: servers
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -365,7 +406,7 @@ jobs:
   # The required check of the main ruleset: one stable name, whatever jobs run above.
   ok:
     name: CI ok
-    needs: [changes, rust, router, apps-sdk, js, demo, e2e, images, install, spelling]
+    needs: [changes, rust-lint, rust-test, router, apps-sdk, js, demo, e2e, images, install, spelling]
     if: always()
     runs-on: ubuntu-latest
     permissions:

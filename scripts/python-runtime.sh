@@ -3,10 +3,11 @@
 # sources give the same bytes on any machine, and checks them against the SHA-256 the server
 # trusts (runtimes/python/SHA256).
 #
-#   scripts/python-runtime.sh [--out FILE] [--update]
+#   scripts/python-runtime.sh [--out FILE] [--update | --check]
 #
 #   --out FILE   where to put the module (default target/python-runtime/bragnan-python-runtime.wasm)
 #   --update     write the new SHA-256 to runtimes/python/SHA256 instead of failing on a change
+#   --check      build nothing: check that the module already there has the pinned SHA-256
 #
 # Servers download this file from the release and refuse any other bytes, so a change to the
 # runtime's sources, lockfile or image needs --update, reviewed with the change.
@@ -19,15 +20,25 @@ IMAGE="rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618
 TARGET="wasm32-wasip1"
 NAME="bragnan_python_runtime.wasm"
 
-out="target/python-runtime/bragnan-python-runtime.wasm" update=0
+out="target/python-runtime/bragnan-python-runtime.wasm" update=0 check=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) out="$2"; shift ;;
     --update) update=1 ;;
-    *) die "usage: $0 [--out FILE] [--update]" ;;
+    --check) check=1 ;;
+    *) die "usage: $0 [--out FILE] [--update | --check]" ;;
   esac
   shift
 done
+[ "$update$check" != 11 ] || die "--update and --check do not go together"
+pinned="$(tr -d '[:space:]' <runtimes/python/SHA256 2>/dev/null || true)"
+if [ "$check" = 1 ]; then
+  [ -f "$out" ] || die "no Python runtime at $out: run $0"
+  sum="$(sha256sum "$out" | cut -d' ' -f1)"
+  [ "$sum" = "$pinned" ] || die "the SHA-256 of $out is $sum, not the pinned ${pinned:-(none)}: run $0"
+  c_ok "Python runtime $out, SHA-256 $sum as pinned"
+  exit 0
+fi
 have docker || die "docker is needed to build the Python runtime"
 
 work="$(mktemp -d)"
@@ -53,7 +64,6 @@ docker run --rm --platform linux/amd64 \
 sum="$(sha256sum "$work/$NAME" | cut -d' ' -f1)"
 mkdir -p "$(dirname "$out")"
 cp "$work/$NAME" "$out"
-pinned="$(tr -d '[:space:]' <runtimes/python/SHA256 2>/dev/null || true)"
 if [ "$sum" = "$pinned" ]; then
   c_ok "Python runtime $out ($(du -h "$out" | cut -f1)), SHA-256 $sum as pinned"
 elif [ "$update" = 1 ]; then
