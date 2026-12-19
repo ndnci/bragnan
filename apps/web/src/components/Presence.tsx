@@ -341,8 +341,8 @@ export function Presence() {
           // It sits on the composer (the composer's own top padding is a fade, hence the overlap):
           // centred, a short reply left a wide gap above the composer.
           run
-            ? "h-dvh justify-end pb-[calc(var(--composer-height,150px)-4px)] pt-[76px] max-sm:pt-[64px]"
-            : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+10px)] pt-[80px] max-sm:pt-[64px]"
+            ? "h-dvh justify-end pb-[calc(var(--composer-height,150px)+var(--note-room,0px)-4px)] pt-[76px] max-sm:pt-[64px]"
+            : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+var(--note-room,0px)+10px)] pt-[80px] max-sm:pt-[64px]"
         }`}
       >
         <div

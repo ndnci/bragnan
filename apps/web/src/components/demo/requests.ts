@@ -1,0 +1,24 @@
+// The demo's recorded requests and replies are in English; the page shows them in its own language
+// (ADR-0047). Each text is found by its English one, so a recording with another request still works.
+
+export interface DemoTexts {
+  /** The requests the recorder sends (apps/web/screenshots/readme.spec.ts), by name. */
+  requests: Record<string, string>;
+  /** What the offline model replies (crates/providers/src/fake.rs), around `{request}`. */
+  offlineReply: string;
+}
+
+const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** A text of one language in another, or the text itself when the demo does not know it. */
+export function inLanguage(text: string, from: DemoTexts, to: DemoTexts): string {
+  const name = Object.keys(from.requests).find((k) => same(from.requests[k]!, text));
+  return (name && to.requests[name]) ?? text;
+}
+
+/** The offline model's reply to a recorded request, in another language. */
+export function replyInLanguage(content: string, from: DemoTexts, to: DemoTexts): string | undefined {
+  const fill = (t: DemoTexts, name: string) => t.offlineReply.replace("{request}", t.requests[name] ?? "");
+  const name = Object.keys(from.requests).find((k) => fill(from, k) === content);
+  return name && to.requests[name] ? fill(to, name) : undefined;
+}

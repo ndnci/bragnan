@@ -4549,8 +4549,16 @@
     "notice": "Fictional data. What you change is gone when you leave.",
     "account": "Demo account",
     "accountLived": "With history",
+    "accountLivedHelp": "A fictional person’s account, with made-up tasks, memories and conversations.",
     "accountFresh": "New account",
+    "accountFreshHelp": "An empty account, as on the first day.",
     "tryAsking": "Try asking",
+    "requests": {
+      "trip": "What should I prepare before the trip to Lisbon?",
+      "garden": "Summarise where the garden project stands.",
+      "week": "Which tasks are due this week?"
+    },
+    "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan → Models for real answers.",
     "install": "Install Bragnan",
     "docs": "Docs",
     "loading": "Loading the demo",

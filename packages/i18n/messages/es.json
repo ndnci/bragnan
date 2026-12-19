@@ -4549,8 +4549,16 @@
     "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
     "account": "Cuenta de demostración",
     "accountLived": "Con historial",
+    "accountLivedHelp": "La cuenta de una persona ficticia, con tareas, recuerdos y conversaciones inventados.",
     "accountFresh": "Cuenta nueva",
+    "accountFreshHelp": "Una cuenta vacía, como el primer día.",
     "tryAsking": "Prueba a preguntar",
+    "requests": {
+      "trip": "¿Qué debo preparar antes del viaje a Lisboa?",
+      "garden": "Resume cómo va el proyecto del jardín.",
+      "week": "¿Qué tareas vencen esta semana?"
+    },
+    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan → Modelos para obtener respuestas reales.",
     "install": "Instalar Bragnan",
     "docs": "Docs",
     "loading": "Cargando la demo",

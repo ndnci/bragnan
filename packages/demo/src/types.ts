@@ -33,5 +33,5 @@ export interface DemoData {
   runs: RecordedRun[];
 }
 
-/** Something the page reacts to: a new language chosen in Settings. */
-export type DemoEvent = { kind: "locale"; locale: string };
+/** Something the page reacts to: a new language chosen in Settings, or a write it cannot show. */
+export type DemoEvent = { kind: "locale"; locale: string } | { kind: "refused"; what: string };

@@ -4549,8 +4549,16 @@
     "notice": "Dati fittizi. Le modifiche spariscono quando esci.",
     "account": "Account demo",
     "accountLived": "Con cronologia",
+    "accountLivedHelp": "L’account di una persona fittizia, con attività, ricordi e conversazioni inventati.",
     "accountFresh": "Nuovo account",
+    "accountFreshHelp": "Un account vuoto, come il primo giorno.",
     "tryAsking": "Prova a chiedere",
+    "requests": {
+      "trip": "Cosa devo preparare prima del viaggio a Lisbona?",
+      "garden": "Riassumi a che punto è il progetto del giardino.",
+      "week": "Quali attività scadono questa settimana?"
+    },
+    "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan → Modelli per avere risposte vere.",
     "install": "Installa Bragnan",
     "docs": "Docs",
     "loading": "Caricamento della demo",

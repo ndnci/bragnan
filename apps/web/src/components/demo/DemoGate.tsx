@@ -5,7 +5,8 @@
 // NEXT_PUBLIC_BRAGNAN_DEMO is "1"; a real instance never renders this.
 
 import { Center, Loader, Text } from "@mantine/core";
-import { install, isDemoData, type AccountName, type DemoData } from "@bragnan/demo";
+import { notifications, notificationsStore } from "@mantine/notifications";
+import { install, isDemoData, type AccountName, type ApiDocument, type DemoData } from "@bragnan/demo";
 import { isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
 import {
   NextIntlClientProvider,
@@ -16,14 +17,40 @@ import {
 } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DemoBanner } from "./DemoBanner";
+import { inLanguage, replyInLanguage, type DemoTexts } from "./requests";
 
 const LOCALE = "bragnan-demo-locale";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** The texts the demo says outside of React, in the language shown. */
+type Said = {
+  demo: DemoTexts & { unknownReply: string };
+  errors: { demo: string };
+  common: { close: string };
+};
 
 type Loaded = { data: DemoData; account: AccountName };
 
 async function messagesOf(locale: Locale): Promise<AbstractIntlMessages> {
   return (await import(`@bragnan/i18n/messages/${locale}.json`)).default as AbstractIntlMessages;
+}
+
+/** The API's contract, which the demo answers by. Loaded by the demo's build alone. */
+async function contract(): Promise<ApiDocument> {
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO !== "1") throw new Error("not the demo");
+  return (await import("@bragnan/sdk/openapi.json")).default;
+}
+
+/** Says that the demo cannot do this, unless the screen that asked has just said it. */
+function sayRefused({ errors, common }: Said) {
+  setTimeout(() => {
+    if (notificationsStore.getState().notifications.some((n) => n.message === errors.demo)) return;
+    notifications.show({
+      message: errors.demo,
+      color: "yellow",
+      closeButtonProps: { "aria-label": common.close },
+    });
+  }, 100);
 }
 
 /** The language kept for the tab, or the browser's. */
@@ -38,15 +65,15 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   const timeZone = useTimeZone();
   const [loaded, setLoaded] = useState<Loaded | "failed" | null>(null);
   const [intl, setIntl] = useState<{ locale: Locale; messages: AbstractIntlMessages } | null>(null);
-  // The demo's answer to an unknown request, in the language shown (read when it answers).
-  const reply = useRef(t("unknownReply"));
+  // What the demo says, in the language shown (read when it answers).
+  const source = english as unknown as Said;
+  const said = useRef(source);
 
   const choose = useCallback((locale: Locale) => {
     window.sessionStorage.setItem(LOCALE, locale);
     document.documentElement.lang = locale;
     void messagesOf(locale).then((messages) => {
-      const demo = (messages as { demo?: { unknownReply?: string } }).demo;
-      if (demo?.unknownReply) reply.current = demo.unknownReply;
+      said.current = messages as unknown as Said;
       setIntl({ locale, messages });
     });
   }, []);
@@ -54,14 +81,22 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let off: (() => void) | undefined;
     // The page's own fetch: `install` has not replaced it yet.
-    fetch(`${base}/demo-data.json`)
-      .then((r) => (r.ok ? (r.json() as Promise<unknown>) : Promise.reject(new Error(String(r.status)))))
-      .then((data) => {
+    const recording = fetch(`${base}/demo-data.json`).then((r) =>
+      r.ok ? (r.json() as Promise<unknown>) : Promise.reject(new Error(String(r.status))),
+    );
+    Promise.all([recording, contract()])
+      .then(([data, document]) => {
         if (!isDemoData(data)) throw new Error("not demo data");
-        const { api, account } = install(data, { unknownReply: () => reply.current });
+        const { api, account } = install(data, {
+          contract: document,
+          unknownReply: () => said.current.demo.unknownReply,
+          recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
+          translatedReply: (content) => replyInLanguage(content, source.demo, said.current.demo),
+        });
         // A language chosen in Settings applies at once (a real instance reloads the page).
         off = api.on((e) => {
-          if (e.kind === "locale" && isLocale(e.locale)) choose(e.locale);
+          if (e.kind === "refused") sayRefused(said.current);
+          else if (isLocale(e.locale)) choose(e.locale);
         });
         const locale = wantedLocale();
         if (locale !== "en") {
@@ -71,7 +106,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
       })
       .catch(() => setLoaded("failed"));
     return () => off?.();
-  }, [choose]);
+  }, [choose, source]);
 
   if (loaded === null) {
     return (
@@ -96,7 +131,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
       timeZone={timeZone}
     >
       {children}
-      <DemoBanner data={loaded.data} account={loaded.account} />
+      <DemoBanner data={loaded.data} account={loaded.account} english={source.demo} />
     </NextIntlClientProvider>
   );
 }

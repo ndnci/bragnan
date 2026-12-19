@@ -1,11 +1,20 @@
+// A request in French, on purpose. cspell:ignore tâches semaine
 import { describe, expect, it } from "vitest";
+import openapi from "@bragnan/sdk/openapi.json";
 import { DemoApi, key } from "./api";
+import { Contract, type ApiDocument, type Item, type Schema } from "./contract";
+import { EFFECTS } from "./effects";
 import { daysSince, shiftDates } from "./dates";
 import { blocks, pieces } from "./events";
 import type { DemoAccount, RecordedRun } from "./types";
 
+const document: ApiDocument = openapi;
+const contract = new Contract(document);
 const at = (path: string) => new URL(`http://demo.test${path}`);
 const recorded = (body: unknown) => ({ status: 200, type: "application/json", body: JSON.stringify(body) });
+
+const blank = (schema: string) => contract.blank(contract.schema(schema)) as Item;
+const task = { ...blank("TaskRow"), id: "t1", title: "Renew the passport" };
 
 const account: DemoAccount = {
   responses: {
@@ -16,12 +25,22 @@ const account: DemoAccount = {
       workspaces: [],
       instance_halted: false,
     }),
-    "GET /api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z": recorded([
-      { id: "e1", title: "Dentist", starts_at: "2026-04-20T09:00:00Z" },
+    "GET /api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z": recorded({
+      cut: false,
+      occurrences: [{ event_id: "e1", title: "Dentist", start: "2026-04-20T09:00:00Z" }],
+    }),
+    "GET /api/v1/tasks?place=all&status=todo": recorded([task]),
+    "GET /api/v1/memory/items?limit=50": recorded([
+      { ...blank("MemoryItem"), id: "m1", content: "Allergic to cats" },
     ]),
-    "GET /api/v1/tasks?place=all&status=todo": recorded([{ id: "t1", title: "Renew the passport" }]),
-    "GET /api/v1/tasks/t1": recorded({ id: "t1", title: "Renew the passport" }),
-    "GET /api/v1/memory/items?limit=50": recorded({ items: [{ id: "m1", content: "Allergic to cats" }] }),
+    "GET /api/v1/tools": recorded({
+      halted: false,
+      instance_halted: false,
+      tools: [
+        { ...blank("ToolDto"), name: "send_email", risk: "sensitive", effective: "ask", can_allow: true },
+        { ...blank("ToolDto"), name: "read_file", risk: "low", effective: "allow", can_allow: true },
+      ],
+    }),
   },
 };
 
@@ -31,8 +50,9 @@ const run: RecordedRun = {
   events: 'id: 1\nevent: run.status\ndata: {"payload":{"status":"succeeded"}}\n\n',
 };
 
-const make = () =>
-  new DemoApi(account, [run], "2026-04-20T10:00:00Z", {
+const make = (of: DemoAccount = account) =>
+  new DemoApi(of, [run], "2026-04-20T10:00:00Z", {
+    contract: document,
     unknownReply: () => "This is a demo.",
     now: Date.parse("2026-04-20T12:00:00Z"),
     uuid: (() => {
@@ -54,9 +74,7 @@ describe("reads", () => {
 
   it("answers from the recording, by query or by path", async () => {
     const api = make();
-    expect(await body(api.handle("GET", at("/api/v1/tasks?status=todo&place=all"), null))).toEqual([
-      { id: "t1", title: "Renew the passport" },
-    ]);
+    expect(await body(api.handle("GET", at("/api/v1/tasks?status=todo&place=all"), null))).toEqual([task]);
     expect(await body(api.handle("GET", at("/api/v1/me?fresh=1"), null))).toMatchObject({
       user: { id: "u1" },
     });
@@ -67,7 +85,7 @@ describe("reads", () => {
     const api = make();
     // Midnight in Paris is 22:00 the day before in UTC.
     const paris = at("/api/v1/calendar/events?from=2026-04-19T22:00:00.000Z&to=2026-04-20T22:00:00.000Z");
-    expect(await body(api.handle("GET", paris, null))).toMatchObject([{ id: "e1" }]);
+    expect(await body(api.handle("GET", paris, null))).toMatchObject({ occurrences: [{ event_id: "e1" }] });
   });
 
   it("an unrecorded week far away is empty, never an error", async () => {
@@ -75,7 +93,7 @@ describe("reads", () => {
     const later = at("/api/v1/calendar/events?from=2026-05-20T00:00:00.000Z&to=2026-05-21T00:00:00.000Z");
     const answer = api.handle("GET", later, null);
     expect(answer.status).toBe(200);
-    expect(await body(answer)).toEqual([]);
+    expect(await body(answer)).toEqual({ cut: false, occurrences: [] });
     // Other parameters must still be the same question.
     const other = at("/api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z&q=x");
     expect(api.handle("GET", other, null).status).toBe(404);
@@ -83,13 +101,14 @@ describe("reads", () => {
 
   it("the dates in a recorded question move with those of its answer", async () => {
     const api = new DemoApi(account, [run], "2026-04-20T10:00:00Z", {
+      contract: document,
       unknownReply: () => "This is a demo.",
       now: Date.parse("2026-05-01T12:00:00Z"),
     });
     const today = at("/api/v1/calendar/events?from=2026-05-01T00:00:00.000Z&to=2026-05-02T00:00:00.000Z");
-    expect(await body(api.handle("GET", today, null))).toEqual([
-      { id: "e1", title: "Dentist", starts_at: "2026-05-01T09:00:00.000Z" },
-    ]);
+    expect(await body(api.handle("GET", today, null))).toMatchObject({
+      occurrences: [{ event_id: "e1", title: "Dentist", start: "2026-05-01T09:00:00.000Z" }],
+    });
   });
 
   it("moves dates by the whole days since the recording", () => {
@@ -104,36 +123,66 @@ describe("reads", () => {
 });
 
 describe("writes stay in memory", () => {
-  it("a new item joins every list of its collection", async () => {
+  it("a new item joins the lists of its collection, whole", async () => {
     const api = make();
     const created = api.handle("POST", at("/api/v1/memory/items"), JSON.stringify({ content: "Likes figs" }));
     expect(created.status).toBe(201);
-    expect(await body(created)).toMatchObject({ id: "new-1", content: "Likes figs" });
-    const list = (await body(api.handle("GET", at("/api/v1/memory/items?limit=50"), null))) as {
-      items: unknown[];
-    };
-    expect(list.items).toHaveLength(2);
+    expect(await body(created)).toMatchObject({ outcome: "created", item: { content: "Likes figs" } });
+    const list = await body(api.handle("GET", at("/api/v1/memory/items?limit=50"), null));
+    expect(list).toHaveLength(2);
+
+    api.handle("POST", at("/api/v1/tasks"), JSON.stringify({ title: "Buy figs", due: "2026-04-22" }));
+    const tasks = (await body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null))) as Item[];
+    // Every field the screens read is there, not only those that were typed.
+    expect(tasks[0]).toMatchObject({ title: "Buy figs", due_at: "2026-04-22T00:00:00Z", label_ids: [] });
   });
 
   it("a change shows in the item and in its lists; a removal too", async () => {
     const api = make();
+    const list = () => body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null));
     api.handle("PATCH", at("/api/v1/tasks/t1"), JSON.stringify({ title: "Renew both passports" }));
     expect(await body(api.handle("GET", at("/api/v1/tasks/t1"), null))).toMatchObject({
       title: "Renew both passports",
     });
-    const list = (await body(
-      api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null),
-    )) as unknown[];
-    expect(list[0]).toMatchObject({ title: "Renew both passports" });
+    expect(await list()).toMatchObject([{ title: "Renew both passports" }]);
+    // A finished task leaves the list of those to do.
+    api.handle("PATCH", at("/api/v1/tasks/t1"), JSON.stringify({ status: "done" }));
+    expect(await list()).toEqual([]);
+    api.handle("PATCH", at("/api/v1/tasks/t1"), JSON.stringify({ status: "todo" }));
     expect(api.handle("DELETE", at("/api/v1/tasks/t1"), null).status).toBe(204);
-    expect(await body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null))).toEqual([]);
+    expect(await list()).toEqual([]);
     expect(api.handle("GET", at("/api/v1/tasks/t1"), null).status).toBe(404);
+  });
+
+  it("a permission answers every tool, with the new rule", async () => {
+    const api = make();
+    const policy = at("/api/v1/tools/send_email/policy");
+    const rule = async (method: string, decision?: string) => {
+      const said = (await body(api.handle(method, policy, JSON.stringify({ decision })))) as {
+        tools: Item[];
+      };
+      expect(said.tools).toHaveLength(2);
+      return said.tools[0];
+    };
+    expect(await rule("PUT", "allow")).toMatchObject({ rule: "allow", effective: "allow" });
+    expect(await rule("PUT", "deny")).toMatchObject({ rule: "deny", effective: "deny" });
+    expect(await rule("DELETE")).toMatchObject({ rule: null, effective: "ask" });
+  });
+
+  it("what needs a real instance is refused, and said", async () => {
+    const api = make();
+    const refused: string[] = [];
+    api.on((e) => e.kind === "refused" && refused.push(e.what));
+    const r = api.handle("POST", at("/api/v1/me/tokens"), JSON.stringify({ name: "Phone", password: "x" }));
+    expect(r.status).toBe(403);
+    expect(await body(r)).toMatchObject({ code: "demo" });
+    expect(refused).toEqual(["POST /api/v1/me/tokens"]);
   });
 
   it("a new language is announced to the page", () => {
     const api = make();
     const seen: string[] = [];
-    api.on((e) => seen.push(e.locale));
+    api.on((e) => e.kind === "locale" && seen.push(e.locale));
     api.handle("PATCH", at("/api/v1/me"), JSON.stringify({ locale: "fr" }));
     expect(seen).toEqual(["fr"]);
   });
@@ -168,6 +217,23 @@ describe("the chat", () => {
     expect(api.stream(at("/api/v1/runs/r1/events/stream"))).toBe(run.events);
   });
 
+  it("replays it when asked in another language, with the words that were sent", async () => {
+    const api = new DemoApi(account, [run], "2026-04-20T10:00:00Z", {
+      contract: document,
+      unknownReply: () => "",
+      recordedRequest: (t) => (t === "Mes tâches de la semaine ?" ? run.request : undefined),
+    });
+    const r = api.handle(
+      "POST",
+      at("/api/v1/runs"),
+      JSON.stringify({ text: "Mes tâches de la semaine ?" }),
+    );
+    expect(await body(r)).toMatchObject({
+      run: { id: "r1" },
+      message: { content: "Mes tâches de la semaine ?" },
+    });
+  });
+
   it("answers any other request as a demo", async () => {
     const api = make();
     const r = (await body(
@@ -186,5 +252,97 @@ describe("the chat", () => {
     const text = "Pack light, book the train early and check the passport dates.";
     expect(pieces(text).join("")).toBe(text);
     expect(pieces(text).length).toBeGreaterThan(1);
+  });
+});
+
+// The app keeps the answer of a write as the server's, and the screens read every field of it: an
+// answer of another shape is a page that does not load.
+describe("every write of the API", () => {
+  const WRITES = ["POST", "PUT", "PATCH", "DELETE"];
+  const ID = "0198c0de-0000-7000-8000-000000000001";
+  const OTHER = "0198c0de-0000-7000-8000-00000000000f";
+  const fill = (template: string) => template.replace(/\{\w+\}/g, ID);
+  const kind = (schema: Schema) => schema.$ref?.split("/").pop() ?? "";
+
+  /** The kinds of object a write is about: its own, and those of the collection it is in. */
+  const about = (name: string): Set<string> => {
+    const op = contract.find(name.split(" ")[0]!, fill(name.split(" ")[1]!))!;
+    const kinds = new Set(op.answer ? [kind(op.answer)] : []);
+    const parts = op.template.split("/");
+    const at = parts.findIndex((p) => p.startsWith("{"));
+    const thing = (at < 0 ? parts : parts.slice(0, at + 1)).join("/");
+    for (const template of [thing, thing.replace(/\/\{\w+\}$/, "")]) {
+      const read = contract.find("GET", fill(template))?.answer;
+      if (!read) continue;
+      for (const s of [read, ...Object.values(contract.fields(read).properties)]) {
+        kinds.add(kind(contract.element(s) ?? s));
+      }
+    }
+    return kinds;
+  };
+
+  /** One object of every kind, and the one the write names for the kinds it is about. */
+  const sample = (schema: Schema, named: Set<string> | null): unknown => {
+    const value = contract.blank(schema);
+    if (Array.isArray(value)) {
+      const of = contract.element(schema);
+      return of ? [sample(of, named)] : [];
+    }
+    if (typeof value !== "object" || value === null) return value;
+    const { properties } = contract.fields(schema);
+    const item = value as Item;
+    const id = named === null || named.has(kind(schema)) ? ID : OTHER;
+    for (const [k, p] of Object.entries(properties)) {
+      if (typeof item[k] === "object" && item[k] !== null) item[k] = sample(p, named);
+      else if (typeof item[k] === "string" && /(^|_)id$|^name$|^profile$|^checksum$/.test(k)) item[k] = id;
+    }
+    return item;
+  };
+
+  const everything = (named: Set<string>): DemoAccount => ({
+    responses: Object.fromEntries(
+      contract.names(["GET"]).flatMap((name) => {
+        const op = contract.find("GET", fill(name.slice(4)));
+        return op?.answer ? [[`GET ${fill(op.template)}`, recorded(sample(op.answer, named))]] : [];
+      }),
+    ),
+  });
+
+  /** What a person could send: each field the request knows, filled. */
+  const typed = (name: string): Item => {
+    const [method, template] = name.split(" ") as [string, string];
+    const documented = document.paths[template]?.[method.toLowerCase()] as {
+      requestBody?: { content?: Record<string, { schema?: Schema }> };
+    };
+    const schema = documented.requestBody?.content?.["application/json"]?.schema;
+    const value = schema ? sample(schema, null) : {};
+    return (Array.isArray(value) ? {} : value) as Item;
+  };
+
+  it.each(contract.names(WRITES))("%s answers what it promises, or is refused", async (name) => {
+    const api = make(everything(about(name)));
+    const [method, template] = name.split(" ") as [string, string];
+    const answer = api.handle(method, at(fill(template)), JSON.stringify(typed(name)));
+    const op = contract.find(method, fill(template))!;
+    if (answer.status === 403) {
+      expect(await body(answer)).toMatchObject({ code: "demo" });
+    } else if (!op.answer) {
+      expect(answer.status).toBe(op.status);
+    } else {
+      expect(contract.problem(op.answer, await body(answer))).toBeNull();
+    }
+    // And what the screens read next is still what the API promises.
+    for (const read of contract.names(["GET"]).filter((n) => n.startsWith("GET /api/"))) {
+      const path = fill(read.slice(4));
+      const asked = contract.find("GET", path);
+      const next = asked?.answer ? api.handle("GET", at(path), null) : null;
+      if (next?.status !== 200 || !asked?.answer) continue;
+      expect(contract.problem(asked.answer, await body(next)), read).toBeNull();
+    }
+  });
+
+  it("knows only writes the API has", () => {
+    const names = new Set(contract.names(WRITES));
+    expect(Object.keys(EFFECTS).filter((name) => !names.has(name))).toEqual([]);
   });
 });

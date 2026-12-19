@@ -288,6 +288,9 @@ importers:
 
   packages/demo:
     devDependencies:
+      '@bragnan/sdk':
+        specifier: workspace:*
+        version: link:../sdk
       typescript:
         specifier: 6.0.3
         version: 6.0.3

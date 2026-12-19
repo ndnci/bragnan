@@ -4,8 +4,10 @@
 import { DemoApi, key, type DemoOptions } from "./api";
 import { demoEventSource } from "./events";
 import type { AccountName, DemoData, DemoEvent } from "./types";
+import { demoXhr } from "./xhr";
 
 export { DemoApi, key };
+export type { ApiDocument } from "./contract";
 export { blocks, pieces } from "./events";
 export { daysSince, shiftDates } from "./dates";
 export type { AccountName, DemoData, DemoEvent, Recorded, RecordedRun, DemoAccount } from "./types";
@@ -23,7 +25,7 @@ export function switchAccount(to: AccountName) {
   window.location.reload();
 }
 
-/** The requests the demo can answer, for the visitor to try. */
+/** The recorded requests the demo can answer. */
 export function suggestions(data: DemoData): string[] {
   return data.runs.map((r) => r.request);
 }
@@ -44,18 +46,19 @@ export function isDemoData(v: unknown): v is DemoData {
 export function install(data: DemoData, options: DemoOptions): { api: DemoApi; account: AccountName } {
   const account = chosenAccount();
   const api = new DemoApi(data.accounts[account], data.runs, data.recordedAt, options);
+  const ours = (url: URL) =>
+    url.origin === window.location.origin &&
+    (url.pathname.startsWith("/api/") || url.pathname === "/healthz" || url.pathname === "/readyz");
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const request = new Request(input, init);
     const url = new URL(request.url);
-    const ours =
-      url.origin === window.location.origin &&
-      (url.pathname.startsWith("/api/") || url.pathname === "/healthz" || url.pathname === "/readyz");
-    if (!ours) return realFetch(input, init);
+    if (!ours(url)) return realFetch(input, init);
     const body = request.method === "GET" || request.method === "HEAD" ? null : await request.text();
     return api.handle(request.method, url, body);
   };
   window.EventSource = demoEventSource(api) as unknown as typeof EventSource;
+  window.XMLHttpRequest = demoXhr(api, ours);
   return { api, account };
 }
 

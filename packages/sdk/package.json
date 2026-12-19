@@ -6,7 +6,11 @@
   "type": "module",
   "description": "TypeScript client for the Bragnan API, generated from its OpenAPI document.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./openapi.json": {
+      "types": "./src/openapi.d.ts",
+      "default": "./openapi.json"
+    }
   },
   "scripts": {
     "generate": "openapi-typescript openapi.json -o src/schema.d.ts",
