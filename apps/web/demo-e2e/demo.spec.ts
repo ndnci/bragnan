@@ -547,8 +547,9 @@ test("each screen has its address: reloading, going back and sharing it come to 
   await dialog.getByRole("list", { name: "Runs" }).getByRole("button").nth(1).click();
   const run = path();
   expect(run).toMatch(/^\/activity\/[0-9a-f-]{36}\/$/);
-  const title = await dialog.locator('button[aria-current="true"]').innerText();
+  // Only what was asked: the line below it says how long ago, which changes while the test runs.
+  const [asked] = (await dialog.locator('button[aria-current="true"]').innerText()).split("\n");
   await page.goto(`.${run}`);
-  await expect(dialog.locator('button[aria-current="true"]')).toHaveText(title, { useInnerText: true });
+  await expect(dialog.locator('button[aria-current="true"]')).toContainText(asked!);
   expect(path()).toBe(run);
 });
