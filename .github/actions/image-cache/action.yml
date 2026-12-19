@@ -1,0 +1,17 @@
+# Where the container images' build cache is, for the jobs that only read it. images.yml writes it
+# on main, in the registry, one tag per image and architecture. The date is the one its layers
+# carry (UPDATES_OF in the Dockerfiles): builds that pass another one find fewer layers.
+# A cache that is missing or private does not fail a build, it only makes it longer.
+name: Image build cache
+description: Sets BUILD_CACHE (registry reference without its tag) and TODAY for the next steps.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        OWNER: ${{ github.repository_owner }}
+      run: |
+        {
+          echo "BUILD_CACHE=ghcr.io/${OWNER,,}/bragnan-buildcache"
+          echo "TODAY=$(date -u +%F)"
+        } >> "$GITHUB_ENV"

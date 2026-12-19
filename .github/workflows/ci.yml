@@ -317,6 +317,33 @@ jobs:
           make setup
           make up
           for _ in $(seq 1 60); do docker compose --env-file .env -f deploy/compose/compose.dev.yml exec -T postgres pg_isready -q -U postgres -d bragnan && break; sleep 2; done
+      # The code sandbox's images, which scripts/e2e.sh builds only when they are missing.
+      - uses: ./.github/actions/image-cache
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/sandbox-runtime.Dockerfile
+          load: true
+          tags: bragnan-sandbox-runtime:dev
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:sandbox-runtime-amd64
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/sandbox-browser.Dockerfile
+          load: true
+          tags: bragnan-sandbox-browser:dev
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:sandbox-browser-amd64
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/sandbox-build.Dockerfile
+          load: true
+          tags: bragnan-sandbox-build:dev
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:sandbox-build-amd64
       - run: scripts/e2e.sh
       - name: Screenshots and traces
         if: failure()
@@ -326,25 +353,28 @@ jobs:
           path: apps/web/e2e/.results
           retention-days: 7
 
+  # The server, web and manager images are built, then run, by the install job. On main, images.yml
+  # builds and publishes all of them.
   images:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && github.event_name == 'pull_request'
     name: Container images (build only)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, manager]
+        image: [sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/image-cache
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: deploy/docker/${{ matrix.image }}.Dockerfile
           push: false
-          cache-from: type=gha,scope=${{ matrix.image }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:${{ matrix.image }}-amd64
 
   install:
     needs: changes
@@ -361,6 +391,7 @@ jobs:
         run: .claude/hooks/builds-stay-visible.test.sh
       - name: The dev VM's template, with the pinned Lima (its checksum checked)
         run: scripts/vm.sh validate
+      - uses: ./.github/actions/image-cache
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -368,21 +399,24 @@ jobs:
           file: deploy/docker/server.Dockerfile
           load: true
           tags: bragnan-server:dev
-          cache-from: type=gha,scope=server
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:server-amd64
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: deploy/docker/web.Dockerfile
           load: true
           tags: bragnan-web:dev
-          cache-from: type=gha,scope=web
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:web-amd64
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: deploy/docker/manager.Dockerfile
           load: true
           tags: bragnan-manager:dev
-          cache-from: type=gha,scope=manager
+          build-args: UPDATES_OF=${{ env.TODAY }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:manager-amd64
       - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
       - run: scripts/test-install.sh
       - name: Coolify, Dokploy and OpenShip templates
