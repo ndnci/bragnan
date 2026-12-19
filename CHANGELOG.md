@@ -12,8 +12,7 @@ its Conventional Commits.
   Lithic) and each card is limited to the purchase's amount and closed after the request, at the
   latest an hour after it was made. Its number is read from the issuer when the checkout is filled
   and never kept. With bunq and Qonto, which never give card numbers to a server, you fill the
-  card in from their app. Every card made is listed, and you can close one yourself.
-  ([ADR-0079](docs/architecture/adr/0079-virtual-cards.md))
+  card in from their app. Every card made is listed, and you can close one yourself (ADR-0079).
 
 ### Lists
 - **Every list that can get long is searched by typing**: providers, models, people, spaces,
