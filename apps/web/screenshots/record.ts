@@ -7,6 +7,7 @@ import {
   type Response,
 } from "@playwright/test";
 import { key } from "../../../packages/demo/src/api";
+import { blocks } from "../../../packages/demo/src/events";
 import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/src/types";
 
 // The static demo's recording (ADR-0047): what the API answered while a person looked through
@@ -268,18 +269,48 @@ export async function visitEverything(page: Page) {
   });
 }
 
-/** Runs `requests` and records, for each, the run's creation and its whole event stream. */
-export async function recordRuns(request: APIRequestContext, csrf: string, requests: string[]) {
+/** What the offline model is told to do is not part of the request: taken out of every text. */
+function withoutOrders(value: unknown): unknown {
+  if (typeof value === "string") return value.replace(/\s*\[\[tool:[\s\S]*$/, "");
+  if (Array.isArray(value)) return value.map(withoutOrders);
+  if (value && typeof value === "object")
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutOrders(v)]));
+  return value;
+}
+
+/**
+ * Runs each request and records the run's creation and its whole event stream. `does` is what the
+ * offline model is told to do (its `[[tool:…]]` orders); `reply` is what it says when it has no
+ * order, kept in place of its report of the tools' raw results.
+ */
+export async function recordRuns(
+  request: APIRequestContext,
+  csrf: string,
+  requests: { text: string; does: string; reply: string }[],
+) {
   const runs: RecordedRun[] = [];
-  for (const text of requests) {
-    const created = await request.post("/api/v1/runs", { data: { text }, headers: { "x-csrf-token": csrf } });
+  for (const { text, does, reply } of requests) {
+    const created = await request.post("/api/v1/runs", {
+      data: { text: `${text} ${does}`.trim() },
+      headers: { "x-csrf-token": csrf },
+    });
     expect(created.ok(), `POST /runs: ${created.status()}`).toBeTruthy();
-    const body = await created.text();
+    const body = JSON.stringify(withoutOrders(await created.json()));
     const id = (JSON.parse(body) as { run: { id: string } }).run.id;
     // The stream ends after the run's last status: the whole run, as the page would follow it.
     const events = await request.get(`/api/v1/runs/${id}/events/stream`, { timeout: 60_000 });
-    const stream = await events.text();
+    const stream = blocks(await events.text())
+      // The demo types the whole message (packages/demo/src/events.ts).
+      .filter((b) => b.type !== "message.delta")
+      .map((b) => {
+        const event = withoutOrders(JSON.parse(b.data)) as { payload?: Record<string, unknown> };
+        if (b.type === "message.created" && event.payload?.role !== "user" && event.payload?.content)
+          event.payload.content = reply;
+        return `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${JSON.stringify(event)}\n\n`;
+      })
+      .join("");
     if (SECRET.test(body) || SECRET.test(stream)) throw new Error("a token in a recorded run");
+    expect(stream, text).toContain('"succeeded"');
     runs.push({ request: text, created: body, events: stream });
   }
   return runs;

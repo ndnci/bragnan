@@ -4604,6 +4604,24 @@
       "garden": "Summarise where the garden project stands.",
       "week": "Which tasks are due this week?"
     },
+    "plan": {
+      "recall": {
+        "title": "Recall the trip",
+        "about": "Dates, hotel, who comes"
+      },
+      "tasks": {
+        "title": "Check the tasks",
+        "about": "What is already planned"
+      },
+      "first": {
+        "title": "Put first things first",
+        "about": "What cannot wait"
+      },
+      "list": {
+        "title": "Make the list",
+        "about": "From now to departure"
+      }
+    },
     "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan <arrow></arrow> Models for real answers.",
     "install": "Install Bragnan",
     "docs": "Docs",

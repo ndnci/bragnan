@@ -749,6 +749,39 @@ impl bragnan_memory::embed::Embedder for Down {
 }
 
 #[tokio::test]
+async fn the_graph_links_a_topic_to_what_is_filed_under_it() {
+    let db = fresh_db().await;
+    let (ada, ws) = seed(&db, Uuid::now_v7(), "topics@example.org").await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let trip = contexts::create(&mut tx, ada, ws, "Trip to Lisbon", "topic", "english", "user")
+        .await
+        .unwrap();
+    contexts::create(&mut tx, ada, ws, "Garden", "topic", "english", "user")
+        .await
+        .unwrap();
+    for (text, key) in [("Sam comes to Lisbon", "a"), ("Sam keeps the tickets", "b")] {
+        let memory = NewMemory {
+            about: vec![EntityRef {
+                name: "Sam".into(),
+                kind: "person".into(),
+            }],
+            context_id: Some(trip.id),
+            ..fact(text, "user", "confirmed", Some(key))
+        };
+        store::remember(&mut tx, ada, memory).await.unwrap();
+    }
+    let g = graph::graph(&mut tx, &GraphQuery::default()).await.unwrap();
+    let sam = g.nodes.iter().find(|n| n.label == "Sam").unwrap();
+    let links: Vec<_> = g.edges.iter().filter(|e| e.kind == "in_context").collect();
+    // One link for both memories, heavier; nothing to a topic that has none.
+    assert_eq!(links.len(), 1);
+    assert_eq!(
+        (links[0].from, links[0].to, links[0].weight),
+        (sam.id, trip.id, 2)
+    );
+}
+
+#[tokio::test]
 async fn routing_by_words_while_the_embedder_is_down() {
     // Words are judged with the thresholds of words, not those of the model that did not answer:
     // otherwise every message opened a topic of its own.

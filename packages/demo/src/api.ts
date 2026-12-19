@@ -84,6 +84,8 @@ export interface DemoOptions {
   recordedRequest?: (text: string) => string | undefined;
   /** A recorded reply in the page's language, when it has one. */
   translatedReply?: (content: string) => string | undefined;
+  /** A step of a recorded plan in the page's language. */
+  translatedStep?: (step: Item) => Item;
   now?: number;
   uuid?: () => string;
 }
@@ -370,17 +372,24 @@ export class DemoApi {
     return json(201, created);
   }
 
-  /** A recorded stream with its replies in the page's language. */
+  /** A recorded stream with its replies and its plans in the page's language. */
   private translated(events: string): string {
+    const { translatedReply: reply, translatedStep: step } = this.options;
+    const ours = (type: string, payload: Item): Item => {
+      if (type === "message.created" && typeof payload.content === "string")
+        return { ...payload, content: reply?.(payload.content) ?? payload.content };
+      if (type === "plan.updated" && Array.isArray(payload.steps) && step)
+        return { ...payload, steps: payload.steps.map((s) => (isItem(s) ? step(s) : s)) };
+      return payload;
+    };
     return blocks(events)
       .map((b) => {
-        const event = b.type === "message.created" ? (parse(b.data) as { payload?: Item }) : null;
-        const said = typeof event?.payload?.content === "string" ? event.payload.content : null;
-        const ours = said === null ? undefined : this.options.translatedReply?.(said);
-        if (!event || ours === undefined) return b;
-        return { ...b, data: JSON.stringify({ ...event, payload: { ...event.payload, content: ours } }) };
+        const event = parse(b.data) as { payload?: Item };
+        const data = event.payload
+          ? JSON.stringify({ ...event, payload: ours(b.type, event.payload) })
+          : b.data;
+        return `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${data}\n\n`;
       })
-      .map((b) => `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${b.data}\n\n`)
       .join("");
   }
 

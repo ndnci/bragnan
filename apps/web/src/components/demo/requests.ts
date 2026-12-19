@@ -4,6 +4,8 @@
 export interface DemoTexts {
   /** The requests the recorder sends (apps/web/screenshots/readme.spec.ts), by name. */
   requests: Record<string, string>;
+  /** The steps the first of them goes through, in order. */
+  plan: Record<string, { title: string; about: string }>;
   /** What the offline model replies (crates/providers/src/fake.rs), around `{request}`. */
   offlineReply: string;
 }
@@ -26,4 +28,10 @@ export function replyInLanguage(content: string, from: DemoTexts, to: DemoTexts)
   const fill = (t: DemoTexts, name: string) => offlineReply(t, t.requests[name] ?? "");
   const name = Object.keys(from.requests).find((k) => fill(from, k) === content);
   return name && to.requests[name] ? fill(to, name) : undefined;
+}
+
+/** A step of a recorded plan, in another language. */
+export function stepInLanguage<T extends { title?: unknown }>(step: T, from: DemoTexts, to: DemoTexts): T {
+  const name = Object.keys(from.plan).find((k) => from.plan[k]!.title === step.title);
+  return name && to.plan[name] ? { ...step, ...to.plan[name] } : step;
 }

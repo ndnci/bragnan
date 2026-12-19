@@ -4604,6 +4604,24 @@
       "garden": "Riassumi a che punto è il progetto del giardino.",
       "week": "Quali attività scadono questa settimana?"
     },
+    "plan": {
+      "recall": {
+        "title": "Rivedere il viaggio",
+        "about": "Date, hotel, chi viene"
+      },
+      "tasks": {
+        "title": "Controllare le attività",
+        "about": "Ciò che è già previsto"
+      },
+      "first": {
+        "title": "Prima le urgenze",
+        "about": "Ciò che non può aspettare"
+      },
+      "list": {
+        "title": "Fare la lista",
+        "about": "Da oggi alla partenza"
+      }
+    },
     "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
     "install": "Installa Bragnan",
     "docs": "Docs",

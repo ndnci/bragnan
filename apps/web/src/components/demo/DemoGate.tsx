@@ -17,7 +17,7 @@ import {
 } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DemoBanner } from "./DemoBanner";
-import { inLanguage, replyInLanguage, type DemoTexts } from "./requests";
+import { inLanguage, replyInLanguage, stepInLanguage, type DemoTexts } from "./requests";
 
 const LOCALE = "bragnan-demo-locale";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -92,6 +92,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           unknownReply: () => said.current.demo.unknownReply,
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
           translatedReply: (content) => replyInLanguage(content, source.demo, said.current.demo),
+          translatedStep: (step) => stepInLanguage(step, source.demo, said.current.demo),
         });
         // A language chosen in Settings applies at once (a real instance reloads the page).
         off = api.on((e) => {
