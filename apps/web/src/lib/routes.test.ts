@@ -80,7 +80,7 @@ describe("the addresses of the app", () => {
 
 describe("signing in", () => {
   it("comes back to the address asked for, and only to one of the app's", () => {
-    expect(signInPath("/admin/domains")).toBe("/login?next=%2Fadmin%2Fdomains");
+    expect(signInPath("/admin/domains")).toBe(`/login?next=${encodeURIComponent("/admin/domains")}`);
     expect(signInPath("/")).toBe("/login");
     expect(signInPath("//evil.example")).toBe("/login");
     expect(afterSignIn("/tasks?list=inbox")).toBe("/tasks?list=inbox");

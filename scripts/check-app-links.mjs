@@ -58,7 +58,8 @@ const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { c
   .filter((f) => f && existsSync(join(root, f)));
 // Decisions (docs/architecture/adr) tell what was true on their date: they are left as they are.
 const PROSE = /^(docs\/(?!architecture\/adr\/).*\.md|README[^/]*\.md)$/;
-const CODE = /^(crates\/.*\.rs|apps\/(web|mobile|extension)\/(src|entrypoints|public)\/.*\.(tsx?|js)|deploy\/.*\.(sh|yml))$/;
+const CODE =
+  /^(crates\/.*\.rs|apps\/(web|mobile|extension)\/(src|entrypoints|public)\/.*\.(tsx?|js)|deploy\/.*\.(sh|yml))$/;
 const TEXTS = /^packages\/i18n\/messages\/.*\.json$/;
 // Where an address of the app can be read in each kind of file.
 const ADDRESSES = [
@@ -99,4 +100,6 @@ if (dead.length > 0) {
   console.error(`Dead links (${dead.length}):\n${dead.map((d) => `  ${d}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`Links to the app and to its documentation: all ${paths.length} addresses checked against, none dead.`);
+console.log(
+  `Links to the app and to its documentation: all ${paths.length} addresses checked against, none dead.`,
+);

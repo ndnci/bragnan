@@ -2553,7 +2553,7 @@ test("addresses: a link opens its screen, also after signing in; a reload keeps 
   // Someone signed out comes back to the address they asked for.
   const guest = await (await browser.newContext()).newPage();
   await guest.goto("/admin/domains");
-  await expect(guest).toHaveURL(/\/login\?next=%2Fadmin%2Fdomains$/);
+  await expect(guest).toHaveURL(`/login?next=${encodeURIComponent("/admin/domains")}`);
   await guest.getByRole("textbox", { name: "Email", exact: true }).fill(email);
   await guest.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   await guest.getByRole("button", { name: "Sign in", exact: true }).click();
