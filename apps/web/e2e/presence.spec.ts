@@ -3912,6 +3912,7 @@ test("settings: sections, theme and language", async () => {
     "Voice models",
     "Memory search",
     "Apps",
+    "GitHub",
     "File storage",
     "Outgoing email",
     "Domains",
