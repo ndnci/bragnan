@@ -268,7 +268,9 @@
       "addresses": "My addresses",
       "domains": "Domains",
       "addressDomain": "Email domain",
-      "apps": "Apps"
+      "apps": "Apps",
+      "github": "GitHub",
+      "githubApp": "GitHub"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -1035,6 +1037,8 @@
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
+      "not_connected": "GitHub is not connected. Connect it in My Bragnan, GitHub.",
+      "diverged": "The branch changed on GitHub since the last push.",
       "publishing_off": "Sending apps to the catalog is turned off on this instance.",
       "publishing_admins_only": "Only administrators send apps to the catalog here.",
       "person_daily_limit": "You sent 3 apps to the catalog in the last 24 hours, the most a day. Try again later.",
@@ -1697,6 +1701,12 @@
       },
       "reminder": {
         "due": "Reminder"
+      },
+      "github": {
+        "review_requested": "Review requested",
+        "assigned": "Assigned on GitHub",
+        "mentioned": "Mentioned on GitHub",
+        "installation_removed": "GitHub access removed"
       }
     },
     "allRead": "You have read everything.",
@@ -1718,6 +1728,7 @@
         "people": "People",
         "files": "Files",
         "apps": "Apps",
+        "github": "GitHub",
         "system": "Administration",
         "general": "Other"
       },
@@ -1897,7 +1908,11 @@
     "events": {
       "task_created": "When a task is created",
       "task_completed": "When a task is completed",
-      "task_assigned": "When a task is assigned"
+      "task_assigned": "When a task is assigned",
+      "github_push": "When code is pushed to GitHub",
+      "github_pull_request": "When a GitHub pull request changes",
+      "github_issue": "When a GitHub issue changes",
+      "github_comment": "When someone comments on GitHub"
     },
     "when": {
       "hourly": "{interval, plural, one {Every hour} other {Every # hours}} at minute {minute}",
@@ -1960,7 +1975,9 @@
       "catchUp": "After downtime",
       "attempts": "Attempts",
       "budget": "Monthly budget ({currency})",
-      "budgetHelp": "Runs stop for the month once reached. Empty: no limit."
+      "budgetHelp": "Runs stop for the month once reached. Empty: no limit.",
+      "repository": "Repository",
+      "githubAction": "Only when"
     },
     "preview": {
       "button": "Preview",
@@ -2144,7 +2161,22 @@
       }
     },
     "alert": "Alert",
-    "alertInfo": "It watches something for you and writes in its own subject of the inbox when it changes."
+    "alertInfo": "It watches something for you and writes in its own subject of the inbox when it changes.",
+    "anyRepository": "Any repository",
+    "anyAction": "Anything happens",
+    "githubNotConnected": "Connect GitHub in My Bragnan to choose a repository.",
+    "githubActions": {
+      "opened": "Opened",
+      "closed": "Closed",
+      "reopened": "Reopened",
+      "synchronize": "New commits",
+      "ready_for_review": "Ready for review",
+      "review_requested": "Review requested",
+      "assigned": "Assigned",
+      "labeled": "Labeled",
+      "created": "Posted",
+      "edited": "Edited"
+    }
   },
   "files": {
     "title": "Files",
@@ -5779,6 +5811,153 @@
       "password": "Your password",
       "passwordWhy": "Changing the address of Bragnan restarts it: your password is asked again.",
       "start": "Make it the main domain"
+    }
+  },
+  "github": {
+    "title": "GitHub",
+    "intro": "Connect your GitHub account: your assistant reads the repositories you choose, works on branches of its own, and keeps your app drafts there. It acts as you, and asks you before any change.",
+    "notSetUp": "GitHub is not set up on this instance yet. Ask an administrator to set it up.",
+    "notSetUpAdmin": "GitHub is not set up on this instance yet. Create its GitHub App in Administration first.",
+    "setUp": "Set up GitHub",
+    "connect": "Connect GitHub",
+    "reconnect": "Connect again",
+    "reconnectHelp": "GitHub no longer accepts this connection. Connect again to keep using it.",
+    "refresh": "Refresh",
+    "refreshed": "Repositories refreshed",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect the GitHub account {login}? Bragnan forgets its token and GitHub revokes it. App drafts stop being pushed.",
+    "disconnected": "GitHub disconnected",
+    "synced": "Repositories checked {date}",
+    "status": {
+      "active": "Connected",
+      "needs_reconnect": "Connect again"
+    },
+    "statusInfo": {
+      "active": "Bragnan uses your own GitHub token, renewed on its own.",
+      "needs_reconnect": "The token was revoked or expired: connect again."
+    },
+    "can": {
+      "read": "Read and search the repositories you give it access to.",
+      "write": "Commit on branches of its own and open pull requests, after you approve. Never on the default branch on its own.",
+      "apps": "Keep each app draft in a repository, one commit per revision.",
+      "events": "Notify you when you are mentioned, assigned or asked for a review, and start your automations."
+    },
+    "installations": {
+      "title": "Where Bragnan is installed",
+      "intro": "Bragnan sees only the accounts and organizations where its app is installed, and only the repositories chosen there. Change them on GitHub.",
+      "add": "Add an account or organization",
+      "empty": "The app is not installed on any of your accounts or organizations yet.",
+      "suspended": "Suspended",
+      "suspendedInfo": "Its owner suspended the app: Bragnan cannot use it until they resume it.",
+      "organization": "Organization",
+      "personal": "Personal account",
+      "allRepositories": "All repositories ({count})",
+      "someRepositories": "{count, plural, one {# chosen repository} other {# chosen repositories}}",
+      "manage": "Manage on GitHub"
+    },
+    "admin": {
+      "createTitle": "Create the GitHub App",
+      "createIntro": "One GitHub App serves everyone on this instance. Each member then installs it on their own accounts and organizations, and connects with their own GitHub account.",
+      "owner": "Owned by",
+      "ownerPersonal": "My GitHub account",
+      "ownerOrganization": "An organization",
+      "organization": "Organization",
+      "organizationHelp": "Its login on GitHub, as in github.com/your-organization. You must be one of its owners.",
+      "organizationInvalid": "Letters, digits and single hyphens only.",
+      "name": "App name",
+      "nameHelp": "Unique on GitHub, 34 characters at most.",
+      "steps": {
+        "one": "GitHub opens with the app already filled in: check it and create it.",
+        "two": "GitHub sends you back here and Bragnan keeps the app's keys in its vault.",
+        "three": "Members connect in My Bragnan, GitHub."
+      },
+      "create": "Create on GitHub",
+      "createNeeds": "Give the app a name, and the organization's login when it owns the app.",
+      "appIntro": "Members install this app on their accounts and organizations, then connect in My Bragnan. Its keys stay in the vault.",
+      "webhooksOn": "Events on",
+      "webhooksOff": "Events off",
+      "webhooksOnInfo": "GitHub sends events to this instance: mentions, reviews and automations work.",
+      "webhooksOffInfo": "GitHub cannot reach this instance: mentions, reviews and automations from GitHub do not arrive.",
+      "webhooksBlocked": {
+        "not_https": "This instance's public address is not HTTPS, so GitHub will not send it events. Everything else works.",
+        "local_address": "This instance's public address is on a private network that GitHub cannot reach, so it will not send events. Everything else works."
+      },
+      "ownedBy": "Owner",
+      "created": "Created",
+      "test": "Test",
+      "testOk": "GitHub accepts the app's key",
+      "testFailed": "GitHub refused the app's key. Remove the app and create it again.",
+      "openOnGithub": "Open on GitHub",
+      "remove": "Remove",
+      "removeConfirm": "Remove the GitHub App {name} from Bragnan? Every member's connection goes with it. The app itself stays on GitHub until you delete it there.",
+      "removed": "GitHub App removed",
+      "removeHelp": "Removing it disconnects everyone. To delete the app itself, use its page on GitHub."
+    },
+    "outcome": {
+      "created": "The GitHub App is ready. Members can now connect.",
+      "connected": "GitHub connected",
+      "installed": "Your GitHub installations are up to date",
+      "forbidden": "Only administrators can set up the GitHub App.",
+      "invalid": "Check the app's name and owner.",
+      "expired": "This GitHub step expired or was already used. Start again.",
+      "denied": "GitHub was not connected: access was not granted.",
+      "not_configured": "GitHub is not set up on this instance.",
+      "not_connected": "GitHub is not connected.",
+      "needs_reconnect": "GitHub no longer accepts this connection. Connect again.",
+      "conflict": "This instance already has a GitHub App.",
+      "rate_limited": "Too many attempts. Try again in a moment.",
+      "unreachable": "GitHub could not be reached. Try again later."
+    },
+    "draft": {
+      "title": "GitHub",
+      "intro": "Keep this draft in a GitHub repository: every new revision becomes one commit.",
+      "linkedIntro": "Every new revision of this draft becomes one commit on this branch.",
+      "notSetUp": "GitHub is not set up on this instance.",
+      "notConnected": "Connect GitHub in My Bragnan first.",
+      "reconnect": "GitHub no longer accepts your connection: connect again in My Bragnan.",
+      "connect": "Connect GitHub",
+      "repository": "Repository",
+      "repositoryPlaceholder": "Choose a repository",
+      "noRepository": "No repository you can push to. Add one on GitHub (My Bragnan, GitHub).",
+      "branch": "Branch",
+      "branchHelp": "Empty: the default branch. A new branch starts from it.",
+      "emptyRepository": "Bragnan has no right to create repositories: create an empty one on GitHub and give the app access to it.",
+      "holdsSecrets": "Some lines look like secrets: remove them first.",
+      "chooseFirst": "Choose a repository first.",
+      "store": "Store on GitHub",
+      "stored": "Stored in {repository}",
+      "state": {
+        "ok": "Up to date",
+        "diverged": "Changed on GitHub",
+        "failed": "Not pushed"
+      },
+      "stateInfo": {
+        "ok": "New revisions are pushed within a minute.",
+        "diverged": "Someone changed the branch on GitHub: Bragnan does not push over it on its own.",
+        "failed": "The last push failed: see why below."
+      },
+      "pushedLine": "Revision {revision} pushed {date}",
+      "notPushed": "Not pushed yet",
+      "behind": "revision {revision} waiting",
+      "open": "Open",
+      "errors": {
+        "secrets": "Some lines look like secrets, so nothing was sent. Remove them: the next revision is pushed.",
+        "needs_reconnect": "GitHub no longer accepts your connection. Connect again in My Bragnan.",
+        "not_connected": "GitHub is not connected.",
+        "not_configured": "GitHub is not set up on this instance.",
+        "forbidden": "GitHub refused: the app may no longer have access to this repository.",
+        "not_found": "The repository is gone, or the app no longer has access to it.",
+        "other": "GitHub could not be reached. Bragnan tries again later."
+      },
+      "divergedHelp": "The branch {branch} changed on GitHub since the last push. Push anyway adds this revision on top: nothing is lost, the history keeps both.",
+      "anyway": "Push anyway",
+      "anywayConfirm": "Push this revision on top of the changes made on GitHub to {branch}? The tree becomes exactly the draft's; the history keeps their commits.",
+      "push": "Push now",
+      "pushed": "Pushed to GitHub",
+      "upToDate": "Already up to date.",
+      "stop": "Stop",
+      "stopConfirm": "Stop keeping this draft in {repository}? What is already on GitHub stays there.",
+      "stopped": "No longer kept on GitHub"
     }
   },
   "modelChoice": {

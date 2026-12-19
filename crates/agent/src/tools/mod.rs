@@ -23,6 +23,7 @@ pub mod code;
 pub mod credentials;
 pub mod drives;
 pub mod files;
+pub mod github;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
@@ -343,6 +344,17 @@ impl Registry {
         for t in calendar::all(settings) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "calendar tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and
+    /// the person connected; until then they say so.
+    pub fn with_github(mut self, settings: bragnan_github::Settings) -> Self {
+        for t in github::all(settings) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "GitHub tool rejected");
             }
         }
         self

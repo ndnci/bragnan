@@ -174,6 +174,33 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/oauth/connections/{id}/check", post(routes::oauth::check))
         .route("/oauth/callback", get(routes::oauth::callback))
+        // GitHub (ADR-0078).
+        .route(
+            "/admin/github",
+            get(routes::github::admin_view).delete(routes::github::remove),
+        )
+        .route("/admin/github/manifest", get(routes::github::manifest_page))
+        .route("/admin/github/test", post(routes::github::test))
+        .route(
+            "/github/manifest/callback",
+            get(routes::github::manifest_callback),
+        )
+        .route(
+            "/github",
+            get(routes::github::status).delete(routes::github::disconnect),
+        )
+        .route("/github/connect", post(routes::github::connect))
+        .route("/github/callback", get(routes::github::callback))
+        .route("/github/setup", get(routes::github::setup))
+        .route("/github/refresh", post(routes::github::refresh))
+        .route("/github/repositories", get(routes::github::repositories))
+        .route(
+            "/apps/drafts/{id}/github",
+            get(routes::github::draft)
+                .put(routes::github::link_draft)
+                .delete(routes::github::unlink_draft),
+        )
+        .route("/apps/drafts/{id}/github/push", post(routes::github::push_draft))
         .route("/mcp/servers", get(routes::mcp::list).post(routes::mcp::create))
         .route(
             "/mcp/servers/{id}",
@@ -888,6 +915,14 @@ pub fn router(state: AppState) -> Router {
         )
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
+    // GitHub's deliveries (ADR-0078): up to 2 MiB, checked against the app's secret.
+    let github_hooks = Router::new()
+        .route("/github/webhook", post(routes::github::receive))
+        .layer(axum::extract::DefaultBodyLimit::max(
+            bragnan_github::webhook::MAX_BODY,
+        ))
+        .layer(RequestBodyLimitLayer::new(bragnan_github::webhook::MAX_BODY));
+    let large = large.merge(github_hooks);
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(
         http::StatusCode::REQUEST_TIMEOUT,
         Duration::from_secs(60),

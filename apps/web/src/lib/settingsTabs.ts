@@ -3,6 +3,7 @@ import {
   IconApps,
   IconBell,
   IconBrain,
+  IconBrandGithub,
   IconBuildingWarehouse,
   IconCalendar,
   IconCloud,
@@ -122,6 +123,7 @@ export const settingsTabs: SettingsTab[] = [
   { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
   { id: "drives", panel: "account", group: "links", icon: IconCloud, search: ["drives"] },
+  { id: "github", panel: "account", group: "links", icon: IconBrandGithub, search: ["github"] },
   { id: "import", panel: "account", group: "links", icon: IconFileImport, search: ["agentImports"] },
 
   {
@@ -140,6 +142,7 @@ export const settingsTabs: SettingsTab[] = [
   { id: "voices", panel: "admin", icon: IconMicrophone, search: ["voice.local"] },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "apps", panel: "admin", icon: IconApps, search: ["apps.policy", "apps.python", "apps.admin"] },
+  { id: "githubApp", panel: "admin", icon: IconBrandGithub, search: ["github.admin"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "outgoing", panel: "admin", icon: IconMailForward, search: ["outgoing"] },
   { id: "domains", panel: "admin", icon: IconWorldWww, search: ["domains"] },

@@ -186,10 +186,24 @@ pub struct Config {
     pub mobile_push: Option<MobilePushConfig>,
     /// Where the services of subscriptions people already pay for are (ADR-0070).
     pub subscriptions: SubscriptionsConfig,
+    pub github: GithubConfig,
     /// Every card issuer at one stand-in, `{url}/{issuer}` (`BRAGNAN_CARD_ISSUERS_URL`, ADR-0079):
     /// tests and local trials only, refused in production.
     pub card_issuers_url: Option<String>,
 }
+
+/// GitHub (ADR-0078). Always the real one in production; tests may move it to a stand-in (HTTPS, or
+/// HTTP on loopback).
+#[derive(Debug, Clone)]
+pub struct GithubConfig {
+    /// The website: app registration, installation and sign-in (`BRAGNAN_GITHUB_URL`).
+    pub url: String,
+    /// The REST API (`BRAGNAN_GITHUB_API_URL`).
+    pub api_url: String,
+}
+
+pub const GITHUB_URL: &str = "https://github.com";
+pub const GITHUB_API_URL: &str = "https://api.github.com";
 
 /// The services behind "use a subscription you already have" (ADR-0070). Always the real ones in
 /// production; tests and local stand-ins may move them elsewhere (HTTPS, or HTTP on loopback).
@@ -700,6 +714,10 @@ impl Config {
             chatgpt_api_url: subscription_url_from(&get, "BRAGNAN_CHATGPT_API_URL", CHATGPT_API_URL, mode)?,
             openrouter_url: subscription_url_from(&get, "BRAGNAN_OPENROUTER_URL", OPENROUTER_URL, mode)?,
         };
+        let github = GithubConfig {
+            url: subscription_url_from(&get, "BRAGNAN_GITHUB_URL", GITHUB_URL, mode)?,
+            api_url: subscription_url_from(&get, "BRAGNAN_GITHUB_API_URL", GITHUB_API_URL, mode)?,
+        };
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -843,6 +861,7 @@ impl Config {
             voice,
             mobile_push,
             subscriptions,
+            github,
             card_issuers_url,
         })
     }
@@ -1928,13 +1947,18 @@ mod tests {
         assert_eq!(c.subscriptions.chatgpt_issuer, CHATGPT_ISSUER);
         assert_eq!(c.subscriptions.chatgpt_api_url, CHATGPT_API_URL);
         assert_eq!(c.subscriptions.openrouter_url, OPENROUTER_URL);
+        assert_eq!(c.github.url, GITHUB_URL);
+        assert_eq!(c.github.api_url, GITHUB_API_URL);
         assert!(cfg(&[("BRAGNAN_CHATGPT_ISSUER", "https://auth.example.org")]).is_err());
+        assert!(cfg(&[("BRAGNAN_GITHUB_API_URL", "https://api.example.org")]).is_err());
         let c = cfg(&[
             ("BRAGNAN_MODE", "test"),
             ("BRAGNAN_CHATGPT_ISSUER", "http://127.0.0.1:9000/"),
             ("BRAGNAN_OPENROUTER_URL", "http://127.0.0.1:9001"),
+            ("BRAGNAN_GITHUB_API_URL", "http://127.0.0.1:9002/"),
         ])
         .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.github.api_url, "http://127.0.0.1:9002");
         assert_eq!(c.subscriptions.chatgpt_issuer, "http://127.0.0.1:9000");
         assert_eq!(c.subscriptions.openrouter_url, "http://127.0.0.1:9001");
         assert!(

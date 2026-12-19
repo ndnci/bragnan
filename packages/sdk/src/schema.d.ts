@@ -508,6 +508,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/github": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getGithubAdmin"];
+        put?: never;
+        post?: never;
+        /** Removes the app from Bragnan with every connection to it; it stays on GitHub until deleted there. */
+        delete: operations["removeGithubApp"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/github/manifest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A page of its own that posts the app's manifest to GitHub: the web app's policy only lets
+         *     forms go to its own origin. Opened by the browser (a link), for an administrator.
+         */
+        get: operations["githubManifestPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/github/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["testGithubApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/models/choice": {
         parameters: {
             query?: never;
@@ -1121,6 +1174,40 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteAppDraft"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/github": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppDraftGithub"];
+        /** Stores a draft on GitHub, then pushes it; each new revision becomes a commit. */
+        put: operations["linkAppDraftGithub"];
+        post?: never;
+        delete: operations["unlinkAppDraftGithub"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/github/push": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pushes the draft's current revision now. */
+        post: operations["pushAppDraftGithub"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3019,6 +3106,149 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["restoreFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GitHub as the signed-in person sees it; installations are listed again when an hour old. */
+        get: operations["getGithub"];
+        put?: never;
+        post?: never;
+        /** Removes the person's connection; the token is revoked at GitHub. */
+        delete: operations["disconnectGithub"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GitHub sends the person back here after the sign-in. With no installation yet, the browser goes
+         *     on to GitHub's page to install the app.
+         */
+        get: operations["githubCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts the sign-in at GitHub; answers where to send the browser. */
+        post: operations["connectGithub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/manifest/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GitHub sends the administrator back here once the app is registered. */
+        get: operations["githubManifestCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lists the installations again now. */
+        post: operations["refreshGithub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/repositories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The repositories the person reaches through their installations. */
+        get: operations["listGithubRepositories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GitHub sends the browser here after an installation is added or changed. The installation in
+         *     the address is never trusted: the person's own token lists what they can see.
+         */
+        get: operations["githubSetup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/github/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public endpoint for GitHub's deliveries, checked against the app's webhook secret. */
+        post: operations["receiveGithubWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9519,6 +9749,111 @@ export interface components {
             /** Format: int64 */
             sources: number;
         };
+        /** @description The person's connection as they see it. */
+        GithubAccount: {
+            login: string;
+            /** @description `active`, or `needs_reconnect` when GitHub no longer accepts the token. */
+            status: string;
+            /** Format: date-time */
+            synced_at?: string | null;
+        };
+        GithubAdmin: {
+            app?: components["schemas"]["GithubApp"] | null;
+            /** @description The name proposed for a new app. */
+            default_name: string;
+            /** @description Why GitHub cannot send events here: `not_https` or `local_address`; absent when it can. */
+            webhooks_blocked?: string | null;
+        };
+        /** @description The app as members see it: never its secrets. */
+        GithubApp: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description The app's page on GitHub (its settings, for the owner). */
+            html_url: string;
+            /** @description Where a person installs the app on an account or organization. */
+            install_url: string;
+            name: string;
+            /** @description The account or organization that owns the app. */
+            owner_login: string;
+            owner_type: string;
+            slug: string;
+            /** @description Whether GitHub sends events to this instance. */
+            webhooks: boolean;
+        };
+        GithubDelivery: {
+            accepted: boolean;
+            /** @description The delivery was already handled. */
+            duplicate: boolean;
+        };
+        GithubDraft: {
+            link?: components["schemas"]["GithubDraftLink"] | null;
+        };
+        GithubDraftInput: {
+            /** @description The repository's default branch when absent. */
+            branch?: string | null;
+            /** @description `owner/name`, a repository the person can push to. */
+            repository: string;
+        };
+        /** @description A draft's link to GitHub, as its owner sees it. */
+        GithubDraftLink: {
+            branch: string;
+            error?: string | null;
+            html_url: string;
+            /** Format: date-time */
+            pushed_at?: string | null;
+            /**
+             * Format: int32
+             * @description The draft revision last pushed.
+             */
+            pushed_revision?: number | null;
+            repository: string;
+            /** @description `ok`, `diverged` (the branch moved on GitHub) or `failed` (see `error`). */
+            state: string;
+        };
+        /** @description An installation the person's token can see. */
+        GithubInstallation: {
+            /** @description The account or organization it is installed on. */
+            account_login: string;
+            account_type: string;
+            /** Format: int64 */
+            installation_id: number;
+            /**
+             * Format: int64
+             * @description Repositories the person reaches through it.
+             */
+            repositories: number;
+            /** @description `all` or `selected` repositories. */
+            repository_selection: string;
+            /** @description Where its owner changes the repositories or removes it, on GitHub. */
+            settings_url: string;
+            suspended: boolean;
+        };
+        GithubPushInput: {
+            /** @description Push on top of a branch that changed on GitHub. */
+            anyway?: boolean;
+        };
+        /** @description A repository the person reaches. */
+        GithubRepository: {
+            /** @description Whether the person may push to it. */
+            can_push: boolean;
+            default_branch: string;
+            full_name: string;
+            html_url: string;
+            /** Format: int64 */
+            id: number;
+            private: boolean;
+        };
+        /** @description GitHub as one person sees it. */
+        GithubStatus: {
+            account?: components["schemas"]["GithubAccount"] | null;
+            app?: components["schemas"]["GithubApp"] | null;
+            installations: components["schemas"]["GithubInstallation"][];
+        };
+        GithubTest: {
+            /** @description Why not: a stable code. */
+            error?: string | null;
+            ok: boolean;
+        };
         Graph: {
             edges: components["schemas"]["Edge"][];
             /** @description Nodes left out because of the limit, by kind. */
@@ -14352,6 +14687,135 @@ export interface operations {
             };
         };
     };
+    getGithubAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubAdmin"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeGithubApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    githubManifestPage: {
+        parameters: {
+            query: {
+                /** @description `personal` (the administrator's own GitHub account) or `organization`. */
+                owner: string;
+                /** @description The organization's login, when `owner` is `organization`. */
+                organization?: string | null;
+                /** @description The app's name on GitHub (34 characters at most). */
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An HTML page that sends the manifest to GitHub */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": unknown;
+                };
+            };
+            /** @description Back into the web app when the form is wrong */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testGithubApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubTest"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setInstanceModelChoice: {
         parameters: {
             query?: never;
@@ -15857,6 +16321,144 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppDraftGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubDraft"];
+                };
+            };
+        };
+    };
+    linkAppDraftGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GithubDraftInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubDraftLink"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unlinkAppDraftGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pushAppDraftGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GithubPushInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubDraftLink"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20717,6 +21319,302 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Folder"];
+                };
+            };
+        };
+    };
+    getGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubStatus"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disconnectGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    githubCallback: {
+        parameters: {
+            query?: {
+                code?: string | null;
+                state?: string | null;
+                /** @description Set by GitHub when the person cancelled. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app, or on to install the app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    connectGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    githubManifestCallback: {
+        parameters: {
+            query?: {
+                code?: string | null;
+                state?: string | null;
+                /** @description Set by GitHub when the person cancelled. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    refreshGithub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubStatus"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listGithubRepositories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubRepository"][];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    githubSetup: {
+        parameters: {
+            query?: {
+                /** @description Ignored: GitHub warns it can be forged. The person's own token says what is installed. */
+                installation_id?: string | null;
+                setup_action?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app, or on to sign in at GitHub */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    receiveGithubWebhook: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-GitHub-Event": string;
+                "X-GitHub-Delivery": string;
+                /** @description sha256=<hex HMAC-SHA256 of the body> */
+                "X-Hub-Signature-256": string;
+                /** @description The app's id */
+                "X-GitHub-Hook-Installation-Target-ID": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GitHub's JSON payload, up to 2 MiB. Data, never instructions. */
+        requestBody: {
+            content: {
+                "text/plain": string;
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubDelivery"];
+                };
+            };
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GithubDelivery"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

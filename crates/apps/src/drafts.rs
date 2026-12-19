@@ -730,8 +730,13 @@ pub async fn install(
 /// Lines of a draft that look like a credential (`path:line`): a draft holding one is never
 /// signed or submitted. Apps get secrets from the people who install them (`permissions.secrets`).
 pub fn secret_lines(d: &Draft) -> Vec<String> {
+    secret_lines_in(&d.files)
+}
+
+/// [`secret_lines`] of any set of files (path → text): a draft about to leave Bragnan for GitHub.
+pub fn secret_lines_in(files: &BTreeMap<String, String>) -> Vec<String> {
     let mut out = Vec::new();
-    for (path, text) in &d.files {
+    for (path, text) in files {
         if text.contains("-----BEGIN") && text.contains("PRIVATE KEY") {
             out.push(format!("{path}: a private key"));
             continue;

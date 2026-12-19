@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
+import { DraftGithub } from "./DraftGithub";
 import { PermissionReview } from "./PermissionReview";
 
 /**
@@ -137,6 +138,7 @@ export function DraftDetails({
         )}
       </Card>
 
+      <DraftGithub draft={d} />
       {d.build && <BuildCard draft={d} />}
       <FilesCard draft={d} />
 

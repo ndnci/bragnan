@@ -24,6 +24,7 @@ import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
 import { useGrowSmoothly } from "@/lib/growSmoothly";
+import { takeFragment } from "@/lib/fragment";
 import { useUi } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -210,10 +211,9 @@ export function Presence() {
 
   // Back from linking an account at the sign-in provider (the outcome is in the URL fragment).
   useEffect(() => {
-    if (!me.data) return;
-    const outcome = new URLSearchParams(window.location.hash.slice(1)).get("oidc");
+    if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
+    const outcome = takeFragment("oidc")?.get("oidc");
     if (!outcome) return;
-    window.history.replaceState(null, "", window.location.pathname);
     useUi.getState().openSettings("security");
     const linked = outcome === "linked";
     notifications.show({
@@ -221,15 +221,14 @@ export function Presence() {
       color: linked ? "accent" : "red",
       closeButtonProps: { "aria-label": t("common.close") },
     });
-  }, [me.data, t]);
+  }, [me.data, locale, t]);
 
   // Back from signing in at another service (email provider, MCP server, drive): `#oauth=…&section=…`.
   useEffect(() => {
-    if (!me.data) return;
-    const params = new URLSearchParams(window.location.hash.slice(1));
-    const outcome = params.get("oauth");
-    if (!outcome) return;
-    window.history.replaceState(null, "", window.location.pathname);
+    if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
+    const params = takeFragment("oauth");
+    const outcome = params?.get("oauth");
+    if (!params || !outcome) return;
     const section = params.get("section");
     const known = section === "email" || section === "mcp" || section === "calendars" || section === "drives";
     useUi.getState().openSettings(known ? section : "connections");
@@ -242,7 +241,25 @@ export function Presence() {
       color: connected ? "accent" : "red",
       closeButtonProps: { "aria-label": t("common.close") },
     });
-  }, [me.data, t]);
+  }, [me.data, locale, t]);
+
+  // Back from GitHub (ADR-0078): the app registered, or the person's connection, `#github=…&section=…`.
+  useEffect(() => {
+    if (!me.data || me.data.user.locale !== locale) return; // told in their language, after a switch
+    const params = takeFragment("github");
+    const outcome = params?.get("github");
+    if (!params || !outcome) return;
+    useUi.getState().openSettings(params.get("section") === "githubApp" ? "githubApp" : "github");
+    // Back from the page that sends the manifest, without going to GitHub: nothing happened.
+    if (outcome === "back") return;
+    const good = outcome === "created" || outcome === "connected" || outcome === "installed";
+    const key = `github.outcome.${outcome}`;
+    notifications.show({
+      message: t.has(key) ? t(key) : t("github.outcome.unreachable"),
+      color: good ? "accent" : "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+  }, [me.data, locale, t]);
 
   // Back from allowing a card issuer (ADR-0079): `#card-issuer=…`.
   useEffect(() => {

@@ -46,6 +46,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Virtual cards", link: "/guide/virtual-cards" },
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },
         { text: "Calendars", link: "/guide/calendars" },
+        { text: "GitHub", link: "/guide/github" },
         { text: "Bragnan for a team", link: "/guide/team" },
       ],
     },

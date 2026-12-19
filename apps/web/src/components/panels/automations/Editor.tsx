@@ -18,6 +18,7 @@ import { useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
 import {
   useBudgets,
+  useGithubRepositories,
   usePreviewAutomation,
   useRotateWebhookSecret,
   useSaveAutomation,
@@ -37,7 +38,28 @@ type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
 const TRIGGERS: Trigger[] = ["schedule", "once", "event", "webhook", "manual"];
 const ACTIONS: Action[] = ["agent_run", "create_task", "notify"];
-const EVENTS = ["task.created", "task.completed", "task.assigned"] as const;
+const EVENTS = [
+  "task.created",
+  "task.completed",
+  "task.assigned",
+  "github.push",
+  "github.pull_request",
+  "github.issue",
+  "github.comment",
+] as const;
+/** What GitHub says happened, per event (the `action` of its delivery); a push has none. */
+const GITHUB_ACTIONS: Record<string, readonly string[]> = {
+  "github.pull_request": [
+    "opened",
+    "closed",
+    "reopened",
+    "synchronize",
+    "ready_for_review",
+    "review_requested",
+  ],
+  "github.issue": ["opened", "closed", "reopened", "assigned", "labeled"],
+  "github.comment": ["created", "edited"],
+};
 
 function timeZones(current: string): string[] {
   const all =
@@ -86,6 +108,10 @@ export function AutomationEditor({
   const [eventPriority, setEventPriority] = useState<string>(
     typeof filter.priority === "number" ? String(filter.priority) : "any",
   );
+  const [eventRepository, setEventRepository] = useState<string>(str(filter.repository) || "any");
+  const [eventAction, setEventAction] = useState<string>(str(filter.action) || "any");
+  const github = eventKind.startsWith("github.");
+  const repositories = useGithubRepositories(trigger === "event" && github);
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
   const [title, setTitle] = useState(str(cfg.title));
@@ -130,9 +156,16 @@ export function AutomationEditor({
       timezone: tz,
       run_at: trigger === "once" && onceDate ? zonedToIso(onceDate, onceTime || "00:00", tz) : null,
       event_kind: trigger === "event" ? eventKind : null,
-      event_filter: (trigger === "event" && eventPriority !== "any"
-        ? { priority: Number(eventPriority) }
-        : {}) as AutomationDefinition["event_filter"],
+      event_filter: (trigger !== "event"
+        ? {}
+        : github
+          ? {
+              ...(eventRepository !== "any" ? { repository: eventRepository } : {}),
+              ...(eventAction !== "any" && GITHUB_ACTIONS[eventKind] ? { action: eventAction } : {}),
+            }
+          : eventPriority !== "any"
+            ? { priority: Number(eventPriority) }
+            : {}) as AutomationDefinition["event_filter"],
       action,
       action_config: config as AutomationDefinition["action_config"],
       concurrency: concurrency as AutomationDefinition["concurrency"],
@@ -300,21 +333,58 @@ export function AutomationEditor({
                 value={eventKind}
                 allowDeselect={false}
                 error={errs.event_kind}
-                onChange={(v) => setEventKind(v ?? "task.completed")}
+                onChange={(v) => {
+                  setEventKind(v ?? "task.completed");
+                  setEventAction("any");
+                }}
               />
-              <Select
-                searchable={false}
-                size="xs"
-                label={t("fields.eventPriority")}
-                data={[
-                  { value: "any", label: t("anyPriority") },
-                  ...[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: tc(`tasks.priorities.${p}`) })),
-                ]}
-                value={eventPriority}
-                allowDeselect={false}
-                error={errs.event_filter}
-                onChange={(v) => setEventPriority(v ?? "any")}
-              />
+              {!github ? (
+                <Select
+                  searchable={false}
+                  size="xs"
+                  label={t("fields.eventPriority")}
+                  data={[
+                    { value: "any", label: t("anyPriority") },
+                    ...[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: tc(`tasks.priorities.${p}`) })),
+                  ]}
+                  value={eventPriority}
+                  allowDeselect={false}
+                  error={errs.event_filter}
+                  onChange={(v) => setEventPriority(v ?? "any")}
+                />
+              ) : (
+                <Select
+                  size="xs"
+                  label={t("fields.repository")}
+                  data={[
+                    { value: "any", label: t("anyRepository") },
+                    ...(eventRepository !== "any" &&
+                    !repositories.data?.some((r) => r.full_name === eventRepository)
+                      ? [{ value: eventRepository, label: eventRepository }]
+                      : []),
+                    ...(repositories.data ?? []).map((r) => ({ value: r.full_name, label: r.full_name })),
+                  ]}
+                  value={eventRepository}
+                  allowDeselect={false}
+                  error={errs.event_filter}
+                  description={repositories.isError ? t("githubNotConnected") : undefined}
+                  onChange={(v) => setEventRepository(v ?? "any")}
+                />
+              )}
+              {github && GITHUB_ACTIONS[eventKind] && (
+                <Select
+                  size="xs"
+                  label={t("fields.githubAction")}
+                  searchable={false}
+                  data={[
+                    { value: "any", label: t("anyAction") },
+                    ...GITHUB_ACTIONS[eventKind].map((v) => ({ value: v, label: t(`githubActions.${v}`) })),
+                  ]}
+                  value={eventAction}
+                  allowDeselect={false}
+                  onChange={(v) => setEventAction(v ?? "any")}
+                />
+              )}
             </div>
           )}
 

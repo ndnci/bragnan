@@ -50,6 +50,7 @@ import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
+import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
 
 /** Every section by id; the setup assistant shows them step by step. */
@@ -70,6 +71,7 @@ export const sections: Record<string, React.ComponentType> = {
   permissions: PermissionsSettings,
   storage: StorageSettings,
   drives: DrivesSettings,
+  github: GithubSettings,
   email: MailSettings,
   calendars: CalendarSettings,
   addresses: MyAddresses,
@@ -79,6 +81,7 @@ export const sections: Record<string, React.ComponentType> = {
   voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   apps: AppsSettings,
+  githubApp: GithubAppSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
   domains: DomainsSettings,

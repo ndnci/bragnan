@@ -74,6 +74,12 @@ browse, search, open, upload, rename, delete, and copy files into Bragnan or bac
 yours alone; an administrator can share one of theirs with a workspace. The assistant reads your
 drives and asks before changing them. ([Drives](../operations/drives.md))
 
+Connect GitHub in My Bragnan → GitHub: the assistant reads and searches the repositories you
+choose, commits on a branch of its own, opens pull requests and comments once you approve, keeps
+the apps it writes for you in a repository (one commit per revision), and tells you when a review
+is asked of you or someone mentions you. An administrator creates the instance's GitHub App in two
+clicks; anyone installs it on their own accounts and organizations. ([GitHub](github.md))
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. Ask for something that

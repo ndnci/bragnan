@@ -137,7 +137,9 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn space(section: &str) -> &'static str {
     match section {
         "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" => "Administration",
+        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" | "githubApp" => {
+            "Administration"
+        }
         _ => "My Bragnan",
     }
 }

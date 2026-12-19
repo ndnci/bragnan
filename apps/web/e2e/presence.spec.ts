@@ -3874,6 +3874,7 @@ test("settings: sections, theme and language", async () => {
     "Other apps (MCP)",
     "Storage",
     "Drives",
+    "GitHub",
     "Import",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
@@ -3911,6 +3912,7 @@ test("settings: sections, theme and language", async () => {
     "Voice models",
     "Memory search",
     "Apps",
+    "GitHub",
     "File storage",
     "Outgoing email",
     "Domains",

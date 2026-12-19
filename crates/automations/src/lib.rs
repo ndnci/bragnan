@@ -29,9 +29,18 @@ use uuid::Uuid;
 pub use schedule::{Schedule, ScheduleError};
 
 /// Event kinds an automation can react to.
-pub const EVENT_KINDS: &[&str] = &["task.created", "task.completed", "task.assigned"];
+pub const EVENT_KINDS: &[&str] = &[
+    "task.created",
+    "task.completed",
+    "task.assigned",
+    // GitHub deliveries in a repository the person can see (ADR-0078).
+    "github.push",
+    "github.pull_request",
+    "github.issue",
+    "github.comment",
+];
 /// Subject fields an event filter may test (equality).
-pub const EVENT_FILTER_KEYS: &[&str] = &["list_id", "priority", "assignee_user_id"];
+pub const EVENT_FILTER_KEYS: &[&str] = &["list_id", "priority", "assignee_user_id", "repository", "action"];
 /// Agent runs started per automation and hour, at most (a runaway webhook or event storm).
 pub const MAX_RUNS_PER_HOUR: i64 = 60;
 

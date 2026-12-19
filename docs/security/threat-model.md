@@ -583,6 +583,46 @@ revoked grant, renewal, revocation on removal, discovery that refuses servers wi
 registration or on a private network, the callback without a session, API tokens refused, and
 XOAUTH2 over IMAP and SMTP.
 
+### GitHub
+
+An attacker forges a delivery to start someone's automations, replays one, links someone else's
+installation to their own account through the setup address, uses a person's connection to reach
+a repository that person cannot see, plants instructions in a README or an issue, or gets a secret
+of a draft into a public repository (ADR-0078).
+
+- One GitHub App per instance, created from a manifest: its client secret, webhook secret and
+  private key are sealed (`github.app`) and only administrators change the row. The page that
+  posts the manifest carries its own policy (`form-action` GitHub only, one script by nonce, no
+  framing, no referrer) and a single-use state bound to the administrator, kept as a hash.
+- A person connects with a user access token (PKCE `S256`, single-use state bound to the
+  session): it reaches only what both the installations and the person can reach on GitHub.
+  Tokens are sealed (`github.tokens`), refreshed under a row lock (GitHub rotates the refresh
+  token), revoked on disconnect, never in logs, answers, prompts or events.
+- The `installation_id` of the setup address is ignored: installations and their repository ids
+  are listed from the person's own token, and kept under row-level security.
+- Deliveries: the app is found by `X-GitHub-Hook-Installation-Target-ID`, the body (2 MiB at
+  most) is checked against `X-Hub-Signature-256` in constant time, a delivery id seen in the last
+  three days is not handled again, and an event reaches only the people whose installation lists
+  the repository. A person's own actions never start their automations.
+- What GitHub returns (files, search hits, issue and comment texts) is outside content, framed as
+  data. Writes (commits, pull requests, comments) are sensitive: approved, never on the default
+  branch, fast-forward only. The app has no administration permission.
+- A draft with a line that looks like a secret is never pushed; a branch changed on GitHub is
+  never pushed over without the person's choice.
+- All requests go through the egress guard; GitHub's addresses move only outside production.
+
+**Residual:** an organization owner decides which repositories the app may reach; a person sees
+in Bragnan what their own GitHub account sees there, no less. Events need an HTTPS address
+GitHub can reach.
+
+**Tested** (`crates/api/tests/github.rs`, `crates/agent/tests/github.rs`, unit tests in
+`crates/github`): the manifest refused to members, a reused or wrong state, the key checked with a
+signed token, PKCE checked by the stand-in, a forged setup address, refresh with rotation and a
+revoked grant, revocation on disconnect, repositories outside the person's reach refused, the
+default branch refused, a branch changed on GitHub, a draft holding a secret, a bad signature, an
+unknown app, a replayed delivery, an event in a repository the person cannot see, and GitHub's
+signature test vector.
+
 ### Replay
 
 - Webhooks are signed, and a digest of each accepted signature is kept to refuse replays.

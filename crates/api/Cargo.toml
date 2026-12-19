@@ -38,6 +38,7 @@ bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
 bragnan-calendar.workspace = true
+bragnan-github.workspace = true
 jiff.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-platforms.workspace = true
@@ -79,6 +80,7 @@ bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
 bragnan-platforms = { workspace = true, features = ["testing"] }
 bragnan-calendar = { workspace = true, features = ["testing"] }
+bragnan-github = { workspace = true, features = ["testing"] }
 bragnan-providers = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
