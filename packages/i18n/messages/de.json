@@ -4558,7 +4558,7 @@
       "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
       "week": "Welche Aufgaben sind diese Woche fällig?"
     },
-    "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan → Modelle einen Anbieter, um echte Antworten zu bekommen.",
+    "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
     "install": "Bragnan installieren",
     "docs": "Doku",
     "loading": "Demo wird geladen",

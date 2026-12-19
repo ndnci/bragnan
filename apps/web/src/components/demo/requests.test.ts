@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { inLanguage, replyInLanguage, type DemoTexts } from "./requests";
+import { inLanguage, offlineReply, replyInLanguage, type DemoTexts } from "./requests";
 
 const root = join(__dirname, "../../../../..");
 const texts = (locale: string) =>
@@ -21,7 +21,7 @@ describe("the demo's requests in the page's language", () => {
 
   it("the reply is the offline model's", () => {
     const model = readFileSync(join(root, "crates/providers/src/fake.rs"), "utf8").replace(/\\\n\s*/g, "");
-    expect(model).toContain(en.offlineReply.replace("{request}", "{excerpt}"));
+    expect(model).toContain(offlineReply(en, "{excerpt}"));
   });
 
   it.each(["fr", "it", "es", "de"])("go to %s and back", (locale) => {
@@ -30,7 +30,7 @@ describe("the demo's requests in the page's language", () => {
       const shown = inLanguage(request, en, other);
       expect(shown).not.toBe(request);
       expect(inLanguage(shown, other, en)).toBe(request);
-      const reply = replyInLanguage(en.offlineReply.replace("{request}", request), en, other);
+      const reply = replyInLanguage(offlineReply(en, request), en, other);
       expect(reply).toContain(other.requests[name]);
     }
   });

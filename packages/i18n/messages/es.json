@@ -4558,7 +4558,7 @@
       "garden": "Resume cómo va el proyecto del jardín.",
       "week": "¿Qué tareas vencen esta semana?"
     },
-    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan → Modelos para obtener respuestas reales.",
+    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
     "install": "Instalar Bragnan",
     "docs": "Docs",
     "loading": "Cargando la demo",

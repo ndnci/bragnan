@@ -4558,7 +4558,7 @@
       "garden": "Summarise where the garden project stands.",
       "week": "Which tasks are due this week?"
     },
-    "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan → Models for real answers.",
+    "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan <arrow></arrow> Models for real answers.",
     "install": "Install Bragnan",
     "docs": "Docs",
     "loading": "Loading the demo",

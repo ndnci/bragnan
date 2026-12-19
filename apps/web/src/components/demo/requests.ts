@@ -16,9 +16,14 @@ export function inLanguage(text: string, from: DemoTexts, to: DemoTexts): string
   return (name && to.requests[name]) ?? text;
 }
 
+/** The offline model's reply to a request, as it writes it: text, so its arrow is a character. */
+export function offlineReply(texts: DemoTexts, request: string): string {
+  return texts.offlineReply.replace("<arrow></arrow>", "→").replace("{request}", request);
+}
+
 /** The offline model's reply to a recorded request, in another language. */
 export function replyInLanguage(content: string, from: DemoTexts, to: DemoTexts): string | undefined {
-  const fill = (t: DemoTexts, name: string) => t.offlineReply.replace("{request}", t.requests[name] ?? "");
+  const fill = (t: DemoTexts, name: string) => offlineReply(t, t.requests[name] ?? "");
   const name = Object.keys(from.requests).find((k) => fill(from, k) === content);
   return name && to.requests[name] ? fill(to, name) : undefined;
 }
