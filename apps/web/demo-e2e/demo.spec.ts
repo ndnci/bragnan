@@ -1,11 +1,14 @@
 // Sample text in other languages, on purpose. cspell:ignore Démo Installer
 // The static demo, as published: what a visitor sees first. Runs without a server (ADR-0047).
 import { expect, test, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tour, visitCorners } from "../screenshots/record";
 
-const LOCALES = ["en", "fr", "de", "es", "it"] as const;
+const CATALOGS = join(__dirname, "../../../packages/i18n/messages");
+const LOCALES = readdirSync(CATALOGS)
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => file.replace(".json", ""));
 // The places of the menu around the sphere (lib/menu.ts).
 const PLACES = [
   "activity",
@@ -24,7 +27,7 @@ const PLACES = [
 ];
 
 /** Opens the demo in a language, as a visitor whose browser asks for it. */
-async function visit(page: Page, locale: (typeof LOCALES)[number] = "en") {
+async function visit(page: Page, locale = "en") {
   await page.addInitScript((l) => sessionStorage.setItem("bragnan-demo-locale", l), locale);
   await page.goto("./");
   await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
@@ -136,7 +139,7 @@ test("the demo card: a short note, the accounts and ideas, then the docs and the
 
 /** The texts of the demo in a language, as the app shows them. */
 function texts(locale: string) {
-  const file = join(__dirname, "../../../packages/i18n/messages", `${locale}.json`);
+  const file = join(CATALOGS, `${locale}.json`);
   return JSON.parse(readFileSync(file, "utf8")) as {
     demo: Record<string, string> & { requests: Record<string, string> };
     errors: { demo: string };
