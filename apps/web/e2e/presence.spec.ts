@@ -849,7 +849,7 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(recent.getByRole("button")).toHaveCount(1);
   await recent.getByRole("button", { name: /^Plan a picnic for Sunday/ }).click();
   await expect(recent).toHaveCount(0);
-  await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your request" })).toContainText("Plan a picnic for Sunday");
 
   // Filed under the wrong topic: moved to a new one, as the person's decision.
   await inDetails(async (details) => {
@@ -984,7 +984,13 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await newLabel.getByRole("textbox", { name: "Label" }).fill("Errands");
   await newLabel.getByRole("button", { name: "Add", exact: true }).click();
   await expect(manager).toContainText("Errands");
+  // While the form fades out, Escape would still be for it.
+  await expect(newLabel).toHaveCount(0);
   await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
+  await page.keyboard.press("Escape");
+  // Closing Tasks comes back to the details of the request it was opened from.
+  await expect(page.getByRole("dialog", { name: "This request" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -2551,7 +2557,7 @@ test("search: Ctrl K finds settings sections, files, requests and memories; sett
   await search.fill("picnic");
   await spot.getByRole("button", { name: /^Plan a picnic for Sunday/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your request" })).toContainText("Plan a picnic for Sunday");
 });
 
 test("addresses: a link opens its screen, also after signing in; a reload keeps it; an unknown one says so", async ({
@@ -2577,7 +2583,9 @@ test("addresses: a link opens its screen, also after signing in; a reload keeps 
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.reload();
-  await expect(page.getByText("Where does a reload bring me?", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your request" })).toContainText(
+    "Where does a reload bring me?",
+  );
 
   // Someone signed out comes back to the address they asked for.
   const guest = await (await browser.newContext()).newPage();

@@ -10,7 +10,6 @@ import {
   IconCoins,
   IconCpu,
   IconFeather,
-  IconPaperclip,
   IconShieldQuestion,
   IconX,
 } from "@tabler/icons-react";
@@ -25,6 +24,7 @@ import { DisabledReason, SubmitButton } from "../Explain";
 import { RunDetail } from "../panels/activity/RunDetail";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
+import { Attached } from "./Attached";
 
 /**
  * Everything about the request on screen, as Activity tells it but for this one alone: what was
@@ -88,28 +88,12 @@ export function RunDetails({
 }
 
 function Question({ question, files }: { question: string; files: string[] }) {
-  const t = useTranslations("run");
   return (
     <div>
-      <h3 className="m-0 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
+      <h3 className="m-0 mb-1.5 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
         {question}
       </h3>
-      {files.length > 0 && (
-        <ul
-          className="m-0 mt-1.5 flex list-none flex-wrap gap-1.5 p-0 text-xs text-muted"
-          aria-label={t("attached")}
-        >
-          {files.map((name, i) => (
-            <li
-              key={`${name}-${i}`}
-              className="inline-flex items-center gap-1 rounded-lg bg-surface-2 px-2 py-0.5"
-            >
-              <IconPaperclip size={12} aria-hidden="true" />
-              {name}
-            </li>
-          ))}
-        </ul>
-      )}
+      <Attached files={files} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
 import { ScriptReview } from "./panels/automations/Script";
+import { Attached } from "./run/Attached";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 
@@ -146,6 +147,7 @@ export function RunResult({
           <span className="sr-only">{t("you")}: </span>
           {question}
         </p>
+        <Attached files={files} />
         <div className="w-full shrink-0">
           <RunSteps stages={stages} onOpen={() => showDetails(true)} />
         </div>
