@@ -7,6 +7,14 @@ its Conventional Commits.
 ## Unreleased
 
 ### The interface
+- **A request shows its steps**: understanding, what Bragnan does, the answer, as big icons with a
+  short title and a few words, changing as its plan changes. With many steps, the row follows the
+  one under way.
+- **The sphere says what it is doing and what it needs from you**: approve, refuse, resume or take the
+  browser over right beside it, while the step it waits at blinks softly. The answer is plain text in
+  the page, without a box.
+- **See everything** opens the details of that request alone: its map or its timeline, each action with
+  what it made, the memories used, the model and the cost.
 - **Every screen has its own address**: `/admin/domains`, `/account/voice`, `/memory/graph`, a task, a
   file, a folder of a drive. Reloading, the browser's back button and a shared link come to the same
   place, also after signing in. An address that does not exist says so.

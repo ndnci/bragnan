@@ -1133,6 +1133,7 @@
     },
     "costUnknown": "cost unknown",
     "estimated": "estimated",
+    "costNote": "Cost: {note}",
     "topic": "Topic: {title}",
     "topicNew": "New topic: {title}",
     "memoryUsed": "{count, plural, one {used # memory} other {used # memories}}",
@@ -1169,7 +1170,6 @@
     "codeOmitted": "(code shown on screen)",
     "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
-    "pauseNotNow": "It can be paused only while your assistant is working.",
     "chosen": "Model chosen by you: {model} · {when}",
     "chosenFor": {
       "message": "this message only",
@@ -1183,7 +1183,41 @@
     },
     "chooseModel": "Choose another model",
     "useSettings": "Use my settings",
-    "settingsBack": "Your settings choose the model again."
+    "settingsBack": "Your settings choose the model again.",
+    "request": "Your request",
+    "stage": {
+      "label": "Steps of your request",
+      "understand": "Understanding",
+      "understandAbout": "Your message and what I remember",
+      "answer": "Answer",
+      "answerAbout": "What I found or did",
+      "helper": "Help from a colleague",
+      "previous": "Previous steps",
+      "next": "Next steps",
+      "first": "First step",
+      "last": "Last step",
+      "state": {
+        "todo": "to do",
+        "now": "in progress",
+        "waiting": "waiting for you",
+        "paused": "paused",
+        "done": "done",
+        "failed": "failed",
+        "stopped": "stopped"
+      }
+    },
+    "say": {
+      "queued": "I’m reading your message.",
+      "doing": "{what}…",
+      "answering": "I’m writing the answer.",
+      "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
+      "more": "{count, plural, one {Another question follows this one.} other {# other questions follow this one.}}",
+      "all": "See everything"
+    },
+    "details": {
+      "title": "This request"
+    },
+    "success": "Done."
   },
   "memory": {
     "tabs": {

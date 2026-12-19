@@ -1133,6 +1133,7 @@
     },
     "costUnknown": "coût inconnu",
     "estimated": "estimé",
+    "costNote": "Coût : {note}",
     "topic": "Sujet : {title}",
     "topicNew": "Nouveau sujet : {title}",
     "memoryUsed": "{count, plural, one {# souvenir utilisé} other {# souvenirs utilisés}}",
@@ -1169,7 +1170,6 @@
     "codeOmitted": "(code affiché à l’écran)",
     "showMe": "Me remontrer",
     "pauseRequested": "La pause commence dès la fin de l’étape en cours.",
-    "pauseNotNow": "La pause n’est possible que pendant que votre assistant travaille.",
     "chosen": "Modèle choisi par vous : {model} · {when}",
     "chosenFor": {
       "message": "ce message seulement",
@@ -1183,7 +1183,41 @@
     },
     "chooseModel": "Choisir un autre modèle",
     "useSettings": "Utiliser mes réglages",
-    "settingsBack": "Vos réglages choisissent de nouveau le modèle."
+    "settingsBack": "Vos réglages choisissent de nouveau le modèle.",
+    "request": "Votre demande",
+    "stage": {
+      "label": "Étapes de votre demande",
+      "understand": "Compréhension",
+      "understandAbout": "Votre message et mes souvenirs",
+      "answer": "Réponse",
+      "answerAbout": "Ce que j’ai trouvé ou fait",
+      "helper": "Aide d’un collègue",
+      "previous": "Étapes précédentes",
+      "next": "Étapes suivantes",
+      "first": "Première étape",
+      "last": "Dernière étape",
+      "state": {
+        "todo": "à faire",
+        "now": "en cours",
+        "waiting": "vous attend",
+        "paused": "en pause",
+        "done": "terminée",
+        "failed": "en échec",
+        "stopped": "arrêtée"
+      }
+    },
+    "say": {
+      "queued": "Je lis votre message.",
+      "doing": "{what}…",
+      "answering": "J’écris la réponse.",
+      "done": "{count, plural, one {C’est fait en une action.} other {C’est fait en # actions.}}",
+      "more": "{count, plural, one {Une autre question suit celle-ci.} other {# autres questions suivent celle-ci.}}",
+      "all": "Voir tout"
+    },
+    "details": {
+      "title": "Cette demande"
+    },
+    "success": "C’est fait."
   },
   "memory": {
     "tabs": {

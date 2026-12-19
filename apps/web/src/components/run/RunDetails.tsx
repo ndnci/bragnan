@@ -1,0 +1,387 @@
+"use client";
+
+import { Button, Loader, Modal, Popover, TextInput } from "@mantine/core";
+import {
+  IconArrowsExchange,
+  IconBrain,
+  IconBrowser,
+  IconCheck,
+  IconCode,
+  IconCoins,
+  IconCpu,
+  IconFeather,
+  IconShieldQuestion,
+  IconX,
+} from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
+import type { ActivityStep } from "@/lib/activityGraph";
+import { useContexts, useMoveRunToTopic } from "@/lib/api";
+import type { RunView } from "@/lib/runStream";
+import { openSubject } from "@/lib/store";
+import { useToolTitle } from "@/lib/tools";
+import { DisabledReason, SubmitButton } from "../Explain";
+import { useFormOpen } from "../FormModal";
+import { RunDetail } from "../panels/activity/RunDetail";
+import { useNotify } from "../panels/ui";
+import { Select } from "../Select";
+import { Attached } from "./Attached";
+
+/**
+ * Everything about the request on screen, as Activity tells it but for this one alone: what was
+ * asked, the topic and the memories used, which model answered and what it cost, then the map of
+ * what it did with each action under it.
+ */
+export function RunDetails({
+  opened,
+  onClose,
+  runId,
+  question,
+  files,
+  view,
+  onLive,
+}: {
+  opened: boolean;
+  onClose: () => void;
+  runId: string;
+  question: string;
+  /** Names of the attached files. */
+  files: string[];
+  view: RunView;
+  onLive: () => void;
+}) {
+  const t = useTranslations("run");
+  const tc = useTranslations("common");
+  // The live view opens over this window: Escape closes it first, then this one.
+  const formOpen = useFormOpen();
+  const browsed = view.steps.some((s) => s.tool?.startsWith("browser_"));
+  return (
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      size={900}
+      className="panel-modal"
+      centered
+      closeOnEscape={!formOpen}
+      title={<span className="text-[19px] font-semibold tracking-[-0.4px]">{t("details.title")}</span>}
+      closeButtonProps={{ "aria-label": tc("close") }}
+    >
+      <div className="flex flex-col gap-5" data-testid="run-details">
+        <RunDetail
+          id={runId}
+          heading={<Question question={question} files={files} />}
+          list={(steps, onSelect) => <StepList steps={steps} view={view} onSelect={onSelect} />}
+        >
+          {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
+          <Notices view={view} />
+          {browsed && (
+            <Button
+              size="compact-sm"
+              variant="light"
+              className="self-start"
+              leftSection={<IconBrowser size={16} aria-hidden="true" />}
+              onClick={onLive}
+            >
+              {t("live.open")}
+            </Button>
+          )}
+        </RunDetail>
+      </div>
+    </Modal>
+  );
+}
+
+function Question({ question, files }: { question: string; files: string[] }) {
+  return (
+    <div>
+      <h3 className="m-0 mb-1.5 whitespace-pre-wrap text-[15px] font-semibold [overflow-wrap:anywhere]">
+        {question}
+      </h3>
+      <Attached files={files} />
+    </div>
+  );
+}
+
+/** What is worth knowing about the model that answered: how it was chosen, what it replaced, what is left to spend. */
+function Notices({ view }: { view: RunView }) {
+  const t = useTranslations("run");
+  const { routing } = view;
+  // Told when a light model answered or handed over to act, when the person chose the model, and
+  // when the run moved to the performance models for code (ADR-0076).
+  const routed =
+    routing && (routing.tier !== "main" || ["escalated", "chosen"].includes(routing.reason)) ? routing : null;
+  // The cost is with the model and the tokens above: here, what makes it less than exact.
+  const cost = [view.costUnknown && t("costUnknown"), view.estimated && t("estimated")].filter(Boolean);
+  if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0 && cost.length === 0) return null;
+  const line = (key: string, icon: ReactNode, text: string, alert = false, testId?: string) => (
+    <li
+      key={key}
+      data-testid={testId}
+      className={`flex items-start gap-2 text-xs ${alert ? "text-danger" : "text-muted"}`}
+    >
+      <span className="mt-px shrink-0" aria-hidden="true">
+        {icon}
+      </span>
+      {text}
+    </li>
+  );
+  return (
+    <ul className="m-0 flex list-none flex-col gap-1.5 p-0" data-testid="run-notices">
+      {routed && line("routing", routingIcon(routed), routingText(t, routed), false, "run-routing")}
+      {view.fallbacks.map((f, i) =>
+        line(
+          `f${i}`,
+          <IconArrowsExchange size={14} className="text-warn" />,
+          t("fallback", { from: f.fromModel, to: f.toModel, provider: f.toProvider }),
+        ),
+      )}
+      {view.budgets.map((b, i) =>
+        line(
+          `b${i}`,
+          <IconCoins size={14} className="text-warn" />,
+          t(b.level === "exceeded" ? "budgetExceeded" : "budgetAlert", {
+            scope: t(`budgetScope.${b.scope}`),
+            period: t(`budgetPeriod.${b.period}`),
+          }),
+          b.level === "exceeded",
+        ),
+      )}
+      {cost.length > 0 &&
+        line("cost", <IconCoins size={14} />, t("costNote", { note: cost.join(" · ") }), false, "run-cost")}
+    </ul>
+  );
+}
+
+type Routing = NonNullable<RunView["routing"]>;
+
+function routingIcon({ reason, tier }: Routing): ReactNode {
+  const Icon =
+    reason === "chosen"
+      ? IconCpu
+      : tier === "performance"
+        ? IconCode
+        : reason === "escalated"
+          ? IconArrowsExchange
+          : IconFeather;
+  return <Icon size={14} className="text-accent" />;
+}
+
+function routingText(
+  t: ReturnType<typeof useTranslations<"run">>,
+  { reason, model, chosenBy }: Routing,
+): string {
+  switch (reason) {
+    case "chosen":
+      return t("chosen", { model, when: t(`chosenFor.${chosenBy === "kept" ? "kept" : "message"}`) });
+    case "writes_code":
+      return t("writesCode", { model });
+    case "code_helper":
+      return t("codeHelper", { model });
+    case "escalated":
+      return t("escalated", { model });
+    default:
+      return t("light", { model });
+  }
+}
+
+/** Kinds a step can link to (see `openSubject`). */
+const OPENABLE = new Set(["task", "automation", "person", "file", "app"]);
+
+/** Each action in order, with what came out of it and a way to open what it made. */
+function StepList({
+  steps,
+  view,
+  onSelect,
+}: {
+  steps: ActivityStep[];
+  view: RunView;
+  onSelect: (id: string) => void;
+}) {
+  const t = useTranslations("run");
+  const title = useToolTitle();
+  const subjects = new Map(view.steps.map((s) => [s.id, s.subject]));
+  return (
+    <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-label={t("actions")} data-testid="run-steps">
+      {steps.map((step) => {
+        const name = title(step.tool, step.title);
+        const subject = subjects.get(step.id);
+        return (
+          <li key={step.id} className="flex items-start gap-2 text-[13px]">
+            <button
+              type="button"
+              onClick={() => onSelect(step.id)}
+              className="flex min-w-0 flex-1 items-start gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-surface-2"
+            >
+              <span className="mt-0.5 grid w-3.5 shrink-0 place-items-center">
+                <StatusIcon status={step.status} />
+              </span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                <span className="font-medium">{name}</span>
+                <span className="sr-only"> · {t(`stepStatus.${step.status}`)}</span>
+                {step.summary && <span className="text-muted"> · {step.summary}</span>}
+              </span>
+            </button>
+            {subject && step.status === "succeeded" && OPENABLE.has(subject.kind) && (
+              <Button
+                size="compact-xs"
+                variant="light"
+                className="mt-1.5 shrink-0"
+                aria-label={`${t(`openKind.${subject.kind}`)}: ${name}`}
+                onClick={() => openSubject(subject)}
+              >
+                {t(`openKind.${subject.kind}`)}
+              </Button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function StatusIcon({ status }: { status: string }) {
+  if (status === "succeeded") return <IconCheck size={14} className="text-ok" aria-hidden="true" />;
+  if (status === "running" || status === "pending") return <Loader size={12} aria-hidden="true" />;
+  if (status === "waiting_user")
+    return <IconShieldQuestion size={14} className="text-warn" aria-hidden="true" />;
+  return <IconX size={14} className="text-danger" aria-hidden="true" />;
+}
+
+/** Which topic the message was filed under and what memory was used, with the details on demand. */
+function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
+  const t = useTranslations("run");
+  // A correction made here wins over what the router decided.
+  const [moved, setMoved] = useState<{ id: string; title: string; created: boolean } | null>(null);
+  const context = moved ?? view.context;
+  const summary = [
+    context &&
+      (context.created ? t("topicNew", { title: context.title }) : t("topic", { title: context.title })),
+    view.memory.length > 0 && t("memoryUsed", { count: view.memory.length }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <div className="flex shrink-0 items-start gap-2">
+      <details className="min-w-0 flex-1 text-xs text-muted" data-testid="run-memory">
+        <summary className="flex cursor-pointer list-none items-center gap-2">
+          <IconBrain size={14} className="shrink-0 text-accent" aria-hidden="true" />
+          <span>{summary}</span>
+        </summary>
+        {view.memory.length > 0 && (
+          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 pl-[22px]">
+            {view.memory.map((m) => (
+              <li key={`${m.kind}-${m.id}`}>
+                <span className="text-[color:var(--mantine-color-text)]">{m.snippet}</span>
+                <span>
+                  {" · "}
+                  {m.kind === "chunk"
+                    ? t("fromDocument", { title: m.sourceTitle ?? "—" })
+                    : t(`memoryStatus.${m.status}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+      {context && (
+        <ChangeTopic
+          runId={runId}
+          current={context.id}
+          onMoved={(c) => setMoved({ id: c.context_id, title: c.title, created: c.created })}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Moves the exchange to another topic, or a new one, when it was filed under the wrong one. */
+function ChangeTopic({
+  runId,
+  current,
+  onMoved,
+}: {
+  runId: string;
+  current: string;
+  onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
+}) {
+  const t = useTranslations("run.changeTopic");
+  const notify = useNotify();
+  const [opened, setOpened] = useState(false);
+  const [target, setTarget] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const topics = useContexts(false);
+  const move = useMoveRunToTopic();
+  const options = (topics.data ?? [])
+    .filter((c) => c.id !== current && !c.merged_into)
+    .map((c) => ({ value: c.id, label: c.title }));
+  const submit = (body: { context_id?: string; title?: string }) =>
+    move.mutate(
+      { id: runId, ...body },
+      {
+        onSuccess: (c) => {
+          onMoved(c);
+          setOpened(false);
+          setTarget(null);
+          setTitle("");
+          notify.saved(t("done", { title: c.title }));
+        },
+        onError: notify.error,
+      },
+    );
+  return (
+    <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
+      <Popover.Target>
+        <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setOpened((o) => !o)}>
+          {t("open")}
+        </Button>
+      </Popover.Target>
+      <Popover.Dropdown aria-label={t("title")}>
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-xs text-muted">{t("intro")}</p>
+          <div className="flex items-end gap-2">
+            <Select
+              className="flex-1"
+              size="xs"
+              label={t("existing")}
+              placeholder={t("pick")}
+              data={options}
+              value={target}
+              onChange={setTarget}
+              nothingFoundMessage={t("none")}
+              comboboxProps={{ withinPortal: false }}
+            />
+            <DisabledReason reason={target ? null : t("needs")}>
+              <Button
+                size="xs"
+                disabled={!target}
+                loading={move.isPending && !!target}
+                onClick={() => target && submit({ context_id: target })}
+              >
+                {t("move")}
+              </Button>
+            </DisabledReason>
+          </div>
+          <form
+            className="flex items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (title.trim()) submit({ title: title.trim() });
+            }}
+          >
+            <TextInput
+              className="flex-1"
+              size="xs"
+              label={t("new")}
+              value={title}
+              maxLength={200}
+              onChange={(e) => setTitle(e.currentTarget.value)}
+            />
+            <SubmitButton size="xs" variant="default" disabled={!title.trim()}>
+              {t("create")}
+            </SubmitButton>
+          </form>
+        </div>
+      </Popover.Dropdown>
+    </Popover>
+  );
+}

@@ -26,6 +26,14 @@ Bragnan knows: topics, people and documents, always at the same place. What it r
 request lights up, and a new topic appears when it learns one.
 ([ADR-0060](../architecture/adr/0060-living-home-and-two-spaces.md))
 
+When you ask for something, its steps appear above the message box: understanding, what Bragnan
+does, the answer. They change as its plan changes. Beside the sphere, a sentence says what it is
+doing now; when it needs you (an approval, a page to sign in to), the buttons are there, and the
+step it waits at blinks softly. The answer comes as plain text under the steps.
+**See everything** opens the details of the request: each action and what it made, the topic and
+the memories used, the model and the cost.
+([ADR-0082](../architecture/adr/0082-steps-of-a-request.md))
+
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, for administrators only.
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
-import { useElementSize, useMediaQuery } from "@mantine/hooks";
+import { useElementSize } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -85,8 +85,8 @@ export function Presence({ opening }: { opening?: string }) {
   const spin = useRef(new OrbSpin());
   const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();
-  // Narrow, the bubble goes under the sphere: where a reply is, it would cover it.
-  const narrow = useMediaQuery("(max-width: 899px)") ?? false;
+  // What the sphere says of the request on screen goes there (RunResult).
+  const [beside, setBeside] = useState<HTMLDivElement | null>(null);
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
@@ -364,7 +364,7 @@ export function Presence({ opening }: { opening?: string }) {
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
-          // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
+          // A conversation fits the viewport exactly: the answer takes the room left and scrolls.
           // It sits on the composer (the composer's own top padding is a fade, hence the overlap):
           // centred, a short reply left a wide gap above the composer.
           run
@@ -382,7 +382,7 @@ export function Presence({ opening }: { opening?: string }) {
           data-sky
           className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
             // The open menu needs the full circle: the reply makes room for it.
-            run && !menuOpen ? "w-[min(220px,48vw,26dvh)]" : OPEN_SIZE
+            run && !menuOpen ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)]" : OPEN_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -405,12 +405,14 @@ export function Presence({ opening }: { opening?: string }) {
               </Tooltip>
             )}
           </div>
-          <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || (narrow && run !== null)} />
+          <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || run !== null} />
+          <div ref={setBeside} className="contents" />
           <RadialMenu areaSize={openSize} orbButton={orbButton} />
         </div>
-        {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere. */}
+        {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere.
+            With a request on screen the sphere says it in its own words. */}
         <div
-          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" ? "sr-only" : "mt-3"}`}
+          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${shown === "idle" || run ? "sr-only" : "mt-3"}`}
           role="status"
           aria-live="polite"
         >
@@ -428,6 +430,7 @@ export function Presence({ opening }: { opening?: string }) {
             files={run.files}
             onPhase={onPhase}
             speak={run.fresh}
+            beside={beside}
           />
         ) : waitingForRun ? null : (
           <h1

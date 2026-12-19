@@ -164,13 +164,40 @@ impl Tool for SearchConversations {
 
 // ── update_plan (internal) ───────────────────────────────────────────────────
 
+/// What a step may be about: the icons the app has for them (`apps/web/src/lib/runSteps.ts`).
+const PLAN_ICONS: &[&str] = &[
+    "search",
+    "read",
+    "write",
+    "think",
+    "compare",
+    "calculate",
+    "calendar",
+    "task",
+    "mail",
+    "message",
+    "file",
+    "web",
+    "code",
+    "person",
+    "place",
+    "money",
+    "image",
+    "data",
+    "app",
+    "check",
+];
+
 struct UpdatePlan;
 
 static UPDATE_PLAN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: UPDATE_PLAN,
     title: "Update the plan",
-    description: "For tasks needing several steps, write or update a short plan the user can follow. \
-                  Do not use it for simple questions. Mark steps in_progress and done as you go.",
+    description: "For tasks needing several steps, write or update a short plan the user follows on \
+                  screen: first, before acting. Do not use it for simple questions. Always send every \
+                  step, in order; mark them in_progress and done as you go, add or change some when \
+                  the work changes. Leave out reading the request and answering it: they are shown \
+                  already.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -181,7 +208,18 @@ static UPDATE_PLAN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "title": {
+                            "type": "string", "minLength": 1, "maxLength": 200,
+                            "description": "Two to four words, in the user's language."
+                        },
+                        "about": {
+                            "type": "string", "maxLength": 200,
+                            "description": "What it is for, in under ten words, in the user's language."
+                        },
+                        "icon": {
+                            "type": "string", "maxLength": 40,
+                            "description": format!("What it is about: {}.", PLAN_ICONS.join(", "))
+                        },
                         "status": { "type": "string", "enum": ["pending", "in_progress", "done"] }
                     },
                     "required": ["title", "status"],
@@ -206,7 +244,14 @@ impl Tool for UpdatePlan {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let steps = args.get("steps").cloned().unwrap_or_else(|| json!([]));
+            let mut steps = args.get("steps").cloned().unwrap_or_else(|| json!([]));
+            // An icon it made up is dropped: a plan does not fail for its looks.
+            for step in steps.as_array_mut().into_iter().flatten() {
+                let known = step["icon"].as_str().is_some_and(|i| PLAN_ICONS.contains(&i));
+                if let Some(step) = step.as_object_mut().filter(|_| !known) {
+                    step.remove("icon");
+                }
+            }
             let n = steps.as_array().map_or(0, Vec::len);
             let done = steps
                 .as_array()

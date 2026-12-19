@@ -84,6 +84,8 @@ interface UiState {
   /** What is known of the request on the presence screen (`home.request`). */
   request: ShownRequest | null;
   openRequest: (r: ShownRequest) => void;
+  /** Opens the details of the request on screen, or closes them. */
+  showDetails: (open: boolean) => void;
   /** Words to search in Memory when it opens (from the search). */
   memoryQuery: string | null;
   openMemorySearch: (q: string) => void;
@@ -196,6 +198,10 @@ export const useUi = create<UiState>((set, get) => ({
   openRequest: (request) => {
     set({ request });
     get().go({ panel: null, request: request.id });
+  },
+  showDetails: (open) => {
+    const { home, go } = get();
+    if (home.request) go({ panel: null, request: home.request, ...(open && { details: true }) });
   },
   openMemorySearch: (memoryQuery) => {
     set({ memoryQuery });

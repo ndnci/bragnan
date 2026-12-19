@@ -390,7 +390,7 @@ html:root[data-mantine-color-scheme] {
 @media (max-width: 899px) {
   /* Under the sphere, the bubble stands where the greeting and the state line were: it says more. */
   main:has(.speech) > h1,
-  main:has(.speech) > [role="status"] {
+  main:has(.speech) > [role="status"]:not(.speech) {
     visibility: hidden;
   }
   .speech {
@@ -422,6 +422,298 @@ html:root[data-mantine-color-scheme] {
 @media (prefers-reduced-motion: reduce) {
   .speech {
     animation: none;
+  }
+}
+
+/* What it says of a request with a question in it is tall: it grows upwards, off the steps below. */
+.speech[data-tall] {
+  top: auto;
+  bottom: 0;
+  width: 360px;
+  max-width: min(360px, calc(50vw - 140px));
+  transform: none;
+  animation-name: speech-in-place;
+}
+.speech[data-tall]::before {
+  top: auto;
+  bottom: calc(50cqw - 6px);
+}
+/* In the page, under the sphere, where it covers nothing. */
+.speech[data-inline] {
+  position: relative;
+  inset: auto;
+  flex-shrink: 0;
+  width: auto;
+  max-width: min(440px, 100%);
+  margin-top: 6px;
+  transform: none;
+  animation-name: speech-in-place;
+}
+.speech[data-inline]::before {
+  inset: -7px auto auto calc(50% - 6px);
+  border-color: inherit;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 3px 0 0 0;
+}
+@keyframes speech-in-place {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+/* A long answer scrolls in the page, and fades where it goes on. */
+.run-answer {
+  overflow-y: auto;
+  padding: 2px 4px 14px;
+  mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+}
+/* With little room the steps scroll away with it: all the room left is for reading. */
+@media (max-width: 899px), (max-height: 700px) {
+  .run-page {
+    overflow-y: auto;
+    mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+  }
+  .run-answer {
+    flex-shrink: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+/*
+ * The steps of a request (components/run/RunSteps.tsx): big icons on one line, six at most, the
+ * others a swipe away. `--step` is the colour of a step's state.
+ */
+.run-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: min(680px, 100%);
+  container-type: inline-size;
+}
+.run-steps > ol {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  /* Room for the light around the icons, which a scrolling box cuts. */
+  padding: 16px 0 6px;
+  justify-content: safe center;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.run-steps > ol::-webkit-scrollbar {
+  display: none;
+}
+.run-steps li {
+  --step: var(--muted);
+  --room: 3;
+  position: relative;
+  flex: 0 0 min(calc(100% / min(var(--count), var(--room))), 168px);
+  scroll-snap-align: start;
+  text-align: center;
+}
+@container (min-width: 440px) {
+  .run-steps li {
+    --room: 4;
+  }
+}
+@container (min-width: 560px) {
+  .run-steps li {
+    --room: 5;
+  }
+}
+@container (min-width: 650px) {
+  .run-steps li {
+    --room: 6;
+  }
+}
+.run-steps li[data-state="now"],
+.run-steps li[data-state="done"] {
+  --step: var(--accent);
+}
+.run-steps li[data-state="waiting"],
+.run-steps li[data-state="paused"] {
+  --step: var(--warn);
+}
+.run-steps li[data-state="failed"] {
+  --step: var(--danger);
+}
+/* The line from the step before: lit once that one is over. */
+.run-steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: calc(50% + 34px);
+  left: calc(-50% + 34px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.run-steps li + li::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  right: calc(50% + 34px);
+  left: calc(-50% + 34px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--step));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--step) 60%, transparent);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.run-steps li[data-state="todo"]::after {
+  transform: scaleX(0);
+}
+.run-steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0 4px 4px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.run-steps button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.run-step-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid color-mix(in srgb, var(--step) 45%, var(--line));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--step) 9%, var(--surface));
+  color: var(--step);
+  transition:
+    color 300ms,
+    border-color 300ms,
+    background 300ms;
+}
+button:hover > .run-step-icon {
+  background: color-mix(in srgb, var(--step) 18%, var(--surface));
+}
+li[data-state="todo"] .run-step-icon {
+  border-style: dashed;
+  background: var(--surface);
+}
+/* The step it is at: a light that goes round it. */
+li[data-state="now"] .run-step-icon {
+  border-color: transparent;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--step) 34%, transparent);
+}
+li[data-state="now"] .run-step-icon::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(transparent 10%, var(--step) 75%, transparent 76%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: run-step-turn 1.4s linear infinite;
+}
+/* It waits for the person: it breathes until they answer. */
+li[data-state="waiting"] .run-step-icon {
+  border-color: var(--step);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--step) 40%, transparent);
+  animation: run-step-wait 1.8s ease-in-out infinite;
+}
+.run-step-mark {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--step);
+  color: var(--bg);
+}
+.run-step-title,
+.run-step-about {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+}
+.run-step-title {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+}
+li[data-state="todo"] .run-step-title {
+  color: var(--muted);
+}
+.run-step-about {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+}
+/* Keeps its place when it has nothing to show, so that the steps do not jump. */
+.run-steps-turn {
+  flex: 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 28px;
+}
+/* No room for what a step is about: its title says enough, the rest is in its details. */
+@container (max-width: 439px) {
+  .run-step-about {
+    display: none;
+  }
+}
+@media (max-height: 640px) {
+  .run-step-about {
+    display: none;
+  }
+}
+@keyframes run-step-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes run-step-wait {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-steps li + li::after {
+    transition: none;
+  }
+  li[data-state="now"] .run-step-icon {
+    border-color: var(--step);
+  }
+  li[data-state="now"] .run-step-icon::before,
+  li[data-state="waiting"] .run-step-icon {
+    animation: none;
+  }
+  li[data-state="now"] .run-step-icon::before {
+    content: none;
   }
 }
 

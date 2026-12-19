@@ -1,0 +1,282 @@
+"use client";
+
+import { ActionIcon, Tooltip } from "@mantine/core";
+import { useReducedMotion } from "@mantine/hooks";
+import {
+  IconAlertTriangle,
+  IconApps,
+  IconBrain,
+  IconBulb,
+  IconCalculator,
+  IconCalendar,
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
+  IconChevronsLeft,
+  IconChevronsRight,
+  IconCode,
+  IconCoin,
+  IconDatabase,
+  IconFile,
+  IconFileText,
+  IconBrandGithub,
+  IconKey,
+  IconListCheck,
+  IconMail,
+  IconMapPin,
+  IconMessage,
+  IconPencil,
+  IconPhoto,
+  IconPlayerPause,
+  IconPlayerStop,
+  IconPuzzle,
+  IconRepeat,
+  IconScale,
+  IconSearch,
+  IconSparkles,
+  IconUser,
+  IconUsers,
+  IconWorld,
+  type Icon,
+} from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { currentStage, type PlanIcon, type Stage, type StageState } from "@/lib/runSteps";
+import { useToolTitle, type ToolGroup } from "@/lib/tools";
+
+const PLAN: Record<PlanIcon, Icon> = {
+  search: IconSearch,
+  read: IconFileText,
+  write: IconPencil,
+  think: IconBulb,
+  compare: IconScale,
+  calculate: IconCalculator,
+  calendar: IconCalendar,
+  task: IconListCheck,
+  mail: IconMail,
+  message: IconMessage,
+  file: IconFile,
+  web: IconWorld,
+  code: IconCode,
+  person: IconUser,
+  place: IconMapPin,
+  money: IconCoin,
+  image: IconPhoto,
+  data: IconDatabase,
+  app: IconApps,
+  check: IconCheck,
+};
+
+const ACTIONS: Record<ToolGroup | "installed" | "helper", Icon> = {
+  general: IconSparkles,
+  memory: IconBrain,
+  tasks: IconListCheck,
+  calendar: IconCalendar,
+  mail: IconMail,
+  files: IconFile,
+  web: IconWorld,
+  automations: IconRepeat,
+  vault: IconKey,
+  code: IconCode,
+  github: IconBrandGithub,
+  apps: IconApps,
+  installed: IconPuzzle,
+  helper: IconUsers,
+};
+
+const MARK: Partial<Record<StageState, Icon>> = {
+  done: IconCheck,
+  failed: IconAlertTriangle,
+  paused: IconPlayerPause,
+  stopped: IconPlayerStop,
+};
+
+/** The words and the icon of a step: the agent's own for its plan, ours for the rest. */
+export function useStageWords(): (stage: Stage) => { title: string; about: string | null; icon: Icon } {
+  const t = useTranslations("run.stage");
+  const groups = useTranslations("tools.groups");
+  const toolTitle = useToolTitle();
+  return ({ from }) => {
+    switch (from.kind) {
+      case "understand":
+        return { title: t("understand"), about: t("understandAbout"), icon: IconBrain };
+      case "answer":
+        return { title: t("answer"), about: t("answerAbout"), icon: IconMessage };
+      case "plan":
+        return {
+          title: from.title,
+          about: from.about,
+          icon: from.icon ? PLAN[from.icon] : IconSparkles,
+        };
+      case "actions": {
+        const { group, steps } = from;
+        const names = [...new Set(steps.map((s) => toolTitle(s.tool, s.title)))];
+        return {
+          title: group === "helper" ? t("helper") : names.length === 1 ? names[0]! : groups(group),
+          about: names.length > 1 ? names.join(", ") : null,
+          icon: ACTIONS[group],
+        };
+      }
+    }
+  };
+}
+
+/** How long the steps stay where the person moved them before they follow the request again. */
+const HANDS_OFF = 8000;
+
+/**
+ * The steps a request goes through, side by side above its answer: as many as fit (six at most),
+ * the others a swipe or a button away. They follow the step the request is at, except while
+ * somebody is looking at others. A step opens the details of the request.
+ */
+export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen: () => void }) {
+  const t = useTranslations("run.stage");
+  const words = useStageWords();
+  const still = useReducedMotion();
+  const row = useRef<HTMLOListElement>(null);
+  const touched = useRef(0);
+  const at = currentStage(stages);
+  // Which ones are out of sight, on each side.
+  const [hidden, setHidden] = useState({ before: 0, after: 0 });
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const look = () => {
+      const width = el.firstElementChild?.clientWidth ?? 0;
+      if (!width) return;
+      const before = Math.round(el.scrollLeft / width);
+      const after = Math.max(0, stages.length - before - Math.round(el.clientWidth / width));
+      setHidden((h) => (h.before === before && h.after === after ? h : { before, after }));
+    };
+    look();
+    const sizes = new ResizeObserver(look);
+    sizes.observe(el);
+    el.addEventListener("scroll", look, { passive: true });
+    return () => {
+      sizes.disconnect();
+      el.removeEventListener("scroll", look);
+    };
+  }, [stages.length]);
+
+  const show = (index: number) => {
+    const el = row.current;
+    const item = el?.children[index] as HTMLElement | undefined;
+    if (!el || !item) return;
+    el.scrollTo({ left: item.offsetLeft, behavior: still ? "instant" : "smooth" });
+  };
+
+  // The step the request is at comes to the middle by itself.
+  useEffect(() => {
+    const el = row.current;
+    const item = el?.children[at] as HTMLElement | undefined;
+    if (!el || !item || Date.now() - touched.current < HANDS_OFF || el.contains(document.activeElement))
+      return;
+    el.scrollTo({
+      left: item.offsetLeft - (el.clientWidth - item.clientWidth) / 2,
+      behavior: still ? "instant" : "smooth",
+    });
+  }, [at, stages.length, still]);
+
+  const hold = () => (touched.current = Date.now());
+  const page = () => stages.length - hidden.before - hidden.after;
+  const move = (to: number) => {
+    hold();
+    show(Math.min(Math.max(0, to), stages.length - 1));
+  };
+  const overflows = hidden.before + hidden.after > 0;
+
+  return (
+    <div className="run-steps" data-testid="run-stages" data-overflows={overflows || undefined}>
+      {overflows && (
+        <Turn
+          icons={[IconChevronLeft, IconChevronsLeft]}
+          labels={[t("previous"), t("first")]}
+          off={hidden.before === 0}
+          onTurn={() => move(hidden.before - page())}
+          onEnd={() => move(0)}
+        />
+      )}
+      <ol
+        ref={row}
+        aria-label={t("label")}
+        onPointerDown={hold}
+        onWheel={hold}
+        onTouchMove={hold}
+        style={{ "--count": stages.length } as CSSProperties}
+      >
+        {stages.map((stage, i) => {
+          const { title, about, icon: StageIcon } = words(stage);
+          const Mark = MARK[stage.state];
+          const state = t(`state.${stage.state}`);
+          return (
+            <li key={stage.id} data-state={stage.state} aria-current={i === at ? "step" : undefined}>
+              <Tooltip
+                label={about ? `${title}: ${about}` : title}
+                multiline
+                maw={260}
+                events={{ hover: true, focus: true, touch: false }}
+              >
+                <button type="button" onClick={onOpen} aria-label={`${title}, ${state}`}>
+                  <span className="run-step-icon" aria-hidden="true">
+                    <StageIcon size={24} stroke={1.5} />
+                    {Mark && (
+                      <span className="run-step-mark">
+                        <Mark size={11} stroke={3} />
+                      </span>
+                    )}
+                  </span>
+                  <span className="run-step-title">{title}</span>
+                  {about && <span className="run-step-about">{about}</span>}
+                </button>
+              </Tooltip>
+            </li>
+          );
+        })}
+      </ol>
+      {overflows && (
+        <Turn
+          icons={[IconChevronRight, IconChevronsRight]}
+          labels={[t("next"), t("last")]}
+          off={hidden.after === 0}
+          onTurn={() => move(hidden.before + page())}
+          onEnd={() => move(stages.length - 1)}
+        />
+      )}
+    </div>
+  );
+}
+
+/** One page of the steps, and under it, the end: gone once there (the steps do not go round). */
+function Turn({
+  icons: [One, End],
+  labels: [one, end],
+  off,
+  onTurn,
+  onEnd,
+}: {
+  icons: [Icon, Icon];
+  labels: [string, string];
+  off: boolean;
+  onTurn: () => void;
+  onEnd: () => void;
+}) {
+  return (
+    <div className="run-steps-turn">
+      {!off && (
+        <>
+          <Tooltip label={one}>
+            <ActionIcon variant="default" radius="xl" size={30} aria-label={one} onClick={onTurn}>
+              <One size={17} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+          <Tooltip label={end}>
+            <ActionIcon variant="subtle" color="gray" radius="xl" size={24} aria-label={end} onClick={onEnd}>
+              <End size={15} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        </>
+      )}
+    </div>
+  );
+}

@@ -9,11 +9,13 @@ import { Contract, isItem, type ApiDocument, type Item, type Operation } from ".
 import { daysSince, shiftDates } from "./dates";
 import { EFFECTS, REFUSED } from "./effects";
 import { blocks } from "./events";
+import { graphOf } from "./graph";
 import { State, type Entry } from "./state";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
+const ACTIVITY = "/api/v1/activity/runs";
 const STREAM = /^\/api\/v1\/runs\/([^/]+)\/events\/stream$/;
 const DAY_MS = 86_400_000;
 const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
@@ -333,8 +335,8 @@ export class DemoApi {
       const created = parse(recorded.created) as { run?: Item; message?: Item };
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
-      if (created.run) this.keep({ ...created.run, question: text });
       if (created.run?.id) this.streams.set(String(created.run.id), this.translated(recorded.events));
+      if (created.run) this.keep({ ...created.run, question: text });
       return json(201, created);
     }
 
@@ -382,8 +384,15 @@ export class DemoApi {
       .join("");
   }
 
-  /** A run started here can be read, and stopped, like the recorded ones. */
+  /** A run started here can be read, in Activity too, and stopped, like the recorded ones. */
   private keep(run: Item | undefined) {
-    if (run && typeof run.id === "string") this.state.put(`${RUNS}/${run.id}`, run);
+    if (!run || typeof run.id !== "string") return;
+    this.state.put(`${RUNS}/${run.id}`, run);
+    const blank = (name: string) => this.contract.blank(this.contract.schema(name)) as Item;
+    const events = this.streams.get(run.id) ?? "";
+    this.state.put(
+      `${ACTIVITY}/${run.id}`,
+      graphOf(run, events, { run: blank("ActivityRun"), step: blank("ActivityStep") }),
+    );
   }
 }

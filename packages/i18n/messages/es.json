@@ -1133,6 +1133,7 @@
     },
     "costUnknown": "coste desconocido",
     "estimated": "estimado",
+    "costNote": "Coste: {note}",
     "topic": "Tema: {title}",
     "topicNew": "Nuevo tema: {title}",
     "memoryUsed": "{count, plural, one {# recuerdo usado} other {# recuerdos usados}}",
@@ -1169,7 +1170,6 @@
     "codeOmitted": "(código mostrado en pantalla)",
     "showMe": "Mostrármelo otra vez",
     "pauseRequested": "Se detiene en cuanto termine el paso actual.",
-    "pauseNotNow": "Solo se puede pausar mientras tu asistente trabaja.",
     "chosen": "Modelo elegido por ti: {model} · {when}",
     "chosenFor": {
       "message": "solo este mensaje",
@@ -1183,7 +1183,41 @@
     },
     "chooseModel": "Elegir otro modelo",
     "useSettings": "Usar mis ajustes",
-    "settingsBack": "Tus ajustes vuelven a elegir el modelo."
+    "settingsBack": "Tus ajustes vuelven a elegir el modelo.",
+    "request": "Tu petición",
+    "stage": {
+      "label": "Pasos de tu petición",
+      "understand": "Comprensión",
+      "understandAbout": "Tu mensaje y lo que recuerdo",
+      "answer": "Respuesta",
+      "answerAbout": "Lo que he encontrado o hecho",
+      "helper": "Ayuda de un compañero",
+      "previous": "Pasos anteriores",
+      "next": "Pasos siguientes",
+      "first": "Primer paso",
+      "last": "Último paso",
+      "state": {
+        "todo": "por hacer",
+        "now": "en curso",
+        "waiting": "te espera",
+        "paused": "en pausa",
+        "done": "hecho",
+        "failed": "con error",
+        "stopped": "detenido"
+      }
+    },
+    "say": {
+      "queued": "Estoy leyendo tu mensaje.",
+      "doing": "{what}…",
+      "answering": "Estoy escribiendo la respuesta.",
+      "done": "{count, plural, one {Hecho en una acción.} other {Hecho en # acciones.}}",
+      "more": "{count, plural, one {Después de esta hay otra pregunta.} other {Después de esta hay # preguntas más.}}",
+      "all": "Ver todo"
+    },
+    "details": {
+      "title": "Esta petición"
+    },
+    "success": "Hecho."
   },
   "memory": {
     "tabs": {

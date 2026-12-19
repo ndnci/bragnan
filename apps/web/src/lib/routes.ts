@@ -37,6 +37,8 @@ export interface HomeRoute {
   panel: null;
   /** The request shown under the sphere. */
   request?: string;
+  /** Its details are open: everything the agent did for it. */
+  details?: true;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
 }
@@ -100,6 +102,7 @@ function tasksList(query: URLSearchParams): { list?: string } {
 const ENTRIES: Entry[] = [
   { path: "/", read: () => HOME },
   { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
+  { path: "/requests/{id}/details", read: ({ id }) => ({ panel: null, request: id, details: true }) },
   { path: "/inbox", read: () => ({ panel: null, inbox: true }) },
   { path: "/inbox/{id}", read: ({ id }) => ({ panel: null, inbox: id }) },
 
@@ -242,7 +245,7 @@ export function routeOf(address: string): Route | null {
   return null;
 }
 
-function join(...parts: (string | undefined)[]): string {
+function join(...parts: (string | false | undefined)[]): string {
   return `/${parts.filter(Boolean).join("/")}`;
 }
 
@@ -251,7 +254,7 @@ export function pathOf(route: Route): string {
   switch (route.panel) {
     case null:
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
-      return route.request ? join("requests", route.request) : "/";
+      return route.request ? join("requests", route.request, route.details && "details") : "/";
     case "activity":
       return join("activity", route.run);
     case "files":

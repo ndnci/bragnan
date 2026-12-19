@@ -24,6 +24,10 @@ export interface RunStep {
 export interface PlanStep {
   title: string;
   status: "pending" | "in_progress" | "done";
+  /** What it is for, in a few words. */
+  about?: string | null;
+  /** One of `PLAN_ICONS` (lib/runSteps.ts). */
+  icon?: string | null;
 }
 
 export interface PendingApproval {
