@@ -1,4 +1,5 @@
 import { Brand } from "./BrandMark";
+import { GuestLanguage } from "./LanguageSelect";
 
 /** Calm, centered frame shared by setup and sign-in screens. */
 export function AuthShell({
@@ -18,7 +19,10 @@ export function AuthShell({
         style={{ background: "radial-gradient(ellipse at 50% 30%, var(--orb-glow), transparent 50%)" }}
       />
       <div className="w-full max-w-[440px] rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow)] max-sm:p-5">
-        <Brand />
+        <div className="flex items-center justify-between gap-3">
+          <Brand />
+          <GuestLanguage />
+        </div>
         <h1 className="mb-1 mt-6 text-2xl font-medium tracking-[-0.8px]">{title}</h1>
         <p className="mb-5 text-sm text-muted">{subtitle}</p>
         {children}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { Button, PasswordInput, Switch, TextInput } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import {
   IconBrandGoogle,
@@ -32,6 +32,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { colorOf } from "./calendar/layout";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 type Provider = "google" | "microsoft";
 
@@ -365,7 +366,6 @@ function CalDavForm({ onClose }: { onClose: () => void }) {
       }}
     >
       <Select
-        searchable={false}
         label={t("caldav.service")}
         value={preset}
         allowDeselect={false}

@@ -7,7 +7,6 @@ import {
   FileInput,
   PasswordInput,
   SegmentedControl,
-  Select,
   Table,
   TextInput,
 } from "@mantine/core";
@@ -30,6 +29,7 @@ import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
+import { Select } from "../../Select";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -530,7 +530,6 @@ function ExportForm({ onDone }: { onDone: () => void }) {
         {t("exportWarning")}
       </Alert>
       <Select
-        searchable={false}
         label={t("format")}
         allowDeselect={false}
         value={format}

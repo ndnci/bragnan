@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Select, TextInput } from "@mantine/core";
+import { Button, TextInput } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -16,6 +16,7 @@ import { fieldErrors } from "@/lib/errors";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
+import { Select } from "../../Select";
 
 /** The host of a saved address, or "" when it has none. */
 export function hostOf(url: string | null | undefined): string {
@@ -136,7 +137,6 @@ function AddSignIn({
         value={secretId}
         onChange={pick}
         error={errors.secret_id}
-        searchable
       />
       <TextInput
         label={t("site")}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, Select, TextInput } from "@mantine/core";
+import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconCheck, IconCopy, IconKey, IconServer } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -18,6 +18,7 @@ import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
 import { ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 const FOLDERS = ["openclaw", "hermes", "claude_code", "path"] as const;
 type FolderChoice = (typeof FOLDERS)[number];
@@ -111,7 +112,6 @@ function NewRemoteForm() {
         spellCheck={false}
       />
       <Select
-        searchable={false}
         label={t("folder")}
         value={folder}
         onChange={(v) => setFolder((v as FolderChoice | null) ?? "openclaw")}

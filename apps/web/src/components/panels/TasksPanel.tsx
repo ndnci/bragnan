@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import { IconCalendarMonth, IconLayoutKanban, IconList, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,6 +15,7 @@ import { Proposals } from "./tasks/Proposals";
 import { TaskEditor } from "./tasks/TaskEditor";
 import { TaskRows } from "./tasks/TaskRows";
 import { useNotify, ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 type View = "list" | "board" | "calendar";
 

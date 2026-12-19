@@ -3,13 +3,11 @@
 import {
   ActionIcon,
   Alert,
-  Autocomplete,
   Anchor,
   Button,
   CopyButton,
   NumberInput,
   PasswordInput,
-  Select,
   Switch,
   TextInput,
   Tooltip,
@@ -29,6 +27,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { Card, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 /** Administration → Email domain (ADR-0074): the domain people's addresses are at. */
 export function AddressesAdmin() {
@@ -238,13 +237,15 @@ function DomainForm({
         </Alert>
       )}
       {choices.length > 0 ? (
-        <Autocomplete
+        <Select
+          creatable
+          allowDeselect={false}
           label={t("domain")}
           description={t("domainChoicesHelp")}
           placeholder="mail.example.com"
-          data={choices}
-          value={domain}
-          onChange={setDomain}
+          data={choices.map((d) => ({ value: d, label: d }))}
+          value={domain || null}
+          onChange={(v) => setDomain(v ?? "")}
           error={errs.domain}
           required
         />

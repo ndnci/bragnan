@@ -6,7 +6,6 @@ import {
   Button,
   CopyButton,
   Pagination,
-  Select,
   Textarea,
   TextInput,
   Tooltip,
@@ -42,6 +41,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 /** How long a temporary address may receive, in hours. */
 const LIFETIMES = [1, 24, 168, 720] as const;
@@ -171,7 +171,6 @@ function NewAddress({
         />
       ) : (
         <Select
-          searchable={false}
           label={t("lifetime")}
           description={t("lifetimeHelp")}
           data={LIFETIMES.map((h) => ({ value: String(h), label: t(`lifetimes.${h}`) }))}

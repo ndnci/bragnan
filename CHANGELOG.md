@@ -11,6 +11,12 @@ its Conventional Commits.
   domains and email, server.
 - **Every button that is only an icon says what it does** on hover, with the keyboard or by touch, and
   so do the numbers under a memory topic. Buttons beside a field are as tall as the field.
+- **Lists have their own search.** Open a list, then search at its top, by any word and without
+  accents; nothing is typed over what is chosen any more. Short lists go to the option a key starts.
+- **The tools of a skill are chosen from a list**, by subject and by what they do, and the
+  assistant's tools have a name in every language, in permissions, approvals and Activity too.
+- Time zones are a list by city, with today's offset. Themes have an icon, languages their flag, and
+  the language can be changed before signing in.
 - Activity opens on its most recent run instead of an empty side.
 - In the memory graph, the name under the pointer stays readable in dark mode.
 - In the demo, the search finds what matches the words typed, instead of listing everything.

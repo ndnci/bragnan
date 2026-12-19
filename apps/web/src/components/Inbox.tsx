@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  ActionIcon,
-  Button,
-  Indicator,
-  NativeSelect,
-  Popover,
-  SegmentedControl,
-  Select,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { ActionIcon, Button, Indicator, Popover, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import {
   IconAlarm,
   IconAlarmPlus,
@@ -67,6 +57,7 @@ import {
 } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { Select } from "./Select";
 
 const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number }>> = {
   approvals: IconShieldQuestion,
@@ -419,13 +410,15 @@ function DeliveryChoice({ subject }: { subject: Subject }) {
               : t("silentInfo")}
         </p>
         {subject.delivery === "digest" && (
-          <NativeSelect
+          <Select
             size="xs"
+            w={110}
             aria-label={t("hour")}
             value={String(subject.digest_hour)}
             data={digestHours()}
+            allowDeselect={false}
             disabled={save.isPending}
-            onChange={(e) => change("digest", Number(e.currentTarget.value))}
+            onChange={(v) => v && change("digest", Number(v))}
           />
         )}
       </div>
@@ -547,7 +540,6 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setAt(e.currentTarget.value)}
       />
       <Select
-        searchable={false}
         label={t("repeat")}
         value={repeat}
         allowDeselect={false}

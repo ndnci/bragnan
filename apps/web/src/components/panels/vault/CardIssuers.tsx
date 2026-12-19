@@ -7,7 +7,6 @@ import {
   Collapse,
   PasswordInput,
   SegmentedControl,
-  Select,
   Textarea,
   TextInput,
   UnstyledButton,
@@ -46,6 +45,7 @@ import { fieldErrors } from "@/lib/errors";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { Select } from "../../Select";
 
 /** The billing details a checkout may ask for, kept on a connection (never a credential). */
 const BILLING = [

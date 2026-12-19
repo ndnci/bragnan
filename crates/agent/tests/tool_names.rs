@@ -1,0 +1,87 @@
+//! The name people read for each tool comes from the translation catalogs (`tools.names`): the
+//! English one must say what the tool's own title says, for every tool an agent can have.
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::{collections::BTreeMap, sync::Arc};
+
+use bragnan_agent::{
+    app_build::Builder,
+    tools::{Registry, app_drafts::AppAuthoring, browser::BrowserAccess},
+};
+use bragnan_core::redact::Secret;
+
+mod common;
+use common::env;
+
+/// Every tool there is, whatever an instance has installed.
+fn every_tool() -> Registry {
+    let dir = std::env::temp_dir();
+    let stores = bragnan_files::Stores::new(env(), dir.clone());
+    let sandbox =
+        bragnan_sandbox::client::SandboxClient::new("http://127.0.0.1:8095", Secret::new("x".repeat(32)))
+            .unwrap();
+    let drives = Arc::new(bragnan_drives::service::Service {
+        env: env(),
+        clients: Default::default(),
+        apis: Default::default(),
+        staging: dir.clone(),
+        max_bytes: 1,
+    });
+    Registry::builtin()
+        .with_files(stores.clone())
+        .with_drives(drives, stores.clone())
+        .with_mail(Default::default())
+        .with_calendar(Default::default())
+        .with_github(bragnan_github::Settings {
+            web_url: String::new(),
+            api_url: String::new(),
+            public_url: String::new(),
+            private_origins: Arc::default(),
+        })
+        .with_addresses(bragnan_addresses::Addresses {
+            relaynest: bragnan_addresses::Relaynest::new(
+                "http://relaynest-api:3333",
+                "rn_ABCDEFGHIJ_0123456789abcdefghij0123456789ABCDEFGHIJ",
+            ),
+            dns_json_url: String::new(),
+        })
+        .with_sandbox(Some(sandbox.clone()))
+        .with_browser(Some(BrowserAccess {
+            client: sandbox.clone(),
+            stores,
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+        }))
+        .with_app_authoring(Some(AppAuthoring {
+            builder: Builder {
+                sandbox: Some(sandbox),
+                runtime: Arc::new(bragnan_apps::runtime::Runtime::new().unwrap()),
+            },
+            data_dir: dir,
+            catalog: Some(bragnan_core::config::RegistrySource {
+                url: "https://registry.example/".into(),
+                public_key: String::new(),
+            }),
+            production: true,
+        }))
+}
+
+#[tokio::test]
+async fn the_english_catalog_names_every_tool_as_its_title_does() {
+    let catalog: serde_json::Value =
+        serde_json::from_str(include_str!("../../../packages/i18n/messages/en.json")).unwrap();
+    let named: BTreeMap<String, String> =
+        serde_json::from_value(catalog["tools"]["names"].clone()).unwrap_or_default();
+    let titles: BTreeMap<String, String> = every_tool()
+        .defs()
+        .map(|d| (d.name.to_owned(), d.title.to_owned()))
+        .collect();
+    assert_eq!(
+        named,
+        titles,
+        "packages/i18n/messages/*.json, tools.names:\n{}",
+        serde_json::to_string_pretty(&titles).unwrap()
+    );
+}

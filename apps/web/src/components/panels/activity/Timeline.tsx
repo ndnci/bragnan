@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import type { ActivityGraph } from "@/lib/activityGraph";
 import { statusColor } from "./status";
+import { useToolTitle } from "@/lib/tools";
 
 /** Every step in order, the accessible counterpart of the map. Helper steps are indented. */
 export function Timeline({
@@ -16,6 +17,7 @@ export function Timeline({
 }) {
   const t = useTranslations("activity");
   const tr = useTranslations("run");
+  const title = useToolTitle();
   const format = useFormatter();
   const helperIndex = new Map(graph.helpers.map((h, i) => [h.run.id, i + 1]));
 
@@ -40,7 +42,9 @@ export function Timeline({
                 style={{ background: statusColor(s.status) }}
               />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="truncate text-sm text-ink">{s.title || t(`kind.${s.kind}`)}</span>
+                <span className="truncate text-sm text-ink">
+                  {title(s.tool, s.title) || t(`kind.${s.kind}`)}
+                </span>
                 <span className="text-xs text-muted">
                   {helper ? `${t("helper", { n: helper })} · ` : ""}
                   {s.tool ?? t(`kind.${s.kind}`)} · {tr(`stepStatus.${s.status}`)} ·{" "}

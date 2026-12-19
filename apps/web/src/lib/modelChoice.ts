@@ -1,3 +1,5 @@
+import type { OptionGroup } from "./options";
+
 /**
  * Choosing a model per message (ADR-0076): what the composer's picker lists, and what its chip
  * says. The server decides who may choose; this only presents its answer.
@@ -115,7 +117,7 @@ export type ListedProvider = {
 export function modelSuggestions(
   providers: readonly ListedProvider[],
   name: (p: { label: string; kind: string }) => string,
-): { group: string; items: string[] }[] {
+): OptionGroup[] {
   const seen = new Set<string>();
   const groups: { group: string; items: string[] }[] = [];
   for (const p of providers) {
@@ -128,5 +130,5 @@ export function modelSuggestions(
     if (same) same.items.push(...items);
     else groups.push({ group, items });
   }
-  return groups;
+  return groups.map((g) => ({ ...g, items: g.items.map((id) => ({ value: id, label: id })) }));
 }

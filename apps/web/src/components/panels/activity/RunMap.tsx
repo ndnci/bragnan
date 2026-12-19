@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { groupStatus, layoutRun, type ActivityGraph } from "@/lib/activityGraph";
 import { statusColor } from "./status";
+import { useToolTitle } from "@/lib/tools";
 
 const NODE_WIDTH = 220;
 const COLUMN = 260;
@@ -74,6 +75,7 @@ export function RunMap({
 }) {
   const t = useTranslations("activity");
   const tr = useTranslations("run");
+  const title = useToolTitle();
   const scheme = useComputedColorScheme("dark");
   const map = useMemo(() => layoutRun(graph), [graph]);
 
@@ -85,7 +87,7 @@ export function RunMap({
       type: "step",
       position: { x: n.column * COLUMN, y: n.row * ROW },
       data: {
-        title: first?.title || t(`kind.${first?.kind ?? "tool"}`),
+        title: title(first?.tool, first?.title ?? "") || t(`kind.${first?.kind ?? "tool"}`),
         detail: first?.tool ?? t(`kind.${first?.kind ?? "tool"}`),
         status,
         statusLabel: tr(`stepStatus.${status}`),
@@ -94,7 +96,7 @@ export function RunMap({
       },
       draggable: false,
       connectable: false,
-      ariaLabel: `${first?.title ?? ""}, ${tr(`stepStatus.${status}`)}`,
+      ariaLabel: `${title(first?.tool, first?.title ?? "")}, ${tr(`stepStatus.${status}`)}`,
     };
   });
   const edges: Edge[] = map.edges.map((e) => ({

@@ -1,13 +1,14 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Button, Select } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAccounts, useAuditActions, useAuditLog, type AuditFilter } from "@/lib/api";
 import { actionLabel, detailLines, entryTitle, type AuditTranslate } from "@/lib/audit";
 import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 type AuditRecord = Schemas["AuditRecord"];
 
@@ -43,7 +44,6 @@ export function AuditLog() {
           label={t("action")}
           placeholder={t("all")}
           clearable
-          searchable
           data={(actions.data ?? [])
             .map((a) => ({ value: a, label: actionLabel(t as AuditTranslate, a) }))
             .sort((a, b) => a.label.localeCompare(b.label))}
@@ -54,13 +54,11 @@ export function AuditLog() {
           label={t("person")}
           placeholder={t("everyone")}
           clearable
-          searchable
           data={(accounts.data ?? []).map((a) => ({ value: a.id, label: a.display_name }))}
           value={actor}
           onChange={setActor}
         />
         <Select
-          searchable={false}
           label={t("outcome")}
           placeholder={t("all")}
           clearable
@@ -69,7 +67,6 @@ export function AuditLog() {
           onChange={setOutcome}
         />
         <Select
-          searchable={false}
           label={t("period")}
           placeholder={t("anyTime")}
           clearable

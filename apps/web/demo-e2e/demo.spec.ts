@@ -436,3 +436,63 @@ test("small controls say what they do, and stand as tall as the field beside the
     .hover();
   await expect(page.getByRole("tooltip")).toContainText("What Bragnan remembers about this topic");
 });
+
+test("a long list is searched in a field of its own, by mouse and by keyboard", async ({ page }) => {
+  await visit(page);
+  await openPlace(page, "account");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Profile", exact: true }).click();
+  const zone = dialog.getByRole("combobox", { name: "Time zone" });
+  await zone.click();
+  const search = page.getByRole("textbox", { name: "Search this list" });
+  await expect(search).toBeFocused();
+  await search.pressSequentially("new york");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect(zone).toContainText(/^New York \(UTC-0[45]:00\)$/);
+  await expect(zone).toBeFocused();
+  // Typing on the closed field searches at once; Escape closes the list, not the window.
+  await page.keyboard.type("tok");
+  await expect(search).toHaveValue("tok");
+  await expect(page.getByRole("option", { name: /^Tokyo/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(zone).toContainText("New York");
+  // Tab leaves the list for the next field.
+  await zone.click();
+  await expect(search).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Save", exact: true }).first()).toBeFocused();
+  // A short list has no search, and goes to the option a key starts.
+  const theme = dialog.getByRole("combobox", { name: "Theme" });
+  await theme.click();
+  await expect(page.getByRole("option")).toHaveCount(3);
+  await expect(search).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await theme.press("l");
+  await expect(page.getByRole("option", { name: "Light" })).toHaveAttribute("data-combobox-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(theme).toHaveText("Light");
+  await expect(page.locator("html")).toHaveAttribute("data-mantine-color-scheme", "light");
+});
+
+test("a skill's tools are chosen from a list, by what they do", async ({ page }) => {
+  await visit(page);
+  await openPlace(page, "skills");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New skill" }).click();
+  const tools = dialog.getByRole("combobox", { name: "Tools it uses" });
+  await tools.press("Enter");
+  const search = page.getByRole("textbox", { name: "Search this list" });
+  await search.fill("calendar event");
+  await page.getByRole("option", { name: /^Create a calendar event/ }).click();
+  await search.fill("list_tasks");
+  await page.getByRole("option", { name: /^List tasks/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(dialog.getByText("Create a calendar event")).toBeVisible();
+  await tools.press("Backspace");
+  await expect(dialog.getByText("List tasks")).toHaveCount(0);
+  await expect(dialog.getByText("Create a calendar event")).toBeVisible();
+});

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Select, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
 import {
   IconDownload,
   IconFileText,
@@ -24,6 +24,7 @@ import {
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
+import { Select } from "../../Select";
 
 type Source = Schemas["Source"];
 /** What can be read: text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint. */

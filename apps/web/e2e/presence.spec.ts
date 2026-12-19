@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { chromium, expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
 test.describe.configure({ mode: "serial" });
@@ -52,6 +52,13 @@ test.afterAll(() => {
 
 // Any uncaught client error fails the story, even when the UI happens to recover.
 const pageErrors: string[] = [];
+
+/** Searches a long list and takes the first option that has `text`. */
+async function pick(field: Locator, text: string) {
+  await field.click();
+  await page.getByRole("textbox", { name: "Search this list" }).fill(text);
+  await page.getByRole("option").filter({ hasText: text }).first().click();
+}
 
 /** Creates a task through the API and returns its id: deleting one is the reference sensitive action. */
 async function newTask(title: string): Promise<string> {
@@ -433,7 +440,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("button", { name: "Add a model" }).click();
   await profile.getByRole("combobox", { name: "Provider 1" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await profile.getByRole("combobox", { name: "Model 1" }).fill("bragnan-offline-echo");
+  await pick(profile.getByRole("combobox", { name: "Model 1" }), "bragnan-offline-echo");
   // A "Saved" toast of an earlier story may still show: the order is saved once its answer is in.
   const routesSaved = page.waitForResponse(
     (r) => r.request().method() === "PUT" && /\/models\/profiles\/[^/]+\/routes$/.test(r.url()),
@@ -446,7 +453,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("button", { name: "Add a light model" }).click();
   await profile.getByRole("combobox", { name: "Light model provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await profile.getByRole("combobox", { name: "Light model", exact: true }).fill("bragnan-offline-echo");
+  await pick(profile.getByRole("combobox", { name: "Light model", exact: true }), "bragnan-offline-echo");
   await profile.getByRole("button", { name: "Save order" }).click();
   await expect(profile.getByRole("button", { name: "Remove the light model" })).toBeVisible();
   await expect(profile.getByRole("button", { name: "Save order" })).toBeDisabled();
@@ -566,11 +573,15 @@ test("model choice: a model for the next message, for every message, and the adm
   // A list: the models are suggested under the provider that offers them, and found by typing.
   await admin.getByRole("radio", { name: "Everyone, from a list" }).check();
   const list = admin.getByRole("combobox", { name: "Models that can be chosen" });
-  await list.fill("echo");
+  await list.press("e");
+  await page.getByRole("textbox", { name: "Search this list" }).fill("echo");
   const suggestions = page.getByRole("listbox");
   await expect(suggestions.getByText("Offline test model")).toBeVisible();
   await expect(suggestions.getByRole("option", { name: "bragnan-offline-echo" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/model-choice-admin-list.png" });
+  // Escape closes the list, not the window.
+  await page.keyboard.press("Escape");
+  await expect(suggestions).toHaveCount(0);
   await admin.getByRole("radio", { name: "Nobody" }).check();
   await admin.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
@@ -1091,7 +1102,7 @@ test("inbox: one subject per source, how each reaches you, and a reminder set in
   // Each subject chooses how its messages arrive: a daily digest at a chosen hour.
   await page.getByText("Daily digest", { exact: true }).click();
   await expect(page.getByText(/^One message a day at 18:00/)).toBeVisible();
-  await page.getByRole("combobox", { name: "Time of the digest" }).selectOption("8");
+  await pick(page.getByRole("combobox", { name: "Time of the digest" }), "08:00");
   await expect(page.getByText(/^One message a day at 08:00/)).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/inbox-subject.png" });
@@ -2385,7 +2396,7 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   await expect(row.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
   await row.getByRole("switch", { name: "Share" }).click({ force: true });
   const share = page.getByRole("form", { name: "Share a document" });
-  await expect(share.getByRole("combobox", { name: "Share with" })).toHaveValue("Lovelace family");
+  await expect(share.getByRole("combobox", { name: "Share with" })).toHaveText("Lovelace family");
   await share.getByRole("button", { name: "Share", exact: true }).click();
   await expect(row.getByText("Shared in Lovelace family")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -3132,14 +3143,16 @@ test("email: add an account checked against its servers, a draft, a send after a
   const form = page.getByRole("dialog", { name: "Add an account" });
   // The provider list is searched by name or address; what Bragnan cannot use says why.
   const provider = form.getByRole("combobox", { name: "Provider" });
-  await provider.fill("hotmail");
+  await provider.click();
+  const search = page.getByRole("textbox", { name: "Search this list" });
+  await search.fill("hotmail");
   const outlook = page.getByRole("option", { name: /Outlook\.com, Hotmail, Live/ });
   await expect(outlook).toBeDisabled();
   await expect(outlook).toContainText("Sign-in with Microsoft is not set up on this server.");
   await expect(outlook).toContainText("BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID");
-  await provider.fill("tutanota");
+  await search.fill("tutanota");
   await expect(page.getByRole("option", { name: /Tuta/ })).toBeDisabled();
-  await provider.fill("fastmail");
+  await search.fill("fastmail");
   await page.getByRole("option", { name: /Fastmail/ }).click();
   // A preset fills the servers from the provider's documentation and says what it asks first.
   await expect(
@@ -3568,7 +3581,7 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
   await expect(welcome).toBeHidden();
   const plan = page.getByRole("listitem", { name: "ChatGPT plan" });
   await expect(plan).toContainText("ChatGPT account ada@example.org");
-  await expect(plan.getByRole("combobox", { name: "Model" })).toHaveValue(/gpt-test-sol/);
+  await expect(plan.getByRole("combobox", { name: "Model" })).toContainText("gpt-test-sol");
   await expect(plan.getByRole("link", { name: "Manage usage" })).toBeVisible();
   await expect(subs).toContainText("Signed in as ada@example.org");
   await page.mouse.move(0, 0);
@@ -3581,7 +3594,7 @@ test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then
     timeout: 30_000,
   });
   const router = page.getByRole("listitem", { name: "OpenRouter" });
-  await expect(router.getByRole("combobox", { name: "Model" })).toHaveValue(/openrouter\/test-model/);
+  await expect(router.getByRole("combobox", { name: "Model" })).toContainText("openrouter/test-model");
 
   // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
   const disconnect = plan.getByRole("button", { name: "Disconnect" });

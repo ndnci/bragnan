@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Loader, SegmentedControl, Select, TextInput, Tooltip } from "@mantine/core";
+import { Alert, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { IconCopy, IconLogout2, IconPencil, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -27,6 +27,7 @@ import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
 import { WorkspaceForm } from "./WorkspaceForm";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 const ROLES = ["admin", "member", "viewer"] as const;
 const card = "flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4";
@@ -267,7 +268,6 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                 <span className="flex items-center gap-2">
                   {editable ? (
                     <Select
-                      searchable={false}
                       size="xs"
                       w={130}
                       aria-label={t("roleOf", { name: m.display_name })}
@@ -432,7 +432,6 @@ function InviteForm({
         />
         {place && (
           <Select
-            searchable={false}
             label={t("role")}
             value={role}
             data={ROLES.map((r) => ({ value: r, label: t(`roles.${r}`) }))}

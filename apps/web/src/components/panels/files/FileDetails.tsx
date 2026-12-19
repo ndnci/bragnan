@@ -6,7 +6,6 @@ import {
   CopyButton,
   FileButton,
   NumberInput,
-  Select,
   TagsInput,
   TextInput,
   Tooltip,
@@ -48,6 +47,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { folderPaths, formatBytes, previewKind } from "./format";
 import { FileBadges, FileIcon } from "./Rows";
+import { Select } from "../../Select";
 
 /** One file: preview, name, folder and tags, versions and share links. */
 export function FileDetails({
@@ -226,7 +226,6 @@ function Details({
             disabled={!f.can_edit}
             data-reason-shown
             allowDeselect={false}
-            searchable
           />
           <TagsInput
             label={t("fields.tags")}
@@ -552,7 +551,6 @@ function NewLink({
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Select
-          searchable={false}
           label={t("links.expires")}
           data={EXPIRY.map((h) => ({ value: String(h), label: t("links.expiry", { hours: h }) }))}
           value={hours}

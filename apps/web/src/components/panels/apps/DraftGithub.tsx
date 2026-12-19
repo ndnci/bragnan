@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Select, TextInput } from "@mantine/core";
+import { Alert, Button, TextInput } from "@mantine/core";
 import { IconBrandGithub, IconExternalLink, IconUpload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -18,6 +18,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { Card, useNotify } from "../ui";
+import { Select } from "../../Select";
 
 const STATES = { ok: "teal", diverged: "yellow", failed: "red" } as const;
 const ERRORS = ["secrets", "needs_reconnect", "not_connected", "not_configured", "forbidden", "not_found"];

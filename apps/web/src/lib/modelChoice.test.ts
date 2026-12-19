@@ -77,7 +77,7 @@ describe("modelSuggestions", () => {
       ],
       (p) => `${p.label} (${p.kind})`,
     );
-    expect(groups).toEqual([
+    expect(groups.map((g) => ({ ...g, items: g.items.map((o) => o.value) }))).toEqual([
       { group: "Team (openai)", items: ["gpt-big", "gpt-mini"] },
       { group: "Router (openrouter)", items: ["anthropic/claude"] },
     ]);

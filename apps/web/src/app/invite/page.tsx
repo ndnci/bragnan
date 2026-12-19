@@ -1,8 +1,7 @@
 "use client";
 
-import { Alert, Button, Loader, PasswordInput, Select, TextInput } from "@mantine/core";
+import { Alert, Button, Loader, PasswordInput, TextInput } from "@mantine/core";
 import { ApiError, unwrap } from "@bragnan/sdk";
-import { localeNames, locales } from "@bragnan/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -121,10 +120,9 @@ function NewAccount({ token, email }: { token: string; email: string }) {
   const t = useTranslations();
   const router = useRouter();
   const qc = useQueryClient();
-  const currentLocale = useLocale();
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
-  const [locale, setLocale] = useState(currentLocale);
+  const locale = useLocale();
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
   const errs = fieldErrors(error, t);
@@ -181,19 +179,6 @@ function NewAccount({ token, email }: { token: string; email: string }) {
         error={errs.password}
         required
         autoComplete="new-password"
-      />
-      <Select
-        searchable={false}
-        label={t("setup.language")}
-        value={locale}
-        data={locales.map((l) => ({ value: l, label: localeNames[l] }))}
-        onChange={(v) => {
-          if (!v) return;
-          setLocale(v);
-          setLocaleCookie(v);
-          router.refresh();
-        }}
-        allowDeselect={false}
       />
       <Button type="submit" loading={pending} mt="xs">
         {t("invite.create")}

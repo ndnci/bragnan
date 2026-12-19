@@ -6,8 +6,6 @@ import {
   Anchor,
   Button,
   Loader,
-  MultiSelect,
-  Select,
   Slider,
   Switch,
   Textarea,
@@ -51,6 +49,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
+import { MultiSelect, Select } from "../../Select";
 
 type Detail = Schemas["TaskDetail"];
 
@@ -226,7 +225,6 @@ function Fields({
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Select
-            searchable={false}
             size="xs"
             label={t("editor.status")}
             data={STATUSES.map((s) => ({ value: s, label: t(`statuses.${s}`) }))}
@@ -237,7 +235,6 @@ function Fields({
             onChange={(v) => setStatus(v ?? "todo")}
           />
           <Select
-            searchable={false}
             size="xs"
             label={t("editor.priority")}
             data={[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: t(`priorities.${p}`) }))}
@@ -518,7 +515,6 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
           aria-label={t("editor.addDependency")}
           placeholder={t("editor.addDependency")}
           data={options}
-          searchable
           value={null}
           nothingFoundMessage={t("editor.noCandidates")}
           onChange={(v) => v && add.mutate({ id: d.id, depends_on: v }, { onError: notify.error })}

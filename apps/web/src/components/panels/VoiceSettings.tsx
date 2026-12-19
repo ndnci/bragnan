@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
+import { Button, Radio, Slider, Switch, TextInput } from "@mantine/core";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -24,6 +24,7 @@ import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 type Mode = VoiceSettingsDto["mode"];
 type LocalModel = NonNullable<LocalVoice["status"]>["models"][number];

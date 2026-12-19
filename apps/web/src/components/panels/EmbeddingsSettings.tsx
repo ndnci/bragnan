@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Progress, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -29,6 +29,7 @@ import { fieldErrors } from "@/lib/errors";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 type Settings = Schemas["EmbeddingSettingsDto"];
 type Model = Schemas["LocalModelDto"];

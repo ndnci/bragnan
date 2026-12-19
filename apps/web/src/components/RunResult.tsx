@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Popover, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Button, Loader, Popover, SegmentedControl, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
@@ -48,6 +48,8 @@ import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { ScriptReview } from "./panels/automations/Script";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
+import { Select } from "./Select";
+import { useToolTitle } from "@/lib/tools";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
@@ -428,6 +430,7 @@ const OPENABLE = new Set(["task", "automation", "person", "file", "app"]);
 
 function StepLine({ step }: { step: RunStep }) {
   const t = useTranslations("run");
+  const title = useToolTitle()(step.tool, step.title);
   const icon =
     step.status === "succeeded" ? (
       <IconCheck size={14} className="text-ok" aria-hidden="true" />
@@ -442,7 +445,7 @@ function StepLine({ step }: { step: RunStep }) {
     <li className="flex items-start gap-2 text-[13px]">
       <span className="mt-0.5 grid w-3.5 shrink-0 place-items-center">{icon}</span>
       <span className="min-w-0">
-        <span className="font-medium">{step.title}</span>
+        <span className="font-medium">{title}</span>
         <span className="sr-only"> · {t(`stepStatus.${step.status}`)}</span>
         {step.summary && <span className="text-muted"> · {step.summary}</span>}
       </span>
@@ -451,7 +454,7 @@ function StepLine({ step }: { step: RunStep }) {
           size="compact-xs"
           variant="light"
           className="ml-auto shrink-0"
-          aria-label={`${t(`openKind.${step.subject.kind}`)}: ${step.title}`}
+          aria-label={`${t(`openKind.${step.subject.kind}`)}: ${title}`}
           onClick={() => openSubject(step.subject)}
         >
           {t(`openKind.${step.subject.kind}`)}
@@ -467,6 +470,7 @@ function ApprovalCard({ approval, onLive }: { approval: PendingApproval; onLive?
   const handover = onLive !== undefined;
   const tc = useTranslations();
   const decide = useDecideApproval();
+  const title = useToolTitle();
   const [remember, setRemember] = useState<"once" | "day" | "always">("once");
   const answer = (approve: boolean) =>
     decide.mutate(
@@ -490,7 +494,7 @@ function ApprovalCard({ approval, onLive }: { approval: PendingApproval; onLive?
       <div className="flex items-center gap-2">
         <IconShieldQuestion size={18} className="shrink-0 text-accent" aria-hidden="true" />
         <p id={`approval-${approval.id}`} className="m-0 flex-1 text-sm font-medium">
-          {handover ? t("handover.title") : t("title", { action: approval.title })}
+          {handover ? t("handover.title") : t("title", { action: title(approval.tool, approval.title) })}
         </p>
         <InfoBadge
           info={t(`riskInfo.${approval.risk}`)}
@@ -657,7 +661,6 @@ function ChangeTopic({
               size="xs"
               label={t("existing")}
               placeholder={t("pick")}
-              searchable
               data={options}
               value={target}
               onChange={setTarget}

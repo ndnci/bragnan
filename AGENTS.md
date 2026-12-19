@@ -90,10 +90,15 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 6. **Verify library APIs** against official docs/sources before using them; pin versions; record durable decisions as ADRs.
 7. **A checklist item is done only with evidence** (passing test, command output). Failing tests are blockers, never hidden.
 8. **No placeholder UI**: no lorem ipsum, no dead buttons. Unconfigured integrations are shown as disabled with a reason.
-9. **Lists**: a list that can get long (providers, models, people, spaces, folders, calendars…) is a
-   combobox searched by typing. That is the default of every `Select` and `MultiSelect`
-   (`apps/web/src/app/providers.tsx`); only a fixed list of a few options sets `searchable={false}`,
-   which `apps/web/src/lib/lists.test.ts` checks. Models from several providers are grouped by provider.
+9. **Lists**: every list people pick from is the `Select` or `MultiSelect` of
+   `apps/web/src/components/Select.tsx`, never Mantine's (`apps/web/src/lib/lists.test.ts` checks).
+   From seven options on, the list has its own search field, at its top once open; nobody types over
+   what is chosen. An option has an icon, a hint or other words to find it when they help; models
+   from several providers are grouped by provider. Languages and time zones have their own lists
+   (`LanguageSelect`, `TimeZoneSelect`).
+10. **Tools**: the name people read for an agent tool is in the catalogs (`tools.names`). A new tool
+    needs one in every language, the English one equal to its Rust title
+    (`crates/agent/tests/tool_names.rs`), and a subject in `apps/web/src/lib/tools.ts`.
 
 ## Disk space
 

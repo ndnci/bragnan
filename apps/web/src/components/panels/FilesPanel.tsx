@@ -8,7 +8,6 @@ import {
   FileButton,
   Progress,
   SegmentedControl,
-  Select,
   TextInput,
   Tooltip,
 } from "@mantine/core";
@@ -52,6 +51,7 @@ import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 type View = "all" | "favorites" | "trash" | "sorting";
 
@@ -290,12 +290,13 @@ function Sources({ drives }: { drives: Drive[] }) {
         value={current?.id ?? "bragnan"}
         onChange={(v) => setSource(v && v !== "bragnan" ? v : null)}
         data={[
-          { value: "bragnan", label: t("bragnan") },
-          ...drives.map((d) => ({ value: d.id, label: d.label })),
+          { value: "bragnan", label: t("bragnan"), icon: <IconFolder size={14} aria-hidden="true" /> },
+          ...drives.map((d) => ({
+            value: d.id,
+            label: d.label,
+            icon: <DriveIcon kind={d.kind} size={14} />,
+          })),
         ]}
-        leftSection={
-          current ? <DriveIcon kind={current.kind} size={14} /> : <IconFolder size={14} aria-hidden="true" />
-        }
       />
       <Button
         size="xs"

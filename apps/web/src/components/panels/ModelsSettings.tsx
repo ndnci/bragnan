@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconExternalLink, IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import { ApiError, type Schemas } from "@bragnan/sdk";
@@ -27,6 +27,7 @@ import { ProfileSettings } from "./ProfileSettings";
 import { ProviderSharing } from "./ProviderSharing";
 import { Subscriptions } from "./Subscriptions";
 import { PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 type Provider = Schemas["ProviderDto"];
 type CatalogEntry = Schemas["CatalogEntryDto"];
@@ -335,7 +336,6 @@ function ProviderCard({
                 placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
                 data={modelOptions}
                 value={p.default_model ?? null}
-                searchable
                 disabled={modelOptions.length === 0}
                 onChange={(v) => v && patch({ default_model: v })}
               />

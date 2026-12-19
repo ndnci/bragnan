@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion, Alert, Button, FileButton, Switch, TagsInput, TextInput, Textarea } from "@mantine/core";
+import { Accordion, Alert, Button, FileButton, Switch, TextInput, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconPlus, IconUpload } from "@tabler/icons-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -17,6 +17,9 @@ import {
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { usePanelPage } from "@/lib/scrollMemory";
+import { useTools } from "@/lib/api";
+import { useToolOptions } from "@/lib/tools";
+import { MultiSelect } from "../../Select";
 
 /**
  * Skills (PL-006): procedures the agent follows. They grant nothing; a skill folder's scripts run
@@ -156,6 +159,8 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
   const [description, setDescription] = useState(skill?.description ?? "");
   const [instructions, setInstructions] = useState(skill?.instructions ?? "");
   const [tools, setTools] = useState<string[]>(skill?.tools ?? []);
+  const known = useTools();
+  const toolOptions = useToolOptions(known.data?.tools ?? [], tools);
   const body = { name, description, instructions, tools };
   const origin = (skill?.origin ?? {}) as Record<string, string | undefined>;
   const skippedRaw = (skill?.origin as { skipped?: unknown } | undefined)?.skipped;
@@ -227,11 +232,13 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
           maxLength={500}
           onChange={(e) => setDescription(e.currentTarget.value)}
         />
-        <TagsInput
+        <MultiSelect
           label={t("fields.tools")}
           description={t("fields.toolsHint")}
+          placeholder={t("fields.toolsPick")}
+          data={toolOptions}
           value={tools}
-          maxTags={20}
+          maxValues={20}
           onChange={setTools}
         />
         <Textarea

@@ -1,10 +1,11 @@
 "use client";
 
-import { Anchor, Select } from "@mantine/core";
+import { Anchor } from "@mantine/core";
 import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMe, useOAuthProviders } from "@/lib/api";
 import { OTHER, findProvider, mailProviders, matchesProvider, type MailProvider } from "@/lib/mailProviders";
+import { Select } from "../Select";
 
 /** A provider's mark in a 20 px tile, its first letter when there is no mark, an envelope for another server. */
 export function ProviderLogo({ provider, size = 20 }: { provider?: MailProvider; size?: number }) {
@@ -60,45 +61,36 @@ export function ProviderSelect({ value, onChange }: { value: string; onChange: (
   const off = (p: MailProvider) =>
     p.kind === "unsupported" ? t(`unsupported.${p.id}`) : p.kind === "oauth" ? oauthOff(p.oauth) : null;
   const data = [
-    ...mailProviders.map((p) => ({ value: p.id, label: p.name, disabled: off(p) !== null })),
-    { value: OTHER, label: t("otherProvider") },
+    ...mailProviders.map((p) => ({
+      value: p.id,
+      label: p.name,
+      icon: <ProviderLogo provider={p} />,
+      hint: off(p) ?? domains(p),
+      disabled: off(p) !== null,
+    })),
+    {
+      value: OTHER,
+      label: t("otherProvider"),
+      icon: <ProviderLogo />,
+      hint: t("otherProviderHint"),
+      always: true,
+    },
   ];
   return (
     <Select
       label={t("provider")}
       description={t("providerHint")}
       placeholder={t("providerSearch")}
-      searchable
       allowDeselect={false}
       value={value || null}
       data={data}
-      maxDropdownHeight={320}
       // Below the field, even on a phone: above it, the list would hide what is being typed.
       comboboxProps={{ middlewares: { flip: false, shift: false } }}
-      // An entry that is off stays readable: its reason is the point of showing it.
-      styles={{ option: { opacity: 1 } }}
       leftSection={<ProviderLogo provider={findProvider(value)} />}
-      filter={({ options, search }) =>
-        options.filter((o) => {
-          if (!("value" in o) || o.value === OTHER) return true;
-          const p = findProvider(o.value);
-          return p ? matchesProvider(p, search) : false;
-        })
-      }
-      renderOption={({ option }) => {
-        const p = findProvider(option.value);
-        const said = p ? (off(p) ?? domains(p)) : t("otherProviderHint");
-        return (
-          <div className="flex min-w-0 items-start gap-2.5 py-0.5">
-            <ProviderLogo provider={p} />
-            <div className="min-w-0">
-              <div className={`text-[13px] leading-5 ${option.disabled ? "text-muted" : ""}`}>
-                {option.label}
-              </div>
-              {said && <div className="text-[11px] leading-4 text-muted">{said}</div>}
-            </div>
-          </div>
-        );
+      // "me@gmail.com" finds Gmail.
+      filter={(o, search) => {
+        const p = findProvider(o.value);
+        return p ? matchesProvider(p, search) : false;
       }}
       onChange={(v) => v && onChange(v)}
     />
