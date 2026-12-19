@@ -1,3 +1,4 @@
+// Sample dates in other languages, on purpose. cspell:ignore décembre
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { missingFormats } from "./browser-formats";
 

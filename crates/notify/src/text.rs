@@ -1,3 +1,4 @@
+// A sample in French, on purpose. cspell:ignore attente vous
 //! The few texts the server writes itself (emails, birthday reminders, the test notification), in
 //! the languages of the interface. Everything else is localized by the clients.
 

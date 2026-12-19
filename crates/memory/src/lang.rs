@@ -228,6 +228,9 @@ mod tests {
             assert_eq!(detect(text), Some(lang), "{text}");
         }
         // A name in another script does not change the language of the sentence around it.
-        assert_eq!(detect("My sister lives in Москва and she is a doctor"), Some("en"));
+        assert_eq!(
+            detect("My sister lives in Москва and she is a doctor"),
+            Some("en")
+        );
     }
 }
