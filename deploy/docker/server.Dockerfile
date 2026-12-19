@@ -65,15 +65,16 @@ RUN cargo chef prepare --recipe-path /recipe.json
 FROM chef AS build
 ARG FEATURES="local-embeddings"
 COPY --from=recipe /recipe.json /recipe.json
-# The same four builds as below: each one enables its own features of the shared dependencies.
+# The same three builds as below. The worker and the CLI share theirs: they have the same features,
+# so Bragnan's crates are compiled once for both. The API and the sandbox controller stay apart, to
+# carry only what they use.
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \
-    worker_features=""; cli_features=""; \
-    if [ -n "$FEATURES" ]; then worker_features="--features bragnan-worker/$FEATURES"; cli_features="--features bragnan-cli/$FEATURES"; fi; \
+    features=""; \
+    if [ -n "$FEATURES" ]; then features="--features bragnan-worker/$FEATURES,bragnan-cli/$FEATURES"; fi; \
     cook() { cargo chef cook --release --locked --recipe-path /recipe.json "$@"; }; \
     cook -p bragnan-api; \
-    cook -p bragnan-worker $worker_features; \
-    cook -p bragnan-cli $cli_features; \
+    cook -p bragnan-worker -p bragnan-cli $features; \
     cook -p bragnan-sandbox
 # The JavaScript app runtime is a workspace of its own, built by crates/apps/build.rs in this folder.
 COPY runtimes/js/ runtimes/js/
@@ -91,11 +92,10 @@ ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \
-    worker_features=""; cli_features=""; \
-    if [ -n "$FEATURES" ]; then worker_features="--features bragnan-worker/$FEATURES"; cli_features="--features bragnan-cli/$FEATURES"; fi; \
+    features=""; \
+    if [ -n "$FEATURES" ]; then features="--features bragnan-worker/$FEATURES,bragnan-cli/$FEATURES"; fi; \
     cargo build --release --locked -p bragnan-api; \
-    cargo build --release --locked -p bragnan-worker $worker_features; \
-    cargo build --release --locked -p bragnan-cli $cli_features; \
+    cargo build --release --locked -p bragnan-worker -p bragnan-cli $features; \
     cargo build --release --locked -p bragnan-sandbox; \
     mkdir -p /out; \
     cp target/release/bragnan-api target/release/bragnan-worker target/release/bragnan \

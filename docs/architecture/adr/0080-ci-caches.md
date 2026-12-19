@@ -27,13 +27,17 @@ diverge at every merge.
   than a day, so the package keeps about one cache per image and architecture.
 - **The server image compiles its dependencies in a layer of their own** with `cargo-chef` (the
   official release, pinned by version and checksum), with the same release profile as the published
-  image. The layer changes with the manifests, the lock file or the toolchain. Build arguments that
-  differ between `main` and pull requests are declared after it.
+  image. The worker and the CLI, which have the same features, are compiled together; the API and
+  the sandbox controller keep their own build, without the local models. The layer changes with the
+  manifests, the lock file or the toolchain. Build arguments that differ between `main` and pull
+  requests are declared after it.
 
 ## Consequences
+- Measured on four cores: 1092 s to compile the server image's programs from nothing, 621 s with the
+  dependencies ready. The rest is Bragnan's own crates and the link-time optimization.
 - The first build after a dependency or toolchain change compiles everything again.
-- The four `cargo chef cook` commands of `deploy/docker/server.Dockerfile` must keep the same
-  packages and features as its four `cargo build` commands, or the layer stops being reused.
+- The three `cargo chef cook` commands of `deploy/docker/server.Dockerfile` must keep the same
+  packages and features as its three `cargo build` commands, or the layer stops being reused.
 - Building the server image again on a workstation reuses the dependencies, but compiles all of
   Bragnan's crates: the build no longer keeps a `target` folder in a Docker cache mount.
 - The image scan of a pull request runs only when an image definition or a lock file changes.
