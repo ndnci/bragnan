@@ -189,7 +189,8 @@
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
-    "unavailableBody": "Questo modulo fa parte di Bragnan ed è in fase di implementazione. Niente qui è simulato."
+    "unavailableBody": "Questo modulo fa parte di Bragnan ed è in fase di implementazione. Niente qui è simulato.",
+    "backTo": "Torna a {screen}"
   },
   "setup": {
     "title": "Benvenuto in Bragnan",
@@ -6287,5 +6288,10 @@
       "update_task": "Modifica una delle tue attività: titolo, note, stato, priorità, data, avanzamento o elenco. Un’attività che ne aspetta altre non può essere completata prima di loro.",
       "use_skill": "Legge una delle competenze che hai approvato, con i suoi file di riferimento, prima di seguirla. I suoi programmi girano a parte, con la tua approvazione."
     }
+  },
+  "notFound": {
+    "title": "Questa pagina non esiste",
+    "body": "Forse l’indirizzo è scritto male, o quello che mostrava è stato eliminato.",
+    "home": "Apri Bragnan"
   }
 }

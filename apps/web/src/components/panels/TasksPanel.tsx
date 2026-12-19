@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateTask, useTaskLists, useTasks, type TaskQuery } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
+import { type RouteOf } from "@/lib/routes";
 import { SubmitButton } from "../Explain";
 import { Board } from "./tasks/Board";
 import { Calendar } from "./tasks/Calendar";
@@ -22,14 +23,20 @@ type View = "list" | "board" | "calendar";
 /** Tasks (T-001): inbox, lists and projects, list, board and calendar views, agent proposals. */
 export default function TasksPanel() {
   const t = useTranslations("tasks");
-  const [place, setPlace] = useState<string>("all");
-  const [view, setView] = useState<View>("list");
+  // What is shown is in the address: an open task, or a list in one of its views.
+  const at = usePanelRoute("tasks");
+  const go = useUi((s) => s.go);
+  const selected = at.task;
+  // An open task is shown above the list it was opened from.
+  const [from, setFrom] = useState<RouteOf<"tasks">>({ panel: "tasks" });
+  if (!selected && from !== at) setFrom(at);
+  const { list, view = "list" } = selected ? from : at;
+  const place = list ?? "all";
+  const show = (to: { list?: string; view?: View }) => go({ panel: "tasks", list, view, ...to });
+  const setSelected = (task: string | null) => go(task ? { panel: "tasks", task } : from);
   const [q, setQ] = useState("");
   const [showDone, setShowDone] = useState(false);
   const [managing, setManaging] = useState(false);
-  // The open task lives in the store so a notification can open it.
-  const selected = useUi((s) => s.focusTask);
-  const setSelected = useUi((s) => s.setFocusTask);
   // An open task is shown above the list: its own page.
   usePanelPage(1, selected ?? `${place}/${view}`);
   const lists = useTaskLists();
@@ -65,7 +72,7 @@ export default function TasksPanel() {
           data={listOptions}
           value={place}
           allowDeselect={false}
-          onChange={(v) => setPlace(v ?? "all")}
+          onChange={(v) => show({ list: v && v !== "all" ? v : undefined })}
         />
         <TextInput
           className="min-w-0 flex-1"
@@ -79,7 +86,7 @@ export default function TasksPanel() {
           data-views
           size="xs"
           value={view}
-          onChange={(v) => setView(v as View)}
+          onChange={(v) => show({ view: v as View })}
           aria-label={t("view")}
           data={[
             {

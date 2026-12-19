@@ -7,6 +7,12 @@ its Conventional Commits.
 ## Unreleased
 
 ### The interface
+- **Every screen has its own address**: `/admin/domains`, `/account/voice`, `/memory/graph`, a task, a
+  file, a folder of a drive. Reloading, the browser's back button and a shared link come to the same
+  place, also after signing in. An address that does not exist says so.
+- **A button that leads to another screen now leaves a way back** in the window's title.
+- Emails and notifications about a setting, a person or an app draft open it, instead of the home
+  page. Links already sent still work.
 - **Administration is in groups**, like My Bragnan: people and rules, intelligence, integrations,
   domains and email, server.
 - **Every button that is only an icon says what it does** on hover, with the keyboard or by touch, and

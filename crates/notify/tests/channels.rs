@@ -154,7 +154,7 @@ async fn email_quiet_hours_read_skip_grouping_and_digest() {
     {
         let sent = mailer.sent.lock().unwrap();
         assert_eq!(sent[0].subject, "Appeler maman");
-        assert!(sent[0].text.contains("Ouvrir Bragnan : https://b.example/?task="));
+        assert!(sent[0].text.contains("Ouvrir Bragnan : https://b.example/tasks/"));
     }
     assert_eq!(
         statuses(&db, n1).await,
@@ -541,7 +541,7 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
         let t = tg["text"].as_str().unwrap();
         // Under its subject's name, in bold (this bot has no topics).
         assert!(
-            t.starts_with("Reminders\nCall mum\n\nDue today\n\nhttps://b.example/?task="),
+            t.starts_with("Reminders\nCall mum\n\nDue today\n\nhttps://b.example/tasks/"),
             "{t}"
         );
         assert_eq!(

@@ -1,12 +1,13 @@
 "use client";
 
-import { Modal } from "@mantine/core";
-import { IconTools } from "@tabler/icons-react";
+import { ActionIcon, Modal, Tooltip } from "@mantine/core";
+import { IconArrowLeft, IconTools } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useGuide } from "@/lib/guide";
 import { menuItems } from "@/lib/menu";
 import { usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
+import { routeOf } from "@/lib/routes";
 import { useUi, type PanelId } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
@@ -45,7 +46,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
 export function PanelHost() {
   const t = useTranslations();
   const open = useUi((s) => s.panel !== null);
-  const panel = useUi((s) => s.panel ?? s.lastPanel);
+  const panel = useUi((s) => s.panel ?? s.shown?.panel);
   const close = useUi((s) => s.closePanel);
   const formOpen = useFormOpen();
   // The guide shows places inside panels: the keyboard is its own meanwhile.
@@ -66,6 +67,7 @@ export function PanelHost() {
       title={
         panel && (
           <div className="flex items-center gap-3">
+            <Back />
             {Icon && (
               <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface text-accent">
                 <Icon size={20} stroke={1.55} aria-hidden="true" />
@@ -91,6 +93,23 @@ export function PanelHost() {
       {panel && <PanelScroll panel={panel} resume={!guided} />}
       {Body ? <Body /> : <Unavailable />}
     </Modal>
+  );
+}
+
+/** Back to the screen this one was opened from, when a button of that screen led here. */
+function Back() {
+  const t = useTranslations();
+  const from = useUi((s) => s.trail?.from);
+  const goBack = useUi((s) => s.goBack);
+  const panel = from ? routeOf(from)?.panel : null;
+  if (!panel) return null;
+  const label = t("panel.backTo", { screen: t(`menu.items.${panel}.label`) });
+  return (
+    <Tooltip label={label}>
+      <ActionIcon variant="subtle" color="gray" size="lg" aria-label={label} onClick={goBack}>
+        <IconArrowLeft size={20} stroke={1.7} aria-hidden="true" />
+      </ActionIcon>
+    </Tooltip>
   );
 }
 

@@ -46,7 +46,7 @@ import {
   type SubjectDelivery,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { openSubject, useUi } from "@/lib/store";
+import { openSubject, useUi, useInboxRoute } from "@/lib/store";
 import {
   defaultReminderTime,
   digestHours,
@@ -91,10 +91,14 @@ function SubjectIcon({ subject }: { subject: Subject }) {
  */
 export function Inbox() {
   const t = useTranslations("inbox");
-  const open = useUi((s) => s.inboxOpen);
+  const at = useInboxRoute();
+  const open = at !== false;
+  // Its content stays while it closes.
+  const [last, setLast] = useState(at);
+  if (open && last !== at) setLast(at);
+  const subject = typeof last === "string" ? last : null;
   const setOpen = useUi((s) => s.setInboxOpen);
-  const subject = useUi((s) => s.inboxSubject);
-  const setSubject = useUi((s) => s.setInboxSubject);
+  const setSubject = useUi((s) => s.openInboxSubject);
   const formOpen = useFormOpen();
   const count = useInboxCount();
   const unread = (count.data?.unread ?? 0) + (count.data?.pending_approvals ?? 0);

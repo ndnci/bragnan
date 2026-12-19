@@ -300,7 +300,10 @@ async fn a_chatgpt_plan_is_signed_in_used_renewed_and_disconnected() {
     let answer = stand.consent(&url).await;
     assert!(answer["client_id"].starts_with("oaiapp_"));
     let landed = come_back(ada, &answer).await;
-    assert_eq!(landed, "http://localhost:3000/#models=welcome&provider=chatgpt");
+    assert_eq!(
+        landed,
+        "http://localhost:3000/account/models#models=welcome&provider=chatgpt"
+    );
     // The same answer cannot be used twice.
     assert_eq!(outcome(&come_back(ada, &answer).await), "expired");
 
@@ -626,7 +629,7 @@ async fn openrouter_connects_in_one_click_and_the_key_is_sealed() {
     assert_eq!(outcome(&bob.visit(&uri).await), "expired");
     assert_eq!(
         ada.visit(&uri).await,
-        "http://localhost:3000/#models=connected&provider=openrouter"
+        "http://localhost:3000/account/models#models=connected&provider=openrouter"
     );
     assert_eq!(outcome(&ada.visit(&uri).await), "expired");
 

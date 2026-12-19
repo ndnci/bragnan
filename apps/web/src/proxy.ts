@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { hostName, mainFor, redirectTarget } from "@/lib/hostRedirect";
+import { oldLink } from "@/lib/oldLinks";
 
 const apiUrl = process.env.BRAGNAN_API_URL ?? "http://127.0.0.1:8080";
 
@@ -22,6 +23,9 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(target, status);
     }
   }
+  // A link from before screens had their own address (ADR-0081).
+  const old = oldLink(request.nextUrl.pathname, request.nextUrl.searchParams);
+  if (old) return new NextResponse(null, { status: 307, headers: { location: old } });
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";
   const csp = [
@@ -45,6 +49,8 @@ export async function proxy(request: NextRequest) {
 
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
+  // Which address was asked for: a layout is not told, and signing in comes back to it.
+  headers.set("x-bragnan-path", request.nextUrl.pathname + request.nextUrl.search);
   headers.set("content-security-policy", csp);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("content-security-policy", csp);

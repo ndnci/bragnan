@@ -125,6 +125,9 @@ pub struct CallbackQuery {
     pub error: Option<String>,
 }
 
+/// Where an account is linked to the provider: My Bragnan → Security.
+const SECURITY: &str = "/account/security";
+
 /// Where the provider sends the browser back. Always answers with a redirect into the web app;
 /// the outcome travels in the URL fragment, which never reaches a server.
 #[utoipa::path(get, operation_id = "oidcCallback", path = "/api/v1/auth/oidc/callback", tag = "auth",
@@ -140,7 +143,7 @@ pub async fn callback(
     let binding = jar.get(BINDING_COOKIE).map(|c| c.value().to_owned());
     let jar = jar.remove(Cookie::build(BINDING_COOKIE).path(BINDING_PATH).build());
     let fail = |jar: CookieJar, what: &str| {
-        let page = if signed_in_before { "/" } else { "/login" };
+        let page = if signed_in_before { SECURITY } else { "/login" };
         (jar, Redirect::to(&format!("{base}{page}#oidc={what}"))).into_response()
     };
     let (Some(p), Some(st), Some(code), None) = (state.oidc.as_deref(), q.state, q.code, q.error) else {
@@ -177,7 +180,9 @@ pub async fn callback(
             Redirect::to(&format!("{base}/login#challenge={}", challenge.expose())),
         )
             .into_response(),
-        Ok(oidc::Completed::Linked) => (jar, Redirect::to(&format!("{base}/#oidc=linked"))).into_response(),
+        Ok(oidc::Completed::Linked) => {
+            (jar, Redirect::to(&format!("{base}{SECURITY}#oidc=linked"))).into_response()
+        }
         Ok(oidc::Completed::NoAccount) => {
             (jar, Redirect::to(&format!("{base}/login#oidc=no_account"))).into_response()
         }

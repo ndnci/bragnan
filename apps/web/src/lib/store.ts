@@ -2,7 +2,20 @@
 
 import type { NextModel } from "./modelChoice";
 import { create } from "zustand";
-import { panelOfSection } from "./settingsTabs";
+import { leave, written, type Trail } from "./history";
+import {
+  firstSection,
+  HOME,
+  PANELS,
+  pathOf,
+  routeOfPanel,
+  type HomeRoute,
+  type PanelId,
+  type PanelRoute,
+  type Route,
+  type RouteOf,
+} from "./routes";
+import { panelOfSection, settingsTabs } from "./settingsTabs";
 
 /** Perceptible states of the presence sphere (spec §5). */
 export type PresenceState =
@@ -20,52 +33,40 @@ export type PresenceState =
   /** No model is connected: it cannot answer yet (shown at rest, never in the demo). */
   | "unconfigured";
 
-export type PanelId =
-  | "activity"
-  | "files"
-  | "memory"
-  | "vault"
-  | "tasks"
-  | "calendar"
-  | "automations"
-  | "stats"
-  | "apps"
-  | "skills"
-  | "health"
-  // Two spaces: what is yours, and what applies to everyone on the instance.
-  | "account"
-  | "admin";
+export type { PanelId } from "./routes";
+
+/** A request shown on the presence screen, as far as it is known before asking the API. */
+export interface ShownRequest {
+  id: string;
+  question: string;
+  conversationId: string;
+  files?: string[];
+  /** Sent from here just now: its answer may be read aloud. */
+  fresh?: boolean;
+}
 
 interface UiState {
   presence: PresenceState;
   menuOpen: boolean;
+  /** What the address bar says is on screen. Changed through `go` alone, which writes both. */
+  route: Route;
+  /** Where the presence screen was left: closing a panel goes back there. */
+  home: HomeRoute;
+  /** Last opened panel, kept while the window plays its exit transition. */
+  shown: PanelRoute | null;
+  /** The screen this one was opened from, when it was another one. */
+  trail: Trail | null;
+  /** The open panel (`route.panel`). */
   panel: PanelId | null;
-  /** Last opened panel, kept while the modal plays its exit transition (title stays labelled). */
-  lastPanel: PanelId | null;
-  /** The task open in the Tasks panel (set from a notification too). */
-  focusTask: string | null;
-  /** The person to show in the Memory panel (from a birthday notification). */
-  focusPerson: string | null;
-  /** The section to show when My Bragnan or Administration opens. */
-  settingsTab: string | null;
-  /** The automation open in the Automations panel (set from a notification too). */
-  focusAutomation: string | null;
-  /** A file to show in the Files panel (from a notification). */
-  focusFile: string | null;
-  /** What the Files panel shows: Bragnan's files (null) or a connected drive (its id). */
-  fileSource: string | null;
-  setFileSource: (id: string | null) => void;
+  /** Shows a place and writes its address; `replace` when going back should not return here. */
+  go: (route: Route, how?: { replace?: boolean }) => void;
+  /** Takes what the address bar says, after the browser moved by itself. */
+  arrive: (route: Route, trail: Trail | null) => void;
+  /** Goes back to the screen this one was opened from. */
+  goBack: () => void;
   /** Opens Files on a connected drive. */
   openDrive: (id: string) => void;
-  /** How My Bragnan → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
-  importMethod: "archive" | "ssh";
-  setImportMethod: (method: "archive" | "ssh") => void;
-  /** The Vault opens on its payments (back from allowing a card issuer, ADR-0079). */
-  vaultPayments: boolean;
   openVaultPayments: () => void;
-  setVaultPayments: (open: boolean) => void;
-  /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
-  focusApp: string | null;
   /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
   listenRequest: number;
   requestListen: () => void;
@@ -74,36 +75,23 @@ interface UiState {
   openPanel: (id: PanelId) => void;
   closePanel: () => void;
   openTask: (id: string) => void;
-  setFocusTask: (id: string | null) => void;
   openPerson: (id: string) => void;
-  setFocusPerson: (id: string | null) => void;
   openSettings: (tab: string) => void;
   openAutomation: (id: string) => void;
-  setFocusAutomation: (id: string | null) => void;
   openFile: (id: string) => void;
-  setFocusFile: (id: string | null) => void;
   openApp: (id: string) => void;
-  setFocusApp: (id: string | null) => void;
-  /** An app draft (written by the assistant) to open over Apps. */
-  focusDraft: string | null;
   openDraft: (id: string) => void;
-  setFocusDraft: (id: string | null) => void;
-  /** A past request to show on the presence screen (from the search). */
-  focusRequest: { id: string; question: string; conversationId: string } | null;
-  openRequest: (r: { id: string; question: string; conversationId: string }) => void;
-  setFocusRequest: (r: null) => void;
+  /** What is known of the request on the presence screen (`home.request`). */
+  request: ShownRequest | null;
+  openRequest: (r: ShownRequest) => void;
   /** Words to search in Memory when it opens (from the search). */
   memoryQuery: string | null;
   openMemorySearch: (q: string) => void;
   setMemoryQuery: (q: null) => void;
-  /** The notification inbox in the header (opened from the sphere's approval badge too). */
-  inboxOpen: boolean;
+  /** Opens the notification inbox in the header, or closes it (`home.inbox`). */
   setInboxOpen: (open: boolean) => void;
-  /** The subject open in the inbox (ADR-0068); none: the list of subjects. */
-  inboxSubject: string | null;
-  setInboxSubject: (id: string | null) => void;
-  /** Opens the inbox at a subject (from a link or a push). */
-  openInboxSubject: (id: string) => void;
+  /** Opens the inbox at a subject (ADR-0068), or goes back to the list of subjects. */
+  openInboxSubject: (id: string | null) => void;
   /** The menu of the avatar. */
   avatarOpen: boolean;
   setAvatarOpen: (open: boolean) => void;
@@ -134,34 +122,49 @@ interface UiState {
   setOnboardingOpen: (open: boolean) => void;
 }
 
-export const useUi = create<UiState>((set) => ({
+/** What a route puts on screen. */
+function onScreen(route: Route, trail: Trail | null) {
+  return route.panel === null
+    ? // The inbox lies over the presence screen: what is under it stays.
+      { route, trail, panel: null, menuOpen: false, ...(route.inbox ? {} : { home: route }) }
+    : { route, trail, panel: route.panel, shown: route, menuOpen: false };
+}
+
+/** What nobody signed in yet sees: nothing of the person before. */
+export const CLOSED = { route: HOME, home: HOME, shown: null, trail: null, panel: null, request: null };
+
+export const useUi = create<UiState>((set, get) => ({
   presence: "idle",
   menuOpen: false,
-  panel: null,
-  lastPanel: null,
-  focusTask: null,
-  focusPerson: null,
-  settingsTab: null,
-  focusAutomation: null,
-  focusFile: null,
-  fileSource: null,
-  setFileSource: (fileSource) => set({ fileSource }),
-  openDrive: (fileSource) =>
-    set({ panel: "files", lastPanel: "files", menuOpen: false, focusFile: null, fileSource }),
-  importMethod: "archive",
-  setImportMethod: (importMethod) => set({ importMethod }),
-  focusApp: null,
-  focusDraft: null,
-  focusRequest: null,
+  ...CLOSED,
+  go: (route, how) => {
+    const { route: from, trail } = get();
+    set(onScreen(route, written(from, route, trail, how?.replace ?? false)));
+  },
+  arrive: (route, trail) => {
+    // The menu stays open when the place did not change.
+    if (pathOf(route) === pathOf(get().route)) set({ trail });
+    else set(onScreen(route, trail));
+  },
+  goBack: () => {
+    const { trail } = get();
+    if (trail) leave(trail);
+  },
+  openDrive: (drive) => get().go({ panel: "files", drive }),
+  openVaultPayments: () => get().go({ panel: "vault", view: "payments" }),
   memoryQuery: null,
-  inboxOpen: false,
-  inboxSubject: null,
   avatarOpen: false,
   composerDraft: null,
-  draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
+  draftRequest: (composerDraft) => {
+    get().closePanel();
+    set({ composerDraft, menuOpen: false });
+  },
   setComposerDraft: (composerDraft) => set({ composerDraft }),
   automationTemplates: false,
-  openAutomationTemplates: () => set({ automationTemplates: true, panel: null, menuOpen: false }),
+  openAutomationTemplates: () => {
+    get().closePanel();
+    set({ automationTemplates: true, menuOpen: false });
+  },
   setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
   nextModel: null,
   setNextModel: (nextModel) => set({ nextModel }),
@@ -169,71 +172,65 @@ export const useUi = create<UiState>((set) => ({
   setModelPicker: (modelPicker) => set({ modelPicker }),
   onboardingOpen: false,
   addProviderOpen: false,
-  vaultPayments: false,
-  openVaultPayments: () => set({ panel: "vault", lastPanel: "vault", menuOpen: false, vaultPayments: true }),
-  setVaultPayments: (vaultPayments) => set({ vaultPayments }),
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
-  // Opened from the menu: no focused person or preselected tab.
-  openPanel: (panel) =>
-    set({
-      panel,
-      lastPanel: panel,
-      menuOpen: false,
-      focusPerson: null,
-      settingsTab: null,
-      focusAutomation: null,
-      focusFile: null,
-      focusApp: null,
-      focusDraft: null,
-    }),
-  closePanel: () => set({ panel: null }),
-  openTask: (focusTask) => set({ panel: "tasks", lastPanel: "tasks", menuOpen: false, focusTask }),
-  setFocusTask: (focusTask) => set({ focusTask }),
-  openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
-  setFocusPerson: (focusPerson) => set({ focusPerson }),
-  // Opens a section wherever it lives (My Bragnan or Administration).
-  openSettings: (settingsTab) => {
-    const panel = panelOfSection(settingsTab);
-    set({ panel, lastPanel: panel, menuOpen: false, settingsTab });
+  openPanel: (panel) => get().go(routeOfPanel(panel)),
+  closePanel: () => {
+    if (get().panel) get().go(get().home);
   },
-  openAutomation: (focusAutomation) =>
-    set({ panel: "automations", lastPanel: "automations", menuOpen: false, focusAutomation }),
-  setFocusAutomation: (focusAutomation) => set({ focusAutomation }),
-  openFile: (focusFile) => set({ panel: "files", lastPanel: "files", menuOpen: false, focusFile }),
-  setFocusFile: (focusFile) => set({ focusFile }),
-  openApp: (focusApp) => set({ panel: "apps", lastPanel: "apps", menuOpen: false, focusApp }),
-  setFocusApp: (focusApp) => set({ focusApp }),
-  openDraft: (focusDraft) =>
-    set({
-      panel: "apps",
-      lastPanel: "apps",
-      menuOpen: false,
-      focusApp: null,
-      focusDraft,
-    }),
-  setFocusDraft: (focusDraft) => set({ focusDraft }),
-  // The presence screen is behind every panel: close them to show the request.
-  openRequest: (focusRequest) => set({ panel: null, menuOpen: false, focusRequest }),
-  setFocusRequest: (focusRequest) => set({ focusRequest }),
-  openMemorySearch: (memoryQuery) =>
-    set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
+  openTask: (task) => get().go({ panel: "tasks", task }),
+  openPerson: (id) => get().go({ panel: "memory", tab: "people", id }),
+  // Opens a section wherever it lives (My Bragnan or Administration).
+  openSettings: (section) => {
+    const panel = panelOfSection(section);
+    const known = settingsTabs.some((t) => t.id === section);
+    get().go({ panel, section: known ? section : firstSection(panel) });
+  },
+  openAutomation: (automation) => get().go({ panel: "automations", automation }),
+  openFile: (file) => get().go({ panel: "files", file }),
+  openApp: (app) => get().go({ panel: "apps", app }),
+  openDraft: (draft) => get().go({ panel: "apps", draft }),
+  // The presence screen is behind every panel: they close to show the request.
+  openRequest: (request) => {
+    set({ request });
+    get().go({ panel: null, request: request.id });
+  },
+  openMemorySearch: (memoryQuery) => {
+    set({ memoryQuery });
+    get().go({ panel: "memory" });
+  },
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
-  // Closing the inbox goes back to the list of subjects: the next opening starts there.
-  setInboxOpen: (inboxOpen) => set(inboxOpen ? { inboxOpen } : { inboxOpen, inboxSubject: null }),
-  setInboxSubject: (inboxSubject) => set({ inboxSubject }),
-  openInboxSubject: (inboxSubject) => set({ inboxSubject, inboxOpen: true, menuOpen: false }),
+  setInboxOpen: (open) => {
+    const { route, home, go } = get();
+    const isOpen = route.panel === null && !!route.inbox;
+    if (open !== isOpen) go(open ? { panel: null, inbox: true } : home);
+  },
+  openInboxSubject: (id) => get().go({ panel: null, inbox: id ?? true }),
   setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
   setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
   setAddProviderOpen: (addProviderOpen) => set({ addProviderOpen }),
   connectModel: (admin) => {
-    const settingsTab = admin ? "providers" : "models";
-    const panel = panelOfSection(settingsTab);
-    set({ panel, lastPanel: panel, menuOpen: false, settingsTab, addProviderOpen: true });
+    get().openSettings(admin ? "providers" : "models");
+    set({ addProviderOpen: true });
   },
 }));
+
+const REST = Object.fromEntries(PANELS.map((panel) => [panel, routeOfPanel(panel)])) as unknown as Record<
+  PanelId,
+  PanelRoute
+>;
+
+/** What a panel shows: its part of the address, kept while its window closes. */
+export function usePanelRoute<P extends PanelId>(panel: P): RouteOf<P> {
+  return useUi((s) => (s.shown?.panel === panel ? s.shown : REST[panel])) as RouteOf<P>;
+}
+
+/** The inbox: closed (false), open on its list (true), or on a subject (its id). */
+export function useInboxRoute(): boolean | string {
+  return useUi((s) => (s.route.panel === null && s.route.inbox) || false);
+}
 
 /** Opens what a notification is about. Returns whether it knew the subject. */
 export function openSubject(

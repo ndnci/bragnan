@@ -50,9 +50,12 @@ describe("following a guide", () => {
     ]);
     expect(useUi.getState()).toMatchObject({ menuOpen: true, panel: null });
     go(1);
-    expect(useUi.getState()).toMatchObject({ menuOpen: false, panel: "account", settingsTab: "models" });
+    expect(useUi.getState()).toMatchObject({
+      menuOpen: false,
+      route: { panel: "account", section: "models" },
+    });
     go(2);
-    expect(useUi.getState()).toMatchObject({ panel: "admin", settingsTab: "updates" });
+    expect(useUi.getState()).toMatchObject({ route: { panel: "admin", section: "updates" } });
     go(3);
     expect(useUi.getState()).toMatchObject({ panel: null, menuOpen: false });
     go(4);

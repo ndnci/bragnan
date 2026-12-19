@@ -1,7 +1,7 @@
 //! GitHub (ADR-0078): the instance's GitHub App made from a manifest (administrators), each
 //! person's connection and the installations it sees, app drafts stored on GitHub, and the
 //! deliveries GitHub sends. Browser steps always end with a redirect into the web app, the outcome
-//! in the fragment (`#github=<outcome>&section=<githubApp|github>`). Tokens and keys are never returned.
+//! in the fragment (`/admin/github-app#github=<outcome>`). Tokens and keys are never returned.
 
 use axum::{
     Json,
@@ -10,7 +10,7 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Redirect, Response},
 };
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::db_err;
 use bragnan_github::account::{self, Repository, Status};
 use bragnan_github::app::{self, AppInfo, Owner};
@@ -43,7 +43,8 @@ const SECTION: &str = "github";
 
 fn back(state: &AppState, section: &str, outcome: &str) -> Response {
     let base = state.cfg.public_url.trim_end_matches('/');
-    Redirect::to(&format!("{base}/#github={outcome}&section={section}")).into_response()
+    let path = app_links::section(section).unwrap_or("/");
+    Redirect::to(&format!("{base}{path}#github={outcome}")).into_response()
 }
 
 fn login(state: &AppState) -> Response {

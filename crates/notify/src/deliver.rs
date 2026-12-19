@@ -15,7 +15,10 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::{
+    app_links,
+    error::{Error, ErrorKind},
+};
 use bragnan_db::{db_err, sqlx};
 use bragnan_net::Policy;
 use bragnan_vault::{Envelope, crypto::Sealed};
@@ -424,29 +427,25 @@ enum Result_ {
     Failed(&'static str),
 }
 
-fn valid_app_id(id: &str) -> bool {
-    let labels: Vec<&str> = id.split('.').collect();
-    (2..=8).contains(&labels.len())
-        && labels.iter().all(|l| {
-            !l.is_empty()
-                && l.len() <= 63
-                && l.chars()
-                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
-        })
-}
-
-/// Where a notification leads in the web app.
+/// Where a notification leads in the web app: its subject's own address, or the app itself when the
+/// subject has none or is not what it should be.
 pub fn link(public_url: &str, subject: &Value) -> String {
-    match (subject["kind"].as_str(), subject["id"].as_str()) {
-        (Some("task"), Some(id)) if Uuid::parse_str(id).is_ok() => format!("{public_url}/?task={id}"),
-        (Some("automation"), Some(id)) if Uuid::parse_str(id).is_ok() => {
-            format!("{public_url}/?automation={id}")
-        }
-        (Some("file"), Some(id)) if Uuid::parse_str(id).is_ok() => format!("{public_url}/?file={id}"),
-        // App ids are reverse domains: lowercase letters, digits, hyphens and dots only.
-        (Some("app"), Some(id)) if valid_app_id(id) => format!("{public_url}/?app={id}"),
-        _ => format!("{public_url}/"),
-    }
+    let id = subject["id"].as_str().unwrap_or_default();
+    let uuid = Uuid::parse_str(id).ok();
+    let path = match subject["kind"].as_str() {
+        Some("task") => uuid.map(app_links::task),
+        Some("automation") => uuid.map(app_links::automation),
+        Some("file") => uuid.map(app_links::file),
+        Some("person") => uuid.map(app_links::person),
+        Some("app_draft") => uuid.map(app_links::app_draft),
+        Some("inbox_subject") => uuid.map(app_links::inbox_subject),
+        Some("app") => app_links::app(id),
+        // Submissions to an instance's own registry are reviewed in Apps.
+        Some("app_submission") => Some("/apps".to_owned()),
+        Some("settings") => app_links::section(id).map(str::to_owned),
+        _ => None,
+    };
+    format!("{public_url}{}", path.as_deref().unwrap_or("/"))
 }
 
 /// Sends due deliveries (at most one batch).
@@ -737,7 +736,7 @@ struct SubjectInfo {
 
 /// The link that opens a subject in the inbox.
 pub fn subject_link(public_url: &str, id: Uuid) -> String {
-    format!("{public_url}/?subject={id}")
+    format!("{public_url}{}", app_links::inbox_subject(id))
 }
 
 async fn subject_info(pool: &PgPool, id: Option<Uuid>, locale: &str) -> Result<Option<SubjectInfo>, Error> {
@@ -1688,8 +1687,8 @@ mod tests {
             },
         ];
         assert_eq!(
-            list_text(&items, "https://b.example/?subject=1"),
-            "• Applied at Acme — Backend developer, remote\n• Applied at Orchard\n\nhttps://b.example/?subject=1"
+            list_text(&items, "https://b.example/inbox/1"),
+            "• Applied at Acme — Backend developer, remote\n• Applied at Orchard\n\nhttps://b.example/inbox/1"
         );
         assert_eq!(
             one_text(&items[0]),
@@ -1707,7 +1706,7 @@ mod tests {
                 "https://b.example",
                 &json!({"kind": "task", "id": id.to_string()})
             ),
-            format!("https://b.example/?task={id}")
+            format!("https://b.example/tasks/{id}")
         );
         assert_eq!(
             link("https://b.example", &json!({"kind": "task", "id": "../x"})),
@@ -1718,21 +1717,21 @@ mod tests {
                 "https://b.example",
                 &json!({"kind": "automation", "id": id.to_string()})
             ),
-            format!("https://b.example/?automation={id}")
+            format!("https://b.example/automations/{id}")
         );
         assert_eq!(
             link(
                 "https://b.example",
                 &json!({"kind": "file", "id": id.to_string()})
             ),
-            format!("https://b.example/?file={id}")
+            format!("https://b.example/files/{id}")
         );
         assert_eq!(
             link(
                 "https://b.example",
                 &json!({"kind": "app", "id": "org.example.weather"})
             ),
-            "https://b.example/?app=org.example.weather"
+            "https://b.example/apps/org.example.weather"
         );
         assert_eq!(
             link(
@@ -1742,5 +1741,20 @@ mod tests {
             "https://b.example/"
         );
         assert_eq!(link("https://b.example", &json!({})), "https://b.example/");
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "person", "id": id.to_string()})
+            ),
+            format!("https://b.example/memory/people/{id}")
+        );
+        assert_eq!(
+            link("https://b.example", &json!({"kind": "settings", "id": "updates"})),
+            "https://b.example/admin/updates"
+        );
+        assert_eq!(
+            link("https://b.example", &json!({"kind": "settings", "id": "nowhere"})),
+            "https://b.example/"
+        );
     }
 }

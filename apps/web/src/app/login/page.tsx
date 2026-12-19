@@ -10,6 +10,8 @@ import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react
 import { AuthShell } from "@/components/AuthShell";
 import { api, keys, useOidcStatus, useSetupStatus } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { keepNext, takeNext } from "@/lib/nextPage";
+import { afterSignIn } from "@/lib/routes";
 
 type Fragment = { challenge?: string; oidc?: "no_account" | "failed" };
 const EMPTY: Fragment = {};
@@ -27,9 +29,15 @@ function readFragment(): Fragment {
       challenge: p.get("challenge")?.startsWith("bgc_") ? (p.get("challenge") ?? undefined) : undefined,
       oidc: oidc ? (oidc === "no_account" ? "no_account" : "failed") : undefined,
     };
-    history.replaceState(null, "", window.location.pathname);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
   }
   return captured ?? EMPTY;
+}
+
+/** The address asked for before signing in, when there is one (`?next=`). */
+function asked(): string | null {
+  const next = afterSignIn(new URLSearchParams(window.location.search).get("next"));
+  return next === "/" ? null : next;
 }
 const noopSubscribe = () => () => {};
 
@@ -71,7 +79,7 @@ export default function LoginPage() {
   const signedIn = async () => {
     captured = undefined;
     await qc.invalidateQueries({ queryKey: keys.me });
-    router.replace("/");
+    router.replace(asked() ?? takeNext() ?? "/");
   };
 
   const back = () => {
@@ -252,7 +260,13 @@ export default function LoginPage() {
             )}
             {oidc.data?.enabled && (
               // A full navigation: the provider's page, then back through the API.
-              <Button component="a" href="/api/v1/auth/oidc/start" variant="default" fullWidth>
+              <Button
+                component="a"
+                href="/api/v1/auth/oidc/start"
+                variant="default"
+                fullWidth
+                onClick={() => keepNext(asked())}
+              >
                 {t("login.continueWith", { name: oidc.data.name ?? "" })}
               </Button>
             )}

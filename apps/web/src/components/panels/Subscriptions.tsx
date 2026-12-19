@@ -270,8 +270,8 @@ function PasteCode({ url, state, onDone }: { url: string; state: string; onDone:
 const useWelcome = create<{ open: boolean }>(() => ({ open: false }));
 
 /**
- * Back from OpenAI or OpenRouter (`#models=<outcome>&provider=<chatgpt|openrouter>`): opens My
- * Bragnan → Models and says what happened. A first ChatGPT sign-in says what using the plan means.
+ * Back from OpenAI or OpenRouter (`/account/models#models=<outcome>&provider=<chatgpt|openrouter>`):
+ * says what happened. A first ChatGPT sign-in says what using the plan means.
  */
 export function SubscriptionReturn() {
   const t = useTranslations();
@@ -279,7 +279,6 @@ export function SubscriptionReturn() {
     const back = readReturn(window.location.hash);
     if (!back) return;
     window.history.replaceState(null, "", window.location.pathname);
-    useUi.getState().openSettings("models");
     if (back.outcome === "welcome" && back.provider === "chatgpt") return useWelcome.setState({ open: true });
     notifications.show({
       message: t(returnMessageKey(back, (k) => t.has(k))),

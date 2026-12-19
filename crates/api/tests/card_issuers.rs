@@ -221,12 +221,21 @@ async fn a_person_connects_issuers_and_sees_their_cards_never_their_numbers() {
     );
     let (s, h, _) = call(&app, req("GET", &back, &ada, Value::Null)).await;
     assert_eq!(s, StatusCode::SEE_OTHER);
-    assert_eq!(h["location"], "http://localhost:3000/#card-issuer=connected");
+    assert_eq!(
+        h["location"],
+        "http://localhost:3000/vault/payments#card-issuer=connected"
+    );
     let (_, h, _) = call(&app, req("GET", &back, &ada, Value::Null)).await;
-    assert_eq!(h["location"], "http://localhost:3000/#card-issuer=expired");
+    assert_eq!(
+        h["location"],
+        "http://localhost:3000/vault/payments#card-issuer=expired"
+    );
     let cancelled = format!("/api/v1/card-issuers/callback?state={state}&error=access_denied");
     let (_, h, _) = call(&app, req("GET", &cancelled, &ada, Value::Null)).await;
-    assert_eq!(h["location"], "http://localhost:3000/#card-issuer=cancelled");
+    assert_eq!(
+        h["location"],
+        "http://localhost:3000/vault/payments#card-issuer=cancelled"
+    );
 
     // A card made for a purchase (as the assistant does), listed without its number.
     let made = issued::issue(

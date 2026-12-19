@@ -189,7 +189,8 @@
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
-    "unavailableBody": "Ce module fait partie de Bragnan et est en cours d’implémentation. Rien ici n’est simulé."
+    "unavailableBody": "Ce module fait partie de Bragnan et est en cours d’implémentation. Rien ici n’est simulé.",
+    "backTo": "Retour : {screen}"
   },
   "setup": {
     "title": "Bienvenue dans Bragnan",
@@ -6287,5 +6288,10 @@
       "update_task": "Modifie une de vos tâches : titre, notes, statut, priorité, date, avancement ou liste. Une tâche qui en attend d’autres ne peut pas être terminée avant elles.",
       "use_skill": "Lit une des compétences que vous avez approuvées, avec ses fichiers de référence, avant de la suivre. Ses programmes s’exécutent à part, avec votre accord."
     }
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "body": "L’adresse est peut-être mal écrite, ou ce qu’elle montrait a été supprimé.",
+    "home": "Ouvrir Bragnan"
   }
 }

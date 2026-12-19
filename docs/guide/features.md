@@ -29,6 +29,12 @@ request lights up, and a new topic appears when it learns one.
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, for administrators only.
 
+Every screen has its own address, down to a section, a task or a folder: `/admin/domains`,
+`/account/voice`, `/memory/graph`. Reloading or going back in the browser comes back to the same
+place, and you can send an address to someone else on the instance: after signing in, they see
+what they have access to.
+([ADR-0081](../architecture/adr/0081-addresses-of-screens.md))
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says

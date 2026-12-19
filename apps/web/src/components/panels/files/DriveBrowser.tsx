@@ -40,10 +40,11 @@ import {
   useRenameDriveItem,
   type Drive,
   type DriveEntry,
+  useDriveFolderNames,
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
@@ -72,8 +73,20 @@ export function DriveBrowser({ drive }: { drive: Drive }) {
   const t = useTranslations("drives.browser");
   const tc = useTranslations();
   const openSettings = useUi((s) => s.openSettings);
-  const [trail, setTrail] = useState<Crumb[]>([]);
-  const folder = trail.at(-1)?.id ?? "";
+  const { trail: ids = [] } = usePanelRoute("files");
+  const go = useUi((s) => s.go);
+  const [opened, setOpened] = useState<Record<string, string>>({});
+  const listed = useDriveFolderNames(drive.id, ids);
+  // The address holds the folders' ids; some drives name them by their path.
+  const trail: Crumb[] = ids.map((id) => ({
+    id,
+    name: opened[id] ?? listed[id] ?? (id.includes("/") ? id.split("/").filter(Boolean).at(-1) : null) ?? "…",
+  }));
+  const setTrail = (to: Crumb[]) => {
+    setOpened((names) => ({ ...names, ...Object.fromEntries(to.map((c) => [c.id, c.name])) }));
+    go({ panel: "files", drive: drive.id, trail: to.map((c) => c.id) });
+  };
+  const folder = ids.at(-1) ?? "";
   const [search, setSearch] = useState("");
   usePanelPage(2, folder || "top");
   const [q] = useDebouncedValue(search.trim(), 300);

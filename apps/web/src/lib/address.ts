@@ -1,0 +1,52 @@
+"use client";
+
+// Following the browser when it moves by itself (ADR-0081): back, forward, a reload, a link from
+// another page. The address says what is on screen; the app reads it here and writes it through
+// the store's `go` (lib/history.ts).
+
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect } from "react";
+import { BASE, DEMO, tidy, trailHere } from "./history";
+import { oldLink } from "./oldLinks";
+import { HOME, routeOf, type Route } from "./routes";
+import { useUi } from "./store";
+
+/** What an address of this site shows: today's, one of an old link, or the demo's `?at=`. */
+export function routeAt(address: string, base = BASE, demo = DEMO): Route | null {
+  const url = new URL(address, "http://local");
+  const pathname = url.pathname.startsWith(`${base}/`) ? url.pathname.slice(base.length) : "/";
+  const at = demo ? url.searchParams.get("at") : null;
+  const old = oldLink(pathname, url.searchParams);
+  return routeOf(at ?? old ?? pathname + url.search);
+}
+
+/** Reads the address bar into the app. */
+function follow() {
+  const route = routeAt(window.location.pathname + window.location.search) ?? HOME;
+  useUi.getState().arrive(route, trailHere());
+  // Once Next.js listens to the history (its own effects run after ours), so that it knows too.
+  setTimeout(() => tidy(useUi.getState().route));
+}
+
+/** Keeps the app and the address bar together. Once, on the presence screen. */
+export function useAddress() {
+  // Also what Next.js itself navigates to (after signing in, from the import link).
+  const pathname = usePathname();
+  useLayoutEffect(follow, [pathname]);
+  useEffect(() => {
+    window.addEventListener("popstate", follow);
+    // A notification clicked while the app is open: the service worker hands its link over.
+    const onMessage = (e: MessageEvent) => {
+      const data = e.data as { type?: string; url?: string } | null;
+      if (data?.type !== "bragnan:open" || typeof data.url !== "string") return;
+      const route = routeAt(data.url);
+      if (route) useUi.getState().go(route);
+    };
+    const workers = "serviceWorker" in navigator ? navigator.serviceWorker : null;
+    workers?.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("popstate", follow);
+      workers?.removeEventListener("message", onMessage);
+    };
+  }, []);
+}

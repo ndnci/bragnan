@@ -19,6 +19,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useTools } from "@/lib/api";
 import { useToolOptions } from "@/lib/tools";
+import { usePanelRoute, useUi } from "@/lib/store";
 import { MultiSelect } from "../../Select";
 
 /**
@@ -31,14 +32,21 @@ export function SkillsView() {
   const notify = useNotify();
   const list = useSkills();
   const importFile = useImportSkill();
-  const [open, setOpen] = useState<string | "new" | null>(null);
+  const { skill } = usePanelRoute("skills");
+  const go = useUi((s) => s.go);
+  const [creating, setCreating] = useState(false);
+  const open = creating ? "new" : skill;
+  const setOpen = (id?: string) => {
+    setCreating(false);
+    go({ panel: "skills", skill: id });
+  };
 
   usePanelPage(1, open ?? "list");
 
   if (!list.data) return <PanelSkeleton rows={3} />;
   const current = list.data.find((s) => s.id === open);
   if (open === "new" || current)
-    return <SkillEditor key={current?.id ?? "new"} skill={current ?? null} onClose={() => setOpen(null)} />;
+    return <SkillEditor key={current?.id ?? "new"} skill={current ?? null} onClose={() => setOpen()} />;
 
   const review = list.data.filter((s) => s.status === "review");
   const rest = list.data.filter((s) => s.status !== "review");
@@ -83,7 +91,7 @@ export function SkillsView() {
             <Button
               size="compact-sm"
               leftSection={<IconPlus size={14} aria-hidden="true" />}
-              onClick={() => setOpen("new")}
+              onClick={() => setCreating(true)}
             >
               {t("new")}
             </Button>

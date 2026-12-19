@@ -23,7 +23,7 @@ import {
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { addDays, utc } from "@/lib/calendar";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason } from "../Explain";
 import { EventForm, type Draft } from "./calendar/EventForm";
@@ -42,11 +42,16 @@ export default function CalendarPanel() {
   const openTask = useUi((s) => s.openTask);
   const openSettings = useUi((s) => s.openSettings);
   const today = zonedParts(new Date(), tz).date;
-  const [chosen, setChosen] = useState<View | null>(null);
+  const { view: chosen, date } = usePanelRoute("calendar");
+  const go = useUi((s) => s.go);
   // A phone shows a day at a time until the person picks another view.
   const view: View = chosen ?? (narrow ? "day" : "week");
   usePanelPage(1, view);
-  const [anchor, setAnchor] = useState(today);
+  const anchor = date ?? today;
+  const show = (v: View, day: string, how?: { replace: boolean }) =>
+    go({ panel: "calendar", view: v, date: day === today ? undefined : day }, how);
+  // Turning the pages of the calendar is one step of the browser's history, not one per page.
+  const setAnchor = (day: string) => show(view, day, { replace: true });
   const [draft, setDraft] = useState<Draft | null>(null);
   const weekStart = locale === "en" ? 0 : 1;
   const days = daysOf(view, anchor, weekStart);
@@ -178,7 +183,7 @@ export default function CalendarPanel() {
           data-views
           size="xs"
           value={view}
-          onChange={(v) => setChosen(v as View)}
+          onChange={(v) => show(v as View, anchor)}
           aria-label={t("view")}
           data={[
             viewLabel("day", IconCalendarEvent),
@@ -210,10 +215,7 @@ export default function CalendarPanel() {
           tz={tz}
           compact={narrow}
           onOpen={open}
-          onDay={(day) => {
-            setAnchor(day);
-            setChosen("day");
-          }}
+          onDay={(day) => show("day", day)}
         />
       ) : (
         <TimeGrid days={days} today={today} items={items} tz={tz} onOpen={open} onCreate={create} />

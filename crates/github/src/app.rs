@@ -214,7 +214,11 @@ a{{color:#9fb3ff}}p{{line-height:1.5}}</style></head>
         action = escape(action),
         manifest = escape(&manifest.to_string()),
         cont = escape(t.github_page_continue),
-        back = escape(&format!("{}/#github=back&section=githubApp", settings.public_url)),
+        back = escape(&format!(
+            "{}{}#github=back",
+            settings.public_url,
+            bragnan_core::app_links::section("githubApp").unwrap_or("/")
+        )),
         back_label = escape(t.github_page_back),
     );
     let github = url::Url::parse(&settings.web_url)

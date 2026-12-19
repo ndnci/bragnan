@@ -16,7 +16,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { relationshipLabel } from "@/lib/relationship";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
@@ -29,14 +29,16 @@ export function People() {
   const t = useTranslations("memory");
   const [q, setQ] = useState("");
   const people = usePeople(q.trim());
-  const [editing, setEditing] = useState<Person | "new" | null>(null);
-  const focusPerson = useUi((s) => s.focusPerson);
-  const setFocusPerson = useUi((s) => s.setFocusPerson);
-  const focused = focusPerson ? people.data?.find((p) => p.entity_id === focusPerson) : undefined;
-  const current = editing ?? focused ?? null;
+  const [creating, setCreating] = useState(false);
+  const { id } = usePanelRoute("memory");
+  const go = useUi((s) => s.go);
+  // Looked up among everyone, whatever is searched: a notification opens a person directly.
+  const everyone = usePeople("");
+  const focused = id ? everyone.data?.find((p) => p.entity_id === id) : undefined;
+  const current = creating ? "new" : (focused ?? null);
   const done = () => {
-    setEditing(null);
-    setFocusPerson(null);
+    setCreating(false);
+    if (id) go({ panel: "memory", tab: "people" });
   };
 
   return (
@@ -51,7 +53,7 @@ export function People() {
           <Button
             size="xs"
             leftSection={<IconPlus size={14} aria-hidden="true" />}
-            onClick={() => setEditing("new")}
+            onClick={() => setCreating(true)}
           >
             {t("people.add")}
           </Button>
@@ -70,7 +72,11 @@ export function People() {
         ) : (
           <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
             {people.data.map((p) => (
-              <PersonCard key={p.entity_id} person={p} onEdit={() => setEditing(p)} />
+              <PersonCard
+                key={p.entity_id}
+                person={p}
+                onEdit={() => go({ panel: "memory", tab: "people", id: p.entity_id })}
+              />
             ))}
           </ul>
         )}

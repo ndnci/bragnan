@@ -10,10 +10,10 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { useUi } from "@/lib/store";
+import { useUi, usePanelRoute } from "@/lib/store";
+import { type MemoryTab } from "@/lib/routes";
 import { InfoBadge } from "../Explain";
 import { Documents } from "./memory/Documents";
 import { GraphView } from "./memory/GraphView";
@@ -25,22 +25,27 @@ import { PanelSkeleton, useNotify } from "./ui";
 
 /** Memory: what the agent knows, where it comes from, and the user's control over it (M-001…M-008). */
 export default function MemoryPanel() {
-  // A birthday notification opens the person: start on the People tab.
-  const focusPerson = useUi((s) => s.focusPerson);
   return (
     <div className="flex flex-col gap-4">
       <StatusBar />
-      <Sections key={focusPerson ?? "default"} initial={focusPerson ? "people" : "memories"} />
+      <Sections />
     </div>
   );
 }
 
-function Sections({ initial }: { initial: string }) {
+function Sections() {
   const t = useTranslations("memory");
-  const [tab, setTab] = useState(initial);
+  const { tab = "memories" } = usePanelRoute("memory");
+  const go = useUi((s) => s.go);
   usePanelPage(1, tab);
   return (
-    <Tabs value={tab} onChange={(v) => v && setTab(v)} variant="pills" radius="md" keepMounted={false}>
+    <Tabs
+      value={tab}
+      onChange={(v) => v && go({ panel: "memory", tab: v as MemoryTab })}
+      variant="pills"
+      radius="md"
+      keepMounted={false}
+    >
       <Tabs.List mb="md">
         <Tabs.Tab value="memories" leftSection={<IconBrain size={16} />}>
           {t("tabs.memories")}

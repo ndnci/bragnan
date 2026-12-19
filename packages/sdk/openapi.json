@@ -7141,7 +7141,7 @@
         "tags": [
           "vault"
         ],
-        "summary": "Where an issuer sends the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`#card-issuer=<outcome>`): `connected`, `cancelled`,\n`expired` or the failure's code.",
+        "summary": "Where an issuer sends the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`/vault/payments#card-issuer=<outcome>`): `connected`, `cancelled`,\n`expired` or the failure's code.",
         "operationId": "cardIssuerCallback",
         "parameters": [
           {
@@ -16235,7 +16235,7 @@
         "tags": [
           "oauth"
         ],
-        "summary": "Where services send the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`#oauth=<outcome>&section=<settings section>`).",
+        "summary": "Where services send the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`/account/<section>#oauth=<outcome>`).",
         "operationId": "oauthCallback",
         "parameters": [
           {
@@ -38688,6 +38688,13 @@
           },
           "plan": {
             "description": "The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`."
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address)."
           },
           "started_at": {
             "type": [

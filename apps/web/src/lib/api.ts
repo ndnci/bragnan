@@ -1,11 +1,11 @@
 "use client";
 
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { forgetPositions } from "./scrollMemory";
-import { useUi } from "./store";
+import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
@@ -96,15 +96,7 @@ export function useLogout() {
       notifications.clean();
       forgetPositions();
       // The next person to sign in starts from a closed screen, not the previous one's panel.
-      useUi.setState({
-        panel: null,
-        menuOpen: false,
-        settingsTab: null,
-        focusTask: null,
-        focusPerson: null,
-        focusAutomation: null,
-        focusFile: null,
-      });
+      useUi.setState({ ...CLOSED, menuOpen: false });
       // Here rather than in the caller: closing the panel unmounts the button that started it.
       router.replace("/login");
     },
@@ -271,6 +263,17 @@ export function useRecentRequests(q: string, enabled: boolean) {
     staleTime: 0,
     queryFn: () =>
       unwrap(api.GET("/api/v1/runs/recent", { params: { query: { q: q || undefined, limit: 20 } } })),
+  });
+}
+
+/** A request and what was asked, to show one opened by its address. */
+export function useRequest(id: string | undefined) {
+  return useQuery({
+    queryKey: ["runs", "request", id],
+    enabled: !!id,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: id! } } })),
   });
 }
 
@@ -4120,6 +4123,32 @@ export function useDriveItems(id: string, folder: string) {
     queryFn: () =>
       unwrap(api.GET("/api/v1/drives/{id}/items", { params: { path: { id }, query: { folder } } })),
     retry: false,
+  });
+}
+
+/**
+ * The names of the folders on the way to an open one, read in the listing of the folder above each:
+ * an address only has their ids. A listing already shown is not asked again.
+ */
+export function useDriveFolderNames(id: string, trail: string[]): Record<string, string> {
+  return useQueries({
+    queries: trail.map((_, i) => {
+      const folder = trail[i - 1] ?? "";
+      return {
+        queryKey: driveKeys.items(id, folder),
+        queryFn: () =>
+          unwrap(api.GET("/api/v1/drives/{id}/items", { params: { path: { id }, query: { folder } } })),
+        retry: false,
+        staleTime: 60_000,
+      };
+    }),
+    combine: (listings) =>
+      Object.fromEntries(
+        listings.flatMap((l, i) => {
+          const name = l.data?.entries.find((e) => e.id === trail[i])?.name;
+          return name ? [[trail[i]!, name]] : [];
+        }),
+      ),
   });
 }
 
