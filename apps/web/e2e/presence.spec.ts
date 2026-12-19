@@ -2762,7 +2762,7 @@ test("addresses: the domain and its DNS records, then an address, a temporary on
   await dialog.getByRole("button", { name: "Set up the domain" }).click();
   const setup = page.getByRole("dialog", { name: "Set up the domain" });
   await setup.getByLabel("Api key").fill("re_e2e_not_a_real_key");
-  await setup.getByLabel(/^Domain/).fill("mail.example.test");
+  await pick(setup.getByRole("combobox", { name: "Domain" }), "mail.example.test");
   await setup.getByRole("button", { name: "Set up", exact: true }).click();
   await expect(setup).toHaveCount(0);
   // Everything is published but the signature, until the check finds it.
