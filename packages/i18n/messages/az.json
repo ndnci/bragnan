@@ -194,14 +194,14 @@
   },
   "setup": {
     "title": "Bragnan-a xoş gəlmisiniz",
-    "subtitle": "Bu instansiyanın ilk administratorunu yaradın.",
+    "subtitle": "Bu nüsxənin ilk administratorunu yaradın.",
     "token": "Quraşdırma tokeni",
     "tokenHelp": "Server tərəfindən ilk işə salınmada çap edilir və ya “bragnan admin bootstrap-token” ilə verilir.",
     "email": "E-poçt",
     "password": "Şifrə",
     "passwordHelp": "Ən azı 12 simvol. Parol ifadəsi mükəmməldir.",
     "displayName": "Adınız",
-    "submit": "İnstansiyamı yarat",
+    "submit": "Nüsxəmi yarat",
     "alreadyInitialized": "Bu nüsxə artıq qurulub. Bunun əvəzinə daxil olun.",
     "goToLogin": "Daxil olmağa keçin",
     "ownerIntro": "Bu nüsxə sizin üçün yaradılıb. Onu açmaq üçün daxil olun.",
@@ -303,7 +303,7 @@
       "label": "Ad",
       "apiKey": "API açarı",
       "baseUrl": "Server URL",
-      "shared": "Bu instansiyada hər kəslə paylaş",
+      "shared": "Bu nüsxədə hər kəslə paylaş",
       "sharedHelp": "Yalnız administratorlar provayderləri paylaşa bilər.",
       "allowPrivate": "Şəxsi şəbəkə ünvanına icazə ver",
       "allowPrivateHelp": "Ollama kimi bu maşında və ya yerli şəbəkənizdə olan model server üçün lazımdır.",
@@ -357,7 +357,7 @@
         "unshareTitle": "{name} paylaşımını dayandırsın?",
         "shareTitle": "{name} hər kəslə paylaşılsın?",
         "unshareIntro": "Bu, öz açarı ilə sizin şəxsi provayderiniz olur. Başqa heç kim onu istifadə edə və ya qiymətlərini görə bilməz.",
-        "shareIntro": "Bu instansiyadakı hər kəs onu istifadə edə bilər. İstifadə etdikləri şey, heç vaxt görmədikləri açarına hesablanır.",
+        "shareIntro": "Bu nüsxədəki hər kəs onu istifadə edə bilər. İstifadə etdikləri şey, heç vaxt görmədikləri açarına hesablanır.",
         "affected": "İndi kim istifadə edir",
         "by_default": "{count, plural, one {# nəfər öz provayderi olmadığı üçün istifadə edir} other {# nəfər öz provayderi olmadığı üçün istifadə edirlər}}",
         "people": "{count, plural, one {# nəfər modellərində seçdi} other {# nəfər modellərində seçdilər}}",
@@ -374,12 +374,12 @@
         }
       },
       "defaultInfo": "Köməkçiniz başqa bir şey seçilmədikdə bu provayderdən istifadə edir.",
-      "sharedInfo": "Bu nümunədəki hər kəs eyni açarla bu provayderdən istifadə edə bilər.",
+      "sharedInfo": "Bu nüsxədəki hər kəs eyni açarla bu provayderdən istifadə edə bilər.",
       "localInfo": "Bu maşında və ya şəbəkənizdə işləyir: yazdıqlarınız heç bir xarici şirkətə göndərilmir.",
       "yours": "Sizin",
       "lent": "Buradakı hər kəslə paylaşıldı",
       "manageLent": "İdarəetmədə idarə et",
-      "lentIntro": "Bu nümunədəki hər kəs bu modellərdən istifadə edə bilər. Onların istifadə etdikləri bura daxil edilən açarlara hesablanır, heç kim oxuya bilməz.",
+      "lentIntro": "Bu nüsxədəki hər kəs bu modellərdən istifadə edə bilər. Onların istifadə etdikləri bura daxil edilən açarlara hesablanır, heç kim oxuya bilməz.",
       "noneLent": "Hələ paylaşılan model yoxdur. Siz birini əlavə edənə qədər hər kəsin öz provayderi olmalıdır.",
       "subs": {
         "title": "Artıq sahib olduğunuz abunəlikdən istifadə edin",
@@ -462,8 +462,8 @@
       "killHelp": "Bütün sorğuları dərhal dayandırır və siz onu yenidən aktiv edənə qədər Bragnan'ın hərəkət etməsinə mane olur.",
       "stopped": "Dayandırıldı",
       "active": "Aktiv",
-      "instanceHaltedNotice": "Administrator bu nümunədə hər kəs üçün Bragnan'ı dayandırdı.",
-      "instanceTitle": "Bu nümunədə hər kəs üçün Bragnan'ı dayandır",
+      "instanceHaltedNotice": "Administrator bu nüsxədə hər kəs üçün Bragnan'ı dayandırdı.",
+      "instanceTitle": "Bu nüsxədə hər kəs üçün Bragnan'ı dayandır",
       "instanceHelp": "Administrator dayandırma açarı: söndürülənə qədər bütün istifadəçilər üçün Bragnan'ı dayandırır.",
       "toolsTitle": "Bragnan'ın edə biləcəyi şeylər",
       "toolsHelp": "Standart olaraq, aşağı riskli hərəkətlər öz-özünə işləyir və həssas olan hər şey əvvəlcə sizdən soruşur. Bragnan bu qaydaları heç vaxt dəyişə bilməz.",
@@ -558,7 +558,7 @@
       "none": "Hələ xərc limiti yoxdur.",
       "label": "{scope} · {period}",
       "scope": {
-        "instance": "Bütün nümunə",
+        "instance": "Bütün nüsxə",
         "workspace": "İş sahəsi",
         "user": "Siz",
         "agent": "Bragnan"
@@ -592,7 +592,7 @@
       "byAdminInfo": "Bu limit administrator tərəfindən təyin edilib: yalnız administrator dəyişə bilər.",
       "currencyNeeds": "Əvvəlcə başqa valyuta daxil edin: üç hərf, məsələn EUR və ya USD.",
       "needsAmount": "Məbləğ, token sayı və ya hər ikisini daxil edin.",
-      "everyoneIntro": "Bütün nümunə və ya iş məkanı üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
+      "everyoneIntro": "Bütün nüsxə və ya iş məkanı üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
       "someone": "Başqa biri"
     },
     "usage": {
@@ -765,7 +765,7 @@
     },
     "sandbox": {
       "title": "Kod qum qutusu",
-      "intro": "Köməkçinin yazdığı proqramları bu instansiyadakı hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
+      "intro": "Köməkçinin yazdığı proqramları bu nüsxədəki hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
       "notConfigured": "Kod qum qutusu bu serverdə quraşdırılmayıb.",
       "notConfiguredHow": "Quraşdırmaq üçün serverdəki install qovluğunda ./install.sh install --sandbox əmrini işlədin.",
       "gvisor": "gVisor ilə təcrid olunmuş",
@@ -820,11 +820,11 @@
     "scope": {
       "account": {
         "label": "Yalnız siz",
-        "info": "Burada dəyişdirdikləriniz yalnız sizə aiddir: bu nümunədə başqa heç kəs onu görmür və təsirlənmir."
+        "info": "Burada dəyişdirdikləriniz yalnız sizə aiddir: bu nüsxədə başqa heç kəs onu görmür və təsirlənmir."
       },
       "admin": {
         "label": "Hər kəs",
-        "info": "Burada dəyişdirdikləriniz bu nümunədən istifadə edən hər kəsə tətbiq olunur. Bu ekranı yalnız administratorlar görür."
+        "info": "Burada dəyişdirdikləriniz bu nüsxədən istifadə edən hər kəsə tətbiq olunur. Bu ekranı yalnız administratorlar görür."
       }
     },
     "pointer": {
@@ -878,7 +878,7 @@
   },
   "errors": {
     "generic": "Nə isə səhv getdi. Zəhmət olmasa, yenidən cəhd edin.",
-    "network": "Nümunənizə çatmaq mümkün deyil. Bağlantınızı yoxlayın.",
+    "network": "Nüsxənizə çatmaq mümkün deyil. Bağlantınızı yoxlayın.",
     "unauthenticated": "Sessiyanız bitdi. Zəhmət olmasa, yenidən daxil olun.",
     "forbidden": "Bunu etməyə icazəniz yoxdur.",
     "not_found": "Tapılmadı.",
@@ -1023,7 +1023,7 @@
       "unsupported_download": "Bu element endirilə bilməz.",
       "not_a_member": "Siz bu məkanın üzvü deyilsiniz və ya yalnız izləyicisiniz.",
       "no_space": "Əlavə edə biləcəyiniz heç bir paylaşılan məkanda deyilsiniz.",
-      "last_admin": "Bu nümunənin ən azı bir aktiv administratoru olmalıdır.",
+      "last_admin": "Bu nüsxənin ən azı bir aktiv administratoru olmalıdır.",
       "existing_mx": "Bu domen artıq başqa yerdə poçt alır (MX qeydi var). Qəbulu söndürün və ya alt domen istifadə edin.",
       "cannot_receive": "Bu provayder yalnız göndərə bilər. Qəbulu söndürün və ya başqa provayder seçin.",
       "blocked": "Administratorlarınız bu tətbiqi blokladı.",
@@ -1037,13 +1037,13 @@
       "up_to_date": "Bu tətbiq artıq yenidir.",
       "not_publishable": "Bu qaralama hələ dərc edilə bilməz: README, ən azı bir kateqoriya və uyğun Bragnan versiyaları tələb olunur.",
       "catalog_unreachable": "Tətbiq kataloquna çatmaq mümkün deyil. Bir az sonra yenidən cəhd edin.",
-      "catalog_too_large": "Tətbiq kataloqu bu nümunənin qəbul etdiyindən daha çox məlumat göndərdi.",
-      "catalog_invalid_response": "Tətbiq kataloqu bu nümunənin anlamadığı bir cavab göndərdi.",
+      "catalog_too_large": "Tətbiq kataloqu bu nüsxənin qəbul etdiyindən daha çox məlumat göndərdi.",
+      "catalog_invalid_response": "Tətbiq kataloqu bu nüsxənin anlamadığı bir cavab göndərdi.",
       "catalog_not_found": "Tətbiq kataloqunda bu tətbiq və ya versiya yoxdur.",
       "catalog_bad_signature": "Tətbiq kataloqunun imzası uyğun gəlmir: heç nə quraşdırılmadı.",
       "catalog_mismatch": "Alınan paket kataloqun elan etdiyindən fərqlidir: heç nə quraşdırılmadı.",
       "catalog_refused": "Tətbiq kataloqu onu rədd etdi.",
-      "catalog_off": "Bu nümunədə tətbiq kataloqu qurulmayıb.",
+      "catalog_off": "Bu nüsxədə tətbiq kataloqu qurulmayıb.",
       "ip_address": "Burada IP ünvanı domen ola bilməz.",
       "wildcard": "Hər adı ayrıca əlavə edin: wildcard yoxdur.",
       "not_public": "Tam domen verin, məsələn mydomain.com.",
@@ -1058,18 +1058,18 @@
       "model_unavailable": "Bu modelin təminatçısı artıq istifadə edilə bilməz.",
       "model_unknown": "Bu təminatçı bu modeli təklif etmir.",
       "kept_model_cleared": "Hər mesaj üçün seçdiyiniz model artıq istifadə edilə bilməz, ona görə də bu seçim silindi. Mesajınızı yenidən göndərin: parametrləriniz modeli seçir.",
-      "personal": "Şəxsi məkan nümunənin parametrinə uyğundur.",
+      "personal": "Şəxsi məkan nüsxənin parametrinə uyğundur.",
       "key_rejected": "Təminatçı bu açarı rədd etdi. Onun tam kopyalandığını və hələ də aktiv olduğunu yoxlayın.",
       "key_no_credit": "Bu açar işləyir, lakin onun hesabında kredit qalmayıb. Təminatçıda bir az əlavə edin, sonra yenidən cəhd edin.",
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
       "not_connected": "GitHub qoşulmayıb. Onu Mənim Bragnan, GitHub-da qoşun.",
       "diverged": "Son göndərmədən sonra GitHub-da budaq dəyişdi.",
-      "publishing_off": "Bu nümunədə tətbiqlərin kataloqa göndərilməsi söndürülüb.",
+      "publishing_off": "Bu nüsxədə tətbiqlərin kataloqa göndərilməsi söndürülüb.",
       "publishing_admins_only": "Burada yalnız administratorlar tətbiqləri kataloqa göndərir.",
       "person_daily_limit": "Son 24 saat ərzində kataloqa 3 tətbiq göndərdiniz, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
       "person_pending_limit": "Tətbiqlərinizdən 3-ü artıq nəzərdən keçirilməyi gözləyir. Növbətini onlar nəzərdən keçirildikdən sonra göndərin.",
-      "instance_daily_limit": "Bu nümunə son 24 saat ərzində kataloqa 10 tətbiq göndərdi, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
-      "instance_pending_limit": "Bu nümunədən 10 tətbiq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
+      "instance_daily_limit": "Bu nüsxə son 24 saat ərzində kataloqa 10 tətbiq göndərdi, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
+      "instance_pending_limit": "Bu nüsxədən 10 tətbiq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
       "by_host": "Bu Bragnan-ı yerləşdirən xidmət bu parametrlə məşğul olur."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
@@ -1139,7 +1139,7 @@
     "budgetAlert": "Xərc xəbərdarlığı: {scope}, {period} limiti demək olar ki, çatıb.",
     "budgetExceeded": "Xərc limiti çatıb: {scope}, {period}.",
     "budgetScope": {
-      "instance": "instansiya",
+      "instance": "nüsxə",
       "workspace": "iş sahəsi",
       "user": "siz",
       "agent": "Bragnan"
@@ -2123,10 +2123,10 @@
         "wake_limit": "gündəlik oyanma limitinə çatıldı",
         "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
         "internet_off": "sandboxun internetə çıxışı yoxdur",
-        "no_sandbox": "bu nümunədə kod sandboxu yoxdur",
+        "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
         "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
         "script_invalid": "sandbox proqramı rədd etdi",
-        "forbidden": "bu nümunədə icazə verilmir"
+        "forbidden": "bu nüsxədə icazə verilmir"
       },
       "statusesInfo": {
         "queued": "Növbəsi gələn kimi başlayır.",
@@ -3268,8 +3268,8 @@
     "labelHelp": "Cihaz özünü adlandırana qədər cihazlarınızda göstərilir.",
     "create": "Qoşulma kodu yaradın",
     "steps": {
-      "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni instansiya açarını göstərdiyini yoxlayın.",
-      "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni instansiya açarını göstərdiyini yoxlayın.",
+      "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni nüsxə açarını göstərdiyini yoxlayın.",
+      "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın.",
       "cli": "Skriptinizdən və ya alətinizdən kodu POST /api/v1/auth/pair ünvanına göndərin (API istinadına baxın). Öz tokenlərini alır."
     },
     "qrAlt": "Bu Bragnan ilə cihazı qoşmaq üçün QR kodu",
@@ -3289,7 +3289,7 @@
   "people": {
     "forMe": "Sizin üçün dəvətlər",
     "invitedYou": "{name} sizi {place} yerinə {role} kimi dəvət edir.",
-    "thisInstance": "bu instansiya",
+    "thisInstance": "bu nüsxə",
     "joined": "Siz {place} yerinə qoşuldunuz.",
     "accept": "Qəbul et",
     "decline": "Rədd et",
@@ -3351,7 +3351,7 @@
     "title": "Siz dəvət olunmusunuz",
     "invalid": "Bu dəvət keçidi artıq işləmir. Yenisini istəyin.",
     "toSpace": "{name} sizi {place} məkanına {role} kimi qoşulmağa dəvət edir.",
-    "toInstance": "{name} sizi bu Bragnan nümunəsinə dəvət edir.",
+    "toInstance": "{name} sizi bu Bragnan nüsxəsinə dəvət edir.",
     "signIn": "{email} artıq burada hesabı var. Daxil olun, sonra dəvəti Mənim Bragnan, İnsanlar bölməsində qəbul edin.",
     "otherAccount": "Bu dəvət {email} üçündür. Çıxış edin və qəbul etmək üçün həmin hesabla daxil olun.",
     "create": "Hesabımı yaradın"
@@ -3432,8 +3432,8 @@
   "health": {
     "allGood": "Yoxlanılan hər şey işləyir.",
     "attention": "{count, plural, one {# şey diqqətinizi tələb edir.} other {# şey diqqətinizi tələb edir.}}",
-    "introAdmin": "Bu nümunə və hesabınız üçün yoxlamalar.",
-    "introUser": "Hesabınız üçün yoxlamalar. Administratorunuz nümunə yoxlamalarını görür.",
+    "introAdmin": "Bu nüsxə və hesabınız üçün yoxlamalar.",
+    "introUser": "Hesabınız üçün yoxlamalar. Administratorunuz nüsxə yoxlamalarını görür.",
     "checkedAt": "Yoxlanıldı: {time} · versiya {version}.",
     "refresh": "Yenidən yoxla",
     "diagnostics": "Diaqnostikanı yüklə",
@@ -3589,7 +3589,7 @@
   "stats": {
     "period": "Dövr",
     "days": "{count, plural, one {# gün} other {# gün}}",
-    "everyone": "Bu instansiyadakı hər kəs",
+    "everyone": "Bu nüsxədəki hər kəs",
     "export": "İxrac",
     "exportCsv": "CSV kimi istifadə",
     "exportJson": "JSON kimi istifadə",
@@ -3806,8 +3806,8 @@
     },
     "admin": {
       "title": "Kataloqu idarə et",
-      "intro": "İmzalanmış .bragnan paketləri əlavə edin. Yalnız bu nümunənin etibar etdiyi nəşriyyatçılar qəbul edilir.",
-      "introUnsigned": ".bragnan paketləri əlavə edin. İmzalanmamış paketlər bu nümunədə icazə verilir (inkişaf parametri).",
+      "intro": "İmzalanmış .bragnan paketləri əlavə edin. Yalnız bu nüsxənin etibar etdiyi nəşriyyatçılar qəbul edilir.",
+      "introUnsigned": ".bragnan paketləri əlavə edin. İmzalanmamış paketlər bu nüsxədə icazə verilir (inkişaf parametri).",
       "upload": "Paket əlavə et",
       "added": "{name} kataloqa əlavə edildi.",
       "blocks": "Bloklar",
@@ -3854,7 +3854,7 @@
       "installed": "Siz onu quraşdırdınız: alətləri yalnız sizin üçün Bragnanda mövcuddur.",
       "published": "Kataloqun rəyçiləri onu qəbul etdi: hər kəs onu tapa və quraşdıra bilər.",
       "refused": "Kataloqun rəyçiləri bu versiyanı qəbul etmədi. Niyə olduğunu oxumaq üçün proqramı açın.",
-      "requests": "Bu nümunənin üzvləri bu proqramı istədi. Onu quraşdırmaq onlara istifadə etməyə imkan verir.",
+      "requests": "Bu nüsxənin üzvləri bu proqramı istədi. Onu quraşdırmaq onlara istifadə etməyə imkan verir.",
       "yourVersion": "İstifadə etdiyiniz versiya.",
       "needsBragnan": "Bragnan {range} tələb edir."
     },
@@ -3874,12 +3874,12 @@
     "listLabel": "Tətbiqlər",
     "more": "Daha çox göstər",
     "catalogDown": "Tətbiq kataloqu əldə edilə bilmir",
-    "catalogDownBody": "Yalnız bu nümunədə mövcud olan tətbiqlər göstərilir. Bir az sonra yenidən cəhd edin.",
-    "noCatalog": "Bu nümunədə heç bir tətbiq kataloqu qurulmayıb: yalnız öz tətbiqləri göstərilir.",
+    "catalogDownBody": "Yalnız bu nüsxədə mövcud olan tətbiqlər göstərilir. Bir az sonra yenidən cəhd edin.",
+    "noCatalog": "Bu nüsxədə heç bir tətbiq kataloqu qurulmayıb: yalnız öz tətbiqləri göstərilir.",
     "membersAsk": "Administratorlarınız yeni tətbiqlər quraşdırır. Ehtiyacınız olan tətbiq üçün Sorğu istifadə edin: onlara bildiriş göndərilir.",
     "empty": {
       "all": "Hələ tətbiq yoxdur. Bragnandan sizin üçün bir tətbiq yazmasını xahiş edin.",
-      "noCatalog": "Bu nümunədə hələ tətbiq yoxdur və heç bir kataloq qurulmayıb. Bragnandan sizin üçün bir tətbiq yazmasını xahiş edin.",
+      "noCatalog": "Bu nüsxədə hələ tətbiq yoxdur və heç bir kataloq qurulmayıb. Bragnandan sizin üçün bir tətbiq yazmasını xahiş edin.",
       "search": "Bu axtarışa uyğun tətbiq tapılmadı.",
       "installed": "Hələ heç bir tətbiq quraşdırmamısınız.",
       "updates": "Tətbiqləriniz güncəldir."
@@ -4005,7 +4005,7 @@
     "approve": "Təsdiqlə",
     "approved": "Təsdiqləndi: Bragnan istifadə edə bilər.",
     "reject": "Sil",
-    "unknownTools": "Bu nümunədə olmayan alətlərdən bəhs edir: {tools}. Həmin addımlar işləməyəcək.",
+    "unknownTools": "Bu nüsxədə olmayan alətlərdən bəhs edir: {tools}. Həmin addımlar işləməyəcək.",
     "newTitle": "Yeni bacarıq",
     "editorIntro": "Ad verin, nə vaxt tətbiq olunduğunu deyin, sonra addımları yazın. Bacarığa heç vaxt parol və ya açarlar qoymayın.",
     "fields": {
@@ -4020,7 +4020,7 @@
       "active": "Aktiv",
       "activeHint": "Söndürüldükdə Bragnan görmür.",
       "toolsPick": "Alətləri seçin",
-      "toolMissing": "Bu nümunədə yoxdur"
+      "toolMissing": "Bu nüsxədə yoxdur"
     },
     "create": "Yarat",
     "export": "İxrac et",
@@ -4071,7 +4071,7 @@
         "version": "Versiya",
         "publisher": "Əvvəlki kimi eyni nəşrçi",
         "permissions": "İcazələr",
-        "blocked": "Bu instansiyada bloklananlar",
+        "blocked": "Bu nüsxədə bloklananlar",
         "size": "Ölçü"
       }
     },
@@ -4380,7 +4380,7 @@
       "denied": "Giriş ləğv edildi.",
       "expired": "Bu girişin vaxtı bitdi və ya artıq istifadə olunub. Yenidən başlayın.",
       "missing_scopes": "Bəzi icazələr verilmədi. Yenidən daxil olun və tələb olunan bütün icazələrə icazə verin.",
-      "not_configured": "Bu provayder ilə giriş bu serverdə qurulmayıb.",
+      "not_configured": "Bu provayder ilə giriş bu nüsxədə qurulmayıb.",
       "unreachable": "Xidmətə çatmaq mümkün olmadı. Daha sonra yenidən cəhd edin.",
       "refused": "Xidmət girişi rədd etdi.",
       "invalid_response": "Xidmət gözlənilməz şəkildə cavab verdi.",
@@ -4594,7 +4594,7 @@
       "empty": "Hələ fayl yoxdur."
     },
     "publishTitle": "{name} dərc edilsin?",
-    "publishIntro": "Tətbiq bu nümunənin açarı ilə imzalanır və tətbiq kataloquna göndərilir. Onun rəyçiləri başqalarının quraşdıra bilməsindən əvvəl ona baxır; qərarları barədə sizə məlumat verilir.",
+    "publishIntro": "Tətbiq bu nüsxənin açarı ilə imzalanır və tətbiq kataloquna göndərilir. Onun rəyçiləri başqalarının quraşdıra bilməsindən əvvəl ona baxır; qərarları barədə sizə məlumat verilir.",
     "notes": "Rəyçilər üçün qeydlər",
     "notesHint": "Tətbiqin nə etdiyi və onu necə sınamaq olar.",
     "reviewed": "Onun {files} faylını oxudum: onlar heç bir sirr və şəxsi məlumat saxlamır və mən onu dərc etmək istəyirəm.",
@@ -4833,7 +4833,7 @@
       "ssh": "Bir serverdən (SSH)"
     },
     "ssh": {
-      "intro": "Bu instansiya, digər köməkçinin işlədiyi serverə qoşulur və qovluğunu özü gətirir, yalnız bu idxal üçün hazırlanmış açar ilə. Heç bir parol tələb olunmur və heç nə başqa kimsədən keçmir.",
+      "intro": "Bu nüsxə, digər köməkçinin işlədiyi serverə qoşulur və qovluğunu özü gətirir, yalnız bu idxal üçün hazırlanmış açar ilə. Heç bir parol tələb olunmur və heç nə başqa kimsədən keçmir.",
       "server": "Server",
       "port": "Port",
       "account": "Serverdəki hesab",
@@ -4860,7 +4860,7 @@
       "copied": "Kopyalandı",
       "verify": {
         "title": "Serveri yoxlayın",
-        "intro": "Bu instansiyanın sizin serverinizlə danışdığına və başqa biri ilə olmadığına əmin olun.",
+        "intro": "Bu nüsxənin sizin serverinizlə danışdığına və başqa biri ilə olmadığına əmin olun.",
         "check": "Serverin barmaq izini göstər",
         "compare": "Serverdə bunu işlədin və SHA256 dəyərini müqayisə edin:",
         "same": "Eyni barmaq izidir"
@@ -4880,7 +4880,7 @@
         "host_key_changed": "Server təsdiqlədiyinizdən fərqli bir barmaq izi göstərir. Davam etməzdən əvvəl serveri yenidən yoxlayın.",
         "key_refused": "Server açarı qəbul etmədi. Sətrin bu hesabın ~/.ssh/authorized_keys faylında olduğunu yoxlayın, sonra yenidən cəhd edin.",
         "remote_failed": "Qovluq serverdə arxivləşdirilə bilmədi. Onun mövcud olduğunu və bu hesabın onu oxuya bildiyini yoxlayın.",
-        "too_large": "Qovluq bu instansiyanın qəbul etdiyindən daha böyükdür.",
+        "too_large": "Qovluq bu nüsxənin qəbul etdiyindən daha böyükdür.",
         "timeout": "Qovluğun gətirilməsi çox uzun çəkdi.",
         "not_waiting": "Bu idxal artıq qovluğunu gözləmir. Yenidən başlayın."
       }
@@ -5173,7 +5173,7 @@
   "calendars": {
     "title": "Təqvimlər",
     "intro": "Öz Bragnan təqviminiz və qoşduğunuz təqvimlər. Köməkçiniz göstərilənləri oxuyur; o, yalnız siz təsdiq etdikdən sonra tədbir yaradır, köçürür və ya silir.",
-    "notSetUp": "Bu xidmətlə daxil olmaq hələ bu nümunədə qurulmayıb.",
+    "notSetUp": "Bu xidmətlə daxil olmaq hələ bu nüsxədə qurulmayıb.",
     "add": {
       "google": "Google",
       "microsoft": "Outlook",
@@ -5181,7 +5181,7 @@
       "ics": "ICS link"
     },
     "adminSetUp": "Google və ya Outlook bu Bragnan onlarda qeydiyyatdan keçdikdən sonra burada təklif oluna bilər, bunu bir dəfə, İdarəetmə, Qoşulmuş xidmətlər bölməsində edirsiniz. CalDAV və ICS linkləri indi işləyir.",
-    "askAdmin": "Google və Outlook bu nümunədə daxil olmağı qurmaq üçün administrator tələb edir. CalDAV və ICS linkləri indi işləyir.",
+    "askAdmin": "Google və Outlook bu nüsxədə daxil olmağı qurmaq üçün administrator tələb edir. CalDAV və ICS linkləri indi işləyir.",
     "empty": "Hələ təqvim yoxdur.",
     "problems": {
       "auth_failed": "Xidmət bu istifadəçi adı və şifrəni rədd etdi. Tətbiq şifrəsindən istifadə edin.",
@@ -5396,10 +5396,10 @@
   },
   "accounts": {
     "title": "Hesablar",
-    "intro": "Bu nümunədə hesabı olan hər kəs. Ayrılan birinin hesabını deaktiv edin: daxil olmaq rədd edilir, hər yerdə çıxış edilir, API tokenləri və paylaşma bağlantıları işləməyi dayandırır və məlumatları siz onları yenidən aktivləşdirənə qədər saxlanılır. Onların nə saxladığını heç vaxt görmürsünüz.",
+    "intro": "Bu nüsxədə hesabı olan hər kəs. Ayrılan birinin hesabını deaktiv edin: daxil olmaq rədd edilir, hər yerdə çıxış edilir, API tokenləri və paylaşma bağlantıları işləməyi dayandırır və məlumatları siz onları yenidən aktivləşdirənə qədər saxlanılır. Onların nə saxladığını heç vaxt görmürsünüz.",
     "you": "sən",
     "admin": "İdarəçi",
-    "adminInfo": "Bu nümunədə hər kəsə aid olanları Administrasiyada idarə edir.",
+    "adminInfo": "Bu nüsxədə hər kəsə aid olanları Administrasiyada idarə edir.",
     "active": "Aktiv",
     "activeInfo": "Bu şəxs daxil ola bilər.",
     "deactivated": "Deaktiv edilmiş",
@@ -5418,7 +5418,7 @@
   },
   "audit": {
     "title": "Audit jurnalı",
-    "intro": "Bu nümunədə kim nəyi və nə vaxt etdi, ən yenisi ilk. Təfərrüatlar bir şeyin necə edildiyini göstərir, heç vaxt bir şəxsin nə yazdığını və ya saxladığını göstərmir.",
+    "intro": "Bu nüsxədə kim nəyi və nə vaxt etdi, ən yenisi ilk. Təfərrüatlar bir şeyin necə edildiyini göstərir, heç vaxt bir şəxsin nə yazdığını və ya saxladığını göstərmir.",
     "filters": "Filtrlər",
     "action": "Əməliyyat",
     "all": "Hamısı",
@@ -5500,7 +5500,7 @@
       "auth_second_factor": "Giriş kodunu daxil etdi",
       "auth_second_factor_requested": "Giriş kodu soruşuldu",
       "auth_session_revoked": "Cihazdan çıxış etdi",
-      "bootstrap_complete": "İnstansiyanı qurdu",
+      "bootstrap_complete": "Nüsxəni qurdu",
       "bootstrap_token_issued": "Quraşdırma linki verdi",
       "browser_recording_updated": "Brauzer yazısını dəyişdi",
       "browser_recordings_deleted": "Brauzer yazılarını sildi",
@@ -5512,7 +5512,7 @@
       "file_link_create": "Fayl üçün paylaşma linki yaratdı",
       "file_link_revoke": "Paylaşma linkini ləğv etdi",
       "file_trash_empty": "Zibil qutusunu boşaltdı",
-      "instance_identity": "İnstansiyanın kimliyini dəyişdi",
+      "instance_identity": "Nüsxənin kimliyini dəyişdi",
       "invitation_accepted": "Dəvəti qəbul etdi",
       "invitation_created": "Dəvət göndərdi",
       "invitation_revoked": "Dəvəti ləğv etdi",
@@ -5589,7 +5589,7 @@
       "clip": "brauzer genişləndirilməsi",
       "embeddings": "axtarış",
       "file": "fayllar",
-      "instance": "instansiya",
+      "instance": "nüsxə",
       "invitation": "dəvətlər",
       "knowledge": "bilik bazaları",
       "mail": "e-poçt",
@@ -5907,8 +5907,8 @@
   "github": {
     "title": "GitHub",
     "intro": "GitHub hesabınızı birləşdirin: köməkçiniz seçdiyiniz depolardan oxuyur, öz budaqlarında işləyir və tətbiq qaralamalarınızı orada saxlayır. O, sizin kimi hərəkət edir və hər hansı dəyişiklikdən əvvəl sizdən soruşur.",
-    "notSetUp": "Bu quraşdırmada GitHub hələ qurulmayıb. Administratora onu qurmasını xahiş edin.",
-    "notSetUpAdmin": "Bu quraşdırmada GitHub hələ qurulmayıb. Əvvəlcə Administrasiyada onun GitHub Tətbiqini yaradın.",
+    "notSetUp": "Bu nüsxədə GitHub hələ qurulmayıb. Administratora onu qurmasını xahiş edin.",
+    "notSetUpAdmin": "Bu nüsxədə GitHub hələ qurulmayıb. Əvvəlcə Administrasiyada onun GitHub Tətbiqini yaradın.",
     "setUp": "GitHub'ı qurun",
     "connect": "GitHub'a qoşulun",
     "reconnect": "Yenidən qoşulun",
@@ -5948,7 +5948,7 @@
     },
     "admin": {
       "createTitle": "GitHub Tətbiqini yaradın",
-      "createIntro": "Bir GitHub Tətbiqi bu quraşdırmadakı hər kəsə xidmət edir. Sonra hər üzv onu öz hesablarına və təşkilatlarına quraşdırır və öz GitHub hesabı ilə qoşulur.",
+      "createIntro": "Bir GitHub Tətbiqi bu nüsxədəki hər kəsə xidmət edir. Sonra hər üzv onu öz hesablarına və təşkilatlarına quraşdırır və öz GitHub hesabı ilə qoşulur.",
       "owner": "Sahibi",
       "ownerPersonal": "Mənim GitHub hesabım",
       "ownerOrganization": "Bir təşkilat",
@@ -5967,11 +5967,11 @@
       "appIntro": "Üzvlər bu tətbiqi öz hesablarına və təşkilatlarına quraşdırır, sonra Mənim Bragnan-da qoşulurlar. Onun açarları anbarda qalır.",
       "webhooksOn": "Hadisələr aktiv",
       "webhooksOff": "Hadisələr deaktiv",
-      "webhooksOnInfo": "GitHub bu nümunəyə hadisələr göndərir: qeydlər, rəylər və avtomatlaşdırmalar işləyir.",
-      "webhooksOffInfo": "GitHub bu nümunəyə çata bilmir: GitHub-dan qeydlər, rəylər və avtomatlaşdırmalar gəlmir.",
+      "webhooksOnInfo": "GitHub bu nüsxəyə hadisələr göndərir: qeydlər, rəylər və avtomatlaşdırmalar işləyir.",
+      "webhooksOffInfo": "GitHub bu nüsxəyə çata bilmir: GitHub-dan qeydlər, rəylər və avtomatlaşdırmalar gəlmir.",
       "webhooksBlocked": {
-        "not_https": "Bu nümunənin ictimai ünvanı HTTPS deyil, ona görə GitHub ona hadisələr göndərməyəcək. Qalan hər şey işləyir.",
-        "local_address": "Bu nümunənin ictimai ünvanı GitHub-ın çata bilmədiyi şəxsi şəbəkədədir, ona görə hadisələr göndərməyəcək. Qalan hər şey işləyir."
+        "not_https": "Bu nüsxənin ictimai ünvanı HTTPS deyil, ona görə GitHub ona hadisələr göndərməyəcək. Qalan hər şey işləyir.",
+        "local_address": "Bu nüsxənin ictimai ünvanı GitHub-ın çata bilmədiyi şəxsi şəbəkədədir, ona görə hadisələr göndərməyəcək. Qalan hər şey işləyir."
       },
       "ownedBy": "Sahib",
       "created": "Yaradıldı",
@@ -5992,10 +5992,10 @@
       "invalid": "Tətbiqin adını və sahibini yoxlayın.",
       "expired": "Bu GitHub addımı vaxtı keçib və ya artıq istifadə olunub. Yenidən başlayın.",
       "denied": "GitHub qoşulmadı: giriş icazəsi verilmədi.",
-      "not_configured": "Bu nümunədə GitHub quraşdırılmayıb.",
+      "not_configured": "Bu nüsxədə GitHub quraşdırılmayıb.",
       "not_connected": "GitHub qoşulmayıb.",
       "needs_reconnect": "GitHub artıq bu əlaqəni qəbul etmir. Yenidən qoşulun.",
-      "conflict": "Bu nümunədə artıq bir GitHub Tətbiqi var.",
+      "conflict": "Bu nüsxədə artıq bir GitHub Tətbiqi var.",
       "rate_limited": "Çox sayda cəhd. Bir az sonra yenidən cəhd edin.",
       "unreachable": "GitHub-a çatmaq mümkün olmadı. Daha sonra yenidən cəhd edin."
     },
@@ -6003,7 +6003,7 @@
       "title": "GitHub",
       "intro": "Bu qaralamanı GitHub deposunda saxlayın: hər yeni düzəliş bir commit olur.",
       "linkedIntro": "Bu qaralamanın hər yeni düzəlişi bu budaqda bir commit olur.",
-      "notSetUp": "Bu nümunədə GitHub quraşdırılmayıb.",
+      "notSetUp": "Bu nüsxədə GitHub quraşdırılmayıb.",
       "notConnected": "Əvvəlcə Mənim Bragnan-da GitHub-a qoşulun.",
       "reconnect": "GitHub artıq sizin əlaqənizi qəbul etmir: Mənim Bragnan-da yenidən qoşulun.",
       "connect": "GitHub-a qoşul",
@@ -6035,7 +6035,7 @@
         "secrets": "Bəzi sətirlər sirr kimi görünür, ona görə heç nə göndərilmədi. Onları silin: növbəti reviziya göndərilir.",
         "needs_reconnect": "GitHub artıq əlaqənizi qəbul etmir. Mənim Bragnan-da yenidən qoşulun.",
         "not_connected": "GitHub qoşulmayıb.",
-        "not_configured": "Bu instansiyada GitHub qurulmayıb.",
+        "not_configured": "Bu nüsxədə GitHub qurulmayıb.",
         "forbidden": "GitHub rədd etdi: proqramın bu depoya girişi artıq ola bilməz.",
         "not_found": "Depo silinib və ya proqramın ona girişi artıq yoxdur.",
         "other": "GitHub-a çatmaq mümkün olmadı. Bragnan daha sonra yenidən cəhd edir."
@@ -6067,7 +6067,7 @@
     "useSettings": "Parametrlərimi istifadə et",
     "keptSaved": "{model} siz onu dəyişənə qədər hər mesaja cavab verir.",
     "resetDone": "Parametrləriniz modeli yenidən seçir.",
-    "offInstance": "Administrator bu instansiyada model seçimini söndürdü: parametrləriniz modeli seçir.",
+    "offInstance": "Administrator bu nüsxədə model seçimini söndürdü: parametrləriniz modeli seçir.",
     "offHere": "Bu məkanın sahibləri burada iş üçün model seçimini söndürdülər: parametrləriniz modeli seçir.",
     "chip": {
       "next": "Yalnız növbəti mesaj üçün",
@@ -6095,7 +6095,7 @@
     },
     "workspace": {
       "title": "Hər mesaj üçün model seçimi",
-      "info": "Bu məkanda iş üçün. Susmaya görə söndürülüb; nümunənin parametri də tətbiq olunur.",
+      "info": "Bu məkanda iş üçün. Susmaya görə söndürülüb; nüsxənin parametri də tətbiq olunur.",
       "edit": "Dəyişdir",
       "editLabel": "{name} məkanında model seçimini dəyişdir",
       "editWho": "{name} məkanında model seçimi",

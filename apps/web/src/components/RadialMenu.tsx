@@ -97,7 +97,11 @@ export function RadialMenu({
         role="menu"
         aria-label={t("label")}
         onKeyDown={onKeyDown}
-        className="fixed inset-x-3 bottom-40 z-20 mx-auto max-h-[50dvh] max-w-sm overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow)]"
+        // Above the composer, and above the demo's card when there is one (globals.css).
+        style={
+          { "--under": "calc(var(--composer-height, 150px) + var(--note-room, 0px) + 12px)" } as CSSProperties
+        }
+        className="fixed inset-x-3 bottom-(--under) z-20 mx-auto max-h-[min(50dvh,100dvh-var(--under)-68px)] max-w-sm overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow)]"
       >
         {items.map(({ id, icon: Icon }, i) => (
           <button

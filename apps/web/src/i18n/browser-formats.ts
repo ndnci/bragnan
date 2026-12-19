@@ -32,31 +32,50 @@ const speaks = (locale: string) =>
 
 type Format = new (locales?: string | string[], options?: never) => object;
 
-/** Intl's own constructor, except for the completed languages. */
-function completed<T extends object>(native: T, complete: object): T {
+/** Intl's own constructor, except for the completed languages once `complete` has come. */
+function completed<T extends object>(native: T, complete: () => object | undefined): T {
   const pick = (target: T, locales: unknown) => {
     const first: unknown = Array.isArray(locales) ? locales[0] : locales;
-    return (typeof first === "string" && isCompleted(first) ? complete : target) as Format;
+    return ((typeof first === "string" && isCompleted(first) && complete()) || target) as Format;
   };
   return new Proxy(native, {
     construct: (target, args) => new (pick(target, args[0]))(...(args as [])),
     apply: (target, _self, args: unknown[]) => new (pick(target, args[0]))(...(args as [])),
     // The data files of FormatJS hand their content to `Intl.NumberFormat.__add…`.
     get: (target, key) =>
-      Reflect.get(typeof key === "string" && key.startsWith("__") ? complete : target, key),
+      Reflect.get((typeof key === "string" && key.startsWith("__") && complete()) || target, key),
   });
+}
+
+let formats: { numbers: object; dates: object } | undefined;
+let native: Pick<typeof Intl, "NumberFormat" | "DateTimeFormat"> | undefined;
+
+/**
+ * Puts the completed constructors in place, before their data comes: next-intl remembers the ones
+ * it finds when it starts, even for a language chosen later without loading the page again, as the
+ * demo does.
+ */
+export function prepareFormats() {
+  if (native) return;
+  native = { NumberFormat: Intl.NumberFormat, DateTimeFormat: Intl.DateTimeFormat };
+  Intl.NumberFormat = completed(native.NumberFormat, () => formats?.numbers);
+  Intl.DateTimeFormat = completed(native.DateTimeFormat, () => formats?.dates);
 }
 
 let installed: Promise<void> | undefined;
 
 async function install() {
+  prepareFormats();
+  const prepared = { NumberFormat: Intl.NumberFormat, DateTimeFormat: Intl.DateTimeFormat };
+  // FormatJS writes the digits of its dates with the constructor it finds when it loads, and only
+  // the browser's own will do.
+  Object.assign(Intl, native);
   const [numbers, dates] = await Promise.all([
     import("@formatjs/intl-numberformat"),
     import("@formatjs/intl-datetimeformat"),
-  ]);
+  ]).finally(() => Object.assign(Intl, prepared));
   const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();
-  Intl.NumberFormat = completed(Intl.NumberFormat, numbers.NumberFormat);
-  Intl.DateTimeFormat = completed(Intl.DateTimeFormat, dates.DateTimeFormat);
+  formats = { numbers: numbers.NumberFormat, dates: dates.DateTimeFormat };
   await import("@formatjs/intl-datetimeformat/add-all-tz.js");
   dates.DateTimeFormat.__setDefaultTimeZone(timeZone);
 }

@@ -1139,7 +1139,7 @@
     "budgetAlert": "Forbruksvarsel: {scope}, {period}-grense nesten nådd.",
     "budgetExceeded": "Forbruksgrense nådd: {scope}, {period}.",
     "budgetScope": {
-      "instance": "forekomst",
+      "instance": "instans",
       "workspace": "arbeidsområde",
       "user": "deg",
       "agent": "Bragnan"
@@ -5589,7 +5589,7 @@
       "clip": "nettleserutvidelsen",
       "embeddings": "søk",
       "file": "filer",
-      "instance": "forekomsten",
+      "instance": "instansen",
       "invitation": "invitasjoner",
       "knowledge": "kunnskapsbaser",
       "mail": "e-post",

@@ -3268,8 +3268,8 @@
     "labelHelp": "Wordt getoond in uw apparaten totdat het apparaat zichzelf een naam geeft.",
     "create": "Koppelcode aanmaken",
     "steps": {
-      "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instance-sleutel toont.",
-      "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instance-sleutel wordt getoond.",
+      "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instantie-sleutel toont.",
+      "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond.",
       "cli": "Stuur vanuit uw script of tool de code naar POST /api/v1/auth/pair (zie de API-referentie). Het krijgt zijn eigen tokens."
     },
     "qrAlt": "QR-code om een apparaat te koppelen aan deze Bragnan",
@@ -3289,7 +3289,7 @@
   "people": {
     "forMe": "Uitnodigingen voor u",
     "invitedYou": "{name} nodigt u uit voor {place} als {role}.",
-    "thisInstance": "deze instance",
+    "thisInstance": "deze instantie",
     "joined": "U bent lid geworden van {place}.",
     "accept": "Accepteren",
     "decline": "Afwijzen",
@@ -4833,7 +4833,7 @@
       "ssh": "Van een server (SSH)"
     },
     "ssh": {
-      "intro": "Dit exemplaar maakt verbinding met de server waar de andere assistent draait en haalt zelf de map op, met een sleutel die alleen voor deze import is gemaakt. Er wordt niet om een wachtwoord gevraagd en er gaat niets via iemand anders.",
+      "intro": "Deze instantie maakt verbinding met de server waar de andere assistent draait en haalt zelf de map op, met een sleutel die alleen voor deze import is gemaakt. Er wordt niet om een wachtwoord gevraagd en er gaat niets via iemand anders.",
       "server": "Server",
       "port": "Poort",
       "account": "Account op de server",
@@ -4860,7 +4860,7 @@
       "copied": "Gekopieerd",
       "verify": {
         "title": "Controleer de server",
-        "intro": "Zorg ervoor dat dit exemplaar met jouw server praat en niet met een andere.",
+        "intro": "Zorg ervoor dat deze instantie met jouw server praat en niet met een andere.",
         "check": "Toon de vingerafdruk van de server",
         "compare": "Voer dit uit op de server en vergelijk de SHA256-waarde:",
         "same": "Het is dezelfde vingerafdruk"
@@ -4880,7 +4880,7 @@
         "host_key_changed": "De server toont een andere vingerafdruk dan degene die je hebt bevestigd. Controleer de server opnieuw voordat je verdergaat.",
         "key_refused": "De server accepteerde de sleutel niet. Controleer of de regel in ~/.ssh/authorized_keys van dit account staat en probeer het opnieuw.",
         "remote_failed": "De map kon niet worden gearchiveerd op de server. Controleer of deze bestaat en of dit account deze kan lezen.",
-        "too_large": "De map is groter dan dit exemplaar accepteert.",
+        "too_large": "De map is groter dan deze instantie accepteert.",
         "timeout": "Het ophalen van de map duurde te lang.",
         "not_waiting": "Deze import wacht niet langer op zijn map. Begin opnieuw."
       }

@@ -174,7 +174,7 @@ export default function CalendarPanel() {
         </DisabledReason>
         <h3
           id="calendar-title"
-          className="m-0 min-w-0 flex-1 truncate text-sm font-semibold capitalize"
+          className="m-0 min-w-[8.5rem] flex-1 truncate text-sm font-semibold first-letter:uppercase"
           aria-live="polite"
         >
           {title}

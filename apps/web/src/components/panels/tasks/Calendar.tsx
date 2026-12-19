@@ -84,7 +84,10 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
             <IconChevronLeft size={16} />
           </ActionIcon>
         </Tooltip>
-        <h3 id="calendar-month" className="m-0 min-w-[10rem] text-center text-sm font-semibold capitalize">
+        <h3
+          id="calendar-month"
+          className="m-0 min-w-[10rem] text-center text-sm font-semibold first-letter:uppercase"
+        >
           {monthLabel}
         </h3>
         <Tooltip label={t("next")}>

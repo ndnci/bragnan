@@ -70,14 +70,13 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   const source = english as unknown as Said;
   const said = useRef(source);
 
-  const choose = useCallback((locale: Locale) => {
+  const choose = useCallback(async (locale: Locale) => {
     window.sessionStorage.setItem(LOCALE, locale);
-    void Promise.all([messagesOf(locale), missingFormats(locale)]).then(([messages]) => {
-      document.documentElement.lang = locale;
-      document.documentElement.dir = direction(locale);
-      said.current = messages as unknown as Said;
-      setIntl({ locale, messages });
-    });
+    const [messages] = await Promise.all([messagesOf(locale), missingFormats(locale)]);
+    document.documentElement.lang = locale;
+    document.documentElement.dir = direction(locale);
+    said.current = messages as unknown as Said;
+    setIntl({ locale, messages });
   }, []);
 
   useEffect(() => {
@@ -87,7 +86,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
       r.ok ? (r.json() as Promise<unknown>) : Promise.reject(new Error(String(r.status))),
     );
     Promise.all([recording, contract()])
-      .then(([data, document]) => {
+      .then(async ([data, document]) => {
         if (!isDemoData(data)) throw new Error("not demo data");
         const { api, account } = install(data, {
           contract: document,
@@ -99,11 +98,13 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
         // A language chosen in Settings applies at once (a real instance reloads the page).
         off = api.on((e) => {
           if (e.kind === "refused") sayRefused(said.current);
-          else if (isLocale(e.locale)) choose(e.locale);
+          else if (isLocale(e.locale)) void choose(e.locale);
         });
         const locale = wantedLocale();
         if (locale !== "en") {
           api.handle("PATCH", new URL("/api/v1/me", window.location.href), JSON.stringify({ locale }));
+          // Nothing is shown, or can be asked, in English meanwhile.
+          await choose(locale);
         }
         setLoaded({ data, account });
       })

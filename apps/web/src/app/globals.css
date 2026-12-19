@@ -267,6 +267,11 @@ kbd {
 textarea {
   unicode-bidi: plaintext;
 }
+/* A name too long for its line loses its end, whatever its language, never its beginning. */
+.truncate {
+  unicode-bidi: plaintext;
+  text-align: match-parent;
+}
 /* An arrow points the way the page is read. */
 [dir="rtl"]
   :is(
@@ -352,7 +357,7 @@ textarea {
   }
   /* The sphere and its words make room for it (Presence.tsx). */
   :root:has(.demo-note) {
-    --note-room: 136px;
+    --note-room: calc(var(--note-height, 148px) - 12px);
   }
 }
 

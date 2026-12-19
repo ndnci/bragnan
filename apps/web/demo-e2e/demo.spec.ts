@@ -132,6 +132,33 @@ test("Arabic reads from right to left, on a wide screen and on a phone", async (
   }
 });
 
+test("dates in a language the browser does not know are still in that language", async ({ page }) => {
+  for (const locale of ["az", "hy", "ka"]) {
+    await visit(page, locale);
+    await openPlace(page, "calendar");
+    const title = page.locator("#calendar-title");
+    await expect(title).toContainText("20");
+    await expect(title).not.toContainText(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/);
+  }
+});
+
+test("what a tool may do fits on a phone in every language", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const locale of ["de", "fi", "hy", "ru"]) {
+    await visit(page, locale);
+    await page.goto("./account/permissions/");
+    const rule = page
+      .getByTestId(/^tool-/)
+      .first()
+      .getByRole("radiogroup");
+    await expect(rule).toBeVisible();
+    const box = (await rule.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+    // Its explanation stays closed until asked for, and the tabs can be read.
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+  }
+});
+
 test("the demo card: a short note, the accounts and ideas, then the docs and the install", async ({
   page,
 }) => {
@@ -181,7 +208,9 @@ for (const locale of LOCALES) {
     await page.getByRole("menuitem", { name: demo.requests.trip }).click();
     await page.locator('form button[type="submit"]').last().click();
     const reply = demo.offlineReply!.replace("{request}", demo.requests.trip!);
-    await expect(page.getByText(reply.slice(0, 60)).first()).toBeVisible({ timeout: 20_000 });
+    // Up to its arrow, which the catalogs write as a tag.
+    const start = reply.split("<")[0]!.slice(0, 60);
+    await expect(page.getByText(start).first()).toBeVisible({ timeout: 20_000 });
   });
 }
 

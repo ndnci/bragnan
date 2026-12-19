@@ -17,7 +17,7 @@
   "submission_title": "{app} {version} nəzərdən keçirilməyi gözləyir",
   "submission_body": "Onu Tətbiqlər, Dərc et bölməsində nəzərdən keçirin: yoxlamalar, icazələr və fayllar orada qeyd olunub.",
   "published_title": "{app} {version} dərc olundu",
-  "published_body": "Tətbiqiniz reyestr indeksindədir. Bu reyestri oxuyan nümunələr indi onu əlavə edə bilər.",
+  "published_body": "Tətbiqiniz reyestr indeksindədir. Bu reyestri oxuyan nüsxələr indi onu əlavə edə bilərlər.",
   "rejected_title": "{app} {version} dərc olunmadı",
   "unpublished_title": "{app} {version} reyestrdən silindi",
   "app_request_title": "{name} {app} tətbiqini istəyir",

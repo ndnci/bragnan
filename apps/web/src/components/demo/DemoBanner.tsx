@@ -14,7 +14,7 @@ import {
 } from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
 import { useMessages, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useUi } from "@/lib/store";
 import { WordBadge } from "../Explain";
 import { inLanguage, type DemoTexts } from "./requests";
@@ -41,10 +41,19 @@ export function DemoBanner({
   const name = (a: AccountName) => (a === "lived" ? t("accountLived") : t("accountFresh"));
   const help = (a: AccountName) => (a === "lived" ? t("accountLivedHelp") : t("accountFreshHelp"));
 
+  // Its words take more lines in some languages: the sphere leaves it the room it really takes.
+  const note = useCallback((card: HTMLDivElement | null) => {
+    if (!card) return;
+    const root = document.documentElement.style;
+    const observer = new ResizeObserver(() => root.setProperty("--note-height", `${card.offsetHeight}px`));
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
   // A small card in the corner, never over the composer (globals.css places and draws it).
   if (hidden) return null;
   return (
-    <Paper role="region" aria-label={t("badge")} radius="lg" p="sm" className="demo-note">
+    <Paper ref={note} role="region" aria-label={t("badge")} radius="lg" p="sm" className="demo-note">
       <Group gap={10} wrap="nowrap" align="flex-start">
         <span className="grid size-7 flex-none place-items-center rounded-full bg-accent/15 text-accent">
           <IconFlask2 size={16} stroke={1.8} aria-hidden="true" />
