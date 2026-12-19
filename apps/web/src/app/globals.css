@@ -283,7 +283,8 @@ html:root[data-mantine-color-scheme] {
   }
 }
 
-/* The demo's note (components/demo/DemoBanner.tsx): bottom left, above the composer when narrow. */
+/* The demo's note (components/demo/DemoBanner.tsx): bottom left; above the composer when narrow, and
+   centred with it on a phone or a tablet. */
 .demo-note {
   position: fixed;
   left: 16px;
@@ -313,6 +314,18 @@ html:root[data-mantine-color-scheme] {
 @media (max-width: 1320px) {
   .demo-note {
     bottom: calc(var(--composer-height, 0px) + 16px);
+  }
+}
+@media (max-width: 900px) {
+  .demo-note {
+    inset-inline: 0;
+    margin-inline: auto;
+    /* The composer's bar starts with 20px of fade: this leaves a small gap above its box. */
+    bottom: calc(var(--composer-height, 0px) - 6px);
+  }
+  /* The sphere and its words make room for it (Presence.tsx). */
+  :root:has(.demo-note) {
+    --note-room: 136px;
   }
 }
 

@@ -18,6 +18,7 @@ import {
   type AppStoreItem,
   type AppStorePage,
 } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -80,6 +81,7 @@ export default function AppsPanel() {
       );
   };
 
+  usePanelPage(1, running ? `open/${running}` : filter);
   if (running) return <Running appId={running} onBack={() => setRunning(null)} />;
 
   const policy = first?.policy;

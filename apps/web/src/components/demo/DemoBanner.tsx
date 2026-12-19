@@ -13,21 +13,33 @@ import {
   IconUser,
 } from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
-import { useTranslations } from "next-intl";
+import { useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useUi } from "@/lib/store";
+import { WordBadge } from "../Explain";
+import { inLanguage, type DemoTexts } from "./requests";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // The documentation, where the demo is published next to it (its parent path) unless told otherwise.
 const docs = process.env.NEXT_PUBLIC_BRAGNAN_DOCS_URL ?? base.replace(/[^/]*$/, "");
 
-export function DemoBanner({ data, account }: { data: DemoData; account: AccountName }) {
+export function DemoBanner({
+  data,
+  account,
+  english,
+}: {
+  data: DemoData;
+  account: AccountName;
+  english: DemoTexts;
+}) {
   const t = useTranslations("demo");
   const [hidden, setHidden] = useState(false);
   const draftRequest = useUi((s) => s.draftRequest);
-  const requests = suggestions(data);
+  const shown = (useMessages() as unknown as { demo: DemoTexts }).demo;
+  const requests = suggestions(data).map((r) => inLanguage(r, english, shown));
   const accounts: AccountName[] = ["lived", "fresh"];
   const name = (a: AccountName) => (a === "lived" ? t("accountLived") : t("accountFresh"));
+  const help = (a: AccountName) => (a === "lived" ? t("accountLivedHelp") : t("accountFreshHelp"));
 
   // A small card in the corner, never over the composer (globals.css places and draws it).
   if (hidden) return null;
@@ -55,17 +67,26 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
               {name(account)}
             </Button>
           </Menu.Target>
-          <Menu.Dropdown>
+          <Menu.Dropdown maw={320}>
             <Menu.Label>{t("account")}</Menu.Label>
             {accounts.map((a) => (
               <Menu.Item
                 key={a}
                 disabled={a === account}
                 data-reason-shown
-                rightSection={a === account ? <span className="text-xs">{t("current")}</span> : undefined}
+                // Chosen, not out of reach: as readable as the other one.
+                style={a === account ? { opacity: 1 } : undefined}
                 onClick={() => switchAccount(a)}
               >
-                {name(a)}
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-medium text-ink">{name(a)}</span>
+                  {a === account && (
+                    <WordBadge size="sm" variant="light" color="accent">
+                      {t("current")}
+                    </WordBadge>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted">{help(a)}</span>
               </Menu.Item>
             ))}
           </Menu.Dropdown>

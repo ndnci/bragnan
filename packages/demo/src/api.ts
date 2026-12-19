@@ -1,9 +1,15 @@
 // The demo's API: the recorded answers of a real demo instance, and writes kept in memory until
 // the page is reloaded (ADR-0047). Reads answer from the recording; a write changes the
-// recorded resource and the lists that hold it, so the screens show it; a request someone sends
-// in the chat replays a recorded run when its text matches one, and otherwise says it is a demo.
+// recorded resource and the lists that hold it, so the screens show it, and answers what the API
+// promises (contract.ts). A write the demo cannot show is refused, and the page says why. A request
+// someone sends in the chat replays a recorded run when its text matches one, and otherwise says
+// it is a demo.
 
+import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
+import { EFFECTS, REFUSED } from "./effects";
+import { blocks } from "./events";
+import { State, type Entry } from "./state";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
@@ -30,31 +36,11 @@ function shiftKey(k: string, days: number): string {
   return key(method!, url);
 }
 
-interface Entry {
-  status: number;
-  type: string;
-  /** Parsed JSON, or text for anything else. */
-  body: unknown;
-}
-
-type Item = Record<string, unknown>;
-
 /** The key of a request: method, path and query parameters in order. */
 export function key(method: string, url: URL): string {
   const params = [...url.searchParams.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const query = params.length > 0 ? `?${new URLSearchParams(params).toString()}` : "";
   return `${method.toUpperCase()} ${url.pathname}${query}`;
-}
-
-function isItem(v: unknown): v is Item {
-  return typeof v === "object" && v !== null && !Array.isArray(v);
-}
-
-/** The array a list answer holds: the answer itself, or its `items`. */
-function listOf(body: unknown): unknown[] | null {
-  if (Array.isArray(body)) return body;
-  if (isItem(body) && Array.isArray(body.items)) return body.items;
-  return null;
 }
 
 function json(status: number, body: unknown): Response {
@@ -88,14 +74,22 @@ function sse(events: { type: string; payload: unknown }[], at: string): string {
 }
 
 export interface DemoOptions {
+  /** The API's OpenAPI document: the demo answers what it promises. */
+  contract: ApiDocument;
   /** The demo's own answer to a request it has no recording of, in the page's language. */
   unknownReply: () => string;
+  /** The recorded request that a text stands for (its translation, say), if any. */
+  recordedRequest?: (text: string) => string | undefined;
+  /** A recorded reply in the page's language, when it has one. */
+  translatedReply?: (content: string) => string | undefined;
   now?: number;
   uuid?: () => string;
 }
 
 export class DemoApi {
-  private readonly entries = new Map<string, Entry>();
+  private readonly contract: Contract;
+  private readonly state: State;
+  private readonly entries: Map<string, Entry>;
   private readonly streams = new Map<string, string>();
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private signedIn = true;
@@ -111,6 +105,9 @@ export class DemoApi {
     const days = daysSince(recordedAt, options.now ?? Date.now());
     this.now = () => options.now ?? Date.now();
     this.uuid = options.uuid ?? (() => crypto.randomUUID());
+    this.contract = new Contract(options.contract);
+    this.state = new State(this.contract, () => new Date(this.now()).toISOString(), this.uuid);
+    this.entries = this.state.entries;
     for (const [k, r] of Object.entries(account.responses)) {
       const isJson = r.type.endsWith("json");
       const body = isJson ? shiftDates(parse(r.body), days) : r.body;
@@ -147,10 +144,7 @@ export class DemoApi {
       return json(200, { status: "authenticated" });
     }
     if (m === "POST" && path === RUNS) return this.startRun(input);
-    if (m === "DELETE") return this.remove(path);
-    if (m === "PATCH" || m === "PUT") return this.change(path, input);
-    if (m === "POST") return this.create(path, input);
-    return problem(405, "Not part of the demo.", "demo");
+    return this.write(m, path, isItem(input) ? input : {});
   }
 
   private read(url: URL): Response {
@@ -160,7 +154,11 @@ export class DemoApi {
     if (stream !== null) {
       return new Response(stream, { status: 200, headers: { "content-type": "text/event-stream" } });
     }
-    const entry = this.entries.get(key("GET", url)) ?? this.entries.get(`GET ${path}`) ?? this.nearest(url);
+    const entry =
+      this.entries.get(key("GET", url)) ??
+      this.entries.get(`GET ${path}`) ??
+      this.nearest(url) ??
+      this.derived(path);
     if (!entry) {
       // Said where the demo's own tests look (apps/web/demo-e2e): a screen that reads something the
       // recording lacks shows an error to every visitor.
@@ -180,14 +178,14 @@ export class DemoApi {
    * A read with dates in its query (a day or a week of the calendar, tasks due after a time) that
    * was recorded for other dates: another time zone moves midnight, and another week was never
    * opened. The recording of the same question closest in time answers; one more than two days
-   * away answers its list empty, which is what an unrecorded week of a demo holds.
+   * away answers empty, which is what an unrecorded week of a demo holds.
    */
   private nearest(url: URL): Entry | undefined {
     const asked = [...url.searchParams.entries()];
     const dated = asked.filter(([, v]) => instant(v) !== null);
     if (dated.length === 0) return undefined;
     let best: { entry: Entry; distance: number } | undefined;
-    for (const k of this.keysOf(url.pathname)) {
+    for (const k of this.state.keysOf(url.pathname)) {
       const params = new URLSearchParams(k.split("?")[1] ?? "");
       const same =
         [...params.keys()].length === asked.length &&
@@ -200,12 +198,34 @@ export class DemoApi {
       if (!best || distance < best.distance) best = { entry, distance };
     }
     if (!best || best.distance <= 2 * DAY_MS) return best?.entry;
-    const list = listOf(best.entry.body);
-    if (list === null) return undefined;
-    return {
-      ...best.entry,
-      body: Array.isArray(best.entry.body) ? [] : { ...(best.entry.body as Item), items: [] },
-    };
+    const asking = this.contract.find("GET", url.pathname);
+    return asking?.answer ? { ...best.entry, body: this.contract.blank(asking.answer) } : undefined;
+  }
+
+  /**
+   * A read about one recorded thing that nobody opened while recording (a task, the versions of a
+   * memory): what the lists say of it. Only when they say all the API promises, but for lists of
+   * more details, which are empty.
+   */
+  private derived(path: string): Entry | undefined {
+    const asking = this.contract.find("GET", path);
+    const [name, id] = Object.entries(asking?.params ?? {}).at(-1) ?? [];
+    if (!asking?.answer || name === undefined || id === undefined) return undefined;
+    const known = this.state.named(id, name);
+    if (known.length === 0) return undefined;
+    const blank = this.contract.blank(asking.answer);
+    if (Array.isArray(blank)) return { status: 200, type: JSON_TYPE, body: blank };
+    const { properties, required } = this.contract.fields(asking.answer);
+    // `{ item, history, shares }`: the thing in a field of its own, or the thing itself.
+    const inner = properties.item;
+    const item = inner && known.find((v) => this.contract.problem(inner, v) === null);
+    for (const found of item ? [{ item }] : known) {
+      const said = this.contract.known(asking.answer, found);
+      if (required.every((k) => k in said || Array.isArray((blank as Item)[k]))) {
+        return { status: 200, type: JSON_TYPE, body: { ...(blank as Item), ...said } };
+      }
+    }
+    return undefined;
   }
 
   /** The event stream of a run, or `null` when the URL is not one. */
@@ -217,87 +237,86 @@ export class DemoApi {
     );
   }
 
-  /** Every recorded answer for this path, whatever its query. */
-  private keysOf(path: string): string[] {
-    return [...this.entries.keys()].filter((k) => k === `GET ${path}` || k.startsWith(`GET ${path}?`));
+  /**
+   * A write: what it does here (effects.ts) or, failing that, what its contract says it changes.
+   * The answer always has the shape the API promises, since the app keeps it as the server's.
+   */
+  private write(method: string, path: string, input: Item): Response {
+    const op = this.contract.find(method, path);
+    const effect = op && EFFECTS[op.name];
+    const answer = !op
+      ? REFUSED
+      : effect
+        ? effect(this.state, { params: op.params, input })
+        : this.usual(op, path, input);
+    if (!op || answer === REFUSED) return this.refuse(op?.name ?? `${method} ${path}`);
+    if (path === "/api/v1/me" && typeof input.locale === "string") {
+      this.emit({ kind: "locale", locale: input.locale });
+    }
+    return json(op.status, op.answer ? answer : undefined);
   }
 
-  private parent(path: string): { list: string; id: string } | null {
-    const at = path.lastIndexOf("/");
-    if (at <= 0) return null;
-    return { list: path.slice(0, at), id: decodeURIComponent(path.slice(at + 1)) };
+  /** The page says it: a button that does nothing looks broken. */
+  private refuse(what: string): Response {
+    this.emit({ kind: "refused", what });
+    return problem(403, "Not part of the demo.", "demo");
   }
 
-  private create(path: string, input: unknown): Response {
-    const lists = this.keysOf(path).filter((k) => listOf(this.entries.get(k)?.body) !== null);
-    if (lists.length === 0) {
-      // An action on a resource (`/tasks/{id}/complete`...): the demo accepts it.
-      return json(200, {});
+  /** A write with nothing of its own to do: a removal, a change to a thing, or to a settings page. */
+  private usual(op: Operation, path: string, input: Item): unknown {
+    const [name, id] = Object.entries(op.params).at(-1) ?? [];
+    const method = op.name.split(" ")[0];
+    if (method === "POST") return REFUSED;
+    if (method === "DELETE") {
+      const dropped = id === undefined ? null : this.state.drop(id, name);
+      if (!dropped) return REFUSED;
+      this.entries.delete(`GET ${path}`);
+      if (!op.answer) return undefined;
+      return this.contract.problem(op.answer, dropped) === null ? dropped : this.contract.blank(op.answer);
     }
-    const at = new Date(this.now()).toISOString();
-    const item: Item = { id: this.uuid(), created_at: at, updated_at: at, ...(isItem(input) ? input : {}) };
-    for (const k of lists) listOf(this.entries.get(k)?.body)?.unshift(item);
-    this.entries.set(`GET ${path}/${String(item.id)}`, { status: 200, type: JSON_TYPE, body: item });
-    return json(201, item);
-  }
-
-  private change(path: string, input: unknown): Response {
-    const patch = isItem(input) ? input : {};
-    if (path === "/api/v1/me" && typeof patch.locale === "string") {
-      this.emit({ kind: "locale", locale: patch.locale });
+    const read = this.contract.readOf(op);
+    const page = read === null ? null : this.state.object(read);
+    if (page && op.answer) {
+      const patch = this.contract.known(op.answer, input);
+      if (Object.keys(patch).length === 0) return REFUSED;
+      return Object.assign(page, patch);
     }
-    let result: unknown = patch;
-    const own = this.entries.get(`GET ${path}`);
-    if (own && isItem(own.body)) {
-      // `/me` answers the person in `user`, next to their agent and spaces: what they change is theirs.
-      own.body =
-        path === "/api/v1/me" && isItem(own.body.user)
-          ? { ...own.body, user: { ...own.body.user, ...patch } }
-          : { ...own.body, ...patch };
-      result = own.body;
-    }
-    const parent = this.parent(path);
-    if (parent) {
-      for (const k of this.keysOf(parent.list)) {
-        const list = listOf(this.entries.get(k)?.body);
-        list?.forEach((v, i) => {
-          if (isItem(v) && String(v.id) === parent.id) {
-            list[i] = { ...v, ...patch };
-            if (result === patch) result = list[i];
-          }
-        });
-      }
-    }
-    return json(200, result);
-  }
-
-  private remove(path: string): Response {
-    this.entries.delete(`GET ${path}`);
-    const parent = this.parent(path);
-    if (parent) {
-      for (const k of this.keysOf(parent.list)) {
-        const list = listOf(this.entries.get(k)?.body);
-        if (!list) continue;
-        const at = list.findIndex((v) => isItem(v) && String(v.id) === parent.id);
-        if (at >= 0) list.splice(at, 1);
-      }
-    }
-    return json(204, undefined);
+    if (id === undefined) return REFUSED;
+    const patch = op.answer ? this.contract.known(op.answer, input) : input;
+    if (Object.keys(patch).length === 0) return REFUSED;
+    const changed = this.state.change(id, patch, name);
+    const { answer } = op;
+    if (!answer) return changed.length > 0 ? undefined : REFUSED;
+    return changed.find((v) => this.contract.problem(answer, v) === null) ?? REFUSED;
   }
 
   private startRun(input: unknown): Response {
     const text = isItem(input) && typeof input.text === "string" ? input.text.trim() : "";
-    const same = (a: string) => a.trim().toLowerCase() === text.toLowerCase();
-    const recorded = this.runs.find((r) => same(r.request));
-    if (recorded)
-      return new Response(recorded.created, { status: 201, headers: { "content-type": JSON_TYPE } });
+    const asked = this.options.recordedRequest?.(text) ?? text;
+    const recorded = this.runs.find((r) => r.request.trim().toLowerCase() === asked.toLowerCase());
+    if (recorded) {
+      const created = parse(recorded.created) as { run?: Item; message?: Item };
+      // The message as it was sent, which may be the recorded one in another language.
+      if (created.message) created.message.content = text;
+      this.keep(created.run);
+      if (created.run?.id) this.streams.set(String(created.run.id), this.translated(recorded.events));
+      return json(201, created);
+    }
 
     const at = new Date(this.now()).toISOString();
-    const template = this.runs[0] ? (parse(this.runs[0].created) as { run?: Item; message?: Item }) : {};
+    const template = (this.runs[0] ? parse(this.runs[0].created) : {}) as { run?: Item; message?: Item };
+    const blank = this.contract.blank(this.contract.schema("CreatedRun")) as { run: Item; message: Item };
     const id = this.uuid();
     const created = {
-      run: { ...template.run, id, status: "queued", created_at: at, updated_at: at },
-      message: { ...template.message, id: this.uuid(), role: "user", content: text, created_at: at },
+      run: { ...blank.run, ...template.run, id, status: "queued", created_at: at, updated_at: at },
+      message: {
+        ...blank.message,
+        ...template.message,
+        id: this.uuid(),
+        role: "user",
+        content: text,
+        created_at: at,
+      },
     };
     this.streams.set(
       id,
@@ -310,6 +329,26 @@ export class DemoApi {
         at,
       ),
     );
+    this.keep(created.run);
     return json(201, created);
+  }
+
+  /** A recorded stream with its replies in the page's language. */
+  private translated(events: string): string {
+    return blocks(events)
+      .map((b) => {
+        const event = b.type === "message.created" ? (parse(b.data) as { payload?: Item }) : null;
+        const said = typeof event?.payload?.content === "string" ? event.payload.content : null;
+        const ours = said === null ? undefined : this.options.translatedReply?.(said);
+        if (!event || ours === undefined) return b;
+        return { ...b, data: JSON.stringify({ ...event, payload: { ...event.payload, content: ours } }) };
+      })
+      .map((b) => `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${b.data}\n\n`)
+      .join("");
+  }
+
+  /** A run started here can be read, and stopped, like the recorded ones. */
+  private keep(run: Item | undefined) {
+    if (run && typeof run.id === "string") this.state.put(`${RUNS}/${run.id}`, run);
   }
 }

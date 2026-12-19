@@ -35,6 +35,7 @@ import { StepInspector } from "./activity/StepInspector";
 import { Timeline } from "./activity/Timeline";
 import { useLiveRun } from "./activity/useLiveRun";
 import { Empty, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
+import { usePanelPage, useScrollMemory } from "@/lib/scrollMemory";
 
 type FilterValue = ActivityFilter | "all";
 
@@ -46,6 +47,8 @@ export default function ActivityPanel() {
   const [q, setQ] = useState("");
   const [debounced] = useDebouncedValue(q.trim(), 250);
   const [selected, setSelected] = useState<string | null>(null);
+  usePanelPage(1, selected ?? "list");
+  const listBox = useScrollMemory<HTMLUListElement>(`activity/runs/${filter}`);
   const runs = useActivityRuns(filter === "all" ? null : filter, debounced);
   const list = runs.data?.pages.flat() ?? [];
 
@@ -80,6 +83,7 @@ export default function ActivityPanel() {
             <Empty>{debounced || filter !== "all" ? t("noMatch") : t("empty")}</Empty>
           ) : (
             <ul
+              ref={listBox}
               className="m-0 flex max-h-[560px] list-none flex-col gap-2 overflow-y-auto p-0"
               aria-label={t("runs")}
             >

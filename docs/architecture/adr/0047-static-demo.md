@@ -38,6 +38,16 @@ unchanged if something in the browser answers those requests.
   reading pace and a few words at a time; any other gets a localized answer saying it is a demo
   and how to install Bragnan. The SDK now looks up `fetch` on each call instead of when the
   client is made, so the replacement applies.
+- **A write answers what the API promises.** The app keeps the answer of a write as the server's and
+  its screens read every field of it, so an answer of another shape is a page that does not load.
+  The demo therefore reads the API's OpenAPI document (`packages/demo/src/contract.ts`): an answer
+  is the recorded resource with the change applied, or a new one with every field the contract
+  requires. `effects.ts` says what a write does when its fields are not those of the resource (a
+  permission, a pause, a due date). A write the demo cannot show, because it needs a real instance
+  (a sign-in, a key, a file, a mail server), is refused and the page says why, rather than accepted
+  for nothing. A test makes every write of the document and checks its answer and every read after
+  it. Files, which the app sends with `XMLHttpRequest`, are answered the same way: they never leave
+  the page.
 - **Why not a service worker.** A worker would intercept without touching `fetch`, but the
   browser stops an idle worker whenever it likes, which would drop the writes kept in memory, and
   the first page load is not controlled by a worker that is still installing, so the first
@@ -61,6 +71,9 @@ unchanged if something in the browser answers those requests.
 - The demo matches the interface of main after each capture, with no server to run.
 - Nothing really works: a demo run never calls a model or a tool, and screens the recorder did not
   open (a file's preview, a draft's details) show the interface's usual "not found".
-- The recorded requests are in English, whatever the language shown.
+- Requests are recorded in English. The card offers them in the page's language, and the offline
+  model's reply is shown in it too (`apps/web/src/components/demo/requests.ts`, the `demo.requests`
+  texts); a request the texts do not know stays in English, as do the fictional tasks and memories.
+- The demo's build carries the OpenAPI document (about 100 KB compressed), loaded with the recording.
 - A subdomain of its own (`demo.<domain>`) would need a second Pages site that receives the same
   build; `/demo/` comes first.

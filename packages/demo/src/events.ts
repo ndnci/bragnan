@@ -1,6 +1,6 @@
 // `EventSource` for the demo: plays a recorded event stream at a reading pace. An answer arrives
-// a few words at a time, as the real stream's `message.delta` events would (those are not
-// stored, so the recording has only the whole message).
+// a few words at a time, as the real stream's `message.delta` events do. Those of the recording are
+// left out: the whole message says the same, and may have been translated.
 
 import type { DemoApi } from "./api";
 
@@ -90,6 +90,8 @@ export function demoEventSource(api: DemoApi) {
       this.fire(new Event("open"));
       let at = 0;
       for (const b of blocks(text)) {
+        // Typed below from the whole message, in its language.
+        if (b.type === "message.delta") continue;
         if (b.type === "message.created") {
           const content = (JSON.parse(b.data) as { payload?: { role?: string; content?: string } }).payload;
           if (content?.role !== "user" && content?.content) {

@@ -4549,8 +4549,16 @@
     "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
     "account": "Demo-Konto",
     "accountLived": "Mit Verlauf",
+    "accountLivedHelp": "Das Konto einer fiktiven Person, mit erfundenen Aufgaben, Erinnerungen und Gesprächen.",
     "accountFresh": "Neues Konto",
+    "accountFreshHelp": "Ein leeres Konto, wie am ersten Tag.",
     "tryAsking": "Probier mal",
+    "requests": {
+      "trip": "Was sollte ich vor der Reise nach Lissabon vorbereiten?",
+      "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
+      "week": "Welche Aufgaben sind diese Woche fällig?"
+    },
+    "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
     "install": "Bragnan installieren",
     "docs": "Doku",
     "loading": "Demo wird geladen",

@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
+import { usePanelPage, useScrollMemory } from "@/lib/scrollMemory";
 import { useUi } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
@@ -47,6 +48,8 @@ export default function VaultPanel() {
   useEffect(() => {
     if (useUi.getState().vaultPayments) useUi.getState().setVaultPayments(false);
   }, []);
+  usePanelPage(1, "id" in mode ? `${mode.view}/${mode.id}` : mode.view);
+  const listBox = useScrollMemory<HTMLUListElement>(`vault/items/${kind}`);
   const items = useVaultItems({ kind: kind === "all" ? undefined : kind, q: debounced || undefined });
   const list = items.data ?? [];
   const selected = mode.view === "item" || mode.view === "edit" ? mode.id : null;
@@ -127,6 +130,7 @@ export default function VaultPanel() {
               <Empty>{debounced || kind !== "all" ? t("noMatch") : t("emptyList")}</Empty>
             ) : (
               <ul
+                ref={listBox}
                 className="m-0 flex max-h-[560px] list-none flex-col gap-2 overflow-y-auto p-0"
                 aria-label={t("items")}
               >

@@ -4,6 +4,7 @@ import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } fr
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
+import { forgetPositions } from "./scrollMemory";
 import { useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
@@ -93,6 +94,7 @@ export function useLogout() {
     onSettled: () => {
       qc.clear();
       notifications.clean();
+      forgetPositions();
       // The next person to sign in starts from a closed screen, not the previous one's panel.
       useUi.setState({
         panel: null,

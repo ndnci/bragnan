@@ -1,6 +1,8 @@
 // Sample text in other languages, on purpose. cspell:ignore Démo Installer
 // The static demo, as published: what a visitor sees first. Runs without a server (ADR-0047).
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { tour, visitCorners } from "../screenshots/record";
 
 const LOCALES = ["en", "fr", "de", "es", "it"] as const;
@@ -130,6 +132,159 @@ test("the demo card: a short note, the accounts and ideas, then the docs and the
   expect(Math.abs(d!.y - i!.y)).toBeLessThan(2);
   expect(d!.x).toBeLessThan(i!.x);
   expect(Math.abs(d!.x - c!.x - (c!.x + c!.width - (i!.x + i!.width)))).toBeLessThan(4);
+});
+
+/** The texts of the demo in a language, as the app shows them. */
+function texts(locale: string) {
+  const file = join(__dirname, "../../../packages/i18n/messages", `${locale}.json`);
+  return JSON.parse(readFileSync(file, "utf8")) as {
+    demo: Record<string, string> & { requests: Record<string, string> };
+    errors: { demo: string };
+  };
+}
+
+for (const locale of LOCALES) {
+  test(`the card speaks the language shown: ${locale}`, async ({ page }) => {
+    const { demo } = texts(locale);
+    await visit(page, locale);
+    const card = page.locator(".demo-note");
+    // The accounts, each with what it holds, and a badge on the one in use.
+    await card.getByRole("button", { name: demo.accountLived }).click();
+    const lived = page.getByRole("menuitem", { name: demo.accountLived });
+    await expect(lived).toContainText(demo.accountLivedHelp!);
+    await expect(lived.locator(".mantine-Badge-root")).toHaveText(demo.current!);
+    await expect(page.getByRole("menuitem", { name: demo.accountFresh })).toContainText(
+      demo.accountFreshHelp!,
+    );
+    await page.keyboard.press("Escape");
+    // The requests to try, and the answer to one.
+    await card.getByRole("button", { name: demo.tryAsking }).click();
+    for (const request of Object.values(demo.requests)) {
+      await expect(page.getByRole("menuitem", { name: request })).toBeVisible();
+    }
+    await page.getByRole("menuitem", { name: demo.requests.trip }).click();
+    await page.locator('form button[type="submit"]').last().click();
+    const reply = demo.offlineReply!.replace("{request}", demo.requests.trip!);
+    await expect(page.getByText(reply.slice(0, 60)).first()).toBeVisible({ timeout: 20_000 });
+  });
+}
+
+test("on a phone the card is centred, just above the composer", async ({ page }) => {
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 820, height: 1180 },
+  ]) {
+    await page.setViewportSize(size);
+    await visit(page, "fr");
+    const card = (await page.locator(".demo-note").boundingBox())!;
+    const composer = (await page.locator('[data-guide="composer"]').boundingBox())!;
+    expect(Math.abs(card.x + card.width / 2 - (composer.x + composer.width / 2))).toBeLessThan(2);
+    const gap = composer.y - (card.y + card.height);
+    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeLessThanOrEqual(20);
+    // The greeting stays readable above it.
+    const greeting = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    expect(greeting.y + greeting.height).toBeLessThanOrEqual(card.y);
+  }
+});
+
+/** What breaks a page: an error React could not show past. */
+function crashesOf(page: Page) {
+  const crashes: string[] = [];
+  page.on("pageerror", (e) => crashes.push(e.message));
+  return crashes;
+}
+
+test("a permission can be changed", async ({ page }) => {
+  const crashes = crashesOf(page);
+  await visit(page);
+  await openPlace(page, "account");
+  await page.locator('[data-guide="section.permissions"]').click();
+  const rules = page.getByRole("dialog").getByRole("radiogroup").first();
+  for (const choice of ["Allow", "Ask"]) {
+    await rules.getByText(choice, { exact: true }).click();
+    await expect(rules.getByRole("radio", { name: choice, exact: true })).toBeChecked();
+  }
+  expect(crashes).toEqual([]);
+});
+
+for (const place of ["account", "admin"]) {
+  test(`every switch and choice of ${place} can be pressed`, async ({ page }) => {
+    test.setTimeout(180_000);
+    const crashes = crashesOf(page);
+    await visit(page);
+    await openPlace(page, place);
+    const dialog = page.getByRole("dialog").first();
+    const sections = dialog.locator('[data-guide^="section."]');
+    for (let i = 0; i < (await sections.count()); i++) {
+      const section = sections.nth(i);
+      const name = await section.getAttribute("data-guide");
+      await section.click();
+      await page.waitForTimeout(150);
+      const controls = dialog.locator(
+        '[role="tabpanel"] :is(input[type="checkbox"], input[type="radio"]):not([disabled])',
+      );
+      for (let n = 0; n < Math.min(await controls.count(), 25); n++) {
+        await controls.nth(n).evaluate((el) => (el as HTMLInputElement).click());
+        await page.waitForTimeout(30);
+        // What asks first (a confirmation, a form) is answered no.
+        const open = await page.getByRole("dialog").count();
+        for (let left = open; left > 1; left--) {
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("dialog")).toHaveCount(left - 1);
+        }
+      }
+      expect(crashes, `${name}`).toEqual([]);
+      await expect(section, `${name}`).toBeVisible();
+    }
+  });
+}
+
+test("what only a real instance can do is said, and nothing leaves the page", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) => r.url().includes("/api/") && sent.push(`${r.method()} ${r.url()}`));
+  await visit(page);
+  await openPlace(page, "files");
+  await page
+    .locator('input[type="file"]')
+    .first()
+    .setInputFiles({
+      name: "holiday.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("private"),
+    });
+  await expect(page.getByText(texts("en").errors.demo).first()).toBeVisible();
+  expect(sent).toEqual([]);
+});
+
+test("each page keeps its own scroll, and a new one starts at the top", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 620 });
+  await visit(page);
+  await openPlace(page, "account");
+  const box = page.locator(".panel-modal .mantine-Modal-body");
+  const top = () => box.evaluate((el) => el.scrollTop);
+  const section = (id: string) => page.locator(`[data-guide="section.${id}"]`).click();
+  await section("notifications");
+  await expect.poll(() => box.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(160);
+  await box.evaluate((el) => el.scrollTo({ top: 120 }));
+  await expect.poll(top).toBe(120);
+  await page.waitForTimeout(50);
+
+  await section("permissions");
+  await expect.poll(top).toBe(0);
+  await section("notifications");
+  await expect.poll(top).toBe(120);
+
+  // Another panel is another page; coming back, or reloading, resumes where it was.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openPlace(page, "admin");
+  await expect.poll(top).toBe(0);
+  await page.waitForTimeout(300);
+  await page.reload();
+  await openPlace(page, "account");
+  await section("notifications");
+  await expect.poll(top).toBe(120);
 });
 
 test("the sphere grows back in one movement, the clock menu around it", async ({ browser }) => {

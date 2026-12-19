@@ -19,6 +19,7 @@ import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { ACCEPT, MAX_BYTES } from "./Documents";
+import { usePanelPage } from "@/lib/scrollMemory";
 
 type Source = Schemas["Source"];
 
@@ -32,6 +33,7 @@ export function Knowledge() {
   const { data: me } = useMe();
   const spaces = (me?.workspaces ?? []).filter((w) => w.kind !== "personal");
   const [chosen, setChosen] = useState<string | null>(null);
+  usePanelPage(2, chosen ?? "first");
   if (!me) return <ListSkeleton />;
   if (spaces.length === 0) {
     return (

@@ -21,6 +21,7 @@ import {
   useUpdateCalendar,
   type CalendarInfo,
 } from "@/lib/api";
+import { usePanelPage } from "@/lib/scrollMemory";
 import { addDays, utc } from "@/lib/calendar";
 import { useUi } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
@@ -44,6 +45,7 @@ export default function CalendarPanel() {
   const [chosen, setChosen] = useState<View | null>(null);
   // A phone shows a day at a time until the person picks another view.
   const view: View = chosen ?? (narrow ? "day" : "week");
+  usePanelPage(1, view);
   const [anchor, setAnchor] = useState(today);
   const [draft, setDraft] = useState<Draft | null>(null);
   const weekStart = locale === "en" ? 0 : 1;
