@@ -166,17 +166,19 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     el.scrollTo({ left: item.offsetLeft, behavior: still ? "instant" : "smooth" });
   };
 
-  // The step the request is at comes to the middle by itself.
+  const overflows = hidden.before + hidden.after > 0;
+
+  // The step the request is at comes to the middle by itself, again when the buttons beside the row
+  // take some of its width. The row stops on a whole step: never half of one at each end.
   useEffect(() => {
     const el = row.current;
     const item = el?.children[at] as HTMLElement | undefined;
     if (!el || !item || Date.now() - touched.current < HANDS_OFF || el.contains(document.activeElement))
       return;
-    el.scrollTo({
-      left: item.offsetLeft - (el.clientWidth - item.clientWidth) / 2,
-      behavior: still ? "instant" : "smooth",
-    });
-  }, [at, stages.length, still]);
+    const fit = Math.round(el.clientWidth / item.clientWidth);
+    const first = el.children[Math.max(0, at - Math.floor(fit / 2))] as HTMLElement;
+    el.scrollTo({ left: first.offsetLeft, behavior: still ? "instant" : "smooth" });
+  }, [at, stages.length, overflows, still]);
 
   const hold = () => (touched.current = Date.now());
   const page = () => stages.length - hidden.before - hidden.after;
@@ -184,7 +186,6 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     hold();
     show(Math.min(Math.max(0, to), stages.length - 1));
   };
-  const overflows = hidden.before + hidden.after > 0;
 
   return (
     <div className="run-steps" data-testid="run-stages" data-overflows={overflows || undefined}>

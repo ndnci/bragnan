@@ -121,7 +121,7 @@ test("the plan is followed, and what is added to it shows up", async ({ page }) 
   await expect(step(page, "Compare prices, in progress")).toBeVisible();
   await expect(step(page, "Book a seat, to do")).toBeVisible();
   await expect(says(page)).toContainText("Compare prices…");
-  expect(await inSight(page)).toBe(5);
+  await expect.poll(() => inSight(page)).toBe(5);
 });
 
 test("a long plan is a row that follows the current step and stops at its ends", async ({ page }) => {
@@ -181,7 +181,7 @@ test("on a phone the sphere speaks in the page, and three steps fit", async ({ p
   await page.setViewportSize({ width: 375, height: 740 });
   await ask(page, [...started, plan(many(5), 2), answer("Here is the plan. ".repeat(60)), succeeded]);
   await expect(says(page)).toContainText("Done.");
-  expect(await inSight(page)).toBe(3);
+  await expect.poll(() => inSight(page)).toBe(3);
   const bubble = (await says(page).boundingBox())!;
   const row = (await steps(page).boundingBox())!;
   const reply = (await page.getByTestId("agent-reply").boundingBox())!;
