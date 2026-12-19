@@ -23,7 +23,8 @@ diverge at every merge.
   per image and architecture. `images.yml` writes it from `main`; `ci.yml` and `security.yml` read
   it without an account, so pull requests from forks have it too. It holds layers built from this
   public repository and public build arguments, never a secret. A missing cache makes a build
-  longer, it does not fail it.
+  longer, it does not fail it. Each run of `main` deletes the versions that have had no tag for more
+  than a day, so the package keeps about one cache per image and architecture.
 - **The server image compiles its dependencies in a layer of their own** with `cargo-chef` (the
   official release, pinned by version and checksum), with the same release profile as the published
   image. The layer changes with the manifests, the lock file or the toolchain. Build arguments that
