@@ -1,0 +1,124 @@
+// The past of the demo's account with history: fictional topics, people, documents and memories that
+// speak of each other, so that the home screen and the memory map look lived in. About forty
+// things: enough to show how they connect, few enough to read.
+
+type Kind = "person" | "project" | "topic" | "organization" | "place" | "event" | "thing";
+type About = [name: string, kind: Kind];
+
+interface Topic {
+  title: string;
+  kind: "project" | "topic";
+  /** A document filed under it. */
+  note?: { title: string; text: string };
+  memories: [content: string, ...about: About[]][];
+}
+
+export const PEOPLE = [
+  { name: "Sam Rivera", relationship: "friend" },
+  { name: "Nora Blake", relationship: "sister" },
+  { name: "Leo Grant", relationship: "neighbour" },
+  { name: "Grace Moore", relationship: "Portuguese teacher" },
+  { name: "Tom Fisher", relationship: "plumber" },
+];
+
+const SAM: About = ["Sam Rivera", "person"];
+const NORA: About = ["Nora Blake", "person"];
+const LEO: About = ["Leo Grant", "person"];
+const GRACE: About = ["Grace Moore", "person"];
+const TOM: About = ["Tom Fisher", "person"];
+const LISBON: About = ["Lisbon", "place"];
+const TERRACE: About = ["Terrace", "thing"];
+const BEDS: About = ["Vegetable beds", "thing"];
+const NURSERY: About = ["Riverside Nursery", "organization"];
+const LIBRARY: About = ["Old Town Library", "place"];
+const ROOF: About = ["Roof", "thing"];
+
+export const TOPICS: Topic[] = [
+  {
+    title: "Trip to Lisbon",
+    kind: "topic",
+    note: {
+      title: "Lisbon, day by day",
+      text: "# Lisbon, day by day\n\nMonday: the old town on foot. Tuesday: the river and the tower. Wednesday: the palace in the hills, by train. Thursday: markets, then dinner with Sam.",
+    },
+    memories: [
+      ["Travelling to Lisbon from 12 to 16 May, with Sam", LISBON, SAM],
+      ["Hotel near Alfama, booked and paid", ["Alfama", "place"], LISBON],
+      ["Wants to see the tile museum on the first afternoon", ["Tile museum", "place"], LISBON],
+      ["Sam keeps the train tickets", SAM, ["Train tickets", "thing"]],
+    ],
+  },
+  {
+    title: "Garden renovation",
+    kind: "project",
+    note: {
+      title: "Garden plan",
+      text: "# Garden plan\n\nThe terrace first, in stone. Then three raised beds along the south wall, and a hedge of native plants between the garden and the lane.",
+    },
+    memories: [
+      ["The vegetable beds get sun from 10 am to 4 pm", BEDS],
+      ["Budget for the garden: 3,000 euros, most of it for the terrace", TERRACE, ["Garden budget", "thing"]],
+      ["Wants native plants that need little water, from Riverside Nursery", NURSERY, BEDS],
+      ["Leo lends his tools and helps with the terrace", LEO, TERRACE],
+    ],
+  },
+  {
+    title: "House repairs",
+    kind: "project",
+    note: {
+      title: "Three quotes for the roof",
+      text: "# Three quotes for the roof\n\nThe first is the cheapest but leaves the gutters out. The second includes them. The third can only start in autumn.",
+    },
+    memories: [
+      ["Tom comes back for the kitchen tap, mornings only", TOM, ["Kitchen", "place"]],
+      ["The roof must be done before October", ROOF],
+      ["Leo had his roof redone last year and was happy with it", LEO, ROOF],
+    ],
+  },
+  {
+    title: "Learning Portuguese",
+    kind: "topic",
+    note: {
+      title: "Words for the trip",
+      text: "# Words for the trip\n\nGreetings, numbers, ordering at a café, asking the way, buying a train ticket.",
+    },
+    memories: [
+      ["Lesson with Grace every Wednesday at 18:30", GRACE, ["Wednesday lesson", "event"]],
+      ["Learns Portuguese for the trip to Lisbon", LISBON, ["Portuguese", "topic"]],
+      ["Grace lends books from the Old Town Library", GRACE, LIBRARY, ["Portuguese", "topic"]],
+    ],
+  },
+  {
+    title: "Reading club",
+    kind: "topic",
+    note: {
+      title: "Books of the season",
+      text: "# Books of the season\n\nA short novel set by the sea, an essay on walking, and the letters Nora suggested.",
+    },
+    memories: [
+      ["The club meets at the Old Town Library on the first Thursday", LIBRARY, ["Club evening", "event"]],
+      ["Nora chose the next book", NORA, ["Next book", "thing"]],
+    ],
+  },
+  {
+    title: "Nora's birthday",
+    kind: "project",
+    memories: [
+      [
+        "Nora's birthday dinner is at home, on the terrace if it is done",
+        NORA,
+        TERRACE,
+        ["Birthday dinner", "event"],
+      ],
+      ["Sam brings the cake", SAM, ["Birthday dinner", "event"]],
+      ["Nora would like a small lemon tree", NORA, NURSERY],
+    ],
+  },
+];
+
+/** What is true whatever the topic. */
+export const ABOUT_ME = [
+  "Prefers trains to planes for trips under eight hours",
+  "Allergic to cats",
+  "Likes short answers, with the reason behind them",
+];

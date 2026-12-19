@@ -4604,6 +4604,24 @@
       "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
       "week": "Welche Aufgaben sind diese Woche fällig?"
     },
+    "plan": {
+      "recall": {
+        "title": "Reise ansehen",
+        "about": "Daten, Hotel, wer mitkommt"
+      },
+      "tasks": {
+        "title": "Aufgaben prüfen",
+        "about": "Was schon geplant ist"
+      },
+      "first": {
+        "title": "Dringendes zuerst",
+        "about": "Was nicht warten kann"
+      },
+      "list": {
+        "title": "Liste schreiben",
+        "about": "Von heute bis zur Abreise"
+      }
+    },
     "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
     "install": "Bragnan installieren",
     "docs": "Doku",

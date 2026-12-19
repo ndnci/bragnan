@@ -411,16 +411,26 @@ pub async fn graph(tx: &mut Tx, q: &GraphQuery) -> Result<Graph, Error> {
         weight,
         relation_id: None,
     }));
-    let rows: Vec<(Uuid, Uuid)> =
-        sqlx::query_as("SELECT id, context_id FROM entities WHERE context_id IS NOT NULL LIMIT 5000")
-            .fetch_all(&mut **tx)
-            .await
-            .map_err(db_err)?;
-    edges.extend(rows.into_iter().map(|(from, to)| Edge {
+    // What belongs to a topic: what its memories are about, and the documents added to it.
+    let rows: Vec<(Uuid, Uuid, i64)> = sqlx::query_as(
+        "SELECT x.id, x.context_id, count(*) FROM (
+             SELECT id, context_id FROM entities WHERE context_id IS NOT NULL
+             UNION ALL
+             SELECT mm.entity_id, m.context_id FROM memory_items m
+             JOIN memory_mentions mm ON mm.memory_id = m.id
+             WHERE m.context_id IS NOT NULL AND m.superseded_at IS NULL
+             UNION ALL
+             SELECT id, context_id FROM sources WHERE context_id IS NOT NULL AND status = 'indexed'
+         ) x GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 5000",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    edges.extend(rows.into_iter().map(|(from, to, weight)| Edge {
         from,
         to,
         kind: "in_context".into(),
-        weight: 1,
+        weight,
         relation_id: None,
     }));
     let rows: Vec<(Uuid, Uuid, i64)> = sqlx::query_as(

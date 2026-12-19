@@ -1,5 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { offlineReply, type DemoTexts } from "../src/components/demo/requests";
+import { ABOUT_ME, PEOPLE, TOPICS } from "./history";
 import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
 import { fixedDates, showFixedTime } from "./time";
 
@@ -19,6 +21,44 @@ const REQUESTS = [
   "Summarise where the garden project stands.",
   "Which tasks are due this week?",
 ];
+const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json", "utf8")) as {
+  demo: DemoTexts;
+};
+/** The tasks of the account, by title. */
+const taskIds = new Map<string, string>();
+
+/**
+ * What the offline model does for each request, in order (crates/providers/src/fake.rs): the first
+ * one follows a plan, so the demo shows the steps of a request.
+ */
+function doneFor(request: string): string {
+  const call = (tool: string, args: unknown) => `[[tool:${tool} ${JSON.stringify(args)}]]`;
+  const icons = ["think", "task", "compare", "write"];
+  // The plan with its step `at` under way, those before it done.
+  const plan = (at: number) =>
+    call("update_plan", {
+      steps: Object.values(demo.plan).map((step, i) => ({
+        ...step,
+        icon: icons[i],
+        status: i < at ? "done" : i === at ? "in_progress" : "pending",
+      })),
+    });
+  const calls: Record<string, string[]> = {
+    [REQUESTS[0]!]: [
+      plan(0),
+      call("recall", { query: "trip to Lisbon" }),
+      plan(1),
+      call("list_tasks", { query: "Lisbon" }),
+      plan(2),
+      call("update_task", { id: taskIds.get("Renew the passport"), priority: 4 }),
+      plan(3),
+      plan(4),
+    ],
+    [REQUESTS[1]!]: [call("recall", { query: "garden" }), call("list_tasks", { query: "garden" })],
+    [REQUESTS[2]!]: [call("list_tasks", {})],
+  };
+  return (calls[request] ?? []).join(" ");
+}
 
 test.beforeAll(async ({ browser }) => {
   mkdirSync(OUT, { recursive: true });
@@ -118,22 +158,29 @@ test("a fresh instance with fictional data", async () => {
     ["Pay the electricity bill", "done", 2, -1],
   ];
   for (const [title, status, priority, due] of tasks) {
-    await api("POST", "/tasks", { title, status, priority, due: due === null ? null : day(due) });
+    const task = { title, status, priority, due: due === null ? null : day(due) };
+    const { id } = (await api("POST", "/tasks", task)) as { id: string };
+    taskIds.set(title, id);
   }
 
-  const garden = await api("POST", "/memory/contexts", { title: "Garden renovation", kind: "project" });
-  const trip = await api("POST", "/memory/contexts", { title: "Trip to Lisbon", kind: "topic" });
-  const items: [string, string | null][] = [
-    ["Prefers trains to planes for trips under eight hours", null],
-    ["Allergic to cats", null],
-    ["The vegetable beds get sun from 10 am to 4 pm", garden.id],
-    ["Budget for the garden: 3,000 euros, most of it for the terrace", garden.id],
-    ["Wants native plants that need little water", garden.id],
-    ["Travelling to Lisbon from 12 to 16 May, with Sam", trip.id],
-    ["Hotel near Alfama, booked and paid", trip.id],
-  ];
-  for (const [content, context_id] of items) await api("POST", "/memory/items", { content, context_id });
-  await api("POST", "/people", { name: "Sam Rivera", relationship: "friend" });
+  for (const person of PEOPLE) await api("POST", "/people", person);
+  for (const content of ABOUT_ME) await api("POST", "/memory/items", { content });
+  for (const { title, kind, note, memories } of TOPICS) {
+    const topic = (await api("POST", "/memory/contexts", { title, kind })) as { id: string };
+    if (note) await api("POST", "/memory/sources/note", { ...note, context_id: topic.id });
+    for (const [content, ...about] of memories) {
+      await api("POST", "/memory/items", {
+        content,
+        context_id: topic.id,
+        about: about.map(([name, kind]) => ({ name, kind })),
+      });
+    }
+  }
+  // The worker reads the documents: they are in the memory map once it has.
+  const waiting = async () =>
+    ((await api("GET", "/memory/sources")) as { status: string }[]).filter((d) => d.status !== "indexed")
+      .length;
+  await expect.poll(waiting, { timeout: 60_000 }).toBe(0);
   // A card (the payment networks' test number), a purchase rule and the card's limits.
   const card = (await api("POST", "/vault/items", {
     kind: "card",
@@ -287,7 +334,8 @@ test("the static demo's recording", async ({ browser }) => {
   const freshAccount = await stopFresh();
 
   // Recorded last, so that the demo's Activity shows the requests sent above, once each.
-  const runs = await recordRuns(lived.page.request, lived.csrf, REQUESTS);
+  const asked = REQUESTS.map((text) => ({ text, does: doneFor(text), reply: offlineReply(demo, text) }));
+  const runs = await recordRuns(lived.page.request, lived.csrf, asked);
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
   writeFileSync(out!, JSON.stringify(data));
 });
