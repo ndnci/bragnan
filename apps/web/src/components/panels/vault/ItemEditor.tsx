@@ -6,7 +6,6 @@ import {
   Checkbox,
   PasswordInput,
   SegmentedControl,
-  Select,
   TagsInput,
   Textarea,
   TextInput,
@@ -22,6 +21,7 @@ import { DisabledReason } from "../../Explain";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../../WorkspaceIcon";
 import { useNotify } from "../ui";
 import { vaultKinds } from "./kinds";
+import { Select } from "../../Select";
 
 function toDateInput(iso: string | null | undefined): string {
   return iso ? iso.slice(0, 10) : "";

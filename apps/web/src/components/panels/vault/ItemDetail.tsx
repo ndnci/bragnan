@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, RingProgress, Select, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, RingProgress, Tooltip } from "@mantine/core";
 import {
   IconCopy,
   IconExternalLink,
@@ -29,6 +29,7 @@ import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields, VIRTUAL_CARD_TAG } from "./kinds";
+import { Select } from "../../Select";
 
 /** Copies text, telling the person whether it worked (the browser may refuse). */
 function useCopy() {

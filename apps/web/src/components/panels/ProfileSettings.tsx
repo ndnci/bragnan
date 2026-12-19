@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Autocomplete, Button, Select, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowDown, IconArrowUp, IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
 import { PanelSkeleton } from "./ui";
+import { Select } from "../Select";
 
 const PROFILES = ["economical", "balanced", "performance", "local_private"] as const;
 const MAX_MODELS = 5;
@@ -35,7 +36,7 @@ function modelsOf(prov: Provider | undefined) {
       ...(prov?.models ?? []).map((m) => m.id),
       ...(prov?.default_model ? [prov.default_model] : []),
     ]),
-  ];
+  ].map((id) => ({ value: id, label: id }));
 }
 
 /**
@@ -109,7 +110,6 @@ export function ProfileSettings() {
         <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
       </div>
       <Select
-        searchable={false}
         label={t("profile")}
         value={profiles.data.profile ?? "inherit"}
         allowDeselect={false}
@@ -128,7 +128,6 @@ export function ProfileSettings() {
         <div className="flex flex-wrap items-center gap-2">
           <p className="m-0 text-sm font-medium">{t("modelsFor")}</p>
           <Select
-            searchable={false}
             size="xs"
             w={190}
             aria-label={t("modelsFor")}
@@ -162,14 +161,18 @@ export function ProfileSettings() {
                       setRows((all) => all.map((x, j) => (j === i ? { provider_id: v, model: "" } : x)))
                     }
                   />
-                  <Autocomplete
+                  <Select
+                    creatable
+                    allowDeselect={false}
                     className="min-w-[160px] flex-1"
                     size="xs"
                     aria-label={t("model", { n: i + 1 })}
                     placeholder={t("chooseModel")}
-                    value={r.model}
+                    value={r.model || null}
                     data={models}
-                    onChange={(v) => setRows((all) => all.map((x, j) => (j === i ? { ...x, model: v } : x)))}
+                    onChange={(v) =>
+                      setRows((all) => all.map((x, j) => (j === i ? { ...x, model: v ?? "" } : x)))
+                    }
                   />
                   <div className="flex w-[92px] shrink-0 justify-end gap-1">
                     <DisabledReason reason={i === 0 ? t("firstAlready") : null}>
@@ -246,14 +249,16 @@ export function ProfileSettings() {
                 data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
                 onChange={(v) => setLight({ provider_id: v, model: "" })}
               />
-              <Autocomplete
+              <Select
+                creatable
+                allowDeselect={false}
                 className="min-w-[160px] flex-1"
                 size="xs"
                 aria-label={t("light.model")}
                 placeholder={t("chooseModel")}
-                value={light.model}
+                value={light.model || null}
                 data={modelsOf(providers.data.find((p) => p.id === light.provider_id))}
-                onChange={(v) => setLight({ ...light, model: v })}
+                onChange={(v) => setLight({ ...light, model: v ?? "" })}
               />
               <div className="flex w-[92px] shrink-0 justify-end">
                 <Tooltip label={t("light.remove")}>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, Checkbox, Select, Switch, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Switch, TextInput, Tooltip } from "@mantine/core";
 import {
   IconArchive,
   IconArrowBackUp,
@@ -27,6 +27,7 @@ import {
 import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
+import { Select } from "../../Select";
 
 type Context = Schemas["Context"];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Select, Switch, Textarea, TextInput } from "@mantine/core";
+import { Button, Switch, Textarea, TextInput } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -22,6 +22,7 @@ import { zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { ListSkeleton, useNotify } from "../ui";
+import { Select } from "../../Select";
 
 /** What the form opens on: an existing event, or a new one at a day and time. */
 export type Draft =
@@ -334,7 +335,6 @@ function Form({
       ) : (
         <DisabledReason className="block" reason={outlook ? t("form.repeatOutlook") : null}>
           <Select
-            searchable={false}
             label={t("form.repeat")}
             value={v.repeat}
             allowDeselect={false}

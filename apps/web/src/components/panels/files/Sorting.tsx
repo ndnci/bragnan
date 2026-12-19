@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Switch, TagsInput, TextInput } from "@mantine/core";
 import { IconArrowBackUp, IconCheck, IconPlayerPlay, IconPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -24,6 +24,7 @@ import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
+import { Select } from "../../Select";
 
 const TYPES = ["image/", "application/pdf", "audio/", "video/", "text/"] as const;
 const TYPE_KEYS: Record<string, string> = {
@@ -318,7 +319,6 @@ function RuleForm({
             error={errors.mime_prefix}
           />
           <Select
-            searchable={false}
             label={t("fields.source")}
             data={[
               { value: "", label: t("sources.any") },
@@ -339,7 +339,6 @@ function RuleForm({
             data={folders}
             value={form.target_folder_id || null}
             onChange={(v) => set({ target_folder_id: v ?? "" })}
-            searchable
             required
             error={errors.target_folder_id}
           />

@@ -7,7 +7,6 @@ import {
   Button,
   FileButton,
   Progress,
-  Select,
   TextInput,
   Tooltip,
 } from "@mantine/core";
@@ -50,6 +49,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { FileIcon } from "./Rows";
 import { formatBytes } from "./format";
+import { Select } from "../../Select";
 
 type Crumb = { id: string; name: string };
 
@@ -437,7 +437,6 @@ function CopyFromFiles({ drive, folder, onDone }: { drive: Drive; folder: string
       <Select
         label={t("file")}
         placeholder={t("pickFile")}
-        searchable
         searchValue={search}
         onSearchChange={setSearch}
         data={options}

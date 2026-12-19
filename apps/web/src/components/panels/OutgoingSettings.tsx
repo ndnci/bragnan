@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, NumberInput, PasswordInput, Select, TextInput } from "@mantine/core";
+import { Button, NumberInput, PasswordInput, TextInput } from "@mantine/core";
 import { IconMailForward, IconSend } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
@@ -17,6 +17,7 @@ import { mailServers, useMailErrors, useServerError, type MailSecurity } from "@
 import { InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 /** Administration → Outgoing email (ADR-0061): the account this server sends its own messages from. */
 export function OutgoingSettings() {
@@ -242,13 +243,12 @@ function Fields({ account, onClose }: { account: OutgoingEmailAccount | null; on
           onChange={(v) => edit({ port: Number(v) || 0 })}
         />
         <Select
-          searchable={false}
           label={tm("securityLabel")}
           data={(["tls", "starttls", "none"] as const).map((v) => ({ value: v, label: tm(`security.${v}`) }))}
           allowDeselect={false}
           value={server.security}
           error={errs.security}
-          onChange={(v) => v && edit({ security: v })}
+          onChange={(v) => v && edit({ security: v as MailSecurity })}
         />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">

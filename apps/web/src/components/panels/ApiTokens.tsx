@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, CopyButton, PasswordInput, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Button, CopyButton, PasswordInput, SegmentedControl, TextInput } from "@mantine/core";
 import { IconCheck, IconCopy, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -10,6 +10,7 @@ import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 const LIFETIMES = ["7", "30", "90", "180", "366"] as const;
 
@@ -187,7 +188,6 @@ function CreateForm({
         </span>
       </div>
       <Select
-        searchable={false}
         label={t("lifetime")}
         allowDeselect={false}
         value={days}

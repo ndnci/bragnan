@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Select, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, ColorSwatch, TextInput, Tooltip } from "@mantine/core";
 import { IconArchive, IconArchiveOff, IconPlus, IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -18,6 +18,7 @@ import { InfoBadge, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { COLORS, mantineColor } from "./meta";
+import { Select } from "../../Select";
 
 /** Lists, projects and labels. Deleting a list sends its tasks back to the inbox. */
 export function ListsManager({ onClose }: { onClose: () => void }) {
@@ -48,9 +49,19 @@ function ColorSelect({ value, onChange }: { value: string; onChange: (v: string)
   const t = useTranslations("tasks");
   return (
     <Select
-      searchable={false}
       label={t("lists.color")}
-      data={COLORS.map((c) => ({ value: c, label: t(`colors.${c}`) }))}
+      data={COLORS.map((c) => ({
+        value: c,
+        label: t(`colors.${c}`),
+        icon: (
+          <ColorSwatch
+            color={`var(--mantine-color-${mantineColor(c)}-6)`}
+            size={12}
+            withShadow={false}
+            aria-hidden="true"
+          />
+        ),
+      }))}
       value={value}
       allowDeselect={false}
       onChange={(v) => onChange(v ?? "grey")}
@@ -240,7 +251,6 @@ function NewList({ onDone }: { onDone: () => void }) {
       />
       <div className="grid grid-cols-2 gap-3">
         <Select
-          searchable={false}
           label={t("lists.kind")}
           data={[
             { value: "list", label: t("lists.kinds.list") },

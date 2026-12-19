@@ -7,7 +7,6 @@ import {
   CopyButton,
   NumberInput,
   SegmentedControl,
-  Select,
   Switch,
   Textarea,
   TextInput,
@@ -33,6 +32,8 @@ import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { SubmitButton } from "../../Explain";
 import { Card, useNotify } from "../ui";
+import { Select } from "../../Select";
+import { TimeZoneSelect } from "../../TimeZoneSelect";
 
 type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
@@ -60,12 +61,6 @@ const GITHUB_ACTIONS: Record<string, readonly string[]> = {
   "github.issue": ["opened", "closed", "reopened", "assigned", "labeled"],
   "github.comment": ["created", "edited"],
 };
-
-function timeZones(current: string): string[] {
-  const all =
-    typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : ["UTC", current];
-  return all.includes(current) ? all : [current, ...all];
-}
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 const num = (v: unknown, d: number) => (typeof v === "number" ? v : d);
@@ -132,7 +127,6 @@ export function AutomationEditor({
   const [shown, setShown] = useState<AutomationPreview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const errs = fieldErrors(error, tc);
-  const zones = useMemo(() => timeZones(tz), [tz]);
 
   const definition = (): AutomationDefinition => {
     const config: Record<string, unknown> =
@@ -274,7 +268,6 @@ export function AutomationEditor({
               ) : (
                 <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
                   <Select
-                    searchable={false}
                     size="xs"
                     label={t("fields.syntax")}
                     data={[
@@ -326,7 +319,6 @@ export function AutomationEditor({
           {trigger === "event" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <Select
-                searchable={false}
                 size="xs"
                 label={t("fields.event")}
                 data={EVENTS.map((v) => ({ value: v, label: t(`events.${v.replace(".", "_")}`) }))}
@@ -340,7 +332,6 @@ export function AutomationEditor({
               />
               {!github ? (
                 <Select
-                  searchable={false}
                   size="xs"
                   label={t("fields.eventPriority")}
                   data={[
@@ -375,7 +366,6 @@ export function AutomationEditor({
                 <Select
                   size="xs"
                   label={t("fields.githubAction")}
-                  searchable={false}
                   data={[
                     { value: "any", label: t("anyAction") },
                     ...GITHUB_ACTIONS[eventKind].map((v) => ({ value: v, label: t(`githubActions.${v}`) })),
@@ -392,16 +382,13 @@ export function AutomationEditor({
           {trigger === "manual" && <p className="m-0 text-xs text-muted">{t("manualIntro")}</p>}
 
           {(trigger === "schedule" || trigger === "once") && (
-            <Select
+            <TimeZoneSelect
               size="xs"
               className="sm:max-w-sm"
               label={t("fields.timezone")}
-              data={zones}
               value={tz}
-              searchable
-              allowDeselect={false}
               error={errs.timezone}
-              onChange={(v) => setTz(v ?? userTz)}
+              onChange={setTz}
             />
           )}
         </fieldset>
@@ -453,7 +440,6 @@ export function AutomationEditor({
               {action === "create_task" ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   <Select
-                    searchable={false}
                     size="xs"
                     label={t("fields.priority")}
                     data={[0, 1, 2, 3, 4].map((p) => ({
@@ -490,7 +476,6 @@ export function AutomationEditor({
                 </div>
               ) : (
                 <Select
-                  searchable={false}
                   size="xs"
                   className="sm:max-w-xs"
                   label={t("fields.priority")}
@@ -518,7 +503,6 @@ export function AutomationEditor({
         {options && (
           <div className="grid gap-3 sm:grid-cols-2">
             <Select
-              searchable={false}
               size="xs"
               label={t("fields.concurrency")}
               data={["skip", "queue", "parallel"].map((v) => ({ value: v, label: t(`concurrency.${v}`) }))}
@@ -527,7 +511,6 @@ export function AutomationEditor({
               onChange={(v) => setConcurrency(v ?? "skip")}
             />
             <Select
-              searchable={false}
               size="xs"
               label={t("fields.catchUp")}
               data={["skip", "latest", "all"].map((v) => ({ value: v, label: t(`catchUp.${v}`) }))}
@@ -617,7 +600,6 @@ export function SimpleBuilder({
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Select
-          searchable={false}
           size="xs"
           label={t("fields.repeat")}
           data={(["hourly", "daily", "weekly", "monthly"] as const).map((v) => ({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, SegmentedControl, Select, Textarea, TextInput } from "@mantine/core";
+import { Alert, Button, SegmentedControl, Textarea, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconArrowLeft, IconSearch } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -29,6 +29,7 @@ import { PermissionReview } from "./apps/PermissionReview";
 import { StoreCard, type StoreAction } from "./apps/StoreCard";
 import { localized, toolsOf } from "./apps/text";
 import { Empty, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 /** Something a button started that needs a confirmation first. */
 type Pending =

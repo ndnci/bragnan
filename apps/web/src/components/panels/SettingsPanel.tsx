@@ -1,10 +1,9 @@
 "use client";
 
-import { Button, Select, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconDevices, IconLogout } from "@tabler/icons-react";
-import { localeNames, locales } from "@bragnan/i18n";
+import { IconDeviceDesktop, IconDevices, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
@@ -53,6 +52,15 @@ import { ServerSettings } from "./ServerSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
+import { Select } from "../Select";
+import { LanguageSelect } from "../LanguageSelect";
+import { TimeZoneSelect } from "../TimeZoneSelect";
+
+const THEME_ICONS = {
+  system: <IconDeviceDesktop size={16} aria-hidden="true" />,
+  light: <IconSun size={16} aria-hidden="true" />,
+  dark: <IconMoon size={16} aria-hidden="true" />,
+};
 
 /** Every section by id; the setup assistant shows them step by step. */
 export const sections: Record<string, React.ComponentType> = {
@@ -218,12 +226,12 @@ function General() {
       <section className="rounded-2xl border border-line bg-bg p-4">
         <h3 className="mb-2 text-[15px] font-semibold">{t("settings.appearance")}</h3>
         <Select
-          searchable={false}
           label={t("settings.theme")}
           value={me.user.theme}
           data={(["system", "light", "dark"] as const).map((v) => ({
             value: v,
             label: t(`settings.themes.${v}`),
+            icon: THEME_ICONS[v],
           }))}
           onChange={(v) => {
             if (!v) return;
@@ -233,19 +241,14 @@ function General() {
           allowDeselect={false}
           mb="sm"
         />
-        <Select
-          searchable={false}
-          label={t("settings.language")}
+        <LanguageSelect
           value={me.user.locale}
-          data={locales.map((l) => ({ value: l, label: localeNames[l] }))}
-          onChange={(v) => {
-            if (!v) return;
+          onChange={(v) =>
             save({ locale: v }, () => {
               setLocaleCookie(v);
               router.refresh();
-            });
-          }}
-          allowDeselect={false}
+            })
+          }
           mb="sm"
         />
         <Switch
@@ -287,10 +290,10 @@ function ProfileForm(props: {
         error={props.errors.display_name}
         mb="sm"
       />
-      <TextInput
+      <TimeZoneSelect
         label={t("settings.timezone")}
         value={tz}
-        onChange={(e) => setTz(e.currentTarget.value)}
+        onChange={setTz}
         error={props.errors.timezone}
         mb="sm"
       />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Select, Switch, Table, TextInput, Tooltip } from "@mantine/core";
+import { Alert, Button, Switch, Table, TextInput, Tooltip } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconBell,
@@ -40,6 +40,7 @@ import { finished, testLines, type TestLine } from "@/lib/testDelivery";
 import { useRelativeTime } from "@/lib/time";
 import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 /** The kinds people can tune per channel, in the order shown. */
 const KINDS = ["task.assigned", "task.reminder", "person.birthday", "person.birthday_soon"] as const;

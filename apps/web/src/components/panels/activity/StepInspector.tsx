@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { durationSeconds, type ActivityStep } from "@/lib/activityGraph";
 import { formatMoney } from "@/lib/money";
 import { StepCodeView } from "./StepCode";
+import { useToolTitle } from "@/lib/tools";
 
 /** Details of the selected step (or of every call in a group of repeated tool calls). */
 export function StepInspector({
@@ -20,6 +21,7 @@ export function StepInspector({
   const tr = useTranslations("run");
   const tc = useTranslations("common");
   const format = useFormatter();
+  const title = useToolTitle();
   const first = steps[0];
   if (!first) return null;
 
@@ -31,7 +33,7 @@ export function StepInspector({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h4 id="activity-step-title" className="m-0 truncate text-sm font-semibold">
-            {first.title || t(`kind.${first.kind}`)}
+            {title(first.tool, first.title) || t(`kind.${first.kind}`)}
           </h4>
           <p className="m-0 mt-1 text-xs text-muted">
             {steps.length > 1 ? t("calls", { count: steps.length }) : t("inspector")}

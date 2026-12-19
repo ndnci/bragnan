@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Highlight, Select, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Highlight, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconDownload, IconListDetails, IconSearch, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -20,6 +20,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { ACCEPT, MAX_BYTES } from "./Documents";
 import { usePanelPage } from "@/lib/scrollMemory";
+import { Select } from "../../Select";
 
 type Source = Schemas["Source"];
 

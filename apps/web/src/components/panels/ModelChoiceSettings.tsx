@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Radio, Switch, TagsInput } from "@mantine/core";
+import { Button, Radio, Switch } from "@mantine/core";
 import { IconPencil } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,7 @@ import type { WorkspaceLook } from "@/lib/workspaces";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
+import { MultiSelect } from "../Select";
 import { PanelSkeleton, useNotify } from "./ui";
 
 type Policy = Schemas["ModelChoicePolicyDto"];
@@ -62,15 +63,13 @@ function PolicyFields({
         </div>
       </Radio.Group>
       {policy.mode === "list" && (
-        <TagsInput
+        <MultiSelect
+          creatable
           label={t("models")}
           description={t("modelsHint")}
           value={models}
           data={suggestions}
-          maxTags={MAX_MODELS}
-          maxDropdownHeight={280}
-          comboboxProps={{ withinPortal: true }}
-          clearable
+          maxValues={MAX_MODELS}
           error={errors.models}
           onChange={(m) => onChange({ ...policy, models: m })}
         />

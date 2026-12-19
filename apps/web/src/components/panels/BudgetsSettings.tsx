@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, NumberInput, Progress, Select, Switch, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, Progress, Switch, TextInput, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -24,6 +24,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
 
@@ -281,7 +282,6 @@ function NewBudget({
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select
-          searchable={false}
           label={t("scopeLabel")}
           value={scope}
           allowDeselect={false}
@@ -297,7 +297,6 @@ function NewBudget({
           />
         ) : (
           <Select
-            searchable={false}
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}
@@ -307,7 +306,6 @@ function NewBudget({
         )}
         {scope === "workspace" && (
           <Select
-            searchable={false}
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}

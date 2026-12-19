@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Progress, Select } from "@mantine/core";
+import { Button, Progress } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -18,6 +18,7 @@ import { rich } from "@/lib/rich";
 import { InfoBadge } from "../Explain";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 const OPEN = new Set(["copying", "ready", "switched", "failed"]);
 

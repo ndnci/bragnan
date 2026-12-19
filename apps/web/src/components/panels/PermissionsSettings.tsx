@@ -8,6 +8,7 @@ import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { InfoBadge } from "../Explain";
 import { PanelSkeleton } from "./ui";
+import { useToolText, useToolTitle } from "@/lib/tools";
 
 type Choice = "default" | "allow" | "ask" | "deny";
 
@@ -21,6 +22,8 @@ export function PermissionsSettings() {
   const tc = useTranslations();
   const format = useFormatter();
   const tools = useTools();
+  const title = useToolTitle();
+  const details = useToolText("details");
   const setPolicy = useSetToolPolicy();
   const haltAgent = useSetHalted("agent");
 
@@ -55,7 +58,7 @@ export function PermissionsSettings() {
             return (
               <li key={tool.name} className="py-3" data-testid={`tool-${tool.name}`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium">{tool.title}</span>
+                  <span className="text-sm font-medium">{title(tool.name, tool.title)}</span>
                   <InfoBadge
                     info={tr(`riskInfo.${tool.risk}`)}
                     size="xs"
@@ -71,13 +74,15 @@ export function PermissionsSettings() {
                     {t("effective", { decision: t(`decision.${tool.effective}`) })}
                   </span>
                 </div>
-                <p className="m-0 mt-1 text-xs text-muted [overflow-wrap:anywhere]">{tool.description}</p>
+                <p className="m-0 mt-1 text-xs text-muted [overflow-wrap:anywhere]">
+                  {details(tool.name, tool.description)}
+                </p>
                 <SegmentedControl
                   mt="xs"
                   size="xs"
                   value={value}
                   disabled={setPolicy.isPending}
-                  aria-label={t("ruleFor", { tool: tool.title })}
+                  aria-label={t("ruleFor", { tool: title(tool.name, tool.title) })}
                   onChange={(v) =>
                     setPolicy.mutate(
                       { name: tool.name, decision: v === "default" ? null : (v as "allow" | "ask" | "deny") },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, NumberInput, PasswordInput, Select, Switch, TagsInput, TextInput } from "@mantine/core";
+import { Button, NumberInput, PasswordInput, Switch, TagsInput, TextInput } from "@mantine/core";
 import { IconBrandGoogle, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
@@ -27,6 +27,7 @@ import { DisabledReason, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProviderAdvice, ProviderLogo, ProviderSelect, useOAuthOff } from "./MailProviders";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 export function MailSettings() {
   const t = useTranslations("mail");
@@ -373,7 +374,6 @@ function AddAccount({ onClose }: { onClose: () => void }) {
               onChange={(v) => set("imap_port", Number(v) || 0)}
             />
             <Select
-              searchable={false}
               label={t("securityLabel")}
               data={security}
               allowDeselect={false}
@@ -400,7 +400,6 @@ function AddAccount({ onClose }: { onClose: () => void }) {
               onChange={(v) => set("smtp_port", Number(v) || 0)}
             />
             <Select
-              searchable={false}
               label={t("securityLabel")}
               data={security}
               allowDeselect={false}
