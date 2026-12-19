@@ -1133,6 +1133,7 @@
     },
     "costUnknown": "costo sconosciuto",
     "estimated": "stimato",
+    "costNote": "Costo: {note}",
     "topic": "Argomento: {title}",
     "topicNew": "Nuovo argomento: {title}",
     "memoryUsed": "{count, plural, one {# ricordo usato} other {# ricordi usati}}",
@@ -1169,7 +1170,6 @@
     "codeOmitted": "(codice mostrato sullo schermo)",
     "showMe": "Mostrami di nuovo",
     "pauseRequested": "Si ferma appena termina il passaggio in corso.",
-    "pauseNotNow": "Si può mettere in pausa solo mentre il tuo assistente lavora.",
     "chosen": "Modello scelto da te: {model} · {when}",
     "chosenFor": {
       "message": "solo questo messaggio",

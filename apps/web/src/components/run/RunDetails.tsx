@@ -122,7 +122,9 @@ function Notices({ view }: { view: RunView }) {
   // when the run moved to the performance models for code (ADR-0076).
   const routed =
     routing && (routing.tier !== "main" || ["escalated", "chosen"].includes(routing.reason)) ? routing : null;
-  if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0) return null;
+  // The cost is with the model and the tokens above: here, what makes it less than exact.
+  const cost = [view.costUnknown && t("costUnknown"), view.estimated && t("estimated")].filter(Boolean);
+  if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0 && cost.length === 0) return null;
   const line = (key: string, icon: ReactNode, text: string, alert = false, testId?: string) => (
     <li
       key={key}
@@ -156,6 +158,8 @@ function Notices({ view }: { view: RunView }) {
           b.level === "exceeded",
         ),
       )}
+      {cost.length > 0 &&
+        line("cost", <IconCoins size={14} />, t("costNote", { note: cost.join(" · ") }), false, "run-cost")}
     </ul>
   );
 }

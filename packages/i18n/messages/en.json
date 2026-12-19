@@ -1133,6 +1133,7 @@
     },
     "costUnknown": "cost unknown",
     "estimated": "estimated",
+    "costNote": "Cost: {note}",
     "topic": "Topic: {title}",
     "topicNew": "New topic: {title}",
     "memoryUsed": "{count, plural, one {used # memory} other {used # memories}}",
@@ -1169,7 +1170,6 @@
     "codeOmitted": "(code shown on screen)",
     "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
-    "pauseNotNow": "It can be paused only while your assistant is working.",
     "chosen": "Model chosen by you: {model} · {when}",
     "chosenFor": {
       "message": "this message only",
