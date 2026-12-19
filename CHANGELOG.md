@@ -35,7 +35,11 @@ its Conventional Commits.
   the language can be changed before signing in.
 - Activity opens on its most recent run instead of an empty side.
 - In the memory graph, the name under the pointer stays readable in dark mode.
+- **In the memory graph, a topic is linked to what is filed under it**: the people, places and things its
+  memories are about, and the documents added to it. Before, most topics stood alone.
 - In the demo, the search finds what matches the words typed, instead of listing everything.
+- The demo's account with a history has a fuller one: more topics, people, memories and documents, and
+  a request that follows a plan step by step.
 
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
