@@ -9,6 +9,7 @@ import {
   Switch,
   Textarea,
   TextInput,
+  Tooltip,
 } from "@mantine/core";
 import {
   IconPlugConnected,
@@ -106,15 +107,17 @@ function Variables({ vars, onChange }: { vars: Variable[]; onChange: (v: Variabl
             value={v.value}
             onChange={(e) => set(i, { value: e.currentTarget.value })}
           />
-          <Button
-            size="compact-sm"
-            variant="subtle"
-            color="gray"
-            aria-label={t("envRemove", { name: v.name || String(i + 1) })}
-            onClick={() => onChange(vars.filter((_, j) => j !== i))}
-          >
-            <IconX size={14} aria-hidden="true" />
-          </Button>
+          <Tooltip label={t("envRemove", { name: v.name || String(i + 1) })}>
+            <Button
+              size="xs"
+              variant="subtle"
+              color="gray"
+              aria-label={t("envRemove", { name: v.name || String(i + 1) })}
+              onClick={() => onChange(vars.filter((_, j) => j !== i))}
+            >
+              <IconX size={14} aria-hidden="true" />
+            </Button>
+          </Tooltip>
         </div>
       ))}
       <div>
@@ -336,23 +339,25 @@ function ServerRow({ server: s }: { server: McpServer }) {
         >
           {t("check")}
         </Button>
-        <Button
-          size="compact-sm"
-          variant="subtle"
-          color="red"
-          aria-label={t("remove", { name: s.name })}
-          loading={remove.isPending}
-          onClick={async () => {
-            const asked = {
-              message: t("removeConfirm", { name: s.name }),
-              confirmLabel: t("remove", { name: s.name }),
-            };
-            if (!(await confirmAction(asked))) return;
-            remove.mutate(s.id, { onError: notify.error });
-          }}
-        >
-          <IconTrash size={14} aria-hidden="true" />
-        </Button>
+        <Tooltip label={t("remove", { name: s.name })}>
+          <Button
+            size="compact-sm"
+            variant="subtle"
+            color="red"
+            aria-label={t("remove", { name: s.name })}
+            loading={remove.isPending}
+            onClick={async () => {
+              const asked = {
+                message: t("removeConfirm", { name: s.name }),
+                confirmLabel: t("remove", { name: s.name }),
+              };
+              if (!(await confirmAction(asked))) return;
+              remove.mutate(s.id, { onError: notify.error });
+            }}
+          >
+            <IconTrash size={14} aria-hidden="true" />
+          </Button>
+        </Tooltip>
       </div>
 
       {s.pending_tools && (

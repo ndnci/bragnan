@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Select, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Select, TextInput, Tooltip } from "@mantine/core";
 import { IconArchive, IconArchiveOff, IconPlus, IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -29,9 +29,11 @@ export function ListsManager({ onClose }: { onClose: () => void }) {
       title={t("lists.title")}
       intro={t("lists.intro")}
       actions={
-        <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
-          <IconX size={16} />
-        </ActionIcon>
+        <Tooltip label={tc("close")}>
+          <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
+            <IconX size={16} />
+          </ActionIcon>
+        </Tooltip>
       }
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -100,16 +102,18 @@ function Lists() {
               <span className="text-[11px] text-muted">{t("lists.open", { count: l.open_tasks })}</span>
               {l.can_edit && (
                 <>
-                  <ActionIcon
-                    variant="subtle"
-                    color="gray"
-                    aria-label={l.archived_at ? t("lists.unarchive") : t("lists.archive")}
-                    onClick={() =>
-                      update.mutate({ id: l.id, archived: !l.archived_at }, { onError: notify.error })
-                    }
-                  >
-                    {l.archived_at ? <IconArchiveOff size={16} /> : <IconArchive size={16} />}
-                  </ActionIcon>
+                  <Tooltip label={l.archived_at ? t("lists.unarchive") : t("lists.archive")}>
+                    <ActionIcon
+                      variant="subtle"
+                      color="gray"
+                      aria-label={l.archived_at ? t("lists.unarchive") : t("lists.archive")}
+                      onClick={() =>
+                        update.mutate({ id: l.id, archived: !l.archived_at }, { onError: notify.error })
+                      }
+                    >
+                      {l.archived_at ? <IconArchiveOff size={16} /> : <IconArchive size={16} />}
+                    </ActionIcon>
+                  </Tooltip>
                   {confirm === l.id ? (
                     <Button
                       size="compact-xs"
@@ -122,14 +126,16 @@ function Lists() {
                       {t("lists.confirmDelete")}
                     </Button>
                   ) : (
-                    <ActionIcon
-                      variant="subtle"
-                      color="gray"
-                      aria-label={t("lists.delete", { name: l.name })}
-                      onClick={() => setConfirm(l.id)}
-                    >
-                      <IconTrash size={16} />
-                    </ActionIcon>
+                    <Tooltip label={t("lists.delete", { name: l.name })}>
+                      <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("lists.delete", { name: l.name })}
+                        onClick={() => setConfirm(l.id)}
+                      >
+                        <IconTrash size={16} />
+                      </ActionIcon>
+                    </Tooltip>
                   )}
                 </>
               )}
@@ -172,15 +178,17 @@ function Labels() {
                 variant="dot"
                 color={mantineColor(l.color)}
                 rightSection={
-                  <ActionIcon
-                    size="xs"
-                    variant="transparent"
-                    color="gray"
-                    aria-label={t("labels.delete", { name: l.name })}
-                    onClick={() => remove.mutate(l.id, { onError: notify.error })}
-                  >
-                    <IconX size={10} />
-                  </ActionIcon>
+                  <Tooltip label={t("labels.delete", { name: l.name })}>
+                    <ActionIcon
+                      size="xs"
+                      variant="transparent"
+                      color="gray"
+                      aria-label={t("labels.delete", { name: l.name })}
+                      onClick={() => remove.mutate(l.id, { onError: notify.error })}
+                    >
+                      <IconX size={10} />
+                    </ActionIcon>
+                  </Tooltip>
                 }
               >
                 {l.name} · {l.tasks}

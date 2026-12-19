@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Alert, Button, Loader, SegmentedControl, Select, TextInput, Tooltip } from "@mantine/core";
 import { IconCopy, IconLogout2, IconPencil, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -290,7 +290,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                   )}
                   {self ? (
                     <Button
-                      size="compact-xs"
+                      size="xs"
                       variant="subtle"
                       color="red"
                       leftSection={<IconLogout2 size={14} aria-hidden="true" />}
@@ -305,15 +305,17 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                     </Button>
                   ) : (
                     editable && (
-                      <Button
-                        size="compact-xs"
-                        variant="subtle"
-                        color="red"
-                        aria-label={t("removeWho", { name: m.display_name })}
-                        onClick={() => remove.mutate(m.user_id, { onError: failed })}
-                      >
-                        <IconX size={14} aria-hidden="true" />
-                      </Button>
+                      <Tooltip label={t("removeWho", { name: m.display_name })}>
+                        <Button
+                          size="xs"
+                          variant="subtle"
+                          color="red"
+                          aria-label={t("removeWho", { name: m.display_name })}
+                          onClick={() => remove.mutate(m.user_id, { onError: failed })}
+                        >
+                          <IconX size={14} aria-hidden="true" />
+                        </Button>
+                      </Tooltip>
                     )
                   )}
                 </span>

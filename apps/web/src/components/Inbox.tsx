@@ -363,15 +363,17 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                       </span>
                     )}
                   </button>
-                  <ActionIcon
-                    size="sm"
-                    variant="subtle"
-                    color="gray"
-                    aria-label={t("delete")}
-                    onClick={() => remove.mutate(n.id)}
-                  >
-                    <IconX size={14} />
-                  </ActionIcon>
+                  <Tooltip label={t("delete")}>
+                    <ActionIcon
+                      size="sm"
+                      variant="subtle"
+                      color="gray"
+                      aria-label={t("delete")}
+                      onClick={() => remove.mutate(n.id)}
+                    >
+                      <IconX size={14} />
+                    </ActionIcon>
+                  </Tooltip>
                 </li>
               );
             })}

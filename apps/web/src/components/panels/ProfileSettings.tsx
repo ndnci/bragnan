@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Autocomplete, Button, Select } from "@mantine/core";
+import { ActionIcon, Autocomplete, Button, Select, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowDown, IconArrowUp, IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -194,14 +194,16 @@ export function ProfileSettings() {
                         <IconArrowDown size={16} />
                       </ActionIcon>
                     </DisabledReason>
-                    <ActionIcon
-                      variant="subtle"
-                      color="gray"
-                      aria-label={t("remove")}
-                      onClick={() => setRows((all) => all.filter((_, j) => j !== i))}
-                    >
-                      <IconX size={16} />
-                    </ActionIcon>
+                    <Tooltip label={t("remove")}>
+                      <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("remove")}
+                        onClick={() => setRows((all) => all.filter((_, j) => j !== i))}
+                      >
+                        <IconX size={16} />
+                      </ActionIcon>
+                    </Tooltip>
                   </div>
                 </li>
               );
@@ -254,14 +256,16 @@ export function ProfileSettings() {
                 onChange={(v) => setLight({ ...light, model: v })}
               />
               <div className="flex w-[92px] shrink-0 justify-end">
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  aria-label={t("light.remove")}
-                  onClick={() => setLight(null)}
-                >
-                  <IconX size={16} />
-                </ActionIcon>
+                <Tooltip label={t("light.remove")}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("light.remove")}
+                    onClick={() => setLight(null)}
+                  >
+                    <IconX size={16} />
+                  </ActionIcon>
+                </Tooltip>
               </div>
             </div>
           ) : (

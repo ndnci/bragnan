@@ -1,10 +1,13 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, Checkbox, Select, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Select, Switch, TextInput, Tooltip } from "@mantine/core";
 import {
   IconArchive,
   IconArrowBackUp,
+  IconBrain,
+  IconClock,
+  IconMessage,
   IconPencil,
   IconPin,
   IconPinnedOff,
@@ -22,7 +25,7 @@ import {
   useUpdateContext,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Context = Schemas["Context"];
@@ -87,7 +90,7 @@ export function Topics() {
             value={title}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <SubmitButton size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton size="xs" disabled={!title.trim()} loading={create.isPending}>
             {t("topics.create")}
           </SubmitButton>
         </form>
@@ -145,17 +148,21 @@ function TopicRow({
                 value={renaming}
                 onChange={(e) => setRenaming(e.currentTarget.value)}
               />
-              <Button type="submit" size="compact-sm" loading={update.isPending}>
+              <Button type="submit" size="xs" loading={update.isPending}>
                 {t("actions.save")}
               </Button>
             </form>
           )}
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-            <span>{t("topics.messages", { count: c.message_count })}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t("topics.memories", { count: c.memory_count })}</span>
-            <span aria-hidden="true">·</span>
-            <span>{ago(c.last_active_at)}</span>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+            <Fact icon={IconMessage} info={t("topics.messagesInfo")}>
+              {t("topics.messages", { count: c.message_count })}
+            </Fact>
+            <Fact icon={IconBrain} info={t("topics.memoriesInfo")}>
+              {t("topics.memories", { count: c.memory_count })}
+            </Fact>
+            <Fact icon={IconClock} info={t("topics.activeInfo")}>
+              {ago(c.last_active_at)}
+            </Fact>
             {c.pinned && (
               <InfoBadge info={t("topics.pinnedInfo")} size="xs" variant="light" color="accent">
                 {t("topics.pinned")}
@@ -165,39 +172,47 @@ function TopicRow({
           {c.summary && <p className="m-0 mt-1 text-xs text-muted">{c.summary}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={t("topics.rename")}
-            onClick={() => setRenaming(c.title)}
-          >
-            <IconPencil size={16} />
-          </ActionIcon>
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={c.pinned ? t("topics.unpin") : t("topics.pin")}
-            onClick={() => update.mutate({ id: c.id, pinned: !c.pinned }, { onError: notify.error })}
-          >
-            {c.pinned ? <IconPinnedOff size={16} /> : <IconPin size={16} />}
-          </ActionIcon>
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={c.archived_at ? t("topics.unarchive") : t("topics.archive")}
-            onClick={() => update.mutate({ id: c.id, archived: !c.archived_at }, { onError: notify.error })}
-          >
-            {c.archived_at ? <IconArrowBackUp size={16} /> : <IconArchive size={16} />}
-          </ActionIcon>
-          <ActionIcon
-            variant="subtle"
-            color="red"
-            aria-label={t("actions.forget")}
-            loading={forget.isPending}
-            onClick={() => forget.mutate({ id: c.id, with_messages: false }, { onError: notify.error })}
-          >
-            <IconTrash size={16} />
-          </ActionIcon>
+          <Tooltip label={t("topics.rename")}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={t("topics.rename")}
+              onClick={() => setRenaming(c.title)}
+            >
+              <IconPencil size={16} />
+            </ActionIcon>
+          </Tooltip>
+          <Tooltip label={c.pinned ? t("topics.unpin") : t("topics.pin")}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={c.pinned ? t("topics.unpin") : t("topics.pin")}
+              onClick={() => update.mutate({ id: c.id, pinned: !c.pinned }, { onError: notify.error })}
+            >
+              {c.pinned ? <IconPinnedOff size={16} /> : <IconPin size={16} />}
+            </ActionIcon>
+          </Tooltip>
+          <Tooltip label={c.archived_at ? t("topics.unarchive") : t("topics.archive")}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={c.archived_at ? t("topics.unarchive") : t("topics.archive")}
+              onClick={() => update.mutate({ id: c.id, archived: !c.archived_at }, { onError: notify.error })}
+            >
+              {c.archived_at ? <IconArrowBackUp size={16} /> : <IconArchive size={16} />}
+            </ActionIcon>
+          </Tooltip>
+          <Tooltip label={t("actions.forget")}>
+            <ActionIcon
+              variant="subtle"
+              color="red"
+              aria-label={t("actions.forget")}
+              loading={forget.isPending}
+              onClick={() => forget.mutate({ id: c.id, with_messages: false }, { onError: notify.error })}
+            >
+              <IconTrash size={16} />
+            </ActionIcon>
+          </Tooltip>
         </div>
       </div>
       {open && <TopicDetail context={c} others={others} />}
@@ -254,9 +269,8 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
         />
         <DisabledReason reason={picked.length === 0 || !title.trim() ? t("topics.splitNeeds") : null}>
           <Button
-            size="compact-sm"
+            size="xs"
             variant="default"
-            mb={2}
             disabled={picked.length === 0 || !title.trim()}
             loading={split.isPending}
             onClick={() =>
@@ -288,9 +302,8 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
           />
           <DisabledReason reason={into ? null : t("topics.mergeNeeds")}>
             <Button
-              size="compact-sm"
+              size="xs"
               variant="default"
-              mb={2}
               disabled={!into}
               loading={merge.isPending}
               onClick={() => into && merge.mutate({ id: c.id, into }, { onError: notify.error })}

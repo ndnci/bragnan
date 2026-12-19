@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Select, Switch, Table, TextInput } from "@mantine/core";
+import { Alert, Button, Select, Switch, Table, TextInput, Tooltip } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconBell,
@@ -297,16 +297,18 @@ function ThisBrowser({
                       : t("devices.never")}
                   </small>
                 </div>
-                <Button
-                  size="compact-sm"
-                  variant="subtle"
-                  color="red"
-                  aria-label={t("devices.remove", { name: d.label ?? d.service })}
-                  loading={remove.isPending && remove.variables === d.id}
-                  onClick={() => remove.mutate(d.id, { onError: notify.error })}
-                >
-                  <IconTrash size={14} aria-hidden="true" />
-                </Button>
+                <Tooltip label={t("devices.remove", { name: d.label ?? d.service })}>
+                  <Button
+                    size="compact-sm"
+                    variant="subtle"
+                    color="red"
+                    aria-label={t("devices.remove", { name: d.label ?? d.service })}
+                    loading={remove.isPending && remove.variables === d.id}
+                    onClick={() => remove.mutate(d.id, { onError: notify.error })}
+                  >
+                    <IconTrash size={14} aria-hidden="true" />
+                  </Button>
+                </Tooltip>
               </li>
             ))}
           </ul>

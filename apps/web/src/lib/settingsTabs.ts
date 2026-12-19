@@ -39,13 +39,14 @@ import {
  */
 export type SectionsPanelId = "account" | "admin";
 
-/** The sections of My Bragnan, in three groups. */
-export type SectionGroup = "you" | "assistant" | "links";
+/** The groups of sections: three in My Bragnan, then five in Administration. */
+export type SectionGroup =
+  "you" | "assistant" | "links" | "accounts" | "intelligence" | "integrations" | "addresses" | "server";
 
 export interface SettingsTab {
   id: string;
   panel: SectionsPanelId;
-  group?: SectionGroup;
+  group: SectionGroup;
   icon: Icon;
   /** Catalog paths whose words make it findable. */
   search: readonly string[];
@@ -126,31 +127,49 @@ export const settingsTabs: SettingsTab[] = [
   { id: "github", panel: "account", group: "links", icon: IconBrandGithub, search: ["github"] },
   { id: "import", panel: "account", group: "links", icon: IconFileImport, search: ["agentImports"] },
 
+  { id: "members", panel: "admin", group: "accounts", icon: IconUserCog, search: ["accounts"] },
   {
     id: "instance",
     panel: "admin",
+    group: "accounts",
     icon: IconServer2,
     search: ["settings.permissions.instanceTitle", "settings.sandbox"],
   },
-  { id: "providers", panel: "admin", icon: IconCpu, search: ["settings.models"] },
+  { id: "audit", panel: "admin", group: "accounts", icon: IconListSearch, search: ["audit"] },
+
+  { id: "providers", panel: "admin", group: "intelligence", icon: IconCpu, search: ["settings.models"] },
   {
     id: "limits",
     panel: "admin",
+    group: "intelligence",
     icon: IconCoins,
     search: ["settings.budgets", "settings.prices"],
   },
-  { id: "voices", panel: "admin", icon: IconMicrophone, search: ["voice.local"] },
-  { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
-  { id: "apps", panel: "admin", icon: IconApps, search: ["apps.policy", "apps.python", "apps.admin"] },
-  { id: "githubApp", panel: "admin", icon: IconBrandGithub, search: ["github.admin"] },
-  { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
-  { id: "outgoing", panel: "admin", icon: IconMailForward, search: ["outgoing"] },
-  { id: "domains", panel: "admin", icon: IconWorldWww, search: ["domains"] },
-  { id: "addressDomain", panel: "admin", icon: IconAt, search: ["addresses.admin"] },
-  { id: "server", panel: "admin", icon: IconServerCog, search: ["server"] },
-  { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
-  { id: "members", panel: "admin", icon: IconUserCog, search: ["accounts"] },
-  { id: "audit", panel: "admin", icon: IconListSearch, search: ["audit"] },
+  { id: "voices", panel: "admin", group: "intelligence", icon: IconMicrophone, search: ["voice.local"] },
+  { id: "memory", panel: "admin", group: "intelligence", icon: IconBrain, search: ["settings.embeddings"] },
+
+  {
+    id: "apps",
+    panel: "admin",
+    group: "integrations",
+    icon: IconApps,
+    search: ["apps.policy", "apps.python", "apps.admin"],
+  },
+  { id: "githubApp", panel: "admin", group: "integrations", icon: IconBrandGithub, search: ["github.admin"] },
+
+  { id: "domains", panel: "admin", group: "addresses", icon: IconWorldWww, search: ["domains"] },
+  { id: "addressDomain", panel: "admin", group: "addresses", icon: IconAt, search: ["addresses.admin"] },
+  { id: "outgoing", panel: "admin", group: "addresses", icon: IconMailForward, search: ["outgoing"] },
+
+  { id: "server", panel: "admin", group: "server", icon: IconServerCog, search: ["server"] },
+  {
+    id: "locations",
+    panel: "admin",
+    group: "server",
+    icon: IconBuildingWarehouse,
+    search: ["storage"],
+  },
+  { id: "updates", panel: "admin", group: "server", icon: IconRefresh, search: ["updates"] },
 ];
 
 /** The panel a section opens in (unknown sections open My Bragnan). */

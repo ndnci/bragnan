@@ -790,7 +790,12 @@
     "groups": {
       "you": "Tú",
       "assistant": "Tu asistente",
-      "links": "Conexiones"
+      "links": "Conexiones",
+      "accounts": "Personas y reglas",
+      "intelligence": "Inteligencia",
+      "integrations": "Integraciones",
+      "addresses": "Dominios y correo",
+      "server": "Servidor"
     },
     "scope": {
       "account": {
@@ -1301,7 +1306,10 @@
       "create": "Crear",
       "rename": "Renombrar",
       "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
+      "messagesInfo": "Mensajes clasificados en este tema",
       "memories": "{count, plural, one {# recuerdo} other {# recuerdos}}",
+      "memoriesInfo": "Lo que Bragnan recuerda sobre este tema",
+      "activeInfo": "Último mensaje en este tema",
       "pinned": "Fijado",
       "pin": "Fijar a esta conversación",
       "unpin": "Desfijar",

@@ -156,6 +156,7 @@ export class DemoApi {
     }
     const entry =
       this.entries.get(key("GET", url)) ??
+      this.searched(url) ??
       this.entries.get(`GET ${path}`) ??
       this.nearest(url) ??
       this.derived(path);
@@ -172,6 +173,37 @@ export class DemoApi {
       status: entry.status,
       headers: { "content-type": entry.type },
     });
+  }
+
+  /** A search (`?q=`) nobody typed while recording: what the recorded list holds with every word asked. */
+  private searched(url: URL): Entry | undefined {
+    const words = (url.searchParams.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return undefined;
+    const unasked = new URL(url);
+    unasked.searchParams.delete("q");
+    const size = (e: Entry | undefined) => JSON.stringify(e?.body ?? null).length;
+    // The same list unsearched; failing that, the fullest recording of it, whatever its filters.
+    const entry =
+      this.entries.get(key("GET", unasked)) ??
+      [url.pathname, ...this.state.keysOf(url.pathname)]
+        .map((k) => this.entries.get(k.startsWith("GET ") ? k : `GET ${k}`))
+        .sort((a, b) => size(b) - size(a))[0];
+    if (!entry || typeof entry.body !== "object" || entry.body === null) return undefined;
+    const matching = (list: unknown[]) =>
+      list.filter((v) => {
+        if (!isItem(v)) return false;
+        const said = Object.values(v)
+          .flat()
+          .filter((x): x is string => typeof x === "string");
+        const all = said.join(" ").toLowerCase();
+        return words.every((w) => all.includes(w));
+      });
+    const body = Array.isArray(entry.body)
+      ? matching(entry.body)
+      : Object.fromEntries(
+          Object.entries(entry.body).map(([k, v]) => [k, Array.isArray(v) ? matching(v) : v]),
+        );
+    return { ...entry, body };
   }
 
   /**

@@ -42,7 +42,8 @@ type FilterValue = ActivityFilter | "all";
 /** Activity (W-007): every run, live or past, with a map and a timeline of its steps. */
 export default function ActivityPanel() {
   const t = useTranslations("activity");
-  const narrow = useMediaQuery("(max-width: 720px)");
+  // Known at once (a panel is never drawn on the server): what opens first depends on it.
+  const narrow = useMediaQuery("(max-width: 720px)", false, { getInitialValueInEffect: false });
   const [filter, setFilter] = useState<FilterValue>("all");
   const [q, setQ] = useState("");
   const [debounced] = useDebouncedValue(q.trim(), 250);
@@ -51,6 +52,11 @@ export default function ActivityPanel() {
   const listBox = useScrollMemory<HTMLUListElement>(`activity/runs/${filter}`);
   const runs = useActivityRuns(filter === "all" ? null : filter, debounced);
   const list = runs.data?.pages.flat() ?? [];
+
+  // Beside the list there is room for a run: the first one, rather than nothing. It stays the one
+  // shown when newer runs come in above it.
+  const first = list[0]?.id;
+  if (!narrow && selected === null && first) setSelected(first);
 
   const showList = !narrow || selected === null;
   const showDetail = !narrow || selected !== null;

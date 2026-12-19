@@ -46,18 +46,20 @@ export function Header() {
           // widen a phone's page, and the bar with this button would slide out of view.
           floatingStrategy="fixed"
         >
-          <Menu.Target>
-            <ActionIcon
-              variant="default"
-              size={40}
-              radius="xl"
-              aria-label={t("account.menu", { name: me.user.display_name })}
-              data-guide="avatar"
-              className="overflow-hidden"
-            >
-              <Avatar name={me.user.display_name} avatar={me.user.avatar} size={38} />
-            </ActionIcon>
-          </Menu.Target>
+          <Tooltip label={t("account.menu", { name: me.user.display_name })} disabled={avatarOpen}>
+            <Menu.Target>
+              <ActionIcon
+                variant="default"
+                size={40}
+                radius="xl"
+                aria-label={t("account.menu", { name: me.user.display_name })}
+                data-guide="avatar"
+                className="overflow-hidden"
+              >
+                <Avatar name={me.user.display_name} avatar={me.user.avatar} size={38} />
+              </ActionIcon>
+            </Menu.Target>
+          </Tooltip>
           <Menu.Dropdown p={6} className="max-h-[calc(100dvh-96px)] overflow-y-auto">
             <div className="flex items-center gap-3 px-3 pb-2 pt-1.5">
               <Avatar name={me.user.display_name} avatar={me.user.avatar} size={36} />

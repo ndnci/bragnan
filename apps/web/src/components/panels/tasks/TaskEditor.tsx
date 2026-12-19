@@ -12,6 +12,7 @@ import {
   Switch,
   Textarea,
   TextInput,
+  Tooltip,
 } from "@mantine/core";
 import {
   IconBell,
@@ -97,9 +98,11 @@ function Editor({
       title={d.title}
       intro={!d.can_edit ? t("editor.readOnly") : d.needs_review ? t("editor.proposed") : undefined}
       actions={
-        <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
-          <IconX size={16} />
-        </ActionIcon>
+        <Tooltip label={tc("close")}>
+          <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
+            <IconX size={16} />
+          </ActionIcon>
+        </Tooltip>
       }
     >
       {/* The fields start again from the saved task each time it changes; the sections below
@@ -435,8 +438,7 @@ function Subtasks({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) 
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
           <SubmitButton
-            size="compact-sm"
-            mb={2}
+            size="xs"
             disabled={!title.trim()}
             reason={t("needsTitle")}
             loading={create.isPending}
@@ -488,14 +490,18 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
                 {x.title}
               </Anchor>
               {d.can_edit && (
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  aria-label={t("editor.removeDependency", { title: x.title })}
-                  onClick={() => removeDep.mutate({ id: d.id, depends_on: x.id }, { onError: notify.error })}
-                >
-                  <IconX size={14} />
-                </ActionIcon>
+                <Tooltip label={t("editor.removeDependency", { title: x.title })}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("editor.removeDependency", { title: x.title })}
+                    onClick={() =>
+                      removeDep.mutate({ id: d.id, depends_on: x.id }, { onError: notify.error })
+                    }
+                  >
+                    <IconX size={14} />
+                  </ActionIcon>
+                </Tooltip>
               )}
             </li>
           ))}
@@ -566,14 +572,16 @@ function Links({ detail: d }: { detail: Detail }) {
                 </span>
               )}
               {d.can_edit && (
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  aria-label={t("editor.removeLink", { title: l.title })}
-                  onClick={() => removeLink.mutate({ id: d.id, link_id: l.id }, { onError: notify.error })}
-                >
-                  <IconX size={14} />
-                </ActionIcon>
+                <Tooltip label={t("editor.removeLink", { title: l.title })}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("editor.removeLink", { title: l.title })}
+                    onClick={() => removeLink.mutate({ id: d.id, link_id: l.id }, { onError: notify.error })}
+                  >
+                    <IconX size={14} />
+                  </ActionIcon>
+                </Tooltip>
               )}
             </li>
           ))}
@@ -664,16 +672,18 @@ function Reminders({ detail: d }: { detail: Detail }) {
                   timeZone: tz,
                 })}
               </span>
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                aria-label={t("editor.removeReminder")}
-                onClick={() =>
-                  removeReminder.mutate({ id: d.id, reminder_id: r.id }, { onError: notify.error })
-                }
-              >
-                <IconX size={14} />
-              </ActionIcon>
+              <Tooltip label={t("editor.removeReminder")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("editor.removeReminder")}
+                  onClick={() =>
+                    removeReminder.mutate({ id: d.id, reminder_id: r.id }, { onError: notify.error })
+                  }
+                >
+                  <IconX size={14} />
+                </ActionIcon>
+              </Tooltip>
             </li>
           ))}
         </ul>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Select, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Select, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
 import {
   IconDownload,
   IconFileText,
@@ -196,25 +196,29 @@ function SourceRow({ source: s }: { source: Source }) {
               <IconListDetails size={16} />
             </ActionIcon>
           </DisabledReason>
-          <ActionIcon
-            component="a"
-            href={`/api/v1/memory/sources/${s.id}/original`}
-            variant="subtle"
-            color="gray"
-            aria-label={t("documents.download")}
-          >
-            <IconDownload size={16} />
-          </ActionIcon>
-          {s.owned && (
+          <Tooltip label={t("documents.download")}>
             <ActionIcon
+              component="a"
+              href={`/api/v1/memory/sources/${s.id}/original`}
               variant="subtle"
-              color="red"
-              aria-label={t("actions.forget")}
-              loading={forget.isPending}
-              onClick={() => forget.mutate(s.id, { onError: notify.error })}
+              color="gray"
+              aria-label={t("documents.download")}
             >
-              <IconTrash size={16} />
+              <IconDownload size={16} />
             </ActionIcon>
+          </Tooltip>
+          {s.owned && (
+            <Tooltip label={t("actions.forget")}>
+              <ActionIcon
+                variant="subtle"
+                color="red"
+                aria-label={t("actions.forget")}
+                loading={forget.isPending}
+                onClick={() => forget.mutate(s.id, { onError: notify.error })}
+              >
+                <IconTrash size={16} />
+              </ActionIcon>
+            </Tooltip>
           )}
         </div>
       </div>

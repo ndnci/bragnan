@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
+import { Alert, Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { IconCircleCheck, IconCopy, IconDeviceMobilePlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import QRCode from "qrcode";
@@ -179,19 +179,21 @@ function Waiting({
                 >
                   {created.code}
                 </code>
-                <Button
-                  size="compact-xs"
-                  variant="subtle"
-                  aria-label={t("copyCode")}
-                  onClick={() =>
-                    void navigator.clipboard.writeText(created.code).then(
-                      () => notify.saved(t("copied")),
-                      () => notify.warn(t("copyFailed")),
-                    )
-                  }
-                >
-                  <IconCopy size={14} aria-hidden="true" />
-                </Button>
+                <Tooltip label={t("copyCode")}>
+                  <Button
+                    size="compact-xs"
+                    variant="subtle"
+                    aria-label={t("copyCode")}
+                    onClick={() =>
+                      void navigator.clipboard.writeText(created.code).then(
+                        () => notify.saved(t("copied")),
+                        () => notify.warn(t("copyFailed")),
+                      )
+                    }
+                  >
+                    <IconCopy size={14} aria-hidden="true" />
+                  </Button>
+                </Tooltip>
               </dd>
               <dt className="text-xs text-muted">{t("fingerprint")}</dt>
               <dd className="m-0 break-all font-mono text-xs">{created.fingerprint}</dd>

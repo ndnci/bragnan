@@ -1,4 +1,4 @@
-import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import { createTheme, SegmentedControl, type MantineColorsTuple } from "@mantine/core";
 
 // Mantine needs a 10-shade palette for its own components; our tokens (globals.css) stay the
 // source of truth for surfaces and text. Shades derived from the accent #b9b1ff / #5b4bbd.
@@ -30,6 +30,9 @@ const dark: MantineColorsTuple = [
   "#0b0d13",
 ];
 
+/** Mantine's own heights of a field or a button, by size (pixels). */
+const FIELD_HEIGHT: Record<string, number> = { xs: 30, sm: 36, md: 42, lg: 50, xl: 60 };
+
 export const theme = createTheme({
   primaryColor: "accent",
   colors: { accent, dark },
@@ -37,6 +40,18 @@ export const theme = createTheme({
   defaultRadius: "md",
   cursorType: "pointer",
   components: {
+    // As tall as the fields and buttons of its size, beside which it stands.
+    SegmentedControl: SegmentedControl.extend({
+      styles: (_theme, { size }) => ({
+        root: { padding: 2 },
+        label: {
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          minHeight: (FIELD_HEIGHT[size ?? "sm"] ?? 36) - 4,
+        },
+      }),
+    }),
     Modal: {
       defaultProps: { radius: "xl", overlayProps: { backgroundOpacity: 0.55, blur: 8 } },
     },

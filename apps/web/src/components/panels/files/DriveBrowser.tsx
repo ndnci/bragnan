@@ -99,15 +99,17 @@ export function DriveBrowser({ drive }: { drive: Drive }) {
         leftSection={<IconSearch size={14} aria-hidden="true" />}
         rightSection={
           search && (
-            <ActionIcon
-              size="sm"
-              variant="subtle"
-              color="gray"
-              aria-label={t("clearSearch")}
-              onClick={() => setSearch("")}
-            >
-              <IconX size={14} aria-hidden="true" />
-            </ActionIcon>
+            <Tooltip label={t("clearSearch")}>
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="gray"
+                aria-label={t("clearSearch")}
+                onClick={() => setSearch("")}
+              >
+                <IconX size={14} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
           )
         }
       />

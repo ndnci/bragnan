@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The interface
+- **Administration is in groups**, like My Bragnan: people and rules, intelligence, integrations,
+  domains and email, server.
+- **Every button that is only an icon says what it does** on hover, with the keyboard or by touch, and
+  so do the numbers under a memory topic. Buttons beside a field are as tall as the field.
+- Activity opens on its most recent run instead of an empty side.
+- In the memory graph, the name under the pointer stays readable in dark mode.
+- In the demo, the search finds what matches the words typed, instead of listing everything.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened
