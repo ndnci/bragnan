@@ -431,7 +431,7 @@ test("small controls say what they do, and stand as tall as the field beside the
   await dialog.getByRole("tab", { name: "Topics" }).click();
   await dialog
     .getByRole("listitem")
-    .getByText(/^\d+ memor(y|ies)$/)
+    .getByText(/^\d+ (memory|memories)$/)
     .first()
     .hover();
   await expect(page.getByRole("tooltip")).toContainText("What Bragnan remembers about this topic");
