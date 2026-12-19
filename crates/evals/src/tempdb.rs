@@ -68,8 +68,11 @@ impl TempDb {
     pub async fn drop_db(self) -> anyhow::Result<()> {
         self.db.system().close().await;
         let mut admin = PgConnection::connect(&self.admin_url).await?;
+        // Not `WITH (FORCE)`: our connections are closed, and it fails when PostgreSQL is vacuuming
+        // the database, a process only a superuser may end. Without it PostgreSQL stops that one
+        // by itself.
         sqlx::query(sqlx::AssertSqlSafe(format!(
-            "DROP DATABASE IF EXISTS {} WITH (FORCE)",
+            "DROP DATABASE IF EXISTS {}",
             self.name
         )))
         .execute(&mut admin)
