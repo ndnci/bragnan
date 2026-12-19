@@ -158,6 +158,7 @@ Foauth
 formatjs
 fract
 frameloop
+fromdate
 Fruntime
 FSIZE
 ftyp

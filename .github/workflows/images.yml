@@ -84,7 +84,7 @@ jobs:
           sbom: true
           provenance: mode=max
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:${{ matrix.image }}-${{ matrix.arch }}
-          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:{1}-{2},mode=max,ignore-error=true', env.BUILD_CACHE, matrix.image, matrix.arch) || '' }}
+          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:{1}-{2},mode=max,image-manifest=true,ignore-error=true', env.BUILD_CACHE, matrix.image, matrix.arch) || '' }}
       - name: Keep the digest for the publish job
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
@@ -164,7 +164,7 @@ jobs:
           sbom: true
           provenance: mode=max
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:aio-${{ matrix.arch }}
-          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:aio-{1},mode=max,ignore-error=true', env.BUILD_CACHE, matrix.arch) || '' }}
+          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:aio-{1},mode=max,image-manifest=true,ignore-error=true', env.BUILD_CACHE, matrix.arch) || '' }}
       - name: Keep the digest for the publish job
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
@@ -177,6 +177,33 @@ jobs:
           path: ${{ runner.temp }}/digests/*
           if-no-files-found: error
           retention-days: 1
+
+  # Each run of main replaces the build cache's tags and leaves the versions they pointed to without
+  # one: nothing reads those again. A day is left to the pull requests that were reading them.
+  # Never in the way of publishing.
+  clean-cache:
+    name: remove replaced build caches
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OWNER_KIND: ${{ github.event.repository.owner.type == 'Organization' && 'orgs' || 'users' }}
+    steps:
+      - name: Delete the versions without a tag for more than a day
+        run: |
+          versions="$OWNER_KIND/$GITHUB_REPOSITORY_OWNER/packages/container/bragnan-buildcache/versions"
+          if ! gh api --paginate "$versions?per_page=100" \
+            --jq '.[] | select((.metadata.container.tags | length) == 0 and (.updated_at | fromdate) < now - 86400) | .id' \
+            > old.txt; then
+            echo "::notice::No build cache to clean yet."
+            exit 0
+          fi
+          while read -r id; do gh api -X DELETE "$versions/$id"; done < old.txt
+          echo "Removed $(wc -l < old.txt) replaced versions."
 
   publish:
     name: publish (${{ matrix.image }})
