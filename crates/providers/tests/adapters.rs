@@ -142,6 +142,53 @@ async fn server() -> String {
                 }
             }),
         )
+        // A gateway whose list is public: only a chat request reads the key.
+        .route(
+            "/gateway/v1/models",
+            get(|| async {
+                r#"{"data":[
+                    {"id":"lab/writes","name":"Writes","type":"language","context_window":200000},
+                    {"id":"lab/chats","type":"chat","limit":{"context":64000}},
+                    {"id":"lab/paints","type":"image"},
+                    {"id":"lab/films","metadata":{"tags":["video-gen"],"context_length":null}},
+                    {"id":"lab/anywhere","providers":[{"context_length":262144},{"context_length":131072},{}]}
+                ]}"#
+            }),
+        )
+        .route(
+            "/gateway/v1/chat/completions",
+            post(|h: HeaderMap, body: String| async move {
+                let answer = |status: u16, text: &str| {
+                    Response::builder().status(status).body(Body::from(text.to_string())).unwrap()
+                };
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                // Listed, but gone: said before the key is read, as NVIDIA does.
+                if v["model"] == "lab/anywhere" {
+                    return answer(404, "404 page not found");
+                }
+                if !has(&h, "authorization", &format!("Bearer {KEY}")) {
+                    return answer(401, "Invalid credential");
+                }
+                if v["messages"].as_array().unwrap().is_empty() {
+                    assert_eq!(v["model"], "lab/chats");
+                    return answer(400, "At least one message is required");
+                }
+                match h.get("x-opencode-session").and_then(|v| v.to_str().ok()) {
+                    Some(id) => sse(&format!("data: {{\"choices\":[{{\"delta\":{{\"content\":\"{id}\"}},\"finish_reason\":\"stop\"}}]}}\n\ndata: [DONE]\n\n")),
+                    None => answer(400, "MissingSessionID"),
+                }
+            }),
+        )
+        .route(
+            "/bare/v1/models",
+            get(|h: HeaderMap| async move {
+                if has(&h, "authorization", &format!("Bearer {KEY}")) {
+                    Response::new(Body::from(r#"[{"id":"b","type":"chat","context_length":8192},{"id":"a","type":"moderation"}]"#))
+                } else {
+                    Response::builder().status(400).body(Body::from("Incorrect API key provided")).unwrap()
+                }
+            }),
+        )
         .route("/slow/v1/chat/completions", post(|| async { StatusCode::TOO_MANY_REQUESTS }))
         .route(
             "/echo/v1/chat/completions",
@@ -169,6 +216,7 @@ fn req(model: &str) -> ChatRequest {
         system: Some("You are Nova.".into()),
         context: None,
         reuse_history: false,
+        session: None,
         messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
         temperature: None,
@@ -544,4 +592,83 @@ async fn fake_provider_covers_every_capability() {
         .audio
         .starts_with(b"RIFF")
     );
+}
+
+/// Some gateways show their models to anybody: listing them proves nothing about a key.
+#[tokio::test]
+async fn a_wrong_key_is_refused_even_when_the_list_of_models_is_public() {
+    let base = format!("{}/gateway/v1", server().await);
+    for kind in [
+        ProviderKind::Openrouter,
+        ProviderKind::Huggingface,
+        ProviderKind::Nvidia,
+        ProviderKind::OllamaCloud,
+    ] {
+        let wrong = build(cfg(kind, base.clone(), Some("not-the-right-key")), Mode::Test).unwrap();
+        assert_eq!(wrong.models().await.unwrap().len(), 3, "{kind:?}");
+        assert_eq!(
+            wrong.check_key().await.unwrap_err().kind,
+            ErrorKind::Auth,
+            "{kind:?}"
+        );
+        let right = build(cfg(kind, base.clone(), Some(KEY)), Mode::Test).unwrap();
+        assert_eq!(right.check_key().await.unwrap().len(), 3, "{kind:?}");
+    }
+}
+
+#[tokio::test]
+async fn gateways_list_the_models_that_write_with_what_they_can_read() {
+    let base = format!("{}/gateway/v1", server().await);
+    let p = build(cfg(ProviderKind::Vercel, base, Some(KEY)), Mode::Test).unwrap();
+    let models: Vec<_> = p
+        .models()
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|m| (m.id, m.display_name, m.context_window))
+        .collect();
+    assert_eq!(
+        models,
+        [
+            ("lab/anywhere".to_string(), None, Some(131_072)),
+            ("lab/chats".to_string(), None, Some(64_000)),
+            (
+                "lab/writes".to_string(),
+                Some("Writes".to_string()),
+                Some(200_000)
+            ),
+        ]
+    );
+}
+
+#[tokio::test]
+async fn a_bare_list_is_read_and_its_bad_request_is_about_the_key() {
+    let base = format!("{}/bare/v1", server().await);
+    let p = build(cfg(ProviderKind::Together, base.clone(), Some(KEY)), Mode::Test).unwrap();
+    let models = p.check_key().await.unwrap();
+    assert_eq!((models.len(), models[0].id.as_str()), (1, "b"));
+    let wrong = build(
+        cfg(ProviderKind::Xai, base, Some("not-the-right-key")),
+        Mode::Test,
+    )
+    .unwrap();
+    assert_eq!(wrong.check_key().await.unwrap_err().kind, ErrorKind::Auth);
+}
+
+#[tokio::test]
+async fn opencode_is_told_which_conversation_it_is() {
+    let base = format!("{}/gateway/v1", server().await);
+    let ask = |session: Option<&str>| ChatRequest {
+        session: session.map(Into::into),
+        ..req("lab/chats")
+    };
+    let go = build(cfg(ProviderKind::OpencodeGo, base.clone(), Some(KEY)), Mode::Test).unwrap();
+    let mut answer = go.chat(ask(Some("conversation-7"))).await.unwrap();
+    assert_eq!(
+        answer.next().await.unwrap().unwrap(),
+        ChatEvent::Delta("conversation-7".into())
+    );
+    // The others are never told.
+    let other = build(cfg(ProviderKind::Openrouter, base, Some(KEY)), Mode::Test).unwrap();
+    assert!(other.chat(ask(Some("conversation-7"))).await.is_err());
 }

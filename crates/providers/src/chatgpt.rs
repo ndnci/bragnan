@@ -387,6 +387,7 @@ mod tests {
             system: Some("Be brief.".into()),
             context: Some("Today is Friday.".into()),
             reuse_history: true,
+            session: None,
             messages: vec![
                 ChatMessage {
                     role: Role::User,

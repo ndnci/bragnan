@@ -56,6 +56,16 @@ its Conventional Commits.
   access to Google Drive, private calendar servers, accounts created by single sign-on, the owner of
   a new instance, and models supplied with the hosting.
 
+### Models
+- **21 more model services**, without an address to type: Vercel AI Gateway (Token Pass included),
+  OpenCode Zen and Go, Hugging Face, xAI, Moonshot AI, Z.AI, MiniMax, Cohere, Groq, Cerebras,
+  Together AI, Fireworks AI, DeepInfra, NVIDIA, Novita AI, Venice AI, Ollama Cloud, Scaleway,
+  OVHcloud and Nebius. The list is in groups, and says what a plan allows before you paste its key.
+- **A wrong OpenRouter key is now refused.** OpenRouter shows its models to anybody, so any key
+  passed the test; Bragnan now checks the key itself, still for free.
+- Lists of models leave out those that make images, videos or speech, and know how much each model
+  can read on more services.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened

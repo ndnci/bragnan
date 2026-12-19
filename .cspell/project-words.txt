@@ -516,3 +516,11 @@ YYYYMMDDTHHMMSSZ
 zohomail
 zoomable
 zstd
+Cerebras
+DeepInfra
+Groq
+Kimi
+Nebius
+Novita
+opencode
+Ovhcloud

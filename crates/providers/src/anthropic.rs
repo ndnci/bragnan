@@ -389,6 +389,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            session: None,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,
@@ -447,6 +448,7 @@ mod tests {
             system: Some("You are Vega.".into()),
             context: Some("Today is Monday.".into()),
             reuse_history: false,
+            session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 50,
             temperature: None,

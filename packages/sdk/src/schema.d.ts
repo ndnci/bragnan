@@ -8725,6 +8725,11 @@ export interface components {
             /** @description Whether a custom base URL can be set. */
             custom_base_url: boolean;
             default_base_url?: string | null;
+            /**
+             * @description Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
+             *     models of many), `host` (runs open models), `own` (your server) or `plan` (a subscription).
+             */
+            group: string;
             /** @description The vendor's page where an API key is made. */
             key_url?: string | null;
             /** @description Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`). */
@@ -8732,6 +8737,8 @@ export interface components {
             label: string;
             /** @description Runs on your own infrastructure. */
             local: boolean;
+            /** @description Something to know before using it: `token_pass`, `opencode_zen` or `opencode_go`. */
+            notice?: string | null;
             requires_key: boolean;
             /**
              * @description Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or

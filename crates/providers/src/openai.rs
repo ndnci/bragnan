@@ -1,5 +1,5 @@
 //! OpenAI API (Chat Completions streaming, embeddings, audio), also spoken by DeepSeek, Mistral,
-//! OpenRouter, Ollama (`/v1`) and other compatible servers.
+//! OpenRouter, Ollama (`/v1`), the services of [`crate::catalog`] and other compatible servers.
 //! Docs: platform.openai.com/docs/api-reference (chat, embeddings, audio).
 
 use std::collections::BTreeMap;
@@ -8,6 +8,7 @@ use bragnan_net::reqwest::{header, multipart};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
+use crate::catalog::KeyTest;
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::prompt::{in_tool_loop, lay_out};
 use crate::{
@@ -45,6 +46,19 @@ impl OpenAiCompatible {
         }
         Ok(h)
     }
+
+    /// The headers of a chat request. OpenCode keeps a conversation on one server, where its
+    /// prompt cache is, and its Go plan refuses a request that does not say which one it is.
+    fn chat_headers(&self, req: &ChatRequest) -> Result<header::HeaderMap, ProviderError> {
+        let mut h = self.headers()?;
+        if matches!(self.kind, ProviderKind::OpencodeGo | ProviderKind::OpencodeZen)
+            && let Some(id) = req.session.as_deref()
+            && let Ok(v) = header::HeaderValue::from_str(id)
+        {
+            h.insert("x-opencode-session", v);
+        }
+        Ok(h)
+    }
 }
 
 fn user_content(parts: &[&Part]) -> Value {
@@ -73,6 +87,9 @@ fn user_content(parts: &[&Part]) -> Value {
             .collect(),
     )
 }
+
+/// How many listed models are asked, at most, to find one that says whether a key is right.
+const KEY_TEST_MODELS: usize = 6;
 
 /// Qwen models whose cache OpenRouter only uses when asked (its other models cache by themselves).
 const OPENROUTER_QWEN: [&str; 5] = [
@@ -357,7 +374,7 @@ impl ChatProvider for OpenAiCompatible {
             http::stream_sse(
                 &self.endpoint,
                 url,
-                self.headers()?,
+                self.chat_headers(&req)?,
                 body(self.kind, &req),
                 self.key.clone(),
                 Box::new(ChunkDecoder::default()),
@@ -368,23 +385,41 @@ impl ChatProvider for OpenAiCompatible {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async move {
-            let v = http::get_json(&self.endpoint, "models", self.headers()?, &self.key).await?;
-            let mut models: Vec<ModelInfo> = v
-                .get("data")
-                .and_then(Value::as_array)
-                .map(|a| {
-                    a.iter()
-                        .filter_map(|m| {
-                            Some(ModelInfo {
-                                id: m.get("id")?.as_str()?.to_string(),
-                                display_name: m.get("name").and_then(Value::as_str).map(str::to_string),
-                                context_window: m.get("context_length").and_then(Value::as_u64),
-                            })
-                        })
-                        .collect()
-                })
-                .unwrap_or_default();
-            models.sort_by(|a, b| a.id.cmp(&b.id));
+            let v = http::get_json(&self.endpoint, "models", self.headers()?, &self.key)
+                .await
+                .map_err(refused_list)?;
+            Ok(parse_models(&v))
+        })
+    }
+
+    fn check_key(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
+        Box::pin(async move {
+            let models = self.models().await?;
+            if self.kind.key_test() == KeyTest::Models {
+                return Ok(models);
+            }
+            // Real models: some gateways look for the model before they read the key, and list some they
+            // no longer have. "Not found" says nothing about the key, so the next one is asked.
+            let ids = models.iter().map(|m| m.id.as_str()).take(KEY_TEST_MODELS);
+            for model in ids {
+                let empty = json!({ "model": model, "messages": [], "max_tokens": 1 });
+                let answer = http::post_json(
+                    &self.endpoint,
+                    "chat/completions",
+                    self.headers()?,
+                    &empty,
+                    &self.key,
+                    SHORT_TIMEOUT,
+                )
+                .await;
+                match answer {
+                    Err(e) if e.kind == ErrorKind::ModelNotFound => {}
+                    // It read the key, then missed the message.
+                    Err(e) if matches!(e.kind, ErrorKind::BadRequest | ErrorKind::RateLimited) => break,
+                    Err(e) => return Err(e),
+                    Ok(_) => break,
+                }
+            }
             Ok(models)
         })
     }
@@ -455,6 +490,76 @@ impl ChatProvider for OpenAiCompatible {
             Ok(Speech { mime, audio })
         })
     }
+}
+
+/// A list of models is asked without any parameter: "bad request" can only be about the key
+/// (xAI answers 400 to a wrong one).
+fn refused_list(e: ProviderError) -> ProviderError {
+    match e.kind {
+        ErrorKind::BadRequest => ProviderError::new(ErrorKind::Auth, e.message),
+        _ => e,
+    }
+}
+
+/// Whether a listed model answers in writing. Gateways list image, video or speech models beside
+/// the others, each with its own word for what a model does; a model without one is kept.
+fn writes(m: &Value) -> bool {
+    if let Some(kind) = m.get("type").and_then(Value::as_str) {
+        return matches!(
+            kind,
+            "chat" | "language" | "text" | "code" | "model" | "embedding"
+        );
+    }
+    match m.pointer("/metadata/tags").and_then(Value::as_array) {
+        Some(tags) if !tags.is_empty() => tags.iter().any(|t| t == "chat" || t == "embed"),
+        _ => true,
+    }
+}
+
+fn context_window(m: &Value) -> Option<u64> {
+    const NAMES: [&str; 6] = [
+        "/context_length",
+        "/context_window",
+        "/limit/context",
+        "/metadata/context_length",
+        "/context_size",
+        "/max_context_length",
+    ];
+    let said = NAMES
+        .iter()
+        .find_map(|p| m.pointer(p).and_then(Value::as_u64))
+        .filter(|n| *n > 0);
+    // Hugging Face sends a request to any of the services that run the model: the smallest holds.
+    said.or_else(|| {
+        m.get("providers")?
+            .as_array()?
+            .iter()
+            .filter_map(|p| p.get("context_length").and_then(Value::as_u64))
+            .filter(|n| *n > 0)
+            .min()
+    })
+}
+
+/// The models of a list: `{"data": [...]}`, or the bare array of Together.
+fn parse_models(v: &Value) -> Vec<ModelInfo> {
+    let listed = v.get("data").unwrap_or(v).as_array();
+    let mut models: Vec<ModelInfo> = listed
+        .into_iter()
+        .flatten()
+        .filter(|m| writes(m))
+        .filter_map(|m| {
+            Some(ModelInfo {
+                id: m.get("id")?.as_str()?.to_string(),
+                display_name: ["name", "display_name"]
+                    .iter()
+                    .find_map(|k| m.get(k).and_then(Value::as_str))
+                    .map(str::to_string),
+                context_window: context_window(m),
+            })
+        })
+        .collect();
+    models.sort_by(|a, b| a.id.cmp(&b.id));
+    models
 }
 
 pub(crate) fn parse_embeddings(v: &Value) -> Result<Embeddings, ProviderError> {
@@ -603,6 +708,7 @@ mod tests {
             system: Some("sys".into()),
             context: None,
             reuse_history: false,
+            session: None,
             messages: vec![
                 ChatMessage {
                     role: Role::User,

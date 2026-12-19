@@ -122,6 +122,9 @@ pub struct ChatRequest {
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
+    /// The conversation this belongs to, as an id that says nothing else: some gateways keep a
+    /// conversation on one server, where its prompt cache is, and refuse a request without it.
+    pub session: Option<String>,
     /// Tools offered for this turn (empty: plain chat).
     pub tools: Vec<ToolSpec>,
 }
@@ -347,8 +350,13 @@ pub trait ChatProvider: Send + Sync {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>>;
 
-    /// Lists models (free call on every supported API; used for connectivity tests).
+    /// Lists models (a free call on every supported API).
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>>;
+
+    /// [`Self::models`], once sure that the key works: the connection test. Free as well.
+    fn check_key(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
+        self.models()
+    }
 
     fn embed(&self, _req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
         let kind = self.kind();
@@ -530,6 +538,10 @@ impl ChatProvider for Guarded {
         self.inner.models()
     }
 
+    fn check_key(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
+        self.inner.check_key()
+    }
+
     fn embed(&self, req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
         Box::pin(async move {
             require(self.capabilities().embeddings, self.kind(), "embeddings")?;
@@ -669,6 +681,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            session: None,
             messages: vec![ChatMessage {
                 role: Role::User,
                 parts: vec![Part::Image {
@@ -709,6 +722,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,
             temperature: None,

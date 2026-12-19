@@ -164,6 +164,7 @@ mod tests {
             system: Some("You are Vega.".into()),
             context: Some(context.into()),
             reuse_history: true,
+            session: None,
             messages,
             max_tokens: 50,
             temperature: None,

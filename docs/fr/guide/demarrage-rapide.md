@@ -59,7 +59,8 @@ avant de le lancer, et pour toutes les options, voir [Installing](../../operatio
 ## Premiers pas
 
 1. **Un modèle.** Dans **Mon Bragnan → Modèles**, ajoutez un fournisseur (OpenAI, Anthropic, Gemini,
-   Mistral, DeepSeek, OpenRouter, un serveur compatible OpenAI ou Ollama) avec sa clé. La clé est
+   Mistral, DeepSeek, OpenRouter, Vercel AI Gateway et bien d’autres, un serveur compatible OpenAI
+   ou Ollama) avec sa clé. La clé est
    chiffrée et n’apparaît plus jamais en clair.
 2. **Un budget.** Fixez un plafond en argent ou en jetons, pour l’instance, une personne ou
    Bragnan. Un budget strict refuse les appels qui le dépasseraient ; un budget souple alerte
