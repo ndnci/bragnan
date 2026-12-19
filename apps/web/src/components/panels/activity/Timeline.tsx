@@ -29,12 +29,12 @@ export function Timeline({
       {graph.steps.map((s) => {
         const helper = helperIndex.get(s.run_id);
         return (
-          <li key={s.id} className={helper ? "pl-6" : undefined}>
+          <li key={s.id} className={helper ? "ps-6" : undefined}>
             <button
               type="button"
               onClick={() => onSelect([s.id])}
               aria-pressed={selected === s.id}
-              className="flex w-full items-start gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-left hover:bg-surface aria-pressed:border-accent"
+              className="flex w-full items-start gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-start hover:bg-surface aria-pressed:border-accent"
             >
               <span
                 aria-hidden="true"

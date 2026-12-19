@@ -52,7 +52,7 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
       </DisabledReason>
       <button
         type="button"
-        className="min-w-0 flex-1 cursor-pointer text-left"
+        className="min-w-0 flex-1 cursor-pointer text-start"
         onClick={() => onOpen(task.id)}
       >
         <span

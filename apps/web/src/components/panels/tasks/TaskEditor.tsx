@@ -481,7 +481,7 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
                 component="button"
                 type="button"
                 size="sm"
-                className="min-w-0 flex-1 truncate text-left"
+                className="min-w-0 flex-1 truncate text-start"
                 onClick={() => onOpen(x.id)}
               >
                 {x.title}

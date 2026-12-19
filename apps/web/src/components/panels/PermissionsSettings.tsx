@@ -70,7 +70,7 @@ export function PermissionsSettings() {
                   <InfoBadge info={t(`effectInfo.${tool.effect}`)} size="xs" variant="outline" color="gray">
                     {t(`effect.${tool.effect}`)}
                   </InfoBadge>
-                  <span className="ml-auto text-[11px] text-muted">
+                  <span className="ms-auto text-[11px] text-muted">
                     {t("effective", { decision: t(`decision.${tool.effective}`) })}
                   </span>
                 </div>

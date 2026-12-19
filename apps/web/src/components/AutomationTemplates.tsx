@@ -40,7 +40,7 @@ export function AutomationTemplates({
           <li key={k}>
             <button
               type="button"
-              className="flex w-full cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-bg px-3 py-2 text-left transition-colors hover:border-accent/60"
+              className="flex w-full cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-bg px-3 py-2 text-start transition-colors hover:border-accent/60"
               onClick={() => onPick(t(`items.${k}.text`, { blank: BLANK }))}
             >
               <span className="text-xs font-medium">{t(`items.${k}.label`)}</span>

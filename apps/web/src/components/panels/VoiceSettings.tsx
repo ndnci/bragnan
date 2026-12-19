@@ -405,7 +405,7 @@ function ModelRow({
       <div className="min-w-0 flex-1">
         <p className="m-0 text-sm font-medium">
           {model.name}
-          <span className="ml-2 text-xs font-normal text-muted">
+          <span className="ms-2 text-xs font-normal text-muted">
             {model.languages.includes("multi") ? t("multilingual") : model.languages.join(", ")}
             {model.gender ? ` · ${tv(`gender.${model.gender}`)}` : ""} · {size} · {model.license}
           </span>

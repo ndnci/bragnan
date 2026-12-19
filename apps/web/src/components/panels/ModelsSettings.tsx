@@ -289,7 +289,7 @@ function ProviderCard({
           </InfoBadge>
         )}
         {!p.managed && manage && (
-          <span className="ml-auto text-xs text-muted">
+          <span className="ms-auto text-xs text-muted">
             {p.connection
               ? p.connection.account && t("subs.card.account", { email: p.connection.account })
               : p.has_key
@@ -633,7 +633,7 @@ function AddProvider({
                 entry.key_url && (
                   <Anchor href={entry.key_url} target="_blank" rel="noreferrer" size="xs">
                     {t("guide.keyLink", { provider: entry.label })}
-                    <IconExternalLink size={12} aria-hidden="true" className="ml-1 inline align-[-1px]" />
+                    <IconExternalLink size={12} aria-hidden="true" className="ms-1 inline align-[-1px]" />
                   </Anchor>
                 )
               }

@@ -110,7 +110,7 @@ export function RadialMenu({
             tabIndex={i === focusIndex ? 0 : -1}
             onFocus={() => setFocusIndex(i)}
             onClick={() => openPanel(id)}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-ink hover:bg-surface-2"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-ink hover:bg-surface-2"
           >
             <Icon size={20} stroke={1.6} className="text-accent" aria-hidden="true" />
             <span className="flex flex-col">

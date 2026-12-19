@@ -272,7 +272,7 @@ function Shown({ calendars }: { calendars: CalendarInfo[] }) {
           aria-label={hidden ? t("calendarsHidden", { count: hidden }) : t("calendars")}
         >
           {t("calendars")}
-          {hidden > 0 && <span className="ml-1 text-muted">{t("hiddenCount", { count: hidden })}</span>}
+          {hidden > 0 && <span className="ms-1 text-muted">{t("hiddenCount", { count: hidden })}</span>}
         </Button>
       </Popover.Target>
       <Popover.Dropdown>

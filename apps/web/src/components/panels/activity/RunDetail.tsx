@@ -257,7 +257,7 @@ function Plan({ graph }: { graph: ActivityGraph }) {
   return (
     <section aria-label={tr("plan")} className="flex flex-col gap-2">
       <h4 className="m-0 text-xs font-semibold text-muted">{tr("plan")}</h4>
-      <ol className="m-0 flex flex-col gap-1 pl-5 text-xs">
+      <ol className="m-0 flex flex-col gap-1 ps-5 text-xs">
         {plan.map((p, i) => (
           <li key={i}>
             {p.title} <span className="text-muted">· {tr(`planStatus.${p.status ?? "pending"}`)}</span>

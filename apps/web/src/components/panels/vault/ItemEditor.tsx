@@ -129,7 +129,7 @@ export function ItemEditor({
               size="sm"
               aria-label={t("editor.generate")}
               onClick={() => set(key)(generatePassword())}
-              className="mr-7"
+              className="me-7"
             >
               <IconWand size={14} aria-hidden="true" />
             </ActionIcon>

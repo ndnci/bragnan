@@ -7,7 +7,7 @@
 import { Center, Loader, Text } from "@mantine/core";
 import { notifications, notificationsStore } from "@mantine/notifications";
 import { install, isDemoData, type AccountName, type ApiDocument, type DemoData } from "@bragnan/demo";
-import { isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
+import { direction, isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
 import {
   NextIntlClientProvider,
   useMessages,
@@ -16,6 +16,7 @@ import {
   type AbstractIntlMessages,
 } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { missingFormats } from "@/i18n/browser-formats";
 import { DemoBanner } from "./DemoBanner";
 import { inLanguage, replyInLanguage, stepInLanguage, type DemoTexts } from "./requests";
 
@@ -71,8 +72,9 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
 
   const choose = useCallback((locale: Locale) => {
     window.sessionStorage.setItem(LOCALE, locale);
-    document.documentElement.lang = locale;
-    void messagesOf(locale).then((messages) => {
+    void Promise.all([messagesOf(locale), missingFormats(locale)]).then(([messages]) => {
+      document.documentElement.lang = locale;
+      document.documentElement.dir = direction(locale);
       said.current = messages as unknown as Said;
       setIntl({ locale, messages });
     });

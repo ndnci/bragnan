@@ -125,7 +125,7 @@ function SkillList({
           <button
             type="button"
             onClick={() => onOpen(s.id)}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-left"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-start"
           >
             <span className="min-w-0 flex-1">
               <span className="block text-sm">{s.name}</span>

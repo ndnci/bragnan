@@ -164,7 +164,7 @@ export default function VaultPanel() {
           </div>
         )}
         {showDetail && (
-          <div className={`flex min-w-0 flex-1 flex-col gap-4 ${narrow ? "" : "border-l border-line pl-5"}`}>
+          <div className={`flex min-w-0 flex-1 flex-col gap-4 ${narrow ? "" : "border-s border-line ps-5"}`}>
             {narrow && (
               <Button
                 size="xs"
@@ -218,7 +218,7 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
       type="button"
       onClick={onOpen}
       aria-current={active ? "true" : undefined}
-      className="flex w-full items-center gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-left hover:bg-surface aria-[current=true]:border-accent aria-[current=true]:bg-surface"
+      className="flex w-full items-center gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-start hover:bg-surface aria-[current=true]:border-accent aria-[current=true]:bg-surface"
     >
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line text-accent">
         <KindIcon kind={item.managed ? "managed" : item.kind} />

@@ -106,7 +106,7 @@ function CreateApp({ defaultName }: { defaultName: string }) {
           maxLength={34}
           onChange={(e) => setName(e.currentTarget.value)}
         />
-        <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-xs text-muted">
+        <ol className="m-0 flex list-decimal flex-col gap-1 ps-5 text-xs text-muted">
           <li>{t("steps.one")}</li>
           <li>{t("steps.two")}</li>
           <li>{t("steps.three")}</li>
@@ -284,7 +284,7 @@ function Account() {
   if (!account)
     return (
       <Card id="github-title" title={t("title")} intro={t("intro")}>
-        <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-xs text-muted">
+        <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-xs text-muted">
           <li>{t("can.read")}</li>
           <li>{t("can.write")}</li>
           <li>{t("can.apps")}</li>

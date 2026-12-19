@@ -240,7 +240,7 @@ function HowTo({ release, rollback }: { release: Release; rollback: string }) {
         {t("stepInstaller")} <code className={code}>./install.sh update --version {release.version}</code>
       </p>
       <p className="m-0 text-sm">{t("otherwise")}</p>
-      <ol className="m-0 flex list-decimal flex-col gap-2 pl-5 text-sm">
+      <ol className="m-0 flex list-decimal flex-col gap-2 ps-5 text-sm">
         <li>{t("stepBackup")}</li>
         <li>
           {t("stepVersion", { version: release.version })}{" "}

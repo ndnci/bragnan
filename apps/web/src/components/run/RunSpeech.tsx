@@ -191,7 +191,7 @@ function Now({
     <>
       <div className="flex items-center gap-2">
         <p
-          className="m-0 line-clamp-3 min-w-0 flex-1 text-left text-[13.5px] leading-snug"
+          className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
           data-testid="run-now"
         >
           {text}
@@ -235,7 +235,7 @@ function Failure({ error }: { error: RunView["error"] }) {
   const canReset = nextModel !== null || (choice.data?.kept ?? null) !== null;
   if (!error) return null;
   return (
-    <div role="alert" className="mt-1 text-left">
+    <div role="alert" className="mt-1 text-start">
       <p className="m-0 text-xs text-muted [overflow-wrap:anywhere]">
         {choiceFailed ? t(`errors.${error.code}`) : error.message}
       </p>
@@ -301,7 +301,7 @@ function Approval({
     <div
       role="group"
       aria-labelledby={`approval-${approval.id}`}
-      className="flex flex-col gap-2.5 text-left"
+      className="flex flex-col gap-2.5 text-start"
       data-testid="approval-card"
     >
       <div className="flex items-center gap-2">

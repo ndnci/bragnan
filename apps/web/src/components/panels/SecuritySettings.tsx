@@ -172,7 +172,7 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
 
   return (
     <form className="flex flex-col gap-4" onSubmit={finish} aria-label={t("scanTitle")}>
-      <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-sm text-ink">
+      <ol className="m-0 flex list-decimal flex-col gap-1 ps-5 text-sm text-ink">
         <li>{t("step1")}</li>
         <li>{t("step2")}</li>
       </ol>

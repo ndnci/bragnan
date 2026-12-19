@@ -194,13 +194,11 @@ fn escape(s: &str) -> String {
 fn page(settings: &Settings, action: &str, manifest: &Value, locale: &str) -> ManifestPage {
     let t = bragnan_notify::text::texts(locale);
     let nonce = STANDARD.encode(token::random_bytes::<18>());
-    let lang = match locale {
-        "fr" | "de" | "es" | "it" => locale,
-        _ => "en",
-    };
+    let lang = bragnan_core::locale::supported(locale);
+    let dir = bragnan_core::locale::direction(lang);
     let html = format!(
         r#"<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{lang}" dir="{dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>{title}</title>
 <style>body{{font-family:system-ui,sans-serif;background:#0b0d12;color:#e8eaf0;display:grid;place-items:center;min-height:100vh;margin:0}}
 main{{max-width:28rem;padding:2rem;text-align:center}}button{{font:inherit;padding:.6rem 1.2rem;border-radius:.6rem;border:0;background:#e8eaf0;color:#0b0d12;cursor:pointer}}

@@ -127,7 +127,7 @@ function TopicRow({
           {renaming === null ? (
             <button
               type="button"
-              className="m-0 cursor-pointer border-0 bg-transparent p-0 text-left text-sm font-medium text-inherit"
+              className="m-0 cursor-pointer border-0 bg-transparent p-0 text-start text-sm font-medium text-inherit"
               aria-expanded={open}
               onClick={onToggle}
             >

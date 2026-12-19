@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "Jaa sivu, valinta tai kuvakaappaus omalle Bragnanillesi."
+  },
+  "action": {
+    "message": "Jaa agentilleni"
+  },
+  "menu": {
+    "message": "Jaa agentilleni"
+  }
+}

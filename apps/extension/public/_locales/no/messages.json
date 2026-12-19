@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "Del en side, et utvalg eller et skjermbilde med din egen Bragnan."
+  },
+  "action": {
+    "message": "Del med agenten min"
+  },
+  "menu": {
+    "message": "Del med agenten min"
+  }
+}

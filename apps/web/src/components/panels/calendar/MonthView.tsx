@@ -154,8 +154,8 @@ export function MonthView({
 export function allDayStyle(color: string): React.CSSProperties {
   return {
     background: `color-mix(in srgb, ${color} 22%, transparent)`,
-    boxShadow: `inset 3px 0 0 ${color}`,
-    paddingLeft: 6,
+    borderInlineStart: `3px solid ${color}`,
+    paddingInlineStart: 3,
   };
 }
 
@@ -174,7 +174,7 @@ export function Entry({ item, tz, onOpen }: { item: Item; tz: string; onOpen: (i
       type="button"
       aria-label={label}
       onClick={() => onOpen(item)}
-      className={`flex w-full min-w-0 items-center gap-1 rounded-md px-1 text-left text-[11px] hover:bg-surface ${
+      className={`flex w-full min-w-0 items-center gap-1 rounded-md px-1 text-start text-[11px] hover:bg-surface ${
         item.done ? "text-muted line-through" : ""
       } ${item.tentative ? "opacity-70" : ""}`}
       style={item.allDay && item.kind === "event" ? allDayStyle(item.color) : undefined}

@@ -126,7 +126,7 @@ function Entry({ entry: e }: { entry: AuditRecord }) {
             {t(`outcomes.${e.outcome}`)}
           </InfoBadge>
         )}
-        <span className="ml-auto text-xs text-muted">
+        <span className="ms-auto text-xs text-muted">
           {format.dateTime(new Date(e.at), { dateStyle: "medium", timeStyle: "medium" })}
         </span>
       </div>

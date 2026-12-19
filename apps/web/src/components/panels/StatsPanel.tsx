@@ -242,11 +242,11 @@ function DailyChart({
         <Empty>{t("nothing")}</Empty>
       ) : table ? (
         <div className="max-h-64 overflow-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="text-xs text-muted">
               <tr>
                 <th className="py-1 font-medium">{t("day")}</th>
-                <th className="py-1 text-right font-medium">{t(metric)}</th>
+                <th className="py-1 text-end font-medium">{t(metric)}</th>
               </tr>
             </thead>
             <tbody>
@@ -255,7 +255,7 @@ function DailyChart({
                 .map((d) => (
                   <tr key={d.day} className="border-t border-line">
                     <td className="py-1">{day(d.day)}</td>
-                    <td className="py-1 text-right tabular-nums">{show(value(d))}</td>
+                    <td className="py-1 text-end tabular-nums">{show(value(d))}</td>
                   </tr>
                 ))}
             </tbody>
@@ -361,13 +361,13 @@ function Breakdowns({
       {rows.length === 0 ? (
         <Empty>{t("nothing")}</Empty>
       ) : (
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-start text-sm">
           <thead className="text-xs text-muted">
             <tr>
               <th className="py-1 font-medium">{t(`group.${current}`)}</th>
-              <th className="py-1 text-right font-medium">{t("callsHeader")}</th>
-              <th className="py-1 text-right font-medium">{t("tokens")}</th>
-              <th className="py-1 text-right font-medium">{t("cost")}</th>
+              <th className="py-1 text-end font-medium">{t("callsHeader")}</th>
+              <th className="py-1 text-end font-medium">{t("tokens")}</th>
+              <th className="py-1 text-end font-medium">{t("cost")}</th>
             </tr>
           </thead>
           <tbody>
@@ -375,7 +375,7 @@ function Breakdowns({
               const share = measure(r) / total;
               return (
                 <tr key={r.key ?? "none"} className="border-t border-line">
-                  <td className="py-2 pr-3">
+                  <td className="py-2 pe-3">
                     <div className="flex min-w-0 flex-col gap-1">
                       <span className="truncate">{r.label ?? t("unknown")}</span>
                       <span className="h-1 rounded-full bg-surface" aria-hidden="true">
@@ -386,9 +386,9 @@ function Breakdowns({
                       </span>
                     </div>
                   </td>
-                  <td className="py-2 text-right tabular-nums">{num(r.calls)}</td>
-                  <td className="py-2 text-right tabular-nums">{num(r.tokens)}</td>
-                  <td className="py-2 text-right tabular-nums">
+                  <td className="py-2 text-end tabular-nums">{num(r.calls)}</td>
+                  <td className="py-2 text-end tabular-nums">{num(r.tokens)}</td>
+                  <td className="py-2 text-end tabular-nums">
                     {money(r.cost_micros)}
                     {r.unpriced_calls > 0 && <span className="text-muted"> *</span>}
                   </td>

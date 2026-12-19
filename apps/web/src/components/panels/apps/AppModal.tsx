@@ -214,7 +214,7 @@ function About({ page }: { page: AppStorePage }) {
       {page.homepage && (
         <Anchor href={page.homepage} target="_blank" rel="noopener noreferrer" size="sm">
           {t("details.homepage")} · {hostOf(page.homepage)}
-          <IconExternalLink size={12} className="ml-1 inline" aria-hidden="true" />
+          <IconExternalLink size={12} className="ms-1 inline" aria-hidden="true" />
         </Anchor>
       )}
     </div>

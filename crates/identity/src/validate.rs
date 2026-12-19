@@ -2,7 +2,10 @@
 
 use bragnan_core::Error;
 
-pub const LOCALES: &[&str] = &["en", "fr", "it", "es", "de"];
+pub const LOCALES: &[&str] = &[
+    "en", "fr", "es", "it", "de", "nl", "pt", "sv", "da", "nb", "fi", "zh", "ja", "ko", "ar", "hi", "az",
+    "hy", "ka", "tr", "ru", "uk",
+];
 pub const THEMES: &[&str] = &["system", "light", "dark"];
 
 pub fn email(raw: &str) -> Result<String, Error> {
@@ -98,7 +101,8 @@ mod tests {
         assert_eq!(display_name(" Ada ").ok().as_deref(), Some("Ada"));
         assert!(display_name("bad\u{7}").is_err());
         assert!(locale("FR").is_ok());
-        assert!(locale("pt").is_err());
+        assert!(locale("xx").is_err());
+        assert!(LOCALES.iter().copied().eq(bragnan_core::locale::codes()));
         assert!(theme("dark").is_ok());
         assert!(timezone("Europe/Paris").is_ok());
         assert!(timezone("Europe/Paris; DROP").is_err());

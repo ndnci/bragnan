@@ -111,7 +111,7 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
         onChange={(e) => setQuery(e.currentTarget.value)}
         aria-controls={listId}
       />
-      <div id={listId} className="max-h-[45vh] overflow-y-auto pr-1">
+      <div id={listId} className="max-h-[45vh] overflow-y-auto pe-1">
         {data.models.length === 0 ? (
           <p className="m-0 text-sm text-muted">{t("none")}</p>
         ) : groups.length === 0 ? (

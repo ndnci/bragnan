@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
+import { direction } from "@bragnan/i18n";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
+import { BrowserFormats } from "@/components/BrowserFormats";
 import { DemoGate } from "@/components/demo/DemoGate";
 import { cursorPreloads, cursorImages, pointerScript } from "@/lib/pointer";
 import { Providers } from "./providers";
@@ -34,7 +36,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Set by the proxy with the page's Content-Security-Policy (no proxy in the static demo).
   const nonce = demo ? undefined : ((await headers()).get("x-nonce") ?? undefined);
   return (
-    <html lang={locale} {...mantineHtmlProps} style={cursorImages(base) as React.CSSProperties}>
+    <html
+      lang={locale}
+      dir={direction(locale)}
+      {...mantineHtmlProps}
+      style={cursorImages(base) as React.CSSProperties}
+    >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: pointerScript }} />
@@ -43,9 +50,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ))}
       </head>
       <body>
-        <NextIntlClientProvider>
-          <Providers>{demo ? <DemoGate>{children}</DemoGate> : children}</Providers>
-        </NextIntlClientProvider>
+        <BrowserFormats locale={locale}>
+          <NextIntlClientProvider>
+            <Providers dir={direction(locale)}>{demo ? <DemoGate>{children}</DemoGate> : children}</Providers>
+          </NextIntlClientProvider>
+        </BrowserFormats>
       </body>
     </html>
   );

@@ -205,7 +205,7 @@ function SubjectList({ enabled, onOpen }: { enabled: boolean; onOpen: (id: strin
                 <li key={s.id}>
                   <button
                     type="button"
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2 py-2 text-left hover:border-line focus-visible:border-line"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2 py-2 text-start hover:border-line focus-visible:border-line"
                     aria-label={t("subjects.open", { name })}
                     onClick={() => onOpen(s.id)}
                   >
@@ -342,7 +342,7 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                   )}
                   <button
                     type="button"
-                    className="min-w-0 flex-1 cursor-pointer text-left"
+                    className="min-w-0 flex-1 cursor-pointer text-start"
                     onClick={() => {
                       if (!n.read_at) markRead.mutate([n.id]);
                       if (openSubject(about)) onLeave();

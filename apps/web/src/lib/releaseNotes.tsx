@@ -70,7 +70,7 @@ export function ReleaseNotes({ notes }: { notes: string }) {
             {renderInline(b.text)}
           </h4>
         ) : b.kind === "list" ? (
-          <ul key={i} className="m-0 flex list-disc flex-col gap-1 pl-5">
+          <ul key={i} className="m-0 flex list-disc flex-col gap-1 ps-5">
             {b.items.map((it, j) => (
               <li key={j}>{renderInline(it)}</li>
             ))}

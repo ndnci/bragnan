@@ -108,7 +108,7 @@ export default function SigmaGraph({ nodes, edges, positions, colors, selected, 
   return (
     <div className="relative">
       <div ref={box} className="h-[380px] w-full" aria-hidden="true" data-testid="memory-graph-canvas" />
-      <div className="absolute right-2 top-2 flex flex-col gap-1">
+      <div className="absolute end-2 top-2 flex flex-col gap-1">
         <Tooltip label={t("zoomIn")}>
           <ActionIcon
             variant="default"

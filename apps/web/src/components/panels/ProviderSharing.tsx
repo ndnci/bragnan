@@ -79,7 +79,7 @@ export function ProviderSharing({
                 <p className="m-0 mt-1">{t("nobody")}</p>
               ) : (
                 <>
-                  <ul className="m-0 mt-1 flex flex-col gap-1 pl-4">
+                  <ul className="m-0 mt-1 flex flex-col gap-1 ps-4">
                     {uses.map((k) => (
                       <li key={k}>{t(k, { count: usage.data[k] })}</li>
                     ))}

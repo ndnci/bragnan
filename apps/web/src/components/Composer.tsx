@@ -543,7 +543,7 @@ export function Composer({
             </Menu.Dropdown>
           </Menu>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
-          <span className="ml-auto text-[11px] text-muted">
+          <span className="ms-auto text-[11px] text-muted">
             <span className="hidden sm:inline">{t("sendHint")}</span>
           </span>
           {busy ? (

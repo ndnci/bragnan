@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "Bir sayfayı, seçimi veya ekran görüntüsünü kendi Bragnan'ınızla paylaşın."
+  },
+  "action": {
+    "message": "Ajanımla paylaş"
+  },
+  "menu": {
+    "message": "Ajanımla paylaş"
+  }
+}
