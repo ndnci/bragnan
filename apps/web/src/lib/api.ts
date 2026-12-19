@@ -4,6 +4,7 @@ import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } fr
 import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
+import { HOME } from "./routes";
 import { forgetPositions } from "./scrollMemory";
 import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
@@ -95,7 +96,9 @@ export function useLogout() {
       qc.clear();
       notifications.clean();
       forgetPositions();
-      // The next person to sign in starts from a closed screen, not the previous one's panel.
+      // The next person to sign in starts from a closed screen, not the previous one's panel: its
+      // address goes too, or it would be where signing in leads.
+      useUi.getState().go(HOME, { replace: true });
       useUi.setState({ ...CLOSED, menuOpen: false });
       // Here rather than in the caller: closing the panel unmounts the button that started it.
       router.replace("/login");
