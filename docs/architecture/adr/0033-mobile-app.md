@@ -28,7 +28,7 @@ The server side already exists:
 - a Connect flow for pairing.
 
 It uses the generated SDK (`openapi-fetch`) with a fetch that adds the phone's token. Texts come
-from `packages/i18n/messages/mobile/*.json`, in the same five languages as the web, with
+from `packages/i18n/messages/mobile/*.json`, in the same languages as the web, with
 `use-intl`. The language follows the person's setting on the instance, else the phone's.
 
 The logic is plain TypeScript with no React Native imports, and is unit-tested with Vitest. It

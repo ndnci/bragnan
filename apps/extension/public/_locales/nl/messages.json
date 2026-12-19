@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "Deel een pagina, een selectie of een schermafbeelding met je eigen Bragnan."
+  },
+  "action": {
+    "message": "Delen met mijn agent"
+  },
+  "menu": {
+    "message": "Delen met mijn agent"
+  }
+}

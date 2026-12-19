@@ -106,7 +106,7 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   <Table.Td>
                     {r.cost_micros > 0 ? formatMoney(format, r.cost_micros, currency) : "—"}
                   </Table.Td>
-                  <Table.Td className="text-right">
+                  <Table.Td className="text-end">
                     {(r.status === "queued" || r.status === "running") && (
                       <Button
                         size="compact-xs"

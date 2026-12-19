@@ -398,7 +398,7 @@ export function Presence({ opening }: { opening?: string }) {
                     setMenuOpen(false);
                     setInboxOpen(true);
                   }}
-                  className="absolute right-[8%] top-[8%] z-[3] grid h-7 min-w-7 place-items-center rounded-full bg-[var(--warn)] px-2 text-[13px] font-semibold text-[var(--bg)] shadow-[0_0_14px_var(--warn)] transition-transform hover:scale-110"
+                  className="absolute end-[8%] top-[8%] z-[3] grid h-7 min-w-7 place-items-center rounded-full bg-[var(--warn)] px-2 text-[13px] font-semibold text-[var(--bg)] shadow-[0_0_14px_var(--warn)] transition-transform hover:scale-110"
                 >
                   {waiting > 99 ? "99+" : waiting}
                 </button>

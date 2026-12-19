@@ -230,7 +230,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
         {!personal && (
           <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
         )}
-        <DisabledReason className="ml-auto inline-flex" reason={canManage ? null : tw("onlyManagers")}>
+        <DisabledReason className="ms-auto inline-flex" reason={canManage ? null : tw("onlyManagers")}>
           <Button
             size="compact-xs"
             variant="subtle"

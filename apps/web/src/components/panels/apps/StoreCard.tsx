@@ -144,7 +144,7 @@ export function StoreCard({
         type="button"
         onClick={onOpen}
         aria-label={t("openPage", { name })}
-        className="flex min-w-0 cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-left text-inherit"
+        className="flex min-w-0 cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-start text-inherit"
       >
         <span className="flex min-w-0 items-center gap-3">
           <StoreIcon url={item.icon_url} />

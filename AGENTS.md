@@ -15,8 +15,9 @@ its own memory, tools, files, vault, tasks and workspaces.
 ## Language rule
 
 **Everything in the repository is written in English**: code, identifiers, comments, commit messages,
-docs, ADRs, test names. User-facing UI strings live in translation catalogs (EN, FR, IT, ES, DE);
-French content is only allowed inside the `fr` catalogs and the French quickstart doc.
+docs, ADRs, test names. User-facing UI strings live in translation catalogs, one per language of
+`crates/core/src/locale.rs` (22, ADR-0084); text in another language is only allowed inside those
+catalogs and the French quickstart doc.
 
 ## Architecture (summary)
 
@@ -60,7 +61,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make check` | `cargo check` + TS typecheck (fast feedback) |
 | `make fmt` / `make lint` | rustfmt + prettier / clippy (-D warnings) + eslint |
 | `make test` | unit + integration tests (integration needs `make up`) |
-| `make test-demo` | the static demo's Playwright tests (pointer, section names in 5 languages, sphere) |
+| `make test-demo` | the static demo's Playwright tests (pointer, section names in every language, sphere) |
 | `make db-migrate` / `make db-status` | apply / show migrations |
 | `make doctor` | environment diagnostics |
 | `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |

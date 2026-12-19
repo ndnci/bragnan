@@ -50,13 +50,17 @@ const testCatalog = parseCatalog(
 const stream = (b) => Readable.from([b.subarray(0, 5), b.subarray(5)]);
 
 describe("catalog", () => {
-  it("is pinned, checked, and has a female and a male voice in each language", () => {
+  it("is pinned, checked, and has a voice in each language that has a usable one", () => {
     const models = loadCatalog();
     expect(models.filter((m) => m.kind === "stt").length).toBeGreaterThanOrEqual(2);
-    for (const lang of ["en", "fr", "de", "es", "it"]) {
-      const voices = models.filter((m) => m.kind === "tts" && m.languages.includes(lang));
-      expect(voices.map((v) => v.gender).sort()).toEqual(["female", "male"]);
-    }
+    const genders = (/** @type {string} */ lang) =>
+      models
+        .filter((m) => m.kind === "tts" && m.languages.includes(lang))
+        .map((v) => v.gender)
+        .sort();
+    for (const lang of ["en", "fr", "de", "es", "it", "nl", "sv", "uk"])
+      expect(genders(lang), lang).toEqual(["female", "male"]);
+    for (const lang of ["pt", "da", "nb", "fi", "tr", "ru"]) expect(genders(lang), lang).toEqual(["male"]);
     for (const m of models) {
       expect(m.license).not.toMatch(/\bNC\b|non-commercial|AGPL/i);
       for (const f of m.files) expect(f.url).toMatch(/\/(resolve)\/[0-9a-f]{40}\//);

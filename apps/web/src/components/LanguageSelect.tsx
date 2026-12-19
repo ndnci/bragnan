@@ -1,14 +1,60 @@
 "use client";
 
 import { localeNames, locales, type Locale } from "@bragnan/i18n";
-import { DE, ES, FR, GB, IT } from "country-flag-icons/react/3x2";
+import {
+  AM,
+  AZ,
+  CN,
+  DE,
+  DK,
+  ES,
+  FI,
+  FR,
+  GB,
+  GE,
+  IN,
+  IT,
+  JP,
+  KR,
+  NL,
+  NO,
+  PT,
+  RU,
+  SA,
+  SE,
+  TR,
+  UA,
+} from "country-flag-icons/react/3x2";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { setLocaleCookie } from "@/lib/locale";
 import { Select, type SelectProps } from "./Select";
 
 /** Drawn flags: many Windows browsers show a flag emoji as two letters. */
-const flags = { en: GB, fr: FR, it: IT, es: ES, de: DE } satisfies Record<Locale, typeof GB>;
+const flags = {
+  en: GB,
+  fr: FR,
+  es: ES,
+  it: IT,
+  de: DE,
+  nl: NL,
+  pt: PT,
+  sv: SE,
+  da: DK,
+  nb: NO,
+  fi: FI,
+  zh: CN,
+  ja: JP,
+  ko: KR,
+  ar: SA,
+  hi: IN,
+  az: AZ,
+  hy: AM,
+  ka: GE,
+  tr: TR,
+  ru: RU,
+  uk: UA,
+} satisfies Record<Locale, typeof GB>;
 
 /** The flag beside the name of a language; the name says everything, so it is decorative. */
 export function LocaleFlag({ locale }: { locale: Locale }) {

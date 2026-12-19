@@ -349,7 +349,7 @@ function Versions({ file: f }: { file: FileEntry }) {
               >
                 <span className="min-w-0 flex-1 text-sm">
                   {t("versions.number", { n: v.version })}
-                  <span className="ml-2 text-xs text-muted">
+                  <span className="ms-2 text-xs text-muted">
                     {format.dateTime(new Date(v.created_at), { dateStyle: "medium", timeStyle: "short" })} ·{" "}
                     {formatBytes(v.size)}
                   </span>

@@ -210,7 +210,7 @@ function StepList({
             <button
               type="button"
               onClick={() => onSelect(step.id)}
-              className="flex min-w-0 flex-1 items-start gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-surface-2"
+              className="flex min-w-0 flex-1 items-start gap-2 rounded-lg px-2 py-1.5 text-start hover:bg-surface-2"
             >
               <span className="mt-0.5 grid w-3.5 shrink-0 place-items-center">
                 <StatusIcon status={step.status} />
@@ -268,7 +268,7 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
           <span>{summary}</span>
         </summary>
         {view.memory.length > 0 && (
-          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 pl-[22px]">
+          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 ps-[22px]">
             {view.memory.map((m) => (
               <li key={`${m.kind}-${m.id}`}>
                 <span className="text-[color:var(--mantine-color-text)]">{m.snippet}</span>

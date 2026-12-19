@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Languages
+- **Bragnan speaks 22 languages**: Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, Chinese,
+  Japanese, Korean, Arabic, Hindi, Azerbaijani, Armenian, Georgian, Turkish, Russian and Ukrainian
+  join English, French, Spanish, Italian and German. Everywhere: the web app, the phone app, the
+  browser extension, emails and notifications, the assistant's answers and the installer.
+- In Arabic, the whole interface reads from right to left.
+- Twelve more voices can be installed on the server: Dutch, Portuguese, Swedish, Danish, Norwegian,
+  Finnish, Turkish, Russian and Ukrainian.
+
 ### The interface
 - **A request shows its steps**: understanding, what Bragnan does, the answer, as big icons with a
   short title and a few words, changing as its plan changes. With many steps, the row follows the

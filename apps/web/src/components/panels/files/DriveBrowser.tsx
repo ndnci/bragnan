@@ -283,7 +283,7 @@ function EntryRow({
       {e.folder ? (
         <button
           type="button"
-          className="min-w-0 flex-1 basis-[180px] cursor-pointer text-left"
+          className="min-w-0 flex-1 basis-[180px] cursor-pointer text-start"
           onClick={onOpenFolder}
         >
           <span className="block truncate text-sm">{e.name}</span>
@@ -291,7 +291,7 @@ function EntryRow({
         </button>
       ) : (
         <a
-          className="min-w-0 flex-1 basis-[180px] text-left text-inherit no-underline"
+          className="min-w-0 flex-1 basis-[180px] text-start text-inherit no-underline"
           href={driveContentUrl(drive.id, e.id)}
           target="_blank"
           rel="noopener noreferrer"

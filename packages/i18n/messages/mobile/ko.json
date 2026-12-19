@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "취소",
+    "retry": "다시 시도",
+    "save": "저장",
+    "back": "뒤로",
+    "error": "문제가 발생했습니다.",
+    "offline": "{host}에 연결할 수 없습니다. 연결 상태를 확인하세요.",
+    "done": "완료"
+  },
+  "connect": {
+    "title": "이 휴대폰 연결",
+    "intro": "Bragnan은 다른 계정 없이 자체 인스턴스에 직접 연결됩니다. 컴퓨터의 Bragnan에서 설정, 기기, 기기 연결을 열고 코드를 스캔하세요.",
+    "scan": "코드 스캔",
+    "scanning": "카메라를 코드에 맞추세요",
+    "paste": "연결 링크 붙여넣기",
+    "pasteLabel": "연결 링크",
+    "manual": "주소와 코드 입력",
+    "url": "인스턴스 주소",
+    "code": "연결 코드",
+    "check": "인스턴스 확인",
+    "deviceName": "이 휴대폰 이름",
+    "fingerprintTitle": "인스턴스 키 비교",
+    "fingerprintBody": "인스턴스가 코드 옆에 표시하는 키와 일치해야 합니다. 일치하지 않으면 다른 사람이 응답하는 것이므로 계속하지 마세요.",
+    "confirm": "일치함, 연결",
+    "pairing": "연결 중…",
+    "cameraDenied": "코드를 스캔하려면 카메라를 허용하거나 링크를 붙여넣으세요.",
+    "errors": {
+      "invalid_link": "유효한 Bragnan 연결 링크가 아닙니다.",
+      "insecure_url": "주소는 https://로 시작해야 합니다.",
+      "unreachable": "인스턴스가 응답하지 않습니다. 주소와 연결 상태를 확인하세요.",
+      "not_bragnan": "이 주소는 Bragnan 인스턴스로 응답하지 않습니다.",
+      "wrong_instance": "서버가 이 코드를 생성한 인스턴스임을 증명할 수 없습니다. 아무것도 전송되지 않았습니다.",
+      "code_refused": "코드가 거부되었습니다. 만료되었거나 이미 사용되었을 수 있습니다. 새 코드를 생성하세요.",
+      "rate_limited": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요."
+    }
+  },
+  "tabs": {
+    "chat": "어시스턴트",
+    "inbox": "받은 편지함",
+    "tasks": "작업",
+    "files": "파일",
+    "more": "더 보기"
+  },
+  "chat": {
+    "placeholder": "무엇이든 물어보거나, 지시를 내려주세요…",
+    "send": "전송",
+    "stop": "중지",
+    "newTopic": "새 주제",
+    "hello": "무슨 생각을 하고 계신가요, {name}?",
+    "working": "처리 중…",
+    "waiting": "답변을 기다리는 중",
+    "failed": "작동하지 않았습니다: {error}",
+    "cancelled": "중지됨.",
+    "talk": "길게 눌러 말하기",
+    "listening": "듣는 중… 놓으면 전송",
+    "transcribing": "음성을 텍스트로 변환 중…",
+    "dictate": "키보드의 마이크를 사용하여 받아쓰기하세요.",
+    "micDenied": "어시스턴트와 대화하려면 마이크를 허용하세요."
+  },
+  "approval": {
+    "title": "{title}을(를) 허용하시겠습니까?",
+    "allow": "허용",
+    "deny": "거부",
+    "always": "항상 허용",
+    "critical": "중요 작업은 매번 확인합니다.",
+    "status": {
+      "approved": "허용됨",
+      "denied": "거부됨",
+      "expired": "만료됨",
+      "pending": "대기 중"
+    }
+  },
+  "inbox": {
+    "approvals": "답변 대기 중",
+    "notifications": "알림",
+    "empty": "새로운 항목이 없습니다.",
+    "markAll": "모두 읽음으로 표시",
+    "openUnread": "{name}, {count, plural, =0 {새로운 항목 없음} one {#개 읽지 않음} other {#개 읽지 않음}}",
+    "unreadItem": "읽지 않음: {title}",
+    "markOneHint": "이 메시지를 읽음으로 표시합니다",
+    "markRead": "이 주제를 읽음으로 표시",
+    "themes": {
+      "approvals": "대기 중",
+      "reminders": "알림",
+      "tasks": "작업",
+      "people": "사람",
+      "files": "파일",
+      "apps": "앱",
+      "system": "관리",
+      "general": "기타"
+    },
+    "delivery": {
+      "label": "메시지 수신 방식",
+      "immediate": "즉시",
+      "digest": "일일 요약",
+      "silent": "무음",
+      "digestAt": "{hour}에 일일 요약",
+      "immediateInfo": "각 메시지가 도착하는 즉시 이 휴대폰과 채팅으로 전송됩니다. 방해 금지 시간은 여전히 적용됩니다.",
+      "digestInfo": "이벤트당 하나씩이 아닌, {hour}에 모든 새 항목을 포함한 하루 한 개의 메시지로 전송됩니다.",
+      "silentInfo": "이 받은 편지함에만 보관: 이 휴대폰, 채팅 또는 이메일에 알림이 전송되지 않습니다.",
+      "earlier": "1시간 일찍",
+      "later": "1시간 늦게"
+    }
+  },
+  "tasks": {
+    "add": "작업 추가",
+    "placeholder": "빵 사기",
+    "empty": "할 작업이 없습니다.",
+    "due": "{date}까지",
+    "complete": "{title}을(를) 완료로 표시",
+    "reopen": "{title}을(를) 미완료로 표시",
+    "showDone": "완료된 작업 보기",
+    "hideDone": "완료된 작업 숨기기"
+  },
+  "files": {
+    "upload": "업로드",
+    "uploaded": "{name} 업로드됨.",
+    "empty": "파일이 없습니다.",
+    "root": "파일",
+    "open": "{name} 열기",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "메모리",
+    "search": "메모리 검색",
+    "empty": "아무것도 찾을 수 없습니다.",
+    "recent": "최근 학습한 내용",
+    "forget": "잊기",
+    "forgetTitle": "이 내용을 잊으시겠습니까?",
+    "forgetBody": "모든 버전과 함께 삭제됩니다. 어시스턴트가 더 이상 사용하지 않습니다.",
+    "forgotten": "잊혀졌습니다."
+  },
+  "settings": {
+    "title": "설정",
+    "instances": "인스턴스",
+    "inUse": "사용 중",
+    "use": "{name} 사용",
+    "add": "다른 인스턴스 연결",
+    "forget": "이 휴대폰에서 잊기",
+    "forgetBody": "{host}에 대한 이 휴대폰의 세션이 종료되었으며, 여기에 토큰이 삭제됩니다.",
+    "notifications": "알림",
+    "notify": "이 휴대폰에서 알림 받기",
+    "pushPrivacy": "알림은 무언가 발생했음을 알릴 뿐입니다. 앱에서 인스턴스로부터 직접 내용을 읽을 수 있습니다.",
+    "pushUnavailable": "이 인스턴스는 휴대폰으로 알림을 보내지 않습니다. 관리자가 활성화할 수 있습니다.",
+    "pushNoBuild": "이 앱 빌드는 알림을 받을 수 없습니다.",
+    "pushDenied": "이 휴대폰 설정에서 Bragnan에 대한 알림이 차단되었습니다.",
+    "voice": "음성",
+    "voiceMode": {
+      "system": "이 휴대폰의 음성",
+      "local": "인스턴스의 음성",
+      "provider": "모델 제공자"
+    },
+    "speakReplies": "답변을 소리 내어 읽기",
+    "about": "Bragnan {version}",
+    "moved": "{host}가 이제 {url}에서 응답합니다. 키는 동일한 인스턴스임을 증명합니다. 새 주소를 사용하시겠습니까?",
+    "useAddress": "새 주소 사용",
+    "untrusted": "{host}의 서버가 인스턴스임을 증명할 수 없습니다. 증명될 때까지 아무것도 전송되지 않습니다.",
+    "signedOut": "이 휴대폰이 {host}에서 로그아웃되었습니다. 계속하려면 다시 연결하세요."
+  }
+}

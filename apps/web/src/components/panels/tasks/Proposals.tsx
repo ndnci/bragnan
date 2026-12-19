@@ -26,7 +26,7 @@ export function Proposals({ onOpen }: { onOpen: (id: string) => void }) {
             <IconRobot size={16} className="text-accent" aria-hidden="true" />
             <button
               type="button"
-              className="min-w-0 flex-1 cursor-pointer text-left"
+              className="min-w-0 flex-1 cursor-pointer text-start"
               onClick={() => onOpen(task.id)}
             >
               <span className="block text-sm">{task.title}</span>

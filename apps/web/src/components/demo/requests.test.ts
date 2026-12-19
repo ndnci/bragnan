@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
 import { inLanguage, offlineReply, replyInLanguage, stepInLanguage, type DemoTexts } from "./requests";
 
@@ -24,7 +25,7 @@ describe("the demo's requests in the page's language", () => {
     expect(model).toContain(offlineReply(en, "{excerpt}"));
   });
 
-  it.each(["fr", "it", "es", "de"])("go to %s and back", (locale) => {
+  it.each(locales.filter((code) => code !== "en"))("go to %s and back", (locale) => {
     const other = texts(locale);
     for (const [name, request] of Object.entries(en.requests)) {
       const shown = inLanguage(request, en, other);

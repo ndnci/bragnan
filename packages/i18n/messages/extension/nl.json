@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Er is iets misgegaan.",
+    "cancel": "Annuleren",
+    "close": "Sluiten"
+  },
+  "pair": {
+    "title": "Koppelen met je Bragnan",
+    "intro": "Open in Bragnan Instellingen, Apparaten, Apparaat koppelen, kies browserextensie, voer vervolgens het adres en de code in die wordt weergegeven.",
+    "url": "Instantieadres",
+    "code": "Koppelcode",
+    "deviceName": "Naam van deze browser",
+    "check": "Controleer de instantie",
+    "permission": "Je browser zal vragen of de extensie dit adres mag bereiken, en alleen dit adres.",
+    "denied": "Zonder toegang tot dit adres kan de extensie je instantie niet bereiken.",
+    "fingerprintTitle": "Vergelijk de instantiesleutel",
+    "fingerprintBody": "Deze moet overeenkomen met de sleutel die naast de code wordt getoond. Als dat niet het geval is, antwoordt iemand anders: ga niet verder.",
+    "confirm": "Komt overeen, koppel",
+    "pairing": "Koppelen…",
+    "errors": {
+      "invalid_link": "Controleer het adres en de code.",
+      "insecure_url": "Het adres moet beginnen met https://.",
+      "unreachable": "De instantie reageert niet. Controleer het adres en je verbinding.",
+      "not_bragnan": "Dit adres reageert niet als een Bragnan-instantie.",
+      "wrong_instance": "De server kan niet bewijzen dat het de instantie is die deze code heeft gemaakt. Er is niets naar gestuurd.",
+      "code_refused": "De code is geweigerd: deze is mogelijk verlopen of al gebruikt. Maak een nieuwe.",
+      "rate_limited": "Te veel pogingen. Wacht even en probeer het opnieuw."
+    },
+    "paired": "Gekoppeld. Gebruik de Bragnan-knop in de werkbalk of klik met de rechtermuisknop op een pagina om deze te delen."
+  },
+  "share": {
+    "title": "Delen met Bragnan",
+    "to": "Naar {name}",
+    "what": "Wat te verzenden",
+    "address": "Adres en titel",
+    "selection": "Geselecteerde tekst",
+    "text": "Tekst van de pagina",
+    "screenshot": "Schermafbeelding van het zichtbare deel",
+    "chars": "{count} tekens",
+    "noSelection": "Er is niets geselecteerd op de pagina.",
+    "restricted": "Extensies kunnen deze pagina niet lezen. U kunt nog steeds het adres delen.",
+    "unsupported": "Alleen webpagina's (http of https) kunnen worden gedeeld.",
+    "workspace": "Bewaar het in",
+    "note": "Wat moet uw assistent ermee doen?",
+    "notePlaceholder": "Vat het samen, voeg de datums toe aan mijn agenda…",
+    "ask": "Verzenden naar mijn assistent",
+    "keep": "Alleen bewaren in Bestanden",
+    "sending": "Bezig met verzenden…",
+    "sent": "Verzonden. Uw assistent is ermee bezig.",
+    "kept": "Bewaard in Bestanden, in 'Vanuit de browser'.",
+    "open": "Open Bragnan",
+    "privacy": "Er verlaat niets deze browser totdat u kiest. Alleen deze pagina wordt gelezen, nooit uw geschiedenis of cookies."
+  },
+  "settings": {
+    "title": "Instanties",
+    "inUse": "In gebruik",
+    "use": "Gebruiken",
+    "forget": "Vergeten",
+    "add": "Een andere instantie koppelen",
+    "signedOut": "Deze browser is uitgelogd bij {host}. Koppel het opnieuw om door te gaan.",
+    "moved": "{host} antwoordt nu op {url}. De sleutel bewijst dat het dezelfde instantie is. Het nieuwe adres gebruiken?",
+    "useAddress": "Het nieuwe adres gebruiken",
+    "untrusted": "De server op {host} kan niet bewijzen dat het uw instantie is. Er wordt niets naar verzonden totdat het dat kan."
+  }
+}

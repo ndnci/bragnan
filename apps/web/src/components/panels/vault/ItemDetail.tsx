@@ -359,7 +359,7 @@ function OneTimeCode({ id }: { id: string }) {
             <ActionIcon
               variant="subtle"
               size="sm"
-              className="ml-auto"
+              className="ms-auto"
               aria-label={t("copyField", { field: t("fields.code") })}
               onClick={() => void toClipboard(state.code)}
             >

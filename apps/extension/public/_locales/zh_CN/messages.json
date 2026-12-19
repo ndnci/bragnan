@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "将网页、所选内容或截图分享给你自己的 Bragnan。"
+  },
+  "action": {
+    "message": "分享给我的智能体"
+  },
+  "menu": {
+    "message": "分享给我的智能体"
+  }
+}

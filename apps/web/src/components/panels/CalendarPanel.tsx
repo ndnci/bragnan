@@ -174,7 +174,7 @@ export default function CalendarPanel() {
         </DisabledReason>
         <h3
           id="calendar-title"
-          className="m-0 min-w-0 flex-1 truncate text-sm font-semibold capitalize"
+          className="m-0 min-w-[8.5rem] flex-1 truncate text-sm font-semibold first-letter:uppercase"
           aria-live="polite"
         >
           {title}
@@ -272,7 +272,7 @@ function Shown({ calendars }: { calendars: CalendarInfo[] }) {
           aria-label={hidden ? t("calendarsHidden", { count: hidden }) : t("calendars")}
         >
           {t("calendars")}
-          {hidden > 0 && <span className="ml-1 text-muted">{t("hiddenCount", { count: hidden })}</span>}
+          {hidden > 0 && <span className="ms-1 text-muted">{t("hiddenCount", { count: hidden })}</span>}
         </Button>
       </Popover.Target>
       <Popover.Dropdown>

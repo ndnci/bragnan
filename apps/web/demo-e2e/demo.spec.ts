@@ -1,11 +1,14 @@
 // Sample text in other languages, on purpose. cspell:ignore Démo Installer
 // The static demo, as published: what a visitor sees first. Runs without a server (ADR-0047).
 import { expect, test, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tour, visitCorners } from "../screenshots/record";
 
-const LOCALES = ["en", "fr", "de", "es", "it"] as const;
+const CATALOGS = join(__dirname, "../../../packages/i18n/messages");
+const LOCALES = readdirSync(CATALOGS)
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => file.replace(".json", ""));
 // The places of the menu around the sphere (lib/menu.ts).
 const PLACES = [
   "activity",
@@ -24,7 +27,7 @@ const PLACES = [
 ];
 
 /** Opens the demo in a language, as a visitor whose browser asks for it. */
-async function visit(page: Page, locale: (typeof LOCALES)[number] = "en") {
+async function visit(page: Page, locale = "en") {
   await page.addInitScript((l) => sessionStorage.setItem("bragnan-demo-locale", l), locale);
   await page.goto("./");
   await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
@@ -103,6 +106,7 @@ for (const locale of LOCALES) {
             const text = label?.getBoundingClientRect();
             return (
               box.right > list.right + 0.5 ||
+              box.left < list.left - 0.5 ||
               (text !== undefined && text.right > box.right + 0.5) ||
               (label !== null && label.scrollWidth > label.clientWidth + 0.5)
             );
@@ -115,6 +119,45 @@ for (const locale of LOCALES) {
     }
   });
 }
+
+test("Arabic reads from right to left, on a wide screen and on a phone", async ({ page }) => {
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await visit(page, "ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const avatar = (await page.locator('[data-guide="avatar"]').boundingBox())!;
+    expect(avatar.x).toBeLessThan(width / 2);
+    await openPlace(page, "admin");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("dates in a language the browser does not know are still in that language", async ({ page }) => {
+  for (const locale of ["az", "hy", "ka"]) {
+    await visit(page, locale);
+    await openPlace(page, "calendar");
+    const title = page.locator("#calendar-title");
+    await expect(title).toContainText("20");
+    await expect(title).not.toContainText(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/);
+  }
+});
+
+test("what a tool may do fits on a phone in every language", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const locale of ["de", "fi", "hy", "ru"]) {
+    await visit(page, locale);
+    await page.goto("./account/permissions/");
+    const rule = page
+      .getByTestId(/^tool-/)
+      .first()
+      .getByRole("radiogroup");
+    await expect(rule).toBeVisible();
+    const box = (await rule.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+    // Its explanation stays closed until asked for, and the tabs can be read.
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+  }
+});
 
 test("the demo card: a short note, the accounts and ideas, then the docs and the install", async ({
   page,
@@ -136,7 +179,7 @@ test("the demo card: a short note, the accounts and ideas, then the docs and the
 
 /** The texts of the demo in a language, as the app shows them. */
 function texts(locale: string) {
-  const file = join(__dirname, "../../../packages/i18n/messages", `${locale}.json`);
+  const file = join(CATALOGS, `${locale}.json`);
   return JSON.parse(readFileSync(file, "utf8")) as {
     demo: Record<string, string> & { requests: Record<string, string> };
     errors: { demo: string };
@@ -165,7 +208,9 @@ for (const locale of LOCALES) {
     await page.getByRole("menuitem", { name: demo.requests.trip }).click();
     await page.locator('form button[type="submit"]').last().click();
     const reply = demo.offlineReply!.replace("{request}", demo.requests.trip!);
-    await expect(page.getByText(reply.slice(0, 60)).first()).toBeVisible({ timeout: 20_000 });
+    // Up to its arrow, which the catalogs write as a tag.
+    const start = reply.split("<")[0]!.slice(0, 60);
+    await expect(page.getByText(start).first()).toBeVisible({ timeout: 20_000 });
   });
 }
 

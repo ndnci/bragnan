@@ -109,8 +109,8 @@ At rest the four services use about 150 MiB of memory together; see
 - **Apps and MCP.** Signed WebAssembly apps with reviewed permissions and registries, a Rust SDK,
   apps the assistant writes and tests for you, and MCP servers over HTTP or stdio.
 - **Everywhere you are.** The web app, a phone app and a browser extension, paired straight to
-  your instance; Telegram and WhatsApp; voice in the browser or on the server. English, French,
-  German, Spanish and Italian.
+  your instance; Telegram and WhatsApp; voice in the browser or on the server. In 22
+  languages, from English to Arabic, Chinese and Ukrainian.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
 

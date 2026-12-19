@@ -292,13 +292,7 @@ struct Prompt {
 
 fn system_prompt(c: &PromptContext, tools: bool, catalog: bool) -> Prompt {
     let now = OffsetDateTime::now_utc();
-    let language = match c.locale.as_str() {
-        "fr" => "French",
-        "it" => "Italian",
-        "es" => "Spanish",
-        "de" => "German",
-        _ => "English",
-    };
+    let language = bragnan_core::locale::english_name(&c.locale);
     let memory_rules = if tools {
         "\nWhen the user tells you a lasting fact about themselves, a preference, a decision or details \
          about someone they know, save it with remember (set user_stated only when the user said it \

@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Annuleren",
+    "retry": "Opnieuw proberen",
+    "save": "Opslaan",
+    "back": "Terug",
+    "error": "Er is iets misgegaan.",
+    "offline": "Kan {host} niet bereiken. Controleer je verbinding.",
+    "done": "Gereed"
+  },
+  "connect": {
+    "title": "Koppel deze telefoon",
+    "intro": "Bragnan maakt rechtstreeks verbinding met je eigen instantie, zonder account elders. Open in Bragnan op je computer Instellingen, Apparaten, Een apparaat koppelen en scan vervolgens de code.",
+    "scan": "Scan de code",
+    "scanning": "Richt de camera op de code",
+    "paste": "Plak een koppelingslink",
+    "pasteLabel": "Koppelingslink",
+    "manual": "Typ het adres en de code",
+    "url": "Instantieadres",
+    "code": "Koppelingscode",
+    "check": "Controleer de instantie",
+    "deviceName": "Naam van deze telefoon",
+    "fingerprintTitle": "Vergelijk de instantiesleutel",
+    "fingerprintBody": "Deze moet overeenkomen met de sleutel die je instantie naast de code toont. Als dat niet het geval is, reageert iemand anders: ga niet verder.",
+    "confirm": "Het komt overeen, koppel",
+    "pairing": "Koppelen…",
+    "cameraDenied": "Sta de camera toe om de code te scannen, of plak in plaats daarvan de link.",
+    "errors": {
+      "invalid_link": "Dit is geen Bragnan-koppelingslink.",
+      "insecure_url": "Het adres moet beginnen met https://.",
+      "unreachable": "De instantie reageert niet. Controleer het adres en je verbinding.",
+      "not_bragnan": "Dit adres reageert niet als een Bragnan-instantie.",
+      "wrong_instance": "De server kan niet bewijzen dat het de instantie is die deze code heeft gemaakt. Er is niets naar verzonden.",
+      "code_refused": "De code is geweigerd: deze is mogelijk verlopen of al gebruikt. Maak een nieuwe aan.",
+      "rate_limited": "Te veel pogingen. Wacht even en probeer het opnieuw."
+    }
+  },
+  "tabs": {
+    "chat": "Assistent",
+    "inbox": "Postvak IN",
+    "tasks": "Taken",
+    "files": "Bestanden",
+    "more": "Meer"
+  },
+  "chat": {
+    "placeholder": "Vraag iets of vertel me wat ik moet doen…",
+    "send": "Verzenden",
+    "stop": "Stoppen",
+    "newTopic": "Nieuw onderwerp",
+    "hello": "Waar denk je aan, {name}?",
+    "working": "Bezig…",
+    "waiting": "Wachten op je antwoord",
+    "failed": "Het is niet gelukt: {error}",
+    "cancelled": "Gestopt.",
+    "talk": "Ingedrukt houden om te praten",
+    "listening": "Luisteren… loslaten om te verzenden",
+    "transcribing": "Je stem wordt omgezet in tekst…",
+    "dictate": "Gebruik de microfoon van je toetsenbord om te dicteren.",
+    "micDenied": "Sta de microfoon toe om met je assistent te praten."
+  },
+  "approval": {
+    "title": "Toestaan: {title}?",
+    "allow": "Toestaan",
+    "deny": "Weigeren",
+    "always": "Altijd toestaan",
+    "critical": "Kritieke acties vragen elke keer.",
+    "status": {
+      "approved": "Toegestaan",
+      "denied": "Geweigerd",
+      "expired": "Verlopen",
+      "pending": "Wachten"
+    }
+  },
+  "inbox": {
+    "approvals": "Wachten op uw antwoord",
+    "notifications": "Meldingen",
+    "empty": "Niets nieuws.",
+    "markAll": "Alles als gelezen markeren",
+    "openUnread": "{name}, {count, plural, =0 {niets nieuws} one {# ongelezen} other {# ongelezen}}",
+    "unreadItem": "Ongelezen: {title}",
+    "markOneHint": "Markeert dit bericht als gelezen",
+    "markRead": "Markeer dit onderwerp als gelezen",
+    "themes": {
+      "approvals": "Wacht op u",
+      "reminders": "Herinneringen",
+      "tasks": "Taken",
+      "people": "Mensen",
+      "files": "Bestanden",
+      "apps": "Apps",
+      "system": "Beheer",
+      "general": "Overig"
+    },
+    "delivery": {
+      "label": "Hoe deze berichten u bereiken",
+      "immediate": "Direct",
+      "digest": "Dagelijkse samenvatting",
+      "silent": "Stil",
+      "digestAt": "Dagelijkse samenvatting om {hour}",
+      "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in uw chats. Stille uren blijven van toepassing.",
+      "digestInfo": "Eén bericht per dag om {hour} met al het nieuwe, in plaats van één per gebeurtenis.",
+      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, uw chats of e-mail.",
+      "earlier": "Eén uur eerder",
+      "later": "Eén uur later"
+    }
+  },
+  "tasks": {
+    "add": "Taak toevoegen",
+    "placeholder": "Brood kopen",
+    "empty": "Geen taken te doen.",
+    "due": "Uiterlijk {date}",
+    "complete": "Markeer {title} als voltooid",
+    "reopen": "Markeer {title} als niet voltooid",
+    "showDone": "Toon voltooide taken",
+    "hideDone": "Verberg voltooide taken"
+  },
+  "files": {
+    "upload": "Uploaden",
+    "uploaded": "{name} geüpload.",
+    "empty": "Geen bestanden hier.",
+    "root": "Bestanden",
+    "open": "Open {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Geheugen",
+    "search": "Doorzoek uw geheugen",
+    "empty": "Niets gevonden.",
+    "recent": "Recent geleerd",
+    "forget": "Vergeten",
+    "forgetTitle": "Dit vergeten?",
+    "forgetBody": "Het wordt verwijderd met al zijn versies. Je assistent zal het niet meer gebruiken.",
+    "forgotten": "Vergeten."
+  },
+  "settings": {
+    "title": "Instellingen",
+    "instances": "Instanties",
+    "inUse": "In gebruik",
+    "use": "{name} gebruiken",
+    "add": "Nog een instantie koppelen",
+    "forget": "Vergeten op deze telefoon",
+    "forgetBody": "De sessie van deze telefoon op {host} is beëindigd en de tokens worden hier verwijderd.",
+    "notifications": "Meldingen",
+    "notify": "Mij op deze telefoon melden",
+    "pushPrivacy": "Meldingen zeggen alleen dat er iets is gebeurd. Je leest ze in de app, rechtstreeks van je instantie.",
+    "pushUnavailable": "Deze instantie stuurt geen meldingen naar telefoons. De beheerder kan ze inschakelen.",
+    "pushNoBuild": "Deze build van de app kan geen meldingen ontvangen.",
+    "pushDenied": "Meldingen zijn geblokkeerd voor Bragnan in de instellingen van deze telefoon.",
+    "voice": "Stem",
+    "voiceMode": {
+      "system": "Spraak van deze telefoon",
+      "local": "Stem van je instantie",
+      "provider": "Een modelprovider"
+    },
+    "speakReplies": "Antwoorden voorlezen",
+    "about": "Bragnan {version}",
+    "moved": "{host} antwoordt nu op {url}. De sleutel bewijst dat het dezelfde instantie is. Het nieuwe adres gebruiken?",
+    "useAddress": "Het nieuwe adres gebruiken",
+    "untrusted": "De server op {host} kan niet bewijzen dat het jouw instantie is. Er wordt niets naar gestuurd totdat het dat kan.",
+    "signedOut": "Deze telefoon is uitgelogd bij {host}. Koppel het opnieuw om verder te gaan."
+  }
+}

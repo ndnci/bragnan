@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Noget gik galt.",
+    "cancel": "Annuller",
+    "close": "Luk"
+  },
+  "pair": {
+    "title": "Par med din Bragnan",
+    "intro": "I Bragnan skal du åbne Indstillinger, Enheder, Par en enhed, vælg Browserudvidelse, og indtast derefter adressen og den kode, den viser.",
+    "url": "Instansadresse",
+    "code": "Parringskode",
+    "deviceName": "Navn på denne browser",
+    "check": "Tjek instansen",
+    "permission": "Din browser vil bede om tilladelse til, at udvidelsen kan nå denne adresse, og kun denne.",
+    "denied": "Uden adgang til denne adresse kan udvidelsen ikke nå din instans.",
+    "fingerprintTitle": "Sammenlign instansnøglen",
+    "fingerprintBody": "Den skal matche nøglen vist ved siden af koden. Hvis den ikke gør det, er det en anden, der svarer: fortsæt ikke.",
+    "confirm": "Den matcher, par",
+    "pairing": "Parring…",
+    "errors": {
+      "invalid_link": "Tjek adressen og koden.",
+      "insecure_url": "Adressen skal starte med https://.",
+      "unreachable": "Instansen svarer ikke. Tjek adressen og din forbindelse.",
+      "not_bragnan": "Denne adresse svarer ikke som en Bragnan-instans.",
+      "wrong_instance": "Serveren kan ikke bevise, at det er den instans, der har lavet denne kode. Intet blev sendt til den.",
+      "code_refused": "Koden blev afvist: den kan være udløbet eller allerede brugt. Lav en ny.",
+      "rate_limited": "For mange forsøg. Vent lidt, og prøv igen."
+    },
+    "paired": "Parret. Brug Bragnan-knappen i værktøjslinjen, eller højreklik på en side, for at dele den."
+  },
+  "share": {
+    "title": "Del med Bragnan",
+    "to": "Til {name}",
+    "what": "Hvad skal sendes",
+    "address": "Adresse og titel",
+    "selection": "Markeret tekst",
+    "text": "Sidens tekst",
+    "screenshot": "Skærmbillede af den synlige del",
+    "chars": "{count} tegn",
+    "noSelection": "Intet er markeret på siden.",
+    "restricted": "Udvidelser kan ikke læse denne side. Du kan stadig dele dens adresse.",
+    "unsupported": "Kun websider (http eller https) kan deles.",
+    "workspace": "Gem det i",
+    "note": "Hvad skal din assistent gøre med det?",
+    "notePlaceholder": "Opsummer det, tilføj datoerne til min kalender…",
+    "ask": "Send til min assistent",
+    "keep": "Gem kun i Filer",
+    "sending": "Sender…",
+    "sent": "Sendt. Din assistent er på sagen.",
+    "kept": "Gemt i Filer, under “Fra browseren”.",
+    "open": "Åbn Bragnan",
+    "privacy": "Intet forlader denne browser, før du vælger det. Kun denne side læses, aldrig din historik eller cookies."
+  },
+  "settings": {
+    "title": "Instanser",
+    "inUse": "I brug",
+    "use": "Brug",
+    "forget": "Glem",
+    "add": "Par en anden instans",
+    "signedOut": "Denne browser blev logget ud af {host}. Par den igen for at fortsætte.",
+    "moved": "{host} svarer nu på {url}. Dens nøgle beviser, at det er den samme instans. Brug den nye adresse?",
+    "useAddress": "Brug den nye adresse",
+    "untrusted": "Serveren på {host} kan ikke bevise, at det er din instans. Intet sendes til den, før den kan."
+  }
+}

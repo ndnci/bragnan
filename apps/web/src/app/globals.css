@@ -233,7 +233,7 @@ html:root[data-mantine-color-scheme] {
 }
 .markdown ul,
 .markdown ol {
-  padding-left: 1.4em;
+  padding-inline-start: 1.4em;
 }
 .markdown ul {
   list-style: disc;
@@ -255,6 +255,33 @@ html:root[data-mantine-color-scheme] {
   padding: 0.1em 0.35em;
   font-size: 0.9em;
 }
+/* Code, commands and addresses read from left to right in every language. */
+.markdown pre,
+code,
+kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* What people and the assistant write keeps the direction of its own language, line by line. */
+.whitespace-pre-wrap,
+textarea {
+  unicode-bidi: plaintext;
+}
+/* A name too long for its line loses its end, whatever its language, never its beginning. */
+.truncate {
+  unicode-bidi: plaintext;
+  text-align: match-parent;
+}
+/* An arrow points the way the page is read. */
+[dir="rtl"]
+  :is(
+    .tabler-icon-arrow-left,
+    .tabler-icon-arrow-right,
+    .tabler-icon-chevron-left,
+    .tabler-icon-chevron-right
+  ) {
+  transform: scaleX(-1);
+}
 .markdown pre {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -267,8 +294,8 @@ html:root[data-mantine-color-scheme] {
   padding: 0;
 }
 .markdown blockquote {
-  border-left: 3px solid var(--line);
-  padding-left: 0.9em;
+  border-inline-start: 3px solid var(--line);
+  padding-inline-start: 0.9em;
   color: var(--muted);
 }
 .markdown hr {
@@ -288,11 +315,11 @@ html:root[data-mantine-color-scheme] {
   }
 }
 
-/* The demo's note (components/demo/DemoBanner.tsx): bottom left; above the composer when narrow, and
+/* The demo's note (components/demo/DemoBanner.tsx): at the bottom, where lines start; above the composer when narrow, and
    centred with it on a phone or a tablet. */
 .demo-note {
   position: fixed;
-  left: 16px;
+  inset-inline-start: 16px;
   bottom: 16px;
   z-index: 150;
   width: 320px;
@@ -330,7 +357,7 @@ html:root[data-mantine-color-scheme] {
   }
   /* The sphere and its words make room for it (Presence.tsx). */
   :root:has(.demo-note) {
-    --note-room: 136px;
+    --note-room: calc(var(--note-height, 148px) - 12px);
   }
 }
 
@@ -548,8 +575,7 @@ html:root[data-mantine-color-scheme] {
   content: "";
   position: absolute;
   top: 26px;
-  right: calc(50% + 34px);
-  left: calc(-50% + 34px);
+  inset-inline: calc(-50% + 34px) calc(50% + 34px);
   height: 2px;
   border-radius: 2px;
   background: var(--line);
@@ -558,8 +584,7 @@ html:root[data-mantine-color-scheme] {
   content: "";
   position: absolute;
   top: 26px;
-  right: calc(50% + 34px);
-  left: calc(-50% + 34px);
+  inset-inline: calc(-50% + 34px) calc(50% + 34px);
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent), var(--step));
@@ -567,6 +592,10 @@ html:root[data-mantine-color-scheme] {
   transform: scaleX(1);
   transform-origin: left;
   transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[dir="rtl"] .run-steps li + li::after {
+  background: linear-gradient(270deg, var(--accent), var(--step));
+  transform-origin: right;
 }
 .run-steps li[data-state="todo"]::after {
   transform: scaleX(0);
@@ -635,7 +664,7 @@ li[data-state="waiting"] .run-step-icon {
 }
 .run-step-mark {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: -2px;
   display: grid;
   place-items: center;

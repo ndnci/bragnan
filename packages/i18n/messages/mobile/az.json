@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Ləğv et",
+    "retry": "Yenidən cəhd edin",
+    "save": "Yadda saxla",
+    "back": "Geri",
+    "error": "Nəsə səhv getdi.",
+    "offline": "{host} ilə əlaqə qurmaq mümkün deyil. Bağlantınızı yoxlayın.",
+    "done": "Hazır"
+  },
+  "connect": {
+    "title": "Bu telefonu cütləşdirin",
+    "intro": "Bragnan birbaşa öz nüsxənizə qoşulur, başqa yerdə hesab tələb olunmur. Kompüterinizdə Bragnan-da, Parametrlər, Cihazlar, Cihazı cütləşdirin bölməsinə keçin, sonra kodu skan edin.",
+    "scan": "Kodu skan edin",
+    "scanning": "Kameranı koda yönəldin",
+    "paste": "Cütləşdirmə linkini yapışdırın",
+    "pasteLabel": "Cütləşdirmə linki",
+    "manual": "Ünvanı və kodu yazın",
+    "url": "Nüsxə ünvanı",
+    "code": "Cütləşdirmə kodu",
+    "check": "Nüsxəni yoxlayın",
+    "deviceName": "Bu telefonun adı",
+    "fingerprintTitle": "Nüsxə açarını müqayisə edin",
+    "fingerprintBody": "Bu, nüsxənizin kodun yanında göstərdiyi açarla uyğun olmalıdır. Əgər uyğun deyilsə, başqa biri cavab verir: davam etməyin.",
+    "confirm": "Uyğundur, cütləşdir",
+    "pairing": "Cütləşdirilir…",
+    "cameraDenied": "Kodu skan etmək üçün kameraya icazə verin və ya linki yapışdırın.",
+    "errors": {
+      "invalid_link": "Bu Bragnan cütləşdirmə linki deyil.",
+      "insecure_url": "Ünvan https:// ilə başlamalıdır.",
+      "unreachable": "Nüsxə cavab vermir. Ünvanı və bağlantınızı yoxlayın.",
+      "not_bragnan": "Bu ünvan Bragnan nüsxəsi kimi cavab vermir.",
+      "wrong_instance": "Server bu kodu yaradan nüsxə olduğunu sübut edə bilmir. Ona heç nə göndərilmədi.",
+      "code_refused": "Kod rədd edildi: müddəti bitmiş və ya istifadə edilmiş ola bilər. Yenisini yaradın.",
+      "rate_limited": "Çox sayda cəhd. Bir az gözləyin, sonra yenidən cəhd edin."
+    }
+  },
+  "tabs": {
+    "chat": "Köməkçi",
+    "inbox": "Gələn qutusu",
+    "tasks": "Tapşırıqlar",
+    "files": "Fayllar",
+    "more": "Daha çox"
+  },
+  "chat": {
+    "placeholder": "Hər şeyi soruşun və ya nə edəcəyimi deyin…",
+    "send": "Göndər",
+    "stop": "Dayandır",
+    "newTopic": "Yeni mövzu",
+    "hello": "Nə düşünürsünüz, {name}?",
+    "working": "İşləyir…",
+    "waiting": "Cavabınızı gözləyir",
+    "failed": "İşləmədi: {error}",
+    "cancelled": "Dayandırıldı.",
+    "talk": "Danışmaq üçün basılı saxlayın",
+    "listening": "Dinlənir… göndərmək üçün buraxın",
+    "transcribing": "Səsiniz mətnə çevrilir…",
+    "dictate": "Diktə etmək üçün klaviaturanızın mikrofonundan istifadə edin.",
+    "micDenied": "Köməkçinizlə danışmaq üçün mikrofonuna icazə verin."
+  },
+  "approval": {
+    "title": "İcazə ver: {title}?",
+    "allow": "İcazə ver",
+    "deny": "Rədd et",
+    "always": "Həmişə icazə ver",
+    "critical": "Kritik əməliyyatlar hər dəfə soruşur.",
+    "status": {
+      "approved": "İcazə verildi",
+      "denied": "Rədd edildi",
+      "expired": "Müddəti bitdi",
+      "pending": "Gözləyir"
+    }
+  },
+  "inbox": {
+    "approvals": "Cavabınızı gözləyir",
+    "notifications": "Bildirişlər",
+    "empty": "Yeni heç nə yoxdur.",
+    "markAll": "Hamısını oxunmuş kimi qeyd et",
+    "openUnread": "{name}, {count, plural, =0 {yeni heç nə yoxdur} one {# oxunmamış} other {# oxunmamış}}",
+    "unreadItem": "Oxunmamış: {title}",
+    "markOneHint": "Bu mesajı oxunmuş kimi qeyd edir",
+    "markRead": "Bu mövzunu oxunmuş kimi qeyd et",
+    "themes": {
+      "approvals": "Sizi gözləyir",
+      "reminders": "Xatırlatmalar",
+      "tasks": "Tapşırıqlar",
+      "people": "İnsanlar",
+      "files": "Fayllar",
+      "apps": "Tətbiqlər",
+      "system": "İdarəetmə",
+      "general": "Digər"
+    },
+    "delivery": {
+      "label": "Bu mesajlar sizə necə çatır",
+      "immediate": "Dərhal",
+      "digest": "Gündəlik xülasə",
+      "silent": "Səssiz",
+      "digestAt": "Gündəlik xülasə saat {hour}-da",
+      "immediateInfo": "Hər mesaj gəldiyi kimi çatır, bu telefonda və söhbətlərinizdə də. Sakit saatlar hələ də tətbiq olunur.",
+      "digestInfo": "Hər hadisə üçün bir mesaj əvəzinə, gündə bir dəfə saat {hour}-da bütün yeniliklərlə bir mesaj.",
+      "silentInfo": "Yalnız bu gələn qutusunda saxlanılır: bu telefonda, söhbətlərinizdə və ya e-poçtda bildiriş yoxdur.",
+      "earlier": "Bir saat əvvəl",
+      "later": "Bir saat sonra"
+    }
+  },
+  "tasks": {
+    "add": "Tapşırıq əlavə et",
+    "placeholder": "Çörək al",
+    "empty": "Görüləcək tapşırıq yoxdur.",
+    "due": "Son tarix: {date}",
+    "complete": "{title} tapşırığını tamamlanmış kimi qeyd et",
+    "reopen": "{title} tapşırığını tamamlanmamış kimi qeyd et",
+    "showDone": "Tamamlanmış tapşırıqları göstər",
+    "hideDone": "Tamamlanmış tapşırıqları gizlət"
+  },
+  "files": {
+    "upload": "Yüklə",
+    "uploaded": "{name} yükləndi.",
+    "empty": "Burada fayl yoxdur.",
+    "root": "Fayllar",
+    "open": "{name} faylını aç",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Yaddaş",
+    "search": "Yaddaşınızda axtarın",
+    "empty": "Heç nə tapılmadı.",
+    "recent": "Yenicə öyrənildi",
+    "forget": "Unut",
+    "forgetTitle": "Bunu unutmaq istəyirsiniz?",
+    "forgetBody": "Bütün versiyaları ilə birlikdə silinir. Köməkçiniz bir daha istifadə etməyəcək.",
+    "forgotten": "Unuduldu."
+  },
+  "settings": {
+    "title": "Parametrlər",
+    "instances": "Nüsxələr",
+    "inUse": "İstifadədə",
+    "use": "{name} istifadə et",
+    "add": "Başqa bir nüsxəni qoşun",
+    "forget": "Bu telefonda unut",
+    "forgetBody": "{host} üzərindəki bu telefon sessiyası sonlandırıldı və tokenləri buradan silindi.",
+    "notifications": "Bildirişlər",
+    "notify": "Bu telefonda mənə bildir",
+    "pushPrivacy": "Bildirişlər yalnız bir şeyin baş verdiyini deyir. Onları tətbiqdə, birbaşa nüsxənizdən oxuyursunuz.",
+    "pushUnavailable": "Bu nüsxə telefonlara bildiriş göndərmir. Administratoru onları aktivləşdirə bilər.",
+    "pushNoBuild": "Tətbiqin bu versiyası bildiriş qəbul edə bilmir.",
+    "pushDenied": "Bragnan üçün bildirişlər bu telefonun parametrlərində bloklanıb.",
+    "voice": "Səs",
+    "voiceMode": {
+      "system": "Bu telefonun nitqi",
+      "local": "Nüsxənizin səsi",
+      "provider": "Model təminatçısı"
+    },
+    "speakReplies": "Cavabları səslə oxu",
+    "about": "Bragnan {version}",
+    "moved": "{host} indi {url} ünvanında cavab verir. Açarı eyni nüsxə olduğunu sübut edir. Yeni ünvandan istifadə edək?",
+    "useAddress": "Yeni ünvandan istifadə et",
+    "untrusted": "{host} serveri sizin nüsxəniz olduğunu sübut edə bilmir. Sübut edənə qədər heç nə göndərilmir.",
+    "signedOut": "Bu telefon {host} hesabından çıxarıldı. Davam etmək üçün yenidən qoşun."
+  }
+}

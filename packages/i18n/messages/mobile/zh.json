@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "取消",
+    "retry": "重试",
+    "save": "保存",
+    "back": "返回",
+    "error": "出了点问题。",
+    "offline": "无法连接到 {host}。请检查您的网络连接。",
+    "done": "完成"
+  },
+  "connect": {
+    "title": "配对这部手机",
+    "intro": "Bragnan 直接连接到您自己的实例，无需在其他地方注册账户。在电脑上的 Bragnan 中，打开“设置”、“设备”、“配对设备”，然后扫描二维码。",
+    "scan": "扫描二维码",
+    "scanning": "将摄像头对准二维码",
+    "paste": "粘贴配对链接",
+    "pasteLabel": "配对链接",
+    "manual": "输入地址和配对码",
+    "url": "实例地址",
+    "code": "配对码",
+    "check": "检查实例",
+    "deviceName": "这部手机的名称",
+    "fingerprintTitle": "比较实例密钥",
+    "fingerprintBody": "它必须与您的实例在配对码旁边显示的密钥一致。如果不一致，则说明有其他人在回应：请勿继续。",
+    "confirm": "一致，配对",
+    "pairing": "正在配对…",
+    "cameraDenied": "允许使用摄像头扫描二维码，或者改为粘贴链接。",
+    "errors": {
+      "invalid_link": "这不是 Bragnan 配对链接。",
+      "insecure_url": "地址必须以 https:// 开头。",
+      "unreachable": "实例无响应。请检查地址和您的网络连接。",
+      "not_bragnan": "该地址未以 Bragnan 实例响应。",
+      "wrong_instance": "服务器无法证明它是生成此配对码的实例。未向它发送任何数据。",
+      "code_refused": "配对码被拒绝：可能已过期或已被使用。请生成一个新的。",
+      "rate_limited": "尝试次数过多。请稍等片刻，然后重试。"
+    }
+  },
+  "tabs": {
+    "chat": "助手",
+    "inbox": "收件箱",
+    "tasks": "任务",
+    "files": "文件",
+    "more": "更多"
+  },
+  "chat": {
+    "placeholder": "问任何问题，或告诉我需要做什么…",
+    "send": "发送",
+    "stop": "停止",
+    "newTopic": "新话题",
+    "hello": "你在想什么，{name}？",
+    "working": "正在处理…",
+    "waiting": "等待您的回答",
+    "failed": "操作失败：{error}",
+    "cancelled": "已停止。",
+    "talk": "按住说话",
+    "listening": "正在聆听… 松开以发送",
+    "transcribing": "正在将您的语音转为文字…",
+    "dictate": "使用键盘的麦克风进行语音输入。",
+    "micDenied": "允许使用麦克风与您的助手对话。"
+  },
+  "approval": {
+    "title": "允许：{title}？",
+    "allow": "允许",
+    "deny": "拒绝",
+    "always": "始终允许",
+    "critical": "关键操作每次询问。",
+    "status": {
+      "approved": "已允许",
+      "denied": "已拒绝",
+      "expired": "已过期",
+      "pending": "等待中"
+    }
+  },
+  "inbox": {
+    "approvals": "等待您的答复",
+    "notifications": "通知",
+    "empty": "没有新内容。",
+    "markAll": "全部标记为已读",
+    "openUnread": "{name}, {count, plural, =0 {没有新内容} one {# 条未读} other {# 条未读}}",
+    "unreadItem": "未读：{title}",
+    "markOneHint": "将此消息标记为已读",
+    "markRead": "将此主题标记为已读",
+    "themes": {
+      "approvals": "等待您",
+      "reminders": "提醒",
+      "tasks": "任务",
+      "people": "人员",
+      "files": "文件",
+      "apps": "应用",
+      "system": "管理",
+      "general": "其他"
+    },
+    "delivery": {
+      "label": "这些消息如何送达您",
+      "immediate": "立即",
+      "digest": "每日摘要",
+      "silent": "静默",
+      "digestAt": "每日摘要于 {hour}",
+      "immediateInfo": "每条消息实时到达，在此手机和您的聊天中。静默时段仍然适用。",
+      "digestInfo": "每天在 {hour} 发送一条包含所有新内容的消息，而不是每个事件一条。",
+      "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。",
+      "earlier": "提前一小时",
+      "later": "推迟一小时"
+    }
+  },
+  "tasks": {
+    "add": "添加任务",
+    "placeholder": "买面包",
+    "empty": "没有待办任务。",
+    "due": "截止 {date}",
+    "complete": "将 {title} 标记为已完成",
+    "reopen": "将 {title} 标记为未完成",
+    "showDone": "显示已完成任务",
+    "hideDone": "隐藏已完成任务"
+  },
+  "files": {
+    "upload": "上传",
+    "uploaded": "{name} 已上传。",
+    "empty": "此处没有文件。",
+    "root": "文件",
+    "open": "打开 {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "记忆",
+    "search": "搜索您的记忆",
+    "empty": "未找到任何内容。",
+    "recent": "最近学习的内容",
+    "forget": "忘记",
+    "forgetTitle": "要忘记这个吗？",
+    "forgetBody": "它及其所有版本都将被删除。您的助手将不再使用它。",
+    "forgotten": "已忘记。"
+  },
+  "settings": {
+    "title": "设置",
+    "instances": "实例",
+    "inUse": "使用中",
+    "use": "使用 {name}",
+    "add": "配对另一个实例",
+    "forget": "在此手机上忘记",
+    "forgetBody": "此手机在 {host} 上的会话已结束，其令牌已在此处删除。",
+    "notifications": "通知",
+    "notify": "在此手机上通知我",
+    "pushPrivacy": "通知仅说明发生了某些事情。您可以在应用内直接从您的实例中阅读它们。",
+    "pushUnavailable": "此实例不向手机发送通知。其管理员可以开启此功能。",
+    "pushNoBuild": "此应用版本无法接收通知。",
+    "pushDenied": "在此手机的设置中，Bragnan 的通知已被阻止。",
+    "voice": "语音",
+    "voiceMode": {
+      "system": "此手机的语音",
+      "local": "您实例的语音",
+      "provider": "模型提供商"
+    },
+    "speakReplies": "朗读回复",
+    "about": "Bragnan {version}",
+    "moved": "{host} 现在在 {url} 上响应。其密钥证明它是同一个实例。要使用新地址吗？",
+    "useAddress": "使用新地址",
+    "untrusted": "{host} 上的服务器无法证明它是您的实例。在它能够证明之前，不会向其发送任何内容。",
+    "signedOut": "此手机已从 {host} 注销。请重新配对以继续。"
+  }
+}

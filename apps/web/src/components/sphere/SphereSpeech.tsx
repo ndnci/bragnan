@@ -47,7 +47,7 @@ export function SphereSpeech({ messages, hidden = false }: { messages: Speech[];
               {speech.dismissible && (
                 <CloseButton
                   size="sm"
-                  className="ml-auto"
+                  className="ms-auto"
                   aria-label={t("dismiss")}
                   onClick={() => setDismissed((d) => [...d, speech.id])}
                 />

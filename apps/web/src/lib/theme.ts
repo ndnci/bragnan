@@ -43,7 +43,8 @@ export const theme = createTheme({
     // As tall as the fields and buttons of its size, beside which it stands.
     SegmentedControl: SegmentedControl.extend({
       styles: (_theme, { size }) => ({
-        root: { padding: 2 },
+        // Where a language is too long for the line, the choices go on below instead of being cut.
+        root: { padding: 2, maxWidth: "100%", flexWrap: "wrap" },
         label: {
           display: "flex",
           alignItems: "center",

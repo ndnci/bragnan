@@ -84,7 +84,10 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
             <IconChevronLeft size={16} />
           </ActionIcon>
         </Tooltip>
-        <h3 id="calendar-month" className="m-0 min-w-[10rem] text-center text-sm font-semibold capitalize">
+        <h3
+          id="calendar-month"
+          className="m-0 min-w-[10rem] text-center text-sm font-semibold first-letter:uppercase"
+        >
           {monthLabel}
         </h3>
         <Tooltip label={t("next")}>
@@ -152,7 +155,7 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
                                   type="button"
                                   aria-label={t("automation", { name: e.name, time: e.time, count: e.count })}
                                   onClick={() => openAutomation(e.id)}
-                                  className="flex w-full min-w-0 items-center gap-1 truncate rounded-md bg-[var(--accent)]/15 px-1 text-left text-[11px]"
+                                  className="flex w-full min-w-0 items-center gap-1 truncate rounded-md bg-[var(--accent)]/15 px-1 text-start text-[11px]"
                                 >
                                   <IconRepeat size={11} className="shrink-0" aria-hidden="true" />
                                   <span className="truncate">
@@ -195,7 +198,7 @@ function TaskEntry({ task, tz, onOpen }: { task: Task; tz: string; onOpen: (id: 
     <button
       type="button"
       onClick={() => onOpen(task.id)}
-      className={`block w-full truncate rounded-md border border-line px-1 text-left text-[11px] ${
+      className={`block w-full truncate rounded-md border border-line px-1 text-start text-[11px] ${
         done ? "text-muted line-through" : late ? "text-[var(--mantine-color-red-6)]" : ""
       }`}
     >

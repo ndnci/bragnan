@@ -100,7 +100,7 @@ label.check {
 }
 label.check .small {
   flex-basis: 100%;
-  padding-left: 24px;
+  padding-inline-start: 24px;
 }
 
 input:not([type="checkbox"]),
@@ -205,7 +205,7 @@ blockquote {
   margin: 0 0 0 24px;
   padding: 6px 10px;
   overflow: auto;
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
   background: var(--surface);
   white-space: pre-wrap;
   font-size: 13px;

@@ -71,7 +71,7 @@ export function RecentRequests({ onOpen }: { onOpen: (r: RecentRequest) => void 
                 <li key={r.run_id}>
                   <button
                     type="button"
-                    className="flex w-full flex-col gap-0.5 rounded-lg px-2 py-1.5 text-left hover:bg-surface-2 focus-visible:bg-surface-2"
+                    className="flex w-full flex-col gap-0.5 rounded-lg px-2 py-1.5 text-start hover:bg-surface-2 focus-visible:bg-surface-2"
                     onClick={() => {
                       setOpened(false);
                       setQuery("");

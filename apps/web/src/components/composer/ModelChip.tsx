@@ -37,7 +37,7 @@ export function ModelChip({ active }: { active: NonNullable<Active> }) {
   return (
     <span
       data-testid="model-chip"
-      className={`inline-flex max-w-full items-center gap-1 rounded-full border py-0.5 pl-2.5 pr-1 text-xs ${
+      className={`inline-flex max-w-full items-center gap-1 rounded-full border py-0.5 ps-2.5 pe-1 text-xs ${
         warn ? "border-warn text-warn" : refused ? "border-line text-muted" : "border-accent text-accent"
       }`}
     >

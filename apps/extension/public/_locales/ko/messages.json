@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "페이지, 선택한 내용 또는 스크린샷을 나만의 Bragnan과 공유하세요."
+  },
+  "action": {
+    "message": "내 에이전트와 공유"
+  },
+  "menu": {
+    "message": "내 에이전트와 공유"
+  }
+}

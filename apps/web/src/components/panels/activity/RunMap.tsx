@@ -36,7 +36,7 @@ type StepNode = Node<StepData, "step">;
 function StepBox({ data }: NodeProps<StepNode>) {
   return (
     <div
-      className="flex flex-col gap-1 rounded-xl border bg-surface px-3 py-2 text-left shadow-sm"
+      className="flex flex-col gap-1 rounded-xl border bg-surface px-3 py-2 text-start shadow-sm"
       style={{
         width: NODE_WIDTH,
         borderColor: data.selected ? "var(--accent)" : "var(--line)",
@@ -112,6 +112,8 @@ export function RunMap({
     <div
       className="h-[420px] overflow-hidden rounded-2xl border border-line bg-bg"
       role="group"
+      // Its positions are computed from the left.
+      dir="ltr"
       aria-label={t("canvasLabel")}
     >
       <ReactFlow

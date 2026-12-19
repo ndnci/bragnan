@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Nə isə səhv getdi.",
+    "cancel": "Ləğv et",
+    "close": "Bağla"
+  },
+  "pair": {
+    "title": "Bragnan ilə qoşulun",
+    "intro": "Bragnan-da Parametrlər, Cihazlar, Cihaz qoş, Brauzer genişlənməsi seçin, sonra ünvanı və göstərilən kodu daxil edin.",
+    "url": "Nüsxə ünvanı",
+    "code": "Qoşulma kodu",
+    "deviceName": "Bu brauzerin adı",
+    "check": "Nüsxəni yoxla",
+    "permission": "Brauzeriniz genişlənmənin bu ünvana, və yalnız bu ünvana çatmasına icazə verməyi istəyəcək.",
+    "denied": "Bu ünvana giriş olmadan genişlənmə nüsxənizə çata bilməz.",
+    "fingerprintTitle": "Nüsxə açarını müqayisə edin",
+    "fingerprintBody": "Kodun yanında göstərilən açarla uyğun olmalıdır. Uyğun deyilsə, başqası cavab verir: davam etməyin.",
+    "confirm": "Uyğundur, qoşul",
+    "pairing": "Qoşulur…",
+    "errors": {
+      "invalid_link": "Ünvanı və kodu yoxlayın.",
+      "insecure_url": "Ünvan https:// ilə başlamalıdır.",
+      "unreachable": "Nüsxə cavab vermir. Ünvanı və əlaqənizi yoxlayın.",
+      "not_bragnan": "Bu ünvan Bragnan nüsxəsi kimi cavab vermir.",
+      "wrong_instance": "Server bu kodu yaradan nüsxə olduğunu sübut edə bilmir. Heç nə göndərilmədi.",
+      "code_refused": "Kod rədd edildi: müddəti bitmiş və ya istifadə edilmiş ola bilər. Yenisini yaradın.",
+      "rate_limited": "Çox cəhd etdiniz. Bir az gözləyin, sonra yenidən cəhd edin."
+    },
+    "paired": "Qoşuldu. Paylaşmaq üçün alətlər panelindəki Bragnan düyməsini istifadə edin və ya səhifəyə sağ klikləyin."
+  },
+  "share": {
+    "title": "Bragnan ilə paylaş",
+    "to": "{name}-ə",
+    "what": "Nə göndəriləcək",
+    "address": "Ünvan və başlıq",
+    "selection": "Seçilmiş mətn",
+    "text": "Səhifənin mətni",
+    "screenshot": "Görünən hissənin ekran görüntüsü",
+    "chars": "{count} simvol",
+    "noSelection": "Səhifədə heç nə seçilməyib.",
+    "restricted": "Genişləndirmələr bu səhifəni oxuya bilmir. Siz hələ də onun ünvanını paylaşa bilərsiniz.",
+    "unsupported": "Yalnız veb səhifələr (http və ya https) paylaşıla bilər.",
+    "workspace": "Harada saxlanılsın",
+    "note": "Köməkçiniz bununla nə etməlidir?",
+    "notePlaceholder": "Xülasə et, tarixləri təqvimimə əlavə et…",
+    "ask": "Köməkçimə göndər",
+    "keep": "Yalnız Fayllarda saxla",
+    "sending": "Göndərilir…",
+    "sent": "Göndərildi. Köməkçiniz bunun üzərində işləyir.",
+    "kept": "Fayllarda, “Brauzerdən” qovluğunda saxlanıldı.",
+    "open": "Bragnan-ı aç",
+    "privacy": "Siz seçənə qədər heç nə bu brauzerdən çıxmır. Yalnız bu səhifə oxunur, heç vaxt tarixçəniz və ya kukiləriniz oxunmur."
+  },
+  "settings": {
+    "title": "Nüsxələr",
+    "inUse": "İstifadədə",
+    "use": "İstifadə et",
+    "forget": "Unut",
+    "add": "Başqa bir nüsxəni qoş",
+    "signedOut": "Bu brauzer {host} ünvanından çıxış edib. Davam etmək üçün onu yenidən qoşun.",
+    "moved": "{host} indi {url} ünvanında cavab verir. Onun açarı eyni nüsxə olduğunu sübut edir. Yeni ünvandan istifadə edilsin?",
+    "useAddress": "Yeni ünvandan istifadə et",
+    "untrusted": "{host} ünvanındakı server sizin nüsxəniz olduğunu sübut edə bilmir. Sübut edənə qədər ona heç nə göndərilmir."
+  }
+}

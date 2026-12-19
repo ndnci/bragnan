@@ -48,7 +48,11 @@ export function Attachments({
   const list = useRef<HTMLUListElement>(null);
   const last = items.at(-1)?.key;
   useEffect(() => {
-    list.current?.scrollTo({ left: list.current.scrollWidth });
+    const row = list.current;
+    if (!row) return;
+    // Where lines are read from right to left, a row scrolls towards negative positions.
+    const rtl = getComputedStyle(row).direction === "rtl";
+    row.scrollTo({ left: rtl ? -row.scrollWidth : row.scrollWidth });
   }, [last]);
   const close = () => setRemoving((r) => r && { ...r, open: false });
 
@@ -166,7 +170,7 @@ function Tile({
       )}
       <div className="relative flex items-center justify-end gap-0.5 p-1">
         {!image && (
-          <span className="mr-auto pl-1 text-muted">
+          <span className="me-auto ps-1 text-muted">
             <FileIcon mime={item.file.type || (kind === "text" ? "text/plain" : "")} size={18} />
           </span>
         )}
@@ -215,7 +219,7 @@ function Tile({
         </div>
       )}
       {item.text !== undefined && (
-        <div className="flex items-end justify-between gap-1 pb-1.5 pl-2 pr-1.5">
+        <div className="flex items-end justify-between gap-1 pb-1.5 ps-2 pe-1.5">
           <span className="min-w-0 text-[11px] leading-[1.35]">
             <span className="block truncate text-ink">{item.label}</span>
             <span className="block truncate text-muted">

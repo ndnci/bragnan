@@ -224,7 +224,7 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
       {steps.length > 0 ? (
-        <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[13px]">
+        <ol className="m-0 flex list-decimal flex-col gap-1 ps-5 text-[13px]">
           {steps.map((step) => (
             <li key={step}>{step}</li>
           ))}

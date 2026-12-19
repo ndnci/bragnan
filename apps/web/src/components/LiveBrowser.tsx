@@ -162,7 +162,7 @@ export function LiveBrowser({
         <div className="flex flex-wrap items-center gap-3">
           <p className="m-0 min-w-0 flex-1 text-xs text-muted" aria-live="polite">
             <span className="font-medium text-text">{frame?.title || t("untitled")}</span>
-            {frame?.url && <span className="ml-2 break-all">{frame.url}</span>}
+            {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
           </p>
           {state.data?.open && !ended && (
             <Button

@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "retry": "再試行",
+    "save": "保存",
+    "back": "戻る",
+    "error": "エラーが発生しました。",
+    "offline": "{host}に接続できません。接続を確認してください。",
+    "done": "完了"
+  },
+  "connect": {
+    "title": "この電話をペアリング",
+    "intro": "Bragnanはあなた自身のインスタンスに直接接続し、他のアカウントは不要です。コンピュータのBragnanで、設定、デバイス、デバイスのペアリングを開き、コードをスキャンしてください。",
+    "scan": "コードをスキャン",
+    "scanning": "カメラをコードに向けてください",
+    "paste": "ペアリングリンクを貼り付け",
+    "pasteLabel": "ペアリングリンク",
+    "manual": "アドレスとコードを入力",
+    "url": "インスタンスアドレス",
+    "code": "ペアリングコード",
+    "check": "インスタンスを確認",
+    "deviceName": "この電話の名前",
+    "fingerprintTitle": "インスタンスキーを比較",
+    "fingerprintBody": "インスタンスがコードの横に表示するキーと一致する必要があります。一致しない場合、他の誰かが応答しています：続行しないでください。",
+    "confirm": "一致しました、ペアリング",
+    "pairing": "ペアリング中…",
+    "cameraDenied": "カメラを許可してコードをスキャンするか、代わりにリンクを貼り付けてください。",
+    "errors": {
+      "invalid_link": "これはBragnanのペアリングリンクではありません。",
+      "insecure_url": "アドレスはhttps://で始まる必要があります。",
+      "unreachable": "インスタンスが応答しません。アドレスと接続を確認してください。",
+      "not_bragnan": "このアドレスはBragnanインスタンスとして応答しません。",
+      "wrong_instance": "サーバーはこのコードを作成したインスタンスであることを証明できません。何も送信されませんでした。",
+      "code_refused": "コードが拒否されました：期限切れか使用済みの可能性があります。新しいものを作成してください。",
+      "rate_limited": "試行回数が多すぎます。少し待ってから再試行してください。"
+    }
+  },
+  "tabs": {
+    "chat": "アシスタント",
+    "inbox": "受信箱",
+    "tasks": "タスク",
+    "files": "ファイル",
+    "more": "その他"
+  },
+  "chat": {
+    "placeholder": "何でも質問するか、指示を教えてください…",
+    "send": "送信",
+    "stop": "停止",
+    "newTopic": "新しいトピック",
+    "hello": "{name}さん、何をお考えですか？",
+    "working": "処理中…",
+    "waiting": "あなたの回答を待っています",
+    "failed": "動作しませんでした：{error}",
+    "cancelled": "停止しました。",
+    "talk": "押して話す",
+    "listening": "聞いています… 離して送信",
+    "transcribing": "音声をテキストに変換中…",
+    "dictate": "キーボードのマイクを使って音声入力をしてください。",
+    "micDenied": "マイクを許可してアシスタントと話してください。"
+  },
+  "approval": {
+    "title": "{title}を許可しますか？",
+    "allow": "許可",
+    "deny": "拒否",
+    "always": "常に許可",
+    "critical": "重要な操作は毎回確認します。",
+    "status": {
+      "approved": "許可済み",
+      "denied": "拒否済み",
+      "expired": "期限切れ",
+      "pending": "待機中"
+    }
+  },
+  "inbox": {
+    "approvals": "あなたの回答待ち",
+    "notifications": "通知",
+    "empty": "新しいものはありません。",
+    "markAll": "すべて既読にする",
+    "openUnread": "{name}、{count, plural, =0 {新しいものはありません} one {# 件の未読} other {# 件の未読}}",
+    "unreadItem": "未読: {title}",
+    "markOneHint": "このメッセージを既読にします",
+    "markRead": "この件名を既読にする",
+    "themes": {
+      "approvals": "あなたの回答待ち",
+      "reminders": "リマインダー",
+      "tasks": "タスク",
+      "people": "連絡先",
+      "files": "ファイル",
+      "apps": "アプリ",
+      "system": "管理",
+      "general": "その他"
+    },
+    "delivery": {
+      "label": "これらのメッセージの受信方法",
+      "immediate": "すぐに",
+      "digest": "毎日まとめて",
+      "silent": "通知しない",
+      "digestAt": "毎日 {hour} にまとめて受信",
+      "immediateInfo": "各メッセージは届き次第、この電話とチャットにも届きます。静かな時間帯は適用されます。",
+      "digestInfo": "イベントごとではなく、{hour} に新しいものをすべてまとめた1つのメッセージが届きます。",
+      "silentInfo": "この受信トレイのみに保存されます。この電話、チャット、メールへの通知はありません。",
+      "earlier": "1時間早く",
+      "later": "1時間遅く"
+    }
+  },
+  "tasks": {
+    "add": "タスクを追加",
+    "placeholder": "パンを買う",
+    "empty": "やるべきタスクはありません。",
+    "due": "期限 {date}",
+    "complete": "{title} を完了にする",
+    "reopen": "{title} を未完了に戻す",
+    "showDone": "完了したタスクを表示",
+    "hideDone": "完了したタスクを非表示"
+  },
+  "files": {
+    "upload": "アップロード",
+    "uploaded": "{name} をアップロードしました。",
+    "empty": "ファイルはありません。",
+    "root": "ファイル",
+    "open": "{name} を開く",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "メモリー",
+    "search": "メモリーを検索",
+    "empty": "見つかりませんでした。",
+    "recent": "最近学習した内容",
+    "forget": "忘れる",
+    "forgetTitle": "これを忘れますか？",
+    "forgetBody": "すべてのバージョンとともに削除されます。アシスタントは今後これを使用しません。",
+    "forgotten": "忘れました。"
+  },
+  "settings": {
+    "title": "設定",
+    "instances": "インスタンス",
+    "inUse": "使用中",
+    "use": "{name} を使用",
+    "add": "別のインスタンスとペアリング",
+    "forget": "このスマホで忘れる",
+    "forgetBody": "{host} でのこのスマホのセッションが終了し、トークンはここで削除されます。",
+    "notifications": "通知",
+    "notify": "このスマホに通知する",
+    "pushPrivacy": "通知は何かが起こったことだけを知らせます。アプリ内でインスタンスから直接読むことができます。",
+    "pushUnavailable": "このインスタンスはスマホに通知を送信しません。管理者が有効にできます。",
+    "pushNoBuild": "このアプリのビルドでは通知を受信できません。",
+    "pushDenied": "このスマホの設定で Bragnan の通知がブロックされています。",
+    "voice": "音声",
+    "voiceMode": {
+      "system": "このスマホの音声",
+      "local": "インスタンスの音声",
+      "provider": "モデルプロバイダー"
+    },
+    "speakReplies": "回答を読み上げる",
+    "about": "Bragnan {version}",
+    "moved": "{host} は現在 {url} で応答しています。そのキーは同じインスタンスであることを証明しています。新しいアドレスを使用しますか？",
+    "useAddress": "新しいアドレスを使用する",
+    "untrusted": "{host} のサーバーはあなたのインスタンスであることを証明できません。証明できるまで何も送信されません。",
+    "signedOut": "このスマホは {host} からサインアウトされました。続行するには再度ペアリングしてください。"
+  }
+}

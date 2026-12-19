@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Jotain meni pieleen.",
+    "cancel": "Peruuta",
+    "close": "Sulje"
+  },
+  "pair": {
+    "title": "Yhdistä Bragnaniisi",
+    "intro": "Avaa Bragnanissa Asetukset, Laitteet, Yhdistä laite, valitse Selainlaajennus, ja syötä osoite ja koodi, jonka se näyttää.",
+    "url": "Instanssin osoite",
+    "code": "Yhdistämiskoodi",
+    "deviceName": "Tämän selaimen nimi",
+    "check": "Tarkista instanssi",
+    "permission": "Selaimesi pyytää lupaa antaa laajennuksen käyttää tätä osoitetta, ja vain tätä.",
+    "denied": "Ilman pääsyä tähän osoitteeseen laajennus ei voi tavoittaa instanssiasi.",
+    "fingerprintTitle": "Vertaa instanssin avainta",
+    "fingerprintBody": "Sen on vastattava koodin vieressä näkyvää avainta. Jos se ei vastaa, joku muu vastaa: älä jatka.",
+    "confirm": "Se vastaa, yhdistä",
+    "pairing": "Yhdistetään…",
+    "errors": {
+      "invalid_link": "Tarkista osoite ja koodi.",
+      "insecure_url": "Osoitteen on alettava https://.",
+      "unreachable": "Instanssi ei vastaa. Tarkista osoite ja yhteytesi.",
+      "not_bragnan": "Tämä osoite ei vastaa Bragnan-instanssina.",
+      "wrong_instance": "Palvelin ei voi todistaa olevansa se instanssi, joka loi tämän koodin. Sille ei lähetetty mitään.",
+      "code_refused": "Koodi hylättiin: se on saattanut vanhentua tai olla jo käytetty. Tee uusi.",
+      "rate_limited": "Liian monta yritystä. Odota hetki ja yritä uudelleen."
+    },
+    "paired": "Yhdistetty. Käytä Bragnan-painiketta työkalurivillä tai napsauta hiiren kakkospainikkeella sivua jakaaksesi sen."
+  },
+  "share": {
+    "title": "Jaa Bragnanin kanssa",
+    "to": "Vastaanottajalle {name}",
+    "what": "Mitä lähetetään",
+    "address": "Osoite ja otsikko",
+    "selection": "Valittu teksti",
+    "text": "Sivun teksti",
+    "screenshot": "Kuvakaappaus näkyvästä osasta",
+    "chars": "{count} merkkiä",
+    "noSelection": "Sivulla ei ole valittu mitään.",
+    "restricted": "Laajennukset eivät voi lukea tätä sivua. Voit kuitenkin jakaa sen osoitteen.",
+    "unsupported": "Vain verkkosivuja (http tai https) voidaan jakaa.",
+    "workspace": "Säilytä kohteessa",
+    "note": "Mitä avustajasi pitäisi tehdä sillä?",
+    "notePlaceholder": "Tee siitä yhteenveto, lisää päivämäärät kalenteriini…",
+    "ask": "Lähetä avustajalleni",
+    "keep": "Säilytä se vain Tiedostot-kansiossa",
+    "sending": "Lähetetään…",
+    "sent": "Lähetetty. Avustajasi työskentelee sen parissa.",
+    "kept": "Säilytetty Tiedostot-kansiossa, kansiossa “Selaimesta”.",
+    "open": "Avaa Bragnan",
+    "privacy": "Mikään ei poistu tästä selaimesta ennen kuin valitset. Vain tämä sivu luetaan, ei koskaan historiaasi tai evästeitäsi."
+  },
+  "settings": {
+    "title": "Instanssit",
+    "inUse": "Käytössä",
+    "use": "Käytä",
+    "forget": "Unohda",
+    "add": "Yhdistä toinen instanssi",
+    "signedOut": "Tämä selain kirjattiin ulos {host}-palvelusta. Yhdistä se uudelleen jatkaaksesi.",
+    "moved": "{host} vastaa nyt osoitteessa {url}. Sen avain todistaa, että se on sama instanssi. Käytä uutta osoitetta?",
+    "useAddress": "Käytä uutta osoitetta",
+    "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään ennen kuin se voi."
+  }
+}

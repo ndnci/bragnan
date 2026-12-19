@@ -283,7 +283,7 @@ function NodeButton({ node, note, onClick }: { node: Node; note: string; onClick
       type="button"
       onClick={onClick}
       aria-label={t("graph.explore", { name: node.label })}
-      className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left text-sm hover:bg-surface focus-visible:bg-surface"
+      className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-start text-sm hover:bg-surface focus-visible:bg-surface"
     >
       <span
         className="inline-block h-2 w-2 shrink-0 rounded-full"

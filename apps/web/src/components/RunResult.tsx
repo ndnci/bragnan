@@ -141,7 +141,7 @@ export function RunResult({
       {narrow ? speech : beside && speech && createPortal(speech, beside)}
       <section
         aria-label={t("request")}
-        className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-left"
+        className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
       >
         <p className="m-0 line-clamp-2 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
           <span className="sr-only">{t("you")}: </span>

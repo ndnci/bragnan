@@ -1552,8 +1552,12 @@ host_timezone() {
 }
 
 host_locale() {
-  case "${LC_ALL:-${LANG:-}}" in
-    fr*) echo fr ;; de*) echo de ;; es*) echo es ;; it*) echo it ;; *) echo en ;;
+  local code="${LC_ALL:-${LANG:-}}"
+  code="${code%%[_.@]*}"
+  case "$code" in
+    fr|es|it|de|nl|pt|sv|da|nb|fi|zh|ja|ko|ar|hi|az|hy|ka|tr|ru|uk) printf '%s' "$code" ;;
+    no|nn) printf 'nb' ;;
+    *) printf 'en' ;;
   esac
 }
 

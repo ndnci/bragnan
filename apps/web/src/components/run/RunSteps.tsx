@@ -121,6 +121,9 @@ export function useStageWords(): (stage: Stage) => { title: string; about: strin
   };
 }
 
+/** The side a row scrolls to: positions are negative where lines are read from right to left. */
+const side = (row: HTMLElement) => (getComputedStyle(row).direction === "rtl" ? -1 : 1);
+
 /** How long the steps stay where the person moved them before they follow the request again. */
 const HANDS_OFF = 8000;
 
@@ -145,7 +148,7 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     const look = () => {
       const width = el.firstElementChild?.clientWidth ?? 0;
       if (!width) return;
-      const before = Math.round(el.scrollLeft / width);
+      const before = Math.round(Math.abs(el.scrollLeft) / width);
       const after = Math.max(0, stages.length - before - Math.round(el.clientWidth / width));
       setHidden((h) => (h.before === before && h.after === after ? h : { before, after }));
     };
@@ -163,7 +166,7 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     const el = row.current;
     const item = el?.children[index] as HTMLElement | undefined;
     if (!el || !item) return;
-    el.scrollTo({ left: item.offsetLeft, behavior: still ? "instant" : "smooth" });
+    el.scrollTo({ left: side(el) * index * item.clientWidth, behavior: still ? "instant" : "smooth" });
   };
 
   const overflows = hidden.before + hidden.after > 0;
@@ -176,8 +179,8 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     if (!el || !item || Date.now() - touched.current < HANDS_OFF || el.contains(document.activeElement))
       return;
     const fit = Math.round(el.clientWidth / item.clientWidth);
-    const first = el.children[Math.max(0, at - Math.floor(fit / 2))] as HTMLElement;
-    el.scrollTo({ left: first.offsetLeft, behavior: still ? "instant" : "smooth" });
+    const first = Math.max(0, at - Math.floor(fit / 2));
+    el.scrollTo({ left: side(el) * first * item.clientWidth, behavior: still ? "instant" : "smooth" });
   }, [at, stages.length, overflows, still]);
 
   const hold = () => (touched.current = Date.now());

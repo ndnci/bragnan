@@ -57,7 +57,7 @@ function Card({ task, column, onOpen }: { task: Task; column: Column; onOpen: (i
   const move = (status: Column) => update.mutate({ id: task.id, status }, { onError: notify.error });
   return (
     <li className="flex flex-col gap-2 rounded-xl bg-surface px-3 py-2">
-      <button type="button" className="cursor-pointer text-left" onClick={() => onOpen(task.id)}>
+      <button type="button" className="cursor-pointer text-start" onClick={() => onOpen(task.id)}>
         <span className="block text-sm">{task.title}</span>
         <TaskMeta task={task} />
       </button>

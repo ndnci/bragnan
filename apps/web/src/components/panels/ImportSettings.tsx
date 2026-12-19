@@ -277,7 +277,7 @@ function PreviewCard({ item }: { item: AgentImport }) {
                 />
                 {s.provider && chosen[s.id] && (
                   <Switch
-                    className="ml-8"
+                    className="ms-8"
                     size="xs"
                     checked={chosen[s.id]?.as_provider ?? false}
                     onChange={(e) => {
@@ -288,7 +288,7 @@ function PreviewCard({ item }: { item: AgentImport }) {
                   />
                 )}
                 {s.channel && (
-                  <small className="ml-8 text-[11px] text-muted">
+                  <small className="ms-8 text-[11px] text-muted">
                     {t("preview.channel", { channel: t(`channels.${s.channel}`) })}
                   </small>
                 )}
@@ -455,7 +455,7 @@ function ReportCard({ item }: { item: AgentImport }) {
           {t("report.failed")}
         </Alert>
       ) : (
-        <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-[13px]">
+        <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px]">
           {lines.map((l) => (
             <li key={l}>{l}</li>
           ))}
@@ -564,7 +564,7 @@ function DigestCard({ item }: { item: AgentImport }) {
       )}
       {r && (
         <>
-          <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-[13px]">
+          <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px]">
             <li>{t("learned", { count: r.memories })}</li>
             {r.updated > 0 && <li>{t("updated", { count: r.updated })}</li>}
             {r.conflicts > 0 && <li>{t("conflicts", { count: r.conflicts })}</li>}

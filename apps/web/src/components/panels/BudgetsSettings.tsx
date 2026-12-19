@@ -162,7 +162,7 @@ function Budgets({ everyone = false }: { everyone?: boolean }) {
                     </InfoBadge>
                   )}
                   {b.editable && (everyone || b.scope !== "instance") && (
-                    <div className="ml-auto flex items-center gap-2">
+                    <div className="ms-auto flex items-center gap-2">
                       <Switch
                         size="xs"
                         label={t("hardStop")}
@@ -402,30 +402,30 @@ function UsageTable() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-xs" data-testid="usage-table">
               <thead>
-                <tr className="text-left text-muted">
-                  <th className="py-1.5 pr-3 font-medium">{t("day")}</th>
-                  <th className="py-1.5 pr-3 font-medium">{t("model")}</th>
-                  <th className="py-1.5 pr-3 text-right font-medium">{t("calls")}</th>
-                  <th className="py-1.5 pr-3 text-right font-medium">{t("tokens")}</th>
-                  <th className="py-1.5 text-right font-medium">{t("cost")}</th>
+                <tr className="text-start text-muted">
+                  <th className="py-1.5 pe-3 font-medium">{t("day")}</th>
+                  <th className="py-1.5 pe-3 font-medium">{t("model")}</th>
+                  <th className="py-1.5 pe-3 text-end font-medium">{t("calls")}</th>
+                  <th className="py-1.5 pe-3 text-end font-medium">{t("tokens")}</th>
+                  <th className="py-1.5 text-end font-medium">{t("cost")}</th>
                 </tr>
               </thead>
               <tbody>
                 {usage.data.map((r) => (
                   <tr key={`${r.day}-${r.model}`} className="border-t border-line">
-                    <td className="py-1.5 pr-3 whitespace-nowrap">
+                    <td className="py-1.5 pe-3 whitespace-nowrap">
                       {format.dateTime(new Date(`${r.day}T00:00:00Z`), {
                         day: "numeric",
                         month: "short",
                         timeZone: "UTC",
                       })}
                     </td>
-                    <td className="max-w-[180px] truncate py-1.5 pr-3">{r.model}</td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">{format.number(r.calls)}</td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">
+                    <td className="max-w-[180px] truncate py-1.5 pe-3">{r.model}</td>
+                    <td className="py-1.5 pe-3 text-end tabular-nums">{format.number(r.calls)}</td>
+                    <td className="py-1.5 pe-3 text-end tabular-nums">
                       {format.number(r.tokens_in + r.tokens_out)}
                     </td>
-                    <td className="py-1.5 text-right tabular-nums">
+                    <td className="py-1.5 text-end tabular-nums">
                       {r.unpriced_calls === r.calls ? t("unknown") : formatMoney(format, r.cost_micros, cur)}
                     </td>
                   </tr>
@@ -520,7 +520,7 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
               {provider(p.provider_id)?.shared === everyone && (
                 <Tooltip label={t("delete", { model: p.model })}>
                   <ActionIcon
-                    className="ml-auto"
+                    className="ms-auto"
                     variant="subtle"
                     color="gray"
                     aria-label={t("delete", { model: p.model })}

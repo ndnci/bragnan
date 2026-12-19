@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "ページ、選択範囲、スクリーンショットを自分の Bragnan と共有します。"
+  },
+  "action": {
+    "message": "自分のエージェントと共有"
+  },
+  "menu": {
+    "message": "自分のエージェントと共有"
+  }
+}

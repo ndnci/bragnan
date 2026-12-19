@@ -1,0 +1,161 @@
+{
+  "common": {
+    "cancel": "Avbryt",
+    "retry": "Prøv igjen",
+    "save": "Lagre",
+    "back": "Tilbake",
+    "error": "Noe gikk galt.",
+    "offline": "Kan ikke nå {host}. Sjekk tilkoblingen din.",
+    "done": "Ferdig"
+  },
+  "connect": {
+    "title": "Koble til denne telefonen",
+    "intro": "Bragnan kobles direkte til din egen instans, uten konto andre steder. I Bragnan på datamaskinen, åpne Innstillinger, Enheter, Koble til en enhet, og skann deretter koden.",
+    "scan": "Skann koden",
+    "scanning": "Pek kameraet mot koden",
+    "paste": "Lim inn en paringslenke",
+    "pasteLabel": "Paringslenke",
+    "manual": "Skriv inn adressen og koden",
+    "url": "Instansadresse",
+    "code": "Paringskode",
+    "check": "Sjekk instansen",
+    "deviceName": "Navn på denne telefonen",
+    "fingerprintTitle": "Sammenlign instansnøkkelen",
+    "fingerprintBody": "Den må samsvare med nøkkelen instansen din viser ved siden av koden. Hvis den ikke gjør det, svarer noen andre: ikke fortsett.",
+    "confirm": "Den stemmer, koble til",
+    "pairing": "Kobler til…",
+    "cameraDenied": "Tillat kameraet for å skanne koden, eller lim inn lenken i stedet.",
+    "errors": {
+      "invalid_link": "Dette er ikke en Bragnan-paringslenke.",
+      "insecure_url": "Adressen må starte med https://.",
+      "unreachable": "Instansen svarer ikke. Sjekk adressen og tilkoblingen din.",
+      "not_bragnan": "Denne adressen svarer ikke som en Bragnan-instans.",
+      "wrong_instance": "Serveren kan ikke bevise at det er instansen som laget denne koden. Ingenting ble sendt til den.",
+      "code_refused": "Koden ble avvist: den kan ha utløpt eller blitt brukt. Lag en ny.",
+      "rate_limited": "For mange forsøk. Vent litt, og prøv igjen."
+    }
+  },
+  "tabs": {
+    "chat": "Assistent",
+    "inbox": "Innboks",
+    "tasks": "Oppgaver",
+    "files": "Filer",
+    "more": "Mer"
+  },
+  "chat": {
+    "placeholder": "Spør om hva som helst, eller fortell meg hva jeg skal gjøre…",
+    "send": "Send",
+    "stop": "Stopp",
+    "newTopic": "Nytt emne",
+    "hello": "Hva tenker du på, {name}?",
+    "working": "Jobber…",
+    "waiting": "Venter på svaret ditt",
+    "failed": "Det fungerte ikke: {error}",
+    "cancelled": "Stoppet.",
+    "talk": "Hold for å snakke",
+    "listening": "Lytter… slipp for å sende",
+    "transcribing": "Gjør stemmen din om til tekst…",
+    "dictate": "Bruk tastaturets mikrofon for å diktere.",
+    "micDenied": "Tillat mikrofonen for å snakke med assistenten din."
+  },
+  "approval": {
+    "title": "Tillat: {title}?",
+    "allow": "Tillat",
+    "deny": "Avslå",
+    "always": "Tillat alltid",
+    "critical": "Kritiske handlinger spør hver gang.",
+    "status": {
+      "approved": "Tillatt",
+      "denied": "Avslått",
+      "expired": "Utløpt",
+      "pending": "Venter"
+    }
+  },
+  "inbox": {
+    "approvals": "Venter på svar",
+    "notifications": "Varsler",
+    "empty": "Ingenting nytt.",
+    "markAll": "Merk alle som lest",
+    "openUnread": "{name}, {count, plural, =0 {ingenting nytt} one {# ulest} other {# uleste}}",
+    "unreadItem": "Ulest: {title}",
+    "markOneHint": "Merk denne meldingen som lest",
+    "markRead": "Merk dette emnet som lest",
+    "themes": {
+      "approvals": "Venter på deg",
+      "reminders": "Påminnelser",
+      "tasks": "Oppgaver",
+      "people": "Personer",
+      "files": "Filer",
+      "apps": "Apper",
+      "system": "Administrasjon",
+      "general": "Annet"
+    },
+    "delivery": {
+      "label": "Hvordan disse meldingene når deg",
+      "immediate": "Umiddelbart",
+      "digest": "Daglig sammendrag",
+      "silent": "Stille",
+      "digestAt": "Daglig sammendrag kl. {hour}",
+      "immediateInfo": "Hver melding kommer når den kommer, på denne telefonen og i chattene dine. Stille tid gjelder fortsatt.",
+      "digestInfo": "Én melding om dagen kl. {hour} med alt nytt, i stedet for én per hendelse.",
+      "silentInfo": "Bare i denne innboksen: ingen varsling på denne telefonen, chattene dine eller e-post.",
+      "earlier": "Én time tidligere",
+      "later": "Én time senere"
+    }
+  },
+  "tasks": {
+    "add": "Legg til en oppgave",
+    "placeholder": "Kjøp brød",
+    "empty": "Ingen oppgave å gjøre.",
+    "due": "Forfaller {date}",
+    "complete": "Merk {title} som fullført",
+    "reopen": "Merk {title} som ikke fullført",
+    "showDone": "Vis fullførte oppgaver",
+    "hideDone": "Skjul fullførte oppgaver"
+  },
+  "files": {
+    "upload": "Last opp",
+    "uploaded": "{name} lastet opp.",
+    "empty": "Ingen filer her.",
+    "root": "Filer",
+    "open": "Åpne {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Minne",
+    "search": "Søk i minnet ditt",
+    "empty": "Ingenting funnet.",
+    "recent": "Nylig lært",
+    "forget": "Glem",
+    "forgetTitle": "Glem dette?",
+    "forgetBody": "Det slettes med alle versjonene. Assistenten din vil ikke bruke det igjen.",
+    "forgotten": "Glemt."
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "instances": "Instanser",
+    "inUse": "I bruk",
+    "use": "Bruk {name}",
+    "add": "Koble til en annen instans",
+    "forget": "Glem på denne telefonen",
+    "forgetBody": "Telefonens økt på {host} avsluttes og tokenene slettes her.",
+    "notifications": "Varsler",
+    "notify": "Varsle meg på denne telefonen",
+    "pushPrivacy": "Varsler sier bare at noe har skjedd. Du leser dem i appen, direkte fra instansen din.",
+    "pushUnavailable": "Denne instansen sender ikke varsler til telefoner. Administrator kan slå dem på.",
+    "pushNoBuild": "Denne versjonen av appen kan ikke motta varsler.",
+    "pushDenied": "Varsler er blokkert for Bragnan i telefonens innstillinger.",
+    "voice": "Stemme",
+    "voiceMode": {
+      "system": "Telefonens tale",
+      "local": "Instansens stemme",
+      "provider": "En modellleverandør"
+    },
+    "speakReplies": "Les svar høyt",
+    "about": "Bragnan {version}",
+    "moved": "{host} svarer nå på {url}. Nøkkelen beviser at det er samme instans. Bruk den nye adressen?",
+    "useAddress": "Bruk den nye adressen",
+    "untrusted": "Serveren på {host} kan ikke bevise at det er instansen din. Ingenting sendes til den før den kan.",
+    "signedOut": "Denne telefonen ble logget ut av {host}. Koble til på nytt for å fortsette."
+  }
+}

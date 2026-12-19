@@ -130,7 +130,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       // A section loads (and refreshes) when it is shown, not every section when the panel opens.
       keepMounted={false}
       orientation={narrow ? "horizontal" : "vertical"}
-      classNames={{ panel: narrow ? "pt-4" : "min-w-0 pl-5" }}
+      classNames={{ panel: narrow ? "pt-4" : "min-w-0 ps-5" }}
       styles={
         narrow
           ? undefined
@@ -147,7 +147,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         className={
           narrow
             ? "flex-nowrap overflow-x-auto pb-1"
-            : "sticky top-0 shrink-0 self-start border-r border-line pr-4"
+            : "sticky top-0 shrink-0 self-start border-e border-line pe-4"
         }
       >
         {tabs.map(({ id, icon: Icon, group }, i) => (

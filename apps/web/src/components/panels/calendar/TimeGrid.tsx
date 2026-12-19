@@ -65,7 +65,7 @@ export function TimeGrid({
             return (
               <div
                 key={day}
-                className="min-w-0 border-l border-line p-1"
+                className="min-w-0 border-s border-line p-1"
                 aria-current={day === today ? "date" : undefined}
               >
                 <div className="flex items-baseline gap-1 px-1 text-[11px] text-muted">
@@ -98,8 +98,8 @@ export function TimeGrid({
           <div className="relative grid" style={{ ...grid, height: 24 * HOUR }}>
             <div aria-hidden="true">
               {hours.map((h) => (
-                <div key={h} className="relative text-right text-[10px] text-muted" style={{ height: HOUR }}>
-                  {h > 0 && <span className="absolute -top-[7px] right-1.5">{hourLabel(h)}</span>}
+                <div key={h} className="relative text-end text-[10px] text-muted" style={{ height: HOUR }}>
+                  {h > 0 && <span className="absolute -top-[7px] end-1.5">{hourLabel(h)}</span>}
                 </div>
               ))}
             </div>
@@ -111,7 +111,7 @@ export function TimeGrid({
                   ? (Number(now.time.slice(0, 2)) * 60 + Number(now.time.slice(3))) * (HOUR / 60)
                   : null;
               return (
-                <div key={day} className="relative border-l border-line">
+                <div key={day} className="relative border-s border-line">
                   {/* A click on an empty hour starts an event there; the New button does it by keyboard. */}
                   {hours.map((h) => (
                     <div
@@ -143,7 +143,7 @@ export function TimeGrid({
                           style={{
                             top: (p.top * HOUR) / 60,
                             height: ((p.bottom - p.top) * HOUR) / 60,
-                            left: `${(p.column * 100) / p.columns}%`,
+                            insetInlineStart: `${(p.column * 100) / p.columns}%`,
                             width: `${100 / p.columns}%`,
                           }}
                         >
@@ -151,7 +151,7 @@ export function TimeGrid({
                             type="button"
                             onClick={() => onOpen(p.item)}
                             aria-label={t("eventFromTo", { title: p.item.title, start, end })}
-                            className={`flex h-full w-full min-w-0 flex-col overflow-hidden rounded-md px-1.5 py-0.5 text-left text-[11px] leading-tight hover:brightness-110 ${
+                            className={`flex h-full w-full min-w-0 flex-col overflow-hidden rounded-md px-1.5 py-0.5 text-start text-[11px] leading-tight hover:brightness-110 ${
                               p.item.tentative ? "border border-dashed" : ""
                             }`}
                             style={{

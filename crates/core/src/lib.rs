@@ -6,6 +6,7 @@ pub mod error;
 pub mod hostname;
 pub mod ids;
 pub mod isolation;
+pub mod locale;
 pub mod platform;
 pub mod redact;
 pub mod telemetry;

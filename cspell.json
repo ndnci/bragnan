@@ -80,7 +80,8 @@
     "docs/fr/**",
     "apps/extension/public/_locales/!(en)/**",
     "crates/evals/src/corpus.rs",
-    "crates/notify/src/text.rs",
+    "crates/notify/messages/!(en).json",
+    "crates/memory/src/lang.rs",
     "examples/apps/*/app/manifest.json",
     "examples/apps/*/manifest.json",
     "runtimes/python/vendor/**"

@@ -142,7 +142,8 @@ enum AdminAction {
         /// Their name, as shown in the app
         #[arg(long)]
         name: String,
-        /// Language of the interface: en, fr, de, es or it
+        /// Language of the interface, by its code (en, fr, es, it, de, nl, pt, sv, da, nb, fi, zh, ja,
+        /// ko, ar, hi, az, hy, ka, tr, ru, uk)
         #[arg(long, default_value = "en")]
         locale: String,
         /// Time zone (IANA name, e.g. Europe/Paris)

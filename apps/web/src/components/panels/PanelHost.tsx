@@ -63,7 +63,11 @@ export function PanelHost() {
       size={980}
       className="panel-modal"
       centered
-      closeButtonProps={{ "aria-label": t("common.close") }}
+      closeButtonProps={{
+        "aria-label": t("common.close"),
+        // Else the badge beside the name takes the focus, and its explanation covers the tabs.
+        ...{ "data-autofocus": true },
+      }}
       title={
         panel && (
           <div className="flex items-center gap-3">
