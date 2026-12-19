@@ -161,12 +161,16 @@ async fn server() -> String {
                 let answer = |status: u16, text: &str| {
                     Response::builder().status(status).body(Body::from(text.to_string())).unwrap()
                 };
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                // Listed, but gone: said before the key is read, as NVIDIA does.
+                if v["model"] == "lab/anywhere" {
+                    return answer(404, "404 page not found");
+                }
                 if !has(&h, "authorization", &format!("Bearer {KEY}")) {
                     return answer(401, "Invalid credential");
                 }
-                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
                 if v["messages"].as_array().unwrap().is_empty() {
-                    assert_eq!(v["model"], "lab/anywhere");
+                    assert_eq!(v["model"], "lab/chats");
                     return answer(400, "At least one message is required");
                 }
                 match h.get("x-opencode-session").and_then(|v| v.to_str().ok()) {

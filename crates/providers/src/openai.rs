@@ -88,6 +88,9 @@ fn user_content(parts: &[&Part]) -> Value {
     )
 }
 
+/// How many listed models are asked, at most, to find one that says whether a key is right.
+const KEY_TEST_MODELS: usize = 6;
+
 /// Qwen models whose cache OpenRouter only uses when asked (its other models cache by themselves).
 const OPENROUTER_QWEN: [&str; 5] = [
     "qwen3-max",
@@ -395,31 +398,29 @@ impl ChatProvider for OpenAiCompatible {
             if self.kind.key_test() == KeyTest::Models {
                 return Ok(models);
             }
-            // A real model: some gateways look for it before they read the key.
-            let model = models.first().map_or("none", |m| m.id.as_str());
-            let empty = json!({ "model": model, "messages": [], "max_tokens": 1 });
-            let answer = http::post_json(
-                &self.endpoint,
-                "chat/completions",
-                self.headers()?,
-                &empty,
-                &self.key,
-                SHORT_TIMEOUT,
-            )
-            .await;
-            match answer {
-                // It read the key, then missed the message.
-                Ok(_) => Ok(models),
-                Err(e)
-                    if matches!(
-                        e.kind,
-                        ErrorKind::BadRequest | ErrorKind::ModelNotFound | ErrorKind::RateLimited
-                    ) =>
-                {
-                    Ok(models)
+            // Real models: some gateways look for the model before they read the key, and list some they
+            // no longer have. "Not found" says nothing about the key, so the next one is asked.
+            let ids = models.iter().map(|m| m.id.as_str()).take(KEY_TEST_MODELS);
+            for model in ids {
+                let empty = json!({ "model": model, "messages": [], "max_tokens": 1 });
+                let answer = http::post_json(
+                    &self.endpoint,
+                    "chat/completions",
+                    self.headers()?,
+                    &empty,
+                    &self.key,
+                    SHORT_TIMEOUT,
+                )
+                .await;
+                match answer {
+                    Err(e) if e.kind == ErrorKind::ModelNotFound => {}
+                    // It read the key, then missed the message.
+                    Err(e) if matches!(e.kind, ErrorKind::BadRequest | ErrorKind::RateLimited) => break,
+                    Err(e) => return Err(e),
+                    Ok(_) => break,
                 }
-                Err(e) => Err(e),
             }
+            Ok(models)
         })
     }
 
