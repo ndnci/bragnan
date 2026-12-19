@@ -4,7 +4,7 @@
 use std::net::SocketAddr;
 
 use anyhow::Context;
-use bragnan_api::{AppState, router};
+use bragnan_api::{AppState, live::Live};
 use bragnan_core::config::{Config, Mode};
 use bragnan_db::Db;
 use bragnan_identity::bootstrap::{self, BootstrapState};
@@ -35,6 +35,15 @@ async fn main() -> anyhow::Result<()> {
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
+    // With the settings an administrator saved in the app (ADR-0083).
+    let saved = bragnan_settings::version(db.system())
+        .await
+        .map_err(|e| anyhow::anyhow!(e.message))?;
+    let cfg = bragnan_settings::Environment::default()
+        .load(db.system(), &envelope)
+        .await
+        .map_err(|e| anyhow::anyhow!(e.message))
+        .context("the saved settings could not be read")?;
     let state = AppState::new(cfg, db, envelope);
     // The model provider the host supplies, if any (ADR-0050). A failure here must not keep the
     // instance down: people can still add their own provider.
@@ -81,11 +90,17 @@ async fn main() -> anyhow::Result<()> {
             }
         });
     }
-    let app = router(state);
-    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
-        .with_graceful_shutdown(shutdown_signal())
-        .await
-        .context("server error")?;
+    let live = Live::new(state);
+    let stop = tokio_util::sync::CancellationToken::new();
+    tokio::spawn(live.clone().follow(saved, stop.clone()));
+    axum::serve(
+        listener,
+        live.service().into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await
+    .context("server error")?;
+    stop.cancel();
     tracing::info!("bragnan-api stopped");
     Ok(())
 }

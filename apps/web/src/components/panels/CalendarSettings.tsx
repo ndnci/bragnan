@@ -31,6 +31,7 @@ import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { colorOf } from "./calendar/layout";
+import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 
@@ -117,22 +118,13 @@ export function CalendarSettings() {
         }
       >
         {notSetUp.length > 0 && (
-          <p
-            className="m-0 rounded-xl border border-line p-3 text-xs text-muted [overflow-wrap:anywhere]"
+          <div
+            className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 text-xs text-muted"
             role="note"
           >
-            {admin
-              ? t("adminSetUp", {
-                  variables: notSetUp
-                    .map(
-                      (p) =>
-                        `BRAGNAN_OAUTH_${p.toUpperCase()}_CLIENT_ID, BRAGNAN_OAUTH_${p.toUpperCase()}_CLIENT_SECRET_FILE`,
-                    )
-                    .join(", "),
-                  page: "docs/operations/calendars.md",
-                })
-              : t("askAdmin")}
-          </p>
+            <p className="m-0 min-w-0 flex-[1_1_240px]">{t(admin ? "adminSetUp" : "askAdmin")}</p>
+            <OpenOption section="services" />
+          </div>
         )}
         {isLoading ? (
           <ListSkeleton rows={2} />

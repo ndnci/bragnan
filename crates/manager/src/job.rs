@@ -145,11 +145,10 @@ fn run_args(me: &serde_json::Value, name: &str, id: Uuid, env: &[&str]) -> Resul
 }
 
 /// What a job's container gets from this service's environment.
-const JOB_ENV: [&str; 5] = [
+const JOB_ENV: [&str; 4] = [
     "BRAGNAN_MANAGER_DIR",
     "BRAGNAN_UPDATE_MANIFEST_URL",
     "BRAGNAN_UPDATE_PUBLIC_KEY",
-    "BRAGNAN_UPDATE_CHANNEL",
     "RUST_LOG",
 ];
 
@@ -256,7 +255,12 @@ async fn update(
 ) -> Result<(), String> {
     job.step = Step::Verifying;
     save(install, job).await?;
-    let updates = updates.ok_or("update checks are not set up")?;
+    // The channel is chosen in the app, which offered this version: here a version of the signed
+    // list is enough, whatever its channel.
+    let updates = &UpdateConfig {
+        channel: "beta".into(),
+        ..updates.ok_or("update checks are not set up")?.clone()
+    };
     let running = install.setting("BRAGNAN_VERSION").unwrap_or_default();
     // An install on `latest` or `edge` runs the version of this very image.
     let running = semver::Version::parse(&running)

@@ -27,6 +27,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { OpenOption } from "../OptionsSettings";
 import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
 import { Select } from "../../Select";
@@ -355,6 +356,7 @@ export function ImportLive({
       <p className="m-0 text-xs text-muted">
         {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
       </p>
+      <OpenOption section="network" allow />
       {result && (
         <p className="m-0 text-sm text-ink">
           {tl("found", { count: items.length })}

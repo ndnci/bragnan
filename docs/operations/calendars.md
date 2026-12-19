@@ -18,9 +18,10 @@ Each sign-in asks only for what it needs. A calendar account is its own connecti
 calendar permissions below and nothing for mail; a person who also signed in for email is
 offered the same account (`login_hint`), and Disconnecting one leaves the other.
 
-Set the variables for **both the API and the worker** (the worker syncs), then restart them.
-Until a provider's client ID is set, its button is shown, off, with the reason; administrators
-also see which variables to set.
+Enter the client ID and the secret in **Administration → Connected services**: they are used at
+once. Or set the variables below for **both the API and the worker**, then restart them: they win
+over the app ([Settings](settings.md)). Until then, the provider's button is shown, off, with the
+reason, and administrators have a button to set it up.
 
 ### Google
 
@@ -69,7 +70,8 @@ Nextcloud), a user name and an app password; Bragnan checks them and finds the c
 Every request goes through the egress guard: addresses on private networks, the loopback and
 cloud metadata are refused, and a CalDAV server may not send the password to another host over
 plain HTTP. To allow a calendar server on your own network (a Nextcloud on the LAN, a Radicale on
-the same machine), list its origin:
+the same machine), list its origin in **Administration → Network and trust**, one per line, or on the
+server:
 
 ```
 # scheme://host:port, comma-separated. Plain http:// is accepted only for these.

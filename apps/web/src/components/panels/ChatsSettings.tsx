@@ -21,6 +21,7 @@ import {
   type Chats,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Channel = "telegram" | "whatsapp";
@@ -38,7 +39,10 @@ export function ChatsSettings() {
       {!chats.data ? (
         <ListSkeleton rows={2} />
       ) : available.length === 0 ? (
-        <Empty>{t("none")}</Empty>
+        <>
+          <Empty>{t("none")}</Empty>
+          <OpenOption section="chatApps" />
+        </>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {available.map((c) => (

@@ -387,19 +387,7 @@ pub async fn make_main(
     if state.manager.is_none() && state.cfg.platform.is_none() {
         return Err(manual().into());
     }
-    let (recent, _) = crate::routes::server::sign_in(&state, &ctx).await?;
-    if !recent {
-        if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
-            return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
-        }
-        let password = req
-            .password
-            .filter(|p| !p.is_empty())
-            .ok_or_else(|| Error::field("password", "required"))?;
-        if !bragnan_identity::password::verify_user(&state.db, ctx.user_id, password).await? {
-            return Err(Error::field("password", "incorrect").into());
-        }
-    }
+    crate::routes::server::confirm(&state, &ctx, req.password).await?;
     let change = if let Some(manager) = &state.manager {
         let job = manager
             .start(&Action::MainDomain {

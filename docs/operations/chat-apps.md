@@ -4,14 +4,17 @@ People can talk to their assistant from Telegram or WhatsApp, answer its approva
 and get notifications there. Each person links their own chat in My Bragnan → Chats with a
 one-time code. Design: ADR-0022.
 
-Set the variables below in the environment of **both the API and the worker**. Prefer the `_FILE`
-form for secrets (a file mounted under `secrets/`).
+An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
+below: what is entered is checked with the service, sealed, and used at once. The same settings can
+be variables in the environment of **both the API and the worker**, which win over the app
+([Settings](settings.md)); restart both after a change there, and prefer the `_FILE` form for secrets
+(a file mounted under `secrets/`).
 
 ## Telegram
 
 1. In Telegram, talk to **@BotFather**, send `/newbot` and choose a name and a user name. BotFather
    gives you a token like `123456789:AA…`.
-2. Set it:
+2. Enter it under Telegram, in Administration, or set it on the server:
 
    | Variable | Meaning |
    | --- | --- |
@@ -19,13 +22,11 @@ form for secrets (a file mounted under `secrets/`).
    | `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE` | Optional. Turns on webhook delivery (16 to 256 characters: letters, digits, `_`, `-`). Or `BRAGNAN_TELEGRAM_WEBHOOK_SECRET`. |
    | `BRAGNAN_TELEGRAM_API_URL` | Optional. Bot API base URL; `https://api.telegram.org` by default. |
 
-3. Restart the worker and the API.
-
 **Polling or webhook.** Without a webhook secret, the worker asks Telegram for new messages (long
 polling). This needs no inbound connection, so it works on a home server behind NAT. With a
 secret, the worker registers `BRAGNAN_PUBLIC_URL/api/v1/channels/telegram/webhook` with Telegram
 and messages arrive there; the public URL must be reachable from the internet over HTTPS. Removing
-the secret switches back to polling at the next start.
+the secret switches back to polling.
 
 Only private chats are handled. Groups the bot is added to are ignored.
 
@@ -45,7 +46,7 @@ WhatsApp needs a Meta business account and an app with the WhatsApp product.
 2. Create a **system user** access token with the `whatsapp_business_messaging` permission, and
    copy the **app secret** (App settings → Basic).
 3. Choose a **verify token**, any random string.
-4. Set:
+4. Enter them under WhatsApp, in Administration, or set them on the server:
 
    | Variable | Meaning |
    | --- | --- |
@@ -57,7 +58,7 @@ WhatsApp needs a Meta business account and an app with the WhatsApp product.
    | `BRAGNAN_WHATSAPP_TEMPLATE` | Optional. `name:language` of an approved template with one body parameter, for notifications outside the 24-hour window. |
    | `BRAGNAN_WHATSAPP_API_URL` | Optional. Graph API base URL; `https://graph.facebook.com/v23.0` by default. |
 
-5. Restart the API, then in the dashboard set the webhook callback URL to
+5. Then, in the dashboard, set the webhook callback URL to
    `BRAGNAN_PUBLIC_URL/api/v1/channels/whatsapp/webhook` with your verify token, and subscribe to
    the `messages` field.
 

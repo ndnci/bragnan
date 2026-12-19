@@ -39,8 +39,9 @@ phone** in the app. Either way its tokens stop working and it stops receiving no
 ## Notifications on phones
 
 Phones get notifications through Expo's push service, which hands them to Apple or Google. This is
-off until the operator turns it on. Set it in the environment of **the worker** (delivery) and **the
-API** (so the app knows the option exists):
+off until an administrator turns it on, in **Administration → Chat apps and phones**. It can also be
+set in the environment of **both the API and the worker**, which wins over the app
+([Settings](settings.md)):
 
 | Variable | Meaning |
 | --- | --- |

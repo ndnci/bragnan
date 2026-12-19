@@ -1,0 +1,423 @@
+//! Every setting of the instance that can be changed in the app. One table: what the interface
+//! shows, what is saved and what the configuration reads all come from it.
+//!
+//! What is not here stays in the environment on purpose: what is needed before the database (its
+//! address, the master key, the mode, the listeners), what decides what is trusted to run on the
+//! server (the sandbox, the neighbouring services, the key updates are signed with) and what only
+//! tests and proxies move (the addresses of services).
+
+use serde::Serialize;
+
+/// The screen a setting is on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = InstanceSettingsGroupId)]
+pub enum Group {
+    /// The services people sign in to for their email, calendars and drives.
+    Services,
+    /// Single sign-on.
+    SignIn,
+    /// Chat apps and notifications on phones.
+    Messaging,
+    /// Sizes, how long things are kept, and how much is accepted.
+    Limits,
+    /// What Bragnan may reach and trust.
+    Network,
+}
+
+impl Group {
+    pub const ALL: [Group; 5] = [
+        Group::Services,
+        Group::SignIn,
+        Group::Messaging,
+        Group::Limits,
+        Group::Network,
+    ];
+
+    /// On an instance run by a hosting service, these belong to the host: they cost it space and
+    /// work, or open its own network.
+    pub fn of_the_host(self) -> bool {
+        matches!(self, Group::SignIn | Group::Limits | Group::Network)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Text,
+    /// Sealed, and never shown again.
+    Secret,
+    Toggle,
+    Choice(&'static [&'static str]),
+    Number {
+        min: u64,
+        max: u64,
+        /// Zero is accepted too, and means "no limit".
+        zero: bool,
+    },
+    /// One per line; kept separated by commas, as in the environment.
+    List,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Field {
+    pub name: &'static str,
+    /// The variable it stands for.
+    pub variable: &'static str,
+    /// The variable holding the path of a file with it, for secrets.
+    pub file: Option<&'static str>,
+    pub kind: Kind,
+    /// What applies when nobody set it, when that is a fixed value.
+    pub default: Option<&'static str>,
+    pub required: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Unit {
+    pub id: &'static str,
+    pub group: Group,
+    /// Who can sign in, or what can be reached: asks for the password again.
+    pub sensitive: bool,
+    /// The field saying whom the secrets were given for: they are asked again when it changes, so
+    /// that they never go anywhere else.
+    pub anchor: Option<&'static str>,
+    pub fields: &'static [Field],
+}
+
+impl Unit {
+    pub fn field(&self, name: &str) -> Option<&'static Field> {
+        self.fields.iter().find(|f| f.name == name)
+    }
+}
+
+pub fn unit(id: &str) -> Option<&'static Unit> {
+    UNITS.iter().find(|u| u.id == id)
+}
+
+/// The unit and the field a variable belongs to.
+pub fn of_variable(variable: &str) -> Option<(&'static Unit, &'static Field)> {
+    UNITS.iter().find_map(|u| {
+        u.fields
+            .iter()
+            .find(|f| f.variable == variable || f.file == Some(variable))
+            .map(|f| (u, f))
+    })
+}
+
+const fn field(name: &'static str, variable: &'static str, kind: Kind) -> Field {
+    Field {
+        name,
+        variable,
+        file: None,
+        kind,
+        default: None,
+        required: false,
+    }
+}
+
+const fn secret(name: &'static str, variable: &'static str, file: &'static str) -> Field {
+    Field {
+        file: Some(file),
+        ..field(name, variable, Kind::Secret)
+    }
+}
+
+impl Field {
+    const fn or(self, default: &'static str) -> Field {
+        Field {
+            default: Some(default),
+            ..self
+        }
+    }
+    const fn required(self) -> Field {
+        Field {
+            required: true,
+            ..self
+        }
+    }
+}
+
+const fn service(id: &'static str, fields: &'static [Field]) -> Unit {
+    Unit {
+        id,
+        group: Group::Services,
+        sensitive: false,
+        anchor: Some("client_id"),
+        fields,
+    }
+}
+
+const fn number(min: u64, max: u64) -> Kind {
+    Kind::Number {
+        min,
+        max,
+        zero: false,
+    }
+}
+
+const fn number_or_none(min: u64, max: u64) -> Kind {
+    Kind::Number { min, max, zero: true }
+}
+
+const fn alone(id: &'static str, group: Group, fields: &'static [Field]) -> Unit {
+    Unit {
+        id,
+        group,
+        sensitive: matches!(group, Group::Network),
+        anchor: None,
+        fields,
+    }
+}
+
+pub const UNITS: &[Unit] = &[
+    service(
+        "google",
+        &[
+            field("client_id", "BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", Kind::Text).required(),
+            secret(
+                "client_secret",
+                "BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET",
+                "BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE",
+            )
+            .required(),
+            field(
+                "drive_access",
+                "BRAGNAN_OAUTH_GOOGLE_DRIVE_ACCESS",
+                Kind::Choice(&["file", "full"]),
+            )
+            .or("file"),
+        ],
+    ),
+    service(
+        "microsoft",
+        &[
+            field("client_id", "BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID", Kind::Text).required(),
+            secret(
+                "client_secret",
+                "BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET",
+                "BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE",
+            )
+            .required(),
+            field("tenant", "BRAGNAN_OAUTH_MICROSOFT_TENANT", Kind::Text).or("common"),
+        ],
+    ),
+    service(
+        "dropbox",
+        &[
+            field("client_id", "BRAGNAN_OAUTH_DROPBOX_CLIENT_ID", Kind::Text).required(),
+            secret(
+                "client_secret",
+                "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET",
+                "BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE",
+            )
+            .required(),
+        ],
+    ),
+    Unit {
+        id: "oidc",
+        group: Group::SignIn,
+        sensitive: true,
+        anchor: Some("issuer"),
+        fields: &[
+            field("issuer", "BRAGNAN_OIDC_ISSUER", Kind::Text).required(),
+            field("client_id", "BRAGNAN_OIDC_CLIENT_ID", Kind::Text).required(),
+            secret(
+                "client_secret",
+                "BRAGNAN_OIDC_CLIENT_SECRET",
+                "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
+            ),
+            field("name", "BRAGNAN_OIDC_NAME", Kind::Text).or("single sign-on"),
+            field("scopes", "BRAGNAN_OIDC_SCOPES", Kind::Text).or("openid email profile"),
+            field("link_by_email", "BRAGNAN_OIDC_LINK_BY_EMAIL", Kind::Toggle).or("false"),
+            field("create_accounts", "BRAGNAN_OIDC_CREATE_ACCOUNTS", Kind::Toggle).or("false"),
+        ],
+    },
+    Unit {
+        id: "telegram",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            secret(
+                "bot_token",
+                "BRAGNAN_TELEGRAM_BOT_TOKEN",
+                "BRAGNAN_TELEGRAM_BOT_TOKEN_FILE",
+            )
+            .required(),
+            secret(
+                "webhook_secret",
+                "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
+                "BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE",
+            ),
+        ],
+    },
+    Unit {
+        id: "whatsapp",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("phone_number_id"),
+        fields: &[
+            field("phone_number_id", "BRAGNAN_WHATSAPP_PHONE_NUMBER_ID", Kind::Text).required(),
+            secret(
+                "access_token",
+                "BRAGNAN_WHATSAPP_ACCESS_TOKEN",
+                "BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE",
+            )
+            .required(),
+            secret(
+                "app_secret",
+                "BRAGNAN_WHATSAPP_APP_SECRET",
+                "BRAGNAN_WHATSAPP_APP_SECRET_FILE",
+            )
+            .required(),
+            secret(
+                "verify_token",
+                "BRAGNAN_WHATSAPP_VERIFY_TOKEN",
+                "BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE",
+            )
+            .required(),
+            field("number", "BRAGNAN_WHATSAPP_NUMBER", Kind::Text),
+            field("template", "BRAGNAN_WHATSAPP_TEMPLATE", Kind::Text),
+        ],
+    },
+    Unit {
+        id: "mobile_push",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            field("service", "BRAGNAN_MOBILE_PUSH", Kind::Choice(&["off", "expo"])).or("off"),
+            secret(
+                "access_token",
+                "BRAGNAN_EXPO_ACCESS_TOKEN",
+                "BRAGNAN_EXPO_ACCESS_TOKEN_FILE",
+            ),
+        ],
+    },
+    alone(
+        "max_upload",
+        Group::Limits,
+        &[field("value", "BRAGNAN_MAX_UPLOAD_MB", number(1, 102_400)).or("512")],
+    ),
+    alone(
+        "storage_quota",
+        Group::Limits,
+        &[field(
+            "value",
+            "BRAGNAN_STORAGE_QUOTA_MB",
+            number_or_none(1, 104_857_600),
+        )
+        .or("10240")],
+    ),
+    alone(
+        "trash",
+        Group::Limits,
+        &[field("value", "BRAGNAN_TRASH_DAYS", number(1, 3650)).or("30")],
+    ),
+    alone(
+        "usage_detail",
+        Group::Limits,
+        &[field("value", "BRAGNAN_USAGE_DETAIL_DAYS", number(62, 3650)).or("90")],
+    ),
+    alone(
+        "session",
+        Group::Limits,
+        &[field("value", "BRAGNAN_SESSION_TTL_HOURS", number(1, 8760)).or("336")],
+    ),
+    alone(
+        "device",
+        Group::Limits,
+        &[field("value", "BRAGNAN_DEVICE_TTL_DAYS", number(1, 3650)).or("90")],
+    ),
+    // Under 120 a minute, opening a few screens would already be refused.
+    alone(
+        "api_rate",
+        Group::Limits,
+        &[field("value", "BRAGNAN_API_RATE_LIMIT", number_or_none(120, 1_000_000)).or("1200")],
+    ),
+    alone(
+        "push_contact",
+        Group::Limits,
+        &[field("value", "BRAGNAN_PUSH_CONTACT", Kind::Text)],
+    ),
+    alone(
+        "private_mail",
+        Group::Network,
+        &[field("value", "BRAGNAN_MAIL_PRIVATE_HOSTS", Kind::List)],
+    ),
+    alone(
+        "private_calendars",
+        Group::Network,
+        &[field("value", "BRAGNAN_CALENDAR_PRIVATE", Kind::List)],
+    ),
+    alone(
+        "private_mcp",
+        Group::Network,
+        &[field("value", "BRAGNAN_MCP_PRIVATE", Kind::List)],
+    ),
+    alone(
+        "private_vaults",
+        Group::Network,
+        &[field("value", "BRAGNAN_VAULT_IMPORT_PRIVATE", Kind::List)],
+    ),
+    alone(
+        "private_ssh",
+        Group::Network,
+        &[field("value", "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS", Kind::List)],
+    ),
+    alone(
+        "app_registries",
+        Group::Network,
+        &[field("value", "BRAGNAN_APP_REGISTRIES", Kind::List)],
+    ),
+    alone(
+        "app_publishers",
+        Group::Network,
+        &[field("value", "BRAGNAN_APP_PUBLISHER_KEYS", Kind::List)],
+    ),
+    alone(
+        "update_channel",
+        Group::Network,
+        &[field(
+            "value",
+            "BRAGNAN_UPDATE_CHANNEL",
+            Kind::Choice(&["stable", "beta"]),
+        )
+        .or("stable")],
+    ),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    #[test]
+    fn names_and_variables_are_unique_and_anchors_exist() {
+        let mut ids = HashSet::new();
+        let mut variables = HashSet::new();
+        for u in UNITS {
+            assert!(ids.insert(u.id), "{} twice", u.id);
+            for f in u.fields {
+                assert!(variables.insert(f.variable), "{} twice", f.variable);
+                assert_eq!(f.kind == Kind::Secret, f.file.is_some(), "{}", f.variable);
+                if let (Kind::Choice(of), Some(d)) = (f.kind, f.default) {
+                    assert!(of.contains(&d), "{}", f.variable);
+                }
+            }
+            if let Some(a) = u.anchor {
+                assert!(u.field(a).is_some_and(|f| f.required), "{}", u.id);
+            }
+        }
+    }
+
+    #[test]
+    fn a_unit_with_secrets_says_whom_they_are_for_unless_the_secret_says_it() {
+        for u in UNITS {
+            let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
+            // A Telegram token names its bot, Expo's only goes to Expo.
+            if secrets > 0 && !matches!(u.id, "telegram" | "mobile_push") {
+                assert!(u.anchor.is_some(), "{}", u.id);
+            }
+        }
+    }
+}

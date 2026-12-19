@@ -58,6 +58,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Installing", link: "/operations/install" },
         { text: "Docker Compose", link: "/operations/docker-compose" },
         { text: "Coolify, Dokploy, OpenShip", link: "/operations/platforms" },
+        { text: "Settings", link: "/operations/settings" },
         { text: "Updates", link: "/operations/updates" },
         { text: "The manager", link: "/operations/manager" },
         { text: "Domains", link: "/operations/domains" },
@@ -73,9 +74,9 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Automations", link: "/operations/automations" },
+        { text: "Single sign-on", link: "/operations/single-sign-on" },
         { text: "Email and calendar sign-in (OAuth)", link: "/operations/oauth" },
         { text: "Calendars", link: "/operations/calendars" },
-        { text: "Email sign-in (OAuth)", link: "/operations/oauth" },
         { text: "Drives", link: "/operations/drives" },
         { text: "Notifications", link: "/operations/notifications" },
         { text: "Chat apps", link: "/operations/chat-apps" },

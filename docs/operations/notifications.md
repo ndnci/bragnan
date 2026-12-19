@@ -13,7 +13,7 @@ password. Most providers want an app password or an SMTP key instead of the acco
 
 The server is checked before anything is saved, and **Send a test** writes to your own address. The
 password is sealed by the vault and never shown again. Changes apply at once, without a restart.
-A mail server on your own network must be listed by `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`;
+A mail server on your own network must be listed by `host:port` in **Administration → Network and trust** (or `BRAGNAN_MAIL_PRIVATE_HOSTS`);
 only such a server can be used without encryption.
 
 Notification settings are personal: each person turns email on for themselves in My Bragnan →

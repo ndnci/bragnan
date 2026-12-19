@@ -845,6 +845,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInstanceSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings/{unit}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Saves a setting once it is valid and the service it names accepted it. Errors name the field
+         *     (`required`, `invalid`, `out_of_range`, `refused`), or `setting` when the service did not answer
+         *     (`unreachable`) or the setting is not the administrator's to change (`managed`, `by_host`).
+         */
+        put: operations["putInstanceSetting"];
+        post?: never;
+        /** Forgets a setting: its default applies again. */
+        delete: operations["deleteInstanceSetting"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage": {
         parameters: {
             query?: never;
@@ -10030,6 +10068,81 @@ export interface components {
              */
             sign_in_paths: string[];
         };
+        /** @description What is set together: a service, or one limit. */
+        InstanceSetting: {
+            fields: components["schemas"]["InstanceSettingField"][];
+            id: string;
+            /** @description Changing it needs a recent sign-in or the password. */
+            sensitive: boolean;
+            source: components["schemas"]["InstanceSettingSource"];
+            /** Format: date-time */
+            updated_at?: string | null;
+            /** @description The variables that set it, when the environment does. */
+            variables: string[];
+        };
+        InstanceSettingField: {
+            /** @description What a `choice` accepts. */
+            choices: string[];
+            default?: string | null;
+            /** @description `text`, `secret`, `toggle`, `choice`, `number` or `list`. */
+            kind: string;
+            /** Format: int64 */
+            max?: number | null;
+            /**
+             * Format: int64
+             * @description The smallest and largest `number`.
+             */
+            min?: number | null;
+            name: string;
+            required: boolean;
+            /** @description For a secret: one is set. */
+            set: boolean;
+            /** @description The value in use, or its default. Never for a secret. A list has one entry per comma. */
+            value?: string | null;
+            /** @description Zero is accepted too, and means "no limit". */
+            zero: boolean;
+        };
+        InstanceSettingInput: {
+            password?: string | null;
+            /**
+             * @description By field name. A field left out or empty goes back to its default; a secret left out is kept
+             *     as long as it is for the same service, and one sent empty is removed.
+             */
+            values: {
+                [key: string]: string | null;
+            };
+        };
+        InstanceSettingRemoval: {
+            password?: string | null;
+        };
+        /**
+         * @description Where the value in use comes from.
+         * @enum {string}
+         */
+        InstanceSettingSource: "environment" | "app" | "default";
+        InstanceSettings: {
+            groups: components["schemas"]["InstanceSettingsGroup"][];
+            has_password: boolean;
+            /** @description The session is not recent: sensitive settings ask for the password. */
+            needs_password: boolean;
+            /** @description The address to give Google, Microsoft and Dropbox for coming back after a sign-in. */
+            oauth_callback: string;
+            /** @description The same, for the single sign-on provider. */
+            oidc_callback: string;
+            /** @description Where Meta sends WhatsApp messages. */
+            whatsapp_webhook: string;
+        };
+        InstanceSettingsGroup: {
+            /** @description These settings belong to the hosting service that runs this instance. */
+            by_host: boolean;
+            id: components["schemas"]["InstanceSettingsGroupId"];
+            settings: components["schemas"]["InstanceSetting"][];
+        };
+        /**
+         * @description The screen a setting is on.
+         * @enum {string}
+         */
+        InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network";
         Invitation: {
             /** Format: date-time */
             created_at: string;
@@ -15621,6 +15734,147 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getInstanceSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putInstanceSetting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unit: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstanceSettingInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteInstanceSetting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unit: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstanceSettingRemoval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

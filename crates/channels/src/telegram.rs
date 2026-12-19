@@ -72,6 +72,8 @@ impl Telegram {
         let kind = match status.as_u16() {
             // The person blocked the bot, or the chat is gone.
             403 => ErrorKind::Forbidden,
+            // Not a bot (any more): a wrong or revoked token.
+            401 | 404 => ErrorKind::Unauthenticated,
             400 => ErrorKind::BadRequest,
             429 => ErrorKind::RateLimited,
             _ => ErrorKind::Unavailable,

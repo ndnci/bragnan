@@ -35,7 +35,7 @@ Each check has a category and a status.
 | Language models | admins | at least one model provider | My Bragnan → Models |
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
 | Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
-| Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, `BRAGNAN_OIDC_*` |
+| Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, Administration → Single sign-on |
 
 The worker reports every time it looks for expired jobs; reports older than a day are deleted.
 

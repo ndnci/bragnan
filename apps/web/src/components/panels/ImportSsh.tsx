@@ -17,6 +17,7 @@ import {
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
+import { OpenOption } from "./OptionsSettings";
 import { ListSkeleton } from "./ui";
 import { Select } from "../Select";
 
@@ -260,6 +261,7 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
           {error}
         </Alert>
       )}
+      {error === t("errors.not_allowed") && <OpenOption section="network" allow />}
     </div>
   );
 }

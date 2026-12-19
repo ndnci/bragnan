@@ -1,0 +1,350 @@
+//! The settings of the instance an administrator changes in the app (ADR-0083): services people
+//! sign in to, single sign-on, chat apps, limits, network and trust. Each is checked like the
+//! variable it stands for, and against the service itself when there is one, before it is saved.
+//! Secrets are sealed and never returned. What the environment sets is shown, and cannot be
+//! changed. A change applies at once, without a restart.
+
+use std::collections::HashMap;
+
+use axum::{
+    Json,
+    extract::{Path, State},
+};
+use bragnan_core::config::Config;
+use bragnan_core::{Error, error::ErrorKind};
+use bragnan_db::db_err;
+use bragnan_identity::session::AuthContext;
+use bragnan_settings::{Field, Group, Kind, Source, Stored, UNITS, Unit, Values};
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use utoipa::ToSchema;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    routes::mail::limit,
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+pub struct InstanceSettingField {
+    pub name: String,
+    /// `text`, `secret`, `toggle`, `choice`, `number` or `list`.
+    pub kind: String,
+    /// The value in use, or its default. Never for a secret. A list has one entry per comma.
+    pub value: Option<String>,
+    pub default: Option<String>,
+    /// For a secret: one is set.
+    pub set: bool,
+    pub required: bool,
+    /// What a `choice` accepts.
+    pub choices: Vec<String>,
+    /// The smallest and largest `number`.
+    pub min: Option<u64>,
+    pub max: Option<u64>,
+    /// Zero is accepted too, and means "no limit".
+    pub zero: bool,
+}
+
+/// What is set together: a service, or one limit.
+#[derive(Serialize, ToSchema)]
+pub struct InstanceSetting {
+    pub id: String,
+    pub source: Source,
+    /// The variables that set it, when the environment does.
+    pub variables: Vec<String>,
+    /// Changing it needs a recent sign-in or the password.
+    pub sensitive: bool,
+    pub fields: Vec<InstanceSettingField>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub updated_at: Option<OffsetDateTime>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct InstanceSettingsGroup {
+    pub id: Group,
+    /// These settings belong to the hosting service that runs this instance.
+    pub by_host: bool,
+    pub settings: Vec<InstanceSetting>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct InstanceSettings {
+    pub groups: Vec<InstanceSettingsGroup>,
+    /// The address to give Google, Microsoft and Dropbox for coming back after a sign-in.
+    pub oauth_callback: String,
+    /// The same, for the single sign-on provider.
+    pub oidc_callback: String,
+    /// Where Meta sends WhatsApp messages.
+    pub whatsapp_webhook: String,
+    /// The session is not recent: sensitive settings ask for the password.
+    pub needs_password: bool,
+    pub has_password: bool,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct InstanceSettingInput {
+    /// By field name. A field left out or empty goes back to its default; a secret left out is kept
+    /// as long as it is for the same service, and one sent empty is removed.
+    pub values: HashMap<String, Option<String>>,
+    #[schema(value_type = Option<String>)]
+    pub password: Option<String>,
+}
+
+fn admin(ctx: &AuthContext) -> Result<(), Error> {
+    if ctx.is_instance_admin {
+        Ok(())
+    } else {
+        Err(Error::forbidden())
+    }
+}
+
+async fn stored(state: &AppState) -> Result<Stored, Error> {
+    bragnan_settings::load(state.db.system(), &state.envelope).await
+}
+
+fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Field) -> InstanceSettingField {
+    let env = &state.environment;
+    let given = match source {
+        Source::Environment => env.get(f.variable).or_else(|| f.file.and_then(|v| env.get(v))),
+        Source::App => stored.value(unit.id, f.name).map(str::to_owned),
+        Source::Default => None,
+    };
+    let (mut choices, mut min, mut max, mut zero) = (Vec::new(), None, None, false);
+    let kind = match f.kind {
+        Kind::Text => "text",
+        Kind::Secret => "secret",
+        Kind::Toggle => "toggle",
+        Kind::List => "list",
+        Kind::Choice(of) => {
+            choices = of.iter().map(|c| (*c).to_owned()).collect();
+            "choice"
+        }
+        Kind::Number {
+            min: from,
+            max: to,
+            zero: none,
+        } => {
+            (min, max, zero) = (Some(from), Some(to), none);
+            "number"
+        }
+    };
+    InstanceSettingField {
+        name: f.name.into(),
+        kind: kind.into(),
+        set: given.is_some(),
+        value: (f.kind != Kind::Secret)
+            .then(|| given.or_else(|| f.default.map(str::to_owned)))
+            .flatten(),
+        default: f.default.map(str::to_owned),
+        required: f.required,
+        choices,
+        min,
+        max,
+        zero,
+    }
+}
+
+async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, Error> {
+    let stored = stored(state).await?;
+    let base = state.cfg.public_url.trim_end_matches('/');
+    let (recent, has_password) = super::server::sign_in(state, ctx).await?;
+    let setting = |unit: &'static Unit| {
+        let source = state.environment.source(unit, &stored);
+        InstanceSetting {
+            id: unit.id.into(),
+            source,
+            variables: state
+                .environment
+                .sets(unit)
+                .into_iter()
+                .map(str::to_owned)
+                .collect(),
+            sensitive: unit.sensitive,
+            fields: unit
+                .fields
+                .iter()
+                .map(|f| field(state, &stored, unit, source, f))
+                .collect(),
+            updated_at: (source == Source::App)
+                .then(|| stored.updated_at(unit.id))
+                .flatten(),
+        }
+    };
+    Ok(InstanceSettings {
+        groups: Group::ALL
+            .into_iter()
+            .map(|id| InstanceSettingsGroup {
+                id,
+                by_host: state.environment.locks(id),
+                settings: UNITS.iter().filter(|u| u.group == id).map(setting).collect(),
+            })
+            .collect(),
+        oauth_callback: state.oauth.redirect_uri.clone(),
+        oidc_callback: format!("{base}/api/v1/auth/oidc/callback"),
+        whatsapp_webhook: format!("{base}/api/v1/channels/whatsapp/webhook"),
+        needs_password: !recent,
+        has_password,
+    })
+}
+
+#[utoipa::path(get, operation_id = "getInstanceSettings", path = "/api/v1/admin/settings", tag = "settings",
+    responses((status = 200, body = InstanceSettings), (status = 403, body = Problem)))]
+pub async fn get_all(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<InstanceSettings>> {
+    admin(&ctx)?;
+    Ok(Json(view(&state, &ctx).await?))
+}
+
+/// The unit, when it can be changed here.
+fn editable(state: &AppState, id: &str) -> Result<&'static Unit, Error> {
+    let unit = bragnan_settings::catalog::unit(id).ok_or_else(Error::not_found)?;
+    if state.environment.locks(unit.group) {
+        return Err(Error::field("setting", "by_host"));
+    }
+    if !state.environment.sets(unit).is_empty() {
+        return Err(Error::field("setting", "managed"));
+    }
+    Ok(unit)
+}
+
+/// The configuration with a change, or which of its fields is not right.
+fn checked(state: &AppState, next: &Stored, unit: &Unit) -> Result<Config, Error> {
+    state.environment.config(next).map_err(|e| {
+        let variable = bragnan_settings::variable_of(&e);
+        match unit
+            .fields
+            .iter()
+            .find(|f| f.variable == variable || f.file == Some(variable))
+        {
+            Some(f) => Error::field(f.name, "invalid"),
+            // Another saved setting is broken: this one cannot be judged, and it is not its fault.
+            None => Error::internal(e),
+        }
+    })
+}
+
+/// Asks the service itself, with the new values, before they are saved.
+async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
+    use bragnan_oauth::{Clients, Failure, Provider};
+    let app = async |provider| match Clients::from_config(cfg).check_app(provider).await {
+        Err(Failure::Refused(_)) => Err(Error::field("client_id", "refused")),
+        Err(e) => Err(Error::field("setting", e.code())),
+        Ok(()) => Ok(()),
+    };
+    let chat = |r: Result<(), Error>, field: &str| {
+        r.map_err(|e| match e.kind {
+            ErrorKind::Unavailable | ErrorKind::RateLimited => Error::field("setting", "unreachable"),
+            _ => Error::field(field, "refused"),
+        })
+    };
+    match unit.id {
+        "google" => app(Provider::Google).await,
+        "microsoft" => app(Provider::Microsoft).await,
+        "dropbox" => app(Provider::Dropbox).await,
+        "oidc" => match &cfg.oidc {
+            Some(o) => {
+                let production = cfg.mode == bragnan_core::config::Mode::Production;
+                bragnan_identity::oidc::Provider::new(o.clone(), &cfg.public_url, production)
+                    .check()
+                    .await
+            }
+            None => Ok(()),
+        },
+        "telegram" | "whatsapp" => {
+            let clients =
+                bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())?;
+            match (unit.id, &clients.telegram, &clients.whatsapp) {
+                ("telegram", Some(bot), _) => chat(bot.username().await.map(|_| ()), "bot_token"),
+                ("whatsapp", _, Some(w)) => chat(w.check().await, "access_token"),
+                _ => Ok(()),
+            }
+        }
+        _ => Ok(()),
+    }
+}
+
+/// Saves the change (`None`: forgets the setting), takes it up, and returns what is now in use.
+async fn change(
+    state: &AppState,
+    ctx: &AuthContext,
+    unit: &'static Unit,
+    values: Option<Values>,
+) -> Result<InstanceSettings, Error> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    match values.filter(|v| !v.is_empty()) {
+        Some(v) => bragnan_settings::save(&mut tx, &state.envelope, ctx.scope(), unit, &v).await?,
+        None => bragnan_settings::clear(&mut tx, ctx.scope(), unit).await?,
+    }
+    tx.commit().await.map_err(db_err)?;
+    // Here at once, so that the answer already tells the truth; the other processes hear about it
+    // from the database.
+    let now = match state.live.upgrade() {
+        Some(live) => {
+            live.reload().await?;
+            live.state()
+        }
+        None => state.clone(),
+    };
+    if unit.id == "update_channel" {
+        super::updates::check_soon(&now).await?;
+    }
+    view(&now, ctx).await
+}
+
+/// Saves a setting once it is valid and the service it names accepted it. Errors name the field
+/// (`required`, `invalid`, `out_of_range`, `refused`), or `setting` when the service did not answer
+/// (`unreachable`) or the setting is not the administrator's to change (`managed`, `by_host`).
+#[utoipa::path(put, operation_id = "putInstanceSetting", path = "/api/v1/admin/settings/{unit}", tag = "settings",
+    params(("unit" = String, Path)), request_body = InstanceSettingInput,
+    responses((status = 200, body = InstanceSettings), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn put_unit(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(unit): Path<String>,
+    Json(body): Json<InstanceSettingInput>,
+) -> ApiResult<Json<InstanceSettings>> {
+    admin(&ctx)?;
+    limit(&state, &ctx)?;
+    let unit = editable(&state, &unit)?;
+    let stored = stored(&state).await?;
+    let values = bragnan_settings::read(unit, &body.values, &stored)?;
+    let cfg = checked(&state, &stored.with(unit, Some(values.clone())), unit)?;
+    if unit.sensitive {
+        super::server::confirm(&state, &ctx, body.password).await?;
+    }
+    if !values.is_empty() {
+        answers(&cfg, unit).await?;
+    }
+    Ok(Json(change(&state, &ctx, unit, Some(values)).await?))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct InstanceSettingRemoval {
+    #[schema(value_type = Option<String>)]
+    pub password: Option<String>,
+}
+
+/// Forgets a setting: its default applies again.
+#[utoipa::path(delete, operation_id = "deleteInstanceSetting", path = "/api/v1/admin/settings/{unit}", tag = "settings",
+    params(("unit" = String, Path)), request_body = InstanceSettingRemoval,
+    responses((status = 200, body = InstanceSettings), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn delete_unit(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(unit): Path<String>,
+    Json(body): Json<InstanceSettingRemoval>,
+) -> ApiResult<Json<InstanceSettings>> {
+    admin(&ctx)?;
+    limit(&state, &ctx)?;
+    let unit = editable(&state, &unit)?;
+    if unit.sensitive {
+        super::server::confirm(&state, &ctx, body.password).await?;
+    }
+    Ok(Json(change(&state, &ctx, unit, None).await?))
+}

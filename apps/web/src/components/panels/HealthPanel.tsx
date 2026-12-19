@@ -34,6 +34,7 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   models: { section: "models", when: ["warning"] },
   budgets: { section: "limits", when: ["warning"] },
   email: { section: "outgoing", when: ["off"] },
+  single_sign_on: { section: "signOn", when: ["off"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
   voice: { section: "voices", when: ["warning"] },
   backups: { section: "server", when: ["warning"] },

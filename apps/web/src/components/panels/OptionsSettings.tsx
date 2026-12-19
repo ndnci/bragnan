@@ -1,0 +1,271 @@
+"use client";
+
+import { Alert, Button } from "@mantine/core";
+import {
+  IconApps,
+  IconBellRinging,
+  IconBrandDropbox,
+  IconBrandGoogle,
+  IconBrandTelegram,
+  IconBrandWhatsapp,
+  IconBrandWindows,
+  IconCalendar,
+  IconCertificate,
+  IconChartBar,
+  IconDatabase,
+  IconDeviceMobile,
+  IconDevices,
+  IconFileUpload,
+  IconGauge,
+  IconId,
+  IconLogin2,
+  IconMail,
+  IconPlugConnected,
+  IconRefresh,
+  IconServer,
+  IconTrash,
+  IconVault,
+  type Icon,
+} from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useInstanceSettings, useMe, type InstanceSetting } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
+import { AMOUNTS, asLines, isOn, isService, OPTION_CARDS, type OptionCardId } from "@/lib/instanceOptions";
+import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
+import { OptionForm, OptionRemoval } from "./options/OptionForm";
+import { Card, PanelSkeleton } from "./ui";
+
+const ICONS: Record<string, Icon> = {
+  google: IconBrandGoogle,
+  microsoft: IconBrandWindows,
+  dropbox: IconBrandDropbox,
+  oidc: IconId,
+  telegram: IconBrandTelegram,
+  whatsapp: IconBrandWhatsapp,
+  mobile_push: IconDeviceMobile,
+  max_upload: IconFileUpload,
+  storage_quota: IconDatabase,
+  trash: IconTrash,
+  usage_detail: IconChartBar,
+  session: IconLogin2,
+  device: IconDevices,
+  api_rate: IconGauge,
+  push_contact: IconBellRinging,
+  private_mail: IconMail,
+  private_calendars: IconCalendar,
+  private_mcp: IconPlugConnected,
+  private_vaults: IconVault,
+  private_ssh: IconServer,
+  app_registries: IconApps,
+  app_publishers: IconCertificate,
+  update_channel: IconRefresh,
+};
+
+/** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
+export const ServicesSettings = () => <OptionCard id="services" />;
+export const SignOnSettings = () => <OptionCard id="signOn" />;
+export const ChatAppsSettings = () => <OptionCard id="chatApps" />;
+export const RetentionSettings = () => <OptionCard id="retention" />;
+export const NetworkSettings = () => (
+  <div className="flex flex-col gap-4">
+    <OptionCard id="private" />
+    <OptionCard id="trusted" />
+  </div>
+);
+
+/** A card of settings of the instance, each with what it is now and who decided it. */
+export function OptionCard({ id }: { id: OptionCardId }) {
+  const t = useTranslations("options");
+  const tc = useTranslations();
+  const { data, error, refetch } = useInstanceSettings();
+  const [editing, setEditing] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  if (error)
+    return (
+      <div className="flex items-center gap-3 text-sm">
+        {errorMessage(error, tc)}
+        <Button size="xs" variant="default" onClick={() => refetch()}>
+          {tc("common.retry")}
+        </Button>
+      </div>
+    );
+  if (!data) return <PanelSkeleton rows={OPTION_CARDS[id].length} />;
+
+  const find = (unit: string) => {
+    for (const g of data.groups) {
+      const setting = g.settings.find((s) => s.id === unit);
+      if (setting) return { setting, byHost: g.by_host };
+    }
+    return null;
+  };
+  const shown = OPTION_CARDS[id].flatMap((unit) => find(unit) ?? []);
+  const byHost = shown.some((s) => s.byHost);
+  const of = (unit: string | null) => (unit ? (find(unit)?.setting ?? null) : null);
+  const titles: Record<OptionCardId, { title: string; intro?: string }> = {
+    services: { title: t("services.title"), intro: t("services.intro") },
+    signOn: { title: t("signOn.title"), intro: t("signOn.intro") },
+    chatApps: { title: t("chatApps.title"), intro: t("chatApps.intro") },
+    retention: { title: t("retention.title"), intro: t("retention.intro") },
+    private: { title: t("network.private"), intro: t("network.intro") },
+    trusted: { title: t("network.trusted") },
+    updates: { title: t("units.update_channel.name") },
+  };
+  return (
+    <Card id={`options-${id}`} {...titles[id]}>
+      {byHost && (
+        <Alert color="gray" variant="light">
+          {t("byHost")}
+        </Alert>
+      )}
+      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={titles[id].title}>
+        {shown.map(({ setting }) => (
+          <OptionRow
+            key={setting.id}
+            setting={setting}
+            locked={byHost}
+            onEdit={() => setEditing(setting.id)}
+            onRemove={() => setRemoving(setting.id)}
+          />
+        ))}
+      </ul>
+      {!byHost && <p className="m-0 text-xs text-muted">{t("live")}</p>}
+      <OptionForm setting={of(editing)} onClose={() => setEditing(null)} />
+      <OptionRemoval setting={of(removing)} onClose={() => setRemoving(null)} />
+    </Card>
+  );
+}
+
+function OptionRow({
+  setting: s,
+  locked,
+  onEdit,
+  onRemove,
+}: {
+  setting: InstanceSetting;
+  /** The hosting service decides: nothing to change here. */
+  locked: boolean;
+  onEdit: () => void;
+  onRemove: () => void;
+}) {
+  const t = useTranslations("options");
+  const ago = useRelativeTime();
+  const UnitIcon = ICONS[s.id] ?? IconServer;
+  const name = t(`units.${s.id}.name`);
+  const service = isService(s);
+  const fixed = locked || s.source === "environment";
+  return (
+    <li
+      className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+      data-testid={`option-${s.id}`}
+    >
+      <UnitIcon size={20} className="shrink-0 text-accent" aria-hidden="true" />
+      <div className="min-w-0 flex-[1_1_240px]">
+        <div className="flex flex-wrap items-center gap-2">
+          <b className="text-[13px] font-medium">{name}</b>
+          {s.source === "environment" && (
+            <InfoBadge
+              info={t("environmentInfo", { variables: s.variables.join(", ") })}
+              size="sm"
+              variant="light"
+              color="gray"
+            >
+              {t("environment")}
+            </InfoBadge>
+          )}
+        </div>
+        <small className="block text-[11px] text-muted">
+          {s.id === "oidc" ? t("units.oidc.about", { provider: providerName(s) }) : t(`units.${s.id}.about`)}
+        </small>
+        <Now setting={s} />
+        {s.source === "app" && s.updated_at && (
+          <small className="block text-[11px] text-muted">{t("changed", { when: ago(s.updated_at) })}</small>
+        )}
+      </div>
+      {!fixed && (
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="xs"
+            variant={service && !isOn(s) ? "filled" : "default"}
+            onClick={onEdit}
+            aria-label={`${t(service && !isOn(s) ? "setUp" : "edit")}: ${name}`}
+          >
+            {t(service && !isOn(s) ? "setUp" : "edit")}
+          </Button>
+          {s.source === "app" && (
+            <Button
+              size="xs"
+              variant="subtle"
+              color={service ? "red" : undefined}
+              onClick={onRemove}
+              aria-label={`${t(service ? "remove" : "reset")}: ${name}`}
+            >
+              {t(service ? "remove" : "reset")}
+            </Button>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+const providerName = (s: InstanceSetting) => s.fields.find((f) => f.name === "name")?.value ?? "";
+
+/** What applies now. */
+function Now({ setting: s }: { setting: InstanceSetting }) {
+  const t = useTranslations("options");
+  if (isService(s))
+    return (
+      <small className={`mt-1 block text-xs ${isOn(s) ? "text-ok" : "text-muted"}`}>
+        {isOn(s) ? t("on") : t("off")}
+      </small>
+    );
+  const field = s.fields[0];
+  if (!field) return null;
+  const value = field.value ?? "";
+  if (field.kind === "list") {
+    const lines = asLines(value).split("\n").filter(Boolean);
+    return lines.length === 0 ? (
+      <small className="mt-1 block text-xs text-ink">{t("none")}</small>
+    ) : (
+      <ul className="m-0 mt-1 flex list-none flex-col p-0">
+        {lines.map((line) => (
+          <li key={line}>
+            <code className="text-xs [overflow-wrap:anywhere]">{line}</code>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  const amount = AMOUNTS[s.id];
+  const said =
+    field.kind === "choice"
+      ? t(`units.${s.id}.value_${value}`)
+      : amount
+        ? field.zero && value === "0"
+          ? t("unlimited")
+          : t(`amounts.${amount}`, { n: Number(value) })
+        : value;
+  return said ? <small className="mt-1 block text-xs text-ink [overflow-wrap:anywhere]">{said}</small> : null;
+}
+
+/** For an administrator, beside a text saying that something is not set up: the screen where it is. */
+export function OpenOption({
+  section,
+  allow,
+}: {
+  section: "services" | "chatApps" | "network";
+  allow?: boolean;
+}) {
+  const t = useTranslations("options");
+  const admin = useMe().data?.user.is_instance_admin ?? false;
+  const openSettings = useUi((s) => s.openSettings);
+  if (!admin) return null;
+  return (
+    <Button size="xs" variant="default" className="self-start" onClick={() => openSettings(section)}>
+      {t(allow ? "goAllow" : "goSetUp")}
+    </Button>
+  );
+}

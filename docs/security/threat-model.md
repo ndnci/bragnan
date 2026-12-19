@@ -146,6 +146,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   The instance's own outgoing email follows the same rules. Only administrators read or change it,
   its password is sealed and never returned, and a saved password is not reused for another server
   or user name (ADR-0061).
+- The lists of private servers may be set in the app (Administration → Network and trust) as well as
+  in the environment, which wins (ADR-0083). Only an administrator changes them, with a recent
+  sign-in or the password, and the change is audited. Cloud metadata stays blocked whatever they
+  say. On an instance a hosting service runs, they cannot be changed in the app.
 - Imports over SSH go through the same checks: a private server must be listed by `host:port` in
   `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`. The host key fingerprint is confirmed by the person before
   the import's key is offered; the key is made for one import, sealed, limited on the server to
@@ -582,6 +586,29 @@ another person's state, a refusal, missing scopes, too many attempts, refresh wi
 revoked grant, renewal, revocation on removal, discovery that refuses servers without PKCE or
 registration or on a private network, the callback without a session, API tokens refused, and
 XOAUTH2 over IMAP and SMTP.
+
+### Settings of the instance
+
+Someone with an administrator's open session changes who can sign in or what Bragnan may reach, reads
+a saved secret, or sends it to a server of their own (ADR-0083).
+
+- Only administrators read or change these settings; the write goes through a database function that
+  checks it, and the application role cannot read the table.
+- Single sign-on and network settings ask for a recent sign-in or the password. Changes are limited
+  per person and audited, without the values.
+- Secrets are sealed (`instance.option`), re-sealed when the vault's key changes, and never returned.
+  A saved secret is kept only for the same client ID, issuer or phone number: pointing the setting
+  elsewhere asks for the secret again.
+- Nothing that decides what runs on the server (the sandbox, the manager, the release key, unsigned
+  apps) can be set in the app.
+
+**Residual:** an administrator who has the password can open single sign-on to a provider of their
+own, as someone with the server's files could.
+
+**Tested** (`crates/settings/src/tests.rs`, `crates/api/tests/instance_settings.rs`): the environment
+wins and is read-only, a secret is never returned nor kept for another client, a person who is not an
+administrator is refused, the password is asked for, a hosted instance is locked, a change applies
+without a restart.
 
 ### GitHub
 

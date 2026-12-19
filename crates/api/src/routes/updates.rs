@@ -77,9 +77,9 @@ fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error>
 /// The releases offered now, from the last verified manifest.
 pub(crate) async fn offered(state: &AppState) -> Result<Vec<ReleaseDto>, Error> {
     // Releases found before checks were turned off are not offered any more.
-    if state.cfg.updates.is_none() {
+    let Some(updates) = &state.cfg.updates else {
         return Ok(Vec::new());
-    }
+    };
     let (releases, checks_on): (Value, bool) =
         sqlx::query_as("SELECT releases, checks_on FROM update_status")
             .fetch_one(state.db.system())
@@ -88,7 +88,27 @@ pub(crate) async fn offered(state: &AppState) -> Result<Vec<ReleaseDto>, Error> 
     if !checks_on {
         return Ok(Vec::new());
     }
-    Ok(serde_json::from_value(releases).unwrap_or_default())
+    let releases: Vec<ReleaseDto> = serde_json::from_value(releases).unwrap_or_default();
+    // Back on stable versions, the beta ones found by the last check are not offered any more.
+    let beta = updates.channel == "beta";
+    Ok(releases
+        .into_iter()
+        .filter(|r| beta || (r.channel == "stable" && !r.version.contains('-')))
+        .collect())
+}
+
+/// Looks at the list again after the channel changed, once the workers have heard of the change.
+pub(crate) async fn check_soon(state: &AppState) -> Result<(), Error> {
+    if state.cfg.updates.is_none() {
+        return Ok(());
+    }
+    let now = OffsetDateTime::now_utc();
+    let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))
+        .idempotency_key(format!("updates.check:channel:{}", now.unix_timestamp()))
+        .run_at(now + time::Duration::seconds(5))
+        .max_attempts(1);
+    state.queue.enqueue(job).await?;
+    Ok(())
 }
 
 #[utoipa::path(get, operation_id = "getUpdates", path = "/api/v1/admin/updates", tag = "health",

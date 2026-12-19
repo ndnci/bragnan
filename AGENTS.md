@@ -27,6 +27,7 @@ See `docs/architecture/overview.md` and ADRs in `docs/architecture/adr/`.
 crates/
   core/            config, error model, ids, telemetry, redaction helpers
   db/              SQLx pool, migrations, tenant-scoped transactions (RLS)
+  settings/        settings of the instance changed in the app, merged with the environment
   queue/           durable PostgreSQL job queue (SKIP LOCKED, leases, retries, DLQ, outbox)
   identity/        users, sessions, bootstrap, passwords (Argon2id), TOTP, tokens, workspaces
   api/             Axum HTTP server, OpenAPI, SSE, middleware
@@ -106,6 +107,13 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     (ADR-0081), and is opened through the store (`go`, `openSettings`…), never by a state of its own.
     After a change to the table: `pnpm --filter @bragnan/web routes:write`. Links the server sends
     come from `bragnan_core::app_links`. `node scripts/check-app-links.mjs` finds dead links.
+
+12. **Settings of the instance**: what an administrator can set is in the app (ADR-0083), never only
+    a variable: one entry in `crates/settings/src/catalog.rs`, its texts (`options.units`) in every
+    language, its place in `apps/web/src/lib/instanceOptions.ts`, a line in
+    `docs/operations/settings.md`. Only what is needed before the database, or what decides what
+    runs on the server, stays in the environment alone. No text in the app asks anyone to set a
+    variable that has a screen.
 
 ## Disk space
 

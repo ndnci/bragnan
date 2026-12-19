@@ -46,6 +46,13 @@ import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
 import { McpSettings } from "./McpSettings";
+import {
+  ChatAppsSettings,
+  NetworkSettings,
+  RetentionSettings,
+  ServicesSettings,
+  SignOnSettings,
+} from "./OptionsSettings";
 import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
@@ -90,14 +97,19 @@ export const sections: Record<string, React.ComponentType> = {
   voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   apps: AppsSettings,
+  services: ServicesSettings,
+  chatApps: ChatAppsSettings,
   githubApp: GithubAppSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
   domains: DomainsSettings,
   addressDomain: AddressesAdmin,
   server: ServerSettings,
+  retention: RetentionSettings,
+  network: NetworkSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
+  signOn: SignOnSettings,
   audit: AuditLog,
 };
 

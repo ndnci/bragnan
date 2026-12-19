@@ -73,6 +73,8 @@ PORT=$IDP_PORT CLIENT_ID=bragnan-e2e CLIENT_SECRET=e2e-secret node apps/web/e2e/
 idp_pid=$!
 export BRAGNAN_OIDC_ISSUER="http://127.0.0.1:$IDP_PORT" BRAGNAN_OIDC_CLIENT_ID=bragnan-e2e \
   BRAGNAN_OIDC_CLIENT_SECRET=e2e-secret BRAGNAN_OIDC_NAME="Test ID"
+# It also answers for Dropbox, which the settings story sets up in the app.
+export BRAGNAN_OAUTH_DROPBOX_TOKEN_URL="http://127.0.0.1:$IDP_PORT/token"
 # A test-only Telegram Bot API (apps/web/e2e/fake-telegram.mjs) for the chat apps story; the
 # worker asks it for updates (long polling), as with a bot behind NAT.
 PORT=$TELEGRAM_PORT TOKEN=4242:e2e-bot-token node apps/web/e2e/fake-telegram.mjs >"$LOG_DIR/telegram.log" 2>&1 &

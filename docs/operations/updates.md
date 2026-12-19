@@ -19,7 +19,7 @@ follow another list, or none, set:
 |---|---|
 | `BRAGNAN_UPDATE_MANIFEST_URL` | The release list (JSON). Its signature is read from the same URL plus `.sig`. `off` turns checks off. |
 | `BRAGNAN_UPDATE_PUBLIC_KEY` | The Ed25519 public key that signs that list (32 bytes, base64). |
-| `BRAGNAN_UPDATE_CHANNEL` | `stable` (default) or `beta`, which also offers pre-releases. |
+| `BRAGNAN_UPDATE_CHANNEL` | `stable` (default) or `beta`, which also offers pre-releases. Also chosen in **Administration → Updates**, unless it is set here. |
 
 The worker reads the list every six hours, and when an administrator clicks **Check now**. In
 production the list must be on a public HTTPS address.

@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisabledReason, SubmitButton } from "@/components/Explain";
+import { DisabledReason, GuideLink, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   useCheckUpdates,
@@ -29,6 +29,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { ReleaseNotes } from "@/lib/releaseNotes";
 import { ServerJobModal } from "./server/ServerJob";
+import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 /**
@@ -80,6 +81,7 @@ export function UpdatesSettings() {
           <div className="flex flex-col gap-2 text-sm">
             <p className="m-0">{t("off")}</p>
             <p className="m-0 text-muted">{t("offHow")}</p>
+            <GuideLink page="docs/operations/updates#update-checks" />
           </div>
         ) : (
           <div className="flex flex-col gap-3 text-sm">
@@ -117,6 +119,7 @@ export function UpdatesSettings() {
           </div>
         )}
       </Card>
+      {s.enabled && <OptionCard id="updates" />}
       {p && <PlatformCard platform={p} />}
       {latest && <UpdateCard release={latest} current={s.current_version} manager={s.manager} platform={p} />}
       {s.releases.map((r) => (

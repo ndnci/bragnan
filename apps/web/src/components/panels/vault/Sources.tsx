@@ -27,6 +27,7 @@ import { useRelativeTime } from "@/lib/time";
 import { BrandLogo } from "../../BrandLogo";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { OpenOption } from "../OptionsSettings";
 import { Card, Empty, useNotify } from "../ui";
 import { ImportFile, ImportLive } from "./Transfer";
 
@@ -313,6 +314,7 @@ function ConnectForm({ onDone }: { onDone: () => void }) {
       <p className="m-0 text-xs text-muted">
         {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
       </p>
+      <OpenOption section="network" allow />
       {vaults?.length === 0 && <p className="m-0 text-sm text-muted">{t("noVaults")}</p>}
       {vaults && vaults.length > 0 && (
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
