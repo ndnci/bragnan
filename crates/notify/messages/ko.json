@@ -31,17 +31,7 @@
   "script_body": "자동화에서 접근 가능한 사이트와 함께 읽고 승인 또는 거부하세요.",
   "mobile_title": "Bragnan",
   "mobile_body": "새 알림이 있습니다.",
-  "themes": [
-    "대기 중",
-    "알림",
-    "작업",
-    "사람",
-    "파일",
-    "앱",
-    "GitHub",
-    "관리",
-    "기타"
-  ],
+  "themes": ["대기 중", "알림", "작업", "사람", "파일", "앱", "GitHub", "관리", "기타"],
   "one_new": "새 메시지 1개",
   "many_new": "새 메시지 {n}개",
   "subject_digest_intro": "{subject}의 새로운 내용:",

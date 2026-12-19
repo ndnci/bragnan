@@ -96,7 +96,9 @@ try {
       const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
       execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
       const translated = read(join(messages, `${code}.json`));
-      write(join(ROOT, dir, `${code}.json`), likeEnglish(english, translated));
+      const done = join(ROOT, dir, `${code}.json`);
+      write(done, likeEnglish(english, translated));
+      execFileSync("pnpm", ["exec", "prettier", "--write", done], { cwd: ROOT, stdio: "ignore" });
     }
   }
 } finally {
