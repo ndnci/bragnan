@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, NumberInput, Progress, Select, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, Progress, Select, Switch, TextInput, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -51,7 +51,7 @@ export function CurrencySettings() {
           reason={!currency || currency === cur || currency.length !== 3 ? t("currencyNeeds") : null}
         >
           <Button
-            size="compact-sm"
+            size="xs"
             variant="default"
             disabled={!currency || currency === cur || currency.length !== 3}
             loading={setCurrency.isPending}
@@ -174,15 +174,17 @@ function Budgets({ everyone = false }: { everyone?: boolean }) {
                           )
                         }
                       />
-                      <ActionIcon
-                        variant="subtle"
-                        color="gray"
-                        aria-label={t("delete")}
-                        loading={del.isPending && del.variables === b.id}
-                        onClick={() => del.mutate(b.id, { onError: notify.error })}
-                      >
-                        <IconTrash size={16} />
-                      </ActionIcon>
+                      <Tooltip label={t("delete")}>
+                        <ActionIcon
+                          variant="subtle"
+                          color="gray"
+                          aria-label={t("delete")}
+                          loading={del.isPending && del.variables === b.id}
+                          onClick={() => del.mutate(b.id, { onError: notify.error })}
+                        >
+                          <IconTrash size={16} />
+                        </ActionIcon>
+                      </Tooltip>
                     </div>
                   )}
                 </div>
@@ -518,16 +520,18 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
                 {p.note && ` · ${p.note}`}
               </span>
               {provider(p.provider_id)?.shared === everyone && (
-                <ActionIcon
-                  className="ml-auto"
-                  variant="subtle"
-                  color="gray"
-                  aria-label={t("delete", { model: p.model })}
-                  loading={del.isPending && del.variables === p.id}
-                  onClick={() => del.mutate(p.id, { onError: notify.error })}
-                >
-                  <IconTrash size={16} />
-                </ActionIcon>
+                <Tooltip label={t("delete", { model: p.model })}>
+                  <ActionIcon
+                    className="ml-auto"
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("delete", { model: p.model })}
+                    loading={del.isPending && del.variables === p.id}
+                    onClick={() => del.mutate(p.id, { onError: notify.error })}
+                  >
+                    <IconTrash size={16} />
+                  </ActionIcon>
+                </Tooltip>
               )}
             </li>
           ))}

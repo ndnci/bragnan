@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { IconChevronLeft, IconChevronRight, IconRepeat } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -75,19 +75,23 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <ActionIcon
-          variant="default"
-          aria-label={t("previous")}
-          onClick={() => setMonth(addMonths(month, -1))}
-        >
-          <IconChevronLeft size={16} />
-        </ActionIcon>
+        <Tooltip label={t("previous")}>
+          <ActionIcon
+            variant="default"
+            aria-label={t("previous")}
+            onClick={() => setMonth(addMonths(month, -1))}
+          >
+            <IconChevronLeft size={16} />
+          </ActionIcon>
+        </Tooltip>
         <h3 id="calendar-month" className="m-0 min-w-[10rem] text-center text-sm font-semibold capitalize">
           {monthLabel}
         </h3>
-        <ActionIcon variant="default" aria-label={t("next")} onClick={() => setMonth(addMonths(month, 1))}>
-          <IconChevronRight size={16} />
-        </ActionIcon>
+        <Tooltip label={t("next")}>
+          <ActionIcon variant="default" aria-label={t("next")} onClick={() => setMonth(addMonths(month, 1))}>
+            <IconChevronRight size={16} />
+          </ActionIcon>
+        </Tooltip>
         <DisabledReason reason={month === today.slice(0, 7) ? t("todayShown") : null}>
           <Button
             size="compact-xs"

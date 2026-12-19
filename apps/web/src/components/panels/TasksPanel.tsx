@@ -110,7 +110,7 @@ export default function TasksPanel() {
             },
           ]}
         />
-        <Button size="compact-sm" variant="default" mb={2} onClick={() => setManaging((m) => !m)}>
+        <Button size="xs" variant="default" onClick={() => setManaging((m) => !m)}>
           {t("lists.manage")}
         </Button>
       </div>
@@ -171,8 +171,7 @@ function QuickAdd({ listId }: { listId: string | null }) {
         onChange={(e) => setTitle(e.currentTarget.value)}
       />
       <SubmitButton
-        size="compact-sm"
-        mb={2}
+        size="xs"
         leftSection={<IconPlus size={14} />}
         loading={create.isPending}
         disabled={!title.trim()}

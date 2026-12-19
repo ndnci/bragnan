@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Checkbox, Menu, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Menu, PasswordInput, Switch, TextInput, Tooltip } from "@mantine/core";
 import {
   IconBrandDropbox,
   IconBrandGoogleDrive,
@@ -234,11 +234,13 @@ function DriveRow({ drive: d, admin, googleFull }: { drive: Drive; admin: boolea
           </Button>
         )}
         <Menu position="bottom-end" withinPortal>
-          <Menu.Target>
-            <ActionIcon variant="subtle" color="gray" aria-label={t("more", { name: d.label })}>
-              <IconDots size={16} aria-hidden="true" />
-            </ActionIcon>
-          </Menu.Target>
+          <Tooltip label={t("more", { name: d.label })}>
+            <Menu.Target>
+              <ActionIcon variant="subtle" color="gray" aria-label={t("more", { name: d.label })}>
+                <IconDots size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Menu.Target>
+          </Tooltip>
           <Menu.Dropdown>
             <Menu.Item
               leftSection={<IconRefresh size={14} aria-hidden="true" />}

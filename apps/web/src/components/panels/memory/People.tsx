@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
 import { IconCake, IconPencil, IconPlus } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -129,9 +129,11 @@ function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void 
         {p.notes && <p className="m-0 mt-1 text-xs">{p.notes}</p>}
       </div>
       {p.owned && (
-        <ActionIcon variant="subtle" color="gray" aria-label={t("actions.edit")} onClick={onEdit}>
-          <IconPencil size={16} />
-        </ActionIcon>
+        <Tooltip label={t("actions.edit")}>
+          <ActionIcon variant="subtle" color="gray" aria-label={t("actions.edit")} onClick={onEdit}>
+            <IconPencil size={16} />
+          </ActionIcon>
+        </Tooltip>
       )}
     </li>
   );

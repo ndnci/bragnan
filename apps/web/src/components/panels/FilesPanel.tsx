@@ -175,15 +175,17 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
               leftSection={<IconSearch size={14} aria-hidden="true" />}
               rightSection={
                 search && (
-                  <ActionIcon
-                    size="sm"
-                    variant="subtle"
-                    color="gray"
-                    aria-label={t("clearSearch")}
-                    onClick={() => setSearch("")}
-                  >
-                    <IconX size={14} aria-hidden="true" />
-                  </ActionIcon>
+                  <Tooltip label={t("clearSearch")}>
+                    <ActionIcon
+                      size="sm"
+                      variant="subtle"
+                      color="gray"
+                      aria-label={t("clearSearch")}
+                      onClick={() => setSearch("")}
+                    >
+                      <IconX size={14} aria-hidden="true" />
+                    </ActionIcon>
+                  </Tooltip>
                 )
               }
             />
@@ -296,7 +298,7 @@ function Sources({ drives }: { drives: Drive[] }) {
         }
       />
       <Button
-        size="compact-xs"
+        size="xs"
         variant="subtle"
         color="gray"
         leftSection={<IconCloudPlus size={14} aria-hidden="true" />}
@@ -458,15 +460,17 @@ function UploadList() {
           {u.error ? (
             <>
               <span className="text-xs text-red-500">{t("uploadFailed")}</span>
-              <ActionIcon
-                size="sm"
-                variant="subtle"
-                color="gray"
-                aria-label={t("dismiss")}
-                onClick={() => uploadStore.set(uploadStore.get().filter((x) => x.key !== u.key))}
-              >
-                <IconX size={14} aria-hidden="true" />
-              </ActionIcon>
+              <Tooltip label={t("dismiss")}>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("dismiss")}
+                  onClick={() => uploadStore.set(uploadStore.get().filter((x) => x.key !== u.key))}
+                >
+                  <IconX size={14} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
             </>
           ) : (
             <Progress

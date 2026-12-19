@@ -383,3 +383,56 @@ for (const account of ["lived", "fresh"] as const) {
     expect(crashes).toEqual([]);
   });
 }
+
+test("the search finds what the demo remembers, as it is typed", async ({ page }) => {
+  await visit(page);
+  await page.locator('button[data-guide="search"]').first().click();
+  const search = page.getByRole("dialog", { name: "Search" });
+  const field = search.getByRole("textbox");
+  const list = search.locator(".mantine-Spotlight-actionsList");
+  const line = () => list.evaluate((el) => getComputedStyle(el).borderTopColor);
+  // Typed in, the field has a surface of its own: no line under it.
+  await expect(field).toBeFocused();
+  expect(await line()).toBe("rgba(0, 0, 0, 0)");
+  await field.pressSequentially("lisbon", { delay: 30 });
+  await expect(search.getByRole("button", { name: /Lisbon/ }).first()).toBeVisible();
+  await field.fill("0000");
+  await expect(search.getByText("Nothing found.")).toBeVisible();
+  // Left, the line is back.
+  await field.evaluate((el) => (el as HTMLElement).blur());
+  expect(await line()).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+test("activity opens on its first run, and on the list on a phone", async ({ page }) => {
+  await visit(page);
+  await openPlace(page, "activity");
+  const dialog = page.getByRole("dialog");
+  const first = dialog.getByRole("list", { name: "Runs" }).getByRole("button").first();
+  await expect(first).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openPlace(page, "activity");
+  await expect(first).toBeVisible();
+  await expect(first).not.toHaveAttribute("aria-current", "true");
+});
+
+test("small controls say what they do, and stand as tall as the field beside them", async ({ page }) => {
+  await visit(page);
+  await openPlace(page, "memory");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Edit", exact: true }).first().hover();
+  await expect(page.getByRole("tooltip")).toHaveText("Edit");
+  const height = async (role: "textbox" | "button", name: string) =>
+    (await dialog.getByRole(role, { name, exact: true }).boundingBox())!.height;
+  expect(await height("button", "Search")).toBe(await height("textbox", "Search memory and documents"));
+  const kinds = (await dialog.getByRole("radiogroup").first().boundingBox())!.height;
+  expect(Math.round(kinds)).toBe(await height("button", "Search"));
+  await dialog.getByRole("tab", { name: "Topics" }).click();
+  await dialog
+    .getByRole("listitem")
+    .getByText(/^\d+ (memory|memories)$/)
+    .first()
+    .hover();
+  await expect(page.getByRole("tooltip")).toContainText("What Bragnan remembers about this topic");
+});

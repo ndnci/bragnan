@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, CloseButton, Kbd, UnstyledButton } from "@mantine/core";
+import { ActionIcon, CloseButton, Kbd, UnstyledButton, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { createSpotlight, Spotlight } from "@mantine/spotlight";
 import { IconBrain, IconChecklist, IconFile, IconHistory, IconSearch, IconUser } from "@tabler/icons-react";
@@ -177,17 +177,19 @@ export function Search() {
         <span>{t("trigger")}</span>
         <Kbd size="xs">{t("shortcut")}</Kbd>
       </UnstyledButton>
-      <ActionIcon
-        variant="default"
-        size={40}
-        radius={13}
-        aria-label={t("open")}
-        data-guide="search"
-        onClick={spotlight.open}
-        className="sm:hidden"
-      >
-        <IconSearch size={20} stroke={1.6} />
-      </ActionIcon>
+      <Tooltip label={t("open")}>
+        <ActionIcon
+          variant="default"
+          size={40}
+          radius={13}
+          aria-label={t("open")}
+          data-guide="search"
+          onClick={spotlight.open}
+          className="sm:hidden"
+        >
+          <IconSearch size={20} stroke={1.6} />
+        </ActionIcon>
+      </Tooltip>
       <Spotlight.Root
         store={store}
         query={query}

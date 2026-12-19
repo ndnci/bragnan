@@ -10,6 +10,7 @@ import {
   Select,
   Textarea,
   TextInput,
+  Tooltip,
 } from "@mantine/core";
 import {
   IconCheck,
@@ -109,9 +110,8 @@ export function Memories() {
           />
           <Button
             type="submit"
-            size="compact-sm"
+            size="xs"
             variant="default"
-            mb={2}
             leftSection={<IconSearch size={14} />}
             loading={search.isPending}
           >
@@ -183,14 +183,16 @@ function SearchResults({ hits, onWhy }: { hits: Schemas["Hit"][]; onWhy: (id: st
             </p>
           </div>
           {h.kind === "memory" && (
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              aria-label={t("memories.why")}
-              onClick={() => onWhy(h.id)}
-            >
-              <IconInfoCircle size={16} />
-            </ActionIcon>
+            <Tooltip label={t("memories.why")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                aria-label={t("memories.why")}
+                onClick={() => onWhy(h.id)}
+              >
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </Tooltip>
           )}
         </li>
       ))}
@@ -268,39 +270,47 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <ActionIcon variant="subtle" color="gray" aria-label={t("memories.why")} onClick={onWhy}>
-            <IconInfoCircle size={16} />
-          </ActionIcon>
+          <Tooltip label={t("memories.why")}>
+            <ActionIcon variant="subtle" color="gray" aria-label={t("memories.why")} onClick={onWhy}>
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </Tooltip>
           {item.owned && (
             <>
               {item.status !== "confirmed" && !item.conflicts_with && (
+                <Tooltip label={t("actions.confirm")}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="accent"
+                    aria-label={t("actions.confirm")}
+                    loading={confirm.isPending}
+                    onClick={() => confirm.mutate(item.id, { onError: notify.error })}
+                  >
+                    <IconCheck size={16} />
+                  </ActionIcon>
+                </Tooltip>
+              )}
+              <Tooltip label={t("actions.edit")}>
                 <ActionIcon
                   variant="subtle"
-                  color="accent"
-                  aria-label={t("actions.confirm")}
-                  loading={confirm.isPending}
-                  onClick={() => confirm.mutate(item.id, { onError: notify.error })}
+                  color="gray"
+                  aria-label={t("actions.edit")}
+                  onClick={() => setEditing(item.content)}
                 >
-                  <IconCheck size={16} />
+                  <IconPencil size={16} />
                 </ActionIcon>
-              )}
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                aria-label={t("actions.edit")}
-                onClick={() => setEditing(item.content)}
-              >
-                <IconPencil size={16} />
-              </ActionIcon>
-              <ActionIcon
-                variant="subtle"
-                color="red"
-                aria-label={t("actions.forget")}
-                loading={forget.isPending}
-                onClick={() => forget.mutate(item.id, { onError: notify.error })}
-              >
-                <IconTrash size={16} />
-              </ActionIcon>
+              </Tooltip>
+              <Tooltip label={t("actions.forget")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="red"
+                  aria-label={t("actions.forget")}
+                  loading={forget.isPending}
+                  onClick={() => forget.mutate(item.id, { onError: notify.error })}
+                >
+                  <IconTrash size={16} />
+                </ActionIcon>
+              </Tooltip>
             </>
           )}
         </div>

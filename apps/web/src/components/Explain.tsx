@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -63,6 +64,32 @@ export function InfoBadge({
       <Badge {...badge} ref={focusable}>
         {children}
       </Badge>
+    </Tooltip>
+  );
+}
+
+/** A number or a date in a line of small print: an icon, and on hover, focus or touch what it counts. */
+export function Fact({
+  icon: Icon,
+  info,
+  children,
+}: {
+  icon: TablerIcon;
+  info: string;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip
+      label={info}
+      multiline
+      w="max-content"
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <span tabIndex={0} className="inline-flex items-center gap-1 rounded">
+        <Icon size={13} stroke={1.7} className="shrink-0" aria-hidden="true" />
+        {children}
+      </span>
     </Tooltip>
   );
 }

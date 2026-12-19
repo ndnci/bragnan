@@ -81,6 +81,16 @@ describe("reads", () => {
     expect(api.handle("GET", at("/api/v1/vault/items"), null).status).toBe(404);
   });
 
+  it("a search answers what matches every word, not the whole list", async () => {
+    const api = make();
+    const found = async (q: string) =>
+      ((await body(api.handle("GET", at(`/api/v1/tasks?q=${encodeURIComponent(q)}`), null))) as Item[]).map(
+        (x) => x.id,
+      );
+    expect(await found("passport renew")).toEqual(["t1"]);
+    expect(await found("passport garden")).toEqual([]);
+  });
+
   it("a day asked from another time zone is answered by the recording of that day", async () => {
     const api = make();
     // Midnight in Paris is 22:00 the day before in UTC.
@@ -95,7 +105,9 @@ describe("reads", () => {
     expect(answer.status).toBe(200);
     expect(await body(answer)).toEqual({ cut: false, occurrences: [] });
     // Other parameters must still be the same question.
-    const other = at("/api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z&q=x");
+    const other = at(
+      "/api/v1/calendar/events?from=2026-04-20T00:00:00.000Z&to=2026-04-21T00:00:00.000Z&account=x",
+    );
     expect(api.handle("GET", other, null).status).toBe(404);
   });
 

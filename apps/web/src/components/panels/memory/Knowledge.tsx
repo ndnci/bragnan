@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Highlight, Select, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Highlight, Select, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconDownload, IconListDetails, IconSearch, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -216,24 +216,28 @@ function Row({ source: s, workspace, manage }: { source: Source; workspace: stri
               <IconListDetails size={16} />
             </ActionIcon>
           </DisabledReason>
-          <ActionIcon
-            component="a"
-            href={`/api/v1/memory/sources/${s.id}/original`}
-            variant="subtle"
-            color="gray"
-            aria-label={tm("documents.download")}
-          >
-            <IconDownload size={16} />
-          </ActionIcon>
-          {manage && (
+          <Tooltip label={tm("documents.download")}>
             <ActionIcon
+              component="a"
+              href={`/api/v1/memory/sources/${s.id}/original`}
               variant="subtle"
-              color="red"
-              aria-label={t("remove")}
-              onClick={() => setConfirming(true)}
+              color="gray"
+              aria-label={tm("documents.download")}
             >
-              <IconTrash size={16} />
+              <IconDownload size={16} />
             </ActionIcon>
+          </Tooltip>
+          {manage && (
+            <Tooltip label={t("remove")}>
+              <ActionIcon
+                variant="subtle"
+                color="red"
+                aria-label={t("remove")}
+                onClick={() => setConfirming(true)}
+              >
+                <IconTrash size={16} />
+              </ActionIcon>
+            </Tooltip>
           )}
         </div>
       </div>

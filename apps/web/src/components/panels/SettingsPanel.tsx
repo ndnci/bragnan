@@ -139,7 +139,11 @@ function Sections({ panel, initial }: { panel: SectionsPanelId; initial: string 
       >
         {tabs.map(({ id, icon: Icon, group }, i) => (
           <Fragment key={id}>
-            {!narrow && group && group !== tabs[i - 1]?.group && (
+            {/* In the strip of narrow screens, a line stands for the name of the group. */}
+            {narrow && i > 0 && group !== tabs[i - 1]?.group && (
+              <span aria-hidden="true" className="mx-1 my-2 w-px shrink-0 bg-line" />
+            )}
+            {!narrow && group !== tabs[i - 1]?.group && (
               <span
                 aria-hidden="true"
                 className="px-3 pb-1 pt-3 text-[11px] font-medium text-muted first:pt-0"

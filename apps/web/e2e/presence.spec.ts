@@ -3906,21 +3906,21 @@ test("settings: sections, theme and language", async () => {
   await openAccount("Administration");
   await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
+    "Members",
     "Instance",
+    "Audit log",
     "Shared models",
     "Limits & prices",
     "Voice models",
     "Memory search",
     "Apps",
     "GitHub",
-    "File storage",
-    "Outgoing email",
     "Domains",
     "Email domain",
+    "Outgoing email",
     "Server",
+    "File storage",
     "Updates",
-    "Members",
-    "Audit log",
   ]);
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in

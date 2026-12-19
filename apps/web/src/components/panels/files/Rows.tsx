@@ -244,10 +244,10 @@ export function FolderRow({
             onChange={(e) => setName(e.currentTarget.value)}
             aria-label={t("folderName")}
           />
-          <Button size="compact-sm" type="submit" loading={rename.isPending}>
+          <Button size="xs" type="submit" loading={rename.isPending}>
             {t("save")}
           </Button>
-          <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setEditing(false)}>
+          <Button size="xs" variant="subtle" color="gray" onClick={() => setEditing(false)}>
             {t("cancel")}
           </Button>
         </form>

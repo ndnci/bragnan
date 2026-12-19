@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Checkbox, Popover, SegmentedControl } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Popover, SegmentedControl, Tooltip } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconCalendarEvent,
@@ -144,20 +144,24 @@ export default function CalendarPanel() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <ActionIcon
-          variant="default"
-          aria-label={t(`previous.${view}`)}
-          onClick={() => setAnchor(step(view, anchor, -1))}
-        >
-          <IconChevronLeft size={16} />
-        </ActionIcon>
-        <ActionIcon
-          variant="default"
-          aria-label={t(`next.${view}`)}
-          onClick={() => setAnchor(step(view, anchor, 1))}
-        >
-          <IconChevronRight size={16} />
-        </ActionIcon>
+        <Tooltip label={t(`previous.${view}`)}>
+          <ActionIcon
+            variant="default"
+            aria-label={t(`previous.${view}`)}
+            onClick={() => setAnchor(step(view, anchor, -1))}
+          >
+            <IconChevronLeft size={16} />
+          </ActionIcon>
+        </Tooltip>
+        <Tooltip label={t(`next.${view}`)}>
+          <ActionIcon
+            variant="default"
+            aria-label={t(`next.${view}`)}
+            onClick={() => setAnchor(step(view, anchor, 1))}
+          >
+            <IconChevronRight size={16} />
+          </ActionIcon>
+        </Tooltip>
         <DisabledReason reason={showsToday ? t("todayShown") : null}>
           <Button size="compact-sm" variant="default" disabled={showsToday} onClick={() => setAnchor(today)}>
             {t("today")}
