@@ -34,6 +34,10 @@ concurrency:
 permissions:
   contents: read
 
+# Part of the Rust cache's key: the same value as in ci.yml, whose cache this workflow reads.
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
   capture:
     runs-on: ubuntu-24.04
@@ -73,6 +77,9 @@ jobs:
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: steps.reuse.outputs.done != 'true'
+        with:
+          shared-key: servers # saved by the end-to-end job of ci.yml on main
+          save-if: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: steps.reuse.outputs.done != 'true'
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
