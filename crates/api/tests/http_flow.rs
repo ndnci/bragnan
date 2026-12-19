@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
 
     // Validation errors are structured.
-    let bad = json!({"locale": "pt"});
+    let bad = json!({"locale": "xx"});
     let (s, h, b) = call(
         &app,
         json_req("PATCH", "/api/v1/me", bad.clone())
