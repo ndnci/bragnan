@@ -4,6 +4,9 @@
 # pushed by digest, then one image under every tag lists both. Each build gets SBOM and provenance
 # attestations from BuildKit, and the image is signed with Sigstore (keyless, this workflow's
 # identity): `cosign verify` checks it.
+# The build cache is kept in the registry (bragnan-buildcache, one tag per image and architecture),
+# away from the 10 GB the repository's Actions caches share. Only main writes it; ci.yml and
+# security.yml read it.
 name: Images
 
 on:
@@ -45,8 +48,11 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           NAME: bragnan-${{ matrix.image }}
         run: |
-          echo "IMAGE=ghcr.io/${OWNER,,}/$NAME" >> "$GITHUB_ENV"
-          echo "TODAY=$(date -u +%F)" >> "$GITHUB_ENV"
+          {
+            echo "IMAGE=ghcr.io/${OWNER,,}/$NAME"
+            echo "BUILD_CACHE=ghcr.io/${OWNER,,}/bragnan-buildcache"
+            echo "TODAY=$(date -u +%F)"
+          } >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -77,8 +83,8 @@ jobs:
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true
           provenance: mode=max
-          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.arch }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.arch }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:${{ matrix.image }}-${{ matrix.arch }}
+          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:{1}-{2},mode=max,ignore-error=true', env.BUILD_CACHE, matrix.image, matrix.arch) || '' }}
       - name: Keep the digest for the publish job
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
@@ -128,6 +134,7 @@ jobs:
           prefix="ghcr.io/${OWNER,,}"
           {
             echo "IMAGE=$prefix/bragnan"
+            echo "BUILD_CACHE=$prefix/bragnan-buildcache"
             echo "TODAY=$(date -u +%F)"
             echo "SERVER_IMAGE=$prefix/bragnan-server@sha256:$(ls "$RUNNER_TEMP/server")"
             echo "WEB_IMAGE=$prefix/bragnan-web@sha256:$(ls "$RUNNER_TEMP/web")"
@@ -156,8 +163,8 @@ jobs:
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true
           provenance: mode=max
-          cache-from: type=gha,scope=aio-${{ matrix.arch }}
-          cache-to: type=gha,mode=max,scope=aio-${{ matrix.arch }}
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:aio-${{ matrix.arch }}
+          cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:aio-{1},mode=max,ignore-error=true', env.BUILD_CACHE, matrix.arch) || '' }}
       - name: Keep the digest for the publish job
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
