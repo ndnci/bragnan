@@ -1039,8 +1039,17 @@ pub(crate) mod tests {
         assert!(matches!(err, AppError::Incompatible(_)), "{err}");
         assert!(err.to_string().contains("0.3.0"));
         let mut v = sample_v2();
+        assert!(parse(v.clone()).unwrap().compatible_skill().is_err());
+        // A skill has nothing the host runs, and is installed as a skill only.
         v["kind"] = json!("skill");
-        let err = parse(v).unwrap().compatible().unwrap_err().to_string();
+        let err = parse(v.clone()).unwrap_err().to_string();
+        assert!(err.contains("a skill has no \"module\""), "{err}");
+        for field in ["module", "tools", "migrations", "permissions"] {
+            v.as_object_mut().unwrap().remove(field);
+        }
+        let skill = parse(v).unwrap();
+        assert!(skill.compatible_skill().is_ok());
+        let err = skill.compatible().unwrap_err().to_string();
         assert!(err.contains("skill packages"), "{err}");
     }
 }
