@@ -343,7 +343,7 @@ impl ChatProvider for Gemini {
                 self.headers()?,
                 &body,
                 &self.key,
-                crate::REQUEST_TIMEOUT,
+                self.endpoint.patience,
             )
             .await?;
             let text: String = v

@@ -29,6 +29,9 @@ mitigations in the [threat model](../security/threat-model.md).
 
          bragnan-api, bragnan-worker ── HTTP + token (optional) ──► bragnan-voice
                                          (whisper.cpp, Piper; internal network, no route out)
+
+         bragnan-api, bragnan-worker ── HTTP + token (optional) ──► LocalAI
+                                         (models an administrator chose; downloads them itself)
 ```
 
 - **bragnan-api** serves the REST API under `/api/v1` (OpenAPI at `/api/openapi.json`), Server-Sent
@@ -49,6 +52,9 @@ mitigations in the [threat model](../security/threat-model.md).
   machine, for people who choose it over their browser's speech or a provider; it has no route
   out, and the worker hands it the pinned, checksummed models an administrator installs
   (ADR-0031, [operations](../operations/voice.md)).
+- **LocalAI** (optional, absent by default) runs the models an administrator downloads: text, images,
+  speech, videos and music. Its models are a shared provider named "This server" (ADR-0087,
+  [operations](../operations/local-models.md)).
 - **bragnan** (CLI) administers an instance: setup, doctor, configuration check, updates, tokens,
   the agent kill switch, background tasks, apps, release signing, evaluations
   ([reference](../operations/cli.md)).
@@ -112,6 +118,7 @@ limits.
 | `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs and the browser) and the client the agent's `run_code` and browser tools use |
 | `services/browser` | The browser driver started in the sandbox: Chromium through Playwright, JSON-RPC on its standard streams (ADR-0028) |
 | `services/voice` | The voice service: whisper.cpp and Piper behind a small Node server, with the pinned model catalog (ADR-0031) |
+| `crates/local-models` | Models that run on the server: the catalog made from LocalAI's index, its client, whether this machine can run a model, the settings (ADR-0087) |
 | `crates/oauth` | OAuth connections: sign-in at email providers and MCP servers (discovery, registration, PKCE), sealed tokens, refresh with rotation, revocation |
 | `crates/evals` | Reproducible retrieval and memory evaluations |
 | `crates/api`, `crates/worker`, `crates/cli` | The three main binaries |

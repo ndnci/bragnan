@@ -1816,6 +1816,467 @@
         }
       }
     },
+    "/api/v1/admin/local-models": {
+      "get": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Whether models can run on this server, what it has, what is installed and being installed.",
+        "operationId": "getLocalModels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelsView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/catalog": {
+      "get": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "The models that can be installed, with how well this server runs each.",
+        "operationId": "listLocalModelCatalog",
+        "parameters": [
+          {
+            "name": "use",
+            "in": "query",
+            "description": "Only the models for this use.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LocalModelUse"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words of their name, description, license or size.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fits",
+            "in": "query",
+            "description": "Only what this server can run, also slowly.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "suggested",
+                "smallest",
+                "largest",
+                "name"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1 to 100, 24 when absent.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalCatalogPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/installs/{name}": {
+      "delete": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Stops a download, or puts away one that failed.",
+        "operationId": "cancelLocalModel",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelsView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/models": {
+      "post": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Downloads a model to this server, in the background, one at a time. Refused with a code on\n`model` when this server cannot run it: `disk_low`, `memory_low` or `gpu_needed`. Asking again\nchanges nothing while it downloads and starts again after a failure.",
+        "operationId": "installLocalModel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallLocalModel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelsView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/models/{name}": {
+      "delete": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Deletes a model from this server. When it is used, nothing is deleted and the answer says\nwhere; asking again with `force` deletes it, unless memory search reads with it.",
+        "operationId": "removeLocalModel",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "description": "Also when people or spaces use it: they go on with their next model.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelRemoval"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/models/{name}/settings": {
+      "get": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "The advanced settings of an installed model. What is absent is worked out for this server.",
+        "operationId": "getLocalModelSettings",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Changes them; the model is loaded again with them at its next request.",
+        "operationId": "setLocalModelSettings",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalModelSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/local-models/settings": {
+      "put": {
+        "tags": [
+          "local-models"
+        ],
+        "summary": "Changes the settings of the service that runs the models.",
+        "operationId": "setLocalModelsSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalModelsServiceSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalModelsView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/models/choice": {
       "put": {
         "tags": [
@@ -28657,10 +29118,15 @@
           "requires_key",
           "custom_base_url",
           "local",
+          "built_in",
           "group",
           "capabilities"
         ],
         "properties": {
+          "built_in": {
+            "type": "boolean",
+            "description": "Made of what is installed on this server (ADR-0087): nobody connects one by hand."
+          },
           "capabilities": {
             "$ref": "#/components/schemas/CapabilitiesDto"
           },
@@ -32577,6 +33043,64 @@
           }
         }
       },
+      "InstallLocalModel": {
+        "type": "object",
+        "description": "One of the two.",
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Another model, by its address on Hugging Face (`owner/model`, its page or one of its files)."
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A model of the catalog, by its id."
+          }
+        }
+      },
+      "InstalledLocalModel": {
+        "type": "object",
+        "required": [
+          "name",
+          "uses",
+          "size",
+          "assessment"
+        ],
+        "properties": {
+          "assessment": {
+            "$ref": "#/components/schemas/LocalModelAssessment"
+          },
+          "context": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "How much of a conversation it reads at once, in tokens.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Its size on the disk, in bytes.",
+            "minimum": 0
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelUse"
+            }
+          }
+        }
+      },
       "InstanceDiscovery": {
         "type": "object",
         "required": [
@@ -33505,6 +34029,103 @@
           }
         }
       },
+      "LocalCatalogModel": {
+        "type": "object",
+        "required": [
+          "id",
+          "uses",
+          "size",
+          "noncommercial",
+          "unfiltered",
+          "heavy",
+          "assessment"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One sentence of its publisher, in English."
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/LocalModelAssessment"
+          },
+          "heavy": {
+            "type": "boolean",
+            "description": "Its engine is downloaded with it, gigabytes more."
+          },
+          "id": {
+            "type": "string"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "noncommercial": {
+            "type": "boolean",
+            "description": "Its license forbids commercial use."
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "params": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How large the model is, as its publisher says it (`8B`)."
+          },
+          "quant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How its numbers are rounded to take less room (`Q4_K_M`)."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes to download.",
+            "minimum": 0
+          },
+          "unfiltered": {
+            "type": "boolean",
+            "description": "Published without the training that makes it refuse harmful requests."
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelUse"
+            }
+          }
+        }
+      },
+      "LocalCatalogPage": {
+        "type": "object",
+        "required": [
+          "models",
+          "total"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalCatalogModel"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many there are in all for this search.",
+            "minimum": 0
+          }
+        }
+      },
       "LocalModel": {
         "type": "object",
         "required": [
@@ -33569,6 +34190,24 @@
           },
           "source": {
             "type": "string"
+          }
+        }
+      },
+      "LocalModelAssessment": {
+        "type": "object",
+        "required": [
+          "rating",
+          "reasons"
+        ],
+        "properties": {
+          "rating": {
+            "$ref": "#/components/schemas/LocalModelRating"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelReason"
+            }
           }
         }
       },
@@ -33666,6 +34305,216 @@
           }
         }
       },
+      "LocalModelInstall": {
+        "type": "object",
+        "description": "A model asked for and not installed yet.",
+        "required": [
+          "name",
+          "state"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "On Hugging Face, for a model added by its address."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed: `stopped` (the service restarted too many times), the code of a reason this\nserver cannot run it (`disk_low`, `memory_low`, `gpu_needed`), or what the service said."
+          },
+          "name": {
+            "type": "string"
+          },
+          "percent": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "While it downloads.",
+            "minimum": 0
+          },
+          "received": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Bytes of the file being downloaded, when the service says them.",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "description": "`waiting`, `downloading` or `failed`."
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "LocalModelPlaces": {
+        "type": "object",
+        "description": "Where a model is used, as counts of people and spaces.",
+        "required": [
+          "profiles",
+          "creations",
+          "voices",
+          "choices",
+          "memory_search"
+        ],
+        "properties": {
+          "choices": {
+            "type": "integer",
+            "format": "int64",
+            "description": "People who chose it for their messages."
+          },
+          "creations": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Lists of models that create something."
+          },
+          "memory_search": {
+            "type": "boolean",
+            "description": "Memory search reads with it: it cannot be removed."
+          },
+          "profiles": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Profiles that name it."
+          },
+          "voices": {
+            "type": "integer",
+            "format": "int64",
+            "description": "People whose voice goes through it."
+          }
+        }
+      },
+      "LocalModelRating": {
+        "type": "string",
+        "enum": [
+          "suited",
+          "limited",
+          "cannot_run"
+        ]
+      },
+      "LocalModelReason": {
+        "type": "object",
+        "description": "Why, with the figures the sentence needs.",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "available_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "code": {
+            "type": "string",
+            "description": "`gpu_fits`, `memory_fits`, `gpu_shared` (part of it on the graphics card), `memory_tight`,\n`memory_low`, `cpu_slow`, `cpu_few`, `gpu_needed` or `disk_low`."
+          },
+          "needed_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "LocalModelRemoval": {
+        "type": "object",
+        "required": [
+          "removed"
+        ],
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          },
+          "used": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LocalModelPlaces",
+                "description": "Where it is used, when that kept it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "LocalModelSettings": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How much of a conversation it reads at once, in tokens (512 to 1,048,576).",
+            "minimum": 0
+          },
+          "gpu_layers": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Layers of the model on the graphics card (0 to 999); the rest is on the processor.",
+            "minimum": 0
+          },
+          "parallel": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Requests it answers at the same time (1 to 16).",
+            "minimum": 0
+          },
+          "threads": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Processor threads it works with (1 to 256).",
+            "minimum": 0
+          }
+        }
+      },
+      "LocalModelUse": {
+        "type": "string",
+        "description": "What a model is for. `code` and `vision` say more of a model that answers.",
+        "enum": [
+          "chat",
+          "code",
+          "vision",
+          "embedding",
+          "transcription",
+          "speech",
+          "image",
+          "video",
+          "music",
+          "sound"
+        ]
+      },
       "LocalModelsDto": {
         "type": "object",
         "required": [
@@ -33699,6 +34548,152 @@
           "takes_next": {
             "type": "boolean",
             "description": "Memory search has no model: the next one installed is used at once."
+          }
+        }
+      },
+      "LocalModelsMachine": {
+        "type": "object",
+        "description": "What the machine offers the models service.",
+        "required": [
+          "cores",
+          "memory_mb",
+          "gpu_memory_mb"
+        ],
+        "properties": {
+          "cores": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "disk_free_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Free space where the models go, when it can be read.",
+            "minimum": 0
+          },
+          "gpu": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The graphics card, when the service can use one."
+          },
+          "gpu_memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Its memory, all cards together.",
+            "minimum": 0
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Memory the service may use.",
+            "minimum": 0
+          }
+        }
+      },
+      "LocalModelsServiceSettings": {
+        "type": "object",
+        "required": [
+          "loaded",
+          "idle_minutes",
+          "memory_percent"
+        ],
+        "properties": {
+          "idle_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Minutes a model stays in memory once nobody uses it (1 to 1440).",
+            "minimum": 0
+          },
+          "loaded": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Models kept in memory at the same time (1 to 20).",
+            "minimum": 0
+          },
+          "memory_percent": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Share of the memory it may fill before it unloads a model (50 to 99 percent).",
+            "minimum": 0
+          }
+        }
+      },
+      "LocalModelsStatus": {
+        "type": "object",
+        "description": "What the service has and what it is doing.",
+        "required": [
+          "machine",
+          "installed",
+          "installing",
+          "settings"
+        ],
+        "properties": {
+          "installed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstalledLocalModel"
+            }
+          },
+          "installing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelInstall"
+            }
+          },
+          "machine": {
+            "$ref": "#/components/schemas/LocalModelsMachine"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LocalModelsServiceSettings"
+          }
+        }
+      },
+      "LocalModelsView": {
+        "type": "object",
+        "required": [
+          "installed",
+          "catalog"
+        ],
+        "properties": {
+          "catalog": {
+            "type": "integer",
+            "description": "Models in the catalog.",
+            "minimum": 0
+          },
+          "default_model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model it answers messages with when nobody chose one."
+          },
+          "installed": {
+            "type": "boolean",
+            "description": "The part that runs models is installed on this server."
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The provider these models make up, once one is installed."
+          },
+          "status": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LocalModelsStatus",
+                "description": "What it has and what it is doing; absent while it does not answer (it may be starting)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -37407,6 +38402,10 @@
             "type": "boolean",
             "description": "ClamAV, which checks every file added."
           },
+          "models": {
+            "type": "boolean",
+            "description": "Models that run on this server (ADR-0087)."
+          },
           "voice": {
             "type": "boolean",
             "description": "Speech on this server."
@@ -37419,7 +38418,8 @@
         "required": [
           "current_version",
           "services",
-          "stops_services"
+          "stops_services",
+          "offers_models"
         ],
         "properties": {
           "change": {
@@ -37453,6 +38453,10 @@
               "null"
             ],
             "description": "This deployment's id when the platform gave it: no need to ask for it."
+          },
+          "offers_models": {
+            "type": "boolean",
+            "description": "The template has the service that runs models on this server; older ones do not."
           },
           "platform": {
             "type": [
@@ -37743,6 +38747,7 @@
           "enabled",
           "is_default",
           "managed",
+          "built_in",
           "models",
           "editable"
         ],
@@ -37755,6 +38760,10 @@
               "string",
               "null"
             ]
+          },
+          "built_in": {
+            "type": "boolean",
+            "description": "The models of this server (ADR-0087): an administrator installs and removes them, and may\nchoose its default model; nothing else of it is edited."
           },
           "connection": {
             "oneOf": [
@@ -39796,6 +40805,10 @@
               "component": {
                 "$ref": "#/components/schemas/ServerComponent"
               },
+              "delete_models": {
+                "type": "boolean",
+                "description": "With the models it downloaded, which are kept otherwise: only for `models`."
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -39832,6 +40845,7 @@
         "enum": [
           "antivirus",
           "voice",
+          "models",
           "sandbox",
           "relaynest"
         ]
@@ -43419,6 +44433,10 @@
     {
       "name": "providers",
       "description": "Model providers (bring your own key or local models)"
+    },
+    {
+      "name": "local-models",
+      "description": "Models that run on this server: the catalog, installs and their settings"
     },
     {
       "name": "memory",

@@ -108,6 +108,11 @@ check "an unknown part is refused" bash -c "! '$dir/install.sh' component add ev
 env_before="$(sha256sum <"$dir/.env")"
 "$dir/install.sh" component add relaynest --dry-run --yes >"$log" 2>&1
 check "adding Relaynest says what it would set" grep -q "BRAGNAN_RELAYNEST_URL=http://relaynest-api:3333" "$log"
+"$dir/install.sh" component add models --dry-run --yes >"$log" 2>&1
+check "adding the local models says what it would set" grep -q "BRAGNAN_LOCAL_MODELS_URL=http://models:8080" "$log"
+check "and leaves memory to the rest of the server" grep -qE "BRAGNAN_LOCAL_MODELS_MEMORY=[0-9]+m" "$log"
+check "they are not installed unless asked for" bash -c "! grep -q 'COMPOSE_PROFILES=.*models' '$dir/.env'"
+check "deleting models goes with removing that part only" bash -c "! '$dir/install.sh' component remove voice --delete-models --dry-run --yes >/dev/null 2>&1"
 check "a dry run changes nothing" test "$(sha256sum <"$dir/.env")" = "$env_before"
 for bad in "203.0.113.7" "*.example.org" "Example.org" "a.example.org;reboot" "localhost"; do
   check "a main domain such as $bad is refused" bash -c "! '$dir/install.sh' main-domain '$bad' --dry-run --yes >/dev/null 2>&1"

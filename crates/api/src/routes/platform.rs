@@ -29,6 +29,9 @@ pub struct Services {
     pub antivirus: bool,
     /// Speech on this server.
     pub voice: bool,
+    /// Models that run on this server (ADR-0087).
+    #[serde(default)]
+    pub models: bool,
 }
 
 /// The platform this instance runs on, what Bragnan can do through it, and the connection.
@@ -51,6 +54,8 @@ pub struct PlatformDto {
     /// Whether turning a service off also stops its container. Dokploy leaves it running, unused,
     /// until somebody stops the deployment there.
     pub stops_services: bool,
+    /// The template has the service that runs models on this server; older ones do not.
+    pub offers_models: bool,
     /// This deployment's id when the platform gave it: no need to ask for it.
     pub known_resource_id: Option<String>,
     /// Absent until an administrator connects the platform.
@@ -162,7 +167,9 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<PlatformDto, Error>
             services: Services {
                 antivirus: false,
                 voice: false,
+                models: false,
             },
+            offers_models: false,
             stops_services: false,
             known_resource_id: None,
             connection: None,
@@ -190,7 +197,9 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<PlatformDto, Error>
         services: Services {
             antivirus: i.has(Service::Antivirus),
             voice: i.has(Service::Voice),
+            models: i.has(Service::Models),
         },
+        offers_models: i.offers_models,
         stops_services: i.platform == Platform::Coolify,
         known_resource_id: i.resource_id.clone(),
         connection,
@@ -447,10 +456,22 @@ pub async fn set_services(
         )
         .into());
     }
-    let wanted = [(Service::Antivirus, req.antivirus), (Service::Voice, req.voice)]
-        .into_iter()
-        .filter_map(|(s, on)| on.then_some(s))
-        .collect();
+    if req.models && !i.offers_models {
+        return Err(conflict(
+            "platform",
+            "platform_old_template",
+            "The template this deployment was made with has no service for models.",
+        )
+        .into());
+    }
+    let wanted = [
+        (Service::Antivirus, req.antivirus),
+        (Service::Voice, req.voice),
+        (Service::Models, req.models),
+    ]
+    .into_iter()
+    .filter_map(|(s, on)| on.then_some(s))
+    .collect();
     let variable = Variable::Services(wanted);
     let before = Variable::Services(i.services().into_iter().collect());
     if variable != before {

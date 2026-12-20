@@ -15,7 +15,7 @@ use tokio::process::Command;
 use uuid::Uuid;
 
 use crate::install::{Install, docker};
-use crate::{Action, Job, State, Step};
+use crate::{Action, Component, Job, State, Step};
 
 /// The deployment files of a release are a few hundred kilobytes.
 const MAX_BUNDLE: usize = 32 * 1024 * 1024;
@@ -228,8 +228,15 @@ async fn perform(
     let mut args: Vec<String> = match &job.action {
         Action::Backup => vec!["backup".into(), "--prune".into()],
         Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
-        Action::Uninstall { component } => {
-            vec!["component".into(), "remove".into(), component.name().into()]
+        Action::Uninstall {
+            component,
+            delete_models,
+        } => {
+            let mut args = vec!["component".into(), "remove".into(), component.name().into()];
+            if *delete_models && *component == Component::Models {
+                args.push("--delete-models".into());
+            }
+            args
         }
         // Checked again here: the job reads the action from a file.
         Action::MainDomain { domain } if bragnan_core::hostname::is_normalized(domain) => {

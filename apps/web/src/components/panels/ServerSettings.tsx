@@ -13,15 +13,11 @@ import {
   useSetBackups,
   useSetPlatformServices,
   type ServerAction,
-  type ServerComponent,
   type ServerInfo,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { ServerJobModal } from "./server/ServerJob";
+import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
-
-/** Memory each optional part may use, in GiB (its limit in compose.yml). */
-const memoryOf: Record<ServerComponent, number> = { antivirus: 3, voice: 2, sandbox: 1, relaynest: 1 };
 
 function Command({ children }: { children: string }) {
   return <code className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs break-all">{children}</code>;
@@ -44,37 +40,9 @@ export function ServerSettings() {
       <Parts server={s} onAction={setAction} busy={busy} platform={platform.data} />
       <Backups server={s} onAction={setAction} busy={busy} />
       <Antivirus server={s} />
-      <ServerJobModal action={action} onClose={() => setAction(null)}>
-        {action && <Before action={action} server={s} />}
-      </ServerJobModal>
+      <ServerActionModal action={action} onChange={setAction} onClose={() => setAction(null)} />
     </div>
   );
-}
-
-/** What the window says before an action starts. */
-function Before({ action, server }: { action: ServerAction; server: ServerInfo }) {
-  const t = useTranslations("server");
-  const format = useFormatter();
-  const gib = (n: number) => format.number(n, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 });
-  if (action.kind === "install") {
-    const free = (server.status?.memory_available_bytes ?? 0) / 2 ** 30;
-    const need = memoryOf[action.component];
-    return (
-      <div className="flex flex-col gap-2 text-sm">
-        <p className="m-0">{t(`parts.${action.component}.what`)}</p>
-        <p className="m-0">{t("parts.memory", { need: gib(need), free: gib(free) })}</p>
-        {free < need && (
-          <p className="m-0 flex items-start gap-2">
-            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-            {t("parts.short")}
-          </p>
-        )}
-      </div>
-    );
-  }
-  if (action.kind === "uninstall")
-    return <p className="m-0 text-sm">{t(`parts.${action.component}.removing`)}</p>;
-  return <p className="m-0 text-sm">{t("backups.what")}</p>;
 }
 
 function Parts({
@@ -105,22 +73,26 @@ function Parts({
         intro={t("parts.onPlatform", { platform: platform.platform })}
       >
         <div className="flex flex-col gap-3">
-          {(["antivirus", "voice"] as const).map((part) => (
-            <DisabledReason key={part} reason={blocked && t(`parts.blocked.${blocked}`)} className="flex">
-              <Switch
-                label={t(`parts.${part}.name`)}
-                description={t(`parts.${part}.what`)}
-                checked={platform.services[part]}
-                disabled={Boolean(blocked) || setServices.isPending}
-                onChange={(e) =>
-                  setServices.mutate(
-                    { ...platform.services, [part]: e.currentTarget.checked },
-                    { onError: notify.error },
-                  )
-                }
-              />
-            </DisabledReason>
-          ))}
+          {(["antivirus", "voice", "models"] as const).map((part) => {
+            // A template made before the models had a service of their own.
+            const off = blocked ?? (part === "models" && !platform.offers_models ? "old_template" : null);
+            return (
+              <DisabledReason key={part} reason={off && t(`parts.blocked.${off}`)} className="flex">
+                <Switch
+                  label={t(`parts.${part}.name`)}
+                  description={t(`parts.${part}.what`)}
+                  checked={platform.services[part] ?? false}
+                  disabled={Boolean(off) || setServices.isPending}
+                  onChange={(e) =>
+                    setServices.mutate(
+                      { ...platform.services, [part]: e.currentTarget.checked },
+                      { onError: notify.error },
+                    )
+                  }
+                />
+              </DisabledReason>
+            );
+          })}
         </div>
       </Card>
     );
@@ -134,7 +106,7 @@ function Parts({
         intro={server.manager ? t("manager.silent") : t("manager.none")}
       >
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-          {(["antivirus", "voice", "sandbox", "relaynest"] as const).map((part) => (
+          {(["antivirus", "voice", "models", "sandbox", "relaynest"] as const).map((part) => (
             <li key={part} className="flex flex-col gap-1">
               <b>{t(`parts.${part}.name`)}</b>
               <span className="text-muted">{t(`parts.${part}.what`)}</span>
@@ -184,9 +156,11 @@ function Parts({
                 <span className="text-xs text-muted">{t(`parts.${c.component}.what`)}</span>
                 {!c.installed && (
                   <span className="text-xs text-muted">
-                    {t("parts.needs", {
-                      need: format.number(memoryOf[c.component], { style: "unit", unit: "gigabyte" }),
-                    })}
+                    {c.component === "models"
+                      ? t("parts.models.needs")
+                      : t("parts.needs", {
+                          need: format.number(memoryOf[c.component], { style: "unit", unit: "gigabyte" }),
+                        })}
                   </span>
                 )}
               </div>

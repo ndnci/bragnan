@@ -49,7 +49,7 @@ export const providerBrands: Record<string, Brand | null> = {
 };
 
 /** Not services: a server of one's own, and the offline model of the demo. They get an icon. */
-export const UNBRANDED_PROVIDERS = ["openai_compatible", "fake"] as const;
+export const UNBRANDED_PROVIDERS = ["openai_compatible", "local_models", "fake"] as const;
 
 /** By the card's network (`vault.brands`). */
 export const cardBrands: Record<string, Brand | null> = {

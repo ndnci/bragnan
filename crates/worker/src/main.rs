@@ -86,6 +86,11 @@ async fn serve() -> anyhow::Result<()> {
         embedders,
         shutdown.clone(),
     ));
+    let local_models = tokio::spawn(bragnan_agent::local_models::follow(
+        db.clone(),
+        bragnan_agent::local_models::LocalModels::from_config(&cfg, envelope.clone()),
+        shutdown.clone(),
+    ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
     let signal = {
         let shutdown = shutdown.clone();
@@ -141,6 +146,7 @@ async fn serve() -> anyhow::Result<()> {
     let _ = schedule.await;
     let _ = questions.await;
     let _ = watching.await;
+    let _ = local_models.await;
     signal.abort();
     Ok(())
 }

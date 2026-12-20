@@ -277,7 +277,8 @@
       "signOn": "Kertakirjautuminen",
       "chatApps": "Chat-sovellukset ja puhelimet",
       "retention": "Rajoitukset ja säilytys",
-      "network": "Verkko ja luottamus"
+      "network": "Verkko ja luottamus",
+      "localModels": "Paikalliset mallit"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Muistin haku käyttää tätä palveluntarjoajaa. Valitse sille toinen Muistin haussa ensin.",
           "private_address": "Se on yksityisosoitteessa, johon vain jaetut palveluntarjoajat pääsevät.",
-          "managed": "Se tulee hosting-palvelusi mukana ja pysyy jaettuna."
+          "managed": "Se tulee hosting-palvelusi mukana ja pysyy jaettuna.",
+          "built_in": "Se koostuu tämän palvelimen malleista: se pysyy jaettuna."
         }
       },
       "defaultInfo": "Avustajasi käyttää tätä palveluntarjoajaa, kun mitään muuta ei ole valittu.",
@@ -882,7 +884,219 @@
       "label": "Osoitin valolla",
       "help": "Bragnanin oma osoitin, jossa on pehmeä valo sen ympärillä. Vain tällä laitteella."
     },
-    "currentDeviceInfo": "Laite, jota käytät juuri nyt."
+    "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
+    "localModels": {
+      "title": "Mallit tällä palvelimella",
+      "intro": "Ne toimivat täällä, omalla laitteistollasi: mitä ihmiset kirjoittavat, näyttävät tai sanovat niille, ei koskaan poistu tältä palvelimelta, eikä mistään veloiteta.",
+      "provider": "Tämä palvelin",
+      "providerHelp": "{count, plural, one {# malli toimii tällä palvelimella. Sille lähetetty ei poistu siltä.} other {# mallia toimii tällä palvelimella. Niille lähetetty ei poistu siltä.}}",
+      "manage": "Hallinnoi malleja",
+      "notInstalled": "Malleja suorittavaa osaa ei ole asennettu: se ei vie tilaa ennen kuin pyydät sitä. Kun se on asennettu, voit valita, mitä ladata {count, number} mallin joukosta, seuraavia varten:",
+      "needs": "Pienet mallit tarvitsevat 4 Gt muistia, tehokkaat paljon enemmän, ja lisäksi viemänsä levytilan. Näytönohjain tekee niistä paljon nopeampia. Useimmille mallipalveluntarjoaja on parempi vaihtoehto, eikä mitään tästä tarvita.",
+      "install": "Asenna",
+      "uninstall": "Poista asennus",
+      "installByHand": "Suorita tämä komento Bragnanin kansiossa tällä palvelimella:",
+      "uninstallByHand": "Poistaaksesi sen, suorita tämä komento Bragnanin kansiossa. Lisää --delete-models poistaaksesi myös mallit:",
+      "starting": "Malleja suorittava osa ei vielä vastaa. Se saattaa olla käynnistymässä: tämä voi kestää minuutin tai kaksi.",
+      "views": {
+        "installed": "Tällä palvelimella",
+        "catalog": "Luettelo",
+        "service": "Muisti"
+      },
+      "machine": {
+        "memory": "Muisti malleille",
+        "cores": "Suoritinytimet",
+        "gpu": "Näytönohjain",
+        "noGpu": "Ei yhtään, jota se voi käyttää",
+        "disk": "Vapaana levyllä",
+        "unknown": "Tuntematon"
+      },
+      "usesLabel": "Mitä se tekee",
+      "uses": {
+        "chat": {
+          "name": "Vastaukset",
+          "help": "Puhuu, kirjoittaa, tiivistää ja työskentelee avustajan työkalujen kanssa."
+        },
+        "code": {
+          "name": "Koodi",
+          "help": "Vastaa myös, koulutettu ennen kaikkea kirjoittamaan ja selittämään koodia."
+        },
+        "vision": {
+          "name": "Näkee kuvia",
+          "help": "Vastaa antamistasi valokuvista, kuvakaappauksista ja skannatuista sivuista."
+        },
+        "image": {
+          "name": "Kuvat",
+          "help": "Piirtää kuvia kuvauksen perusteella."
+        },
+        "video": {
+          "name": "Videot",
+          "help": "Tekee lyhyitä videoita kuvauksen tai kuvan perusteella."
+        },
+        "music": {
+          "name": "Musiikki",
+          "help": "Säveltää musiikkia ja lauluja."
+        },
+        "sound": {
+          "name": "Äänitehosteet",
+          "help": "Tuottaa ääniä ja tunnelmia."
+        },
+        "speech": {
+          "name": "Lukee ääneen",
+          "help": "Muuttaa tekstin puheeksi."
+        },
+        "transcription": {
+          "name": "Ymmärtää puhetta",
+          "help": "Muuttaa puhutun tekstiksi."
+        },
+        "embedding": {
+          "name": "Muistihaku",
+          "help": "Auttaa muistia löytämään tekstejä niiden merkityksen perusteella."
+        }
+      },
+      "rating": {
+        "suited": "Toimii hyvin tällä palvelimella.",
+        "limited": "Toimii tällä palvelimella, hitaasti tai vähällä vapaalla muistilla.",
+        "cannot_run": "Ei voi toimia tällä palvelimella.",
+        "estimate": "Arvio, mallin koon perusteella."
+      },
+      "reasons": {
+        "gpu_fits": "Se tarvitsee noin {needed} näytönohjainmuistia, ja kortilla on {available}.",
+        "memory_fits": "Se tarvitsee noin {needed} muistia, ja {available} on käytettävissä malleille.",
+        "gpu_shared": "Se tarvitsee noin {needed} ja näytönohjaimella on {available}: loppu toimii prosessorilla, hitaammin.",
+        "memory_tight": "Se tarvitsee noin {needed} malleille varatusta {available} muistista: pitkiin keskusteluihin jää vähän tilaa.",
+        "memory_low": "Se tarvitsee noin {needed} muistia, ja vain {available} on käytettävissä malleille.",
+        "cpu_slow": "Ilman näytönohjainta se kestää minuutteja eikä sekunteja.",
+        "cpu_few": "{cores, plural, one {Yhdellä prosessoriytimellä se on hidas.} other {Vain # prosessoriytimellä se on hidas.}}",
+        "gpu_needed": "Se tarvitsee näytönohjaimen, jossa on noin {needed} muistia, ja tässä on {available}.",
+        "gpu_none": "Se tarvitsee näytönohjaimen, eikä tällä palvelimella ole sellaista, jota se voisi käyttää.",
+        "disk_low": "Se tarvitsee {needed} vapaata tilaa levyltä, ja {available} on."
+      },
+      "facts": {
+        "params": "{params} parametria",
+        "license": "lisenssi {license}",
+        "context": "lukee {tokens} tokenia kerralla"
+      },
+      "noncommercial": "Ei yrityskäyttöön",
+      "noncommercialInfo": "Sen lisenssi kieltää kaupallisen käytön. Lue se mallin sivulla ennen kuin käytät sitä työssä.",
+      "unfiltered": "Suodattamaton",
+      "unfilteredInfo": "Julkaistu ilman koulutusta, joka saa mallin kieltäytymään haitallisista pyynnöistä. Mieti, kuka käyttää tätä palvelinta ennen asennusta.",
+      "heavy": "Sen tarvitsema moottori ladataan sen mukana: muutama gigatavu lisää.",
+      "page": "Sen sivu",
+      "pageOf": "Sivu {name}",
+      "installed": "Asennettu",
+      "installedInfo": "Se on tällä palvelimella. Käytä, aseta tai poista se kohdassa ”Tällä palvelimella”.",
+      "download": "Lataa",
+      "downloadName": "Lataa {name}",
+      "downloading": "Ladataan {name}",
+      "waiting": "Odotetaan: malleja ladataan yksi kerrallaan.",
+      "received": "{percent}%, {done} / {total} nykyiselle tiedostolle",
+      "percent": "{percent}%",
+      "cancel": "Peruuta",
+      "tooLateToStop": "Sitä ei voi enää pysäyttää: odota, että se valmistuu, ja poista se sitten.",
+      "failed": "Sitä ei asennettu.",
+      "failedStopped": "Lataus keskeytettiin liian monta kertaa.",
+      "dismiss": "Hylkää",
+      "retry": "Yritä uudelleen",
+      "catalog": {
+        "title": "Luettelo",
+        "intro": "{count, number} mallia, ilmaiseksi ladattavissa. Niiden julkaisijat päättävät, mihin niitä saa käyttää: lue lisenssi.",
+        "search": "Hae",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Käyttö",
+        "anyUse": "Mikä tahansa",
+        "sort": "Järjestys",
+        "sorts": {
+          "suggested": "Paras tälle palvelimelle",
+          "smallest": "Pienin ensin",
+          "largest": "Suurin ensin",
+          "name": "Nimen mukaan"
+        },
+        "fits": "Vain mitä tämä palvelin voi ajaa",
+        "fitsHelp": "Kun tämä on pois päältä, myös muut listataan, ja kerrotaan, mitä niiden suorittamisesta puuttuu.",
+        "found": "{count, plural, =0 {Ei yhtään mallia} one {# malli} other {# mallia}}",
+        "none": "Mikään ei täsmää. Kokeile toista sanaa tai katso, mitä tämä palvelin ei voi ajaa.",
+        "more": "Näytä lisää"
+      },
+      "byAddress": {
+        "open": "Lisää osoitteella",
+        "title": "Lisää malli sen osoitteella",
+        "what": "Mallille, joka ei ole luettelossa. Kukaan ei ole tarkistanut sitä: vasta latauksen jälkeen tiedetään, pystyykö tämä palvelin suorittamaan sen.",
+        "label": "Osoite Hugging Facessa",
+        "help": "Mallin sivu, yksi sen tiedostoista tai omistaja/malli. GGUF-muotoiset tiedostot toimivat parhaiten.",
+        "add": "Lataa",
+        "asked": "Latausta on pyydetty."
+      },
+      "mine": {
+        "title": "Tällä palvelimella",
+        "intro": "Ne vievät {size} levytilaa. Kaikki täällä voivat valita ne kohdasta Mallit.",
+        "introEmpty": "Kaikki täällä voivat valita asentamasi mallit kohdasta Mallit.",
+        "empty": "Ei vielä yhtään mallia. Valitse yksi luettelosta.",
+        "default": "Oletus",
+        "defaultInfo": "Malli, jolla “Tämä palvelin” vastaa niille, jotka eivät ole valinneet sen malleista yhtä.",
+        "makeDefault": "Aseta oletukseksi"
+      },
+      "remove": {
+        "open": "Poista",
+        "title": "Poistetaanko {name}?",
+        "what": "Se poistetaan tältä palvelimelta, mikä vapauttaa {size}. Se voidaan ladata uudelleen.",
+        "confirm": "Poista",
+        "usedTitle": "Sitä käytetään",
+        "places": {
+          "profiles": "{count, plural, one {# profiilissa} other {# profiilissa}}",
+          "creations": "{count, plural, one {# luovien mallien luettelossa} other {# luovien mallien luettelossa}}",
+          "voices": "{count, plural, one {# henkilön äänelle} other {# henkilön äänelle}}",
+          "choices": "{count, plural, one {# henkilö, joka valitsi sen viesteilleen} other {# henkilöä, jotka valitsivat sen viesteilleen}}"
+        },
+        "usedThen": "Jos poistat sen, he jatkavat seuraavalla mallillaan.",
+        "anyway": "Poista silti",
+        "keptTitle": "Muistihaku käyttää sitä",
+        "kept": "Ilman sitä muisti ei enää löytäisi mitään merkityksen perusteella. Valitse ensin toinen malli kohdasta Muistihaku."
+      },
+      "advanced": {
+        "open": "Asetukset",
+        "title": "Mallin {name} asetukset",
+        "intro": "Jätä kenttä tyhjäksi, jotta palvelin laskee parhaan arvon laitteistolleen: tätä suosittelemme.",
+        "automatic": "Automaattinen (suositeltu)",
+        "recommended": "Käytä suositeltuja arvoja",
+        "fields": {
+          "context": {
+            "name": "Kontekstin koko tokeneina",
+            "help": "Kuinka paljon keskustelua se lukee kerralla. Mitä suurempi, sitä kauemmas se muistaa ja sitä enemmän muistia se vie. Välillä 512–1 048 576."
+          },
+          "gpu_layers": {
+            "name": "Kerrokset näytönohjaimella",
+            "help": "Kuinka monta kerrosta näytönohjain pitää. Mitä enemmän, sitä nopeammin se vastaa ja sitä enemmän grafiikkamuistia se vie. 0 pitää sen suorittimella, 999 laittaa kaiken näytönohjaimelle."
+          },
+          "threads": {
+            "name": "Suorittimen säikeet",
+            "help": "Kuinka monta säiettä se käyttää. Ytimien määrää suurempi arvo hidastaa sitä. Välillä 1–256."
+          },
+          "parallel": {
+            "name": "Pyynnöt kerralla",
+            "help": "Kuinka monelle henkilölle se vastaa samanaikaisesti. He jakavat sen kontekstin. Välillä 1–16."
+          }
+        }
+      },
+      "service": {
+        "title": "Muistin jakaminen",
+        "intro": "Malli ladataan, kun joku pyytää sitä, ja se poistuu muistista myöhemmin.",
+        "fields": {
+          "loaded": {
+            "name": "Mallit muistissa kerralla",
+            "help": "Kun toista tarvitaan, pisimpään käyttämättä ollut poistuu. Kaksi mallia tarvitsee muistia molemmille. Suositus: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minuutit, joiden jälkeen käyttämätön malli poistuu muistista",
+            "help": "Pidempi vastaa nopeammin tauon jälkeen, lyhyempi vapauttaa muistin nopeammin. Suositeltu: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Enimmäismuisti, jonka ne saavat täyttää",
+            "help": "Sen yläpuolella mallit poistuvat muistista. Suositeltu: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Seuraava",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 sovellustasi odottaa jo tarkistusta. Lähetä seuraava, kun ne on tarkistettu.",
       "instance_daily_limit": "Tämä instanssi lähetti 10 sovellusta katalogiin viimeisen 24 tunnin aikana, mikä on päivän maksimi. Yritä myöhemmin uudelleen.",
       "instance_pending_limit": "10 tämän instanssin sovellusta odottaa jo tarkistusta. Yritä uudelleen, kun osa on tarkistettu.",
-      "by_host": "Tätä Bragnania isännöivä palvelu hoitaa tämän asetuksen."
+      "by_host": "Tätä Bragnania isännöivä palvelu hoitaa tämän asetuksen.",
+      "disk_low": "Tämän palvelimen levyllä ei ole tarpeeksi vapaata tilaa.",
+      "memory_low": "Tällä palvelimella ei ole tarpeeksi muistia sille.",
+      "gpu_needed": "Se tarvitsee näytönohjaimen, jota tällä palvelimella ei ole."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -3654,6 +3871,17 @@
         "missing": "Äänipalvelu vastaa, mutta puhetekstimalli tai ääni puuttuu. Asenna ne hallinnassa <arrow></arrow> Äänimallit.",
         "unfit": "Tämä palvelin on liian pieni joillekin asennetuille malleille ({unfit}): puhe voi olla hyvin hidasta. Valitse pienempi malli.",
         "actionOff": "Asenna äänipalvelu"
+      },
+      "local_models": {
+        "title": "Paikalliset mallit",
+        "ok": "{installed, plural, one {# malli toimii tällä palvelimella.} other {# mallia toimii tällä palvelimella.}}",
+        "empty": "Mallit voivat toimia tällä palvelimella; yhtään ei ole vielä asennettu.",
+        "off": "Tällä palvelimella ei toimi yhtään mallia; käyttäjät käyttävät mallipalveluntarjoajia.",
+        "unreachable": "Malleja ajava palvelu ei vastaa. Pyynnöt ohjataan seuraavalle palveluntarjoajalle, kunnes se vastaa.",
+        "failed": "Joitakin malleja ei asennettu ({failed}). Syy löytyy kohdasta Hallinta <arrow></arrow> Paikalliset mallit.",
+        "unfit": "Tämä palvelin on liian pieni joillekin asennetuille malleille ({unfit}). Valitse pienempiä.",
+        "action": "Avaa paikalliset mallit",
+        "actionOff": "Katso, mitä täällä voi ajaa"
       }
     }
   },
@@ -5002,7 +5230,7 @@
       "running": "Käynnissä",
       "stopped": "Pysäytetty",
       "install": "Asenna",
-      "remove": "Poista",
+      "remove": "Poista asennus",
       "antivirus": {
         "name": "Virustorjunta (ClamAV)",
         "what": "Tarkistaa jokaisen lisätyn tiedoston tunnetun haittaohjelman varalta.",
@@ -5012,6 +5240,15 @@
         "name": "Äänipalvelu",
         "what": "Puhe tekstiksi ja äänet tällä palvelimella: ääni ei koskaan poistu sieltä.",
         "removing": "Ihmiset käyttävät sen sijaan selaimen puhetta tai mallipalveluntarjoajaa. Asennetut äänimallit poistetaan."
+      },
+      "models": {
+        "name": "Paikalliset mallit (LocalAI)",
+        "what": "Ajaa malleja tällä palvelimella: tekstiä, kuvia, videoita, musiikkia ja puhetta. Valitset itse, mitkä lataat.",
+        "needs": "Vie noin 1,5 Gt levytilaa, NVIDIA-näytönohjaimella useita gigatavuja enemmän, ja lisäksi valitsemiesi mallien muistin ja levytilan.",
+        "before": "Se vie noin 1,5 Gt levytilaa ennen ensimmäistä mallia, useita lisää NVIDIA-näytönohjaimella, ja {disk} on nyt vapaana. Valitse sitten mallit kohdasta Hallinta, Paikalliset mallit.",
+        "removing": "Käyttäjät jatkavat seuraavalla mallipalveluntarjoajallaan. Heidän valintansa palaavat, jos asennat sen uudelleen.",
+        "delete": "Poista myös ladatut mallit",
+        "deleteHelp": "Muuten ne jäävät levylle, valmiina jos asennat sen uudelleen."
       },
       "sandbox": {
         "name": "Koodihiekkalaatikko",
@@ -5070,7 +5307,7 @@
       "update": "Päivitä versioon {version}",
       "backup": "Varmuuskopioi nyt",
       "install": "Asenna: {part}",
-      "uninstall": "Poista: {part}",
+      "uninstall": "Poista asennus: {part}",
       "signInAgain": "Kirjaudu ensin ulos ja uudelleen sisään: tämä vaikuttaa koko palvelimeen.",
       "password": "Salasanasi",
       "passwordWhy": "Tämä vaikuttaa koko palvelimeen.",

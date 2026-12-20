@@ -200,13 +200,14 @@ id (`proj_…`).
 ## Optional services
 
 On Coolify and Dokploy, the variable `COMPOSE_PROFILES` chooses extra services: `antivirus`,
-`voice`, or `antivirus,voice`. Change it like the version, by hand or from Bragnan. The server
+`voice`, `models`, or several with commas between them. Change it like the version, by hand or from Bragnan. The server
 uses the ones that are on without another setting.
 
 | Service | What it does | What it needs |
 |---|---|---|
 | `antivirus` | [ClamAV](files.md) checks every file added | about 1.5 GB of memory, more while it reads new signatures, and a few minutes on the first start |
 | `voice` | [speech](voice.md) on your server, with the models an administrator installs | up to 2 GB of memory |
+| `models` | [models that run on your server](local-models.md), chosen and downloaded by an administrator | 4 GB of memory for the small ones, much more for the capable ones, and the disk they take. Give it a limit with `BRAGNAN_LOCAL_MODELS_MEMORY` (`12g`) |
 
 - **Turning one off on Dokploy** leaves its container running, unused, until you **Stop** and
   **Deploy** the service. Coolify removes it.

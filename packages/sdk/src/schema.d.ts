@@ -561,6 +561,133 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/local-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether models can run on this server, what it has, what is installed and being installed. */
+        get: operations["getLocalModels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The models that can be installed, with how well this server runs each. */
+        get: operations["listLocalModelCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/installs/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops a download, or puts away one that failed. */
+        delete: operations["cancelLocalModel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Downloads a model to this server, in the background, one at a time. Refused with a code on
+         *     `model` when this server cannot run it: `disk_low`, `memory_low` or `gpu_needed`. Asking again
+         *     changes nothing while it downloads and starts again after a failure.
+         */
+        post: operations["installLocalModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/models/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Deletes a model from this server. When it is used, nothing is deleted and the answer says
+         *     where; asking again with `force` deletes it, unless memory search reads with it.
+         */
+        delete: operations["removeLocalModel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/models/{name}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The advanced settings of an installed model. What is absent is worked out for this server. */
+        get: operations["getLocalModelSettings"];
+        /** Changes them; the model is loaded again with them at its next request. */
+        put: operations["setLocalModelSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/local-models/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the settings of the service that runs the models. */
+        put: operations["setLocalModelsSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/models/choice": {
         parameters: {
             query?: never;
@@ -8763,6 +8890,8 @@ export interface components {
             week?: string | null;
         };
         CatalogEntryDto: {
+            /** @description Made of what is installed on this server (ADR-0087): nobody connects one by hand. */
+            built_in: boolean;
             capabilities: components["schemas"]["CapabilitiesDto"];
             /** @description Whether a custom base URL can be set. */
             custom_base_url: boolean;
@@ -10051,6 +10180,28 @@ export interface components {
             accepted_permissions: string[];
             checksum: string;
         };
+        /** @description One of the two. */
+        InstallLocalModel: {
+            /** @description Another model, by its address on Hugging Face (`owner/model`, its page or one of its files). */
+            address?: string | null;
+            /** @description A model of the catalog, by its id. */
+            id?: string | null;
+        };
+        InstalledLocalModel: {
+            assessment: components["schemas"]["LocalModelAssessment"];
+            /**
+             * Format: int64
+             * @description How much of a conversation it reads at once, in tokens.
+             */
+            context?: number | null;
+            name: string;
+            /**
+             * Format: int64
+             * @description Its size on the disk, in bytes.
+             */
+            size: number;
+            uses: components["schemas"]["LocalModelUse"][];
+        };
         InstanceDiscovery: {
             /**
              * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
@@ -10357,6 +10508,35 @@ export interface components {
         Liveness: {
             status: string;
         };
+        LocalCatalogModel: {
+            /** @description One sentence of its publisher, in English. */
+            about?: string | null;
+            assessment: components["schemas"]["LocalModelAssessment"];
+            /** @description Its engine is downloaded with it, gigabytes more. */
+            heavy: boolean;
+            id: string;
+            license?: string | null;
+            /** @description Its license forbids commercial use. */
+            noncommercial: boolean;
+            page?: string | null;
+            /** @description How large the model is, as its publisher says it (`8B`). */
+            params?: string | null;
+            /** @description How its numbers are rounded to take less room (`Q4_K_M`). */
+            quant?: string | null;
+            /**
+             * Format: int64
+             * @description Bytes to download.
+             */
+            size: number;
+            /** @description Published without the training that makes it refuse harmful requests. */
+            unfiltered: boolean;
+            uses: components["schemas"]["LocalModelUse"][];
+        };
+        LocalCatalogPage: {
+            models: components["schemas"]["LocalCatalogModel"][];
+            /** @description How many there are in all for this search. */
+            total: number;
+        };
         LocalModel: {
             assessment: components["schemas"]["Assessment"];
             gender?: string | null;
@@ -10374,6 +10554,10 @@ export interface components {
              */
             size: number;
             source: string;
+        };
+        LocalModelAssessment: {
+            rating: components["schemas"]["LocalModelRating"];
+            reasons: components["schemas"]["LocalModelReason"][];
         };
         LocalModelDto: {
             assessment?: components["schemas"]["Assessment"] | null;
@@ -10411,6 +10595,101 @@ export interface components {
             /** @description `recommended`, `small` or `precise`; nothing for a model installed by hand. */
             tier?: string | null;
         };
+        /** @description A model asked for and not installed yet. */
+        LocalModelInstall: {
+            /** @description On Hugging Face, for a model added by its address. */
+            address?: string | null;
+            /**
+             * @description Why it failed: `stopped` (the service restarted too many times), the code of a reason this
+             *     server cannot run it (`disk_low`, `memory_low`, `gpu_needed`), or what the service said.
+             */
+            error?: string | null;
+            name: string;
+            /**
+             * Format: int32
+             * @description While it downloads.
+             */
+            percent?: number | null;
+            /**
+             * Format: int64
+             * @description Bytes of the file being downloaded, when the service says them.
+             */
+            received?: number | null;
+            /** @description `waiting`, `downloading` or `failed`. */
+            state: string;
+            /** Format: int64 */
+            total?: number | null;
+        };
+        /** @description Where a model is used, as counts of people and spaces. */
+        LocalModelPlaces: {
+            /**
+             * Format: int64
+             * @description People who chose it for their messages.
+             */
+            choices: number;
+            /**
+             * Format: int64
+             * @description Lists of models that create something.
+             */
+            creations: number;
+            /** @description Memory search reads with it: it cannot be removed. */
+            memory_search: boolean;
+            /**
+             * Format: int64
+             * @description Profiles that name it.
+             */
+            profiles: number;
+            /**
+             * Format: int64
+             * @description People whose voice goes through it.
+             */
+            voices: number;
+        };
+        /** @enum {string} */
+        LocalModelRating: "suited" | "limited" | "cannot_run";
+        /** @description Why, with the figures the sentence needs. */
+        LocalModelReason: {
+            /** Format: int64 */
+            available_mb?: number | null;
+            /**
+             * @description `gpu_fits`, `memory_fits`, `gpu_shared` (part of it on the graphics card), `memory_tight`,
+             *     `memory_low`, `cpu_slow`, `cpu_few`, `gpu_needed` or `disk_low`.
+             */
+            code: string;
+            /** Format: int64 */
+            needed_mb?: number | null;
+        };
+        LocalModelRemoval: {
+            removed: boolean;
+            used?: components["schemas"]["LocalModelPlaces"] | null;
+        };
+        LocalModelSettings: {
+            /**
+             * Format: int32
+             * @description How much of a conversation it reads at once, in tokens (512 to 1,048,576).
+             */
+            context?: number | null;
+            /**
+             * Format: int32
+             * @description Layers of the model on the graphics card (0 to 999); the rest is on the processor.
+             */
+            gpu_layers?: number | null;
+            /**
+             * Format: int32
+             * @description Requests it answers at the same time (1 to 16).
+             */
+            parallel?: number | null;
+            /**
+             * Format: int32
+             * @description Processor threads it works with (1 to 256).
+             */
+            threads?: number | null;
+        };
+        /**
+         * @description What a model is for. `code` and `vision` say more of a model that answers.
+         * @enum {string}
+         */
+        LocalModelUse: "chat" | "code" | "vision" | "embedding" | "transcription" | "speech" | "image" | "video" | "music" | "sound";
         LocalModelsDto: {
             /**
              * @description `ready`, or why this server cannot run models: `worker` (the worker is not running),
@@ -10422,6 +10701,66 @@ export interface components {
             models: components["schemas"]["LocalModelDto"][];
             /** @description Memory search has no model: the next one installed is used at once. */
             takes_next: boolean;
+        };
+        /** @description What the machine offers the models service. */
+        LocalModelsMachine: {
+            /** Format: int32 */
+            cores: number;
+            /**
+             * Format: int64
+             * @description Free space where the models go, when it can be read.
+             */
+            disk_free_mb?: number | null;
+            /** @description The graphics card, when the service can use one. */
+            gpu?: string | null;
+            /**
+             * Format: int64
+             * @description Its memory, all cards together.
+             */
+            gpu_memory_mb: number;
+            /**
+             * Format: int64
+             * @description Memory the service may use.
+             */
+            memory_mb: number;
+        };
+        LocalModelsServiceSettings: {
+            /**
+             * Format: int32
+             * @description Minutes a model stays in memory once nobody uses it (1 to 1440).
+             */
+            idle_minutes: number;
+            /**
+             * Format: int32
+             * @description Models kept in memory at the same time (1 to 20).
+             */
+            loaded: number;
+            /**
+             * Format: int32
+             * @description Share of the memory it may fill before it unloads a model (50 to 99 percent).
+             */
+            memory_percent: number;
+        };
+        /** @description What the service has and what it is doing. */
+        LocalModelsStatus: {
+            installed: components["schemas"]["InstalledLocalModel"][];
+            installing: components["schemas"]["LocalModelInstall"][];
+            machine: components["schemas"]["LocalModelsMachine"];
+            settings: components["schemas"]["LocalModelsServiceSettings"];
+        };
+        LocalModelsView: {
+            /** @description Models in the catalog. */
+            catalog: number;
+            /** @description The model it answers messages with when nobody chose one. */
+            default_model?: string | null;
+            /** @description The part that runs models is installed on this server. */
+            installed: boolean;
+            /**
+             * Format: uuid
+             * @description The provider these models make up, once one is installed.
+             */
+            provider_id?: string | null;
+            status?: components["schemas"]["LocalModelsStatus"] | null;
         };
         LocalStatus: {
             /**
@@ -11633,6 +11972,8 @@ export interface components {
         PlatformServices: {
             /** @description ClamAV, which checks every file added. */
             antivirus: boolean;
+            /** @description Models that run on this server (ADR-0087). */
+            models?: boolean;
             /** @description Speech on this server. */
             voice: boolean;
         };
@@ -11643,6 +11984,8 @@ export interface components {
             current_version: string;
             /** @description This deployment's id when the platform gave it: no need to ask for it. */
             known_resource_id?: string | null;
+            /** @description The template has the service that runs models on this server; older ones do not. */
+            offers_models: boolean;
             /**
              * @description `coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing
              *     else here applies.
@@ -11752,6 +12095,11 @@ export interface components {
         ProviderDto: {
             allow_private: boolean;
             base_url?: string | null;
+            /**
+             * @description The models of this server (ADR-0087): an administrator installs and removes them, and may
+             *     choose its default model; nothing else of it is edited.
+             */
+            built_in: boolean;
             connection?: components["schemas"]["ProviderConnection"] | null;
             default_model?: string | null;
             /** @description Whether the caller may edit or delete it. */
@@ -12422,6 +12770,8 @@ export interface components {
             kind: "install";
         } | {
             component: components["schemas"]["ServerComponent"];
+            /** @description With the models it downloaded, which are kept otherwise: only for `models`. */
+            delete_models?: boolean;
             /** @enum {string} */
             kind: "uninstall";
         } | {
@@ -12433,7 +12783,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "sandbox" | "relaynest";
+        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -15047,6 +15397,336 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getLocalModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelsView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listLocalModelCatalog: {
+        parameters: {
+            query?: {
+                /** @description Only the models for this use. */
+                use?: components["schemas"]["LocalModelUse"];
+                /** @description Words of their name, description, license or size. */
+                q?: string;
+                /** @description Only what this server can run, also slowly. */
+                fits?: boolean;
+                sort?: "suggested" | "smallest" | "largest" | "name";
+                offset?: number;
+                /** @description 1 to 100, 24 when absent. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalCatalogPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelLocalModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelsView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installLocalModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallLocalModel"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelsView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeLocalModel: {
+        parameters: {
+            query?: {
+                /** @description Also when people or spaces use it: they go on with their next model. */
+                force?: boolean;
+            };
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelRemoval"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getLocalModelSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setLocalModelSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LocalModelSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setLocalModelsSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LocalModelsServiceSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalModelsView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

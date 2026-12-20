@@ -445,11 +445,16 @@ pub struct ProviderConfig {
     pub token: Option<TokenSource>,
 }
 
-pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(300);
+/// How long one answer may take, from the request to its last byte.
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(300);
+/// The same for a model on a computer of one's own: without a graphics card, loading it, reading a
+/// long conversation or drawing takes minutes.
+const OWN_REQUEST_TIMEOUT: Duration = Duration::from_secs(30 * 60);
 
 pub(crate) struct Endpoint {
     pub base: Url,
     pub policy: Policy,
+    pub patience: Duration,
 }
 
 impl Endpoint {
@@ -484,7 +489,16 @@ pub(crate) fn endpoint(cfg: &ProviderConfig) -> Result<Endpoint, ProviderError> 
     } else {
         Policy::PublicOnly
     };
-    Ok(Endpoint { base, policy })
+    let patience = if cfg.kind.is_local() {
+        OWN_REQUEST_TIMEOUT
+    } else {
+        REQUEST_TIMEOUT
+    };
+    Ok(Endpoint {
+        base,
+        policy,
+        patience,
+    })
 }
 
 /// Builds a provider. The fake provider is refused outside test/demo mode (ADR-0007). The result

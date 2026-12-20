@@ -61,7 +61,8 @@ machine. An administrator's account in the app must not be enough to change them
 
 - the database, the vault's master key, the mode, the public address and the addresses the services
   listen on;
-- the [code sandbox](sandbox.md), the [voice service](voice.md), the antivirus and the
+- the [code sandbox](sandbox.md), the [voice service](voice.md), the
+  [local models service](local-models.md), the antivirus and the
   [manager](manager.md), which run beside Bragnan;
 - the release list updates come from and the key it is signed with ([Updates](updates.md));
 - unsigned apps (`BRAGNAN_APPS_ALLOW_UNSIGNED`), and the registry this instance serves.

@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 /// The address of each optional service inside the deployment, as the templates name them.
 pub const CLAMAV_ADDR: &str = "clamav:3310";
 pub const VOICE_URL: &str = "http://voice:8096";
+pub const LOCAL_MODELS_URL: &str = "http://models:8080";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -43,16 +44,19 @@ impl Platform {
 pub enum Service {
     Antivirus,
     Voice,
+    /// Models that run on this server (ADR-0087).
+    Models,
 }
 
 impl Service {
-    pub const ALL: [Service; 2] = [Service::Antivirus, Service::Voice];
+    pub const ALL: [Service; 3] = [Service::Antivirus, Service::Voice, Service::Models];
 
     /// The Compose profile.
     pub fn profile(self) -> &'static str {
         match self {
             Self::Antivirus => "antivirus",
             Self::Voice => "voice",
+            Self::Models => "models",
         }
     }
 
@@ -74,6 +78,9 @@ pub struct Installation {
     pub version: Option<String>,
     /// The Compose profiles that are on, when the template has optional services.
     pub profiles: Option<Vec<String>>,
+    /// The template has the service that runs models (ADR-0087): older ones do not, and turning it on
+    /// there would change nothing.
+    pub offers_models: bool,
 }
 
 impl Installation {
@@ -94,9 +101,11 @@ impl Installation {
     }
 
     pub fn has(&self, service: Service) -> bool {
-        self.profiles
-            .as_ref()
-            .is_some_and(|p| p.iter().any(|p| p == service.profile()))
+        (service != Service::Models || self.offers_models)
+            && self
+                .profiles
+                .as_ref()
+                .is_some_and(|p| p.iter().any(|p| p == service.profile()))
     }
 
     /// The optional services that are on.
@@ -128,6 +137,10 @@ pub fn detect(get: impl Fn(&str) -> Option<String>) -> Option<Installation> {
                     .filter(|p| !p.is_empty())
                     .collect()
             }),
+        offers_models: platform != Platform::Openship
+            && ["BRAGNAN_LOCAL_MODELS_TOKEN_FILE", "BRAGNAN_LOCAL_MODELS_TOKEN"]
+                .into_iter()
+                .any(|k| value(k).is_some()),
     })
 }
 
@@ -166,6 +179,27 @@ mod tests {
         assert!(i.can_update());
         assert!(i.can_change_services());
         assert!(i.services().is_empty());
+    }
+
+    #[test]
+    fn models_run_only_where_the_template_has_their_service() {
+        let with = |pairs: &[(&str, &str)]| {
+            let base = [
+                ("BRAGNAN_PLATFORM", "dokploy"),
+                ("BRAGNAN_VERSION", "0.2.0"),
+                ("BRAGNAN_PLATFORM_SERVICES", "voice,models"),
+            ];
+            env(&[&base[..], pairs].concat()).unwrap()
+        };
+        let old = with(&[]);
+        assert!(!old.offers_models);
+        assert_eq!(old.services(), [Service::Voice]);
+        let new = with(&[(
+            "BRAGNAN_LOCAL_MODELS_TOKEN_FILE",
+            "/run/secrets/bragnan-models/token",
+        )]);
+        assert!(new.offers_models);
+        assert_eq!(new.services(), [Service::Voice, Service::Models]);
     }
 
     #[test]

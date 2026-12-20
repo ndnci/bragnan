@@ -277,7 +277,8 @@
       "signOn": "Tek oturum açma",
       "chatApps": "Sohbet uygulamaları ve telefonlar",
       "retention": "Sınırlar ve saklama",
-      "network": "Ağ ve güven"
+      "network": "Ağ ve güven",
+      "localModels": "Yerel modeller"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Bellek arama bu sağlayıcıyı kullanıyor. Önce Bellek arama'da bunun için başka bir tane seçin.",
           "private_address": "Özel bir adreste bulunuyor, yalnızca paylaşılan sağlayıcılar erişebilir.",
-          "managed": "Barındırma hizmetinizle birlikte gelir ve paylaşılmış olarak kalır."
+          "managed": "Barındırma hizmetinizle birlikte gelir ve paylaşılmış olarak kalır.",
+          "built_in": "Bu sunucunun modellerinden oluşur: paylaşımda kalır."
         }
       },
       "defaultInfo": "Asistanınız, başka bir şey seçilmediğinde bu sağlayıcıyı kullanır.",
@@ -882,7 +884,219 @@
       "label": "Işıklı işaretçi",
       "help": "Bragnan'ın kendi işaretçisi, etrafında yumuşak bir ışıkla. Yalnızca bu cihazda."
     },
-    "currentDeviceInfo": "Şu anda kullandığınız cihaz."
+    "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
+    "localModels": {
+      "title": "Bu sunucudaki modeller",
+      "intro": "Kendi donanımınızda burada çalışırlar: insanların onlara yazdıkları, gösterdikleri veya söyledikleri asla bu sunucuyu terk etmez ve hiçbir şey faturalandırılmaz.",
+      "provider": "Bu sunucu",
+      "providerHelp": "{count, plural, one {# model bu sunucuda çalışır. Ona gönderilen hiçbir şey sunucuyu terk etmez.} other {# model bu sunucuda çalışır. Onlara gönderilen hiçbir şey sunucuyu terk etmez.}}",
+      "manage": "Modelleri yönet",
+      "notInstalled": "Modelleri çalıştıran bölüm yüklü değil: siz isteyene kadar yer kaplamaz. Yüklendiğinde, {count, number} model arasından ne indireceğinizi seçersiniz, şunlar için:",
+      "needs": "Küçük modeller için 4 GB bellek, daha yetenekli olanlar için çok daha fazlası ve kapladıkları disk alanı gerekir. Bir grafik kartı onları çok daha hızlı yapar. Çoğu kişi için bir model sağlayıcı daha uygundur ve bunların hiçbiri gerekmez.",
+      "install": "Yükle",
+      "uninstall": "Kaldır",
+      "installByHand": "Bu sunucuda, Bragnan klasöründe şu komutu çalıştırın:",
+      "uninstallByHand": "Kaldırmak için, Bragnan klasöründe şu komutu çalıştırın. Modelleri de silmek için --delete-models ekleyin:",
+      "starting": "Modelleri çalıştıran bölüm henüz yanıt vermiyor. Başlatılıyor olabilir: bu bir iki dakika sürebilir.",
+      "views": {
+        "installed": "Bu sunucuda",
+        "catalog": "Katalog",
+        "service": "Bellek"
+      },
+      "machine": {
+        "memory": "Modeller için bellek",
+        "cores": "İşlemci çekirdekleri",
+        "gpu": "Grafik kartı",
+        "noGpu": "Kullanabileceği yok",
+        "disk": "Diskte boş alan",
+        "unknown": "Bilinmiyor"
+      },
+      "usesLabel": "Ne yaptığı",
+      "uses": {
+        "chat": {
+          "name": "Yanıtlar",
+          "help": "Konuşur, yazar, özetler ve asistanın araçlarıyla çalışır."
+        },
+        "code": {
+          "name": "Kod",
+          "help": "Ayrıca yanıtlar, öncelikle kod yazmak ve açıklamak için eğitilmiştir."
+        },
+        "vision": {
+          "name": "Görselleri görür",
+          "help": "Verdiğiniz fotoğraflar, ekran görüntüleri ve taranmış sayfalar hakkında yanıtlar."
+        },
+        "image": {
+          "name": "Görseller",
+          "help": "Bir açıklamadan görseller çizer."
+        },
+        "video": {
+          "name": "Videolar",
+          "help": "Bir açıklamadan veya bir görselden kısa videolar yapar."
+        },
+        "music": {
+          "name": "Müzik",
+          "help": "Müzik ve şarkılar besteler."
+        },
+        "sound": {
+          "name": "Ses efektleri",
+          "help": "Sesler ve atmosferler yapar."
+        },
+        "speech": {
+          "name": "Sesli okur",
+          "help": "Metni sese dönüştürür."
+        },
+        "transcription": {
+          "name": "Konuşmayı anlar",
+          "help": "Söyleneni metne dönüştürür."
+        },
+        "embedding": {
+          "name": "Bellek araması",
+          "help": "Belleğin metinleri anlamlarına göre bulmasına yardımcı olur."
+        }
+      },
+      "rating": {
+        "suited": "Bu sunucuda iyi çalışır.",
+        "limited": "Bu sunucuda yavaş veya az bellek ile çalışır.",
+        "cannot_run": "Bu sunucuda çalıştırılamaz.",
+        "estimate": "Modelin boyutundan tahmin edilmiştir."
+      },
+      "reasons": {
+        "gpu_fits": "Yaklaşık {needed} grafik belleği gerektirir ve kartta {available} var.",
+        "memory_fits": "Yaklaşık {needed} bellek gerektirir ve modeller için {available} mevcut.",
+        "gpu_shared": "Yaklaşık {needed} gerekir ve grafik kartında {available} var: geri kalanı işlemcide daha yavaş çalışır.",
+        "memory_tight": "Modeller için mevcut {available} belleğin yaklaşık {needed} kadarını gerektirir: uzun konuşmalar için çok az kalır.",
+        "memory_low": "Yaklaşık {needed} bellek gerektirir ve modeller için yalnızca {available} mevcut.",
+        "cpu_slow": "Grafik kartı olmadan, saniyeler yerine dakikalar sürer.",
+        "cpu_few": "{cores, plural, one {Tek işlemci çekirdeği ile yavaştır.} other {Yalnızca # işlemci çekirdeği ile yavaştır.}}",
+        "gpu_needed": "Yaklaşık {needed} belleğe sahip bir grafik kartı gerektirir ve bu kartta {available} var.",
+        "gpu_none": "Bir grafik kartı gerektirir ve bu sunucuda kullanılabilir hiçbiri yok.",
+        "disk_low": "Diskte {needed} boş alan gerektirir ve {available} mevcut."
+      },
+      "facts": {
+        "params": "{params} parametre",
+        "license": "{license} lisansı",
+        "context": "bir seferde {tokens} token okur"
+      },
+      "noncommercial": "Ticari kullanım için değil",
+      "noncommercialInfo": "Lisansı ticari kullanımı yasaklar. İşte kullanmadan önce modelin sayfasında okuyun.",
+      "unfiltered": "Filtresiz",
+      "unfilteredInfo": "Bir modelin zararlı istekleri reddetmesini sağlayan eğitim olmadan yayınlandı. Yüklemeden önce bu sunucuyu kimin kullanacağını düşünün.",
+      "heavy": "İhtiyaç duyduğu motor onunla birlikte indirilir: birkaç gigabayt daha.",
+      "page": "Sayfası",
+      "pageOf": "{name} sayfası",
+      "installed": "Yüklü",
+      "installedInfo": "Bu sunucuda. 'Bu sunucuda' bölümünde kullanın, ayarlayın veya kaldırın.",
+      "download": "İndir",
+      "downloadName": "{name} indir",
+      "downloading": "{name} indiriliyor",
+      "waiting": "Bekleniyor: modeller birer birer indiriliyor.",
+      "received": "Geçerli dosya için %{percent}, {done}/{total}",
+      "percent": "%{percent}",
+      "cancel": "İptal",
+      "tooLateToStop": "Artık durdurulamaz: bitmesini bekleyin, ardından kaldırın.",
+      "failed": "Yüklenemedi.",
+      "failedStopped": "İndirme çok fazla kesintiye uğradı.",
+      "dismiss": "Kapat",
+      "retry": "Tekrar dene",
+      "catalog": {
+        "title": "Katalog",
+        "intro": "{count, number} model, ücretsiz indirilebilir. Ne için kullanılabileceklerine yayıncıları karar verir: lisansı okuyun.",
+        "search": "Ara",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Kullanım",
+        "anyUse": "Her şey",
+        "sort": "Sırala",
+        "sorts": {
+          "suggested": "Bu sunucu için en iyisi",
+          "smallest": "En küçük önce",
+          "largest": "En büyük önce",
+          "name": "Ada göre"
+        },
+        "fits": "Yalnızca bu sunucunun çalıştırabilecekleri",
+        "fitsHelp": "Bu kapalıyken, diğerleri de çalıştırmak için eksik olanlarla birlikte listelenir.",
+        "found": "{count, plural, =0 {Hiç model} one {# model} other {# model}}",
+        "none": "Eşleşen yok. Başka bir kelime deneyin veya bu sunucunun çalıştıramadıklarına bakın.",
+        "more": "Daha fazla göster"
+      },
+      "byAddress": {
+        "open": "Adresle ekle",
+        "title": "Bir modeli adresiyle ekle",
+        "what": "Katalogda olmayan bir model için. Kimse kontrol etmedi: bu sunucunun çalıştırıp çalıştıramayacağı yalnızca indirildikten sonra bilinir.",
+        "label": "Hugging Face adresi",
+        "help": "Modelin sayfası, dosyalarından biri veya sahip/model. GGUF biçimindeki dosyalar en iyi çalışır.",
+        "add": "İndir",
+        "asked": "İndirme istendi."
+      },
+      "mine": {
+        "title": "Bu sunucuda",
+        "intro": "Diskte {size} yer kaplarlar. Buradaki herkes Modeller'de onları seçebilir.",
+        "introEmpty": "Buradaki herkes, Modeller'de yüklediğiniz modelleri seçebilir.",
+        "empty": "Henüz model yok. Katalogdan birini seçin.",
+        "default": "Varsayılan",
+        "defaultInfo": "“Bu sunucu”nun, modellerinden birini seçmemiş kişilere yanıt verdiği model.",
+        "makeDefault": "Varsayılan yap"
+      },
+      "remove": {
+        "open": "Kaldır",
+        "title": "{name} kaldırılsın mı?",
+        "what": "Bu sunucudan silinir, bu da {size} alan açar. Tekrar indirilebilir.",
+        "confirm": "Kaldır",
+        "usedTitle": "Kullanılıyor",
+        "places": {
+          "profiles": "{count, plural, one {# profilde} other {# profilde}}",
+          "creations": "{count, plural, one {# üretim modeli listesinde} other {# üretim modeli listesinde}}",
+          "voices": "{count, plural, one {# kişinin sesi için} other {# kişinin sesi için}}",
+          "choices": "{count, plural, one {mesajları için bunu seçen # kişi tarafından} other {mesajları için bunu seçen # kişi tarafından}}"
+        },
+        "usedThen": "Kaldırırsanız, bir sonraki modelleriyle devam ederler.",
+        "anyway": "Yine de kaldır",
+        "keptTitle": "Bellek araması onu kullanır",
+        "kept": "O olmadan, bellek anlamla hiçbir şey bulamaz. Önce Bellek aramasında başka bir model seçin."
+      },
+      "advanced": {
+        "open": "Ayarlar",
+        "title": "{name} Ayarları",
+        "intro": "Bir alanı boş bırakın, sunucu donanımı için en iyi değeri bulsun: önerdiğimiz budur.",
+        "automatic": "Otomatik (önerilir)",
+        "recommended": "Önerilen değerleri kullan",
+        "fields": {
+          "context": {
+            "name": "Bağlam boyutu (token olarak)",
+            "help": "Bir sohbetin ne kadarını bir seferde okuduğu. Büyüdükçe daha geriyi hatırlar ve daha fazla bellek kullanır. 512 ile 1.048.576 arası."
+          },
+          "gpu_layers": {
+            "name": "Grafik kartındaki katmanlar",
+            "help": "Kartın kaç katmanını tuttuğu. Ne kadar çok olursa, o kadar hızlı yanıt verir ve o kadar fazla grafik belleği kullanır. 0 işlemcide tutar, 999 hepsini karta yükler."
+          },
+          "threads": {
+            "name": "İşlemci iş parçacıkları",
+            "help": "Kaç iş parçacığı kullandığı. Çekirdek sayısından fazlası yavaşlatır. 1 ile 256 arası."
+          },
+          "parallel": {
+            "name": "Aynı anda gelen istekler",
+            "help": "Aynı anda kaç kişiye yanıt verir. Bağlamını paylaşırlar. 1 ile 16 arası."
+          }
+        }
+      },
+      "service": {
+        "title": "Belleği paylaşma",
+        "intro": "Bir model, biri istediğinde yüklenir ve sonra bellekten ayrılır.",
+        "fields": {
+          "loaded": {
+            "name": "Aynı anda bellekteki modeller",
+            "help": "Başka bir model gerektiğinde, en uzun süredir kullanılmayan ayrılır. İki model her ikisi için de bellek gerektirir. Önerilen: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Kullanılmayan bir modelin bellekten çıkmasına kadar geçen dakika",
+            "help": "Daha uzun, bir duraklamadan sonra daha hızlı yanıt verir; daha kısa, belleği daha erken boşaltır. Önerilen: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Doldurabilecekleri maksimum bellek",
+            "help": "Üzerinde modeller bellekten ayrılır. Önerilen: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "İleri",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 uygulamanız zaten incelemeyi bekliyor. İncelendikten sonra bir sonrakini gönderin.",
       "instance_daily_limit": "Bu örnek son 24 saatte kataloğa 10 uygulama gönderdi, bu günlük en fazla. Daha sonra tekrar deneyin.",
       "instance_pending_limit": "Bu örnekten 10 uygulama zaten incelemeyi bekliyor. Bazıları incelendikten sonra tekrar deneyin.",
-      "by_host": "Bu Bragnan'ı barındıran hizmet bu ayarla ilgilenir."
+      "by_host": "Bu Bragnan'ı barındıran hizmet bu ayarla ilgilenir.",
+      "disk_low": "Bu sunucunun diskinde yeterli boş alan yok.",
+      "memory_low": "Bu sunucunun bunun için yeterli belleği yok.",
+      "gpu_needed": "Bu sunucuda olmayan bir grafik kartına ihtiyaç duyar."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3654,6 +3871,17 @@
         "missing": "Ses hizmeti yanıt veriyor, ancak bir konuşmadan metne modeli veya bir ses eksik. Bunları Yönetim <arrow></arrow> Ses modelleri bölümüne yükleyin.",
         "unfit": "Bu sunucu, yüklü bazı modeller için çok küçük ({unfit}): konuşma çok yavaş olabilir. Daha küçük bir model seçin.",
         "actionOff": "Ses hizmetini yükle"
+      },
+      "local_models": {
+        "title": "Yerel modeller",
+        "ok": "{installed, plural, one {# model bu sunucuda çalışıyor.} other {# model bu sunucuda çalışıyor.}}",
+        "empty": "Modeller bu sunucuda çalışabilir; henüz hiçbiri yüklenmemiş.",
+        "off": "Bu sunucuda hiçbir model çalışmıyor; kişiler model sağlayıcıları kullanıyor.",
+        "unreachable": "Modelleri çalıştıran hizmet yanıt vermiyor. İstekler, yanıt verene kadar bir sonraki sağlayıcıya gider.",
+        "failed": "Bazı modeller yüklenmedi ({failed}). Sebepleri Yönetim <arrow></arrow> Yerel modeller bölümünde.",
+        "unfit": "Bu sunucu, yüklenmiş bazı modeller için çok küçük ({unfit}). Daha küçük olanları seçin.",
+        "action": "Yerel modelleri aç",
+        "actionOff": "Burada nelerin çalışabileceğini gör"
       }
     }
   },
@@ -5012,6 +5240,15 @@
         "name": "Ses hizmeti",
         "what": "Bu sunucuda konuşmadan metne ve sesler: ses hiçbir zaman sunucudan çıkmaz.",
         "removing": "Kişiler bunun yerine tarayıcılarının konuşma özelliğini veya bir model sağlayıcısını kullanacak. Yüklenen ses modelleri kaldırılır."
+      },
+      "models": {
+        "name": "Yerel modeller (LocalAI)",
+        "what": "Bu sunucuda modelleri çalıştırır: metin, görseller, videolar, müzik ve konuşma. Hangilerini indireceğinizi siz seçersiniz.",
+        "needs": "Yaklaşık 1,5 GB disk alanı kaplar, bir NVIDIA kart ile birkaç GB daha, ardından seçtiğiniz modellerin belleği ve diski.",
+        "before": "İlk modelden önce yaklaşık 1,5 GB disk alanı kaplar, bir NVIDIA kart ile birkaç GB daha ve şu anda {disk} boş. Ardından Yönetim, Yerel modeller bölümünden modellerinizi seçin.",
+        "removing": "Kişiler bir sonraki model sağlayıcılarına devam eder. Tekrar yüklerseniz seçimleri geri gelir.",
+        "delete": "İndirilen modelleri de sil",
+        "deleteHelp": "Aksi takdirde diskte kalırlar, tekrar yüklerseniz hazır olurlar."
       },
       "sandbox": {
         "name": "Kod kum havuzu",

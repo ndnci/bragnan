@@ -70,7 +70,7 @@ pub(crate) async fn stream_sse(
     key: Option<Zeroizing<String>>,
     mut decoder: Box<dyn Decoder>,
 ) -> Result<ChatStream, ProviderError> {
-    let client = bragnan_net::client_for(&url, endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+    let client = bragnan_net::client_for(&url, endpoint.policy, endpoint.patience).await?;
     let res = client
         .post(url)
         .headers(headers)
@@ -164,7 +164,7 @@ pub(crate) async fn post_for_bytes(
     max_bytes: usize,
 ) -> Result<(String, Vec<u8>), ProviderError> {
     let url = endpoint.join(path)?;
-    let client = bragnan_net::client_for(&url, endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+    let client = bragnan_net::client_for(&url, endpoint.policy, endpoint.patience).await?;
     let req = client.post(url).headers(headers).json(body);
     let (_, mime, out) = send_for_bytes(req, key, max_bytes).await?;
     Ok((mime, out))

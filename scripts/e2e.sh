@@ -21,6 +21,7 @@ SUBSCRIPTIONS_PORT=18097
 CALENDAR_PORT=18098
 WEBDAV_PORT=18100
 RELAYNEST_PORT=18101
+LOCAL_MODELS_PORT=18102
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -35,6 +36,7 @@ manager_pid=""
 calendar_pid=""
 webdav_pid=""
 relaynest_pid=""
+local_models_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -54,6 +56,7 @@ cleanup() {
   [ -n "$calendar_pid" ] && kill "$calendar_pid" 2>/dev/null || true
   [ -n "$webdav_pid" ] && kill "$webdav_pid" 2>/dev/null || true
   [ -n "$relaynest_pid" ] && kill "$relaynest_pid" 2>/dev/null || true
+  [ -n "$local_models_pid" ] && kill "$local_models_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -61,7 +64,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT $RELAYNEST_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT $RELAYNEST_PORT $LOCAL_MODELS_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -128,6 +131,13 @@ PORT=$RELAYNEST_PORT TOKEN="$BRAGNAN_RELAYNEST_TOKEN" node apps/web/e2e/fake-rel
 relaynest_pid=$!
 export BRAGNAN_RELAYNEST_URL="http://127.0.0.1:$RELAYNEST_PORT" BRAGNAN_RELAYNEST_TOKEN \
   BRAGNAN_DNS_JSON_URL="http://127.0.0.1:$RELAYNEST_PORT/dns-query"
+# A test-only LocalAI (apps/web/e2e/fake-localai.mjs) for the local models story (ADR-0087): it
+# answers like the real one, behind its token, and downloads and runs nothing.
+BRAGNAN_LOCAL_MODELS_TOKEN="$(rand_secret 32)"
+PORT=$LOCAL_MODELS_PORT TOKEN="$BRAGNAN_LOCAL_MODELS_TOKEN" SLOW=sd-1.5-ggml node apps/web/e2e/fake-localai.mjs >"$LOG_DIR/local-models.log" 2>&1 &
+local_models_pid=$!
+export BRAGNAN_LOCAL_MODELS_URL="http://127.0.0.1:$LOCAL_MODELS_PORT" BRAGNAN_LOCAL_MODELS_TOKEN \
+  BRAGNAN_LOCAL_MODELS_MEMORY=8g
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then

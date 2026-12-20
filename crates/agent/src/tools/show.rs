@@ -76,6 +76,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.instance", "instance permissions, sandbox"),
     ("section.providers", "AI models shared with everyone"),
     ("section.limits", "limits on everyone, prices, currency"),
+    ("section.localModels", "models that run on this server: install, download, remove"),
     ("section.voices", "speech models on this server"),
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
@@ -268,5 +269,17 @@ mod tests {
         assert!(admin_only("menu.admin") && admin_only("section.updates") && admin_only("section.apps"));
         assert!(admin_only("section.githubApp") && !admin_only("section.github"));
         assert!(!admin_only("menu.account") && !admin_only("section.models") && !admin_only("sphere"));
+        // Every section, in the space the web app has it in.
+        let tabs = include_str!("../../../../apps/web/src/lib/settingsTabs.ts");
+        let mut read = 0;
+        for entry in tabs.split("id: \"").skip(1) {
+            let id = entry.split('"').next().unwrap_or_default();
+            let Some(panel) = entry.split("panel: \"").nth(1).and_then(|s| s.split('"').next()) else {
+                continue;
+            };
+            assert_eq!(admin_only(&format!("section.{id}")), panel == "admin", "{id}");
+            read += 1;
+        }
+        assert!(read > 30, "{read}");
     }
 }

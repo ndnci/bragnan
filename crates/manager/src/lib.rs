@@ -25,6 +25,8 @@ pub enum Component {
     Antivirus,
     /// Speech to text and voices on this server.
     Voice,
+    /// Models that run on this server (ADR-0087).
+    Models,
     /// The code sandbox; gVisor must already be on the machine.
     Sandbox,
     /// Relaynest, which gives people addresses on the instance's own domain (ADR-0074).
@@ -32,13 +34,20 @@ pub enum Component {
 }
 
 impl Component {
-    pub const ALL: [Self; 4] = [Self::Antivirus, Self::Voice, Self::Sandbox, Self::Relaynest];
+    pub const ALL: [Self; 5] = [
+        Self::Antivirus,
+        Self::Voice,
+        Self::Models,
+        Self::Sandbox,
+        Self::Relaynest,
+    ];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
     pub fn name(self) -> &'static str {
         match self {
             Self::Antivirus => "antivirus",
             Self::Voice => "voice",
+            Self::Models => "models",
             Self::Sandbox => "sandbox",
             Self::Relaynest => "relaynest",
         }
@@ -69,6 +78,9 @@ pub enum Action {
     },
     Uninstall {
         component: Component,
+        /// With the models it downloaded, which are kept otherwise: only for `models`.
+        #[serde(default)]
+        delete_models: bool,
     },
     /// Makes a verified domain the main one (ADR-0075): `install.sh main-domain`, which writes
     /// `BRAGNAN_PUBLIC_URL` (and Caddy's `BRAGNAN_DOMAIN`) and recreates what uses them. The name
@@ -80,12 +92,16 @@ pub enum Action {
 
 impl Action {
     /// Whether what a request asks for can reach a command line: a version that is a version, a
-    /// domain that is a host name and nothing else.
+    /// domain that is a host name, models deleted only with the part that has them.
     pub fn is_well_formed(&self) -> bool {
         match self {
             Self::Update { version } => semver::Version::parse(version).is_ok(),
             Self::MainDomain { domain } => bragnan_core::hostname::is_normalized(domain),
-            Self::Backup | Self::Install { .. } | Self::Uninstall { .. } => true,
+            Self::Uninstall {
+                component,
+                delete_models,
+            } => !delete_models || *component == Component::Models,
+            Self::Backup | Self::Install { .. } => true,
         }
     }
 }
@@ -187,6 +203,22 @@ mod tests {
         assert_eq!(Component::Antivirus.service(), "antivirus");
         assert!(Component::ALL.contains(&Component::Relaynest));
         assert!(serde_json::from_str::<Action>(r#"{"kind":"install","component":"mailserver"}"#).is_err());
+    }
+
+    #[test]
+    fn models_are_kept_unless_asked_and_belong_to_their_own_part() {
+        let read = |s: &str| serde_json::from_str::<Action>(s).unwrap();
+        let kept = read(r#"{"kind":"uninstall","component":"models"}"#);
+        assert_eq!(
+            kept,
+            Action::Uninstall {
+                component: Component::Models,
+                delete_models: false
+            }
+        );
+        assert!(kept.is_well_formed());
+        assert!(read(r#"{"kind":"uninstall","component":"models","delete_models":true}"#).is_well_formed());
+        assert!(!read(r#"{"kind":"uninstall","component":"voice","delete_models":true}"#).is_well_formed());
     }
 
     #[test]

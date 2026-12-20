@@ -15,6 +15,7 @@ mod favourites;
 mod fit;
 mod gemini;
 mod ideogram;
+mod localai;
 mod luma;
 mod minimax;
 mod openai;
@@ -443,7 +444,7 @@ impl<'a> Wire<'a> {
         accept: &'static str,
     ) -> Result<(u16, Creation), ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
         let req = client
             .get(url)
             .headers(self.headers.clone())
@@ -458,7 +459,7 @@ impl<'a> Wire<'a> {
         form: reqwest::multipart::Form,
     ) -> Result<reqwest::RequestBuilder, ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
         Ok(client.post(url).headers(self.headers.clone()).multipart(form))
     }
 
@@ -487,7 +488,7 @@ impl<'a> Wire<'a> {
     /// For an answer that holds the creation itself.
     pub(crate) async fn get_long(&self, path: &str) -> Result<Value, ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
         crate::http::send_json(client.get(url).headers(self.headers.clone()), self.key).await
     }
 
@@ -499,7 +500,7 @@ impl<'a> Wire<'a> {
             self.headers.clone(),
             body,
             self.key,
-            crate::REQUEST_TIMEOUT,
+            self.endpoint.patience,
         )
         .await
     }
@@ -697,7 +698,7 @@ pub fn makes(kind: ProviderKind) -> &'static [ModelUse] {
             &[Image, Video, Music, Sound]
         }
         ProviderKind::Stability => &[Music, Sound],
-        ProviderKind::Elevenlabs | ProviderKind::Fake => &ModelUse::CREATING,
+        ProviderKind::Elevenlabs | ProviderKind::LocalModels | ProviderKind::Fake => &ModelUse::CREATING,
         _ => &[],
     }
 }
@@ -719,6 +720,7 @@ pub(crate) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started,
         ProviderKind::Luma => luma::create(w, req).await,
         ProviderKind::Ideogram => ideogram::create(w, req).await,
         ProviderKind::Recraft => recraft::create(w, req).await,
+        ProviderKind::LocalModels => localai::create(w, req).await,
         _ => openai::create(w, req).await,
     }
 }

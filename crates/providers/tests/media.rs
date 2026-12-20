@@ -1046,3 +1046,82 @@ async fn a_service_that_creates_answers_no_message() {
         .unwrap();
     assert_eq!(e.kind, ErrorKind::Unsupported);
 }
+
+#[tokio::test]
+async fn the_models_of_this_server_draw_change_film_and_speak() {
+    let s = Service::new(vec![
+        (
+            200,
+            "application/json",
+            json!({ "data": [{ "b64_json": b64(b"drawn") }] })
+                .to_string()
+                .into_bytes(),
+        ),
+        (
+            200,
+            "application/json",
+            json!({ "data": [{ "b64_json": b64(b"changed") }] })
+                .to_string()
+                .into_bytes(),
+        ),
+        (
+            200,
+            "application/json",
+            json!({ "data": [{ "b64_json": b64(b"filmed") }] })
+                .to_string()
+                .into_bytes(),
+        ),
+        (200, "audio/wav", b"sung".to_vec()),
+        (200, "audio/mpeg", b"said".to_vec()),
+    ])
+    .await;
+    let p = s.provider(ProviderKind::LocalModels);
+
+    let made = done(
+        p.create(image("flux", 1, Some(Shape::Wide), vec![]))
+            .await
+            .unwrap(),
+    );
+    assert_eq!(bytes(&made), [b"drawn"]);
+    let (path, body) = s.asked(0);
+    assert_eq!(path, "/v1/images/generations");
+    assert_eq!(
+        body,
+        json!({ "model": "flux", "prompt": "a red boat", "n": 1, "response_format": "b64_json", "size": "1024x576" })
+    );
+
+    let made = done(p.create(image("flux", 1, None, vec![picture()])).await.unwrap());
+    assert_eq!(bytes(&made), [b"changed"]);
+    assert_eq!(s.asked(1).0, "/v1/images/edits");
+    assert!(
+        s.header(1, "content-type")
+            .unwrap()
+            .starts_with("multipart/form-data")
+    );
+
+    let made = done(p.create(video("wan", Some(picture()))).await.unwrap());
+    assert_eq!(bytes(&made), [b"filmed"]);
+    let (path, body) = s.asked(2);
+    assert_eq!((path.as_str(), body["start_image"].is_string()), ("/video", true));
+
+    let made = done(p.create(music("ace-step")).await.unwrap());
+    assert_eq!(bytes(&made), [b"sung"]);
+    let (path, body) = s.asked(3);
+    assert_eq!(
+        (path.as_str(), &body["model_id"]),
+        ("/v1/sound-generation", &json!("ace-step"))
+    );
+
+    let speech = Wish::Speech {
+        text: "Hello".into(),
+        voice: None,
+    };
+    let made = done(p.create(wish("kokoro", speech)).await.unwrap());
+    assert_eq!(bytes(&made), [b"said"]);
+    let (path, body) = s.asked(4);
+    assert_eq!(path, "/v1/audio/speech");
+    assert_eq!(
+        body,
+        json!({ "model": "kokoro", "input": "Hello", "response_format": "mp3" })
+    );
+}

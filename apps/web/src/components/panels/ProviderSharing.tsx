@@ -9,7 +9,7 @@ import { errorMessage } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
 import { FormModal } from "../FormModal";
 
-const BLOCKED = ["memory_search", "private_address", "managed"] as const;
+const BLOCKED = ["memory_search", "private_address", "managed", "built_in"] as const;
 const USES = ["by_default", "people", "workspaces", "voice"] as const;
 
 /** Services whose terms keep a plan for its own subscriber. */

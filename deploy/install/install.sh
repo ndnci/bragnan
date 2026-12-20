@@ -10,14 +10,16 @@
 #   ./install.sh update [--version V]  back up, then move to another release
 #   ./install.sh backup                back up the database, the files and (encrypted) the key
 #   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
-#   ./install.sh component add NAME    turn an optional part on: antivirus, voice, sandbox or relaynest
+#   ./install.sh component add NAME    turn an optional part on: antivirus, voice, models, sandbox or
+#                                      relaynest
 #   ./install.sh component remove NAME turn it off again; its data stays
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
 #   ./install.sh uninstall             stop and remove the containers; the data stays
 #
-# What it never does: delete a volume, a database or a backup, format or wipe anything, stop or
-# reconfigure a service that is not Bragnan's, or print a password. Run `./install.sh help` for
+# What it never does: delete a database, a file or a backup, format or wipe anything, stop or
+# reconfigure a service that is not Bragnan's, or print a password. The only thing it ever deletes is
+# the models downloaded to this server, with `component remove models --delete-models`. Run `./install.sh help` for
 # the options. The documentation is docs/operations/install.md.
 set -euo pipefail
 umask 077
@@ -136,6 +138,12 @@ The code sandbox (where Bragnan runs the programs it writes)
                         server's kernel (weaker; only where gVisor cannot run)
   --no-sandbox          leave it out; a sandbox already on stays on
 
+Models that run on this server (docs/operations/local-models.md)
+  --local-models        install the service that runs them (about 300 MB, 4 GB with an NVIDIA
+                        card); a first install asks, and the answer is no unless you say yes
+  --no-local-models     do not ask
+  --delete-models       with component remove models: delete the downloaded models too
+
 Buttons in Bragnan (updates, backups, antivirus…)
   --no-manager          leave out the manager, the small service that runs this script when an
                         administrator clicks; everything is then done with this script by hand.
@@ -172,6 +180,7 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
+LOCAL_MODELS=0 DELETE_MODELS=0
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -192,7 +201,7 @@ while [ $# -gt 0 ]; do
       CMD=component
       COMPONENT_ACTION="${2:-}" COMPONENT="${3:-}"
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
-      case "$COMPONENT" in antivirus | voice | sandbox | relaynest) ;; *) die "the components are: antivirus, voice, sandbox, relaynest" ;; esac
+      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest" ;; esac
       shift 2
       ;;
     main-domain)
@@ -225,6 +234,9 @@ while [ $# -gt 0 ]; do
     --sandbox) SANDBOX=1 ;;
     --no-sandbox) SANDBOX=-1 ;;
     --no-gvisor) NO_GVISOR=1 ;;
+    --local-models) LOCAL_MODELS=1 ;;
+    --no-local-models) LOCAL_MODELS=-1 ;;
+    --delete-models) DELETE_MODELS=1 ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
@@ -243,6 +255,8 @@ CMD="${CMD:-install}"
 
 case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
 [ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || die "--no-gvisor goes with --sandbox"
+[ "$DELETE_MODELS" = 0 ] || [ "$COMPONENT_ACTION $COMPONENT" = "remove models" ] ||
+  die "--delete-models goes with component remove models"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -1086,6 +1100,62 @@ voice_on() {
   [ "$DRY" = 1 ] || service_token voice
 }
 
+# Models that run on this server (ADR-0087). The image for NVIDIA cards follows this installer, like
+# the other one follows compose.yml; a card is used when Docker has NVIDIA's runtime.
+NVIDIA_MODELS_IMAGE_12="localai/localai:v5.3.0-gpu-nvidia-cuda-12@sha256:869debc49d324b910ddd4b3d56540c4daa9218252a353418599633e06c5c4e1b"
+NVIDIA_MODELS_IMAGE_13="localai/localai:v5.3.0-gpu-nvidia-cuda-13@sha256:8085211fd76c9d40da0b475959d7de5d4e5c11598674bdc527af0f43a4a11c7a"
+nvidia_cuda() { # the CUDA version of the driver (12, 13…), nothing without a card containers can use
+  grep -q '"nvidia"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)" || return 0
+  # Asked from a container: the manager runs this script in one, where the driver's tools are not.
+  ensure_db_image
+  docker run --rm --network none --runtime nvidia -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=utility \
+    --entrypoint nvidia-smi "$PG_IMAGE" 2>/dev/null |
+    sed -n 's/.*CUDA[A-Za-z ]*Version: *\([0-9][0-9]*\).*/\1/p' | head -n 1 || true
+}
+models_on() {
+  local cuda mem_kb
+  add_profile models
+  env_put BRAGNAN_LOCAL_MODELS_URL http://models:8080
+  env_put BRAGNAN_LOCAL_MODELS_TOKEN_FILE /run/secrets/bragnan/models.token
+  # An image of somebody's own (another card, a mirror) stays.
+  case "$(env_get BRAGNAN_LOCAL_MODELS_IMAGE)" in
+    "" | localai/localai:*-gpu-nvidia-cuda-1[23]@*)
+      cuda="$([ "$DRY" = 1 ] || nvidia_cuda)"
+      if [ "${cuda:-0}" -ge 13 ]; then
+        env_put BRAGNAN_LOCAL_MODELS_IMAGE "$NVIDIA_MODELS_IMAGE_13"
+      elif [ "${cuda:-0}" -ge 12 ]; then
+        env_put BRAGNAN_LOCAL_MODELS_IMAGE "$NVIDIA_MODELS_IMAGE_12"
+      fi
+      if [ "${cuda:-0}" -ge 12 ]; then
+        env_put BRAGNAN_LOCAL_MODELS_RUNTIME nvidia
+        ok "models will use the NVIDIA card of this server"
+      elif have nvidia-smi; then
+        warn "this server has an NVIDIA card that containers cannot use yet: install NVIDIA's container toolkit (https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), then run this again"
+      fi
+      ;;
+  esac
+  # Three quarters of the memory: the database and the rest of the server keep theirs.
+  mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
+  [ "${mem_kb:-0}" -eq 0 ] || env_default BRAGNAN_LOCAL_MODELS_MEMORY "$((mem_kb * 3 / 4 / 1024))m"
+  [ "$DRY" = 1 ] || service_token models
+}
+models() { # fresh: 1 on a first install, which may ask
+  local on=0
+  if [ "$LOCAL_MODELS" = 1 ] || has_profile models; then on=1; fi
+  if [ "$on" = 0 ] && [ "$1" = 1 ] && [ "$LOCAL_MODELS" = 0 ] && can_ask; then
+    step "Models that run on this server"
+    say "  Bragnan works with the models of the provider you connect. It can also download models and"
+    say "  run them here, so that nothing leaves this server: text, images, sound and video. They need"
+    say "  memory and disk (several GB each), and a graphics card for the large ones. Most people do"
+    say "  not need this; an administrator can install it later with a button."
+    ! confirm "  Install it now?" || on=1
+  fi
+  [ "$on" = 1 ] || return 0
+  step "Models that run on this server"
+  models_on
+  ok "on: choose the models to download in Administration, Local models"
+}
+
 # Relaynest (ADR-0074): addresses on the instance's own domain, driven by Bragnan through
 # Relaynest's API, without its web interface. Its secrets live in relaynest/, readable by its own
 # user (1000) only (the folder can be crossed, not listed, so this script sees that they exist);
@@ -1137,6 +1207,7 @@ cmd_component() {
     case "$COMPONENT" in
       antivirus) env_put BRAGNAN_CLAMAV_ADDR "" ;;
       voice) env_put BRAGNAN_VOICE_URL "" ;;
+      models) env_put BRAGNAN_LOCAL_MODELS_URL "" ;;
       sandbox) env_put BRAGNAN_SANDBOX_URL "" ;;
       relaynest) env_put BRAGNAN_RELAYNEST_URL "" ;;
     esac
@@ -1145,12 +1216,21 @@ cmd_component() {
     # shellcheck disable=SC2046
     dc --profile "$COMPONENT" rm -sf $(services_of "$COMPONENT") >/dev/null
     start "$(pull_policy missing)"
-    ok "$COMPONENT is off; its data is kept"
+    if [ "$DELETE_MODELS" = 1 ]; then
+      local v
+      for v in local_models local_models_engines local_models_settings local_models_data; do
+        docker volume rm "$(project)_$v" >/dev/null 2>&1 || warn "could not delete the volume $(project)_$v"
+      done
+      ok "$COMPONENT is off; the downloaded models are deleted"
+    else
+      ok "$COMPONENT is off; its data is kept"
+    fi
   else
     step "Adding $COMPONENT"
     case "$COMPONENT" in
       antivirus) antivirus_on ;;
       voice) voice_on ;;
+      models) models_on ;;
       relaynest) relaynest_on ;;
       sandbox)
         SANDBOX=1
@@ -1689,6 +1769,7 @@ cmd_install() {
   master_key
   manager
   sandbox "$fresh"
+  models "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
     say ""

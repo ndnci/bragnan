@@ -209,7 +209,8 @@ Then copy `backups/` off the machine (rsync, restic, your provider's snapshots):
 same disk does not survive the disk.
 
 What a backup does **not** hold: files kept in S3-compatible storage (use the provider's versioning,
-see [Files](files.md)); the voice models and sandbox images, which are downloaded again; Caddy's
+see [Files](files.md)); the voice models, the [models that run on the server](local-models.md)
+and the sandbox images, which are downloaded again; Caddy's
 certificates, which are issued again; anything outside Bragnan: the mail accounts, calendars and
 services people connect, other applications on this machine, and the apps people install from
 registries beyond what Bragnan stores about them.

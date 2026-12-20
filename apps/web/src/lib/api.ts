@@ -15,10 +15,12 @@ import { HOME } from "./routes";
 import { forgetPositions } from "./scrollMemory";
 import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
+import { pollLocalModels, type LocalModelUse } from "./localModels";
 import { modelsFor, thinks } from "./modelUses";
 
 export { inboxKeys, keys, providerKeys };
@@ -131,7 +133,8 @@ export function useProviders() {
 /** Names a provider with its kind, for every place that lists providers. */
 export function useProviderName() {
   const catalog = useProviderCatalog();
-  return (p: { label: string; kind: string }) => providerName(p, catalog.data);
+  const t = useTranslations("settings.localModels");
+  return (p: { label: string; kind: string }) => providerName(p, catalog.data, t("provider"));
 }
 
 export type NewProvider = {
@@ -3069,6 +3072,130 @@ export function useSetAntivirus() {
     onSuccess: (now) => {
       qc.setQueryData(serverKey, now);
       qc.invalidateQueries({ queryKey: ["health"] });
+    },
+  });
+}
+
+// ---- Models that run on this server (ADR-0087)
+
+export type LocalModelsView = Schemas["LocalModelsView"];
+export type LocalModelsStatus = Schemas["LocalModelsStatus"];
+export type LocalCatalogModel = Schemas["LocalCatalogModel"];
+export type InstalledLocalModel = Schemas["InstalledLocalModel"];
+
+const localModelsKey = ["local-models"] as const;
+const CATALOG_PAGE = 24;
+
+/** What is installed and what is being installed; read again while it moves. */
+export function useLocalModels() {
+  return useQuery({
+    queryKey: localModelsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/local-models")),
+    refetchInterval: (q) => pollLocalModels(q.state.data),
+  });
+}
+
+export type CatalogFilter = {
+  use: LocalModelUse | null;
+  q: string;
+  fits: boolean;
+  sort: "suggested" | "smallest" | "largest" | "name";
+};
+
+export function useLocalModelCatalog(f: CatalogFilter) {
+  return useInfiniteQuery({
+    queryKey: [...localModelsKey, "catalog", f],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/admin/local-models/catalog", {
+          params: {
+            query: {
+              use: f.use ?? undefined,
+              q: f.q || undefined,
+              fits: f.fits,
+              sort: f.sort,
+              offset: pageParam,
+              limit: CATALOG_PAGE,
+            },
+          },
+        }),
+      ),
+    placeholderData: (before) => before,
+    getNextPageParam: (last, pages) => {
+      const shown = pages.length * CATALOG_PAGE;
+      return shown < last.total ? shown : undefined;
+    },
+  });
+}
+
+/** What an action on the models answers is what the screen shows; their provider changed too. */
+function useLocalModelsMutation<V>(run: (v: V) => Promise<LocalModelsView>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: run,
+    onSuccess: (now) => {
+      qc.setQueryData(localModelsKey, now);
+      providersChanged(qc);
+    },
+  });
+}
+
+/** Downloads a model of the catalog, or another one by its address on Hugging Face. */
+export function useInstallLocalModel() {
+  return useLocalModelsMutation((body: { id: string } | { address: string }) =>
+    unwrap(api.POST("/api/v1/admin/local-models/models", { body })),
+  );
+}
+
+export function useCancelLocalModel() {
+  return useLocalModelsMutation((name: string) =>
+    unwrap(api.DELETE("/api/v1/admin/local-models/installs/{name}", { params: { path: { name } } })),
+  );
+}
+
+export function useSetLocalModelsSettings() {
+  return useLocalModelsMutation((body: Schemas["LocalModelsServiceSettings"]) =>
+    unwrap(api.PUT("/api/v1/admin/local-models/settings", { body })),
+  );
+}
+
+/** Removes a model, unless it is used: then the answer says where, and `force` removes it. */
+export function useRemoveLocalModel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ name, force }: { name: string; force: boolean }) =>
+      unwrap(
+        api.DELETE("/api/v1/admin/local-models/models/{name}", {
+          params: { path: { name }, query: { force } },
+        }),
+      ),
+    onSuccess: (r) => {
+      if (!r.removed) return;
+      void qc.invalidateQueries({ queryKey: localModelsKey });
+      providersChanged(qc);
+    },
+  });
+}
+
+export function useLocalModelSettings(name: string) {
+  return useQuery({
+    queryKey: [...localModelsKey, "settings", name],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/admin/local-models/models/{name}/settings", { params: { path: { name } } })),
+  });
+}
+
+export function useSetLocalModelSettings(name: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["LocalModelSettings"]) =>
+      unwrap(
+        api.PUT("/api/v1/admin/local-models/models/{name}/settings", { params: { path: { name } }, body }),
+      ),
+    onSuccess: (now) => {
+      qc.setQueryData([...localModelsKey, "settings", name], now);
+      void qc.invalidateQueries({ queryKey: localModelsKey, exact: true });
     },
   });
 }

@@ -24,6 +24,7 @@ The manager knows a closed list of actions. Each one runs one fixed command of t
 | Back up now | `./install.sh backup --prune` |
 | Install or remove the antivirus | `./install.sh component add antivirus` (or `remove`) |
 | Install or remove the voice service | `./install.sh component add voice` (or `remove`) |
+| Install or remove the part that runs models | `./install.sh component add models` (or `remove`, with `--delete-models` when the box is ticked) |
 | Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
 | Install or remove the email addresses | `./install.sh component add relaynest` (see [Addresses on your domain](own-addresses.md)) |
 | Make a verified domain the main one | `./install.sh main-domain NAME` (see [Domains](domains.md)) |

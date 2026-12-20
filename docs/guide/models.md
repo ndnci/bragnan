@@ -9,7 +9,8 @@
 | They run open models | Groq, Cerebras, Together AI, Fireworks AI, DeepInfra, NVIDIA, Novita AI, Venice AI, Ollama Cloud, Scaleway, OVHcloud, Nebius |
 | They only create images, videos or sounds | fal, Replicate, Black Forest Labs, Stability AI, ElevenLabs, Runway, Luma, Ideogram, Recraft: see [Creating images, videos and sounds](#creating-images-videos-and-sounds) |
 | OpenAI-compatible | any server that speaks the OpenAI chat completions API: vLLM, LM Studio, LiteLLM… |
-| Ollama | models on your own hardware |
+| Ollama | models on your own hardware, in an Ollama you run |
+| This server | models Bragnan downloads and runs for you: see [Models that run on this server](../operations/local-models.md) |
 | ChatGPT plan | your ChatGPT plan, after you sign in with ChatGPT: see [Use a subscription you already have](subscriptions.md) |
 
 Each kind declares what it can do (tools, images, embeddings, audio). A request that needs
@@ -128,7 +129,9 @@ result under its answer. It is also in Files.
 | Sound effects | Venice AI, fal, Replicate, Runway, Stability AI, ElevenLabs |
 | Speech, into a file | OpenAI, ElevenLabs |
 
-An OpenAI-compatible server of your own can create images and speech, when it offers them.
+An OpenAI-compatible server of your own can create images and speech, when it offers them. Models
+that [run on this server](../operations/local-models.md) create images, videos, music, sounds and
+speech, and nothing leaves it.
 
 - **Which model creates** is chosen in **My Bragnan → Models → Models for**, under **Creating**: up to
   five models in order for each kind. Without a choice, the first connected service that can do it is

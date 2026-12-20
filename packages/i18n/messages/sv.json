@@ -277,7 +277,8 @@
       "signOn": "Enkel inloggning",
       "chatApps": "Chattappar och telefoner",
       "retention": "Gränser och lagring",
-      "network": "Nätverk och förtroende"
+      "network": "Nätverk och förtroende",
+      "localModels": "Lokala modeller"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Minnessökning använder denna leverantör. Välj en annan för den i Minnessökning först.",
           "private_address": "Den är på en privat adress, som endast delade leverantörer kan nå.",
-          "managed": "Den kommer med din hosting och förblir delad."
+          "managed": "Den kommer med din hosting och förblir delad.",
+          "built_in": "Den består av modellerna på denna server: den förblir delad."
         }
       },
       "defaultInfo": "Din assistent använder denna leverantör när inget annat valdes.",
@@ -882,7 +884,219 @@
       "label": "Pekare med ljus",
       "help": "Bragnans egen pekare, med ett mjukt ljus runt sig. Endast på denna enhet."
     },
-    "currentDeviceInfo": "Enheten du använder just nu."
+    "currentDeviceInfo": "Enheten du använder just nu.",
+    "localModels": {
+      "title": "Modeller på denna server",
+      "intro": "De körs här, på din egen hårdvara: vad folk skriver, visar eller säger till dem lämnar aldrig denna server, och inget faktureras.",
+      "provider": "Denna server",
+      "providerHelp": "{count, plural, one {# modell körs på denna server. Inget som skickas till den lämnar den.} other {# modeller körs på denna server. Inget som skickas till dem lämnar dem.}}",
+      "manage": "Hantera modellerna",
+      "notInstalled": "Delen som kör modeller är inte installerad: den tar ingen plats förrän du ber om det. När den väl är installerad väljer du vad som ska laddas ner bland {count, number} modeller, för:",
+      "needs": "Det behöver 4 GB minne för små modeller, mycket mer för de kapabla, och disken de tar upp. Ett grafikkort gör dem mycket snabbare. De flesta har bättre nytta av en modellleverantör och behöver inget av detta.",
+      "install": "Installera",
+      "uninstall": "Avinstallera",
+      "installByHand": "På denna server, kör detta kommando i Bragnans mapp:",
+      "uninstallByHand": "För att avinstallera, kör detta kommando i Bragnans mapp. Lägg till --delete-models för att även ta bort modellerna:",
+      "starting": "Delen som kör modellerna svarar inte än. Den kanske startar: detta kan ta en minut eller två.",
+      "views": {
+        "installed": "På denna server",
+        "catalog": "Katalog",
+        "service": "Minne"
+      },
+      "machine": {
+        "memory": "Minne för modellerna",
+        "cores": "Processorkärnor",
+        "gpu": "Grafikkort",
+        "noGpu": "Inget som kan användas",
+        "disk": "Ledigt på disken",
+        "unknown": "Okänt"
+      },
+      "usesLabel": "Vad den gör",
+      "uses": {
+        "chat": {
+          "name": "Svar",
+          "help": "Pratar, skriver, sammanfattar och arbetar med assistentens verktyg."
+        },
+        "code": {
+          "name": "Kod",
+          "help": "Svarar också, tränad främst för att skriva och förklara kod."
+        },
+        "vision": {
+          "name": "Ser bilder",
+          "help": "Svarar om foton, skärmdumpar och skannade sidor du ger den."
+        },
+        "image": {
+          "name": "Bilder",
+          "help": "Ritar bilder från en beskrivning."
+        },
+        "video": {
+          "name": "Videor",
+          "help": "Skapar korta videor från en beskrivning eller en bild."
+        },
+        "music": {
+          "name": "Musik",
+          "help": "Komponerar musik och sånger."
+        },
+        "sound": {
+          "name": "Ljudeffekter",
+          "help": "Skapar ljud och atmosfärer."
+        },
+        "speech": {
+          "name": "Läser högt",
+          "help": "Omvandlar text till en röst."
+        },
+        "transcription": {
+          "name": "Förstår tal",
+          "help": "Omvandlar det som sägs till text."
+        },
+        "embedding": {
+          "name": "Minnessökning",
+          "help": "Hjälper minnet att hitta texter baserat på deras betydelse."
+        }
+      },
+      "rating": {
+        "suited": "Körs bra på denna server.",
+        "limited": "Körs på denna server, långsamt eller med lite minne att tillgå.",
+        "cannot_run": "Kan inte köras på denna server.",
+        "estimate": "En uppskattning, baserad på modellens storlek."
+      },
+      "reasons": {
+        "gpu_fits": "Den behöver cirka {needed} grafikminne, och kortet har {available}.",
+        "memory_fits": "Den behöver cirka {needed} minne, och {available} finns tillgängligt för modellerna.",
+        "gpu_shared": "Det behöver cirka {needed} och grafikkortet har {available}: resten körs på processorn, långsammare.",
+        "memory_tight": "Det behöver cirka {needed} av de {available} minne som finns för modellerna: lite blir kvar för långa konversationer.",
+        "memory_low": "Det behöver cirka {needed} minne, och endast {available} finns för modellerna.",
+        "cpu_slow": "Utan grafikkort tar det minuter istället för sekunder.",
+        "cpu_few": "{cores, plural, one {Med en enda processorkärna är det långsamt.} other {Med endast # processorkärnor är det långsamt.}}",
+        "gpu_needed": "Det behöver ett grafikkort med cirka {needed} minne, och detta har {available}.",
+        "gpu_none": "Det behöver ett grafikkort, och denna server har inget som kan användas.",
+        "disk_low": "Det behöver {needed} ledigt på disken, och {available} finns."
+      },
+      "facts": {
+        "params": "{params} parametrar",
+        "license": "licens {license}",
+        "context": "läser {tokens} token åt gången"
+      },
+      "noncommercial": "Inte för kommersiellt bruk",
+      "noncommercialInfo": "Dess licens förbjuder kommersiell användning. Läs den på modellens sida innan du använder den på jobbet.",
+      "unfiltered": "Ofiltrerad",
+      "unfilteredInfo": "Publicerad utan den träning som får en modell att avvisa skadliga förfrågningar. Tänk på vem som använder denna server innan du installerar den.",
+      "heavy": "Motorn den behöver laddas ner med den: några gigabyte till.",
+      "page": "Dess sida",
+      "pageOf": "Sidan för {name}",
+      "installed": "Installerad",
+      "installedInfo": "Den finns på denna server. Använd, ställ in eller ta bort den under \"På denna server\".",
+      "download": "Ladda ner",
+      "downloadName": "Ladda ner {name}",
+      "downloading": "Laddar ner {name}",
+      "waiting": "Väntar: modeller laddas ner en i taget.",
+      "received": "{percent}%, {done} av {total} för den aktuella filen",
+      "percent": "{percent}%",
+      "cancel": "Avbryt",
+      "tooLateToStop": "Det går inte längre att stoppa: vänta tills det är klart, ta sedan bort det.",
+      "failed": "Den installerades inte.",
+      "failedStopped": "Nedladdningen avbröts för många gånger.",
+      "dismiss": "Avfärda",
+      "retry": "Försök igen",
+      "catalog": {
+        "title": "Katalog",
+        "intro": "{count, number} modeller, gratis att ladda ner. Deras utgivare bestämmer vad de får användas till: läs licensen.",
+        "search": "Sök",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "För",
+        "anyUse": "Vad som helst",
+        "sort": "Ordning",
+        "sorts": {
+          "suggested": "Bäst för denna server",
+          "smallest": "Minst först",
+          "largest": "Störst först",
+          "name": "Efter namn"
+        },
+        "fits": "Endast vad denna server kan köra",
+        "fitsHelp": "När detta är avstängt listas även de andra, med vad som saknas för att köra dem.",
+        "found": "{count, plural, =0 {Ingen modell} one {# modell} other {# modeller}}",
+        "none": "Inget matchar. Prova ett annat ord, eller titta på vad denna server inte kan köra.",
+        "more": "Visa fler"
+      },
+      "byAddress": {
+        "open": "Lägg till via adress",
+        "title": "Lägg till en modell via dess adress",
+        "what": "För en modell som inte finns i katalogen. Ingen har kontrollerat den: om den här servern kan köra den vet man först när den är nedladdad.",
+        "label": "Adress på Hugging Face",
+        "help": "Modellens sida, en av dess filer, eller ägare/modell. Filer i GGUF-format fungerar bäst.",
+        "add": "Ladda ner",
+        "asked": "Nedladdningen har begärts."
+      },
+      "mine": {
+        "title": "På den här servern",
+        "intro": "De tar {size} på disken. Alla här kan välja dem, i Modeller.",
+        "introEmpty": "Alla här kan välja de modeller du installerar, i Modeller.",
+        "empty": "Ingen modell än. Välj en i katalogen.",
+        "default": "Standard",
+        "defaultInfo": "Modellen som \"Denna server\" svarar med, för personer som inte har valt en av dess modeller.",
+        "makeDefault": "Gör till standard"
+      },
+      "remove": {
+        "open": "Ta bort",
+        "title": "Ta bort {name}?",
+        "what": "Den tas bort från den här servern, vilket frigör {size}. Den kan laddas ner igen.",
+        "confirm": "Ta bort",
+        "usedTitle": "Den används",
+        "places": {
+          "profiles": "{count, plural, one {i # profil} other {i # profiler}}",
+          "creations": "{count, plural, one {i # lista över modeller som skapar} other {i # listor över modeller som skapar}}",
+          "voices": "{count, plural, one {för rösten till # person} other {för rösten till # personer}}",
+          "choices": "{count, plural, one {av # person som valde den för sina meddelanden} other {av # personer som valde den för sina meddelanden}}"
+        },
+        "usedThen": "Om du tar bort den fortsätter de med sin nästa modell.",
+        "anyway": "Ta bort ändå",
+        "keptTitle": "Minnessökning använder den",
+        "kept": "Utan den skulle minnet inte hitta något efter betydelse längre. Välj en annan modell i Minnessökning först."
+      },
+      "advanced": {
+        "open": "Inställningar",
+        "title": "Inställningar för {name}",
+        "intro": "Lämna ett fält tomt för att låta servern räkna ut det bästa värdet för sin hårdvara: det rekommenderar vi.",
+        "automatic": "Automatisk (rekommenderas)",
+        "recommended": "Använd rekommenderade värden",
+        "fields": {
+          "context": {
+            "name": "Kontextstorlek, i tokens",
+            "help": "Hur mycket av en konversation den läser åt gången. Mer minns längre tillbaka och tar mer minne. Från 512 till 1 048 576."
+          },
+          "gpu_layers": {
+            "name": "Lager på grafikkortet",
+            "help": "Hur många av dess lager kortet håller. Ju fler, desto snabbare svarar det och desto mer grafikminne tar det. 0 håller det på processorn, 999 lägger allt på kortet."
+          },
+          "threads": {
+            "name": "Processortrådar",
+            "help": "Hur många den arbetar med. Fler än antalet kärnor saktar ner den. Från 1 till 256."
+          },
+          "parallel": {
+            "name": "Förfrågningar samtidigt",
+            "help": "Hur många personer den svarar samtidigt. De delar på dess kontext. Från 1 till 16."
+          }
+        }
+      },
+      "service": {
+        "title": "Dela minnet",
+        "intro": "En modell laddas när någon efterfrågar den och lämnar minnet senare.",
+        "fields": {
+          "loaded": {
+            "name": "Modeller i minnet samtidigt",
+            "help": "När en annan behövs lämnar den som varit oanvänd längst. Två modeller behöver minne för båda. Rekommenderat: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minuter innan en oanvänd modell lämnar minnet",
+            "help": "Längre svarar snabbare efter en paus, kortare frigör minnet tidigare. Rekommenderat: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Mest minne de får fylla",
+            "help": "Över det lämnar modeller minnet. Rekommenderat: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Nästa",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 av dina appar väntar redan på granskning. Skicka nästa när de har granskats.",
       "instance_daily_limit": "Denna instans skickade 10 appar till katalogen de senaste 24 timmarna, vilket är max per dag. Försök igen senare.",
       "instance_pending_limit": "10 appar från denna instans väntar redan på granskning. Försök igen när några har granskats.",
-      "by_host": "Tjänsten som är värd för denna Bragnan hanterar denna inställning."
+      "by_host": "Tjänsten som är värd för denna Bragnan hanterar denna inställning.",
+      "disk_low": "Det finns inte tillräckligt med ledigt utrymme på den här serverns disk.",
+      "memory_low": "Den här servern har inte tillräckligt med minne för det.",
+      "gpu_needed": "Den behöver ett grafikkort som den här servern inte har."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3654,6 +3871,17 @@
         "missing": "Rösttjänsten svarar, men en tal-till-text-modell eller en röst saknas. Installera dem i Administration <arrow></arrow> Röstmodeller.",
         "unfit": "Denna server är för liten för vissa installerade modeller ({unfit}): tal kan bli mycket långsamt. Välj en mindre modell.",
         "actionOff": "Installera rösttjänsten"
+      },
+      "local_models": {
+        "title": "Lokala modeller",
+        "ok": "{installed, plural, one {# modell körs på denna server.} other {# modeller körs på denna server.}}",
+        "empty": "Modeller kan köras på denna server; ingen är installerad ännu.",
+        "off": "Ingen modell körs på denna server; användare använder modellleverantörer.",
+        "unreachable": "Tjänsten som kör modellerna svarar inte. Förfrågningar går till nästa leverantör tills den svarar.",
+        "failed": "Vissa modeller installerades inte ({failed}). Deras orsak finns i Administration <arrow></arrow> Lokala modeller.",
+        "unfit": "Denna server är för liten för vissa installerade modeller ({unfit}). Välj mindre.",
+        "action": "Öppna lokala modeller",
+        "actionOff": "Se vad som kan köras här"
       }
     }
   },
@@ -5002,7 +5230,7 @@
       "running": "Körs",
       "stopped": "Stoppad",
       "install": "Installera",
-      "remove": "Ta bort",
+      "remove": "Avinstallera",
       "antivirus": {
         "name": "Antivirus (ClamAV)",
         "what": "Kontrollerar varje fil som läggs till för känd skadlig kod.",
@@ -5012,6 +5240,15 @@
         "name": "Rösttjänst",
         "what": "Tal till text och röster på denna server: ljud lämnar aldrig den.",
         "removing": "Personer kommer istället att använda webbläsarens tal eller en modellleverantör. Installerade röstmodeller tas bort."
+      },
+      "models": {
+        "name": "Lokala modeller (LocalAI)",
+        "what": "Kör modeller på denna server: text, bilder, videor, musik och tal. Du väljer vilka som ska laddas ner.",
+        "needs": "Tar cirka 1,5 GB disk, flera GB till med ett NVIDIA-kort, sedan minnet och disken för de modeller du väljer.",
+        "before": "Det tar cirka 1,5 GB disk innan den första modellen, flera till med ett NVIDIA-kort, och {disk} är lediga nu. Välj sedan dina modeller i Administration, Lokala modeller.",
+        "removing": "Användare fortsätter med sin nästa modellleverantör. Deras val kommer tillbaka om du installerar det igen.",
+        "delete": "Ta bort de nedladdade modellerna också",
+        "deleteHelp": "Annars stannar de på disken, redo om du installerar det igen."
       },
       "sandbox": {
         "name": "Kodsandlåda",
@@ -5070,7 +5307,7 @@
       "update": "Uppdatera till {version}",
       "backup": "Säkerhetskopiera nu",
       "install": "Installera: {part}",
-      "uninstall": "Ta bort: {part}",
+      "uninstall": "Avinstallera: {part}",
       "signInAgain": "Logga ut och in igen först: detta påverkar hela servern.",
       "password": "Ditt lösenord",
       "passwordWhy": "Detta påverkar hela servern.",

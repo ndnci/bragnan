@@ -68,6 +68,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("audit", "/admin/audit"),
     ("providers", "/admin/providers"),
     ("limits", "/admin/limits"),
+    ("localModels", "/admin/local-models"),
     ("voices", "/admin/voices"),
     ("memory", "/admin/memory"),
     ("apps", "/admin/apps"),

@@ -34,6 +34,8 @@ pub struct CatalogEntryDto {
     pub key_url: Option<String>,
     /// Runs on your own infrastructure.
     pub local: bool,
+    /// Made of what is installed on this server (ADR-0087): nobody connects one by hand.
+    pub built_in: bool,
     /// Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
     /// models of many), `host` (runs open models), `studio` (only creates images, videos and
     /// sounds), `own` (your server) or `plan` (a subscription).
@@ -105,6 +107,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 default_base_url: c.default_base_url.map(Into::into),
                 key_url: c.key_url.map(Into::into),
                 local: c.local,
+                built_in: c.built_in,
                 group: c.group.as_str().into(),
                 notice: c.notice.map(Into::into),
                 capabilities: c.capabilities.into(),
@@ -152,6 +155,9 @@ pub struct ProviderDto {
     pub is_default: bool,
     /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
     pub managed: bool,
+    /// The models of this server (ADR-0087): an administrator installs and removes them, and may
+    /// choose its default model; nothing else of it is edited.
+    pub built_in: bool,
     /// For the provider the host supplies: the model each profile uses for people who chose none.
     pub profile_models: Option<ProfileModelsDto>,
     /// Models from the last successful connection test.
@@ -204,17 +210,20 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
         }
     });
     let models = p.listed().into_iter().map(Into::into).collect();
+    let built_in = p.built_in();
     ProviderDto {
         id: p.id,
         profile_models,
-        editable: !p.managed && (p.owner_user_id.is_some() || is_admin),
+        editable: !p.fixed() && (p.owner_user_id.is_some() || is_admin),
         managed: p.managed,
+        built_in,
         shared: p.owner_user_id.is_none(),
         kind: p.kind,
         label: p.label,
-        base_url: p.base_url,
+        // Its address and its key are the instance's own business.
+        base_url: p.base_url.filter(|_| !built_in),
         allow_private: p.allow_private,
-        has_key: p.has_key,
+        has_key: p.has_key && !built_in,
         key_hint: p.key_hint,
         default_model: p.default_model,
         enabled: p.enabled,
@@ -240,7 +249,9 @@ async fn admin(tx: &mut bragnan_db::Tx) -> Result<bool, Error> {
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<ProviderDto>>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let is_admin = admin(&mut tx).await?;
-    let rows = providers::list(&mut tx).await?;
+    let mut rows = providers::list(&mut tx).await?;
+    // Put aside while the part that runs them is not installed, or nothing is.
+    rows.retain(|p| p.enabled || !p.built_in());
     let connections = if rows.iter().any(|p| p.oauth_connection_id.is_some()) {
         bragnan_oauth::connections::list(&mut tx).await?
     } else {

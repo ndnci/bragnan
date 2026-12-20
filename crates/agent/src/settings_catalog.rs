@@ -116,6 +116,7 @@ pub const CATALOG: &[Setting] = &[
     setting("model_choice_policy", "providers", "modelChoice.admin.title", "Administrators: whether people may choose a model per message, and which models (all of them or a list).", SCREEN),
     setting("code_on_performance", "providers", "modelChoice.admin.code", "Administrators: when Bragnan writes code, it moves to the performance profile's models if there are some (on by default; never for a chosen model or private mode).", SCREEN),
     setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
+    setting("local_models", "localModels", "settings.tabs.localModels", "Administrators: AI models that run on this server: install the part that runs them, find, download, set and remove models.", SCREEN),
     setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
     setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
@@ -141,9 +142,9 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
     match section {
-        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" | "githubApp"
-        | "services" | "signOn" | "chatApps" | "retention" | "network" => "Administration",
+        "instance" | "providers" | "limits" | "localModels" | "voices" | "memory" | "locations"
+        | "outgoing" | "updates" | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps"
+        | "githubApp" | "services" | "signOn" | "chatApps" | "retention" | "network" => "Administration",
         _ => "My Bragnan",
     }
 }

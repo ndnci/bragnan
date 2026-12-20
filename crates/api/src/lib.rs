@@ -906,6 +906,28 @@ pub fn router(state: AppState) -> Router {
             "/admin/embeddings/models/{id}/cancel",
             post(routes::memory::cancel_model),
         )
+        .route("/admin/local-models", get(routes::local_models::get))
+        .route(
+            "/admin/local-models/catalog",
+            get(routes::local_models::list_catalog),
+        )
+        .route(
+            "/admin/local-models/settings",
+            put(routes::local_models::set_settings),
+        )
+        .route("/admin/local-models/models", post(routes::local_models::install))
+        .route(
+            "/admin/local-models/models/{name}",
+            delete(routes::local_models::remove),
+        )
+        .route(
+            "/admin/local-models/models/{name}/settings",
+            get(routes::local_models::model_settings).put(routes::local_models::set_model_settings),
+        )
+        .route(
+            "/admin/local-models/installs/{name}",
+            delete(routes::local_models::cancel),
+        )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 
     // Documents, memory imports and recordings are larger than ordinary requests.

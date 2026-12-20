@@ -1,7 +1,8 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
 # Optional, each with its profile: Caddy in front with automatic HTTPS (`tls`, needs
 # BRAGNAN_DOMAIN), the code sandbox (`sandbox`, docs/operations/sandbox.md), the voice service
-# (`voice`, docs/operations/voice.md), the antivirus (`antivirus`), Relaynest for addresses on the
+# (`voice`, docs/operations/voice.md), the models that run on this server (`models`,
+# docs/operations/local-models.md), the antivirus (`antivirus`), Relaynest for addresses on the
 # instance's domain (`relaynest`, docs/operations/own-addresses.md) and the manager, which updates,
 # backs up and turns these parts on from the interface (`manager`, docs/operations/manager.md).
 #
@@ -13,7 +14,7 @@
 #   relaynest/                           Relaynest's own secrets and API token (owned by 1000)
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
-#                                        sandbox, voice and manager tokens)
+#                                        sandbox, voice, models and manager tokens)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -129,6 +130,11 @@ x-server-env: &server-env
   # without it people use their browser's speech or a model provider.
   BRAGNAN_VOICE_URL: ${BRAGNAN_VOICE_URL:-}
   BRAGNAN_VOICE_TOKEN_FILE: ${BRAGNAN_VOICE_TOKEN_FILE:-}
+  # Models that run on this server (docs/operations/local-models.md, ADR-0087): http://models:8080
+  # with `--profile models`; without it every model is at a provider.
+  BRAGNAN_LOCAL_MODELS_URL: ${BRAGNAN_LOCAL_MODELS_URL:-}
+  BRAGNAN_LOCAL_MODELS_TOKEN_FILE: ${BRAGNAN_LOCAL_MODELS_TOKEN_FILE:-}
+  BRAGNAN_LOCAL_MODELS_MEMORY: ${BRAGNAN_LOCAL_MODELS_MEMORY:-}
   # The manager (docs/operations/manager.md): http://manager:8097 with `--profile manager`;
   # without it updates, backups and optional parts are handled with install.sh.
   BRAGNAN_MANAGER_URL: ${BRAGNAN_MANAGER_URL:-}
@@ -176,6 +182,9 @@ x-hardening: &hardening
 services:
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
+    # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
+    # timed out for one of its own that crashed, and restarts every connection (seen under load).
+    init: true
     restart: unless-stopped
     logging: *logging
     shm_size: 256m
@@ -317,6 +326,64 @@ services:
     cpus: ${BRAGNAN_VOICE_CPUS:-2}
     pids_limit: 128
 
+  # Models that run on this server (ADR-0087), with LocalAI. Off unless somebody asks for it: at
+  # installation, or in Administration. Only the API and the worker reach it, with the token in
+  # secrets/models.token; it has a way out to download the models an administrator chooses and the
+  # engines they need. What LocalAI does besides running models is turned off.
+  # The installer picks the image made for NVIDIA cards, and their runtime, when there is one.
+  models:
+    profiles: [models]
+    image: ${BRAGNAN_LOCAL_MODELS_IMAGE:-localai/localai:v5.3.0@sha256:251caca25f7544de6d276c6d0786aa5330a86cac471645899784218af3ffd862}
+    runtime: ${BRAGNAN_LOCAL_MODELS_RUNTIME:-runc}
+    restart: unless-stopped
+    logging: *logging
+    # It starts as root to take its folders over, then runs as an unprivileged user.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint:
+      - /bin/bash
+      - -c
+      - LOCALAI_API_KEY="$$(cat /run/secrets/models.token)" exec /entrypoint.sh "$$@"
+      - models
+    environment:
+      LOCALAI_ADDRESS: ":8080"
+      # The same index of models as the catalog in Bragnan (crates/local-models/localai.txt).
+      LOCALAI_GALLERIES: '[{"name":"localai","url":"github:mudler/LocalAI/gallery/index.yaml@v5.3.0"}]'
+      # Administration changes these five.
+      LOCALAI_MAX_ACTIVE_BACKENDS: "1"
+      LOCALAI_WATCHDOG_IDLE: "true"
+      LOCALAI_WATCHDOG_IDLE_TIMEOUT: 15m
+      LOCALAI_MEMORY_RECLAIMER: "true"
+      LOCALAI_MEMORY_RECLAIMER_THRESHOLD: "0.9"
+      # What its models create is in the Files of whoever asked: its own copy goes after an hour.
+      LOCALAI_GENERATED_CONTENT_PATH: /tmp/generated
+      LOCALAI_RECLAIM_OUTPUTS_ENABLED: "true"
+      LOCALAI_RECLAIM_OUTPUTS_TTL: 1h
+      LOCALAI_ADDONS_ENABLED: "false"
+      LOCALAI_CHATS_HOST_EXEC: "off"
+      LOCALAI_DISABLE_CHATS: "true"
+      LOCALAI_DISABLE_COLLECTIONS: "true"
+      LOCALAI_DISABLE_MCP: "true"
+      LOCALAI_DISABLE_METRICS_ENDPOINT: "true"
+      LOCALAI_P2P_MODE: "off"
+    volumes:
+      - local_models:/models
+      - local_models_engines:/backends
+      - local_models_settings:/configuration
+      - local_models_data:/data
+      - ./secrets/models.token:/run/secrets/models.token:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 6
+    networks: [internal, egress]
+    # 0 means all the memory of the machine; the installer writes three quarters of it.
+    mem_limit: ${BRAGNAN_LOCAL_MODELS_MEMORY:-0}
+    pids_limit: 4096
+
   # The manager (ADR-0063): what an administrator's click on Update, Back up now or Install runs.
   # It knows a closed list of actions and does each one with the install.sh of this folder, so it
   # needs the container engine and this folder, at the same path as on the host. Whoever controls
@@ -374,6 +441,7 @@ services:
   relaynest-postgres:
     profiles: [relaynest]
     image: postgres:18-alpine
+    init: true # As for postgres above.
     restart: unless-stopped
     logging: *logging
     environment:
@@ -494,6 +562,10 @@ volumes:
   pgdata:
   objects:
   voice_models:
+  local_models:
+  local_models_engines:
+  local_models_settings:
+  local_models_data:
   antivirus:
   relaynest_pgdata:
   relaynest_redis:

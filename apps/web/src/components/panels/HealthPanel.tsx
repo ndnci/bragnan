@@ -37,6 +37,7 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   single_sign_on: { section: "signOn", when: ["off"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
   voice: { section: "voices", when: ["warning"] },
+  local_models: { section: "localModels", when: ["warning"] },
   backups: { section: "server", when: ["warning"] },
   malware_scan: { section: "server", when: ["warning", "off"] },
   code_sandbox: { section: "server", when: ["off"] },
@@ -45,6 +46,7 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
 /** A second fix for another status of the same check. */
 const otherActions: Partial<Record<string, { section: string; when: Status[]; label?: string }>> = {
   voice: { section: "server", when: ["off"], label: "actionOff" },
+  local_models: { section: "localModels", when: ["off"], label: "actionOff" },
 };
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
@@ -70,6 +72,9 @@ function variant(c: HealthCheck): string {
   if (c.id === "vault_keys" && c.status === "warning" && f.rotating) return "rotating";
   if (c.id === "voice" && c.status === "warning")
     return f.reachable === false ? "unreachable" : f.unfit ? "unfit" : "missing";
+  if (c.id === "local_models" && c.status === "warning")
+    return f.reachable === false ? "unreachable" : f.failed ? "failed" : "unfit";
+  if (c.id === "local_models" && c.status === "ok" && f.installed === 0) return "empty";
   return c.status;
 }
 
