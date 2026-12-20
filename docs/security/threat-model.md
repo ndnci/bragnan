@@ -58,6 +58,9 @@ zero-knowledge.
 10. **Core → voice service.** The API sends recordings and text to the instance's voice service
     with a token, and the worker sends it the model files an administrator installs. The service
     sits on the internal network with no route out (ADR-0031).
+11. **Core → local models service.** When an administrator installed it, the API and the worker send
+    LocalAI what people ask its models, with a token. It sits on the internal network and has a way
+    out, to download models and their engines (ADR-0087).
 
 ## Threats and mitigations
 
@@ -473,12 +476,12 @@ trusted. Delete the token on the platform when you disconnect it: Bragnan only f
 ### Misused manager
 
 On installs made by `install.sh`, the manager updates Bragnan, backs it up and adds or removes the
-antivirus, the voice service, the code sandbox and the email addresses when an administrator asks
-(ADR-0063, ADR-0074). It holds
+antivirus, the voice service, the part that runs models, the code sandbox and the email addresses
+when an administrator asks (ADR-0063, ADR-0074, ADR-0087). It holds
 the container engine's socket, so whoever makes it run a command of their choice controls the
 machine.
 
-- **A closed list of actions.** Update to a version, back up, add or remove one of four named
+- **A closed list of actions.** Update to a version, back up, add or remove one of five named
   parts, make a verified domain the main one. Each one is a fixed command of the install's own
   `install.sh`; no text from a request reaches a command line, except a version that parses as a
   semantic version and is in the signed release list, and a host name that the API, the manager
@@ -674,6 +677,22 @@ signature test vector.
   browser or while a password field holds something, at most 100 per request, deleted for good
   past the retention they chose. Pictures can still show private data a page displays: the
   settings warn about it.
+
+### A model that runs on the server
+
+- **Installing is an administrator's click.** The assistant has no tool that installs, removes or sets a
+  model, so no text it reads can make it download one.
+- The catalog and LocalAI read the same pinned version of the same index, and LocalAI checks the
+  SHA-256 the index gives for a file. An address added by hand must be on Hugging Face: any other
+  host, a private address and a file path are refused before LocalAI hears of them.
+- The service runs without privileges beyond those it needs to take its folders over, on the internal
+  network, behind a token that only the API and the worker have. Its agents, add-ons, connectors,
+  command execution and web pages are turned off.
+- What its models write is untrusted like the answer of any provider: it never changes permissions.
+
+**Residual:** unlike the voice service, it has a way out, and the engines it runs are programs from
+LocalAI's registries: Bragnan pins the image and the index, not those engines. A model added by its
+address was checked by nobody. Install this part only if you need it.
 
 ### Eavesdropping and voice
 

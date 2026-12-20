@@ -80,6 +80,13 @@ a text read aloud: Bragnan has it made by a service you connected, after asking 
 under its answer. It is kept in Files. ([Models and costs](models.md#creating-images-videos-and-sounds),
 [ADR-0086](../architecture/adr/0086-creating-images-videos-and-sounds.md))
 
+## Models on your own server
+
+An administrator can install a part that runs models on your hardware, with a button, and choose
+among more than 1,900 of them: text, code, images, videos, music, speech. Each one says whether your
+server can run it, and why. What you ask them never leaves the server. Nothing of it is installed
+unless you ask. ([Models that run on this server](../operations/local-models.md))
+
 ## Files
 
 Upload files and folders, share them in workspaces, attach them to a request: pick them, drop

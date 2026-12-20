@@ -35,7 +35,9 @@ with. Most people connect a hosted model and never need any of this: it must cos
   pinned LocalAI version: every entry that does something Bragnan can use, with the size of its files
   read from where they are published, its license and its page. LocalAI is told to read the same
   version of the index, so an entry of the catalog always installs what it describes, and it checks
-  the SHA-256 of each file that the index gives.
+  the SHA-256 of each file that the index gives. LocalAI may prefer another build of the same model
+  for the machine, often a larger one: the request names the entry itself, so what is downloaded is what
+  was shown and assessed.
 - It is the whole index, not a selection: the screen searches and filters. Licenses that forbid
   commercial use are marked, and so are models published without their safety training.
 - A model that is not in it can be added by its address on Hugging Face.
@@ -69,6 +71,11 @@ with. Most people connect a hosted model and never need any of this: it must cos
   its context, the layers on the graphics card, the processor threads and the requests at once; for
   the service, how many models stay loaded, how long an idle one stays and how much memory may be
   used. They are LocalAI's own settings and are kept by it.
+- Many entries of the index ask for the longest context their model knows, up to 128,000 tokens: more
+  memory than the model itself. Once a model is installed, this is left to LocalAI, which fits it to the
+  machine, until an administrator sets another size.
+- LocalAI keeps a copy of every image, video and sound it creates. Bragnan saves them in the person's
+  own files, so the copies go to a temporary folder and are erased after an hour.
 
 ### Development
 - ADR-0037 stands: in development and demo modes, the address of the service is refused outside the

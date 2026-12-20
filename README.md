@@ -100,6 +100,9 @@ At rest the four services use about 150 MiB of memory together; see
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending
   limits checked in the database before each call.
+- **Or models on your own hardware.** With a button, an administrator downloads models that run on the
+  server: text, images, video, music, speech. Each says whether your machine can run it. Optional, and
+  absent until you ask.
 - **Every step visible.** Each request is a run whose steps stream live and stay in Activity, as
   a map or a timeline, with the model, tokens and cost of each.
 - **A vault.** Logins, API keys, notes and one-time codes, encrypted with the instance's key,

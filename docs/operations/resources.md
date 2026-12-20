@@ -18,8 +18,9 @@ run the same measurement there to know.
 
 A language model is not part of these numbers: hosted models run elsewhere, and a local model
 (Ollama) needs its own memory, from a few GB upwards. The optional services are not measured
-here either: the code sandbox and its browser, the voice service and local embeddings (see
-[Code sandbox](sandbox.md), [Voice](voice.md) and [Local embeddings](local-embeddings.md)).
+here either: the code sandbox and its browser, the voice service, local embeddings and the models
+that run on the server (see [Code sandbox](sandbox.md), [Voice](voice.md),
+[Local embeddings](local-embeddings.md) and [Models that run on this server](local-models.md)).
 
 ## Measurements
 

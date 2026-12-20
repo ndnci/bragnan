@@ -79,6 +79,14 @@ its Conventional Commits.
   a new instance, and models supplied with the hosting.
 
 ### Models
+- **Models that run on your own server.** Administration → Local models installs, with a button, a part
+  that downloads and runs models there: text, code, images read and made, videos, music, sounds and
+  speech. Nothing of it is installed unless you ask, and it can be uninstalled the same way.
+- Its catalog has more than 1,900 models to search by what they do, and any other can be added by its
+  address on Hugging Face. A face beside each says whether your server can run it, with the figures;
+  one it cannot run is not downloaded, and says why.
+- Once a model is there, everyone finds the provider **This server** in their lists, for answers and for
+  creating. The Private profile can use it.
 - **Bragnan creates images, videos, music, sound effects and speech.** Ask for it in words, or give a
   photo to change: the result shows under the answer, to see or play there, and is kept in Files.
   Bragnan asks you first, with the service, the model and the price when it is known, and checks your
