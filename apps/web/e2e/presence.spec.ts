@@ -3983,7 +3983,8 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   expect(api.calls).toEqual(["GET /v1/beds"]);
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "APIs", exact: true }).click();
-  await changes.click({ force: true });
+  // By the keyboard: a click lands beside the switch while the window is still opening.
+  await changes.press("Space");
   await expect(changes).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
