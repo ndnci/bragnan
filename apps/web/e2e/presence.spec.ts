@@ -3521,7 +3521,8 @@ test("skills catalog: read one, install it, approve it, then publish one's own",
   await expect(form.getByRole("textbox", { name: "Title" })).toHaveValue("Friday review");
   const send = form.getByRole("button", { name: "Send to the reviewers" });
   await expect(send).toBeDisabled();
-  await form.getByRole("combobox", { name: "Categories" }).click();
+  // The frame of the list takes the click, as for a person: its field is hidden until it opens.
+  await form.getByText("Choose categories").click();
   await page.getByRole("option", { name: "Productivity" }).click();
   await page.keyboard.press("Escape");
   await form.getByRole("checkbox").check();

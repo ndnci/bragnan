@@ -173,8 +173,10 @@ function PublishForm({ skill, version, onClose }: { skill: Skill; version: strin
           error={errs.category}
           onChange={(v) => set("categories", v)}
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* The two fields share their rows, so that a hint on two lines keeps the boxes level. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-y-0">
           <TextInput
+            className="sm:row-span-4 sm:grid sm:grid-rows-subgrid"
             label={t("fields.author")}
             description={t("fields.authorHint")}
             value={form.author}
@@ -183,6 +185,7 @@ function PublishForm({ skill, version, onClose }: { skill: Skill; version: strin
             onChange={(e) => set("author", e.currentTarget.value)}
           />
           <TextInput
+            className="sm:row-span-4 sm:grid sm:grid-rows-subgrid"
             label={t("fields.version")}
             description={t("fields.versionHint")}
             value={form.version}
