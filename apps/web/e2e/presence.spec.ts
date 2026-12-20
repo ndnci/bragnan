@@ -4400,6 +4400,22 @@ test("the agent shows where something is, once, then on demand", async () => {
   await expect(page.getByTestId("guide")).toHaveCount(0);
 });
 
+test("workshop: turned off, it says so, and why this server cannot offer it", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Workshop" }).click();
+  const workshop = page.getByRole("tabpanel", { name: "Workshop" });
+  await expect(workshop.getByText(/^The workshop is turned off\./)).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/workshop-off.png" });
+  await workshop.getByRole("button", { name: "Open the code sandbox settings" }).click();
+  // The controller of these tests has no workshop image: the switch stays off and says what it needs.
+  const on = page.getByRole("switch", { name: "Workshop" });
+  await expect(on).toBeDisabled();
+  await expect(page.getByText(/^The sandbox offers no workshop: it needs gVisor/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -4422,6 +4438,7 @@ test("settings: sections, theme and language", async () => {
     "Voice",
     "Permissions",
     "Usage & budgets",
+    "Workshop",
     "Notifications",
     "Email",
     "Calendars",
