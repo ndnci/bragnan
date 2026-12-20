@@ -659,6 +659,7 @@ test("creating: the model that draws, an image after approval, and a video to pl
   await expect(image).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await image.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/created-image.png" });
   await created.getByRole("button", { name: "Open the file: Fox.png" }).click();
   await expect(page.getByRole("region", { name: "Preview" })).toBeVisible();
