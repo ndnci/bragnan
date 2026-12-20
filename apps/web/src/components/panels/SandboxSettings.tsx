@@ -254,7 +254,9 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
         {t("title")}
       </h3>
       <p className="m-0 text-xs text-muted">
-        {ceiling && ceiling.length > 0 ? t("ceiling", { sites: ceiling.join(", ") }) : t("help")}
+        {ceiling && ceiling.length > 0 && !ceiling.includes("*")
+          ? t("ceiling", { sites: ceiling.join(", ") })
+          : t("help")}
       </p>
       <SegmentedControl
         size="xs"
