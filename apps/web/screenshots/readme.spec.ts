@@ -1,9 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { offlineReply, type DemoTexts } from "../src/components/demo/requests";
 import { ABOUT_ME, PEOPLE, TOPICS } from "./history";
+import { fixedIds, type FixedIds } from "./ids";
 import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
-import { fixedDates, showFixedTime } from "./time";
+import { fixedDates, showFixed } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
 // data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
@@ -26,6 +27,8 @@ const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json",
 };
 /** The tasks of the account, by title. */
 const taskIds = new Map<string, string>();
+/** Ids that stay the same from one capture to the next, for what the universe shows (see ids.ts). */
+let ids: FixedIds;
 
 /**
  * What the offline model does for each request, in order (crates/providers/src/fake.rs): the first
@@ -105,15 +108,21 @@ async function shoot(name: string, open?: () => Promise<void>) {
 }
 
 async function send(text: string) {
+  const runs = async () => (await api("GET", "/activity/runs?limit=40")) as { status: string }[];
+  const before = (await runs()).length;
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   // The run is over before anything else happens, so the order of the dates is the same every time.
+  // It is counted first: just after the click the server may not know it yet, and the answer on
+  // screen may be the one before.
   const live = /^(queued|running|waiting_user|paused)$/;
-  const running = async () =>
-    ((await api("GET", "/activity/runs?limit=40")) as { status: string }[]).some((r) => live.test(r.status));
-  await expect.poll(running, { timeout: 30_000 }).toBe(false);
+  const over = async () => {
+    const now = await runs();
+    return now.length > before && !now.some((r) => live.test(r.status));
+  };
+  await expect.poll(over, { timeout: 30_000 }).toBe(true);
 }
 
 test("a fresh instance with fictional data", async () => {
@@ -211,7 +220,11 @@ test("a fresh instance with fictional data", async () => {
     await api("GET", "/memory/items?limit=200"),
     await api("GET", "/tasks?place=all&status=todo,in_progress,done"),
   ];
-  await showFixedTime(page, fixedDates(shown));
+  const { nodes } = (await api("GET", "/memory/graph?depth=2&limit=400")) as {
+    nodes: { id: string; kind: string; label: string }[];
+  };
+  ids = fixedIds(nodes);
+  await showFixed(page, fixedDates(shown), ids);
 });
 
 test("presence", async () => {
@@ -256,6 +269,18 @@ test("statistics", async () => {
   });
 });
 
+/**
+ * Back to the top of the screen: clicking a tab at the bottom of a long list scrolls the window
+ * just enough to reach it, sometimes before the new tab puts it back, sometimes after.
+ */
+async function fromTheTop(dialog: Locator) {
+  await dialog.evaluate((el) => {
+    let at = el.querySelector('[role="tab"], [data-views]')?.parentElement;
+    while (at && !/auto|scroll/.test(getComputedStyle(at).overflowY)) at = at.parentElement;
+    if (at) at.scrollTop = 0;
+  });
+}
+
 /** `screen-<screen>[-<tab>]`: the file name of a view, from what the page calls it. */
 function viewName(path: ViewPath, taken: Set<string>) {
   const slug = (text: string) =>
@@ -278,9 +303,11 @@ test("every screen and tab", async () => {
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
     const taken = new Set<string>();
-    await tour(page, async (path) => {
+    await tour(page, async (path, dialog) => {
       await page.mouse.move(0, 0);
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(700);
+      await fromTheTop(dialog);
+      await page.waitForTimeout(100);
       const name = viewName(path, taken);
       await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     });
@@ -337,5 +364,5 @@ test("the static demo's recording", async ({ browser }) => {
   const asked = REQUESTS.map((text) => ({ text, does: doneFor(text), reply: offlineReply(demo, text) }));
   const runs = await recordRuns(lived.page.request, lived.csrf, asked);
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
-  writeFileSync(out!, JSON.stringify(data));
+  writeFileSync(out!, ids.shown(JSON.stringify(data)));
 });

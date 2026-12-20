@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { FixedIds } from "./ids";
 
 // The same commit must give the same pictures, whatever the day and however long each step took.
 // The browser's clock is fixed, and the dates the server sends are moved onto that moment: dates
@@ -14,6 +15,15 @@ const GAP = 5_000;
 const DAY = 86_400_000;
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * An instant in microseconds, as the database keeps it: two things done within the same millisecond
+ * are still two instants, whether the millisecond ended between them or not.
+ */
+function micros(s: string): number {
+  const fraction = /\.(\d+)/.exec(s)?.[1] ?? "";
+  return Date.parse(s.replace(/\.\d+/, "")) * 1000 + Number(fraction.padEnd(6, "0").slice(0, 6));
+}
 
 function strings(value: unknown, visit: (s: string) => void) {
   if (typeof value === "string") visit(value);
@@ -44,7 +54,7 @@ export function fixedDates(data: unknown[]) {
   for (const d of data)
     strings(d, (s) => {
       const t = INSTANT.test(s) ? Date.parse(s) : NaN;
-      if (t <= now && !isDay(t)) seen.add(t);
+      if (t <= now && !isDay(t)) seen.add(micros(s));
     });
   const instants = [...seen].sort((a, b) => a - b);
   return (s: string) => {
@@ -53,19 +63,27 @@ export function fixedDates(data: unknown[]) {
     const t = Date.parse(s);
     if (isDay(t)) return new Date(t + days * DAY).toISOString();
     if (t > now) return new Date(t - now < DAY ? NOW : NOW + (t - now)).toISOString();
-    return new Date(NOW - instants.filter((i) => i > t).length * GAP).toISOString();
+    const at = micros(s);
+    return new Date(NOW - instants.filter((i) => i > at).length * GAP).toISOString();
   };
 }
 
-/** From now on, the page runs at BROWSER_NOW and receives the API's dates moved by `map`. */
-export async function showFixedTime(page: Page, map: (s: string) => string) {
+/**
+ * From now on, the page runs at BROWSER_NOW and receives the API's dates moved by `map` and the
+ * fixed ids; what it asks for goes to the server with the ids it knows.
+ */
+export async function showFixed(page: Page, map: (s: string) => string, ids: FixedIds) {
   await page.clock.setFixedTime(BROWSER_NOW);
   await page.route("**/api/v1/**", async (route) => {
     const request = route.request();
-    if (request.method() !== "GET" || request.resourceType() === "eventsource") return route.fallback();
+    const url = ids.real(request.url());
+    if (request.method() !== "GET" || request.resourceType() === "eventsource") {
+      const sent = request.postData();
+      return route.fallback({ url, ...(sent === null ? {} : { postData: ids.real(sent) }) });
+    }
     let response;
     try {
-      response = await route.fetch();
+      response = await route.fetch({ url });
     } catch {
       // The page reloaded meanwhile: nobody waits for this answer any more.
       return route.abort().catch(() => {});
@@ -76,6 +94,10 @@ export async function showFixedTime(page: Page, map: (s: string) => string) {
       return route.fulfill({ response });
     delete headers["content-length"];
     delete headers["content-encoding"];
-    return route.fulfill({ response, headers, json: rewrite(JSON.parse(body), map) });
+    return route.fulfill({
+      response,
+      headers,
+      json: rewrite(JSON.parse(body), (s) => ids.shown(map(s))),
+    });
   });
 }

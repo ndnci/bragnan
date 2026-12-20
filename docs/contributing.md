@@ -113,6 +113,10 @@ captured without changing the capture. Mark with `data-views` a control that swi
 of a screen, as opposed to one that changes a setting, which the capture must not touch; mark with
 `data-tour="skip"` a menu item the capture must not open, such as signing out.
 
+The same commit gives the same images: the clock is fixed (`apps/web/screenshots/time.ts`), and what
+the universe around the sphere shows gets an id made from its kind and its name (`ids.ts`), since a
+planet's place comes from its id. A screen shown as changed is a screen the pull request changed.
+
 - on a pull request, the description says how many screens were captured and shows those that are
   new or changed: before, after, and the pixels that differ in red. A change below the noise of
   anti-aliasing is not shown. When the pull request changes interface files but no captured screen
