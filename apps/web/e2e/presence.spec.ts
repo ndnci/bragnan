@@ -2679,6 +2679,10 @@ test("autonomy: a mode says what it changes, then applies; what always asks is t
   await expect(changes).toContainText("The people who run this instance");
   await expect(panel.getByText("Now: Careful")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/autonomy-preview.png" });
+  // Where there is a code sandbox, the mode also offers to open what is closed in it. The stories
+  // after this one expect it closed, and going back to careful leaves it as it is.
+  const opens = changes.getByRole("checkbox", { name: /^Also open what is closed in the code sandbox/ });
+  if ((await opens.count()) > 0) await opens.uncheck();
   await changes.getByRole("button", { name: "Apply this mode" }).click();
   await expect(panel.getByText("Now: Free for administrators")).toBeVisible();
   await expect(changes).toHaveCount(0);
