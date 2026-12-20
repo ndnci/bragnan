@@ -23,7 +23,12 @@
     "nothingChanged": "Nothing has changed yet.",
     "noMatch": "Nothing matches.",
     "searchList": "Search this list",
-    "useTyped": "Use “{text}”"
+    "useTyped": "Use “{text}”",
+    "regionHelp": "The regions of Amazon S3. With another service, type the one it gives you.",
+    "currencies": {
+      "common": "Most used",
+      "others": "All the others"
+    }
   },
   "presence": {
     "greeting": "What’s on your mind?",
@@ -594,7 +599,7 @@
       "intro": "Limits in money and/or tokens. A hard limit stops Bragnan; a soft one only warns you.",
       "currency": "Currency",
       "saveCurrency": "Change currency",
-      "currencyHelp": "ISO code (EUR, USD…). Prices and limits are not converted: re-enter them in the new currency.",
+      "currencyHelp": "The currency of every price and limit. Prices and limits are not converted: re-enter them in the new currency.",
       "none": "No spending limit yet.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Add limit",
       "limitHelp": "Set an amount, a number of tokens, or both. Periods follow UTC. Models without a known price only count towards token limits.",
       "byAdminInfo": "An administrator set this limit: only an administrator can change it.",
-      "currencyNeeds": "Type another currency first: three letters, such as EUR or USD.",
+      "currencyNeeds": "Choose another currency first.",
       "needsAmount": "Enter an amount, a number of tokens, or both.",
       "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
       "someone": "Someone else"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Made for this",
+      "others": "Other models of this provider",
+      "pick": "Choose a model",
+      "providerFirst": "Choose a provider first",
+      "none": "This provider gives no list of its models: type the name of the one you want."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "This is not a valid card number.",
       "invalid_expiry": "Write the expiry as MM/YY.",
       "invalid_cvc": "The security code has 3 or 4 digits.",
-      "invalid_country": "Write the country as two letters, such as FR.",
+      "invalid_country": "Choose a country in the list.",
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address.",
       "tls": "A secure connection could not be set up.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "This skill cannot be published as it is: check its title, its version and its license.",
       "skill_incompatible": "This version of Bragnan cannot use this skill.",
       "skill_blocked": "Your administrators blocked this skill.",
-      "not_an_app": "This package is a skill, not an app. Skills are installed from the Skills screen."
+      "not_an_app": "This package is a skill, not an app. Skills are installed from the Skills screen.",
+      "invalid_license": "Choose a license in the list.",
+      "invalid_currency": "Choose a currency in the list."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2769,7 +2783,17 @@
         "undone": "The file went back to where it was."
       },
       "runNeeds": "Turn this rule on first.",
-      "checkNeeds": "Choose the folder to put files in first."
+      "checkNeeds": "Choose the folder to put files in first.",
+      "extensionGroups": {
+        "documents": "Documents",
+        "tables": "Spreadsheets",
+        "slides": "Presentations",
+        "images": "Images",
+        "audio": "Audio",
+        "video": "Video",
+        "archives": "Archives",
+        "data": "Data"
+      }
     },
     "readOnly": "You can open this file but not change it: it belongs to a space where you only read.",
     "trashIsEmpty": "There is nothing in the trash.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Remove the one-time code",
       "save": "Save",
       "expiryPlaceholder": "MM/YY",
-      "countryHelp": "Two letters, such as FR or US.",
       "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice.",
       "codeDropping": "Untick “Remove the one-time code” to enter a new one."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Notes for the reviewers",
         "notesHint": "Optional: what it is for, how you use it."
       },
-      "licenses": {
-        "by": "Anyone may use and change it, if they name you.",
-        "zero": "Anyone may do anything with it, without naming you.",
-        "mit": "For skills with scripts: short and permissive, your name is kept.",
-        "apache": "For skills with scripts: permissive, with a patent clause."
-      },
       "read": "I have read the whole skill: it holds no secret and nothing private, and I want to publish it.",
       "needsFields": "Give it a title, an author, a version and at least one category.",
       "needsRead": "Tick the box above to say you read it first.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "The server is fetching this model. You can leave this page."
     },
     "conversationNeeds": "Turn on Read answers aloud first.",
-    "manageModels": "Voice models of this server"
+    "manageModels": "Voice models of this server",
+    "voicesNone": "This provider gives no list of its voices: type the name of the one you want."
   },
   "drafts": {
     "untitled": "Untitled app",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Tick the box above to say you looked at it first.",
     "publishSent": "{name} was sent to the catalog's reviewers.",
-    "modalTitle": "An app Bragnan wrote for you"
+    "modalTitle": "An app Bragnan wrote for you",
+    "license": "License",
+    "licenseHint": "What others may do with it."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Choose a repository",
       "noRepository": "No repository you can push to. Add one on GitHub (My Bragnan, GitHub).",
       "branch": "Branch",
-      "branchHelp": "Empty: the default branch. A new branch starts from it.",
+      "branchHelp": "Empty: the default branch. Type the name of a new branch to create it from there.",
       "emptyRepository": "Bragnan has no right to create repositories: create an empty one on GitHub and give the app access to it.",
       "holdsSecrets": "Some lines look like secrets: remove them first.",
       "chooseFirst": "Choose a repository first.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    }
+  },
+  "licenses": {
+    "common": "Most used",
+    "read": "Read its text",
+    "kinds": {
+      "permissive": "Few conditions",
+      "public_domain": "No condition",
+      "weak_copyleft": "Changes stay open",
+      "copyleft": "Everything made from it stays open",
+      "non_commercial": "Not for business",
+      "restricted": "With limits of their own"
+    },
+    "about": {
+      "permissive": "Anyone may use, change and sell it, if your name and its text stay with it.",
+      "public_domain": "Anyone may do anything with it, without naming you.",
+      "weak_copyleft": "Anyone may use it, even in something closed, but changes to it stay under the same license.",
+      "copyleft": "Anyone may use and sell it, but what they make from it stays under the same license.",
+      "non_commercial": "Anyone may use it, but not to make money.",
+      "restricted": "Its text limits who may use it, or how: read it first."
+    },
+    "of": {
+      "by": "Anyone may use and change it, if they name you.",
+      "bySa": "Anyone may use and change it, if they name you and share what they make the same way.",
+      "byNc": "Anyone may use and change it, if they name you and do not make money from it.",
+      "byNcSa": "Anyone may use and change it without making money, if they name you and share what they make the same way.",
+      "byNd": "Anyone may share it, if they name you and change nothing.",
+      "zero": "Anyone may do anything with it, without naming you.",
+      "mit": "Good for code: short and permissive, your name is kept.",
+      "apache": "Good for code: permissive, your name is kept, with a patent clause.",
+      "bsd2": "Good for code: as permissive as MIT, your name is kept.",
+      "bsd3": "Good for code: like BSD 2-Clause, and nobody may use your name to promote theirs.",
+      "isc": "Good for code: the shortest of the permissive ones, your name is kept.",
+      "mpl": "For code: it can go into closed software, but changes to its files stay open.",
+      "lgpl": "For code libraries: closed software may use it, but changes to the library stay open.",
+      "gpl": "For code: whatever is made from it and given to others must be open, under the same license.",
+      "agpl": "For code: like the GPL, and it also applies to people who only use it through a website.",
+      "eupl": "For code: written by the European Union, valid in all its languages; what is made from it stays open.",
+      "unlicense": "For code: anyone may do anything with it, without naming you."
     }
   }
 }

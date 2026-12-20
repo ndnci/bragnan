@@ -23,7 +23,12 @@
     "nothingChanged": "Intet er ændret endnu.",
     "noMatch": "Intet matcher.",
     "searchList": "Søg i denne liste",
-    "useTyped": "Brug “{text}”"
+    "useTyped": "Brug “{text}”",
+    "regionHelp": "Regionerne i Amazon S3. Med en anden tjeneste skal du skrive den, den giver dig.",
+    "currencies": {
+      "common": "Mest brugte",
+      "others": "Alle de andre"
+    }
   },
   "presence": {
     "greeting": "Hvad har du på hjerte?",
@@ -594,7 +599,7 @@
       "intro": "Grænser i penge og/eller tokens. En hård grænse stopper Bragnan; en blød advarer dig kun.",
       "currency": "Valuta",
       "saveCurrency": "Skift valuta",
-      "currencyHelp": "ISO-kode (EUR, USD…). Priser og grænser konverteres ikke: indtast dem igen i den nye valuta.",
+      "currencyHelp": "Valutaen for hver pris og grænse. Priser og grænser konverteres ikke: indtast dem igen i den nye valuta.",
       "none": "Ingen forbrugsgrænse endnu.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Tilføj grænse",
       "limitHelp": "Indstil et beløb, et antal tokens, eller begge dele. Perioder følger UTC. Modeller uden en kendt pris tæller kun mod token-grænser.",
       "byAdminInfo": "En administrator har indstillet denne grænse: kun en administrator kan ændre den.",
-      "currencyNeeds": "Indtast først en anden valuta: tre bogstaver, f.eks. EUR eller USD.",
+      "currencyNeeds": "Vælg først en anden valuta.",
       "needsAmount": "Indtast et beløb, et antal tokens, eller begge dele.",
       "everyoneIntro": "Grænser for hele instansen eller for et arbejdsområde, og dem folk sætter for sig selv. En hård grænse stopper Bragnan; en blød advarer kun.",
       "someone": "En anden"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Lavet til dette",
+      "others": "Andre modeller fra denne udbyder",
+      "pick": "Vælg en model",
+      "providerFirst": "Vælg først en udbyder",
+      "none": "Denne udbyder giver ingen liste over sine modeller: skriv navnet på den, du ønsker."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "Dette er ikke et gyldigt kortnummer.",
       "invalid_expiry": "Skriv udløbsdatoen som MM/ÅÅ.",
       "invalid_cvc": "Sikkerhedskoden har 3 eller 4 cifre.",
-      "invalid_country": "Skriv landet med to bogstaver, f.eks. DK.",
+      "invalid_country": "Vælg et land på listen.",
       "auth_failed": "Serveren afviste dette brugernavn og denne adgangskode.",
       "unreachable": "Serveren svarede ikke på denne adresse.",
       "tls": "En sikker forbindelse kunne ikke oprettes.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Denne færdighed kan ikke udgives, som den er: kontroller dens titel, version og licens.",
       "skill_incompatible": "Denne version af Bragnan kan ikke bruge denne færdighed.",
       "skill_blocked": "Dine administratorer har blokeret denne færdighed.",
-      "not_an_app": "Denne pakke er en færdighed, ikke en app. Færdigheder installeres fra skærmen Færdigheder."
+      "not_an_app": "Denne pakke er en færdighed, ikke en app. Færdigheder installeres fra skærmen Færdigheder.",
+      "invalid_license": "Vælg en licens på listen.",
+      "invalid_currency": "Vælg en valuta på listen."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -2769,7 +2783,17 @@
         "undone": "Filen gik tilbage til, hvor den var."
       },
       "runNeeds": "Slå denne regel til først.",
-      "checkNeeds": "Vælg først den mappe, filer skal lægges i."
+      "checkNeeds": "Vælg først den mappe, filer skal lægges i.",
+      "extensionGroups": {
+        "documents": "Dokumenter",
+        "tables": "Regneark",
+        "slides": "Præsentationer",
+        "images": "Billeder",
+        "audio": "Lyd",
+        "video": "Video",
+        "archives": "Arkiver",
+        "data": "Data"
+      }
     },
     "readOnly": "Du kan åbne denne fil, men ikke ændre den: den tilhører et rum, hvor du kun har læseadgang.",
     "trashIsEmpty": "Der er intet i papirkurven.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Fjern engangskoden",
       "save": "Gem",
       "expiryPlaceholder": "MM/ÅÅ",
-      "countryHelp": "To bogstaver, f.eks. FR eller US.",
       "cardHelp": "Assistenten ser aldrig dette kort: det udfylder en betaling med det og betaler kun, når du godkender, eller en købsregel tillader det. Et virtuelt kort med et forbrugsloft, som mange banker tilbyder, er det sikreste valg.",
       "codeDropping": "Fjern markeringen af \"Fjern engangskoden\" for at indtaste en ny."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Noter til anmelderne",
         "notesHint": "Valgfrit: hvad det er til, hvordan du bruger det."
       },
-      "licenses": {
-        "by": "Alle må bruge og ændre det, hvis de nævner dig.",
-        "zero": "Alle må gøre hvad som helst med det, uden at nævne dig.",
-        "mit": "Til færdigheder med scripts: kort og tilladende, dit navn bevares.",
-        "apache": "Til færdigheder med scripts: tilladende, med en patentklausul."
-      },
       "read": "Jeg har læst hele færdigheden: den indeholder ingen hemmeligheder og intet privat, og jeg vil offentliggøre den.",
       "needsFields": "Giv den en titel, en forfatter, en version og mindst én kategori.",
       "needsRead": "Afkryds feltet ovenfor for at sige, at du har læst den først.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "Serveren henter denne model. Du kan forlade denne side."
     },
     "conversationNeeds": "Slå Læs svar højt til først.",
-    "manageModels": "Stemmemodeller på denne server"
+    "manageModels": "Stemmemodeller på denne server",
+    "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker."
   },
   "drafts": {
     "untitled": "Unavngiven app",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Sæt kryds i boksen ovenfor for at sige, at du så på den først.",
     "publishSent": "{name} blev sendt til katalogets anmeldere.",
-    "modalTitle": "En app, Bragnan skrev til dig"
+    "modalTitle": "En app, Bragnan skrev til dig",
+    "license": "Licens",
+    "licenseHint": "Hvad andre må gøre med den."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Vælg et lager",
       "noRepository": "Intet lager, du kan skubbe til. Tilføj et på GitHub (Min Bragnan, GitHub).",
       "branch": "Gren",
-      "branchHelp": "Tom: standardgrenen. En ny gren starter fra den.",
+      "branchHelp": "Tom: standardgrenen. Skriv navnet på en ny gren for at oprette den derfra.",
       "emptyRepository": "Bragnan har ikke ret til at oprette lagre: opret et tomt på GitHub og giv appen adgang til det.",
       "holdsSecrets": "Nogle linjer ligner hemmeligheder: fjern dem først.",
       "chooseFirst": "Vælg et repository først.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Når en model ikke svarer",
       "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    }
+  },
+  "licenses": {
+    "common": "Mest brugte",
+    "read": "Læs dens tekst",
+    "kinds": {
+      "permissive": "Få betingelser",
+      "public_domain": "Ingen betingelser",
+      "weak_copyleft": "Ændringer forbliver åbne",
+      "copyleft": "Alt lavet fra det forbliver åbent",
+      "non_commercial": "Ikke til kommerciel brug",
+      "restricted": "Med egne begrænsninger"
+    },
+    "about": {
+      "permissive": "Alle må bruge, ændre og sælge det, hvis dit navn og dens tekst følger med.",
+      "public_domain": "Alle må gøre hvad som helst med det, uden at nævne dig.",
+      "weak_copyleft": "Alle må bruge det, selv i noget lukket, men ændringer til det forbliver under samme licens.",
+      "copyleft": "Alle må bruge og sælge det, men hvad de laver fra det forbliver under samme licens.",
+      "non_commercial": "Alle må bruge det, men ikke for at tjene penge.",
+      "restricted": "Dens tekst begrænser, hvem der må bruge det, eller hvordan: læs den først."
+    },
+    "of": {
+      "by": "Alle må bruge og ændre det, hvis de nævner dig.",
+      "bySa": "Alle må bruge og ændre det, hvis de nævner dig og deler, hvad de laver, på samme måde.",
+      "byNc": "Alle må bruge og ændre det, hvis de nævner dig og ikke tjener penge på det.",
+      "byNcSa": "Alle må bruge og ændre det uden at tjene penge, hvis de nævner dig og deler, hvad de laver, på samme måde.",
+      "byNd": "Alle må dele det, hvis de nævner dig og ikke ændrer noget.",
+      "zero": "Alle må gøre hvad som helst med det, uden at nævne dig.",
+      "mit": "God til kode: kort og tilladende, dit navn bevares.",
+      "apache": "God til kode: tilladende, dit navn bevares, med en patentklausul.",
+      "bsd2": "God til kode: lige så tilladende som MIT, dit navn bevares.",
+      "bsd3": "God til kode: som BSD 2-Clause, og ingen må bruge dit navn til at fremme deres.",
+      "isc": "God til kode: den korteste af de tilladende, dit navn bevares.",
+      "mpl": "Til kode: det kan indgå i lukket software, men ændringer til dets filer forbliver åbne.",
+      "lgpl": "Til kodebiblioteker: lukket software må bruge det, men ændringer til biblioteket forbliver åbne.",
+      "gpl": "Til kode: alt, der laves af det og gives til andre, skal være åbent under samme licens.",
+      "agpl": "Til kode: ligesom GPL, og den gælder også for dem, der kun bruger det via en hjemmeside.",
+      "eupl": "Til kode: skrevet af Den Europæiske Union, gyldig på alle dens sprog; det, der laves af det, forbliver åbent.",
+      "unlicense": "Til kode: alle må gøre hvad som helst med det, uden at nævne dig."
     }
   }
 }
