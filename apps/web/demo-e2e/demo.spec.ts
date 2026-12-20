@@ -643,7 +643,7 @@ test("a skill's tools are chosen from a list, by what they do", async ({ page })
   await visit(page);
   await openPlace(page, "skills");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "New skill" }).click();
+  await dialog.getByRole("button", { name: "New skill", exact: true }).click();
   const tools = dialog.getByRole("combobox", { name: "Tools it uses" });
   await tools.press("Enter");
   const search = page.getByRole("textbox", { name: "Search this list" });
