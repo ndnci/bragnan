@@ -2,6 +2,7 @@
 
 use axum::{Json, extract::State, http::StatusCode};
 use axum_extra::extract::cookie::CookieJar;
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::bootstrap::{self, BootstrapInput};
 use serde::{Deserialize, Serialize};
@@ -138,7 +139,7 @@ pub async fn hardware(Authed(ctx): Authed) -> Json<HardwareDto> {
     })
     .await
     .unwrap_or((0, 1));
-    let admin = ctx.is_instance_admin;
+    let admin = ctx.can(Capability::Models);
     Json(HardwareDto {
         local_models: local_models(memory).into(),
         memory_total_mb: admin.then_some(memory),

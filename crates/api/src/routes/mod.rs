@@ -42,6 +42,7 @@ pub mod providers;
 pub mod purchases;
 pub mod python_apps;
 pub mod registry;
+pub mod roles;
 pub mod runs;
 pub mod sandbox;
 pub mod server;

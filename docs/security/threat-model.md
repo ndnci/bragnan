@@ -276,6 +276,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - PostgreSQL row-level security applies to every tenant table, under a role that cannot bypass it.
   The identity is set per transaction, and a missing identity denies (ADR-0003). Integration tests
   check denial across tenants.
+- What a person may do on the instance comes from their role (ADR-0096): a closed list of capabilities,
+  read from the database on every request and in every transaction, never from the session. The API
+  refuses by the route, before any handler; a new administration route without a line of its own is for
+  owners only. The database checks the same capability again in its policies and functions, the agent is not
+  offered the tools a role leaves out and its policy refuses them, and automations, API tokens and share
+  links stop when the role does. Nobody gives, writes or changes a role that allows more than their own, nor
+  touches the account of someone who may do more; only an owner makes an owner. A test calls every route
+  with a role that allows nothing and keeps the exact list of those that answer without an account.
 - Workspace roles (owner, admin, member, viewer) are checked in the database. Object storage paths,
   search, event streams and caches are scoped by tenant and user.
 

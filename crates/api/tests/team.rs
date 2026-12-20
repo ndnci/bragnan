@@ -655,12 +655,14 @@ async fn a_deactivated_account_cannot_sign_in_and_keeps_its_data() {
             .is_some()
     );
 
-    // The last administrator stays active (an administrator who is not Ada tries).
-    sqlx::query("UPDATE users SET is_instance_admin = true WHERE id = $1")
-        .bind(bob_id)
-        .execute(t.db.system())
-        .await
-        .unwrap();
+    // An administrator does not touch an owner; another owner may. Nobody deactivates themselves.
+    bragnan_db::testing::give_role(&t.db, bob_id, "administrator").await;
+    let (s, v) = bob
+        .send("POST", &format!("/admin/users/{ada_id}/deactivate"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "above_you");
+    bragnan_db::testing::give_role(&t.db, bob_id, "owner").await;
     let (s, _) = bob
         .send("POST", &format!("/admin/users/{ada_id}/deactivate"), Value::Null)
         .await;
@@ -670,11 +672,7 @@ async fn a_deactivated_account_cannot_sign_in_and_keeps_its_data() {
         .execute(t.db.system())
         .await
         .unwrap();
-    sqlx::query("UPDATE users SET is_instance_admin = false WHERE id = $1")
-        .bind(ada_id)
-        .execute(t.db.system())
-        .await
-        .unwrap();
+    bragnan_db::testing::give_role(&t.db, ada_id, "member").await;
     let (s, v) = bob
         .send("POST", &format!("/admin/users/{bob_id}/deactivate"), Value::Null)
         .await;

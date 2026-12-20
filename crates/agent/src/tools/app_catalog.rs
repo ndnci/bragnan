@@ -13,8 +13,9 @@ use bragnan_apps::{
     market,
     remote::{self, Catalog, InstanceSigner, Search},
 };
+use bragnan_core::access::Capability;
 use bragnan_core::config::RegistrySource;
-use bragnan_db::{db_err, sqlx};
+use bragnan_db::db_err;
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 use uuid::Uuid;
@@ -227,10 +228,7 @@ impl Tool for InstallTool {
                 .into_iter()
                 .filter(|p| p.app_id == app_id && p.source != "draft" && p.blocked.is_none())
                 .find(|p| p.manifest.compatible().is_ok());
-            let admin: bool = sqlx::query_scalar("SELECT app_is_instance_admin()")
-                .fetch_one(&mut *tx)
-                .await
-                .map_err(db_err)?;
+            let admin = bragnan_db::can(&mut tx, Capability::Apps).await?;
             tx.commit().await.map_err(db_err)?;
             let needed = match &local {
                 Some(p) => p.manifest.permission_list(),

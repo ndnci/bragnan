@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {Uma ação está a aguardar a sua resposta.} other {# ações estão a aguardar a sua resposta.}}",
       "see": "Ver",
       "dismiss": "Ocultar esta mensagem",
-      "label": "Bragnan diz"
+      "label": "Bragnan diz",
+      "noModelAsk": "Preciso de um modelo para pensar. Peça a quem administra esta instância para conectar um."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "Um administrador desativou a escolha de modelo.",
     "modelOffHere": "Os proprietários deste espaço desativaram a escolha de modelo para trabalhar aqui.",
     "modelLoading": "A carregar os modelos que pode escolher…",
-    "connect": "Conectar um modelo"
+    "connect": "Conectar um modelo",
+    "roleOff": "O seu cargo não lhe permite pedir trabalho ao Bragnan. Peça a alguém que gerencia pessoas nesta instância."
   },
   "panel": {
     "unavailableTitle": "Ainda não disponível nesta versão",
@@ -273,6 +275,7 @@
       "calendars": "Calendários",
       "drives": "Unidades",
       "members": "Membros",
+      "roles": "Cargos",
       "audit": "Registo de auditoria",
       "addresses": "Os seus endereços",
       "domains": "Domínios",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "Os seus administradores bloquearam esta competência.",
       "not_an_app": "Este pacote é uma competência, não uma aplicação. As competências são instaladas a partir do ecrã de Competências.",
       "invalid_license": "Escolha uma licença na lista.",
-      "invalid_currency": "Escolha uma moeda na lista."
+      "invalid_currency": "Escolha uma moeda na lista.",
+      "above_you": "Esta pessoa pode fazer mais do que você: não pode alterar a conta dela.",
+      "role_above_yours": "Este cargo permite mais do que o seu.",
+      "provided": "Este cargo vem com o Bragnan e não pode ser alterado. Duplique-o.",
+      "in_use": "Alguém tem este cargo, ou um convite em aberto o concede.",
+      "at_once": "Já está em andamento o número máximo de solicitações permitido pelo seu cargo. Aguarde uma delas terminar."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -2578,6 +2586,7 @@
         "rate_limited": "muitas execuções nesta hora",
         "paused": "automação pausada",
         "user_disabled": "conta desativada",
+        "role": "o seu cargo já não o permite",
         "failed": "execução de Bragnan falhou",
         "not_approved": "programa não aprovado",
         "script_error": "o programa parou com um erro",
@@ -3823,7 +3832,9 @@
       "admin": "Convida pessoas, atribui funções e altera o que está neste espaço.",
       "member": "Vê e altera o que está neste espaço.",
       "viewer": "Vê o que está neste espaço, mas não pode alterá-lo."
-    }
+    },
+    "accountRole": "Cargo nesta instância",
+    "accountRoleHelp": "Se este e-mail ainda não tiver uma conta. Quem já tem uma mantém o seu cargo."
   },
   "invite": {
     "title": "Foi convidado",
@@ -3855,7 +3866,7 @@
     "menu": "Menu da conta de {name}"
   },
   "admin": {
-    "onlyAdmins": "Apenas administradores podem alterar isso."
+    "onlyAdmins": "O seu cargo não abre nada da Administração. Peça a alguém que gerencia pessoas nesta instância."
   },
   "passkeys": {
     "title": "Chaves de acesso",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Contas",
-    "intro": "Todas as pessoas que têm uma conta nesta instância. Desative a conta de alguém que saiu: o início de sessão é recusado, a pessoa termina sessão em todo o lado, os seus tokens de API e ligações de partilha deixam de funcionar, e os seus dados são mantidos até que a reative. Nunca vê o que a pessoa mantém.",
+    "intro": "Todas as pessoas que têm uma conta nesta instância e o seu cargo: o que podem fazer. Desative a conta de quem saiu: o início de sessão é recusado, são desconectados em todos os lugares, os seus tokens de API e links de partilha param de funcionar, e os seus dados são mantidos até que os reative. Nunca vê o que eles mantêm.",
     "you": "você",
-    "admin": "Administrador",
-    "adminInfo": "Gere o que se aplica a todas as pessoas nesta instância, em Administração.",
     "active": "Ativo",
     "activeInfo": "Esta pessoa pode iniciar sessão.",
     "deactivated": "Desativado",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "Desativar a conta de {name}? A pessoa termina sessão em todo o lado e não pode iniciar sessão, os seus tokens de API e ligações de partilha deixam de funcionar, e nada é executado para a pessoa. Os seus dados são mantidos: pode reativar a conta mais tarde.",
     "reactivateConfirm": "Permitir que {name} inicie sessão novamente? A pessoa encontra tudo o que tinha. Os seus antigos tokens de API e ligações de partilha permanecem revogados.",
     "reactivated": "{name} pode iniciar sessão novamente.",
-    "deactivatedDone": "A conta de {name} está desativada."
+    "deactivatedDone": "A conta de {name} está desativada.",
+    "role": "Cargo",
+    "changeRole": "Alterar cargo",
+    "changeRoleOf": "Cargo de {name}",
+    "changeRoleHelp": "Aplica-se imediatamente em todos os dispositivos deles. O que eles mantêm continua a ser deles; o que o novo cargo não permite é interrompido.",
+    "giveRole": "Atribuir este cargo",
+    "roleGiven": "{name} tem agora o cargo {role}.",
+    "sameRole": "Escolha outro cargo primeiro.",
+    "notYourRole": "Não pode alterar o seu próprio cargo.",
+    "aboveYou": "Esta pessoa pode fazer mais do que você: alguém com o mesmo cargo ou um superior precisa de o fazer."
   },
   "audit": {
     "title": "Registo de auditoria",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Propôs uma API para conectar",
       "api_connection_declined": "Recusou uma API proposta",
       "api_connection_updated": "Alterou uma API conectada",
-      "api_connection_removed": "Removeu uma API conectada"
+      "api_connection_removed": "Removeu uma API conectada",
+      "admin_role_created": "Cargo criado",
+      "admin_role_changed": "Cargo alterado",
+      "admin_role_deleted": "Cargo eliminado",
+      "admin_user_role_changed": "Conta recebeu outro cargo"
     },
     "areas": {
       "admin": "administração",
@@ -6814,7 +6836,9 @@
       "version": "Versão {version}",
       "role": "Função: {role}",
       "count": "{count, plural, one {# item} other {# itens}}",
-      "person": "Pessoa: {name}"
+      "person": "Pessoa: {name}",
+      "gained": "{count, plural, one {# coisa a mais permitida} other {# coisas a mais permitidas}}",
+      "lost": "{count, plural, one {# coisa já não permitida} other {# coisas já não permitidas}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "Para código: escrito pela União Europeia, válido em todas as suas línguas; o que é feito a partir dele permanece aberto.",
       "unlicense": "Para código: qualquer pessoa pode fazer o que quiser com ele, sem mencionar o seu nome."
     }
+  },
+  "roles": {
+    "title": "Cargos",
+    "intro": "Um cargo define o que uma pessoa pode fazer e usar aqui, e quanto pode gastar. Os cargos que vêm com o Bragnan permanecem como estão: duplique um para criar o seu próprio.",
+    "provided": "Cargos que vêm com o Bragnan",
+    "own": "Cargos desta instância",
+    "noneOwn": "Nenhum cargo próprio ainda. Duplique o mais próximo ou crie um do zero.",
+    "new": "Novo cargo",
+    "edit": "Alterar o cargo “{name}”",
+    "view": "O cargo “{name}”",
+    "open": "Abrir",
+    "change": "Alterar",
+    "duplicate": "Duplicar",
+    "copyOf": "{name} (cópia)",
+    "delete": "Eliminar",
+    "deleteAsk": "Eliminar o cargo “{name}”?",
+    "deleted": "O cargo “{name}” foi eliminado.",
+    "locked": "Vem com o Bragnan",
+    "lockedInfo": "Este cargo não pode ser alterado ou eliminado. Duplique-o e altere a cópia.",
+    "people": "{count, plural, =0 {Ninguém o possui} one {# pessoa o possui} other {# pessoas o possuem}}",
+    "inUse": "Alguém tem este cargo. Dê outro a essa pessoa primeiro.",
+    "yours": "O seu cargo",
+    "yoursInfo": "Este é o cargo que tem. Outra pessoa precisa de o alterar.",
+    "aboveYours": "Este cargo permite mais que o seu: pode lê-lo, mas não alterá-lo ou atribuí-lo.",
+    "name": "Nome",
+    "namePlaceholder": "Estagiário",
+    "description": "Descrição",
+    "descriptionHelp": "Para quem é. As pessoas leem ao escolher um cargo, e quem o tem também o lê.",
+    "groups": {
+      "administration": "Administrar a instância",
+      "use": "Usar o Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "Cada uma destas abre as suas secções de Administração.",
+      "use": "O que as pessoas com este cargo podem fazer por si mesmas e pedir ao Bragnan para fazer."
+    },
+    "allOn": "Permitir tudo",
+    "allOff": "Não permitir nada",
+    "notYours": "O seu próprio cargo não permite isto, por isso não o pode conceder.",
+    "ownersOnly": "Apenas o cargo de Proprietário que vem com o Bragnan o tem.",
+    "limits": "Limites",
+    "limitsHelp": "Somam-se aos limites de gastos da Administração: o mais restritivo prevalece. Deixe um campo vazio para sem limite.",
+    "period": "Período",
+    "periods": {
+      "day": "Um dia",
+      "week": "Uma semana",
+      "month": "Um mês"
+    },
+    "amount": "No máximo ({currency})",
+    "perRequest": "Por uma solicitação ({currency})",
+    "perRequestHelp": "Com o trabalho dos seus ajudantes.",
+    "atOnce": "Solicitações simultâneas",
+    "atOnceHelp": "De 1 a 50. As seguintes são recusadas até que uma termine.",
+    "limitLine": {
+      "day": "{amount} por dia",
+      "week": "{amount} por semana",
+      "month": "{amount} por mês",
+      "request": "{amount} por solicitação",
+      "atOnce": "{count, plural, one {# solicitação de uma vez} other {# solicitações de uma vez}}"
+    },
+    "noLimits": "Sem limite",
+    "create": "Criar o cargo",
+    "save": "Salvar",
+    "created": "A função “{name}” está pronta para ser concedida.",
+    "saved": "A função “{name}” foi alterada, para todos que a possuem.",
+    "names": {
+      "owner": "Proprietário",
+      "administrator": "Administrador",
+      "manager": "Gerente",
+      "member": "Membro",
+      "restricted": "Membro restrito",
+      "guest": "Convidado",
+      "custom": "uma função desta instância"
+    },
+    "descriptions": {
+      "owner": "Tudo, e a única função que pode criar proprietários. Há sempre pelo menos um.",
+      "administrator": "Administra a instância: pessoas, modelos, limites, conexões e o servidor. Não pode alterar um proprietário.",
+      "manager": "Cuida das pessoas e dos gastos, e lê o registo de auditoria. Não mexe no servidor nem nos modelos.",
+      "member": "Usa tudo o que o Bragnan pode fazer por si. Nada de Administração.",
+      "restricted": "Pede ao Bragnan e mantém ficheiros, tarefas e memórias. Sem código, sem navegador, sem contas conectadas, sem pagamentos.",
+      "guest": "Apenas lê o que é partilhado consigo e gere a sua própria conta."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Proprietários",
+        "help": "Tornar alguém proprietário, e alterar ou desativar a conta de um proprietário. Apenas a função de Proprietário a possui."
+      },
+      "people": {
+        "name": "Pessoas",
+        "help": "Convidar alguém, atribuir uma função, desativar uma conta e reativá-la."
+      },
+      "roles": {
+        "name": "Funções",
+        "help": "Escrever, alterar e eliminar as funções desta instância, nunca além do que a própria função permite."
+      },
+      "audit": {
+        "name": "Registo de auditoria",
+        "help": "Ler quem fez o quê e quando. Nunca mostra o que as pessoas escrevem ou guardam."
+      },
+      "models": {
+        "name": "Modelos",
+        "help": "Os modelos partilhados com todos, os modelos deste servidor, as vozes, a pesquisa de memória e quem pode escolher um modelo."
+      },
+      "limits": {
+        "name": "Gastos",
+        "help": "Definir limites de gastos para qualquer pessoa, os preços e a moeda, e ver o que cada um usou."
+      },
+      "features": {
+        "name": "O que o Bragnan pode fazer",
+        "help": "Abrir ou fechar o que o sandbox de código pode fazer, os sites que acede, e parar todos os assistentes de uma vez."
+      },
+      "apps": {
+        "name": "Aplicações",
+        "help": "Quais aplicações todos podem instalar, os catálogos de onde vêm, e a revisão do que as pessoas publicam."
+      },
+      "connections": {
+        "name": "Serviços conectados",
+        "help": "Os serviços nos quais as pessoas fazem login, as aplicações de chat, a aplicação GitHub, e-mail de saída, domínios e endereços."
+      },
+      "server": {
+        "name": "Servidor",
+        "help": "Armazenamento, retenção, rede, início de sessão único, atualizações, backups e a saúde do servidor."
+      },
+      "ask": {
+        "name": "Dar trabalho ao Bragnan",
+        "help": "Enviar solicitações para o Bragnan, aqui, no telefone, em chats e de outros programas."
+      },
+      "write": {
+        "name": "Adicionar e alterar coisas",
+        "help": "Adicionar, alterar e eliminar os seus ficheiros, tarefas, eventos, memórias, palavras-passe, competências e espaços. Sem isso, apenas leem."
+      },
+      "automations": {
+        "name": "Automações",
+        "help": "Criar automações e deixar o trabalho ser executado por si só."
+      },
+      "code": {
+        "name": "Executar código",
+        "help": "Deixar o Bragnan escrever programas e executá-los no sandbox, isolado da internet."
+      },
+      "code_online": {
+        "name": "Código na internet",
+        "help": "Deixar esses programas acederem à internet, nos sites que a instância permite."
+      },
+      "workshop": {
+        "name": "Oficina",
+        "help": "Manter uma oficina Linux onde o Bragnan instala software e executa trabalhos longos."
+      },
+      "browser": {
+        "name": "Navegador web",
+        "help": "Deixar o Bragnan abrir sites, lê-los e agir sobre eles."
+      },
+      "media": {
+        "name": "Imagens, vídeos e sons",
+        "help": "Deixar o Bragnan criar imagens, vídeos, músicas e sons, que geralmente custam mais que texto."
+      },
+      "connect": {
+        "name": "Conectar contas",
+        "help": "Conectar os seus e-mails, os seus calendários, os seus drives, os seus chats, o seu GitHub, as suas APIs e os seus servidores MCP."
+      },
+      "own_models": {
+        "name": "Os seus próprios modelos",
+        "help": "Conectar os seus próprios serviços de modelo, com as suas próprias chaves."
+      },
+      "publish": {
+        "name": "Publicar",
+        "help": "Oferecer uma aplicação ou uma competência a todos nesta instância."
+      },
+      "api": {
+        "name": "Tokens de API",
+        "help": "Deixar outros programas usarem o Bragnan em seu nome."
+      },
+      "share_links": {
+        "name": "Links de partilha",
+        "help": "Dar um ficheiro a pessoas sem conta, com um link."
+      },
+      "cards": {
+        "name": "Cartões de pagamento",
+        "help": "Conectar um serviço de cartão e deixar o Bragnan solicitar cartões de uso único."
+      },
+      "payments": {
+        "name": "Pagamentos",
+        "help": "Deixar o Bragnan pagar, dentro dos limites que eles definirem."
+      }
+    },
+    "mine": {
+      "title": "A sua função aqui",
+      "intro": "O que pode fazer nesta instância. Alguém que gere pessoas pode dar-lhe outra.",
+      "may": "Pode",
+      "mayNot": "Não pode",
+      "nothing": "Apenas lê o que é partilhado consigo.",
+      "spent": "{spent} de {limit} usados"
+    },
+    "notice": {
+      "title": "A sua função não inclui isso",
+      "body": "“{capability}” não faz parte da sua função, {role}. Pode ver o que está aqui, mas não pode adicionar. Pode perguntar a alguém que gere pessoas nesta instância.",
+      "admin": "A sua função não abre esta parte da Administração."
+    },
+    "refused": "A sua função não permite isso: {capability}. Pode perguntar a alguém que gere pessoas nesta instância."
   }
 }

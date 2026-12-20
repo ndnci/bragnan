@@ -48,8 +48,8 @@ async fn admin(db: &Db, locale: &str) -> Uuid {
         .await
         .unwrap();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, is_instance_admin)
-         VALUES ($1, $2, $3, 'A', $4, 'UTC', true)",
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, role_id)
+         VALUES ($1, $2, $3, 'A', $4, 'UTC', provided_role($2, 'owner'))",
     )
     .bind(id)
     .bind(tenant)

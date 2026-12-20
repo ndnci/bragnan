@@ -24,17 +24,6 @@ use crate::{
     state::AppState,
 };
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only instance administrators can do this.",
-        ))
-    }
-}
-
 async fn record(
     state: &AppState,
     ctx: &bragnan_identity::session::AuthContext,
@@ -89,7 +78,6 @@ async fn choices(state: &AppState, tx: &mut bragnan_db::Tx) -> Result<Vec<String
 #[utoipa::path(get, operation_id = "getAddressesAdmin", path = "/api/v1/admin/addresses", tag = "addresses",
     responses((status = 200, body = AdminView), (status = 403, body = Problem)))]
 pub async fn admin_view(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<AdminView>> {
-    admin_only(&ctx)?;
     let Some(client) = state.addresses.relaynest.clone() else {
         return Ok(Json(AdminView {
             installed: false,
@@ -155,7 +143,6 @@ pub async fn set_up_domain(
     Authed(ctx): Authed,
     Json(req): Json<DomainRequest>,
 ) -> ApiResult<Json<DomainView>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let view = state
         .addresses
@@ -179,7 +166,6 @@ pub async fn set_up_domain(
     responses((status = 200, body = DomainView), (status = 403, body = Problem), (status = 409, body = Problem),
               (status = 503, body = Problem)))]
 pub async fn check_domain(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<DomainView>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let view = state.addresses.check(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;

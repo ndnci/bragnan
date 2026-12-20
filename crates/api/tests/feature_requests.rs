@@ -164,11 +164,7 @@ async fn requests_are_sent_seen_and_answered() {
 async fn only_an_administrator_answers() {
     let sandbox = stand_in(ImageState::Ready).await;
     let i = instance(&sandbox.url).await;
-    sqlx::query("UPDATE users SET is_instance_admin = false WHERE id = $1")
-        .bind(i.scope.user_id)
-        .execute(i.db.system())
-        .await
-        .unwrap();
+    bragnan_db::testing::give_role(&i.db, i.scope.user_id, "member").await;
     let ask = json!({ "feature": "internet", "note": "" });
     let (s, _) = i.ask("POST", "/feature-requests", ask).await;
     assert_eq!(s, StatusCode::CREATED);

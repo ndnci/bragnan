@@ -1,6 +1,7 @@
 //! Run lifecycle. API-side: `start` (user message → queued run + job, one transaction) and `cancel`.
 //! Worker-side: `begin`, `finish` and `cancel_requested`, always inside the run owner's scope (RLS).
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
@@ -16,7 +17,7 @@ use crate::protocol::{EventType, RunStatus};
 use crate::{RUN_JOB_KIND, RUN_QUEUE};
 
 pub const MAX_INPUT_CHARS: usize = 32_000;
-/// Queued + running runs a user may have at once.
+/// Queued + running runs a user may have at once, unless their role says otherwise.
 pub const MAX_ACTIVE_RUNS: i64 = 5;
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -172,17 +173,32 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     }
     let mut tx = db.scoped(scope).await?;
 
+    let role = bragnan_db::capabilities(&mut tx).await?;
+    role.require(Capability::Ask)?;
+    if input.automation.is_some() {
+        role.require(Capability::Automations)?;
+    }
+    let at_once: Option<i16> = sqlx::query_scalar("SELECT runs_at_once FROM roles WHERE id = app_role()")
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+
     let (active,): (i64,) =
         sqlx::query_as("SELECT count(*) FROM runs WHERE user_id = $1 AND status IN ('queued', 'running')")
             .bind(scope.user_id)
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    if active >= MAX_ACTIVE_RUNS {
-        return Err(Error::new(
+    if active >= at_once.map_or(MAX_ACTIVE_RUNS, i64::from) {
+        let mut e = Error::new(
             ErrorKind::RateLimited,
             "Too many requests are in progress. Wait for one to finish or stop it.",
-        ));
+        );
+        e.fields = vec![bragnan_core::error::FieldError {
+            field: "runs".into(),
+            code: "at_once".into(),
+        }];
+        return Err(e);
     }
 
     let (agent_id, workspace_id): (Uuid, Uuid) =

@@ -33,6 +33,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { opens } from "@/lib/access";
 import { useInstanceSettings, useMe, type InstanceSetting } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { AMOUNTS, asLines, isOn, isService, OPTION_CARDS, type OptionCardId } from "@/lib/instanceOptions";
@@ -271,9 +272,9 @@ export function OpenOption({
   allow?: boolean;
 }) {
   const t = useTranslations("options");
-  const admin = useMe().data?.user.is_instance_admin ?? false;
+  const role = useMe().data?.role;
   const openSettings = useUi((s) => s.openSettings);
-  if (!admin) return null;
+  if (!opens(role, section)) return null;
   return (
     <Button size="xs" variant="default" className="self-start" onClick={() => openSettings(section)}>
       {t(allow ? "goAllow" : "goSetUp")}

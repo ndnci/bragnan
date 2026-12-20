@@ -2,6 +2,7 @@
 
 use axum::{Json, extract::State, http::header, response::IntoResponse};
 use bragnan_core::Error;
+use bragnan_core::access::Capability;
 use serde::Serialize;
 use serde_json::{Value, json};
 use utoipa::ToSchema;
@@ -33,11 +34,11 @@ fn now() -> String {
 #[utoipa::path(get, operation_id = "healthReport", path = "/api/v1/health", tag = "health",
     responses((status = 200, body = ReportDto)))]
 pub async fn report(State(state): State<AppState>, Authed(ctx): Authed) -> Json<ReportDto> {
-    let checks = health_center::run(&state, ctx.scope(), ctx.is_instance_admin).await;
+    let checks = health_center::run(&state, ctx.scope(), ctx.can(Capability::Server)).await;
     Json(ReportDto {
         version: env!("CARGO_PKG_VERSION"),
         checked_at: now(),
-        instance: ctx.is_instance_admin,
+        instance: ctx.can(Capability::Server),
         checks,
     })
 }
@@ -48,9 +49,6 @@ pub async fn report(State(state): State<AppState>, Authed(ctx): Authed) -> Json<
     responses((status = 200, description = "Redacted diagnostics (JSON download)", body = Object),
               (status = 403, body = Problem)))]
 pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<impl IntoResponse> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     let cfg = &state.cfg;
     let set = |v: bool| if v { "set" } else { "unset" };
     let (applied, pending) = state.db.migration_status().await.unwrap_or_default();
@@ -114,9 +112,6 @@ pub async fn rotate_vault_keys(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<(axum::http::StatusCode, Json<VaultRotationDto>)> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     let queued = bragnan_vault::rewrap::start(&state.db, &state.envelope).await?;
     if queued.created {
         let mut tx = state.db.scoped(ctx.scope()).await?;

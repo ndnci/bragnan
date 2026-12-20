@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Algo salió mal.",
+    "role": "Tu rol en esta instancia no lo permite. Pregunta a alguien que gestione personas allí.",
     "cancel": "Cancelar",
     "close": "Cerrar"
   },

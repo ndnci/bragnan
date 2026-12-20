@@ -228,6 +228,18 @@ describe("writes stay in memory", () => {
     expect(await body(api.handle("GET", at("/api/v1/me"), null))).toMatchObject({ user: { locale: "fr" } });
   });
 
+  it("a recording made before people had roles is the one of a member", async () => {
+    const old = new DemoApi(account, [run], "2026-04-20T10:00:00Z", {
+      contract: document,
+      unknownReply: () => "This is a demo.",
+      member: ["ask", "write"],
+    });
+    expect(await body(old.handle("GET", at("/api/v1/me"), null))).toMatchObject({
+      user: { id: "u1" },
+      role: { key: "member", capabilities: ["ask", "write"] },
+    });
+  });
+
   it("signing out and in", () => {
     const api = make();
     api.handle("POST", at("/api/v1/auth/logout"), null);

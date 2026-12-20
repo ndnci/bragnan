@@ -8,6 +8,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { can } from "@/lib/access";
 import { api, useMe } from "@/lib/api";
 import { menuFor } from "@/lib/menu";
 import { rich } from "@/lib/rich";
@@ -52,8 +53,7 @@ export function Search() {
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 200);
   const live = q.length >= MIN_LIVE;
-  const me = useMe().data?.user;
-  const admin = Boolean(me?.is_instance_admin);
+  const role = useMe().data?.role;
 
   const files = useQuery({
     queryKey: ["search", "files", q],
@@ -86,7 +86,7 @@ export function Search() {
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    menuFor(me)
+    menuFor(role)
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),
@@ -99,7 +99,7 @@ export function Search() {
   );
   const settings: Result[] = rank(
     settingsTabs
-      .filter((tab) => tab.panel !== "admin" || admin)
+      .filter((tab) => !tab.needs || can(role, tab.needs))
       .map(({ id, panel, icon: Icon, search }) => ({
         key: `settings-${id}`,
         label: ts(id),

@@ -6,6 +6,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
 import { DisabledReason } from "@/components/Explain";
+import { can } from "@/lib/access";
 import {
   useBenchmarkVoiceModel,
   useInstallVoiceModel,
@@ -179,7 +180,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
       title={t("title")}
       intro={t("intro")}
       actions={
-        me.data?.user.is_instance_admin && (
+        can(me.data?.role, "models") && (
           <Button size="xs" variant="subtle" onClick={() => openSettings("voices")}>
             {t("manageModels")}
           </Button>

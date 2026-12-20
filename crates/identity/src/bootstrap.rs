@@ -259,7 +259,7 @@ pub async fn lock(tx: &mut bragnan_db::Tx) -> Result<(), Error> {
     Ok(())
 }
 
-/// Creates the tenant, its first administrator, their personal workspace and agent. The caller
+/// Creates the tenant, its first administrator (its owner, ADR-0096), their personal workspace and agent. The caller
 /// holds [`lock`], has checked that no user exists, and passes values that are already validated.
 /// `password_hash` is `None` for an administrator who signs in with the provider only.
 pub async fn insert_first_admin(
@@ -283,8 +283,8 @@ pub async fn insert_first_admin(
         .await
         .map_err(db_err)?;
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, is_instance_admin)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, true)",
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, role_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, provided_role($2, 'owner'))",
     )
     .bind(ids.user_id)
     .bind(ids.tenant_id)

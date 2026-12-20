@@ -293,7 +293,8 @@ pub async fn delete_price(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct BudgetHit {
     pub budget_id: Uuid,
-    /// `instance`, `workspace`, `user` or `agent`.
+    /// `instance`, `workspace`, `user` or `agent`; `role` for what the role of the person lets them
+    /// spend, `request` for what it lets one request cost (ADR-0096).
     pub scope: String,
     /// `day`, `week`, `month` or `total`.
     pub period: String,
@@ -306,10 +307,14 @@ pub struct BudgetHit {
 impl BudgetHit {
     /// Plain-language reason, for the user and the run's final message.
     pub fn describe(&self) -> String {
+        if self.scope == "request" {
+            return "this request reached the most your role lets one request cost".into();
+        }
         let whose = match self.scope.as_str() {
             "instance" => "this instance's",
             "workspace" => "this workspace's",
             "agent" => "your agent's",
+            "role" => "your role's",
             _ => "your",
         };
         let period = match self.period.as_str() {
@@ -319,6 +324,14 @@ impl BudgetHit {
             _ => "",
         };
         format!("{whose} {period}budget is used up")
+    }
+
+    /// Who can raise it, in words for the person.
+    pub fn raise(&self) -> &'static str {
+        match self.scope.as_str() {
+            "role" | "request" => "An administrator can raise it in Administration → Roles.",
+            _ => "It can be raised in My Bragnan → Budgets.",
+        }
     }
 }
 
@@ -343,7 +356,7 @@ type HitRow = (
 pub async fn reserve(db: &Db, scope: Scope, run_id: Uuid, micros: i64, tokens: i64) -> Result<Hold, Error> {
     let mut tx = db.scoped(scope).await?;
     let row: HitRow = sqlx::query_as(
-        "SELECT reservation_id, budget_id, scope::text, period::text, limit_micros, limit_tokens,
+        "SELECT reservation_id, budget_id, scope, period, limit_micros, limit_tokens,
                 spent_micros, spent_tokens
          FROM budget_reserve($1, $2, $3)",
     )

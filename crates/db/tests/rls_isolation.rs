@@ -227,7 +227,7 @@ async fn users_cannot_grant_themselves_privileges() {
         user_id: user,
     };
     let mut tx = db.scoped(scope).await.unwrap();
-    let err = sqlx::query("UPDATE users SET is_instance_admin = true WHERE id = $1")
+    let err = sqlx::query("UPDATE users SET role_id = role_id WHERE id = $1")
         .bind(user)
         .execute(&mut *tx)
         .await

@@ -12,6 +12,7 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { useCan } from "@/lib/access";
 import { useDiagnostics, useHealth, useMe, useRotateVaultKeys, type HealthCheck } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
@@ -84,7 +85,7 @@ export default function HealthPanel() {
   const tc = useTranslations();
   const format = useFormatter();
   const health = useHealth();
-  const admin = Boolean(useMe().data?.user.is_instance_admin);
+  const admin = useCan("server");
   const diagnostics = useDiagnostics();
   const rotate = useRotateVaultKeys();
   const openSettings = useUi((s) => s.openSettings);

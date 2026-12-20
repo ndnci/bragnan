@@ -5,6 +5,7 @@
     "save": "Salva",
     "back": "Indietro",
     "error": "Qualcosa è andato storto.",
+    "role": "Il tuo ruolo su questa istanza non lo consente. Chiedi a qualcuno che gestisce le persone lì.",
     "offline": "Impossibile raggiungere {host}. Controlla la connessione.",
     "done": "Fatto"
   },

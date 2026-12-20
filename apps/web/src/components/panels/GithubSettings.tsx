@@ -12,6 +12,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { useCan } from "@/lib/access";
 import {
   githubManifestUrl,
   goToSignIn,
@@ -208,8 +209,7 @@ function AppCard() {
 export function GithubSettings() {
   const t = useTranslations("github");
   const tc = useTranslations();
-  const me = useMe();
-  const admin = me.data?.user.is_instance_admin ?? false;
+  const admin = useCan("connections");
   const { data, isLoading, error, refetch } = useGithub();
   const openSettings = useUi((s) => s.openSettings);
   if (isLoading) return <ListSkeleton rows={2} />;

@@ -4,6 +4,7 @@
 //! request, which they accept or decline in one click. Nothing here turns a feature on without an
 //! administrator: the database refuses it (`set_sandbox_features`).
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
@@ -172,13 +173,6 @@ pub async fn pending(tx: &mut Tx) -> Result<Vec<Request>, Error> {
     .map_err(db_err)
 }
 
-pub async fn is_admin(tx: &mut Tx) -> Result<bool, Error> {
-    sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)
-}
-
 /// When the person already asked for `feature` and nobody answered.
 pub async fn asked_at(tx: &mut Tx, feature: Feature) -> Result<Option<OffsetDateTime>, Error> {
     sqlx::query_scalar(
@@ -227,14 +221,9 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
     .await?;
     tx.commit().await.map_err(db_err)?;
 
-    let admins: Vec<(Uuid, String)> = sqlx::query_as(
-        "SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL AND tenant_id = $1",
-    )
-    .bind(scope.tenant_id)
-    .fetch_all(db.system())
-    .await
-    .map_err(db_err)?;
-    for (admin, locale) in admins {
+    for (admin, locale) in
+        bragnan_db::who_can(db.system(), Capability::Features, Some(scope.tenant_id)).await?
+    {
         let t = text::texts(&locale);
         let what = [("name", name.as_str()), ("feature", feature.name(&locale))];
         let n = New {
@@ -260,7 +249,7 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
 /// database lets nobody else see or change them.
 pub async fn decline(db: &Db, scope: Scope, feature: Feature) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    if !is_admin(&mut tx).await? {
+    if !bragnan_db::can(&mut tx, Capability::Features).await? {
         return Err(Error::new(
             ErrorKind::Forbidden,
             "Only instance administrators can do this.",

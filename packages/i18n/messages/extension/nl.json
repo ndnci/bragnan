@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Er is iets misgegaan.",
+    "role": "Jouw rol op deze instantie staat dit niet toe. Vraag iemand die daar mensen beheert.",
     "cancel": "Annuleren",
     "close": "Sluiten"
   },

@@ -124,3 +124,33 @@ fn the_shipped_skills_name_tools_that_exist_and_have_their_texts() {
     }
     assert_eq!(texts.len(), shipped.len(), "texts of skills that are not shipped");
 }
+
+/// Every tool that changes or sends something asks for a capability (ADR-0096), or is listed here
+/// with the reason it does not; and what the list of capabilities names exists.
+#[tokio::test]
+async fn every_tool_that_acts_needs_a_capability() {
+    use bragnan_agent::tools::{Effect, needs::needs};
+    let registry = every_tool();
+    let free: Vec<&str> = registry
+        .defs()
+        .filter(|d| d.effect != Effect::Read && needs(d.name).is_empty())
+        .map(|d| d.name)
+        .collect();
+    assert_eq!(free, NEEDS_NOTHING);
+    let text = include_str!("../src/tools/needs.rs");
+    let table = text
+        .split("match tool {")
+        .nth(1)
+        .and_then(|s| s.split("_ => match").next())
+        .unwrap();
+    for name in table.split('"').skip(1).step_by(2) {
+        assert!(
+            registry.get(name).is_some(),
+            "needs.rs names {name}, which no tool has"
+        );
+    }
+}
+
+/// Their own settings (those of the instance are checked one by one), asking for a feature, and the
+/// steps of the request itself.
+const NEEDS_NOTHING: &[&str] = &["change_setting", "request_feature", "update_plan"];

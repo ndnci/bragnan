@@ -26,6 +26,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
+import { useCan } from "@/lib/access";
 import {
   useCreateAddress,
   useMe,
@@ -74,7 +75,7 @@ function Unavailable({ why }: { why: "not_installed" | "no_domain" }) {
   const t = useTranslations("addresses.mine");
   const me = useMe();
   const openSettings = useUi((s) => s.openSettings);
-  const admin = Boolean(me.data?.user.is_instance_admin);
+  const admin = useCan("connections");
   return (
     <Card
       id="addresses-mine"

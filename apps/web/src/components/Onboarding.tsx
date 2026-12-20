@@ -3,6 +3,7 @@
 import { Button, Modal, Progress, SegmentedControl } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { opens } from "@/lib/access";
 import { useHardware, useMe, useUpdateMe } from "@/lib/api";
 import { tour, tourDone, useGuide } from "@/lib/guide";
 import { useUi } from "@/lib/store";
@@ -11,12 +12,15 @@ import { sections } from "./panels/SettingsPanel";
 
 type Mode = "simple" | "advanced";
 
-/** Steps are settings sections: whatever is chosen here stays editable in Settings. */
-const STEPS: { id: string; advanced?: boolean; admin?: boolean }[] = [
+/**
+ * Steps are settings sections: whatever is chosen here stays editable in Settings. Those of
+ * Administration are for the roles that allow them.
+ */
+const STEPS: { id: string; advanced?: boolean }[] = [
   { id: "general" },
   { id: "models" },
   { id: "voice", advanced: true },
-  { id: "memory", advanced: true, admin: true },
+  { id: "memory", advanced: true },
   { id: "budgets", advanced: true },
   { id: "permissions", advanced: true },
   { id: "connections", advanced: true },
@@ -24,9 +28,9 @@ const STEPS: { id: string; advanced?: boolean; admin?: boolean }[] = [
   { id: "mcp", advanced: true },
   { id: "email", advanced: true },
   { id: "storage", advanced: true },
-  { id: "locations", advanced: true, admin: true },
-  { id: "instance", advanced: true, admin: true },
-  { id: "outgoing", advanced: true, admin: true },
+  { id: "locations", advanced: true },
+  { id: "instance", advanced: true },
+  { id: "outgoing", advanced: true },
   { id: "notifications" },
   { id: "security" },
 ];
@@ -44,8 +48,7 @@ export default function Onboarding() {
   const formOpen = useFormOpen();
   const [mode, setMode] = useState<Mode>("simple");
   const [current, setCurrent] = useState("general");
-  const admin = me.data?.user.is_instance_admin ?? false;
-  const steps = STEPS.filter((s) => (mode === "advanced" || !s.advanced) && (admin || !s.admin));
+  const steps = STEPS.filter((s) => (mode === "advanced" || !s.advanced) && opens(me.data?.role, s.id));
   // Switching modes keeps the section on screen when the new mode has it.
   const at = Math.max(
     0,

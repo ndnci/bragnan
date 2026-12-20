@@ -288,6 +288,9 @@ struct Claimed {
     monthly_budget_micros: Option<i64>,
     timezone: String,
     disabled: bool,
+    /// The role of the person still lets work run by itself, and code for a program. A reminder
+    /// only tells them something.
+    allowed: bool,
     script_id: Option<Uuid>,
     script_state: Value,
     /// `automation`, `reminder` or `alert` (ADR-0068).
@@ -436,6 +439,9 @@ async fn run_one(
     let pool = db.system();
     if c.disabled {
         return Ok(Outcome::Cancel("user_disabled"));
+    }
+    if !c.allowed {
+        return Ok(Outcome::Cancel("role"));
     }
     if c.status == crate::Status::Paused {
         return Ok(Outcome::Cancel("paused"));
@@ -826,8 +832,12 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
         "SELECT r.id, r.tenant_id, r.user_id, r.automation_id, r.trigger, r.scheduled_for, r.attempt, r.input,
                 a.name, a.goal, a.workspace_id, a.status, a.action, a.action_config, a.concurrency, a.max_attempts,
                 a.monthly_budget_micros, a.timezone, u.disabled_at IS NOT NULL AS disabled,
+                a.purpose = 'reminder'
+                  OR ('automations' = ANY (ro.capabilities)
+                      AND (a.script_id IS NULL OR 'code' = ANY (ro.capabilities))) AS allowed,
                 a.script_id, a.script_state, a.purpose
          FROM automation_runs r JOIN automations a ON a.id = r.automation_id JOIN users u ON u.id = r.user_id
+              JOIN roles ro ON ro.id = u.role_id
          WHERE r.id = ANY ($1) ORDER BY r.next_attempt_at",
     )
     .bind(&claimed)

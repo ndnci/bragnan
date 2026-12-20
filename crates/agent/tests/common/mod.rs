@@ -17,14 +17,17 @@ pub async fn seed(db: &Db, tenant: Uuid, email: &str, admin: bool) -> Scope {
         .execute(pool)
         .await
         .unwrap();
-    sqlx::query("INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'Ada', $4)")
-        .bind(user)
-        .bind(tenant)
-        .bind(email)
-        .bind(admin)
-        .execute(pool)
-        .await
-        .unwrap();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, role_id)
+         VALUES ($1, $2, $3, 'Ada', provided_role($2, CASE WHEN $4 THEN 'owner' ELSE 'member' END))",
+    )
+    .bind(user)
+    .bind(tenant)
+    .bind(email)
+    .bind(admin)
+    .execute(pool)
+    .await
+    .unwrap();
     sqlx::query(
         "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
     )

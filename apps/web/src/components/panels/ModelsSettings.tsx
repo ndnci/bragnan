@@ -13,6 +13,7 @@ import {
 import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { can } from "@/lib/access";
 import {
   useCreateProvider,
   useDeleteProvider,
@@ -65,7 +66,7 @@ export function ModelsSettings() {
   const openSettings = useUi((s) => s.openSettings);
   const onboarding = useUi((s) => s.onboardingOpen);
   if (providers.isLoading || !me.data) return <PanelSkeleton />;
-  const admin = me.data.user.is_instance_admin;
+  const admin = can(me.data.role, "models");
   const all = providers.data ?? [];
   const own = all.filter((p) => !p.shared);
   const lent = all.filter((p) => p.shared);
@@ -329,7 +330,7 @@ function ProviderCard({
   const refresh = useRefreshModels();
   const remove = useDeleteProvider();
   const me = useMe();
-  const isAdmin = me.data?.user.is_instance_admin ?? false;
+  const isAdmin = can(me.data?.role, "models");
   const [confirm, setConfirm] = useState(false);
   const [replacing, setReplacing] = useState(false);
   const name = p.built_in ? tAll("settings.localModels.provider") : p.label;
@@ -655,7 +656,7 @@ function AddProvider({
   const [shared, setShared] = useState(share);
   const [allowPrivate, setAllowPrivate] = useState(false);
   const entry = catalog.find((c) => c.kind === kind);
-  const isAdmin = me.data?.user.is_instance_admin ?? false;
+  const isAdmin = can(me.data?.role, "models");
   const errors = fieldErrors(create.error, tAll);
   // A server of one's own may be switched off for now: it can be saved without an answer.
   const ownServer = Boolean(entry && !entry.requires_key && entry.kind !== "fake");

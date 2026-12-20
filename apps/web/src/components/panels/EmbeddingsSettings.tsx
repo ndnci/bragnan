@@ -4,6 +4,7 @@ import { Anchor, Button, Progress, SegmentedControl, Switch } from "@mantine/cor
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { useCan } from "@/lib/access";
 import {
   useCancelEmbeddingModel,
   useEmbeddingSettings,
@@ -54,7 +55,7 @@ function useFail() {
 export function EmbeddingsSettings() {
   const t = useTranslations("settings.embeddings");
   const me = useMe();
-  const admin = !!me.data?.user.is_instance_admin;
+  const admin = useCan("models");
   const settings = useEmbeddingSettings(admin);
   const [tab, setTab] = useState<Tab | null>(null);
 

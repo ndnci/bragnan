@@ -7,6 +7,7 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{db_err, sqlx};
 use bragnan_notify::text;
@@ -82,7 +83,7 @@ impl RequestFeature {
         let feature = feature_of(args)?;
         let mut tx = ctx.db.scoped(ctx.scope).await?;
         let on = features::current(&mut tx, self.initial).await?;
-        let admin = requests::is_admin(&mut tx).await?;
+        let admin = bragnan_db::can(&mut tx, Capability::Features).await?;
         let waiting = requests::asked_at(&mut tx, feature).await?.is_some();
         let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
             .fetch_optional(&mut *tx)

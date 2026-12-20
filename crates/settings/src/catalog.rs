@@ -6,6 +6,7 @@
 //! server (the sandbox, the neighbouring services, the key updates are signed with) and what only
 //! tests and proxies move (the addresses of services).
 
+use bragnan_core::access::Capability;
 use serde::Serialize;
 
 /// The screen a setting is on.
@@ -87,6 +88,16 @@ pub struct Unit {
 }
 
 impl Unit {
+    /// What a role needs to see and change it; `instance_option_capability` says the same in the
+    /// database (ADR-0096).
+    pub fn capability(&self) -> Capability {
+        match self.group {
+            Group::Services | Group::Messaging => Capability::Connections,
+            Group::Models => Capability::Models,
+            Group::SignIn | Group::Limits | Group::Network => Capability::Server,
+        }
+    }
+
     pub fn field(&self, name: &str) -> Option<&'static Field> {
         self.fields.iter().find(|f| f.name == name)
     }

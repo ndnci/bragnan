@@ -15,6 +15,7 @@ use bragnan_apps::{
     manifest::{Effect, Manifest, Risk},
     store::AppDb,
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{Scope, db_err};
 use serde::{Deserialize, Serialize};
@@ -216,19 +217,11 @@ pub(crate) fn data_for(state: &AppState, scope: Scope, m: &Manifest) -> Result<O
     }
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 #[utoipa::path(get, operation_id = "listApps", path = "/api/v1/apps", tag = "apps",
     responses((status = 200, body = AppsDto)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<AppsDto>> {
     let scope = ctx.scope();
-    let admin = ctx.is_instance_admin;
+    let admin = ctx.can(Capability::Apps);
     let mut tx = state.db.scoped(scope).await?;
     let packages = catalog::packages(&mut tx).await?;
     let installs: BTreeMap<String, Install> = catalog::installs(&mut tx)
@@ -752,7 +745,6 @@ pub async fn add_package(
     Authed(ctx): Authed,
     body: Bytes,
 ) -> ApiResult<(StatusCode, Json<VersionDto>)> {
-    admin_only(&ctx)?;
     let trust = catalog::Trust {
         publisher_keys: state.cfg.apps.publisher_keys.clone(),
         allow_unsigned: state.cfg.apps.allow_unsigned,
@@ -778,7 +770,6 @@ pub async fn remove_package(
     Authed(ctx): Authed,
     Path(checksum): Path<String>,
 ) -> ApiResult<StatusCode> {
-    admin_only(&ctx)?;
     catalog::remove_package(&state.db, ctx.scope(), &checksum).await?;
     if let Ok(rt) = state.app_runtime() {
         rt.evict(&checksum);
@@ -803,7 +794,6 @@ pub async fn block(
     Authed(ctx): Authed,
     Json(body): Json<BlockBody>,
 ) -> ApiResult<(StatusCode, Json<BlockDto>)> {
-    admin_only(&ctx)?;
     let target = match (body.app_id, body.checksum, body.signer) {
         (Some(a), None, None) => BlockTarget::App(a),
         (None, Some(c), None) => BlockTarget::Version(c),
@@ -832,7 +822,6 @@ pub async fn unblock(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
-    admin_only(&ctx)?;
     catalog::unblock(&state.db, ctx.scope(), id).await?;
     Ok(StatusCode::NO_CONTENT)
 }

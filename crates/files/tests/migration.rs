@@ -88,7 +88,8 @@ async fn seed_admin(db: &Db) -> Scope {
         .await
         .unwrap();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'Ada', true)",
+        "INSERT INTO users (id, tenant_id, email, display_name, role_id)
+         VALUES ($1, $2, $3, 'Ada', provided_role($2, 'owner'))",
     )
     .bind(user)
     .bind(tenant)
@@ -400,11 +401,7 @@ async fn failures_retry_checksums_and_cancel() {
     assert!(fake.lock().unwrap().objects.is_empty());
 
     // Not an administrator: nothing is visible or possible.
-    sqlx::query("UPDATE users SET is_instance_admin = false WHERE id = $1")
-        .bind(admin.user_id)
-        .execute(db.system())
-        .await
-        .unwrap();
+    bragnan_db::testing::give_role(&db, admin.user_id, "member").await;
     let mut tx = db.scoped(admin).await.unwrap();
     assert!(migrate::list(&mut tx).await.unwrap().is_empty());
     assert!(migrate::cancel(&mut tx, m.id).await.is_err());

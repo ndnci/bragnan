@@ -279,3 +279,31 @@ async fn the_extension_shares_a_page_into_files_and_asks_the_assistant() {
     let (_, _, listing) = call(&i.app, get("/api/v1/files?q=Bread", &i.bob)).await;
     assert!(!listing.contains("Bread"), "{listing}");
 }
+
+/// Someone whose role keeps things but gives Bragnan no work (ADR-0096): a page is kept, and a
+/// page with a question is refused before anything of it is.
+#[tokio::test]
+async fn a_question_the_role_does_not_allow_leaves_no_file() {
+    let i = instance().await;
+    let given = sqlx::query(
+        "WITH r AS (INSERT INTO roles (tenant_id, name, capabilities)
+                    SELECT tenant_id, 'Librarian', ARRAY['write'] FROM users WHERE email = 'bob@example.test'
+                    RETURNING id)
+         UPDATE users SET role_id = r.id FROM r WHERE email = 'bob@example.test'",
+    )
+    .execute(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(given.rows_affected(), 1);
+    let clip = |ask: bool| json!({ "url": "https://example.org/a", "note": "What is it?", "ask": ask });
+    let (s, _, refused) = call(&i.app, req("POST", "/api/v1/clips", &i.bob, clip(true))).await;
+    assert_eq!(s, StatusCode::FORBIDDEN, "{refused}");
+    let refused: Value = serde_json::from_str(&refused).unwrap();
+    assert_eq!(refused["fields"][0]["field"], "role");
+    assert_eq!(refused["fields"][0]["code"], "ask");
+    let kept = || sqlx::query_scalar::<_, i64>("SELECT count(*) FROM files").fetch_one(i.db.system());
+    assert_eq!(kept().await.unwrap(), 0);
+    let (s, _, body) = call(&i.app, req("POST", "/api/v1/clips", &i.bob, clip(false))).await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    assert_eq!(kept().await.unwrap(), 1);
+}

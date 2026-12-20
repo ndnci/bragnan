@@ -106,10 +106,16 @@ export function AuditLog() {
 function Entry({ entry: e }: { entry: AuditRecord }) {
   const t = useTranslations("audit");
   const tp = useTranslations("people");
+  const tRoles = useTranslations("roles");
   const format = useFormatter();
   const tr = t as AuditTranslate;
   const details = detailLines(tr, e.details as { [key: string]: unknown }, e.subject_name, (r) =>
-    tp.has(`roles.${r}`) ? tp(`roles.${r}`) : r,
+    // The role of an account on the instance, or of a member in a space.
+    e.action === "admin.user.role_changed" && tRoles.has(`names.${r}`)
+      ? tRoles(`names.${r}`)
+      : tp.has(`roles.${r}`)
+        ? tp(`roles.${r}`)
+        : r,
   );
   const who = e.actor_name ?? (e.actor_type === "user" ? t("formerAccount") : t(`actors.${e.actor_type}`));
   return (

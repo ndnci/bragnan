@@ -4,6 +4,7 @@ import { Alert, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@ma
 import { IconCopy, IconLogout2, IconPencil, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { can } from "@/lib/access";
 import {
   useAcceptMyInvitation,
   useCreateInvitation,
@@ -12,6 +13,7 @@ import {
   useMyInvitations,
   useRemoveMember,
   useRevokeInvitation,
+  useRoles,
   useSentInvitations,
   useSetMemberRole,
   useWorkspaceMembers,
@@ -27,6 +29,7 @@ import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
 import { WorkspaceForm } from "./WorkspaceForm";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { RoleSelect } from "../RoleSelect";
 import { Select } from "../Select";
 
 const ROLES = ["admin", "member", "viewer"] as const;
@@ -47,7 +50,7 @@ export function PeopleSettings() {
     <div className="flex flex-col gap-4">
       <ForMe />
       <Spaces personal={personal} shared={shared} me={me.user.id} />
-      <Invitations shared={shared.filter(manages)} instanceAdmin={me.user.is_instance_admin} />
+      <Invitations shared={shared.filter(manages)} instanceAdmin={can(me.role, "people")} />
     </div>
   );
 }
@@ -396,6 +399,9 @@ function InviteForm({
   const [email, setEmail] = useState("");
   const [place, setPlace] = useState(shared[0]?.id ?? "");
   const [role, setRole] = useState<string>("member");
+  const roles = useRoles(instanceAdmin).data?.roles;
+  const [accountRole, setAccountRole] = useState<string | null>(null);
+  const member = roles?.find((r) => r.key === "member" && r.givable);
   const places = [
     ...shared.map((w) => ({ value: w.id, label: w.name })),
     ...(instanceAdmin ? [{ value: "", label: t("accountOnly") }] : []),
@@ -404,7 +410,12 @@ function InviteForm({
   const submit = (e: FormEvent) => {
     e.preventDefault();
     create.mutate(
-      { email: email.trim(), workspace_id: place || null, role: place ? role : null },
+      {
+        email: email.trim(),
+        workspace_id: place || null,
+        role: place ? role : null,
+        account_role_id: accountRole,
+      },
       { onSuccess: onCreated },
     );
   };
@@ -441,6 +452,16 @@ function InviteForm({
           />
         )}
       </div>
+      {instanceAdmin && roles && (
+        <RoleSelect
+          label={t("accountRole")}
+          description={t("accountRoleHelp")}
+          roles={roles}
+          value={accountRole ?? member?.id ?? null}
+          onChange={setAccountRole}
+          error={errs.account_role_id}
+        />
+      )}
       {create.error && !Object.keys(errs).length && (
         <Alert color="red" variant="light">
           {errorMessage(create.error, tc)}

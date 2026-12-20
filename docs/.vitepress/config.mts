@@ -51,6 +51,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Connect an API", link: "/guide/apis" },
         { text: "The workshop", link: "/guide/workshop" },
         { text: "Bragnan for a team", link: "/guide/team" },
+        { text: "Roles", link: "/guide/roles" },
       ],
     },
     {

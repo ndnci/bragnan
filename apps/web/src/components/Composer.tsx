@@ -81,6 +81,8 @@ export interface ComposerProps {
    * stays. Without it, sending is disabled until one is.
    */
   onUnavailable?: () => void;
+  /** Why nothing can be sent, when it is not for want of a model. */
+  unavailable?: string;
   /** The topic the message goes on with (its card was opened), and the way out of it. */
   topic?: { title: string; onLeave: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
@@ -98,6 +100,7 @@ export function Composer({
   onSteer,
   onOpenRecent,
   onUnavailable,
+  unavailable,
   topic = null,
   above,
 }: ComposerProps) {
@@ -584,7 +587,9 @@ export function Composer({
               <StopButton onStop={onStop} />
             </>
           ) : (
-            <DisabledReason reason={blocked ? t("unavailable") : empty ? t("empty") : problem}>
+            <DisabledReason
+              reason={blocked ? (unavailable ?? t("unavailable")) : empty ? t("empty") : problem}
+            >
               <ActionIcon
                 type="submit"
                 size={38}
@@ -599,7 +604,7 @@ export function Composer({
         </div>
         {!canSend && (
           <p className="m-0 px-2 pt-1 text-[11px] text-muted">
-            {t("unavailable")}
+            {unavailable ?? t("unavailable")}
             {onUnavailable && (
               <>
                 {" "}

@@ -1,7 +1,18 @@
+import { refusedByRole as refused } from "@bragnan/client";
 import { ApiError } from "@bragnan/sdk";
+import { CAPABILITIES } from "./capabilities";
 import { CHOICE_FIELD_CODES } from "./modelChoice";
 
-type Translator = ((key: string) => string) & { has?: (key: string) => boolean };
+type Translator = ((key: string, values?: Record<string, string>) => string) & {
+  has?: (key: string) => boolean;
+};
+
+/** A refusal by the role of the person (ADR-0096), which names what it does not allow. */
+function refusedByRole(err: ApiError, t: Translator): string | null {
+  const what = refused(err);
+  const capability = what && CAPABILITIES.find((c) => c === what);
+  return capability ? t("roles.refused", { capability: t(`roles.capabilities.${capability}.name`) }) : null;
+}
 
 const known = new Set([
   "network",
@@ -19,6 +30,9 @@ const known = new Set([
 /** Translates an API error into a user-facing message using stable error codes. */
 export function errorMessage(err: unknown, t: Translator): string {
   if (err instanceof ApiError) {
+    const role = refusedByRole(err, t);
+    if (role) return role;
+    if (err.fields.some((f) => f.code === "at_once")) return t("errors.fields.at_once");
     // A file refused because the storage is full, not because of its own size.
     if (err.fields.some((f) => f.code === "quota")) return t("errors.fields.quota");
     if (err.fields.some((f) => f.code === "no_channel")) return t("errors.fields.no_channel");
@@ -47,6 +61,8 @@ export function shouldRetry(failures: number, err: unknown): boolean {
 /** Maps field-level validation errors to translated messages keyed by field name. */
 export function fieldErrors(err: unknown, t: Translator): Record<string, string> {
   if (!(err instanceof ApiError)) return {};
+  const role = refusedByRole(err, t);
+  if (role) return { role };
   // A newer server may send a code this page does not know yet.
   const message = (code: string) =>
     t(`errors.fields.${t.has?.(`errors.fields.${code}`) === false ? "invalid" : code}`);

@@ -42,10 +42,12 @@ export function detailLines(
 ): string[] {
   const out: string[] = [];
   if (subject) out.push(t("details.person", { name: subject }));
-  const { revoked, role, count, version } = details;
+  const { revoked, role, count, version, gained, lost } = details;
   if (typeof role === "string") out.push(t("details.role", { role: roleName(role) }));
   if (typeof revoked === "number" && revoked > 0) out.push(t("details.revoked", { count: revoked }));
   if (typeof count === "number") out.push(t("details.count", { count }));
+  if (typeof gained === "number" && gained > 0) out.push(t("details.gained", { count: gained }));
+  if (typeof lost === "number" && lost > 0) out.push(t("details.lost", { count: lost }));
   if (typeof version === "number" && version > 1) out.push(t("details.version", { version }));
   return out;
 }

@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Jotain meni pieleen.",
+    "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "cancel": "Peruuta",
     "close": "Sulje"
   },

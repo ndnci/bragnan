@@ -18,6 +18,7 @@ import {
 } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
+import { ADMINISTRATION, CAPABILITIES } from "@/lib/capabilities";
 import { DemoBanner } from "./DemoBanner";
 import { inLanguage, translator, type DemoTexts, type Fiction } from "./requests";
 
@@ -117,6 +118,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           unknownReply: () => said.current.demo.unknownReply,
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
           shown: (text) => shown.current(text),
+          member: CAPABILITIES.filter((c) => !ADMINISTRATION.includes(c)),
         });
         // A language chosen in Settings applies at once (a real instance reloads the page).
         off = api.on((e) => {

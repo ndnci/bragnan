@@ -390,7 +390,7 @@ async fn opening_the_network_asks_for_the_password_and_members_see_nothing() {
     assert_eq!(status, StatusCode::OK, "{all}");
     assert_eq!(live.state().cfg.calendar_private, ["http://nas.lan:5232"]);
 
-    sqlx::query("UPDATE users SET is_instance_admin = false")
+    sqlx::query("UPDATE users SET role_id = provided_role(tenant_id, 'member')")
         .execute(db.system())
         .await
         .unwrap();

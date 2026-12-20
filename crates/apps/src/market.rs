@@ -13,6 +13,7 @@
 //!   the catalog; the request itself is signed with the instance key. The catalog's reviewers
 //!   decide; the state is read again when the person looks.
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
@@ -312,13 +313,7 @@ pub async fn request(
         .into_iter()
         .find(|r| r.id == id)
         .ok_or_else(Error::not_found)?;
-    let admins: Vec<(Uuid, String)> = sqlx::query_as(
-        "SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL AND tenant_id = $1",
-    )
-    .bind(scope.tenant_id)
-    .fetch_all(db.system())
-    .await
-    .map_err(db_err)?;
+    let admins = bragnan_db::who_can(db.system(), Capability::Apps, Some(scope.tenant_id)).await?;
     for (admin, locale) in admins {
         let t = text::texts(&locale);
         notify_system(

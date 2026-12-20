@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {An action is waiting for your answer.} other {# actions are waiting for your answer.}}",
       "see": "See",
       "dismiss": "Hide this message",
-      "label": "Bragnan says"
+      "label": "Bragnan says",
+      "noModelAsk": "I need a model to think with. Ask whoever runs this instance to connect one."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "An administrator turned off choosing a model.",
     "modelOffHere": "The owners of this space turned off choosing a model for work here.",
     "modelLoading": "Loading the models you can choose…",
-    "connect": "Connect a model"
+    "connect": "Connect a model",
+    "roleOff": "Your role does not let you ask Bragnan for work. Ask someone who manages people on this instance."
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -273,6 +275,7 @@
       "calendars": "Calendars",
       "drives": "Drives",
       "members": "Members",
+      "roles": "Roles",
       "audit": "Audit log",
       "addresses": "My addresses",
       "domains": "Domains",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "Your administrators blocked this skill.",
       "not_an_app": "This package is a skill, not an app. Skills are installed from the Skills screen.",
       "invalid_license": "Choose a license in the list.",
-      "invalid_currency": "Choose a currency in the list."
+      "invalid_currency": "Choose a currency in the list.",
+      "above_you": "This person may do more than you: you cannot change their account.",
+      "role_above_yours": "This role allows more than yours.",
+      "provided": "This role comes with Bragnan and cannot change. Duplicate it.",
+      "in_use": "Someone has this role, or an open invitation gives it.",
+      "at_once": "As many requests as your role allows are already in progress. Wait for one to end."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2578,6 +2586,7 @@
         "rate_limited": "too many runs this hour",
         "paused": "automation paused",
         "user_disabled": "account disabled",
+        "role": "your role no longer allows it",
         "failed": "Bragnan's run failed",
         "not_approved": "program not approved",
         "script_error": "the program stopped on an error",
@@ -3823,7 +3832,9 @@
       "admin": "Invites people, gives them roles and changes what is in this space.",
       "member": "Sees and changes what is in this space.",
       "viewer": "Sees what is in this space but cannot change it."
-    }
+    },
+    "accountRole": "Role on this instance",
+    "accountRoleHelp": "If this email has no account yet. Someone who already has one keeps their role."
   },
   "invite": {
     "title": "You are invited",
@@ -3855,7 +3866,7 @@
     "menu": "Account menu for {name}"
   },
   "admin": {
-    "onlyAdmins": "Only administrators can change these."
+    "onlyAdmins": "Your role opens nothing of Administration. Ask someone who manages people on this instance."
   },
   "passkeys": {
     "title": "Passkeys",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Accounts",
-    "intro": "Everyone who has an account on this instance. Deactivate the account of someone who left: signing in is refused, they are signed out everywhere, their API tokens and share links stop working, and their data is kept until you reactivate them. You never see what they keep.",
+    "intro": "Everyone who has an account on this instance, and their role: what they may do. Deactivate the account of someone who left: signing in is refused, they are signed out everywhere, their API tokens and share links stop working, and their data is kept until you reactivate them. You never see what they keep.",
     "you": "you",
-    "admin": "Administrator",
-    "adminInfo": "Manages what applies to everyone on this instance, in Administration.",
     "active": "Active",
     "activeInfo": "This person can sign in.",
     "deactivated": "Deactivated",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "Deactivate {name}’s account? They are signed out everywhere and cannot sign in, their API tokens and share links stop working, and nothing runs for them. Their data is kept: you can reactivate the account later.",
     "reactivateConfirm": "Let {name} sign in again? They find everything they had. Their old API tokens and share links stay revoked.",
     "reactivated": "{name} can sign in again.",
-    "deactivatedDone": "{name}’s account is deactivated."
+    "deactivatedDone": "{name}’s account is deactivated.",
+    "role": "Role",
+    "changeRole": "Change role",
+    "changeRoleOf": "Role of {name}",
+    "changeRoleHelp": "It applies at once, on all their devices. What they keep stays theirs; what the new role does not allow stops.",
+    "giveRole": "Give this role",
+    "roleGiven": "{name} now has the role {role}.",
+    "sameRole": "Choose another role first.",
+    "notYourRole": "You cannot change your own role.",
+    "aboveYou": "This person may do more than you: someone with the same role or a higher one has to do it."
   },
   "audit": {
     "title": "Audit log",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Proposed an API to connect",
       "api_connection_declined": "Declined a proposed API",
       "api_connection_updated": "Changed a connected API",
-      "api_connection_removed": "Removed a connected API"
+      "api_connection_removed": "Removed a connected API",
+      "admin_role_created": "Created a role",
+      "admin_role_changed": "Changed a role",
+      "admin_role_deleted": "Deleted a role",
+      "admin_user_role_changed": "Gave an account another role"
     },
     "areas": {
       "admin": "administration",
@@ -6814,7 +6836,9 @@
       "version": "Version {version}",
       "role": "Role: {role}",
       "count": "{count, plural, one {# item} other {# items}}",
-      "person": "Person: {name}"
+      "person": "Person: {name}",
+      "gained": "{count, plural, one {# thing more allowed} other {# things more allowed}}",
+      "lost": "{count, plural, one {# thing no longer allowed} other {# things no longer allowed}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "For code: written by the European Union, valid in all its languages; what is made from it stays open.",
       "unlicense": "For code: anyone may do anything with it, without naming you."
     }
+  },
+  "roles": {
+    "title": "Roles",
+    "intro": "A role says what a person may do and use here, and how much they may spend. The roles that come with Bragnan stay as they are: duplicate one to write your own.",
+    "provided": "Roles that come with Bragnan",
+    "own": "Roles of this instance",
+    "noneOwn": "No role of your own yet. Duplicate the closest one, or write one from the start.",
+    "new": "New role",
+    "edit": "Change the role “{name}”",
+    "view": "The role “{name}”",
+    "open": "Open",
+    "change": "Change",
+    "duplicate": "Duplicate",
+    "copyOf": "{name} (copy)",
+    "delete": "Delete",
+    "deleteAsk": "Delete the role “{name}”?",
+    "deleted": "The role “{name}” is deleted.",
+    "locked": "Comes with Bragnan",
+    "lockedInfo": "This role cannot be changed or deleted. Duplicate it and change the copy.",
+    "people": "{count, plural, =0 {Nobody has it} one {# person has it} other {# people have it}}",
+    "inUse": "Someone has this role. Give them another one first.",
+    "yours": "Your role",
+    "yoursInfo": "This is the role you have. Someone else has to change it.",
+    "aboveYours": "This role allows more than yours: you can read it, not change it or give it.",
+    "name": "Name",
+    "namePlaceholder": "Trainee",
+    "description": "Description",
+    "descriptionHelp": "Who it is for. People read it when they choose a role, and whoever has it reads it too.",
+    "groups": {
+      "administration": "Run the instance",
+      "use": "Use Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "Each of these opens its sections of Administration.",
+      "use": "What people with this role can do for themselves, and ask Bragnan to do."
+    },
+    "allOn": "Allow all",
+    "allOff": "Allow none",
+    "notYours": "Your own role does not allow this, so you cannot give it.",
+    "ownersOnly": "Only the Owner role that comes with Bragnan has it.",
+    "limits": "Limits",
+    "limitsHelp": "They add to the spending limits of Administration: the strictest one counts. Leave a field empty for no limit.",
+    "period": "Over",
+    "periods": {
+      "day": "A day",
+      "week": "A week",
+      "month": "A month"
+    },
+    "amount": "At most ({currency})",
+    "perRequest": "For one request ({currency})",
+    "perRequestHelp": "With the work of its helpers.",
+    "atOnce": "Requests at once",
+    "atOnceHelp": "From 1 to 50. The next ones are refused until one ends.",
+    "limitLine": {
+      "day": "{amount} a day",
+      "week": "{amount} a week",
+      "month": "{amount} a month",
+      "request": "{amount} for a request",
+      "atOnce": "{count, plural, one {# request at once} other {# requests at once}}"
+    },
+    "noLimits": "No limit",
+    "create": "Create the role",
+    "save": "Save",
+    "created": "The role “{name}” is ready to give.",
+    "saved": "The role “{name}” is changed, for everyone who has it.",
+    "names": {
+      "owner": "Owner",
+      "administrator": "Administrator",
+      "manager": "Manager",
+      "member": "Member",
+      "restricted": "Restricted member",
+      "guest": "Guest",
+      "custom": "a role of this instance"
+    },
+    "descriptions": {
+      "owner": "Everything, and the only role that can make owners. There is always at least one.",
+      "administrator": "Runs the instance: people, models, limits, connections and the server. Cannot change an owner.",
+      "manager": "Looks after people and spending, and reads the audit log. Does not touch the server or the models.",
+      "member": "Uses everything Bragnan can do for them. Nothing of Administration.",
+      "restricted": "Asks Bragnan and keeps files, tasks and memories. No code, no browser, no connected accounts, no payments.",
+      "guest": "Only reads what is shared with them, and manages their own account."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Owners",
+        "help": "Make someone an owner, and change or deactivate an owner’s account. Only the Owner role has it."
+      },
+      "people": {
+        "name": "People",
+        "help": "Invite someone, give a role, deactivate an account and reactivate it."
+      },
+      "roles": {
+        "name": "Roles",
+        "help": "Write, change and delete the roles of this instance, never with more than one’s own role allows."
+      },
+      "audit": {
+        "name": "Audit log",
+        "help": "Read who did what and when. It never shows what people write or keep."
+      },
+      "models": {
+        "name": "Models",
+        "help": "The models shared with everyone, the models of this server, the voices, memory search, and who may choose a model."
+      },
+      "limits": {
+        "name": "Spending",
+        "help": "Set spending limits for anyone, the prices and the currency, and see what everyone used."
+      },
+      "features": {
+        "name": "What Bragnan may do",
+        "help": "Open or close what the code sandbox may do, the sites it reaches, and stop every assistant at once."
+      },
+      "apps": {
+        "name": "Apps",
+        "help": "Which apps everyone can install, the catalogs they come from, and the review of what people publish."
+      },
+      "connections": {
+        "name": "Connected services",
+        "help": "The services people sign in to, the chat apps, the GitHub app, outgoing email, domains and addresses."
+      },
+      "server": {
+        "name": "Server",
+        "help": "Storage, retention, network, single sign-on, updates, backups and the health of the server."
+      },
+      "ask": {
+        "name": "Give Bragnan work",
+        "help": "Send requests to Bragnan, here, on the phone, in chats and from other programs."
+      },
+      "write": {
+        "name": "Add and change things",
+        "help": "Add, change and delete their files, tasks, events, memories, passwords, skills and spaces. Without it, they only read."
+      },
+      "automations": {
+        "name": "Automations",
+        "help": "Create automations and let work run by itself."
+      },
+      "code": {
+        "name": "Run code",
+        "help": "Let Bragnan write programs and run them in the sandbox, cut off from the internet."
+      },
+      "code_online": {
+        "name": "Code on the internet",
+        "help": "Let those programs reach the internet, on the sites the instance allows."
+      },
+      "workshop": {
+        "name": "Workshop",
+        "help": "Keep a Linux workshop where Bragnan installs software and runs long work."
+      },
+      "browser": {
+        "name": "Web browser",
+        "help": "Let Bragnan open websites, read them and act on them."
+      },
+      "media": {
+        "name": "Images, videos and sounds",
+        "help": "Let Bragnan create images, videos, music and sounds, which often cost more than text."
+      },
+      "connect": {
+        "name": "Connect accounts",
+        "help": "Connect their email, calendars, drives, chats, GitHub, APIs and MCP servers."
+      },
+      "own_models": {
+        "name": "Their own models",
+        "help": "Connect their own model services, with their own keys."
+      },
+      "publish": {
+        "name": "Publish",
+        "help": "Offer an app or a skill to everyone on this instance."
+      },
+      "api": {
+        "name": "API tokens",
+        "help": "Let other programs use Bragnan in their name."
+      },
+      "share_links": {
+        "name": "Share links",
+        "help": "Give a file to people without an account, with a link."
+      },
+      "cards": {
+        "name": "Payment cards",
+        "help": "Connect a card service and let Bragnan ask for single-use cards."
+      },
+      "payments": {
+        "name": "Payments",
+        "help": "Let Bragnan pay, within the limits they set."
+      }
+    },
+    "mine": {
+      "title": "Your role here",
+      "intro": "What you may do on this instance. Someone who manages people can give you another one.",
+      "may": "You may",
+      "mayNot": "You may not",
+      "nothing": "Only read what is shared with you.",
+      "spent": "{spent} of {limit} used"
+    },
+    "notice": {
+      "title": "Your role does not include this",
+      "body": "“{capability}” is not part of your role, {role}. You can look at what is here, not add to it. Ask someone who manages people on this instance.",
+      "admin": "Your role does not open this part of Administration."
+    },
+    "refused": "Your role does not allow this: {capability}. Ask someone who manages people on this instance."
   }
 }

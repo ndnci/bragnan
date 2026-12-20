@@ -3,6 +3,7 @@ import { useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { openFile, upload } from "@/native";
 import { useApi, useApp } from "@/state";
@@ -37,12 +38,12 @@ export default function Files() {
       setNote({ text: t("uploaded", { name }), tone: "ok" });
       refresh();
     },
-    onError: () => setNote({ text: tc("error"), tone: "danger" }),
+    onError: (e) => setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" }),
   });
   const open = useMutation({
     mutationFn: (f: { id: string; name: string }) =>
       session ? openFile(session, f.id, f.name) : Promise.resolve(),
-    onError: () => setNote({ text: tc("error"), tone: "danger" }),
+    onError: (e) => setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" }),
   });
   const folders = listing.data?.folders ?? [];
   const files = listing.data?.files ?? [];

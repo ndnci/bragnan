@@ -147,17 +147,6 @@ pub struct SitesBody {
     pub sites: Option<Vec<String>>,
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only instance administrators can do this.",
-        ))
-    }
-}
-
 async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
     let on = features_on(state, scope).await?;
     let mut tx = state.db.scoped(scope).await?;
@@ -192,7 +181,6 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
 #[utoipa::path(get, operation_id = "getSandboxSettings", path = "/api/v1/admin/sandbox", tag = "agent",
     responses((status = 200, body = SandboxDto), (status = 403, body = Problem)))]
 pub async fn get_settings(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<SandboxDto>> {
-    admin_only(&ctx)?;
     Ok(Json(view(&state, ctx.scope()).await?))
 }
 
@@ -204,7 +192,6 @@ pub async fn set_features(
     Authed(ctx): Authed,
     Json(req): Json<Features>,
 ) -> ApiResult<Json<SandboxDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     features::set(&mut tx, ctx.scope(), req).await?;
     tx.commit().await.map_err(db_err)?;
@@ -294,7 +281,6 @@ pub async fn answer(
     Path(feature): Path<Feature>,
     Json(req): Json<AnswerBody>,
 ) -> ApiResult<Json<SandboxDto>> {
-    admin_only(&ctx)?;
     if !req.accept {
         requests::decline(&state.db, ctx.scope(), feature).await?;
         return Ok(Json(view(&state, ctx.scope()).await?));
@@ -319,7 +305,6 @@ pub async fn set_sites(
     Authed(ctx): Authed,
     Json(req): Json<SitesBody>,
 ) -> ApiResult<Json<SandboxDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let sites = features::set_sites(&mut tx, ctx.scope(), req.sites).await?;
     tx.commit().await.map_err(db_err)?;

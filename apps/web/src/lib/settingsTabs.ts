@@ -35,10 +35,13 @@ import {
   IconTopologyStar3,
   IconUser,
   IconUserCog,
+  IconUserShield,
   IconUsers,
   IconWorldWww,
   type Icon,
 } from "@tabler/icons-react";
+
+import type { Capability } from "./capabilities";
 
 /**
  * Where a section lives: the app has two spaces and no more.
@@ -54,6 +57,10 @@ export type SectionGroup =
 export interface SettingsTab {
   id: string;
   panel: SectionsPanelId;
+  /** The capability of a section of Administration (ADR-0096): who lacks it does not see it. */
+  needs?: Capability;
+  /** What adding something to a section of My Bragnan asks of the role; what is there is shown. */
+  uses?: Capability;
   group: SectionGroup;
   icon: Icon;
   /** Catalog paths whose words make it findable. */
@@ -98,6 +105,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "models",
     panel: "account",
+    uses: "own_models",
     group: "assistant",
     icon: IconCpu,
     search: ["settings.models", "settings.profiles"],
@@ -117,7 +125,14 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconCoins,
     search: ["settings.budgets", "settings.usage", "settings.prices"],
   },
-  { id: "workshop", panel: "account", group: "assistant", icon: IconTool, search: ["workshop"] },
+  {
+    id: "workshop",
+    panel: "account",
+    uses: "workshop",
+    group: "assistant",
+    icon: IconTool,
+    search: ["workshop"],
+  },
 
   {
     id: "notifications",
@@ -126,22 +141,66 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconBell,
     search: ["notificationSettings"],
   },
-  { id: "email", panel: "account", group: "links", icon: IconMail, search: ["mail"] },
-  { id: "calendars", panel: "account", group: "links", icon: IconCalendar, search: ["calendars"] },
-  { id: "addresses", panel: "account", group: "links", icon: IconAt, search: ["addresses.mine"] },
-  { id: "chats", panel: "account", group: "links", icon: IconMessageCircle, search: ["chats"] },
-  { id: "connections", panel: "account", group: "links", icon: IconLink, search: ["oauth"] },
-  { id: "apis", panel: "account", group: "links", icon: IconApi, search: ["apis"] },
-  { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
+  { id: "email", panel: "account", uses: "connect", group: "links", icon: IconMail, search: ["mail"] },
+  {
+    id: "calendars",
+    panel: "account",
+    uses: "connect",
+    group: "links",
+    icon: IconCalendar,
+    search: ["calendars"],
+  },
+  {
+    id: "addresses",
+    panel: "account",
+    uses: "connect",
+    group: "links",
+    icon: IconAt,
+    search: ["addresses.mine"],
+  },
+  {
+    id: "chats",
+    panel: "account",
+    uses: "connect",
+    group: "links",
+    icon: IconMessageCircle,
+    search: ["chats"],
+  },
+  { id: "connections", panel: "account", uses: "connect", group: "links", icon: IconLink, search: ["oauth"] },
+  { id: "apis", panel: "account", uses: "connect", group: "links", icon: IconApi, search: ["apis"] },
+  { id: "mcp", panel: "account", uses: "connect", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
-  { id: "drives", panel: "account", group: "links", icon: IconCloud, search: ["drives"] },
-  { id: "github", panel: "account", group: "links", icon: IconBrandGithub, search: ["github"] },
-  { id: "import", panel: "account", group: "links", icon: IconFileImport, search: ["agentImports"] },
+  { id: "drives", panel: "account", uses: "connect", group: "links", icon: IconCloud, search: ["drives"] },
+  {
+    id: "github",
+    panel: "account",
+    uses: "connect",
+    group: "links",
+    icon: IconBrandGithub,
+    search: ["github"],
+  },
+  {
+    id: "import",
+    panel: "account",
+    uses: "write",
+    group: "links",
+    icon: IconFileImport,
+    search: ["agentImports"],
+  },
 
-  { id: "members", panel: "admin", group: "accounts", icon: IconUserCog, search: ["accounts"] },
+  {
+    id: "members",
+    panel: "admin",
+    needs: "people",
+    group: "accounts",
+    icon: IconUserCog,
+    search: ["accounts"],
+  },
+  { id: "roles", panel: "admin", needs: "roles", group: "accounts", icon: IconUserShield, search: ["roles"] },
   {
     id: "instance",
     panel: "admin",
+    needs: "features",
     group: "accounts",
     icon: IconServer2,
     search: ["settings.permissions.instanceTitle", "settings.sandbox"],
@@ -149,15 +208,17 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "signOn",
     panel: "admin",
+    needs: "server",
     group: "accounts",
     icon: IconId,
     search: ["options.signOn", "options.units.oidc"],
   },
-  { id: "audit", panel: "admin", group: "accounts", icon: IconListSearch, search: ["audit"] },
+  { id: "audit", panel: "admin", needs: "audit", group: "accounts", icon: IconListSearch, search: ["audit"] },
 
   {
     id: "providers",
     panel: "admin",
+    needs: "models",
     group: "intelligence",
     icon: IconCpu,
     search: [
@@ -171,6 +232,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "limits",
     panel: "admin",
+    needs: "limits",
     group: "intelligence",
     icon: IconCoins,
     search: ["settings.budgets", "settings.prices"],
@@ -178,16 +240,32 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "localModels",
     panel: "admin",
+    needs: "models",
     group: "intelligence",
     icon: IconCpu2,
     search: ["settings.localModels"],
   },
-  { id: "voices", panel: "admin", group: "intelligence", icon: IconMicrophone, search: ["voice.local"] },
-  { id: "memory", panel: "admin", group: "intelligence", icon: IconBrain, search: ["settings.embeddings"] },
+  {
+    id: "voices",
+    panel: "admin",
+    needs: "models",
+    group: "intelligence",
+    icon: IconMicrophone,
+    search: ["voice.local"],
+  },
+  {
+    id: "memory",
+    panel: "admin",
+    needs: "models",
+    group: "intelligence",
+    icon: IconBrain,
+    search: ["settings.embeddings"],
+  },
 
   {
     id: "apps",
     panel: "admin",
+    needs: "apps",
     group: "integrations",
     icon: IconApps,
     search: ["apps.policy", "apps.python", "apps.admin"],
@@ -195,6 +273,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "services",
     panel: "admin",
+    needs: "connections",
     group: "integrations",
     icon: IconTopologyStar3,
     search: ["options.services", "options.units.google", "options.units.microsoft", "options.units.dropbox"],
@@ -202,6 +281,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "chatApps",
     panel: "admin",
+    needs: "connections",
     group: "integrations",
     icon: IconBrandTelegram,
     search: [
@@ -211,16 +291,45 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.mobile_push",
     ],
   },
-  { id: "githubApp", panel: "admin", group: "integrations", icon: IconBrandGithub, search: ["github.admin"] },
+  {
+    id: "githubApp",
+    panel: "admin",
+    needs: "connections",
+    group: "integrations",
+    icon: IconBrandGithub,
+    search: ["github.admin"],
+  },
 
-  { id: "domains", panel: "admin", group: "addresses", icon: IconWorldWww, search: ["domains"] },
-  { id: "addressDomain", panel: "admin", group: "addresses", icon: IconAt, search: ["addresses.admin"] },
-  { id: "outgoing", panel: "admin", group: "addresses", icon: IconMailForward, search: ["outgoing"] },
+  {
+    id: "domains",
+    panel: "admin",
+    needs: "connections",
+    group: "addresses",
+    icon: IconWorldWww,
+    search: ["domains"],
+  },
+  {
+    id: "addressDomain",
+    panel: "admin",
+    needs: "connections",
+    group: "addresses",
+    icon: IconAt,
+    search: ["addresses.admin"],
+  },
+  {
+    id: "outgoing",
+    panel: "admin",
+    needs: "connections",
+    group: "addresses",
+    icon: IconMailForward,
+    search: ["outgoing"],
+  },
 
-  { id: "server", panel: "admin", group: "server", icon: IconServerCog, search: ["server"] },
+  { id: "server", panel: "admin", needs: "server", group: "server", icon: IconServerCog, search: ["server"] },
   {
     id: "locations",
     panel: "admin",
+    needs: "server",
     group: "server",
     icon: IconBuildingWarehouse,
     search: ["storage"],
@@ -228,6 +337,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "retention",
     panel: "admin",
+    needs: "server",
     group: "server",
     icon: IconGauge,
     search: [
@@ -245,6 +355,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "network",
     panel: "admin",
+    needs: "server",
     group: "server",
     icon: IconShieldCheck,
     search: [
@@ -262,6 +373,7 @@ export const settingsTabs: SettingsTab[] = [
   {
     id: "updates",
     panel: "admin",
+    needs: "server",
     group: "server",
     icon: IconRefresh,
     search: ["updates", "options.units.update_channel"],

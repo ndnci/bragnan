@@ -12,6 +12,7 @@ use bragnan_agent::{
     stats::{self, Labels, UsageRow},
     usage,
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{db_err, sqlx};
 use serde::{Deserialize, Serialize};
@@ -223,7 +224,7 @@ pub async fn get_stats(
     Authed(ctx): Authed,
     Query(q): Query<StatsQuery>,
 ) -> ApiResult<Json<StatsDto>> {
-    let p = period(q.days, q.everyone, ctx.is_instance_admin)?;
+    let p = period(q.days, q.everyone, ctx.can(Capability::Limits))?;
     let (currency, detail_from, rows, labels) = load(&state, &ctx, &p).await?;
     let runs = stats::runs(&state.db, ctx.scope(), p.from, p.everyone).await?;
     let storage_bytes = stats::storage_bytes(&state.db, ctx.scope(), p.everyone).await?;
@@ -331,7 +332,7 @@ pub async fn export_stats(
     Authed(ctx): Authed,
     Query(q): Query<ExportQuery>,
 ) -> ApiResult<impl IntoResponse> {
-    let p = period(q.days, q.everyone, ctx.is_instance_admin)?;
+    let p = period(q.days, q.everyone, ctx.can(Capability::Limits))?;
     let json = match q.format.as_deref() {
         None | Some("csv") => false,
         Some("json") => true,

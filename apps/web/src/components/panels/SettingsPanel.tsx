@@ -6,19 +6,22 @@ import { useMediaQuery } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { CARD_HOURS, useCardHours } from "@/lib/preferences";
+import { opens } from "@/lib/access";
+import { firstSection } from "@/lib/routes";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
+import { RoleNotice } from "../RoleNotice";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
@@ -31,6 +34,7 @@ import { PermissionsSettings } from "./PermissionsSettings";
 import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { AccountsSettings } from "./AccountsSettings";
+import { MyRole, RolesSettings } from "./RolesSettings";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
 import { AuditLog } from "./AuditLog";
@@ -118,6 +122,7 @@ export const sections: Record<string, React.ComponentType> = {
   network: NetworkSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
+  roles: RolesSettings,
   signOn: SignOnSettings,
   audit: AuditLog,
 };
@@ -125,11 +130,20 @@ export const sections: Record<string, React.ComponentType> = {
 /** Sections on the left (across the top on small screens), one panel at a time. */
 export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
   const t = useTranslations("settings");
+  const tr = useTranslations("roles");
   const narrow = useMediaQuery("(max-width: 640px)") ?? false;
-  const tabs = settingsTabs.filter((tab) => tab.panel === panel);
+  const role = useMe().data?.role;
+  const tabs = settingsTabs.filter((tab) => tab.panel === panel && opens(role, tab.id));
   const { section } = usePanelRoute(panel);
   const go = useUi((s) => s.go);
   usePanelPage(1, section);
+  const shown = tabs.some((tab) => tab.id === section);
+  const first = tabs[0]?.id;
+  // Administration opens on its first section, which this role may not have: on the first it has.
+  const elsewhere = !shown && section === firstSection(panel) && first;
+  useEffect(() => {
+    if (elsewhere) go({ panel, section: elsewhere }, { replace: true });
+  }, [elsewhere, go, panel]);
   return (
     <Tabs
       value={section}
@@ -184,10 +198,12 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
           </Fragment>
         ))}
       </Tabs.List>
-      {tabs.map(({ id }) => {
+      {!shown && <p className="m-0 min-w-0 flex-1 ps-5 text-sm text-muted">{tr("notice.admin")}</p>}
+      {tabs.map(({ id, uses }) => {
         const Section = sections[id]!;
         return (
           <Tabs.Panel key={id} value={id}>
+            <RoleNotice capability={uses} />
             <Section />
           </Tabs.Panel>
         );
@@ -282,6 +298,7 @@ function General() {
         pending={update.isPending}
         onSave={(display_name, timezone) => save({ display_name, timezone })}
       />
+      <MyRole />
     </div>
   );
 }

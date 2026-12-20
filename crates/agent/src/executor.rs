@@ -28,6 +28,7 @@ use std::sync::LazyLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
+use bragnan_core::access::Capability;
 use bragnan_core::config::Mode;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
@@ -133,10 +134,17 @@ impl Handler for RunExecutor {
                 Some(host) => crate::tools::apps::registry_for(ctx.db(), scope, &tools, host).await,
                 None => tools,
             };
+            let mut tx = ctx.db().scoped(scope).await.map_err(retry)?;
+            let role = bragnan_db::capabilities(&mut tx).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
             let tools = match &mcp {
-                Some(access) => crate::tools::mcp::registry_for(ctx.db(), scope, &tools, access).await,
-                None => tools,
+                Some(access) if role.has(Capability::Connect) => {
+                    crate::tools::mcp::registry_for(ctx.db(), scope, &tools, access).await
+                }
+                _ => tools,
             };
+            // What the person's role does not allow is never offered (ADR-0096).
+            let tools = tools.for_role(role);
             let last_attempt = job.attempts >= job.max_attempts;
             match execute_with_files(
                 ctx.db(),
@@ -1834,8 +1842,9 @@ impl AgentLoop<'_> {
             .await
             .map_err(retry)?;
         Ok(LoopEnd::Answered(format!(
-            "I stopped before going over a spending limit: {}. It can be raised in My Bragnan → Budgets.",
-            hit.describe()
+            "I stopped before going over a spending limit: {}. {}",
+            hit.describe(),
+            hit.raise()
         )))
     }
 

@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {Bir hərəkət cavabınızı gözləyir.} other {# hərəkət cavabınızı gözləyir.}}",
       "see": "Bax",
       "dismiss": "Bu mesajı gizlət",
-      "label": "Bragnan deyir"
+      "label": "Bragnan deyir",
+      "noModelAsk": "Düşünmək üçün bir modelə ehtiyacım var. Bu nümunəni idarə edən şəxsdən birini qoşmasını xahiş edin."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "Administrator model seçimini söndürdü.",
     "modelOffHere": "Bu məkanın sahibləri burada iş üçün model seçimini söndürdülər.",
     "modelLoading": "Seçə biləcəyiniz modellər yüklənir…",
-    "connect": "Modelə qoşul"
+    "connect": "Modelə qoşul",
+    "roleOff": "Rolunuz Bragnan'dan iş istəməyə icazə vermir. Bu nümunədə insanları idarə edən birindən xahiş edin."
   },
   "panel": {
     "unavailableTitle": "Hələ bu quruluşda mövcud deyil",
@@ -273,6 +275,7 @@
       "calendars": "Təqvimlər",
       "drives": "Disk sürücüləri",
       "members": "Üzvlər",
+      "roles": "Rollar",
       "audit": "Audit jurnalı",
       "addresses": "Mənim ünvanlarım",
       "domains": "Domenlər",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "Administratorlarınız bu bacarığı blokladı.",
       "not_an_app": "Bu paket bir bacarıqdır, tətbiq deyil. Bacarıqlar Bacarıqlar ekranından quraşdırılır.",
       "invalid_license": "Siyahıdan bir lisenziya seçin.",
-      "invalid_currency": "Siyahıdan bir valyuta seçin."
+      "invalid_currency": "Siyahıdan bir valyuta seçin.",
+      "above_you": "Bu şəxs sizdən daha çox şey edə bilər: onların hesabını dəyişə bilməzsiniz.",
+      "role_above_yours": "Bu rol sizinkindən daha çox şeyə icazə verir.",
+      "provided": "Bu rol Bragnan ilə gəlir və dəyişdirilə bilməz. Onu kopyalayın.",
+      "in_use": "Kimsə bu rola sahibdir və ya açıq dəvət onu verir.",
+      "at_once": "Rolunuzun icazə verdiyi qədər sorğu artıq davam edir. Birinin bitməsini gözləyin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2578,6 +2586,7 @@
         "rate_limited": "bu saatda çox sayda işləmə",
         "paused": "avtomatlaşdırma dayandırıldı",
         "user_disabled": "hesab deaktiv edildi",
+        "role": "rolunuz artıq buna icazə vermir",
         "failed": "Bragnanın işləməsi uğursuz oldu",
         "not_approved": "proqram təsdiqlənmədi",
         "script_error": "proqram xəta səbəbindən dayandı",
@@ -3823,7 +3832,9 @@
       "admin": "İnsanları dəvət edir, onlara rollar verir və bu məkandakıları dəyişir.",
       "member": "Bu məkandakıları görür və dəyişir.",
       "viewer": "Bu məkandakıları görür, lakin dəyişə bilməz."
-    }
+    },
+    "accountRole": "Bu nümunədəki rol",
+    "accountRoleHelp": "Bu e-poçtun hələ hesabı yoxdursa. Artıq hesabı olan biri öz rolunu saxlayır."
   },
   "invite": {
     "title": "Siz dəvət olunmusunuz",
@@ -3855,7 +3866,7 @@
     "menu": "{name} üçün hesab menyusu"
   },
   "admin": {
-    "onlyAdmins": "Bunları yalnız administratorlar dəyişə bilər."
+    "onlyAdmins": "Rolunuz Administrasiyanın heç bir hissəsini açmır. Bu nümunədə insanları idarə edən birindən xahiş edin."
   },
   "passkeys": {
     "title": "Açar kodları",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Hesablar",
-    "intro": "Bu nüsxədə hesabı olan hər kəs. Ayrılan birinin hesabını deaktiv edin: daxil olmaq rədd edilir, hər yerdə çıxış edilir, API tokenləri və paylaşma bağlantıları işləməyi dayandırır və məlumatları siz onları yenidən aktivləşdirənə qədər saxlanılır. Onların nə saxladığını heç vaxt görmürsünüz.",
+    "intro": "Bu nümunədə hesabı olan hər kəs və onların rolu: nə edə bilərlər. Ayrılan birinin hesabını deaktiv edin: daxil olmaq rədd edilir, hər yerdə çıxış edilir, API tokenləri və paylaşma linkləri işləməyi dayandırır və məlumatları yenidən aktivləşdirənə qədər saxlanılır. Onların saxladıqlarını heç vaxt görmürsünüz.",
     "you": "sən",
-    "admin": "İdarəçi",
-    "adminInfo": "Bu nüsxədə hər kəsə aid olanları Administrasiyada idarə edir.",
     "active": "Aktiv",
     "activeInfo": "Bu şəxs daxil ola bilər.",
     "deactivated": "Deaktiv edilmiş",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "{name} hesabını deaktiv etsin? Onlar hər yerdə çıxış edilir və daxil ola bilməzlər, API tokenləri və paylaşma bağlantıları işləməyi dayandırır, və onlar üçün heç nə işləmir. Məlumatları saxlanılır: hesabı sonra yenidən aktivləşdirə bilərsiniz.",
     "reactivateConfirm": "{name} yenidən daxil olsun? Onlar əvvəlki hər şeyi tapırlar. Köhnə API tokenləri və paylaşma bağlantıları ləğv edilmiş olaraq qalır.",
     "reactivated": "{name} yenidən daxil ola bilər.",
-    "deactivatedDone": "{name} hesabı deaktiv edildi."
+    "deactivatedDone": "{name} hesabı deaktiv edildi.",
+    "role": "Rol",
+    "changeRole": "Rolu dəyişin",
+    "changeRoleOf": "{name} rolu",
+    "changeRoleHelp": "Dərhal tətbiq olunur, bütün cihazlarında. Saxladıqları onlara qalır; yeni rolun icazə vermədiyi şeylər dayanır.",
+    "giveRole": "Bu rolu verin",
+    "roleGiven": "{name} indi {role} roluna sahibdir.",
+    "sameRole": "Əvvəlcə başqa bir rol seçin.",
+    "notYourRole": "Öz rolunuzu dəyişə bilməzsiniz.",
+    "aboveYou": "Bu şəxs sizdən daha çox şey edə bilər: eyni və ya daha yüksək rola sahib biri bunu etməlidir."
   },
   "audit": {
     "title": "Audit jurnalı",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Bağlanmaq üçün API təklif edildi",
       "api_connection_declined": "Təklif olunan API rədd edildi",
       "api_connection_updated": "Qoşulmuş API dəyişdirildi",
-      "api_connection_removed": "Qoşulmuş API silindi"
+      "api_connection_removed": "Qoşulmuş API silindi",
+      "admin_role_created": "Rol yaradıldı",
+      "admin_role_changed": "Rol dəyişdirildi",
+      "admin_role_deleted": "Rol silindi",
+      "admin_user_role_changed": "Hesaba başqa rol verildi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -6814,7 +6836,9 @@
       "version": "Versiya {version}",
       "role": "Rol: {role}",
       "count": "{count, plural, one {# element} other {# element}}",
-      "person": "Şəxs: {name}"
+      "person": "Şəxs: {name}",
+      "gained": "{count, plural, one {# daha çox şeyə icazə verildi} other {# daha çox şeyə icazə verildi}}",
+      "lost": "{count, plural, one {# şeyə artıq icazə verilmir} other {# şeyə artıq icazə verilmir}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "Kod üçün: Avropa İttifaqı tərəfindən yazılmış, bütün dillərində etibarlıdır; ondan hazırlanan hər şey açıq qalır.",
       "unlicense": "Kod üçün: hər kəs adınızı çəkmədən onunla istədiyini edə bilər."
     }
+  },
+  "roles": {
+    "title": "Rollar",
+    "intro": "Rol bir şəxsin burada nə edə biləcəyini, nə istifadə edə biləcəyini və nə qədər xərcləyə biləcəyini müəyyən edir. Bragnan ilə gələn rollar olduğu kimi qalır: öz rolunuzu yazmaq üçün birini kopyalayın.",
+    "provided": "Bragnan ilə gələn rollar",
+    "own": "Bu nümunənin rolları",
+    "noneOwn": "Hələ öz rolunuz yoxdur. Ən yaxın olanı kopyalayın və ya başdan birini yazın.",
+    "new": "Yeni rol",
+    "edit": "“{name}” rolunu dəyişin",
+    "view": "“{name}” rolu",
+    "open": "Açın",
+    "change": "Dəyişin",
+    "duplicate": "Kopyalayın",
+    "copyOf": "{name} (kopya)",
+    "delete": "Sil",
+    "deleteAsk": "“{name}” rolunu silək?",
+    "deleted": "“{name}” rolu silindi.",
+    "locked": "Bragnan ilə gəlir",
+    "lockedInfo": "Bu rol dəyişdirilə və ya silinə bilməz. Kopyalayın və kopyanı dəyişdirin.",
+    "people": "{count, plural, =0 {Heç kimdə yoxdur} one {# nəfərdə var} other {# nəfərdə var}}",
+    "inUse": "Kimsə bu rola sahibdir. Əvvəlcə onlara başqa bir rol verin.",
+    "yours": "Sizin rolunuz",
+    "yoursInfo": "Bu sizin sahib olduğunuz roldur. Başqa biri onu dəyişməlidir.",
+    "aboveYours": "Bu rol sizinkindən daha çox şeyə icazə verir: onu oxuya bilərsiniz, dəyişdirə və ya verə bilməzsiniz.",
+    "name": "Ad",
+    "namePlaceholder": "Təcrübəçi",
+    "description": "Təsvir",
+    "descriptionHelp": "Kimin üçün olduğu. İnsanlar rol seçərkən bunu oxuyur və kimdə varsa, o da oxuyur.",
+    "groups": {
+      "administration": "Nümunəni idarə et",
+      "use": "Bragnan istifadə et"
+    },
+    "groupsHelp": {
+      "administration": "Bunların hər biri Administrasiyanın öz bölmələrini açır.",
+      "use": "Bu rola sahib olanların özləri üçün nə edə biləcəyi və Bragnandan nə istəyə biləcəyi."
+    },
+    "allOn": "Hamısına icazə ver",
+    "allOff": "Heç birinə icazə vermə",
+    "notYours": "Öz rolunuz buna icazə vermir, ona görə də verə bilməzsiniz.",
+    "ownersOnly": "Yalnız Bragnan ilə gələn Sahib rolunda var.",
+    "limits": "Limitlər",
+    "limitsHelp": "Bunlar Administrasiyanın xərc limitlərinə əlavə olunur: ən sərt olan sayılır. Limitsiz üçün sahəni boş buraxın.",
+    "period": "Üzərində",
+    "periods": {
+      "day": "Bir gün",
+      "week": "Bir həftə",
+      "month": "Bir ay"
+    },
+    "amount": "Ən çoxu ({currency})",
+    "perRequest": "Bir sorğu üçün ({currency})",
+    "perRequestHelp": "Köməkçilərinin işi ilə.",
+    "atOnce": "Eyni anda sorğular",
+    "atOnceHelp": "1-dən 50-yə qədər. Biri bitənə qədər növbətilər rədd edilir.",
+    "limitLine": {
+      "day": "Gündə {amount}",
+      "week": "Həftədə {amount}",
+      "month": "Ayda {amount}",
+      "request": "Bir sorğu üçün {amount}",
+      "atOnce": "{count, plural, one {# sorğu eyni anda} other {# sorğu eyni anda}}"
+    },
+    "noLimits": "Limit yoxdur",
+    "create": "Rolu yarat",
+    "save": "Yadda saxlayın",
+    "created": "“{name}” rolu verməyə hazırdır.",
+    "saved": "“{name}” rolu dəyişdirildi, kimdə varsa, onlar üçün.",
+    "names": {
+      "owner": "Sahib",
+      "administrator": "Administrator",
+      "manager": "Menecer",
+      "member": "Üzv",
+      "restricted": "Məhdud üzv",
+      "guest": "Qonaq",
+      "custom": "bu nümunənin rolu"
+    },
+    "descriptions": {
+      "owner": "Hər şey və sahib yarada bilən yeganə rol. Həmişə ən azı biri var.",
+      "administrator": "Nümunəni idarə edir: insanlar, modellər, limitlər, əlaqələr və server. Sahibi dəyişə bilməz.",
+      "manager": "İnsanlara və xərclərə baxır, audit jurnalını oxuyur. Serverə və ya modellərə toxunmur.",
+      "member": "Bragnanın onlar üçün edə biləcəyi hər şeyi istifadə edir. Administrasiyadan heç nə.",
+      "restricted": "Bragnandan soruşur, faylları, tapşırıqları və xatirələri saxlayır. Kod yox, brauzer yox, bağlı hesablar yox, ödənişlər yox.",
+      "guest": "Yalnız onlarla paylaşılanı oxuyur və öz hesabını idarə edir."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Sahiblər",
+        "help": "Birini sahib etmək, sahibin hesabını dəyişmək və ya deaktiv etmək. Yalnız Sahib rolunda var."
+      },
+      "people": {
+        "name": "İnsanlar",
+        "help": "Birini dəvət etmək, rol vermək, hesabı deaktiv etmək və yenidən aktivləşdirmək."
+      },
+      "roles": {
+        "name": "Rollar",
+        "help": "Bu instansiyanın rollarını yazmaq, dəyişmək və silmək, heç vaxt öz rolunun icazə verdiyindən artıq deyil."
+      },
+      "audit": {
+        "name": "Audit jurnalı",
+        "help": "Kimin nəyi və nə vaxt etdiyini oxuyun. İnsanların nə yazdığını və ya saxladığını heç vaxt göstərmir."
+      },
+      "models": {
+        "name": "Modellər",
+        "help": "Hamı ilə paylaşılan modellər, bu serverin modelləri, səslər, yaddaş axtarışı və kimin model seçə biləcəyi."
+      },
+      "limits": {
+        "name": "Xərclər",
+        "help": "Hər kəs üçün xərc limitləri, qiymətlər və valyuta təyin edin, hər kəsin nə istifadə etdiyini görün."
+      },
+      "features": {
+        "name": "Bragnan nə edə bilər",
+        "help": "Kod qum qutusunun nə edə biləcəyini, çatdığı saytları açın və ya bağlayın və bütün köməkçiləri eyni anda dayandırın."
+      },
+      "apps": {
+        "name": "Proqramlar",
+        "help": "Hər kəsin hansı proqramları quraşdıra biləcəyi, onların gəldiyi kataloqlar və insanların nəşr etdiklərinin rəyi."
+      },
+      "connections": {
+        "name": "Qoşulmuş xidmətlər",
+        "help": "İnsanların daxil olduğu xidmətlər, söhbət proqramları, GitHub proqramı, gedən e-poçt, domenlər və ünvanlar."
+      },
+      "server": {
+        "name": "Server",
+        "help": "Yaddaş, saxlanma, şəbəkə, tək giriş, yeniləmələr, ehtiyat nüsxələri və serverin sağlamlığı."
+      },
+      "ask": {
+        "name": "Bragnana iş verin",
+        "help": "Bragnana sorğu göndərin, burada, telefonda, söhbətlərdə və digər proqramlardan."
+      },
+      "write": {
+        "name": "Şeylər əlavə edin və dəyişin",
+        "help": "Fayllarını, tapşırıqlarını, hadisələrini, xatirələrini, parollarını, bacarıqlarını və boşluqlarını əlavə edin, dəyişin və silin. Onsuz, yalnız oxuyurlar."
+      },
+      "automations": {
+        "name": "Avtomatlaşdırmalar",
+        "help": "Avtomatlaşdırmalar yaradın və işin öz-özünə işləməsinə icazə verin."
+      },
+      "code": {
+        "name": "Kod işlədin",
+        "help": "Bragnana proqramlar yazmağa və onları internetdən kəsilmiş qum qutusunda işlətməyə icazə verin."
+      },
+      "code_online": {
+        "name": "İnternetdə kod",
+        "help": "Bu proqramların instansiyanın icazə verdiyi saytlarda internetə çatmasına icazə verin."
+      },
+      "workshop": {
+        "name": "Emalatxana",
+        "help": "Bragnanın proqram təminatı quraşdırdığı və uzun işlər apardığı Linux emalatxanası saxlayın."
+      },
+      "browser": {
+        "name": "Veb brauzer",
+        "help": "Bragnana veb-saytlar açmağa, onları oxumağa və onlara təsir etməyə icazə verin."
+      },
+      "media": {
+        "name": "Şəkillər, videolar və səslər",
+        "help": "Bragnana tez-tez mətndən daha bahalı olan şəkillər, videolar, musiqi və səslər yaratmağa icazə verin."
+      },
+      "connect": {
+        "name": "Hesabları birləşdirin",
+        "help": "E-poçtlarını, təqvimlərini, disklərini, söhbətlərini, GitHub, API və MCP serverlərini birləşdirin."
+      },
+      "own_models": {
+        "name": "Öz modelləri",
+        "help": "Öz açarları ilə öz model xidmətlərini birləşdirin."
+      },
+      "publish": {
+        "name": "Nəşr edin",
+        "help": "Bu instansiyada hamıya bir proqram və ya bacarıq təqdim edin."
+      },
+      "api": {
+        "name": "API tokenləri",
+        "help": "Digər proqramların Bragnanı onların adından istifadə etməsinə icazə verin."
+      },
+      "share_links": {
+        "name": "Paylaşma linkləri",
+        "help": "Hesabı olmayan insanlara bir link ilə fayl verin."
+      },
+      "cards": {
+        "name": "Ödəniş kartları",
+        "help": "Kart xidməti birləşdirin və Bragnana tək istifadəlik kartlar istəməyə icazə verin."
+      },
+      "payments": {
+        "name": "Ödənişlər",
+        "help": "Bragnana təyin etdikləri limitlər daxilində ödəməyə icazə verin."
+      }
+    },
+    "mine": {
+      "title": "Buradakı rolunuz",
+      "intro": "Bu instansiyada nə edə bilərsiniz. İnsanları idarə edən kimsə sizə başqa birini verə bilər.",
+      "may": "Siz edə bilərsiniz",
+      "mayNot": "Siz edə bilməzsiniz",
+      "nothing": "Yalnız sizinlə paylaşılanları oxuyun.",
+      "spent": "{limit} limitindən {spent} istifadə edildi"
+    },
+    "notice": {
+      "title": "Rolunuz buna daxil deyil",
+      "body": "“{capability}” rolunuzun bir hissəsi deyil, {role}. Siz burada olanlara baxa bilərsiniz, amma əlavə edə bilməzsiniz. Bu instansiyada insanları idarə edən birindən soruşun.",
+      "admin": "Rolunuz Administrasiyanın bu hissəsini açmır."
+    },
+    "refused": "Rolunuz buna icazə vermir: {capability}. Bu instansiyada insanları idarə edən birindən soruşun."
   }
 }

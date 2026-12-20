@@ -10,6 +10,7 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Redirect, Response},
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::db_err;
 use bragnan_github::account::{self, Repository, Status};
@@ -17,7 +18,6 @@ use bragnan_github::app::{self, AppInfo, Owner};
 use bragnan_github::drafts::{self, Link};
 use bragnan_github::webhook::{self, Delivery, Outcome, Rejected};
 use bragnan_github::{Failure, valid_login};
-use bragnan_identity::session::AuthContext;
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
@@ -28,14 +28,6 @@ use crate::{
     routes::oauth::{StartDto, limit, started},
     state::AppState,
 };
-
-fn admin_only(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
 
 /// The web app's sections: the app in Administration, the person's connection in My Bragnan.
 const ADMIN_SECTION: &str = "githubApp";
@@ -89,7 +81,6 @@ pub struct AdminDto {
 #[utoipa::path(get, operation_id = "getGithubAdmin", path = "/api/v1/admin/github", tag = "github",
     responses((status = 200, body = AdminDto), (status = 403, body = Problem)))]
 pub async fn admin_view(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<AdminDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let app = app::get(&mut tx, &state.github).await?;
     tx.commit().await.map_err(db_err)?;
@@ -121,12 +112,11 @@ pub async fn manifest_page(
     auth: Result<Authed, ApiError>,
     Query(q): Query<ManifestQuery>,
 ) -> Response {
-    let Ok(Authed(ctx)) = auth else {
-        return login(&state);
+    let ctx = match auth {
+        Ok(Authed(ctx)) => ctx,
+        Err(e) if e.0.kind == ErrorKind::Forbidden => return back(&state, ADMIN_SECTION, "forbidden"),
+        Err(_) => return login(&state),
     };
-    if !ctx.is_instance_admin {
-        return back(&state, ADMIN_SECTION, "forbidden");
-    }
     let owner = match (q.owner.as_str(), q.organization.as_deref().map(str::trim)) {
         ("personal", _) => Owner::Personal,
         ("organization", Some(org)) if valid_login(org) => Owner::Organization(org.to_owned()),
@@ -183,7 +173,7 @@ pub async fn manifest_callback(
     let Ok(Authed(ctx)) = auth else {
         return login(&state);
     };
-    if !ctx.is_instance_admin {
+    if !ctx.can(Capability::Connections) {
         return back(&state, ADMIN_SECTION, "forbidden");
     }
     let (Some(code), Some(st)) = (q.code, q.state.filter(|s| s.len() <= 200)) else {
@@ -209,7 +199,6 @@ pub struct TestDto {
 #[utoipa::path(post, operation_id = "testGithubApp", path = "/api/v1/admin/github/test", tag = "github",
     responses((status = 200, body = TestDto), (status = 403, body = Problem)))]
 pub async fn test(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<TestDto>> {
-    admin_only(&ctx)?;
     limit(&state, ctx.user_id)?;
     let r = app::test(&state.db, &state.envelope, &state.github, ctx.scope()).await;
     Ok(Json(TestDto {
@@ -222,7 +211,6 @@ pub async fn test(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
 #[utoipa::path(delete, operation_id = "removeGithubApp", path = "/api/v1/admin/github", tag = "github",
     responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn remove(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
-    admin_only(&ctx)?;
     app::remove(&state.db, ctx.scope()).await?;
     Ok(StatusCode::NO_CONTENT)
 }

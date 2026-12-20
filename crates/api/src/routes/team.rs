@@ -291,9 +291,6 @@ pub async fn audit_actions(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<Vec<String>>> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let list = accounts::audit_actions(&mut tx).await?;
     commit(tx).await?;

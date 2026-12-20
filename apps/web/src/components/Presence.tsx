@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { can } from "@/lib/access";
 import {
   uploadFile,
   useAgentReady,
@@ -377,14 +378,20 @@ export function Presence({ opening }: { opening?: string }) {
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured);
   const stateColor = stateColors[theme][sphereTargets[shown].state];
-  const connectModel = () => useUi.getState().connectModel(me.data?.user.is_instance_admin ?? false);
+  const role = me.data.role;
+  const lends = can(role, "models");
+  // Who may connect no model at all is told to ask for one.
+  const connectModel =
+    lends || can(role, "own_models") ? () => useUi.getState().connectModel(lends) : undefined;
   const speech: Speech[] = speechTopics({ unconfigured, waiting, presence }).map((topic) =>
     topic.kind === "noModel"
       ? {
           id: topic.id,
-          text: t("presence.speech.noModel"),
+          text: t(connectModel ? "presence.speech.noModel" : "presence.speech.noModelAsk"),
           tone: "danger",
-          action: { label: t("presence.speech.connect"), onClick: connectModel },
+          ...(connectModel && {
+            action: { label: t("presence.speech.connect"), onClick: connectModel },
+          }),
         }
       : {
           id: topic.id,
@@ -499,8 +506,9 @@ export function Presence({ opening }: { opening?: string }) {
       <Composer
         above={!wide && <RequestPill current={card} />}
         topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
-        canSend={agent.ready || agent.loading}
-        onUnavailable={connectModel}
+        canSend={can(role, "ask") && (agent.ready || agent.loading)}
+        onUnavailable={can(role, "ask") ? connectModel : undefined}
+        unavailable={can(role, "ask") ? undefined : t("composer.roleOff")}
         // A request left to go on by itself does not keep the next one from leaving.
         busy={(run !== null && running) || startRun.isPending || uploading !== null}
         locale={locale}

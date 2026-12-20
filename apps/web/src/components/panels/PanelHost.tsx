@@ -11,6 +11,7 @@ import { routeOf } from "@/lib/routes";
 import { useUi, type PanelId } from "@/lib/store";
 import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
+import { RoleNotice } from "../RoleNotice";
 
 // Heavy modules are loaded only when their panel opens.
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
@@ -52,7 +53,8 @@ export function PanelHost() {
   // The guide shows places inside panels: the keyboard is its own meanwhile.
   const guided = useGuide((s) => s.steps.length > 0);
   const Body = panel ? implemented[panel] : undefined;
-  const Icon = menuItems.find((m) => m.id === panel)?.icon;
+  const item = menuItems.find((m) => m.id === panel);
+  const Icon = item?.icon;
 
   return (
     <Modal
@@ -95,6 +97,7 @@ export function PanelHost() {
       }
     >
       {panel && <PanelScroll panel={panel} resume={!guided} />}
+      <RoleNotice capability={item?.uses} />
       {Body ? <Body /> : <Unavailable />}
     </Modal>
   );

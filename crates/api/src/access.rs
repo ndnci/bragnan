@@ -1,0 +1,257 @@
+//! What each address of the API asks of the role of who calls it (ADR-0096). One list, read by
+//! the `Authed` extractor before any handler runs. Handlers only check what depends on the
+//! request itself (a shared provider or one's own, an invitation to the instance or to a space),
+//! and the database checks everything again.
+//!
+//! Without a line, reading asks for nothing (people only see what is theirs or shared with them)
+//! and anything else asks for `write`.
+
+use bragnan_core::Error;
+use bragnan_core::access::{Capabilities, Capability as C};
+use http::Method;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Needs {
+    Nothing,
+    One(C),
+    Any(&'static [C]),
+}
+
+impl Needs {
+    pub fn check(self, has: Capabilities) -> Result<(), Error> {
+        match self {
+            Needs::Nothing => Ok(()),
+            Needs::One(c) => has.require(c),
+            Needs::Any(list) if list.iter().any(|c| has.has(*c)) => Ok(()),
+            Needs::Any(list) => Err(list.first().copied().unwrap_or(C::Owners).refusal()),
+        }
+    }
+}
+
+/// Which calls of an address a line is about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum On {
+    All,
+    Write,
+    Post,
+    Delete,
+}
+
+impl On {
+    fn covers(self, m: &Method) -> bool {
+        match self {
+            On::All => true,
+            On::Write => writes(m),
+            On::Post => *m == Method::POST,
+            On::Delete => *m == Method::DELETE,
+        }
+    }
+}
+
+fn writes(m: &Method) -> bool {
+    !matches!(*m, Method::GET | Method::HEAD | Method::OPTIONS)
+}
+
+use Needs::{Any, Nothing, One};
+use On::{All, Delete, Post, Write};
+
+/// An address without `/api/v1`, as the router writes it; a line also covers what is under it.
+/// The first line that fits decides.
+const LINES: &[(On, &str, Needs)] = &[
+    // ── To run the instance ──
+    (All, "/admin/users", One(C::People)),
+    (Write, "/admin/roles", One(C::Roles)),
+    (All, "/admin/roles", Any(&[C::Roles, C::People])),
+    (All, "/admin/audit", One(C::Audit)),
+    (All, "/admin/local-models", One(C::Models)),
+    (All, "/admin/models", One(C::Models)),
+    (All, "/admin/embeddings", One(C::Models)),
+    (Write, "/voice/local", One(C::Models)),
+    (All, "/admin/currency", One(C::Limits)),
+    (All, "/admin/agents/halt", One(C::Features)),
+    (All, "/admin/sandbox", One(C::Features)),
+    (All, "/admin/apps", One(C::Apps)),
+    (All, "/registry/submissions/{id}/review", One(C::Apps)),
+    (All, "/registry/submissions/{id}/unpublish", One(C::Apps)),
+    (All, "/admin/github", One(C::Connections)),
+    (All, "/admin/outgoing-email", One(C::Connections)),
+    (All, "/admin/addresses", One(C::Connections)),
+    (All, "/admin/domains", One(C::Connections)),
+    // Which settings depends on the role too: the handlers check each one.
+    (
+        All,
+        "/admin/settings",
+        Any(&[C::Server, C::Connections, C::Models]),
+    ),
+    (All, "/admin/platform", One(C::Server)),
+    (All, "/admin/server", One(C::Server)),
+    (All, "/admin/storage", One(C::Server)),
+    (All, "/admin/updates", One(C::Server)),
+    (All, "/admin/diagnostics", One(C::Server)),
+    (All, "/admin/vault/rotate", One(C::Server)),
+    // Nothing of the instance is open because a line was forgotten.
+    (All, "/admin", One(C::Owners)),
+    // ── One's own account, and what stops something: always ──
+    (Post, "/me/tokens", One(C::Api)),
+    (Post, "/me/addresses", One(C::Connect)),
+    (All, "/me", Nothing),
+    (All, "/auth", Nothing),
+    (All, "/invitations/accept", Nothing),
+    (All, "/invitations/preview", Nothing),
+    (All, "/notifications", Nothing),
+    (All, "/agent/halt", Nothing),
+    (All, "/tools/{name}/policy", Nothing),
+    (All, "/feature-requests", Nothing),
+    (All, "/subjects/{id}/read", Nothing),
+    (All, "/runs/{id}/cancel", Nothing),
+    (All, "/runs/{id}/pause", Nothing),
+    (All, "/runs/{id}/seen", Nothing),
+    (All, "/runs/board/{card}", Nothing),
+    // ── Reading, whatever the method ──
+    (All, "/memory/search", Nothing),
+    (All, "/memory/export", Nothing),
+    (All, "/workspaces/{id}/knowledge/search", Nothing),
+    (All, "/files/{id}/url", Nothing),
+    (All, "/vault/items/{id}/reveal", Nothing),
+    (All, "/vault/items/{id}/code", Nothing),
+    (All, "/vault/export", Nothing),
+    // ── To use Bragnan ──
+    (All, "/runs/{id}/browser", One(C::Browser)),
+    (Write, "/browser", One(C::Browser)),
+    (Write, "/runs/{id}/topic", One(C::Write)),
+    (Write, "/runs", One(C::Ask)),
+    (Write, "/approvals", One(C::Ask)),
+    (Write, "/voice/speak", One(C::Ask)),
+    (Write, "/voice/transcribe", One(C::Ask)),
+    (Write, "/mcp/servers/{id}/accept", One(C::Connect)),
+    // Disconnecting is always possible.
+    (Delete, "/mcp/servers", Nothing),
+    (Delete, "/mail/accounts", Nothing),
+    (Delete, "/calendar/accounts", Nothing),
+    (Delete, "/drives/{id}", Nothing),
+    (Delete, "/oauth/connections", Nothing),
+    (Delete, "/chats", Nothing),
+    (Delete, "/apis", Nothing),
+    (Delete, "/github", Nothing),
+    (Delete, "/providers", Nothing),
+    (Delete, "/card-issuers", Nothing),
+    (Delete, "/files/links", Nothing),
+    (Write, "/mcp/servers", One(C::Connect)),
+    (Write, "/mail/accounts", One(C::Connect)),
+    (Write, "/calendar/accounts", One(C::Connect)),
+    (Write, "/drives", One(C::Connect)),
+    (Write, "/oauth", One(C::Connect)),
+    (Write, "/chats", One(C::Connect)),
+    (Write, "/apis", One(C::Connect)),
+    (Write, "/github", One(C::Connect)),
+    // Other apps act through the tools of the assistant.
+    (All, "/mcp", One(C::Ask)),
+    (Write, "/providers", Any(&[C::OwnModels, C::Models])),
+    (Write, "/models/prices", Any(&[C::OwnModels, C::Models])),
+    (Write, "/automations", One(C::Automations)),
+    (Write, "/workshop", One(C::Workshop)),
+    (Post, "/apps/drafts/{id}/publish", One(C::Publish)),
+    (Post, "/apps/drafts/{id}/submit", One(C::Publish)),
+    (Post, "/skills/{id}/publish", One(C::Publish)),
+    (Post, "/files/{id}/links", One(C::ShareLinks)),
+    (All, "/issued-cards/{id}/close", Nothing),
+    (Write, "/card-issuers", One(C::Cards)),
+    (Delete, "/vault/purchase-rules", Nothing),
+    (Write, "/vault/purchase-rules", One(C::Payments)),
+    (Write, "/invitations", Any(&[C::Write, C::People])),
+    (Write, "/budgets", Any(&[C::Write, C::Limits])),
+];
+
+fn under(path: &str, line: &str) -> bool {
+    path.strip_prefix(line)
+        .is_some_and(|rest| rest.is_empty() || rest.starts_with('/'))
+}
+
+/// What `method` on the route `template` (as the router writes it) asks for.
+pub fn needs(method: &Method, template: &str) -> Needs {
+    let path = template.strip_prefix("/api/v1").unwrap_or(template);
+    LINES
+        .iter()
+        .find(|(on, line, _)| under(path, line) && on.covers(method))
+        .map(|(_, _, n)| *n)
+        .unwrap_or(if writes(method) { One(C::Write) } else { Nothing })
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+    use utoipa::OpenApi;
+
+    /// Every call the API describes.
+    fn calls() -> Vec<(Method, String)> {
+        let doc = serde_json::to_value(crate::openapi::ApiDoc::openapi()).unwrap();
+        let mut out = vec![];
+        for (path, item) in doc["paths"].as_object().unwrap() {
+            for m in ["get", "post", "put", "patch", "delete"] {
+                if item.get(m).is_some() {
+                    out.push((m.to_uppercase().parse().unwrap(), path.clone()));
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn every_administration_call_asks_for_a_capability_of_administration() {
+        let admin: Vec<_> = calls()
+            .into_iter()
+            .filter(|(_, p)| p.starts_with("/api/v1/admin"))
+            .collect();
+        assert!(admin.len() > 80);
+        for (m, p) in admin {
+            let ok = match needs(&m, &p) {
+                // `owners` is the line for what has none.
+                One(c) => c.administration() && c != C::Owners,
+                Any(list) => list.iter().all(|c| c.administration()),
+                Nothing => false,
+            };
+            assert!(ok, "{m} {p} has no line of its own");
+        }
+    }
+
+    #[test]
+    fn every_line_is_about_a_call_that_exists_and_is_reached() {
+        let calls = calls();
+        for (i, (on, line, _)) in LINES.iter().enumerate() {
+            if *line == "/admin" {
+                continue;
+            }
+            let used = calls.iter().any(|(m, p)| {
+                let path = p.strip_prefix("/api/v1").unwrap_or(p);
+                LINES.iter().position(|(o, l, _)| under(path, l) && o.covers(m)) == Some(i)
+            });
+            assert!(used, "{on:?} {line} decides nothing");
+        }
+    }
+
+    #[test]
+    fn someone_who_may_do_nothing_only_reads() {
+        let none = Capabilities::default();
+        let allowed = |m: Method, p: &str| needs(&m, p).check(none).is_ok();
+        assert!(allowed(Method::GET, "/api/v1/files"));
+        assert!(allowed(Method::PATCH, "/api/v1/me"));
+        assert!(allowed(Method::DELETE, "/api/v1/mail/accounts/{id}"));
+        assert!(allowed(Method::POST, "/api/v1/runs/{id}/cancel"));
+        for (m, p) in [
+            (Method::POST, "/api/v1/runs"),
+            (Method::POST, "/api/v1/files/upload"),
+            (Method::POST, "/api/v1/me/tokens"),
+            (Method::DELETE, "/api/v1/files/{id}"),
+            (Method::GET, "/api/v1/admin/users"),
+            (Method::GET, "/api/v1/administration"),
+            (Method::POST, "/api/v1/something/new"),
+        ] {
+            assert_eq!(
+                allowed(m.clone(), p),
+                m == Method::GET && !p.contains("/admin/"),
+                "{m} {p}"
+            );
+        }
+    }
+}

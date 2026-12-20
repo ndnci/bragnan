@@ -425,6 +425,12 @@ async fn roles_isolation_and_share_links() {
             .await
             .is_err()
     );
+    // A link stops while the role of its maker does not allow sharing, and works again after.
+    for (role, works) in [("restricted", false), ("member", true)] {
+        bragnan_db::testing::give_role(&db, owner.user_id, role).await;
+        let open = links::resolve(db.system(), &open.token, now).await;
+        assert_eq!(open.is_ok(), works, "{role}");
+    }
     assert!(links::resolve(db.system(), "bfl_nope", now).await.is_err());
     let mut tx = db.scoped(stranger).await.unwrap();
     assert!(links::revoke(&mut tx, open.link.id).await.is_err());

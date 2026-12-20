@@ -855,9 +855,10 @@ async fn admit(
         .and_then(|l| l.split(['-', '_']).next())
         .and_then(|l| validate::locale(l).ok())
         .unwrap_or_else(|| "en".to_owned());
-    // The instance's tenant is the one of its first administrator, as for an invitation.
+    // The instance's tenant is the one of its owner, as for an invitation.
     let home: Option<Uuid> = sqlx::query_scalar(
-        "SELECT tenant_id FROM users ORDER BY is_instance_admin DESC, created_at, id LIMIT 1",
+        "SELECT u.tenant_id FROM users u JOIN roles r ON r.id = u.role_id
+         ORDER BY r.key IS NOT DISTINCT FROM 'owner' DESC, u.created_at, u.id LIMIT 1",
     )
     .fetch_optional(&mut **tx)
     .await

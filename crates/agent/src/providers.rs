@@ -7,6 +7,7 @@
 //! (ADR-0050). It is written on the system path by [`ensure_managed`] and nobody edits or removes
 //! it from inside the instance.
 
+use bragnan_core::access::Capability;
 use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_core::ids::new_id;
@@ -185,13 +186,6 @@ fn validate_base_url(kind: ProviderKind, url: Option<&str>) -> Result<Option<Str
     }
 }
 
-async fn is_admin(tx: &mut Tx) -> Result<bool, Error> {
-    sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)
-}
-
 fn audit_entry<'a>(scope: Scope, action: &'a str, id: Uuid, meta: Value) -> AuditEntry<'a> {
     AuditEntry {
         tenant_id: Some(scope.tenant_id),
@@ -216,7 +210,7 @@ struct Checked {
 async fn check_new(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<Checked, Error> {
     let kind = parse_kind(&new.kind, mode)?;
     let base_url = validate_base_url(kind, new.base_url.as_deref())?;
-    if (new.shared || new.allow_private) && !is_admin(tx).await? {
+    if (new.shared || new.allow_private) && !bragnan_db::can(tx, Capability::Models).await? {
         return Err(Error::forbidden());
     }
     if new.allow_private && !new.shared {
@@ -544,7 +538,7 @@ fn cannot_unshare(code: &'static str) -> Error {
 
 /// What depends on a provider and why it cannot be taken back, if so (administrators only).
 pub async fn sharing_impact(tx: &mut Tx, id: Uuid) -> Result<(SharingImpact, Option<&'static str>), Error> {
-    if !is_admin(tx).await? {
+    if !bragnan_db::can(tx, Capability::Models).await? {
         return Err(Error::forbidden());
     }
     let row = get(tx, id).await?;
@@ -570,7 +564,7 @@ async fn set_shared(
     current: ProviderRow,
     shared: bool,
 ) -> Result<ProviderRow, Error> {
-    if !is_admin(tx).await? {
+    if !bragnan_db::can(tx, Capability::Models).await? {
         return Err(Error::forbidden());
     }
     if !shared {
@@ -983,8 +977,7 @@ pub async fn ensure_managed(
     let allow_private = cfg.base_url.starts_with("http://");
 
     let admins: Vec<(Uuid, Uuid)> = sqlx::query_as(
-        "SELECT DISTINCT ON (tenant_id) tenant_id, id FROM users
-         WHERE is_instance_admin AND disabled_at IS NULL ORDER BY tenant_id, created_at, id",
+        "SELECT DISTINCT ON (tenant_id) tenant_id, id FROM users_who_can('models') ORDER BY tenant_id, created_at, id",
     )
     .fetch_all(&mut *tx)
     .await

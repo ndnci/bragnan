@@ -15,6 +15,7 @@ pub mod passkeys;
 pub mod password;
 pub mod preferences;
 pub mod profile;
+pub mod roles;
 pub mod session;
 pub mod validate;
 pub mod workspace;

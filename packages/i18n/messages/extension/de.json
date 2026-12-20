@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Etwas ist schiefgelaufen.",
+    "role": "Deine Rolle in dieser Instanz erlaubt dies nicht. Frage jemanden, der dort Personen verwaltet.",
     "cancel": "Abbrechen",
     "close": "Schließen"
   },

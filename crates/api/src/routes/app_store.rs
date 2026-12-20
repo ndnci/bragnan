@@ -22,6 +22,7 @@ use bragnan_apps::{
     package,
     remote::{self, AppPage, Catalog, InstanceSigner, Listing, RemoteApp, Search},
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, config::Mode};
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
@@ -222,7 +223,7 @@ async fn context(state: &AppState, ctx: &bragnan_identity::session::AuthContext)
     let drafts = drafts::list(&state.db, scope).await?;
     let publications = market::publications(&state.db, scope, None, None).await?;
     Ok(Context {
-        admin: ctx.is_instance_admin,
+        admin: ctx.can(Capability::Apps),
         policy,
         requests,
         drafts,
@@ -842,7 +843,7 @@ pub async fn install(
             market::bring(
                 &state.db,
                 scope,
-                ctx.is_instance_admin,
+                ctx.can(Capability::Apps),
                 &runtime,
                 cat,
                 &app_id,
@@ -896,7 +897,7 @@ pub async fn update(
             market::bring(
                 &state.db,
                 scope,
-                ctx.is_instance_admin,
+                ctx.can(Capability::Apps),
                 &runtime,
                 cat,
                 &app_id,
@@ -961,9 +962,6 @@ pub async fn decline(
     Authed(ctx): Authed,
     Path(app_id): Path<String>,
 ) -> ApiResult<StatusCode> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     market::decline(&state.db, ctx.scope(), &app_id).await?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -1004,9 +1002,6 @@ pub async fn media(
 #[utoipa::path(get, operation_id = "getAppInstallPolicy", path = "/api/v1/admin/apps/policy", tag = "apps",
     responses((status = 200, body = PolicyDto), (status = 403, body = Problem)))]
 pub async fn get_policy(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<PolicyDto>> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     let c = context(&state, &ctx).await?;
     Ok(Json(policy_dto(&c)))
 }
@@ -1029,9 +1024,6 @@ pub async fn set_policy(
     Authed(ctx): Authed,
     Json(body): Json<PolicyBody>,
 ) -> ApiResult<Json<PolicyDto>> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden().into());
-    }
     let publishers = body
         .publishers
         .as_deref()

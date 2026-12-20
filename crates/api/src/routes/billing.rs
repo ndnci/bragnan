@@ -14,7 +14,7 @@ use bragnan_agent::{
     usage::{self, NewPrice, Price, Unit},
 };
 use bragnan_core::Error;
-use bragnan_core::error::ErrorKind;
+use bragnan_core::access::Capability;
 use bragnan_db::{db_err, sqlx};
 use bragnan_providers::ModelUse;
 use serde::{Deserialize, Serialize};
@@ -475,7 +475,7 @@ async fn budgets_view(
         .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     let editable = |b: &Budget| {
-        ctx.is_instance_admin
+        ctx.can(Capability::Limits)
             || (!b.set_by_admin
                 && match b.scope.as_str() {
                     "workspace" => b.workspace_id.is_some_and(|w| workspaces.contains(&(w, true))),
@@ -548,7 +548,7 @@ pub async fn create_budget(
     budgets::create(
         &mut tx,
         ctx.scope(),
-        ctx.is_instance_admin,
+        ctx.can(Capability::Limits),
         BudgetInput {
             scope: req.scope,
             workspace_id: req.workspace_id,
@@ -699,9 +699,6 @@ pub async fn set_currency(
 ) -> ApiResult<Json<BudgetsDto>> {
     let c = bragnan_core::reference::currency(&req.currency)
         .ok_or_else(|| Error::field("currency", "invalid_currency"))?;
-    if !ctx.is_instance_admin {
-        return Err(Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.").into());
-    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     sqlx::query("SELECT set_instance_currency($1)")
         .bind(&c)

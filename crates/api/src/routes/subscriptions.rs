@@ -10,6 +10,7 @@ use axum::{
     response::{IntoResponse, Redirect, Response},
 };
 use bragnan_agent::providers::{self, NewProvider};
+use bragnan_core::access::Capability;
 use bragnan_core::config::{CHATGPT_API_URL, OPENROUTER_URL};
 use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::{Scope, db_err};
@@ -339,10 +340,7 @@ pub async fn openrouter_start(
     }
     if req.shared {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        let admin: bool = bragnan_db::sqlx::query_scalar("SELECT app_is_instance_admin()")
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(db_err)?;
+        let admin = bragnan_db::can(&mut tx, Capability::Models).await?;
         if !admin {
             return Err(Error::forbidden().into());
         }
@@ -396,10 +394,7 @@ async fn openrouter_provider(
     fetch_models(state, scope, row.id).await;
     let mut tx = state.db.scoped(scope).await?;
     let row = providers::get(&mut tx, row.id).await?;
-    let admin: bool = bragnan_db::sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    let admin = bragnan_db::can(&mut tx, Capability::Models).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(super::providers::dto(row, admin, None))
 }

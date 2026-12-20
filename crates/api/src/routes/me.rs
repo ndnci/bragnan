@@ -5,6 +5,7 @@ use bragnan_agent::policy;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
+use bragnan_identity::roles::MyRole;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -18,6 +19,8 @@ use crate::{
 #[derive(Serialize, ToSchema)]
 pub struct MeDto {
     pub user: UserDto,
+    /// What their role lets them do on this instance, and spend (ADR-0096).
+    pub role: MyRole,
     pub agent: Option<AgentDto>,
     pub workspaces: Vec<WorkspaceDto>,
     /// An administrator paused every agent on this instance.
@@ -32,7 +35,6 @@ pub struct UserDto {
     pub locale: String,
     pub theme: String,
     pub timezone: String,
-    pub is_instance_admin: bool,
     pub mfa_enabled: bool,
     /// `false` for an account made by the sign-in provider that has not chosen a password yet:
     /// the changes that ask for the password need one first (`PUT /me/password`).
@@ -115,6 +117,7 @@ impl From<Me> for MeDto {
     fn from(m: Me) -> Self {
         let avatar = m.user.avatar().into();
         MeDto {
+            role: m.role,
             user: UserDto {
                 id: m.user.id,
                 email: m.user.email,
@@ -122,7 +125,6 @@ impl From<Me> for MeDto {
                 locale: m.user.locale,
                 theme: m.user.theme,
                 timezone: m.user.timezone,
-                is_instance_admin: m.user.is_instance_admin,
                 mfa_enabled: m.user.mfa_enabled,
                 has_password: m.user.has_password,
                 onboarding_done: m.user.onboarding_done,

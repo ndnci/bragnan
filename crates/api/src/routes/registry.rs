@@ -20,6 +20,7 @@ use bragnan_apps::{
     registry::Index,
     sources::{self, Registries},
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind, config::Mode};
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
@@ -50,14 +51,6 @@ fn signer(state: &AppState) -> Result<Signer, Error> {
                 "This instance does not serve an app registry.",
             )
         })
-}
-
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
 }
 
 fn registries(state: &AppState) -> Registries<'_> {
@@ -164,7 +157,7 @@ pub async fn info(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
         }));
     };
     let i = publish::info(&state.db, &s).await?;
-    let admin = ctx.is_instance_admin;
+    let admin = ctx.can(Capability::Apps);
     Ok(Json(InfoDto {
         serving: true,
         reviewer: admin,
@@ -299,7 +292,7 @@ pub async fn list(
     Query(q): Query<ListQuery>,
 ) -> ApiResult<Json<Vec<SubmissionDto>>> {
     signer(&state)?;
-    let all = publish::list(&state.db, ctx.scope(), ctx.is_instance_admin, q.all).await?;
+    let all = publish::list(&state.db, ctx.scope(), ctx.can(Capability::Apps), q.all).await?;
     Ok(Json(all.into_iter().map(submission_dto).collect()))
 }
 
@@ -355,7 +348,7 @@ pub async fn detail(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<DetailDto>> {
     signer(&state)?;
-    let d = publish::detail(&state.db, ctx.scope(), ctx.is_instance_admin, id).await?;
+    let d = publish::detail(&state.db, ctx.scope(), ctx.can(Capability::Apps), id).await?;
     Ok(Json(DetailDto {
         submission: submission_dto(d.submission),
         files: d
@@ -444,7 +437,6 @@ pub async fn review(
     Json(body): Json<ReviewBody>,
 ) -> ApiResult<Json<SubmissionDto>> {
     let s = signer(&state)?;
-    admin_only(&ctx)?;
     let runtime = state.app_runtime()?;
     let out = publish::review(
         &state.db,
@@ -476,7 +468,6 @@ pub async fn unpublish(
     Json(body): Json<UnpublishBody>,
 ) -> ApiResult<Json<SubmissionDto>> {
     let s = signer(&state)?;
-    admin_only(&ctx)?;
     let out = publish::unpublish(&state.db, ctx.scope(), &s, id, &body.reason).await?;
     Ok(Json(submission_dto(out)))
 }
@@ -588,7 +579,6 @@ pub async fn sources_list(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<Vec<SourceDto>>> {
-    admin_only(&ctx)?;
     let known = catalogue_checksums(&state, ctx.scope()).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = sources::states(&mut tx, &state.cfg.apps.registries).await?;
@@ -611,7 +601,6 @@ pub async fn sources_refresh(
     Authed(ctx): Authed,
     Json(body): Json<RefreshBody>,
 ) -> ApiResult<Json<SourceDto>> {
-    admin_only(&ctx)?;
     let s = sources::refresh(&state.db, ctx.scope(), registries(&state), &body.url).await?;
     let known = catalogue_checksums(&state, ctx.scope()).await?;
     Ok(Json(source_dto(s, &known)))
@@ -632,7 +621,6 @@ pub async fn sources_add(
     Authed(ctx): Authed,
     Json(body): Json<AddFromRegistryBody>,
 ) -> ApiResult<(StatusCode, Json<VersionDto>)> {
-    admin_only(&ctx)?;
     let trust = Trust {
         publisher_keys: state.cfg.apps.publisher_keys.clone(),
         allow_unsigned: state.cfg.apps.allow_unsigned,

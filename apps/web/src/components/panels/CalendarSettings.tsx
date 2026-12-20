@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { useCan } from "@/lib/access";
 import {
   goToSignIn,
   useCalendarAccounts,
@@ -71,7 +72,7 @@ export function CalendarSettings() {
   const notify = useNotify();
   const [adding, setAdding] = useState<"caldav" | "ics" | null>(null);
   const [editing, setEditing] = useState<CalendarAccount | null>(null);
-  const admin = Boolean(me.data?.user.is_instance_admin);
+  const admin = useCan("connections");
   const providers = data?.providers;
   const notSetUp = (["google", "microsoft"] as const).filter((p) => providers && !providers[p]);
   const signIn = (provider: Provider, account_id?: string) =>

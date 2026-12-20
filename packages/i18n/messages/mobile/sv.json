@@ -5,6 +5,7 @@
     "save": "Spara",
     "back": "Tillbaka",
     "error": "Något gick fel.",
+    "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "offline": "Kan inte nå {host}. Kontrollera din anslutning.",
     "done": "Klar"
   },

@@ -860,6 +860,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRoles"];
+        put?: never;
+        /**
+         * Adds a role of the instance. It cannot allow more than the caller's own role (`403`, field
+         *     `capabilities`, code `role_above_yours`).
+         */
+        post: operations["createRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/roles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces a role of the instance; it applies at once to everyone who has it. The provided roles
+         *     cannot change (`409`, code `provided`), nor can the caller's own.
+         */
+        put: operations["updateRole"];
+        post?: never;
+        /** Deletes a role nobody has and no open invitation gives (`409`, code `in_use`). */
+        delete: operations["deleteRole"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox": {
         parameters: {
             query?: never;
@@ -1238,6 +1279,26 @@ export interface paths {
         put?: never;
         /** Lets a deactivated account sign in again (administrators only). */
         post: operations["reactivateAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Gives an account another role, at once. Refused for one's own account (`self`), for someone who
+         *     may do more than the caller (`above_you`), and for a role that allows more (`role_above_yours`).
+         */
+        put: operations["setAccountRole"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7706,6 +7767,8 @@ export interface components {
          */
         Access: "read" | "manage";
         Account: {
+            /** @description The person asking may change it: not their own account, nor one that may do more than them. */
+            changeable: boolean;
             /** Format: date-time */
             created_at: string;
             /**
@@ -7717,9 +7780,20 @@ export interface components {
             email: string;
             /** Format: uuid */
             id: string;
-            is_instance_admin: boolean;
             /** Format: date-time */
             last_seen_at?: string | null;
+            /**
+             * Format: uuid
+             * @description One of `listRoles`.
+             */
+            role_id: string;
+        };
+        AccountRole: {
+            /**
+             * Format: uuid
+             * @description One of `listRoles` that the caller may give (`givable`).
+             */
+            role_id: string;
         };
         /**
          * @description Which runs to list.
@@ -9469,6 +9543,11 @@ export interface components {
             video: boolean;
             vision: boolean;
         };
+        Capability: {
+            /** @description To run the instance, rather than to use it. */
+            administration: boolean;
+            id: string;
+        };
         /** @description A connection, as the person sees it: never a credential. */
         CardIssuer: {
             /** @description The account's name at the issuer. */
@@ -9938,12 +10017,18 @@ export interface components {
             title: string;
         };
         CreateInvitation: {
+            /**
+             * Format: uuid
+             * @description The role of the account this creates (one of `listRoles` that may be given); needs `people`.
+             *     By default: member, or the inviter's own role when it allows less.
+             */
+            account_role_id?: string | null;
             email: string;
             /** @description `admin`, `member` (default) or `viewer`. */
             role?: string | null;
             /**
              * Format: uuid
-             * @description A shared workspace to join; without it, only instance administrators can invite.
+             * @description A shared workspace to join; without it, the role of who invites needs `people`.
              */
             workspace_id?: string | null;
         };
@@ -11108,6 +11193,11 @@ export interface components {
          */
         InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models";
         Invitation: {
+            /**
+             * Format: uuid
+             * @description The role of the account it creates; only for those who manage people.
+             */
+            account_role_id?: string | null;
             /** Format: date-time */
             created_at: string;
             email: string;
@@ -11834,6 +11924,8 @@ export interface components {
             agent?: components["schemas"]["AgentDto"] | null;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
+            /** @description What their role lets them do on this instance, and spend (ADR-0096). */
+            role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
@@ -12038,6 +12130,20 @@ export interface components {
             routes: components["schemas"]["UseRouteDto"][];
             /** @description `image`, `video`, `music`, `sound` or `speech`. */
             use: string;
+        };
+        /** @description The role of the person of the transaction. */
+        MyRole: components["schemas"]["RoleLimits"] & {
+            capabilities: string[];
+            description: string;
+            /** Format: uuid */
+            id: string;
+            key?: string | null;
+            name: string;
+            /**
+             * Format: int64
+             * @description What they spent and hold in the current period, when their role has a limit for it.
+             */
+            spent_micros?: number | null;
         };
         /** @description Where to read from. */
         NewAgentImportRemote: {
@@ -13375,6 +13481,75 @@ export interface components {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
             keep_new: boolean;
         };
+        Role: components["schemas"]["RoleLimits"] & {
+            capabilities: string[];
+            /**
+             * @description The person asking may change or delete it: a role of the instance, not their own, which
+             *     allows nothing more than theirs.
+             */
+            changeable: boolean;
+            description: string;
+            /** @description The person asking may give it: it allows nothing more than their own. */
+            givable: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description `owner`, `administrator`, `manager`, `member`, `restricted` or `guest` for a role Bragnan
+             *     provides (clients have their names and descriptions in every language); none for a role of
+             *     the instance.
+             */
+            key?: string | null;
+            name: string;
+            /**
+             * Format: int64
+             * @description How many accounts have it.
+             */
+            people: number;
+        };
+        /** @description What a role of the instance is made of. */
+        RoleInput: components["schemas"]["RoleLimitsInput"] & {
+            capabilities: string[];
+            description?: string;
+            name: string;
+        };
+        /** @description What each person with a role may spend and run. Absent: no limit of their role. */
+        RoleLimits: {
+            /**
+             * Format: int64
+             * @description In millionths of the instance's currency, over `period`.
+             */
+            limit_micros?: number | null;
+            /** @description `day`, `week` or `month`. */
+            limit_period: string;
+            /**
+             * Format: int64
+             * @description The most one request may cost, its helpers included, in millionths of the currency.
+             */
+            run_micros?: number | null;
+            /**
+             * Format: int32
+             * @description Requests in progress at once (1 to 50).
+             */
+            runs_at_once?: number | null;
+        };
+        RoleLimitsInput: {
+            /** Format: int64 */
+            limit_micros?: number | null;
+            /** @description `day`, `week` or `month` (default). */
+            limit_period?: string | null;
+            /** Format: int64 */
+            run_micros?: number | null;
+            /** Format: int32 */
+            runs_at_once?: number | null;
+        };
+        Roles: {
+            /** @description Every capability there is, in the order to show them; those to run the instance come first. */
+            capabilities: components["schemas"]["Capability"][];
+            /** @description ISO 4217 code of the limits. */
+            currency: string;
+            /** @description The provided ones first, from the one that allows most, then those of the instance. */
+            roles: components["schemas"]["Role"][];
+        };
         RollbackBody: {
             accepted_permissions?: string[];
         };
@@ -14686,7 +14861,6 @@ export interface components {
             has_password: boolean;
             /** Format: uuid */
             id: string;
-            is_instance_admin: boolean;
             locale: string;
             mfa_enabled: boolean;
             onboarding_done: boolean;
@@ -17373,6 +17547,172 @@ export interface operations {
             };
         };
     };
+    listRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Roles"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Role"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Role"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSandboxSettings: {
         parameters: {
             query?: never;
@@ -18328,6 +18668,55 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAccountRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountRole"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

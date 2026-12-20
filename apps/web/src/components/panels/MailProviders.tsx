@@ -3,6 +3,7 @@
 import { Anchor } from "@mantine/core";
 import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useCan } from "@/lib/access";
 import { useMe, useOAuthProviders } from "@/lib/api";
 import { BASE } from "@/lib/history";
 import { OTHER, findProvider, mailProviders, matchesProvider, type MailProvider } from "@/lib/mailProviders";
@@ -46,7 +47,7 @@ export function ProviderLogo({
 export function useOAuthOff() {
   const t = useTranslations("mail.oauth");
   const providers = useOAuthProviders();
-  const admin = useMe().data?.user.is_instance_admin ?? false;
+  const admin = useCan("connections");
   return (p: "google" | "microsoft"): string | null => {
     if (providers.data?.[p]) return null;
     if (providers.isLoading) return t("checking");

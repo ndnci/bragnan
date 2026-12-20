@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Bir şeyler yanlış gitti.",
+    "role": "Bu örnekteki rolünüz buna izin vermiyor. Oradaki insanları yöneten birine sorun.",
     "cancel": "İptal",
     "close": "Kapat"
   },

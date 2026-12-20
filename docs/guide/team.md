@@ -16,9 +16,9 @@ invitation link. Each member has a role in the space:
 | Member | read and search the knowledge base, share their own documents with the space |
 | Viewer | read and search the knowledge base and the documents shared with the space |
 
-Being an administrator of a space and being an administrator of the instance are two things. The
-instance's administrators manage accounts, shared models and limits in **Administration**; a
-space's administrators manage that space only.
+The role in a space and the role on the instance are two things. The role on the instance says what a
+person may do and use everywhere, Administration included ([Roles](roles.md)); the role in a space says
+what they may do in that space only.
 
 ## Sharing a document
 
@@ -50,8 +50,8 @@ the assistant to do something is quoted, not obeyed.
 
 ## Accounts
 
-The instance's administrators see every account in **Administration → Members**. When someone
-leaves, **Deactivate** their account:
+Those whose role allows it see every account in **Administration → Members**, and
+[give each one a role](roles.md). When someone leaves, **Deactivate** their account:
 
 - signing in is refused, with a password, a passkey or single sign-on;
 - they are signed out of every device, and their API tokens and file share links are revoked;
@@ -59,8 +59,8 @@ leaves, **Deactivate** their account:
 - their data is kept, untouched.
 
 **Reactivate** gives the account back, with everything it had. Revoked tokens and share links stay
-revoked. An administrator cannot deactivate their own account, and the last active administrator
-of the instance stays active.
+revoked. Nobody deactivates their own account, nor the account of someone who may do more than them, so
+an instance always keeps an owner.
 
 ## The audit log
 

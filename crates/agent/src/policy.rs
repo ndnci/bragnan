@@ -2,6 +2,7 @@
 //!
 //! - Unknown tools are refused (the registry is the allow-list).
 //! - Kill switches (the user's agent, or the whole instance) refuse everything.
+//! - What the person's role does not allow is refused, whatever their rules say (ADR-0096).
 //! - A user rule for the tool wins: `deny` blocks, `ask` always asks, `allow` runs without asking
 //!   (except `critical` tools, which ask every time whatever the rules say).
 //! - Without a rule: `low` risk runs, `sensitive` and `critical` ask.
@@ -22,7 +23,7 @@ use uuid::Uuid;
 
 use crate::events;
 use crate::protocol::EventType;
-use crate::tools::{Risk, ToolDef};
+use crate::tools::{Risk, ToolDef, needs};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -137,6 +138,15 @@ pub async fn decide(tx: &mut Tx, scope: Scope, def: &ToolDef) -> Result<Decision
     }
     if def.internal {
         return Ok(Decision::Allow);
+    }
+    if !needs::needs(def.name).is_empty()
+        && let Some(c) = needs::missing(def.name, bragnan_db::capabilities(tx).await?)
+    {
+        return Ok(Decision::Deny(format!(
+            "Your role on this instance does not allow “{}” ({}). An administrator can change it.",
+            def.title,
+            c.as_str()
+        )));
     }
     Ok(effective(active_rule(tx, def.name).await?, def))
 }

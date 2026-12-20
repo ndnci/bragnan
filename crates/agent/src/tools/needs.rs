@@ -1,0 +1,69 @@
+//! What a tool asks of the role of the person (ADR-0096). A tool their role does not allow is not
+//! offered, and the policy refuses it whatever the rules say.
+
+use bragnan_core::access::{Capabilities, Capability};
+
+use Capability::{
+    Automations, Browser, Cards, Code, CodeOnline, Connect, Media, Payments, Publish, Workshop, Write,
+};
+
+/// Every capability `tool` needs; none for one that only reads what is theirs.
+pub fn needs(tool: &str) -> &'static [Capability] {
+    match tool {
+        "remember"
+        | "forget_memory"
+        | "save_person"
+        | "create_task"
+        | "update_task"
+        | "delete_task"
+        | "create_reminder"
+        | "cancel_reminder"
+        | "save_skill"
+        | "improve_skill"
+        | "skill_catalog_install"
+        | "app_catalog_install"
+        | "create_credential"
+        | "confirm_credential"
+        | "calendar_create_event"
+        | "calendar_move_event"
+        | "calendar_delete_event" => &[Write],
+        "app_draft_write" | "app_draft_build" | "app_draft_install" => &[Write, Code],
+        "app_draft_publish" | "skill_publish" => &[Publish],
+        "create_automation" => &[Automations],
+        "create_automation_script" | "update_automation_script" | "test_automation_script" => {
+            &[Automations, Code]
+        }
+        "run_code" | "run_skill_script" => &[Code],
+        "run_code_online" => &[Code, CodeOnline],
+        "workshop_run_online" | "workshop_install" => &[Workshop, CodeOnline],
+        "card_issue" => &[Cards, Payments],
+        "call_api" => &[Connect],
+        "create_image" | "create_video" | "create_audio" => &[Media],
+        _ => match tool.split_once('_').map(|(family, _)| family) {
+            Some("browser") => &[Browser],
+            Some("workshop") => &[Workshop],
+            Some("mail" | "drive" | "api" | "github" | "addresses") => &[Connect],
+            _ => &[],
+        },
+    }
+}
+
+/// The first capability `tool` needs that `has` does not hold.
+pub fn missing(tool: &str, has: Capabilities) -> Option<Capability> {
+    needs(tool).iter().copied().find(|c| !has.has(*c))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_tool_needs_all_of_its_capabilities() {
+        let code: Capabilities = [Code].into_iter().collect();
+        assert_eq!(missing("run_code", code), None);
+        assert_eq!(missing("run_code_online", code), Some(CodeOnline));
+        assert_eq!(missing("browser_open", code), Some(Browser));
+        assert_eq!(missing("read_file", Capabilities::default()), None);
+        assert_eq!(missing("show_in_app", Capabilities::default()), None);
+    }
+}

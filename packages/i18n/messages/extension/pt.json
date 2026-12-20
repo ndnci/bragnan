@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Algo correu mal.",
+    "role": "A sua função nesta instância não permite isso. Pergunte a alguém que gere pessoas lá.",
     "cancel": "Cancelar",
     "close": "Fechar"
   },

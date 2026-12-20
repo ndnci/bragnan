@@ -16,6 +16,7 @@ import * as Sharing from "expo-sharing";
 import * as Speech from "expo-speech";
 import { Platform } from "react-native";
 import type { Session } from "@bragnan/client";
+import { ApiError, type Problem } from "@bragnan/sdk";
 
 export async function startRecording(recorder: AudioRecorder): Promise<boolean> {
   if (!(await requestRecordingPermissionsAsync()).granted) return false;
@@ -93,7 +94,7 @@ export async function upload(session: Session, folderId: string | null): Promise
       headers: { "content-type": "application/octet-stream" },
       body: await file.bytes(),
     });
-    if (!r.ok) throw new Error(`upload ${r.status}`);
+    if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => undefined)) as Partial<Problem>);
     return asset.name;
   } finally {
     if (file.exists) file.delete();

@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {En åtgärd väntar på ditt svar.} other {# åtgärder väntar på ditt svar.}}",
       "see": "Se",
       "dismiss": "Dölj detta meddelande",
-      "label": "Bragnan säger"
+      "label": "Bragnan säger",
+      "noModelAsk": "Jag behöver en modell att tänka med. Be den som driver denna instans att ansluta en."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "En administratör har stängt av möjligheten att välja modell.",
     "modelOffHere": "Ägarna av denna plats har stängt av möjligheten att välja modell för arbete här.",
     "modelLoading": "Laddar modellerna du kan välja…",
-    "connect": "Anslut en modell"
+    "connect": "Anslut en modell",
+    "roleOff": "Din roll tillåter dig inte att be Bragnan om arbete. Fråga någon som hanterar personer på denna instans."
   },
   "panel": {
     "unavailableTitle": "Inte tillgänglig i denna version än",
@@ -273,6 +275,7 @@
       "calendars": "Kalendrar",
       "drives": "Enheter",
       "members": "Medlemmar",
+      "roles": "Roller",
       "audit": "Revisionslogg",
       "addresses": "Mina adresser",
       "domains": "Domäner",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "Dina administratörer blockerade denna färdighet.",
       "not_an_app": "Detta paket är en färdighet, inte en app. Färdigheter installeras från skärmen Färdigheter.",
       "invalid_license": "Välj en licens i listan.",
-      "invalid_currency": "Välj en valuta i listan."
+      "invalid_currency": "Välj en valuta i listan.",
+      "above_you": "Denna person kan göra mer än du: du kan inte ändra deras konto.",
+      "role_above_yours": "Denna roll tillåter mer än din.",
+      "provided": "Denna roll följer med Bragnan och kan inte ändras. Duplicera den.",
+      "in_use": "Någon har denna roll, eller en öppen inbjudan ger den.",
+      "at_once": "Så många förfrågningar som din roll tillåter pågår redan. Vänta tills en avslutas."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -2578,6 +2586,7 @@
         "rate_limited": "för många körningar denna timme",
         "paused": "automatisering pausad",
         "user_disabled": "konto inaktiverat",
+        "role": "din roll tillåter det inte längre",
         "failed": "Bragnans körning misslyckades",
         "not_approved": "program inte godkänt",
         "script_error": "programmet stannade på ett fel",
@@ -3823,7 +3832,9 @@
       "admin": "Bjuder in personer, ger dem roller och ändrar vad som finns i detta utrymme.",
       "member": "Ser och ändrar vad som finns i detta utrymme.",
       "viewer": "Ser vad som finns i detta utrymme men kan inte ändra det."
-    }
+    },
+    "accountRole": "Roll på denna instans",
+    "accountRoleHelp": "Om denna e-post ännu inte har ett konto. Någon som redan har ett behåller sin roll."
   },
   "invite": {
     "title": "Du är inbjuden",
@@ -3855,7 +3866,7 @@
     "menu": "Kontomeny för {name}"
   },
   "admin": {
-    "onlyAdmins": "Endast administratörer kan ändra dessa."
+    "onlyAdmins": "Din roll öppnar inget i Administration. Fråga någon som hanterar personer på denna instans."
   },
   "passkeys": {
     "title": "Passnycklar",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Konton",
-    "intro": "Alla som har ett konto på denna instans. Inaktivera kontot för någon som har slutat: inloggning nekas, de loggas ut överallt, deras API-tokens och delningslänkar slutar fungera, och deras data sparas tills du återaktiverar dem. Du ser aldrig vad de sparar.",
+    "intro": "Alla som har ett konto på denna instans, och deras roll: vad de får göra. Avaktivera kontot för någon som har slutat: inloggning nekas, de loggas ut överallt, deras API-tokens och delningslänkar slutar fungera, och deras data sparas tills du återaktiverar dem. Du ser aldrig vad de behåller.",
     "you": "du",
-    "admin": "Administratör",
-    "adminInfo": "Hanterar vad som gäller för alla på denna instans, i Administration.",
     "active": "Aktiv",
     "activeInfo": "Denna person kan logga in.",
     "deactivated": "Inaktiverad",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "Inaktivera {name}s konto? De loggas ut överallt och kan inte logga in, deras API-tokens och delningslänkar slutar fungera, och inget körs för dem. Deras data sparas: du kan återaktivera kontot senare.",
     "reactivateConfirm": "Låt {name} logga in igen? De hittar allt de hade. Deras gamla API-tokens och delningslänkar förblir återkallade.",
     "reactivated": "{name} kan logga in igen.",
-    "deactivatedDone": "{name}s konto är inaktiverat."
+    "deactivatedDone": "{name}s konto är inaktiverat.",
+    "role": "Roll",
+    "changeRole": "Ändra roll",
+    "changeRoleOf": "Roll för {name}",
+    "changeRoleHelp": "Det gäller omedelbart på alla deras enheter. Vad de behåller förblir deras; vad den nya rollen inte tillåter upphör.",
+    "giveRole": "Ge denna roll",
+    "roleGiven": "{name} har nu rollen {role}.",
+    "sameRole": "Välj en annan roll först.",
+    "notYourRole": "Du kan inte ändra din egen roll.",
+    "aboveYou": "Denna person kan göra mer än du: någon med samma roll eller en högre måste göra det."
   },
   "audit": {
     "title": "Granskningslogg",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Föreslog ett API att ansluta",
       "api_connection_declined": "Avböjde ett föreslaget API",
       "api_connection_updated": "Ändrade ett anslutet API",
-      "api_connection_removed": "Tog bort ett anslutet API"
+      "api_connection_removed": "Tog bort ett anslutet API",
+      "admin_role_created": "Skapade en roll",
+      "admin_role_changed": "Ändrade en roll",
+      "admin_role_deleted": "Tog bort en roll",
+      "admin_user_role_changed": "Gav ett konto en annan roll"
     },
     "areas": {
       "admin": "administration",
@@ -6814,7 +6836,9 @@
       "version": "Version {version}",
       "role": "Roll: {role}",
       "count": "{count, plural, one {# objekt} other {# objekt}}",
-      "person": "Person: {name}"
+      "person": "Person: {name}",
+      "gained": "{count, plural, one {# sak mer tillåten} other {# saker mer tillåtna}}",
+      "lost": "{count, plural, one {# sak inte längre tillåten} other {# saker inte längre tillåtna}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "För kod: skriven av Europeiska unionen, giltig på alla dess språk; det som görs av den förblir öppet.",
       "unlicense": "För kod: vem som helst får göra vad som helst med den, utan att nämna dig."
     }
+  },
+  "roles": {
+    "title": "Roller",
+    "intro": "En roll anger vad en person får göra och använda här, och hur mycket de får spendera. Rollerna som följer med Bragnan förblir som de är: duplicera en för att skriva din egen.",
+    "provided": "Roller som följer med Bragnan",
+    "own": "Roller för denna instans",
+    "noneOwn": "Ingen egen roll ännu. Duplicera den närmaste, eller skriv en från början.",
+    "new": "Ny roll",
+    "edit": "Ändra rollen “{name}”",
+    "view": "Rollen “{name}”",
+    "open": "Öppna",
+    "change": "Ändra",
+    "duplicate": "Duplicera",
+    "copyOf": "{name} (kopia)",
+    "delete": "Ta bort",
+    "deleteAsk": "Ta bort rollen “{name}”?",
+    "deleted": "Rollen “{name}” är borttagen.",
+    "locked": "Följer med Bragnan",
+    "lockedInfo": "Denna roll kan inte ändras eller tas bort. Duplicera den och ändra kopian.",
+    "people": "{count, plural, =0 {Ingen har den} one {# person har den} other {# personer har den}}",
+    "inUse": "Någon har denna roll. Ge dem en annan först.",
+    "yours": "Din roll",
+    "yoursInfo": "Detta är rollen du har. Någon annan måste ändra den.",
+    "aboveYours": "Denna roll tillåter mer än din: du kan läsa den, inte ändra den eller ge den.",
+    "name": "Namn",
+    "namePlaceholder": "Praktikant",
+    "description": "Beskrivning",
+    "descriptionHelp": "Vem det är för. Folk läser det när de väljer en roll, och den som har den läser det också.",
+    "groups": {
+      "administration": "Kör instansen",
+      "use": "Använd Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "Var och en av dessa öppnar sina sektioner i Administration.",
+      "use": "Vad personer med denna roll kan göra för sig själva, och be Bragnan att göra."
+    },
+    "allOn": "Tillåt alla",
+    "allOff": "Tillåt ingen",
+    "notYours": "Din egen roll tillåter inte detta, så du kan inte ge det.",
+    "ownersOnly": "Endast ägarrollen som följer med Bragnan har det.",
+    "limits": "Gränser",
+    "limitsHelp": "De läggs till utgiftsgränserna i Administration: den strängaste räknas. Lämna ett fält tomt för ingen gräns.",
+    "period": "Över",
+    "periods": {
+      "day": "En dag",
+      "week": "En vecka",
+      "month": "En månad"
+    },
+    "amount": "Högst ({currency})",
+    "perRequest": "För en begäran ({currency})",
+    "perRequestHelp": "Med hjälparnas arbete.",
+    "atOnce": "Begäranden samtidigt",
+    "atOnceHelp": "Från 1 till 50. Nästa avvisas tills en avslutas.",
+    "limitLine": {
+      "day": "{amount} per dag",
+      "week": "{amount} per vecka",
+      "month": "{amount} per månad",
+      "request": "{amount} för en begäran",
+      "atOnce": "{count, plural, one {# begäran samtidigt} other {# begäranden samtidigt}}"
+    },
+    "noLimits": "Ingen gräns",
+    "create": "Skapa rollen",
+    "save": "Spara",
+    "created": "Rollen “{name}” är redo att ges.",
+    "saved": "Rollen “{name}” är ändrad, för alla som har den.",
+    "names": {
+      "owner": "Ägare",
+      "administrator": "Administratör",
+      "manager": "Chef",
+      "member": "Medlem",
+      "restricted": "Begränsad medlem",
+      "guest": "Gäst",
+      "custom": "en roll i denna instans"
+    },
+    "descriptions": {
+      "owner": "Allt, och den enda rollen som kan göra ägare. Det finns alltid minst en.",
+      "administrator": "Kör instansen: personer, modeller, gränser, anslutningar och servern. Kan inte ändra en ägare.",
+      "manager": "Tar hand om personer och utgifter, och läser granskningsloggen. Rör inte servern eller modellerna.",
+      "member": "Använder allt Bragnan kan göra för dem. Inget av Administration.",
+      "restricted": "Frågar Bragnan och behåller filer, uppgifter och minnen. Ingen kod, ingen webbläsare, inga anslutna konton, inga betalningar.",
+      "guest": "Läser bara det som delas med dem, och hanterar sitt eget konto."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Ägare",
+        "help": "Gör någon till ägare, och ändra eller avaktivera en ägares konto. Endast ägarrollen har det."
+      },
+      "people": {
+        "name": "Personer",
+        "help": "Bjud in någon, ge en roll, avaktivera ett konto och återaktivera det."
+      },
+      "roles": {
+        "name": "Roller",
+        "help": "Skriva, ändra och ta bort roller för denna instans, aldrig med mer än vad den egna rollen tillåter."
+      },
+      "audit": {
+        "name": "Granskningslogg",
+        "help": "Läsa vem som gjorde vad och när. Den visar aldrig vad folk skriver eller behåller."
+      },
+      "models": {
+        "name": "Modeller",
+        "help": "Modellerna som delas med alla, modellerna på denna server, rösterna, minnessökning och vem som får välja en modell."
+      },
+      "limits": {
+        "name": "Utgifter",
+        "help": "Sätta utgiftsgränser för någon, priserna och valutan, och se vad alla använde."
+      },
+      "features": {
+        "name": "Vad Bragnan får göra",
+        "help": "Öppna eller stänga vad kodsandlådan får göra, webbplatserna den når och stoppa alla assistenter på en gång."
+      },
+      "apps": {
+        "name": "Appar",
+        "help": "Vilka appar alla kan installera, katalogerna de kommer från och granskningen av vad folk publicerar."
+      },
+      "connections": {
+        "name": "Anslutna tjänster",
+        "help": "Tjänsterna som folk loggar in på, chattapparna, GitHub-appen, utgående e-post, domäner och adresser."
+      },
+      "server": {
+        "name": "Server",
+        "help": "Lagring, retention, nätverk, enkel inloggning, uppdateringar, säkerhetskopior och serverns hälsa."
+      },
+      "ask": {
+        "name": "Ge Bragnan arbete",
+        "help": "Skicka förfrågningar till Bragnan, här, på telefonen, i chattar och från andra program."
+      },
+      "write": {
+        "name": "Lägga till och ändra saker",
+        "help": "Lägga till, ändra och ta bort sina filer, uppgifter, händelser, minnen, lösenord, färdigheter och utrymmen. Utan det kan de bara läsa."
+      },
+      "automations": {
+        "name": "Automatiseringar",
+        "help": "Skapa automatiseringar och låt arbete köras av sig själv."
+      },
+      "code": {
+        "name": "Köra kod",
+        "help": "Låt Bragnan skriva program och köra dem i sandlådan, avskuren från internet."
+      },
+      "code_online": {
+        "name": "Kod på internet",
+        "help": "Låt dessa program nå internet, på webbplatserna som instansen tillåter."
+      },
+      "workshop": {
+        "name": "Verkstad",
+        "help": "Ha en Linux-verkstad där Bragnan installerar programvara och kör långa arbeten."
+      },
+      "browser": {
+        "name": "Webbläsare",
+        "help": "Låt Bragnan öppna webbplatser, läsa dem och agera på dem."
+      },
+      "media": {
+        "name": "Bilder, videor och ljud",
+        "help": "Låt Bragnan skapa bilder, videor, musik och ljud, vilket ofta kostar mer än text."
+      },
+      "connect": {
+        "name": "Ansluta konton",
+        "help": "Ansluta deras e-post, kalendrar, enheter, chattar, GitHub, API:er och MCP-servrar."
+      },
+      "own_models": {
+        "name": "Egna modeller",
+        "help": "Ansluta sina egna modelltjänster med egna nycklar."
+      },
+      "publish": {
+        "name": "Publicera",
+        "help": "Erbjuda en app eller en färdighet till alla på denna instans."
+      },
+      "api": {
+        "name": "API-tokens",
+        "help": "Låt andra program använda Bragnan i deras namn."
+      },
+      "share_links": {
+        "name": "Dela länkar",
+        "help": "Ge en fil till personer utan konto med en länk."
+      },
+      "cards": {
+        "name": "Betalningskort",
+        "help": "Ansluta en korttjänst och låta Bragnan begära engångskort."
+      },
+      "payments": {
+        "name": "Betalningar",
+        "help": "Låt Bragnan betala, inom de gränser de sätter."
+      }
+    },
+    "mine": {
+      "title": "Din roll här",
+      "intro": "Vad du får göra på denna instans. Någon som hanterar personer kan ge dig en annan.",
+      "may": "Du får",
+      "mayNot": "Du får inte",
+      "nothing": "Läs bara det som delas med dig.",
+      "spent": "{spent} av {limit} används"
+    },
+    "notice": {
+      "title": "Din roll inkluderar inte detta",
+      "body": "“{capability}” är inte en del av din roll, {role}. Du kan titta på vad som finns här, men inte lägga till. Fråga någon som hanterar personer i denna instans.",
+      "admin": "Din roll öppnar inte denna del av Administrationen."
+    },
+    "refused": "Din roll tillåter inte detta: {capability}. Fråga någon som hanterar personer i denna instans."
   }
 }

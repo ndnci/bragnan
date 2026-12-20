@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Något gick fel.",
+    "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "cancel": "Avbryt",
     "close": "Stäng"
   },

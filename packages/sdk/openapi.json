@@ -2846,6 +2846,205 @@
         }
       }
     },
+    "/api/v1/admin/roles": {
+      "get": {
+        "tags": [
+          "roles"
+        ],
+        "operationId": "listRoles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roles"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Adds a role of the instance. It cannot allow more than the caller's own role (`403`, field\n`capabilities`, code `role_above_yours`).",
+        "operationId": "createRole",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/roles/{id}": {
+      "put": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Replaces a role of the instance; it applies at once to everyone who has it. The provided roles\ncannot change (`409`, code `provided`), nor can the caller's own.",
+        "operationId": "updateRole",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Role"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Deletes a role nobody has and no open invitation gives (`409`, code `in_use`).",
+        "operationId": "deleteRole",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox": {
       "get": {
         "tags": [
@@ -4002,6 +4201,74 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}/role": {
+      "put": {
+        "tags": [
+          "roles"
+        ],
+        "summary": "Gives an account another role, at once. Refused for one's own account (`self`), for someone who\nmay do more than the caller (`above_you`), and for a role that allows more (`role_above_yours`).",
+        "operationId": "setAccountRole",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountRole"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -25408,10 +25675,15 @@
           "id",
           "email",
           "display_name",
-          "is_instance_admin",
-          "created_at"
+          "role_id",
+          "created_at",
+          "changeable"
         ],
         "properties": {
+          "changeable": {
+            "type": "boolean",
+            "description": "The person asking may change it: not their own account, nor one that may do more than them."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -25434,15 +25706,30 @@
             "type": "string",
             "format": "uuid"
           },
-          "is_instance_admin": {
-            "type": "boolean"
-          },
           "last_seen_at": {
             "type": [
               "string",
               "null"
             ],
             "format": "date-time"
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `listRoles`."
+          }
+        }
+      },
+      "AccountRole": {
+        "type": "object",
+        "required": [
+          "role_id"
+        ],
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `listRoles` that the caller may give (`givable`)."
           }
         }
       },
@@ -30860,6 +31147,22 @@
           }
         }
       },
+      "Capability": {
+        "type": "object",
+        "required": [
+          "id",
+          "administration"
+        ],
+        "properties": {
+          "administration": {
+            "type": "boolean",
+            "description": "To run the instance, rather than to use it."
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
       "CardIssuer": {
         "type": "object",
         "description": "A connection, as the person sees it: never a credential.",
@@ -32222,6 +32525,14 @@
           "email"
         ],
         "properties": {
+          "account_role_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The role of the account this creates (one of `listRoles` that may be given); needs `people`.\nBy default: member, or the inviter's own role when it allows less."
+          },
           "email": {
             "type": "string"
           },
@@ -32238,7 +32549,7 @@
               "null"
             ],
             "format": "uuid",
-            "description": "A shared workspace to join; without it, only instance administrators can invite."
+            "description": "A shared workspace to join; without it, the role of who invites needs `people`."
           }
         }
       },
@@ -35809,6 +36120,14 @@
           "created_at"
         ],
         "properties": {
+          "account_role_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The role of the account it creates; only for those who manage people."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -37999,6 +38318,7 @@
         "type": "object",
         "required": [
           "user",
+          "role",
           "workspaces",
           "instance_halted"
         ],
@@ -38016,6 +38336,10 @@
           "instance_halted": {
             "type": "boolean",
             "description": "An administrator paused every agent on this instance."
+          },
+          "role": {
+            "$ref": "#/components/schemas/MyRole",
+            "description": "What their role lets them do on this instance, and spend (ADR-0096)."
           },
           "user": {
             "$ref": "#/components/schemas/UserDto"
@@ -38594,6 +38918,55 @@
             "description": "`image`, `video`, `music`, `sound` or `speech`."
           }
         }
+      },
+      "MyRole": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RoleLimits"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "description",
+              "capabilities"
+            ],
+            "properties": {
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "spent_micros": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64",
+                "description": "What they spent and hold in the current period, when their role has a limit for it."
+              }
+            }
+          }
+        ],
+        "description": "The role of the person of the transaction."
       },
       "NewAgentImportRemote": {
         "type": "object",
@@ -42617,6 +42990,190 @@
           }
         }
       },
+      "Role": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RoleLimits"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "description",
+              "capabilities",
+              "people",
+              "givable",
+              "changeable"
+            ],
+            "properties": {
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "changeable": {
+                "type": "boolean",
+                "description": "The person asking may change or delete it: a role of the instance, not their own, which\nallows nothing more than theirs."
+              },
+              "description": {
+                "type": "string"
+              },
+              "givable": {
+                "type": "boolean",
+                "description": "The person asking may give it: it allows nothing more than their own."
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`owner`, `administrator`, `manager`, `member`, `restricted` or `guest` for a role Bragnan\nprovides (clients have their names and descriptions in every language); none for a role of\nthe instance."
+              },
+              "name": {
+                "type": "string"
+              },
+              "people": {
+                "type": "integer",
+                "format": "int64",
+                "description": "How many accounts have it."
+              }
+            }
+          }
+        ]
+      },
+      "RoleInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RoleLimitsInput"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "capabilities"
+            ],
+            "properties": {
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "description": "What a role of the instance is made of."
+      },
+      "RoleLimits": {
+        "type": "object",
+        "description": "What each person with a role may spend and run. Absent: no limit of their role.",
+        "required": [
+          "limit_period"
+        ],
+        "properties": {
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "In millionths of the instance's currency, over `period`."
+          },
+          "limit_period": {
+            "type": "string",
+            "description": "`day`, `week` or `month`."
+          },
+          "run_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most one request may cost, its helpers included, in millionths of the currency."
+          },
+          "runs_at_once": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Requests in progress at once (1 to 50)."
+          }
+        }
+      },
+      "RoleLimitsInput": {
+        "type": "object",
+        "properties": {
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "limit_period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`day`, `week` or `month` (default)."
+          },
+          "run_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "runs_at_once": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Roles": {
+        "type": "object",
+        "required": [
+          "roles",
+          "capabilities",
+          "currency"
+        ],
+        "properties": {
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Capability"
+            },
+            "description": "Every capability there is, in the order to show them; those to run the instance come first."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of the limits."
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "description": "The provided ones first, from the one that allows most, then those of the instance."
+          }
+        }
+      },
       "RollbackBody": {
         "type": "object",
         "properties": {
@@ -46492,7 +47049,6 @@
           "locale",
           "theme",
           "timezone",
-          "is_instance_admin",
           "mfa_enabled",
           "has_password",
           "onboarding_done",
@@ -46516,9 +47072,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "is_instance_admin": {
-            "type": "boolean"
           },
           "locale": {
             "type": "string"

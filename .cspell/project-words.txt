@@ -635,3 +635,10 @@ skia
 sparkline
 Topo
 usvg
+functiondef
+givable
+nspname
+proname
+pronamespace
+prosrc
+schemaname

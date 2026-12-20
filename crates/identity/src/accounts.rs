@@ -1,11 +1,12 @@
-//! The accounts of the instance and its audit log, for its administrators (ADR-0073).
+//! The accounts of the instance and its audit log (ADR-0073), for those whose role has the `people`
+//! and `audit` capabilities (ADR-0096).
 //!
-//! An administrator sees who has an account and whether they can sign in, deactivates and
-//! reactivates them, and reads what happened; never what a person keeps (memory, files, vault,
-//! mail, chats). Both go through `SECURITY DEFINER` functions and a policy that check
-//! `app_is_instance_admin()` in the database.
+//! They see who has an account, its role and whether it can sign in, deactivate and reactivate it,
+//! and read what happened; never what a person keeps (memory, files, vault, mail, chats). Both go
+//! through `SECURITY DEFINER` functions and a policy that ask `app_can()` in the database.
 
-use bragnan_core::{Error, ErrorKind};
+use bragnan_core::Error;
+use bragnan_core::access::Capability;
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -17,7 +18,8 @@ pub struct Account {
     pub id: Uuid,
     pub email: String,
     pub display_name: String,
-    pub is_instance_admin: bool,
+    /// One of `listRoles`.
+    pub role_id: Uuid,
     /// When it was deactivated; none while it can sign in.
     #[serde(with = "time::serde::rfc3339::option")]
     pub disabled_at: Option<OffsetDateTime>,
@@ -25,6 +27,8 @@ pub struct Account {
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
     pub last_seen_at: Option<OffsetDateTime>,
+    /// The person asking may change it: not their own account, nor one that may do more than them.
+    pub changeable: bool,
 }
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Account>, Error> {
@@ -42,21 +46,7 @@ pub async fn set_active(tx: &mut Tx, scope: Scope, user: Uuid, active: bool) -> 
         .bind(active)
         .fetch_one(&mut **tx)
         .await
-        .map_err(|e| {
-            if let sqlx::Error::Database(d) = &e {
-                match (d.code().as_deref(), d.message()) {
-                    (Some("P0002"), _) => return Error::not_found(),
-                    (Some("22023"), m) if m.contains("own account") => {
-                        return Error::field("user_id", "self");
-                    }
-                    (Some("22023"), m) if m.contains("last administrator") => {
-                        return Error::field("user_id", "last_admin");
-                    }
-                    _ => {}
-                }
-            }
-            db_err(e)
-        })?;
+        .map_err(crate::roles::refused)?;
     audit(
         tx,
         AuditEntry {
@@ -77,6 +67,11 @@ pub async fn set_active(tx: &mut Tx, scope: Scope, user: Uuid, active: bool) -> 
         },
     )
     .await?;
+    get(tx, user).await
+}
+
+/// One account, as [`list`] shows it.
+pub async fn get(tx: &mut Tx, user: Uuid) -> Result<Account, Error> {
     list(tx)
         .await?
         .into_iter()
@@ -143,8 +138,10 @@ pub const DETAIL_KEYS: &[&str] = &[
     "days",
     "format",
     "from",
+    "gained",
     "internet",
     "kind",
+    "lost",
     "mode",
     "outcome",
     "provider",
@@ -198,17 +195,10 @@ pub struct AuditPage {
     pub next: Option<i64>,
 }
 
-/// A page of the tenant's audit log, newest first (instance administrators only).
+/// A page of the tenant's audit log, newest first (`audit` capability).
 pub async fn audit_page(tx: &mut Tx, f: &AuditFilter) -> Result<AuditPage, Error> {
-    let admin: bool = sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    if !admin {
-        return Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only the instance's administrators read the audit log.",
-        ));
+    if !bragnan_db::can(tx, Capability::Audit).await? {
+        return Err(Capability::Audit.refusal());
     }
     if let Some(o) = &f.outcome
         && !matches!(o.as_str(), "success" | "failure" | "denied")
@@ -279,10 +269,10 @@ pub async fn audit_page(tx: &mut Tx, f: &AuditFilter) -> Result<AuditPage, Error
     Ok(AuditPage { entries, next })
 }
 
-/// The actions present in the log, for the filter (instance administrators only).
+/// The actions present in the log, for the filter (`audit` capability).
 pub async fn audit_actions(tx: &mut Tx) -> Result<Vec<String>, Error> {
     sqlx::query_scalar(
-        "SELECT DISTINCT action FROM audit_log WHERE tenant_id = app_tenant() AND app_is_instance_admin()
+        "SELECT DISTINCT action FROM audit_log WHERE tenant_id = app_tenant() AND app_can('audit')
          ORDER BY action LIMIT 500",
     )
     .fetch_all(&mut **tx)

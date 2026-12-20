@@ -639,21 +639,12 @@ pub async fn shared(State(state): State<AppState>, Path(token): Path<String>) ->
 
 // ── Storage backends (instance administrators) ──────────────────────────────
 
-fn require_admin(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 #[utoipa::path(get, operation_id = "listStorageBackends", path = "/api/v1/admin/storage", tag = "files",
     responses((status = 200, body = [Backend]), (status = 403, body = Problem)))]
 pub async fn list_backends(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<Vec<Backend>>> {
-    require_admin(&ctx)?;
     backends::ensure_local(state.db.system(), ctx.tenant_id).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = backends::list(&mut tx).await?;
@@ -668,7 +659,6 @@ pub async fn create_backend(
     Authed(ctx): Authed,
     Json(req): Json<NewS3>,
 ) -> ApiResult<(StatusCode, Json<Backend>)> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let b = backends::create_s3(&mut tx, &state.envelope, ctx.tenant_id, &req).await?;
     audit(&mut tx, ctx.scope(), "storage.create", "storage_backend", b.id).await?;
@@ -684,7 +674,6 @@ pub async fn test_backend(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Backend>> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     backends::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -704,7 +693,6 @@ pub async fn activate_backend(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Backend>> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let b = backends::activate(&mut tx, id).await?;
     audit(&mut tx, ctx.scope(), "storage.activate", "storage_backend", id).await?;
@@ -719,7 +707,6 @@ pub async fn delete_backend(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     backends::delete(&mut tx, id).await?;
     audit(&mut tx, ctx.scope(), "storage.delete", "storage_backend", id).await?;
@@ -736,7 +723,6 @@ pub async fn list_migrations(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<Vec<Migration>>> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = migrate::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
@@ -751,7 +737,6 @@ pub async fn preview_migration(
     Authed(ctx): Authed,
     Json(req): Json<MigrationRequest>,
 ) -> ApiResult<Json<MigrationPreview>> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let p = migrate::preview(&mut tx, &req).await?;
     tx.commit().await.map_err(db_err)?;
@@ -766,7 +751,6 @@ pub async fn start_migration(
     Authed(ctx): Authed,
     Json(req): Json<MigrationRequest>,
 ) -> ApiResult<(StatusCode, Json<Migration>)> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let m = migrate::start(&mut tx, &req).await?;
     audit(
@@ -810,7 +794,6 @@ pub async fn act_on_migration(
     Path(id): Path<Uuid>,
     Json(req): Json<MigrationActionRequest>,
 ) -> ApiResult<Json<Migration>> {
-    require_admin(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let (m, action) = match req.action {
         MigrationAction::Switch => (migrate::switch(&mut tx, id).await, "storage.migration_switch"),

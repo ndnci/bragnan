@@ -62,14 +62,6 @@ pub struct OutgoingEmailInput {
     pub from_name: Option<String>,
 }
 
-fn admin(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 async fn view(state: &AppState, ctx: &AuthContext) -> Result<OutgoingEmail, Error> {
     let account = state.outgoing.describe(state.db.system()).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -96,7 +88,6 @@ pub async fn get_outgoing(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<OutgoingEmail>> {
-    admin(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
@@ -110,7 +101,6 @@ pub async fn put_outgoing(
     Authed(ctx): Authed,
     Json(body): Json<OutgoingEmailInput>,
 ) -> ApiResult<Json<OutgoingEmail>> {
-    admin(&ctx)?;
     limit(&state, &ctx)?;
     let new = New {
         server: Server {
@@ -141,7 +131,6 @@ pub async fn delete_outgoing(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<OutgoingEmail>> {
-    admin(&ctx)?;
     state.outgoing.editable()?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     outgoing::clear(&mut tx, ctx.scope()).await?;
@@ -165,7 +154,6 @@ pub async fn test_outgoing(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<OutgoingEmailTest>> {
-    admin(&ctx)?;
     limit(&state, &ctx)?;
     let account = state
         .outgoing

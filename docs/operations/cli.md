@@ -39,8 +39,9 @@ Installing a release is done by changing `BRAGNAN_VERSION` and pulling the image
 | Command | What it does |
 |---|---|
 | `bragnan admin reset-two-factor --email E` | Turns two-step sign-in off for someone who lost their authenticator and recovery codes. |
+| `bragnan admin give-role --email E --role R` | Gives an account one of the [roles](../guide/roles.md) that come with Bragnan (`owner`, `administrator`, `manager`, `member`, `restricted`, `guest`): the way back in when no owner can sign in. |
 | `bragnan token list --email E` | The API tokens that still work for an account (name, first characters, access, expiry, last use). |
-| `bragnan token create --email E --name N [--access read\|full] [--days 30]` | Creates a token for an **administrator** account and shows it once, for scripts such as `bragnan app submit`. Other people create their own tokens in Settings. Like every API token it acts as the person and never with administrator powers. |
+| `bragnan token create --email E --name N [--access read\|full] [--days 30]` | Creates a token for an account that runs the instance and shows it once, for scripts such as `bragnan app submit`. Other people create their own tokens in Settings. Like every API token it acts as the person and never with administrator powers. |
 | `bragnan token revoke --email E <id>` | Revokes a token, for example one that leaked. |
 
 Tokens created or revoked here are recorded in the audit log as done from the command line.

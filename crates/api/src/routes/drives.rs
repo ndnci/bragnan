@@ -17,6 +17,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_drives::store::{self, Drive, NewS3, NewWebDav, Share};
@@ -90,7 +91,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
                 available: reason.is_none(),
                 setting: reason
                     .as_ref()
-                    .filter(|_| ctx.is_instance_admin)
+                    .filter(|_| ctx.can(Capability::Connections))
                     .and_then(|_| setting(kind))
                     .map(str::to_owned),
                 reason,
@@ -130,7 +131,7 @@ pub async fn add_webdav(
     Authed(ctx): Authed,
     Json(n): Json<NewWebDav>,
 ) -> ApiResult<(StatusCode, Json<Drive>)> {
-    let url = store::check_webdav(&n, ctx.is_instance_admin)?;
+    let url = store::check_webdav(&n, ctx.can(Capability::Connections))?;
     super::oauth::limit(&state, ctx.user_id)?;
     try_first(
         bragnan_drives::webdav::WebDav::connect(&url, n.username.trim(), &n.password, n.allow_private).await,
@@ -153,7 +154,7 @@ pub async fn add_s3(
     Authed(ctx): Authed,
     Json(n): Json<NewS3>,
 ) -> ApiResult<(StatusCode, Json<Drive>)> {
-    store::check_s3(&n, ctx.is_instance_admin)?;
+    store::check_s3(&n, ctx.can(Capability::Connections))?;
     super::oauth::limit(&state, ctx.user_id)?;
     let remote = bragnan_drives::s3::S3::connect(
         bragnan_drives::s3::Config {
@@ -634,7 +635,7 @@ pub async fn set_shares(
 ) -> ApiResult<Json<Vec<Share>>> {
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
-    let s = store::set_shares(&mut tx, scope, ctx.is_instance_admin, id, &b.shares).await?;
+    let s = store::set_shares(&mut tx, scope, ctx.can(Capability::Connections), id, &b.shares).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(s))
 }

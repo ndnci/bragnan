@@ -7,6 +7,7 @@ use axum::{
 };
 use bragnan_agent::providers::{self, NewProvider, ProviderRow, ProviderUpdate};
 use bragnan_core::Error;
+use bragnan_core::access::Capability;
 use bragnan_core::error::ErrorKind;
 use bragnan_oauth::connections::Connection;
 use bragnan_providers::{ModelInfo, ProviderConfig, ProviderKind, catalog};
@@ -238,17 +239,10 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
     }
 }
 
-async fn admin(tx: &mut bragnan_db::Tx) -> Result<bool, Error> {
-    bragnan_db::sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(bragnan_db::db_err)
-}
-
 #[utoipa::path(get, operation_id = "listProviders", path = "/api/v1/providers", tag = "providers", responses((status = 200, body = Vec<ProviderDto>)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<ProviderDto>>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let is_admin = admin(&mut tx).await?;
+    let is_admin = bragnan_db::can(&mut tx, Capability::Models).await?;
     let mut rows = providers::list(&mut tx).await?;
     // Put aside while the part that runs them is not installed, or nothing is.
     rows.retain(|p| p.enabled || !p.built_in());
@@ -400,7 +394,7 @@ pub async fn create(
         providers::store_models(&mut tx, row.id, &models).await?;
         row = providers::get(&mut tx, row.id).await?;
     }
-    let is_admin = admin(&mut tx).await?;
+    let is_admin = bragnan_db::can(&mut tx, Capability::Models).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok((StatusCode::CREATED, Json(dto(row, is_admin, None))))
 }
@@ -471,7 +465,7 @@ pub async fn update(
         providers::store_models(&mut tx, id, &models).await?;
         row = providers::get(&mut tx, id).await?;
     }
-    let is_admin = admin(&mut tx).await?;
+    let is_admin = bragnan_db::can(&mut tx, Capability::Models).await?;
     let connection = match row.oauth_connection_id {
         Some(id) => Some(bragnan_oauth::connections::get(&mut tx, id).await?),
         None => None,

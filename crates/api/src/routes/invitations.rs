@@ -6,6 +6,7 @@ use axum::{
     http::StatusCode,
 };
 use axum_extra::extract::cookie::CookieJar;
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::invitations::{self, NewAccount, Role};
 use serde::{Deserialize, Serialize};
@@ -32,6 +33,8 @@ pub struct InvitationDto {
     pub workspace_name: Option<String>,
     /// `admin`, `member` or `viewer` in the workspace.
     pub role: String,
+    /// The role of the account it creates; only for those who manage people.
+    pub account_role_id: Option<Uuid>,
     pub invited_by_name: Option<String>,
     #[schema(value_type = String, format = DateTime)]
     pub expires_at: String,
@@ -47,6 +50,7 @@ impl From<invitations::Invitation> for InvitationDto {
             workspace_id: i.workspace_id,
             workspace_name: i.workspace_name,
             role: i.role,
+            account_role_id: i.account_role_id,
             invited_by_name: i.invited_by_name,
             expires_at: rfc3339(i.expires_at),
             created_at: rfc3339(i.created_at),
@@ -58,12 +62,16 @@ impl From<invitations::Invitation> for InvitationDto {
 #[schema(as = CreateInvitation)]
 pub struct CreateRequest {
     pub email: String,
-    /// A shared workspace to join; without it, only instance administrators can invite.
+    /// A shared workspace to join; without it, the role of who invites needs `people`.
     #[serde(default)]
     pub workspace_id: Option<Uuid>,
     /// `admin`, `member` (default) or `viewer`.
     #[serde(default)]
     pub role: Option<String>,
+    /// The role of the account this creates (one of `listRoles` that may be given); needs `people`.
+    /// By default: member, or the inviter's own role when it allows less.
+    #[serde(default)]
+    pub account_role_id: Option<Uuid>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -92,10 +100,11 @@ pub async fn create(
     let new = invitations::create(
         &mut tx,
         ctx.scope(),
-        ctx.is_instance_admin,
+        ctx.can(Capability::People),
         &req.email,
         req.workspace_id,
         role,
+        req.account_role_id,
     )
     .await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;

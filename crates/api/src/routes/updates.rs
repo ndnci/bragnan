@@ -66,14 +66,6 @@ pub struct UpdatesDto {
     pub releases: Vec<ReleaseDto>,
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 /// The releases offered now, from the last verified manifest.
 pub(crate) async fn offered(state: &AppState) -> Result<Vec<ReleaseDto>, Error> {
     // Releases found before checks were turned off are not offered any more.
@@ -113,8 +105,7 @@ pub(crate) async fn check_soon(state: &AppState) -> Result<(), Error> {
 
 #[utoipa::path(get, operation_id = "getUpdates", path = "/api/v1/admin/updates", tag = "health",
     responses((status = 200, body = UpdatesDto), (status = 403, body = Problem)))]
-pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<UpdatesDto>> {
-    admin_only(&ctx)?;
+pub async fn status(State(state): State<AppState>, _: Authed) -> ApiResult<Json<UpdatesDto>> {
     Ok(Json(view(&state).await?))
 }
 
@@ -151,7 +142,6 @@ pub async fn set_checks(
     Authed(ctx): Authed,
     Json(req): Json<ChecksRequest>,
 ) -> ApiResult<Json<UpdatesDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     sqlx::query("SELECT set_update_checks($1)")
         .bind(req.on)
@@ -185,8 +175,7 @@ pub async fn set_checks(
 #[utoipa::path(post, operation_id = "checkUpdates", path = "/api/v1/admin/updates/check", tag = "health",
     responses((status = 202, description = "A check is queued; read the result with getUpdates"),
               (status = 403, body = Problem), (status = 409, body = Problem)))]
-pub async fn check_now(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
-    admin_only(&ctx)?;
+pub async fn check_now(State(state): State<AppState>, _: Authed) -> ApiResult<StatusCode> {
     if state.cfg.updates.is_none() {
         return Err(Error::new(bragnan_core::ErrorKind::Conflict, "Update checks are not set up.").into());
     }

@@ -26,7 +26,7 @@ export function Header() {
   const current = useCurrentWorkspace();
   const label = useWorkspaceLabel();
   if (!me) return null;
-  const places = menuFor(me.user);
+  const places = menuFor(me.role);
 
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
