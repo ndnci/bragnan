@@ -368,6 +368,11 @@ pub const UNITS: &[Unit] = &[
         &[field("value", "BRAGNAN_MCP_PRIVATE", Kind::List)],
     ),
     alone(
+        "private_apis",
+        Group::Network,
+        &[field("value", "BRAGNAN_API_PRIVATE", Kind::List)],
+    ),
+    alone(
         "private_vaults",
         Group::Network,
         &[field("value", "BRAGNAN_VAULT_IMPORT_PRIVATE", Kind::List)],

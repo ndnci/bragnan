@@ -108,6 +108,7 @@ pub const CATALOG: &[Setting] = &[
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
     setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
+    setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
     setting("workspace_model_choice", "people", "modelChoice.workspace.title", "A shared space's owners and administrators: whether people may choose a model per message for work in that space, and which models (off by default).", SCREEN),

@@ -32,6 +32,7 @@ const TOKEN_FORBIDDEN: &[&str] = &[
     "/me/tokens",
     "/me/invitations",
     "/vault",
+    "/apis",
     "/mcp/servers",
     "/oauth",
     "/mail/accounts/oauth",

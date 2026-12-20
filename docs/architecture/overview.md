@@ -115,6 +115,7 @@ limits.
 | `crates/mail` | IMAP and SMTP accounts (password or XOAUTH2), message parsing, authenticated commands by email |
 | `crates/channels` | Telegram and WhatsApp APIs, chat links |
 | `crates/mcp` | MCP client (Streamable HTTP, and stdio through code sandbox sessions), tool validation, connected servers |
+| `crates/apis` | Web APIs people connect (ADR-0089): ready-made services, OpenAPI documents and GraphQL schemas, calls signed with a key of the vault, proposals |
 | `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs and the browser) and the client the agent's `run_code` and browser tools use |
 | `services/browser` | The browser driver started in the sandbox: Chromium through Playwright, JSON-RPC on its standard streams (ADR-0028) |
 | `services/voice` | The voice service: whisper.cpp and Piper behind a small Node server, with the pinned model catalog (ADR-0031) |

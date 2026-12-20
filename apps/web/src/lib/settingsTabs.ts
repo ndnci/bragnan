@@ -1,4 +1,5 @@
 import {
+  IconApi,
   IconAt,
   IconApps,
   IconBell,
@@ -127,6 +128,7 @@ export const settingsTabs: SettingsTab[] = [
   { id: "addresses", panel: "account", group: "links", icon: IconAt, search: ["addresses.mine"] },
   { id: "chats", panel: "account", group: "links", icon: IconMessageCircle, search: ["chats"] },
   { id: "connections", panel: "account", group: "links", icon: IconLink, search: ["oauth"] },
+  { id: "apis", panel: "account", group: "links", icon: IconApi, search: ["apis"] },
   { id: "mcp", panel: "account", group: "links", icon: IconPlugConnected, search: ["mcp"] },
   { id: "storage", panel: "account", group: "links", icon: IconDatabase, search: ["files.usage"] },
   { id: "drives", panel: "account", group: "links", icon: IconCloud, search: ["drives"] },
@@ -245,6 +247,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.network",
       "options.units.private_mail",
       "options.units.private_calendars",
+      "options.units.private_apis",
       "options.units.private_mcp",
       "options.units.private_vaults",
       "options.units.private_ssh",

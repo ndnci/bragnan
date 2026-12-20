@@ -46,7 +46,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Sign-in (hours), paired devices (days) | `BRAGNAN_SESSION_TTL_HOURS`, `BRAGNAN_DEVICE_TTL_DAYS` |
 | Requests per minute | `BRAGNAN_API_RATE_LIMIT` |
 | Contact for browser notifications | `BRAGNAN_PUSH_CONTACT` |
-| Servers on your network | `BRAGNAN_MAIL_PRIVATE_HOSTS`, `BRAGNAN_CALENDAR_PRIVATE`, `BRAGNAN_MCP_PRIVATE`, `BRAGNAN_VAULT_IMPORT_PRIVATE`, `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS` |
+| Servers on your network | `BRAGNAN_MAIL_PRIVATE_HOSTS`, `BRAGNAN_CALENDAR_PRIVATE`, `BRAGNAN_MCP_PRIVATE`, `BRAGNAN_API_PRIVATE`, `BRAGNAN_VAULT_IMPORT_PRIVATE`, `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS` |
 | App catalogs, trusted publishers | `BRAGNAN_APP_REGISTRIES`, `BRAGNAN_APP_PUBLISHER_KEYS` |
 | New attempts (0 to 10), going on with another provider (`on` or `off`) | `BRAGNAN_MODEL_RETRIES`, `BRAGNAN_MODEL_FAILOVER` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |

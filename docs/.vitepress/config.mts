@@ -47,6 +47,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },
         { text: "Calendars", link: "/guide/calendars" },
         { text: "GitHub", link: "/guide/github" },
+        { text: "Connect an API", link: "/guide/apis" },
         { text: "Bragnan for a team", link: "/guide/team" },
       ],
     },

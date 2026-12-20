@@ -138,6 +138,9 @@ pub struct Config {
     /// Origins (`scheme://host:port`) on private networks that MCP servers people add may use,
     /// also over HTTP (`BRAGNAN_MCP_PRIVATE`, comma-separated). Other servers must be public HTTPS.
     pub mcp_private: Vec<String>,
+    /// Origins on private networks whose API people may connect, also over HTTP
+    /// (`BRAGNAN_API_PRIVATE`, comma-separated): Home Assistant on the same network, for example.
+    pub api_private: Vec<String>,
     /// Origins (`scheme://host:port`) on private networks that calendar accounts (CalDAV servers,
     /// ICS links) may use, also over HTTP (`BRAGNAN_CALENDAR_PRIVATE`, comma-separated). Other
     /// addresses must be public HTTPS (ADR-0071).
@@ -705,6 +708,7 @@ impl Config {
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
         let import_ssh_private_hosts = host_ports_from(&get, "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS")?;
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
+        let api_private = origins_from(&get, "BRAGNAN_API_PRIVATE")?;
         let calendar_private = origins_from(&get, "BRAGNAN_CALENDAR_PRIVATE")?;
         let calendar_google_api = api_url_from(
             &get,
@@ -892,6 +896,7 @@ impl Config {
             mail_private_hosts,
             import_ssh_private_hosts,
             mcp_private,
+            api_private,
             calendar_private,
             calendar_google_api,
             calendar_graph_api,

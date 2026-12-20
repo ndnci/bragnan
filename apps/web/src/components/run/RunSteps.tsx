@@ -4,6 +4,7 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
 import {
   IconAlertTriangle,
+  IconApi,
   IconApps,
   IconBrain,
   IconBulb,
@@ -82,6 +83,7 @@ const ACTIONS: Record<ToolGroup | "installed" | "helper", Icon> = {
   code: IconCode,
   github: IconBrandGithub,
   apps: IconApps,
+  apis: IconApi,
   installed: IconPuzzle,
   helper: IconUsers,
 };

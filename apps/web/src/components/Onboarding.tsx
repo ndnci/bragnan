@@ -20,6 +20,7 @@ const STEPS: { id: string; advanced?: boolean; admin?: boolean }[] = [
   { id: "budgets", advanced: true },
   { id: "permissions", advanced: true },
   { id: "connections", advanced: true },
+  { id: "apis", advanced: true },
   { id: "mcp", advanced: true },
   { id: "email", advanced: true },
   { id: "storage", advanced: true },

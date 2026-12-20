@@ -68,6 +68,7 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "browser_close",
     "call_api",
   ],
+  apis: ["api_list", "api_search", "api_read", "api_write", "api_connect", "api_update", "api_remove"],
   creation: ["create_image", "create_video", "create_audio"],
   automations: [
     "list_automations",

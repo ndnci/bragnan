@@ -2,6 +2,7 @@
 
 import { Alert, Button } from "@mantine/core";
 import {
+  IconApi,
   IconApps,
   IconArrowsExchange,
   IconBellRinging,
@@ -58,6 +59,7 @@ const ICONS: Record<string, Icon> = {
   push_contact: IconBellRinging,
   private_mail: IconMail,
   private_calendars: IconCalendar,
+  private_apis: IconApi,
   private_mcp: IconPlugConnected,
   private_vaults: IconVault,
   private_ssh: IconServer,

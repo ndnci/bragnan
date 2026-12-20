@@ -215,6 +215,11 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::github::unlink_draft),
         )
         .route("/apps/drafts/{id}/github/push", post(routes::github::push_draft))
+        .route("/apis/services", get(routes::apis::ready_made))
+        .route("/apis/{id}/decline", post(routes::apis::decline))
+        .route("/apis/{id}/approve", post(routes::apis::approve))
+        .route("/apis/{id}/check", post(routes::apis::check))
+        .route("/apis/{id}/operations", get(routes::apis::operations))
         .route("/mcp/servers", get(routes::mcp::list).post(routes::mcp::create))
         .route(
             "/mcp/servers/{id}",
@@ -948,6 +953,12 @@ pub fn router(state: AppState) -> Router {
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
+        // An OpenAPI document given as a file can come with these.
+        .route("/apis", get(routes::apis::list).post(routes::apis::create))
+        .route(
+            "/apis/{id}",
+            axum::routing::patch(routes::apis::update).delete(routes::apis::delete),
+        )
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
         .route("/voice/transcribe", post(routes::voice::transcribe))

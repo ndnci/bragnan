@@ -15,6 +15,7 @@ name = "bragnan-api"
 path = "src/main.rs"
 
 [dependencies]
+bragnan-apis.workspace = true
 bragnan-apps.workspace = true
 url.workspace = true
 semver.workspace = true
@@ -76,6 +77,7 @@ jsonschema.workspace = true
 sha2.workspace = true
 futures-util.workspace = true
 bragnan-cards = { workspace = true, features = ["testing"] }
+bragnan-apis = { workspace = true, features = ["testing"] }
 bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-apps = { workspace = true, features = ["fake-registry"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }

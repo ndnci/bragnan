@@ -196,7 +196,7 @@ a file from your Files (a CV, a scan) after you approve that file for that site,
 it ran; **Make it an app** turns one you want to keep into an app.
 ([Code sandbox and browser](../operations/sandbox.md))
 
-## Apps, skills and MCP
+## Apps, skills, APIs and MCP
 
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
   and you see them before you install it. The agent can also write apps for you in JavaScript,
@@ -207,6 +207,10 @@ it ran; **Make it an app** turns one you want to keep into an app.
   installed from the catalog, where you can share yours. Skills that come from elsewhere wait for your
   review, and a skill's script runs only in the sandbox, after you approve each run.
   ([Skills](../apps/skills.md))
+- **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
+  Assistant…), any other is connected by its address and its document. The key stays in your vault, the
+  assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
+  documentation and propose the connection to you. ([Connect an API](apis.md))
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
   ([MCP servers](../operations/mcp.md))
 

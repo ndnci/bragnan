@@ -64,6 +64,7 @@ BYSETPOS
 BYWEEKNO
 BYYEARDAY
 caddytls
+calcom
 caldav
 calendarlist
 calname
@@ -107,6 +108,7 @@ DBUILD
 DCMAKE
 debuginfo
 decryptable
+deepl
 deeplinks
 Deepseek
 defaultdict
@@ -131,6 +133,7 @@ eddsa
 efgh
 Efmt
 EICAR
+Emby
 ERRCODE
 etik
 evals
@@ -152,6 +155,7 @@ FEMI
 fffd
 fflush
 filechooser
+firstname
 flate
 Flocalhost
 Foauth
@@ -198,6 +202,7 @@ hexdigit
 Hinnant
 HNSW
 holi
+homeassistant
 hostable
 hosters
 Hostinger
@@ -208,12 +213,14 @@ httpdate
 huggingface
 ical
 iconbtn
+icontains
 idlen
 IHDR
 ikmail
 imageops
 imapmail
 imappro
+immich
 inlinebuttons
 inrel
 INSTREAM
@@ -228,6 +235,7 @@ italiaonline
 iurl
 Jalr
 JBSWY
+jellyfin
 jsqr
 Jxpf
 Kiritimati
@@ -238,6 +246,7 @@ Kokoro
 lahf
 Lanczos
 laposte
+lastname
 lastpass
 lavfi
 ldflags
@@ -248,6 +257,7 @@ libgomp
 libonnxruntime
 Libri
 LIMACTL
+linkding
 listdir
 listrow
 LocalAI
@@ -265,6 +275,7 @@ memsize
 messageformat
 Meteo
 MILTERD
+miniflux
 minilm
 MKCOL
 mmin
@@ -272,6 +283,7 @@ MMYY
 modalhead
 Monzo
 mountinfo
+mpim
 MPLBACKEND
 MPLCONFIGDIR
 MPLE
@@ -283,6 +295,7 @@ multiarch
 multiget
 multistatus
 mynotes
+mynotion
 MZXW
 navicon
 navitem
@@ -317,6 +330,7 @@ octocat
 officedocument
 ollama
 ondemand
+onecall
 onedrive
 oneline
 onepassword
@@ -333,12 +347,14 @@ otpauth
 pacman
 pannable
 Perc
+perpage
 PGBIN
 pgcrypto
 pgdata
 PGHOST
 PGPASSWORD
 pgvector
+pipedrive
 plainto
 plpgsql
 posteo
@@ -365,6 +381,7 @@ qwen
 Radicale
 rdate
 rdates
+readwise
 readyz
 REALBASE
 redir
@@ -466,12 +483,14 @@ tuta
 Tuta
 Tutanota
 tutanota
+typeform
 tzdb
 Ulimits
 Unconfigured
 unionpay
 Unlicense
 unrun
+unstar
 unstub
 upserts
 urandom
@@ -483,6 +502,7 @@ vcalendar
 vcard
 vevent
 vevents
+vikunja
 Virgilio
 virgilio
 Vixie

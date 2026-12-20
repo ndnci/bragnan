@@ -3984,6 +3984,86 @@ export function useDeleteChatLink() {
   );
 }
 
+// Web APIs (ADR-0089)
+
+export type ApiConnection = Schemas["ApiConnection"];
+export type ApiService = Schemas["ApiService"];
+export type ApiSetup = Schemas["ApiSetup"];
+export type ApiSetupInput = Schemas["ApiSetupInput"];
+export type ApiAuth = Schemas["ApiAuth"];
+export type ApiKeyInput = Schemas["ApiKeyInput"];
+export type ApiOperation = Schemas["ApiOperation"];
+
+const apisKey = ["apis"] as const;
+
+export function useApiConnections() {
+  return useQuery({ queryKey: [...apisKey, "list"], queryFn: () => unwrap(api.GET("/api/v1/apis")) });
+}
+
+/** The ready-made services: they change with Bragnan only. */
+export function useApiServices() {
+  return useQuery({
+    queryKey: ["api-services"],
+    queryFn: () => unwrap(api.GET("/api/v1/apis/services")),
+    staleTime: Infinity,
+  });
+}
+
+export function useApiOperations(id: string, q: string) {
+  return useQuery({
+    queryKey: [...apisKey, id, "operations", q],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/apis/{id}/operations", { params: { path: { id }, query: q ? { q } : {} } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** A key typed for an API becomes an item of the vault, so the vault is read again too. */
+function useApisMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: vaultKeys.all });
+      return qc.invalidateQueries({ queryKey: apisKey });
+    },
+  });
+}
+
+export function useCreateApiConnection() {
+  return useApisMutation((body: Schemas["ApiConnectionInput"]) => unwrap(api.POST("/api/v1/apis", { body })));
+}
+
+export function useUpdateApiConnection() {
+  return useApisMutation((b: { id: string; body: Schemas["ApiConnectionUpdate"] }) =>
+    unwrap(api.PATCH("/api/v1/apis/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useApproveApiConnection() {
+  return useApisMutation((b: { id: string; body: Schemas["ApiApproval"] }) =>
+    unwrap(api.POST("/api/v1/apis/{id}/approve", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useDeclineApiConnection() {
+  return useApisMutation((id: string) =>
+    unwrap(api.POST("/api/v1/apis/{id}/decline", { params: { path: { id } } })),
+  );
+}
+
+export function useCheckApiConnection() {
+  return useApisMutation((id: string) =>
+    unwrap(api.POST("/api/v1/apis/{id}/check", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteApiConnection() {
+  return useApisMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/apis/{id}", { params: { path: { id } } })),
+  );
+}
+
 // MCP servers (C-003)
 
 export type McpServers = Schemas["McpServers"];

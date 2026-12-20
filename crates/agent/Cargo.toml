@@ -16,6 +16,7 @@ local-embeddings = ["bragnan-memory/local-embeddings"]
 
 [dependencies]
 bragnan-core.workspace = true
+bragnan-apis.workspace = true
 bragnan-apps.workspace = true
 bragnan-mail.workspace = true
 bragnan-calendar.workspace = true
@@ -67,6 +68,7 @@ rusqlite.workspace = true
 bragnan-cards = { workspace = true, features = ["testing"] }
 bragnan-drives = { workspace = true, features = ["testing"] }
 bragnan-github = { workspace = true, features = ["testing"] }
+bragnan-apis = { workspace = true, features = ["testing"] }
 bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
