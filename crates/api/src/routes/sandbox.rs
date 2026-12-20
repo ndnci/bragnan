@@ -43,12 +43,17 @@ pub struct Capabilities {
     /// The app build image, when the controller has one configured: downloaded when apps in Rust
     /// are turned on, removed when they are turned off.
     pub build_image: Option<BuildImage>,
+    /// The workshop's image, when the controller has one configured and gVisor to run it: downloaded
+    /// when the workshop is turned on, removed when it is turned off.
+    pub workshop_image: Option<BuildImage>,
+    /// The package registries installations in workshops reach.
+    pub registries: Vec<String>,
     /// The sites runs with network may reach, as the controller allows them
     /// (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow.
     pub sites: Vec<String>,
 }
 
-/// Where the sandbox's app build image stands.
+/// Where an image of the sandbox pulled on demand stands.
 #[derive(Serialize, ToSchema)]
 #[schema(as = SandboxBuildImage)]
 pub struct BuildImage {
@@ -56,6 +61,21 @@ pub struct BuildImage {
     pub state: String,
     /// Why the last download or removal failed, as the container engine said.
     pub error: Option<String>,
+}
+
+impl From<bragnan_sandbox::images::ImageStatus> for BuildImage {
+    fn from(b: bragnan_sandbox::images::ImageStatus) -> Self {
+        Self {
+            state: match b.state {
+                ImageState::Absent => "absent",
+                ImageState::Downloading => "downloading",
+                ImageState::Ready => "ready",
+                ImageState::Failed => "failed",
+            }
+            .into(),
+            error: b.error,
+        }
+    }
 }
 
 /// The code sandbox for administrators: whether it is set up, what its controller can do (absent
@@ -110,16 +130,9 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         network: h.network,
         browser: h.browser,
         builds: h.builds,
-        build_image: h.build_image.map(|b| BuildImage {
-            state: match b.state {
-                ImageState::Absent => "absent",
-                ImageState::Downloading => "downloading",
-                ImageState::Ready => "ready",
-                ImageState::Failed => "failed",
-            }
-            .into(),
-            error: b.error,
-        }),
+        build_image: h.build_image.map(BuildImage::from),
+        workshop_image: h.workshop_image.map(BuildImage::from),
+        registries: h.registries,
         sites: h.sites,
     });
     Ok(SandboxDto {
@@ -154,12 +167,16 @@ pub async fn set_features(
         internet = req.internet,
         browser = req.browser,
         app_builds = req.app_builds,
+        workshop = req.workshop,
         "code sandbox features changed"
     );
-    // The sandbox downloads or removes its app build image now rather than at the next hour.
+    // The sandbox downloads or removes its images now rather than at the next hour.
     let second = time::OffsetDateTime::now_utc().unix_timestamp();
     let job = bragnan_queue::NewJob::new("default", features::BUILD_IMAGE_KIND, serde_json::json!({}))
-        .idempotency_key(format!("sandbox.build_image:{}:{second}", req.app_builds))
+        .idempotency_key(format!(
+            "sandbox.build_image:{}:{}:{second}",
+            req.app_builds, req.workshop
+        ))
         .priority(5)
         .max_attempts(1);
     state.queue.enqueue(job).await?;
