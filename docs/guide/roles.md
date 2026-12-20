@@ -1,7 +1,7 @@
 # Roles: what each person may do
 
 Every account on your instance has a role. It says what the person may do and use, and how much they may
-spend. You find yours in **My Bragnan → General → Your role here**.
+spend. You find yours in **My Bragnan → Profile → Your role here**.
 
 ## The roles that come with Bragnan
 
