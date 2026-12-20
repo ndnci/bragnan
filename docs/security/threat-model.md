@@ -52,6 +52,8 @@ zero-knowledge.
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
    code sandbox, with the credentials the person gave them (ADR-0027).
+   Web APIs people connect are called with a key of their vault, and what they answer reaches the
+   model (ADR-0089).
 9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
    server's authorization server with a code; Bragnan then holds tokens for that person's
    accounts there (ADR-0024).
@@ -167,6 +169,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   never the text of the answer. A public address must use HTTPS.
 - MCP server addresses people add go through the same guard: public HTTPS only, unless an
   administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
+- So do the web APIs people connect, the addresses of their documents and those that exchange a key
+  for a token; private origins are in `BRAGNAN_API_PRIVATE` (ADR-0089). A call never leaves the address
+  of its connection, and no redirect is followed.
 - Addresses an MCP server announces for its sign-in (metadata, authorization, token,
   registration and revocation endpoints) are held to the same rule as the server (ADR-0024).
 - Code in the sandbox reaches the network only when an administrator names destinations
@@ -449,6 +454,32 @@ error result, another person's server, a read-only token, a foreign origin, a ba
 unsupported version, the kill switch; for programs: no sandbox, a reserved variable, a program
 that stops, network without the instance's switch, sealed values never returned, requests from
 the program refused, and containers removed.
+
+### An API used against the person who connected it
+
+A page the assistant reads tells it to send data to an API, to delete everything there, or to move a
+connection to an address that collects keys. An API repeats the key it received in its answer, or its
+document is written to mislead the assistant.
+
+- The key stays in the vault. It is opened for one call, sent to the connection's own address only, and
+  every form of it is removed from what comes back; the assistant, Activity and the logs never hold it
+  (ADR-0089).
+- Whether a call reads or changes is worked out from the method and, for GraphQL, from the document
+  itself. Changes are closed until the person opens them for that connection, then ask first; deleting
+  asks every time.
+- The assistant cannot connect, move or open an API: these are proposals the person approves on screen,
+  where every address that would receive the key is shown. A key has to be chosen again as soon as it
+  would go to another scheme, host or port, the address that exchanges tokens included.
+- Documents, schemas and answers are bounded in size, reach the model framed as data and count as
+  outside content for the rest of the request.
+
+**Residual:** a person who approves a misleading address gives it their key. Reading sends what the
+assistant writes in a path, a query or a search to an API the person already trusts.
+
+**Tested** (`crates/apis` unit tests, `crates/agent/tests/apis.rs`, `crates/api/tests/apis.rs`): a refused
+key is not saved; the key is absent from answers, the database and the audit log; paths that leave the
+address; headers set by hand; mutations hidden beside a query; closed changes; another person's
+connection; proposals used, checked or approved without a key; a change of port or of token address.
 
 ### Stolen platform token
 

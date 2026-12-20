@@ -4023,6 +4023,413 @@
         }
       }
     },
+    "/api/v1/apis": {
+      "get": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "listApiConnections",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApiConnection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "createApiConnection",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiConnectionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConnection"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/services": {
+      "get": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "listApiServices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApiService"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}": {
+      "delete": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "deleteApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "updateApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiConnectionUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConnection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}/approve": {
+      "post": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "approveApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiApproval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConnection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}/check": {
+      "post": {
+        "tags": [
+          "apis"
+        ],
+        "summary": "Tries the key again and reads the API's document again. A failure is shown on the connection,\nwhich keeps what it knew.",
+        "operationId": "checkApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConnection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}/decline": {
+      "post": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "declineApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}/operations": {
+      "get": {
+        "tags": [
+          "apis"
+        ],
+        "operationId": "listApiOperations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "A few words; all of them without it.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiOperations"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/approvals": {
       "get": {
         "tags": [
@@ -25783,6 +26190,712 @@
           }
         }
       },
+      "ApiApproval": {
+        "type": "object",
+        "properties": {
+          "allow_changes": {
+            "type": "boolean",
+            "description": "The person's decision, whatever the assistant asked."
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiKeyInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The key to use: an item of the vault, or one typed here. Not needed for an open API, nor\nfor a change that sends it nowhere new."
+          }
+        }
+      },
+      "ApiAsks": {
+        "type": "string",
+        "description": "What a person types to complete the address.",
+        "enum": [
+          "nothing",
+          "domain",
+          "address"
+        ]
+      },
+      "ApiAuth": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "An open API: no key at all.",
+            "required": [
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "none"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "`Authorization: Bearer <key>`.",
+            "required": [
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "bearer"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "`Authorization: Basic <username:password>`, from a login of the vault.",
+            "required": [
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "basic"
+                ]
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What the user name is for this API: `email`, `email_token`, `user_name` or `any` for a\nready-made service (the screen says it in the person's language), else a few words."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A header of its own, with an optional word before the key.",
+            "required": [
+              "name",
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "header"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A query parameter; `username`: the one that carries the user name, for an API that wants two\nkeys (a login of the vault holds both).",
+            "required": [
+              "name",
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "query"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "OAuth 2 client credentials: a login of the vault (client id and secret) is exchanged at\n`token_url` for a short-lived token, kept in memory only.",
+            "required": [
+              "token_url",
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "oauth2"
+                ]
+              },
+              "scopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "token_url": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "description": "How an API is signed in to. Nothing here is secret: the key is an item of the vault."
+      },
+      "ApiConnection": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "key_missing",
+          "allow_changes",
+          "enabled",
+          "status",
+          "source",
+          "operations",
+          "created_at"
+        ],
+        "properties": {
+          "allow_changes": {
+            "type": "boolean",
+            "description": "The assistant may also create, change and delete things there."
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiKeyItem",
+                "description": "The item of the vault that holds the key."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_missing": {
+            "type": "boolean",
+            "description": "A key is needed and there is none (its item was deleted or is no longer shared)."
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "proposal": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiProposal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "setup": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiSetup",
+                "description": "What is in use; null while a first proposal waits."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "description": "How the assistant names it."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the operations came from: `none`, `document`, `schema`, `listed` or `written`."
+          },
+          "source_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the document could not be read; `cut` when it was too long to keep whole."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure."
+          }
+        }
+      },
+      "ApiConnectionInput": {
+        "type": "object",
+        "required": [
+          "setup"
+        ],
+        "properties": {
+          "allow_changes": {
+            "type": "boolean"
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiKeyInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty: the service's name, or the title of its document."
+          },
+          "secret_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "An item of the vault: a login or an API key."
+          },
+          "setup": {
+            "$ref": "#/components/schemas/ApiSetupInput"
+          }
+        }
+      },
+      "ApiConnectionUpdate": {
+        "type": "object",
+        "properties": {
+          "allow_changes": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiKeyInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Another item of the vault; tried before it is kept."
+          },
+          "setup": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiSetupInput",
+                "description": "Another address or another way to sign in; tried before it is kept."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ApiKeyInput": {
+        "type": "object",
+        "description": "A key typed here: saved in the person's vault, then used from there.",
+        "required": [
+          "secret"
+        ],
+        "properties": {
+          "secret": {
+            "type": "string"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For an API signed in to with a user name and a password."
+          }
+        }
+      },
+      "ApiKeyItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiKind": {
+        "type": "string",
+        "enum": [
+          "rest",
+          "graphql"
+        ]
+      },
+      "ApiOperation": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "summary",
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`rest`, `query`, `mutation` or `type`."
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiOperations": {
+        "type": "object",
+        "required": [
+          "operations",
+          "total"
+        ],
+        "properties": {
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiOperation"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Everything that matches, beyond what is listed."
+          }
+        }
+      },
+      "ApiProposal": {
+        "type": "object",
+        "required": [
+          "setup",
+          "reason",
+          "allow_changes",
+          "operations",
+          "new_host"
+        ],
+        "properties": {
+          "allow_changes": {
+            "type": "boolean",
+            "description": "It also asks to change things there."
+          },
+          "new_host": {
+            "type": "boolean",
+            "description": "The key would go somewhere it does not go today: it has to be chosen again."
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiOperation"
+            },
+            "description": "Operations the assistant read in the documentation."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why, in the assistant's words."
+          },
+          "setup": {
+            "$ref": "#/components/schemas/ApiSetup"
+          }
+        }
+      },
+      "ApiService": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "category",
+          "auth",
+          "asks",
+          "base_url",
+          "choices",
+          "docs_url"
+        ],
+        "properties": {
+          "asks": {
+            "$ref": "#/components/schemas/ApiAsks",
+            "description": "What the person types to complete the address."
+          },
+          "auth": {
+            "$ref": "#/components/schemas/ApiAuth"
+          },
+          "base_url": {
+            "type": "string",
+            "description": "The address, with `{domain}` or `{address}` for that part."
+          },
+          "category": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The only names it can take (a region), when there are few."
+          },
+          "default_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The usual address of a service people may also host themselves."
+          },
+          "docs_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "key_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where to make a key."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ApiKind"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiSetup": {
+        "type": "object",
+        "description": "Where an API is and how it is signed in to.",
+        "required": [
+          "kind",
+          "base_url",
+          "key_hosts",
+          "auth",
+          "headers"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the person typed to complete its address."
+          },
+          "auth": {
+            "$ref": "#/components/schemas/ApiAuth"
+          },
+          "base_url": {
+            "type": "string"
+          },
+          "docs_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "key_hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The hosts that receive the key (with their port when it is not the usual one)."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ApiKind"
+          },
+          "openapi_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The ready-made service, when it is one."
+          }
+        }
+      },
+      "ApiSetupInput": {
+        "type": "object",
+        "description": "Where an API is, as a person describes it.",
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "auth": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiAuth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "base_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty: the address its document gives."
+          },
+          "docs_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The OpenAPI document itself (JSON or YAML), instead of its address."
+          },
+          "headers": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "openapi_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A ready-made service: only `address` is read then."
+          }
+        }
+      },
       "ApiToken": {
         "type": "object",
         "required": [
@@ -45137,6 +46250,10 @@
     {
       "name": "chats",
       "description": "Telegram and WhatsApp: linking chats, and the webhooks those services call"
+    },
+    {
+      "name": "apis",
+      "description": "The web APIs the assistant uses (REST, GraphQL), with keys from the vault"
     },
     {
       "name": "mcp",

@@ -145,6 +145,13 @@ pub struct Resolved {
 }
 
 impl Resolved {
+    /// The fields of an item just opened for a use the person set up (an API connection, ADR-0089).
+    pub fn opened(id: Uuid, kind: SecretKind, plain: &str) -> Result<Self, Error> {
+        let fields =
+            serde_json::from_str(plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;
+        Ok(Self { id, kind, fields })
+    }
+
     pub fn field(&self, key: &str) -> Option<&str> {
         self.fields.get(key).and_then(Value::as_str)
     }
@@ -247,18 +254,13 @@ pub async fn resolve(
         .ok_or_else(refused)?;
     // Read from its password manager now when the item comes from one (ADR-0048).
     let plain = crate::sources::reveal(tx, env, scope, secret_id, &format!("broker:{tool}")).await?;
-    let fields: Map<String, Value> =
-        serde_json::from_str(&plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;
+    let resolved = Resolved::opened(secret_id, kind, &plain)?;
     sqlx::query("UPDATE secret_grants SET used_at = now(), uses = uses + 1 WHERE id = $1")
         .bind(grant_id)
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-    Ok(Resolved {
-        id: secret_id,
-        kind,
-        fields,
-    })
+    Ok(resolved)
 }
 
 /// Revokes every handle of a run (called when it ends).

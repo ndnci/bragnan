@@ -1,0 +1,584 @@
+//! The connections of a person (row-level security: their own only), and what each API can do.
+//!
+//! What the assistant proposes is kept apart (`proposal`) and used by nothing until the person
+//! approves it on screen: an address, a way to sign in, or the right to change things.
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_vault::store::SecretKind;
+use bragnan_vault::{Envelope, broker, items};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use sqlx::types::Json;
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+use crate::http::Key;
+use crate::services::{ListedOperation, search_words};
+use crate::{Operation, Setup};
+
+/// Connections one person can have.
+pub const MAX_CONNECTIONS: i64 = 50;
+
+/// What the assistant proposes.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Proposal {
+    pub setup: Setup,
+    /// Why, in the assistant's words.
+    pub reason: String,
+    /// It also asks to change things there.
+    #[serde(default)]
+    pub allow_changes: bool,
+    /// Operations it read in the API's documentation, when there is no document to import.
+    #[serde(default)]
+    pub operations: Vec<ListedOperation>,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct Connection {
+    pub id: Uuid,
+    pub name: String,
+    pub slug: String,
+    /// `None`: proposed by the assistant, never approved.
+    pub setup: Option<Json<Setup>>,
+    pub secret_id: Option<Uuid>,
+    pub allow_changes: bool,
+    pub enabled: bool,
+    pub proposal: Option<Json<Proposal>>,
+    pub status: String,
+    pub source: String,
+    pub source_status: Option<String>,
+    pub checked_at: Option<OffsetDateTime>,
+    pub last_used_at: Option<OffsetDateTime>,
+    pub created_at: OffsetDateTime,
+    /// Operations known.
+    pub operations: i64,
+}
+
+const COLUMNS: &str = "id, name, slug, setup, secret_id, allow_changes, enabled, proposal, status, source,
+     source_status, checked_at, last_used_at, created_at,
+     (SELECT count(*) FROM api_operations o WHERE o.connection_id = api_connections.id AND o.kind <> 'type') AS operations";
+
+pub fn clean_name(name: &str) -> Result<String, Error> {
+    let name = name.trim();
+    if name.is_empty() || name.chars().count() > 80 || name.chars().any(char::is_control) {
+        return Err(Error::field("name", "invalid"));
+    }
+    Ok(name.to_owned())
+}
+
+/// Lowercase letters and digits of the name, for the assistant's calls.
+fn slug_of(name: &str) -> String {
+    let slug: String = name
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .take(16)
+        .map(|c| c.to_ascii_lowercase())
+        .collect();
+    if slug.is_empty() { "api".into() } else { slug }
+}
+
+fn entry(
+    scope: Scope,
+    actor: &'static str,
+    action: &'static str,
+    id: Uuid,
+    metadata: serde_json::Value,
+) -> AuditEntry<'static> {
+    AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: actor,
+        actor_id: Some(scope.user_id),
+        target_type: Some("api_connection"),
+        target_id: Some(id.to_string()),
+        metadata,
+        ..AuditEntry::new(action, "success")
+    }
+}
+
+pub async fn list(tx: &mut Tx) -> Result<Vec<Connection>, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM api_connections ORDER BY (proposal IS NULL), lower(name), created_at"
+    )))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Connection, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM api_connections WHERE id = $1"
+    )))
+    .bind(id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)
+}
+
+/// By the name the assistant uses.
+pub async fn by_slug(tx: &mut Tx, slug: &str) -> Result<Option<Connection>, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM api_connections WHERE slug = $1"
+    )))
+    .bind(slug)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+async fn next_slug(tx: &mut Tx, name: &str) -> Result<String, Error> {
+    let taken: Vec<String> = sqlx::query_scalar("SELECT slug FROM api_connections")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if taken.len() as i64 >= MAX_CONNECTIONS {
+        return Err(Error::field("name", "too_many"));
+    }
+    let base = slug_of(name);
+    let mut slug = base.clone();
+    let mut n = 2;
+    while taken.contains(&slug) {
+        let suffix = n.to_string();
+        slug = format!("{}{suffix}", &base[..base.len().min(16 - suffix.len())]);
+        n += 1;
+    }
+    Ok(slug)
+}
+
+/// The item of the vault a connection may use: the person's own or shared with them, a login or an
+/// API key, not expired.
+pub async fn usable_item(tx: &mut Tx, id: Uuid, login: bool) -> Result<items::Item, Error> {
+    let item = items::get(tx, id)
+        .await
+        .map_err(|_| Error::field("secret_id", "unknown"))?;
+    match SecretKind::parse(&item.meta.kind) {
+        Some(SecretKind::Login) => {}
+        Some(SecretKind::ApiKey) if !login => {}
+        Some(SecretKind::ApiKey) => return Err(Error::field("secret_id", "login_needed")),
+        _ => return Err(Error::field("secret_id", "invalid")),
+    }
+    if item
+        .meta
+        .expires_at
+        .is_some_and(|e| e <= OffsetDateTime::now_utc())
+    {
+        return Err(Error::field("secret_id", "expired"));
+    }
+    Ok(item)
+}
+
+/// Opens the key of a connection for one use (audited in the vault).
+pub async fn key(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    secret_id: Uuid,
+    login: bool,
+    reason: &str,
+) -> Result<Key, Error> {
+    let item = usable_item(tx, secret_id, login).await?;
+    let kind = SecretKind::parse(&item.meta.kind).ok_or_else(Error::not_found)?;
+    let plain = bragnan_vault::sources::reveal(tx, env, scope, secret_id, reason).await?;
+    let resolved = broker::Resolved::opened(secret_id, kind, &plain)?;
+    Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
+}
+
+/// A connection the person made, checked.
+pub struct New<'a> {
+    pub name: &'a str,
+    pub setup: &'a Setup,
+    pub secret_id: Option<Uuid>,
+    pub allow_changes: bool,
+}
+
+pub async fn create(tx: &mut Tx, scope: Scope, new: New<'_>) -> Result<Connection, Error> {
+    let name = clean_name(new.name)?;
+    let slug = next_slug(tx, &name).await?;
+    let id = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO api_connections (id, tenant_id, user_id, name, slug, setup, secret_id, allow_changes)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(Json(new.setup))
+    .bind(new.secret_id)
+    .bind(new.allow_changes)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "user",
+            "api.connection.added",
+            id,
+            json!({ "name": name, "allow_changes": new.allow_changes }),
+        ),
+    )
+    .await?;
+    get(tx, id).await
+}
+
+/// Keeps a connection the assistant proposes. Nothing is contacted before the person approves it.
+pub async fn propose(
+    tx: &mut Tx,
+    scope: Scope,
+    name: &str,
+    proposal: &Proposal,
+) -> Result<Connection, Error> {
+    let name = clean_name(name)?;
+    let slug = next_slug(tx, &name).await?;
+    let id = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO api_connections (id, tenant_id, user_id, name, slug, proposal, status)
+         VALUES ($1, $2, $3, $4, $5, $6, 'proposed')",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(Json(proposal))
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "agent",
+            "api.connection.proposed",
+            id,
+            json!({ "name": name }),
+        ),
+    )
+    .await?;
+    get(tx, id).await
+}
+
+/// Keeps a change the assistant proposes to a connection in use, which goes on as it is.
+pub async fn propose_change(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    proposal: &Proposal,
+) -> Result<Connection, Error> {
+    let n = sqlx::query("UPDATE api_connections SET proposal = $2, updated_at = now() WHERE id = $1")
+        .bind(id)
+        .bind(Json(proposal))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        entry(
+            scope,
+            "agent",
+            "api.connection.proposed",
+            id,
+            json!({ "change": true }),
+        ),
+    )
+    .await?;
+    get(tx, id).await
+}
+
+/// The person refuses a proposal: a connection never approved goes away, one in use stays as it is.
+pub async fn decline(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let current = get(tx, id).await?;
+    if current.proposal.is_none() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "There is nothing to decide on this connection.",
+        ));
+    }
+    let sql = if current.setup.is_none() {
+        "DELETE FROM api_connections WHERE id = $1"
+    } else {
+        "UPDATE api_connections SET proposal = NULL, updated_at = now() WHERE id = $1"
+    };
+    sqlx::query(sql)
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "user",
+            "api.connection.declined",
+            id,
+            json!({ "name": current.name }),
+        ),
+    )
+    .await
+}
+
+/// What the person changes or approves; `None` keeps the current value.
+#[derive(Default)]
+pub struct Update<'a> {
+    pub name: Option<&'a str>,
+    pub enabled: Option<bool>,
+    /// The person's own words: they replace a pending proposal.
+    pub setup: Option<&'a Setup>,
+    pub secret_id: Option<Option<Uuid>>,
+    pub allow_changes: Option<bool>,
+}
+
+/// Changes a connection, for the person (`actor`: `user`) or for the assistant (`agent`), which can
+/// only rename one or turn it on and off.
+pub async fn update(
+    tx: &mut Tx,
+    scope: Scope,
+    actor: &'static str,
+    id: Uuid,
+    u: Update<'_>,
+) -> Result<Connection, Error> {
+    let name = u.name.map(clean_name).transpose()?;
+    if actor != "user" && (u.setup.is_some() || u.secret_id.is_some() || u.allow_changes.is_some()) {
+        return Err(Error::forbidden());
+    }
+    let n = sqlx::query(
+        "UPDATE api_connections SET name = coalesce($2, name), enabled = coalesce($3, enabled),
+             setup = coalesce($4, setup), proposal = CASE WHEN $4 IS NULL THEN proposal END,
+             secret_id = CASE WHEN $5 THEN $6 ELSE secret_id END,
+             allow_changes = coalesce($7, allow_changes), updated_at = now()
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(&name)
+    .bind(u.enabled)
+    .bind(u.setup.map(Json))
+    .bind(u.secret_id.is_some())
+    .bind(u.secret_id.flatten())
+    .bind(u.allow_changes)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        entry(
+            scope,
+            actor,
+            "api.connection.updated",
+            id,
+            json!({
+                "name": name,
+                "enabled": u.enabled,
+                "address_changed": u.setup.is_some(),
+                "key_changed": u.secret_id.is_some(),
+                "allow_changes": u.allow_changes,
+            }),
+        ),
+    )
+    .await?;
+    get(tx, id).await
+}
+
+pub async fn delete(tx: &mut Tx, scope: Scope, actor: &'static str, id: Uuid) -> Result<(), Error> {
+    let name: Option<String> = sqlx::query_scalar("DELETE FROM api_connections WHERE id = $1 RETURNING name")
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let name = name.ok_or_else(Error::not_found)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            actor,
+            "api.connection.removed",
+            id,
+            json!({ "name": name }),
+        ),
+    )
+    .await
+}
+
+/// Records whether the key works.
+pub async fn record_check(tx: &mut Tx, id: Uuid, status: &str) -> Result<(), Error> {
+    sqlx::query("UPDATE api_connections SET status = $2, checked_at = now() WHERE id = $1")
+        .bind(id)
+        .bind(status)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// Records a use, and that the API refused the key or takes it again.
+pub async fn record_use(db: &Db, scope: Scope, id: Uuid, refused: bool) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "UPDATE api_connections SET last_used_at = now(),
+             status = CASE WHEN $2 THEN 'unauthorized' WHEN status = 'unauthorized' THEN 'ok' ELSE status END
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(refused)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Records why the document could not be read; the operations already known stay.
+pub async fn record_source_failure(tx: &mut Tx, id: Uuid, code: &str) -> Result<(), Error> {
+    sqlx::query("UPDATE api_connections SET source_status = $2 WHERE id = $1")
+        .bind(id)
+        .bind(code)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// Replaces what an API can do. `source`: `document`, `schema`, `listed` or `written`.
+pub async fn replace_operations(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    source: &str,
+    operations: &[Operation],
+    cut: bool,
+) -> Result<(), Error> {
+    sqlx::query("DELETE FROM api_operations WHERE connection_id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    for (chunk, part) in operations.chunks(500).enumerate() {
+        let column = |f: &dyn Fn(&Operation) -> Option<String>| part.iter().map(f).collect::<Vec<_>>();
+        let positions: Vec<i32> = (0..part.len()).map(|i| (chunk * 500 + i) as i32).collect();
+        sqlx::query(
+            "INSERT INTO api_operations (connection_id, tenant_id, user_id, position, kind, name, method, path,
+                 summary, detail, search)
+             SELECT $1, $2, $3, o.position, o.kind, o.name, o.method, o.path, o.summary, o.detail,
+                    to_tsvector('simple', o.words)
+             FROM unnest($4::int[], $5::text[], $6::text[], $7::text[], $8::text[], $9::text[], $10::text[], $11::text[])
+                  AS o(position, kind, name, method, path, summary, detail, words)",
+        )
+        .bind(id)
+        .bind(scope.tenant_id)
+        .bind(scope.user_id)
+        .bind(positions)
+        .bind(column(&|o| Some(o.kind.as_str().to_owned())))
+        .bind(column(&|o| Some(clean(&o.name))))
+        .bind(column(&|o| o.method.clone()))
+        .bind(column(&|o| o.path.as_ref().map(|p| clean(p).chars().take(2_000).collect())))
+        .bind(column(&|o| Some(clean(&o.summary))))
+        .bind(column(&|o| Some(clean(&o.detail))))
+        .bind(column(&|o| Some(clean(&search_words(o)))))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
+    sqlx::query("UPDATE api_connections SET source = $2, source_status = $3 WHERE id = $1")
+        .bind(id)
+        .bind(if operations.is_empty() { "none" } else { source })
+        .bind(cut.then_some("cut"))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// PostgreSQL keeps no NUL character.
+fn clean(text: &str) -> String {
+    text.replace('\0', "")
+}
+
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct Row {
+    pub kind: String,
+    pub name: String,
+    pub method: Option<String>,
+    pub path: Option<String>,
+    pub summary: String,
+    pub detail: String,
+}
+
+/// The operations whose words start with those of `query`, best first; all of them in the
+/// document's order without a query. `total` counts everything that matches.
+pub async fn search(tx: &mut Tx, id: Uuid, query: &str, limit: i64) -> Result<(Vec<Row>, i64), Error> {
+    let wanted = crate::words(&[query]);
+    let terms: Vec<String> = wanted
+        .split(' ')
+        .filter(|w| !w.is_empty())
+        .take(12)
+        .map(|w| format!("{w}:*"))
+        .collect();
+    // Without words, the types of a GraphQL schema would hide its queries.
+    let found = if terms.is_empty() {
+        "connection_id = $1 AND ($2 = '' OR true) AND kind <> 'type'"
+    } else {
+        "connection_id = $1 AND search @@ to_tsquery('simple', $2)"
+    };
+    let order = if terms.is_empty() {
+        "position"
+    } else {
+        // Operations that hold more of the words first, then queries before the types they use.
+        "ts_rank(search, to_tsquery('simple', $2)) DESC, (kind = 'type'), position"
+    };
+    let terms = terms.join(" | ");
+    let total = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "SELECT count(*) FROM api_operations WHERE {found}"
+    )))
+    .bind(id)
+    .bind(&terms)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let rows = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT kind, name, method, path, summary, detail FROM api_operations WHERE {found}
+         ORDER BY {order} LIMIT $3"
+    )))
+    .bind(id)
+    .bind(&terms)
+    .bind(limit)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok((rows, total))
+}
+
+/// One operation or type, by its exact name or by `METHOD /path`.
+pub async fn operation(tx: &mut Tx, id: Uuid, name: &str) -> Result<Option<Row>, Error> {
+    sqlx::query_as(
+        "SELECT kind, name, method, path, summary, detail FROM api_operations
+         WHERE connection_id = $1 AND (name = $2 OR method || ' ' || path = $2)
+         ORDER BY (kind = 'type'), position LIMIT 1",
+    )
+    .bind(id)
+    .bind(name.trim())
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_name_gives_a_short_word_for_calls() {
+        assert_eq!(slug_of("My Notion, é"), "mynotion");
+        assert_eq!(slug_of("日本"), "api");
+        assert_eq!(slug_of("Notes 2026 2026 2026 2026"), "notes20262026202");
+    }
+}

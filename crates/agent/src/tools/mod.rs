@@ -11,6 +11,7 @@
 //! is never retried automatically.
 
 pub mod addresses;
+pub mod apis;
 pub mod app_catalog;
 pub mod app_drafts;
 pub mod apps;
@@ -355,6 +356,17 @@ impl Registry {
         for t in calendar::all(settings) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "calendar tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools for the web APIs people connect (ADR-0089). `private`: the addresses on
+    /// private networks an administrator allowed.
+    pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
+        for t in apis::all(private) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "API tool rejected");
             }
         }
         self

@@ -15,7 +15,7 @@ export const OPTION_CARDS = {
     "api_rate",
     "push_contact",
   ],
-  private: ["private_mail", "private_calendars", "private_mcp", "private_vaults", "private_ssh"],
+  private: ["private_mail", "private_calendars", "private_apis", "private_mcp", "private_vaults", "private_ssh"],
   trusted: ["app_registries", "app_publishers"],
   updates: ["update_channel"],
   models: ["model_retries", "model_failover"],

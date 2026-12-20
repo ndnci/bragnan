@@ -1264,6 +1264,122 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listApiConnections"];
+        put?: never;
+        post: operations["createApiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apis/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listApiServices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apis/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteApiConnection"];
+        options?: never;
+        head?: never;
+        patch: operations["updateApiConnection"];
+        trace?: never;
+    };
+    "/api/v1/apis/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["approveApiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apis/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tries the key again and reads the API's document again. A failure is shown on the connection,
+         *     which keeps what it knew.
+         */
+        post: operations["checkApiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apis/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["declineApiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apis/{id}/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listApiOperations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/approvals": {
         parameters: {
             query?: never;
@@ -7809,6 +7925,200 @@ export interface components {
             address?: string | null;
             /** @description The address was chosen here (else it is the environment's, or none). */
             chosen: boolean;
+        };
+        ApiApproval: {
+            /** @description The person's decision, whatever the assistant asked. */
+            allow_changes?: boolean;
+            key?: components["schemas"]["ApiKeyInput"] | null;
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description The key to use: an item of the vault, or one typed here. Not needed for an open API, nor
+             *     for a change that sends it nowhere new.
+             */
+            secret_id?: string | null;
+        };
+        /**
+         * @description What a person types to complete the address.
+         * @enum {string}
+         */
+        ApiAsks: "nothing" | "domain" | "address";
+        /** @description How an API is signed in to. Nothing here is secret: the key is an item of the vault. */
+        ApiAuth: {
+            /** @enum {string} */
+            as: "none";
+        } | {
+            /** @enum {string} */
+            as: "bearer";
+        } | {
+            /** @enum {string} */
+            as: "basic";
+            /**
+             * @description What the user name is for this API: `email`, `email_token`, `user_name` or `any` for a
+             *     ready-made service (the screen says it in the person's language), else a few words.
+             */
+            username?: string | null;
+        } | {
+            /** @enum {string} */
+            as: "header";
+            name: string;
+            prefix?: string;
+        } | {
+            /** @enum {string} */
+            as: "query";
+            name: string;
+            username?: string | null;
+        } | {
+            /** @enum {string} */
+            as: "oauth2";
+            scopes?: string[];
+            token_url: string;
+        };
+        ApiConnection: {
+            /** @description The assistant may also create, change and delete things there. */
+            allow_changes: boolean;
+            /** Format: date-time */
+            checked_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            enabled: boolean;
+            /** Format: uuid */
+            id: string;
+            key?: components["schemas"]["ApiKeyItem"] | null;
+            /** @description A key is needed and there is none (its item was deleted or is no longer shared). */
+            key_missing: boolean;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            name: string;
+            /** Format: int64 */
+            operations: number;
+            proposal?: components["schemas"]["ApiProposal"] | null;
+            setup?: components["schemas"]["ApiSetup"] | null;
+            /** @description How the assistant names it. */
+            slug: string;
+            /** @description Where the operations came from: `none`, `document`, `schema`, `listed` or `written`. */
+            source: string;
+            /** @description Why the document could not be read; `cut` when it was too long to keep whole. */
+            source_status?: string | null;
+            /** @description `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure. */
+            status: string;
+        };
+        ApiConnectionInput: {
+            allow_changes?: boolean;
+            key?: components["schemas"]["ApiKeyInput"] | null;
+            /** @description Empty: the service's name, or the title of its document. */
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description An item of the vault: a login or an API key.
+             */
+            secret_id?: string | null;
+            setup: components["schemas"]["ApiSetupInput"];
+        };
+        ApiConnectionUpdate: {
+            allow_changes?: boolean | null;
+            enabled?: boolean | null;
+            key?: components["schemas"]["ApiKeyInput"] | null;
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Another item of the vault; tried before it is kept.
+             */
+            secret_id?: string | null;
+            setup?: components["schemas"]["ApiSetupInput"] | null;
+        };
+        /** @description A key typed here: saved in the person's vault, then used from there. */
+        ApiKeyInput: {
+            secret: string;
+            /** @description For an API signed in to with a user name and a password. */
+            username?: string | null;
+        };
+        ApiKeyItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        ApiKind: "rest" | "graphql";
+        ApiOperation: {
+            detail: string;
+            /** @description `rest`, `query`, `mutation` or `type`. */
+            kind: string;
+            method?: string | null;
+            name: string;
+            path?: string | null;
+            summary: string;
+        };
+        ApiOperations: {
+            operations: components["schemas"]["ApiOperation"][];
+            /**
+             * Format: int64
+             * @description Everything that matches, beyond what is listed.
+             */
+            total: number;
+        };
+        ApiProposal: {
+            /** @description It also asks to change things there. */
+            allow_changes: boolean;
+            /** @description The key would go somewhere it does not go today: it has to be chosen again. */
+            new_host: boolean;
+            /** @description Operations the assistant read in the documentation. */
+            operations: components["schemas"]["ApiOperation"][];
+            /** @description Why, in the assistant's words. */
+            reason: string;
+            setup: components["schemas"]["ApiSetup"];
+        };
+        ApiService: {
+            /** @description What the person types to complete the address. */
+            asks: components["schemas"]["ApiAsks"];
+            auth: components["schemas"]["ApiAuth"];
+            /** @description The address, with `{domain}` or `{address}` for that part. */
+            base_url: string;
+            category: string;
+            /** @description The only names it can take (a region), when there are few. */
+            choices: string[];
+            /** @description The usual address of a service people may also host themselves. */
+            default_address?: string | null;
+            docs_url: string;
+            id: string;
+            /** @description Where to make a key. */
+            key_url?: string | null;
+            kind: components["schemas"]["ApiKind"];
+            name: string;
+        };
+        /** @description Where an API is and how it is signed in to. */
+        ApiSetup: {
+            /** @description What the person typed to complete its address. */
+            address?: string | null;
+            auth: components["schemas"]["ApiAuth"];
+            base_url: string;
+            docs_url?: string | null;
+            headers: {
+                [key: string]: string;
+            };
+            /** @description The hosts that receive the key (with their port when it is not the usual one). */
+            key_hosts: string[];
+            kind: components["schemas"]["ApiKind"];
+            openapi_url?: string | null;
+            /** @description The ready-made service, when it is one. */
+            service?: string | null;
+        };
+        /** @description Where an API is, as a person describes it. */
+        ApiSetupInput: {
+            address?: string | null;
+            auth?: components["schemas"]["ApiAuth"] | null;
+            /** @description Empty: the address its document gives. */
+            base_url?: string | null;
+            docs_url?: string | null;
+            /** @description The OpenAPI document itself (JSON or YAML), instead of its address. */
+            document?: string | null;
+            headers?: {
+                [key: string]: string;
+            } | null;
+            kind?: components["schemas"]["ApiKind"] | null;
+            openapi_url?: string | null;
+            /** @description A ready-made service: only `address` is read then. */
+            service?: string | null;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -17439,6 +17749,328 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listApiConnections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConnection"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiConnectionInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConnection"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listApiServices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiService"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiConnectionUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConnection"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiApproval"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConnection"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiConnection"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    declineApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listApiOperations: {
+        parameters: {
+            query?: {
+                /** @description A few words; all of them without it. */
+                q?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiOperations"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -3890,6 +3890,143 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** A small API behind a key, which says what it can do. */
+async function fakeApi(key: string): Promise<{ origin: string; calls: string[]; close: () => void }> {
+  const calls: string[] = [];
+  const document = {
+    openapi: "3.1.0",
+    info: { title: "Garden sensors", version: "1" },
+    servers: [{ url: "/v1" }],
+    paths: {
+      "/beds": { get: { operationId: "listBeds", summary: "List the beds and how dry they are" } },
+      "/beds/{id}/water": {
+        post: {
+          operationId: "waterBed",
+          summary: "Water a bed",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+        },
+      },
+    },
+  };
+  const server = createServer((req, res) => {
+    const json = (status: number, body: unknown) =>
+      res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body));
+    if (req.headers.authorization !== `Bearer ${key}`) return json(401, { error: "wrong key" });
+    if (req.url === "/openapi.json") return json(200, document);
+    calls.push(`${req.method} ${req.url}`);
+    return json(200, { beds: [{ id: "roses", dry: true }] });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return { origin: `http://127.0.0.1:${port}`, calls, close: () => server.close() };
+}
+
+test("apis: connect one with a key of the vault, let it change things, and decide on one Bragnan proposes", async () => {
+  const key = "garden-key-1a2b3c4d";
+  const api = await fakeApi(key);
+  buckets.push(api);
+  // On this computer: an administrator allows it first.
+  const allowed = await page.request.put("/api/v1/admin/settings/private_apis", {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { values: { value: [api.origin] } },
+  });
+  expect(allowed.status(), await allowed.text()).toBe(200);
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "APIs", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "My Bragnan" });
+  const region = dialog.getByRole("region", { name: "APIs", exact: true });
+  await expect(region).toContainText("No API connected yet.");
+  await region.getByRole("button", { name: "Connect an API" }).click();
+  const add = page.getByRole("dialog", { name: "Connect an API" });
+  // A ready-made service asks for its key, and says where to make one.
+  await pick(add.getByRole("combobox", { name: "Service" }), "Notion");
+  await expect(add.getByRole("link", { name: "Make a key at Notion" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/apis-service.png" });
+  // Any other: its document says where it is and what it can do.
+  await pick(add.getByRole("combobox", { name: "Service" }), "Another API");
+  await add.getByRole("textbox", { name: "Address", exact: true }).fill(`${api.origin}/openapi.json`);
+  await add.getByRole("textbox", { name: /^Address of the API/ }).fill(`${api.origin}/v1`);
+  await add.getByLabel("Key", { exact: true }).last().fill("wrong");
+  await add.getByRole("button", { name: "Check and connect" }).click();
+  await expect(add).toContainText("The API refused this key.");
+  await page.screenshot({ path: "e2e/.results/apis-add.png" });
+  await add.getByLabel("Key", { exact: true }).last().fill(key);
+  await add.getByRole("textbox", { name: /^Name/ }).fill("Garden");
+  await add.getByRole("button", { name: "Check and connect" }).click();
+  await expect(add).toHaveCount(0);
+
+  const row = region.getByRole("listitem").filter({ hasText: "Garden" }).first();
+  await expect(row).toContainText("Key: Garden");
+  await row.getByRole("button", { name: "2 operations" }).click();
+  await row.getByRole("textbox", { name: "Search what Garden can do" }).fill("water");
+  await expect(row.getByRole("list", { name: "What Garden can do" })).toContainText("POST /beds/{id}/water");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/apis.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // It reads at once; a change is refused while the switch is off, and asked once it is on.
+  const changes = row.getByRole("switch", { name: /^Let it change things/ });
+  await expect(changes).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  await send('Which beds are dry? [[tool:api_read {"api":"garden","path":"/beds"}]]');
+  await did("Garden: GET /beds (200).");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  const water = '[[tool:api_write {"api":"garden","method":"POST","path":"/beds/roses/water"}]]';
+  await send(`Water the roses ${water}`);
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  expect(api.calls).toEqual(["GET /v1/beds"]);
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "APIs", exact: true }).click();
+  await changes.click({ force: true });
+  await expect(changes).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await send(`Water the roses now ${water}`);
+  await page.getByRole("button", { name: "Approve", exact: true }).first().click();
+  await did("Garden: POST /beds/roses/water (200).");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  expect(api.calls).toEqual(["GET /v1/beds", "POST /v1/beds/roses/water"]);
+
+  // What Bragnan proposes waits: the person reads where the key goes, chooses it and decides.
+  const proposal = {
+    name: "Greenhouse",
+    base_url: `${api.origin}/v1`,
+    auth: { as: "bearer" },
+    reason: "To follow the greenhouse too.",
+    operations: [{ method: "GET", path: "/beds", summary: "List the beds" }],
+  };
+  await send(`Connect the greenhouse [[tool:api_connect ${JSON.stringify(proposal)}]]`);
+  await did("Proposed to connect Greenhouse.");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "APIs", exact: true }).click();
+  const waiting = dialog.getByRole("region", { name: "Waiting for your decision" });
+  await expect(waiting).toContainText("To follow the greenhouse too.");
+  await waiting.getByRole("button", { name: "Read and decide" }).click();
+  const decide = page.getByRole("dialog", { name: "Connect Greenhouse?" });
+  await expect(decide).toContainText(`Your key will be sent to ${new URL(api.origin).host}.`);
+  await decide.getByText("From my vault", { exact: true }).click();
+  await decide.getByRole("combobox", { name: "Item of the vault" }).click();
+  await page.getByRole("option").filter({ hasText: "Garden" }).first().click();
+  await page.screenshot({ path: "e2e/.results/apis-proposal.png" });
+  await decide.getByRole("button", { name: "Approve and connect" }).click();
+  await expect(decide).toHaveCount(0);
+  await expect(waiting).toHaveCount(0);
+
+  for (const name of ["Greenhouse", "Garden"]) {
+    await region.getByRole("button", { name: `Remove ${name}` }).click();
+    await confirmWith(`Remove ${name}`);
+  }
+  await expect(region).toContainText("No API connected yet.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("oauth: an MCP server that asks for a sign-in is connected in the browser, then disconnected", async () => {
   const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/mcp`;
   await openAccount("My Bragnan");

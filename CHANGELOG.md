@@ -125,6 +125,16 @@ its Conventional Commits.
 - **Share your own skills** with everyone, once the catalog's reviewers have read them.
 - The Skills screen has a search, and shows skills by category.
 
+### APIs of other services
+- **Connect the API of a service you use**: 51 are ready (Notion, Linear, Jira, Todoist, Slack, Stripe,
+  Home Assistant…), and any other is connected with its address and its OpenAPI document, or its GraphQL
+  schema. Bragnan searches what the API can do before it calls it.
+- **The key stays in your vault.** It is tried before anything is saved, sent to that API only, and the
+  assistant never sees it.
+- **It reads, and changes nothing until you allow it** for that API; it then asks before each change.
+- Bragnan can read an API's documentation and propose the connection: you see where your key would go,
+  choose it and approve.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened

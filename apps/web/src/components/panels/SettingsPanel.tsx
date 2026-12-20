@@ -47,6 +47,7 @@ import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
 import { LocalModelsSettings } from "./LocalModelsSettings";
+import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
 import {
   ChatAppsSettings,
@@ -79,6 +80,7 @@ export const sections: Record<string, React.ComponentType> = {
   notifications: NotificationsSettings,
   chats: ChatsSettings,
   connections: ConnectionsSettings,
+  apis: ApisSettings,
   mcp: McpSettings,
   import: ImportSettings,
   people: PeopleSettings,

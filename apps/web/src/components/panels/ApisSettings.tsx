@@ -1,0 +1,1164 @@
+"use client";
+
+import {
+  Anchor,
+  Button,
+  Modal,
+  PasswordInput,
+  SegmentedControl,
+  Switch,
+  Textarea,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
+import {
+  IconApi,
+  IconExternalLink,
+  IconKey,
+  IconPencil,
+  IconPlus,
+  IconRefresh,
+  IconTrash,
+  IconUserKey,
+} from "@tabler/icons-react";
+import type en from "@bragnan/i18n/messages/en.json";
+import { useLocale, useTranslations } from "next-intl";
+import { useId, useState } from "react";
+import { ServiceMark } from "@/components/BrandLogo";
+import { confirmAction } from "@/components/Confirm";
+import { Select } from "@/components/Select";
+import {
+  useApiConnections,
+  useApiOperations,
+  useApiServices,
+  useApproveApiConnection,
+  useCheckApiConnection,
+  useCreateApiConnection,
+  useDeclineApiConnection,
+  useDeleteApiConnection,
+  useUpdateApiConnection,
+  useVaultItems,
+  type ApiAuth,
+  type ApiConnection,
+  type ApiKeyInput,
+  type ApiOperation,
+  type ApiService,
+  type ApiSetup,
+  type ApiSetupInput,
+} from "@/lib/api";
+import { brandLogos, type Brand } from "@/lib/brandLogos";
+import { ApiError } from "@bragnan/sdk";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+import type { OptionGroup } from "@/lib/options";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
+import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+
+type Texts = (typeof en)["apis"];
+
+const brandOf = (service: string | null | undefined): Brand | null =>
+  service && service in brandLogos ? (service as Brand) : null;
+
+/** The failures this screen explains itself; the others are said as everywhere else. */
+const ERRORS = [
+  "unauthorized",
+  "login_needed",
+  "empty_key",
+  "not_a_header",
+  "no_key",
+  "not_allowed",
+  "unreachable",
+  "timeout",
+  "rate_limited",
+  "not_found",
+  "refused",
+  "https_required",
+  "not_graphql",
+  "not_openapi",
+  "no_operations",
+  "no_schema",
+  "too_large",
+  "cut",
+  "contains_secret",
+  "expired",
+  "token_url",
+] as const satisfies readonly (keyof Texts["errors"])[];
+
+function useFailure() {
+  const t = useTranslations("apis.errors");
+  return (code: string | null | undefined) => {
+    const known = ERRORS.find((e) => e === code);
+    return known ? t(known) : null;
+  };
+}
+
+/** What is wrong, by field, in this screen's words when it has some. */
+function useFieldErrors(err: unknown): Record<string, string> {
+  const tc = useTranslations();
+  const failure = useFailure();
+  const errs = fieldErrors(err, tc);
+  if (err instanceof ApiError) {
+    for (const f of err.fields) {
+      const own = failure(f.code);
+      if (own) errs[f.field] = own;
+    }
+  }
+  return errs;
+}
+
+/** My Bragnan → APIs (ADR-0089): the services the assistant calls directly. */
+export function ApisSettings() {
+  const t = useTranslations("apis");
+  const tc = useTranslations();
+  const { data, isLoading, error, refetch } = useApiConnections();
+  const [adding, setAdding] = useState(false);
+  const proposed = data?.filter((c) => c.proposal) ?? [];
+  const connected = data?.filter((c) => c.setup) ?? [];
+  return (
+    <div className="flex flex-col gap-4">
+      {proposed.length > 0 && (
+        <Card id="apis-proposed" title={t("proposed.title")} intro={t("proposed.intro")}>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0" aria-label={t("proposed.title")}>
+            {proposed.map((c) => (
+              <ProposalRow key={c.id} connection={c} />
+            ))}
+          </ul>
+        </Card>
+      )}
+      <Card
+        id="apis-connected"
+        title={t("title")}
+        intro={t("intro")}
+        actions={
+          <Button size="xs" leftSection={<IconPlus size={14} />} onClick={() => setAdding(true)}>
+            {t("add")}
+          </Button>
+        }
+      >
+        {isLoading ? (
+          <ListSkeleton rows={2} />
+        ) : error ? (
+          <div className="flex items-center gap-3 text-sm">
+            {errorMessage(error, tc)}
+            <Button size="xs" variant="default" onClick={() => refetch()}>
+              {tc("common.retry")}
+            </Button>
+          </div>
+        ) : !connected.length ? (
+          <Empty>{t("empty")}</Empty>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-3 p-0" aria-label={t("title")}>
+            {connected.map((c) => (
+              <ConnectionRow key={c.id} connection={c} />
+            ))}
+          </ul>
+        )}
+      </Card>
+      <AddApi opened={adding} onClose={() => setAdding(false)} />
+    </div>
+  );
+}
+
+function Mark({ setup, name }: { setup: ApiSetup; name: string }) {
+  return setup.service ? (
+    <ServiceMark brand={brandOf(setup.service)} name={name} size={22} />
+  ) : (
+    <IconApi size={22} className="shrink-0 text-accent" aria-hidden="true" />
+  );
+}
+
+function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
+  const t = useTranslations("apis");
+  const ago = useRelativeTime();
+  const notify = useNotify();
+  const failure = useFailure();
+  const check = useCheckApiConnection();
+  const update = useUpdateApiConnection();
+  const remove = useDeleteApiConnection();
+  const [editing, setEditing] = useState(false);
+  const [open, setOpen] = useState(false);
+  const setup = c.setup;
+  if (!setup) return null;
+  const state = c.key_missing
+    ? "noKey"
+    : c.status === "ok"
+      ? "ok"
+      : c.status === "unchecked"
+        ? "unchecked"
+        : "error";
+  const color = { ok: "teal", unchecked: "gray", noKey: "red", error: "red" }[state];
+  const change = (body: { enabled?: boolean; allow_changes?: boolean }) =>
+    update.mutate({ id: c.id, body }, { onError: notify.error });
+  return (
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Mark setup={setup} name={c.name} />
+        <div className="min-w-0 flex-1 basis-[220px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <b className="text-[13px] font-medium">{c.name}</b>
+            <InfoBadge info={t(`statusInfo.${state}`)} size="sm" variant="dot" color={color}>
+              {t(`status.${state}`)}
+            </InfoBadge>
+            {setup.kind === "graphql" && (
+              <InfoBadge info={t("graphqlInfo")} size="xs" variant="light" color="gray">
+                GraphQL
+              </InfoBadge>
+            )}
+          </div>
+          <small className="block truncate text-[11px] text-muted">
+            {setup.base_url}
+            {c.last_used_at && ` · ${t("used", { date: ago(c.last_used_at) })}`}
+          </small>
+          {c.key && (
+            <small className="flex items-center gap-1 text-[11px] text-muted">
+              <IconKey size={12} aria-hidden="true" />
+              <span className="truncate">{t("keyFrom", { name: c.key.name })}</span>
+            </small>
+          )}
+          {state === "error" && (
+            <small className="block text-[11px] text-red-600">
+              {failure(c.status) ?? t("errors.refused")}
+            </small>
+          )}
+          {c.source_status && (
+            <small className="block text-[11px] text-muted">
+              {c.source_status === "cut"
+                ? t("errors.cut")
+                : t("documentFailed", { reason: failure(c.source_status) ?? t("errors.refused") })}
+            </small>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconPencil size={14} aria-hidden="true" />}
+            aria-label={t("editOf", { name: c.name })}
+            onClick={() => setEditing(true)}
+          >
+            {t("edit")}
+          </Button>
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconRefresh size={14} aria-hidden="true" />}
+            loading={check.isPending}
+            aria-label={t("checkOf", { name: c.name })}
+            onClick={() => check.mutate(c.id, { onError: notify.error })}
+          >
+            {t("check")}
+          </Button>
+          <Tooltip label={t("remove", { name: c.name })}>
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              color="red"
+              aria-label={t("remove", { name: c.name })}
+              loading={remove.isPending}
+              onClick={async () => {
+                const asked = {
+                  message: t("removeConfirm", { name: c.name }),
+                  confirmLabel: t("remove", { name: c.name }),
+                };
+                if (await confirmAction(asked)) remove.mutate(c.id, { onError: notify.error });
+              }}
+            >
+              <IconTrash size={14} aria-hidden="true" />
+            </Button>
+          </Tooltip>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-x-8 gap-y-3">
+        <Switch
+          color="accent"
+          label={t("enabled")}
+          description={t("enabledHint")}
+          checked={c.enabled}
+          disabled={update.isPending}
+          onChange={(e) => change({ enabled: e.currentTarget.checked })}
+        />
+        <Switch
+          color="accent"
+          label={t("changes")}
+          description={t("changesHint")}
+          checked={c.allow_changes}
+          disabled={update.isPending}
+          onChange={(e) => change({ allow_changes: e.currentTarget.checked })}
+        />
+      </div>
+      <div>
+        {c.operations > 0 ? (
+          <Button size="compact-xs" variant="subtle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {t("operations", { count: c.operations })}
+          </Button>
+        ) : (
+          <small className="text-[11px] text-muted">{t("noOperations")}</small>
+        )}
+        {open && <Operations id={c.id} name={c.name} />}
+      </div>
+      {editing && <EditApi connection={c} setup={setup} onClose={() => setEditing(false)} />}
+    </li>
+  );
+}
+
+/** What an API can do, as its document says. */
+function Operations({ id, name }: { id: string; name: string }) {
+  const t = useTranslations("apis");
+  const tc = useTranslations();
+  const [q, setQ] = useState("");
+  const { data, error, isLoading } = useApiOperations(id, q.trim());
+  return (
+    <div className="mt-2 flex flex-col gap-2">
+      <TextInput
+        size="xs"
+        aria-label={t("searchOf", { name })}
+        placeholder={t("search")}
+        value={q}
+        onChange={(e) => setQ(e.currentTarget.value)}
+      />
+      {isLoading ? (
+        <ListSkeleton rows={3} />
+      ) : error ? (
+        <p className="m-0 text-xs text-red-600">{errorMessage(error, tc)}</p>
+      ) : !data?.operations.length ? (
+        <Empty>{t("noMatch")}</Empty>
+      ) : (
+        <>
+          <ul
+            className="m-0 max-h-80 list-none divide-y divide-line overflow-y-auto p-0"
+            aria-label={t("operationsOf", { name })}
+          >
+            {data.operations.map((o, i) => (
+              <OperationLine key={`${o.name}-${i}`} operation={o} />
+            ))}
+          </ul>
+          {data.total > data.operations.length && (
+            <p className="m-0 text-[11px] text-muted">
+              {t("shown", { shown: data.operations.length, total: data.total })}
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function OperationLine({ operation: o }: { operation: ApiOperation }) {
+  return (
+    <li className="py-2">
+      <details>
+        <summary className="cursor-pointer text-xs">
+          <code className="text-[11px]">{o.method ? `${o.method} ${o.path}` : `${o.kind} ${o.name}`}</code>
+          {o.summary && <span className="ml-2 text-muted">{o.summary}</span>}
+        </summary>
+        <pre className="m-0 mt-2 whitespace-pre-wrap break-words rounded-lg bg-surface-2 p-2 text-[11px]">
+          {o.detail}
+        </pre>
+      </details>
+    </li>
+  );
+}
+
+// ── The key ──────────────────────────────────────────────────────────────────
+
+const needsLogin = (auth: ApiAuth) =>
+  auth.as === "basic" || auth.as === "oauth2" || (auth.as === "query" && !!auth.username);
+
+type KeyChoice = { from: "vault" | "new"; item: string | null; username: string; secret: string };
+const noKey: KeyChoice = { from: "new", item: null, username: "", secret: "" };
+
+/** The key as the API takes it: an item of the vault, or a new one to save there. */
+function keyBody(auth: ApiAuth, k: KeyChoice): { secret_id?: string; key?: ApiKeyInput } {
+  if (auth.as === "none") return {};
+  if (k.from === "vault") return k.item ? { secret_id: k.item } : {};
+  if (!k.secret.trim()) return {};
+  return { key: { secret: k.secret, username: needsLogin(auth) ? k.username : null } };
+}
+
+/** What the user name is, for the services that come with Bragnan. */
+const USERNAMES = ["email", "email_token", "user_name", "any"] as const;
+
+function KeyFields({
+  auth,
+  service,
+  value,
+  errors,
+  onChange,
+}: {
+  auth: ApiAuth;
+  service?: ApiService | null;
+  value: KeyChoice;
+  errors: Record<string, string>;
+  onChange: (k: KeyChoice) => void;
+}) {
+  const t = useTranslations("apis.key");
+  const { data: items } = useVaultItems({});
+  const label = useId();
+  if (auth.as === "none") return null;
+  const login = needsLogin(auth);
+  const usable = (items ?? []).filter((i) => i.kind === "login" || (i.kind === "api_key" && !login));
+  const said = auth.as === "basic" ? auth.username : null;
+  const known = USERNAMES.find((u) => u === said);
+  const username =
+    auth.as === "oauth2"
+      ? t("clientId")
+      : auth.as === "query"
+        ? (auth.username ?? "")
+        : known
+          ? t(`usernames.${known}`)
+          : said || t("username");
+  return (
+    <div
+      className="flex flex-col gap-3 rounded-xl border border-line p-3"
+      role="group"
+      aria-labelledby={label}
+    >
+      <div>
+        <b id={label} className="text-[13px] font-medium">
+          {t("title")}
+        </b>
+        <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
+      </div>
+      <SegmentedControl
+        aria-labelledby={label}
+        value={value.from}
+        onChange={(from) => onChange({ ...value, from: from as KeyChoice["from"] })}
+        data={[
+          { value: "new", label: t("new") },
+          { value: "vault", label: t("vault") },
+        ]}
+      />
+      {value.from === "vault" ? (
+        <Select
+          label={t("item")}
+          placeholder={t("choose")}
+          nothingFoundMessage={login ? t("noLogin") : t("noItem")}
+          value={value.item}
+          error={errors.secret_id}
+          onChange={(item) => onChange({ ...value, item })}
+          data={usable.map((i) => ({
+            value: i.id,
+            label: i.name,
+            hint: i.url ?? undefined,
+            icon:
+              i.kind === "login" ? (
+                <IconUserKey size={16} aria-hidden="true" />
+              ) : (
+                <IconKey size={16} aria-hidden="true" />
+              ),
+          }))}
+        />
+      ) : (
+        <>
+          {login && (
+            <TextInput
+              label={username}
+              autoComplete="off"
+              spellCheck={false}
+              value={value.username}
+              error={errors["key.username"]}
+              onChange={(e) => onChange({ ...value, username: e.currentTarget.value })}
+            />
+          )}
+          <PasswordInput
+            label={
+              auth.as === "oauth2"
+                ? t("clientSecret")
+                : auth.as === "query" && login
+                  ? auth.name
+                  : t("secret")
+            }
+            autoComplete="off"
+            value={value.secret}
+            error={errors["key.secret"] ?? errors.secret_id}
+            onChange={(e) => onChange({ ...value, secret: e.currentTarget.value })}
+          />
+          {service?.key_url && (
+            <Anchor href={service.key_url} target="_blank" rel="noopener noreferrer" size="xs">
+              <span className="inline-flex items-center gap-1">
+                {t("make", { name: service.name })}
+                <IconExternalLink size={12} aria-hidden="true" />
+              </span>
+            </Anchor>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ChangesSwitch({ checked, onChange }: { checked: boolean; onChange: (on: boolean) => void }) {
+  const t = useTranslations("apis");
+  return (
+    <Switch
+      color="accent"
+      label={t("changes")}
+      description={t("changesHint")}
+      checked={checked}
+      onChange={(e) => onChange(e.currentTarget.checked)}
+    />
+  );
+}
+
+// ── Adding and changing ──────────────────────────────────────────────────────
+
+const OTHER = "other";
+
+/** The services by subject, then any other API, always at hand. */
+function useServiceOptions(services: ApiService[] | undefined) {
+  const t = useTranslations("apis");
+  const groups = new Map<string, OptionGroup>();
+  for (const s of services ?? []) {
+    const name = t(`categories.${s.category as keyof Texts["categories"]}`);
+    const group = groups.get(name) ?? { group: name, items: [] };
+    group.items.push({
+      value: s.id,
+      label: s.name,
+      hint: t(`services.${s.id as keyof Texts["services"]}`),
+      icon: <ServiceMark brand={brandOf(s.id)} name={s.name} />,
+    });
+    groups.set(name, group);
+  }
+  return [
+    {
+      value: OTHER,
+      label: t("other"),
+      hint: t("otherHint"),
+      icon: <IconApi size={18} aria-hidden="true" />,
+      always: true,
+    },
+    ...[...groups.values()].sort((a, b) => a.group.localeCompare(b.group)),
+  ];
+}
+
+/** The part of a service's address that is the person's own. */
+function ServiceAddress({
+  service: s,
+  value,
+  error,
+  onChange,
+}: {
+  service: ApiService;
+  value: string;
+  error?: string;
+  onChange: (v: string) => void;
+}) {
+  const t = useTranslations("apis");
+  if (s.asks === "nothing") return null;
+  const [before = "", after = ""] = s.base_url.split("{domain}");
+  if (s.choices.length > 0)
+    return (
+      <Select
+        label={t("region")}
+        allowDeselect={false}
+        value={value || null}
+        error={error}
+        onChange={(v) => onChange(v ?? "")}
+        data={s.choices.map((c) => ({
+          value: c,
+          label: `${before}${c}${new URL(`https://x${after}`).host.slice(1)}`,
+        }))}
+      />
+    );
+  return (
+    <TextInput
+      label={s.asks === "domain" ? t("domain", { name: s.name }) : t("address")}
+      description={
+        s.asks === "domain"
+          ? t("domainHint", { example: s.base_url.replace("{domain}", "…") })
+          : t("addressHint")
+      }
+      required
+      placeholder={s.asks === "domain" ? undefined : "https://"}
+      spellCheck={false}
+      autoComplete="off"
+      value={value}
+      error={error}
+      onChange={(e) => onChange(e.currentTarget.value)}
+    />
+  );
+}
+
+type Custom = {
+  kind: "rest" | "graphql";
+  base_url: string;
+  as: ApiAuth["as"];
+  name: string;
+  prefix: string;
+  token_url: string;
+  scopes: string;
+  headers: string;
+  docs: "url" | "file";
+  openapi_url: string;
+  document: string;
+  docs_url: string;
+};
+
+const blank: Custom = {
+  kind: "rest",
+  base_url: "",
+  as: "bearer",
+  name: "",
+  prefix: "",
+  token_url: "",
+  scopes: "",
+  headers: "",
+  docs: "url",
+  openapi_url: "",
+  document: "",
+  docs_url: "",
+};
+
+const customOf = (s: ApiSetup): Custom => ({
+  ...blank,
+  kind: s.kind,
+  base_url: s.base_url,
+  as: s.auth.as,
+  name: s.auth.as === "header" || s.auth.as === "query" ? s.auth.name : "",
+  prefix: s.auth.as === "header" ? (s.auth.prefix ?? "") : "",
+  token_url: s.auth.as === "oauth2" ? s.auth.token_url : "",
+  scopes: s.auth.as === "oauth2" ? (s.auth.scopes ?? []).join(" ") : "",
+  headers: Object.entries(s.headers)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join("\n"),
+  openapi_url: s.openapi_url ?? "",
+  docs_url: s.docs_url ?? "",
+});
+
+function authOf(c: Custom): ApiAuth {
+  switch (c.as) {
+    case "header":
+      return { as: "header", name: c.name.trim(), prefix: c.prefix };
+    case "query":
+      return { as: "query", name: c.name.trim() };
+    case "oauth2":
+      return { as: "oauth2", token_url: c.token_url.trim(), scopes: c.scopes.split(/\s+/).filter(Boolean) };
+    case "basic":
+      return { as: "basic" };
+    default:
+      return { as: c.as };
+  }
+}
+
+/** `Name: value`, one per line. */
+const headersOf = (text: string) =>
+  Object.fromEntries(
+    text
+      .split("\n")
+      .map((l) => l.split(/:(.*)/s).map((x) => x.trim()))
+      .filter(([k]) => k)
+      .map(([k = "", v = ""]) => [k, v]),
+  );
+
+const setupOf = (c: Custom): ApiSetupInput => ({
+  kind: c.kind,
+  base_url: c.base_url,
+  auth: authOf(c),
+  headers: headersOf(c.headers),
+  openapi_url: c.kind === "rest" && c.docs === "url" ? c.openapi_url : null,
+  document: c.kind === "rest" && c.docs === "file" ? c.document : null,
+  docs_url: c.docs_url,
+});
+
+const AUTHS = ["bearer", "header", "query", "basic", "oauth2", "none"] as const;
+
+function CustomFields({
+  value: c,
+  errors,
+  onChange,
+}: {
+  value: Custom;
+  errors: Record<string, string>;
+  onChange: (c: Custom) => void;
+}) {
+  const t = useTranslations("apis");
+  const [more, setMore] = useState(!!c.headers || !!c.docs_url);
+  const set = (v: Partial<Custom>) => onChange({ ...c, ...v });
+  const documented = c.docs === "url" ? c.openapi_url : c.document;
+  return (
+    <>
+      <SegmentedControl
+        aria-label={t("kind")}
+        value={c.kind}
+        onChange={(kind) => set({ kind: kind as Custom["kind"] })}
+        data={[
+          { value: "rest", label: "REST" },
+          { value: "graphql", label: "GraphQL" },
+        ]}
+      />
+      {c.kind === "rest" && (
+        <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+          <legend className="mb-1 p-0 text-sm font-medium">{t("document")}</legend>
+          <p className="m-0 text-xs text-muted">{t("documentHint")}</p>
+          <SegmentedControl
+            size="xs"
+            aria-label={t("document")}
+            value={c.docs}
+            onChange={(docs) => set({ docs: docs as Custom["docs"] })}
+            data={[
+              { value: "url", label: t("documentUrl") },
+              { value: "file", label: t("documentFile") },
+            ]}
+          />
+          {c.docs === "url" ? (
+            <TextInput
+              aria-label={t("documentUrl")}
+              type="url"
+              placeholder="https://"
+              value={c.openapi_url}
+              error={errors.openapi_url}
+              onChange={(e) => set({ openapi_url: e.currentTarget.value })}
+            />
+          ) : (
+            <Textarea
+              aria-label={t("documentFile")}
+              placeholder={t("documentPaste")}
+              minRows={4}
+              maxRows={8}
+              autosize
+              spellCheck={false}
+              className="font-mono"
+              value={c.document}
+              error={errors.document}
+              onChange={(e) => set({ document: e.currentTarget.value })}
+            />
+          )}
+        </fieldset>
+      )}
+      <TextInput
+        label={t("baseUrl")}
+        description={c.kind === "graphql" ? t("graphqlHint") : t("baseUrlHint")}
+        type="url"
+        placeholder="https://"
+        required={c.kind === "graphql" || !documented.trim()}
+        value={c.base_url}
+        error={errors.base_url}
+        onChange={(e) => set({ base_url: e.currentTarget.value })}
+      />
+      <Select
+        label={t("auth")}
+        allowDeselect={false}
+        value={c.as}
+        error={errors.auth}
+        onChange={(v) => set({ as: AUTHS.find((a) => a === v) ?? "bearer" })}
+        data={AUTHS.map((a) => ({ value: a, label: t(`auths.${a}`), hint: t(`authHints.${a}`) }))}
+      />
+      {(c.as === "header" || c.as === "query") && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <TextInput
+            label={c.as === "header" ? t("headerName") : t("parameterName")}
+            required
+            spellCheck={false}
+            placeholder={c.as === "header" ? "X-Api-Key" : "api_key"}
+            value={c.name}
+            onChange={(e) => set({ name: e.currentTarget.value })}
+          />
+          {c.as === "header" && (
+            <TextInput
+              label={t("prefix")}
+              spellCheck={false}
+              placeholder="Token "
+              value={c.prefix}
+              onChange={(e) => set({ prefix: e.currentTarget.value })}
+            />
+          )}
+        </div>
+      )}
+      {c.as === "oauth2" && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <TextInput
+            label={t("tokenUrl")}
+            required
+            type="url"
+            placeholder="https://"
+            value={c.token_url}
+            onChange={(e) => set({ token_url: e.currentTarget.value })}
+          />
+          <TextInput
+            label={t("scopes")}
+            spellCheck={false}
+            value={c.scopes}
+            onChange={(e) => set({ scopes: e.currentTarget.value })}
+          />
+        </div>
+      )}
+      <div>
+        <Button size="compact-xs" variant="subtle" onClick={() => setMore((m) => !m)} aria-expanded={more}>
+          {t("more")}
+        </Button>
+      </div>
+      {(more || errors.headers || errors.docs_url) && (
+        <>
+          <Textarea
+            label={t("headers")}
+            description={t("headersHint")}
+            autosize
+            minRows={2}
+            maxRows={6}
+            spellCheck={false}
+            className="font-mono"
+            placeholder="X-Version: 2"
+            value={c.headers}
+            error={errors.headers}
+            onChange={(e) => set({ headers: e.currentTarget.value })}
+          />
+          <TextInput
+            label={t("docsUrl")}
+            type="url"
+            placeholder="https://"
+            value={c.docs_url}
+            error={errors.docs_url}
+            onChange={(e) => set({ docs_url: e.currentTarget.value })}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
+const firstAddress = (s: ApiService | undefined) => s?.default_address ?? s?.choices[0] ?? "";
+
+function AddApi({ opened, onClose }: { opened: boolean; onClose: () => void }) {
+  const t = useTranslations("apis");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const { data: services } = useApiServices();
+  const options = useServiceOptions(services);
+  const create = useCreateApiConnection();
+  const errs = useFieldErrors(create.error);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [custom, setCustom] = useState(blank);
+  const [key, setKey] = useState(noKey);
+  const [changes, setChanges] = useState(false);
+  const service = services?.find((s) => s.id === chosen);
+  const auth = service ? service.auth : authOf(custom);
+  const close = () => {
+    setChosen(null);
+    setName("");
+    setAddress("");
+    setCustom(blank);
+    setKey(noKey);
+    setChanges(false);
+    create.reset();
+    onClose();
+  };
+  return (
+    <Modal
+      opened={opened}
+      onClose={close}
+      title={t("add")}
+      centered
+      size="lg"
+      closeButtonProps={{ "aria-label": tc("common.close") }}
+    >
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const setup: ApiSetupInput = service ? { service: service.id, address } : setupOf(custom);
+          create.mutate(
+            { name, setup, allow_changes: changes, ...keyBody(auth, key) },
+            {
+              onSuccess: (c) => {
+                notify.saved(t("added", { name: c.name }));
+                close();
+              },
+              onError: (err) => {
+                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+              },
+            },
+          );
+        }}
+      >
+        <Select
+          label={t("service")}
+          placeholder={t("chooseService")}
+          data-autofocus
+          allowDeselect={false}
+          value={chosen}
+          error={errs.service}
+          onChange={(v) => {
+            setChosen(v);
+            setAddress(firstAddress(services?.find((s) => s.id === v)));
+            setKey(noKey);
+            create.reset();
+          }}
+          data={options}
+        />
+        {chosen && (
+          <>
+            {service ? (
+              <ServiceAddress service={service} value={address} error={errs.address} onChange={setAddress} />
+            ) : (
+              <CustomFields value={custom} errors={errs} onChange={setCustom} />
+            )}
+            {service && errs.base_url && (
+              <p className="m-0 text-xs text-red-600" role="alert">
+                {errs.base_url}
+              </p>
+            )}
+            <KeyFields auth={auth} service={service} value={key} errors={errs} onChange={setKey} />
+            <TextInput
+              label={t("name")}
+              description={t("nameHint")}
+              placeholder={service?.name}
+              value={name}
+              error={errs.name}
+              onChange={(e) => setName(e.currentTarget.value)}
+            />
+            <ChangesSwitch checked={changes} onChange={setChanges} />
+            <div className="flex justify-end gap-2">
+              <Button variant="default" onClick={close}>
+                {tc("common.cancel")}
+              </Button>
+              <Button type="submit" loading={create.isPending}>
+                {t("checkAndAdd")}
+              </Button>
+            </div>
+          </>
+        )}
+      </form>
+    </Modal>
+  );
+}
+
+function EditApi({
+  connection: c,
+  setup,
+  onClose,
+}: {
+  connection: ApiConnection;
+  setup: ApiSetup;
+  onClose: () => void;
+}) {
+  const t = useTranslations("apis");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const { data: services } = useApiServices();
+  const update = useUpdateApiConnection();
+  const errs = useFieldErrors(update.error);
+  const service = services?.find((s) => s.id === setup.service);
+  const [name, setName] = useState(c.name);
+  const [address, setAddress] = useState(setup.address ?? "");
+  const [custom, setCustom] = useState(() => customOf(setup));
+  const kept: KeyChoice = c.key ? { ...noKey, from: "vault", item: c.key.id } : noKey;
+  const [key, setKey] = useState(kept);
+  const auth = setup.service ? setup.auth : authOf(custom);
+  return (
+    <Modal
+      opened
+      onClose={onClose}
+      title={t("editOf", { name: c.name })}
+      centered
+      size="lg"
+      closeButtonProps={{ "aria-label": tc("common.close") }}
+    >
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const moved = setup.service
+            ? address !== (setup.address ?? "")
+            : JSON.stringify(custom) !== JSON.stringify(customOf(setup));
+          const body = keyBody(auth, key);
+          const sameKey = body.secret_id !== undefined && body.secret_id === c.key?.id;
+          update.mutate(
+            {
+              id: c.id,
+              body: {
+                name,
+                ...(moved
+                  ? { setup: setup.service ? { service: setup.service, address } : setupOf(custom) }
+                  : {}),
+                ...(sameKey && !moved ? {} : body),
+              },
+            },
+            {
+              onSuccess: () => {
+                notify.saved(t("saved"));
+                onClose();
+              },
+              onError: (err) => {
+                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+              },
+            },
+          );
+        }}
+      >
+        <TextInput
+          label={t("name")}
+          required
+          value={name}
+          error={errs.name}
+          onChange={(e) => setName(e.currentTarget.value)}
+        />
+        {setup.service ? (
+          service && (
+            <ServiceAddress service={service} value={address} error={errs.address} onChange={setAddress} />
+          )
+        ) : (
+          <CustomFields value={custom} errors={errs} onChange={setCustom} />
+        )}
+        <KeyFields auth={auth} service={service} value={key} errors={errs} onChange={setKey} />
+        <div className="flex justify-end gap-2">
+          <Button variant="default" onClick={onClose}>
+            {tc("common.cancel")}
+          </Button>
+          <Button type="submit" loading={update.isPending}>
+            {t("checkAndSave")}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+// ── What the assistant proposes ──────────────────────────────────────────────
+
+function ProposalRow({ connection: c }: { connection: ApiConnection }) {
+  const t = useTranslations("apis");
+  const notify = useNotify();
+  const decline = useDeclineApiConnection();
+  const [reading, setReading] = useState(false);
+  const p = c.proposal;
+  if (!p) return null;
+  return (
+    <li className="flex flex-col gap-3 rounded-xl border border-yellow-500/50 bg-surface px-3 py-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Mark setup={p.setup} name={c.name} />
+        <div className="min-w-0 flex-1 basis-[220px]">
+          <b className="text-[13px] font-medium">{c.name}</b>
+          <small className="block truncate text-[11px] text-muted">{p.setup.base_url}</small>
+          {p.reason && <p className="m-0 mt-1 text-xs">{p.reason}</p>}
+          {c.setup && <p className="m-0 mt-1 text-xs text-muted">{t("proposed.change")}</p>}
+        </div>
+        <Button size="compact-sm" onClick={() => setReading(true)}>
+          {t("proposed.read")}
+        </Button>
+        <Button
+          size="compact-sm"
+          variant="default"
+          loading={decline.isPending}
+          onClick={() => decline.mutate(c.id, { onError: notify.error })}
+        >
+          {t("proposed.decline")}
+        </Button>
+      </div>
+      {reading && <Approve connection={c} onClose={() => setReading(false)} />}
+    </li>
+  );
+}
+
+/** Everything the assistant proposes, then the person's own decisions: the key, and changes. */
+function Approve({ connection: c, onClose }: { connection: ApiConnection; onClose: () => void }) {
+  const t = useTranslations("apis");
+  const locale = useLocale();
+  const tc = useTranslations();
+  const notify = useNotify();
+  const { data: services } = useApiServices();
+  const approve = useApproveApiConnection();
+  const errs = useFieldErrors(approve.error);
+  const [name, setName] = useState(c.name);
+  const [changes, setChanges] = useState(c.allow_changes);
+  const same = c.proposal && !c.proposal.new_host && c.key;
+  const [key, setKey] = useState<KeyChoice>(same ? { ...noKey, from: "vault", item: same.id } : noKey);
+  const p = c.proposal;
+  if (!p) return null;
+  const { setup } = p;
+  const auth = setup.auth;
+  const facts: [string, string][] = [
+    [t("sentTo"), setup.base_url],
+    [t("auth"), t(`auths.${auth.as}`)],
+    ...(auth.as === "oauth2" ? ([[t("tokenUrl"), auth.token_url]] as [string, string][]) : []),
+    ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
+    ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
+    ...Object.entries(setup.headers),
+  ];
+  return (
+    <Modal
+      opened
+      onClose={onClose}
+      title={t("proposed.approveOf", { name: c.name })}
+      centered
+      size="lg"
+      closeButtonProps={{ "aria-label": tc("common.close") }}
+    >
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          approve.mutate(
+            { id: c.id, body: { name, allow_changes: changes, ...keyBody(auth, key) } },
+            {
+              onSuccess: () => {
+                notify.saved(t("added", { name }));
+                onClose();
+              },
+              onError: (err) => {
+                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+              },
+            },
+          );
+        }}
+      >
+        {p.reason && <p className="m-0 text-sm">{p.reason}</p>}
+        <dl className="m-0 grid gap-x-4 gap-y-1 text-xs sm:grid-cols-[max-content_1fr]">
+          {facts.map(([k, v]) => (
+            <div key={k} className="contents">
+              <dt className="text-muted">{k}</dt>
+              <dd className="m-0 break-all">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {setup.key_hosts.length > 0 && (
+          <p className="m-0 text-xs text-muted">
+            {t("proposed.sure", { host: new Intl.ListFormat(locale).format(setup.key_hosts) })}
+          </p>
+        )}
+        {(errs.base_url || errs.address || errs.openapi_url) && (
+          <p className="m-0 text-xs text-red-600" role="alert">
+            {errs.base_url ?? errs.address ?? errs.openapi_url}
+          </p>
+        )}
+        {p.operations.length > 0 && (
+          <ul
+            className="m-0 max-h-48 list-none divide-y divide-line overflow-y-auto p-0"
+            aria-label={t("operationsOf", { name: c.name })}
+          >
+            {p.operations.map((o, i) => (
+              <OperationLine key={`${o.name}-${i}`} operation={o} />
+            ))}
+          </ul>
+        )}
+        <TextInput
+          label={t("name")}
+          required
+          value={name}
+          error={errs.name}
+          onChange={(e) => setName(e.currentTarget.value)}
+        />
+        <KeyFields
+          auth={auth}
+          service={services?.find((s) => s.id === setup.service)}
+          value={key}
+          errors={errs}
+          onChange={setKey}
+        />
+        <ChangesSwitch checked={changes} onChange={setChanges} />
+        {p.allow_changes && !changes && (
+          <p className="m-0 text-xs text-muted">{t("proposed.wantsChanges")}</p>
+        )}
+        <div className="flex justify-end gap-2">
+          <Button variant="default" onClick={onClose}>
+            {tc("common.cancel")}
+          </Button>
+          <Button type="submit" loading={approve.isPending}>
+            {t("proposed.approve")}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

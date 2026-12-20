@@ -53,6 +53,7 @@ x-server-env: &server-env
   BRAGNAN_MAIL_PRIVATE_HOSTS: ${BRAGNAN_MAIL_PRIVATE_HOSTS:-}
   # Private-network MCP servers people may add (scheme://host:port).
   BRAGNAN_MCP_PRIVATE: ${BRAGNAN_MCP_PRIVATE:-}
+  BRAGNAN_API_PRIVATE: ${BRAGNAN_API_PRIVATE:-}
   # Private-network servers imports over SSH may read from (host:port).
   BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS: ${BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS:-}
   # Private-network CalDAV servers and ICS links people may add (scheme://host:port).

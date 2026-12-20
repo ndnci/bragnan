@@ -2,6 +2,7 @@ pub mod activity;
 pub mod addresses;
 pub mod agent;
 pub mod api_tokens;
+pub mod apis;
 pub mod app_drafts;
 pub mod app_store;
 pub mod apps;

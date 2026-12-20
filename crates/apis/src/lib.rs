@@ -1,0 +1,479 @@
+//! The web APIs a person connects their assistant to (ADR-0089).
+//!
+//! A connection says where an API is, how it is signed in to and which item of the vault holds the
+//! key. It never holds the key itself: the item is opened for one call, sent to that API only, and
+//! removed from what comes back ([`http`]).
+//!
+//! - [`services`]: ready-made APIs, whose addresses and rules come with Bragnan;
+//! - [`openapi`] and [`graphql`]: what an API can do, read from its own document;
+//! - [`store`]: the connections of a person (row-level security), what the assistant proposes and
+//!   what the person approved;
+//! - [`connect`]: checks a key and reads a document before anything is saved.
+
+pub mod connect;
+pub mod graphql;
+pub mod http;
+pub mod oauth2;
+pub mod openapi;
+pub mod services;
+pub mod store;
+#[cfg(feature = "testing")]
+pub mod testing;
+
+use std::collections::BTreeMap;
+
+use bragnan_core::error::Error;
+use bragnan_net::{Policy, Url};
+use serde::{Deserialize, Serialize};
+
+/// Largest document (OpenAPI or GraphQL schema) read from an API.
+pub const MAX_DOCUMENT: usize = 12 * 1024 * 1024;
+/// Operations kept from one document.
+pub const MAX_OPERATIONS: usize = 5_000;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "lowercase")]
+#[schema(as = ApiKind)]
+pub enum Kind {
+    Rest,
+    Graphql,
+}
+
+/// How an API is signed in to. Nothing here is secret: the key is an item of the vault.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(tag = "as", rename_all = "lowercase", deny_unknown_fields)]
+#[schema(as = ApiAuth)]
+pub enum Auth {
+    /// An open API: no key at all.
+    None,
+    /// `Authorization: Bearer <key>`.
+    Bearer,
+    /// `Authorization: Basic <username:password>`, from a login of the vault.
+    Basic {
+        /// What the user name is for this API: `email`, `email_token`, `user_name` or `any` for a
+        /// ready-made service (the screen says it in the person's language), else a few words.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        username: Option<String>,
+    },
+    /// A header of its own, with an optional word before the key.
+    Header {
+        name: String,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        prefix: String,
+    },
+    /// A query parameter; `username`: the one that carries the user name, for an API that wants two
+    /// keys (a login of the vault holds both).
+    Query {
+        name: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        username: Option<String>,
+    },
+    /// OAuth 2 client credentials: a login of the vault (client id and secret) is exchanged at
+    /// `token_url` for a short-lived token, kept in memory only.
+    Oauth2 {
+        token_url: String,
+        #[serde(default)]
+        scopes: Vec<String>,
+    },
+}
+
+impl Auth {
+    /// The key has two parts, a user name and a password: a login of the vault.
+    pub fn needs_login(&self) -> bool {
+        matches!(
+            self,
+            Auth::Basic { .. }
+                | Auth::Oauth2 { .. }
+                | Auth::Query {
+                    username: Some(_),
+                    ..
+                }
+        )
+    }
+}
+
+/// An operation an API offers, as its document says.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Operation {
+    pub kind: OperationKind,
+    /// The operation's id, or the GraphQL field or type.
+    pub name: String,
+    /// REST: the HTTP method.
+    pub method: Option<String>,
+    /// REST: the path after the connection's address, `{x}` for its variable parts.
+    pub path: Option<String>,
+    pub summary: String,
+    /// Everything needed to call it, written for the assistant.
+    pub detail: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum OperationKind {
+    /// A REST operation.
+    Rest,
+    Query,
+    Mutation,
+    /// A type of a GraphQL schema.
+    Type,
+}
+
+impl OperationKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            OperationKind::Rest => "rest",
+            OperationKind::Query => "query",
+            OperationKind::Mutation => "mutation",
+            OperationKind::Type => "type",
+        }
+    }
+}
+
+/// What a connection is made of.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "from", rename_all = "lowercase")]
+pub enum Setup {
+    /// A ready-made service: its rules are read from the catalog each time, so an update of
+    /// Bragnan corrects them for everyone.
+    Service {
+        service: String,
+        /// The part of the address that is the person's own (`{domain}`, `{address}`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        address: Option<String>,
+    },
+    Custom(Custom),
+}
+
+/// An API described by hand, or by its document.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Custom {
+    pub kind: Kind,
+    /// Where every call goes: scheme, host and the path all operations share.
+    pub base_url: String,
+    pub auth: Auth,
+    /// Fixed headers the API asks for (a version); never a secret.
+    #[serde(default)]
+    pub headers: BTreeMap<String, String>,
+    #[serde(default)]
+    pub openapi_url: Option<String>,
+    #[serde(default)]
+    pub docs_url: Option<String>,
+}
+
+/// A connection's rules, ready to use.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Target {
+    pub kind: Kind,
+    pub base_url: String,
+    pub auth: Auth,
+    pub headers: BTreeMap<String, String>,
+    pub openapi_url: Option<String>,
+    pub docs_url: Option<String>,
+    /// POST paths that only read.
+    pub read_posts: Vec<String>,
+    pub check: Option<services::Check>,
+    /// Operations written by hand, when the service has no document.
+    pub operations: Vec<services::ListedOperation>,
+}
+
+impl Setup {
+    /// The rules of this connection, checked. `private`: the origins an administrator allowed.
+    pub fn target(&self, private: &[String]) -> Result<Target, Error> {
+        let target = match self {
+            Setup::Service { service, address } => {
+                let s = services::find(service).ok_or_else(|| Error::field("service", "unknown"))?;
+                s.target(address.as_deref())?
+            }
+            Setup::Custom(c) => Target {
+                kind: c.kind,
+                base_url: c.base_url.trim().trim_end_matches('/').to_owned(),
+                auth: c.auth.clone(),
+                headers: c.headers.clone(),
+                openapi_url: c.openapi_url.clone().filter(|u| !u.trim().is_empty()),
+                docs_url: c.docs_url.clone().filter(|u| !u.trim().is_empty()),
+                read_posts: Vec::new(),
+                check: None,
+                operations: Vec::new(),
+            },
+        };
+        target.validate(private)?;
+        Ok(target)
+    }
+}
+
+impl Target {
+    fn validate(&self, private: &[String]) -> Result<(), Error> {
+        let (url, _) = endpoint(&self.base_url, private).map_err(|code| Error::field("base_url", code))?;
+        if url.query().is_some() {
+            return Err(Error::field("base_url", "invalid"));
+        }
+        if let Some(u) = &self.openapi_url {
+            endpoint(u, private).map_err(|code| Error::field("openapi_url", code))?;
+        }
+        if let Some(u) = &self.docs_url {
+            let url = bragnan_net::validate_url(u.split('#').next().unwrap_or(u));
+            if u.len() > 2000 || url.is_err() {
+                return Err(Error::field("docs_url", "invalid"));
+            }
+        }
+        if self.headers.len() > 20 {
+            return Err(Error::field("headers", "too_many"));
+        }
+        for (name, value) in &self.headers {
+            http::header_name(name).map_err(|_| Error::field("headers", "invalid"))?;
+            if value.len() > 1000 || value.chars().any(char::is_control) {
+                return Err(Error::field("headers", "invalid"));
+            }
+            // A key typed as a header would be kept in clear: the vault is the only place for it.
+            let shown = serde_json::json!({ name: value });
+            if bragnan_core::redact::redact_json(&shown) != shown {
+                return Err(Error::field("headers", "contains_secret"));
+            }
+        }
+        match &self.auth {
+            Auth::Header { name, prefix } => {
+                http::key_header(name).map_err(|_| Error::field("auth", "invalid"))?;
+                if prefix.len() > 40 || prefix.chars().any(char::is_control) {
+                    return Err(Error::field("auth", "invalid"));
+                }
+            }
+            Auth::Query { name, username } => {
+                let bad = |n: &str| n.trim().is_empty() || n.len() > 100;
+                if bad(name) || username.as_deref().is_some_and(|u| bad(u) || u == name) {
+                    return Err(Error::field("auth", "invalid"));
+                }
+            }
+            Auth::Oauth2 { token_url, scopes } => {
+                endpoint(token_url, private).map_err(|_| Error::field("auth", "token_url"))?;
+                if scopes.len() > 50
+                    || scopes
+                        .iter()
+                        .any(|s| s.len() > 200 || s.contains(char::is_whitespace))
+                {
+                    return Err(Error::field("auth", "invalid"));
+                }
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    pub fn host(&self) -> String {
+        Url::parse(&self.base_url)
+            .ok()
+            .and_then(|u| u.host_str().map(|h| h.trim_end_matches('.').to_ascii_lowercase()))
+            .unwrap_or_default()
+    }
+
+    /// Every place the key is sent to, as origins: the API, and what exchanges the key for a token.
+    pub fn key_origins(&self) -> Vec<String> {
+        let token_url = match &self.auth {
+            Auth::None => return Vec::new(),
+            Auth::Oauth2 { token_url, .. } => Some(token_url),
+            _ => None,
+        };
+        let mut origins: Vec<String> = Vec::new();
+        for url in [Some(&self.base_url), token_url].into_iter().flatten() {
+            let origin = Url::parse(url).map(|u| u.origin().ascii_serialization());
+            if let Ok(origin) = origin
+                && !origins.contains(&origin)
+            {
+                origins.push(origin);
+            }
+        }
+        origins
+    }
+
+    /// Whether today's key may go on with `next`: it goes nowhere it does not go already.
+    pub fn key_stays_with(&self, next: &Target) -> bool {
+        let known = self.key_origins();
+        next.key_origins().iter().all(|o| known.contains(o))
+    }
+
+    /// This POST only reads data, the service says so.
+    pub fn post_reads(&self, path: &str) -> bool {
+        let path = path.split('?').next().unwrap_or(path);
+        self.read_posts.iter().any(|p| path_matches(p, path))
+    }
+}
+
+/// `pattern` (`/databases/{id}/query`) covers `path`.
+fn path_matches(pattern: &str, path: &str) -> bool {
+    let (mut a, mut b) = (pattern.split('/'), path.trim_end_matches('/').split('/'));
+    loop {
+        match (a.next(), b.next()) {
+            (None, None) => return true,
+            (Some(p), Some(x)) if p == x => {}
+            (Some(p), Some(x)) if p.starts_with('{') && p.ends_with('}') && !x.is_empty() => {}
+            _ => return false,
+        }
+    }
+}
+
+/// An address, checked, and the egress policy that applies to it: public HTTPS, unless an
+/// administrator listed its origin.
+pub fn endpoint(raw: &str, private: &[String]) -> Result<(Url, Policy), &'static str> {
+    if raw.len() > 2000 {
+        return Err("invalid");
+    }
+    let url = bragnan_net::validate_url(raw).map_err(|_| "invalid")?;
+    if private.contains(&url.origin().ascii_serialization()) {
+        return Ok((url, Policy::AllowPrivate));
+    }
+    if url.scheme() != "https" {
+        return Err("https_required");
+    }
+    Ok((url, Policy::PublicOnly))
+}
+
+/// Words of an operation, for the search: `getPageById` and `/v1/pages/{page_id}` both hold "page".
+pub(crate) fn words(parts: &[&str]) -> String {
+    let mut out = String::new();
+    for part in parts {
+        let mut before = ' ';
+        for c in part.chars() {
+            if c.is_alphanumeric() {
+                if c.is_uppercase() && before.is_lowercase() {
+                    out.push(' ');
+                }
+                out.extend(c.to_lowercase());
+            } else if !out.ends_with(' ') {
+                out.push(' ');
+            }
+            before = c;
+        }
+        out.push(' ');
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// At most `max` characters, with an ellipsis when something was cut.
+pub(crate) fn short(text: &str, max: usize) -> String {
+    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if text.chars().count() <= max {
+        return text;
+    }
+    let mut cut: String = text.chars().take(max.saturating_sub(1)).collect();
+    cut.push('…');
+    cut
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    fn custom() -> Custom {
+        Custom {
+            kind: Kind::Rest,
+            base_url: "https://api.example.com/v1/".into(),
+            auth: Auth::Bearer,
+            headers: BTreeMap::new(),
+            openapi_url: None,
+            docs_url: None,
+        }
+    }
+
+    #[test]
+    fn an_address_is_public_and_encrypted_unless_an_administrator_listed_it() {
+        assert_eq!(
+            Setup::Custom(custom()).target(&[]).unwrap().base_url,
+            "https://api.example.com/v1"
+        );
+        let mut c = custom();
+        c.base_url = "http://192.168.1.4:8123".into();
+        assert!(Setup::Custom(c.clone()).target(&[]).is_err());
+        assert!(
+            Setup::Custom(c)
+                .target(&["http://192.168.1.4:8123".to_owned()])
+                .is_ok()
+        );
+        for bad in [
+            "https://user:pass@api.example.com",
+            "https://api.example.com?key=1",
+            "ftp://x",
+        ] {
+            let mut c = custom();
+            c.base_url = bad.into();
+            assert!(Setup::Custom(c).target(&[]).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn a_key_never_hides_in_the_fixed_headers() {
+        let mut c = custom();
+        c.headers.insert("X-Version".into(), "2026-01-01".into());
+        assert!(Setup::Custom(c.clone()).target(&[]).is_ok());
+        c.headers.insert("Authorization".into(), "Bearer abc".into());
+        assert!(Setup::Custom(c).target(&[]).is_err());
+        let mut c = custom();
+        c.headers
+            .insert("X-Api-Key".into(), "sk-live-0123456789abcdef0123456789".into());
+        assert!(Setup::Custom(c).target(&[]).is_err());
+    }
+
+    #[test]
+    fn a_key_goes_nowhere_new_by_itself() {
+        let target = |base_url: &str, auth: Auth| {
+            Setup::Custom(Custom {
+                kind: Kind::Rest,
+                base_url: base_url.into(),
+                auth,
+                headers: BTreeMap::new(),
+                openapi_url: None,
+                docs_url: None,
+            })
+            .target(&[])
+            .unwrap()
+        };
+        let tokens = |token_url: &str| Auth::Oauth2 {
+            token_url: token_url.into(),
+            scopes: vec![],
+        };
+        let now = target("https://api.example.com/v1", Auth::Bearer);
+        assert!(now.key_stays_with(&target(
+            "https://api.example.com/v2",
+            Auth::Basic { username: None }
+        )));
+        assert!(now.key_stays_with(&target("https://open.example.org", Auth::None)));
+        for elsewhere in [
+            target("https://api.example.com:8443/v1", Auth::Bearer),
+            target("https://api.example.org/v1", Auth::Bearer),
+            target(
+                "https://api.example.com/v1",
+                tokens("https://evil.example.org/token"),
+            ),
+        ] {
+            assert!(!now.key_stays_with(&elsewhere), "{:?}", elsewhere.key_origins());
+        }
+        let exchanged = target(
+            "https://api.example.com",
+            tokens("https://login.example.com/token"),
+        );
+        assert_eq!(
+            exchanged.key_origins(),
+            ["https://api.example.com", "https://login.example.com"]
+        );
+        assert!(exchanged.key_stays_with(&now));
+    }
+
+    #[test]
+    fn a_post_reads_only_where_the_service_says_so() {
+        let mut t = Setup::Custom(custom()).target(&[]).unwrap();
+        t.read_posts = vec!["/v1/databases/{id}/query".into(), "/v1/search".into()];
+        assert!(t.post_reads("/v1/search"));
+        assert!(t.post_reads("/v1/databases/abc/query"));
+        assert!(!t.post_reads("/v1/databases/abc"));
+        assert!(!t.post_reads("/v1/databases//query"));
+        assert!(!t.post_reads("/v1/databases/a/b/query"));
+        assert!(!t.post_reads("/v1/pages"));
+    }
+
+    #[test]
+    fn operations_are_found_by_their_words() {
+        assert_eq!(
+            words(&["getPageById", "/v1/pages/{page_id}"]),
+            "get page by id v1 pages page id"
+        );
+    }
+}

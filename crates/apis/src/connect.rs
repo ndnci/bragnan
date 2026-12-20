@@ -1,0 +1,309 @@
+//! What is asked of an API before a connection is saved: whether the key works, and what the API
+//! can do.
+
+use std::time::Duration;
+
+use bragnan_net::reqwest::Method;
+use bragnan_net::reqwest::header::{ACCEPT, CONTENT_TYPE, HeaderMap, HeaderValue};
+use serde_json::json;
+use uuid::Uuid;
+
+use crate::http::{Answer, Call, Failure, Key, address, send};
+use crate::services::Check;
+use crate::{Kind, MAX_DOCUMENT, Operation, Target, endpoint, graphql, http, oauth2, openapi};
+
+/// One call of the assistant or of a check.
+#[derive(Debug, Clone, Default)]
+pub struct Request<'a> {
+    pub method: Option<Method>,
+    pub path: &'a str,
+    pub query: Option<&'a serde_json::Value>,
+    pub headers: Vec<(&'a str, &'a str)>,
+    /// Sent as JSON, or as it is when it is a text.
+    pub body: Option<&'a serde_json::Value>,
+    pub max: usize,
+}
+
+/// Sends a request to the API of `target`, signed with `key`. `secret_id`: the key's item, when it
+/// is saved.
+pub async fn request(
+    target: &Target,
+    key: Option<Key>,
+    secret_id: Option<Uuid>,
+    request: Request<'_>,
+    private: &[String],
+) -> Result<Answer, Failure> {
+    let url = address(&target.base_url, request.path, request.query, &target.auth)?;
+    let (_, policy) = endpoint(&target.base_url, private).map_err(|_| Failure::NotAllowed)?;
+    let mut headers = HeaderMap::new();
+    headers.insert(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
+    let mut body = Vec::new();
+    if let Some(sent) = request.body {
+        let kind = match sent {
+            serde_json::Value::String(text) => {
+                body = text.clone().into_bytes();
+                "text/plain; charset=utf-8"
+            }
+            json => {
+                body = serde_json::to_vec(json)
+                    .map_err(|_| Failure::Invalid("the body cannot be written".into()))?;
+                "application/json"
+            }
+        };
+        headers.insert(CONTENT_TYPE, HeaderValue::from_static(kind));
+    }
+    let fixed = target.headers.iter().map(|(k, v)| (k.as_str(), v.as_str()));
+    // The connection's own headers win over those of the call.
+    for (name, value) in request.headers.into_iter().chain(fixed) {
+        let value = HeaderValue::from_str(value)
+            .map_err(|_| Failure::Invalid(format!("invalid value for header {name}")))?;
+        headers.insert(http::header_name(name)?, value);
+    }
+    let method = request.method.unwrap_or(if body.is_empty() {
+        Method::GET
+    } else {
+        Method::POST
+    });
+    let call = Call {
+        method,
+        url,
+        policy,
+        headers,
+        body,
+        max: request.max,
+        timeout: Duration::from_secs(45),
+    };
+    match key {
+        Some(key) => {
+            let (auth, mut key) = oauth2::exchange(&target.auth, key, secret_id, private).await?;
+            let answer = send(call, &auth, Some(&mut key)).await?;
+            if answer.status == 401
+                && let Some(id) = secret_id
+            {
+                oauth2::forget(id);
+            }
+            Ok(answer)
+        }
+        None if target.auth == crate::Auth::None => send(call, &target.auth, None).await,
+        None => Err(Failure::Key("no_key")),
+    }
+}
+
+/// Whether the key works: `None` when nothing can tell (an API described by hand).
+pub async fn check(
+    target: &Target,
+    key: Option<Key>,
+    secret_id: Option<Uuid>,
+    private: &[String],
+) -> Option<Result<(), &'static str>> {
+    let graphql_query;
+    let asked = match (&target.check, target.kind) {
+        (Some(Check::Rest { method, path }), _) => Request {
+            method: Method::from_bytes(method.as_bytes()).ok(),
+            path,
+            max: 64 * 1024,
+            ..Request::default()
+        },
+        (Some(Check::Graphql { query }), _) => {
+            graphql_query = json!({ "query": query });
+            Request {
+                body: Some(&graphql_query),
+                max: 64 * 1024,
+                ..Request::default()
+            }
+        }
+        (None, Kind::Graphql) => {
+            graphql_query = json!({ "query": "{ __typename }" });
+            Request {
+                body: Some(&graphql_query),
+                max: 64 * 1024,
+                ..Request::default()
+            }
+        }
+        (None, Kind::Rest) => return None,
+    };
+    Some(match request(target, key, secret_id, asked, private).await {
+        Ok(answer) => state_of(target.kind, &answer),
+        Err(f) => Err(f.code()),
+    })
+}
+
+/// What an answer says of the connection.
+fn state_of(kind: Kind, answer: &Answer) -> Result<(), &'static str> {
+    match answer.status {
+        401 | 403 => Err("unauthorized"),
+        429 => Err("rate_limited"),
+        404 | 405 => Err("not_found"),
+        s if s >= 500 => Err("unreachable"),
+        s if (200..300).contains(&s) => {
+            if kind == Kind::Rest {
+                // Slack answers 200 to a refused key, and says so in the body.
+                let refused =
+                    serde_json::from_str::<serde_json::Value>(&answer.body).is_ok_and(|b| b["ok"] == false);
+                return if refused { Err("unauthorized") } else { Ok(()) };
+            }
+            // GraphQL answers 200 to a refused key, with errors and no data.
+            let body: serde_json::Value = serde_json::from_str(&answer.body).map_err(|_| "not_graphql")?;
+            if body.get("data").is_some_and(|d| !d.is_null()) {
+                Ok(())
+            } else if body.get("errors").is_some() {
+                Err("unauthorized")
+            } else {
+                Err("not_graphql")
+            }
+        }
+        _ => Err("refused"),
+    }
+}
+
+/// What an API can do, with where it came from.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Found {
+    pub operations: Vec<Operation>,
+    pub title: Option<String>,
+    /// The address its document gives.
+    pub server: Option<String>,
+    pub cut: bool,
+}
+
+/// Reads what the API can do: its document, its GraphQL schema, or the operations Bragnan lists.
+/// `document`: a document the person gave instead of an address.
+pub async fn discover(
+    target: &Target,
+    document: Option<&str>,
+    key: Option<Key>,
+    secret_id: Option<Uuid>,
+    private: &[String],
+) -> Result<Found, &'static str> {
+    if target.kind == Kind::Graphql {
+        let body = json!({ "query": graphql::INTROSPECTION });
+        let asked = Request {
+            body: Some(&body),
+            max: MAX_DOCUMENT,
+            ..Request::default()
+        };
+        let answer = request(target, key, secret_id, asked, private)
+            .await
+            .map_err(|f| f.code())?;
+        state_of(Kind::Graphql, &answer)?;
+        if answer.truncated {
+            return Err("too_large");
+        }
+        return in_background(move || {
+            let schema = serde_json::from_str(&answer.body).map_err(|_| "no_schema")?;
+            let (operations, cut) = graphql::operations(&schema)?;
+            Ok(Found {
+                operations,
+                cut,
+                ..Found::default()
+            })
+        })
+        .await;
+    }
+    let (text, from) = match (document, &target.openapi_url) {
+        (Some(text), _) => (text.to_owned(), None),
+        (None, Some(url)) => (read_document(target, url, key, private).await?, Some(url.clone())),
+        (None, None) => {
+            let operations = target.operations.iter().filter_map(|o| o.operation().ok());
+            return Ok(Found {
+                operations: operations.collect(),
+                ..Found::default()
+            });
+        }
+    };
+    let base = target.base_url.clone();
+    in_background(move || {
+        let doc = openapi::parse(&text, Some(&base), from.as_deref())?;
+        Ok(Found {
+            operations: doc.operations,
+            title: doc.title,
+            server: doc.server,
+            cut: doc.cut,
+        })
+    })
+    .await
+}
+
+/// Downloads a document whose API has no address yet: without any key.
+pub async fn document(url: &str, private: &[String]) -> Result<String, &'static str> {
+    let (_, policy) = endpoint(url, private)?;
+    fetch(url, policy).await
+}
+
+/// Reads a document and gives it back.
+pub async fn parse(text: String, from: Option<String>) -> Result<(openapi::Document, String), &'static str> {
+    in_background(move || {
+        let doc = openapi::parse(&text, None, from.as_deref())?;
+        Ok((doc, text))
+    })
+    .await
+}
+
+/// A large document takes a moment to read: never on the threads that answer requests.
+async fn in_background<T: Send + 'static>(
+    work: impl FnOnce() -> Result<T, &'static str> + Send + 'static,
+) -> Result<T, &'static str> {
+    tokio::task::spawn_blocking(work)
+        .await
+        .map_err(|_| "not_openapi")?
+}
+
+/// Downloads an OpenAPI document. A self-hosted API often asks for the key to show its own: the
+/// key is sent only when the document is on the connection's own address.
+async fn read_document(
+    target: &Target,
+    url: &str,
+    key: Option<Key>,
+    private: &[String],
+) -> Result<String, &'static str> {
+    let (document, policy) = endpoint(url, private)?;
+    let base = bragnan_net::Url::parse(&target.base_url).map_err(|_| "invalid")?;
+    if document.origin() == base.origin() {
+        let mut headers = HeaderMap::new();
+        headers.insert(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
+        let call = Call {
+            method: Method::GET,
+            url: document,
+            policy,
+            headers,
+            body: Vec::new(),
+            max: MAX_DOCUMENT,
+            timeout: Duration::from_secs(60),
+        };
+        let answer = match key {
+            Some(key) => {
+                let (auth, mut key) = oauth2::exchange(&target.auth, key, None, private)
+                    .await
+                    .map_err(|f| f.code())?;
+                send(call, &auth, Some(&mut key)).await
+            }
+            None => send(call, &crate::Auth::None, None).await,
+        }
+        .map_err(|f| f.code())?;
+        if answer.truncated {
+            return Err("too_large");
+        }
+        if answer.ok() {
+            return Ok(answer.body);
+        }
+        if !(300..400).contains(&answer.status) {
+            return Err(state_of(Kind::Rest, &answer).err().unwrap_or("refused"));
+        }
+    }
+    fetch(url, policy).await
+}
+
+/// A public download, redirects included; nothing secret is sent.
+async fn fetch(url: &str, policy: bragnan_net::Policy) -> Result<String, &'static str> {
+    let bytes = bragnan_net::download(url, policy, Duration::from_secs(60), MAX_DOCUMENT)
+        .await
+        .map_err(|e| match e {
+            bragnan_net::DownloadError::TooLarge => "too_large",
+            bragnan_net::DownloadError::Status(_) => "not_found",
+            bragnan_net::DownloadError::Net(
+                bragnan_net::NetError::Forbidden | bragnan_net::NetError::HttpsRequired,
+            ) => "not_allowed",
+            _ => "unreachable",
+        })?;
+    String::from_utf8(bytes).map_err(|_| "not_openapi")
+}

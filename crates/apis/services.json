@@ -1,0 +1,5594 @@
+[
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "https://api.airtable.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://airtable.com/create/tokens",
+    "docs_url": "https://airtable.com/developers/web/api/introduction",
+    "check": {
+      "method": "GET",
+      "path": "/v0/meta/whoami"
+    },
+    "read_posts": [
+      "/v0/{baseId}/{tableIdOrName}/listRecords"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v0/meta/whoami",
+        "summary": "Read the user and scopes of the token"
+      },
+      {
+        "method": "GET",
+        "path": "/v0/meta/bases",
+        "summary": "List the bases the token can see",
+        "params": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v0/meta/bases/{baseId}/tables",
+        "summary": "Read the tables and fields of a base",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v0/{baseId}/{tableIdOrName}",
+        "summary": "List the records of a table",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "about": "View name or id"
+          },
+          {
+            "name": "filterByFormula",
+            "in": "query",
+            "required": false,
+            "about": "Airtable formula that keeps matching records"
+          },
+          {
+            "name": "maxRecords",
+            "in": "query",
+            "required": false,
+            "about": "Total records to return"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "about": "Records per page (max 100)"
+          },
+          {
+            "name": "sort[0][field]",
+            "in": "query",
+            "required": false,
+            "about": "Field to sort by"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          },
+          {
+            "name": "fields[]",
+            "in": "query",
+            "required": false,
+            "about": "Only return this field"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v0/{baseId}/{tableIdOrName}/{recordId}",
+        "summary": "Read one record",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "about": "The record id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v0/{baseId}/{tableIdOrName}/listRecords",
+        "summary": "List records with the options in the body (for long requests)",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          }
+        ],
+        "body": "view, filterByFormula, maxRecords, pageSize, sort, fields, offset"
+      },
+      {
+        "method": "POST",
+        "path": "/v0/{baseId}/{tableIdOrName}",
+        "summary": "Create records",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          }
+        ],
+        "body": "records [{fields:{...}}] (up to 10), typecast"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v0/{baseId}/{tableIdOrName}",
+        "summary": "Update records, keeping the fields not sent",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          }
+        ],
+        "body": "records [{id, fields:{...}}] (up to 10), typecast"
+      },
+      {
+        "method": "DELETE",
+        "path": "/v0/{baseId}/{tableIdOrName}/{recordId}",
+        "summary": "Delete one record",
+        "params": [
+          {
+            "name": "baseId",
+            "in": "path",
+            "required": true,
+            "about": "The base id"
+          },
+          {
+            "name": "tableIdOrName",
+            "in": "path",
+            "required": true,
+            "about": "The table id or name"
+          },
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "about": "The record id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "https://app.asana.com/api/1.0",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://app.asana.com/0/my-apps",
+    "docs_url": "https://developers.asana.com/reference/rest-api-reference",
+    "openapi_url": "https://raw.githubusercontent.com/Asana/openapi/master/defs/asana_oas.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/users/me"
+    }
+  },
+  {
+    "id": "brevo",
+    "name": "Brevo",
+    "kind": "rest",
+    "category": "mail",
+    "base_url": "https://api.brevo.com/v3",
+    "auth": {
+      "as": "header",
+      "name": "api-key"
+    },
+    "key_url": "https://app.brevo.com/settings/keys/api",
+    "docs_url": "https://developers.brevo.com/reference",
+    "check": {
+      "method": "GET",
+      "path": "/account"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/account",
+        "summary": "Read the account the key belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/contacts",
+        "summary": "List contacts",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          },
+          {
+            "name": "modifiedSince",
+            "in": "query",
+            "required": false,
+            "about": "Only changed after this date"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/contacts",
+        "summary": "Create a contact",
+        "body": "email, attributes, listIds, updateEnabled"
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/{identifier}",
+        "summary": "Read one contact (email or id)",
+        "params": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "about": "The identifier"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/contacts/{identifier}",
+        "summary": "Update a contact",
+        "params": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "about": "The identifier"
+          }
+        ],
+        "body": "attributes, listIds, unlinkListIds"
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/lists",
+        "summary": "List contact lists",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/emailCampaigns",
+        "summary": "List email campaigns",
+        "params": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "Campaign status"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/smtp/email",
+        "summary": "Send a transactional email",
+        "body": "sender, to, subject, htmlContent, textContent"
+      },
+      {
+        "method": "GET",
+        "path": "/senders",
+        "summary": "List senders"
+      }
+    ]
+  },
+  {
+    "id": "calcom",
+    "name": "Cal.com",
+    "kind": "rest",
+    "category": "time",
+    "base_url": "https://api.cal.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://app.cal.com/settings/developer/api-keys",
+    "docs_url": "https://cal.com/docs/api-reference/v2/introduction",
+    "openapi_url": "https://cal.com/docs/api-reference/v2/openapi.json",
+    "check": {
+      "method": "GET",
+      "path": "/v2/me"
+    }
+  },
+  {
+    "id": "calendly",
+    "name": "Calendly",
+    "kind": "rest",
+    "category": "time",
+    "base_url": "https://api.calendly.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://calendly.com/integrations/api_webhooks",
+    "docs_url": "https://developer.calendly.com/api-docs",
+    "check": {
+      "method": "GET",
+      "path": "/users/me"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/users/me",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/event_types",
+        "summary": "List event types",
+        "params": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": false,
+            "about": "User URI"
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "required": false,
+            "about": "Organization URI"
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "required": false,
+            "about": "true or false"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/event_types/{uuid}",
+        "summary": "Read one event type",
+        "params": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "about": "The uuid"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/event_type_available_times",
+        "summary": "List the free times of an event type",
+        "params": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": true,
+            "about": "Event type URI"
+          },
+          {
+            "name": "start_time",
+            "in": "query",
+            "required": true,
+            "about": "Start of the range"
+          },
+          {
+            "name": "end_time",
+            "in": "query",
+            "required": true,
+            "about": "End of the range"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/scheduled_events",
+        "summary": "List scheduled events",
+        "params": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": false,
+            "about": "User URI"
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "required": false,
+            "about": "Organization URI"
+          },
+          {
+            "name": "min_start_time",
+            "in": "query",
+            "required": false,
+            "about": "Earliest start"
+          },
+          {
+            "name": "max_start_time",
+            "in": "query",
+            "required": false,
+            "about": "Latest start"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "active or canceled"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/scheduled_events/{uuid}",
+        "summary": "Read one scheduled event",
+        "params": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "about": "The uuid"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/scheduled_events/{uuid}/invitees",
+        "summary": "List the invitees of an event",
+        "params": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "about": "The uuid"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/scheduled_events/{uuid}/cancellation",
+        "summary": "Cancel an event",
+        "params": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "about": "The uuid"
+          }
+        ],
+        "body": "reason"
+      },
+      {
+        "method": "GET",
+        "path": "/organization_memberships",
+        "summary": "List the members of an organization",
+        "params": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": false,
+            "about": "User URI"
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "required": false,
+            "about": "Organization URI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "https://api.clickup.com/api",
+    "auth": {
+      "as": "header",
+      "name": "Authorization"
+    },
+    "key_url": "https://app.clickup.com/settings/apps",
+    "docs_url": "https://developer.clickup.com/reference",
+    "openapi_url": "https://developer.clickup.com/openapi/clickup-api-v2-reference.json",
+    "check": {
+      "method": "GET",
+      "path": "/v2/user"
+    }
+  },
+  {
+    "id": "clockify",
+    "name": "Clockify",
+    "kind": "rest",
+    "category": "time",
+    "base_url": "https://api.clockify.me/api",
+    "auth": {
+      "as": "header",
+      "name": "X-Api-Key"
+    },
+    "key_url": "https://app.clockify.me/user/preferences#advanced",
+    "docs_url": "https://docs.clockify.me/",
+    "openapi_url": "https://api.clockify.me/api/v3/api-docs",
+    "check": {
+      "method": "GET",
+      "path": "/v1/user"
+    }
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.cloudflare.com/client/v4",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://dash.cloudflare.com/profile/api-tokens",
+    "docs_url": "https://developers.cloudflare.com/api/",
+    "check": {
+      "method": "GET",
+      "path": "/user/tokens/verify"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user/tokens/verify",
+        "summary": "Check the token"
+      },
+      {
+        "method": "GET",
+        "path": "/accounts",
+        "summary": "List accounts",
+        "params": [
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/zones",
+        "summary": "List zones (domains)",
+        "params": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "about": "Domain name"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "Zone status"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/zones/{zone_id}",
+        "summary": "Read one zone",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/zones/{zone_id}/dns_records",
+        "summary": "List the DNS records of a zone",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "about": "Record type"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "about": "Record name"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/zones/{zone_id}/dns_records",
+        "summary": "Create a DNS record",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          }
+        ],
+        "body": "type, name, content, ttl, proxied"
+      },
+      {
+        "method": "PATCH",
+        "path": "/zones/{zone_id}/dns_records/{dns_record_id}",
+        "summary": "Update a DNS record",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          },
+          {
+            "name": "dns_record_id",
+            "in": "path",
+            "required": true,
+            "about": "The dns record id"
+          }
+        ],
+        "body": "type, name, content, ttl, proxied"
+      },
+      {
+        "method": "DELETE",
+        "path": "/zones/{zone_id}/dns_records/{dns_record_id}",
+        "summary": "Delete a DNS record",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          },
+          {
+            "name": "dns_record_id",
+            "in": "path",
+            "required": true,
+            "about": "The dns record id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/zones/{zone_id}/purge_cache",
+        "summary": "Purge cached content",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          }
+        ],
+        "body": "purge_everything, files, hosts, tags or prefixes"
+      },
+      {
+        "method": "GET",
+        "path": "/zones/{zone_id}/settings",
+        "summary": "Read all the settings of a zone",
+        "params": [
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "about": "The zone id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/accounts/{account_id}/workers/scripts",
+        "summary": "List Workers scripts",
+        "params": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "about": "The account id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/accounts/{account_id}/r2/buckets",
+        "summary": "List R2 buckets",
+        "params": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "about": "The account id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/accounts/{account_id}/d1/database",
+        "summary": "List D1 databases",
+        "params": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "about": "The account id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "confluence",
+    "name": "Confluence Cloud",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "https://{domain}.atlassian.net/wiki/api/v2",
+    "auth": {
+      "as": "basic",
+      "username": "email"
+    },
+    "key_url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "docs_url": "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/",
+    "openapi_url": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json",
+    "check": {
+      "method": "GET",
+      "path": "/spaces?limit=1"
+    }
+  },
+  {
+    "id": "deepl",
+    "name": "DeepL",
+    "kind": "rest",
+    "category": "writing",
+    "base_url": "https://{domain}.deepl.com",
+    "choices": [
+      "api",
+      "api-free"
+    ],
+    "auth": {
+      "as": "header",
+      "name": "Authorization",
+      "prefix": "DeepL-Auth-Key "
+    },
+    "key_url": "https://www.deepl.com/your-account/keys",
+    "docs_url": "https://developers.deepl.com/api-reference",
+    "openapi_url": "https://raw.githubusercontent.com/DeepLcom/openapi/main/openapi.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/v2/usage"
+    },
+    "read_posts": [
+      "/v2/translate",
+      "/v2/write/rephrase"
+    ]
+  },
+  {
+    "id": "digitalocean",
+    "name": "DigitalOcean",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.digitalocean.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://cloud.digitalocean.com/account/api/tokens",
+    "docs_url": "https://docs.digitalocean.com/reference/api/",
+    "openapi_url": "https://api-engineering.nyc3.cdn.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/v2/account"
+    }
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "kind": "rest",
+    "category": "chat",
+    "base_url": "https://discord.com/api/v10",
+    "auth": {
+      "as": "header",
+      "name": "Authorization",
+      "prefix": "Bot "
+    },
+    "key_url": "https://discord.com/developers/applications",
+    "docs_url": "https://discord.com/developers/docs/reference",
+    "openapi_url": "https://raw.githubusercontent.com/discord/discord-api-spec/main/specs/openapi.json",
+    "check": {
+      "method": "GET",
+      "path": "/users/@me"
+    }
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "kind": "rest",
+    "category": "media",
+    "base_url": "https://api.figma.com",
+    "auth": {
+      "as": "header",
+      "name": "X-Figma-Token"
+    },
+    "key_url": "https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens",
+    "docs_url": "https://developers.figma.com/docs/rest-api/",
+    "openapi_url": "https://raw.githubusercontent.com/figma/rest-api-spec/main/openapi/openapi.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/v1/me"
+    }
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "graphql",
+    "category": "code",
+    "base_url": "https://api.github.com/graphql",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://github.com/settings/personal-access-tokens",
+    "docs_url": "https://docs.github.com/en/graphql",
+    "check": {
+      "query": "{ viewer { login } }"
+    }
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "kind": "rest",
+    "category": "code",
+    "base_url": "{address}/api/v4",
+    "default_address": "https://gitlab.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://gitlab.com/-/user_settings/personal_access_tokens",
+    "docs_url": "https://docs.gitlab.com/api/rest/",
+    "check": {
+      "method": "GET",
+      "path": "/user"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/projects",
+        "summary": "List projects",
+        "params": [
+          {
+            "name": "membership",
+            "in": "query",
+            "required": false,
+            "about": "true for projects the user belongs to"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Name filter"
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "required": false,
+            "about": "Sort field"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}",
+        "summary": "Read one project (id or URL-encoded path)",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}/issues",
+        "summary": "List the issues of a project",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "opened, closed or all"
+          },
+          {
+            "name": "labels",
+            "in": "query",
+            "required": false,
+            "about": "Comma list"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Text filter"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/issues",
+        "summary": "List the issues visible to the user",
+        "params": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "about": "created_by_me, assigned_to_me or all"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "opened, closed or all"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/projects/{id}/issues",
+        "summary": "Create an issue",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "title, description, labels, assignee_ids, due_date"
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}/merge_requests",
+        "summary": "List the merge requests of a project",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "opened, closed, merged or all"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/merge_requests",
+        "summary": "List the merge requests visible to the user",
+        "params": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "about": "created_by_me, assigned_to_me or all"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "opened, closed, merged or all"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}/repository/tree",
+        "summary": "List files and folders of a repository",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "about": "Folder path"
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "about": "Branch, tag or commit"
+          },
+          {
+            "name": "recursive",
+            "in": "query",
+            "required": false,
+            "about": "true to go deeper"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}/repository/files/{file_path}/raw",
+        "summary": "Read the raw content of a file (path URL-encoded)",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "file_path",
+            "in": "path",
+            "required": true,
+            "about": "The file path"
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "about": "Branch, tag or commit"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}/pipelines",
+        "summary": "List the pipelines of a project",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "Pipeline status"
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "about": "Branch or tag"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/groups",
+        "summary": "List groups",
+        "params": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Name filter"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/todos",
+        "summary": "List the to-do items of the user",
+        "params": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "pending or done"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "kind": "rest",
+    "category": "monitoring",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://grafana.com/docs/grafana/latest/administration/service-accounts/",
+    "docs_url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/",
+    "openapi_url": "https://raw.githubusercontent.com/grafana/grafana/main/public/openapi3.json",
+    "check": {
+      "method": "GET",
+      "path": "/org"
+    }
+  },
+  {
+    "id": "hetzner",
+    "name": "Hetzner Cloud",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.hetzner.cloud/v1",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+    "docs_url": "https://docs.hetzner.cloud/",
+    "openapi_url": "https://docs.hetzner.cloud/cloud.spec.json",
+    "check": {
+      "method": "GET",
+      "path": "/locations"
+    }
+  },
+  {
+    "id": "homeassistant",
+    "name": "Home Assistant",
+    "kind": "rest",
+    "category": "home",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://www.home-assistant.io/docs/authentication/",
+    "docs_url": "https://developers.home-assistant.io/docs/api/rest/",
+    "check": {
+      "method": "GET",
+      "path": "/"
+    },
+    "read_posts": [
+      "/template"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/",
+        "summary": "Check that the API is running"
+      },
+      {
+        "method": "GET",
+        "path": "/config",
+        "summary": "Read the configuration of the instance"
+      },
+      {
+        "method": "GET",
+        "path": "/states",
+        "summary": "List the state of every entity"
+      },
+      {
+        "method": "GET",
+        "path": "/states/{entity_id}",
+        "summary": "Read the state of one entity",
+        "params": [
+          {
+            "name": "entity_id",
+            "in": "path",
+            "required": true,
+            "about": "The entity id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/states/{entity_id}",
+        "summary": "Set the state of an entity",
+        "params": [
+          {
+            "name": "entity_id",
+            "in": "path",
+            "required": true,
+            "about": "The entity id"
+          }
+        ],
+        "body": "state, attributes"
+      },
+      {
+        "method": "GET",
+        "path": "/services",
+        "summary": "List the services that can be called"
+      },
+      {
+        "method": "POST",
+        "path": "/services/{domain}/{service}",
+        "summary": "Call a service (turn on a light, run a script...)",
+        "params": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "about": "The domain"
+          },
+          {
+            "name": "service",
+            "in": "path",
+            "required": true,
+            "about": "The service"
+          }
+        ],
+        "body": "service data such as {\"entity_id\":\"light.kitchen\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/history/period/{timestamp}",
+        "summary": "Read the history of states from a time",
+        "params": [
+          {
+            "name": "timestamp",
+            "in": "path",
+            "required": true,
+            "about": "The timestamp"
+          },
+          {
+            "name": "filter_entity_id",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of entity ids"
+          },
+          {
+            "name": "end_time",
+            "in": "query",
+            "required": false,
+            "about": "End of the period"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/logbook/{timestamp}",
+        "summary": "Read the logbook from a time",
+        "params": [
+          {
+            "name": "timestamp",
+            "in": "path",
+            "required": true,
+            "about": "The timestamp"
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "about": "Only this entity id"
+          },
+          {
+            "name": "end_time",
+            "in": "query",
+            "required": false,
+            "about": "End of the period"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/template",
+        "summary": "Render a template",
+        "body": "template (Jinja2 text)"
+      },
+      {
+        "method": "POST",
+        "path": "/events/{event_type}",
+        "summary": "Fire an event",
+        "params": [
+          {
+            "name": "event_type",
+            "in": "path",
+            "required": true,
+            "about": "The event type"
+          }
+        ],
+        "body": "event data (optional)"
+      },
+      {
+        "method": "GET",
+        "path": "/error_log",
+        "summary": "Read the Home Assistant log"
+      }
+    ]
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "rest",
+    "category": "sales",
+    "base_url": "https://api.hubapi.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys",
+    "docs_url": "https://developers.hubspot.com/docs/api-reference/overview",
+    "check": {
+      "method": "GET",
+      "path": "/account-info/v3/details"
+    },
+    "read_posts": [
+      "/crm/v3/objects/contacts/search",
+      "/crm/v3/objects/companies/search",
+      "/crm/v3/objects/deals/search"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/account-info/v3/details",
+        "summary": "Read the account the key belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/objects/contacts",
+        "summary": "List contacts",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 100)"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          },
+          {
+            "name": "properties",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of properties to return"
+          },
+          {
+            "name": "associations",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of object types to include"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/objects/contacts/{contactId}",
+        "summary": "Read one contact",
+        "params": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "about": "The contact id"
+          },
+          {
+            "name": "properties",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of properties to return"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts",
+        "summary": "Create a contact",
+        "body": "properties {email, firstname, lastname, ...}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/crm/v3/objects/contacts/{contactId}",
+        "summary": "Update a contact",
+        "params": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "about": "The contact id"
+          }
+        ],
+        "body": "properties {...}"
+      },
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/contacts/search",
+        "summary": "Search contacts",
+        "body": "query, filterGroups, sorts, properties, limit, after"
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/objects/companies",
+        "summary": "List companies",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 100)"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          },
+          {
+            "name": "properties",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of properties to return"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/companies/search",
+        "summary": "Search companies",
+        "body": "query, filterGroups, sorts, properties, limit, after"
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/objects/deals",
+        "summary": "List deals",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 100)"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          },
+          {
+            "name": "properties",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of properties to return"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/crm/v3/objects/deals/search",
+        "summary": "Search deals",
+        "body": "query, filterGroups, sorts, properties, limit, after"
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/owners",
+        "summary": "List the owners (users) of records",
+        "params": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "about": "Only this email address"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/crm/v3/pipelines/{objectType}",
+        "summary": "List the pipelines and stages of deals or tickets",
+        "params": [
+          {
+            "name": "objectType",
+            "in": "path",
+            "required": true,
+            "about": "The object type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "immich",
+    "name": "Immich",
+    "kind": "rest",
+    "category": "media",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "header",
+      "name": "x-api-key"
+    },
+    "key_url": "https://docs.immich.app/features/command-line-interface/",
+    "docs_url": "https://docs.immich.app/api/",
+    "openapi_url": "https://raw.githubusercontent.com/immich-app/immich/main/open-api/immich-openapi-specs.json",
+    "check": {
+      "method": "GET",
+      "path": "/users/me"
+    },
+    "read_posts": [
+      "/search/large-assets",
+      "/search/metadata",
+      "/search/random",
+      "/search/smart",
+      "/search/statistics"
+    ]
+  },
+  {
+    "id": "intercom",
+    "name": "Intercom",
+    "kind": "rest",
+    "category": "chat",
+    "base_url": "https://api.intercom.io",
+    "auth": {
+      "as": "bearer"
+    },
+    "headers": {
+      "Intercom-Version": "2.19"
+    },
+    "key_url": "https://app.intercom.com/a/apps/_/developer-hub",
+    "docs_url": "https://developers.intercom.com/docs/references/rest-api/api.intercom.io/",
+    "openapi_url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.19/api.intercom.io.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/me"
+    },
+    "read_posts": [
+      "/admins/activity_logs/search",
+      "/companies/list",
+      "/companies/search",
+      "/contacts/search",
+      "/conversations/search",
+      "/tickets/search"
+    ]
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "kind": "rest",
+    "category": "media",
+    "base_url": "{address}",
+    "auth": {
+      "as": "header",
+      "name": "X-Emby-Token"
+    },
+    "docs_url": "https://api.jellyfin.org/",
+    "openapi_url": "https://repo.jellyfin.org/files/openapi/jellyfin-openapi-stable.json",
+    "check": {
+      "method": "GET",
+      "path": "/System/Info"
+    }
+  },
+  {
+    "id": "jira",
+    "name": "Jira Cloud",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "https://{domain}.atlassian.net",
+    "auth": {
+      "as": "basic",
+      "username": "email"
+    },
+    "key_url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "docs_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/",
+    "openapi_url": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json",
+    "check": {
+      "method": "GET",
+      "path": "/rest/api/3/myself"
+    },
+    "read_posts": [
+      "/rest/api/3/search",
+      "/rest/api/3/search/approximate-count",
+      "/rest/api/3/search/jql",
+      "/rest/api/3/comment/list",
+      "/rest/api/3/jql/parse",
+      "/rest/api/3/jql/match"
+    ]
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "kind": "graphql",
+    "category": "tasks",
+    "base_url": "https://api.linear.app/graphql",
+    "auth": {
+      "as": "header",
+      "name": "Authorization"
+    },
+    "key_url": "https://linear.app/settings/account/security",
+    "docs_url": "https://linear.app/developers/graphql",
+    "check": {
+      "query": "{ viewer { id } }"
+    }
+  },
+  {
+    "id": "linkding",
+    "name": "linkding",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "header",
+      "name": "Authorization",
+      "prefix": "Token "
+    },
+    "key_url": "https://linkding.link/api/",
+    "docs_url": "https://linkding.link/api/",
+    "check": {
+      "method": "GET",
+      "path": "/user/profile/"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user/profile/",
+        "summary": "Read the profile of the user"
+      },
+      {
+        "method": "GET",
+        "path": "/bookmarks/",
+        "summary": "List bookmarks",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/bookmarks/archived/",
+        "summary": "List archived bookmarks",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/bookmarks/{id}/",
+        "summary": "Read one bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/bookmarks/",
+        "summary": "Save a bookmark",
+        "body": "url, title, description, notes, is_archived, unread, shared, tag_names"
+      },
+      {
+        "method": "PATCH",
+        "path": "/bookmarks/{id}/",
+        "summary": "Update a bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "url, title, description, notes, tag_names"
+      },
+      {
+        "method": "DELETE",
+        "path": "/bookmarks/{id}/",
+        "summary": "Delete a bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/bookmarks/{id}/archive/",
+        "summary": "Archive a bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/bookmarks/check/",
+        "summary": "Check whether a URL is already saved",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "about": "URL to check"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/tags/",
+        "summary": "List tags",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mailchimp",
+    "name": "Mailchimp",
+    "kind": "rest",
+    "category": "mail",
+    "base_url": "https://{domain}.api.mailchimp.com/3.0",
+    "auth": {
+      "as": "basic",
+      "username": "any"
+    },
+    "key_url": "https://admin.mailchimp.com/account/api/",
+    "docs_url": "https://mailchimp.com/developer/marketing/api/",
+    "check": {
+      "method": "GET",
+      "path": "/ping"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/ping",
+        "summary": "Check the key"
+      },
+      {
+        "method": "GET",
+        "path": "/lists",
+        "summary": "List audiences",
+        "params": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/lists/{list_id}",
+        "summary": "Read one audience",
+        "params": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "about": "The list id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/lists/{list_id}/members",
+        "summary": "List the contacts of an audience",
+        "params": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "about": "The list id"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "subscribed, unsubscribed, cleaned, pending..."
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/lists/{list_id}/members",
+        "summary": "Add a contact to an audience",
+        "params": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "about": "The list id"
+          }
+        ],
+        "body": "email_address, status, merge_fields, tags"
+      },
+      {
+        "method": "PUT",
+        "path": "/lists/{list_id}/members/{subscriber_hash}",
+        "summary": "Add or update a contact (hash is the MD5 of the lowercase email)",
+        "params": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "about": "The list id"
+          },
+          {
+            "name": "subscriber_hash",
+            "in": "path",
+            "required": true,
+            "about": "The subscriber hash"
+          }
+        ],
+        "body": "email_address, status_if_new, merge_fields"
+      },
+      {
+        "method": "GET",
+        "path": "/campaigns",
+        "summary": "List campaigns",
+        "params": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "save, paused, schedule, sending or sent"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/campaigns/{campaign_id}",
+        "summary": "Read one campaign",
+        "params": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "about": "The campaign id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/campaigns/{campaign_id}/actions/send",
+        "summary": "Send a campaign",
+        "params": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "about": "The campaign id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/reports",
+        "summary": "List campaign reports",
+        "params": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/reports/{campaign_id}",
+        "summary": "Read the report of one campaign",
+        "params": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "about": "The campaign id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/templates",
+        "summary": "List templates",
+        "params": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mastodon",
+    "name": "Mastodon",
+    "kind": "rest",
+    "category": "social",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://docs.joinmastodon.org/client/token/",
+    "docs_url": "https://docs.joinmastodon.org/methods/",
+    "check": {
+      "method": "GET",
+      "path": "/v1/accounts/verify_credentials"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/accounts/verify_credentials",
+        "summary": "Read the account the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/timelines/home",
+        "summary": "Read the home timeline",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "max_id",
+            "in": "query",
+            "required": false,
+            "about": "Only older than this id"
+          },
+          {
+            "name": "since_id",
+            "in": "query",
+            "required": false,
+            "about": "Only newer than this id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/timelines/public",
+        "summary": "Read the public timeline",
+        "params": [
+          {
+            "name": "local",
+            "in": "query",
+            "required": false,
+            "about": "true for this server only"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/notifications",
+        "summary": "List notifications",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "types[]",
+            "in": "query",
+            "required": false,
+            "about": "Only these types"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/statuses",
+        "summary": "Publish a post",
+        "body": "status, visibility, spoiler_text, in_reply_to_id, media_ids, sensitive, language"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/statuses/{id}",
+        "summary": "Read one post",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/statuses/{id}",
+        "summary": "Delete a post",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/accounts/{id}/statuses",
+        "summary": "Read the posts of an account",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "exclude_replies",
+            "in": "query",
+            "required": false,
+            "about": "true to hide replies"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v2/search",
+        "summary": "Search accounts, posts and tags",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "about": "Search text"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "about": "accounts, hashtags or statuses"
+          },
+          {
+            "name": "resolve",
+            "in": "query",
+            "required": false,
+            "about": "true to look up remote addresses"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/bookmarks",
+        "summary": "List bookmarked posts",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/favourites",
+        "summary": "List favorite posts",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/lists",
+        "summary": "List the lists of the account"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/statuses/{id}/favourite",
+        "summary": "Favourite a post",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miniflux",
+    "name": "Miniflux",
+    "kind": "rest",
+    "category": "media",
+    "base_url": "{address}/v1",
+    "auth": {
+      "as": "header",
+      "name": "X-Auth-Token"
+    },
+    "key_url": "https://miniflux.app/docs/api.html",
+    "docs_url": "https://miniflux.app/docs/api.html",
+    "check": {
+      "method": "GET",
+      "path": "/me"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/me",
+        "summary": "Read the user the key belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/feeds",
+        "summary": "List feeds"
+      },
+      {
+        "method": "GET",
+        "path": "/feeds/counters",
+        "summary": "Read the read and unread counters of feeds"
+      },
+      {
+        "method": "GET",
+        "path": "/categories",
+        "summary": "List categories"
+      },
+      {
+        "method": "GET",
+        "path": "/entries",
+        "summary": "List entries",
+        "params": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "read, unread or removed"
+          },
+          {
+            "name": "starred",
+            "in": "query",
+            "required": false,
+            "about": "true for starred only"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Text filter"
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "required": false,
+            "about": "Only this category"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "about": "Sort field"
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "about": "asc or desc"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/entries/{entryID}",
+        "summary": "Read one entry",
+        "params": [
+          {
+            "name": "entryID",
+            "in": "path",
+            "required": true,
+            "about": "The entry id"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/entries",
+        "summary": "Change the status of entries",
+        "body": "entry_ids (array), status"
+      },
+      {
+        "method": "PUT",
+        "path": "/entries/{entryID}/bookmark",
+        "summary": "Star or unstar an entry",
+        "params": [
+          {
+            "name": "entryID",
+            "in": "path",
+            "required": true,
+            "about": "The entry id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/feeds/{feedID}/entries",
+        "summary": "List the entries of a feed",
+        "params": [
+          {
+            "name": "feedID",
+            "in": "path",
+            "required": true,
+            "about": "The feed id"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "about": "read, unread or removed"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/feeds",
+        "summary": "Subscribe to a feed",
+        "body": "feed_url, category_id"
+      },
+      {
+        "method": "PUT",
+        "path": "/feeds/{feedID}/refresh",
+        "summary": "Refresh a feed",
+        "params": [
+          {
+            "name": "feedID",
+            "in": "path",
+            "required": true,
+            "about": "The feed id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/entries/{entryID}/fetch-content",
+        "summary": "Fetch the full article content of an entry",
+        "params": [
+          {
+            "name": "entryID",
+            "in": "path",
+            "required": true,
+            "about": "The entry id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monday",
+    "name": "monday.com",
+    "kind": "graphql",
+    "category": "tasks",
+    "base_url": "https://api.monday.com/v2",
+    "auth": {
+      "as": "header",
+      "name": "Authorization"
+    },
+    "headers": {
+      "API-Version": "2026-10"
+    },
+    "key_url": "https://developer.monday.com/api-reference/docs/authentication",
+    "docs_url": "https://developer.monday.com/api-reference/docs",
+    "check": {
+      "query": "{ me { id } }"
+    }
+  },
+  {
+    "id": "n8n",
+    "name": "n8n",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "{address}/api/v1",
+    "auth": {
+      "as": "header",
+      "name": "X-N8N-API-KEY"
+    },
+    "key_url": "https://docs.n8n.io/connect/n8n-api/authentication",
+    "docs_url": "https://docs.n8n.io/api/",
+    "openapi_url": "https://n8n-openapi-dfb.pages.dev/v1/openapi.yml",
+    "check": {
+      "method": "GET",
+      "path": "/workflows?limit=1"
+    }
+  },
+  {
+    "id": "netlify",
+    "name": "Netlify",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.netlify.com/api/v1",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://app.netlify.com/user/applications#personal-access-tokens",
+    "docs_url": "https://open-api.netlify.com/",
+    "check": {
+      "method": "GET",
+      "path": "/user"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/sites",
+        "summary": "List sites",
+        "params": [
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "about": "all, owner or guest"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/sites/{site_id}",
+        "summary": "Read one site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/sites/{site_id}/deploys",
+        "summary": "List the deploys of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/deploys/{deploy_id}",
+        "summary": "Read one deploy",
+        "params": [
+          {
+            "name": "deploy_id",
+            "in": "path",
+            "required": true,
+            "about": "The deploy id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/sites/{site_id}/builds",
+        "summary": "List the builds of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/sites/{site_id}/builds",
+        "summary": "Start a build",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/sites/{site_id}/forms",
+        "summary": "List the forms of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/sites/{site_id}/submissions",
+        "summary": "List the form submissions of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{form_id}/submissions",
+        "summary": "List the submissions of one form",
+        "params": [
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/accounts",
+        "summary": "List the teams of the user"
+      }
+    ]
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "{address}",
+    "auth": {
+      "as": "basic",
+      "username": "user_name"
+    },
+    "headers": {
+      "OCS-APIRequest": "true"
+    },
+    "key_url": "https://docs.nextcloud.com/server/latest/user_manual/en/session_management.html",
+    "docs_url": "https://docs.nextcloud.com/server/latest/developer_manual/client_apis/OCS/ocs-api-overview.html",
+    "openapi_url": "https://raw.githubusercontent.com/nextcloud/server/master/core/openapi.json",
+    "check": {
+      "method": "GET",
+      "path": "/ocs/v2.php/cloud/user?format=json"
+    }
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "https://api.notion.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "headers": {
+      "Notion-Version": "2026-03-11"
+    },
+    "key_url": "https://www.notion.so/profile/integrations",
+    "docs_url": "https://developers.notion.com/reference/intro",
+    "check": {
+      "method": "GET",
+      "path": "/v1/users/me"
+    },
+    "read_posts": [
+      "/v1/search",
+      "/v1/data_sources/{data_source_id}/query"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/users/me",
+        "summary": "Read the bot user and its workspace"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/users",
+        "summary": "List the users of the workspace",
+        "params": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 100)"
+          },
+          {
+            "name": "start_cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/search",
+        "summary": "Search pages and data sources the integration can see by title",
+        "body": "query (text to find), filter {property:\"object\", value:\"page\"|\"data_source\"}, sort, start_cursor, page_size"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/pages/{page_id}",
+        "summary": "Read a page and its properties",
+        "params": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "about": "The page id"
+          },
+          {
+            "name": "filter_properties",
+            "in": "query",
+            "required": false,
+            "about": "Only return these property ids"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/pages",
+        "summary": "Create a page in a page or a data source",
+        "body": "parent {page_id|data_source_id}, properties, children (blocks), icon, cover"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/pages/{page_id}",
+        "summary": "Update a page's properties or move it to the trash",
+        "params": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "about": "The page id"
+          }
+        ],
+        "body": "properties, in_trash, icon, cover"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/blocks/{block_id}/children",
+        "summary": "Read the content blocks of a page or block",
+        "params": [
+          {
+            "name": "block_id",
+            "in": "path",
+            "required": true,
+            "about": "The block id"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 100)"
+          },
+          {
+            "name": "start_cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/blocks/{block_id}/children",
+        "summary": "Append blocks to a page or block",
+        "params": [
+          {
+            "name": "block_id",
+            "in": "path",
+            "required": true,
+            "about": "The block id"
+          }
+        ],
+        "body": "children (array of block objects), position"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/data_sources/{data_source_id}",
+        "summary": "Read the schema of a data source",
+        "params": [
+          {
+            "name": "data_source_id",
+            "in": "path",
+            "required": true,
+            "about": "The data source id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/data_sources/{data_source_id}/query",
+        "summary": "Query the pages of a data source with filters and sorts",
+        "params": [
+          {
+            "name": "data_source_id",
+            "in": "path",
+            "required": true,
+            "about": "The data source id"
+          }
+        ],
+        "body": "filter, sorts, start_cursor, page_size, filter_properties"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/comments",
+        "summary": "List the comments of a page or block",
+        "params": [
+          {
+            "name": "block_id",
+            "in": "query",
+            "required": true,
+            "about": "Page or block id"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "start_cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/comments",
+        "summary": "Add a comment to a page or a discussion",
+        "body": "parent {page_id}, rich_text (array), discussion_id"
+      }
+    ]
+  },
+  {
+    "id": "openweather",
+    "name": "OpenWeather",
+    "kind": "rest",
+    "category": "weather",
+    "base_url": "https://api.openweathermap.org",
+    "auth": {
+      "as": "query",
+      "name": "appid"
+    },
+    "key_url": "https://home.openweathermap.org/api_keys",
+    "docs_url": "https://openweathermap.org/api",
+    "check": {
+      "method": "GET",
+      "path": "/data/2.5/weather?q=London"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/data/2.5/weather",
+        "summary": "Current weather of a place",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "about": "City name, optionally ,state,country"
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "about": "Longitude"
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "about": "standard, metric or imperial"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "about": "Language code"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/2.5/forecast",
+        "summary": "5-day forecast in 3-hour steps",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "about": "City name"
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "about": "Longitude"
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "about": "standard, metric or imperial"
+          },
+          {
+            "name": "cnt",
+            "in": "query",
+            "required": false,
+            "about": "Number of steps"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/geo/1.0/direct",
+        "summary": "Find coordinates from a place name",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "about": "City name, optionally ,state,country"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results to return"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/geo/1.0/reverse",
+        "summary": "Find the place name of coordinates",
+        "params": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "about": "Longitude"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results to return"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/2.5/air_pollution",
+        "summary": "Current air quality",
+        "params": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "about": "Longitude"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/2.5/air_pollution/forecast",
+        "summary": "Air quality forecast",
+        "params": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "about": "Longitude"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/data/3.0/onecall",
+        "summary": "Current, hourly and daily weather in one call (One Call subscription)",
+        "params": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "about": "Latitude"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "about": "Longitude"
+          },
+          {
+            "name": "exclude",
+            "in": "query",
+            "required": false,
+            "about": "Parts to leave out"
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "about": "standard, metric or imperial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paperless",
+    "name": "Paperless-ngx",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "{address}/api",
+    "auth": {
+      "as": "header",
+      "name": "Authorization",
+      "prefix": "Token "
+    },
+    "key_url": "https://docs.paperless-ngx.com/api/",
+    "docs_url": "https://docs.paperless-ngx.com/api/",
+    "check": {
+      "method": "GET",
+      "path": "/documents/?page_size=1"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/documents/",
+        "summary": "List documents",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Full-text search"
+          },
+          {
+            "name": "title__icontains",
+            "in": "query",
+            "required": false,
+            "about": "Title contains"
+          },
+          {
+            "name": "correspondent__id",
+            "in": "query",
+            "required": false,
+            "about": "Only this correspondent"
+          },
+          {
+            "name": "tags__id__all",
+            "in": "query",
+            "required": false,
+            "about": "Only documents with all these tag ids"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/documents/{id}/",
+        "summary": "Read one document",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/documents/{id}/",
+        "summary": "Update a document",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "title, correspondent, document_type, tags, created"
+      },
+      {
+        "method": "GET",
+        "path": "/documents/{id}/download/",
+        "summary": "Download the original file",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/documents/{id}/metadata/",
+        "summary": "Read the file metadata of a document",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/documents/post_document/",
+        "summary": "Upload a document (multipart form)",
+        "body": "multipart form with document (file), title, correspondent, document_type, tags"
+      },
+      {
+        "method": "GET",
+        "path": "/correspondents/",
+        "summary": "List correspondents",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/tags/",
+        "summary": "List tags",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/document_types/",
+        "summary": "List document types",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/search/autocomplete/",
+        "summary": "Suggest search words",
+        "params": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": true,
+            "about": "Beginning of a word"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results to return"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/statistics/",
+        "summary": "Read the counts of the library"
+      }
+    ]
+  },
+  {
+    "id": "pipedrive",
+    "name": "Pipedrive",
+    "kind": "rest",
+    "category": "sales",
+    "base_url": "https://api.pipedrive.com/api/v2",
+    "auth": {
+      "as": "header",
+      "name": "x-api-token"
+    },
+    "key_url": "https://pipedrive.readme.io/docs/how-to-find-the-api-token",
+    "docs_url": "https://developers.pipedrive.com/docs/api/v1",
+    "openapi_url": "https://developers.pipedrive.com/docs/api/v2/openapi.json",
+    "check": {
+      "method": "GET",
+      "path": "/persons?limit=1"
+    }
+  },
+  {
+    "id": "plausible",
+    "name": "Plausible",
+    "kind": "rest",
+    "category": "monitoring",
+    "base_url": "{address}/api",
+    "default_address": "https://plausible.io",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://plausible.io/settings",
+    "docs_url": "https://plausible.io/docs/stats-api",
+    "check": {
+      "method": "GET",
+      "path": "/v1/sites"
+    },
+    "read_posts": [
+      "/v2/query"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v1/sites",
+        "summary": "List the sites of the team"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sites/{site_id}",
+        "summary": "Read one site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "about": "The site id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sites/goals",
+        "summary": "List the goals of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": true,
+            "about": "Site domain"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sites/guests",
+        "summary": "List the guests of a site",
+        "params": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": true,
+            "about": "Site domain"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sites/teams",
+        "summary": "List the teams of the key"
+      },
+      {
+        "method": "POST",
+        "path": "/v2/query",
+        "summary": "Query statistics of a site",
+        "body": "site_id, metrics, date_range, dimensions, filters, order_by, pagination"
+      }
+    ]
+  },
+  {
+    "id": "posthog",
+    "name": "PostHog",
+    "kind": "rest",
+    "category": "monitoring",
+    "base_url": "https://{domain}.posthog.com",
+    "choices": [
+      "us",
+      "eu"
+    ],
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://us.posthog.com/settings/user-api-keys",
+    "docs_url": "https://posthog.com/docs/api",
+    "check": {
+      "method": "GET",
+      "path": "/api/users/@me/"
+    },
+    "read_posts": [
+      "/api/projects/{project_id}/query/"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/users/@me/",
+        "summary": "Read the user the key belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/api/organizations/",
+        "summary": "List organizations"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/insights/",
+        "summary": "List insights",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/dashboards/",
+        "summary": "List dashboards",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/feature_flags/",
+        "summary": "List feature flags",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "about": "Results to skip"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/persons/",
+        "summary": "List persons",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Text filter"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/events/",
+        "summary": "List recent events",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "event",
+            "in": "query",
+            "required": false,
+            "about": "Event name"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Only after this date"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/annotations/",
+        "summary": "List annotations",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{project_id}/cohorts/",
+        "summary": "List cohorts",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects/{project_id}/query/",
+        "summary": "Run a query (HogQL or insight query) that only reads data",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          }
+        ],
+        "body": "query {kind:\"HogQLQuery\", query:\"select ...\"}, name"
+      }
+    ]
+  },
+  {
+    "id": "raindrop",
+    "name": "Raindrop.io",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "https://api.raindrop.io/rest/v1",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://app.raindrop.io/settings/integrations",
+    "docs_url": "https://developer.raindrop.io/",
+    "check": {
+      "method": "GET",
+      "path": "/user"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/collections",
+        "summary": "List root collections"
+      },
+      {
+        "method": "GET",
+        "path": "/collections/{id}",
+        "summary": "Read one collection",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/raindrops/{collectionId}",
+        "summary": "List bookmarks of a collection (0 is all)",
+        "params": [
+          {
+            "name": "collectionId",
+            "in": "path",
+            "required": true,
+            "about": "The collection id"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "about": "Sort order"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number (from 0)"
+          },
+          {
+            "name": "perpage",
+            "in": "query",
+            "required": false,
+            "about": "Results per page (max 50)"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/raindrop/{id}",
+        "summary": "Read one bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/raindrop",
+        "summary": "Save a bookmark",
+        "body": "link, title, excerpt, tags, collection {$id}"
+      },
+      {
+        "method": "PUT",
+        "path": "/raindrop/{id}",
+        "summary": "Update a bookmark",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "title, excerpt, tags, collection {$id}, important"
+      },
+      {
+        "method": "DELETE",
+        "path": "/raindrop/{id}",
+        "summary": "Move a bookmark to the trash",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/tags",
+        "summary": "List tags",
+        "params": [
+          {
+            "name": "collectionId",
+            "in": "query",
+            "required": false,
+            "about": "Only this collection"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "readwise",
+    "name": "Readwise",
+    "kind": "rest",
+    "category": "notes",
+    "base_url": "https://readwise.io/api",
+    "auth": {
+      "as": "header",
+      "name": "Authorization",
+      "prefix": "Token "
+    },
+    "key_url": "https://readwise.io/access_token",
+    "docs_url": "https://readwise.io/api_deets",
+    "check": {
+      "method": "GET",
+      "path": "/v2/auth/"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/auth/",
+        "summary": "Check the token (204 means valid)"
+      },
+      {
+        "method": "GET",
+        "path": "/v2/export/",
+        "summary": "Export books with their highlights",
+        "params": [
+          {
+            "name": "updatedAfter",
+            "in": "query",
+            "required": false,
+            "about": "Only changed after this ISO date"
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "about": "Comma list of book ids"
+          },
+          {
+            "name": "pageCursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v2/highlights/",
+        "summary": "List highlights",
+        "params": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "book_id",
+            "in": "query",
+            "required": false,
+            "about": "Only this book"
+          },
+          {
+            "name": "updated__gt",
+            "in": "query",
+            "required": false,
+            "about": "Only changed after this date"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v2/books/",
+        "summary": "List books",
+        "params": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "about": "books, articles, tweets or podcasts"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v2/highlights/",
+        "summary": "Create highlights",
+        "body": "highlights [{text, title, author, source_url, note}]"
+      },
+      {
+        "method": "GET",
+        "path": "/v3/list/",
+        "summary": "List Reader documents",
+        "params": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "about": "Only this document id"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "about": "article, email, rss, highlight, note, pdf, epub, tweet or video"
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "about": "new, later, shortlist, archive or feed"
+          },
+          {
+            "name": "updatedAfter",
+            "in": "query",
+            "required": false,
+            "about": "Only changed after this ISO date"
+          },
+          {
+            "name": "pageCursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v3/save/",
+        "summary": "Save a URL to Reader",
+        "body": "url, html, title, tags, location"
+      }
+    ]
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "rest",
+    "category": "monitoring",
+    "base_url": "https://{domain}.sentry.io/api/0",
+    "choices": [
+      "us",
+      "de"
+    ],
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://sentry.io/settings/account/api/auth-tokens/",
+    "docs_url": "https://docs.sentry.io/api/",
+    "check": {
+      "method": "GET",
+      "path": "/organizations/"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/organizations/",
+        "summary": "List the organizations of the token"
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/projects/",
+        "summary": "List the projects of an organization",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/issues/",
+        "summary": "List the issues of an organization",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Issue search such as \"is:unresolved\""
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "about": "Project id"
+          },
+          {
+            "name": "statsPeriod",
+            "in": "query",
+            "required": false,
+            "about": "Period such as 24h or 14d"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/issues/{issue_id}/",
+        "summary": "Read one issue",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "about": "The issue id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/issues/{issue_id}/events/",
+        "summary": "List the events of an issue",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "about": "The issue id"
+          },
+          {
+            "name": "full",
+            "in": "query",
+            "required": false,
+            "about": "true to include the full event body"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/organizations/{organization_id_or_slug}/issues/{issue_id}/",
+        "summary": "Update an issue (resolve, ignore, assign)",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "about": "The issue id"
+          }
+        ],
+        "body": "status, assignedTo, hasSeen, isBookmarked"
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{organization_id_or_slug}/{project_id_or_slug}/issues/",
+        "summary": "List the issues of a project",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "project_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The project id or slug"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Issue search"
+          },
+          {
+            "name": "statsPeriod",
+            "in": "query",
+            "required": false,
+            "about": "Period"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{organization_id_or_slug}/{project_id_or_slug}/events/",
+        "summary": "List the error events of a project",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "project_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The project id or slug"
+          },
+          {
+            "name": "full",
+            "in": "query",
+            "required": false,
+            "about": "true to include the full event body"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/releases/",
+        "summary": "List the releases of an organization",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Version filter"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization_id_or_slug}/events/",
+        "summary": "Query events as a table",
+        "params": [
+          {
+            "name": "organization_id_or_slug",
+            "in": "path",
+            "required": true,
+            "about": "The organization id or slug"
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "required": true,
+            "about": "Column to return (repeat)"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Search query"
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "about": "Dataset such as errors"
+          },
+          {
+            "name": "statsPeriod",
+            "in": "query",
+            "required": false,
+            "about": "Period"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "kind": "rest",
+    "category": "chat",
+    "base_url": "https://slack.com/api",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://api.slack.com/apps",
+    "docs_url": "https://docs.slack.dev/reference/methods",
+    "check": {
+      "method": "GET",
+      "path": "/auth.test"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/auth.test",
+        "summary": "Check the token and tell who it belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/conversations.list",
+        "summary": "List channels",
+        "params": [
+          {
+            "name": "types",
+            "in": "query",
+            "required": false,
+            "about": "Comma list: public_channel, private_channel, mpim, im"
+          },
+          {
+            "name": "exclude_archived",
+            "in": "query",
+            "required": false,
+            "about": "true to hide archived"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/conversations.history",
+        "summary": "Read the messages of a channel",
+        "params": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "about": "Channel id"
+          },
+          {
+            "name": "oldest",
+            "in": "query",
+            "required": false,
+            "about": "Only after this timestamp"
+          },
+          {
+            "name": "latest",
+            "in": "query",
+            "required": false,
+            "about": "Only before this timestamp"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/conversations.replies",
+        "summary": "Read the replies of a thread",
+        "params": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "about": "Channel id"
+          },
+          {
+            "name": "ts",
+            "in": "query",
+            "required": true,
+            "about": "Timestamp of the thread's first message"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/conversations.info",
+        "summary": "Read one channel",
+        "params": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "about": "Channel id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/conversations.join",
+        "summary": "Join a public channel",
+        "body": "channel (channel id)"
+      },
+      {
+        "method": "GET",
+        "path": "/users.list",
+        "summary": "List the members of the workspace",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/users.info",
+        "summary": "Read one member",
+        "params": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": true,
+            "about": "User id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/users.lookupByEmail",
+        "summary": "Find a member by email address",
+        "params": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "about": "Email address"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/chat.postMessage",
+        "summary": "Post a message in a channel or thread",
+        "body": "channel (id), text, thread_ts, blocks"
+      },
+      {
+        "method": "POST",
+        "path": "/reactions.add",
+        "summary": "Add an emoji reaction to a message",
+        "body": "channel, timestamp, name (emoji name without colons)"
+      },
+      {
+        "method": "GET",
+        "path": "/search.messages",
+        "summary": "Search messages (needs a user token with search:read, not a bot token)",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "about": "Search text"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "rest",
+    "category": "money",
+    "base_url": "https://api.stripe.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://dashboard.stripe.com/apikeys",
+    "docs_url": "https://docs.stripe.com/api",
+    "openapi_url": "https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json",
+    "check": {
+      "method": "GET",
+      "path": "/v1/balance"
+    }
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.supabase.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://supabase.com/dashboard/account/tokens",
+    "docs_url": "https://supabase.com/docs/reference/api/introduction",
+    "openapi_url": "https://api.supabase.com/api/v1-json",
+    "check": {
+      "method": "GET",
+      "path": "/v1/projects"
+    },
+    "read_posts": [
+      "/v1/projects/{ref}/database/query/read-only"
+    ]
+  },
+  {
+    "id": "tally",
+    "name": "Tally",
+    "kind": "rest",
+    "category": "forms",
+    "base_url": "https://api.tally.so",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://tally.so/settings/api-keys",
+    "docs_url": "https://developers.tally.so/api-reference/introduction",
+    "check": {
+      "method": "GET",
+      "path": "/users/me"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/users/me",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/forms",
+        "summary": "List forms",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{formId}",
+        "summary": "Read one form",
+        "params": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{formId}/submissions",
+        "summary": "List the submissions of a form",
+        "params": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "about": "all, completed or partial"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "about": "Only after this date"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "about": "Only before this date"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{formId}/submissions/{submissionId}",
+        "summary": "Read one submission",
+        "params": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          },
+          {
+            "name": "submissionId",
+            "in": "path",
+            "required": true,
+            "about": "The submission id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/workspaces",
+        "summary": "List workspaces"
+      }
+    ]
+  },
+  {
+    "id": "todoist",
+    "name": "Todoist",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "https://api.todoist.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://app.todoist.com/app/settings/integrations/developer",
+    "docs_url": "https://developer.todoist.com/api/v1/",
+    "check": {
+      "method": "GET",
+      "path": "/api/v1/projects"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/projects",
+        "summary": "List projects",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}",
+        "summary": "Read one project",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "about": "The project id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "summary": "List active tasks",
+        "params": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "about": "Only this project"
+          },
+          {
+            "name": "section_id",
+            "in": "query",
+            "required": false,
+            "about": "Only this section"
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "about": "Only sub-tasks of this task"
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "required": false,
+            "about": "Only this label name"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/tasks/filter",
+        "summary": "List tasks that match a Todoist filter",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "about": "Todoist filter such as \"today"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/tasks/{task_id}",
+        "summary": "Read one task",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "summary": "Create a task",
+        "body": "content, description, project_id, section_id, parent_id, labels, priority (1-4), due_string, due_date, due_datetime"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks/{task_id}",
+        "summary": "Update a task",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ],
+        "body": "content, description, labels, priority, due_string, due_date"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks/{task_id}/close",
+        "summary": "Complete a task",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks/{task_id}/reopen",
+        "summary": "Reopen a completed task",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/tasks/{task_id}",
+        "summary": "Delete a task",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/labels",
+        "summary": "List personal labels",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "about": "Cursor from the previous page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/comments",
+        "summary": "List the comments of a task or project",
+        "params": [
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": false,
+            "about": "Task id (or project_id)"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "about": "Project id (or task_id)"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/comments",
+        "summary": "Add a comment",
+        "body": "content, task_id or project_id"
+      }
+    ]
+  },
+  {
+    "id": "trello",
+    "name": "Trello",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "https://api.trello.com/1",
+    "auth": {
+      "as": "query",
+      "name": "token",
+      "username": "key"
+    },
+    "key_url": "https://trello.com/power-ups/admin",
+    "docs_url": "https://developer.atlassian.com/cloud/trello/rest/",
+    "openapi_url": "https://developer.atlassian.com/cloud/trello/swagger.v3.json",
+    "check": {
+      "method": "GET",
+      "path": "/members/me"
+    }
+  },
+  {
+    "id": "typeform",
+    "name": "Typeform",
+    "kind": "rest",
+    "category": "forms",
+    "base_url": "https://api.typeform.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://admin.typeform.com/user/tokens",
+    "docs_url": "https://www.typeform.com/developers/get-started/",
+    "check": {
+      "method": "GET",
+      "path": "/me"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/me",
+        "summary": "Read the account the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/forms",
+        "summary": "List forms",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Title filter"
+          },
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "about": "Only this workspace"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{form_id}",
+        "summary": "Read the definition of a form",
+        "params": [
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/forms/{form_id}/responses",
+        "summary": "List the responses of a form",
+        "params": [
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "about": "The form id"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "about": "Only after this date"
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "about": "Only before this date"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "about": "Response token to continue from"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "about": "Text filter"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/workspaces",
+        "summary": "List workspaces",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/workspaces/{workspace_id}",
+        "summary": "Read one workspace",
+        "params": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "about": "The workspace id"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/forms",
+        "summary": "Create a form",
+        "body": "title, fields, settings, theme"
+      }
+    ]
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "kind": "rest",
+    "category": "cloud",
+    "base_url": "https://api.vercel.com",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://vercel.com/account/tokens",
+    "docs_url": "https://vercel.com/docs/rest-api",
+    "check": {
+      "method": "GET",
+      "path": "/v2/user"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/v2/user",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/v10/projects",
+        "summary": "List projects",
+        "params": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "about": "Name filter"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v9/projects/{idOrName}",
+        "summary": "Read one project",
+        "params": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "about": "The id or name"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v7/deployments",
+        "summary": "List deployments",
+        "params": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "about": "Only this project"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": false,
+            "about": "production or preview"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "about": "Deployment state"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v13/deployments/{idOrUrl}",
+        "summary": "Read one deployment",
+        "params": [
+          {
+            "name": "idOrUrl",
+            "in": "path",
+            "required": true,
+            "about": "The id or url"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v3/deployments/{idOrUrl}/events",
+        "summary": "Read the build and runtime events of a deployment",
+        "params": [
+          {
+            "name": "idOrUrl",
+            "in": "path",
+            "required": true,
+            "about": "The id or url"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results to return"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v10/projects/{idOrName}/env",
+        "summary": "List the environment variables of a project",
+        "params": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "about": "The id or name"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v5/domains",
+        "summary": "List domains",
+        "params": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/v2/teams",
+        "summary": "List the teams of the user"
+      },
+      {
+        "method": "GET",
+        "path": "/v2/deployments/{id}/aliases",
+        "summary": "List the aliases of a deployment",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "about": "Team id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vikunja",
+    "name": "Vikunja",
+    "kind": "rest",
+    "category": "tasks",
+    "base_url": "{address}/api/v1",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://vikunja.io/docs/api-documentation/",
+    "docs_url": "https://vikunja.io/docs/api-documentation/",
+    "check": {
+      "method": "GET",
+      "path": "/user"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/user",
+        "summary": "Read the user the token belongs to"
+      },
+      {
+        "method": "GET",
+        "path": "/projects",
+        "summary": "List projects",
+        "params": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          },
+          {
+            "name": "s",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/projects/{id}",
+        "summary": "Read one project",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/projects",
+        "summary": "Create a project",
+        "body": "title, description, parent_project_id"
+      },
+      {
+        "method": "GET",
+        "path": "/tasks",
+        "summary": "List tasks of all projects",
+        "params": [
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "about": "Filter such as \"done = false\""
+          },
+          {
+            "name": "s",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "about": "Field to sort by"
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "required": false,
+            "about": "asc or desc"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "about": "Results per page"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/{id}",
+        "summary": "Read one task",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/projects/{id}/tasks",
+        "summary": "Create a task in a project",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "title, description, due_date, priority, labels"
+      },
+      {
+        "method": "POST",
+        "path": "/tasks/{id}",
+        "summary": "Update a task (mark it done, change the title...)",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ],
+        "body": "title, description, done, due_date, priority"
+      },
+      {
+        "method": "DELETE",
+        "path": "/tasks/{id}",
+        "summary": "Delete a task",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/{taskID}/comments",
+        "summary": "List the comments of a task",
+        "params": [
+          {
+            "name": "taskID",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/tasks/{taskID}/comments",
+        "summary": "Add a comment to a task",
+        "params": [
+          {
+            "name": "taskID",
+            "in": "path",
+            "required": true,
+            "about": "The task id"
+          }
+        ],
+        "body": "comment"
+      },
+      {
+        "method": "GET",
+        "path": "/labels",
+        "summary": "List labels",
+        "params": [
+          {
+            "name": "s",
+            "in": "query",
+            "required": false,
+            "about": "Search text"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "about": "Page number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zendesk",
+    "name": "Zendesk",
+    "kind": "rest",
+    "category": "chat",
+    "base_url": "https://{domain}.zendesk.com",
+    "auth": {
+      "as": "basic",
+      "username": "email_token"
+    },
+    "key_url": "https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-API-token-access-to-the-Zendesk-API",
+    "docs_url": "https://developer.zendesk.com/api-reference/",
+    "openapi_url": "https://developer.zendesk.com/zendesk/oas.yaml",
+    "check": {
+      "method": "GET",
+      "path": "/api/v2/users/me"
+    }
+  }
+]

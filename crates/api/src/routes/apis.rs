@@ -1,0 +1,931 @@
+//! The web APIs a person connects their assistant to (ADR-0089).
+//!
+//! The key is always an item of the person's vault: chosen there, or saved there when it is typed
+//! here. It is never returned. A key and the API's document are tried before anything is saved.
+//! What the assistant proposes waits here for the person's decision.
+
+use axum::{
+    Json,
+    extract::{Path, Query, State},
+    http::StatusCode,
+};
+use bragnan_apis::connect::{self, Found};
+use bragnan_apis::http::Key;
+use bragnan_apis::services::{self, Asks, ListedOperation};
+use bragnan_apis::store::{self, Connection, New, Update};
+use bragnan_apis::{Auth, Custom, Kind, Operation, Setup, Target};
+use bragnan_core::{Error, ErrorKind};
+use bragnan_db::{Tx, db_err};
+use bragnan_identity::session::AuthContext;
+use bragnan_vault::items;
+use bragnan_vault::store::{NewSecret, SecretKind};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use time::OffsetDateTime;
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+use zeroize::Zeroizing;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+/// Most operations listed at once.
+const PAGE: i64 = 50;
+
+/// Where an API is and how it is signed in to.
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiSetup)]
+pub struct SetupDto {
+    /// The ready-made service, when it is one.
+    pub service: Option<String>,
+    /// What the person typed to complete its address.
+    pub address: Option<String>,
+    pub kind: Kind,
+    pub base_url: String,
+    /// The hosts that receive the key (with their port when it is not the usual one).
+    pub key_hosts: Vec<String>,
+    pub auth: Auth,
+    pub headers: BTreeMap<String, String>,
+    pub openapi_url: Option<String>,
+    pub docs_url: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiKeyItem)]
+pub struct KeyItem {
+    pub id: Uuid,
+    pub name: String,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiProposal)]
+pub struct ProposalDto {
+    pub setup: SetupDto,
+    /// Why, in the assistant's words.
+    pub reason: String,
+    /// It also asks to change things there.
+    pub allow_changes: bool,
+    /// Operations the assistant read in the documentation.
+    pub operations: Vec<OperationDto>,
+    /// The key would go somewhere it does not go today: it has to be chosen again.
+    pub new_host: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiOperation)]
+pub struct OperationDto {
+    /// `rest`, `query`, `mutation` or `type`.
+    pub kind: String,
+    pub name: String,
+    pub method: Option<String>,
+    pub path: Option<String>,
+    pub summary: String,
+    pub detail: String,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiConnection)]
+pub struct ConnectionDto {
+    pub id: Uuid,
+    pub name: String,
+    /// How the assistant names it.
+    pub slug: String,
+    /// What is in use; null while a first proposal waits.
+    pub setup: Option<SetupDto>,
+    /// The item of the vault that holds the key.
+    pub key: Option<KeyItem>,
+    /// A key is needed and there is none (its item was deleted or is no longer shared).
+    pub key_missing: bool,
+    /// The assistant may also create, change and delete things there.
+    pub allow_changes: bool,
+    pub enabled: bool,
+    pub proposal: Option<ProposalDto>,
+    /// `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure.
+    pub status: String,
+    /// Where the operations came from: `none`, `document`, `schema`, `listed` or `written`.
+    pub source: String,
+    /// Why the document could not be read; `cut` when it was too long to keep whole.
+    pub source_status: Option<String>,
+    pub operations: i64,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub checked_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub last_used_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub created_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiService)]
+pub struct ServiceDto {
+    pub id: String,
+    pub name: String,
+    pub kind: Kind,
+    pub category: String,
+    pub auth: Auth,
+    /// What the person types to complete the address.
+    pub asks: Asks,
+    /// The address, with `{domain}` or `{address}` for that part.
+    pub base_url: String,
+    /// The only names it can take (a region), when there are few.
+    pub choices: Vec<String>,
+    /// The usual address of a service people may also host themselves.
+    pub default_address: Option<String>,
+    /// Where to make a key.
+    pub key_url: Option<String>,
+    pub docs_url: String,
+}
+
+fn setup_dto(setup: &Setup, target: &Target) -> SetupDto {
+    let (service, address) = match setup {
+        Setup::Service { service, address } => (Some(service.clone()), address.clone()),
+        Setup::Custom(_) => (None, None),
+    };
+    SetupDto {
+        service,
+        address,
+        kind: target.kind,
+        base_url: target.base_url.clone(),
+        key_hosts: target
+            .key_origins()
+            .iter()
+            .map(|o| {
+                o.split_once("://")
+                    .map_or(o.as_str(), |(_, host)| host)
+                    .to_owned()
+            })
+            .collect(),
+        auth: target.auth.clone(),
+        headers: target.headers.clone(),
+        openapi_url: target.openapi_url.clone(),
+        docs_url: target.docs_url.clone(),
+    }
+}
+
+fn operation_dto(o: &Operation) -> OperationDto {
+    OperationDto {
+        kind: o.kind.as_str().to_owned(),
+        name: o.name.clone(),
+        method: o.method.clone(),
+        path: o.path.clone(),
+        summary: o.summary.clone(),
+        detail: o.detail.clone(),
+    }
+}
+
+/// An address an administrator no longer allows is still shown: the rules are read without the
+/// check, which each call makes.
+fn shown_target(setup: &Setup) -> Option<Target> {
+    let any = match setup {
+        Setup::Custom(c) => {
+            let token_url = match &c.auth {
+                Auth::Oauth2 { token_url, .. } => token_url.as_str(),
+                _ => "",
+            };
+            let document = c.openapi_url.as_deref().unwrap_or_default();
+            vec![c.base_url.as_str(), document, token_url]
+        }
+        Setup::Service { address, .. } => vec![address.as_deref().unwrap_or_default()],
+    };
+    let origins: Vec<String> = any
+        .iter()
+        .filter_map(|u| url::Url::parse(u).ok())
+        .map(|u| u.origin().ascii_serialization())
+        .collect();
+    setup.target(&origins).ok()
+}
+
+async fn dto(tx: &mut Tx, c: Connection) -> Result<ConnectionDto, Error> {
+    let key = match c.secret_id {
+        // Not readable any more (no longer shared): as if it were deleted.
+        Some(id) => items::get(tx, id).await.ok().map(|i| KeyItem {
+            id: i.meta.id,
+            name: i.meta.name,
+        }),
+        None => None,
+    };
+    let target = c.setup.as_ref().and_then(|s| shown_target(s));
+    let proposal = c.proposal.as_ref().and_then(|p| {
+        let proposed = shown_target(&p.setup)?;
+        Some(ProposalDto {
+            setup: setup_dto(&p.setup, &proposed),
+            reason: p.reason.clone(),
+            allow_changes: p.allow_changes,
+            operations: p
+                .operations
+                .iter()
+                .filter_map(|o| o.operation().ok())
+                .map(|o| operation_dto(&o))
+                .collect(),
+            new_host: !target.as_ref().is_some_and(|t| t.key_stays_with(&proposed)),
+        })
+    });
+    Ok(ConnectionDto {
+        key_missing: key.is_none() && target.as_ref().is_some_and(|t| t.auth != Auth::None),
+        setup: match (&c.setup, &target) {
+            (Some(s), Some(t)) => Some(setup_dto(s, t)),
+            _ => None,
+        },
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        key,
+        allow_changes: c.allow_changes,
+        enabled: c.enabled,
+        proposal,
+        status: c.status,
+        source: c.source,
+        source_status: c.source_status,
+        operations: c.operations,
+        checked_at: c.checked_at,
+        last_used_at: c.last_used_at,
+        created_at: c.created_at,
+    })
+}
+
+/// Each check reaches another server: limited like sign-in attempts.
+fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
+    if !state.auth_limiter.check(&format!("apis|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    Ok(())
+}
+
+#[utoipa::path(get, operation_id = "listApiServices", path = "/api/v1/apis/services", tag = "apis",
+    responses((status = 200, body = Vec<ServiceDto>), (status = 401, body = Problem)))]
+pub async fn ready_made(Authed(_ctx): Authed) -> Json<Vec<ServiceDto>> {
+    Json(
+        services::all()
+            .iter()
+            .map(|s| ServiceDto {
+                id: s.id.clone(),
+                name: s.name.clone(),
+                kind: s.kind,
+                category: s.category.clone(),
+                auth: s.auth.clone(),
+                asks: s.asks(),
+                base_url: s.base_url.clone(),
+                choices: s.choices.clone(),
+                default_address: s.default_address.clone(),
+                key_url: s.key_url.clone(),
+                docs_url: s.docs_url.clone(),
+            })
+            .collect(),
+    )
+}
+
+#[utoipa::path(get, operation_id = "listApiConnections", path = "/api/v1/apis", tag = "apis",
+    responses((status = 200, body = Vec<ConnectionDto>), (status = 401, body = Problem)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<ConnectionDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let mut out = Vec::new();
+    for c in store::list(&mut tx).await? {
+        out.push(dto(&mut tx, c).await?);
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(out))
+}
+
+/// Where an API is, as a person describes it.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ApiSetupInput)]
+pub struct SetupInput {
+    /// A ready-made service: only `address` is read then.
+    pub service: Option<String>,
+    pub address: Option<String>,
+    pub kind: Option<Kind>,
+    /// Empty: the address its document gives.
+    pub base_url: Option<String>,
+    pub auth: Option<Auth>,
+    pub headers: Option<BTreeMap<String, String>>,
+    pub openapi_url: Option<String>,
+    pub docs_url: Option<String>,
+    /// The OpenAPI document itself (JSON or YAML), instead of its address.
+    pub document: Option<String>,
+}
+
+/// A key typed here: saved in the person's vault, then used from there.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ApiKeyInput)]
+pub struct KeyInput {
+    /// For an API signed in to with a user name and a password.
+    pub username: Option<String>,
+    pub secret: String,
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ApiConnectionInput)]
+pub struct NewConnection {
+    /// Empty: the service's name, or the title of its document.
+    pub name: Option<String>,
+    pub setup: SetupInput,
+    /// An item of the vault: a login or an API key.
+    pub secret_id: Option<Uuid>,
+    pub key: Option<KeyInput>,
+    #[serde(default)]
+    pub allow_changes: bool,
+}
+
+/// A connection ready to be saved: its rules, whether its key works, and what it can do.
+struct Prepared {
+    setup: Setup,
+    status: &'static str,
+    found: Result<Found, &'static str>,
+    source: &'static str,
+}
+
+/// The key to try: one typed here, or an item of the vault.
+struct Chosen<'a> {
+    typed: Option<&'a KeyInput>,
+    secret_id: Option<Uuid>,
+}
+
+impl Chosen<'_> {
+    /// Opened again for each request, so that it stays in memory as briefly as it can.
+    async fn open(&self, state: &AppState, ctx: &AuthContext, auth: &Auth) -> Result<Option<Key>, Error> {
+        if *auth == Auth::None {
+            return Ok(None);
+        }
+        if let Some(k) = self.typed {
+            let (user, secret) = (
+                k.username.as_deref().map(str::trim).unwrap_or_default(),
+                k.secret.trim(),
+            );
+            if secret.is_empty() || secret.len() > 16 * 1024 {
+                return Err(Error::field("key.secret", "required"));
+            }
+            if auth.needs_login() && user.is_empty() {
+                return Err(Error::field("key.username", "required"));
+            }
+            return Ok(Some(Key::new(Some(user), secret)));
+        }
+        let Some(id) = self.secret_id else {
+            return Err(Error::field("secret_id", "required"));
+        };
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let key = store::key(
+            &mut tx,
+            &state.envelope,
+            ctx.scope(),
+            id,
+            auth.needs_login(),
+            "api:check",
+        )
+        .await;
+        tx.commit().await.map_err(db_err)?;
+        key.map(Some)
+    }
+}
+
+/// The rules a person describes. Without an address, the one its document gives; the document is
+/// returned when it was read.
+async fn described(
+    state: &AppState,
+    input: SetupInput,
+) -> Result<(Setup, Option<String>, Option<String>), Error> {
+    let blank = |v: Option<String>| v.map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+    let private = &state.cfg.api_private;
+    if let Some(service) = blank(input.service) {
+        let address = blank(input.address);
+        let setup = Setup::Service { service, address };
+        // Private addresses of these services: the field is `address`.
+        setup.target(private).map_err(|mut e| {
+            for f in &mut e.fields {
+                if f.field == "base_url" {
+                    f.field = "address".into();
+                }
+            }
+            e
+        })?;
+        return Ok((setup, None, None));
+    }
+    let mut document = blank(input.document);
+    let openapi_url = blank(input.openapi_url);
+    let mut title = None;
+    let base_url = match blank(input.base_url) {
+        Some(url) => url,
+        None => {
+            let text = match (&document, &openapi_url) {
+                (Some(text), _) => text.clone(),
+                (None, Some(url)) => connect::document(url, private)
+                    .await
+                    .map_err(|code| Error::field("openapi_url", code))?,
+                (None, None) => return Err(Error::field("base_url", "required")),
+            };
+            let (doc, text) = connect::parse(text, openapi_url.clone())
+                .await
+                .map_err(|code| Error::field(document_field(&document), code))?;
+            title = doc.title;
+            document = Some(text);
+            doc.server.ok_or_else(|| Error::field("base_url", "required"))?
+        }
+    };
+    let setup = Setup::Custom(Custom {
+        kind: input.kind.unwrap_or(Kind::Rest),
+        base_url: base_url.trim_end_matches('/').to_owned(),
+        auth: input.auth.ok_or_else(|| Error::field("auth", "required"))?,
+        headers: input.headers.unwrap_or_default(),
+        openapi_url,
+        docs_url: blank(input.docs_url),
+    });
+    setup.target(private)?;
+    Ok((setup, title, document))
+}
+
+fn document_field(document: &Option<String>) -> &'static str {
+    if document.is_some() {
+        "document"
+    } else {
+        "openapi_url"
+    }
+}
+
+/// Tries the key and reads what the API can do. A refused key, an address nobody answers at or a
+/// document that cannot be read stops here, next to the field to correct.
+async fn prepare(
+    state: &AppState,
+    ctx: &AuthContext,
+    setup: Setup,
+    document: Option<String>,
+    key: &Chosen<'_>,
+    written: &[ListedOperation],
+) -> Result<Prepared, Error> {
+    let private = &state.cfg.api_private;
+    let target = setup.target(private)?;
+    let address = match &setup {
+        Setup::Service { address: Some(_), .. } => "address",
+        _ => "base_url",
+    };
+    let opened = key.open(state, ctx, &target.auth).await?;
+    let status = match connect::check(&target, opened, None, private).await {
+        None => "unchecked",
+        Some(Ok(())) => "ok",
+        Some(Err(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header"))) => {
+            let field = if key.typed.is_some() {
+                "key.secret"
+            } else {
+                "secret_id"
+            };
+            return Err(Error::field(field, code));
+        }
+        Some(Err(code @ ("not_allowed" | "unreachable" | "timeout" | "not_found" | "not_graphql"))) => {
+            return Err(Error::field(address, code));
+        }
+        Some(Err(code)) => code,
+    };
+    let custom = matches!(setup, Setup::Custom(_));
+    let field = document_field(&document);
+    let opened = key.open(state, ctx, &target.auth).await?;
+    let mut found = connect::discover(&target, document.as_deref(), opened, None, private).await;
+    let mut source = match target.kind {
+        Kind::Graphql => "schema",
+        Kind::Rest if document.is_some() || target.openapi_url.is_some() => "document",
+        Kind::Rest => "listed",
+    };
+    if let Err(code) = found
+        && custom
+        && source == "document"
+    {
+        return Err(Error::field(field, code));
+    }
+    if found.as_ref().is_ok_and(|f| f.operations.is_empty()) && !written.is_empty() {
+        source = "written";
+        found = Ok(Found {
+            operations: written.iter().filter_map(|o| o.operation().ok()).collect(),
+            ..Found::default()
+        });
+    }
+    Ok(Prepared {
+        setup,
+        status,
+        found,
+        source,
+    })
+}
+
+/// Saves a typed key in the vault, named after the API; returns the item to use.
+async fn keep_key(
+    state: &AppState,
+    tx: &mut Tx,
+    ctx: &AuthContext,
+    name: &str,
+    target: &Target,
+    key: &Chosen<'_>,
+) -> Result<Option<Uuid>, Error> {
+    if target.auth == Auth::None {
+        return Ok(None);
+    }
+    let Some(typed) = key.typed else {
+        return Ok(key.secret_id);
+    };
+    let user = typed.username.as_deref().map(str::trim).filter(|u| !u.is_empty());
+    let (kind, fields) = match user {
+        Some(user) => (
+            SecretKind::Login,
+            serde_json::json!({ "username": user, "password": typed.secret.trim() }),
+        ),
+        None => (
+            SecretKind::ApiKey,
+            serde_json::json!({ "key": typed.secret.trim() }),
+        ),
+    };
+    let fields = items::check_fields(kind, &fields)?;
+    let metadata = items::metadata_of(kind, Some(&target.base_url), &fields)?;
+    let workspace_id = super::vault::personal_workspace(tx).await?;
+    let sealed = serde_json::to_string(&fields)
+        .map(Zeroizing::new)
+        .map_err(|_| Error::field("key.secret", "invalid"))?;
+    let new = NewSecret {
+        workspace_id,
+        kind,
+        name: name.to_owned(),
+        metadata,
+        tags: vec!["api".to_owned()],
+        fields: sealed,
+        expires_at: None,
+        rotate_after: None,
+    };
+    let meta = bragnan_vault::store::create(tx, &state.envelope, ctx.scope(), new).await?;
+    Ok(Some(meta.id))
+}
+
+/// `before`: the rules it replaces. A document given once, or operations the assistant wrote, are
+/// kept as long as the API is at the same place and nothing new says what it can do.
+async fn record(
+    tx: &mut Tx,
+    ctx: &AuthContext,
+    id: Uuid,
+    p: &Prepared,
+    before: Option<&Setup>,
+) -> Result<(), Error> {
+    if p.status != "unchecked" {
+        store::record_check(tx, id, p.status).await?;
+    }
+    let host = |s: &Setup| shown_target(s).map(|t| (t.kind, t.host()));
+    let silent = p.found.as_ref().is_ok_and(|f| f.operations.is_empty());
+    if silent && before.is_some_and(|b| host(b) == host(&p.setup)) {
+        return Ok(());
+    }
+    match &p.found {
+        Ok(f) => store::replace_operations(tx, ctx.scope(), id, p.source, &f.operations, f.cut).await,
+        Err(code) => store::record_source_failure(tx, id, code).await,
+    }
+}
+
+#[utoipa::path(post, operation_id = "createApiConnection", path = "/api/v1/apis", tag = "apis",
+    request_body = NewConnection,
+    responses((status = 201, body = ConnectionDto), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<NewConnection>,
+) -> ApiResult<(StatusCode, Json<ConnectionDto>)> {
+    limit(&state, &ctx)?;
+    if let Some(name) = body.name.as_deref().filter(|n| !n.trim().is_empty()) {
+        store::clean_name(name)?;
+    }
+    let key = Chosen {
+        typed: body.key.as_ref(),
+        secret_id: body.secret_id,
+    };
+    let (setup, title, document) = described(&state, body.setup).await?;
+    let prepared = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+    let title = title.or_else(|| prepared.found.as_ref().ok().and_then(|f| f.title.clone()));
+    let target = prepared.setup.target(&state.cfg.api_private)?;
+    let known = match &prepared.setup {
+        Setup::Service { service, .. } => services::find(service).map(|s| s.name.clone()),
+        Setup::Custom(_) => title,
+    };
+    let name = body
+        .name
+        .filter(|n| !n.trim().is_empty())
+        .or(known)
+        .unwrap_or_else(|| target.host());
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let secret_id = keep_key(&state, &mut tx, &ctx, &name, &target, &key).await?;
+    let new = New {
+        name: &name,
+        setup: &prepared.setup,
+        secret_id,
+        allow_changes: body.allow_changes,
+    };
+    let c = store::create(&mut tx, ctx.scope(), new).await?;
+    record(&mut tx, &ctx, c.id, &prepared, None).await?;
+    let c = store::get(&mut tx, c.id).await?;
+    let out = dto(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(out)))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ApiConnectionUpdate)]
+pub struct ConnectionPatch {
+    pub name: Option<String>,
+    pub enabled: Option<bool>,
+    pub allow_changes: Option<bool>,
+    /// Another address or another way to sign in; tried before it is kept.
+    pub setup: Option<SetupInput>,
+    /// Another item of the vault; tried before it is kept.
+    pub secret_id: Option<Uuid>,
+    pub key: Option<KeyInput>,
+}
+
+#[utoipa::path(patch, operation_id = "updateApiConnection", path = "/api/v1/apis/{id}", tag = "apis",
+    params(("id" = Uuid, Path)), request_body = ConnectionPatch,
+    responses((status = 200, body = ConnectionDto), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ConnectionPatch>,
+) -> ApiResult<Json<ConnectionDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let current = store::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let Some(in_use) = current.setup.as_ref().map(|s| s.0.clone()) else {
+        return Err(Error::new(ErrorKind::Conflict, "Approve this connection first.").into());
+    };
+    let tries = body.setup.is_some() || body.secret_id.is_some() || body.key.is_some();
+    let mut prepared = None;
+    if tries {
+        limit(&state, &ctx)?;
+        let (setup, document) = match body.setup {
+            Some(input) => {
+                let (setup, _, document) = described(&state, input).await?;
+                (setup, document)
+            }
+            None => (in_use.clone(), None),
+        };
+        let key = kept_key(&body.key, body.secret_id, &current, Some(&in_use), &setup)?;
+        let p = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+        prepared = Some((p, key));
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let mut change = Update {
+        name: body.name.as_deref(),
+        enabled: body.enabled,
+        allow_changes: body.allow_changes,
+        ..Update::default()
+    };
+    if let Some((p, key)) = &prepared {
+        let target = p.setup.target(&state.cfg.api_private)?;
+        let name = body.name.as_deref().unwrap_or(&current.name);
+        change.secret_id = Some(keep_key(&state, &mut tx, &ctx, name, &target, key).await?);
+        change.setup = (p.setup != in_use).then_some(&p.setup);
+    }
+    store::update(&mut tx, ctx.scope(), "user", id, change).await?;
+    if let Some((p, _)) = &prepared {
+        record(&mut tx, &ctx, id, p, Some(&in_use)).await?;
+    }
+    let c = store::get(&mut tx, id).await?;
+    let out = dto(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(out))
+}
+
+/// The key to use after a change: the one given, else today's, which never follows the connection
+/// to another place by itself.
+fn kept_key<'a>(
+    typed: &'a Option<KeyInput>,
+    secret_id: Option<Uuid>,
+    current: &Connection,
+    in_use: Option<&Setup>,
+    next: &Setup,
+) -> Result<Chosen<'a>, Error> {
+    let stays = in_use
+        .and_then(shown_target)
+        .zip(shown_target(next))
+        .is_some_and(|(now, next)| now.key_stays_with(&next));
+    let secret_id = match (typed, secret_id) {
+        (Some(_), _) => None,
+        (None, Some(id)) => Some(id),
+        (None, None) if stays => current.secret_id,
+        (None, None) => None,
+    };
+    Ok(Chosen {
+        typed: typed.as_ref(),
+        secret_id,
+    })
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = ApiApproval)]
+pub struct Approval {
+    pub name: Option<String>,
+    /// The key to use: an item of the vault, or one typed here. Not needed for an open API, nor
+    /// for a change that sends it nowhere new.
+    pub secret_id: Option<Uuid>,
+    pub key: Option<KeyInput>,
+    /// The person's decision, whatever the assistant asked.
+    #[serde(default)]
+    pub allow_changes: bool,
+}
+
+#[utoipa::path(post, operation_id = "approveApiConnection", path = "/api/v1/apis/{id}/approve", tag = "apis",
+    params(("id" = Uuid, Path)), request_body = Approval,
+    responses((status = 200, body = ConnectionDto), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn approve(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<Approval>,
+) -> ApiResult<Json<ConnectionDto>> {
+    limit(&state, &ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let current = store::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let Some(proposal) = current.proposal.as_ref().map(|p| p.0.clone()) else {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "There is nothing to decide on this connection.",
+        )
+        .into());
+    };
+    let in_use = current.setup.as_ref().map(|s| &s.0);
+    let key = kept_key(&body.key, body.secret_id, &current, in_use, &proposal.setup)?;
+    let prepared = prepare(
+        &state,
+        &ctx,
+        proposal.setup.clone(),
+        None,
+        &key,
+        &proposal.operations,
+    )
+    .await?;
+    let target = prepared.setup.target(&state.cfg.api_private)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    // Changed by the assistant while the person was reading: they decide on what they read.
+    let now = store::get(&mut tx, id).await?;
+    if now.proposal.as_ref().map(|p| &p.0) != Some(&proposal) {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This proposal has just changed. Read it again.",
+        )
+        .into());
+    }
+    let name = body.name.as_deref().unwrap_or(&current.name);
+    let secret_id = keep_key(&state, &mut tx, &ctx, name, &target, &key).await?;
+    let change = Update {
+        name: body.name.as_deref(),
+        setup: Some(&prepared.setup),
+        secret_id: Some(secret_id),
+        allow_changes: Some(body.allow_changes),
+        ..Update::default()
+    };
+    store::update(&mut tx, ctx.scope(), "user", id, change).await?;
+    store::record_check(&mut tx, id, "unchecked").await?;
+    record(&mut tx, &ctx, id, &prepared, in_use).await?;
+    let c = store::get(&mut tx, id).await?;
+    let out = dto(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(out))
+}
+
+#[utoipa::path(post, operation_id = "declineApiConnection", path = "/api/v1/apis/{id}/decline", tag = "apis",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn decline(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    store::decline(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Tries the key again and reads the API's document again. A failure is shown on the connection,
+/// which keeps what it knew.
+#[utoipa::path(post, operation_id = "checkApiConnection", path = "/api/v1/apis/{id}/check", tag = "apis",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = ConnectionDto), (status = 404, body = Problem), (status = 409, body = Problem), (status = 429, body = Problem)))]
+pub async fn check(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<ConnectionDto>> {
+    limit(&state, &ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let current = store::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let Some(setup) = current.setup.as_ref().map(|s| &s.0) else {
+        return Err(Error::new(ErrorKind::Conflict, "Approve this connection first.").into());
+    };
+    let private = &state.cfg.api_private;
+    let target = setup.target(private);
+    let key = Chosen {
+        typed: None,
+        secret_id: current.secret_id,
+    };
+    let (status, found) = match &target {
+        Err(_) => (Some(Err("not_allowed")), None),
+        Ok(target) => match key.open(&state, &ctx, &target.auth).await {
+            Err(_) => (Some(Err("no_key")), None),
+            Ok(opened) => {
+                let status = connect::check(target, opened, None, private).await;
+                // A document given as a file, or operations the assistant wrote, are not read again.
+                let again = target.kind == Kind::Graphql
+                    || target.openapi_url.is_some()
+                    || !target.operations.is_empty();
+                let usable = !matches!(status, Some(Err(_)));
+                let found = if again && usable {
+                    let opened = key.open(&state, &ctx, &target.auth).await?;
+                    Some(connect::discover(target, None, opened, None, private).await)
+                } else {
+                    None
+                };
+                (status, found)
+            }
+        },
+    };
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let code = match status {
+        Some(Ok(())) => "ok",
+        Some(Err(code)) => code,
+        None => "unchecked",
+    };
+    store::record_check(&mut tx, id, code).await?;
+    match found {
+        Some(Ok(f)) => {
+            let source = match &target {
+                Ok(t) if t.kind == Kind::Graphql => "schema",
+                Ok(t) if t.openapi_url.is_some() => "document",
+                _ => "listed",
+            };
+            store::replace_operations(&mut tx, ctx.scope(), id, source, &f.operations, f.cut).await?;
+        }
+        Some(Err(code)) => store::record_source_failure(&mut tx, id, code).await?,
+        None => {}
+    }
+    let c = store::get(&mut tx, id).await?;
+    let out = dto(&mut tx, c).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(out))
+}
+
+#[utoipa::path(delete, operation_id = "deleteApiConnection", path = "/api/v1/apis/{id}", tag = "apis",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    store::delete(&mut tx, ctx.scope(), "user", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct OperationsQuery {
+    /// A few words; all of them without it.
+    pub q: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ApiOperations)]
+pub struct OperationsDto {
+    pub operations: Vec<OperationDto>,
+    /// Everything that matches, beyond what is listed.
+    pub total: i64,
+}
+
+#[utoipa::path(get, operation_id = "listApiOperations", path = "/api/v1/apis/{id}/operations", tag = "apis",
+    params(("id" = Uuid, Path), OperationsQuery),
+    responses((status = 200, body = OperationsDto), (status = 404, body = Problem)))]
+pub async fn operations(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<OperationsQuery>,
+) -> ApiResult<Json<OperationsDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    store::get(&mut tx, id).await?;
+    let q: String = q.q.unwrap_or_default().chars().take(200).collect();
+    let (rows, total) = store::search(&mut tx, id, &q, PAGE).await?;
+    tx.commit().await.map_err(db_err)?;
+    let operations = rows
+        .into_iter()
+        .map(|r| OperationDto {
+            kind: r.kind,
+            name: r.name,
+            method: r.method,
+            path: r.path,
+            summary: r.summary,
+            detail: r.detail,
+        })
+        .collect();
+    Ok(Json(OperationsDto { operations, total }))
+}
