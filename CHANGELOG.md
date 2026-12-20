@@ -116,6 +116,15 @@ its Conventional Commits.
 - Lists of models leave out those that make images, videos or speech, and know how much each model
   can read on more services.
 
+### Skills
+- **59 skills come with Bragnan**, ready to use: sorting the inbox, preparing a meeting, a weekly
+  review, a trip, a contract, a budget, a lesson to learn, code to review and many more. They stay up to
+  date by themselves; one you change is left as it is, and the original can always be put back.
+- **A catalog of skills**, beside yours: read every step of what others shared, install it, and approve
+  it before Bragnan uses it.
+- **Share your own skills** with everyone, once the catalog's reviewers have read them.
+- The Skills screen has a search, and shows skills by category.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened
