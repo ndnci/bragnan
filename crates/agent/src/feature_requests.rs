@@ -153,7 +153,7 @@ pub struct Request {
     pub id: Uuid,
     pub user_id: Uuid,
     pub user_name: String,
-    /// `code`, `internet`, `browser`, `app_builds` or `workshop`.
+    #[schema(value_type = Feature)]
     pub feature: String,
     /// What it is for.
     pub note: String,

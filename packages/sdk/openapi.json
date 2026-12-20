@@ -2919,6 +2919,63 @@
         }
       }
     },
+    "/api/v1/admin/sandbox/requests/{feature}": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "answerFeatureRequests",
+        "parameters": [
+          {
+            "name": "feature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/SandboxFeature"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox/sites": {
       "put": {
         "tags": [
@@ -9996,6 +10053,77 @@
             }
           },
           "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feature-requests": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "The requests for a feature that nobody answered yet: one's own, everyone's for an administrator.",
+        "operationId": "listFeatureRequests",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeatureRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "requestFeature",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewFeatureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeatureRequest"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33390,6 +33518,56 @@
           }
         }
       },
+      "FeatureAnswer": {
+        "type": "object",
+        "description": "An administrator's answer to everyone who asked for a feature.",
+        "required": [
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean",
+            "description": "Turn it on for everyone, or leave it off."
+          }
+        }
+      },
+      "FeatureRequest": {
+        "type": "object",
+        "description": "A request to the administrators.",
+        "required": [
+          "id",
+          "user_id",
+          "user_name",
+          "feature",
+          "note",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "feature": {
+            "type": "string",
+            "description": "`code`, `internet`, `browser`, `app_builds` or `workshop`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "note": {
+            "type": "string",
+            "description": "What it is for."
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "user_name": {
+            "type": "string"
+          }
+        }
+      },
       "FetchAgentImportRemote": {
         "type": "object",
         "required": [
@@ -38282,6 +38460,22 @@
           }
         }
       },
+      "NewFeatureRequest": {
+        "type": "object",
+        "description": "Asking the administrators for a feature that is off.",
+        "required": [
+          "feature"
+        ],
+        "properties": {
+          "feature": {
+            "$ref": "#/components/schemas/SandboxFeature"
+          },
+          "note": {
+            "type": "string",
+            "description": "What it is for, at most 500 characters."
+          }
+        }
+      },
       "NewFileLink": {
         "type": "object",
         "required": [
@@ -42311,7 +42505,7 @@
           },
           "state": {
             "type": "string",
-            "description": "`absent`, `downloading`, `ready` or `failed`."
+            "description": "`absent`, `downloading`, `ready`, `failed` or `no_room` (the server's disk is nearly full)."
           }
         }
       },
@@ -42329,7 +42523,18 @@
         "properties": {
           "browser": {
             "type": "boolean",
-            "description": "Browser sessions: the controller has the browser image."
+            "description": "Browser sessions work now: the controller has the browser image on its host."
+          },
+          "browser_image": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxBuildImage",
+                "description": "The browser's image, when the controller has one configured: downloaded when the browser is\nturned on, removed when it is turned off."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "build_image": {
             "oneOf": [
@@ -42345,6 +42550,17 @@
           "builds": {
             "type": "boolean",
             "description": "App builds work now: the controller has the build image on its host."
+          },
+          "capacity": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxCapacity",
+                "description": "What the sandbox may take of the server (ADR-0091)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "isolation": {
             "type": "string",
@@ -42380,6 +42596,64 @@
             ]
           }
         }
+      },
+      "SandboxCapacity": {
+        "type": "object",
+        "description": "What the sandbox may take of the server: limits that follow its memory and processors until they\nare set, never memory kept aside.",
+        "required": [
+          "runs",
+          "run_memory_mb",
+          "browser_memory_mb",
+          "workshops",
+          "workshop_memory_mb",
+          "workshop_cpus",
+          "workshop_disk_mb"
+        ],
+        "properties": {
+          "browser_memory_mb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "run_memory_mb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "runs": {
+            "type": "integer",
+            "description": "Programs and browsers at the same time.",
+            "minimum": 0
+          },
+          "workshop_cpus": {
+            "type": "number",
+            "format": "double"
+          },
+          "workshop_disk_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What each person's workshop may hold.",
+            "minimum": 0
+          },
+          "workshop_memory_mb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "workshops": {
+            "type": "integer",
+            "description": "Workshops open at the same time.",
+            "minimum": 0
+          }
+        }
+      },
+      "SandboxFeature": {
+        "type": "string",
+        "description": "What may be off on an instance.",
+        "enum": [
+          "code",
+          "internet",
+          "browser",
+          "app_builds",
+          "workshop"
+        ]
       },
       "SandboxFeatures": {
         "type": "object",

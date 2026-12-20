@@ -827,7 +827,7 @@
       "title": "Code-Sandbox",
       "intro": "Hier führt der Assistent die Programme aus, die er schreibt, für alle auf dieser Instanz. Jede Funktion unten lässt sich jederzeit abschalten.",
       "notConfigured": "Die Code-Sandbox ist auf diesem Server nicht eingerichtet.",
-      "notConfiguredHow": "Zum Einrichten führen Sie ./install.sh install --sandbox im Installationsordner auf dem Server aus.",
+      "notConfiguredHow": "Wenn „Server“ sie hier nicht installieren kann, führe ./install.sh install --sandbox im Installationsordner auf dem Server aus.",
       "gvisor": "Isoliert mit gVisor",
       "container": "Ohne gVisor",
       "unreachable": "Antwortet nicht",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internetzugang für Programme",
         "hint": "Programme und MCP-Server dürfen die Websites erreichen, die die Sandbox erlaubt. Jede Nutzung fragt die Person zuerst, sofern sie es nicht erlaubt hat.",
-        "missing": "Die Sandbox erlaubt noch keine Website (BRAGNAN_SANDBOX_EGRESS_ALLOW auf dem Server)."
+        "missing": "Die Sandbox dieses Servers erlaubt keine Website: BRAGNAN_SANDBOX_EGRESS_ALLOW wurde auf dem Server leer gelassen."
       },
       "browser": {
         "label": "Browser",
-        "hint": "Der Assistent kann Webseiten öffnen, lesen und bedienen. Benötigt den Internetzugang für Programme.",
-        "missing": "Die Sandbox hat kein Browser-Image (BRAGNAN_SANDBOX_BROWSER_IMAGE auf dem Server)."
+        "hint": "Der Assistent kann Webseiten öffnen, lesen und verwenden. Benötigt Internetzugang für Programme. Die Sandbox lädt ihr Image herunter (ca. 2,6 GB Festplatte); ausgeschaltet wird das Image entfernt.",
+        "missing": "Die Sandbox hat kein Browser-Image (BRAGNAN_SANDBOX_BROWSER_IMAGE auf dem Server).",
+        "downloading": "Das Image des Browsers wird heruntergeladen…",
+        "ready": "Das Image des Browsers befindet sich auf dem Server.",
+        "failed": "Das Image des Browsers konnte nicht heruntergeladen werden: {error}. Schalte die Option aus und wieder ein, um es erneut zu versuchen."
       },
       "app_builds": {
         "label": "Apps in Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Programme laufen hinter einer zusätzlichen Barriere, gVisor, die sie von diesem Server fernhält.",
       "containerInfo": "Programme laufen in einem Container ohne die zusätzliche Barriere von gVisor. Das ist weniger sicher: Installiere gVisor auf dem Server, um sie zu ergänzen.",
-      "unreachableInfo": "Die Sandbox antwortet nicht: Bis sie zurück ist, kann kein Programm laufen."
+      "unreachableInfo": "Die Sandbox antwortet nicht: Bis sie zurück ist, kann kein Programm laufen.",
+      "openServer": "„Server“ öffnen, um sie zu installieren",
+      "noRoom": "Nicht heruntergeladen: Der Speicherplatz des Servers ist fast voll. Gib etwas Speicherplatz frei (5 GB werden benötigt); es wird jede Stunde erneut versucht.",
+      "capacity": "Für diesen Server ausgelegt: Es können maximal {count, plural, one {# Werkstatt} other {# Werkstätten}} gleichzeitig geöffnet sein, jede mit bis zu {memory} Arbeitsspeicher und {disk} Festplattenspeicher. Arbeitsspeicher wird nur belegt, während eine Werkstatt geöffnet ist, und Bragnan hat Vorrang, wenn der Server knapp wird.",
+      "requests": {
+        "title": "Angefragt: {feature}",
+        "someone": "Jemand",
+        "installFirst": "Die Code-Sandbox wird über Administration, Server installiert. Die Personen, die angefragt haben, werden benachrichtigt, sobald sie verfügbar ist.",
+        "accept": "Für alle aktivieren",
+        "decline": "Ablehnen",
+        "accepted": "Aktiviert: {feature}. Die Personen, die angefragt haben, werden benachrichtigt.",
+        "declined": "Abgelehnt: {feature}. Die Personen, die angefragt haben, werden benachrichtigt."
+      }
     },
     "groups": {
       "you": "Du",
@@ -5135,6 +5150,9 @@
     "apart": "Deine Werkstatt ist getrennt von diesem Server, deinen Dateien und deinem Tresor. Was darin ist, ist nicht Teil der Backups von Bragnan: Die Liste der installierten Programme ist es, damit sie erneut installiert werden können.",
     "off": "Die Werkstatt ist hier ausgeschaltet. Ein Administrator kann sie einschalten.",
     "offAdmin": "Die Werkstatt ist ausgeschaltet. Wenn eingeschaltet, erhält jede Person hier ihre eigene; auf diesem Server selbst wird nichts installiert.",
+    "ask": "Administratoren bitten, sie einzuschalten",
+    "askSent": "Deine Administratoren haben deine Anfrage erhalten.",
+    "askedOn": "Du hast am {when} angefragt. Du wirst über deren Antwort benachrichtigt.",
     "turnOn": "Code-Sandbox-Einstellungen öffnen",
     "measuring": "Der benötigte Speicherplatz wird gemessen…",
     "space": "{used} von {limit} genutzt",
@@ -7158,6 +7176,7 @@
       "save_skill": "Einen Skill vorschlagen",
       "search_conversations": "Frühere Gespräche durchsuchen",
       "show_in_app": "In der App zeigen",
+      "request_feature": "Eine Funktion anfragen, die deaktiviert ist",
       "test_automation_script": "Ein Automationsprogramm testen",
       "update_automation_script": "Ein Automationsprogramm ändern",
       "update_plan": "Den Plan aktualisieren",
@@ -7255,6 +7274,7 @@
       "save_skill": "Hält eine Vorgehensweise als Skill fest, den du prüfst.",
       "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
+      "request_feature": "Fragt eine Funktion an, die deaktiviert ist, wenn deine Anfrage sie benötigt, stets mit deiner Zustimmung.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, ohne jemanden zu benachrichtigen.",
       "update_automation_script": "Schreibt eine neue Version des Programms, die du erneut freigibst.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf und hakt sie nach und nach ab.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, um ihr beim nächsten Mal zu folgen. Der Skill wartet unter Skills und wird erst verwendet, wenn du ihn geprüft hast.",
       "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten, mit Datum, die neuesten zuerst.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
+      "request_feature": "Wenn deine Anfrage eine Funktion benötigt, die hier deaktiviert ist (Code ausführen, Internetzugang für Programme, der Browser, Apps in Rust, die Werkstatt), wird danach gefragt, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung die Funktion für alle auf diesem Bragnan. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",

@@ -182,12 +182,7 @@ function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequ
             {r("accept")}
           </Button>
         )}
-        <Button
-          size="compact-sm"
-          variant="default"
-          loading={answer.isPending}
-          onClick={() => reply(false)}
-        >
+        <Button size="compact-sm" variant="default" loading={answer.isPending} onClick={() => reply(false)}>
           {r("decline")}
         </Button>
       </div>

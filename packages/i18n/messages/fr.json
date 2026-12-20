@@ -827,7 +827,7 @@
       "title": "Bac à sable de code",
       "intro": "Là où l'assistant exécute les programmes qu'il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",
       "notConfigured": "Le bac à sable de code n'est pas installé sur ce serveur.",
-      "notConfiguredHow": "Pour l'installer, lancez ./install.sh install --sandbox dans le dossier d'installation sur le serveur.",
+      "notConfiguredHow": "Si Serveur ne peut pas l'installer ici, exécutez ./install.sh install --sandbox dans le dossier d'installation sur le serveur.",
       "gvisor": "Isolé avec gVisor",
       "container": "Sans gVisor",
       "unreachable": "Ne répond pas",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Accès internet pour les programmes",
         "hint": "Les programmes et les serveurs MCP peuvent joindre les sites que le bac à sable autorise. Chaque usage demande d'abord à la personne, sauf si elle l'a autorisé.",
-        "missing": "Le bac à sable n'autorise encore aucun site (BRAGNAN_SANDBOX_EGRESS_ALLOW sur le serveur)."
+        "missing": "Le bac à sable de ce serveur n'autorise aucun site : BRAGNAN_SANDBOX_EGRESS_ALLOW a été laissé vide sur le serveur."
       },
       "browser": {
         "label": "Navigateur",
-        "hint": "L'assistant peut ouvrir, lire et utiliser des pages web. Nécessite l'accès internet pour les programmes.",
-        "missing": "Le bac à sable n'a pas d'image de navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE sur le serveur)."
+        "hint": "L'assistant peut ouvrir, lire et utiliser des pages web. Nécessite un accès Internet pour les programmes. Le bac à sable télécharge son image (environ 2,6 Go de disque) ; désactivé, l'image est supprimée.",
+        "missing": "Le bac à sable n'a pas d'image de navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE sur le serveur).",
+        "downloading": "Téléchargement de l'image du navigateur…",
+        "ready": "L'image du navigateur est sur le serveur.",
+        "failed": "L'image du navigateur n'a pas pu être téléchargée : {error}. Désactivez puis réactivez l'option pour réessayer."
       },
       "app_builds": {
         "label": "Apps en Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Les programmes s’exécutent derrière une barrière de plus, gVisor, qui les tient à l’écart de ce serveur.",
       "containerInfo": "Les programmes s’exécutent dans un conteneur, sans la barrière de plus de gVisor. C’est moins sûr : installez gVisor sur le serveur pour l’ajouter.",
-      "unreachableInfo": "Le bac à sable ne répond pas : aucun programme ne peut s’exécuter avant son retour."
+      "unreachableInfo": "Le bac à sable ne répond pas : aucun programme ne peut s’exécuter avant son retour.",
+      "openServer": "Ouvrir Serveur pour l'installer",
+      "noRoom": "Non téléchargé : le disque du serveur est presque plein. Libérez de l'espace (5 Go sont nécessaires) ; une nouvelle tentative est effectuée toutes les heures.",
+      "capacity": "Dimensionné pour ce serveur : au maximum {count, plural, one {# atelier} other {# ateliers}} ouverts à la fois, chacun avec jusqu'à {memory} de mémoire et {disk} de disque. La mémoire n'est utilisée que lorsqu'un atelier est ouvert, et Bragnan est prioritaire lorsque le serveur manque de ressources.",
+      "requests": {
+        "title": "Demandé : {feature}",
+        "someone": "Quelqu'un",
+        "installFirst": "Le bac à sable de code s'installe depuis Administration, Serveur. Les personnes qui l'ont demandé sont prévenues dès qu'il est là.",
+        "accept": "Activer pour tout le monde",
+        "decline": "Refuser",
+        "accepted": "Activé : {feature}. Les personnes qui l'ont demandé sont prévenues.",
+        "declined": "Refusé : {feature}. Les personnes qui l'ont demandé sont prévenues."
+      }
     },
     "groups": {
       "you": "Vous",
@@ -5135,6 +5150,9 @@
     "apart": "Votre atelier est séparé de ce serveur, de vos fichiers et de votre coffre. Ce qu’il contient ne fait pas partie des sauvegardes de Bragnan : la liste de ce qui est installé l’est, afin de pouvoir le réinstaller.",
     "off": "L’atelier est désactivé ici. Un administrateur peut l’activer.",
     "offAdmin": "L’atelier est désactivé. Une fois activé, chaque personne ici obtient le sien ; rien n’est installé sur ce serveur lui-même.",
+    "ask": "Demander aux administrateurs de l'activer",
+    "askSent": "Vos administrateurs ont reçu votre demande.",
+    "askedOn": "Vous l'avez demandé le {when}. Vous serez prévenu de leur réponse.",
     "turnOn": "Ouvrir les paramètres du bac à sable de code",
     "measuring": "Mesure de l’espace qu’il occupe…",
     "space": "{used} utilisé sur {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Proposer un skill",
       "search_conversations": "Chercher dans les conversations passées",
       "show_in_app": "Montrer dans l’app",
+      "request_feature": "Demander une fonctionnalité désactivée",
       "test_automation_script": "Tester un programme d’automatisation",
       "update_automation_script": "Modifier un programme d’automatisation",
       "update_plan": "Mettre à jour le plan",
@@ -7255,6 +7274,7 @@
       "save_skill": "Écrit une façon de faire sous forme de skill, que vous relisez.",
       "search_conversations": "Retrouve un mot ou une phrase dans vos anciens messages.",
       "show_in_app": "Ouvre le bon écran et montre un bouton ou un réglage, sans cliquer.",
+      "request_feature": "Demande une fonctionnalité désactivée lorsque votre demande en a besoin, toujours avec votre approbation.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, sans prévenir personne.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation, à réapprouver.",
       "update_plan": "Écrit les étapes d’une longue tâche et les coche au fur et à mesure.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Note une façon de faire, étape par étape, pour pouvoir la suivre la prochaine fois. Le skill attend dans Skills et n’est pas utilisé tant que vous ne l’avez pas relu.",
       "search_conversations": "Trouve un mot ou une phrase dans vos messages passés, avec leur date, les plus récents d’abord.",
       "show_in_app": "Vous montre où se trouve quelque chose dans Bragnan : ouvre le bon écran et met en évidence le bouton ou le réglage, avec quelques mots à côté. Ne clique jamais à votre place.",
+      "request_feature": "Lorsque votre demande a besoin d'une fonctionnalité désactivée ici (l'exécution de code, l'accès Internet pour les programmes, le navigateur, les applications en Rust, l'atelier), l'assistant la demande au lieu d'abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, approuver active la fonctionnalité pour tout le monde sur ce Bragnan. Si vous ne l'êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Il ne peut jamais rien activer de lui-même.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, de façon isolée et avec accès à ses seuls sites, pour voir ce qu’il ferait. Personne n’est prévenu et rien n’est gardé.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation. Elle attend votre accord, et la version approuvée auparavant continue de tourner jusque-là.",
       "update_plan": "Écrit les étapes d’un travail plus long, que vous suivez à l’écran, et les coche ou les change au fil de l’avancement. N’agit sur rien d’autre.",

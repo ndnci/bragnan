@@ -827,7 +827,7 @@
       "title": "Code sandbox",
       "intro": "Waar de assistent de programma's uitvoert die hij schrijft, voor iedereen op deze instantie. Elke functie hieronder kan op elk moment worden uitgeschakeld.",
       "notConfigured": "De code sandbox is niet ingesteld op deze server.",
-      "notConfiguredHow": "Om het in te stellen, voer je ./install.sh install --sandbox uit in de installatiemap op de server.",
+      "notConfiguredHow": "Als de server het hier niet kan installeren, voer dan ./install.sh install --sandbox uit in de installatiemap op de server.",
       "gvisor": "Geïsoleerd met gVisor",
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internettoegang voor programma's",
         "hint": "Programma's en MCP-servers mogen de sites bereiken die de sandbox toestaat. Bij elke gebruiksactie wordt eerst toestemming gevraagd, tenzij de gebruiker het heeft toegestaan.",
-        "missing": "De sandbox staat nog geen enkele site toe (BRAGNAN_SANDBOX_EGRESS_ALLOW op de server)."
+        "missing": "De sandbox van deze server staat geen site toe: BRAGNAN_SANDBOX_EGRESS_ALLOW is leeg gelaten op de server."
       },
       "browser": {
         "label": "Browser",
-        "hint": "De assistent kan webpagina's openen, lezen en gebruiken. Hiervoor is internettoegang voor programma's nodig.",
-        "missing": "De sandbox heeft geen browserimage (BRAGNAN_SANDBOX_BROWSER_IMAGE op de server)."
+        "hint": "De assistent kan webpagina's openen, lezen en gebruiken. Heeft internettoegang nodig voor programma's. De sandbox downloadt zijn image (ongeveer 2,6 GB schijfruimte); uitgeschakeld wordt de image verwijderd.",
+        "missing": "De sandbox heeft geen browserimage (BRAGNAN_SANDBOX_BROWSER_IMAGE op de server).",
+        "downloading": "De image van de browser wordt gedownload…",
+        "ready": "De image van de browser staat op de server.",
+        "failed": "De image van de browser kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
       "app_builds": {
         "label": "Apps in Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Programma's worden uitgevoerd achter een extra muur, gVisor, die ze weg houdt van deze server.",
       "containerInfo": "Programma's worden uitgevoerd in een container, zonder de extra muur van gVisor. Dit is minder veilig: installeer gVisor op de server om het toe te voegen.",
-      "unreachableInfo": "De sandbox reageert niet: geen enkel programma kan worden uitgevoerd totdat deze weer beschikbaar is."
+      "unreachableInfo": "De sandbox reageert niet: geen enkel programma kan worden uitgevoerd totdat deze weer beschikbaar is.",
+      "openServer": "Open Server om het te installeren",
+      "noRoom": "Niet gedownload: de schijf van de server is bijna vol. Maak wat ruimte vrij (5 GB is nodig); het wordt elk uur opnieuw geprobeerd.",
+      "capacity": "Afgestemd op deze server: maximaal {count, plural, one {# werkplaats} other {# werkplaatsen}} tegelijk open, elk met maximaal {memory} geheugen en {disk} schijfruimte. Geheugen wordt alleen gebruikt terwijl een werkplaats open is, en Bragnan krijgt voorrang wanneer de server tekortkomt.",
+      "requests": {
+        "title": "Gevraagd: {feature}",
+        "someone": "Iemand",
+        "installFirst": "De code-sandbox wordt geïnstalleerd via Beheer, Server. De mensen die het hebben gevraagd, worden op de hoogte gesteld zodra deze er is.",
+        "accept": "Zet het aan voor iedereen",
+        "decline": "Afwijzen",
+        "accepted": "Aangezet: {feature}. De mensen die het hebben gevraagd, worden op de hoogte gesteld.",
+        "declined": "Afgewezen: {feature}. De mensen die het hebben gevraagd, worden op de hoogte gesteld."
+      }
     },
     "groups": {
       "you": "Jij",
@@ -5135,6 +5150,9 @@
     "apart": "Je werkplaats is apart van deze server, van je bestanden en van je kluis. Wat erin zit maakt geen deel uit van de back-ups van Bragnan: de lijst met wat is geïnstalleerd wel, zodat het opnieuw kan worden geïnstalleerd.",
     "off": "De werkplaats is hier uitgeschakeld. Een beheerder kan deze inschakelen.",
     "offAdmin": "De werkplaats is uitgeschakeld. Ingeschakeld krijgt elke persoon hier zijn eigen; er wordt niets op deze server zelf geïnstalleerd.",
+    "ask": "Vraag de beheerders om het in te schakelen",
+    "askSent": "Jouw beheerders hebben jouw verzoek ontvangen.",
+    "askedOn": "Je hebt gevraagd op {when}. Je wordt op de hoogte gesteld van hun antwoord.",
     "turnOn": "Open de instellingen van de code-sandbox",
     "measuring": "Bezig met het meten van de benodigde ruimte…",
     "space": "{used} gebruikt van {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Een vaardigheid voorstellen",
       "search_conversations": "Eerdere gesprekken doorzoeken",
       "show_in_app": "In de app tonen",
+      "request_feature": "Vraag om een functie die is uitgeschakeld",
       "test_automation_script": "Een automatiseringsprogramma testen",
       "update_automation_script": "Een automatiseringsprogramma wijzigen",
       "update_plan": "Het plan bijwerken",
@@ -7255,6 +7274,7 @@
       "save_skill": "Schrijft een manier om iets te doen als een vaardigheid, ter beoordeling door jou.",
       "search_conversations": "Zoekt een woord of zin in je eerdere berichten.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
+      "request_feature": "Vraagt om een functie die is uitgeschakeld wanneer jouw verzoek deze nodig heeft, altijd met jouw goedkeuring.",
       "test_automation_script": "Probeert een automatisering eenmalig uit, zonder iemand op de hoogte te stellen.",
       "update_automation_script": "Schrijft een nieuwe versie van een automatisering, die opnieuw moet worden goedgekeurd.",
       "update_plan": "Schrijft de stappen van een langere taak en vinkt ze af naarmate het vordert.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Schrijft een manier van iets doen op, stap voor stap, zodat het dit de volgende keer kan volgen. De vaardigheid wacht in Vaardigheden en wordt niet gebruikt totdat u deze hebt beoordeeld.",
       "search_conversations": "Vindt een woord of een zin in de berichten die u eerder hebt verzonden, met hun datum, de meest recente eerst.",
       "show_in_app": "Laat u zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor u.",
+      "request_feature": "Wanneer jouw verzoek een functie nodig heeft die hier is uitgeschakeld (code uitvoeren, internettoegang voor programma's, de browser, apps in Rust, de werkplaats), vraagt het erom in plaats van op te geven. Je keurt elke keer goed. Als je een beheerder bent, schakelt goedkeuren de functie in voor iedereen op deze Bragnan. Als je dat niet bent, ontvangen jouw beheerders het verzoek met de getoonde reden en beslissen ze. Het kan nooit zelf iets inschakelen.",
       "test_automation_script": "Probeert het programma van een automatisering eenmalig uit, geïsoleerd en alleen de eigen sites bereikend, om te zien wat het zou doen. Niemand wordt op de hoogte gesteld en er wordt niets bewaard.",
       "update_automation_script": "Schrijft een nieuwe versie van het programma van een automatisering. Het wacht op uw goedkeuring, en de versie die u eerder goedkeurde blijft draaien tot die tijd.",
       "update_plan": "Schrijft de stappen van een langere taak, die u op het scherm volgt, en vinkt ze af of verandert ze naarmate het werk vordert. Het doet niets anders.",
