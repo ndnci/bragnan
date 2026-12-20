@@ -313,8 +313,49 @@ pub mod testing {
         dropped
     }
 
+    /// Deletes what tests of earlier runs left in the temporary folder: entries named
+    /// `bragnan-<what>-<uuid>` that nothing changed for `max_age`. On many computers that folder
+    /// is in memory. Returns how many went away; what cannot be deleted is skipped.
+    pub fn drop_stale_files(dir: &std::path::Path, max_age: Duration) -> usize {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return 0;
+        };
+        let mut dropped = 0;
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let ours = name
+                .to_str()
+                .and_then(|n| n.strip_prefix("bragnan"))
+                .is_some_and(|n| {
+                    n.len()
+                        .checked_sub(37)
+                        .and_then(|at| n.get(at..))
+                        .and_then(|tail| tail.strip_prefix('-'))
+                        .is_some_and(|id| Uuid::try_parse(id).is_ok())
+                });
+            // Not followed: a link is not ours to empty.
+            let Ok(meta) = entry.metadata() else { continue };
+            let old = meta
+                .modified()
+                .ok()
+                .and_then(|at| at.elapsed().ok())
+                .is_some_and(|age| age > max_age);
+            if !ours || !old || meta.is_symlink() {
+                continue;
+            }
+            let gone = if meta.is_dir() {
+                std::fs::remove_dir_all(entry.path())
+            } else {
+                std::fs::remove_file(entry.path())
+            };
+            dropped += usize::from(gone.is_ok());
+        }
+        dropped
+    }
+
     /// Returns a migrated, uniquely named database. The first call of a test process also drops
-    /// the test databases of runs that are over; `make test-db-clean` drops them all.
+    /// the test databases and the temporary files of runs that are over; `make test-db-clean` drops
+    /// all the databases.
     pub async fn fresh_db() -> Db {
         let base = std::env::var("TEST_DATABASE_URL")
             .or_else(|_| std::env::var("DATABASE_URL"))
@@ -327,6 +368,8 @@ pub mod testing {
             .unwrap_or_else(|e| panic!("connect: {e}"));
         if !SWEPT.swap(true, Ordering::SeqCst) {
             drop_stale(&mut admin, TEST_PREFIX, TEST_MAX_AGE).await;
+            let _ =
+                tokio::task::spawn_blocking(|| drop_stale_files(&std::env::temp_dir(), TEST_MAX_AGE)).await;
         }
         // `name` is generated above, never taken from external input.
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
@@ -379,6 +422,30 @@ pub mod testing {
             assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now()), Leftover::Keep);
             assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now() + 3601), Leftover::Stale);
             assert!(name.len() < 64, "PostgreSQL cuts names at 63 bytes: {name}");
+        }
+
+        #[test]
+        fn files_of_earlier_runs_are_deleted_and_nothing_else() {
+            let id = Uuid::now_v7();
+            let dir = std::env::temp_dir().join(format!("bragnan-sweep-{id}"));
+            let old = [format!("bragnan-apps-{id}"), format!("bragnan-{id}")];
+            let kept = [
+                format!("other-{id}"),
+                "bragnan-no-models".to_owned(),
+                "bragnan-é".to_owned(),
+            ];
+            for name in old.iter().chain(&kept) {
+                std::fs::create_dir_all(dir.join(name).join("inside")).unwrap();
+            }
+            assert_eq!(drop_stale_files(&dir, HOUR), 0, "too young");
+            for name in old.iter().chain(&kept) {
+                let folder = std::fs::File::open(dir.join(name)).unwrap();
+                folder.set_modified(SystemTime::now() - 2 * HOUR).unwrap();
+            }
+            assert_eq!(drop_stale_files(&dir, HOUR), 2);
+            assert!(old.iter().all(|n| !dir.join(n).exists()));
+            assert!(kept.iter().all(|n| dir.join(n).exists()));
+            std::fs::remove_dir_all(dir).unwrap();
         }
 
         #[test]
