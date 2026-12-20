@@ -208,11 +208,12 @@ function SkillPage({ id, onClose }: { id: string; onClose: () => void }) {
   const narrow = useMediaQuery("(max-width: 640px)") ?? false;
   const page = useCatalogSkill(id);
   const p = page.data;
-  useHoldsEscape(true);
+  useHoldsEscape(true, onClose);
   return (
     <Modal
       opened
       onClose={onClose}
+      closeOnEscape={false}
       title={p ? localized(p.item.name, locale) : t("pageTitle")}
       size={880}
       fullScreen={narrow}

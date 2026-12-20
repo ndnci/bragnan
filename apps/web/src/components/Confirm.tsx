@@ -11,7 +11,7 @@ export { confirmAction, type ConfirmOptions } from "@/lib/confirm";
 export function ConfirmHost() {
   const t = useTranslations("common");
   const pending = useConfirmStore((s) => s.pending);
-  useHoldsEscape(!!pending);
+  useHoldsEscape(!!pending, () => answerConfirm(false));
   return (
     <Modal
       opened={!!pending}
@@ -19,6 +19,7 @@ export function ConfirmHost() {
       title={pending?.title ?? t("confirmTitle")}
       size="sm"
       centered
+      closeOnEscape={false}
       // Above the forms and panels it is asked from.
       zIndex={400}
       closeButtonProps={{ "aria-label": t("close") }}

@@ -40,7 +40,6 @@ export function LiveBrowser({
   const tc = useTranslations();
   const format = useFormatter();
   const state = useRunBrowser(runId, opened);
-  useHoldsEscape(opened);
   const control = useBrowserControl(runId);
   const [frame, setFrame] = useState<Frame | null>(null);
   const [ended, setEnded] = useState(false);
@@ -48,6 +47,8 @@ export function LiveBrowser({
   const surface = useRef<HTMLDivElement>(null);
   const wheel = useRef(0);
   const mine = state.data?.control === "person";
+  // While the person drives, Escape goes to the page.
+  useHoldsEscape(opened, mine ? undefined : onClose);
   // The sphere says who drives; given back, Bragnan goes on working.
   useEffect(() => {
     if (!mine) return;
@@ -148,8 +149,7 @@ export function LiveBrowser({
       onClose={onClose}
       size="min(1320px, 96vw)"
       radius="lg"
-      // While the person drives, Escape goes to the page.
-      closeOnEscape={!mine}
+      closeOnEscape={false}
       closeButtonProps={{ "aria-label": tc("common.close") }}
       title={<span className="text-lg font-semibold">{t("title")}</span>}
     >
