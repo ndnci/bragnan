@@ -52,6 +52,7 @@ its Conventional Commits.
   from one hour to one week) and stay in your recent requests. On a phone, they open from a pill above the
   message box.
 - New topics get a short title of their own instead of the first words of your question.
+- Answering no to a question with Escape closes the question alone, not the window behind it.
 
 ## 0.4.0 — 2026-12-20
 

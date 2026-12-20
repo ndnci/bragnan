@@ -2688,7 +2688,9 @@ test("autonomy: a mode says what it changes, then applies; what always asks is t
   await erase.click({ force: true });
   const sure = page.getByRole("dialog", { name: "Are you sure?" });
   await expect(sure).toContainText("Nothing brings them back.");
-  await sure.getByRole("button", { name: "Cancel" }).click();
+  // Escape answers no, and closes the question alone.
+  await page.keyboard.press("Escape");
+  await expect(sure).toHaveCount(0);
   await expect(erase).toBeChecked();
   await erase.click({ force: true });
   await sure.getByRole("button", { name: "Stop asking" }).click();

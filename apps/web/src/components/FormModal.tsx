@@ -23,7 +23,9 @@ export function useHoldsEscape(opened: boolean) {
   useEffect(() => {
     if (!opened) return;
     useOpenForms.setState((s) => ({ count: s.count + 1 }));
-    return () => useOpenForms.setState((s) => ({ count: s.count - 1 }));
+    // Given back once the key has been heard by every window: the panel may hear it after this one
+    // closed, and would take it for itself.
+    return () => void setTimeout(() => useOpenForms.setState((s) => ({ count: s.count - 1 })));
   }, [opened]);
 }
 

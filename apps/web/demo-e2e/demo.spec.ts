@@ -375,14 +375,6 @@ for (const place of ["account", "admin"]) {
     await openPlace(page, place);
     const dialog = page.getByRole("dialog").first();
     const sections = dialog.locator('[data-guide^="section."]');
-    // What asks first (a confirmation, a form) is answered no.
-    const answerNo = async () => {
-      const open = await page.getByRole("dialog").count();
-      for (let left = open; left > 1; left--) {
-        await page.keyboard.press("Escape");
-        await expect(page.getByRole("dialog")).toHaveCount(left - 1);
-      }
-    };
     for (let i = 0; i < (await sections.count()); i++) {
       const section = sections.nth(i);
       const name = await section.getAttribute("data-guide");
@@ -394,11 +386,13 @@ for (const place of ["account", "admin"]) {
       for (let n = 0; n < Math.min(await controls.count(), 25); n++) {
         await controls.nth(n).evaluate((el) => (el as HTMLInputElement).click());
         await page.waitForTimeout(30);
-        await answerNo();
+        // What asks first (a confirmation, a form) is answered no.
+        const open = await page.getByRole("dialog").count();
+        for (let left = open; left > 1; left--) {
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("dialog")).toHaveCount(left - 1);
+        }
       }
-      // A question the last control asked may take longer to come than one look.
-      await page.waitForTimeout(400);
-      await answerNo();
       expect(crashes, `${name}`).toEqual([]);
       await expect(section, `${name}`).toBeVisible();
     }
