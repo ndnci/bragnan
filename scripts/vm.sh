@@ -15,7 +15,8 @@
 #
 # VM_CPUS, VM_MEMORY (GiB) and VM_DISK (GiB) override the sizes chosen at creation;
 # BRAGNAN_VM_DEV_PORT (3100) and BRAGNAN_VM_TRY_PORT (3180) the ports on this computer;
-# VM_SANDBOX=0 leaves the code sandbox (gVisor) out of `try` and `dev`, where it is on by default.
+# VM_SANDBOX=0 leaves the code sandbox (gVisor) out of `try` and `dev`, where it is on by default;
+# VM_WORKSHOP=1 builds the workshop's image there too (ADR-0090), to turn on in Administration.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
@@ -238,6 +239,9 @@ cmd_try() {
   if [ "${VM_SANDBOX:-1}" = 1 ]; then
     # The installer turns the sandbox on with gVisor, and takes this image for version dev.
     guest "docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t bragnan-sandbox-runtime:dev . >/dev/null"
+    if [ "${VM_WORKSHOP:-0}" = 1 ]; then
+      guest "docker build -q -f deploy/docker/sandbox-workshop.Dockerfile -t bragnan-sandbox-workshop:dev . >/dev/null"
+    fi
     sandbox=--sandbox
   fi
   step "Installing, as on a server"
@@ -272,7 +276,7 @@ cmd_dev() {
   trap 'kill "$SYNCER" 2>/dev/null || true' EXIT
   trap 'exit 130' INT TERM
   case "${LOGS:-0}" in 0 | 1) ;; *) die "LOGS is 0 or 1" ;; esac
-  guest "LOGS=${LOGS:-0} DEV_SANDBOX=${VM_SANDBOX:-1} make dev"
+  guest "LOGS=${LOGS:-0} DEV_SANDBOX=${VM_SANDBOX:-1} DEV_WORKSHOP=${VM_WORKSHOP:-0} make dev"
 }
 
 cmd_logs() {

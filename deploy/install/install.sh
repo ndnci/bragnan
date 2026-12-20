@@ -1023,6 +1023,10 @@ sandbox() { # fresh: 1 on a first install, which may ask
   image="${prefix}bragnan-sandbox-build"
   current="$(env_get BRAGNAN_SANDBOX_BUILD_IMAGE)"
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BUILD_IMAGE "$image:$VERSION_CHOSEN" ;; esac
+  # So is the workshop image (about 300 MB to download), for when they turn the workshop on (ADR-0090).
+  image="${prefix}bragnan-sandbox-workshop"
+  current="$(env_get BRAGNAN_SANDBOX_WORKSHOP_IMAGE)"
+  case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_WORKSHOP_IMAGE "$image:$VERSION_CHOSEN" ;; esac
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
@@ -1898,6 +1902,13 @@ cmd_uninstall() {
   for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$(project)"); do
     say "    docker volume rm $v"
   done
+  local workshops
+  workshops="$(docker volume ls -q --filter "label=bragnan.sandbox=workshop")"
+  if [ -n "$workshops" ]; then
+    say "    Workshops (the software people's assistants installed). If this server runs another"
+    say "    Bragnan, some of these are its own:"
+    for v in $workshops; do say "    docker volume rm $v"; done
+  fi
   say "    rm -rf $DIR"
 }
 
