@@ -537,6 +537,56 @@ pub async fn delete(
     Ok(StatusCode::NO_CONTENT)
 }
 
+/// A provider the caller reaches, ready to be asked.
+async fn built(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    id: Uuid,
+) -> Result<Box<dyn bragnan_providers::ChatProvider>, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    let (row, mut cfg) = providers::config(&mut tx, &state.envelope, scope, id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    providers::attach_token(&mut cfg, &row, &state.db, &state.envelope, &state.oauth, scope);
+    bragnan_providers::build(cfg, state.cfg.mode).map_err(|e| Error::new(ErrorKind::Validation, e.message))
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ProviderVoice)]
+pub struct VoiceDto {
+    /// What the voice settings keep.
+    pub id: String,
+    pub name: String,
+    /// In the provider's own words.
+    pub description: Option<String>,
+}
+
+/// The voices a provider reads with (a free call); empty when it has no list of them.
+#[utoipa::path(get, operation_id = "listProviderVoices", path = "/api/v1/providers/{id}/voices", tag = "providers", params(("id" = Uuid, Path)),
+    responses((status = 200, body = Vec<VoiceDto>), (status = 503, body = Problem)))]
+pub async fn voices(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<VoiceDto>>> {
+    let provider = built(&state, ctx.scope(), id).await?;
+    let voices = provider.voices().await.map_err(|e| {
+        Error::new(
+            ErrorKind::Unavailable,
+            format!("The provider could not be reached: {}", e.message),
+        )
+    })?;
+    Ok(Json(
+        voices
+            .into_iter()
+            .map(|v| VoiceDto {
+                id: v.id,
+                name: v.name,
+                description: v.description,
+            })
+            .collect(),
+    ))
+}
+
 /// Connection test: fetches the provider's model list (a free call) and stores it.
 #[utoipa::path(post, operation_id = "refreshProviderModels", path = "/api/v1/providers/{id}/models", tag = "providers", params(("id" = Uuid, Path)),
     responses((status = 200, body = Vec<ModelDto>), (status = 502, body = Problem)))]
@@ -545,21 +595,7 @@ pub async fn refresh_models(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Vec<ModelDto>>> {
-    let cfg = {
-        let mut tx = state.db.scoped(ctx.scope()).await?;
-        let (row, mut cfg) = providers::config(&mut tx, &state.envelope, ctx.scope(), id).await?;
-        providers::attach_token(
-            &mut cfg,
-            &row,
-            &state.db,
-            &state.envelope,
-            &state.oauth,
-            ctx.scope(),
-        );
-        cfg
-    };
-    let provider = bragnan_providers::build(cfg, state.cfg.mode)
-        .map_err(|e| Error::new(ErrorKind::Validation, e.message))?;
+    let provider = built(&state, ctx.scope(), id).await?;
     let models = provider.check_key().await.map_err(|e| {
         Error::new(
             ErrorKind::Unavailable,

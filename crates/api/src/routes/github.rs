@@ -363,6 +363,33 @@ pub async fn repositories(
     ))
 }
 
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct BranchesQuery {
+    /// `owner/name`.
+    pub repository: String,
+}
+
+/// The branches of a repository the person reaches, the default one first.
+#[utoipa::path(get, operation_id = "listGithubBranches", path = "/api/v1/github/branches", tag = "github",
+    params(BranchesQuery),
+    responses((status = 200, body = [String]), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn branches(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<BranchesQuery>,
+) -> ApiResult<Json<Vec<String>>> {
+    let reach = bragnan_github::repos::Ctx {
+        db: &state.db,
+        env: &state.envelope,
+        settings: &state.github,
+        scope: ctx.scope(),
+    };
+    Ok(Json(
+        bragnan_github::repos::branches(&reach, q.repository.trim()).await?,
+    ))
+}
+
 // ── Deliveries ──────────────────────────────────────────────────────────────
 
 #[derive(Serialize, ToSchema)]

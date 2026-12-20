@@ -39,7 +39,7 @@ whose lines look like secrets cannot be published. An app that needs a key decla
 | `ui/index.html`, `ui/*`  | Optional interface (`"ui": {"entry": "ui/index.html"}`); see `interface`.  |
 | `migrations/0001_*.sql`  | SQLite migrations, with `permissions.storage`.                             |
 | `icon.svg`               | Optional icon.                                                             |
-| `LICENSE`                | The licence text (the manifest's `license` is its SPDX id).                |
+| `LICENSE`                | The licence text (the manifest's `license` is its SPDX id: `MIT`, `Apache-2.0`…). |
 | `preview.json`           | Sample tool outputs for the screenshots (below). Not packaged.             |
 
 Text files only, 1 MB in all. `ui/bragnan-app.js` (the interface bridge) is added by the build:

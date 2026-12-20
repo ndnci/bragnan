@@ -78,6 +78,7 @@
     "cspell.json",
     "packages/i18n/messages/**/!(en).json",
     "packages/i18n/wording.json",
+    "packages/reference/*.json",
     "docs/fr/**",
     "apps/extension/public/_locales/!(en)/**",
     "crates/evals/src/corpus.rs",

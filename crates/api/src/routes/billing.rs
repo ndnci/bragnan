@@ -697,10 +697,8 @@ pub async fn set_currency(
     Authed(ctx): Authed,
     Json(req): Json<CurrencyRequest>,
 ) -> ApiResult<Json<BudgetsDto>> {
-    let c = req.currency.trim().to_ascii_uppercase();
-    if c.len() != 3 || !c.chars().all(|ch| ch.is_ascii_uppercase()) {
-        return Err(Error::field("currency", "invalid").into());
-    }
+    let c = bragnan_core::reference::currency(&req.currency)
+        .ok_or_else(|| Error::field("currency", "invalid_currency"))?;
     if !ctx.is_instance_admin {
         return Err(Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.").into());
     }

@@ -7,7 +7,8 @@ use zeroize::Zeroizing;
 use crate::media::{self, Source, Wire, Wish};
 use crate::{
     BoxFuture, ChatProvider, ChatRequest, ChatStream, CreateRequest, Endpoint, ErrorKind, ModelInfo,
-    Progress, ProviderConfig, ProviderError, ProviderKind, Speech, SpeechRequest, Started, Task, endpoint,
+    Progress, ProviderConfig, ProviderError, ProviderKind, Speech, SpeechRequest, Started, Task, Voice,
+    endpoint,
 };
 
 pub struct Studio {
@@ -100,6 +101,10 @@ impl ChatProvider for Studio {
                 _ => Err(nothing()),
             }
         })
+    }
+
+    fn voices(&self) -> BoxFuture<'_, Result<Vec<Voice>, ProviderError>> {
+        Box::pin(async move { media::voices(&self.wire()?).await })
     }
 
     fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {

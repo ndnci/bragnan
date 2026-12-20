@@ -51,7 +51,7 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `name`         | yes             | Localized name.                                                                          |
 | `description`  | yes             | Localized description shown in the catalog.                                              |
 | `author`       | yes             | `name`, and an optional `url`.                                                           |
-| `license`      | yes             | SPDX identifier.                                                                         |
+| `license`      | yes             | An identifier of the [SPDX list](https://spdx.org/licenses/), or several (`MIT OR Apache-2.0`). |
 | `homepage`     | to publish      | Project page (or `author.url`).                                                          |
 | `icon`         | no              | SVG or PNG in the package.                                                               |
 | `cover`        | no              | A wide picture (PNG, JPEG or WebP, about 3:1) shown at the top of the app's page.        |

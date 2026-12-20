@@ -779,6 +779,14 @@ pub(crate) async fn models(w: &Wire<'_>) -> Result<Vec<crate::ModelInfo>, Provid
     }
 }
 
+/// The voices of a service that reads aloud.
+pub(crate) async fn voices(w: &Wire<'_>) -> Result<Vec<crate::Voice>, ProviderError> {
+    match w.kind {
+        ProviderKind::Elevenlabs => elevenlabs::voices(w).await,
+        _ => Ok(Vec::new()),
+    }
+}
+
 /// Whether the key of a service that only creates works: a free request, refused to a wrong key.
 pub(crate) async fn check_key(w: &Wire<'_>) -> Result<(), ProviderError> {
     match w.kind {

@@ -207,7 +207,7 @@ static PUBLISH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "title": { "type": "string", "maxLength": 60, "description": "The name people read, e.g. Weekly review" },
             "category": { "type": "string", "enum": manifest::CATEGORIES },
             "author": { "type": "string", "maxLength": 100, "description": "The name to show as its author, as the person wants it" },
-            "license": { "type": "string", "maxLength": 100, "description": "SPDX identifier, e.g. Apache-2.0" },
+            "license": { "type": "string", "maxLength": 100, "description": "The license people get it under, as the person chose it: an identifier of the SPDX list, such as CC-BY-4.0, CC0-1.0, MIT or Apache-2.0. Anything else is refused." },
             "notes": { "type": "string", "maxLength": 4000, "description": "For the reviewers: what it is for" }
         },
         "required": ["name", "title", "category", "author", "license"],

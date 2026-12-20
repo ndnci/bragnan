@@ -131,11 +131,7 @@ pub fn normalize(fields: &mut Map<String, Value>) -> Result<(), (&'static str, &
         *s = t.to_owned();
     }
     if let Some(Value::String(s)) = fields.get_mut("country") {
-        let t = s.trim().to_ascii_uppercase();
-        if t.len() != 2 || !t.bytes().all(|b| b.is_ascii_uppercase()) {
-            return Err(("fields.country", "invalid_country"));
-        }
-        *s = t;
+        *s = bragnan_core::reference::country(s).ok_or(("fields.country", "invalid_country"))?;
     }
     Ok(())
 }

@@ -208,6 +208,7 @@ pub fn router(state: AppState) -> Router {
         .route("/github/setup", get(routes::github::setup))
         .route("/github/refresh", post(routes::github::refresh))
         .route("/github/repositories", get(routes::github::repositories))
+        .route("/github/branches", get(routes::github::branches))
         .route(
             "/apps/drafts/{id}/github",
             get(routes::github::draft)
@@ -596,6 +597,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/providers/{id}/sharing", get(routes::providers::sharing))
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
+        .route("/providers/{id}/voices", get(routes::providers::voices))
         .route("/conversations", get(routes::runs::conversations))
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route(

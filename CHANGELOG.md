@@ -175,6 +175,12 @@ its Conventional Commits.
   card in from their app. Every card made is listed, and you can close one yourself (ADR-0079).
 
 ### Lists
+- **You choose the license of what you publish among all those that exist** (over 700), for a skill as
+  for an app: each with its name, what it allows in one sentence, and a link to its text. Bragnan, the
+  assistant and the catalog refuse a license that does not exist.
+- **What has known values is chosen, not typed any more**: currencies, the country of a card, the model
+  of a price, of the voice or of the memory, the voices of a provider (ElevenLabs' included), the region
+  of a storage, the branch of a repository, file extensions.
 - **Every list that can get long is searched by typing**: providers, models, people, spaces,
   task lists, calendars, addresses, voices, drives and the others; before, most of them could only
   be scrolled. Short fixed lists (priority, period, role…) stay as they were, so that phones do

@@ -618,6 +618,10 @@ async fn handle(
             g.repos[ri].refs.insert(branch, c.clone());
             reply(StatusCode::CREATED, json!({ "commit": { "sha": c } }))
         }
+        (Method::GET, "branches") => reply(
+            StatusCode::OK,
+            Value::Array(repo.refs.keys().map(|n| json!({ "name": n })).collect()),
+        ),
         (Method::GET, t) if t.starts_with("git/ref/heads/") => {
             if repo.refs.is_empty() {
                 return reply(

@@ -29,8 +29,9 @@ Their steps are written in English, which models follow best; Bragnan still answ
 category, and open one to read all its steps before installing it. Once installed, it waits among your
 skills: Bragnan uses it only after you **approve** it. An update waits for your approval too.
 
-To **share one of yours**, open it and press **Publish…**: a title, one to three categories, a license,
-the name to show as its author. The catalog's reviewers read it, and you are told their decision.
+To **share one of yours**, open it and press **Publish…**: a title, one to three categories, a license
+chosen among all those that exist (each says what it allows), and the name to show as its author. The
+catalog's reviewers read it, and you are told their decision.
 Bragnan refuses to send a skill that holds what looks like a password or a key, or one that somebody
 else wrote. Your administrators decide who may publish
 (Administration → Apps).

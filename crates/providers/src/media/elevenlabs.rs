@@ -8,7 +8,7 @@ use super::{
     Created, Creation, Progress, Started, Task, Wire, Wish, files, nothing, shelf, started_task, tasks,
     text_at,
 };
-use crate::{CreateRequest, ErrorKind, ModelInfo, ModelUse, ProviderError};
+use crate::{CreateRequest, ErrorKind, ModelInfo, ModelUse, ProviderError, Voice};
 
 const FORMAT: &str = "output_format=mp3_44100_128";
 
@@ -35,6 +35,50 @@ pub(super) async fn models(w: &Wire<'_>) -> Result<Vec<ModelInfo>, ProviderError
                 context_window: None,
                 uses: vec![ModelUse::Speech],
             });
+        }
+    }
+    Ok(all)
+}
+
+/// The voices of the account: ElevenLabs' own and those the person added or made.
+pub(super) async fn voices(w: &Wire<'_>) -> Result<Vec<Voice>, ProviderError> {
+    let mut all = Vec::new();
+    let mut page = String::new();
+    // 100 a page; nobody picks among more than a thousand.
+    for _ in 0..10 {
+        let v = w
+            .get(&format!(
+                "v2/voices?page_size=100&sort=name&sort_direction=asc{page}"
+            ))
+            .await?;
+        for voice in v.get("voices").and_then(Value::as_array).into_iter().flatten() {
+            let Some(id) = text_at(voice, "/voice_id") else {
+                continue;
+            };
+            let about: Vec<&str> = [
+                "/labels/gender",
+                "/labels/accent",
+                "/labels/language",
+                "/description",
+            ]
+            .iter()
+            .filter_map(|p| text_at(voice, p))
+            .map(str::trim)
+            .filter(|t| !t.is_empty())
+            .collect();
+            all.push(Voice {
+                id: id.to_owned(),
+                name: text_at(voice, "/name").unwrap_or(id).to_owned(),
+                description: (!about.is_empty()).then(|| about.join(" · ").chars().take(200).collect()),
+            });
+        }
+        match text_at(&v, "/next_page_token").filter(|t| {
+            v.get("has_more").and_then(Value::as_bool) == Some(true)
+                && t.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"-_=.".contains(&b))
+        }) {
+            Some(t) => page = format!("&next_page_token={t}"),
+            None => break,
         }
     }
     Ok(all)

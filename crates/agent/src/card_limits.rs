@@ -152,10 +152,11 @@ pub async fn set(tx: &mut Tx, scope: Scope, card_id: Uuid, new: NewLimits) -> Re
             ));
         }
     }
-    let currency = new.currency.trim().to_ascii_uppercase();
-    if !amounts.is_empty() && (currency.len() != 3 || !currency.bytes().all(|b| b.is_ascii_uppercase())) {
-        return Err(Error::field("currency", "invalid"));
-    }
+    let currency = match bragnan_core::reference::currency(&new.currency) {
+        Some(c) => c,
+        None if amounts.is_empty() => String::new(),
+        None => return Err(Error::field("currency", "invalid_currency")),
+    };
     sqlx::query("DELETE FROM card_limits WHERE card_id = $1")
         .bind(card_id)
         .execute(&mut **tx)

@@ -1066,9 +1066,10 @@ fn pay_request(args: &Value) -> Result<PayRequest, ToolError> {
         .ok_or_else(|| ToolError::Invalid("pay needs the amount the page shows, such as 24.90.".into()))?;
     let currency = args["currency"]
         .as_str()
-        .filter(|c| c.len() == 3 && c.bytes().all(|b| b.is_ascii_uppercase()))
-        .ok_or_else(|| ToolError::Invalid("pay needs the currency's code, such as EUR.".into()))?
-        .to_owned();
+        .and_then(bragnan_core::reference::currency)
+        .ok_or_else(|| {
+            ToolError::Invalid("pay needs the ISO 4217 code of the currency, such as EUR.".into())
+        })?;
     let product = args["product"]
         .as_str()
         .map(str::trim)

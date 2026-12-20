@@ -361,6 +361,13 @@ async fn a_person_publishes_their_own_skill_when_confirmed() {
     nowhere["categories"] = json!([]);
     let (s, _) = call(&i.app, req("POST", &uri, &i.ada, nowhere)).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut lawless = publish_body();
+    lawless["license"] = json!("whatever");
+    let (s, v) = call(&i.app, req("POST", &uri, &i.ada, lawless)).await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, "invalid_license")
+    );
     assert!(fake.publications().is_empty());
 
     let (s, v) = call(&i.app, req("POST", &uri, &i.ada, publish_body())).await;

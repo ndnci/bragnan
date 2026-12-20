@@ -21,7 +21,7 @@ use crate::media::{Created, Creation, Source, Wish, nothing};
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     ErrorKind, ModelInfo, ModelUse, Part, Progress, ProviderError, ProviderKind, Role, Speech, SpeechRequest,
-    Started, Task, TranscribeRequest, Transcript, Usage,
+    Started, Task, TranscribeRequest, Transcript, Usage, Voice,
 };
 
 pub const MODEL: &str = "bragnan-offline-echo";
@@ -398,6 +398,16 @@ impl ChatProvider for Fake {
                     req.mime
                 ),
             })
+        })
+    }
+
+    fn voices(&self) -> BoxFuture<'_, Result<Vec<Voice>, ProviderError>> {
+        Box::pin(async move {
+            Ok(vec![Voice {
+                id: "nova".into(),
+                name: "Nova".into(),
+                description: Some("A quarter of a second of silence".into()),
+            }])
         })
     }
 

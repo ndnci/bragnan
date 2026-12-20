@@ -79,10 +79,10 @@ fn wanted(args: &Value) -> Result<Wanted, ToolError> {
         })?;
     let currency = args["currency"]
         .as_str()
-        .map(str::trim)
-        .filter(|c| c.len() == 3 && c.bytes().all(|b| b.is_ascii_alphabetic()))
-        .map(str::to_ascii_uppercase)
-        .ok_or_else(|| ToolError::Invalid("currency must be a three-letter code such as EUR".into()))?;
+        .and_then(bragnan_core::reference::currency)
+        .ok_or_else(|| {
+            ToolError::Invalid("currency must be the ISO 4217 code of a currency in use, such as EUR".into())
+        })?;
     Ok(Wanted {
         site,
         amount,

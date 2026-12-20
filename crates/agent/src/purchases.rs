@@ -161,10 +161,8 @@ pub async fn create(tx: &mut Tx, scope: Scope, new: NewRule) -> Result<Rule, Err
         return Err(Error::field("product", "too_long"));
     }
     let max_amount = parse_amount(&new.max_amount).ok_or_else(|| Error::field("max_amount", "invalid"))?;
-    let currency = new.currency.trim().to_ascii_uppercase();
-    if currency.len() != 3 || !currency.bytes().all(|b| b.is_ascii_uppercase()) {
-        return Err(Error::field("currency", "invalid"));
-    }
+    let currency = bragnan_core::reference::currency(&new.currency)
+        .ok_or_else(|| Error::field("currency", "invalid_currency"))?;
     let monthly_cap = match new
         .monthly_cap
         .as_deref()

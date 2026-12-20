@@ -238,6 +238,7 @@ JBSWY
 jellyfin
 jsqr
 Jxpf
+kdevelop
 killpg
 Kiritimati
 klass
@@ -430,6 +431,7 @@ rustls
 rustpython
 SAMEORIGIN
 Scaleway
+scancode
 sccache
 SCIM
 seccomp
