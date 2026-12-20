@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.4.0 — 2026-12-20
+
 ### Languages
 - **Bragnan speaks 22 languages**: Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, Chinese,
   Japanese, Korean, Arabic, Hindi, Azerbaijani, Armenian, Georgian, Turkish, Russian and Ukrainian
@@ -67,6 +71,23 @@ its Conventional Commits.
   translated too, and its search finds them in the language shown.
 - The demo's note can be made small: a round button keeps its place and opens it again. It starts
   small on a phone and inside another site's page.
+- **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
+  stays on every control, the sphere, switches and check boxes included; before, it appeared
+  only once the page had started and some controls showed the system's pointer, so it kept
+  switching between the two.
+- **The menu around the sphere opens faster**, and the sphere grows back to its full size in one
+  smooth movement when it is clicked under a reply.
+- **A reply sits right on the composer**, without the wide gap a short reply used to leave.
+- **Section names fit their list in every language** (they take two lines when they need them):
+  the French name of **Memory search** no longer runs over the border.
+- The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
+  Bragnan**.
+- **The sphere says when it has no model.** It breathes a soft red, and a bubble beside it says
+  that it needs a model, with a button that opens a short guide to connect one. A message sent
+  before that stays in the composer and opens the same guide. The bubble also says when actions
+  are waiting for your answer.
+- A read the server refused (4xx) is no longer tried again three times before the error shows.
+- "Drives" has its own name in French and German, no longer the same as "Storage".
 
 ### Settings of the server, in the app
 - **Nothing to edit on the server any more to connect a service.** Administration has new screens:
@@ -120,6 +141,26 @@ its Conventional Commits.
   passed the test; Bragnan now checks the key itself, still for free.
 - Lists of models leave out those that make images, videos or speech, and know how much each model
   can read on more services.
+- **Choose the model for a message.** The **+** menu of the message box has **Choose a model**:
+  pick one of the models you can use, for the next message only or for every message from now
+  on. A chip above the message box shows it, × goes back to your settings. A chosen model answers
+  as it is, with no lighter model first. If it does not answer after several attempts, Bragnan goes on
+  with your other models and says so, unless an administrator turned that off.
+- Administrators decide who may choose, and which models, in **Administration → Shared models**
+  (on by default for any model); each shared space can allow it for work in it (off by default),
+  in **People**.
+- **Code is written by the performance models.** When a request runs code, writes an app or an
+  automation's program, Bragnan moves to the performance profile's models for the rest of the
+  request, and a helper started for code starts there. On by default where performance models
+  exist; administrators turn it off in **Administration → Shared models**.
+- New in the API: `/api/v1/models/choice`, `/api/v1/admin/models/settings`,
+  `/api/v1/admin/models/choice`, `/api/v1/admin/models/code`,
+  `/api/v1/workspaces/{id}/model-choice`, and `model` and `workspace_id` when starting a run.
+- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
+  call). A refused key, or an account without credit, is never saved, and a new key never
+  replaces one that works. A server of your own that does not answer can be saved anyway. The
+  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
+  and `skip_test` on creating and updating a provider.
 
 ### Skills
 - **59 skills come with Bragnan**, ready to use: sorting the inbox, preparing a meeting, a weekly
@@ -170,6 +211,15 @@ its Conventional Commits.
   pick in the demo never leaves your browser.
 - The demo's requests to try, and the reply to them, are in the language shown. Its two accounts say
   what they hold, and on a phone its card is centred just above the message box.
+- **The demo keeps the language it shows**: My Bragnan said "English" while every screen was in
+  French, because the demo stored the new language beside the person instead of in their profile.
+- **Devices lists the demo's devices**, and the list of model providers is no longer empty: the
+  recording now keeps them, and the inbox and the composer's history too.
+- **The calendar and tasks of the demo work any day and in any time zone**: a day or a week
+  recorded for another date answers with the nearest recording, and a week never recorded is empty
+  rather than an error.
+- A screen the demo has no recording of says so at once ("Not part of the demo"), instead of a
+  skeleton for seven seconds and then "Something went wrong".
 
 ### GitHub
 - **Connect GitHub.** An administrator creates the instance's GitHub App from Administration in
@@ -202,28 +252,6 @@ its Conventional Commits.
   be scrolled. Short fixed lists (priority, period, role…) stay as they were, so that phones do
   not open their keyboard for three choices.
 
-### Models
-- **Choose the model for a message.** The **+** menu of the message box has **Choose a model**:
-  pick one of the models you can use, for the next message only or for every message from now
-  on. A chip above the message box shows it, × goes back to your settings. A chosen model answers
-  as it is, with no lighter model first and no other model if it fails; the answer says so and
-  offers another choice.
-- Administrators decide who may choose, and which models, in **Administration → Shared models**
-  (on by default for any model); each shared space can allow it for work in it (off by default),
-  in **People**.
-- **Code is written by the performance models.** When a request runs code, writes an app or an
-  automation's program, Bragnan moves to the performance profile's models for the rest of the
-  request, and a helper started for code starts there. On by default where performance models
-  exist; administrators turn it off in **Administration → Shared models**.
-- New in the API: `/api/v1/models/choice`, `/api/v1/admin/models/settings`,
-  `/api/v1/admin/models/choice`, `/api/v1/admin/models/code`,
-  `/api/v1/workspaces/{id}/model-choice`, and `model` and `workspace_id` when starting a run.
-- **A key is tested before it is saved**: Bragnan asks the service for its models first (a free
-  call). A refused key, or an account without credit, is never saved, and a new key never
-  replaces one that works. A server of your own that does not answer can be saved anyway. The
-  dialog links to the page where each service makes keys. API: `POST /api/v1/providers/test`,
-  and `skip_test` on creating and updating a provider.
-
 ### Memory
 - **Topics are filed more reliably.** When two topics are too close to call, or a message only
   half relates to one, the light model picks the topic (or a new one) in at most 2 seconds; the
@@ -238,38 +266,6 @@ its Conventional Commits.
   with it per payment, per day, per week, per month and in all, in any combination. A payment
   over one is refused before anyone is asked, even with your approval; a card shared with someone
   binds them too. Each purchase now shows the card it was paid with.
-
-### Presence
-- **The pointer no longer blinks.** Bragnan's own pointer is in the page from the first paint and
-  stays on every control, the sphere, switches and check boxes included; before, it appeared
-  only once the page had started and some controls showed the system's pointer, so it kept
-  switching between the two.
-- **The menu around the sphere opens faster**, and the sphere grows back to its full size in one
-  smooth movement when it is clicked under a reply.
-- **A reply sits right on the composer**, without the wide gap a short reply used to leave.
-- **Section names fit their list in every language** (they take two lines when they need them):
-  the French name of **Memory search** no longer runs over the border.
-- The demo's card is simpler: no badge, the accounts and ideas, then **Docs** and **Install
-  Bragnan**.
-- **The sphere says when it has no model.** It breathes a soft red, and a bubble beside it says
-  that it needs a model, with a button that opens a short guide to connect one. A message sent
-  before that stays in the composer and opens the same guide. The bubble also says when actions
-  are waiting for your answer.
-
-### Demo
-- **The demo keeps the language it shows**: My Bragnan said "English" while every screen was in
-  French, because the demo stored the new language beside the person instead of in their profile.
-- **Devices lists the demo's devices**, and the list of model providers is no longer empty: the
-  recording now keeps them, and the inbox and the composer's history too.
-- **The calendar and tasks of the demo work any day and in any time zone**: a day or a week
-  recorded for another date answers with the nearest recording, and a week never recorded is empty
-  rather than an error.
-- A screen the demo has no recording of says so at once ("Not part of the demo"), instead of a
-  skeleton for seven seconds and then "Something went wrong".
-
-### Interface
-- A read the server refused (4xx) is no longer tried again three times before the error shows.
-- "Drives" has its own name in French and German, no longer the same as "Storage".
 
 ### Apps
 - **Administrators choose who sends apps to the catalog** (Administration → Apps): administrators
