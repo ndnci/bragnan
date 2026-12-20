@@ -284,6 +284,47 @@ pub async fn performance(
     Ok(main.ok().flatten().filter(|m| !m.is_empty()))
 }
 
+/// How many models of other providers a request may go on with.
+const MAX_OTHERS: usize = 4;
+
+/// What a request goes on with once its models are exhausted (ADR-0085): for a model the person
+/// chose, their profile's models; then the other providers they may use, each with the model set
+/// as its default. Whatever was chosen, nothing leaves the person's infrastructure in the local
+/// and private profile.
+pub async fn others(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+    main: &[Choice],
+    chosen: bool,
+) -> Result<Vec<Choice>, Error> {
+    let (profile, own, _) = resolve(tx, scope, workspace_id).await?;
+    let mut out: Vec<Choice> = Vec::new();
+    if chosen {
+        let own = own.ok().flatten().unwrap_or_default();
+        out.extend(own.into_iter().filter(|o| {
+            !main
+                .iter()
+                .any(|m| m.provider.id == o.provider.id && m.model == o.model)
+        }));
+    }
+    for row in providers::list(tx).await? {
+        let tried = |c: &Choice| c.provider.id == row.id;
+        if !row.enabled
+            || main.iter().chain(&out).any(tried)
+            || (profile == Profile::LocalPrivate && !is_local(&row))
+        {
+            continue;
+        }
+        let hosted = row.managed.then(|| row.profile_model(profile.as_str())).flatten();
+        if let Some(model) = hosted.or_else(|| row.default_model.clone()) {
+            out.push(Choice { provider: row, model });
+        }
+    }
+    out.truncate(MAX_OTHERS);
+    Ok(out)
+}
+
 /// Whether the instance moves runs that write code to the performance models (ADR-0076).
 pub async fn code_on_performance(tx: &mut Tx) -> Result<bool, Error> {
     sqlx::query_scalar("SELECT code_on_performance FROM instance_settings")

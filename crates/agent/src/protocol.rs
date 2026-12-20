@@ -150,6 +150,13 @@ pub enum EventType {
     /// A model failed before answering and the next model of the profile took over.
     #[serde(rename = "model.fallback")]
     ModelFallback,
+    /// A model failed for a passing reason: the same call is made again after a wait.
+    #[serde(rename = "model.retry")]
+    ModelRetry,
+    /// The run stopped before its end, and why: the answers to choose from to go on, or none when
+    /// asking it to continue is enough.
+    #[serde(rename = "run.choices")]
+    RunChoices,
     /// A budget reached its alert threshold or its limit.
     #[serde(rename = "budget.alert")]
     BudgetAlert,
@@ -179,6 +186,8 @@ impl EventType {
             EventType::ApprovalRequested => "approval.requested",
             EventType::ApprovalResolved => "approval.resolved",
             EventType::ModelFallback => "model.fallback",
+            EventType::ModelRetry => "model.retry",
+            EventType::RunChoices => "run.choices",
             EventType::BudgetAlert => "budget.alert",
             EventType::ContextRouted => "context.routed",
             EventType::MemoryUsed => "memory.used",

@@ -32,6 +32,7 @@ pub mod protocol;
 pub mod providers;
 pub mod purchases;
 pub mod query_vectors;
+pub mod reliability;
 pub mod routing;
 pub mod runs;
 pub mod sandbox_features;

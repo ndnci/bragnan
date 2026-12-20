@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Esta petición"
     },
-    "success": "Hecho."
+    "success": "Hecho.",
+    "retrying": "{model} no responde. Nuevo intento en {seconds, plural, one {# segundo} other {# segundos}} ({attempt} de {attempts}).",
+    "retryingNow": "{model} no respondió. Reintentando ({attempt} de {attempts})…",
+    "stuck": "Daba vueltas en círculos: empezó de nuevo con {model}",
+    "stoppedAt": {
+      "max_steps": "Me detuve en el límite de pasos de una petición.",
+      "max_tool_calls": "Me detuve en el límite de acciones de una petición.",
+      "budget_exceeded": "Me detuve en el límite de tokens de una petición.",
+      "loop_detected": "Daba vueltas en círculos, así que me detuve.",
+      "no_progress": "Fallaron varias acciones seguidas, así que me detuve."
+    },
+    "goOn": "Continuar",
+    "goOnLabel": "Formas de continuar"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "modelos de alto rendimiento",
     "performanceInfo": {
       "writes_code": "Pasó a los modelos de alto rendimiento para escribir código.",
-      "code_helper": "Un ayudante escribió código en los modelos de alto rendimiento."
+      "code_helper": "Un ayudante escribió código en los modelos de alto rendimiento.",
+      "stuck": "Daba vueltas en círculos: empezó de nuevo con los modelos de alto rendimiento."
     }
   },
   "vault": {
@@ -6056,6 +6069,7 @@
     "title": "Elegir un modelo",
     "loading": "Cargando los modelos",
     "intro": "El modelo elegido responde tal cual: sin un modelo ligero antes, sin otro modelo si falla.",
+    "introFailover": "El modelo elegido responde tal cual: sin un modelo ligero antes. Si no responde, otro lo releva y se te avisa.",
     "search": "Buscar un modelo",
     "models": "Modelos que puedes elegir",
     "none": "Todavía no se puede elegir ningún modelo aquí. Los modelos vienen de tus proveedores y de los compartidos (Mi Bragnan, Modelos).",
@@ -6611,17 +6625,32 @@
         "about": "Las versiones beta llegan antes y aún pueden tener problemas. Nunca se instala nada sin usted.",
         "value_stable": "Versiones estables",
         "value_beta": "Versiones estables y beta"
+      },
+      "model_retries": {
+        "name": "Nuevos intentos",
+        "about": "Cuántas veces se repite una llamada cuando el proveedor está ocupado, inaccesible o tarda demasiado en empezar. Una clave rechazada o un modelo desconocido nunca se vuelve a intentar."
+      },
+      "model_failover": {
+        "name": "Continuar con otro proveedor",
+        "about": "Cuando han fallado todos los modelos que una persona configuró, toman el relevo los demás proveedores que puede usar, aunque haya elegido el modelo ella misma. En modo privado, solo los modelos de tu propia red.",
+        "value_on": "Activado",
+        "value_off": "Desactivado: solo los modelos que cada persona configuró"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# día} other {# días}}",
       "hours": "{n, plural, one {# hora} other {# horas}}",
-      "perMinute": "{n, number} por minuto"
+      "perMinute": "{n, number} por minuto",
+      "times": "{n, plural, =0 {Ninguno} one {# intento} other {# intentos}}"
     },
     "unlimited": "Sin límite",
     "none": "Ninguno",
     "goSetUp": "Configurar",
-    "goAllow": "Permitir un servidor"
+    "goAllow": "Permitir un servidor",
+    "models": {
+      "title": "Cuando un modelo no responde",
+      "intro": "Un proveedor puede estar saturado o inaccesible por un momento. Bragnan lo intenta de nuevo, esperando un poco más cada vez, y deja que otro modelo lo releve si no llega nada. La persona lo ve cada vez."
+    }
   }
 }

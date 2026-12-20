@@ -149,7 +149,18 @@ export const settingsTabs: SettingsTab[] = [
   },
   { id: "audit", panel: "admin", group: "accounts", icon: IconListSearch, search: ["audit"] },
 
-  { id: "providers", panel: "admin", group: "intelligence", icon: IconCpu, search: ["settings.models"] },
+  {
+    id: "providers",
+    panel: "admin",
+    group: "intelligence",
+    icon: IconCpu,
+    search: [
+      "settings.models",
+      "options.models",
+      "options.units.model_retries",
+      "options.units.model_failover",
+    ],
+  },
   {
     id: "limits",
     panel: "admin",

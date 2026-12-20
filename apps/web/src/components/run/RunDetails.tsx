@@ -177,6 +177,8 @@ function routingText(
       return t("writesCode", { model });
     case "code_helper":
       return t("codeHelper", { model });
+    case "stuck":
+      return t("stuck", { model });
     case "escalated":
       return t("escalated", { model });
     default:

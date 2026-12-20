@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Questa richiesta"
     },
-    "success": "Fatto."
+    "success": "Fatto.",
+    "retrying": "{model} non risponde. Nuovo tentativo tra {seconds, plural, one {# secondo} other {# secondi}} ({attempt} di {attempts}).",
+    "retryingNow": "{model} non ha risposto. Riprovo ({attempt} di {attempts})…",
+    "stuck": "Girava a vuoto: ha ricominciato da capo con {model}",
+    "stoppedAt": {
+      "max_steps": "Mi sono fermato al limite di passaggi di una richiesta.",
+      "max_tool_calls": "Mi sono fermato al limite di azioni di una richiesta.",
+      "budget_exceeded": "Mi sono fermato al limite di token di una richiesta.",
+      "loop_detected": "Giravo a vuoto, quindi mi sono fermato.",
+      "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato."
+    },
+    "goOn": "Continua",
+    "goOnLabel": "Modi per continuare"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "modelli performanti",
     "performanceInfo": {
       "writes_code": "È passato ai modelli performanti per scrivere codice.",
-      "code_helper": "Un aiutante ha scritto codice sui modelli performanti."
+      "code_helper": "Un aiutante ha scritto codice sui modelli performanti.",
+      "stuck": "Girava a vuoto: ha ricominciato da capo con i modelli performanti."
     }
   },
   "vault": {
@@ -6056,6 +6069,7 @@
     "title": "Scegli un modello",
     "loading": "Caricamento dei modelli",
     "intro": "Il modello scelto risponde così com'è: nessun modello leggero prima, nessun altro modello se non riesce.",
+    "introFailover": "Il modello scelto risponde così com'è: nessun modello leggero prima. Se non risponde, subentra un altro e vieni avvisato.",
     "search": "Cerca un modello",
     "models": "Modelli che puoi scegliere",
     "none": "Nessun modello può ancora essere scelto qui. I modelli vengono dai tuoi fornitori e da quelli condivisi (Il mio Bragnan, Modelli).",
@@ -6611,17 +6625,32 @@
         "about": "Le versioni beta arrivano prima e possono ancora avere problemi. Nulla viene mai installato senza di te.",
         "value_stable": "Versioni stabili",
         "value_beta": "Versioni stabili e beta"
+      },
+      "model_retries": {
+        "name": "Nuovi tentativi",
+        "about": "Quante volte una chiamata viene ripetuta quando il fornitore è occupato, irraggiungibile o troppo lento a iniziare. Una chiave rifiutata o un modello sconosciuto non vengono mai riprovati."
+      },
+      "model_failover": {
+        "name": "Continua con un altro fornitore",
+        "about": "Quando tutti i modelli impostati da una persona non hanno risposto, subentrano gli altri fornitori che può usare, anche se aveva scelto lei il modello. In modalità privata, solo i modelli della tua rete.",
+        "value_on": "Attivo",
+        "value_off": "Disattivo: solo i modelli impostati da ogni persona"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# giorno} other {# giorni}}",
       "hours": "{n, plural, one {# ora} other {# ore}}",
-      "perMinute": "{n, number} al minuto"
+      "perMinute": "{n, number} al minuto",
+      "times": "{n, plural, =0 {Nessuno} one {# tentativo} other {# tentativi}}"
     },
     "unlimited": "Nessun limite",
     "none": "Nessuno",
     "goSetUp": "Configura",
-    "goAllow": "Consenti un server"
+    "goAllow": "Consenti un server",
+    "models": {
+      "title": "Quando un modello non risponde",
+      "intro": "Un fornitore può essere sovraccarico o irraggiungibile per un momento. Bragnan riprova, aspettando un po' di più ogni volta, e lascia che un altro modello subentri se non arriva nulla. La persona lo vede ogni volta."
+    }
   }
 }

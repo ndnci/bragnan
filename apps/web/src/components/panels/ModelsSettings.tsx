@@ -32,6 +32,7 @@ import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
+import { OptionCard } from "./OptionsSettings";
 import { ProfileSettings } from "./ProfileSettings";
 import { ProviderSharing } from "./ProviderSharing";
 import { Subscriptions } from "./Subscriptions";
@@ -110,6 +111,7 @@ export function SharedModelsSettings() {
         <ProviderList providers={lent} manage />
       )}
       <ModelChoiceAdmin />
+      <OptionCard id="models" />
     </div>
   );
 }

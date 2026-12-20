@@ -6,9 +6,12 @@
 //!    (`run_turns`), then run the requested tools — each one validated against its schema and
 //!    checked by the policy engine, with a timeout — and persist their results. Stop when the
 //!    model answers without calling tools.
-//! 3. Stop rules: model-turn and tool-call limits, a per-run token budget, a repeated identical
-//!    call (loop) and consecutive failures (no progress). When a rule stops the loop, the model is
-//!    asked once, without tools, to tell the user honestly what was done and what remains.
+//! 3. Stop rules: model-turn and tool-call limits, a per-run token budget, the same action again
+//!    and again (loop) and consecutive failures (no progress). The last two first give the run one
+//!    fresh start. When a rule stops the loop, the model is asked once, without its tools, to tell
+//!    the user honestly what was done and what remains, and what it needs to go on (ADR-0085).
+//! 4. A model call that fails before saying anything is made again when the failure is a passing
+//!    one, then made to the next model ([`crate::reliability`]).
 //!
 //! Checkpoints: the transcript and every tool result are persisted before moving on. A redelivered
 //! job (worker crash) replays the transcript: finished turns are not re-asked, finished calls are
@@ -18,7 +21,7 @@
 //! Between steps the loop honours cancel and pause requests. When the policy asks for approval the
 //! run parks in `waiting_user`; the user's answer (or its expiry) schedules the run again.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::BTreeSet;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
@@ -26,8 +29,8 @@ use bragnan_core::config::Mode;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_providers::{
-    ChatEvent, ChatMessage, ChatProvider, ChatRequest, Part, ProviderConfig, ProviderKind, Role, ToolSpec,
-    build,
+    ChatEvent, ChatMessage, ChatProvider, ChatRequest, Part, ProviderConfig, ProviderError, ProviderKind,
+    Role, ToolSpec, build,
 };
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_vault::Envelope;
@@ -43,6 +46,7 @@ use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::providers::ProviderRow;
+use crate::reliability::{self, Reliability, Verdict};
 use crate::runs::{self, Outcome, Run, RunJob};
 use crate::sandbox_features as features;
 use crate::script_grants;
@@ -67,9 +71,9 @@ const CONTROL_CHECK: Duration = Duration::from_secs(1);
 /// Stop rules.
 pub const MAX_MODEL_TURNS: usize = 12;
 pub const MAX_TOOL_CALLS: usize = 40;
-/// The same tool with the same arguments more than this many times in a run is a loop.
-pub const MAX_IDENTICAL_CALLS: usize = 3;
 pub const MAX_CONSECUTIVE_FAILURES: usize = 3;
+/// Model turns more, after the fresh start of a run that went round in circles (ADR-0085).
+pub const FRESH_TURNS: usize = 6;
 /// Tokens (in + out, helpers included) one run may use before it is stopped.
 pub const MAX_RUN_TOKENS: u64 = 400_000;
 /// Characters of one tool result given back to the model.
@@ -89,6 +93,8 @@ pub struct RunExecutor {
     pub apps: Option<std::sync::Arc<crate::tools::apps::AppHost>>,
     /// Private origins allowed for MCP servers; `None`: no MCP tools.
     pub mcp: Option<crate::tools::mcp::McpAccess>,
+    /// What to do when a model fails.
+    pub reliability: Reliability,
 }
 
 impl Handler for RunExecutor {
@@ -104,6 +110,7 @@ impl Handler for RunExecutor {
         let files = self.files.clone();
         let apps = self.apps.clone();
         let mcp = self.mcp.clone();
+        let reliability = self.reliability;
         Box::pin(async move {
             let payload: RunJob = serde_json::from_value(job.payload.clone())
                 .map_err(|e| JobError::Permanent(format!("invalid run job payload: {e}")))?;
@@ -134,6 +141,7 @@ impl Handler for RunExecutor {
                 &tools,
                 &embedders,
                 files.as_deref(),
+                reliability,
                 &payload,
                 &ctx.cancel,
             )
@@ -425,8 +433,9 @@ async fn fail(db: &Db, scope: Scope, run_id: uuid::Uuid, code: &str, message: &s
 }
 
 /// One model the run may use, in the profile's order (ADR-0010).
+#[derive(Clone)]
 pub struct Candidate {
-    pub provider: Box<dyn ChatProvider>,
+    pub provider: std::sync::Arc<dyn ChatProvider>,
     pub model: String,
     /// `None` for the offline model of test/demo mode.
     pub provider_id: Option<uuid::Uuid>,
@@ -434,7 +443,9 @@ pub struct Candidate {
 }
 
 /// The run's models: an optional light model first, then the profile's ordered models from
-/// `main_from` on, then the performance models from `perf_from` on (ADR-0076).
+/// `main_from` on, then the performance models from `perf_from` on (ADR-0076). When a request may
+/// go on with another provider (ADR-0085), each of the last two is followed by what it may go on
+/// with, so that the next model is always the next of its tier.
 struct Models {
     candidates: Vec<Candidate>,
     main_from: usize,
@@ -504,7 +515,7 @@ fn build_all(tx_rows: Configured, mode: Mode) -> (Vec<Candidate>, Option<(String
     for (c, _, cfg) in tx_rows {
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
-                provider: p,
+                provider: p.into(),
                 model: c.model,
                 provider_id: Some(c.provider.id),
                 label: c.provider.label,
@@ -547,8 +558,10 @@ async fn resolve_provider(
     scope: Scope,
     workspace_id: uuid::Uuid,
     chosen: Option<routing::Choice>,
+    failover: bool,
 ) -> Result<Resolved, JobError> {
     let mut tx = db.scoped(scope).await.map_err(retry)?;
+    let is_chosen = chosen.is_some();
     let plan = match chosen {
         Some(c) => routing::plan(Some(c), routing::Profile::Balanced, Vec::new(), None, None, false),
         None => {
@@ -577,7 +590,7 @@ async fn resolve_provider(
                 return Ok(match build(cfg, mode) {
                     Ok(p) => Ok(Models {
                         candidates: vec![Candidate {
-                            provider: p,
+                            provider: p.into(),
                             model: bragnan_providers::fake::MODEL.to_string(),
                             provider_id: None,
                             label: "Offline test model".into(),
@@ -595,7 +608,17 @@ async fn resolve_provider(
             routing::plan(None, profile, choices, light, performance, on)
         }
     };
+    let others = if failover {
+        routing::others(&mut tx, scope, workspace_id, &plan.main, is_chosen)
+            .await
+            .map_err(retry)?
+    } else {
+        Vec::new()
+    };
     let sign_in = providers::sign_in_clients();
+    let others = configs(&mut tx, db, env, scope, &sign_in, others)
+        .await
+        .map_err(retry)?;
     let light = configs(
         &mut tx,
         db,
@@ -626,10 +649,17 @@ async fn resolve_provider(
             )
         })));
     }
-    out.extend(main);
+    let (others, _) = build_all(others, mode);
+    let main: Vec<Candidate> = main.into_iter().chain(others).collect();
     let (performance, _) = build_all(performance, mode);
+    out.extend(main.iter().cloned());
     let perf_from = (!performance.is_empty()).then_some(out.len());
-    out.extend(performance);
+    if perf_from.is_some() {
+        out.extend(performance);
+        if failover {
+            out.extend(main);
+        }
+    }
     // A light model that cannot use tools would hide them from a main model that can.
     if main_from == 1 && out[1].provider.capabilities().tools && !out[0].provider.capabilities().tools {
         out.remove(0);
@@ -646,6 +676,7 @@ async fn resolve_provider(
     }))
 }
 
+/// Runs a job with one call per model and only the models its profile lists.
 pub async fn execute(
     db: &Db,
     env: &Envelope,
@@ -655,10 +686,21 @@ pub async fn execute(
     job: &RunJob,
     cancel: &CancellationToken,
 ) -> Result<(), JobError> {
-    execute_with_files(db, env, mode, tools, embedders, None, job, cancel).await
+    execute_with_files(
+        db,
+        env,
+        mode,
+        tools,
+        embedders,
+        None,
+        Reliability::NONE,
+        job,
+        cancel,
+    )
+    .await
 }
 
-/// [`execute`], reading attached files from `files`.
+/// [`execute`], reading attached files from `files`, and trying again as `reliability` says.
 #[allow(clippy::too_many_arguments)]
 pub async fn execute_with_files(
     db: &Db,
@@ -667,6 +709,7 @@ pub async fn execute_with_files(
     tools: &Registry,
     embedders: &Embedders,
     files: Option<&bragnan_files::Stores>,
+    reliability: Reliability,
     job: &RunJob,
     cancel: &CancellationToken,
 ) -> Result<(), JobError> {
@@ -698,7 +741,17 @@ pub async fn execute_with_files(
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
     let chosen_by = chosen.is_some().then(|| run.model_chosen_by.clone()).flatten();
-    let models = match resolve_provider(db, env, mode, scope, run.workspace_id, chosen).await? {
+    let models = match resolve_provider(
+        db,
+        env,
+        mode,
+        scope,
+        run.workspace_id,
+        chosen,
+        reliability.failover,
+    )
+    .await?
+    {
         Ok(m) => m,
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
@@ -834,6 +887,7 @@ pub async fn execute_with_files(
         can_ask: true,
         publish_deltas: true,
         max_turns: MAX_MODEL_TURNS,
+        reliability,
     };
     match agent.run(&run).await? {
         LoopEnd::Answered(text) => {
@@ -899,6 +953,7 @@ pub async fn read(
     scope: Scope,
     run: &Run,
     reading: Reading<'_>,
+    reliability: Reliability,
     cancel: &CancellationToken,
 ) -> Result<ReadEnd, JobError> {
     let failed = |code: &str, message: &str| ReadEnd::Failed {
@@ -915,13 +970,14 @@ pub async fn read(
         fail(db, scope, run.id, "agent_halted", reason).await?;
         return Ok(failed("agent_halted", reason));
     }
-    let models = match resolve_provider(db, env, mode, scope, run.workspace_id, None).await? {
-        Ok(m) => m,
-        Err((code, message)) => {
-            fail(db, scope, run.id, &code, &message).await?;
-            return Ok(failed(&code, &message));
-        }
-    };
+    let models =
+        match resolve_provider(db, env, mode, scope, run.workspace_id, None, reliability.failover).await? {
+            Ok(m) => m,
+            Err((code, message)) => {
+                fail(db, scope, run.id, &code, &message).await?;
+                return Ok(failed(&code, &message));
+            }
+        };
     let main_from = models.main_from;
     if !models.candidates[main_from].provider.capabilities().tools {
         let message = "The model in use cannot call tools, so it cannot save what it reads.";
@@ -949,6 +1005,7 @@ pub async fn read(
         can_ask: false,
         publish_deltas: false,
         max_turns: reading.max_turns,
+        reliability,
     };
     match agent.run(run).await? {
         LoopEnd::Answered(text) => {
@@ -1035,6 +1092,13 @@ impl StopRule {
     }
 }
 
+/// The call being made again: how many times it was, and the step it belongs to.
+#[derive(Default)]
+struct Again {
+    made: u32,
+    step: Option<uuid::Uuid>,
+}
+
 struct ModelTurn {
     text: String,
     calls: Vec<Part>,
@@ -1086,6 +1150,16 @@ struct AgentLoop<'a> {
     publish_deltas: bool,
     /// Model turns before the step limit stops the loop.
     max_turns: usize,
+    reliability: Reliability,
+}
+
+/// What follows a call that failed before saying anything.
+enum AfterFailure {
+    /// It is made again, or made to the next model.
+    Again,
+    Cancelled,
+    /// Nothing is left to try: the failure is the run's.
+    Over,
 }
 
 fn tool_calls(m: &ChatMessage) -> impl Iterator<Item = &Part> {
@@ -1156,10 +1230,6 @@ fn message_chars(m: &ChatMessage) -> usize {
             Part::ToolResult { content, .. } => content.len(),
         })
         .sum()
-}
-
-fn call_signature(name: &str, args: &Value) -> String {
-    format!("{name}:{args}")
 }
 
 fn bounded(text: &str) -> String {
@@ -1296,13 +1366,54 @@ impl AgentLoop<'_> {
 
     fn full_messages(&self, transcript: Vec<ChatMessage>) -> Vec<ChatMessage> {
         let mut messages = self.history.clone();
-        for m in transcript {
+        for m in reliability::condensed(transcript) {
             push_merged(&mut messages, m);
         }
         messages
     }
 
+    /// The one fresh start of a run that went round in circles (ADR-0085): it is told so, what
+    /// repeats in its transcript is said once, and it goes on with the performance models when it
+    /// has some it can afford.
+    async fn start_afresh(&self, run: &Run, rule: StopRule) -> Result<(), JobError> {
+        tracing::info!(run_id = %run.id, rule = rule.code(), "fresh start");
+        turns::push(
+            self.db,
+            self.scope,
+            run.id,
+            &reliability::restart_notice(rule.explanation()),
+        )
+        .await
+        .map_err(retry)?;
+        let Some(perf) = self
+            .perf_from
+            .filter(|&p| self.active.load(Ordering::Relaxed) < p)
+        else {
+            return Ok(());
+        };
+        let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
+        let (micros, tokens) = self
+            .worst_case(&self.candidates[perf], &self.full_messages(transcript))
+            .await?;
+        if let Hold::Granted(id) = usage::reserve(self.db, self.scope, run.id, micros, tokens)
+            .await
+            .map_err(retry)?
+        {
+            usage::release(self.db, self.scope, run.id, id)
+                .await
+                .map_err(retry)?;
+            self.to_performance(run, perf, "stuck", None).await?;
+        }
+        Ok(())
+    }
+
     async fn run(&mut self, run: &Run) -> Result<LoopEnd, JobError> {
+        // Resumed after it moved to the performance models to get out of a circle.
+        if let Some(perf) = self.perf_from
+            && run.performance_reason.as_deref() == Some("stuck")
+        {
+            self.active.store(perf, Ordering::Relaxed);
+        }
         loop {
             let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
             // Resumed after the run escalated: the light model never persists an acting turn,
@@ -1325,8 +1436,16 @@ impl AgentLoop<'_> {
                         turns::push(self.db, self.scope, run.id, &msg)
                             .await
                             .map_err(retry)?;
-                        if let Some(rule) = stop {
-                            return self.stop(run, rule).await;
+                        match stop {
+                            // Once, a run that goes round in circles starts afresh from what it knows.
+                            Some(rule)
+                                if matches!(rule, StopRule::Loop | StopRule::NoProgress)
+                                    && !reliability::restarted(&transcript) =>
+                            {
+                                self.start_afresh(run, rule).await?;
+                            }
+                            Some(rule) => return self.stop(run, rule).await,
+                            None => {}
                         }
                         continue;
                     }
@@ -1348,7 +1467,12 @@ impl AgentLoop<'_> {
             }
 
             let turns_done = transcript.iter().filter(|m| m.role == Role::Assistant).count();
-            if turns_done >= self.max_turns {
+            let fresh = if reliability::restarted(&transcript) {
+                FRESH_TURNS
+            } else {
+                0
+            };
+            if turns_done >= self.max_turns + fresh {
                 return self.stop(run, StopRule::MaxTurns).await;
             }
             if self.run_tokens().await? >= MAX_RUN_TOKENS {
@@ -1441,7 +1565,100 @@ impl AgentLoop<'_> {
             Some(perf) if active < perf => perf,
             _ => self.candidates.len(),
         };
-        (active + 1..end).find(|&i| !needs_tools || self.candidates[i].provider.capabilities().tools)
+        let able = |i: &usize| !needs_tools || self.candidates[*i].provider.capabilities().tools;
+        (active + 1..end)
+            .filter(able)
+            .find(|&i| !self.is_resting(i))
+            .or_else(|| (active + 1..end).find(able))
+    }
+
+    fn is_resting(&self, i: usize) -> bool {
+        let c = &self.candidates[i];
+        reliability::is_resting(c.provider_id, &c.model)
+    }
+
+    /// What follows a call that failed before saying anything: the same call after a wait when
+    /// the failure is a passing one, else the next model.
+    #[allow(clippy::too_many_arguments)]
+    async fn after_failure(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        error: &ProviderError,
+        took: Duration,
+        again: &mut Again,
+        needs_tools: bool,
+    ) -> Result<AfterFailure, JobError> {
+        let cand = self.current();
+        if let Some(wait) = self
+            .reliability
+            .wait(error, again.made, took, reliability::random())
+        {
+            again.made += 1;
+            again.step = Some(step);
+            self.say_again(run, step, cand, wait, again.made).await?;
+            return Ok(if self.pause(wait).await? {
+                AfterFailure::Cancelled
+            } else {
+                AfterFailure::Again
+            });
+        }
+        reliability::rest(cand.provider_id, &cand.model, error);
+        *again = Again::default();
+        Ok(if self.fall_back(run, step, &error.message, needs_tools).await? {
+            AfterFailure::Again
+        } else {
+            AfterFailure::Over
+        })
+    }
+
+    /// Tells whoever follows the run that the same model is asked again, and when.
+    async fn say_again(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        cand: &Candidate,
+        wait: Duration,
+        attempt: u32,
+    ) -> Result<(), JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            Some(step),
+            EventType::ModelRetry,
+            json!({ "model": cand.model, "provider": cand.label, "attempt": attempt,
+                    "attempts": self.reliability.retries, "wait_ms": wait.as_millis() as u64 }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        tracing::info!(run_id = %run.id, model = %cand.model, attempt, "model call made again");
+        Ok(())
+    }
+
+    /// Waits, and says whether the person stopped the run meanwhile.
+    async fn pause(&self, wait: Duration) -> Result<bool, JobError> {
+        let until = Instant::now() + wait;
+        loop {
+            let left = until.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                return Ok(false);
+            }
+            tokio::select! {
+                _ = self.cancel.cancelled() => {
+                    return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                }
+                _ = tokio::time::sleep(left.min(CONTROL_CHECK)) => {}
+            }
+            let controls = runs::controls(self.db, self.scope, self.control_run)
+                .await
+                .map_err(retry)?;
+            if controls.cancel {
+                return Ok(true);
+            }
+        }
     }
 
     /// Worst-case cost and tokens of a call, held against the budgets before making it.
@@ -1481,7 +1698,7 @@ impl AgentLoop<'_> {
         )))
     }
 
-    /// Switches to the next model of the profile after a failure. `false` when there is none.
+    /// Switches to the next model after a failure, which ends `step`. `false` when there is none.
     async fn fall_back(
         &self,
         run: &Run,
@@ -1507,12 +1724,27 @@ impl AgentLoop<'_> {
         )
         .await
         .map_err(retry)?;
+        self.move_on(run, Some(step), reason, needs_tools).await
+    }
+
+    /// Switches to the next model, and says so. `false` when there is none.
+    async fn move_on(
+        &self,
+        run: &Run,
+        step: Option<uuid::Uuid>,
+        reason: &str,
+        needs_tools: bool,
+    ) -> Result<bool, JobError> {
+        let Some(next) = self.next_candidate(needs_tools) else {
+            return Ok(false);
+        };
+        let (from, to) = (self.current(), &self.candidates[next]);
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
         events::append(
             &mut tx,
             self.scope.tenant_id,
             run.id,
-            Some(step),
+            step,
             EventType::ModelFallback,
             json!({ "from_model": from.model, "from_provider": from.label,
                     "to_model": to.model, "to_provider": to.label, "reason": reason }),
@@ -1525,6 +1757,30 @@ impl AgentLoop<'_> {
         Ok(true)
     }
 
+    /// The person stopped the run while it waited to call the model again.
+    async fn stopped_waiting(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+    ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
+        steps::finish(
+            self.db,
+            self.scope,
+            run.id,
+            step,
+            StepStatus::Cancelled,
+            Some("Stopped at your request."),
+            StepUsage::default(),
+        )
+        .await
+        .map_err(retry)?;
+        Ok(Ok(ModelTurn {
+            text: String::new(),
+            calls: Vec::new(),
+            cancelled: true,
+        }))
+    }
+
     /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
     async fn call_model(
         &self,
@@ -1533,7 +1789,18 @@ impl AgentLoop<'_> {
         tools: Vec<ToolSpec>,
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
+        let mut again = Again::default();
         loop {
+            // A model that just kept failing is left alone while another one can answer.
+            if again.step.is_none()
+                && self.is_resting(self.active.load(Ordering::Relaxed))
+                && self
+                    .next_candidate(!tools.is_empty())
+                    .is_some_and(|i| !self.is_resting(i))
+            {
+                self.move_on(run, None, "it failed a moment ago", !tools.is_empty())
+                    .await?;
+            }
             let cand = self.current();
             let (micros, tokens) = self.worst_case(cand, &messages).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
@@ -1543,20 +1810,25 @@ impl AgentLoop<'_> {
                 Hold::Granted(id) => id,
                 Hold::Refused(hit) => return Ok(Err(self.budget_stop(run, &hit).await?)),
             };
-            let step = steps::start(
-                self.db,
-                self.scope,
-                NewStep {
-                    run_id: run.id,
-                    parent: None,
-                    kind: StepKind::Model,
-                    title,
-                    model: Some(&cand.model),
-                    tool: None,
-                },
-            )
-            .await
-            .map_err(retry)?;
+            // The same call made again is the same step.
+            let step = match again.step.take() {
+                Some(step) => step,
+                None => steps::start(
+                    self.db,
+                    self.scope,
+                    NewStep {
+                        run_id: run.id,
+                        parent: None,
+                        kind: StepKind::Model,
+                        title,
+                        model: Some(&cand.model),
+                        tool: None,
+                    },
+                )
+                .await
+                .map_err(retry)?,
+            };
+            let called = Instant::now();
             let request = ChatRequest {
                 model: cand.model.clone(),
                 system: Some(self.system.clone()),
@@ -1574,8 +1846,13 @@ impl AgentLoop<'_> {
                     usage::release(self.db, self.scope, run.id, reservation)
                         .await
                         .map_err(retry)?;
-                    if self.fall_back(run, step, &e.message, !tools.is_empty()).await? {
-                        continue;
+                    match self
+                        .after_failure(run, step, &e, called.elapsed(), &mut again, !tools.is_empty())
+                        .await?
+                    {
+                        AfterFailure::Again => continue,
+                        AfterFailure::Cancelled => return self.stopped_waiting(run, step).await,
+                        AfterFailure::Over => {}
                     }
                     steps::finish(
                         self.db,
@@ -1663,9 +1940,17 @@ impl AgentLoop<'_> {
                 usage::release(self.db, self.scope, run.id, reservation)
                     .await
                     .map_err(retry)?;
-                if self.fall_back(run, step, &e.message, !tools.is_empty()).await? {
-                    continue;
+                match self
+                    .after_failure(run, step, e, called.elapsed(), &mut again, !tools.is_empty())
+                    .await?
+                {
+                    AfterFailure::Again => continue,
+                    AfterFailure::Cancelled => return self.stopped_waiting(run, step).await,
+                    AfterFailure::Over => {}
                 }
+            }
+            if provider_error.is_none() && produced {
+                reliability::works(cand.provider_id, &cand.model);
             }
 
             let call_usage = if any_usage {
@@ -1757,22 +2042,15 @@ impl AgentLoop<'_> {
         transcript: &[ChatMessage],
         calls: Vec<Part>,
     ) -> Result<CallsOutcome, JobError> {
-        // How often each exact call appears in the run (this turn included), for loop detection.
-        let mut seen: HashMap<String, usize> = HashMap::new();
-        let mut delegations = 0usize;
-        for p in transcript.iter().flat_map(tool_calls) {
-            if let Part::ToolCall { name, arguments, .. } = p {
-                *seen.entry(call_signature(name, arguments)).or_default() += 1;
-                if name == DELEGATE {
-                    delegations += 1;
-                }
-            }
-        }
-        let total_calls: usize = seen.values().sum();
+        let all = reliability::actions(transcript, |name| self.only_reads(name));
+        let delegations = all.iter().filter(|a| a.tool == DELEGATE).count();
+        let total_calls = all.len();
+        // What was done before this turn, then each action of this turn as it is done.
+        let mut done: Vec<reliability::Action> = all.into_iter().filter(|a| a.result.is_some()).collect();
         let offered = self.offered_now(transcript);
 
         let mut results = Vec::new();
-        let mut failures_in_a_row = 0usize;
+        let mut failures_in_a_row = reliability::failures_in_a_row(transcript);
         let mut stop = (total_calls > MAX_TOOL_CALLS).then_some(StopRule::MaxToolCalls);
         for call in calls {
             let Part::ToolCall {
@@ -1781,16 +2059,28 @@ impl AgentLoop<'_> {
             else {
                 continue;
             };
+            let mut action = reliability::Action {
+                tool: name.clone(),
+                arguments: arguments.clone(),
+                reads: self.only_reads(&name),
+                result: None,
+            };
+            let verdict = reliability::judge(&done, &action);
             let refused = if stop.is_some() {
                 Some(error_record(
                     "Not run: the request was stopped before this action.",
                 ))
-            } else if seen.get(&call_signature(&name, &arguments)).copied().unwrap_or(0) > MAX_IDENTICAL_CALLS
-            {
+            } else if verdict == Verdict::Circles {
                 stop = Some(StopRule::Loop);
                 Some(error_record(
                     "Not run: this exact action was already repeated several times.",
                 ))
+            } else if let Verdict::Known(content) = &verdict {
+                Some(ToolResultRecord {
+                    content: reliability::given_back(content),
+                    is_error: false,
+                    subject: None,
+                })
             } else if name == DELEGATE && delegations > MAX_DELEGATIONS {
                 Some(error_record(format!(
                     "Not run: at most {MAX_DELEGATIONS} sub-tasks can be delegated per request."
@@ -1816,10 +2106,29 @@ impl AgentLoop<'_> {
             } else {
                 failures_in_a_row = 0;
             }
+            let content = if verdict == Verdict::MakeAndSay {
+                reliability::say(&record.content)
+            } else {
+                record.content.clone()
+            };
+            action.result = Some(reliability::Outcome {
+                content: record.content,
+                is_error: record.is_error,
+            });
+            if !matches!(verdict, Verdict::Known(_)) {
+                done.push(action);
+            } else if let Some(last) = done
+                .iter()
+                .rposition(|a| a.tool == action.tool && a.arguments == action.arguments)
+            {
+                // Given back: it counts as the same thing once more.
+                let same = done[last].clone();
+                done.push(same);
+            }
             results.push(Part::ToolResult {
                 call_id: id,
                 name,
-                content: record.content,
+                content,
                 is_error: record.is_error,
             });
         }
@@ -1830,6 +2139,13 @@ impl AgentLoop<'_> {
             },
             stop,
         ))
+    }
+
+    /// Whether a tool changes nothing: a reading, or the loop's own tools (the plan, helpers).
+    fn only_reads(&self, name: &str) -> bool {
+        self.registry
+            .get(name)
+            .is_none_or(|t| t.def().internal || t.def().effect == Effect::Read)
     }
 
     async fn record_unrun(
@@ -2306,6 +2622,7 @@ impl AgentLoop<'_> {
             can_ask: false,
             publish_deltas: false,
             max_turns: MAX_MODEL_TURNS,
+            reliability: self.reliability,
         };
         if let Some(p) = perf {
             helper.to_performance(&child, p, "code_helper", None).await?;
@@ -2369,10 +2686,23 @@ impl AgentLoop<'_> {
             rule.explanation()
         );
         if rule == StopRule::Budget {
+            self.offer(run, rule, &[]).await?;
             return Ok(LoopEnd::Answered(fallback));
         }
         let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
         let mut messages = self.full_messages(transcript);
+        // Stuck, with someone to answer: what it needs to go on, as a question with ready answers.
+        if self.can_ask
+            && matches!(rule, StopRule::Loop | StopRule::NoProgress)
+            && self.current().provider.capabilities().tools
+        {
+            match self.ask_person(run, rule, messages.clone()).await? {
+                Some(LoopEnd::Answered(text)) => return Ok(LoopEnd::Answered(text)),
+                Some(end) => return Ok(end),
+                None => {}
+            }
+        }
+        self.offer(run, rule, &[]).await?;
         push_merged(
             &mut messages,
             ChatMessage::text(
@@ -2394,6 +2724,140 @@ impl AgentLoop<'_> {
             }
             _ => Ok(LoopEnd::Answered(fallback)),
         }
+    }
+
+    /// Asks the model what it needs from the person to go on: where things stand, one question,
+    /// and two or three answers to choose from. `None` when it gave none.
+    async fn ask_person(
+        &self,
+        run: &Run,
+        rule: StopRule,
+        mut messages: Vec<ChatMessage>,
+    ) -> Result<Option<LoopEnd>, JobError> {
+        push_merged(
+            &mut messages,
+            ChatMessage::text(
+                Role::User,
+                format!(
+                    "[System notice] You must stop now because {}. Call `{ASK_PERSON}` once, in the user's \
+                     language: what you found so far, then the one question whose answer lets you go on, \
+                     with two or three answers to choose from.",
+                    rule.explanation()
+                ),
+            ),
+        );
+        let turn = match self
+            .call_model(
+                run,
+                flatten(messages),
+                vec![ask_person_spec()],
+                "Asking how to go on",
+            )
+            .await?
+        {
+            Ok(turn) if turn.cancelled => return Ok(Some(LoopEnd::Cancelled(String::new()))),
+            Ok(turn) => turn,
+            Err(_) => return Ok(None),
+        };
+        let Some(asked) = turn.calls.iter().find_map(|c| match c {
+            Part::ToolCall { name, arguments, .. } if name == ASK_PERSON => Asked::read(arguments),
+            _ => None,
+        }) else {
+            return Ok(None);
+        };
+        self.offer(run, rule, &asked.choices).await?;
+        Ok(Some(LoopEnd::Answered(asked.text())))
+    }
+
+    /// Says that the run stopped before its end and how it can go on: the answers to choose from,
+    /// or none, when asking it to continue is all there is to say.
+    async fn offer(&self, run: &Run, rule: StopRule, choices: &[String]) -> Result<(), JobError> {
+        if !self.can_ask {
+            return Ok(());
+        }
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::RunChoices,
+            json!({ "reason": rule.code(), "choices": choices }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)
+    }
+}
+
+/// Not a tool of the registry: the only thing a stuck run may call at its end.
+const ASK_PERSON: &str = "ask_person";
+
+fn ask_person_spec() -> ToolSpec {
+    ToolSpec {
+        name: ASK_PERSON.into(),
+        description: "Tells the user where things stand and asks one question.".into(),
+        parameters: json!({
+            "type": "object",
+            "properties": {
+                "so_far": { "type": "string", "description": "What was done and found, briefly and honestly." },
+                "question": { "type": "string", "description": "One precise question." },
+                "choices": {
+                    "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 3,
+                    "description": "Short answers, each a complete instruction you could act on."
+                }
+            },
+            "required": ["so_far", "question", "choices"],
+            "additionalProperties": false
+        }),
+    }
+}
+
+/// What a stuck run asks the person.
+#[derive(Debug, PartialEq, Eq)]
+struct Asked {
+    so_far: String,
+    question: String,
+    choices: Vec<String>,
+}
+
+impl Asked {
+    /// `None` unless it is a question with answers to choose from.
+    fn read(arguments: &Value) -> Option<Self> {
+        let text = |v: &Value, max: usize| -> Option<String> {
+            let t = v.as_str()?.trim();
+            (!t.is_empty()).then(|| t.chars().take(max).collect())
+        };
+        let choices: Vec<String> = arguments
+            .get("choices")?
+            .as_array()?
+            .iter()
+            .filter_map(|c| text(c, 200).map(|c| c.replace(['\n', '\r'], " ")))
+            .take(3)
+            .collect();
+        (choices.len() >= 2).then_some(())?;
+        Some(Self {
+            so_far: arguments
+                .get("so_far")
+                .and_then(|v| text(v, 4000))
+                .unwrap_or_default(),
+            question: text(arguments.get("question")?, 600)?,
+            choices,
+        })
+    }
+
+    /// As a message: the answers are a numbered list at its end, which a screen that shows them as
+    /// buttons leaves out.
+    fn text(&self) -> String {
+        let list: Vec<String> = self
+            .choices
+            .iter()
+            .enumerate()
+            .map(|(i, c)| format!("{}. {c}", i + 1))
+            .collect();
+        format!("{}\n\n{}\n\n{}", self.so_far, self.question, list.join("\n"))
+            .trim()
+            .to_string()
     }
 }
 
@@ -2502,5 +2966,25 @@ mod tests {
             }],
         }]);
         assert_eq!(m[0].text_content(), "[called get_current_time with {}]");
+    }
+
+    #[test]
+    fn a_stuck_run_asks_one_question_with_answers_to_choose_from() {
+        let asked = Asked::read(&json!({
+            "so_far": " I searched three times. ",
+            "question": "Which Sam?",
+            "choices": ["Sam Rivera", "Sam\nLee", " ", "Both", "Neither"]
+        }))
+        .expect("a question");
+        assert_eq!(asked.choices, ["Sam Rivera", "Sam Lee", "Both"]);
+        assert_eq!(
+            asked.text(),
+            "I searched three times.\n\nWhich Sam?\n\n1. Sam Rivera\n2. Sam Lee\n3. Both"
+        );
+        assert_eq!(
+            Asked::read(&json!({"so_far": "x", "question": "Go on?", "choices": ["Yes"]})),
+            None
+        );
+        assert_eq!(Asked::read(&json!({"choices": ["a", "b"]})), None);
     }
 }

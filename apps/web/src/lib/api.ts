@@ -270,14 +270,15 @@ export function useRecentRequests(q: string, enabled: boolean) {
 }
 
 /** A request and what was asked, to show one opened by its address. */
+export const requestQuery = (id: string) => ({
+  queryKey: ["runs", "request", id],
+  retry: false,
+  staleTime: Infinity,
+  queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } })),
+});
+
 export function useRequest(id: string | undefined) {
-  return useQuery({
-    queryKey: ["runs", "request", id],
-    enabled: !!id,
-    retry: false,
-    staleTime: Infinity,
-    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: id! } } })),
-  });
+  return useQuery({ ...requestQuery(id ?? ""), enabled: !!id });
 }
 
 /** Moves an exchange to another topic, or to a new one (corrects an automatic attachment). */

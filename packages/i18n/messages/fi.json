@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Tämä pyyntö"
     },
-    "success": "Valmis."
+    "success": "Valmis.",
+    "retrying": "{model} ei vastaa. Uusi yritys {seconds, plural, one {# sekunnin} other {# sekunnin}} kuluttua ({attempt}/{attempts}).",
+    "retryingNow": "{model} ei vastannut. Yritetään uudelleen ({attempt}/{attempts})…",
+    "stuck": "Se kiersi kehää: aloitti alusta mallilla {model}",
+    "stoppedAt": {
+      "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan.",
+      "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan.",
+      "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan.",
+      "loop_detected": "Kiersin kehää, joten pysähdyin.",
+      "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin."
+    },
+    "goOn": "Jatka",
+    "goOnLabel": "Tapoja jatkaa"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "suorituskykymallit",
     "performanceInfo": {
       "writes_code": "Se siirtyi suorituskykymalleihin kirjoittaakseen koodia.",
-      "code_helper": "Avustaja kirjoitti koodia suorituskykymalleilla."
+      "code_helper": "Avustaja kirjoitti koodia suorituskykymalleilla.",
+      "stuck": "Se kiersi kehää ja aloitti alusta suorituskykymalleilla."
     }
   },
   "vault": {
@@ -6056,6 +6069,7 @@
     "title": "Valitse malli",
     "loading": "Ladataan malleja",
     "intro": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin, ei toista mallia, jos se epäonnistuu.",
+    "introFailover": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin. Jos se ei vastaa, toinen malli ottaa ohjat ja sinulle kerrotaan siitä.",
     "search": "Hae malleja",
     "models": "Mallit, joista voit valita",
     "none": "Täällä ei voi vielä valita yhtään mallia. Mallit tulevat palveluntarjoajiltasi ja jaetuista (Oma Bragnan, Mallit).",
@@ -6611,17 +6625,32 @@
         "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia. Mitään ei koskaan asenneta ilman sinua.",
         "value_stable": "Vakaat versiot",
         "value_beta": "Vakaat ja beta-versiot"
+      },
+      "model_retries": {
+        "name": "Uudet yritykset",
+        "about": "Kuinka monta kertaa kutsu tehdään uudelleen, kun palveluntarjoaja on varattu, tavoittamattomissa tai liian hidas aloittamaan. Hylättyä avainta tai tuntematonta mallia ei koskaan yritetä uudelleen."
+      },
+      "model_failover": {
+        "name": "Jatka toisella palveluntarjoajalla",
+        "about": "Kun kaikki henkilön asettamat mallit ovat epäonnistuneet, muut hänen käytettävissään olevat palveluntarjoajat ottavat ohjat, vaikka hän olisi itse valinnut mallin. Yksityistilassa vain oman verkkosi mallit.",
+        "value_on": "Päällä",
+        "value_off": "Pois: vain kunkin henkilön asettamat mallit"
       }
     },
     "amounts": {
       "mb": "{n, number} Mt",
       "days": "{n, plural, one {# päivä} other {# päivää}}",
       "hours": "{n, plural, one {# tunti} other {# tuntia}}",
-      "perMinute": "{n, number} minuutissa"
+      "perMinute": "{n, number} minuutissa",
+      "times": "{n, plural, =0 {Ei yhtään} one {# yritys} other {# yritystä}}"
     },
     "unlimited": "Ei rajaa",
     "none": "Ei mitään",
     "goSetUp": "Aseta se",
-    "goAllow": "Salli palvelin"
+    "goAllow": "Salli palvelin",
+    "models": {
+      "title": "Kun malli ei vastaa",
+      "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
+    }
   }
 }

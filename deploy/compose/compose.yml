@@ -33,6 +33,8 @@ x-server-env: &server-env
   BRAGNAN_METRICS_ENABLED: ${BRAGNAN_METRICS_ENABLED:-false}
   BRAGNAN_METRICS_ADDR: 0.0.0.0:9464
   BRAGNAN_USAGE_DETAIL_DAYS: ${BRAGNAN_USAGE_DETAIL_DAYS:-}
+  BRAGNAN_MODEL_RETRIES: ${BRAGNAN_MODEL_RETRIES:-}
+  BRAGNAN_MODEL_FAILOVER: ${BRAGNAN_MODEL_FAILOVER:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
   # both values; `off` as the address turns the checks off for good.
   BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}

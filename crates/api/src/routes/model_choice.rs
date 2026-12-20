@@ -76,6 +76,8 @@ pub struct ModelChoiceDto {
     pub models: Vec<ChoosableModelDto>,
     /// The person's choice for every message.
     pub kept: Option<KeptChoiceDto>,
+    /// When the chosen model does not answer, another one does (a setting of the instance).
+    pub failover: bool,
 }
 
 /// The place's settings; a space the person is not in is refused.
@@ -94,7 +96,12 @@ async fn place_gate(tx: &mut Tx, scope: Scope, place: Option<Uuid>) -> Result<Ga
     }
 }
 
-async fn view(tx: &mut Tx, scope: Scope, place: Option<Uuid>) -> Result<ModelChoiceDto, Error> {
+async fn view(
+    tx: &mut Tx,
+    scope: Scope,
+    place: Option<Uuid>,
+    failover: bool,
+) -> Result<ModelChoiceDto, Error> {
     let gate = place_gate(tx, scope, place).await?;
     let off = gate.off();
     let models = model_choice::choosable(tx, &gate).await?;
@@ -120,6 +127,7 @@ async fn view(tx: &mut Tx, scope: Scope, place: Option<Uuid>) -> Result<ModelCho
         off_by: off.map(|r| if r.by_workspace() { "workspace" } else { "instance" }.to_string()),
         models: models.into_iter().map(Into::into).collect(),
         kept,
+        failover,
     })
 }
 
@@ -132,7 +140,7 @@ pub async fn get_choice(
     Query(q): Query<PlaceQuery>,
 ) -> ApiResult<Json<ModelChoiceDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let v = view(&mut tx, ctx.scope(), q.workspace_id).await?;
+    let v = view(&mut tx, ctx.scope(), q.workspace_id, state.cfg.model_failover).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(v))
 }
@@ -157,7 +165,7 @@ pub async fn keep_choice(
     let mut tx = state.db.scoped(scope).await?;
     let gate = place_gate(&mut tx, scope, req.workspace_id).await?;
     model_choice::set_kept(&mut tx, scope, &gate, req.provider_id, &req.model).await?;
-    let v = view(&mut tx, scope, req.workspace_id).await?;
+    let v = view(&mut tx, scope, req.workspace_id, state.cfg.model_failover).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(v))
 }

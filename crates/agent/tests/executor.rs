@@ -1044,7 +1044,9 @@ async fn repeated_identical_calls_stop_the_loop_with_an_honest_summary() {
         "I kept checking the time; stopping."
     );
     let steps = tool_steps(&db, run.id).await;
-    assert_eq!(steps.iter().filter(|(_, s)| s == "succeeded").count(), 3);
+    // Twice for the same time, and never more than five when the clock moved on in between.
+    let made = steps.iter().filter(|(_, s)| s == "succeeded").count();
+    assert!((2..=5).contains(&made), "{made}");
     assert_eq!(steps.last().unwrap().1, "cancelled");
 }
 

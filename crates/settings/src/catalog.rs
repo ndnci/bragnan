@@ -23,15 +23,18 @@ pub enum Group {
     Limits,
     /// What Bragnan may reach and trust.
     Network,
+    /// What a request does when a model fails.
+    Models,
 }
 
 impl Group {
-    pub const ALL: [Group; 5] = [
+    pub const ALL: [Group; 6] = [
         Group::Services,
         Group::SignIn,
         Group::Messaging,
         Group::Limits,
         Group::Network,
+        Group::Models,
     ];
 
     /// On an instance run by a hosting service, these belong to the host: they cost it space and
@@ -338,6 +341,16 @@ pub const UNITS: &[Unit] = &[
         "push_contact",
         Group::Limits,
         &[field("value", "BRAGNAN_PUSH_CONTACT", Kind::Text)],
+    ),
+    alone(
+        "model_retries",
+        Group::Models,
+        &[field("value", "BRAGNAN_MODEL_RETRIES", number(0, 10)).or("5")],
+    ),
+    alone(
+        "model_failover",
+        Group::Models,
+        &[field("value", "BRAGNAN_MODEL_FAILOVER", Kind::Choice(&["on", "off"])).or("on")],
     ),
     alone(
         "private_mail",

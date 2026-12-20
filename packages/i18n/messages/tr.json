@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Bu istek"
     },
-    "success": "Tamamlandı."
+    "success": "Tamamlandı.",
+    "retrying": "{model} yanıt vermiyor. {seconds, plural, one {# saniye} other {# saniye}} sonra yeni deneme ({attempt}/{attempts}).",
+    "retryingNow": "{model} yanıt vermedi. Yeniden deneniyor ({attempt}/{attempts})…",
+    "stuck": "Aynı yerde dönüp duruyordu: {model} ile yeniden başladı",
+    "stoppedAt": {
+      "max_steps": "Bir istek için adım sınırında durdum.",
+      "max_tool_calls": "Bir istek için işlem sınırında durdum.",
+      "budget_exceeded": "Bir istek için token sınırında durdum.",
+      "loop_detected": "Aynı yerde dönüp duruyordum, bu yüzden durdum.",
+      "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum."
+    },
+    "goOn": "Devam",
+    "goOnLabel": "Devam etme yolları"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "performans modelleri",
     "performanceInfo": {
       "writes_code": "Kod yazmak için performans modellerine geçti.",
-      "code_helper": "Bir yardımcı, performans modellerinde kod yazdı."
+      "code_helper": "Bir yardımcı, performans modellerinde kod yazdı.",
+      "stuck": "Aynı yerde dönüp duruyordu: performans modelleriyle yeniden başladı."
     }
   },
   "vault": {
@@ -6056,6 +6069,7 @@
     "title": "Bir model seçin",
     "loading": "Modeller yükleniyor",
     "intro": "Seçtiğiniz model olduğu gibi yanıt verir: önce daha hafif bir model yok, başarısız olursa başka bir model yok.",
+    "introFailover": "Seçtiğiniz model olduğu gibi yanıt verir: önce daha hafif bir model yok. Yanıt vermezse başka biri devralır ve size bildirilir.",
     "search": "Modelleri ara",
     "models": "Seçebileceğiniz modeller",
     "none": "Henüz burada seçilebilecek model yok. Modeller sağlayıcılarınızdan ve paylaşılanlardan (Bragnan'ım, Modeller) gelir.",
@@ -6611,17 +6625,32 @@
         "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir. Siz olmadan hiçbir şey yüklenmez.",
         "value_stable": "Kararlı sürümler",
         "value_beta": "Kararlı ve beta sürümler"
+      },
+      "model_retries": {
+        "name": "Yeni denemeler",
+        "about": "Sağlayıcı meşgul, ulaşılamaz veya başlamakta çok yavaş olduğunda bir çağrının kaç kez yineleneceği. Reddedilen bir anahtar veya bilinmeyen bir model hiçbir zaman yeniden denenmez."
+      },
+      "model_failover": {
+        "name": "Başka bir sağlayıcı ile devam et",
+        "about": "Bir kişinin ayarladığı tüm modeller başarısız olduğunda, modeli kendisi seçmiş olsa bile kullanabildiği diğer sağlayıcılar devralır. Özel modda yalnızca kendi ağınızdaki modeller.",
+        "value_on": "Açık",
+        "value_off": "Kapalı: yalnızca her kişinin ayarladığı modeller"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# gün} other {# gün}}",
       "hours": "{n, plural, one {# saat} other {# saat}}",
-      "perMinute": "{n, number} dakikada"
+      "perMinute": "{n, number} dakikada",
+      "times": "{n, plural, =0 {Yok} one {# deneme} other {# deneme}}"
     },
     "unlimited": "Sınırsız",
     "none": "Hiçbiri",
     "goSetUp": "Kur",
-    "goAllow": "Bir sunucuya izin ver"
+    "goAllow": "Bir sunucuya izin ver",
+    "models": {
+      "title": "Bir model cevap vermediğinde",
+      "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
+    }
   }
 }

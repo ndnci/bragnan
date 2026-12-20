@@ -79,6 +79,14 @@ its Conventional Commits.
   a new instance, and models supplied with the hosting.
 
 ### Models
+- **A busy model no longer ends your request.** Bragnan tries again, up to five times with growing
+  waits, then goes on with your other models and providers. The sphere says each attempt and each
+  switch; in private mode only your own network's models take over. An administrator sets the number
+  of attempts, or turns other providers off, in Shared models.
+- A request that failed has a **Try again** button, with the same message and files.
+- **A request that goes round in circles finds its way out**: it stops repeating what brings nothing
+  new, starts afresh once from what it learned, then asks you one question with answers to choose
+  from. One that reached its limit offers **Continue**.
 - **21 more model services**, without an address to type: Vercel AI Gateway (Token Pass included),
   OpenCode Zen and Go, Hugging Face, xAI, Moonshot AI, Z.AI, MiniMax, Cohere, Groq, Cerebras,
   Together AI, Fireworks AI, DeepInfra, NVIDIA, Novita AI, Venice AI, Ollama Cloud, Scaleway,

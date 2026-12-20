@@ -312,6 +312,11 @@ async fn the_instance_setting_decides_who_chooses_and_which_models() {
     assert_eq!(s, StatusCode::OK);
     let v = bob.choice(None).await;
     assert_eq!(
+        v["failover"],
+        json!(true),
+        "on unless an administrator turned it off"
+    );
+    assert_eq!(
         (v["allowed"].clone(), v["off_by"].clone()),
         (json!(false), json!("instance"))
     );

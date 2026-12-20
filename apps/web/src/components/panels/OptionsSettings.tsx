@@ -3,6 +3,7 @@
 import { Alert, Button } from "@mantine/core";
 import {
   IconApps,
+  IconArrowsExchange,
   IconBellRinging,
   IconBrandDropbox,
   IconBrandGoogle,
@@ -22,6 +23,7 @@ import {
   IconMail,
   IconPlugConnected,
   IconRefresh,
+  IconRepeat,
   IconServer,
   IconTrash,
   IconVault,
@@ -62,6 +64,8 @@ const ICONS: Record<string, Icon> = {
   app_registries: IconApps,
   app_publishers: IconCertificate,
   update_channel: IconRefresh,
+  model_retries: IconRepeat,
+  model_failover: IconArrowsExchange,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
@@ -102,6 +106,8 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     return null;
   };
   const shown = OPTION_CARDS[id].flatMap((unit) => find(unit) ?? []);
+  // A server older than the app, or a recording of the demo, may know none of them.
+  if (shown.length === 0) return null;
   const byHost = shown.some((s) => s.byHost);
   const of = (unit: string | null) => (unit ? (find(unit)?.setting ?? null) : null);
   const titles: Record<OptionCardId, { title: string; intro?: string }> = {
@@ -112,6 +118,7 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     private: { title: t("network.private"), intro: t("network.intro") },
     trusted: { title: t("network.trusted") },
     updates: { title: t("units.update_channel.name") },
+    models: { title: t("models.title"), intro: t("models.intro") },
   };
   return (
     <Card id={`options-${id}`} {...titles[id]}>

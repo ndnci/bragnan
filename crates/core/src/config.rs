@@ -91,6 +91,12 @@ pub struct Config {
     /// Days model usage is kept call by call before being rolled up into daily totals
     /// (`BRAGNAN_USAGE_DETAIL_DAYS`, at least 62 so monthly budgets always see detailed calls).
     pub usage_detail_days: u32,
+    /// How many times a call to a model is made again after a passing failure
+    /// (`BRAGNAN_MODEL_RETRIES`, 0 to 10; ADR-0085).
+    pub model_retries: u32,
+    /// Whether a request goes on with another provider's model once its own are exhausted
+    /// (`BRAGNAN_MODEL_FAILOVER`, `on` or `off`; ADR-0085).
+    pub model_failover: bool,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
     /// checks are off. Nothing is ever installed automatically.
     pub updates: Option<UpdateConfig>,
@@ -594,6 +600,23 @@ impl Config {
             "BRAGNAN_METRICS_ADDR",
             SocketAddr::from(([127, 0, 0, 1], 9464)),
         )?;
+        let model_retries: u32 = parse_or(&get, "BRAGNAN_MODEL_RETRIES", 5)?;
+        if model_retries > 10 {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_MODEL_RETRIES",
+                reason: "must be between 0 and 10".into(),
+            });
+        }
+        let model_failover = match get("BRAGNAN_MODEL_FAILOVER").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_MODEL_FAILOVER",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -825,6 +848,8 @@ impl Config {
             metrics_enabled,
             metrics_addr,
             usage_detail_days,
+            model_retries,
+            model_failover,
             updates,
             trust_proxy_headers,
             api_rate_limit,

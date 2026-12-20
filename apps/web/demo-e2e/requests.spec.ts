@@ -66,6 +66,28 @@ async function ask(page: Page, events: Event[]) {
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
+/** What the page sends from now on: the demo answers in the page, nothing goes on the network. */
+async function sentFrom(page: Page) {
+  await page.addInitScript(() => {
+    const sent: unknown[] = [];
+    let fetch = window.fetch;
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      get: () => fetch,
+      set: (answer: typeof window.fetch) => {
+        fetch = async (input, init) => {
+          const request = input instanceof Request ? input.clone() : new Request(input, init);
+          if (request.method === "POST" && request.url.endsWith("/api/v1/runs"))
+            sent.push(await request.json());
+          return answer(input, init);
+        };
+      },
+    });
+    Object.assign(window, { sent });
+  });
+  return () => page.evaluate(() => (window as unknown as { sent: unknown[] }).sent);
+}
+
 const steps = (page: Page) => page.getByRole("list", { name: "Steps of your request" });
 const step = (page: Page, name: string) => steps(page).getByRole("button", { name });
 const says = (page: Page) => page.getByTestId("run-speech");
@@ -175,6 +197,71 @@ test("a pause and a failure say so, with what to do", async ({ page }) => {
   await expect(step(page, "Understanding, failed")).toBeVisible();
   await expect(says(page)).toContainText("No model is chosen.");
   await expect(says(page).getByRole("button", { name: "Open model settings" })).toBeVisible();
+});
+
+test("a model that does not answer: the wait, another one, then what can be done", async ({ page }) => {
+  const sent = await sentFrom(page);
+  const retry = (attempt: number, wait_ms: number): Event => [
+    "model.retry",
+    { model: "small-1", provider: "Acme", attempt, attempts: 5, wait_ms },
+  ];
+  await ask(page, [...started, retry(1, 60_000)]);
+  await expect(says(page)).toContainText("small-1 does not answer. New attempt in 60 seconds (1 of 5).");
+
+  await page.unrouteAll();
+  await ask(page, [...started, retry(2, 100)]);
+  await expect(says(page)).toContainText("small-1 did not answer. Trying again (2 of 5)…");
+
+  await page.unrouteAll();
+  await ask(page, [
+    ...started,
+    retry(5, 100),
+    ["model.fallback", { from_model: "small-1", to_model: "large-2", to_provider: "Second" }],
+  ]);
+  await expect(says(page)).toContainText("small-1 did not answer; switched to large-2 (Second).");
+
+  await page.unrouteAll();
+  await ask(page, [
+    ...started,
+    [
+      "run.status",
+      { status: "failed", error: { code: "provider_unavailable", message: "It is overloaded." } },
+    ],
+  ]);
+  await expect(says(page)).toContainText("It is overloaded.");
+  await says(page).getByRole("button", { name: "Choose another model" }).click();
+  await expect(page.getByRole("dialog", { name: "Choose a model" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await says(page).getByRole("button", { name: "Try again" }).click();
+  const same = { text: REQUEST, attachments: [] };
+  await expect.poll(sent).toMatchObject([same, same]);
+});
+
+test("stopped before its end: the answers it offers, or going on from there", async ({ page }) => {
+  const sent = await sentFrom(page);
+  const asks = ["In the shared space", "Forget it"];
+  await ask(page, [
+    ...started,
+    ["run.choices", { reason: "loop_detected", choices: asks }],
+    answer("I find an empty list.\n\nWhere are your tasks?\n\n1. In the shared space\n2. Forget it"),
+    succeeded,
+  ]);
+  await expect(says(page)).toContainText("I was going round in circles, so I stopped.");
+  await expect(page.getByTestId("agent-reply")).toHaveText("I find an empty list.\n\nWhere are your tasks?");
+  const ways = page.getByRole("group", { name: "Ways to go on" });
+  await expect(ways.getByRole("button")).toHaveText(asks);
+  await ways.getByRole("button", { name: "Forget it" }).click();
+  await expect.poll(sent).toMatchObject([{ text: REQUEST }, { text: "Forget it", new_topic: false }]);
+
+  await page.unrouteAll();
+  await ask(page, [
+    ...started,
+    ["run.choices", { reason: "max_steps", choices: [] }],
+    answer("Half of it is done."),
+    succeeded,
+  ]);
+  await expect(says(page)).toContainText("I stopped at the limit of steps for one request.");
+  await expect(ways.getByRole("button")).toHaveText(["Continue"]);
 });
 
 test("on a phone the sphere speaks in the page, and three steps fit", async ({ page }) => {

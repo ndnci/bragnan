@@ -497,16 +497,18 @@ pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec
     .map_err(db_err)
 }
 
-/// What was asked to start a run: the person's message, whole.
-pub async fn question(tx: &mut Tx, run: &Run) -> Result<Option<String>, Error> {
+/// What was asked to start a run: the person's message, whole, with its files.
+pub async fn question(tx: &mut Tx, run: &Run) -> Result<Option<Message>, Error> {
     let Some(message) = run.input_message_id else {
         return Ok(None);
     };
-    sqlx::query_scalar("SELECT content FROM messages WHERE id = $1")
-        .bind(message)
-        .fetch_optional(&mut **tx)
-        .await
-        .map_err(db_err)
+    sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
+        "SELECT {MESSAGE_COLUMNS} FROM messages WHERE id = $1"
+    )))
+    .bind(message)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 pub async fn conversations(tx: &mut Tx, limit: i64) -> Result<Vec<Conversation>, Error> {

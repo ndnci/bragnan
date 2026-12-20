@@ -103,7 +103,7 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="m-0 text-sm text-muted">{t("intro")}</p>
+      <p className="m-0 text-sm text-muted">{t(data.failover ? "introFailover" : "intro")}</p>
       <TextInput
         aria-label={t("search")}
         placeholder={t("search")}

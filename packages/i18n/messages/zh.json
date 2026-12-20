@@ -1236,7 +1236,19 @@
     "details": {
       "title": "此请求"
     },
-    "success": "完成。"
+    "success": "完成。",
+    "retrying": "{model} 没有响应。将在 {seconds, plural, one {# 秒} other {# 秒}} 后重试（第 {attempt} 次，共 {attempts} 次）。",
+    "retryingNow": "{model} 未响应。正在重试（第 {attempt} 次，共 {attempts} 次）…",
+    "stuck": "它一直在原地打转：已改用 {model} 重新开始",
+    "stoppedAt": {
+      "max_steps": "我因单次请求的步骤数限制而停止。",
+      "max_tool_calls": "我因单次请求的操作数限制而停止。",
+      "budget_exceeded": "我因单次请求的令牌数限制而停止。",
+      "loop_detected": "我一直在原地打转，因此停止了。",
+      "no_progress": "连续多个操作失败，因此我停止了。"
+    },
+    "goOn": "继续",
+    "goOnLabel": "继续的方式"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "性能模型",
     "performanceInfo": {
       "writes_code": "已切换到性能模型来编写代码。",
-      "code_helper": "一个助手在性能模型上编写了代码。"
+      "code_helper": "一个助手在性能模型上编写了代码。",
+      "stuck": "它一直在原地打转：已在性能模型上重新开始。"
     }
   },
   "vault": {
@@ -6056,6 +6069,7 @@
     "title": "选择模型",
     "loading": "正在加载模型",
     "intro": "您选择的模型会直接回答：不会先使用更轻量的模型，也不会在失败时使用其他模型。",
+    "introFailover": "您选择的模型会直接回答：不会先使用更轻量的模型。如果它没有响应，将由另一个模型接替，并会通知您。",
     "search": "搜索模型",
     "models": "您可以选择模型",
     "none": "此处尚无可选择的模型。模型来自您的提供商和共享模型（我的 Bragnan，模型）。",
@@ -6611,17 +6625,32 @@
         "about": "测试版发布更早，可能仍存在问题。未经您同意，不会安装任何内容。",
         "value_stable": "稳定版",
         "value_beta": "稳定版和测试版"
+      },
+      "model_retries": {
+        "name": "重试次数",
+        "about": "当提供者繁忙、无法访问或迟迟不开始响应时，重新调用的次数。被拒绝的密钥或未知模型不会重试。"
+      },
+      "model_failover": {
+        "name": "使用其他提供者继续",
+        "about": "当某人设置的所有模型都失败时，他们可以使用的其他提供者将接管，即使他们自己选择了模型。在私有模式下，只有您自己网络的模型才会接管。",
+        "value_on": "开启",
+        "value_off": "关闭：仅使用每个人设置的模型"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# 天} other {# 天}}",
       "hours": "{n, plural, one {# 小时} other {# 小时}}",
-      "perMinute": "{n, number} 每分钟"
+      "perMinute": "{n, number} 每分钟",
+      "times": "{n, plural, =0 {无} one {# 次尝试} other {# 次尝试}}"
     },
     "unlimited": "无限制",
     "none": "无",
     "goSetUp": "设置",
-    "goAllow": "允许服务器"
+    "goAllow": "允许服务器",
+    "models": {
+      "title": "当模型无响应时",
+      "intro": "提供者可能暂时过载或无法访问。Bragnan 随后会重试，每次等待时间稍长，如果仍无响应，则让另一个模型接管。用户每次都会看到这一过程。"
+    }
   }
 }
