@@ -29,8 +29,8 @@ pub struct RunSummary {
     pub model: Option<String>,
     /// The person chose the model: `message` (this message only) or `kept` (every message).
     pub model_chosen_by: Option<String>,
-    /// Why it, or one of its helpers, moved to the performance models: `writes_code` or
-    /// `code_helper` (ADR-0076).
+    /// Why it, or one of its helpers, moved to the performance models: `writes_code`,
+    /// `code_helper` (ADR-0076) or `stuck` (ADR-0085).
     pub performance_reason: Option<String>,
     pub tokens: i64,
     /// Millionths of the instance currency unit, helpers included.

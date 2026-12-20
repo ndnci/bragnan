@@ -85,6 +85,7 @@ async fn world() -> World {
         envelope: common::env(),
         mode: Mode::Test,
         embedders: Embedders::new(common::env(), Mode::Test, dir.join("models")),
+        reliability: bragnan_agent::reliability::Reliability::NONE,
     };
     World { db, x, me, reader }
 }

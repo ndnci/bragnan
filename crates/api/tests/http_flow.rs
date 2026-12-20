@@ -411,6 +411,11 @@ async fn runs_conversations_and_event_stream() {
     let text = String::from_utf8(res.into_body().collect().await.unwrap().to_bytes().to_vec()).unwrap();
     assert!(!text.contains("id: 1\n") && text.contains("id: 2\n"), "{text}");
 
+    // Opened by its address: what was asked, to show it and to ask again.
+    let (_, _, run) = call(&app, get(format!("/api/v1/runs/{run_id}"))).await;
+    assert_eq!(run["question"], created["message"]["content"]);
+    assert_eq!(run["attachments"], json!([]));
+
     // JSON page of events and unknown runs.
     let (_, _, page) = call(&app, get(format!("/api/v1/runs/{run_id}/events?after=0"))).await;
     assert_eq!(page.as_array().unwrap().len(), 2);

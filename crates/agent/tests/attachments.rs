@@ -81,7 +81,7 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
         assert_eq!(e.kind, ErrorKind::Validation);
     }
     // Files alone are enough to send.
-    let (_, msg) = runs::start(
+    let (run, msg) = runs::start(
         &db,
         me,
         StartRun {
@@ -99,6 +99,12 @@ async fn messages_carry_readable_files_and_the_model_sees_them() {
     drop(tx);
 
     // With vision: named, the text as data, the image inline.
+    // Asking again sends the same words and files.
+    let mut tx = db.scoped(me).await.unwrap();
+    let asked = runs::question(&mut tx, &run).await.unwrap().unwrap();
+    assert_eq!(asked.attachments, [notes.id, photo.id]);
+    drop(tx);
+
     let parts = attachments::parts(
         &db,
         me,
@@ -282,6 +288,7 @@ async fn a_text_too_long_to_include_is_announced_and_read_in_full() {
                 std::env::temp_dir().join("bragnan-no-models"),
             ),
             Some(&stores),
+            bragnan_agent::reliability::Reliability::NONE,
             &job,
             &CancellationToken::new(),
         )

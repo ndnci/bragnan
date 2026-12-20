@@ -49,7 +49,8 @@ pub struct CreateRunRequest {
     /// agent explains the way in words.
     #[serde(default)]
     pub shows_guides: bool,
-    /// A model chosen for this message only; it is used as such, without fallback. Refused with
+    /// A model chosen for this message only. Another one answers only when it fails and this
+    /// instance lets another take over. Refused with
     /// `model_choice_off`, `model_not_allowed`, `model_unavailable` or `model_unknown` (field
     /// `model`). Without it, the person's kept choice applies, else their profile.
     pub model: Option<ChosenModelRequest>,
@@ -77,7 +78,8 @@ pub struct RunDto {
     pub parent_run_id: Option<Uuid>,
     /// The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`.
     pub plan: Option<serde_json::Value>,
-    /// Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`).
+    /// Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,
+    /// `spending_limit`, `loop_detected` or `no_progress`.
     pub stop_reason: Option<String>,
     /// The context (topic) the run works in.
     pub context_id: Option<Uuid>,
@@ -85,8 +87,8 @@ pub struct RunDto {
     /// The person chose the model: `message` (for this message only) or `kept` (their choice
     /// for every message). Null: their profile decided.
     pub model_chosen_by: Option<String>,
-    /// Why the run moved to the performance models: `writes_code` (it wrote code) or
-    /// `code_helper` (a helper started for code).
+    /// Why the run moved to the performance models: `writes_code` (it wrote code), `code_helper`
+    /// (a helper started for code) or `stuck` (it went round in circles and started afresh).
     pub performance_reason: Option<String>,
     pub tokens_in: i64,
     pub tokens_out: i64,
@@ -105,6 +107,9 @@ pub struct RunDto {
     /// What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub question: Option<String>,
+    /// The files sent with it (ids in Files), in the same answer only: what asking again needs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<Uuid>>,
 }
 
 fn rfc3339(t: time::OffsetDateTime) -> String {
@@ -137,6 +142,7 @@ impl From<Run> for RunDto {
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
             question: None,
+            attachments: None,
         }
     }
 }
@@ -291,9 +297,11 @@ pub async fn get(
 ) -> ApiResult<Json<RunDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let run = runs::get(&mut tx, id).await?;
-    let question = runs::question(&mut tx, &run).await?;
+    let asked = runs::question(&mut tx, &run).await?;
+    let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
     Ok(Json(RunDto {
         question,
+        attachments,
         ..run.into()
     }))
 }

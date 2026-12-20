@@ -331,8 +331,10 @@ impl Process {
             envelope: envelope.clone(),
             mode: cfg.mode,
             embedders: embedders.clone(),
+            reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
         })
         .register(bragnan_agent::executor::RunExecutor {
+            reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             envelope: envelope.clone(),
             mode: cfg.mode,
             tools: bragnan_agent::tools::Registry::builtin()

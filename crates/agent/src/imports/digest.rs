@@ -735,6 +735,8 @@ pub struct Digester {
     pub envelope: Envelope,
     pub mode: Mode,
     pub embedders: Embedders,
+    /// What to do when a model fails.
+    pub reliability: crate::reliability::Reliability,
 }
 
 impl Digester {
@@ -969,6 +971,7 @@ impl Digester {
             scope,
             &run,
             reading,
+            self.reliability,
             cancel,
         )
         .await

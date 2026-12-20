@@ -7113,8 +7113,8 @@ export interface components {
              */
             pending_approvals: number;
             /**
-             * @description Why it, or one of its helpers, moved to the performance models: `writes_code` or
-             *     `code_helper` (ADR-0076).
+             * @description Why it, or one of its helpers, moved to the performance models: `writes_code`,
+             *     `code_helper` (ADR-0076) or `stuck` (ADR-0085).
              */
             performance_reason?: string | null;
             /** Format: date-time */
@@ -10149,7 +10149,7 @@ export interface components {
          * @description The screen a setting is on.
          * @enum {string}
          */
-        InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network";
+        InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models";
         Invitation: {
             /** Format: date-time */
             created_at: string;
@@ -10822,6 +10822,8 @@ export interface components {
         ModelChoiceDto: {
             /** @description Choosing a model is allowed here. */
             allowed: boolean;
+            /** @description When the chosen model does not answer, another one does (a setting of the instance). */
+            failover: boolean;
             kept?: components["schemas"]["KeptChoiceDto"] | null;
             /** @description The models that can be chosen here, by provider. */
             models: components["schemas"]["ChoosableModelDto"][];
@@ -12130,6 +12132,8 @@ export interface components {
             secrets?: components["schemas"]["AgentImportChoice"][];
         };
         RunDto: {
+            /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
+            attachments?: string[] | null;
             cancel_requested: boolean;
             /**
              * Format: uuid
@@ -12170,8 +12174,8 @@ export interface components {
             /** @description The user asked to pause; the run stops at its next checkpoint. */
             pause_requested: boolean;
             /**
-             * @description Why the run moved to the performance models: `writes_code` (it wrote code) or
-             *     `code_helper` (a helper started for code).
+             * @description Why the run moved to the performance models: `writes_code` (it wrote code), `code_helper`
+             *     (a helper started for code) or `stuck` (it went round in circles and started afresh).
              */
             performance_reason?: string | null;
             /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
@@ -12182,7 +12186,10 @@ export interface components {
             started_at?: string | null;
             /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
             status: string;
-            /** @description Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`). */
+            /**
+             * @description Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,
+             *     `spending_limit`, `loop_detected` or `no_progress`.
+             */
             stop_reason?: string | null;
             /** Format: int64 */
             tokens_in: number;

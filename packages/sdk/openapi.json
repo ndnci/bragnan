@@ -23682,7 +23682,7 @@
               "string",
               "null"
             ],
-            "description": "Why it, or one of its helpers, moved to the performance models: `writes_code` or\n`code_helper` (ADR-0076)."
+            "description": "Why it, or one of its helpers, moved to the performance models: `writes_code`,\n`code_helper` (ADR-0076) or `stuck` (ADR-0085)."
           },
           "started_at": {
             "type": [
@@ -29586,7 +29586,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ChosenModelRequest",
-                "description": "A model chosen for this message only; it is used as such, without fallback. Refused with\n`model_choice_off`, `model_not_allowed`, `model_unavailable` or `model_unknown` (field\n`model`). Without it, the person's kept choice applies, else their profile."
+                "description": "A model chosen for this message only. Another one answers only when it fails and this\ninstance lets another take over. Refused with\n`model_choice_off`, `model_not_allowed`, `model_unavailable` or `model_unknown` (field\n`model`). Without it, the person's kept choice applies, else their profile."
               },
               {
                 "type": "null"
@@ -32852,7 +32852,8 @@
           "sign_in",
           "messaging",
           "limits",
-          "network"
+          "network",
+          "models"
         ]
       },
       "Invitation": {
@@ -34972,12 +34973,17 @@
         "type": "object",
         "required": [
           "allowed",
-          "models"
+          "models",
+          "failover"
         ],
         "properties": {
           "allowed": {
             "type": "boolean",
             "description": "Choosing a model is allowed here."
+          },
+          "failover": {
+            "type": "boolean",
+            "description": "When the chosen model does not answer, another one does (a setting of the instance)."
           },
           "kept": {
             "oneOf": [
@@ -39027,6 +39033,17 @@
           "created_at"
         ],
         "properties": {
+          "attachments": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The files sent with it (ids in Files), in the same answer only: what asking again needs."
+          },
           "cancel_requested": {
             "type": "boolean"
           },
@@ -39109,7 +39126,7 @@
               "string",
               "null"
             ],
-            "description": "Why the run moved to the performance models: `writes_code` (it wrote code) or\n`code_helper` (a helper started for code)."
+            "description": "Why the run moved to the performance models: `writes_code` (it wrote code), `code_helper`\n(a helper started for code) or `stuck` (it went round in circles and started afresh)."
           },
           "plan": {
             "description": "The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`."
@@ -39137,7 +39154,7 @@
               "string",
               "null"
             ],
-            "description": "Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`)."
+            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,\n`spending_limit`, `loop_detected` or `no_progress`."
           },
           "tokens_in": {
             "type": "integer",

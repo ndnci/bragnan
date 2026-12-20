@@ -35,8 +35,30 @@ fn key_str(key: &Option<Zeroizing<String>>) -> Option<&str> {
 
 async fn error_from(res: reqwest::Response, key: &Option<Zeroizing<String>>) -> ProviderError {
     let status = res.status().as_u16();
+    let retry_after = retry_after(res.headers(), time::OffsetDateTime::now_utc());
     let text = res.text().await.unwrap_or_default();
-    ProviderError::from_status(status, &text, key_str(key))
+    ProviderError {
+        retry_after,
+        ..ProviderError::from_status(status, &text, key_str(key))
+    }
+}
+
+/// The wait a provider asks for: `retry-after-ms` (OpenAI and others), else `Retry-After`, in
+/// seconds or as a date.
+fn retry_after(headers: &header::HeaderMap, now: time::OffsetDateTime) -> Option<Duration> {
+    let text = |name: &str| headers.get(name)?.to_str().ok().map(str::trim);
+    let amount = |s: &str| s.parse::<f64>().ok().filter(|n| n.is_finite() && *n >= 0.0);
+    // A wait nobody would make (or a number out of range) is capped at a day.
+    let wait = |seconds: f64| Duration::from_secs_f64(seconds.min(86_400.0));
+    if let Some(ms) = text("retry-after-ms").and_then(amount) {
+        return Some(wait(ms / 1000.0));
+    }
+    let value = text("retry-after")?;
+    if let Some(seconds) = amount(value) {
+        return Some(wait(seconds));
+    }
+    let date = time::OffsetDateTime::parse(value, &time::format_description::well_known::Rfc2822).ok()?;
+    Some(wait((date - now).as_seconds_f64().max(0.0)))
 }
 
 /// POSTs `body` and streams the SSE answer through `decoder`. Always ends with exactly one `Done`.
@@ -188,5 +210,43 @@ pub(crate) fn audio_extension(mime: &str) -> &'static str {
         "audio/mp4" | "audio/m4a" | "audio/x-m4a" => "m4a",
         "audio/flac" => "flac",
         _ => "bin",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    use super::*;
+
+    #[test]
+    fn the_wait_a_provider_asks_for_is_read_in_its_three_forms() {
+        let now = time::macros::datetime!(2026-10-21 07:27:30 UTC);
+        let asked = |pairs: &[(&'static str, &str)]| {
+            let mut headers = header::HeaderMap::new();
+            for (name, value) in pairs {
+                headers.insert(*name, value.parse().unwrap());
+            }
+            retry_after(&headers, now)
+        };
+        let seconds = |s: f64| Some(Duration::from_secs_f64(s));
+        assert_eq!(asked(&[("retry-after", "7")]), seconds(7.0));
+        assert_eq!(
+            asked(&[("retry-after", "7"), ("retry-after-ms", "250")]),
+            seconds(0.25)
+        );
+        assert_eq!(
+            asked(&[("retry-after", "Wed, 21 Oct 2026 07:28:00 GMT")]),
+            seconds(30.0)
+        );
+        // A date gone by is no wait, a huge number is a day, and anything else is not a wait.
+        assert_eq!(
+            asked(&[("retry-after", "Wed, 21 Oct 2026 07:20:00 GMT")]),
+            seconds(0.0)
+        );
+        assert_eq!(asked(&[("retry-after", "1e300")]), seconds(86_400.0));
+        assert_eq!(asked(&[("retry-after", "soon")]), None);
+        assert_eq!(asked(&[("retry-after", "-3")]), None);
+        assert_eq!(asked(&[]), None);
     }
 }

@@ -254,6 +254,15 @@ pub enum ErrorKind {
 }
 
 impl ErrorKind {
+    /// Whether the same call may well work a moment later: the provider is busy, down or out of
+    /// reach. Anything else (a refused key, a wrong request, a used up quota) fails again.
+    pub fn passing(self) -> bool {
+        matches!(
+            self,
+            ErrorKind::RateLimited | ErrorKind::Unavailable | ErrorKind::Network
+        )
+    }
+
     pub fn code(self) -> &'static str {
         match self {
             ErrorKind::Auth => "provider_auth_failed",
@@ -276,6 +285,8 @@ impl ErrorKind {
 pub struct ProviderError {
     pub kind: ErrorKind,
     pub message: String,
+    /// How long the provider asked to wait before another call.
+    pub retry_after: Option<Duration>,
 }
 
 impl ProviderError {
@@ -283,6 +294,7 @@ impl ProviderError {
         Self {
             kind,
             message: message.into(),
+            retry_after: None,
         }
     }
 
