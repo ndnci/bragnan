@@ -11,7 +11,7 @@ use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
-use bragnan_providers::{ModelInfo, ProviderConfig, ProviderKind};
+use bragnan_providers::{ModelInfo, ModelUse, ProviderConfig, ProviderKind};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
 use serde_json::Value;
@@ -45,6 +45,33 @@ pub struct ProviderRow {
     pub created_at: OffsetDateTime,
     /// The sign-in it answers through instead of a key (a ChatGPT plan, ADR-0070).
     pub oauth_connection_id: Option<Uuid>,
+}
+
+impl ProviderRow {
+    /// The models of its last test, each with what it is for.
+    pub fn listed(&self) -> Vec<ModelInfo> {
+        self.models
+            .as_ref()
+            .and_then(|m| serde_json::from_value::<Vec<ModelInfo>>(m.clone()).ok())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|m| ModelInfo { uses: m.uses(), ..m })
+            .collect()
+    }
+
+    /// Its listed models for one use.
+    pub fn listed_for(&self, wanted: ModelUse) -> Vec<String> {
+        self.listed()
+            .into_iter()
+            .filter(|m| m.uses.contains(&wanted))
+            .map(|m| m.id)
+            .collect()
+    }
+
+    /// It answers messages: some services only create.
+    pub fn thinks(&self) -> bool {
+        ProviderKind::parse(&self.kind).is_some_and(|k| k.capabilities().chat)
+    }
 }
 
 const COLUMNS: &str =
@@ -242,7 +269,7 @@ pub async fn create(
         .map(|k| env.seal(scope.tenant_id, id, KEY_PURPOSE, k.trim().as_bytes()))
         .transpose()?;
     let owner = if new.shared { None } else { Some(scope.user_id) };
-    // The first provider a user (or the instance) configures becomes the default.
+    // The first provider to think with a user (or the instance) configures becomes the default.
     let has_default: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM model_providers WHERE is_default AND owner_user_id IS NOT DISTINCT FROM $1)",
     )
@@ -267,7 +294,7 @@ pub async fn create(
     .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
     .bind(key.as_deref().map(|k| key_hint(k)))
     .bind(default_model)
-    .bind(!has_default)
+    .bind(!has_default && kind.thinks())
     .bind(scope.user_id)
     .fetch_one(&mut **tx)
     .await
@@ -543,7 +570,7 @@ async fn set_shared(
     sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
         "UPDATE model_providers p SET owner_user_id = $2,
             allow_private = allow_private AND $2 IS NULL,
-            is_default = NOT EXISTS (SELECT 1 FROM model_providers o
+            is_default = p.thinks AND NOT EXISTS (SELECT 1 FROM model_providers o
                                      WHERE o.tenant_id = p.tenant_id AND o.is_default
                                        AND o.owner_user_id IS NOT DISTINCT FROM $2),
             updated_at = now()
@@ -611,6 +638,9 @@ pub async fn update(
         None => None,
     };
     if up.is_default == Some(true) {
+        if !current.thinks() {
+            return Err(Error::field("is_default", "only_creates"));
+        }
         sqlx::query("UPDATE model_providers SET is_default = false WHERE is_default AND owner_user_id IS NOT DISTINCT FROM $1 AND id <> $2")
             .bind(current.owner_user_id)
             .bind(id)
@@ -768,7 +798,7 @@ pub async fn store_models(tx: &mut Tx, id: Uuid, models: &[ModelInfo]) -> Result
 /// else any enabled one. Never silently falls back to a provider the user did not configure.
 pub async fn resolve(tx: &mut Tx) -> Result<Option<ProviderRow>, Error> {
     sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM model_providers WHERE enabled
+        "SELECT {COLUMNS} FROM model_providers WHERE enabled AND thinks
          ORDER BY owner_user_id IS NULL, is_default DESC, created_at LIMIT 1"
     )))
     .fetch_optional(&mut **tx)

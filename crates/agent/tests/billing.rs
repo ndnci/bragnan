@@ -174,6 +174,7 @@ async fn priced_usage_is_recorded_and_budget_alerts_fire_once_per_level() {
             output_per_mtok: 2_000_000,
             cached_input_per_mtok: None,
             cache_write_per_mtok: None,
+            per_unit: None,
             effective_from: None,
             note: Some("from the vendor's page".into()),
         },

@@ -13,7 +13,7 @@
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
-use bragnan_providers::ProviderKind;
+use bragnan_providers::{ModelUse, ProviderKind};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -246,15 +246,9 @@ pub struct NoModel {
 }
 
 fn default_model(row: &ProviderRow) -> Option<String> {
-    row.default_model.clone().or_else(|| {
-        row.models
-            .as_ref()?
-            .as_array()?
-            .first()?
-            .get("id")?
-            .as_str()
-            .map(str::to_string)
-    })
+    row.default_model
+        .clone()
+        .or_else(|| row.listed_for(ModelUse::Chat).into_iter().next())
 }
 
 /// The models a run may use: the profile's ordered models, and its light model if any.
@@ -311,6 +305,7 @@ pub async fn others(
     for row in providers::list(tx).await? {
         let tried = |c: &Choice| c.provider.id == row.id;
         if !row.enabled
+            || !row.thinks()
             || main.iter().chain(&out).any(tried)
             || (profile == Profile::LocalPrivate && !is_local(&row))
         {

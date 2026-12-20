@@ -281,8 +281,8 @@ pub async fn gate(tx: &mut Tx, workspace_id: Uuid) -> Result<Gate, Error> {
     })
 }
 
-/// The models a provider is known to offer: its default, those its test listed and, for the
-/// host's provider, the models it names per profile.
+/// The models a provider is known to answer with: its default, those its test listed (not those
+/// that create or embed) and, for the host's provider, the models it names per profile.
 pub fn known_models(row: &ProviderRow) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut add = |m: &str| {
@@ -294,12 +294,8 @@ pub fn known_models(row: &ProviderRow) -> Vec<String> {
     if let Some(m) = &row.default_model {
         add(m);
     }
-    if let Some(list) = row.models.as_ref().and_then(|v| v.as_array()) {
-        for m in list {
-            if let Some(id) = m.get("id").and_then(|v| v.as_str()) {
-                add(id);
-            }
-        }
+    for m in row.listed_for(bragnan_providers::ModelUse::Chat) {
+        add(&m);
     }
     if row.managed
         && let Some(map) = row.profile_models.as_ref().and_then(|v| v.as_object())
@@ -328,7 +324,11 @@ pub async fn choosable(tx: &mut Tx, gate: &Gate) -> Result<Vec<Choosable>, Error
         return Ok(Vec::new());
     }
     let mut out = Vec::new();
-    for row in providers::list(tx).await?.into_iter().filter(|p| p.enabled) {
+    for row in providers::list(tx)
+        .await?
+        .into_iter()
+        .filter(|p| p.enabled && p.thinks())
+    {
         for model in known_models(&row) {
             if gate.refuses(&model).is_none() {
                 out.push(Choosable {

@@ -56,7 +56,12 @@ pub fn sniff(head: &[u8], name: &str) -> &'static str {
     if starts(b"7z\xbc\xaf\x27\x1c") {
         return "application/x-7z-compressed";
     }
-    if starts(b"ID3") || starts(b"\xff\xfb") || starts(b"\xff\xf3") {
+    // ID3 tags, or an MPEG-1 or -2 layer III frame, with or without its checksum.
+    if starts(b"ID3")
+        || [b"\xff\xfb", b"\xff\xfa", b"\xff\xf3", b"\xff\xf2"]
+            .iter()
+            .any(|sig| starts(*sig))
+    {
         return "audio/mpeg";
     }
     if starts(b"OggS") {

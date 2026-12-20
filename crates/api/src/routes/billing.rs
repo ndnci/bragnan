@@ -10,7 +10,7 @@ use axum::{
 use bragnan_agent::{
     budgets::{self, Budget, BudgetInput, BudgetPatch, UsageDay},
     routing::{self, Profile, Route, RouteOwner},
-    usage::{self, NewPrice, Price},
+    usage::{self, NewPrice, Price, Unit},
 };
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
@@ -175,6 +175,11 @@ pub struct PriceDto {
     pub cached_input_per_mtok: Option<i64>,
     /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
     pub cache_write_per_mtok: Option<i64>,
+    /// What else is billed, for a model that creates: `image`, `second`, `file` or
+    /// `thousand_characters` (ADR-0086).
+    pub unit: Option<String>,
+    /// Millionths of the currency unit for one unit.
+    pub per_unit: Option<i64>,
     #[schema(format = DateTime)]
     pub effective_from: String,
     pub note: Option<String>,
@@ -191,6 +196,8 @@ impl From<Price> for PriceDto {
             output_per_mtok: p.output_per_mtok,
             cached_input_per_mtok: p.cached_input_per_mtok,
             cache_write_per_mtok: p.cache_write_per_mtok,
+            unit: p.unit,
+            per_unit: p.per_unit,
             effective_from: rfc3339(p.effective_from),
             note: p.note,
         }
@@ -218,6 +225,11 @@ pub struct NewPriceRequest {
     pub cached_input_per_mtok: Option<i64>,
     /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
     pub cache_write_per_mtok: Option<i64>,
+    /// What else is billed, for a model that creates: `image`, `second`, `file` or
+    /// `thousand_characters`. Given with `per_unit`, or not at all.
+    pub unit: Option<String>,
+    /// Millionths of the currency unit for one unit.
+    pub per_unit: Option<i64>,
     /// Defaults to now. A later price replaces an earlier one from its date on.
     #[schema(format = DateTime)]
     pub effective_from: Option<String>,
@@ -238,6 +250,15 @@ pub async fn add_price(
         .map(|s| time::OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339))
         .transpose()
         .map_err(|_| Error::field("effective_from", "invalid"))?;
+    let per_unit = match (req.unit.as_deref(), req.per_unit) {
+        (None, None) => None,
+        (Some(unit), Some(price)) => Some((
+            Unit::parse(unit).ok_or_else(|| Error::field("unit", "invalid"))?,
+            price,
+        )),
+        (None, Some(_)) => return Err(Error::field("unit", "required").into()),
+        (Some(_), None) => return Err(Error::field("per_unit", "required").into()),
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let p = usage::add_price(
         &mut tx,
@@ -249,6 +270,7 @@ pub async fn add_price(
             output_per_mtok: req.output_per_mtok,
             cached_input_per_mtok: req.cached_input_per_mtok,
             cache_write_per_mtok: req.cache_write_per_mtok,
+            per_unit,
             effective_from,
             note: req.note,
         },

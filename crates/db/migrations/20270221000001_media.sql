@@ -78,3 +78,52 @@ ALTER TABLE usage_records
     ADD COLUMN unit text CHECK (unit IN ('image', 'second', 'file', 'thousand_characters')),
     ADD COLUMN units bigint CHECK (units >= 0),
     ADD CONSTRAINT usage_records_unit_whole CHECK ((unit IS NULL) = (units IS NULL));
+
+-- A video may take longer to make than a hold lasts: it is kept while the task is followed.
+CREATE FUNCTION budget_keep(p_run uuid, p_reservation uuid) RETURNS void
+LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$
+    UPDATE budget_reservations SET expires_at = now() + interval '15 minutes'
+     WHERE id = p_reservation AND run_id = p_run AND tenant_id = app_tenant() AND user_id = app_user()
+$$;
+REVOKE ALL ON FUNCTION budget_keep(uuid, uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION budget_keep(uuid, uuid) TO bragnan_app;
+
+-- ── Providers that only create ──────────────────────────────────────────────
+-- A service that only makes images or sounds never answers a message, and connecting one is not
+-- having a model of one's own to think with.
+ALTER TABLE model_providers
+    ADD COLUMN thinks boolean NOT NULL GENERATED ALWAYS AS (kind NOT IN ('fal','replicate','bfl','stability','elevenlabs','runway','luma','ideogram','recraft')) STORED;
+
+-- As before, with the models that create, and without the services that only create.
+CREATE OR REPLACE FUNCTION provider_sharing_impact(p_provider uuid)
+RETURNS TABLE (people bigint, by_default bigint, workspaces bigint, voice bigint)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+    IF NOT app_is_instance_admin() THEN
+        RAISE EXCEPTION 'only instance administrators can see what a provider is used for' USING ERRCODE = '42501';
+    END IF;
+    RETURN QUERY WITH routes AS (
+        SELECT r.user_id, r.workspace_id FROM model_routes r
+         WHERE r.tenant_id = app_tenant() AND r.provider_id = p_provider
+        UNION ALL
+        SELECT m.user_id, m.workspace_id FROM media_routes m
+         WHERE m.tenant_id = app_tenant() AND m.provider_id = p_provider
+    ) SELECT
+        (SELECT count(DISTINCT r.user_id) FROM routes r JOIN users u ON u.id = r.user_id
+          WHERE r.user_id <> app_user() AND u.disabled_at IS NULL),
+        -- Same order as the choice made for a run: the shared default, else the oldest shared one.
+        (SELECT count(*) FROM users u
+          WHERE u.tenant_id = app_tenant() AND u.id <> app_user() AND u.disabled_at IS NULL
+            AND NOT EXISTS (SELECT 1 FROM model_providers o
+                             WHERE o.owner_user_id = u.id AND o.enabled AND o.thinks)
+            AND p_provider = (SELECT s.id FROM model_providers s
+                               WHERE s.tenant_id = app_tenant() AND s.owner_user_id IS NULL AND s.enabled
+                                 AND s.thinks
+                               ORDER BY s.is_default DESC, s.created_at LIMIT 1)),
+        (SELECT count(DISTINCT r.workspace_id) FROM routes r
+          WHERE EXISTS (SELECT 1 FROM memberships m
+                         WHERE m.workspace_id = r.workspace_id AND m.user_id <> app_user())),
+        (SELECT count(*) FROM voice_settings v JOIN users u ON u.id = v.user_id
+          WHERE v.tenant_id = app_tenant() AND v.provider_id = p_provider AND v.mode = 'provider'
+            AND v.user_id <> app_user() AND u.disabled_at IS NULL);
+END $$;
