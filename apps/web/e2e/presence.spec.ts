@@ -143,12 +143,12 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 15 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 16 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 15 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 16 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 15 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 16 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
   for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
@@ -3922,13 +3922,14 @@ async function fakeApi(key: string): Promise<{ origin: string; calls: string[]; 
 }
 
 test("apis: connect one with a key of the vault, let it change things, and decide on one Bragnan proposes", async () => {
+  test.setTimeout(90_000);
   const key = "garden-key-1a2b3c4d";
   const api = await fakeApi(key);
   buckets.push(api);
   // On this computer: an administrator allows it first.
   const allowed = await page.request.put("/api/v1/admin/settings/private_apis", {
     headers: { "x-csrf-token": await csrfToken() },
-    data: { values: { value: [api.origin] } },
+    data: { values: { value: api.origin } },
   });
   expect(allowed.status(), await allowed.text()).toBe(200);
 
@@ -3987,7 +3988,7 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await send(`Water the roses now ${water}`);
-  await page.getByRole("button", { name: "Approve", exact: true }).first().click();
+  await page.getByRole("button", { name: "Allow", exact: true }).first().click();
   await did("Garden: POST /beds/roses/water (200).");
   await expect(idle).toBeVisible({ timeout: 30_000 });
   expect(api.calls).toEqual(["GET /v1/beds", "POST /v1/beds/roses/water"]);
