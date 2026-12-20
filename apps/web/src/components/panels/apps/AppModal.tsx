@@ -42,12 +42,13 @@ export function AppModal({
   const narrow = useMediaQuery("(max-width: 640px)") ?? false;
   const page = useAppStorePage(appId);
   const p = page.data;
-  useHoldsEscape(true);
+  useHoldsEscape(true, onClose);
   const name = p ? localized(p.item.name, locale) : appId;
   return (
     <Modal
       opened
       onClose={onClose}
+      closeOnEscape={false}
       title={name}
       size={880}
       fullScreen={narrow}

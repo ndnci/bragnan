@@ -52,6 +52,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "The workshop", link: "/guide/workshop" },
         { text: "Bragnan for a team", link: "/guide/team" },
         { text: "Roles", link: "/guide/roles" },
+        { text: "Autonomy", link: "/guide/autonomy" },
       ],
     },
     {

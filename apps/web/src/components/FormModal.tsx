@@ -2,10 +2,33 @@
 
 import { Button, Modal, type ModalProps } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { create } from "zustand";
 
 const useOpenForms = create<{ count: number }>(() => ({ count: 0 }));
+
+/** The windows open over the panels, the last one opened on top. */
+const layers: { escape: () => void }[] = [];
+
+/**
+ * Escape closes the top window. It is heard on the document as it goes down: after the panels,
+ * which listen on the window and leave it alone while a window is open over them, and before
+ * anything in the page, which could stop it (a tooltip that is open closes with the same key). Not
+ * when a list or a menu inside the window closes with it, as Mantine's own windows decide.
+ */
+function close(event: KeyboardEvent) {
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+  const target = event.target as HTMLElement | null;
+  if (target?.getAttribute?.("data-mantine-stop-propagation") === "true") return;
+  const layer = event
+    .composedPath()
+    .find(
+      (t): t is Element =>
+        t instanceof Element && t.matches('[data-mantine-escape-popover], [aria-modal="true"]'),
+    );
+  if (layer?.hasAttribute("data-mantine-escape-popover")) return;
+  layers.at(-1)?.escape();
+}
 
 /**
  * Whether a form is open over the panel. The panel then leaves Escape to the form: both listen to
@@ -17,13 +40,25 @@ export function useFormOpen() {
 
 /**
  * A modal over a panel takes Escape for itself while it is open, so that closing it does not close
- * the panel behind it.
+ * the panel behind it. Escape then calls `escape` when it is on top, never what is under it; the
+ * modal gives Mantine `closeOnEscape={false}`. Without `escape`, Escape does nothing while it is open.
  */
-export function useHoldsEscape(opened: boolean) {
+export function useHoldsEscape(opened: boolean, escape?: () => void) {
+  const latest = useRef(escape);
+  useEffect(() => {
+    latest.current = escape;
+  });
   useEffect(() => {
     if (!opened) return;
+    const layer = { escape: () => latest.current?.() };
+    if (layers.length === 0) document.addEventListener("keydown", close, { capture: true });
+    layers.push(layer);
     useOpenForms.setState((s) => ({ count: s.count + 1 }));
-    return () => useOpenForms.setState((s) => ({ count: s.count - 1 }));
+    return () => {
+      layers.splice(layers.indexOf(layer), 1);
+      if (layers.length === 0) document.removeEventListener("keydown", close, { capture: true });
+      useOpenForms.setState((s) => ({ count: s.count - 1 }));
+    };
   }, [opened]);
 }
 
@@ -48,7 +83,7 @@ export function FormModal({
   children: ReactNode;
 }) {
   const t = useTranslations("common");
-  useHoldsEscape(opened);
+  useHoldsEscape(opened, guarded ? undefined : onClose);
   return (
     <Modal
       opened={opened}
@@ -57,7 +92,7 @@ export function FormModal({
       size={size}
       centered
       closeOnClickOutside={!guarded}
-      closeOnEscape={!guarded}
+      closeOnEscape={false}
       closeButtonProps={{ "aria-label": t("close") }}
     >
       {children}

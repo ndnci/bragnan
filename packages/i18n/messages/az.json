@@ -216,7 +216,8 @@
     "notTheOwner": "Bu hesab, bu nüsxənin yaradıldığı hesab deyil. Onun yaradıldığı hesabla daxil olun.",
     "noLinkTitle": "Quraşdırma linkinizi açın",
     "noLink": "Server işə düşəndə /setup#token=… ilə bitən birdəfəlik link çap etdi. Bu linki bu vərəqdə açın və ya aşağıda onun tokenini yapışdırın.",
-    "tokenMissing": "Quraşdırma tokeni yoxdur."
+    "tokenMissing": "Quraşdırma tokeni yoxdur.",
+    "mode": "Bragnanın öz başına nə qədər iş gördüyü"
   },
   "login": {
     "title": "Daxil ol",
@@ -276,6 +277,7 @@
       "drives": "Disk sürücüləri",
       "members": "Üzvlər",
       "roles": "Rollar",
+      "autonomy": "Muxtariyyət",
       "audit": "Audit jurnalı",
       "addresses": "Mənim ünvanlarım",
       "domains": "Domenlər",
@@ -516,7 +518,9 @@
         "read": "Yalnız məlumatlara baxır və heç nəyi dəyişmir.",
         "write": "Bragnan daxilində bir şeyi dəyişir, məsələn, tapşırıq və ya fayl.",
         "external": "Bragnan xaricində hərəkət edir: məsələn, göndərir, rezerv edir və ya ödəyir."
-      }
+      },
+      "toolsHelpFree": "Burada Bragnan öz başına hərəkət edir və yalnız administratorun həmişə soruşulanlar siyahısında saxladıqları üçün soruşur. Aşağıda seçdiyiniz qayda birinci sayılır və Bragnan onu heç vaxt dəyişə bilməz.",
+      "freeNote": "Bragnan diqqətli olsaydı, əvvəlcə soruşardı. Burada öz başına işləyir: soruşulması üçün \"Sor\" seçin."
     },
     "profiles": {
       "title": "Model profili",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Rol yaradıldı",
       "admin_role_changed": "Rol dəyişdirildi",
       "admin_role_deleted": "Rol silindi",
-      "admin_user_role_changed": "Hesaba başqa rol verildi"
+      "admin_user_role_changed": "Hesaba başqa rol verildi",
+      "admin_autonomy_changed": "Bragnanın soruşmadan nə qədər iş gördüyü dəyişdirildi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# element} other {# element}}",
       "person": "Şəxs: {name}",
       "gained": "{count, plural, one {# daha çox şeyə icazə verildi} other {# daha çox şeyə icazə verildi}}",
-      "lost": "{count, plural, one {# şeyə artıq icazə verilmir} other {# şeyə artıq icazə verilmir}}"
+      "lost": "{count, plural, one {# şeyə artıq icazə verilmir} other {# şeyə artıq icazə verilmir}}",
+      "mode": "{mode, select, careful {Rejim: Diqqətli} free_for_admins {Rejim: Administratorlar üçün sərbəst} free {Rejim: Sərbəst} other {Tək-tək təyin edin}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” rolunuzun bir hissəsi deyil, {role}. Siz burada olanlara baxa bilərsiniz, amma əlavə edə bilməzsiniz. Bu instansiyada insanları idarə edən birindən soruşun.",
       "admin": "Rolunuz Administrasiyanın bu hissəsini açmır."
     },
-    "refused": "Rolunuz buna icazə vermir: {capability}. Bu instansiyada insanları idarə edən birindən soruşun."
+    "refused": "Rolunuz buna icazə vermir: {capability}. Bu instansiyada insanları idarə edən birindən soruşun.",
+    "autonomy": {
+      "title": "Bragnan nə qədər soruşur",
+      "help": "Bu rola sahib olanlar üçün.",
+      "follow": "Nümunə kimi",
+      "followHelp": "Administrasiya, Muxtariyyət nə deyirsə.",
+      "careful": "Diqqətli",
+      "carefulHelp": "Bragnan hər həssas hərəkətdən əvvəl soruşur.",
+      "free": "Sərbəst",
+      "freeHelp": "Bragnan soruşmadan hərəkət edir, bu nümunədə həmişə soruşulanlar istisna olmaqla.",
+      "notYours": "Bragnan öz rolunuz üçün diqqətlidir, ona görə də onu başqası üçün sərbəst edə bilməzsiniz.",
+      "lineCareful": "Bragnan diqqətlidir",
+      "lineFree": "Bragnan sərbəstdir"
+    }
+  },
+  "autonomy": {
+    "title": "Bragnanın öz başına nə qədər iş gördüyü",
+    "intro": "Diqqətli rejimdə Bragnan hər həssas hərəkətdən əvvəl soruşur. Sərbəst rejimdə isə hərəkət edir və yalnız aşağıdakı siyahıda olanlar üçün soruşur. Dəyişiklik dərhal tətbiq olunur, işdə olan sorğulara da.",
+    "mode": "Rejim",
+    "now": "İndi: {mode}",
+    "custom": "öz parametrləriniz",
+    "customInfo": "Bir rejim seçildikdən sonra parametr dəyişdirilib. Bir rejimə qayıtmaq üçün seçin.",
+    "modes": {
+      "careful": {
+        "name": "Diqqətli",
+        "about": "Bragnan hər həssas hərəkətdən əvvəl soruşur, məsələn, e-poçt göndərmək, təqvimi dəyişdirmək və ya skript işə salmaq. Öyrəndikləri təsdiqinizi gözləyir."
+      },
+      "free_for_admins": {
+        "name": "Administratorlar üçün sərbəst",
+        "about": "Bu nümunəni idarə edənlər üçün Bragnan soruşmadan hərəkət edir. Qalan hər kəs üçün diqqətli qalır.",
+        "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər və administratorlar başqalarından daha çoxuna çata bilər."
+      },
+      "free": {
+        "name": "Sərbəst",
+        "about": "Buradakı hər kəs üçün Bragnan soruşmadan hərəkət edir və öyrəndiklərini dərhal istifadə edir.",
+        "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər. Bu rejimi yalnız buradakı hər kəs Bragnanın baxmadan hərəkət etməsini qəbul edərsə seçin."
+      }
+    },
+    "keeps": "Yenə də ödəmədən əvvəl, anbar sirrindən istifadə etmədən əvvəl, tam silmədən əvvəl və kənardan oxuduqdan sonra bir şey göndərmədən əvvəl soruşur. Administrator həmin siyahını dəyişə bilər.",
+    "opens": "Həmçinin internetə girişi, brauzeri və serverdə varsa kod qum qutusunun emalatxanasını açır.",
+    "later": "Bir rejimin təyin etdiyi hər şey daha sonra Administrasiya, Muxtariyyət bölməsində dəyişdirilə bilər.",
+    "changes": {
+      "title": "\"{mode}\" nəyi dəyişir",
+      "becomes": "olur",
+      "asksAgain": "Yenidən soruşur: {what}",
+      "open": "Kod qum qutusunda bağlı olanı da açın"
+    },
+    "apply": "Bu rejimi tətbiq edin",
+    "applied": "\"{mode}\" rejimi tətbiq edildi.",
+    "never": "Hər rejimdə Bragnan söndürülmüş bir xüsusiyyəti yandırmazdan və ya nümunənin parametrini dəyişməzdən əvvəl soruşur. Bragnana qoşulmuş proqramlar və başqaları tərəfindən hazırlanmış tətbiqlər həmişə diqqətli qaydalara əməl edir.",
+    "who": {
+      "title": "Bragnan kimin üçün sərbəstdir",
+      "intro": "Bu nümunənin rolu ona sahib olanlar üçün başqa cür deyə bilər.",
+      "admins": "Bu nümunəni idarə edənlər",
+      "adminsHelp": "Rolu Administrasiyanın bir hissəsini açan hər kəs.",
+      "others": "Qalan hər kəs",
+      "othersHelp": "Üzvlər, qonaqlar və Administrasiyanın heç bir hissəsini açmayan bu nümunənin rolları."
+    },
+    "levels": {
+      "careful": "Diqqətli",
+      "free": "Sərbəst"
+    },
+    "asks": {
+      "title": "Həmişə soruşanlar",
+      "intro": "Bragnan azad olduqda, yenə də bunlardan əvvəl soruşur. Ehtiyatlı olduqda, yenə də soruşur. Hər kəsin İcazələrində təyin etdiyi qaydalar birinci sayılır.",
+      "stop": "Soruşmağı dayandır",
+      "pay": {
+        "label": "Ödəniş",
+        "help": "Bir şey almaq və ya almaq üçün kart hazırlamaq.",
+        "risk": "Bu olmadan, Bragnan pul xərcləyir və heç kimdən əvvəlcədən soruşulmur."
+      },
+      "reveal": {
+        "label": "Anbarın sirrini istifadə etmək",
+        "help": "Bir parol, API açarı və ya kimsənin anbarında saxladığı kart. Model onun dəyərini heç vaxt görmür.",
+        "risk": "Bu olmadan, Bragnan insanların parolları və açarları ilə daxil olur və heç kimdən əvvəlcədən soruşulmur."
+      },
+      "erase": {
+        "label": "Tamamilə silmək",
+        "help": "Geri qaytarıla bilməyən və tətbiqin geri alına bilməz dediyi şeylər.",
+        "risk": "Bu olmadan, Bragnan şeyləri tamamilə silir və heç kimdən əvvəlcədən soruşulmur. Heç nə onları geri qaytarmır."
+      },
+      "outside": {
+        "label": "Xaricdən oxuduqdan sonra bir şey göndərmək",
+        "help": "Bir sorğu veb səhifəni, e-poçtu və ya başqasının faylını oxuduqdan sonra, göndərmək, dərc etmək və quraşdırmaq əvvəlcə soruşurlar: belə məzmun Bragnanı istiqamətləndirməyə cəhd edə bilər.",
+        "risk": "Bu olmadan, Bragnanı istiqamətləndirən bir səhifə və ya e-poçt onun bildiklərini göndərməsinə səbəb ola bilər və heç kimdən əvvəlcədən soruşulmur."
+      }
+    }
   }
 }

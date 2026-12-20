@@ -71,6 +71,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("import", "/account/import"),
     ("members", "/admin/members"),
     ("roles", "/admin/roles"),
+    ("autonomy", "/admin/autonomy"),
     ("instance", "/admin/instance"),
     ("signOn", "/admin/sign-on"),
     ("audit", "/admin/audit"),

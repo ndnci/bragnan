@@ -10,6 +10,7 @@ use axum::{
 use bragnan_agent::tools::needs;
 use bragnan_agent::{
     approvals::{self, Approval, Remember},
+    autonomy::{self, Autonomy},
     policy::{self, Origin, Rule},
     tools::ToolDef,
 };
@@ -58,6 +59,9 @@ pub struct ToolsDto {
     pub halted: bool,
     /// An administrator paused every agent on this instance.
     pub instance_halted: bool,
+    /// The assistant of this person acts without asking, except for what stays on the list of the
+    /// instance and for their own rules (ADR-0097).
+    pub free: bool,
 }
 
 fn effect_str(def: &ToolDef) -> String {
@@ -67,7 +71,7 @@ fn effect_str(def: &ToolDef) -> String {
         .unwrap_or_default()
 }
 
-fn tool_dto(def: &ToolDef, rule: Option<&policy::PolicyRow>) -> ToolDto {
+fn tool_dto(def: &ToolDef, rule: Option<&policy::PolicyRow>, autonomy: &Autonomy) -> ToolDto {
     let parsed = rule.and_then(|r| Rule::parse(&r.decision));
     ToolDto {
         name: def.name.into(),
@@ -78,7 +82,9 @@ fn tool_dto(def: &ToolDef, rule: Option<&policy::PolicyRow>) -> ToolDto {
         rule: rule.map(|r| r.decision.clone()),
         rule_origin: rule.map(|r| r.origin.clone()),
         rule_expires_at: rule.and_then(|r| r.expires_at).map(rfc3339),
-        effective: policy::effective(parsed, def).as_str().into(),
+        effective: policy::effective(parsed, def, autonomy::stake(def, None), autonomy)
+            .as_str()
+            .into(),
         can_allow: def.risk != bragnan_agent::tools::Risk::Critical,
     }
 }
@@ -92,6 +98,7 @@ async fn tools_view(
     let halted = policy::agent_halted(&mut tx, ctx.scope()).await?;
     let instance_halted = policy::instance_halted(&mut tx).await?;
     let role = bragnan_db::capabilities(&mut tx).await?;
+    let autonomy = autonomy::mine(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let apps = bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope()).await?;
     // Tools of sandbox features that are off (ADR-0045), or that the role of the person does not
@@ -102,12 +109,13 @@ async fn tools_view(
         .defs()
         .filter(|d| !d.internal && !off.contains(&d.name) && needs::missing(d.name, role).is_none())
         .chain(apps.iter())
-        .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name)))
+        .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name), &autonomy))
         .collect();
     Ok(ToolsDto {
         tools,
         halted,
         instance_halted,
+        free: autonomy.free,
     })
 }
 

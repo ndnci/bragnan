@@ -45,6 +45,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::approvals;
 use crate::attachments;
+use crate::autonomy;
 use crate::feature_requests::Feature;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
@@ -2483,9 +2484,13 @@ impl AgentLoop<'_> {
                 .await;
         }
         let mut granted = None;
-        let decision = {
+        let stake = autonomy::stake(&def, Some(&args));
+        let (decision, autonomy) = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
-            let mut d = policy::decide(&mut tx, self.scope, &def).await.map_err(retry)?;
+            let autonomy = autonomy::mine(&mut tx).await.map_err(retry)?;
+            let mut d = policy::decide_call(&mut tx, self.scope, &def, stake, &autonomy)
+                .await
+                .map_err(retry)?;
             // A sign-in the person gave this run's automation on screen (ADR-0043).
             if d == Decision::Ask {
                 let covered = sign_ins::covers(&mut tx, run.id, def.name, &args).await;
@@ -2507,14 +2512,14 @@ impl AgentLoop<'_> {
             if d == Decision::Ask && tool.standing_approval(&ctx, &args).await {
                 d = Decision::Allow;
             }
-            d
+            (d, autonomy)
         };
         // Outside content in the request: an outgoing action asks first (ADR-0039).
         let outside = decision == Decision::Allow
-            && def.effect == Effect::External
+            && autonomy.asks_after_reading(&def)
             && !def.internal
             && self.read_outside_content(run).await?
-            && !tool.stays_on_site(&ctx, &args).await;
+            && !(autonomy.excused_on_site(&def, stake) && tool.stays_on_site(&ctx, &args).await);
         let decision = if outside { Decision::Ask } else { decision };
         match decision {
             Decision::Deny(reason) => {

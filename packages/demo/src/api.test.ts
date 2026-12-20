@@ -185,6 +185,47 @@ describe("writes stay in memory", () => {
     expect(await rule("DELETE")).toMatchObject({ rule: null, effective: "ask" });
   });
 
+  it("a mode of autonomy applies, and one change by hand leaves it", async () => {
+    const careful = { admins: "careful", others: "careful", ask_pay: true, ask_reveal: true };
+    const free = { ...careful, admins: "free", others: "free" };
+    const features = { internet: false, browser: false, workshop: false };
+    const api = make({
+      responses: {
+        ...account.responses,
+        "GET /api/v1/admin/autonomy": recorded({
+          settings: careful,
+          mode: "careful",
+          modes: [
+            { mode: "careful", settings: careful, learning: "propose", opens_features: false },
+            { mode: "free", settings: free, learning: "apply", opens_features: true },
+          ],
+          learning: "propose",
+          learning_changeable: true,
+          features,
+        }),
+        "GET /api/v1/admin/sandbox": recorded({ features, chosen: false }),
+      },
+    });
+    const put = async (path: string, input: unknown) =>
+      body(api.handle("PUT", at(`/api/v1/admin/autonomy${path}`), JSON.stringify(input)));
+    const open = { internet: true, browser: true, workshop: true };
+    expect(await put("/mode", { mode: "free", open_features: true })).toMatchObject({
+      mode: "free",
+      settings: free,
+      learning: "apply",
+      features: open,
+    });
+    expect(await body(api.handle("GET", at("/api/v1/admin/sandbox"), null))).toMatchObject({
+      features: open,
+      chosen: true,
+    });
+    expect(await put("", { ...free, ask_pay: false })).toMatchObject({
+      mode: null,
+      settings: { admins: "free", ask_pay: false },
+    });
+    expect(await put("", careful)).toMatchObject({ mode: "careful" });
+  });
+
   it("the models that create are kept, for their use only", async () => {
     const api = make();
     const chosen = { provider_id: "p1", model: "gpt-image-2" };

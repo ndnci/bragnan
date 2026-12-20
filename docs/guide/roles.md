@@ -25,6 +25,8 @@ In **Administration → Roles**, press **Duplicate** on the closest role, or **N
   accounts, their own models, publishing, API tokens, share links, cards, payments). The other runs the
   instance, one switch for each part of Administration: people, roles, the audit log, models, spending, what
   Bragnan may do, apps, connected services, the server;
+- **how much Bragnan asks** for those who have it: as the instance, careful or free (see
+  [Autonomy](autonomy.md));
 - **its limits**: an amount over a day, a week or a month, an amount for one request, and how many
   requests may run at once. They add to the spending limits of the instance and of the person: the strictest one
   counts.

@@ -42,7 +42,8 @@ The threat model is in `docs/security/threat-model.md`; architecture decisions a
 `docs/architecture/adr/`. In short:
 
 - Tenant data is isolated with PostgreSQL row-level security under a role that cannot bypass it.
-- Sensitive tools are denied by default; text produced by a model can never change its own
+- Sensitive tools are denied by default: they ask first, unless the person or an administrator of the
+  instance decided otherwise (`docs/guide/autonomy.md`). Text produced by a model can never change its own
   permissions. Web pages, emails, documents, tool results and plugins are data, never instructions.
 - Secrets use envelope encryption with a key kept outside the database, and never appear in logs,
   prompts, URLs or embeddings. The server can decrypt them so the agent can use them: the vault is

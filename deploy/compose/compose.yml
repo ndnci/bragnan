@@ -37,6 +37,7 @@ x-server-env: &server-env
   BRAGNAN_MODEL_RETRIES: ${BRAGNAN_MODEL_RETRIES:-}
   BRAGNAN_MODEL_FAILOVER: ${BRAGNAN_MODEL_FAILOVER:-}
   BRAGNAN_LEARNING: ${BRAGNAN_LEARNING:-}
+  BRAGNAN_INSTALL_MODE: ${BRAGNAN_INSTALL_MODE:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
   # both values; `off` as the address turns the checks off for good.
   BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}

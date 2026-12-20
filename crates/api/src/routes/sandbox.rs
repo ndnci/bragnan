@@ -192,8 +192,15 @@ pub async fn set_features(
     Authed(ctx): Authed,
     Json(req): Json<Features>,
 ) -> ApiResult<Json<SandboxDto>> {
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    features::set(&mut tx, ctx.scope(), req).await?;
+    apply(&state, ctx.scope(), req).await?;
+    Ok(Json(view(&state, ctx.scope()).await?))
+}
+
+/// Turns the features on or off, answers the requests that waited for one, and has the sandbox
+/// follow.
+pub(super) async fn apply(state: &AppState, scope: Scope, req: Features) -> Result<(), Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    features::set(&mut tx, scope, req).await?;
     tx.commit().await.map_err(db_err)?;
     tracing::warn!(
         internet = req.internet,
@@ -202,9 +209,9 @@ pub async fn set_features(
         workshop = req.workshop,
         "code sandbox features changed"
     );
-    requests::settle(&state.db, Some(ctx.scope()), req, state.sandbox.is_some()).await?;
-    follow_images(&state, req).await?;
-    Ok(Json(view(&state, ctx.scope()).await?))
+    requests::settle(&state.db, Some(scope), req, state.sandbox.is_some()).await?;
+    follow_images(state, req).await?;
+    Ok(())
 }
 
 /// The sandbox downloads or removes its images now rather than at the next hour.

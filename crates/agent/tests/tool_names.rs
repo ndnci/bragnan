@@ -154,3 +154,29 @@ async fn every_tool_that_acts_needs_a_capability() {
 /// Their own settings (those of the instance are checked one by one), asking for a feature, and the
 /// steps of the request itself.
 const NEEDS_NOTHING: &[&str] = &["change_setting", "request_feature", "update_plan"];
+
+/// Every tool that asks each time says what it puts at stake (ADR-0097), or is listed as one a free
+/// assistant uses by itself. A new one counts as deleting for good until somebody decides.
+#[tokio::test]
+async fn what_every_critical_tool_puts_at_stake_was_decided() {
+    use bragnan_agent::autonomy::{ASKED_ELSEWHERE, Stake, stake};
+    let sorted = [
+        ("browser_handover", Stake::Person),
+        ("calendar_delete_event", Stake::Erase),
+        ("card_issue", Stake::Pay),
+        ("drive_delete", Stake::Erase),
+        ("request_feature", Stake::Person),
+    ];
+    use bragnan_agent::tools::Risk;
+    let registry = every_tool();
+    let mut at_stake: Vec<(&str, Stake)> = registry
+        .defs()
+        .filter(|d| d.risk == Risk::Critical)
+        .filter_map(|d| Some((d.name, stake(d, None)?)))
+        .collect();
+    at_stake.sort_by_key(|(n, _)| *n);
+    assert_eq!(at_stake, sorted);
+    for name in ASKED_ELSEWHERE {
+        assert!(registry.get(name).is_some(), "no tool is called {name}");
+    }
+}

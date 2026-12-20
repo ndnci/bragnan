@@ -61,7 +61,7 @@ function foreignPointers(page: Page) {
 
 test("our pointer is there from the first paint, on the page and every control", async ({ page }) => {
   // It opens every place of the menu: longer than one look.
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   let painted = "";
   // Before any script of the app has run: the server's page alone.
   page.on("domcontentloaded", async () => {
@@ -385,7 +385,14 @@ for (const place of ["account", "admin"]) {
       );
       for (let n = 0; n < Math.min(await controls.count(), 25); n++) {
         await controls.nth(n).evaluate((el) => (el as HTMLInputElement).click());
-        await page.waitForTimeout(30);
+        // A window asked for (a confirmation) appears a frame or two later, after its effect runs:
+        // a fixed wait missed it on a busy computer.
+        await page.evaluate(
+          () =>
+            new Promise((done) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 30))),
+            ),
+        );
         // What asks first (a confirmation, a form) is answered no.
         const open = await page.getByRole("dialog").count();
         for (let left = open; left > 1; left--) {

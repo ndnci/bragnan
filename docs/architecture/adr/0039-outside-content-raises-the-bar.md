@@ -1,6 +1,6 @@
 # ADR-0039: Outside content raises the bar for outgoing actions
 
-Status: Accepted · Date: 2026-12-12
+Status: Accepted, amended by [ADR-0097](0097-modes.md) · Date: 2026-12-12
 
 ## Context
 The tool policy (ADR-0009) decides per tool: the person's rule, else the tool's risk. It does not

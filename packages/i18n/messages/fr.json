@@ -216,7 +216,8 @@
     "notTheOwner": "Ce compte n’est pas celui pour lequel cette instance a été créée. Connectez-vous avec le compte pour lequel elle a été créée.",
     "noLinkTitle": "Ouvrez votre lien d’installation",
     "noLink": "Au démarrage, le serveur a affiché un lien à usage unique qui se termine par /setup#token=… Ouvrez-le dans cet onglet, ou collez son jeton ci-dessous.",
-    "tokenMissing": "Il manque le jeton d’installation."
+    "tokenMissing": "Il manque le jeton d’installation.",
+    "mode": "Ce que Bragnan fait de lui-même"
   },
   "login": {
     "title": "Connexion",
@@ -276,6 +277,7 @@
       "drives": "Disques en ligne",
       "members": "Membres",
       "roles": "Rôles",
+      "autonomy": "Autonomie",
       "audit": "Journal d’audit",
       "addresses": "Mes adresses",
       "domains": "Domaines",
@@ -516,7 +518,9 @@
         "read": "Consulte seulement, sans rien modifier.",
         "write": "Modifie quelque chose dans Bragnan, comme une tâche ou un fichier.",
         "external": "Agit en dehors de Bragnan : envoie, réserve ou paie, par exemple."
-      }
+      },
+      "toolsHelpFree": "Ici, Bragnan agit de lui-même et demande seulement pour ce qu'un administrateur a gardé sur la liste « Ce qui demande toujours ». Une règle choisie ci-dessous passe avant tout, et Bragnan ne peut jamais la modifier.",
+      "freeNote": "Il demanderait d'abord si Bragnan était prudent. Ici, il agit seul : choisissez « Demander » pour qu'il vous demande."
     },
     "profiles": {
       "title": "Profil de modèles",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "A créé un rôle",
       "admin_role_changed": "A modifié un rôle",
       "admin_role_deleted": "A supprimé un rôle",
-      "admin_user_role_changed": "A donné un autre rôle à un compte"
+      "admin_user_role_changed": "A donné un autre rôle à un compte",
+      "admin_autonomy_changed": "A modifié ce que Bragnan fait sans demander"
     },
     "areas": {
       "admin": "l’administration",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# élément} other {# éléments}}",
       "person": "Personne : {name}",
       "gained": "{count, plural, one {# droit en plus} other {# droits en plus}}",
-      "lost": "{count, plural, one {# droit en moins} other {# droits en moins}}"
+      "lost": "{count, plural, one {# droit en moins} other {# droits en moins}}",
+      "mode": "{mode, select, careful {Mode : Prudent} free_for_admins {Mode : Libre pour les administrateurs} free {Mode : Libre} other {Réglé point par point}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "« {capability} » ne fait pas partie de votre rôle, {role}. Vous pouvez regarder ce qui est ici, pas y ajouter. Demandez à une personne qui gère les comptes de cette instance.",
       "admin": "Votre rôle n’ouvre pas cette partie de l’Administration."
     },
-    "refused": "Votre rôle ne permet pas cela : {capability}. Demandez à une personne qui gère les comptes de cette instance."
+    "refused": "Votre rôle ne permet pas cela : {capability}. Demandez à une personne qui gère les comptes de cette instance.",
+    "autonomy": {
+      "title": "Quand Bragnan demande",
+      "help": "Pour les personnes qui ont ce rôle.",
+      "follow": "Comme l'instance",
+      "followHelp": "Ce qui est réglé dans Administration, Autonomie.",
+      "careful": "Prudent",
+      "carefulHelp": "Bragnan demande avant chaque action sensible.",
+      "free": "Libre",
+      "freeHelp": "Bragnan agit sans demander, sauf pour ce qui demande toujours sur cette instance.",
+      "notYours": "Bragnan est prudent pour votre propre rôle : vous ne pouvez pas le rendre libre pour un autre.",
+      "lineCareful": "Bragnan est prudent",
+      "lineFree": "Bragnan est libre"
+    }
+  },
+  "autonomy": {
+    "title": "Ce que Bragnan fait de lui-même",
+    "intro": "Prudent, Bragnan demande avant chaque action sensible. Libre, il agit, et demande seulement pour ce qui est sur la liste ci-dessous. Un changement s'applique immédiatement, y compris aux demandes en cours.",
+    "mode": "Mode",
+    "now": "Maintenant : {mode}",
+    "custom": "vos propres réglages",
+    "customInfo": "Un réglage a été modifié depuis le choix d'un mode. Choisissez un mode pour y revenir.",
+    "modes": {
+      "careful": {
+        "name": "Prudent",
+        "about": "Bragnan demande avant chaque action sensible, comme envoyer un e-mail, modifier un calendrier ou exécuter un script. Ce qu'il apprend attend votre approbation."
+      },
+      "free_for_admins": {
+        "name": "Libre pour les administrateurs",
+        "about": "Pour les personnes qui gèrent cette instance, Bragnan agit sans demander. Pour tous les autres, il reste prudent.",
+        "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit, et les administrateurs ont accès à plus de choses que les autres."
+      },
+      "free": {
+        "name": "Libre",
+        "about": "Pour tout le monde ici, Bragnan agit sans demander et utilise aussitôt ce qu'il apprend.",
+        "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit. Choisissez ce mode si tout le monde ici accepte que Bragnan agisse avant d'avoir pu vérifier."
+      }
+    },
+    "keeps": "Il demande toujours avant de payer, d'utiliser un secret du coffre, de supprimer définitivement, et d'envoyer quelque chose après avoir lu un contenu venu de l'extérieur. Un administrateur peut modifier cette liste.",
+    "opens": "Il ouvre aussi l'accès à Internet, le navigateur et l'atelier du bac à sable de code, si le serveur en a un.",
+    "later": "Tout ce qu'un mode règle peut être modifié plus tard dans Administration, Autonomie.",
+    "changes": {
+      "title": "Ce que « {mode} » modifie",
+      "becomes": "devient",
+      "asksAgain": "Demande à nouveau : {what}",
+      "open": "Ouvrir également ce qui est fermé dans le bac à sable de code"
+    },
+    "apply": "Appliquer ce mode",
+    "applied": "Le mode « {mode} » est appliqué.",
+    "never": "Dans tous les modes, Bragnan demande avant d'activer une fonctionnalité éteinte ou de modifier un réglage de l'instance. Les programmes connectés à Bragnan et les applications créées par d'autres suivent toujours les règles prudentes.",
+    "who": {
+      "title": "Pour qui Bragnan est libre",
+      "intro": "Un rôle de cette instance peut en décider autrement pour les personnes qui l'ont.",
+      "admins": "Les personnes qui gèrent cette instance",
+      "adminsHelp": "Toutes les personnes dont le rôle ouvre une partie de l'Administration.",
+      "others": "Tous les autres",
+      "othersHelp": "Les membres, les invités, et les rôles de cette instance qui n'ouvrent rien de l'Administration."
+    },
+    "levels": {
+      "careful": "Prudent",
+      "free": "Libre"
+    },
+    "asks": {
+      "title": "Ce qui demande toujours",
+      "intro": "Là où Bragnan est libre, il demande encore avant ces actions. Là où il est prudent, il demande de toute façon. Les règles que chacun choisit dans ses Permissions passent en premier.",
+      "stop": "Ne plus demander",
+      "pay": {
+        "label": "Payer",
+        "help": "Acheter quelque chose, ou créer une carte pour payer.",
+        "risk": "Sans cela, Bragnan dépense de l'argent sans que personne soit consulté."
+      },
+      "reveal": {
+        "label": "Utiliser un secret du coffre",
+        "help": "Un mot de passe, une clé API ou une carte que quelqu’un conserve dans son coffre. Le modèle ne voit jamais sa valeur.",
+        "risk": "Sans cela, Bragnan se connecte avec les mots de passe et les clés des personnes sans qu'elles soient consultées."
+      },
+      "erase": {
+        "label": "Supprimer définitivement",
+        "help": "Ce qui ne peut pas être récupéré, et ce qu'une application signale comme impossible à annuler.",
+        "risk": "Sans cela, Bragnan supprime définitivement sans que personne soit consulté. Rien ne permet de revenir en arrière."
+      },
+      "outside": {
+        "label": "Envoyer quelque chose après une lecture venue de l'extérieur",
+        "help": "Une fois qu'une demande a lu une page web, un e-mail ou un fichier de quelqu'un d'autre, Bragnan demande avant d'envoyer, de publier ou d'installer : un tel contenu peut tenter de l'influencer.",
+        "risk": "Sans cela, une page ou un e-mail qui influence Bragnan peut lui faire envoyer ce qu'il sait, sans que personne soit consulté."
+      }
+    }
   }
 }

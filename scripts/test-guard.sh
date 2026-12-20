@@ -107,10 +107,11 @@ for scope in 0 1; do
   says "and the reason is given" "the whole computer was waiting for memory" "$tmp/said"
   wait
   if [ "$scope" = 1 ]; then
-    # On a disk: /tmp may be in memory.
+    # On a disk: /tmp may be in memory. Each part reaches the disk before the one after it: what still
+    # waits to be written does count, and a slow disk would let it grow past the limit.
     file="$(mktemp -p /var/tmp)"
     BRAGNAN_GUARD_MEMORY_MB=100 guard run --name files -- \
-      bash -c 'head -c 400m /dev/zero >"$1"; for _ in 1 2 3; do cat "$1" >/dev/null; done' _ "$file" 2>"$tmp/said"
+      bash -c 'dd if=/dev/zero of="$1" bs=8M count=50 oflag=dsync status=none; for _ in 1 2 3; do cat "$1" >/dev/null; done' _ "$file" 2>"$tmp/said"
     expect "files read and written do not count as memory it needs" 0 $?
     rm -f "$file"
     BRAGNAN_GUARD_MEMORY_MB=100 guard run --name greedy -- bash -c 'head -c 300m /dev/zero | tail >/dev/null' 2>"$tmp/said"

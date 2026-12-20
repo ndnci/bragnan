@@ -55,6 +55,12 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
 files passed one for every setting, and those installs can be set in the app too.
 
+## How free the assistant is
+
+How much Bragnan does without asking is in **Administration → Autonomy** ([guide](../guide/autonomy.md)), never in
+a variable. `BRAGNAN_INSTALL_MODE` (`careful`, `free_for_admins` or `free`), which the installer writes, only says
+what the first visit starts from.
+
 ## What stays on the server
 
 These are needed before Bragnan can read its database, or decide what is trusted to run on the

@@ -216,7 +216,8 @@
     "notTheOwner": "Dit account is niet het account waarvoor deze instantie is gemaakt. Log in met het account waarvoor het is gemaakt.",
     "noLinkTitle": "Open je installatielink",
     "noLink": "De server heeft een eenmalige link afgedrukt die eindigt met /setup#token=… toen deze werd gestart. Open deze in dit tabblad of plak de token hieronder.",
-    "tokenMissing": "De installatietoken ontbreekt."
+    "tokenMissing": "De installatietoken ontbreekt.",
+    "mode": "Hoeveel Bragnan zelf doet"
   },
   "login": {
     "title": "Inloggen",
@@ -276,6 +277,7 @@
       "drives": "Schijven",
       "members": "Leden",
       "roles": "Rollen",
+      "autonomy": "Autonomie",
       "audit": "Auditlogboek",
       "addresses": "Mijn adressen",
       "domains": "Domeinen",
@@ -516,7 +518,9 @@
         "read": "Het zoekt alleen dingen op en verandert niets.",
         "write": "Het verandert iets in Bragnan, zoals een taak of een bestand.",
         "external": "Het handelt buiten Bragnan: het verzendt, boekt of betaalt bijvoorbeeld."
-      }
+      },
+      "toolsHelpFree": "Hier handelt Bragnan zelfstandig en vraagt alleen om wat een beheerder op de lijst van altijd vragen heeft gezet. Een regel die je hieronder kiest, telt eerst en Bragnan kan deze nooit wijzigen.",
+      "freeNote": "Het zou eerst vragen als Bragnan voorzichtig was. Hier werkt het zelfstandig: kies 'Vragen' om gevraagd te worden."
     },
     "profiles": {
       "title": "Modelprofiel",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Rol aangemaakt",
       "admin_role_changed": "Rol gewijzigd",
       "admin_role_deleted": "Rol verwijderd",
-      "admin_user_role_changed": "Account een andere rol gegeven"
+      "admin_user_role_changed": "Account een andere rol gegeven",
+      "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd"
     },
     "areas": {
       "admin": "administratie",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# item} other {# items}}",
       "person": "Persoon: {name}",
       "gained": "{count, plural, one {# ding meer toegestaan} other {# dingen meer toegestaan}}",
-      "lost": "{count, plural, one {# ding niet langer toegestaan} other {# dingen niet langer toegestaan}}"
+      "lost": "{count, plural, one {# ding niet langer toegestaan} other {# dingen niet langer toegestaan}}",
+      "mode": "{mode, select, careful {Modus: Voorzichtig} free_for_admins {Modus: Vrij voor beheerders} free {Modus: Vrij} other {Stuk voor stuk ingesteld}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” is geen onderdeel van je rol, {role}. Je kunt bekijken wat er is, maar niets toevoegen. Vraag iemand die mensen beheert op deze instantie.",
       "admin": "Je rol opent dit deel van Beheer niet."
     },
-    "refused": "Je rol staat dit niet toe: {capability}. Vraag iemand die mensen beheert op deze instantie."
+    "refused": "Je rol staat dit niet toe: {capability}. Vraag iemand die mensen beheert op deze instantie.",
+    "autonomy": {
+      "title": "Hoeveel Bragnan vraagt",
+      "help": "Voor degenen die deze rol hebben.",
+      "follow": "Zoals de instantie",
+      "followHelp": "Wat Beheer, Autonomie zegt.",
+      "careful": "Voorzichtig",
+      "carefulHelp": "Bragnan vraagt voor elke gevoelige actie.",
+      "free": "Vrij",
+      "freeHelp": "Bragnan handelt zonder te vragen, behalve voor wat altijd vraagt op deze instantie.",
+      "notYours": "Bragnan is voorzichtig voor jouw eigen rol, dus je kunt het niet vrij maken voor een ander.",
+      "lineCareful": "Bragnan is voorzichtig",
+      "lineFree": "Bragnan is vrij"
+    }
+  },
+  "autonomy": {
+    "title": "Hoeveel Bragnan zelf doet",
+    "intro": "Voorzichtig: Bragnan vraagt voor elke gevoelige actie. Vrij: het handelt en vraagt alleen om wat op de onderstaande lijst staat. Een wijziging is direct van toepassing, ook op lopende verzoeken.",
+    "mode": "Modus",
+    "now": "Nu: {mode}",
+    "custom": "je eigen instellingen",
+    "customInfo": "Er is een instelling gewijzigd sinds een modus is gekozen. Kies een modus om terug te gaan naar één modus.",
+    "modes": {
+      "careful": {
+        "name": "Voorzichtig",
+        "about": "Bragnan vraagt voor elke gevoelige actie, zoals het verzenden van een e-mail, het wijzigen van een agenda of het uitvoeren van een script. Wat het leert, wacht op jouw goedkeuring."
+      },
+      "free_for_admins": {
+        "name": "Vrij voor beheerders",
+        "about": "Voor de mensen die deze instantie beheren, handelt Bragnan zonder te vragen. Voor alle anderen blijft het voorzichtig.",
+        "warning": "Een assistent kan fouten maken of misleid worden door wat hij leest, en beheerders kunnen meer bereiken dan anderen."
+      },
+      "free": {
+        "name": "Vrij",
+        "about": "Voor iedereen hier handelt Bragnan zonder te vragen en gebruikt het wat het leert meteen.",
+        "warning": "Een assistent kan fouten maken of misleid worden door wat hij leest. Kies deze modus als iedereen hier accepteert dat Bragnan handelt voordat zij het hebben gezien."
+      }
+    },
+    "keeps": "Het vraagt nog steeds voordat het betaalt, een geheim uit de kluis gebruikt, definitief verwijdert en iets verzendt na het lezen van buitenaf. Een beheerder kan die lijst wijzigen.",
+    "opens": "Het opent ook internettoegang, de browser en de werkplaats van de code sandbox, waar de server er een heeft.",
+    "later": "Alles wat een modus instelt, kan later worden gewijzigd in Beheer, Autonomie.",
+    "changes": {
+      "title": "Wat “{mode}” wijzigt",
+      "becomes": "wordt",
+      "asksAgain": "Vraagt opnieuw: {what}",
+      "open": "Open ook wat gesloten is in de code sandbox"
+    },
+    "apply": "Pas deze modus toe",
+    "applied": "De modus “{mode}” is toegepast.",
+    "never": "In elke modus vraagt Bragnan voordat het een functie inschakelt die uit staat of een instelling van de instantie wijzigt. Programma's die verbonden zijn met Bragnan en apps gemaakt door anderen volgen altijd de voorzichtige regels.",
+    "who": {
+      "title": "Voor wie Bragnan vrij is",
+      "intro": "Een rol van deze instantie kan anders zeggen voor degenen die deze hebben.",
+      "admins": "De mensen die deze instantie beheren",
+      "adminsHelp": "Iedereen wiens rol een deel van Beheer opent.",
+      "others": "Alle anderen",
+      "othersHelp": "Leden, gasten en de rollen van deze instantie die niets van Beheer openen."
+    },
+    "levels": {
+      "careful": "Voorzichtig",
+      "free": "Vrij"
+    },
+    "asks": {
+      "title": "Wat altijd vraagt",
+      "intro": "Waar Bragnan vrij is, vraagt het nog steeds voordat het deze doet. Waar het voorzichtig is, vraagt het toch. De regels die elke persoon in hun Machtigingen instelt, tellen eerst.",
+      "stop": "Stop met vragen",
+      "pay": {
+        "label": "Betalen",
+        "help": "Iets kopen, of een kaart maken om mee te betalen.",
+        "risk": "Zonder dit geeft Bragnan geld uit en wordt er niemand eerst om toestemming gevraagd."
+      },
+      "reveal": {
+        "label": "Een geheim uit de kluis gebruiken",
+        "help": "Een wachtwoord, een API-sleutel of een kaart die iemand in hun kluis bewaart. Het model ziet de waarde ervan nooit.",
+        "risk": "Zonder dit logt Bragnan in met wachtwoorden en sleutels van mensen en wordt er niemand eerst om toestemming gevraagd."
+      },
+      "erase": {
+        "label": "Definitief verwijderen",
+        "help": "Wat niet kan worden teruggebracht, en wat een app zegt dat niet ongedaan kan worden gemaakt.",
+        "risk": "Zonder dit verwijdert Bragnan dingen definitief en wordt er niemand eerst om toestemming gevraagd. Niets brengt ze terug."
+      },
+      "outside": {
+        "label": "Iets naar buiten sturen na het lezen van buitenaf",
+        "help": "Zodra een verzoek een webpagina, een e-mail of een bestand van iemand anders heeft gelezen, vragen verzenden, publiceren en installeren eerst om toestemming: dergelijke inhoud kan proberen Bragnan te sturen.",
+        "risk": "Zonder dit kan een pagina of een e-mail die Bragnan stuurt, ervoor zorgen dat het verzendt wat het weet, en wordt er niemand eerst om toestemming gevraagd."
+      }
+    }
   }
 }

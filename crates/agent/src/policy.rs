@@ -5,7 +5,9 @@
 //! - What the person's role does not allow is refused, whatever their rules say (ADR-0096).
 //! - A user rule for the tool wins: `deny` blocks, `ask` always asks, `allow` runs without asking
 //!   (except `critical` tools, which ask every time whatever the rules say).
-//! - Without a rule: `low` risk runs, `sensitive` and `critical` ask.
+//! - Without a rule: `low` risk runs, `sensitive` and `critical` ask, unless the instance or the role
+//!   of the person leaves the assistant free (ADR-0097): everything then runs, except what stays on the
+//!   list of what always asks.
 //! - Once the request has read outside content (a web page, an email, another service's answer,
 //!   an attached file), an outgoing (`external`) call asks even when a rule or the risk would let
 //!   it run, unless it stays on a site the request already opened (ADR-0039).
@@ -21,6 +23,7 @@ use serde_json::json;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::autonomy::{Autonomy, Stake};
 use crate::events;
 use crate::protocol::EventType;
 use crate::tools::{Risk, ToolDef, needs};
@@ -131,8 +134,21 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
     .map_err(db_err)
 }
 
-/// Decides whether `def` may run now for the scoped user.
+/// Decides whether `def` may run now for the scoped user, asked by something else than the
+/// assistant: another program through the MCP endpoint, or the interface of an app. What the
+/// assistant is free to do is not theirs: the careful rules apply (ADR-0097).
 pub async fn decide(tx: &mut Tx, scope: Scope, def: &ToolDef) -> Result<Decision, Error> {
+    decide_call(tx, scope, def, None, &Autonomy::CAREFUL).await
+}
+
+/// Decides whether the assistant may make a call of `def`, which puts `stake` at stake.
+pub async fn decide_call(
+    tx: &mut Tx,
+    scope: Scope,
+    def: &ToolDef,
+    stake: Option<Stake>,
+    autonomy: &Autonomy,
+) -> Result<Decision, Error> {
     if let Some(reason) = halted(tx, scope).await? {
         return Ok(Decision::Deny(reason.into()));
     }
@@ -148,20 +164,24 @@ pub async fn decide(tx: &mut Tx, scope: Scope, def: &ToolDef) -> Result<Decision
             c.as_str()
         )));
     }
-    Ok(effective(active_rule(tx, def.name).await?, def))
+    Ok(effective(active_rule(tx, def.name).await?, def, stake, autonomy))
 }
 
 /// What happens to a call of `def` under the user's rule (ignoring kill switches).
-pub fn effective(rule: Option<Rule>, def: &ToolDef) -> Decision {
+pub fn effective(rule: Option<Rule>, def: &ToolDef, stake: Option<Stake>, autonomy: &Autonomy) -> Decision {
     if def.internal {
         return Decision::Allow;
     }
+    // Where the assistant is free, what would ask by itself runs, unless it is on the list.
+    let free = autonomy.free && !stake.is_some_and(|s| autonomy.asks(s));
     match (rule, def.risk) {
         (Some(Rule::Deny), _) => Decision::Deny(format!(
             "You blocked “{}” in My Bragnan → Permissions.",
             def.title
         )),
-        (Some(Rule::Ask), _) | (_, Risk::Critical) => Decision::Ask,
+        (Some(Rule::Ask), _) => Decision::Ask,
+        _ if free => Decision::Allow,
+        (_, Risk::Critical) => Decision::Ask,
         (Some(Rule::Allow), _) | (None, Risk::Low) => Decision::Allow,
         (None, Risk::Sensitive) => Decision::Ask,
     }
@@ -377,27 +397,78 @@ mod tests {
         }
     }
 
+    fn careful(rule: Option<Rule>, def: &ToolDef) -> Decision {
+        effective(rule, def, None, &Autonomy::CAREFUL)
+    }
+
     #[test]
-    fn defaults_follow_risk_and_critical_always_asks() {
-        assert_eq!(effective(None, &def(Risk::Low, false)), Decision::Allow);
-        assert_eq!(effective(None, &def(Risk::Sensitive, false)), Decision::Ask);
-        assert_eq!(effective(None, &def(Risk::Critical, false)), Decision::Ask);
+    fn a_free_assistant_asks_only_for_the_list_and_for_the_persons_own_rules() {
+        let free = Autonomy {
+            free: true,
+            ..Autonomy::CAREFUL
+        };
+        let critical = def(Risk::Critical, false);
+        assert_eq!(effective(None, &critical, None, &free), Decision::Allow);
+        for stake in [Stake::Pay, Stake::Reveal, Stake::Erase, Stake::Person] {
+            assert_eq!(effective(None, &critical, Some(stake), &free), Decision::Ask);
+            // The list counts only where the assistant is free.
+            assert_eq!(
+                effective(None, &critical, Some(stake), &Autonomy::CAREFUL),
+                Decision::Ask
+            );
+        }
+        // An administrator took payments off the list; nothing takes the assistant's powers off it.
+        let pays = Autonomy {
+            ask_pay: false,
+            ..free
+        };
         assert_eq!(
-            effective(Some(Rule::Allow), &def(Risk::Sensitive, false)),
+            effective(None, &critical, Some(Stake::Pay), &pays),
             Decision::Allow
         );
         assert_eq!(
-            effective(Some(Rule::Allow), &def(Risk::Critical, false)),
+            effective(None, &critical, Some(Stake::Person), &pays),
             Decision::Ask
         );
-        assert_eq!(effective(Some(Rule::Ask), &def(Risk::Low, false)), Decision::Ask);
+        // What the person decided is stricter, and wins.
+        assert_eq!(
+            effective(Some(Rule::Ask), &def(Risk::Low, false), None, &free),
+            Decision::Ask
+        );
         assert!(matches!(
-            effective(Some(Rule::Deny), &def(Risk::Low, false)),
+            effective(Some(Rule::Deny), &critical, None, &free),
             Decision::Deny(_)
         ));
+        // What they allowed keeps running, even on the list.
         assert_eq!(
-            effective(Some(Rule::Deny), &def(Risk::Low, true)),
+            effective(
+                Some(Rule::Allow),
+                &def(Risk::Sensitive, false),
+                Some(Stake::Reveal),
+                &free
+            ),
             Decision::Allow
         );
+    }
+
+    #[test]
+    fn defaults_follow_risk_and_critical_always_asks() {
+        assert_eq!(careful(None, &def(Risk::Low, false)), Decision::Allow);
+        assert_eq!(careful(None, &def(Risk::Sensitive, false)), Decision::Ask);
+        assert_eq!(careful(None, &def(Risk::Critical, false)), Decision::Ask);
+        assert_eq!(
+            careful(Some(Rule::Allow), &def(Risk::Sensitive, false)),
+            Decision::Allow
+        );
+        assert_eq!(
+            careful(Some(Rule::Allow), &def(Risk::Critical, false)),
+            Decision::Ask
+        );
+        assert_eq!(careful(Some(Rule::Ask), &def(Risk::Low, false)), Decision::Ask);
+        assert!(matches!(
+            careful(Some(Rule::Deny), &def(Risk::Low, false)),
+            Decision::Deny(_)
+        ));
+        assert_eq!(careful(Some(Rule::Deny), &def(Risk::Low, true)), Decision::Allow);
     }
 }

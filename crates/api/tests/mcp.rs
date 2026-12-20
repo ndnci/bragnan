@@ -334,6 +334,16 @@ async fn bragnan_serves_its_tools_over_mcp() {
     let (_, _, v) = call(&i.app, rpc(&full, 9, "nope", json!({}))).await;
     assert_eq!(v["error"]["code"], -32601);
 
+    // An instance where the assistant is free changes nothing for other programs (ADR-0097).
+    let (s, _, v) = call(
+        &i.app,
+        i.web("PUT", "/api/v1/admin/autonomy/mode", json!({"mode": "free"})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let (_, _, v) = call(&i.app, rpc(&full, 11, "tools/list", json!({}))).await;
+    assert_eq!(names(&v), full_tools);
+
     // The kill switch hides everything.
     let (s, _, _) = call(
         &i.app,

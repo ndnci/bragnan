@@ -6,7 +6,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell } from "@/components/AuthShell";
+import { ModePicker } from "@/components/ModePicker";
 import { api, useOidcStatus, useSetupStatus } from "@/lib/api";
+import type { AutonomyMode } from "@/lib/autonomy";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setupLink } from "@/lib/setupLink";
@@ -26,6 +28,7 @@ export default function SetupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [picked, setPicked] = useState<AutonomyMode | null>(null);
   const locale = useLocale();
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
@@ -63,6 +66,8 @@ export default function SetupPage() {
   }
 
   const errs = fieldErrors(error, t);
+  // What the installer was told, until another mode is chosen here.
+  const mode = picked ?? status.data?.install_mode ?? "careful";
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -80,6 +85,7 @@ export default function SetupPage() {
             display_name: displayName,
             locale,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+            mode,
           },
         }),
       );
@@ -152,6 +158,11 @@ export default function SetupPage() {
           required
           autoComplete="new-password"
         />
+        <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+          <legend className="mb-1 p-0 text-sm font-semibold">{t("setup.mode")}</legend>
+          <ModePicker value={mode} onChange={setPicked} stacked opensFeatures />
+          <p className="m-0 text-xs text-muted">{t("autonomy.later")}</p>
+        </fieldset>
         <Button type="submit" loading={pending} mt="xs">
           {t("setup.submit")}
         </Button>

@@ -20,6 +20,16 @@ its Conventional Commits.
   away from coming back. Each skill says how many requests followed it and how many finished well.
 - **Past conversations are found by meaning too**, not only by the exact words.
 
+### How free it is
+- **Three modes**: careful (it asks before every sensitive action, as before), free for administrators, or free
+  for everyone. Choose in the installer (`--mode`) or on the first visit; change everything later in
+  Administration → Autonomy, which says what a mode would change before you apply it.
+- **What always asks**, even where it is free: paying, using a secret of the vault, deleting for good, and
+  sending something out after reading a page or an email. An administrator can take each one off, after reading
+  what it risks.
+- A role can be more careful or freer than the instance, and the rules you set in Permissions always
+  come first. Existing instances stay careful.
+
 ### People
 - **Roles**: each person has one, which says what they may do, what they may use and how much they may spend.
   Six come with Bragnan (owner, administrator, manager, member, restricted member, guest) and never change;
@@ -42,6 +52,7 @@ its Conventional Commits.
   from one hour to one week) and stay in your recent requests. On a phone, they open from a pill above the
   message box.
 - New topics get a short title of their own instead of the first words of your question.
+- Answering no to a question with Escape closes the question alone, not the window behind it.
 
 ## 0.4.0 — 2026-12-20
 

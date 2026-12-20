@@ -4,6 +4,7 @@
 use std::time::Duration;
 
 use axum::{Router, body::Body, http::HeaderMap, response::Response, routing::post};
+use bragnan_agent::autonomy::{self, Settings};
 use bragnan_agent::executor::execute;
 use bragnan_agent::providers::{self, NewProvider, ProviderUpdate};
 use bragnan_agent::runs::{self, RunJob};
@@ -1060,6 +1061,8 @@ use std::sync::Arc;
 struct Probe {
     def: ToolDef,
     outside: bool,
+    /// Its calls stay on a site the request opened.
+    on_site: bool,
 }
 
 impl Tool for Probe {
@@ -1080,6 +1083,10 @@ impl Tool for Probe {
     fn outside_content(&self) -> bool {
         self.outside
     }
+
+    fn stays_on_site<'a>(&'a self, _: &'a ToolCtx, _: &'a serde_json::Value) -> BoxFuture<'a, bool> {
+        Box::pin(async { self.on_site })
+    }
 }
 
 fn probe(name: &'static str, effect: Effect, risk: Risk, outside: bool) -> Arc<dyn Tool> {
@@ -1096,6 +1103,7 @@ fn probe(name: &'static str, effect: Effect, risk: Risk, outside: bool) -> Arc<d
             core: true,
         },
         outside,
+        on_site: false,
     })
 }
 
@@ -1159,6 +1167,111 @@ async fn outside_content_makes_outgoing_actions_ask() {
     let steps = tool_steps(&db, run.id).await;
     assert_eq!(steps.len(), 2, "{steps:?}");
     assert!(steps.iter().all(|(_, s)| s == "succeeded"), "{steps:?}");
+}
+
+fn post_def(name: &'static str) -> ToolDef {
+    probe(name, Effect::External, Risk::Sensitive, false)
+        .def()
+        .clone()
+}
+
+/// Where the assistant is free (ADR-0097), it acts without asking, except for what stays on the list.
+#[tokio::test]
+async fn a_free_assistant_acts_and_asks_for_what_stays_on_the_list() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let mut tools = Registry::builtin();
+    for t in [
+        probe("feed", Effect::Read, Risk::Low, true),
+        probe("post", Effect::External, Risk::Sensitive, false),
+        probe("wipe", Effect::Write, Risk::Critical, false),
+    ] {
+        tools.register(t).unwrap();
+    }
+    // Stands for attaching a file on a page the request opened, then for a click on it.
+    for (risk, name) in [(Risk::Critical, "addresses_send"), (Risk::Sensitive, "click")] {
+        let mut def = post_def(name);
+        def.risk = risk;
+        tools
+            .register(Arc::new(Probe {
+                def,
+                outside: false,
+                on_site: true,
+            }))
+            .unwrap();
+    }
+    let set = async |to: Settings| {
+        let mut tx = db.scoped(ada).await.unwrap();
+        autonomy::save(&mut tx, ada, to).await.unwrap();
+        tx.commit().await.unwrap();
+    };
+    let ends = async |text: &str| {
+        let job = run_job(&db, ada, text).await;
+        run_with(&db, &tools, &job).await;
+        let status = run_state(&db, ada, job.run_id).await.status;
+        if status == "succeeded" {
+            let steps = tool_steps(&db, job.run_id).await;
+            assert_eq!(steps.len(), text.matches("[[").count(), "{steps:?}");
+            assert!(steps.iter().all(|(_, s)| s == "succeeded"), "{steps:?}");
+        }
+        // The request that waits is closed, so that the one after it runs.
+        sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1 AND status = 'waiting_user'")
+            .bind(job.run_id)
+            .execute(db.system())
+            .await
+            .unwrap();
+        // An unanswered message is said again with the one after it.
+        sqlx::query("DELETE FROM messages")
+            .execute(db.system())
+            .await
+            .unwrap();
+        status
+    };
+    assert_eq!(ends("[[tool:post {}]]").await, "waiting_user");
+
+    let free = autonomy::Mode::FreeForAdmins.settings();
+    set(free).await;
+    assert_eq!(ends("[[tool:post {}]]").await, "succeeded");
+    // A tool that asks every time and that nobody sorted counts as deleting for good.
+    assert_eq!(ends("[[tool:wipe {}]]").await, "waiting_user");
+    // Nothing leaves a request that has read something from outside.
+    assert_eq!(ends("[[tool:feed {}]] [[tool:post {}]]").await, "waiting_user");
+
+    // A click on the page it opened goes through, a file handed to that page does not.
+    assert_eq!(ends("[[tool:feed {}]] [[tool:click {}]]").await, "succeeded");
+    assert_eq!(ends("[[tool:addresses_send {}]]").await, "succeeded");
+    assert_eq!(
+        ends("[[tool:feed {}]] [[tool:addresses_send {}]]").await,
+        "waiting_user"
+    );
+
+    // An administrator shortens the list.
+    set(Settings {
+        ask_erase: false,
+        ..free
+    })
+    .await;
+    assert_eq!(ends("[[tool:wipe {}]]").await, "succeeded");
+    assert_eq!(ends("[[tool:feed {}]] [[tool:wipe {}]]").await, "waiting_user");
+    set(Settings {
+        ask_erase: false,
+        ask_outside: false,
+        ..free
+    })
+    .await;
+    assert_eq!(
+        ends("[[tool:feed {}]] [[tool:post {}]] [[tool:wipe {}]]").await,
+        "succeeded"
+    );
+
+    // The person's own rule is stricter, and wins.
+    let post = tools.get("post").unwrap().def().clone();
+    let mut tx = db.scoped(ada).await.unwrap();
+    policy::set(&mut tx, ada, &post, Rule::Ask, Origin::User, None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(ends("[[tool:post {}]]").await, "waiting_user");
 }
 
 // ── Calls riskier than their tool (ADR-0052) ─────────────────────────────────

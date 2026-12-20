@@ -127,6 +127,7 @@ domcontentloaded
 dotenvy
 DPEHPK
 dropboxapi
+dsync
 dtend
 dtstamp
 DTSTART

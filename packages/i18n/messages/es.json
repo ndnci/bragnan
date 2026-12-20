@@ -216,7 +216,8 @@
     "notTheOwner": "Esta cuenta no es aquella para la que se creó esta instancia. Inicia sesión con la cuenta para la que se creó.",
     "noLinkTitle": "Abre tu enlace de instalación",
     "noLink": "Al arrancar, el servidor mostró un enlace de un solo uso que termina en /setup#token=… Ábrelo en esta pestaña o pega su token abajo.",
-    "tokenMissing": "Falta el token de instalación."
+    "tokenMissing": "Falta el token de instalación.",
+    "mode": "Cuánto hace Bragnan por sí mismo"
   },
   "login": {
     "title": "Iniciar sesión",
@@ -276,6 +277,7 @@
       "drives": "Unidades",
       "members": "Miembros",
       "roles": "Roles",
+      "autonomy": "Autonomía",
       "audit": "Registro de auditoría",
       "addresses": "Mis direcciones",
       "domains": "Dominios",
@@ -516,7 +518,9 @@
         "read": "Solo consulta, sin cambiar nada.",
         "write": "Cambia algo dentro de Bragnan, como una tarea o un archivo.",
         "external": "Actúa fuera de Bragnan: por ejemplo, envía, reserva o paga."
-      }
+      },
+      "toolsHelpFree": "Aquí Bragnan actúa por su cuenta, y solo pregunta por lo que un administrador mantuvo en la lista de lo que siempre pregunta. Una regla que elijas a continuación cuenta primero, y Bragnan nunca puede cambiarla.",
+      "freeNote": "Preguntaría primero si Bragnan fuera cuidadoso. Aquí funciona por su cuenta: elige 'Preguntar' para que te pregunten."
     },
     "profiles": {
       "title": "Perfil de modelos",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Rol creado",
       "admin_role_changed": "Rol cambiado",
       "admin_role_deleted": "Rol eliminado",
-      "admin_user_role_changed": "Se le dio otro rol a una cuenta"
+      "admin_user_role_changed": "Se le dio otro rol a una cuenta",
+      "admin_autonomy_changed": "Cambió cuánto hace Bragnan sin preguntar"
     },
     "areas": {
       "admin": "la administración",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# elemento} other {# elementos}}",
       "person": "Persona: {name}",
       "gained": "{count, plural, one {# cosa más permitida} other {# cosas más permitidas}}",
-      "lost": "{count, plural, one {# cosa ya no permitida} other {# cosas ya no permitidas}}"
+      "lost": "{count, plural, one {# cosa ya no permitida} other {# cosas ya no permitidas}}",
+      "mode": "{mode, select, careful {Modo: Cuidadoso} free_for_admins {Modo: Libre para administradores} free {Modo: Libre} other {Establecer uno por uno}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” no es parte de tu rol, {role}. Puedes ver lo que hay aquí, pero no agregar nada. Pregunta a alguien que gestione personas en esta instancia.",
       "admin": "Tu rol no abre esta parte de Administración."
     },
-    "refused": "Tu rol no permite esto: {capability}. Pregunta a alguien que gestione personas en esta instancia."
+    "refused": "Tu rol no permite esto: {capability}. Pregunta a alguien que gestione personas en esta instancia.",
+    "autonomy": {
+      "title": "Cuánto pregunta Bragnan",
+      "help": "Para aquellos que tienen este rol.",
+      "follow": "Como la instancia",
+      "followHelp": "Lo que dice Administración, Autonomía.",
+      "careful": "Cuidadoso",
+      "carefulHelp": "Bragnan pregunta antes de cada acción sensible.",
+      "free": "Libre",
+      "freeHelp": "Bragnan actúa sin preguntar, excepto por lo que siempre pregunta en esta instancia.",
+      "notYours": "Bragnan es cuidadoso para tu propio rol, por lo que no puedes hacerlo libre para otro.",
+      "lineCareful": "Bragnan es cuidadoso",
+      "lineFree": "Bragnan es libre"
+    }
+  },
+  "autonomy": {
+    "title": "Cuánto hace Bragnan por sí mismo",
+    "intro": "Cuidadoso, Bragnan pregunta antes de cada acción sensible. Libre, actúa y solo pregunta por lo que está en la lista a continuación. Un cambio se aplica de inmediato, también a las solicitudes en curso.",
+    "mode": "Modo",
+    "now": "Ahora: {mode}",
+    "custom": "tus propios ajustes",
+    "customInfo": "Se cambió un ajuste desde que se eligió un modo. Elige un modo para volver a uno.",
+    "modes": {
+      "careful": {
+        "name": "Cuidadoso",
+        "about": "Bragnan pregunta antes de cada acción sensible, como enviar un correo electrónico, cambiar un calendario o ejecutar un script. Lo que aprende espera tu aprobación."
+      },
+      "free_for_admins": {
+        "name": "Libre para administradores",
+        "about": "Para las personas que administran esta instancia, Bragnan actúa sin preguntar. Para los demás, se mantiene cuidadoso.",
+        "warning": "Un asistente puede equivocarse o ser engañado por lo que lee, y los administradores pueden acceder a más que los demás."
+      },
+      "free": {
+        "name": "Libre",
+        "about": "Para todos aquí, Bragnan actúa sin preguntar y usa lo que aprende de inmediato.",
+        "warning": "Un asistente puede equivocarse o ser engañado por lo que lee. Elige este modo si todos aquí aceptan que Bragnan actúe antes de que ellos hayan revisado."
+      }
+    },
+    "keeps": "Todavía pregunta antes de pagar, usar un secreto de la bóveda, eliminar permanentemente y enviar algo después de leer desde fuera. Un administrador puede cambiar esa lista.",
+    "opens": "También abre el acceso a internet, el navegador y el taller del sandbox de código, donde el servidor lo tenga.",
+    "later": "Todo lo que establece un modo se puede cambiar más tarde en Administración, Autonomía.",
+    "changes": {
+      "title": "Lo que cambia “{mode}”",
+      "becomes": "se convierte en",
+      "asksAgain": "Vuelve a preguntar: {what}",
+      "open": "También abre lo que está cerrado en el sandbox de código"
+    },
+    "apply": "Aplicar este modo",
+    "applied": "El modo “{mode}” se ha aplicado.",
+    "never": "En todos los modos, Bragnan pregunta antes de activar una función que está desactivada o cambiar un ajuste de la instancia. Los programas conectados a Bragnan y las aplicaciones creadas por otros siempre siguen las reglas cuidadosas.",
+    "who": {
+      "title": "Para quién es libre Bragnan",
+      "intro": "Un rol de esta instancia puede decir lo contrario para aquellos que lo tienen.",
+      "admins": "Las personas que administran esta instancia",
+      "adminsHelp": "Todos aquellos cuyo rol abre una parte de Administración.",
+      "others": "Todos los demás",
+      "othersHelp": "Miembros, invitados y los roles de esta instancia que no abren nada de Administración."
+    },
+    "levels": {
+      "careful": "Cuidadoso",
+      "free": "Libre"
+    },
+    "asks": {
+      "title": "Lo que siempre pregunta",
+      "intro": "Donde Bragnan es libre, aún pregunta antes de estos. Donde es cuidadoso, pregunta de todas formas. Las reglas que cada persona establece en sus Permisos cuentan primero.",
+      "stop": "Dejar de preguntar",
+      "pay": {
+        "label": "Pagando",
+        "help": "Comprar algo, o hacer una tarjeta para comprar con ella.",
+        "risk": "Sin esto, Bragnan gasta dinero y no se le pregunta a nadie primero."
+      },
+      "reveal": {
+        "label": "Usando un secreto de la bóveda",
+        "help": "Una contraseña, una clave API o una tarjeta que alguien guarda en su bóveda. El modelo nunca ve su valor.",
+        "risk": "Sin esto, Bragnan inicia sesión con las contraseñas y claves de las personas y no se le pregunta a nadie primero."
+      },
+      "erase": {
+        "label": "Borrando para siempre",
+        "help": "Lo que no se puede recuperar, y lo que una aplicación dice que no se puede deshacer.",
+        "risk": "Sin esto, Bragnan borra cosas para siempre y no se le pregunta a nadie primero. Nada las trae de vuelta."
+      },
+      "outside": {
+        "label": "Enviando algo después de leer desde fuera",
+        "help": "Una vez que una solicitud ha leído una página web, un correo electrónico o un archivo de otra persona, enviar, publicar e instalar preguntan primero: dicho contenido puede intentar manipular a Bragnan.",
+        "risk": "Sin esto, una página o un correo electrónico que manipula a Bragnan puede hacer que envíe lo que sabe, y no se le pregunta a nadie primero."
+      }
+    }
   }
 }

@@ -8,6 +8,7 @@ pub mod app_store;
 pub mod apps;
 pub mod auth;
 pub mod automations;
+pub mod autonomy;
 pub mod avatars;
 pub mod billing;
 pub mod board;

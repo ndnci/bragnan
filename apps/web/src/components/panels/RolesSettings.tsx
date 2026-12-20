@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Alert, Button, NumberInput, Progress, Switch, Textarea, TextInput } from "@mantine/core";
+import { Alert, Button, NumberInput, Progress, Radio, Switch, Textarea, TextInput } from "@mantine/core";
 import {
   IconCheck,
   IconCopy,
@@ -186,7 +186,10 @@ function Row({
           <Fact icon={IconUsers} info={t("people", { count: r.people })}>
             {r.people}
           </Fact>
-          {lines.join(" · ")}
+          {[
+            ...(r.autonomy ? [t(r.autonomy === "free" ? "autonomy.lineFree" : "autonomy.lineCareful")] : []),
+            ...lines,
+          ].join(" · ")}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -269,6 +272,11 @@ function RoleForm({
   const [period, setPeriod] = useState<string>(start?.limit_period ?? "month");
   const [amount, setAmount] = useState(() => money(start?.limit_micros));
   const [request, setRequest] = useState(() => money(start?.run_micros));
+  // A copy is never freer than its writer may make it.
+  const mayFree = can(me, "features") || !!me?.free;
+  const [autonomy, setAutonomy] = useState<string>(() =>
+    start?.autonomy === "free" && !role && !mayFree ? "" : (start?.autonomy ?? ""),
+  );
   const [atOnce, setAtOnce] = useState<string | number>(start?.runs_at_once ?? "");
   const errs = fieldErrors(save.error, tc);
 
@@ -293,6 +301,7 @@ function RoleForm({
           limit_period: period,
           run_micros: request === "" ? null : toMicros(request),
           runs_at_once: atOnce === "" ? null : Number(atOnce),
+          autonomy: autonomy || null,
         },
       },
       {
@@ -377,6 +386,28 @@ function RoleForm({
       )}
       {group("use", USE)}
       {group("administration", ADMINISTRATION)}
+      <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-xl border border-line p-3">
+        <legend className="px-1 text-[13px] font-semibold">{t("autonomy.title")}</legend>
+        <Radio.Group value={autonomy} onChange={setAutonomy} description={t("autonomy.help")}>
+          <div className="mt-2 flex flex-col gap-3">
+            {(["", "careful", "free"] as const).map((v) => {
+              const id = v || "follow";
+              const reason = v === "free" && !fixed && !mayFree ? t("autonomy.notYours") : null;
+              return (
+                <DisabledReason key={id} reason={reason} className="block">
+                  <Radio
+                    value={v}
+                    label={t(`autonomy.${id}`)}
+                    description={t(`autonomy.${id}Help`)}
+                    disabled={fixed || !!reason}
+                    data-reason-shown={fixed || undefined}
+                  />
+                </DisabledReason>
+              );
+            })}
+          </div>
+        </Radio.Group>
+      </fieldset>
       <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-xl border border-line p-3">
         <legend className="px-1 text-[13px] font-semibold">{t("limits")}</legend>
         <p className="m-0 text-xs text-muted">{t("limitsHelp")}</p>
@@ -482,6 +513,12 @@ export function MyRole() {
         {refused.length > 0 && (
           <List icon="no" title={t("mine.mayNot")}>
             {refused.map((c) => t(`capabilities.${c}.name`)).join(" · ")}
+          </List>
+        )}
+        {/* A recording of the demo made before this setting says nothing of it. */}
+        {role.free !== undefined && (
+          <List title={t("autonomy.title")}>
+            {t(role.free ? "autonomy.freeHelp" : "autonomy.carefulHelp")}
           </List>
         )}
         {lines.length > 0 && <List title={t("limits")}>{lines.join(" · ")}</List>}

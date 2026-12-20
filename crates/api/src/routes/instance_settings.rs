@@ -195,7 +195,7 @@ pub async fn get_all(
 }
 
 /// The unit, when it can be changed here.
-fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<&'static Unit, Error> {
+pub(super) fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<&'static Unit, Error> {
     let unit = bragnan_settings::catalog::unit(id).ok_or_else(Error::not_found)?;
     ctx.require(unit.capability())?;
     if state.environment.locks(unit.group) {
@@ -312,6 +312,26 @@ async fn change(
         super::updates::check_soon(&now).await?;
     }
     view(&now, ctx).await
+}
+
+/// The setting of what the assistant does with what it learns (ADR-0095).
+pub(super) const LEARNING: &str = "learning";
+
+/// Sets it for a mode (ADR-0097), and returns the state of the instance with it. Left alone when the
+/// server sets it, or when the role of the person does not cover it.
+pub(super) async fn set_learning(state: &AppState, ctx: &AuthContext, to: &str) -> Result<AppState, Error> {
+    let Ok(unit) = editable(state, ctx, LEARNING) else {
+        return Ok(state.clone());
+    };
+    if state.cfg.learning.as_str() != to {
+        let typed = [("value".to_owned(), Some(to.to_owned()))].into_iter().collect();
+        let values = bragnan_settings::read(unit, &typed, &stored(state).await?)?;
+        change(state, ctx, unit, Some(values)).await?;
+    }
+    Ok(state
+        .live
+        .upgrade()
+        .map_or_else(|| state.clone(), |live| live.state()))
 }
 
 /// Saves a setting once it is valid and the service it names accepted it. Errors name the field

@@ -195,7 +195,8 @@ More in [Health](docs/operations/health.md) and [Installing](docs/operations/ins
 ## Security and privacy
 
 Bragnan holds keys to your mail, your files and your money, so it is built defensively:
-deny-by-default tools, approvals for anything with an effect outside, row-level security, an
+deny-by-default tools, approvals for anything with an effect outside (unless an administrator
+[leaves the assistant free](docs/guide/autonomy.md)), row-level security, an
 egress guard against SSRF, envelope encryption for secrets, no Docker socket for the API or the
 worker, and a published [threat model](docs/security/threat-model.md). Please report
 vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).

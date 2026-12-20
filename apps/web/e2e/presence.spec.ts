@@ -108,6 +108,15 @@ test("first run: setup link creates the administrator", async () => {
   await page.reload();
   await expect(page).not.toHaveURL(/token=/); // fragment removed from the address bar
   await fillIn();
+  // How free the assistant is: careful unless the installer was told otherwise, with what each mode means.
+  const modes = page.getByTestId("mode-picker");
+  await expect(modes.getByRole("radio", { name: "Careful" })).toBeChecked();
+  await modes.getByText("Free", { exact: true }).click();
+  await expect(modes).toContainText("It still asks before paying");
+  await expect(modes.getByRole("alert")).toContainText("An assistant can be wrong");
+  await page.screenshot({ path: "e2e/.results/setup-mode.png", fullPage: true });
+  await modes.getByText("Careful", { exact: true }).click();
+  await expect(modes.getByRole("alert")).toHaveCount(0);
   await page.getByRole("button", { name: "Create my instance" }).click();
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 });
@@ -129,10 +138,14 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 4 · Models" })).toBeVisible();
+  // The mode chosen on the page before is in place, and can be changed here.
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 5 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByText("Now: Careful")).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 5 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -143,16 +156,16 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 16 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 17 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 16 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 17 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 16 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 17 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
-  for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 4 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
+  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 5 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -2654,6 +2667,60 @@ test("roles: one written from a provided one, given to somebody, who sees what i
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("autonomy: a mode says what it changes, then applies; what always asks is taken off with its warning", async () => {
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Autonomy" }).click();
+  const panel = page.getByRole("dialog");
+  await expect(panel.getByText("Now: Careful")).toBeVisible();
+
+  // Choosing shows what would change; nothing has yet.
+  await panel.getByTestId("mode-picker").getByText("Free for administrators", { exact: true }).click();
+  const changes = panel.getByRole("region", { name: "What “Free for administrators” changes" });
+  await expect(changes).toContainText("The people who run this instance");
+  await expect(panel.getByText("Now: Careful")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/autonomy-preview.png" });
+  // Where there is a code sandbox, the mode also offers to open what is closed in it. The stories
+  // after this one expect it closed, and going back to careful leaves it as it is.
+  const opens = changes.getByRole("checkbox", { name: /^Also open what is closed in the code sandbox/ });
+  if ((await opens.count()) > 0) await opens.uncheck();
+  await changes.getByRole("button", { name: "Apply this mode" }).click();
+  await expect(panel.getByText("Now: Free for administrators")).toBeVisible();
+  await expect(changes).toHaveCount(0);
+
+  // Taking something off the list asks first, and the warning stays.
+  const erase = panel.getByRole("switch", { name: "Deleting for good" });
+  await erase.click({ force: true });
+  const sure = page.getByRole("dialog", { name: "Are you sure?" });
+  await expect(sure).toContainText("Nothing brings them back.");
+  // Escape answers no, and closes the question alone.
+  await page.keyboard.press("Escape");
+  await expect(sure).toHaveCount(0);
+  await expect(erase).toBeChecked();
+  await erase.click({ force: true });
+  await sure.getByRole("button", { name: "Stop asking" }).click();
+  await expect(erase).not.toBeChecked();
+  await expect(panel.getByRole("alert").filter({ hasText: "Nothing brings them back." })).toBeVisible();
+  await expect(panel.getByText("Now: your own settings")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/autonomy.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // Permissions say it where each action is listed.
+  await page.goto("/account/permissions");
+  await expect(page.getByText("Here Bragnan acts on its own")).toBeVisible();
+  await expect(page.getByTestId("tool-delete_task")).toContainText("Now: runs on its own");
+
+  // Back to careful, as the stories after this one expect.
+  await page.goto("/admin/autonomy");
+  await page.getByTestId("mode-picker").getByText("Careful", { exact: true }).click();
+  await expect(page.getByText("Asks again: Deleting for good")).toBeVisible();
+  await page.getByRole("button", { name: "Apply this mode" }).click();
+  await expect(page.getByText("Now: Careful")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections, files, requests and memories; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");
@@ -4568,6 +4635,7 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Members",
     "Roles",
+    "Autonomy",
     "Instance",
     "Single sign-on",
     "Audit log",

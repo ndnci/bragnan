@@ -314,6 +314,21 @@ pub async fn managed_provider(cfg: &Config, db: &Db) {
     }
 }
 
+/// Sets the mode the installer was told, as the owner who was just created.
+pub async fn install_mode(cfg: &Config, db: &Db, session: &str) {
+    match bragnan_vault::Keyring::load(&cfg.master_key_file) {
+        Ok(ring) => {
+            let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(ring));
+            let state = bragnan_api::AppState::new(cfg.clone(), db.clone(), envelope);
+            bragnan_api::routes::autonomy::at_setup(&state, session, None).await;
+        }
+        Err(e) => eprintln!(
+            "The assistant asks before acting for now ({}): choose how free it is in Administration, Autonomy.",
+            e.message
+        ),
+    }
+}
+
 /// Runs the health center's instance checks. False when one of them is critical.
 pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
     let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
