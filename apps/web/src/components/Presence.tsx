@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
-import { useElementSize } from "@mantine/hooks";
+import { useElementSize, useMediaQuery } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -22,6 +22,7 @@ import {
   useSteerRun,
   modelChoiceKeys,
 } from "@/lib/api";
+import { useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
@@ -43,6 +44,10 @@ import { PanelHost } from "./panels/PanelHost";
 import { SubscriptionReturn } from "./panels/Subscriptions";
 import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
+import { CardNews } from "./requests/RequestCards";
+import { RequestPill } from "./requests/RequestPill";
+import { RequestRail } from "./requests/RequestRail";
+import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
@@ -107,6 +112,15 @@ export function Presence({ opening }: { opening?: string }) {
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
+  // The cards of the requests (ADR-0094), and the topic of the one on screen.
+  const wide = useMediaQuery("(min-width: 1240px)", true, { getInitialValueInEffect: false });
+  const news = useLiveCards(!!me.data);
+  const topic = useTopic(run?.id).data;
+  const card = run ? (topic?.context_id ?? topic?.requests[0]?.conversation_id ?? null) : null;
+  // Opened by its card: what is written next goes on with its topic, until the person leaves it.
+  const heldTopic = useUi((s) => s.heldTopic);
+  const holdTopic = useUi((s) => s.holdTopic);
+  const held = run && topic && heldTopic !== null && topic.context_id === heldTopic ? topic : null;
   const read = useSyncExternalStore(
     noopSubscribe,
     () => true,
@@ -181,6 +195,7 @@ export function Presence({ opening }: { opening?: string }) {
         new_topic: newTopic,
         attachments,
         conversation_id: newTopic ? undefined : run?.conversationId,
+        context_id: newTopic ? undefined : (held?.context_id ?? undefined),
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
       },
@@ -458,6 +473,17 @@ export function Presence({ opening }: { opening?: string }) {
             onAsk={(text) => void send(text, [], false)}
             onRetry={() => void askAgain()}
             asking={startRun.isPending}
+            above={
+              topic && (
+                <TopicNav
+                  topic={topic}
+                  runId={run.id}
+                  onOpen={(r) =>
+                    setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id })
+                  }
+                />
+              )
+            }
           />
         ) : waitingForRun ? null : (
           <h1
@@ -468,17 +494,23 @@ export function Presence({ opening }: { opening?: string }) {
           </h1>
         )}
       </main>
+      {wide && <RequestRail current={card} />}
+      <CardNews cards={news} />
       <Composer
+        above={!wide && <RequestPill current={card} />}
+        topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
         canSend={agent.ready || agent.loading}
         onUnavailable={connectModel}
-        busy={running || startRun.isPending || uploading !== null}
+        // A request left to go on by itself does not keep the next one from leaving.
+        busy={(run !== null && running) || startRun.isPending || uploading !== null}
         locale={locale}
         attachments
         uploading={uploading}
         onSend={send}
-        onOpenRecent={(r) =>
-          setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id })
-        }
+        onOpenRecent={(r) => {
+          holdTopic(null);
+          setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id });
+        }}
         onStop={() => run && cancelRun.mutate(run.id)}
         onSteer={(text) =>
           run &&

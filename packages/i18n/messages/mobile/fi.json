@@ -59,6 +59,31 @@
     "micDenied": "Salli mikrofoni puhuaksesi avustajallesi.",
     "codeOmitted": "(koodi näytöllä)"
   },
+  "cards": {
+    "title": "Pyynnöt",
+    "close": "Sulje pyynnöt",
+    "topics": "{count, plural, one {# pyyntö} other {# pyyntöä}}",
+    "count": "{count, plural, one {# kysymys} other {# kysymystä}}",
+    "openLabel": "Avaa “{title}”: {state}",
+    "new": "Uusi pyyntö",
+    "putAway": "Laita “{title}” pois",
+    "step": "Vaihe {at}/{count}: {title}",
+    "state": {
+      "queued": "Odottaa vuoroaan",
+      "running": "Käynnissä",
+      "waiting": "Odottaa sinua",
+      "paused": "Keskeytetty",
+      "blocked": "Estetty: se ei voinut valmistua",
+      "stopped": "Pysäytetty",
+      "unread": "Valmis: uusi vastaus",
+      "done": "Valmis"
+    },
+    "held": {
+      "label": "Jatkaa “{title}”",
+      "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mitä tahansa.",
+      "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
+    }
+  },
   "answer": {
     "title": "Vastaus",
     "showSteps": "Näytä vaiheet",

@@ -59,6 +59,31 @@
     "micDenied": "Tillåt mikrofonen för att prata med din assistent.",
     "codeOmitted": "(kod visas på skärmen)"
   },
+  "cards": {
+    "title": "Ärenden",
+    "close": "Stäng ärendena",
+    "topics": "{count, plural, one {# ärende} other {# ärenden}}",
+    "count": "{count, plural, one {# fråga} other {# frågor}}",
+    "openLabel": "Öppna “{title}”: {state}",
+    "new": "Nytt ärende",
+    "putAway": "Lägg undan “{title}”",
+    "step": "Steg {at} av {count}: {title}",
+    "state": {
+      "queued": "Väntar på sin tur",
+      "running": "Arbetar",
+      "waiting": "Väntar på dig",
+      "paused": "Pausat",
+      "blocked": "Blockerat: kunde inte slutföras",
+      "stopped": "Stoppat av dig",
+      "unread": "Avslutat: nytt svar",
+      "done": "Avslutat"
+    },
+    "held": {
+      "label": "Fortsätter “{title}”",
+      "about": "Ditt nästa meddelande fortsätter med detta ämne, oavsett vad det säger.",
+      "leave": "Låt Bragnan välja ämne för ditt nästa meddelande"
+    }
+  },
   "answer": {
     "title": "Svar",
     "showSteps": "Visa stegen",

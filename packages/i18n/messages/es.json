@@ -1573,6 +1573,58 @@
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar"
   },
+  "cards": {
+    "title": "Solicitudes",
+    "close": "Cerrar las solicitudes",
+    "topics": "{count, plural, one {# solicitud} other {# solicitudes}}",
+    "count": "{count, plural, one {# pregunta} other {# preguntas}}",
+    "open": "Abrir esta solicitud",
+    "openLabel": "Abrir “{title}”: {state}",
+    "new": "Nueva solicitud",
+    "fold": "Plegar las solicitudes",
+    "unfold": "Mostrar las solicitudes",
+    "putAway": "Guardar “{title}”",
+    "putAwayAbout": "Guárdala. Permanece en tus solicitudes recientes y en Actividad.",
+    "step": "Paso {at} de {count}: {title}",
+    "above": "{count, plural, one {# más arriba} other {# más arriba}}",
+    "below": "{count, plural, one {# más abajo} other {# más abajo}}",
+    "previous": "Pregunta anterior sobre este tema",
+    "next": "Siguiente pregunta sobre este tema",
+    "noPrevious": "Esta es la primera pregunta sobre este tema.",
+    "noNext": "Esta es la última pregunta sobre este tema.",
+    "position": "{at} de {count}",
+    "state": {
+      "queued": "Esperando su turno",
+      "running": "En proceso",
+      "waiting": "Esperándote",
+      "paused": "Pausado",
+      "blocked": "Bloqueado: no pudo finalizar",
+      "stopped": "Detenido por ti",
+      "unread": "Finalizado: nueva respuesta",
+      "done": "Finalizado"
+    },
+    "news": {
+      "unread": "Nueva respuesta: {title}.",
+      "waiting": "“{title}” te está esperando.",
+      "blocked": "“{title}” no pudo finalizar."
+    },
+    "held": {
+      "label": "Continúa “{title}”",
+      "about": "Tu próximo mensaje continúa con este tema, diga lo que diga.",
+      "leave": "Deja que Bragnan elija el tema de tu próximo mensaje"
+    },
+    "keep": {
+      "label": "Solicitudes finalizadas junto a la esfera",
+      "about": "Cuánto tiempo permanece la tarjeta de una solicitud finalizada después de que leas su respuesta. La solicitud en sí nunca se elimina.",
+      "hours": {
+        "h1": "1 hora",
+        "h6": "6 horas",
+        "h24": "1 día",
+        "h72": "3 días",
+        "h168": "1 semana"
+      }
+    }
+  },
   "answer": {
     "title": "Respuesta",
     "steps": "Pasos de esta solicitud",

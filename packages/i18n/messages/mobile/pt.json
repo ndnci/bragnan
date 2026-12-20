@@ -59,6 +59,31 @@
     "micDenied": "Permita o acesso ao microfone para falar com o seu assistente.",
     "codeOmitted": "(código mostrado no ecrã)"
   },
+  "cards": {
+    "title": "Solicitações",
+    "close": "Fechar as solicitações",
+    "topics": "{count, plural, one {# solicitação} other {# solicitações}}",
+    "count": "{count, plural, one {# pergunta} other {# perguntas}}",
+    "openLabel": "Abrir “{title}”: {state}",
+    "new": "Nova solicitação",
+    "putAway": "Guardar “{title}”",
+    "step": "Passo {at} de {count}: {title}",
+    "state": {
+      "queued": "A aguardar a sua vez",
+      "running": "Em andamento",
+      "waiting": "A aguardar por si",
+      "paused": "Pausada",
+      "blocked": "Bloqueada: não pôde terminar",
+      "stopped": "Parada por si",
+      "unread": "Concluída: nova resposta",
+      "done": "Concluída"
+    },
+    "held": {
+      "label": "Continua “{title}”",
+      "about": "A sua próxima mensagem continua com este tópico, independentemente do que disser.",
+      "leave": "Deixe o Bragnan escolher o tópico da sua próxima mensagem"
+    }
+  },
   "answer": {
     "title": "Resposta",
     "showSteps": "Mostrar as etapas",

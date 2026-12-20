@@ -4479,7 +4479,10 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("button", { name: /search/i })).toHaveCount(1);
   // Nothing to send: the button is off and says why.
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
-  await page.locator("[data-disabled-reason]").hover();
+  await page
+    .locator("[data-disabled-reason]")
+    .filter({ has: page.getByRole("button", { name: "Send", exact: true }) })
+    .hover();
   await expect(page.getByRole("tooltip")).toHaveText("Write something or attach a file first.");
   // Text fields draw no outline when focused.
   const message = page.getByRole("textbox", { name: "Message Bragnan" });

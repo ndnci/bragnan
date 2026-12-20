@@ -17,6 +17,8 @@
     "./chart": "./src/chart.ts",
     "./plot": "./src/plot.ts",
     "./table": "./src/table.ts",
+    "./stages": "./src/stages.ts",
+    "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
     "./world.json": "./src/world.json"
   },

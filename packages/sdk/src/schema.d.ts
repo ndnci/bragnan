@@ -5924,6 +5924,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The cards, the topic asked about last first. */
+        get: operations["listRequestCards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/board/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Server-Sent Events: a `board` event with every card, at first and each time one changes. The
+         *     stream ends after ten minutes: connect again to go on.
+         */
+        get: operations["streamRequestCards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/board/{card}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Takes a card off the board; its requests stay in the history. Refused (409) while one of them
+         *     is at work or waits for the person.
+         */
+        delete: operations["putRequestCardAway"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/recent": {
         parameters: {
             query?: never;
@@ -6115,6 +6172,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The person read the answer of this request. Nothing changes while it has none. */
+        post: operations["markRunSeen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/steer": {
         parameters: {
             query?: never;
@@ -6138,7 +6212,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** The topic of a request and what was asked in it, to go from one request to the next. */
+        get: operations["getRunTopic"];
         put?: never;
         post: operations["moveRunToTopic"];
         delete?: never;
@@ -12637,6 +12712,14 @@ export interface components {
         };
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
+            /**
+             * Format: int32
+             * @description How many hours the card of a request that ended stays once its answer was read: 1, 6, 24,
+             *     72 or 168.
+             */
+            cards_hours: number;
+            /** @description The cards of the requests are unfolded beside the sphere. */
+            cards_open: boolean;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
         };
@@ -13164,6 +13247,57 @@ export interface components {
         ReminderRequest: {
             /** @description RFC 3339. */
             remind_at: string;
+        };
+        /** @description A topic with a request worth keeping in sight. */
+        RequestCard: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /**
+             * Format: uuid
+             * @description The topic, or the conversation of a request that is in none.
+             */
+            id: string;
+            /** @description The agent's plan, as in `GET /runs/{id}`. */
+            plan?: unknown;
+            /** @description What was asked (at most 300 characters). */
+            question: string;
+            /**
+             * Format: int64
+             * @description How many requests the topic holds.
+             */
+            requests: number;
+            /**
+             * Format: uuid
+             * @description The request the card shows: the one that waits for the person, else the one at work, else
+             *     the last of the topic.
+             */
+            run_id: string;
+            /**
+             * @description `queued`, `running`, `waiting` (it needs the person), `paused`, `blocked` (it failed or
+             *     stopped before its end), `stopped` (by the person), `unread` (answered, not read yet) or
+             *     `done`.
+             */
+            state: string;
+            /** @description The status of the run, as in `GET /runs/{id}`. */
+            status: string;
+            /** @description Its actions, the last 40. */
+            steps: components["schemas"]["RequestCardStep"][];
+            title: string;
+        };
+        RequestCardStep: {
+            /** Format: uuid */
+            id: string;
+            /** @description `tool`, `delegate`… */
+            kind: string;
+            status: string;
+            title: string;
+            tool?: string | null;
         };
         ResolveRequest: {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
@@ -14150,6 +14284,27 @@ export interface components {
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
         };
+        TopicRequest: {
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What was asked (at most 300 characters). */
+            question: string;
+            /** Format: uuid */
+            run_id: string;
+            status: string;
+        };
+        TopicRequests: {
+            /**
+             * Format: uuid
+             * @description Null for a request in no topic: its conversation's are listed.
+             */
+            context_id?: string | null;
+            /** @description The last 200, oldest first. */
+            requests: components["schemas"]["TopicRequest"][];
+            title: string;
+        };
         TranscriptDto: {
             text: string;
         };
@@ -14235,6 +14390,12 @@ export interface components {
         };
         /** @description The choices to change; those left out stay as they are. */
         UpdatePreferencesRequest: {
+            /**
+             * Format: int32
+             * @description 1, 6, 24, 72 or 168.
+             */
+            cards_hours?: number | null;
+            cards_open?: boolean | null;
             steps_open?: boolean | null;
         };
         UpdateProviderRequest: {
@@ -29663,6 +29824,81 @@ export interface operations {
             };
         };
     };
+    listRequestCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestCard"][];
+                };
+            };
+        };
+    };
+    streamRequestCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of the cards */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+        };
+    };
+    putRequestCardAway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description `id` of the card */
+                card: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRecentRequests: {
         parameters: {
             query?: {
@@ -30037,6 +30273,33 @@ export interface operations {
             };
         };
     };
+    markRunSeen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     steerRun: {
         parameters: {
             query?: never;
@@ -30077,6 +30340,35 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRunTopic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicRequests"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

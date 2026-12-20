@@ -833,6 +833,7 @@ pub async fn execute_with_files(
     )
     .await;
     let ambiguous = !recall.ask_between.is_empty();
+    let opened = recall.opened.clone();
     let capabilities = models.candidates[models.main_from].provider.capabilities();
     let inline = attachments::Inline {
         stores: files,
@@ -947,28 +948,39 @@ pub async fn execute_with_files(
         max_turns: MAX_MODEL_TURNS,
         reliability,
     };
-    match agent.run(&run).await? {
-        LoopEnd::Answered(text) => {
-            runs::add_agent_message(db, scope, &run, &text)
-                .await
-                .map_err(retry)?;
-            runs::finish(db, scope, run.id, Outcome::Succeeded)
-                .await
-                .map_err(retry)
-        }
-        LoopEnd::Cancelled(partial) => {
-            if !partial.trim().is_empty() {
-                runs::add_agent_message(db, scope, &run, partial.trim())
+    let answering = async {
+        match agent.run(&run).await? {
+            LoopEnd::Answered(text) => {
+                runs::add_agent_message(db, scope, &run, &text)
                     .await
                     .map_err(retry)?;
+                runs::finish(db, scope, run.id, Outcome::Succeeded)
+                    .await
+                    .map_err(retry)
             }
-            runs::finish(db, scope, run.id, Outcome::Cancelled)
-                .await
-                .map_err(retry)
+            LoopEnd::Cancelled(partial) => {
+                if !partial.trim().is_empty() {
+                    runs::add_agent_message(db, scope, &run, partial.trim())
+                        .await
+                        .map_err(retry)?;
+                }
+                runs::finish(db, scope, run.id, Outcome::Cancelled)
+                    .await
+                    .map_err(retry)
+            }
+            LoopEnd::Parked => Ok(()),
+            LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
         }
-        LoopEnd::Parked => Ok(()),
-        LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
-    }
+    };
+    // A new topic gets its title from the light model meanwhile; the request ends without waiting
+    // for it.
+    let naming = async {
+        if let (Some(light), Some((topic, title))) = (&arbiter, &opened) {
+            light.name_topic(*topic, title, &request).await;
+        }
+    };
+    let (ended, ()) = tokio::join!(answering, naming);
+    ended
 }
 
 /// What a reading run (ADR-0056) is given: its instructions, the text it reads and its tools.

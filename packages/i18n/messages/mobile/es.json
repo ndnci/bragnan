@@ -59,6 +59,31 @@
     "micDenied": "Permite el micrófono para hablar con tu asistente.",
     "codeOmitted": "(código mostrado en pantalla)"
   },
+  "cards": {
+    "title": "Solicitudes",
+    "close": "Cerrar las solicitudes",
+    "topics": "{count, plural, one {# solicitud} other {# solicitudes}}",
+    "count": "{count, plural, one {# pregunta} other {# preguntas}}",
+    "openLabel": "Abrir “{title}”: {state}",
+    "new": "Nueva solicitud",
+    "putAway": "Guardar “{title}”",
+    "step": "Paso {at} de {count}: {title}",
+    "state": {
+      "queued": "Esperando su turno",
+      "running": "En proceso",
+      "waiting": "Esperando por ti",
+      "paused": "Pausado",
+      "blocked": "Bloqueado: no pudo finalizar",
+      "stopped": "Detenido por ti",
+      "unread": "Finalizado: nueva respuesta",
+      "done": "Finalizado"
+    },
+    "held": {
+      "label": "Continúa “{title}”",
+      "about": "Tu próximo mensaje continúa con este tema, sin importar lo que diga.",
+      "leave": "Deja que Bragnan elija el tema de tu próximo mensaje"
+    }
+  },
   "answer": {
     "title": "Respuesta",
     "showSteps": "Muestra los pasos",

@@ -1,7 +1,7 @@
 //! The caller's profile, agent and workspaces (RLS-scoped).
 
 use bragnan_core::Error;
-use bragnan_db::{Db, Scope, db_err};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use serde::Serialize;
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -124,6 +124,16 @@ pub struct ProfileUpdate {
     pub preferences: Option<PreferencesUpdate>,
 }
 
+/// How the signed-in person likes the app to show things.
+pub async fn preferences(tx: &mut Tx) -> Result<Preferences, Error> {
+    let kept: sqlx::types::Json<Preferences> =
+        sqlx::query_scalar("SELECT preferences FROM users WHERE id = app_user()")
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    Ok(kept.0)
+}
+
 pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
     let display_name = u
         .display_name
@@ -133,6 +143,7 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     let locale = u.locale.as_deref().map(validate::locale).transpose()?;
     let theme = u.theme.as_deref().map(validate::theme).transpose()?;
     let timezone = u.timezone.as_deref().map(validate::timezone).transpose()?;
+    u.preferences.as_ref().map(PreferencesUpdate::check).transpose()?;
 
     let mut tx = db.scoped(scope).await?;
     sqlx::query(

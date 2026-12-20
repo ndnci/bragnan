@@ -1573,6 +1573,58 @@
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar"
   },
+  "cards": {
+    "title": "Solicitações",
+    "close": "Fechar as solicitações",
+    "topics": "{count, plural, one {# solicitação} other {# solicitações}}",
+    "count": "{count, plural, one {# pergunta} other {# perguntas}}",
+    "open": "Abrir esta solicitação",
+    "openLabel": "Abrir “{title}”: {state}",
+    "new": "Nova solicitação",
+    "fold": "Recolher as solicitações",
+    "unfold": "Mostrar as solicitações",
+    "putAway": "Guardar “{title}”",
+    "putAwayAbout": "Guarde-a. Ela permanece nas suas solicitações recentes e em Atividades.",
+    "step": "Etapa {at} de {count}: {title}",
+    "above": "{count, plural, one {# mais acima} other {# mais acima}}",
+    "below": "{count, plural, one {# mais abaixo} other {# mais abaixo}}",
+    "previous": "Pergunta anterior sobre este tópico",
+    "next": "Próxima pergunta sobre este tópico",
+    "noPrevious": "Esta é a primeira pergunta sobre este tópico.",
+    "noNext": "Esta é a última pergunta sobre este tópico.",
+    "position": "{at} de {count}",
+    "state": {
+      "queued": "A aguardar a sua vez",
+      "running": "Em andamento",
+      "waiting": "A aguardar por si",
+      "paused": "Pausada",
+      "blocked": "Bloqueada: não pôde ser concluída",
+      "stopped": "Interrompida por si",
+      "unread": "Concluída: nova resposta",
+      "done": "Concluída"
+    },
+    "news": {
+      "unread": "Nova resposta: {title}.",
+      "waiting": "“{title}” está a aguardar por si.",
+      "blocked": "“{title}” não pôde ser concluída."
+    },
+    "held": {
+      "label": "Continua “{title}”",
+      "about": "A sua próxima mensagem dará continuidade a este tópico, independentemente do que disser.",
+      "leave": "Deixe Bragnan escolher o tópico da sua próxima mensagem"
+    },
+    "keep": {
+      "label": "Solicitações concluídas ao lado da esfera",
+      "about": "Por quanto tempo o cartão de uma solicitação concluída permanece após ler a sua resposta. A solicitação em si nunca é excluída.",
+      "hours": {
+        "h1": "1 hora",
+        "h6": "6 horas",
+        "h24": "1 dia",
+        "h72": "3 dias",
+        "h168": "1 semana"
+      }
+    }
+  },
   "answer": {
     "title": "Resposta",
     "steps": "Etapas desta solicitação",

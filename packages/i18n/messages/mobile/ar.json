@@ -59,6 +59,31 @@
     "micDenied": "اسمح للميكروفون بالتحدث إلى مساعدك.",
     "codeOmitted": "(الرمز المعروض على الشاشة)"
   },
+  "cards": {
+    "title": "الطلبات",
+    "close": "إغلاق الطلبات",
+    "topics": "{count, plural, zero {# طلبات} one {# طلب} two {طلبين} few {# طلبات} many {# طلبًا} other {# طلب}}",
+    "count": "{count, plural, zero {# أسئلة} one {# سؤال} two {سؤالين} few {# أسئلة} many {# سؤالًا} other {# سؤال}}",
+    "openLabel": "فتح “{title}”: {state}",
+    "new": "طلب جديد",
+    "putAway": "إخفاء “{title}”",
+    "step": "الخطوة {at} من {count}: {title}",
+    "state": {
+      "queued": "بانتظار دوره",
+      "running": "قيد التشغيل",
+      "waiting": "بانتظارك",
+      "paused": "متوقف مؤقتاً",
+      "blocked": "محظور: لم يتمكن من الإكمال",
+      "stopped": "تم إيقافه بواسطتك",
+      "unread": "منتهٍ: إجابة جديدة",
+      "done": "منتهٍ"
+    },
+    "held": {
+      "label": "متابعة “{title}”",
+      "about": "رسالتك التالية تستمر مع هذا الموضوع، مهما كان محتواها.",
+      "leave": "دع Bragnan يختار موضوع رسالتك التالية"
+    }
+  },
   "answer": {
     "title": "الإجابة",
     "showSteps": "إظهار الخطوات",
@@ -86,7 +111,7 @@
     "export": "حفظ كملف CSV",
     "nothing": "لا شيء يطابق.",
     "nothingThere": "لا شيء هنا.",
-    "rows": "{count, plural, one {# صف} other {# صفوف}}",
+    "rows": "{count, plural, zero {# صفوف} one {# صف} two {# صفان} few {# صفوف} many {# صفًا} other {# صف}}",
     "previous": "الصفحة السابقة",
     "next": "الصفحة التالية",
     "total": "المجموع",

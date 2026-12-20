@@ -1573,6 +1573,58 @@
     "goOn": "Continuer",
     "goOnLabel": "Façons de continuer"
   },
+  "cards": {
+    "title": "Demandes",
+    "close": "Fermer les demandes",
+    "topics": "{count, plural, one {# demande} other {# demandes}}",
+    "count": "{count, plural, one {# question} other {# questions}}",
+    "open": "Ouvrir cette demande",
+    "openLabel": "Ouvrir « {title} » : {state}",
+    "new": "Nouvelle demande",
+    "fold": "Replier les demandes",
+    "unfold": "Afficher les demandes",
+    "putAway": "Ranger « {title} »",
+    "putAwayAbout": "La ranger. Elle reste dans vos demandes récentes et dans Activité.",
+    "step": "Étape {at} sur {count} : {title}",
+    "above": "{count, plural, one {# de plus au-dessus} other {# de plus au-dessus}}",
+    "below": "{count, plural, one {# de plus en dessous} other {# de plus en dessous}}",
+    "previous": "Question précédente sur ce sujet",
+    "next": "Question suivante sur ce sujet",
+    "noPrevious": "C’est la première question sur ce sujet.",
+    "noNext": "C’est la dernière question sur ce sujet.",
+    "position": "{at} sur {count}",
+    "state": {
+      "queued": "Attend son tour",
+      "running": "Au travail",
+      "waiting": "Vous attend",
+      "paused": "En pause",
+      "blocked": "Bloquée : n’a pas pu aller au bout",
+      "stopped": "Arrêtée par vous",
+      "unread": "Terminée : nouvelle réponse",
+      "done": "Terminée"
+    },
+    "news": {
+      "unread": "Nouvelle réponse : {title}.",
+      "waiting": "« {title} » vous attend.",
+      "blocked": "« {title} » n’a pas pu aller au bout."
+    },
+    "held": {
+      "label": "Suite de « {title} »",
+      "about": "Votre prochain message continue ce sujet, quoi qu’il dise.",
+      "leave": "Laisser Bragnan choisir le sujet de votre prochain message"
+    },
+    "keep": {
+      "label": "Demandes terminées à côté de la sphère",
+      "about": "Combien de temps la carte d’une demande terminée reste une fois sa réponse lue. La demande elle-même n’est jamais supprimée.",
+      "hours": {
+        "h1": "1 heure",
+        "h6": "6 heures",
+        "h24": "1 jour",
+        "h72": "3 jours",
+        "h168": "1 semaine"
+      }
+    }
+  },
   "answer": {
     "title": "Réponse",
     "steps": "Étapes de cette demande",

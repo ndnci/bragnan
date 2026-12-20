@@ -74,6 +74,7 @@ export const settingsTabs: SettingsTab[] = [
       "settings.language",
       "settings.timezone",
       "settings.displayName",
+      "cards.keep",
       "avatar",
     ],
   },

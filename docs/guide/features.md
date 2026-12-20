@@ -48,6 +48,18 @@ pictures and choices as buttons. ([Answers you can see and use](answers.md))
 the memories used, the model and the cost.
 ([ADR-0082](../architecture/adr/0082-steps-of-a-request.md))
 
+You can ask for something else without waiting. Each topic has a card beside the sphere, the latest
+first: a coloured point says where it is at (at work, waiting for you, blocked, answered and not read
+yet…), and its steps are at the bottom in miniature. The arrow brings the request back under the
+sphere, where you go from one question of the topic to the next. Your next message then goes on with
+that topic; the cross of the label above the message box lets Bragnan choose again. A question on the
+same topic joins its card instead of making another one.
+
+A finished card leaves a day after you read its answer, or when you put it away. You choose how
+long in **My Bragnan → Profile**, from one hour to one week. Its request stays in your recent requests and in
+Activity. The column folds down to its points. On a phone and in a narrow window, a pill above the
+message box opens the cards. ([ADR-0094](../architecture/adr/0094-request-cards.md))
+
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, for administrators only.
 

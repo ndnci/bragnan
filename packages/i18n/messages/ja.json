@@ -1573,6 +1573,58 @@
     "goOn": "続行",
     "goOnLabel": "続行方法"
   },
+  "cards": {
+    "title": "リクエスト",
+    "close": "リクエストを閉じる",
+    "topics": "{count, plural, one {# リクエスト} other {# リクエスト}}",
+    "count": "{count, plural, one {# 質問} other {# 質問}}",
+    "open": "このリクエストを開く",
+    "openLabel": "「{title}」を開く: {state}",
+    "new": "新しいリクエスト",
+    "fold": "リクエストを折りたたむ",
+    "unfold": "リクエストを表示する",
+    "putAway": "「{title}」を片付ける",
+    "putAwayAbout": "片付けます。最近のリクエストとアクティビティには残ります。",
+    "step": "ステップ {at}/{count}: {title}",
+    "above": "{count, plural, one {# 件上} other {# 件上}}",
+    "below": "{count, plural, one {# 件下} other {# 件下}}",
+    "previous": "このトピックの前の質問",
+    "next": "このトピックの次の質問",
+    "noPrevious": "これはこのトピックの最初の質問です。",
+    "noNext": "これはこのトピックの最後の質問です。",
+    "position": "{at}/{count}",
+    "state": {
+      "queued": "順番待ち",
+      "running": "作業中",
+      "waiting": "あなた待ち",
+      "paused": "一時停止中",
+      "blocked": "ブロックされました: 完了できませんでした",
+      "stopped": "あなたが停止しました",
+      "unread": "完了: 新しい回答",
+      "done": "完了"
+    },
+    "news": {
+      "unread": "新しい回答: {title}。",
+      "waiting": "「{title}」があなたを待っています。",
+      "blocked": "「{title}」は完了できませんでした。"
+    },
+    "held": {
+      "label": "「{title}」を続ける",
+      "about": "次のメッセージは、内容にかかわらずこのトピックに続けられます。",
+      "leave": "Bragnanに次のメッセージのトピックを選ばせる"
+    },
+    "keep": {
+      "label": "スフィアの横にある完了したリクエスト",
+      "about": "回答を読んだ後、完了したリクエストのカードが表示される期間。リクエスト自体は削除されません。",
+      "hours": {
+        "h1": "1時間",
+        "h6": "6時間",
+        "h24": "1日",
+        "h72": "3日",
+        "h168": "1週間"
+      }
+    }
+  },
   "answer": {
     "title": "回答",
     "steps": "このリクエストの手順",

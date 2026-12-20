@@ -1,0 +1,252 @@
+/*
+ * The cards of the requests (ADR-0094): beside the sphere on a wide screen, in a sheet from the
+ * bottom on a narrow one. `--tone` is the colour of where a request is at.
+ */
+.request-card,
+.request-dot {
+  --tone: var(--muted);
+}
+[data-tone="work"]:is(.request-card, .request-dot) {
+  --tone: var(--accent);
+}
+[data-tone="new"]:is(.request-card, .request-dot) {
+  --tone: #67d4e8;
+}
+:root[data-mantine-color-scheme="light"] [data-tone="new"]:is(.request-card, .request-dot) {
+  --tone: #0d7f95;
+}
+[data-tone="wait"]:is(.request-card, .request-dot) {
+  --tone: var(--warn);
+}
+[data-tone="wrong"]:is(.request-card, .request-dot) {
+  --tone: var(--danger);
+}
+
+.request-rail {
+  position: fixed;
+  z-index: 3;
+  top: 22px;
+  inset-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 248px;
+  /* Above the note of the demo and its pill, which sit under it. */
+  max-height: calc(100dvh - 22px - var(--note-height, 0px) - 34px);
+  transition: opacity 200ms;
+}
+.request-rail[data-folded] {
+  width: 40px;
+  align-items: center;
+}
+/* The demo's note is above the composer from there on (globals.css). */
+@media (max-width: 1320px) {
+  :root:has(.demo-note) .request-rail {
+    max-height: calc(100dvh - var(--note-height, 148px) - var(--composer-height, 150px) - 60px);
+  }
+}
+@media (max-width: 1480px) {
+  .request-rail[data-behind] {
+    opacity: 0;
+  }
+}
+
+.request-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+.request-stack > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  overflow-y: auto;
+  /* A new card comes in sight at the top, instead of pushing the others down out of it. */
+  overflow-anchor: none;
+  scroll-snap-type: y proximity;
+  scrollbar-width: none;
+}
+.request-stack > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.request-card {
+  position: relative;
+  flex: none;
+  padding: 9px 9px 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  scroll-snap-align: start;
+  transition:
+    border-color 200ms,
+    background 200ms;
+  animation: request-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.request-card:hover {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+  background: var(--surface-2);
+}
+.request-card[aria-current] {
+  border-color: var(--accent);
+}
+/* The arrow is the button; the whole card is where to click. */
+.request-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.request-card .mantine-ActionIcon-root.request-open {
+  position: static;
+}
+.request-open:focus-visible {
+  outline: none;
+}
+.request-open:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.request-card > div > .request-dot,
+.request-away {
+  position: relative;
+  z-index: 1;
+}
+/* With a mouse it shows up on the card it is for; a finger has nothing to hover with. */
+@media (hover: hover) {
+  .request-away {
+    opacity: 0;
+  }
+  .request-card:hover .request-away,
+  .request-card:focus-within .request-away {
+    opacity: 1;
+  }
+}
+.request-flip:dir(rtl) {
+  transform: scaleX(-1);
+}
+.request-open svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.request-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.request-dot:is([data-tone="work"], [data-tone="wait"], [data-tone="new"]) {
+  box-shadow: 0 0 9px color-mix(in srgb, var(--tone) 75%, transparent);
+}
+.request-dot[data-tone="work"] {
+  animation: request-work 1.6s ease-in-out infinite;
+}
+
+/* The steps in miniature: one piece each, lit up to the one it is at. */
+.request-steps {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+}
+.request-steps > span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 300ms;
+}
+.request-steps > [data-state="done"] {
+  background: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+.request-steps
+  > :is([data-state="now"], [data-state="waiting"], [data-state="paused"], [data-state="failed"]) {
+  background: var(--tone);
+}
+.request-steps > [data-state="now"] {
+  animation: request-work 1.6s ease-in-out infinite;
+}
+.request-steps > [data-state="stopped"] {
+  background: var(--muted);
+}
+
+.request-points {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.request-points button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.request-points button:hover {
+  background: var(--surface-2);
+}
+.request-points [aria-current] button {
+  border-color: var(--accent);
+}
+
+.request-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.request-pill:hover {
+  background: var(--surface-2);
+}
+.request-sheet {
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-height: 85dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.request-sheet .request-stack > ul {
+  max-height: 62dvh;
+}
+
+@keyframes request-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes request-work {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .request-card,
+  .request-dot[data-tone="work"],
+  .request-steps > [data-state="now"] {
+    animation: none;
+  }
+}

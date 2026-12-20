@@ -370,6 +370,8 @@ pub struct Recall {
     /// something: the agent should ask which one is meant.
     pub ask_between: Vec<String>,
     pub private: bool,
+    /// The topic the message opened, named after its first words until it gets a better title.
+    pub opened: Option<(Uuid, String)>,
 }
 
 /// Words that announce an action with consequences (several languages). Used only to decide
@@ -625,6 +627,7 @@ async fn try_recall(
     };
     Ok(Recall {
         context_id,
+        opened: routed.filter(|r| r.created).map(|r| (r.context_id, r.title)),
         block: if hits.is_empty() {
             String::new()
         } else {

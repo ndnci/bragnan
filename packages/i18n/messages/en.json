@@ -1573,6 +1573,58 @@
     "goOn": "Continue",
     "goOnLabel": "Ways to go on"
   },
+  "cards": {
+    "title": "Requests",
+    "close": "Close the requests",
+    "topics": "{count, plural, one {# request} other {# requests}}",
+    "count": "{count, plural, one {# question} other {# questions}}",
+    "open": "Open this request",
+    "openLabel": "Open “{title}”: {state}",
+    "new": "New request",
+    "fold": "Fold the requests",
+    "unfold": "Show the requests",
+    "putAway": "Put “{title}” away",
+    "putAwayAbout": "Put it away. It stays in your recent requests and in Activity.",
+    "step": "Step {at} of {count}: {title}",
+    "above": "{count, plural, one {# more above} other {# more above}}",
+    "below": "{count, plural, one {# more below} other {# more below}}",
+    "previous": "Previous question on this topic",
+    "next": "Next question on this topic",
+    "noPrevious": "This is the first question on this topic.",
+    "noNext": "This is the last question on this topic.",
+    "position": "{at} of {count}",
+    "state": {
+      "queued": "Waiting its turn",
+      "running": "At work",
+      "waiting": "Waiting for you",
+      "paused": "Paused",
+      "blocked": "Blocked: it could not finish",
+      "stopped": "Stopped by you",
+      "unread": "Finished: new answer",
+      "done": "Finished"
+    },
+    "news": {
+      "unread": "New answer: {title}.",
+      "waiting": "“{title}” is waiting for you.",
+      "blocked": "“{title}” could not finish."
+    },
+    "held": {
+      "label": "Continues “{title}”",
+      "about": "Your next message goes on with this topic, whatever it says.",
+      "leave": "Let Bragnan choose the topic of your next message"
+    },
+    "keep": {
+      "label": "Finished requests beside the sphere",
+      "about": "How long the card of a finished request stays after you read its answer. The request itself is never deleted.",
+      "hours": {
+        "h1": "1 hour",
+        "h6": "6 hours",
+        "h24": "1 day",
+        "h72": "3 days",
+        "h168": "1 week"
+      }
+    }
+  },
   "answer": {
     "title": "Answer",
     "steps": "Steps of this request",

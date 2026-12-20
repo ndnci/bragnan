@@ -4,6 +4,7 @@
 your instance: no account elsewhere, no relay for content. It has these screens:
 
 - **Assistant.** Type or talk; the reply streams in, with its steps and the approvals it asks for.
+  Several requests go on at once: a pill above the message box opens their cards, one per topic.
 - **Inbox.** Approvals waiting for an answer, and notifications.
 - **Tasks.** Add, tick off and reopen tasks.
 - **Files.** Browse folders, open a file in another app, upload from the phone.

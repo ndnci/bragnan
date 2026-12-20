@@ -1573,6 +1573,58 @@
     "goOn": "Davam et",
     "goOnLabel": "Davam etmə yolları"
   },
+  "cards": {
+    "title": "Sorğular",
+    "close": "Sorğuları bağlayın",
+    "topics": "{count, plural, one {# sorğu} other {# sorğu}}",
+    "count": "{count, plural, one {# sual} other {# sual}}",
+    "open": "Bu sorğunu açın",
+    "openLabel": "“{title}” aç: {state}",
+    "new": "Yeni sorğu",
+    "fold": "Sorğuları qatlayın",
+    "unfold": "Sorğuları göstərin",
+    "putAway": "“{title}” kənara qoyun",
+    "putAwayAbout": "Onu kənara qoyun. O, son sorğularınızda və Fəaliyyətdə qalır.",
+    "step": "Addım {at} / {count}: {title}",
+    "above": "{count, plural, one {# daha yuxarıda} other {# daha yuxarıda}}",
+    "below": "{count, plural, one {# daha aşağıda} other {# daha aşağıda}}",
+    "previous": "Bu mövzuda əvvəlki sual",
+    "next": "Bu mövzuda növbəti sual",
+    "noPrevious": "Bu, bu mövzuda ilk sualdır.",
+    "noNext": "Bu, bu mövzuda son sualdır.",
+    "position": "{at} / {count}",
+    "state": {
+      "queued": "Növbəsini gözləyir",
+      "running": "İşləyir",
+      "waiting": "Sizi gözləyir",
+      "paused": "Dayandırılıb",
+      "blocked": "Bloklanıb: tamamlana bilmədi",
+      "stopped": "Sizin tərəfinizdən dayandırılıb",
+      "unread": "Tamamlandı: yeni cavab",
+      "done": "Tamamlandı"
+    },
+    "news": {
+      "unread": "Yeni cavab: {title}.",
+      "waiting": "“{title}” sizi gözləyir.",
+      "blocked": "“{title}” tamamlana bilmədi."
+    },
+    "held": {
+      "label": "“{title}” davam edir",
+      "about": "Növbəti mesajınız nə deyirsə-desin, bu mövzu ilə davam edir.",
+      "leave": "Bragnanın növbəti mesajınızın mövzusunu seçməsinə icazə verin"
+    },
+    "keep": {
+      "label": "Kürənin yanında tamamlanmış sorğular",
+      "about": "Tamamlanmış sorğunun kartının cavabını oxuduqdan sonra nə qədər qalması. Sorğunun özü heç vaxt silinmir.",
+      "hours": {
+        "h1": "1 saat",
+        "h6": "6 saat",
+        "h24": "1 gün",
+        "h72": "3 gün",
+        "h168": "1 həftə"
+      }
+    }
+  },
   "answer": {
     "title": "Cavab",
     "steps": "Bu sorğunun addımları",

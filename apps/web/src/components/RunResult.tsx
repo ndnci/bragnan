@@ -5,9 +5,10 @@ import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useVoiceSettings } from "@/lib/api";
+import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
 import { isTerminal, useRunStream, withoutChoices, type RunStopped } from "@/lib/runStream";
@@ -42,6 +43,7 @@ export function RunResult({
   onAsk,
   onRetry,
   asking,
+  above,
 }: {
   runId: string;
   question: string;
@@ -58,6 +60,8 @@ export function RunResult({
   onRetry: () => void;
   /** A message is being sent. */
   asking: boolean;
+  /** Above what was asked: its topic, and the way to the others. */
+  above?: ReactNode;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
@@ -71,6 +75,7 @@ export function RunResult({
   );
 
   useEffect(() => onPhase(done), [done, onPhase]);
+  useSeen(runId, done);
 
   // The answer read aloud when it completes on screen (not one already done when shown, and not
   // later when the settings change); in a conversation, listening follows.
@@ -174,6 +179,7 @@ export function RunResult({
         aria-label={t("request")}
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
       >
+        {above}
         <p className="m-0 line-clamp-2 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
           <span className="sr-only">{t("you")}: </span>
           {question}

@@ -19500,6 +19500,88 @@
         }
       }
     },
+    "/api/v1/runs/board": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The cards, the topic asked about last first.",
+        "operationId": "listRequestCards",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RequestCard"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/board/stream": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Server-Sent Events: a `board` event with every card, at first and each time one changes. The\nstream ends after ten minutes: connect again to go on.",
+        "operationId": "streamRequestCards",
+        "responses": {
+          "200": {
+            "description": "text/event-stream of the cards",
+            "content": {
+              "text/event-stream": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/board/{card}": {
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Takes a card off the board; its requests stay in the history. Refused (409) while one of them\nis at work or waits for the person.",
+        "operationId": "putRequestCardAway",
+        "parameters": [
+          {
+            "name": "card",
+            "in": "path",
+            "description": "`id` of the card",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/recent": {
       "get": {
         "tags": [
@@ -20058,6 +20140,38 @@
         }
       }
     },
+    "/api/v1/runs/{id}/seen": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The person read the answer of this request. Nothing changes while it has none.",
+        "operationId": "markRunSeen",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/steer": {
       "post": {
         "tags": [
@@ -20126,6 +20240,44 @@
       }
     },
     "/api/v1/runs/{id}/topic": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The topic of a request and what was asked in it, to go from one request to the next.",
+        "operationId": "getRunTopic",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicRequests"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "tags": [
           "runs"
@@ -40471,9 +40623,20 @@
         "type": "object",
         "description": "How the person likes the app to show things, on every device.",
         "required": [
-          "steps_open"
+          "steps_open",
+          "cards_open",
+          "cards_hours"
         ],
         "properties": {
+          "cards_hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many hours the card of a request that ended stays once its answer was read: 1, 6, 24,\n72 or 168."
+          },
+          "cards_open": {
+            "type": "boolean",
+            "description": "The cards of the requests are unfolded beside the sphere."
+          },
           "steps_open": {
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
@@ -42153,6 +42316,117 @@
           "remind_at": {
             "type": "string",
             "description": "RFC 3339."
+          }
+        }
+      },
+      "RequestCard": {
+        "type": "object",
+        "description": "A topic with a request worth keeping in sight.",
+        "required": [
+          "id",
+          "title",
+          "run_id",
+          "conversation_id",
+          "question",
+          "state",
+          "status",
+          "steps",
+          "requests",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The topic, or the conversation of a request that is in none."
+          },
+          "plan": {
+            "description": "The agent's plan, as in `GET /runs/{id}`."
+          },
+          "question": {
+            "type": "string",
+            "description": "What was asked (at most 300 characters)."
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many requests the topic holds."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request the card shows: the one that waits for the person, else the one at work, else\nthe last of the topic."
+          },
+          "state": {
+            "type": "string",
+            "description": "`queued`, `running`, `waiting` (it needs the person), `paused`, `blocked` (it failed or\nstopped before its end), `stopped` (by the person), `unread` (answered, not read yet) or\n`done`."
+          },
+          "status": {
+            "type": "string",
+            "description": "The status of the run, as in `GET /runs/{id}`."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestCardStep"
+            },
+            "description": "Its actions, the last 40."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "RequestCardStep": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`tool`, `delegate`…"
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -45081,6 +45355,64 @@
           }
         }
       },
+      "TopicRequest": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "conversation_id",
+          "question",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question": {
+            "type": "string",
+            "description": "What was asked (at most 300 characters)."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "TopicRequests": {
+        "type": "object",
+        "required": [
+          "title",
+          "requests"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Null for a request in no topic: its conversation's are listed."
+          },
+          "requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicRequest"
+            },
+            "description": "The last 200, oldest first."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "TranscriptDto": {
         "type": "object",
         "required": [
@@ -45402,6 +45734,20 @@
         "type": "object",
         "description": "The choices to change; those left out stay as they are.",
         "properties": {
+          "cards_hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "1, 6, 24, 72 or 168."
+          },
+          "cards_open": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "steps_open": {
             "type": [
               "boolean",

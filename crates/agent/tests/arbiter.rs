@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use bragnan_agent::arbiter::{LightArbiter, TIMEOUT};
 use bragnan_agent::runs;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_memory::contexts;
 use bragnan_memory::router::{Arbiter, Contender, Verdict};
 use bragnan_providers::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, ModelInfo, ProviderError, ProviderKind,
@@ -119,4 +120,61 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         ..arbiter
     };
     assert_eq!(arbiter.arbitrate("Which tiles?", &shown).await, None);
+}
+
+#[tokio::test]
+async fn the_light_model_names_a_new_topic_unless_somebody_did() {
+    let db = fresh_db().await;
+    let scope = seed(&db, Uuid::now_v7(), "naming@example.org", true).await;
+    let words = "I would like to know what to pack for Lisbon";
+    let job = run_job(&db, scope, words).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let run = runs::get(&mut tx, job.run_id).await.unwrap();
+    let first = contexts::title_from(words);
+    let topic = contexts::create(
+        &mut tx,
+        scope,
+        run.workspace_id,
+        &first,
+        "topic",
+        "english",
+        "system",
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let title = async |db: &Db| {
+        let mut tx = db.scoped(scope).await.unwrap();
+        contexts::get(&mut tx, topic.id).await.unwrap().title
+    };
+    let named = async |text: &'static str, current: &str| {
+        let model = Answers {
+            text,
+            delay: Duration::ZERO,
+        };
+        let light = LightArbiter {
+            db: &db,
+            scope,
+            run: &run,
+            provider: &model,
+            model: "light",
+            provider_id: None,
+        };
+        light.name_topic(topic.id, current, words).await;
+    };
+
+    // What is not a title changes nothing.
+    named("Sure! Here is a title:\nPacking", &first).await;
+    assert_eq!(title(&db).await, first);
+    named("\"Packing for Lisbon.\"", &first).await;
+    assert_eq!(title(&db).await, "Packing for Lisbon");
+    assert_eq!(
+        recorded(&db, scope, run.id).await.len(),
+        2,
+        "each call is counted"
+    );
+
+    // Renamed meanwhile: the person's title stays.
+    named("Something else", &first).await;
+    assert_eq!(title(&db).await, "Packing for Lisbon");
 }

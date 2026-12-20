@@ -68,6 +68,18 @@ pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Re
     .map_err(db_err)
 }
 
+/// Wakes what follows the run without an event of its own: something kept about it changed (read, put
+/// away, its topic renamed), which its own stream does not tell.
+pub async fn touch(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
+    sqlx::query("SELECT pg_notify($1, id::text || ':' || last_seq::text) FROM runs WHERE id = $2")
+        .bind(crate::protocol::EVENTS_CHANNEL)
+        .bind(run_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
 /// Publishes an ephemeral delta (streamed text) for live subscribers. Never persisted; payload
 /// must stay under PostgreSQL's 8000-byte NOTIFY limit, so long chunks are split by the caller.
 pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, payload: &Value) -> Result<(), Error> {

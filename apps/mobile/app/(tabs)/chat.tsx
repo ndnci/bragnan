@@ -1,6 +1,7 @@
 /**
  * Talking to the assistant: type or hold to talk, follow the answer as it streams, see the actions
- * it takes and answer its approvals; answers are read aloud when the person chose so.
+ * it takes and answer its approvals; answers are read aloud when the person chose so. Several
+ * requests go on at once: their cards (ADR-0094) bring each one back here.
  */
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
@@ -16,7 +17,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { RecordingPresets, useAudioRecorder } from "expo-audio";
 import { fetch as streamingFetch } from "expo/fetch";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import {
@@ -28,12 +29,15 @@ import {
   type RunView,
   type StreamingFetch,
 } from "@bragnan/client";
+import type { RequestCard } from "@bragnan/client/cards";
 import { spokenCode } from "@bragnan/client/views";
+import { useCards, useInFront } from "@/board";
 import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { Button, Note } from "@/ui/kit";
+import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { useTheme } from "@/ui/theme";
 
 interface Turn {
@@ -41,6 +45,9 @@ interface Turn {
   text: string;
   view: RunView;
 }
+
+/** Requests of a topic shown when its card is opened; the others are in the web app. */
+const SHOWN = 10;
 
 export default function Chat() {
   const t = useTranslations("chat");
@@ -57,6 +64,15 @@ export default function Chat() {
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const follows = useRef(new Map<string, AbortController>());
+  /** The topic whose card was opened: the next message goes on with it. */
+  const [held, setHeld] = useState<{ id: string; title: string } | null>(null);
+  const qc = useQueryClient();
+  const inFront = useInFront();
+  const cards = useCards(inFront);
+  /** Answers already said to be read. */
+  const seen = useRef(new Set<string>());
+  /** Counts what was opened: a card that answers late does not replace the one opened after it. */
+  const opened = useRef(0);
 
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
   const settings = useQuery({
@@ -71,7 +87,7 @@ export default function Chat() {
   }, []);
 
   const followRun = useCallback(
-    (runId: string) => {
+    (runId: string, aloud = true) => {
       if (!session) return;
       const ctl = new AbortController();
       follows.current.set(runId, ctl);
@@ -90,9 +106,10 @@ export default function Chat() {
           stop: () => isTerminal(view.phase),
         },
       ).finally(() => {
-        follows.current.delete(runId);
+        // The same request may have been opened again meanwhile.
+        if (follows.current.get(runId) === ctl) follows.current.delete(runId);
         const s = settings.data;
-        if (view.phase === "succeeded" && view.text && s?.speak_replies) {
+        if (aloud && !ctl.signal.aborted && view.phase === "succeeded" && view.text && s?.speak_replies) {
           void speak(
             spokenText(view.text, t("codeOmitted"), spokenCode),
             s.mode,
@@ -106,6 +123,55 @@ export default function Chat() {
     [session, settings.data, locale, t],
   );
 
+  const over = turns
+    .filter((x) => isTerminal(x.view.phase))
+    .map((x) => x.runId)
+    .join();
+  useEffect(() => {
+    if (!inFront || !over) return;
+    const fresh = over.split(",").filter((id) => !seen.current.has(id));
+    if (fresh.length === 0) return;
+    fresh.forEach((id) => seen.current.add(id));
+    void Promise.all(
+      fresh.map((id) =>
+        unwrap(api.POST("/api/v1/runs/{id}/seen", { params: { path: { id } } })).catch(
+          // Not said (offline): the next time it is in front says it.
+          () => seen.current.delete(id),
+        ),
+      ),
+    ).then(() => qc.invalidateQueries({ queryKey: ["board"] }));
+  }, [api, qc, inFront, over]);
+
+  /** Leaves what is on screen, which goes on by itself, for something else. */
+  const leave = () => {
+    opened.current++;
+    follows.current.forEach((c) => c.abort());
+    follows.current.clear();
+    setConversation(null);
+    setHeld(null);
+    setTurns([]);
+    setError(null);
+  };
+
+  const openCard = async (card: RequestCard) => {
+    leave();
+    const mine = opened.current;
+    setConversation(card.conversation_id);
+    setHeld(card.context_id ? { id: card.context_id, title: card.title } : null);
+    try {
+      const topic = await unwrap(
+        api.GET("/api/v1/runs/{id}/topic", { params: { path: { id: card.run_id } } }),
+      );
+      if (opened.current !== mine) return;
+      const shown = topic.requests.slice(-SHOWN);
+      setTurns(shown.map((r) => ({ runId: r.run_id, text: r.question, view: emptyRun })));
+      for (const r of shown) followRun(r.run_id, !isTerminal(r.status as RunView["phase"]));
+      setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 300);
+    } catch (e) {
+      if (opened.current === mine) setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
   const send = async (text: string) => {
     const body = text.trim();
     if (!body || sending) return;
@@ -113,7 +179,9 @@ export default function Chat() {
     setError(null);
     try {
       const created = await unwrap(
-        api.POST("/api/v1/runs", { body: { text: body, conversation_id: conversation ?? undefined } }),
+        api.POST("/api/v1/runs", {
+          body: { text: body, conversation_id: conversation ?? undefined, context_id: held?.id },
+        }),
       );
       setConversation(created.run.conversation_id);
       setDraft("");
@@ -155,6 +223,7 @@ export default function Chat() {
 
   const last = turns[turns.length - 1];
   const busy = last && !isTerminal(last.view.phase);
+  const current = cards.find((c) => turns.some((x) => x.runId === c.run_id))?.id ?? null;
 
   return (
     <SafeAreaView edges={["left", "right"]} style={[styles.fill, { backgroundColor: theme.bg }]}>
@@ -195,7 +264,9 @@ export default function Chat() {
           {error && <Note tone="danger">{error}</Note>}
         </ScrollView>
 
+        <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
         <View style={[styles.composer, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+          {held && <TopicChip title={held.title} onLeave={() => setHeld(null)} />}
           <TextInput
             accessibilityLabel={t("placeholder")}
             placeholder={t("placeholder")}
@@ -208,7 +279,9 @@ export default function Chat() {
           />
           <View style={styles.actions}>
             {mode === "system" ? (
-              <Note>{t("dictate")}</Note>
+              <View style={styles.hint}>
+                <Note>{t("dictate")}</Note>
+              </View>
             ) : (
               <Pressable
                 accessibilityRole="button"
@@ -228,16 +301,7 @@ export default function Chat() {
               </Pressable>
             )}
             <View style={styles.right}>
-              {conversation && !busy && (
-                <Button
-                  kind="plain"
-                  label={t("newTopic")}
-                  onPress={() => {
-                    setConversation(null);
-                    setTurns([]);
-                  }}
-                />
-              )}
+              {turns.length > 0 && <Button kind="plain" label={t("newTopic")} onPress={leave} />}
               <Button
                 label={t("send")}
                 busy={sending}
@@ -269,6 +333,7 @@ const styles = StyleSheet.create({
   composer: { borderTopWidth: StyleSheet.hairlineWidth, padding: 10, gap: 8 },
   input: { minHeight: 44, maxHeight: 140, fontSize: 16 },
   actions: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  hint: { flex: 1 },
   right: { flexDirection: "row", gap: 8, flexShrink: 0 },
   talk: {
     minHeight: 44,

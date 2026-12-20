@@ -1573,6 +1573,58 @@
     "goOn": "继续",
     "goOnLabel": "继续的方式"
   },
+  "cards": {
+    "title": "请求",
+    "close": "关闭请求",
+    "topics": "{count, plural, one {# 个请求} other {# 个请求}}",
+    "count": "{count, plural, one {# 个问题} other {# 个问题}}",
+    "open": "打开此请求",
+    "openLabel": "打开“{title}”：{state}",
+    "new": "新请求",
+    "fold": "折叠请求",
+    "unfold": "显示请求",
+    "putAway": "收起“{title}”",
+    "putAwayAbout": "将其收起。它仍会保留在您的最近请求和活动中。",
+    "step": "第 {at} 步，共 {count} 步：{title}",
+    "above": "{count, plural, one {上方还有 # 个} other {上方还有 # 个}}",
+    "below": "{count, plural, one {下方还有 # 个} other {下方还有 # 个}}",
+    "previous": "此主题的上一个问题",
+    "next": "此主题的下一个问题",
+    "noPrevious": "这是此主题的第一个问题。",
+    "noNext": "这是此主题的最后一个问题。",
+    "position": "第 {at} 个，共 {count} 个",
+    "state": {
+      "queued": "排队等待中",
+      "running": "处理中",
+      "waiting": "等待您",
+      "paused": "已暂停",
+      "blocked": "已阻塞：无法完成",
+      "stopped": "已被您停止",
+      "unread": "已完成：新答案",
+      "done": "已完成"
+    },
+    "news": {
+      "unread": "新答案：{title}。",
+      "waiting": "“{title}”正在等待您。",
+      "blocked": "“{title}”无法完成。"
+    },
+    "held": {
+      "label": "继续“{title}”",
+      "about": "您的下一条消息将继续此主题，无论内容如何。",
+      "leave": "让 Bragnan 为您下一条消息选择主题"
+    },
+    "keep": {
+      "label": "球体旁保留已完成的请求",
+      "about": "已完成的请求卡片在您阅读答案后保留的时间。请求本身永远不会被删除。",
+      "hours": {
+        "h1": "1 小时",
+        "h6": "6 小时",
+        "h24": "1 天",
+        "h72": "3 天",
+        "h168": "1 周"
+      }
+    }
+  },
   "answer": {
     "title": "答案",
     "steps": "此请求的步骤",

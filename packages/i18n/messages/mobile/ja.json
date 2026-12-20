@@ -59,6 +59,31 @@
     "micDenied": "マイクを許可してアシスタントと話してください。",
     "codeOmitted": "(画面に表示されているコード)"
   },
+  "cards": {
+    "title": "リクエスト",
+    "close": "リクエストを閉じます",
+    "topics": "{count, plural, one {# 件のリクエスト} other {# 件のリクエスト}}",
+    "count": "{count, plural, one {# 件の質問} other {# 件の質問}}",
+    "openLabel": "「{title}」を開きます: {state}",
+    "new": "新しいリクエスト",
+    "putAway": "「{title}」をしまいます",
+    "step": "ステップ {at} / {count}: {title}",
+    "state": {
+      "queued": "順番待ち",
+      "running": "作業中",
+      "waiting": "あなたの応答待ち",
+      "paused": "一時停止中",
+      "blocked": "ブロックされました: 完了できませんでした",
+      "stopped": "あなたが停止しました",
+      "unread": "完了: 新しい回答があります",
+      "done": "完了"
+    },
+    "held": {
+      "label": "「{title}」を続けます",
+      "about": "次のメッセージは、内容に関わらずこのトピックに続きます。",
+      "leave": "Bragnan に次のメッセージのトピックを選ばせます"
+    }
+  },
   "answer": {
     "title": "回答",
     "showSteps": "手順を表示してください",

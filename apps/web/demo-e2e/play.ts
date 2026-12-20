@@ -13,6 +13,13 @@ export const succeeded: Event = ["run.status", { status: "succeeded" }];
 /** One the demo has an answer to. */
 export const REQUEST = "What should I prepare before the trip to Lisbon?";
 
+/** Opens the demo in English, as it is. */
+export async function open(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
+  await page.goto("./");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+}
+
 /** Opens the demo, where every request goes as `events` say, and sends one. */
 export async function ask(page: Page, events: Event[], theme?: "dark" | "light") {
   await page.route("**/demo-data.json", async (route) => {
@@ -27,9 +34,7 @@ export async function ask(page: Page, events: Event[], theme?: "dark" | "light")
     for (const run of data.runs) run.events = stream;
     await route.fulfill({ response, json: data });
   });
-  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
-  await page.goto("./");
-  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await open(page);
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }

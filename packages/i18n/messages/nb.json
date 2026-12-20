@@ -1573,6 +1573,58 @@
     "goOn": "Fortsett",
     "goOnLabel": "Måter å fortsette på"
   },
+  "cards": {
+    "title": "Forespørsler",
+    "close": "Lukk forespørslene",
+    "topics": "{count, plural, one {# forespørsel} other {# forespørsler}}",
+    "count": "{count, plural, one {# spørsmål} other {# spørsmål}}",
+    "open": "Åpne denne forespørselen",
+    "openLabel": "Åpne “{title}”: {state}",
+    "new": "Ny forespørsel",
+    "fold": "Slå sammen forespørslene",
+    "unfold": "Vis forespørslene",
+    "putAway": "Legg bort “{title}”",
+    "putAwayAbout": "Legg den bort. Den blir værende i dine nylige forespørsler og i Aktivitet.",
+    "step": "Trinn {at} av {count}: {title}",
+    "above": "{count, plural, one {# til over} other {# til over}}",
+    "below": "{count, plural, one {# til under} other {# til under}}",
+    "previous": "Forrige spørsmål om dette emnet",
+    "next": "Neste spørsmål om dette emnet",
+    "noPrevious": "Dette er det første spørsmålet om dette emnet.",
+    "noNext": "Dette er det siste spørsmålet om dette emnet.",
+    "position": "{at} av {count}",
+    "state": {
+      "queued": "Venter på tur",
+      "running": "Arbeider",
+      "waiting": "Venter på deg",
+      "paused": "Satt på pause",
+      "blocked": "Blokkert: kunne ikke fullføres",
+      "stopped": "Stoppet av deg",
+      "unread": "Fullført: nytt svar",
+      "done": "Fullført"
+    },
+    "news": {
+      "unread": "Nytt svar: {title}.",
+      "waiting": "“{title}” venter på deg.",
+      "blocked": "“{title}” kunne ikke fullføres."
+    },
+    "held": {
+      "label": "Fortsetter “{title}”",
+      "about": "Din neste melding fortsetter med dette emnet, uansett hva den sier.",
+      "leave": "La Bragnan velge emnet for din neste melding"
+    },
+    "keep": {
+      "label": "Fullførte forespørsler ved siden av sfæren",
+      "about": "Hvor lenge kortet til en fullført forespørsel blir værende etter at du har lest svaret. Selve forespørselen blir aldri slettet.",
+      "hours": {
+        "h1": "1 time",
+        "h6": "6 timer",
+        "h24": "1 dag",
+        "h72": "3 dager",
+        "h168": "1 uke"
+      }
+    }
+  },
   "answer": {
     "title": "Svar",
     "steps": "Trinn for denne forespørselen",

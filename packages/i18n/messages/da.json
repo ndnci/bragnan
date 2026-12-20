@@ -1573,6 +1573,58 @@
     "goOn": "Fortsæt",
     "goOnLabel": "Måder at fortsætte på"
   },
+  "cards": {
+    "title": "Anmodninger",
+    "close": "Luk anmodningerne",
+    "topics": "{count, plural, one {# anmodning} other {# anmodninger}}",
+    "count": "{count, plural, one {# spørgsmål} other {# spørgsmål}}",
+    "open": "Åbn denne anmodning",
+    "openLabel": "Åbn “{title}”: {state}",
+    "new": "Ny anmodning",
+    "fold": "Fold anmodningerne sammen",
+    "unfold": "Vis anmodningerne",
+    "putAway": "Læg “{title}” væk",
+    "putAwayAbout": "Læg den væk. Den bliver i dine seneste anmodninger og i Aktivitet.",
+    "step": "Trin {at} af {count}: {title}",
+    "above": "{count, plural, one {# mere ovenfor} other {# flere ovenfor}}",
+    "below": "{count, plural, one {# mere nedenfor} other {# flere nedenfor}}",
+    "previous": "Forrige spørgsmål om dette emne",
+    "next": "Næste spørgsmål om dette emne",
+    "noPrevious": "Dette er det første spørgsmål om dette emne.",
+    "noNext": "Dette er det sidste spørgsmål om dette emne.",
+    "position": "{at} af {count}",
+    "state": {
+      "queued": "Venter på tur",
+      "running": "Arbejder",
+      "waiting": "Venter på dig",
+      "paused": "Pauseret",
+      "blocked": "Blokeret: kunne ikke afslutte",
+      "stopped": "Stoppet af dig",
+      "unread": "Afsluttet: nyt svar",
+      "done": "Afsluttet"
+    },
+    "news": {
+      "unread": "Nyt svar: {title}.",
+      "waiting": "“{title}” venter på dig.",
+      "blocked": "“{title}” kunne ikke afslutte."
+    },
+    "held": {
+      "label": "Fortsætter “{title}”",
+      "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
+      "leave": "Lad Bragnan vælge emnet for din næste besked"
+    },
+    "keep": {
+      "label": "Afsluttede anmodninger ved siden af sfæren",
+      "about": "Hvor længe kortet for en afsluttet anmodning bliver, efter du har læst svaret. Anmodningen selv slettes aldrig.",
+      "hours": {
+        "h1": "1 time",
+        "h6": "6 timer",
+        "h24": "1 dag",
+        "h72": "3 dage",
+        "h168": "1 uge"
+      }
+    }
+  },
   "answer": {
     "title": "Svar",
     "steps": "Trin i denne anmodning",

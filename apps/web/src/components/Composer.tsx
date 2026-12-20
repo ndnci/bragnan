@@ -13,7 +13,15 @@ import {
   IconVolumeOff,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
 import { activeChoice, stillChoosable } from "@/lib/modelChoice";
@@ -38,6 +46,7 @@ import { Attachments } from "./composer/Attachments";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
+import { TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
@@ -72,6 +81,10 @@ export interface ComposerProps {
    * stays. Without it, sending is disabled until one is.
    */
   onUnavailable?: () => void;
+  /** The topic the message goes on with (its card was opened), and the way out of it. */
+  topic?: { title: string; onLeave: () => void } | null;
+  /** Above the box, in the bar that stays at the bottom. */
+  above?: ReactNode;
 }
 
 export function Composer({
@@ -85,6 +98,8 @@ export function Composer({
   onSteer,
   onOpenRecent,
   onUnavailable,
+  topic = null,
+  above,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const [text, setText] = useState("");
@@ -369,6 +384,7 @@ export function Composer({
           )}
         </div>
       )}
+      {above}
       <form
         onSubmit={submit}
         data-guide="composer"
@@ -388,9 +404,10 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
-        {chosen && (
+        {(chosen || (topic && !busy)) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
-            <ModelChip active={chosen} />
+            {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
+            {chosen && <ModelChip active={chosen} />}
           </div>
         )}
         {draft.items.length > 0 && (

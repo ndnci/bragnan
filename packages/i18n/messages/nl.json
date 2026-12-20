@@ -1573,6 +1573,58 @@
     "goOn": "Doorgaan",
     "goOnLabel": "Manieren om door te gaan"
   },
+  "cards": {
+    "title": "Verzoeken",
+    "close": "Sluit de verzoeken",
+    "topics": "{count, plural, one {# verzoek} other {# verzoeken}}",
+    "count": "{count, plural, one {# vraag} other {# vragen}}",
+    "open": "Open dit verzoek",
+    "openLabel": "Open “{title}”: {state}",
+    "new": "Nieuw verzoek",
+    "fold": "Vouw de verzoeken in",
+    "unfold": "Toon de verzoeken",
+    "putAway": "Leg “{title}” weg",
+    "putAwayAbout": "Leg het weg. Het blijft in je recente verzoeken en in Activiteit.",
+    "step": "Stap {at} van {count}: {title}",
+    "above": "{count, plural, one {# meer hierboven} other {# meer hierboven}}",
+    "below": "{count, plural, one {# meer hieronder} other {# meer hieronder}}",
+    "previous": "Vorige vraag over dit onderwerp",
+    "next": "Volgende vraag over dit onderwerp",
+    "noPrevious": "Dit is de eerste vraag over dit onderwerp.",
+    "noNext": "Dit is de laatste vraag over dit onderwerp.",
+    "position": "{at} van {count}",
+    "state": {
+      "queued": "Wacht op zijn beurt",
+      "running": "Bezig",
+      "waiting": "Wacht op je",
+      "paused": "Gepauzeerd",
+      "blocked": "Geblokkeerd: het kon niet worden afgerond",
+      "stopped": "Gestopt door jou",
+      "unread": "Voltooid: nieuw antwoord",
+      "done": "Voltooid"
+    },
+    "news": {
+      "unread": "Nieuw antwoord: {title}.",
+      "waiting": "“{title}” wacht op je.",
+      "blocked": "“{title}” kon niet worden voltooid."
+    },
+    "held": {
+      "label": "Gaat verder met “{title}”",
+      "about": "Je volgende bericht gaat verder met dit onderwerp, ongeacht wat het zegt.",
+      "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
+    },
+    "keep": {
+      "label": "Voltooide verzoeken naast de bol",
+      "about": "Hoe lang de kaart van een voltooid verzoek blijft nadat je het antwoord hebt gelezen. Het verzoek zelf wordt nooit verwijderd.",
+      "hours": {
+        "h1": "1 uur",
+        "h6": "6 uur",
+        "h24": "1 dag",
+        "h72": "3 dagen",
+        "h168": "1 week"
+      }
+    }
+  },
   "answer": {
     "title": "Antwoord",
     "steps": "Stappen van dit verzoek",
