@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useAutomationCalendar, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { addDays, addMonths, utc, weeksOf } from "@/lib/calendar";
+import { addDays, addMonths, utc, weeksOf } from "@bragnan/client/calendar";
 import { DisabledReason } from "../../Explain";
 import { isOverdue, type Task } from "./meta";
 

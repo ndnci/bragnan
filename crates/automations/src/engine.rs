@@ -17,6 +17,7 @@ use std::pin::Pin;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_notify::{New, Priority};
+use bragnan_views::Shows;
 use serde_json::{Value, json};
 use sqlx::PgPool;
 use time::{Duration, OffsetDateTime};
@@ -980,15 +981,18 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         .map_err(db_err)?;
         if status == "succeeded" {
             // What the assistant answered is a message of the automation's subject (ADR-0068).
-            let answer: Option<String> = sqlx::query_scalar(
-                "SELECT m.content FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
-                 WHERE ar.id = $1 AND m.role = 'agent' ORDER BY m.created_at DESC LIMIT 1",
+            let answer: Option<(String, String)> = sqlx::query_as(
+                "SELECT m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
+                 JOIN users u ON u.id = m.user_id WHERE ar.id = $1 AND m.role = 'agent' ORDER BY m.created_at DESC LIMIT 1",
             )
             .bind(id)
             .fetch_optional(pool)
             .await
             .map_err(db_err)?;
-            if let Some(answer) = answer.filter(|a| !a.trim().is_empty()) {
+            if let Some((answer, locale)) = answer.filter(|(a, _)| !a.trim().is_empty()) {
+                // It is read in a notification, an email or a chat: its views are written as text.
+                let words = &bragnan_notify::text::texts(&locale).views;
+                let answer = bragnan_views::plain(&answer, words, &locale, Shows::default()).markdown;
                 bragnan_notify::notify_system(
                     pool,
                     New {

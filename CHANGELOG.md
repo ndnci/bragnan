@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### The interface
+- **Answers you can see and use**: charts, tables to sort and save, key figures, steps, timelines,
+  calendars, cards, diagrams, maps, quizzes… 26 kinds, chosen by your assistant or asked for. Sliders
+  change the figures, charts and sentences of the answer as you move them; a form or a choice answers with
+  one press. The phone app shows all of them; Telegram and WhatsApp receive charts as pictures and
+  choices as buttons.
 
 ## 0.4.0 — 2026-12-20
 

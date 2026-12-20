@@ -1,0 +1,130 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { NextIntlClientProvider } from "next-intl";
+import { createElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
+import { describe, expect, it } from "vitest";
+import {
+  readView,
+  viewContract,
+  viewNames,
+  type ChartView,
+  type ViewName,
+  type Views,
+} from "@bragnan/client/views";
+import messages from "@bragnan/i18n/messages/en.json";
+import colors from "../../../../../../contracts/answer-colors.json";
+import { Markdown } from "../../Markdown";
+import { AnswerValues } from "../context";
+import { Chart } from "./Chart";
+import { Shown } from "./index";
+
+const html = (content: ReactNode, ask?: (text: string) => void) => {
+  const answer = createElement(AnswerValues, { id: "r1", ask, asking: false } as never, content);
+  const missing: string[] = [];
+  const intl = createElement(
+    NextIntlClientProvider,
+    {
+      locale: "en",
+      messages,
+      timeZone: "UTC",
+      onError: (e: Error) => missing.push(e.message),
+    } as never,
+    answer,
+  );
+  const out = renderToStaticMarkup(createElement(MantineProvider, null, intl));
+  expect(missing).toEqual([]);
+  return out.replace(/<style[^>]*>.*?<\/style>/gs, "");
+};
+const view = <N extends ViewName>(name: N, data: Views[N]) =>
+  html(createElement(Shown<N>, { name, data, instead: "BROKEN" }), () => undefined);
+const words = (markup: string) => markup.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+describe("views of an answer", () => {
+  it.each(viewNames.map((n) => [n]))("the guide shows how %s is written", (name) => {
+    const guide = readFileSync(join(__dirname, "../../../../../../docs/guide/answers.md"), "utf8");
+    const [, written = ""] = guide.split("```view:" + name + "\n");
+    const block = {
+      kind: "code",
+      lang: `view:${name}`,
+      text: written.split("\n```")[0]!,
+      closed: true,
+    } as const;
+    expect(readView(block)?.state).toBe("ready");
+  });
+
+  it.each(viewNames.map((n) => [n]))("draws the example of %s, and every one of its texts exists", (name) => {
+    const out = view(name, viewContract[name].example as never);
+    expect(out.length).toBeGreaterThan(60);
+    expect(out).not.toContain("BROKEN");
+    expect(out).not.toMatch(/undefined|NaN|\[object/);
+  });
+
+  it.each([
+    ["line"],
+    ["area"],
+    ["bar"],
+    ["stacked"],
+    ["pie"],
+    ["donut"],
+    ["funnel"],
+    ["scatter"],
+    ["radar"],
+    ["heatmap"],
+  ])("draws a %s chart", (type) => {
+    const chart = {
+      type,
+      title: "Visits",
+      labels: ["Mon", "Tue", "Wed"],
+      series: [
+        { name: "Porto", values: [3, 5, 8] },
+        { name: "Lisbon", values: [4, null, 6] },
+      ],
+    } as ChartView;
+    const out = html(createElement(Chart, chart));
+    expect(out).toContain("Show the numbers");
+    expect(out).not.toMatch(/NaN|undefined/);
+  });
+
+  it("sums the columns of numbers, formulas included", () => {
+    const out = view("table", {
+      columns: [{ label: "What" }, { label: "Cost", type: "number", unit: "EUR" }],
+      rows: [
+        ["Train", 40],
+        ["Hotel", "= 3 * 80"],
+      ],
+      total: true,
+    });
+    expect(words(out)).toContain("Total €280");
+  });
+
+  it("says what cannot be computed with a dash, never with a wrong number", () => {
+    const out = view("stats", { items: [{ label: "Each", value: "= total / people" }] });
+    expect(words(out)).toContain("Each –");
+  });
+
+  it("offers nothing to send where an answer is only read", () => {
+    const out = html(
+      createElement(Shown<"choices">, {
+        name: "choices",
+        data: { question: "Which day?", options: [{ label: "Friday" }, { label: "Sunday" }] },
+        instead: "",
+      }),
+    );
+    expect(out.match(/data-off/g)).toHaveLength(2);
+  });
+
+  it("leaves formulas as they were written outside of an answer", () => {
+    expect(html(createElement(Markdown, { source: "Pay {= 2 * 3}" }))).toContain("{= 2 * 3}");
+    expect(html(createElement(Markdown, { source: "Pay {= 2 * 3}", views: true }))).toContain("Pay 6");
+  });
+
+  it("uses the checked colours, in their order", () => {
+    const css = readFileSync(new URL("./views.css", import.meta.url), "utf8");
+    const [dark, light] = css.split('[data-mantine-color-scheme="light"]');
+    const listed = (part: string) => [...part.matchAll(/--chart-\d: (#\w+)/g)].map((m) => m[1]);
+    expect(listed(dark!)).toEqual(colors.dark);
+    expect(listed(light!)).toEqual(colors.light);
+  });
+});

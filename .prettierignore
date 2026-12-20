@@ -10,3 +10,4 @@ packages/sdk/openapi.json
 *.md
 crates/providers/src/media/models.json
 crates/local-models/catalog.json
+packages/client/src/world.json

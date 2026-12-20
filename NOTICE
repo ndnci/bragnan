@@ -7,3 +7,7 @@ The Bragnan name and logo are not covered by that license; see TRADEMARKS.md.
 
 Third-party components are distributed under their own licenses; Cargo.lock,
 runtimes/js/Cargo.lock and pnpm-lock.yaml list them with their exact versions.
+
+The server contains Noto Sans fonts (Copyright The Noto Project Authors), under the SIL Open Font
+License 1.1 (crates/views/fonts/OFL.txt). The shapes of countries come from Natural Earth, in the
+public domain.

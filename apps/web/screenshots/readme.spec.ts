@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
-import { documentText, offlineReply, type DemoTexts } from "../src/components/demo/requests";
+import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
 import { ABOUT_ME, CARD, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
 import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
@@ -21,6 +21,7 @@ const REQUESTS = [
   "What should I prepare before the trip to Lisbon?",
   "Summarise where the garden project stands.",
   "Which tasks are due this week?",
+  "What will the trip to Lisbon cost, depending on who comes?",
 ];
 const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json", "utf8")) as {
   demo: DemoTexts;
@@ -356,7 +357,11 @@ test("the static demo's recording", async ({ browser }) => {
   const freshAccount = await stopFresh();
 
   // Recorded last, so that the demo's Activity shows the requests sent above, once each.
-  const asked = REQUESTS.map((text) => ({ text, does: doneFor(text), reply: offlineReply(demo, text) }));
+  const asked = Object.entries(demo.requests).map(([name, text]) => ({
+    text,
+    does: doneFor(text),
+    reply: replyTo(demo, name),
+  }));
   const runs = await recordRuns(lived.page.request, lived.csrf, asked);
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
   writeFileSync(out!, ids.shown(JSON.stringify(data)));

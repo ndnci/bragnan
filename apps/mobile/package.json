@@ -17,6 +17,7 @@
     "@bragnan/client": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/sdk": "workspace:*",
+    "@react-native-community/slider": "5.2.2",
     "@tanstack/react-query": "5.108.7",
     "expo": "59.0.1",
     "expo-audio": "58.0.12",
@@ -39,6 +40,7 @@
     "react-native": "0.89.0",
     "react-native-safe-area-context": "5.11.1",
     "react-native-screens": "4.31.0",
+    "react-native-svg": "15.16.2",
     "use-intl": "4.16.2"
   },
   "devDependencies": {

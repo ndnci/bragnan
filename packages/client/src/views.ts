@@ -1,0 +1,442 @@
+/**
+ * What an answer shows besides text (ADR-0093): a fenced block named `view:<name>` whose body is
+ * JSON. One file says what each can hold, `contracts/answer-views.json`; the assistant is told from
+ * it, the server checks with it, and each client draws what it describes with its own components.
+ * A block that does not fit is shown as it was written: an answer never breaks for its looks.
+ */
+import contract from "../../../contracts/answer-views.json";
+import { valueOf, type Scope } from "./formula";
+import type { Block } from "./markdown";
+import type { Measure } from "./measure";
+
+export type { Measure } from "./measure";
+
+/** A number, or a formula that gives one (`= price * people`). */
+export type Amount = number | string;
+export type Tone = "info" | "good" | "warning" | "danger" | "neutral";
+export type StepStatus = "done" | "now" | "todo";
+export type Cell = string | number | boolean | null;
+
+interface Titled {
+  title?: string;
+}
+
+export interface TableColumn extends Measure {
+  label: string;
+  type?: "text" | "number" | "date" | "bar" | "badge";
+}
+export interface TableView extends Titled {
+  columns: TableColumn[];
+  rows: Cell[][];
+  total?: boolean;
+}
+export type ChartType =
+  "line" | "area" | "bar" | "stacked" | "pie" | "donut" | "scatter" | "radar" | "heatmap" | "funnel";
+export interface ChartSeries {
+  name?: string;
+  values?: (Amount | null)[];
+  points?: [number, number][];
+  formula?: string;
+}
+export interface ChartView extends Titled, Measure {
+  type: ChartType;
+  labels?: (string | number)[];
+  series: ChartSeries[];
+  x?: { label?: string; from?: number; to?: number; steps?: number };
+  y?: { label?: string };
+}
+export interface Stat extends Measure {
+  label: string;
+  value: Amount;
+  change?: Amount;
+  change_unit?: string;
+  better?: "up" | "down";
+  trend?: number[];
+  note?: string;
+}
+export interface StatsView extends Titled {
+  items: Stat[];
+}
+export interface ProgressItem extends Measure {
+  label: string;
+  value: Amount;
+  max?: Amount;
+  tone?: Tone;
+}
+export interface ProgressView extends Titled {
+  style?: "bars" | "rings" | "gauge";
+  items: ProgressItem[];
+}
+export interface StepsView extends Titled {
+  items: { title: string; text?: string; status?: StepStatus }[];
+}
+export interface TimelineView extends Titled {
+  items: { title: string; when?: string; text?: string }[];
+}
+export interface TabsView {
+  items: { title: string; text: string }[];
+}
+export interface AccordionView {
+  items: { title: string; text: string; open?: boolean }[];
+}
+export interface CalloutView extends Titled {
+  tone?: Tone;
+  text: string;
+}
+export interface Fact {
+  label: string;
+  value: string;
+}
+export interface CardsView extends Titled {
+  items: {
+    title: string;
+    text?: string;
+    badge?: string;
+    tone?: Tone;
+    picture?: string;
+    link?: string;
+    facts?: Fact[];
+  }[];
+}
+export interface FactsView extends Titled {
+  items: Fact[];
+}
+export interface ChecklistView extends Titled {
+  items: { text: string; done?: boolean }[];
+}
+export interface ProsConsView extends Titled {
+  pros: string[];
+  cons: string[];
+}
+export interface Branch {
+  label: string;
+  note?: string;
+  items?: Branch[];
+}
+export interface TreeView extends Titled {
+  items: Branch[];
+}
+export interface CalendarEvent {
+  date: string;
+  until?: string;
+  title: string;
+  time?: string;
+  tone?: Tone;
+}
+export interface CalendarView extends Titled {
+  month?: string;
+  events: CalendarEvent[];
+}
+export interface BoardView extends Titled {
+  columns: { title: string; items: { title: string; text?: string; badge?: string; tone?: Tone }[] }[];
+}
+export type NodeKind = "step" | "choice" | "start" | "end" | "data" | "person";
+export interface DiagramView extends Titled {
+  direction?: "down" | "right";
+  nodes: { id: string; label: string; kind?: NodeKind }[];
+  links: { from: string; to: string; label?: string }[];
+}
+export interface MapView extends Titled, Measure {
+  points?: { lat: number; lng: number; label: string; text?: string }[];
+  countries?: { code: string; value?: number; label?: string }[];
+}
+export interface DiffView extends Titled {
+  before: string;
+  after: string;
+}
+export interface GalleryView extends Titled {
+  items: { file: string; caption?: string }[];
+}
+export interface SourcesView {
+  items: { title: string; url: string; about?: string }[];
+}
+export interface ColorsView extends Titled {
+  items: { color: string; label?: string }[];
+}
+export interface ControlInput {
+  name: string;
+  label: string;
+  type: "slider" | "number" | "switch" | "select";
+  value: number | boolean;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  options?: { label: string; value: number }[];
+}
+export interface ControlsView extends Titled {
+  inputs: ControlInput[];
+}
+export interface FormField {
+  label: string;
+  type: "text" | "long" | "number" | "select" | "many" | "switch" | "date" | "rating";
+  options?: string[];
+  required?: boolean;
+  hint?: string;
+}
+export interface FormView extends Titled {
+  text?: string;
+  submit?: string;
+  fields: FormField[];
+}
+export interface ChoicesView {
+  question: string;
+  many?: boolean;
+  options: { label: string; about?: string }[];
+}
+export interface QuizView extends Titled {
+  questions: { question: string; options: string[]; answer: number; why?: string }[];
+}
+
+export interface Views {
+  table: TableView;
+  chart: ChartView;
+  stats: StatsView;
+  progress: ProgressView;
+  steps: StepsView;
+  timeline: TimelineView;
+  tabs: TabsView;
+  accordion: AccordionView;
+  callout: CalloutView;
+  cards: CardsView;
+  facts: FactsView;
+  checklist: ChecklistView;
+  proscons: ProsConsView;
+  tree: TreeView;
+  calendar: CalendarView;
+  board: BoardView;
+  diagram: DiagramView;
+  map: MapView;
+  diff: DiffView;
+  gallery: GalleryView;
+  sources: SourcesView;
+  colors: ColorsView;
+  controls: ControlsView;
+  form: FormView;
+  choices: ChoicesView;
+  quiz: QuizView;
+}
+export type ViewName = keyof Views;
+/** A view read from an answer, with what it holds. */
+export type View = { [N in ViewName]: { name: N; data: Views[N] } }[ViewName];
+
+/** The part of JSON Schema the contract is written in. */
+export interface Schema {
+  $ref?: string;
+  type?: string | string[];
+  enum?: unknown[];
+  required?: string[];
+  properties?: Record<string, Schema>;
+  items?: Schema;
+  minItems?: number;
+  maxItems?: number;
+  maxLength?: number;
+  minimum?: number;
+  maximum?: number;
+  pattern?: string;
+  description?: string;
+}
+const defs = contract.$defs as unknown as Record<string, Schema>;
+export const viewContract = contract.views as unknown as Record<
+  ViewName,
+  { about: string; schema: Schema; example: unknown }
+>;
+export const viewNames = Object.keys(viewContract) as ViewName[];
+
+const typeOf = (value: unknown) =>
+  value === null
+    ? "null"
+    : Array.isArray(value)
+      ? "array"
+      : typeof value === "object"
+        ? "object"
+        : typeof value;
+
+/** Where `value` does not fit, in a few words for whoever wrote it, or null when it does. */
+export function misfit(schema: Schema, value: unknown, path = "", depth = 0): string | null {
+  const at = path || "the view";
+  if (depth > 60) return `${at} is too deep`;
+  if (schema.$ref) return misfit(defs[schema.$ref.replace("#/$defs/", "")]!, value, path, depth + 1);
+  const type = typeOf(value);
+  if (schema.type) {
+    const allowed = [schema.type].flat();
+    const whole = type === "number" && Number.isInteger(value) && allowed.includes("integer");
+    if (!whole && !allowed.includes(type)) return `${at} must be ${allowed.join(" or ")}`;
+  }
+  if (schema.enum && !schema.enum.includes(value)) return `${at} must be one of ${schema.enum.join(", ")}`;
+  if (typeof value === "number") {
+    if (schema.minimum !== undefined && value < schema.minimum) return `${at} is under ${schema.minimum}`;
+    if (schema.maximum !== undefined && value > schema.maximum) return `${at} is over ${schema.maximum}`;
+  }
+  if (typeof value === "string") {
+    if (schema.maxLength !== undefined && value.length > schema.maxLength) return `${at} is too long`;
+    if (schema.pattern && !new RegExp(schema.pattern).test(value)) return `${at} is not written as expected`;
+  }
+  if (Array.isArray(value)) {
+    if (value.length < (schema.minItems ?? 0)) return `${at} needs ${schema.minItems} or more`;
+    if (value.length > (schema.maxItems ?? Infinity)) return `${at} has more than ${schema.maxItems}`;
+    if (schema.items)
+      for (const [i, item] of value.entries()) {
+        const wrong = misfit(schema.items, item, `${path}[${i}]`, depth + 1);
+        if (wrong) return wrong;
+      }
+  } else if (type === "object") {
+    const given = value as Record<string, unknown>;
+    for (const key of schema.required ?? [])
+      if (given[key] === undefined || given[key] === null) return `${at} has no ${key}`;
+    for (const [key, inner] of Object.entries(schema.properties ?? {})) {
+      // Written as null, a thing that may be left out is left out.
+      if (given[key] === undefined || given[key] === null) continue;
+      const wrong = misfit(inner, given[key], path ? `${path}.${key}` : key, depth + 1);
+      if (wrong) return wrong;
+    }
+  }
+  return null;
+}
+
+/**
+ * Without what says nothing: nulls (the rows of a table keep theirs, an empty cell), and a word that is
+ * not in its list where nothing had to be said (a `kind` of box nobody knows is a plain box).
+ */
+function settled(schema: Schema | undefined, value: unknown): unknown {
+  const of = schema?.$ref ? defs[schema.$ref.replace("#/$defs/", "")] : schema;
+  if (Array.isArray(value)) return value.map((item) => settled(of?.items, item));
+  if (typeof value !== "object" || value === null) return value;
+  const said = ([key, v]: [string, unknown]) => {
+    const known = of?.properties?.[key]?.enum;
+    return v !== null && (!known || known.includes(v) || of?.required?.includes(key));
+  };
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(said)
+      .map(([key, v]) => [key, settled(of?.properties?.[key], v)]),
+  );
+}
+
+export type ReadView =
+  | { state: "ready"; view: View }
+  /** Still being written. */
+  | { state: "writing"; name: ViewName }
+  /** Not one we know, or it does not fit: to show as it was written. */
+  | { state: "unknown" };
+
+/** The view a block of code is, when it is one; null for plain code. */
+export function readView(block: Extract<Block, { kind: "code" }>): ReadView | null {
+  if (!block.lang.startsWith("view:")) return null;
+  const name = block.lang.slice("view:".length) as ViewName;
+  if (!Object.hasOwn(viewContract, name)) return { state: "unknown" };
+  if (!block.closed) return { state: "writing", name };
+  try {
+    const data = settled(viewContract[name].schema, JSON.parse(block.text));
+    if (misfit(viewContract[name].schema, data)) return { state: "unknown" };
+    return { state: "ready", view: { name, data } as View };
+  } catch {
+    return { state: "unknown" };
+  }
+}
+
+/** The values its controls start with, for the formulas of the whole answer. */
+export function startingScope(blocks: readonly Block[]): Scope {
+  const scope: Record<string, number> = {};
+  for (const block of blocks) {
+    const read = block.kind === "code" ? readView(block) : null;
+    if (read?.state !== "ready" || read.view.name !== "controls") continue;
+    for (const input of read.view.data.inputs) scope[input.name] ??= Number(input.value);
+  }
+  return scope;
+}
+
+/** A series of a chart as points, its formulas computed; at most as many as a screen can show. */
+export function chartPoints(chart: ChartView, series: ChartSeries, scope: Scope): [number, number | null][] {
+  if (series.points) return series.points;
+  if (series.values) return series.values.map((v, i) => [i, valueOf(v, scope)]);
+  if (!series.formula) return [];
+  if (chart.labels)
+    return chart.labels.map((label, i) => [
+      i,
+      valueOf(series.formula, { ...scope, x: typeof label === "number" ? label : i }),
+    ]);
+  const { from = 0, to = 10, steps } = chart.x ?? {};
+  const count = Math.min(200, Math.max(1, Math.trunc(steps ?? 20)));
+  return Array.from({ length: count + 1 }, (_, i) => {
+    const x = from + ((to - from) * i) / count;
+    return [x, valueOf(series.formula, { ...scope, x })];
+  });
+}
+
+/** What a person gave to a field of a form. */
+export type FormValue = string | number | boolean | string[];
+
+/** The answers of a form as the next message: what was asked, then what was said, a line each. */
+export function answersAsMessage(
+  title: string | undefined,
+  answers: readonly (readonly [string, FormValue])[],
+  said: { yes: string; no: string },
+): string {
+  const lines = answers.flatMap(([label, value]) => {
+    const text =
+      typeof value === "boolean"
+        ? value
+          ? said.yes
+          : said.no
+        : Array.isArray(value)
+          ? value.join(", ")
+          : String(value).trim();
+    if (!text) return [];
+    return [/[?:]$/.test(label.trim()) ? `${label.trim()} ${text}` : `${label.trim()}: ${text}`];
+  });
+  return [...(title ? [title] : []), ...lines].join("\n");
+}
+
+/**
+ * What a view says out loud: its words, a short list read as it is, and only the title of what has
+ * to be seen (a chart, a map, a long table).
+ */
+export function spokenView(view: View): string[] {
+  const title = "title" in view.data && view.data.title ? [view.data.title] : [];
+  const line = (...parts: (string | number | undefined)[]) => parts.filter((p) => p !== undefined).join(", ");
+  switch (view.name) {
+    case "stats":
+    case "facts":
+      return [...title, ...view.data.items.map((i) => `${i.label}: ${i.value}`)];
+    case "steps":
+      return [...title, ...view.data.items.map((i) => line(i.title, i.text))];
+    case "timeline":
+      return [...title, ...view.data.items.map((i) => line(i.when, i.title, i.text))];
+    case "tabs":
+    case "accordion":
+      return view.data.items.map((i) => i.title);
+    case "callout":
+      return [...title, view.data.text];
+    case "cards":
+      return [...title, ...view.data.items.map((i) => line(i.title, i.text))];
+    case "checklist":
+      return [...title, ...view.data.items.map((i) => i.text)];
+    case "proscons":
+      return [...title, ...view.data.pros, ...view.data.cons];
+    case "choices":
+      return [view.data.question, ...view.data.options.map((o) => o.label)];
+    case "form":
+      return [...title, ...(view.data.text ? [view.data.text] : []), ...view.data.fields.map((f) => f.label)];
+    case "quiz":
+      return [...title, ...view.data.questions.map((q) => q.question)];
+    default:
+      return title;
+  }
+}
+
+/** For `spokenText`: the words of a view, or null for plain code. */
+export function spokenCode(block: Extract<Block, { kind: "code" }>): string[] | null {
+  const read = readView(block);
+  if (!read) return null;
+  return read.state === "ready" ? spokenView(read.view) : [];
+}
+
+/** The site of an address, as people say it. */
+export const siteOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};

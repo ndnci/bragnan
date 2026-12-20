@@ -103,7 +103,10 @@ pub struct Button {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Outgoing {
     pub text: String,
+    /// Telegram shows as many as there are; WhatsApp three as buttons, up to ten as a list.
     pub buttons: Vec<Button>,
+    /// What opens a list of buttons, in the person's language; at most 20 characters.
+    pub choose: Option<&'static str>,
     /// A first line in bold: the subject the message belongs to (ADR-0068), when it is not
     /// already shown by a Telegram topic.
     pub heading: Option<String>,
@@ -160,6 +163,9 @@ impl Outgoing {
         self
     }
 }
+
+/// Longest text under a picture (both APIs allow 1,024 characters).
+const CAPTION_MAX: usize = 1000;
 
 /// Longest subject name put at the top of a message (Telegram topic names allow 128).
 pub const HEADING_MAX: usize = 128;
@@ -274,6 +280,27 @@ impl Clients {
                     ));
                 }
                 w.send(&link.external_id, out).await.map(Some)
+            }
+        }
+    }
+
+    /// Sends a picture (PNG) with a few words under it.
+    pub async fn send_picture(&self, link: &links::Link, png: Vec<u8>, caption: &str) -> Result<(), Error> {
+        let caption: String = caption.chars().take(CAPTION_MAX).collect();
+        match link.channel {
+            Channel::Telegram => {
+                let t = self.telegram.as_ref().ok_or_else(|| unavailable("Telegram"))?;
+                t.send_picture(&link.external_id, png, caption).await
+            }
+            Channel::Whatsapp => {
+                let w = self.whatsapp.as_ref().ok_or_else(|| unavailable("WhatsApp"))?;
+                if !link.in_window() {
+                    return Err(Error::new(
+                        ErrorKind::Conflict,
+                        "WhatsApp only allows a reply within 24 hours of the person's last message.",
+                    ));
+                }
+                w.send_picture(&link.external_id, png, caption).await
             }
         }
     }

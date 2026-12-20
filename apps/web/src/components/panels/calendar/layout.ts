@@ -1,6 +1,6 @@
 /** Where events go in the calendar views: their days, and their place in a day's time grid. */
 
-import { addDays, utc } from "@/lib/calendar";
+import { addDays, utc } from "@bragnan/client/calendar";
 import { zonedParts } from "@/lib/zoned";
 
 export type View = "day" | "week" | "month";

@@ -2,34 +2,40 @@
  * An answer drawn with native views. It is read by the same reader as on the web
  * (`@bragnan/client`), so both say the same thing; only how it looks is decided here.
  */
-import { useEffect, useState } from "react";
-import {
-  Image,
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type TextStyle,
-} from "react-native";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type TextStyle } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useTranslations } from "use-intl";
 import { inlineText, parseMarkdown, readableMath, type Block, type Inline } from "@bragnan/client";
 import { highlight } from "@bragnan/client/highlight";
-import { useApp } from "@/state";
+import { Filled } from "./answer/context";
+import { ViewBlock } from "./answer/ViewBlock";
+import { FilePicture } from "./FilePicture";
+import { MONO } from "./fonts";
 import { useTheme, type Theme } from "./theme";
 
-const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
+/** How many views this text is inside of. */
+const Inside = createContext(-1);
+/** Tabs in a card in tabs: past this, what is written is shown as it is. */
+const MAX_VIEWS = 3;
 
-export function Markdown({ source }: { source: string }) {
+/** An answer of the assistant, whose blocks named `view:…` are drawn (ADR-0093). */
+export function Markdown({ source, muted = false }: { source: string; muted?: boolean }) {
+  const inside = useContext(Inside);
+  const blocks = useMemo(() => parseMarkdown(source), [source]);
   return (
-    <View style={styles.blocks}>
-      <Blocks blocks={parseMarkdown(source)} />
-    </View>
+    <Inside.Provider value={inside + 1}>
+      <Muted.Provider value={muted}>
+        <View style={styles.blocks}>
+          <Blocks blocks={blocks} />
+        </View>
+      </Muted.Provider>
+    </Inside.Provider>
   );
 }
+
+/** Text beside something more important: smaller and paler. */
+const Muted = createContext(false);
 
 function Blocks({ blocks }: { blocks: Block[] }) {
   return blocks.map((block, i) => <OneBlock key={i} block={block} />);
@@ -58,7 +64,7 @@ function OneBlock({ block }: { block: Block }) {
         </View>
       );
     case "code":
-      return <Code text={block.text} lang={block.lang} closed={block.closed} />;
+      return <CodeOrView block={block} />;
     case "math":
       return (
         <ScrollView horizontal>
@@ -100,15 +106,26 @@ function OneBlock({ block }: { block: Block }) {
   }
 }
 
+function CodeOrView({ block }: { block: Extract<Block, { kind: "code" }> }) {
+  const depth = useContext(Inside);
+  const code = <Code text={block.text} lang={block.lang} closed={block.closed} />;
+  if (depth >= MAX_VIEWS || !block.lang.startsWith("view:")) return code;
+  return <ViewBlock block={block} instead={code} />;
+}
+
 /** Words, and the pictures among them: a picture cannot be inside a text, it goes under it. */
 function Paragraph({ content }: { content: Inline[] }) {
   const theme = useTheme();
+  const muted = useContext(Muted);
   const pictures = content.filter((c) => c.kind === "image");
   const words = content.filter((c) => c.kind !== "image");
   return (
     <>
       {words.some((c) => c.kind !== "break") && (
-        <Text selectable style={[styles.text, { color: theme.text }]}>
+        <Text
+          selectable
+          style={[styles.text, { color: theme.text }, muted && [styles.small, { color: theme.muted }]]}
+        >
           <Words content={words} />
         </Text>
       )}
@@ -119,12 +136,13 @@ function Paragraph({ content }: { content: Inline[] }) {
   );
 }
 
-function Words({ content }: { content: Inline[] }) {
+/** The words of one line, with their marks and formulas, inside a `Text`. */
+export function Words({ content }: { content: Inline[] }) {
   const theme = useTheme();
   return content.map((c, i) => {
     switch (c.kind) {
       case "text":
-        return c.text;
+        return c.text.includes("{=") ? <Filled key={i} text={c.text} /> : c.text;
       case "break":
         return "\n";
       case "image":
@@ -258,46 +276,10 @@ function Code({ text, lang, closed }: { text: string; lang: string; closed: bool
   );
 }
 
-/** A picture of Files: asked with this phone's access, which stays out of its address. */
-function FilePicture({ id, alt }: { id: string; alt: string }) {
-  const theme = useTheme();
-  const { session } = useApp();
-  const [access, setAccess] = useState<string | null>(null);
-  const [ratio, setRatio] = useState(1.5);
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    let here = true;
-    void session?.accessToken().then(
-      (token) => here && setAccess(token),
-      () => here && setGone(true),
-    );
-    return () => {
-      here = false;
-    };
-  }, [session]);
-  if (gone) return <Text style={[styles.text, { color: theme.muted }]}>{alt}</Text>;
-  if (!session || !access) return null;
-  return (
-    <Image
-      accessibilityLabel={alt}
-      alt={alt}
-      source={{
-        uri: `${session.instance.url}/api/v1/files/${id}/content`,
-        headers: { authorization: `Bearer ${access}` },
-      }}
-      resizeMode="contain"
-      style={[styles.picture, { aspectRatio: ratio }]}
-      onLoad={({ nativeEvent: { source } }) => {
-        if (source.width > 0 && source.height > 0) setRatio(source.width / source.height);
-      }}
-      onError={() => setGone(true)}
-    />
-  );
-}
-
 const styles = StyleSheet.create({
   blocks: { gap: 10 },
   text: { fontSize: 16, lineHeight: 23 },
+  small: { fontSize: 14, lineHeight: 20 },
   heading: { fontWeight: "600", lineHeight: 25, marginTop: 4 },
   strong: { fontWeight: "700" },
   em: { fontStyle: "italic" },
@@ -326,5 +308,4 @@ const styles = StyleSheet.create({
   copy: { minHeight: 36, justifyContent: "center" },
   codeBody: { padding: 10 },
   codeText: { fontFamily: MONO, fontSize: 13, lineHeight: 19 },
-  picture: { width: "100%", maxHeight: 420, borderRadius: 10 },
 });

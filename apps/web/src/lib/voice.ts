@@ -13,8 +13,10 @@ export const CHUNK_CHARS = 280;
  * The text of an answer as it should be heard: no Markdown marks, links read by their text, code
  * blocks left out (with a word saying so). The phone says it the same way.
  */
-export function speechText(markdown: string, codeOmitted = "(code)"): string {
-  return spokenText(markdown, codeOmitted);
+export async function speechText(markdown: string, codeOmitted = "(code)"): Promise<string> {
+  // What draws an answer knows what it says; only an answer that has such a thing needs it.
+  const said = markdown.includes("view:") ? (await import("@bragnan/client/views")).spokenCode : undefined;
+  return spokenText(markdown, codeOmitted, said);
 }
 
 /** Splits text into pieces of at most `max` characters, at sentence ends when possible. */

@@ -1,0 +1,221 @@
+/*
+ * Markdown (components/Markdown.tsx): answers, an app's README, version notes. In the layer of
+ * components: what a view of an answer sets for itself, by a class of its own, wins over it.
+ */
+.markdown {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+/* Inside a view of an answer, the size is the view's. */
+.markdown .markdown {
+  font-size: inherit;
+}
+.markdown > * + * {
+  margin-top: 0.75em;
+}
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin-bottom: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.markdown h3 {
+  font-size: 1.15em;
+}
+.markdown h3:not(:first-child),
+.markdown h4:not(:first-child) {
+  margin-top: 1.25em;
+}
+.markdown h4 {
+  font-size: 1em;
+}
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown pre,
+.markdown blockquote {
+  margin-bottom: 0;
+}
+.markdown ul,
+.markdown ol {
+  padding-inline-start: 1.4em;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li + li {
+  margin-top: 0.25em;
+}
+.markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown code {
+  border-radius: 4px;
+  background: var(--surface-2, var(--surface));
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.markdown pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.markdown li > p + p {
+  margin-top: 0.5em;
+}
+.markdown-task {
+  display: flex;
+  gap: 0.6em;
+  margin-inline-start: -1.4em;
+  list-style: none;
+}
+.markdown-box {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.3em;
+  border: 1.5px solid var(--muted);
+  border-radius: 4px;
+}
+.markdown-box[data-on] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.markdown-box[data-on]::after {
+  content: "";
+  display: block;
+  width: 0.3em;
+  height: 0.58em;
+  margin: 0.04em auto 0;
+  border: solid var(--surface);
+  border-width: 0 0.14em 0.14em 0;
+  transform: rotate(45deg);
+}
+/* A shadow on the side where there is more to scroll to: it stays, and the cover over it leaves with
+   the table (`local`). */
+.markdown-table {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface) 55%, transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 55%, transparent) right / 36px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 30%, transparent), transparent) left / 14px
+      100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--accent) 30%, transparent), transparent) right / 14px
+      100% no-repeat scroll;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.markdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown-table :is(th, td) {
+  min-width: 6em;
+  padding: 0.5em 0.85em;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px) {
+  .markdown-table :is(th, td) {
+    min-width: 4em;
+    padding-inline: 0.6em;
+  }
+}
+.markdown-table th {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  font-weight: 600;
+}
+.markdown-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.markdown-math {
+  display: block;
+  overflow-x: auto;
+  text-align: center;
+}
+.markdown-picture {
+  display: block;
+  max-width: 100%;
+  max-height: min(520px, 60vh);
+  margin-block: 0.5em;
+  border-radius: 14px;
+}
+.markdown-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+}
+.markdown-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+[dir="rtl"] .markdown-code-head {
+  padding: 4px 14px 4px 6px;
+}
+.markdown pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.75em 1em;
+  overflow-wrap: normal;
+}
+/* The colours of code, from the inks of the theme: each is readable on both surfaces. */
+.markdown [data-scope="comment"],
+.markdown [data-scope="quote"],
+.markdown [data-scope="meta"] {
+  color: var(--muted);
+}
+.markdown
+  :is(
+    [data-scope="keyword"],
+    [data-scope="built_in"],
+    [data-scope="selector-tag"],
+    [data-scope="name"],
+    [data-scope="section"]
+  ) {
+  color: var(--accent);
+}
+.markdown :is([data-scope="string"], [data-scope="regexp"], [data-scope="addition"], [data-scope="symbol"]) {
+  color: var(--ok);
+}
+.markdown
+  :is(
+    [data-scope="number"],
+    [data-scope="literal"],
+    [data-scope="type"],
+    [data-scope="attr"],
+    [data-scope="attribute"],
+    [data-scope="variable"],
+    [data-scope="title"]
+  ) {
+  color: var(--warn);
+}
+.markdown [data-scope="deletion"] {
+  color: var(--danger);
+}
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+.markdown blockquote {
+  border-inline-start: 3px solid var(--line);
+  padding-inline-start: 0.9em;
+  color: var(--muted);
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}

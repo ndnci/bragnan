@@ -1,0 +1,571 @@
+# Answers you can see and use
+
+Your assistant chooses how to show what it says: a chart for a year of spending, cards for three hotels,
+a map for a route, two buttons for a question. You can also ask: "as a chart", "in a table", "make it a
+quiz".
+
+## What an answer can show
+
+### Numbers
+
+| | |
+| --- | --- |
+| **Chart** | Lines, bars, areas, a pie, points, a radar, a heat map or a funnel. One button shows its numbers as a table |
+| **Table** | Rows to sort by a press on a title, to search, and to save as a file for a spreadsheet |
+| **Key figures** | A number, its change and its small curve |
+| **Progress** | Bars, rings or gauges |
+
+### Things to follow
+
+| | |
+| --- | --- |
+| **Steps** | What is done, where you are, what is left |
+| **Timeline** | What happens, in order |
+| **Calendar** | A month and its events |
+| **Columns of cards** | To do, doing, done |
+| **Checklist** | Boxes you tick yourself |
+
+### Things to compare and explore
+
+| | |
+| --- | --- |
+| **Cards** | Options side by side, with their facts, a picture, a link |
+| **For and against** | Two lists |
+| **Facts** | What is known of one thing, a line each |
+| **Tabs** | Several versions, one at a time |
+| **Folded details** | Opened when you want them |
+| **Note** | One thing not to miss |
+| **Tree** | What is inside what |
+
+### Pictures
+
+| | |
+| --- | --- |
+| **Diagram** | Boxes and arrows: a process, a decision, a system |
+| **Map** | Places on the world, or countries coloured by a value |
+| **Gallery** | Pictures of your Files, larger with a press |
+| **Colours** | A palette; a press copies a colour |
+| **Changes** | What changed between two texts |
+| **Sources** | Where what is said comes from |
+
+### Things that answer
+
+| | |
+| --- | --- |
+| **Values to move** | Sliders, numbers, switches and lists that change the rest of the answer at once |
+| **Form** | Questions; your answers leave as your next message |
+| **Choices** | One question, with answers to press |
+| **Quiz** | Questions to learn with, checked at once |
+
+## Play with the numbers
+
+Ask for something you can adjust: "How much would the trip cost, depending on how many we are?" The answer
+comes with sliders. Move one, and its figures, tables, charts and sentences follow at once. This is
+calculated on your device: nothing is sent, and no model is used. **Back to the first values** undoes
+your changes.
+
+## Answer with a press
+
+A form or a choice sends what you picked as your next message, in the same conversation. You see it
+written like any other message. It only answers the question: what needs your approval still asks
+for it, with its own buttons.
+
+## On the phone, in a chat, by email
+
+| Where | What you get |
+| --- | --- |
+| Web app | Everything |
+| Phone app | Everything, laid out for a small screen. A table is shared as a file with your other apps |
+| Telegram, WhatsApp | Charts as pictures, choices as buttons, the rest as text |
+| Emails and notifications | Text |
+| Read aloud | The words; of a chart or a map, only its title |
+
+In a chat, sliders cannot move: you get the result for the values they start with, and you can ask for
+others. Charts with Chinese, Japanese or Korean text arrive as tables.
+
+Maps are drawn by Bragnan itself, with no map service. **Open in OpenStreetMap** opens that site, and
+only when you press it.
+
+## How it is written
+
+You never need this to use Bragnan. It is for those who write [skills](features.md), apps or clients.
+
+An answer is Markdown. What it shows is a fenced block named `view:` and the name of the view, whose body
+is one JSON object. A block that does not fit its description is shown as code. The complete description is
+[`contracts/answer-views.json`](https://github.com/ndnci/bragnan/blob/main/contracts/answer-views.json)
+([why it is so](../architecture/adr/0093-views-of-an-answer.md)).
+
+Where a number is expected, a formula may be written instead, such as `"= price * people"`. In any text,
+`{= price * people | EUR}` shows its result with a unit. The names are those of the `controls` of the same
+answer. Formulas know `+ - * / % ^`, comparisons, `&&`, `||`, `test ? yes : no`, and the functions
+`min max sum avg round floor ceil abs sqrt pow mod exp ln log sin cos tan if pmt` (`pmt` is the payment of a
+loan: rate per period, number of periods, amount).
+
+### `view:chart`
+
+Lines, bars, areas, pie, scatter, radar, heatmap, funnel.
+
+````text
+```view:chart
+{
+  "type": "line",
+  "title": "Savings",
+  "labels": ["2026", "2027", "2028"],
+  "series": [
+    {
+      "name": "With interest",
+      "values": [1000, 1030, 1061]
+    },
+    {
+      "name": "Without",
+      "values": [1000, 1000, 1000]
+    }
+  ],
+  "unit": "EUR"
+}
+```
+````
+
+### `view:table`
+
+Rows people sort, search and export.
+
+````text
+```view:table
+{
+  "title": "Trains to Lisbon",
+  "columns": [
+    { "label": "Train" },
+    { "label": "Leaves" },
+    { "label": "Price", "type": "number", "unit": "EUR" }
+  ],
+  "rows": [
+    ["Fast", "9:12", 34],
+    ["Regional", "11:40", 19]
+  ],
+  "total": false
+}
+```
+````
+
+### `view:stats`
+
+Key figures, each with its change and its small curve.
+
+````text
+```view:stats
+{
+  "items": [
+    {
+      "label": "Spent in December",
+      "value": 412.5,
+      "unit": "EUR",
+      "change": -8,
+      "change_unit": "%",
+      "better": "down",
+      "trend": [480, 455, 448, 412.5]
+    }
+  ]
+}
+```
+````
+
+### `view:progress`
+
+Bars, rings or gauges of how far something is.
+
+````text
+```view:progress
+{
+  "style": "bars",
+  "items": [
+    { "label": "Thesis", "value": 62, "max": 100, "unit": "%" }
+  ]
+}
+```
+````
+
+### `view:steps`
+
+A way to follow, step by step.
+
+````text
+```view:steps
+{
+  "items": [
+    { "title": "Book the train", "status": "done" },
+    { "title": "Pay the hotel", "text": "Before Friday.", "status": "now" },
+    { "title": "Pack", "status": "todo" }
+  ]
+}
+```
+````
+
+### `view:timeline`
+
+What happens or happened, in order.
+
+````text
+```view:timeline
+{
+  "items": [
+    { "when": "9:12", "title": "Train leaves", "text": "Platform 4." },
+    { "when": "12:24", "title": "Arrival" }
+  ]
+}
+```
+````
+
+### `view:calendar`
+
+A month with its events.
+
+````text
+```view:calendar
+{
+  "month": "2027-05",
+  "events": [
+    { "date": "2027-05-12", "until": "2027-05-16", "title": "Lisbon" },
+    { "date": "2027-05-20", "time": "18:00", "title": "Call with Sam" }
+  ]
+}
+```
+````
+
+### `view:board`
+
+Cards in columns, such as to do, doing, done.
+
+````text
+```view:board
+{
+  "columns": [
+    {
+      "title": "To do",
+      "items": [
+        { "title": "Pay the hotel", "badge": "Friday" }
+      ]
+    },
+    {
+      "title": "Done",
+      "items": [
+        { "title": "Book the train" }
+      ]
+    }
+  ]
+}
+```
+````
+
+### `view:checklist`
+
+Things people tick themselves.
+
+````text
+```view:checklist
+{
+  "title": "To pack",
+  "items": [
+    { "text": "Passport", "done": true },
+    { "text": "Coat" }
+  ]
+}
+```
+````
+
+### `view:cards`
+
+Options side by side, with their facts.
+
+````text
+```view:cards
+{
+  "items": [
+    {
+      "title": "Hotel Alfama",
+      "badge": "Best value",
+      "text": "Old town, quiet street.",
+      "facts": [
+        { "label": "Night", "value": "72 €" },
+        { "label": "Walk to the station", "value": "8 min" }
+      ]
+    },
+    {
+      "title": "Hotel Baixa",
+      "facts": [
+        { "label": "Night", "value": "95 €" }
+      ]
+    }
+  ]
+}
+```
+````
+
+### `view:proscons`
+
+For and against.
+
+````text
+```view:proscons
+{
+  "title": "The night train",
+  "pros": ["Cheaper"],
+  "cons": ["Arrives at 6:40", "No refund"]
+}
+```
+````
+
+### `view:facts`
+
+What is known of one thing, name and value.
+
+````text
+```view:facts
+{
+  "title": "Booking",
+  "items": [
+    { "label": "Reference", "value": "K7Q2" },
+    { "label": "Seats", "value": "12A, 12B" }
+  ]
+}
+```
+````
+
+### `view:tabs`
+
+Several versions of a thing, one at a time.
+
+````text
+```view:tabs
+{
+  "items": [
+    { "title": "By train", "text": "Three hours, **34 €**." },
+    { "title": "By car", "text": "Five hours, 60 €." }
+  ]
+}
+```
+````
+
+### `view:accordion`
+
+Details people open when they want them.
+
+````text
+```view:accordion
+{
+  "items": [
+    {
+      "title": "Why not the night train?",
+      "text": "It arrives at 6:40, before the hotel opens."
+    }
+  ]
+}
+```
+````
+
+### `view:callout`
+
+One thing not to miss.
+
+````text
+```view:callout
+{
+  "tone": "warning",
+  "title": "Before you pay",
+  "text": "The fast train is not refunded."
+}
+```
+````
+
+### `view:tree`
+
+What is inside what.
+
+````text
+```view:tree
+{
+  "items": [
+    {
+      "label": "Trip",
+      "items": [
+        { "label": "Tickets" },
+        { "label": "Hotel", "note": "to pay" }
+      ]
+    }
+  ]
+}
+```
+````
+
+### `view:diagram`
+
+Boxes and arrows: processes, decisions, systems.
+
+````text
+```view:diagram
+{
+  "direction": "down",
+  "nodes": [
+    { "id": "ask", "label": "Is it raining?", "kind": "choice" },
+    { "id": "bus", "label": "Take the bus" },
+    { "id": "walk", "label": "Walk" }
+  ],
+  "links": [
+    { "from": "ask", "to": "bus", "label": "Yes" },
+    { "from": "ask", "to": "walk", "label": "No" }
+  ]
+}
+```
+````
+
+### `view:map`
+
+Places on the world, or countries coloured by value.
+
+````text
+```view:map
+{
+  "points": [
+    { "lat": 38.72, "lng": -9.14, "label": "Lisbon" }
+  ],
+  "countries": [
+    { "code": "PT", "label": "Portugal" }
+  ]
+}
+```
+````
+
+### `view:gallery`
+
+Pictures of the person's Files.
+
+````text
+```view:gallery
+{
+  "items": [
+    { "file": "0190b5a0-0000-7000-8000-000000000001", "caption": "The station" }
+  ]
+}
+```
+````
+
+### `view:colors`
+
+A palette, each colour to copy.
+
+````text
+```view:colors
+{
+  "items": [
+    { "color": "#5b4bbd", "label": "Accent" },
+    { "color": "#1f7a60", "label": "Success" }
+  ]
+}
+```
+````
+
+### `view:diff`
+
+What changed between two texts.
+
+````text
+```view:diff
+{ "before": "Meet at 9.\nBring a coat.", "after": "Meet at 8:40.\nBring a coat." }
+```
+````
+
+### `view:sources`
+
+Where what is said comes from.
+
+````text
+```view:sources
+{
+  "items": [
+    {
+      "title": "Timetable",
+      "url": "https://trains.example.org/lisbon",
+      "about": "Read today"
+    }
+  ]
+}
+```
+````
+
+### `view:controls`
+
+Sliders and fields that change the formulas of the whole answer, live.
+
+````text
+```view:controls
+{
+  "inputs": [
+    {
+      "name": "people",
+      "label": "People",
+      "type": "slider",
+      "value": 2,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    }
+  ]
+}
+```
+````
+
+### `view:form`
+
+Questions whose answers are sent back to you as the next message.
+
+````text
+```view:form
+{
+  "title": "Your trip",
+  "submit": "Send",
+  "fields": [
+    { "label": "When do you leave?", "type": "date", "required": true },
+    {
+      "label": "Seat",
+      "type": "select",
+      "options": ["Window", "Aisle"]
+    }
+  ]
+}
+```
+````
+
+### `view:choices`
+
+One question with answers to press, sent back to you as the next message.
+
+````text
+```view:choices
+{
+  "question": "Which train?",
+  "options": [
+    { "label": "9:12", "about": "Fast, 34 €" },
+    { "label": "11:40", "about": "Slow, 19 €" }
+  ]
+}
+```
+````
+
+### `view:quiz`
+
+Questions to learn with, checked at once.
+
+````text
+```view:quiz
+{
+  "questions": [
+    {
+      "question": "What is the capital of Portugal?",
+      "options": ["Porto", "Lisbon"],
+      "answer": 1,
+      "why": "Since 1255."
+    }
+  ]
+}
+```
+````

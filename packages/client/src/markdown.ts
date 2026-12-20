@@ -312,6 +312,16 @@ export function parseInline(source: string, options: MarkdownOptions = {}): Inli
       }
     }
 
+    // A formula of the answer (`{= price * people}`): its marks are arithmetic.
+    if (c === "{" && source[i + 1] === "=") {
+      const end = source.indexOf("}", i + 2);
+      if (end > 0 && end - i < 600) {
+        plain += source.slice(i, end + 1);
+        i = end + 1;
+        continue;
+      }
+    }
+
     if (c === "`") {
       const run = /^`+/.exec(rest())![0];
       if (!alone.has(run)) {
@@ -560,7 +570,12 @@ function rowsAsText(table: Extract<Block, { kind: "table" }>, links: "words" | "
 }
 
 /** An answer as it should be heard: no marks, no addresses, and a word where code was. */
-export function spokenText(source: string, codeOmitted: string): string {
+export function spokenText(
+  source: string,
+  codeOmitted: string,
+  /** What a block of code says by itself, when it is more than code (`spokenCode` of `views`). */
+  said: (block: Extract<Block, { kind: "code" }>) => string[] | null = () => null,
+): string {
   const lines = (blocks: Block[]): string[] =>
     blocks.flatMap((b): string[] => {
       switch (b.kind) {
@@ -570,7 +585,7 @@ export function spokenText(source: string, codeOmitted: string): string {
         case "quote":
           return lines(b.blocks);
         case "code":
-          return [codeOmitted];
+          return said(b)?.flatMap((text) => lines(parseMarkdown(text))) ?? [codeOmitted];
         case "math":
           return [b.text];
         case "rule":

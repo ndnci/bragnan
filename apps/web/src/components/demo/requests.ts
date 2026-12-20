@@ -7,6 +7,8 @@ export interface DemoTexts {
   requests: Record<string, string>;
   /** The steps the first of them goes through, in order. */
   plan: Record<string, { title: string; about: string }>;
+  /** The words of the answer that shows what an answer can hold (ADR-0093). */
+  budget: Record<string, string>;
   /** What the offline model replies (crates/providers/src/fake.rs), around `{request}`. */
   offlineReply: string;
 }
@@ -23,6 +25,65 @@ export function inLanguage(text: string, from: DemoTexts, to: DemoTexts): string
 export function offlineReply(texts: DemoTexts, request: string): string {
   return texts.offlineReply.replace("<arrow></arrow>", "→").replace("{request}", request);
 }
+
+const view = (name: string, data: object) => `\`\`\`view:${name}\n${JSON.stringify(data, null, 1)}\n\`\`\``;
+
+/** An answer people can play with: what the fictional trip costs, for how many and how long. */
+function budgetAnswer({ budget: t }: DemoTexts): string {
+  const unit = "EUR";
+  const costs: [string, string][] = [
+    [t.trains!, "people * 68"],
+    [t.rooms!, "ceil(people / 2) * nights * night"],
+    [t.meals!, "people * nights * 32"],
+    [t.visits!, "people * nights * 9"],
+  ];
+  const all = costs.map(([, formula]) => formula).join(" + ");
+  const hotels = [
+    { label: t.alfama!, value: 72 },
+    { label: t.baixa!, value: 95 },
+  ];
+  return [
+    t.intro!.replace(/<\/?b>/g, "**").replace("{each}", `{= (${all}) / people | ${unit}}`),
+    view("controls", {
+      inputs: [
+        { name: "people", label: t.people, type: "slider", value: 2, min: 1, max: 6, step: 1 },
+        { name: "nights", label: t.nights, type: "slider", value: 4, min: 1, max: 10, step: 1 },
+        { name: "night", label: t.hotel, type: "select", value: 72, options: hotels },
+      ],
+    }),
+    view("stats", {
+      items: [
+        { label: t.total, value: `= ${all}`, unit },
+        { label: t.each, value: `= (${all}) / people`, unit },
+      ],
+    }),
+    view("chart", {
+      type: "donut",
+      title: t.chart,
+      labels: costs.map(([label]) => label),
+      series: [{ values: costs.map(([, formula]) => `= ${formula}`) }],
+      unit,
+    }),
+    view("table", {
+      columns: [{ label: t.what }, { label: t.cost, type: "bar", unit }],
+      rows: costs.map(([label, formula]) => [label, `= ${formula}`]),
+      total: true,
+    }),
+    view("chart", {
+      type: "bar",
+      title: t.sharing,
+      x: { label: t.people },
+      labels: [1, 2, 3, 4, 5, 6],
+      series: [{ name: t.each, formula: `68 + ceil(x / 2) / x * nights * night + nights * 41` }],
+      unit,
+    }),
+    view("choices", { question: t.question, options: hotels.map(({ label }) => ({ label })) }),
+  ].join("\n\n");
+}
+
+/** The demo's answer to one of its requests. */
+export const replyTo = (texts: DemoTexts, name: string): string =>
+  name === "budget" ? budgetAnswer(texts) : offlineReply(texts, texts.requests[name]!);
 
 /** The texts of the fictional account (packages/i18n/messages/demo), by what they are about. */
 export interface Fiction {
@@ -48,7 +109,7 @@ function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
   }
   for (const [name, request] of Object.entries(demo.requests)) {
     all.set(`request.${name}`, request);
-    all.set(`reply.${name}`, offlineReply(demo, request));
+    all.set(`reply.${name}`, replyTo(demo, name));
   }
   for (const [name, step] of Object.entries(demo.plan)) {
     all.set(`plan.${name}`, step.title);

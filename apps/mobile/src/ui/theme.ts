@@ -1,4 +1,5 @@
 import { useColorScheme } from "react-native";
+import { chartColors } from "@bragnan/client/chart";
 
 export interface Theme {
   bg: string;
@@ -11,6 +12,8 @@ export interface Theme {
   danger: string;
   warn: string;
   ok: string;
+  /** The colours of the series of a chart, in their order. */
+  chart: readonly string[];
 }
 
 const light: Theme = {
@@ -24,6 +27,7 @@ const light: Theme = {
   danger: "#b3261e",
   warn: "#8a5a00",
   ok: "#3f7d58",
+  chart: chartColors.light,
 };
 
 const dark: Theme = {
@@ -37,6 +41,7 @@ const dark: Theme = {
   danger: "#ffb4ab",
   warn: "#f0c36b",
   ok: "#6fbf8b",
+  chart: chartColors.dark,
 };
 
 export function useTheme(): Theme {

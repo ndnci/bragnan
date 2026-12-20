@@ -202,8 +202,13 @@ for (const locale of LOCALES) {
     await page.keyboard.press("Escape");
     // The requests to try, and the answer to one.
     await card.getByRole("button", { name: demo.tryAsking }).click();
-    for (const request of Object.values(demo.requests)) {
-      await expect(page.getByRole("menuitem", { name: request })).toBeVisible();
+    const { runs } = (await (await page.request.get("./demo-data.json")).json()) as {
+      runs: { request: string }[];
+    };
+    // Those of the recording: a request added since is in the next one.
+    for (const [name, request] of Object.entries(texts("en").demo.requests)) {
+      if (!runs.some((run) => run.request === request)) continue;
+      await expect(page.getByRole("menuitem", { name: demo.requests[name]! })).toBeVisible();
     }
     await page.getByRole("menuitem", { name: demo.requests.trip }).click();
     await page.locator('form button[type="submit"]').last().click();
@@ -451,9 +456,10 @@ test("the sphere grows back in one movement, the clock menu around it", async ({
   await page.locator('form button[type="submit"]').last().click();
   const orb = page.locator('[data-guide="sphere"]');
   const area = orb.locator("xpath=ancestor::div[contains(@class,'aspect-square')][last()]");
-  await expect.poll(() => area.evaluate((el) => el.offsetWidth)).toBeLessThan(260);
-  const small = await area.evaluate((el) => el.offsetWidth);
-  const grow = await orb.evaluate(async (el) => {
+  const width = () => area.evaluate((el) => (el as HTMLElement).offsetWidth);
+  await expect.poll(width).toBeLessThan(260);
+  const small = await width();
+  const grow = await orb.evaluate(async (el: HTMLElement) => {
     const box = el.closest<HTMLElement>("[class*='container-type']")!;
     el.click();
     // The new size is laid out at once; the movement is a transform the compositor plays.

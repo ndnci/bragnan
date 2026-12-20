@@ -1,3 +1,4 @@
+// Sample text in another language, on purpose. cspell:ignore Choisir
 //! WhatsApp Business through Meta's Cloud API
 //! (<https://developers.facebook.com/docs/whatsapp/cloud-api>). Opt-in only: a person writes to the
 //! business number with their link code first. Messages arrive by a webhook signed with the app
@@ -9,6 +10,8 @@ use std::time::Duration;
 use aws_lc_rs::hmac;
 use bragnan_core::config::WhatsAppConfig;
 use bragnan_core::error::{Error, ErrorKind};
+use bragnan_net::reqwest::RequestBuilder;
+use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
 use crate::{Api, Inbound, Outgoing, bounded, unavailable};
@@ -18,6 +21,9 @@ use crate::{Api, Inbound, Outgoing, bounded, unavailable};
 const MAX_BUTTONS: usize = 3;
 const MAX_TITLE: usize = 20;
 const MAX_BODY: usize = 1024;
+/// A list message allows 10 rows, 24 characters per title and 20 for what opens it.
+const MAX_ROWS: usize = 10;
+const MAX_ROW_TITLE: usize = 24;
 
 pub struct WhatsApp {
     api: Api,
@@ -117,7 +123,9 @@ impl WhatsApp {
                 }
                 let (update_id, from_s) = (id.to_owned(), from.to_owned());
                 let button = match m["type"].as_str() {
-                    Some("interactive") => m["interactive"]["button_reply"]["id"].as_str(),
+                    Some("interactive") => m["interactive"]["button_reply"]["id"]
+                        .as_str()
+                        .or_else(|| m["interactive"]["list_reply"]["id"].as_str()),
                     Some("button") => m["button"]["payload"].as_str(),
                     _ => None,
                 };
@@ -165,18 +173,24 @@ impl WhatsApp {
     }
 
     async fn post(&self, body: Value) -> Result<String, Error> {
+        let v = self.ask("messages", |r| r.json(&body)).await?;
+        Ok(v["messages"][0]["id"].as_str().unwrap_or_default().to_owned())
+    }
+
+    async fn ask(
+        &self,
+        what: &str,
+        fill: impl FnOnce(RequestBuilder) -> RequestBuilder + Send,
+    ) -> Result<Value, Error> {
         let client = self.api.client().await?;
-        let res = client
-            .post(self.api.url(&format!("/{}/messages", self.phone_number_id)))
-            .bearer_auth(&self.token)
-            .json(&body)
-            .send()
-            .await
-            .map_err(|_| unavailable("WhatsApp"))?;
+        let request = client
+            .post(self.api.url(&format!("/{}/{what}", self.phone_number_id)))
+            .bearer_auth(&self.token);
+        let res = fill(request).send().await.map_err(|_| unavailable("WhatsApp"))?;
         let status = res.status();
         let v: Value = res.json().await.map_err(|_| unavailable("WhatsApp"))?;
         if status.is_success() {
-            return Ok(v["messages"][0]["id"].as_str().unwrap_or_default().to_owned());
+            return Ok(v);
         }
         // 131047: more than 24 hours since the person's last message.
         let kind = match (status.as_u16(), v["error"]["code"].as_i64()) {
@@ -192,7 +206,30 @@ impl WhatsApp {
         ))
     }
 
-    /// A free-form message (text, or text with up to three reply buttons).
+    /// A picture with a few words under it: uploaded first, then sent by its id.
+    pub(crate) async fn send_picture(&self, to: &str, png: Vec<u8>, caption: String) -> Result<(), Error> {
+        let file = Part::bytes(png)
+            .file_name("chart.png")
+            .mime_str("image/png")
+            .map_err(Error::internal)?;
+        let form = Form::new()
+            .text("messaging_product", "whatsapp")
+            .text("type", "image/png")
+            .part("file", file);
+        let media = self.ask("media", |r| r.multipart(form)).await?;
+        let mut image = json!({ "id": media["id"] });
+        if !caption.is_empty() {
+            image["caption"] = json!(caption);
+        }
+        self.post(
+            json!({ "messaging_product": "whatsapp", "recipient_type": "individual", "to": to,
+                          "type": "image", "image": image }),
+        )
+        .await
+        .map(|_| ())
+    }
+
+    /// A free-form message: text, or text with up to three reply buttons, or a list of up to ten.
     pub async fn send(&self, to: &str, out: &Outgoing) -> Result<String, Error> {
         let text = with_heading(out);
         if out.buttons.is_empty() {
@@ -203,20 +240,9 @@ impl WhatsApp {
                 )
                 .await;
         }
-        let body: String = text.chars().take(MAX_BODY).collect();
-        let buttons: Vec<Value> = out
-            .buttons
-            .iter()
-            .take(MAX_BUTTONS)
-            .map(|b| {
-                json!({ "type": "reply", "reply": {
-                    "id": b.data, "title": b.label.chars().take(MAX_TITLE).collect::<String>() } })
-            })
-            .collect();
         self.post(
             json!({ "messaging_product": "whatsapp", "recipient_type": "individual", "to": to,
-                          "type": "interactive", "interactive": { "type": "button",
-                          "body": { "text": body }, "action": { "buttons": buttons } } }),
+                          "type": "interactive", "interactive": interactive(&text, out) }),
         )
         .await
     }
@@ -237,6 +263,42 @@ impl WhatsApp {
                           "components": [{ "type": "body", "parameters": [{ "type": "text", "text": text }] }] } }))
             .await
     }
+}
+
+/// Answers to press: three as buttons, more as a list that opens. A label longer than its place is
+/// written in full in the text.
+fn interactive(text: &str, out: &Outgoing) -> Value {
+    let listed = out.buttons.len() > MAX_BUTTONS;
+    let most = if listed { MAX_ROW_TITLE } else { MAX_TITLE };
+    let short = |label: &str| -> String {
+        if label.chars().count() <= most {
+            return label.to_owned();
+        }
+        label.chars().take(most - 1).chain(['…']).collect()
+    };
+    let mut body = text.to_owned();
+    for b in out.buttons.iter().filter(|b| b.label.chars().count() > most) {
+        body.push_str("\n- ");
+        body.push_str(&b.label);
+    }
+    let body: String = body.chars().take(MAX_BODY).collect();
+    if listed {
+        let rows: Vec<Value> = out
+            .buttons
+            .iter()
+            .take(MAX_ROWS)
+            .map(|b| json!({ "id": b.data, "title": short(&b.label) }))
+            .collect();
+        let open: String = out.choose.unwrap_or("Choose").chars().take(MAX_TITLE).collect();
+        return json!({ "type": "list", "body": { "text": body },
+                       "action": { "button": open, "sections": [{ "rows": rows }] } });
+    }
+    let buttons: Vec<Value> = out
+        .buttons
+        .iter()
+        .map(|b| json!({ "type": "reply", "reply": { "id": b.data, "title": short(&b.label) } }))
+        .collect();
+    json!({ "type": "button", "body": { "text": body }, "action": { "buttons": buttons } })
 }
 
 /// The text with the subject's name on its first line, in bold (`*name*`, WhatsApp's own
@@ -275,6 +337,34 @@ mod tests {
     }
 
     #[test]
+    fn answers_to_press_are_buttons_then_a_list() {
+        let out = |labels: &[&str]| Outgoing {
+            buttons: labels
+                .iter()
+                .map(|l| crate::Button {
+                    label: (*l).to_owned(),
+                    data: "c:1:0".into(),
+                })
+                .collect(),
+            choose: Some("Choisir"),
+            ..Outgoing::default()
+        };
+        let few = interactive("Which day?", &out(&["Friday", "The Sunday after the holidays"]));
+        assert_eq!(few["type"], "button");
+        assert_eq!(few["body"]["text"], "Which day?\n- The Sunday after the holidays");
+        assert_eq!(
+            few["action"]["buttons"][1]["reply"]["title"],
+            "The Sunday after th…"
+        );
+        let many = interactive("Which day?", &out(&["1", "2", "3", "4"]));
+        assert_eq!(
+            (many["type"].as_str(), many["action"]["button"].as_str()),
+            (Some("list"), Some("Choisir"))
+        );
+        assert_eq!(many["action"]["sections"][0]["rows"][3]["title"], "4");
+    }
+
+    #[test]
     fn webhooks_must_be_signed_with_the_app_secret() {
         let w = wa();
         let body = br#"{"object":"whatsapp_business_account"}"#;
@@ -306,6 +396,8 @@ mod tests {
                 { "id": "wamid.2", "from": "33612345678", "type": "interactive",
                   "interactive": { "type": "button_reply", "button_reply": { "id": "a:1:y", "title": "Allow" } },
                   "context": { "id": "wamid.0" } },
+                { "id": "wamid.6", "from": "33612345678", "type": "interactive",
+                  "interactive": { "type": "list_reply", "list_reply": { "id": "c:1:4", "title": "Five" } } },
                 { "id": "wamid.3", "from": "33612345678", "type": "image", "image": {} },
                 { "id": "wamid.4", "from": "+336", "type": "text", "text": { "body": "x" } }
               ] } },
@@ -314,7 +406,7 @@ mod tests {
             { "field": "messages", "value": { "metadata": { "phone_number_id": "1055" }, "statuses": [{}] } }
         ] }] });
         let got = w.parse(&payload);
-        assert_eq!(got.len(), 3, "{got:?}");
+        assert_eq!(got.len(), 4, "{got:?}");
         assert_eq!(
             got[0],
             Inbound::Text {
@@ -327,6 +419,7 @@ mod tests {
         assert!(
             matches!(&got[1], Inbound::Button { data, message_ref: Some(r), .. } if data == "a:1:y" && r == "wamid.0")
         );
-        assert!(matches!(&got[2], Inbound::Other { .. }));
+        assert!(matches!(&got[2], Inbound::Button { data, .. } if data == "c:1:4"));
+        assert!(matches!(&got[3], Inbound::Other { .. }));
     }
 }

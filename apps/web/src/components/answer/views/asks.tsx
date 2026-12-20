@@ -1,0 +1,463 @@
+"use client";
+
+import {
+  ActionIcon,
+  Button,
+  Checkbox,
+  Input,
+  NumberInput,
+  Progress,
+  Rating,
+  Slider,
+  Switch,
+  Textarea,
+  TextInput,
+  Tooltip,
+  UnstyledButton,
+} from "@mantine/core";
+import type {
+  ChecklistView,
+  ChoicesView,
+  ControlInput,
+  ControlsView,
+  FormField,
+  FormView,
+  QuizView,
+} from "@bragnan/client/views";
+import { niceStep } from "@bragnan/client/chart";
+import { answersAsMessage, type FormValue } from "@bragnan/client/views";
+import { IconCheck, IconRestore, IconSend, IconX } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { MultiSelect, Select } from "../../Select";
+import { DisabledReason, SubmitButton } from "../../Explain";
+import { Frame, Line, Prose, useAnswer, useWrite } from "./parts";
+
+/** Values people change: every formula of the answer follows, at once and here. */
+export function Controls({ title, inputs }: ControlsView) {
+  const t = useTranslations("views");
+  const { scope, set } = useAnswer();
+  const start = () => inputs.forEach((input) => set(input.name, Number(input.value)));
+  // Before anything is drawn: formulas have their values from the first picture.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once, with the values it was written with
+  useLayoutEffect(start, []);
+  const moved = inputs.some((i) => scope[i.name] !== undefined && scope[i.name] !== Number(i.value));
+  return (
+    <Frame
+      title={title ?? t("tryValues")}
+      actions={
+        moved && (
+          <Tooltip label={t("reset")}>
+            <ActionIcon variant="subtle" color="gray" aria-label={t("reset")} onClick={start}>
+              <IconRestore size={16} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        )
+      }
+    >
+      <div className="flex flex-col gap-4">
+        {inputs.map((input) => (
+          <Control
+            key={input.name}
+            input={input}
+            value={scope[input.name] ?? Number(input.value)}
+            onChange={(value) => set(input.name, value)}
+          />
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+function Control({
+  input,
+  value,
+  onChange,
+}: {
+  input: ControlInput;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const write = useWrite();
+  const { label, unit, min = 0, step } = input;
+  const max = Math.max(input.max ?? Math.max(100, Number(input.value) * 2), min);
+  switch (input.type) {
+    case "switch":
+      return (
+        <Switch label={label} checked={value !== 0} onChange={(e) => onChange(+e.currentTarget.checked)} />
+      );
+    case "select":
+      return (
+        <Select
+          label={label}
+          value={String(value)}
+          allowDeselect={false}
+          onChange={(v) => v !== null && onChange(Number(v))}
+          data={(input.options ?? []).map((o) => ({ value: String(o.value), label: o.label }))}
+        />
+      );
+    case "number":
+      return (
+        <NumberInput
+          label={label}
+          value={value}
+          min={input.min}
+          max={input.max}
+          step={step}
+          suffix={unit ? ` ${unit}` : undefined}
+          onChange={(v) => typeof v === "number" && onChange(v)}
+        />
+      );
+    case "slider":
+      return (
+        <div>
+          <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+            <span className="font-medium">{label}</span>
+            <output className="font-semibold text-accent tabular-nums">{write(value, { unit })}</output>
+          </div>
+          <Slider
+            value={value}
+            onChange={onChange}
+            min={min}
+            max={max}
+            step={step ?? niceStep(max - min)}
+            label={(v) => write(v, { unit })}
+            thumbLabel={label}
+            color="accent"
+          />
+        </div>
+      );
+  }
+}
+
+/** Questions; what is answered leaves as the next message, in words the person can read again. */
+export function Form({ title, text, submit, fields }: FormView) {
+  const t = useTranslations("views");
+  const { ask, asking } = useAnswer();
+  const [values, setValues] = useState<Record<number, FormValue>>({});
+  const [sent, setSent] = useState(false);
+  const empty = (v: FormValue | undefined) =>
+    v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
+  const missing = fields.some((f, i) => f.required && f.type !== "switch" && empty(values[i]));
+  const said = { yes: t("yes"), no: t("no") };
+  return (
+    <Frame title={title}>
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (missing || asking || sent || !ask) return;
+          setSent(true);
+          ask(
+            answersAsMessage(
+              title,
+              fields.map((f, i) => [f.label, values[i] ?? (f.type === "switch" ? false : "")]),
+              said,
+            ),
+          );
+        }}
+      >
+        {text && <Prose>{text}</Prose>}
+        {/* Once sent: the button under it says so. */}
+        <fieldset disabled={sent} data-reason-shown className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
+          {fields.map((field, i) => (
+            <Field
+              key={i}
+              field={field}
+              value={values[i]}
+              onChange={(value) => setValues((v) => ({ ...v, [i]: value }))}
+            />
+          ))}
+        </fieldset>
+        <div className="flex items-center gap-3">
+          <SubmitButton
+            size="sm"
+            loading={asking && sent}
+            disabled={missing || sent || !ask}
+            reason={sent ? t("sent") : ask ? undefined : t("readOnly")}
+            leftSection={
+              sent ? <IconCheck size={15} aria-hidden="true" /> : <IconSend size={15} aria-hidden="true" />
+            }
+          >
+            {sent ? t("sentShort") : (submit ?? t("send"))}
+          </SubmitButton>
+        </div>
+      </form>
+    </Frame>
+  );
+}
+
+function Field({
+  field,
+  value,
+  onChange,
+}: {
+  field: FormField;
+  value: FormValue | undefined;
+  onChange: (value: FormValue) => void;
+}) {
+  const t = useTranslations("views");
+  const common = { label: field.label, description: field.hint, required: field.required };
+  const options = (field.options ?? []).map((o) => ({ value: o, label: o }));
+  const text = typeof value === "string" ? value : "";
+  switch (field.type) {
+    case "long":
+      return (
+        <Textarea
+          {...common}
+          autosize
+          minRows={2}
+          maxRows={8}
+          value={text}
+          onChange={(e) => onChange(e.currentTarget.value)}
+        />
+      );
+    case "number":
+      return (
+        <NumberInput
+          {...common}
+          value={typeof value === "number" ? value : ""}
+          onChange={(v) => onChange(v === "" ? "" : Number(v))}
+        />
+      );
+    case "select":
+      return (
+        <Select
+          {...common}
+          data={options}
+          value={text || null}
+          onChange={(v) => onChange(v ?? "")}
+          placeholder={t("choose")}
+        />
+      );
+    case "many":
+      return (
+        <MultiSelect
+          {...common}
+          data={options}
+          value={Array.isArray(value) ? value : []}
+          onChange={onChange}
+          placeholder={t("choose")}
+        />
+      );
+    case "switch":
+      return (
+        <Switch
+          label={field.label}
+          description={field.hint}
+          checked={value === true}
+          onChange={(e) => onChange(e.currentTarget.checked)}
+        />
+      );
+    case "rating":
+      return (
+        <Input.Wrapper {...common} labelElement="div">
+          <Rating
+            mt={4}
+            size="lg"
+            value={typeof value === "number" ? value : 0}
+            onChange={onChange}
+            getSymbolLabel={(n) => `${field.label}: ${n}/5`}
+          />
+        </Input.Wrapper>
+      );
+    default:
+      return (
+        <TextInput
+          {...common}
+          type={field.type === "date" ? "date" : "text"}
+          value={text}
+          onChange={(e) => onChange(e.currentTarget.value)}
+        />
+      );
+  }
+}
+
+/** One question with answers to press. */
+export function Choices({ question, many = false, options }: ChoicesView) {
+  const t = useTranslations("views");
+  const { ask, asking } = useAnswer();
+  const [picked, setPicked] = useState<readonly string[]>([]);
+  const [sent, setSent] = useState(false);
+  const send = (labels: readonly string[]) => {
+    if (!ask || asking || sent || labels.length === 0) return;
+    setSent(true);
+    setPicked(labels);
+    ask(labels.join(", "));
+  };
+  return (
+    <Frame title={question}>
+      <div role="group" aria-label={question} className="view-choices">
+        {options.map(({ label, about }, i) => {
+          const on = picked.includes(label);
+          return (
+            <UnstyledButton
+              key={i}
+              aria-pressed={on}
+              data-on={on || undefined}
+              data-off={(sent && !on) || !ask || undefined}
+              onClick={() =>
+                many && !sent
+                  ? setPicked(on ? picked.filter((p) => p !== label) : [...picked, label])
+                  : send([label])
+              }
+            >
+              {many && <span className="markdown-box" data-on={on || undefined} aria-hidden="true" />}
+              <span className="min-w-0">
+                <span className="block text-sm font-medium">
+                  <Line>{label}</Line>
+                </span>
+                {about && (
+                  <span className="block text-xs text-muted">
+                    <Line>{about}</Line>
+                  </span>
+                )}
+              </span>
+            </UnstyledButton>
+          );
+        })}
+      </div>
+      {many && (
+        <DisabledReason
+          className="mt-3 inline-flex"
+          reason={sent ? t("sent") : !ask ? t("readOnly") : picked.length === 0 ? t("chooseOne") : null}
+        >
+          <Button size="sm" disabled={sent || !ask || picked.length === 0} onClick={() => send(picked)}>
+            {sent ? t("sentShort") : t("send")}
+          </Button>
+        </DisabledReason>
+      )}
+    </Frame>
+  );
+}
+
+/** Questions to learn with: an answer is checked as soon as it is given. */
+export function Quiz({ title, questions }: QuizView) {
+  const t = useTranslations("views");
+  const [given, setGiven] = useState<Record<number, number>>({});
+  const right = questions.filter((q, i) => given[i] === q.answer).length;
+  const answered = Object.keys(given).length;
+  return (
+    <Frame
+      title={title ?? t("quiz")}
+      actions={
+        answered > 0 && (
+          <>
+            <span className="text-xs text-muted tabular-nums" aria-live="polite">
+              {t("score", { right, total: questions.length })}
+            </span>
+            <Tooltip label={t("again")}>
+              <ActionIcon variant="subtle" color="gray" aria-label={t("again")} onClick={() => setGiven({})}>
+                <IconRestore size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+          </>
+        )
+      }
+    >
+      <ol className="view-quiz">
+        {questions.map((q, i) => {
+          const done = given[i] !== undefined;
+          return (
+            <li key={i}>
+              <p className="m-0 mb-2 text-sm font-medium">
+                <Line>{q.question}</Line>
+              </p>
+              <div className="view-choices" role="group" aria-label={q.question}>
+                {q.options.map((option, o) => {
+                  const state = !done
+                    ? undefined
+                    : o === q.answer
+                      ? "right"
+                      : o === given[i]
+                        ? "wrong"
+                        : "other";
+                  return (
+                    <UnstyledButton
+                      key={o}
+                      aria-pressed={given[i] === o}
+                      data-state={state}
+                      onClick={() => !done && setGiven((g) => ({ ...g, [i]: o }))}
+                    >
+                      <span className="min-w-0 flex-1 text-sm">
+                        <Line>{option}</Line>
+                      </span>
+                      {state === "right" && (
+                        <IconCheck size={16} color="var(--ok)" role="img" aria-label={t("right")} />
+                      )}
+                      {state === "wrong" && (
+                        <IconX size={16} color="var(--danger)" role="img" aria-label={t("wrong")} />
+                      )}
+                    </UnstyledButton>
+                  );
+                })}
+              </div>
+              {done && q.why && (
+                <div className="mt-2">
+                  <Prose muted>{q.why}</Prose>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </Frame>
+  );
+}
+
+/** Things to tick; what is ticked stays so in this browser. */
+export function Checklist({ title, items }: ChecklistView) {
+  const t = useTranslations("views");
+  const { id } = useAnswer();
+  const key = `bragnan-ticked:${id}:${title ?? items[0]?.text ?? ""}`;
+  const [done, setDone] = useState(() => items.map((i) => i.done === true));
+  useEffect(() => {
+    if (!id) return;
+    try {
+      const kept = JSON.parse(localStorage.getItem(key) ?? "null") as unknown;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- kept by this browser, read once here
+      if (Array.isArray(kept) && kept.length === items.length) setDone(kept.map(Boolean));
+    } catch {
+      // Nothing kept, or no storage: the list starts as it was written.
+    }
+  }, [id, key, items.length]);
+  const tick = (at: number, on: boolean) => {
+    const next = done.map((d, i) => (i === at ? on : d));
+    setDone(next);
+    try {
+      if (id) localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      // No storage here: it stays ticked as long as the page is open.
+    }
+  };
+  const count = done.filter(Boolean).length;
+  return (
+    <Frame
+      title={title ?? t("checklist")}
+      actions={
+        <span className="text-xs text-muted tabular-nums">
+          {t("score", { right: count, total: items.length })}
+        </span>
+      }
+    >
+      <Progress
+        value={(count / items.length) * 100}
+        size={4}
+        radius="xl"
+        mb="sm"
+        aria-label={t("score", { right: count, total: items.length })}
+      />
+      <div className="flex flex-col gap-2">
+        {items.map((item, i) => (
+          <Checkbox
+            key={i}
+            checked={done[i] ?? false}
+            onChange={(e) => tick(i, e.currentTarget.checked)}
+            label={<Line>{item.text}</Line>}
+            styles={{ label: done[i] ? { color: "var(--muted)", textDecoration: "line-through" } : {} }}
+          />
+        ))}
+      </div>
+    </Frame>
+  );
+}
