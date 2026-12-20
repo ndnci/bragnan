@@ -5,7 +5,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use axum::{Json, Router, extract::State, http::Uri};
+use axum::{Json, Router, body::Bytes, extract::State, http::Uri};
 use bragnan_agent::chat;
 use bragnan_agent::executor::execute;
 use bragnan_agent::runs::{self, RunJob};
@@ -29,13 +29,19 @@ const PHONE_ID: &str = "1055";
 type Calls = Arc<Mutex<Vec<(String, Value)>>>;
 
 /// Records `(method or path, body)` and answers like the real APIs.
-async fn fake(State(calls): State<Calls>, uri: Uri, Json(body): Json<Value>) -> Json<Value> {
+async fn fake(State(calls): State<Calls>, uri: Uri, body: Bytes) -> Json<Value> {
+    // A picture is not JSON: what is kept is its text, where its fields can be read.
+    let body: Value = serde_json::from_slice(&body)
+        .unwrap_or_else(|_| json!({ "multipart": String::from_utf8_lossy(&body) }));
     let path = uri.path().to_owned();
     let n = {
         let mut c = calls.lock().unwrap();
         c.push((path.rsplit('/').next().unwrap_or_default().to_owned(), body));
         c.len()
     };
+    if path.ends_with("/media") {
+        return Json(json!({ "id": "media-1" }));
+    }
     if path.ends_with("/messages") {
         return Json(json!({ "messages": [{ "id": format!("wamid.{n}") }] }));
     }
@@ -480,4 +486,132 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
             .unwrap()
             .is_none()
     );
+}
+
+/// An answer with a chart and, last, a question.
+const DRAWN: &str = r#"Savings grow.
+
+```view:chart
+{"type": "bar", "title": "Savings", "labels": ["2026", "2027"], "series": [{"values": [10, 20]}]}
+```
+
+```view:choices
+{"question": "Which day?", "options": [{"label": "Friday"}, {"label": "Saturday, late in the evening"}]}
+```"#;
+
+/// A run of the chat that ended with this answer.
+async fn answered(db: &Db, cl: &Clients, scope: Scope, channel: Channel, from: &str, answer: &str) -> Uuid {
+    chat::handle(db, cl, channel, text(901, from, "Where are my savings?"))
+        .await
+        .unwrap();
+    let run = chat_run(db).await;
+    run_once(db, scope, run).await;
+    sqlx::query("UPDATE messages SET content = $2 WHERE run_id = $1 AND role = 'agent'")
+        .bind(run)
+        .bind(answer)
+        .execute(db.system())
+        .await
+        .unwrap();
+    assert_eq!(chat::relay(db, cl).await.unwrap(), 1);
+    run
+}
+
+#[tokio::test]
+async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
+    let db = fresh_db().await;
+    let (base, calls) = server().await;
+    let cl = clients(&base);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    for (scope, from, id) in [(ada, "42", 1), (bob, "77", 2)] {
+        let c = code(&db, scope, Channel::Telegram).await;
+        chat::handle(
+            &db,
+            &cl,
+            Channel::Telegram,
+            text(id, from, &format!("/start {c}")),
+        )
+        .await
+        .unwrap();
+    }
+    let run = answered(&db, &cl, ada, Channel::Telegram, "42", DRAWN).await;
+
+    let photo = sent(&calls, "sendPhoto").pop().unwrap()["multipart"].to_string();
+    assert!(photo.contains("PNG") && photo.contains("Savings"));
+    let messages = sent(&calls, "sendMessage");
+    let [.., said, asked] = &messages[..] else {
+        panic!("{messages:?}")
+    };
+    assert_eq!(said["text"], "Savings grow.");
+    assert_eq!(asked["text"], "Which day?");
+    let buttons = asked["reply_markup"]["inline_keyboard"].as_array().unwrap();
+    assert_eq!(buttons.len(), 2, "long answers are one under the other");
+    let data = buttons[1][0]["callback_data"].as_str().unwrap().to_owned();
+    assert!(data.len() <= 64);
+
+    let press = |id: &str, from: &str, data: &str| Inbound::Button {
+        update_id: id.into(),
+        from: from.into(),
+        data: data.into(),
+        callback_id: Some("cb".into()),
+        message_ref: Some("5".into()),
+    };
+    let runs = async || -> i64 {
+        sqlx::query_scalar("SELECT count(*) FROM runs")
+            .fetch_one(db.system())
+            .await
+            .unwrap()
+    };
+    // The question of someone else, or an answer that is not there, starts nothing.
+    for (id, from, data) in [
+        ("p1", "77", data.clone()),
+        ("p2", "42", format!("c:{run}:9")),
+        ("p3", "42", "c:x:y".to_owned()),
+    ] {
+        chat::handle(&db, &cl, Channel::Telegram, press(id, from, &data))
+            .await
+            .unwrap();
+        assert_eq!(runs().await, 1);
+    }
+    chat::handle(&db, &cl, Channel::Telegram, press("p4", "42", &data))
+        .await
+        .unwrap();
+    assert_eq!(runs().await, 2);
+    let (same, said): (bool, String) = sqlx::query_as(
+        "SELECT a.conversation_id = b.conversation_id, m.content
+         FROM runs a JOIN messages m ON m.id = a.input_message_id, runs b WHERE a.id <> $1 AND b.id = $1",
+    )
+    .bind(run)
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert!(same);
+    assert_eq!(said, "Saturday, late in the evening");
+    let settled = sent(&calls, "editMessageText").pop().unwrap();
+    assert_eq!(settled["text"], "Which day?\n✅ Saturday, late in the evening");
+}
+
+#[tokio::test]
+async fn whatsapp_gets_the_picture_by_its_id() {
+    let db = fresh_db().await;
+    let (base, calls) = server().await;
+    let cl = clients(&base);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let c = code(&db, ada, Channel::Whatsapp).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Whatsapp,
+        text(1, "33612345678", &format!("link {c}")),
+    )
+    .await
+    .unwrap();
+    answered(&db, &cl, ada, Channel::Whatsapp, "33612345678", DRAWN).await;
+    let messages = sent(&calls, "messages");
+    let [.., picture, said, asked] = &messages[..] else {
+        panic!("{messages:?}")
+    };
+    assert_eq!(picture["image"], json!({ "id": "media-1", "caption": "Savings" }));
+    assert_eq!(said["text"]["body"], "Savings grow.");
+    assert_eq!(asked["interactive"]["type"], "button");
 }

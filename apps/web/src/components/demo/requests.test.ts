@@ -1,8 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseMarkdown } from "@bragnan/client";
+import { valueOf } from "@bragnan/client/formula";
+import { chartPoints, readView, startingScope } from "@bragnan/client/views";
 import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
-import { documentText, inLanguage, offlineReply, translator, type DemoTexts, type Fiction } from "./requests";
+import {
+  documentText,
+  inLanguage,
+  offlineReply,
+  replyTo,
+  translator,
+  type DemoTexts,
+  type Fiction,
+} from "./requests";
 
 const root = join(__dirname, "../../../../..");
 const texts = (locale: string) =>
@@ -28,6 +39,22 @@ describe("the demo's requests in the page's language", () => {
     expect(model).toContain(offlineReply(en, "{excerpt}"));
   });
 
+  it.each(locales)("the answer with the views is drawn whole in %s", (locale) => {
+    const blocks = parseMarkdown(replyTo(texts(locale), "budget"));
+    const views = blocks.flatMap((b) => (b.kind === "code" ? [readView(b)] : []));
+    expect(views.map((v) => v?.state)).toEqual(Array(6).fill("ready"));
+    const scope = startingScope(blocks);
+    // Two people, four nights at 72 euros.
+    const stats = views.flatMap((v) =>
+      v?.state === "ready" && v.view.name === "stats" ? v.view.data.items : [],
+    );
+    expect(stats.map((s) => valueOf(s.value, scope))).toEqual([752, 376]);
+    const bars = views.flatMap((v) =>
+      v?.state === "ready" && v.view.name === "chart" ? [v.view.data] : [],
+    )[1]!;
+    expect(chartPoints(bars, bars.series[0]!, scope)[1]).toEqual([1, 376]);
+  });
+
   it.each(locales.filter((code) => code !== "en"))("go to %s and back", (locale) => {
     const other = texts(locale);
     const say = translator(spoken("en"), spoken(locale));
@@ -35,7 +62,7 @@ describe("the demo's requests in the page's language", () => {
       const shown = inLanguage(request, en, other);
       expect(shown).not.toBe(request);
       expect(inLanguage(shown, other, en)).toBe(request);
-      expect(say(offlineReply(en, request))).toBe(offlineReply(other, other.requests[name]!));
+      expect(say(replyTo(en, name))).toBe(replyTo(other, name));
     }
     expect(Object.keys(other.plan)).toEqual(Object.keys(en.plan));
     for (const [name, step] of Object.entries(en.plan)) {

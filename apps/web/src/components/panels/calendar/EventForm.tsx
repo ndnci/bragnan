@@ -16,7 +16,7 @@ import {
   type CalendarInfo,
   type CalendarRepeat,
 } from "@/lib/api";
-import { addDays } from "@/lib/calendar";
+import { addDays } from "@bragnan/client/calendar";
 import { fieldErrors } from "@/lib/errors";
 import { zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";

@@ -37,6 +37,7 @@ pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
+pub mod views;
 pub mod virtual_cards;
 pub mod workshop;
 
@@ -550,6 +551,7 @@ impl Registry {
             .chain(skills::all())
             .chain(settings::all())
             .chain(show::all())
+            .chain(views::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -627,6 +629,7 @@ mod tests {
                 + skills::all().len()
                 + settings::all().len()
                 + show::all().len()
+                + views::all().len()
         );
     }
 

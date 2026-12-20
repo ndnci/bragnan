@@ -1,0 +1,177 @@
+// Samples in other languages, on purpose. cspell:ignore Économies Février Janvier Экономия Երևան أبريل
+#![allow(clippy::unwrap_used)]
+use super::*;
+
+fn words() -> Words {
+    Words {
+        yes: "Yes",
+        no: "No",
+        total: "Total",
+        others: "Others",
+        series: "Series {n}",
+        value: "Value",
+        pros: "For",
+        cons: "Against",
+        changes: "What changed",
+        sources: "Sources",
+        answers: "Answers",
+        picture: "Picture",
+        change_in_app: "Change these values in the app.",
+        answer_form: "Answer in one message.",
+        answer_choice: "Answer with a number.",
+        answer_choices: "Answer with one or more numbers.",
+        more_rows: "And {n} more.",
+        choose: "Choose",
+    }
+}
+
+const CHAT: Shows = Shows {
+    pictures: true,
+    buttons: true,
+};
+
+fn block(name: &str, body: &str) -> String {
+    format!("```view:{name}\n{body}\n```")
+}
+
+fn text(markdown: &str) -> String {
+    plain(markdown, &words(), "en", Shows::default()).markdown
+}
+
+#[test]
+fn every_view_is_written_without_its_code() {
+    for (name, _) in names() {
+        let help = help(name).unwrap();
+        let example = &help[help.find("```").unwrap()..];
+        let out = plain(example, &words(), "en", CHAT);
+        assert!(!out.markdown.contains("view:"), "{name}: {}", out.markdown);
+        assert!(!out.markdown.contains("null"), "{name}: {}", out.markdown);
+        assert!(
+            out.markdown.len() > 5 || out.choices.is_some() || !out.pictures.is_empty(),
+            "{name}: {}",
+            out.markdown
+        );
+        assert_eq!(out.pictures.len(), usize::from(name == "chart"), "{name}");
+        assert!(problems(example).is_empty(), "{name}");
+    }
+}
+
+#[test]
+fn formulas_have_the_values_the_answer_starts_with() {
+    let controls = r#"{"inputs": [{"name": "people", "label": "People", "type": "slider", "value": 2, "min": 1, "max": 8}]}"#;
+    let table = r#"{"columns": [{"label": "What"}, {"label": "Cost", "type": "number", "unit": "EUR"}],
+                    "rows": [["Train", "= people * 34"], ["Hotel", 72], ["Bar | food", null]], "total": true}"#;
+    let source = format!(
+        "Each pays {{= 120 / people | EUR}}, not `{{= people}}`.\n\n{}\n\n{}",
+        block("controls", controls),
+        block("table", table)
+    );
+    let out = text(&source);
+    assert!(out.starts_with("Each pays €60, not `{= people}`."), "{out}");
+    assert!(out.contains("- People: **2**"), "{out}");
+    assert!(out.contains("| Train | €68 |"), "{out}");
+    assert!(out.contains("| Bar \\| food | – |"), "{out}");
+    assert!(out.contains("| Total | €140 |"), "{out}");
+}
+
+#[test]
+fn a_view_inside_a_tab_is_written_too() {
+    let inside = block("facts", r#"{"items": [{"label": "Seats", "value": "12A"}]}"#);
+    let tabs = serde_json::json!({ "items": [{ "title": "By train", "text": inside }] });
+    let out = text(&block("tabs", &tabs.to_string()));
+    assert_eq!(out, "**By train**\n\n- Seats: **12A**");
+}
+
+#[test]
+fn what_does_not_fit_stays_as_written_and_is_told() {
+    let source = format!("Before.\n\n{}\n\nAfter.", block("chart", r#"{"type": "spiral"}"#));
+    assert_eq!(text(&source), source);
+    let wrong = problems(&source);
+    assert_eq!(wrong.len(), 1);
+    assert_eq!(
+        (wrong[0].name.as_str(), wrong[0].why.contains("series")),
+        ("chart", true)
+    );
+    assert!(source[wrong[0].range.clone()].starts_with("```view:chart"));
+    let good = block("chart", r#"{"type": "line", "series": [{"values": [1, 2]}]}"#);
+    assert_eq!(
+        mend(&source, &format!("Here it is:\n\n{good}")),
+        format!("Before.\n\n{good}\n\nAfter.")
+    );
+    // Nothing better, nothing changed.
+    assert_eq!(mend(&source, "Sorry."), source);
+    assert_eq!(mend(&source, &block("chart", "{}")), source);
+}
+
+#[test]
+fn the_last_question_is_for_buttons() {
+    let ask = block(
+        "choices",
+        r#"{"question": "Which day?", "options": [{"label": "Friday", "about": "Cheaper"}, {"label": "Sunday"}]}"#,
+    );
+    let out = plain(&format!("Two trains.\n\n{ask}"), &words(), "en", CHAT);
+    assert_eq!(out.markdown, "Two trains.\n\n- **Friday**: Cheaper");
+    let choices = out.choices.unwrap();
+    assert_eq!(
+        (choices.question.as_str(), choices.options.len()),
+        ("Which day?", 2)
+    );
+    // Followed by something else, or where there is no button: numbers.
+    let out = plain(&format!("{ask}\n\nTell me."), &words(), "en", CHAT);
+    assert!(out.choices.is_none());
+    assert!(out.markdown.contains("2. Sunday"), "{}", out.markdown);
+    assert!(text(&ask).contains("Answer with a number."));
+}
+
+#[test]
+fn a_long_table_says_what_is_left_out() {
+    let rows: Vec<_> = (0..40).map(|i| serde_json::json!([i])).collect();
+    let table =
+        serde_json::json!({ "columns": [{ "label": "N", "type": "number" }], "rows": rows, "total": true });
+    let out = text(&block("table", &table.to_string()));
+    assert!(out.contains("| 780 |"), "{out}");
+    assert!(out.ends_with("And 11 more."), "{out}");
+}
+
+#[test]
+fn changes_are_lines_taken_away_and_added() {
+    let out = text(&block("diff", r#"{"before": "a\nb\nc", "after": "a\nB\nc"}"#));
+    assert_eq!(out, "**What changed**\n\n```diff\n a\n-b\n+B\n c\n```");
+}
+
+const KINDS: [&str; 10] = [
+    "line", "area", "bar", "stacked", "pie", "donut", "funnel", "scatter", "radar", "heatmap",
+];
+
+#[test]
+fn every_kind_of_chart_is_a_picture() {
+    for kind in KINDS {
+        let chart = format!(
+            r#"{{"type": "{kind}", "title": "Économies, Экономия, बचत", "unit": "EUR", "labels": ["Janvier", "Février", "Mars", "أبريل"],
+                "series": [{{"name": "Porto", "values": [12, 19, null, 25]}}, {{"name": "Երևան", "values": [20, 18, 24, "= 3 * 7"]}}]}}"#
+        );
+        let out = plain(&block("chart", &chart), &words(), "fr", CHAT);
+        assert_eq!(out.pictures.len(), 1, "{kind}");
+        assert!(out.pictures[0].png.starts_with(b"\x89PNG"), "{kind}");
+        // To look at them: BRAGNAN_CHARTS=<folder>.
+        if let Ok(folder) = std::env::var("BRAGNAN_CHARTS") {
+            std::fs::write(format!("{folder}/{kind}.png"), &out.pictures[0].png).unwrap();
+        }
+    }
+}
+
+#[test]
+fn a_chart_we_cannot_write_in_is_a_table() {
+    let chart = block(
+        "chart",
+        r#"{"type": "bar", "labels": ["東京"], "series": [{"name": "A", "values": [3]}]}"#,
+    );
+    let out = plain(&chart, &words(), "ja", CHAT);
+    assert!(out.pictures.is_empty());
+    assert!(out.markdown.contains("| 東京 | 3 |"), "{}", out.markdown);
+    let curve = block(
+        "chart",
+        r#"{"type": "line", "x": {"from": 0, "to": 2, "steps": 2}, "series": [{"formula": "x ^ 2"}]}"#,
+    );
+    assert!(text(&curve).contains("| 2 | 4 |"), "{}", text(&curve));
+}

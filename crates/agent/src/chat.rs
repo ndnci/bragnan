@@ -12,6 +12,7 @@ use bragnan_channels::links::{self, Link};
 use bragnan_channels::{Button, Channel, Clients, Inbound, Outgoing, first_time};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, db_err, sqlx};
+use bragnan_views::Shows;
 use uuid::Uuid;
 
 use crate::approvals::{self, Remember};
@@ -28,6 +29,8 @@ const TEXT_ONLY: &str = "Here I read text messages. Send photos, voice notes and
 
 /// Prefix of approval button data: `a:<approval id>:y` or `a:<approval id>:n`.
 const APPROVAL: &str = "a:";
+/// Prefix of the data of an answer to press: `c:<run id>:<place in the list>`.
+const CHOICE: &str = "c:";
 
 async fn reply(clients: &Clients, channel: Channel, to: &str, out: Outgoing) {
     let sent = match channel {
@@ -60,7 +63,7 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                     // A linked person writing one word that looks like a code ("STRENGTH") is
                     // talking to the assistant, unless they said it was a code.
                     Ok(None) if !explicit_code(&text) => match links::find(db, channel, &from).await? {
-                        Some(link) => return start(db, clients, &link, text).await,
+                        Some(link) => return start(db, clients, &link, text, None).await,
                         None => BAD_CODE.to_owned(),
                     },
                     Ok(None) => BAD_CODE.to_owned(),
@@ -83,7 +86,7 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                 reply(clients, channel, &from, Outgoing::text(NOT_LINKED)).await;
                 return Ok(());
             };
-            start(db, clients, &link, text).await
+            start(db, clients, &link, text, None).await
         }
         Inbound::Button {
             data,
@@ -92,6 +95,12 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
             ..
         } => {
             let link = links::find(db, channel, &from).await?;
+            if let (Some(link), Some(rest)) = (&link, data.strip_prefix(CHOICE)) {
+                if let (Some(t), Some(id)) = (&clients.telegram, callback_id.as_deref()) {
+                    t.answer_button(id, None).await;
+                }
+                return choose(db, clients, link, rest, message_ref.as_deref()).await;
+            }
             let notice = match (&link, data.strip_prefix(APPROVAL)) {
                 (None, _) => Some(NOT_LINKED.to_owned()),
                 (Some(link), Some(rest)) => {
@@ -124,13 +133,24 @@ fn explicit_code(text: &str) -> bool {
 }
 
 /// Starts a run for a message from a linked chat, like a message typed in the app.
-async fn start(db: &Db, clients: &Clients, link: &Link, text: String) -> Result<(), Error> {
+///
+/// `follows`: the run whose question it answers; it goes on in the same conversation and subject.
+async fn start(
+    db: &Db,
+    clients: &Clients,
+    link: &Link,
+    text: String,
+    follows: Option<Place>,
+) -> Result<(), Error> {
     let scope = link.scope();
+    let (conversation_id, context_id) = follows.map_or((None, None), |(c, x)| (Some(c), x));
     let run = match runs::start(
         db,
         scope,
         StartRun {
             text,
+            conversation_id,
+            context_id,
             ..Default::default()
         },
     )
@@ -156,6 +176,100 @@ async fn start(db: &Db, clients: &Clients, link: &Link, text: String) -> Result<
     tx.commit().await.map_err(db_err)?;
     if let (Channel::Telegram, Some(t)) = (link.channel, &clients.telegram) {
         t.typing(&link.external_id).await;
+    }
+    Ok(())
+}
+
+/// Where a run is: its conversation, and its subject when it has one.
+type Place = (Uuid, Option<Uuid>);
+
+/// What a chat shows beside text.
+const SHOWS: Shows = Shows {
+    pictures: true,
+    buttons: true,
+};
+
+/// Sends the answer pressed as the person's next message.
+async fn choose(
+    db: &Db,
+    clients: &Clients,
+    link: &Link,
+    rest: &str,
+    message_ref: Option<&str>,
+) -> Result<(), Error> {
+    let Some((Ok(run), Ok(at))) = rest
+        .split_once(':')
+        .map(|(id, at)| (Uuid::parse_str(id), at.parse::<usize>()))
+    else {
+        return Ok(());
+    };
+    // Scoped to the chat's owner: a run of anyone else is not found.
+    let mut tx = db.scoped(link.scope()).await?;
+    let found: Option<(Uuid, Option<Uuid>, String, String)> = sqlx::query_as(
+        "SELECT r.conversation_id, r.context_id, u.locale, m.content
+         FROM runs r JOIN users u ON u.id = r.user_id JOIN messages m ON m.run_id = r.id AND m.role = 'agent'
+         WHERE r.id = $1 AND r.user_id = $2 ORDER BY m.created_at DESC LIMIT 1",
+    )
+    .bind(run)
+    .bind(link.user_id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    let Some((conversation, context, locale, answer)) = found else {
+        return Ok(());
+    };
+    let words = &bragnan_notify::text::texts(&locale).views;
+    let Some(asked) = bragnan_views::plain(&answer, words, &locale, SHOWS).choices else {
+        return Ok(());
+    };
+    let Some(option) = asked.options.get(at) else {
+        return Ok(());
+    };
+    if let Some(m) = message_ref {
+        clients
+            .settle(link, m, &format!("{}\n✅ {option}", asked.question))
+            .await;
+    }
+    start(db, clients, link, option.clone(), Some((conversation, context))).await
+}
+
+/// Sends an answer: its charts as pictures, its text, then its last question with buttons.
+async fn send_answer(
+    clients: &Clients,
+    link: &Link,
+    locale: &str,
+    run_id: Uuid,
+    answer: &str,
+) -> Result<(), Error> {
+    let t = bragnan_notify::text::texts(locale);
+    let mut plain = bragnan_views::plain(answer, &t.views, locale, SHOWS);
+    for picture in std::mem::take(&mut plain.pictures) {
+        if let Err(e) = clients.send_picture(link, picture.png, &picture.title).await {
+            // Its numbers are said in the text instead.
+            tracing::info!(channel = link.channel.as_str(), error = %e.message, "chart not sent as a picture");
+            let written = Shows {
+                pictures: false,
+                ..SHOWS
+            };
+            plain = bragnan_views::plain(answer, &t.views, locale, written);
+            break;
+        }
+    }
+    if !plain.markdown.is_empty() {
+        clients.send(link, &Outgoing::markdown(plain.markdown)).await?;
+    }
+    if let Some(asked) = plain.choices {
+        let buttons = asked.options.into_iter().enumerate().map(|(i, label)| Button {
+            label,
+            data: format!("{CHOICE}{run_id}:{i}"),
+        });
+        let out = Outgoing {
+            buttons: buttons.collect(),
+            choose: Some(t.views.choose),
+            ..Outgoing::text(asked.question)
+        };
+        clients.send(link, &out).await?;
     }
     Ok(())
 }
@@ -195,7 +309,7 @@ async fn answer_approval(
     }
 }
 
-type Finished = (Uuid, Uuid, String, Option<String>, Option<String>);
+type Finished = (Uuid, Uuid, String, Option<String>, Option<String>, String);
 type Waiting = (Uuid, Uuid, String);
 
 /// Sends answers of finished runs and approval requests of waiting ones (system path).
@@ -204,15 +318,15 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     let finished: Vec<Finished> = sqlx::query_as(
         "SELECT c.run_id, c.link_id, r.status::text, r.error_message,
                 (SELECT m.content FROM messages m WHERE m.run_id = r.id AND m.role = 'agent'
-                 ORDER BY m.created_at DESC LIMIT 1)
-         FROM chat_runs c JOIN runs r ON r.id = c.run_id
+                 ORDER BY m.created_at DESC LIMIT 1), u.locale
+         FROM chat_runs c JOIN runs r ON r.id = c.run_id JOIN users u ON u.id = c.user_id
          WHERE c.replied_at IS NULL AND r.status IN ('succeeded', 'failed', 'cancelled')
          ORDER BY c.created_at LIMIT 50",
     )
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (run_id, link_id, status, error, answer) in finished {
+    for (run_id, link_id, status, error, answer, locale) in finished {
         // Marked first: an answer is never sent twice, even if sending fails.
         let claimed =
             sqlx::query("UPDATE chat_runs SET replied_at = now() WHERE run_id = $1 AND replied_at IS NULL")
@@ -228,7 +342,15 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
             continue;
         }
         let out = match (status.as_str(), answer) {
-            ("succeeded", Some(a)) if !a.trim().is_empty() => Outgoing::markdown(a),
+            ("succeeded", Some(a)) if !a.trim().is_empty() => {
+                match send_answer(clients, &link, &locale, run_id, &a).await {
+                    Ok(()) => sent += 1,
+                    Err(e) => {
+                        tracing::info!(channel = link.channel.as_str(), error = %e.message, "chat answer not sent")
+                    }
+                }
+                continue;
+            }
             ("succeeded", _) => Outgoing::text("Done."),
             ("cancelled", _) => Outgoing::text("Stopped."),
             (_, _) => Outgoing::text(format!(

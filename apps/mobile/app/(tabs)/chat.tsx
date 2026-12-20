@@ -28,6 +28,7 @@ import {
   type RunView,
   type StreamingFetch,
 } from "@bragnan/client";
+import { spokenCode } from "@bragnan/client/views";
 import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
@@ -92,7 +93,13 @@ export default function Chat() {
         follows.current.delete(runId);
         const s = settings.data;
         if (view.phase === "succeeded" && view.text && s?.speak_replies) {
-          void speak(spokenText(view.text, t("codeOmitted")), s.mode, session, locale, s.rate ?? 1);
+          void speak(
+            spokenText(view.text, t("codeOmitted"), spokenCode),
+            s.mode,
+            session,
+            locale,
+            s.rate ?? 1,
+          );
         }
       });
     },
@@ -163,7 +170,13 @@ export default function Chat() {
               <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
                 {turn.text}
               </Text>
-              <AnswerCard text={turn.view.text} steps={turn.view.steps} done={isTerminal(turn.view.phase)} />
+              <AnswerCard
+                text={turn.view.text}
+                steps={turn.view.steps}
+                done={isTerminal(turn.view.phase)}
+                ask={(answer) => void send(answer)}
+                asking={sending || !!busy}
+              />
               {turn.view.approvals.map((a) => (
                 <ApprovalCard key={a.id} a={a} />
               ))}

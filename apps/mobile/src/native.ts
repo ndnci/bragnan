@@ -113,6 +113,15 @@ export async function openFile(session: Session, id: string, name: string): Prom
   await Sharing.shareAsync(file.uri);
 }
 
+/** Offers a text as a file to the phone's apps, such as the rows of a table to a spreadsheet. */
+export async function shareText(name: string, text: string, mimeType: string): Promise<void> {
+  const file = new File(Paths.cache, name.replace(/[\\/:*?"<>|]/g, "-"));
+  if (file.exists) file.delete();
+  // Spreadsheets take a CSV for the alphabet of the device unless it starts with this mark.
+  file.write((mimeType === "text/csv" ? "\ufeff" : "") + text);
+  await Sharing.shareAsync(file.uri, { mimeType });
+}
+
 export type PushState = "on" | "off" | "denied" | "no_build";
 
 /** Asks for permission, gets this phone's Expo push token and registers it with the instance. */

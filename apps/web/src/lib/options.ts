@@ -1,3 +1,4 @@
+import { fold } from "@bragnan/client/table";
 import type { ReactNode } from "react";
 
 /** One choice of a list (`components/Select.tsx`). */
@@ -23,13 +24,6 @@ export const SEARCH_FROM = 7;
 export const optionsOf = (data: OptionData): Option[] => data.flatMap((x) => ("group" in x ? x.items : [x]));
 
 export const hasSearch = (data: OptionData) => optionsOf(data).length >= SEARCH_FROM;
-
-/** Lower case, without accents: "sao" finds "São Paulo". */
-const fold = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
 
 /** The options that have every word of the search, in their own order; empty groups go. */
 export function filterOptions(

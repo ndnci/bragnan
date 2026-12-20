@@ -9,11 +9,25 @@ import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import type { RunStep } from "@bragnan/client";
 import { useApi, useApp } from "@/state";
+import { AnswerValues } from "./answer/context";
 import { Button, Card } from "./kit";
 import { Markdown } from "./Markdown";
 import { useTheme } from "./theme";
 
-export function AnswerCard({ text, steps, done }: { text: string; steps: RunStep[]; done: boolean }) {
+export function AnswerCard({
+  text,
+  steps,
+  done,
+  ask,
+  asking,
+}: {
+  text: string;
+  steps: RunStep[];
+  done: boolean;
+  /** Sends what a form or a choice of the answer says as the next message. */
+  ask: (text: string) => void;
+  asking: boolean;
+}) {
   const t = useTranslations("answer");
   const theme = useTheme();
   const [open, setOpen] = useStepsOpen();
@@ -35,7 +49,9 @@ export function AnswerCard({ text, steps, done }: { text: string; steps: RunStep
             </View>
           )}
           {hasSteps && open && <Steps steps={steps} />}
-          <Markdown source={text} />
+          <AnswerValues ask={ask} asking={asking}>
+            <Markdown source={text} />
+          </AnswerValues>
         </Card>
       )}
     </>

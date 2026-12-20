@@ -530,3 +530,35 @@ async fn a_provider_turned_off_is_not_gone_on_with() {
     assert_eq!(r.error_code.as_deref(), Some("provider_model_not_found"));
     assert_eq!((w.models.hits("down"), w.models.hits("off")), (1, 0));
 }
+
+#[tokio::test]
+async fn a_view_that_cannot_be_drawn_is_written_again_once() {
+    const WRONG: &str = "Here.\n\n```view:facts\n{\"items\": [{\"label\": \"Seats\"}]}\n```\n\nSee you.";
+    const RIGHT: &str = "```view:facts\n{\"items\": [{\"label\": \"Seats\", \"value\": \"12A\"}]}\n```";
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Say(WRONG),
+            1 => Say(RIGHT),
+            2 => Say(WRONG),
+            _ => Say("Sorry."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("which seats?", FIVE).await;
+    assert_eq!(w.answer(&r).await, format!("Here.\n\n{RIGHT}\n\nSee you."));
+    assert_eq!(w.models.hits("main"), 2);
+    let asked = w.models.request("main", 1);
+    assert!(asked.contains("items[0] has no value"), "{asked}");
+    assert!(!asked.contains("which seats?"), "only the block is sent again");
+    // What was being corrected was never shown as the answer.
+    let shown = json!(w.events(r.id, "message.delta").await).to_string();
+    assert!(!shown.contains("12A"), "{shown}");
+
+    // No better the second time: the answer stays as it was written.
+    let r = w.run("again?", FIVE).await;
+    assert_eq!(r.status, "succeeded");
+    assert_eq!(w.answer(&r).await, WRONG);
+    assert_eq!(w.models.hits("main"), 4);
+}

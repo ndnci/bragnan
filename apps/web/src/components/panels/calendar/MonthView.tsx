@@ -3,7 +3,7 @@
 import { IconCheckbox, IconRepeat, IconSquare } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { utc } from "@/lib/calendar";
+import { utc } from "@bragnan/client/calendar";
 import { zonedParts } from "@/lib/zoned";
 import { byDay, type Item } from "./layout";
 

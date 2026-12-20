@@ -6,6 +6,8 @@ use std::time::{Duration, Instant};
 
 use bragnan_core::config::TelegramConfig;
 use bragnan_core::error::{Error, ErrorKind};
+use bragnan_net::reqwest::RequestBuilder;
+use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
@@ -57,11 +59,17 @@ impl Telegram {
     }
 
     async fn call(&self, method: &str, body: Value) -> Result<Value, Error> {
+        self.ask(method, |r| r.json(&body)).await
+    }
+
+    async fn ask(
+        &self,
+        method: &str,
+        fill: impl FnOnce(RequestBuilder) -> RequestBuilder + Send,
+    ) -> Result<Value, Error> {
         let client = self.api.client().await?;
         // The token is part of the path: errors are never shown with their URL.
-        let res = client
-            .post(self.api.url(&format!("/bot{}/{method}", self.token)))
-            .json(&body)
+        let res = fill(client.post(self.api.url(&format!("/bot{}/{method}", self.token))))
             .send()
             .await
             .map_err(|_| unavailable("Telegram"))?;
@@ -144,6 +152,24 @@ impl Telegram {
             .unwrap_or_default())
     }
 
+    /// A picture with a few words under it (`sendPhoto`).
+    pub(crate) async fn send_picture(
+        &self,
+        chat_id: &str,
+        png: Vec<u8>,
+        caption: String,
+    ) -> Result<(), Error> {
+        let photo = Part::bytes(png)
+            .file_name("chart.png")
+            .mime_str("image/png")
+            .map_err(Error::internal)?;
+        let form = Form::new()
+            .text("chat_id", chat_id.to_owned())
+            .text("caption", caption)
+            .part("photo", photo);
+        self.ask("sendPhoto", |r| r.multipart(form)).await.map(|_| ())
+    }
+
     /// Whether the bot has forum topic mode on in private chats (`has_topics_enabled` of
     /// `getMe`, Bot API 9.3+). Read again every ten minutes; `false` when Telegram cannot say.
     pub async fn topics_enabled(&self) -> bool {
@@ -208,7 +234,7 @@ impl Telegram {
 
 /// The `sendMessage` body: the text and, beside it, what its parts are (entities, no parse mode, so
 /// nothing in the text is interpreted), in a topic when one is given, otherwise under the subject's
-/// name in bold, and buttons on one row.
+/// name in bold, and buttons: on one row when they are few and short, else one under the other.
 pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
     let mut rich = out.rich();
     if let (Some(h), None) = (&out.heading, out.thread) {
@@ -236,12 +262,15 @@ pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
         body["message_thread_id"] = json!(thread);
     }
     if !out.buttons.is_empty() {
-        let row: Vec<Value> = out
-            .buttons
-            .iter()
-            .map(|b| json!({ "text": b.label, "callback_data": b.data }))
-            .collect();
-        body["reply_markup"] = json!({ "inline_keyboard": [row] });
+        let buttons = out.buttons.iter();
+        let buttons = buttons.map(|b| json!({ "text": b.label, "callback_data": b.data }));
+        let together = out.buttons.len() <= 3 && out.buttons.iter().all(|b| b.label.chars().count() <= 14);
+        let rows: Vec<Vec<Value>> = if together {
+            vec![buttons.collect()]
+        } else {
+            buttons.map(|b| vec![b]).collect()
+        };
+        body["reply_markup"] = json!({ "inline_keyboard": rows });
     }
     body
 }
@@ -341,6 +370,25 @@ mod tests {
         let plain = message_body("42", &Outgoing::text("**not** marked"));
         assert_eq!(plain["text"], "**not** marked");
         assert_eq!(plain.get("entities"), None);
+    }
+
+    #[test]
+    fn buttons_are_on_one_row_when_they_fit() {
+        let with = |labels: &[&str]| {
+            let button = |l: &&str| crate::Button {
+                label: (*l).to_owned(),
+                data: "x".into(),
+            };
+            let out = Outgoing {
+                buttons: labels.iter().map(button).collect(),
+                ..Outgoing::text("Which one?")
+            };
+            let rows = message_body("42", &out)["reply_markup"]["inline_keyboard"].clone();
+            rows.as_array().map_or(0, Vec::len)
+        };
+        assert_eq!(with(&["Allow", "Deny"]), 1);
+        assert_eq!(with(&["The fast train at 9:12", "The slow one"]), 2);
+        assert_eq!(with(&["1", "2", "3", "4"]), 4);
     }
 
     #[test]

@@ -1,0 +1,18 @@
+//! The views of an answer (ADR-0093), on the server. An answer is Markdown with blocks of code
+//! ```` ```view:<name> ```` whose body is JSON: the apps draw them, and this crate reads them for
+//! everything else: it says what does not fit to the assistant that wrote it ([`problems`]), tells it
+//! how a view is written ([`help`]), and writes an answer as plain Markdown, with its charts as
+//! pictures, for chat apps, emails and notifications ([`plain`]).
+
+mod chart;
+mod contract;
+mod formula;
+mod number;
+mod text;
+
+pub use chart::Picture;
+pub use contract::{help, index, names};
+pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};
+
+#[cfg(test)]
+mod tests;

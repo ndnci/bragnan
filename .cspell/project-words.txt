@@ -624,3 +624,14 @@ IEND
 dall
 saphyr
 strpos
+Baixa
+fontdb
+Fritsch
+layouted
+Noto
+proscons
+resvg
+skia
+sparkline
+Topo
+usvg

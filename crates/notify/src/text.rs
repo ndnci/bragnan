@@ -73,6 +73,8 @@ pub struct Texts {
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,
+    /// The words of the views of an answer, where it is written as text (ADR-0093).
+    pub views: bragnan_views::Words,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
@@ -176,13 +178,20 @@ mod tests {
         let english = source("en");
         for locale in known {
             let texts = source(locale);
-            for (key, en) in english.as_object().unwrap() {
-                let (Some(en), Some(text)) = (en.as_str(), texts[key].as_str()) else {
-                    continue;
-                };
-                assert!(!text.trim().is_empty(), "{locale}.{key}");
-                assert_eq!(holes(text), holes(en), "{locale}.{key}");
+            let parts = |v: &'_ Value| [v.clone(), v["views"].clone()];
+            for (en, here) in parts(&english).iter().zip(parts(&texts)) {
+                for (key, en) in en.as_object().unwrap() {
+                    let Some(en) = en.as_str() else {
+                        continue;
+                    };
+                    let text = here[key].as_str().unwrap();
+                    assert!(!text.trim().is_empty(), "{locale}.{key}");
+                    assert_eq!(holes(text), holes(en), "{locale}.{key}");
+                }
             }
+            // WhatsApp cuts what opens a list after 20 characters.
+            let choose = texts["views"]["choose"].as_str().unwrap();
+            assert!(choose.chars().count() <= 20, "{locale}: {choose}");
         }
     }
 

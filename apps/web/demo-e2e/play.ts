@@ -1,0 +1,57 @@
+// Plays the demo's recording with other events: one story per test.
+import { expect, type Page } from "@playwright/test";
+
+export type Event = [type: string, payload: unknown];
+
+export const started: Event[] = [
+  ["run.status", { status: "queued" }],
+  ["run.status", { status: "running" }],
+];
+export const answer = (content: string): Event => ["message.created", { role: "agent", content }];
+export const succeeded: Event = ["run.status", { status: "succeeded" }];
+
+/** One the demo has an answer to. */
+export const REQUEST = "What should I prepare before the trip to Lisbon?";
+
+/** Opens the demo, where every request goes as `events` say, and sends one. */
+export async function ask(page: Page, events: Event[], theme?: "dark" | "light") {
+  await page.route("**/demo-data.json", async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    const data = JSON.parse(theme ? body.replaceAll(/(theme\\?":\\?")\w+/g, `$1${theme}`) : body) as {
+      runs: { events: string }[];
+    };
+    const stream = events
+      .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
+      .join("");
+    for (const run of data.runs) run.events = stream;
+    await route.fulfill({ response, json: data });
+  });
+  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
+  await page.goto("./");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+}
+
+/** What the page sends from now on: the demo answers in the page, nothing goes on the network. */
+export async function sentFrom(page: Page) {
+  await page.addInitScript(() => {
+    const sent: unknown[] = [];
+    let fetch = window.fetch;
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      get: () => fetch,
+      set: (answer: typeof window.fetch) => {
+        fetch = async (input, init) => {
+          const request = input instanceof Request ? input.clone() : new Request(input, init);
+          if (request.method === "POST" && request.url.endsWith("/api/v1/runs"))
+            sent.push(await request.json());
+          return answer(input, init);
+        };
+      },
+    });
+    Object.assign(window, { sent });
+  });
+  return () => page.evaluate(() => (window as unknown as { sent: unknown[] }).sent);
+}

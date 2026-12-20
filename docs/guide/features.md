@@ -39,6 +39,11 @@ whole window. On Telegram and WhatsApp, the same answer arrives with the app's o
 code. A picture from the web is shown as a link: loading it would tell its owner what you read.
 ([ADR-0092](../architecture/adr/0092-answer-card.md))
 
+An answer also shows what words say badly: charts, tables to sort, cards, steps, calendars, maps and
+diagrams. It can be used, too: sliders that change its figures as you move them, forms and choices that
+answer it with a press. The phone app shows the same things; Telegram and WhatsApp receive charts as
+pictures and choices as buttons. ([Answers you can see and use](answers.md))
+
 **See everything** opens the details of the request: each action and what it made, the topic and
 the memories used, the model and the cost.
 ([ADR-0082](../architecture/adr/0082-steps-of-a-request.md))

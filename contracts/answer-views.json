@@ -1,0 +1,1583 @@
+{
+  "$comment": "What an answer can show besides text (ADR-0093): the body of a fenced block named view:<name>. The only description of them: the assistant, the web app, the phone and the chat apps all read this file.",
+  "$defs": {
+    "amount": {
+      "type": ["number", "string"],
+      "description": "a number, or a formula: \"= price * people\""
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "a currency (EUR), %, or any unit (kg)"
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["info", "good", "warning", "danger", "neutral"]
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "id of a file of the person"
+    },
+    "link": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^https?://"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "2027-05-12"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+      "description": "what formulas call it"
+    },
+    "tree": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/branch"
+          }
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/branch"
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "table": {
+      "about": "rows people sort, search and export",
+      "schema": {
+        "type": "object",
+        "required": ["columns", "rows"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["text", "number", "date", "bar", "badge"],
+                  "description": "bar draws the number as a bar"
+                },
+                "unit": {
+                  "$ref": "#/$defs/unit"
+                },
+                "decimals": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": ["string", "number", "boolean", "null"]
+              }
+            }
+          },
+          "total": {
+            "type": "boolean",
+            "description": "adds a row with the sum of each column of numbers"
+          }
+        }
+      },
+      "example": {
+        "title": "Trains to Lisbon",
+        "columns": [
+          {
+            "label": "Train"
+          },
+          {
+            "label": "Leaves"
+          },
+          {
+            "label": "Price",
+            "type": "number",
+            "unit": "EUR"
+          }
+        ],
+        "rows": [
+          ["Fast", "9:12", 34],
+          ["Regional", "11:40", 19]
+        ],
+        "total": false
+      }
+    },
+    "chart": {
+      "about": "lines, bars, areas, pie, scatter, radar, heatmap, funnel",
+      "schema": {
+        "type": "object",
+        "required": ["type", "series"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "line",
+              "area",
+              "bar",
+              "stacked",
+              "pie",
+              "donut",
+              "scatter",
+              "radar",
+              "heatmap",
+              "funnel"
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "type": ["string", "number"]
+            }
+          },
+          "series": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "values": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 500,
+                  "items": {
+                    "type": ["number", "string", "null"]
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 500,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "formula": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "drawn from x, for example = amount * 1.03 ^ x"
+                }
+              }
+            }
+          },
+          "x": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "from": {
+                "type": "number"
+              },
+              "to": {
+                "type": "number"
+              },
+              "steps": {
+                "type": "number"
+              }
+            }
+          },
+          "y": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          },
+          "unit": {
+            "$ref": "#/$defs/unit"
+          },
+          "decimals": {
+            "type": "number"
+          }
+        }
+      },
+      "example": {
+        "type": "line",
+        "title": "Savings",
+        "labels": ["2026", "2027", "2028"],
+        "series": [
+          {
+            "name": "With interest",
+            "values": [1000, 1030, 1061]
+          },
+          {
+            "name": "Without",
+            "values": [1000, 1000, 1000]
+          }
+        ],
+        "unit": "EUR"
+      }
+    },
+    "stats": {
+      "about": "key figures, each with its change and its small curve",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "value": {
+                  "$ref": "#/$defs/amount"
+                },
+                "unit": {
+                  "$ref": "#/$defs/unit"
+                },
+                "decimals": {
+                  "type": "number"
+                },
+                "change": {
+                  "$ref": "#/$defs/amount"
+                },
+                "change_unit": {
+                  "$ref": "#/$defs/unit"
+                },
+                "better": {
+                  "type": "string",
+                  "enum": ["up", "down"]
+                },
+                "trend": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 60,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "label": "Spent in December",
+            "value": 412.5,
+            "unit": "EUR",
+            "change": -8,
+            "change_unit": "%",
+            "better": "down",
+            "trend": [480, 455, 448, 412.5]
+          }
+        ]
+      }
+    },
+    "progress": {
+      "about": "bars, rings or gauges of how far something is",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "style": {
+            "type": "string",
+            "enum": ["bars", "rings", "gauge"]
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "value": {
+                  "$ref": "#/$defs/amount"
+                },
+                "max": {
+                  "$ref": "#/$defs/amount"
+                },
+                "unit": {
+                  "$ref": "#/$defs/unit"
+                },
+                "decimals": {
+                  "type": "number"
+                },
+                "tone": {
+                  "$ref": "#/$defs/tone"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "style": "bars",
+        "items": [
+          {
+            "label": "Thesis",
+            "value": 62,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    "steps": {
+      "about": "a way to follow, step by step",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "Markdown; other views may be in it"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["done", "now", "todo"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "title": "Book the train",
+            "status": "done"
+          },
+          {
+            "title": "Pay the hotel",
+            "text": "Before Friday.",
+            "status": "now"
+          },
+          {
+            "title": "Pack",
+            "status": "todo"
+          }
+        ]
+      }
+    },
+    "timeline": {
+      "about": "what happens or happened, in order",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "when": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "Markdown; other views may be in it"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "when": "9:12",
+            "title": "Train leaves",
+            "text": "Platform 4."
+          },
+          {
+            "when": "12:24",
+            "title": "Arrival"
+          }
+        ]
+      }
+    },
+    "tabs": {
+      "about": "several versions of a thing, one at a time",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "required": ["title", "text"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000,
+                  "description": "Markdown; other views may be in it"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "title": "By train",
+            "text": "Three hours, **34 €**."
+          },
+          {
+            "title": "By car",
+            "text": "Five hours, 60 €."
+          }
+        ]
+      }
+    },
+    "accordion": {
+      "about": "details people open when they want them",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": ["title", "text"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000,
+                  "description": "Markdown; other views may be in it"
+                },
+                "open": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "title": "Why not the night train?",
+            "text": "It arrives at 6:40, before the hotel opens."
+          }
+        ]
+      }
+    },
+    "callout": {
+      "about": "one thing not to miss",
+      "schema": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "tone": {
+            "$ref": "#/$defs/tone"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Markdown; other views may be in it"
+          }
+        }
+      },
+      "example": {
+        "tone": "warning",
+        "title": "Before you pay",
+        "text": "The fast train is not refunded."
+      }
+    },
+    "cards": {
+      "about": "options side by side, with their facts",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "Markdown; other views may be in it"
+                },
+                "badge": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "tone": {
+                  "$ref": "#/$defs/tone"
+                },
+                "picture": {
+                  "$ref": "#/$defs/file"
+                },
+                "link": {
+                  "$ref": "#/$defs/link"
+                },
+                "facts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "value": {
+                        "type": "string",
+                        "maxLength": 300
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "title": "Hotel Alfama",
+            "badge": "Best value",
+            "text": "Old town, quiet street.",
+            "facts": [
+              {
+                "label": "Night",
+                "value": "72 €"
+              },
+              {
+                "label": "Walk to the station",
+                "value": "8 min"
+              }
+            ]
+          },
+          {
+            "title": "Hotel Baixa",
+            "facts": [
+              {
+                "label": "Night",
+                "value": "95 €"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "facts": {
+      "about": "what is known of one thing, name and value",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "title": "Booking",
+        "items": [
+          {
+            "label": "Reference",
+            "value": "K7Q2"
+          },
+          {
+            "label": "Seats",
+            "value": "12A, 12B"
+          }
+        ]
+      }
+    },
+    "checklist": {
+      "about": "things people tick themselves",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "title": "To pack",
+        "items": [
+          {
+            "text": "Passport",
+            "done": true
+          },
+          {
+            "text": "Coat"
+          }
+        ]
+      }
+    },
+    "proscons": {
+      "about": "for and against",
+      "schema": {
+        "type": "object",
+        "required": ["pros", "cons"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "pros": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "cons": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "example": {
+        "title": "The night train",
+        "pros": ["Cheaper"],
+        "cons": ["Arrives at 6:40", "No refund"]
+      }
+    },
+    "tree": {
+      "about": "what is inside what",
+      "schema": {
+        "$ref": "#/$defs/tree"
+      },
+      "example": {
+        "items": [
+          {
+            "label": "Trip",
+            "items": [
+              {
+                "label": "Tickets"
+              },
+              {
+                "label": "Hotel",
+                "note": "to pay"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "about": "a month with its events",
+      "schema": {
+        "type": "object",
+        "required": ["events"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "2027-05; by default the month of the first event"
+          },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "required": ["date", "title"],
+              "properties": {
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "until": {
+                  "$ref": "#/$defs/date"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "time": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "tone": {
+                  "$ref": "#/$defs/tone"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "month": "2027-05",
+        "events": [
+          {
+            "date": "2027-05-12",
+            "until": "2027-05-16",
+            "title": "Lisbon"
+          },
+          {
+            "date": "2027-05-20",
+            "time": "18:00",
+            "title": "Call with Sam"
+          }
+        ]
+      }
+    },
+    "board": {
+      "about": "cards in columns, such as to do, doing, done",
+      "schema": {
+        "type": "object",
+        "required": ["columns"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": ["title", "items"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "items": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 50,
+                  "items": {
+                    "type": "object",
+                    "required": ["title"],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "badge": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "tone": {
+                        "$ref": "#/$defs/tone"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "columns": [
+          {
+            "title": "To do",
+            "items": [
+              {
+                "title": "Pay the hotel",
+                "badge": "Friday"
+              }
+            ]
+          },
+          {
+            "title": "Done",
+            "items": [
+              {
+                "title": "Book the train"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "diagram": {
+      "about": "boxes and arrows: processes, decisions, systems",
+      "schema": {
+        "type": "object",
+        "required": ["nodes", "links"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["down", "right"]
+          },
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 80,
+            "items": {
+              "type": "object",
+              "required": ["id", "label"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["step", "choice", "start", "end", "data", "person"]
+                }
+              }
+            }
+          },
+          "links": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 160,
+            "items": {
+              "type": "object",
+              "required": ["from", "to"],
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "to": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "direction": "down",
+        "nodes": [
+          {
+            "id": "ask",
+            "label": "Is it raining?",
+            "kind": "choice"
+          },
+          {
+            "id": "bus",
+            "label": "Take the bus"
+          },
+          {
+            "id": "walk",
+            "label": "Walk"
+          }
+        ],
+        "links": [
+          {
+            "from": "ask",
+            "to": "bus",
+            "label": "Yes"
+          },
+          {
+            "from": "ask",
+            "to": "walk",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    "map": {
+      "about": "places on the world, or countries coloured by value",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "required": ["lat", "lng", "label"],
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lng": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "countries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 250,
+            "items": {
+              "type": "object",
+              "required": ["code"],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$",
+                  "description": "ISO 3166-1 alpha-2"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              }
+            }
+          },
+          "unit": {
+            "$ref": "#/$defs/unit"
+          },
+          "decimals": {
+            "type": "number"
+          }
+        }
+      },
+      "example": {
+        "points": [
+          {
+            "lat": 38.72,
+            "lng": -9.14,
+            "label": "Lisbon"
+          }
+        ],
+        "countries": [
+          {
+            "code": "PT",
+            "label": "Portugal"
+          }
+        ]
+      }
+    },
+    "diff": {
+      "about": "what changed between two texts",
+      "schema": {
+        "type": "object",
+        "required": ["before", "after"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "before": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "after": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        }
+      },
+      "example": {
+        "before": "Meet at 9.\nBring a coat.",
+        "after": "Meet at 8:40.\nBring a coat."
+      }
+    },
+    "gallery": {
+      "about": "pictures of the person's Files",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "required": ["file"],
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/file"
+                },
+                "caption": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "file": "0190b5a0-0000-7000-8000-000000000001",
+            "caption": "The station"
+          }
+        ]
+      }
+    },
+    "sources": {
+      "about": "where what is said comes from",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "required": ["title", "url"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "url": {
+                  "$ref": "#/$defs/link"
+                },
+                "about": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "title": "Timetable",
+            "url": "https://trains.example.org/lisbon",
+            "about": "Read today"
+          }
+        ]
+      }
+    },
+    "colors": {
+      "about": "a palette, each colour to copy",
+      "schema": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "required": ["color"],
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "items": [
+          {
+            "color": "#5b4bbd",
+            "label": "Accent"
+          },
+          {
+            "color": "#1f7a60",
+            "label": "Success"
+          }
+        ]
+      }
+    },
+    "controls": {
+      "about": "sliders and fields that change the formulas of the whole answer, live",
+      "schema": {
+        "type": "object",
+        "required": ["inputs"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["name", "label", "type", "value"],
+              "properties": {
+                "name": {
+                  "$ref": "#/$defs/name"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["slider", "number", "switch", "select"]
+                },
+                "value": {
+                  "type": ["number", "boolean"]
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "unit": {
+                  "$ref": "#/$defs/unit"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 40,
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "inputs": [
+          {
+            "name": "people",
+            "label": "People",
+            "type": "slider",
+            "value": 2,
+            "min": 1,
+            "max": 8,
+            "step": 1
+          }
+        ]
+      }
+    },
+    "form": {
+      "about": "questions whose answers are sent back to you as the next message",
+      "schema": {
+        "type": "object",
+        "required": ["fields"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Markdown; other views may be in it"
+          },
+          "submit": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": ["label", "type"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["text", "long", "number", "select", "many", "switch", "date", "rating"]
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 60,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "hint": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "title": "Your trip",
+        "submit": "Send",
+        "fields": [
+          {
+            "label": "When do you leave?",
+            "type": "date",
+            "required": true
+          },
+          {
+            "label": "Seat",
+            "type": "select",
+            "options": ["Window", "Aisle"]
+          }
+        ]
+      }
+    },
+    "choices": {
+      "about": "one question with answers to press, sent back to you as the next message",
+      "schema": {
+        "type": "object",
+        "required": ["question", "options"],
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "many": {
+            "type": "boolean",
+            "description": "several can be chosen"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "about": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "question": "Which train?",
+        "options": [
+          {
+            "label": "9:12",
+            "about": "Fast, 34 €"
+          },
+          {
+            "label": "11:40",
+            "about": "Slow, 19 €"
+          }
+        ]
+      }
+    },
+    "quiz": {
+      "about": "questions to learn with, checked at once",
+      "schema": {
+        "type": "object",
+        "required": ["questions"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": ["question", "options", "answer"],
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "answer": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "index of the right option, from 0"
+                },
+                "why": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "Markdown; other views may be in it"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example": {
+        "questions": [
+          {
+            "question": "What is the capital of Portugal?",
+            "options": ["Porto", "Lisbon"],
+            "answer": 1,
+            "why": "Since 1255."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -35,6 +35,7 @@ crates/
   worker/          job runner + scheduler binary
   cli/             `bragnan` admin CLI
   storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
+  views/           what an answer shows besides text (contracts/answer-views.json), as text and pictures
   files/           folders, files, versions, trash, quotas, scans, share links, backends
   ...              further domain crates are added per ADR-0001 (agent-core, memory, vault, ...)
 apps/web           Next.js app (the "presence" UI)

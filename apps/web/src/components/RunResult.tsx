@@ -21,6 +21,7 @@ import { Created } from "./run/Created";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { AnswerCard } from "./answer/AnswerCard";
+import { AnswerValues } from "./answer/context";
 import { Markdown } from "./Markdown";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
@@ -78,6 +79,7 @@ export function RunResult({
   const requestListen = useUi((s) => s.requestListen);
   const sawRunning = useRef(false);
   const decided = useRef(false);
+  const left = useRef(false);
   const failed = useRef(notify.error);
   useEffect(() => {
     failed.current = notify.error;
@@ -90,15 +92,18 @@ export function RunResult({
     if (!speak || decided.current || !done || !s) return;
     decided.current = true;
     if (!sawRunning.current || phase !== "succeeded" || !text || !s.speak_replies) return;
-    void speaker.speak(speechText(text, t("codeOmitted")), {
-      mode: s.mode,
-      lang: locale,
-      rate: s.rate,
-      voice: s.voice,
-      onEnd: () => {
-        if (s.conversation) requestListen();
-      },
-      onError: (e) => failed.current(e),
+    void speechText(text, t("codeOmitted")).then((words) => {
+      if (left.current) return;
+      void speaker.speak(words, {
+        mode: s.mode,
+        lang: locale,
+        rate: s.rate,
+        voice: s.voice,
+        onEnd: () => {
+          if (s.conversation) requestListen();
+        },
+        onError: (e) => failed.current(e),
+      });
     });
   }, [speak, done, phase, text, voice.data, locale, requestListen, t]);
   // What the agent shows opens once, when its answer just finished on this screen; reading an old
@@ -112,7 +117,13 @@ export function RunResult({
     if (sawRunning.current && phase === "succeeded") startGuide(guide.steps);
   }, [speak, done, guide, phase, startGuide]);
   // A new request or leaving the answer stops the reading.
-  useEffect(() => () => speaker.stop(), []);
+  useEffect(() => {
+    left.current = false;
+    return () => {
+      left.current = true;
+      speaker.stop();
+    };
+  }, []);
   // Tools may have changed what the profile shows (the agent's name, permissions...).
   useEffect(() => {
     if (done) void qc.invalidateQueries();
@@ -184,7 +195,9 @@ export function RunResult({
           >
             {text && (
               <div data-testid="agent-reply">
-                <Markdown source={shownText} className="answer-text" />
+                <AnswerValues id={runId} ask={onAsk} asking={asking}>
+                  <Markdown views source={shownText} className="answer-text" />
+                </AnswerValues>
               </div>
             )}
             <Created media={view.created} />

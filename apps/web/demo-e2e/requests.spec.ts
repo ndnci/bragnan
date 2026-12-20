@@ -2,15 +2,10 @@
 // answer in its card (ADR-0092) and its details. The demo's recording is played with other events, one story per test.
 import { expect, test, type Page } from "@playwright/test";
 
-type Event = [type: string, payload: unknown];
+import { answer, ask, REQUEST, sentFrom, started, succeeded, type Event } from "./play";
+
 type Status = "pending" | "in_progress" | "done";
 
-const started: Event[] = [
-  ["run.status", { status: "queued" }],
-  ["run.status", { status: "running" }],
-];
-const answer = (content: string): Event => ["message.created", { role: "agent", content }];
-const succeeded: Event = ["run.status", { status: "succeeded" }];
 const action = (id: string, tool: string, title: string): Event => [
   "step.created",
   { step_id: id, kind: "tool", tool, title, status: "running" },
@@ -44,49 +39,6 @@ const question: Event = [
     expires_at: 4_000_000_000,
   },
 ];
-
-/** One the demo has an answer to. */
-const REQUEST = "What should I prepare before the trip to Lisbon?";
-
-/** Opens the demo, where every request goes as `events` say, and sends one. */
-async function ask(page: Page, events: Event[]) {
-  await page.route("**/demo-data.json", async (route) => {
-    const response = await route.fetch();
-    const data = (await response.json()) as { runs: { events: string }[] };
-    const stream = events
-      .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
-      .join("");
-    for (const run of data.runs) run.events = stream;
-    await route.fulfill({ response, json: data });
-  });
-  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
-  await page.goto("./");
-  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
-  await page.getByRole("button", { name: "Send", exact: true }).click();
-}
-
-/** What the page sends from now on: the demo answers in the page, nothing goes on the network. */
-async function sentFrom(page: Page) {
-  await page.addInitScript(() => {
-    const sent: unknown[] = [];
-    let fetch = window.fetch;
-    Object.defineProperty(window, "fetch", {
-      configurable: true,
-      get: () => fetch,
-      set: (answer: typeof window.fetch) => {
-        fetch = async (input, init) => {
-          const request = input instanceof Request ? input.clone() : new Request(input, init);
-          if (request.method === "POST" && request.url.endsWith("/api/v1/runs"))
-            sent.push(await request.json());
-          return answer(input, init);
-        };
-      },
-    });
-    Object.assign(window, { sent });
-  });
-  return () => page.evaluate(() => (window as unknown as { sent: unknown[] }).sent);
-}
 
 const steps = (page: Page) => page.getByRole("list", { name: "Steps of your request" });
 /** A step by its title and its state; what it says in between is part of its name too. */

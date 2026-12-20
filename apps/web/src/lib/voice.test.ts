@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { CHUNK_CHARS, chunkText, level, pickSystemVoice, recorderMime, speechText } from "./voice";
 
 describe("voice", () => {
-  it("reads an answer without its Markdown, links or code", () => {
+  it("reads an answer without its Markdown, links or code", async () => {
     const md = [
       "# Your trip",
       "",
@@ -15,7 +15,7 @@ describe("voice", () => {
       "```",
       "> Remember your ticket.",
     ].join("\n");
-    const out = speechText(md, "(code)");
+    const out = await speechText(md, "(code)");
     expect(out).toBe(
       "Your trip\nHere is the plan for tomorrow, see the map.\nLeave at 8:00\nVisit\n(code)\nRemember your ticket.",
     );

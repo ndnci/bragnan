@@ -22,7 +22,7 @@ import {
   type CalendarInfo,
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
-import { addDays, utc } from "@/lib/calendar";
+import { addDays, utc } from "@bragnan/client/calendar";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason } from "../Explain";

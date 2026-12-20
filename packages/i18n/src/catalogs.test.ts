@@ -52,6 +52,15 @@ for (const app of ["mobile", "extension", "demo"]) {
   });
 }
 
+describe("the views of an answer", () => {
+  for (const locale of locales) {
+    it(`${locale} says the same on the phone as on the web`, () => {
+      const of = (app?: string) => (load(locale, app) as { views: unknown }).views;
+      expect(of("mobile")).toEqual(of());
+    });
+  }
+});
+
 describe("translation catalogs", () => {
   const reference = flatten(load("en"));
 

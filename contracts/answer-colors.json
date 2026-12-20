@@ -1,0 +1,5 @@
+{
+  "about": "The colours of the series of a chart, in their order, on a light and on a dark surface (ADR-0093). Checked for people who do not see all colours and for contrast.",
+  "light": ["#6b5bd6", "#1a9b76", "#cf7a22", "#2f86d0", "#cf4a80", "#7f8f1c", "#8f4fb8", "#c2503a"],
+  "dark": ["#9085e9", "#199e70", "#c98500", "#3987e5", "#d55181", "#7f8f1c", "#b06fd8", "#d95926"]
+}

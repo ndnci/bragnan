@@ -1,0 +1,129 @@
+// The views of an answer (ADR-0093), in a browser: each one is drawn, and those that answer do.
+import { expect, test, type Page } from "@playwright/test";
+import contract from "../../../contracts/answer-views.json";
+import { answer, ask, sentFrom, started, succeeded } from "./play";
+
+const views = contract.views as unknown as Record<string, { example: unknown }>;
+
+const view = (name: string, data: unknown) => `\`\`\`view:${name}\n${JSON.stringify(data)}\n\`\`\``;
+const show = (page: Page, ...parts: string[]) =>
+  ask(page, [...started, answer(parts.join("\n\n")), succeeded]);
+const card = (page: Page) => page.getByTestId("answer-card");
+
+test("every view of the contract is drawn, none as the code it was written in", async ({ page }) => {
+  const broken: string[] = [];
+  page.on("pageerror", (e) => broken.push(e.message));
+  await show(page, ...Object.entries(views).map(([name, v]) => `## ${name}\n\n${view(name, v.example)}`));
+  await expect(card(page).locator(".view")).toHaveCount(Object.keys(views).length, {
+    timeout: 15_000,
+  });
+  await expect(card(page).locator(".recharts-surface").first()).toBeVisible();
+  await expect(card(page).locator("pre")).toHaveCount(0);
+  expect(broken).toEqual([]);
+});
+
+test("a slider changes the figures, the table, the chart and the sentences of the answer", async ({
+  page,
+}) => {
+  await show(
+    page,
+    view("controls", {
+      inputs: [{ name: "people", label: "People", type: "slider", value: 2, min: 1, max: 8, step: 1 }],
+    }),
+    view("stats", { items: [{ label: "In all", value: "= people * 40", unit: "EUR" }] }),
+    view("table", {
+      columns: [{ label: "What" }, { label: "Cost", type: "number", unit: "EUR" }],
+      rows: [["Trains", "= people * 34"]],
+    }),
+    "Each pays {= 120 / people | EUR}.",
+  );
+  await expect(card(page)).toContainText("€80");
+  const slider = card(page).getByRole("slider", { name: "People" });
+  await slider.press("ArrowRight");
+  await slider.press("ArrowRight");
+  await expect(card(page)).toContainText("€160");
+  await expect(card(page).getByRole("cell", { name: "€136" })).toBeVisible();
+  await expect(card(page)).toContainText("Each pays €30.");
+  await card(page).getByRole("button", { name: "Back to the first values" }).click();
+  await expect(card(page)).toContainText("Each pays €60.");
+});
+
+test("an answer chosen is the next message, once", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(
+    page,
+    view("choices", { question: "Which day?", options: [{ label: "Friday" }, { label: "Sunday" }] }),
+  );
+  await card(page).getByRole("button", { name: "Sunday" }).click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  expect(JSON.stringify((await sent())[1])).toContain("Sunday");
+});
+
+test("a form is sent in words, when what it needs is there", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(
+    page,
+    view("form", {
+      title: "Your trip",
+      fields: [
+        { label: "Where to?", type: "text", required: true },
+        { label: "With a bike", type: "switch" },
+      ],
+    }),
+  );
+  const send = card(page).getByRole("button", { name: "Send" });
+  await expect(send).toBeDisabled();
+  await card(page).getByRole("textbox", { name: "Where to?" }).fill("Porto");
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  const message = JSON.stringify((await sent())[1]);
+  expect(message).toContain("Where to?");
+  expect(message).toContain("Porto");
+  expect(message).toContain("With a bike");
+});
+
+test("a table is sorted, searched and saved", async ({ page }) => {
+  const rows = Array.from({ length: 24 }, (_, i) => [`Train ${i + 1}`, (i * 7) % 24]);
+  await show(
+    page,
+    view("table", {
+      title: "Trains",
+      columns: [{ label: "Name" }, { label: "Price", type: "number" }],
+      rows,
+    }),
+  );
+  const first = () => card(page).locator("tbody tr").first();
+  await card(page).getByRole("button", { name: "Price" }).click();
+  await expect(first()).toContainText("Train 1");
+  await card(page).getByRole("button", { name: "Price" }).click();
+  await expect(first()).toContainText("23");
+  await expect(card(page)).toContainText("24 rows");
+  await card(page).getByRole("textbox", { name: "Search in the table" }).fill("train 24");
+  await expect(card(page).locator("tbody tr")).toHaveCount(1);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    card(page).getByRole("button", { name: "Save as a CSV file" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("Trains.csv");
+});
+
+test("the numbers of a chart can be read", async ({ page }) => {
+  await show(page, view("chart", views.chart!.example));
+  await card(page).getByRole("button", { name: "Show the numbers" }).click();
+  await expect(card(page).getByRole("columnheader", { name: "With interest" })).toBeVisible();
+});
+
+test("a quiz says what was right, and a list keeps what is ticked", async ({ page }) => {
+  await show(page, view("quiz", views.quiz!.example), view("checklist", views.checklist!.example));
+  await card(page).getByRole("button", { name: "Porto" }).click();
+  await expect(card(page).getByRole("img", { name: "Wrong answer" })).toBeVisible();
+  await expect(card(page)).toContainText("Since 1255.");
+  await card(page).getByRole("checkbox", { name: "Coat" }).check();
+  await expect(card(page)).toContainText("2 of 2");
+});
+
+test("what is not a view stays readable, and the rest of the answer too", async ({ page }) => {
+  await show(page, '```view:chart\n{"type": "spiral"}\n```', "```view:hologram\n{}\n```", "The end.");
+  await expect(card(page).locator("pre")).toHaveCount(2);
+  await expect(card(page)).toContainText("The end.");
+});

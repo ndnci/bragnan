@@ -1,29 +1,44 @@
 import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
 import { useTranslations } from "next-intl";
-import { Fragment, useMemo, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { createContext, Fragment, useContext, useMemo, type ReactNode } from "react";
 import { CodeBlock } from "./answer/CodeBlock";
+import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { Formula } from "./answer/Formula";
+
+const ViewBlock = dynamic(() => import("./answer/ViewBlock").then((m) => m.ViewBlock));
+
+/** How many views this text is inside of; null where views are plain code. */
+const Views = createContext<number | null>(null);
+/** Tabs in a card in tabs: past this, what is written is shown as it is. */
+const MAX_VIEWS = 3;
 
 /**
  * Markdown written by others (an answer, an app's README, its changelog) as React elements, never
  * HTML: the tree comes from `@bragnan/client`, which the phone reads too. `wrapped`: the lines of
- * the source were wrapped by hand, so a line break in a paragraph is a space.
+ * the source were wrapped by hand, so a line break in a paragraph is a space. `views`: an answer of the assistant, whose
+ * blocks named `view:…` are drawn (ADR-0093).
  */
 export function Markdown({
   source,
   className,
   wrapped = false,
+  views = false,
 }: {
   source: string;
   className?: string;
   wrapped?: boolean;
+  views?: boolean;
 }) {
+  const inside = useContext(Views);
   const blocks = useMemo(() => parseMarkdown(source, { breaks: !wrapped }), [source, wrapped]);
   return (
-    <div dir="auto" className={className ? `markdown ${className}` : "markdown"}>
-      <Blocks blocks={blocks} />
-    </div>
+    <Views.Provider value={views ? (inside ?? -1) + 1 : null}>
+      <div dir="auto" className={className ? `markdown ${className}` : "markdown"}>
+        <Blocks blocks={blocks} />
+      </div>
+    </Views.Provider>
   );
 }
 
@@ -52,7 +67,7 @@ function Shown({ block }: { block: Block }) {
         </blockquote>
       );
     case "code":
-      return <CodeBlock text={block.text} lang={block.lang} closed={block.closed} />;
+      return <Code block={block} />;
     case "math":
       return <Formula text={block.text} block />;
     case "rule":
@@ -76,6 +91,13 @@ function Shown({ block }: { block: Block }) {
       return block.ordered ? <ol start={block.start}>{items}</ol> : <ul>{items}</ul>;
     }
   }
+}
+
+function Code({ block }: { block: Extract<Block, { kind: "code" }> }) {
+  const depth = useContext(Views);
+  const code = <CodeBlock text={block.text} lang={block.lang} closed={block.closed} />;
+  if (depth === null || depth >= MAX_VIEWS || !block.lang.startsWith("view:")) return code;
+  return <ViewBlock block={block} instead={code} />;
 }
 
 function Ticked({ on }: { on: boolean }) {
@@ -122,11 +144,21 @@ function Table({ table }: { table: Extract<Block, { kind: "table" }> }) {
   );
 }
 
+/** One line of an answer with its marks, where a paragraph would be too much. */
+export function Words({ content }: { content: Inline[] }) {
+  return words(content);
+}
+
+/** In an answer, what is between `{=` and `}` is a formula; elsewhere it is text like any other. */
+function Written({ text }: { text: string }) {
+  return useContext(Views) === null ? text : <Filled text={text} />;
+}
+
 function words(content: Inline[]): ReactNode {
   return content.map((token, i) => {
     switch (token.kind) {
       case "text":
-        return token.text;
+        return token.text.includes("{=") ? <Written key={i} text={token.text} /> : token.text;
       case "break":
         return <br key={i} />;
       case "code":
