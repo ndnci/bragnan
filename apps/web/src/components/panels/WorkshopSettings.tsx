@@ -95,7 +95,8 @@ export function WorkshopSettings() {
                 <Installed
                   key={`${p.source}/${p.name}`}
                   p={p}
-                  disabled={busy || !w.available}
+                  busy={busy}
+                  removable={w.available}
                   onUninstall={async () => {
                     const asked = {
                       message: t("uninstallConfirm", { name: p.name }),
@@ -135,7 +136,7 @@ export function WorkshopSettings() {
                 <Saved
                   key={s.name}
                   s={s}
-                  disabled={busy}
+                  busy={busy}
                   onRestore={async (when) => {
                     const asked = {
                       message: t("restoreConfirm", { when }),
@@ -249,17 +250,19 @@ function Row({
 
 function Installed({
   p,
-  disabled,
+  busy,
+  removable,
   onUninstall,
 }: {
   p: WorkshopPackage;
-  disabled: boolean;
+  busy: boolean;
+  /** Nothing can be changed while the workshop is turned off: the screen says so above. */
+  removable: boolean;
   onUninstall: () => void;
 }) {
   const t = useTranslations("workshop");
   const format = useFormatter();
   const Icon = ICONS[p.source];
-  // Always there: the catalog of the API marks it optional because it has a default.
   const at = new Date(p.installed_at);
   return (
     <Row
@@ -270,28 +273,30 @@ function Installed({
         when: format.dateTime(at, { dateStyle: "medium", timeStyle: "short" }),
       })}
     >
-      <Tooltip label={t("uninstall", { name: p.name })}>
-        <ActionIcon
-          variant="subtle"
-          color="red"
-          disabled={disabled}
-          aria-label={t("uninstall", { name: p.name })}
-          onClick={onUninstall}
-        >
-          <IconTrash size={16} aria-hidden="true" />
-        </ActionIcon>
-      </Tooltip>
+      {removable && (
+        <Tooltip label={t("uninstall", { name: p.name })}>
+          <ActionIcon
+            variant="subtle"
+            color="red"
+            disabled={busy}
+            aria-label={t("uninstall", { name: p.name })}
+            onClick={onUninstall}
+          >
+            <IconTrash size={16} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
+      )}
     </Row>
   );
 }
 
 function Saved({
   s,
-  disabled,
+  busy,
   onRestore,
 }: {
   s: WorkshopSnapshot;
-  disabled: boolean;
+  busy: boolean;
   onRestore: (when: string) => void;
 }) {
   const t = useTranslations("workshop");
@@ -310,7 +315,7 @@ function Saved({
       <Button
         size="compact-sm"
         variant="default"
-        disabled={disabled}
+        disabled={busy}
         leftSection={<IconRotate size={14} aria-hidden="true" />}
         aria-label={t("restoreOf", { when })}
         onClick={() => onRestore(when)}
