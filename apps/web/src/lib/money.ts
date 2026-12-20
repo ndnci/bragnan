@@ -15,6 +15,16 @@ export function formatMoney(format: ReturnType<typeof useFormatter>, micros: num
   });
 }
 
+/** A price as it was entered: $0.039 an image is not $0.04. */
+export function formatPrice(format: ReturnType<typeof useFormatter>, micros: number, currency: string) {
+  return format.number(micros / MICROS, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6,
+  });
+}
+
 /** Parses a money amount typed by the user (dot or comma decimals) into micro-units. */
 export function toMicros(input: string | number): number | null {
   const n = typeof input === "number" ? input : Number(String(input).replace(",", ".").trim());

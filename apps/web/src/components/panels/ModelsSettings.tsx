@@ -25,6 +25,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { modelsFor, thinks } from "@/lib/modelUses";
 import { providerKind } from "@/lib/providers";
 import { useUi } from "@/lib/store";
 import { ProfileIcon } from "../ProfileSelect";
@@ -177,12 +178,13 @@ function AddBar({ intro, share = false }: { intro: string; share?: boolean }) {
     setAsked(false);
   };
 
-  // The key was tested before it was saved: its first model answers until another is chosen.
+  // The key was tested before it was saved: its first model that answers does until another is chosen.
   const added = (p: Provider) => {
     close();
     notify.saved();
-    if (!p.default_model && p.models[0]) {
-      update.mutate({ id: p.id, body: { default_model: p.models[0].id } }, { onError: notify.error });
+    const first = modelsFor(p, "chat")[0];
+    if (!p.default_model && first && thinks(catalog.data?.find((c) => c.kind === p.kind))) {
+      update.mutate({ id: p.id, body: { default_model: first } }, { onError: notify.error });
     }
   };
 
@@ -203,7 +205,17 @@ function AddBar({ intro, share = false }: { intro: string; share?: boolean }) {
   );
 }
 
-const CAPABILITY_KEYS = ["tools", "vision", "embeddings", "transcription", "speech"] as const;
+const CAPABILITY_KEYS = [
+  "tools",
+  "vision",
+  "embeddings",
+  "transcription",
+  "speech",
+  "image",
+  "video",
+  "music",
+  "sound",
+] as const;
 
 /** What a provider kind offers beyond chat, as small labels. */
 function CapabilityList({ entry }: { entry?: CatalogEntry }) {
@@ -238,7 +250,7 @@ function ServiceNotice({ entry, shared }: { entry: CatalogEntry; shared: boolean
 }
 
 /** The services of the list, by what they are; the families keep this order. */
-const GROUPS = ["lab", "gateway", "host", "own"] as const;
+const GROUPS = ["lab", "gateway", "host", "studio", "own"] as const;
 
 function ProviderCard({
   provider: p,
@@ -262,13 +274,12 @@ function ProviderCard({
   const [confirm, setConfirm] = useState(false);
   const [replacing, setReplacing] = useState(false);
   const kind = providerKind(p, entry && [entry]);
-  const modelOptions = p.models.map((m) => ({
-    value: m.id,
-    label: m.display_name ? `${m.display_name} (${m.id})` : m.id,
-  }));
-  if (p.default_model && !modelOptions.some((o) => o.value === p.default_model)) {
-    modelOptions.unshift({ value: p.default_model, label: p.default_model });
-  }
+  // A service that only creates images, videos or sounds answers no message: it has no default.
+  const answers = thinks(entry);
+  const modelOptions = modelsFor(p, "chat").map((id) => {
+    const named = p.models.find((m) => m.id === id)?.display_name;
+    return { value: id, label: named ? `${named} (${id})` : id };
+  });
 
   const patch = (body: Parameters<typeof update.mutate>[0]["body"]) =>
     update.mutate({ id: p.id, body }, { onError: (e) => notifyError(e, tAll) });
@@ -362,19 +373,23 @@ function ProviderCard({
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-end gap-2">
-            <DisabledReason
-              className="min-w-[240px] flex-1"
-              reason={modelOptions.length === 0 ? t("noModels") : null}
-            >
-              <Select
-                label={t("model")}
-                placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
-                data={modelOptions}
-                value={p.default_model ?? null}
-                disabled={modelOptions.length === 0}
-                onChange={(v) => v && patch({ default_model: v })}
-              />
-            </DisabledReason>
+            {answers ? (
+              <DisabledReason
+                className="min-w-[240px] flex-1"
+                reason={modelOptions.length === 0 ? t("noModels") : null}
+              >
+                <Select
+                  label={t("model")}
+                  placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
+                  data={modelOptions}
+                  value={p.default_model ?? null}
+                  disabled={modelOptions.length === 0}
+                  onChange={(v) => v && patch({ default_model: v })}
+                />
+              </DisabledReason>
+            ) : (
+              <p className="m-0 min-w-[240px] flex-1 text-xs text-muted">{t("onlyCreates")}</p>
+            )}
             <Button
               variant="default"
               leftSection={<IconPlugConnected size={16} />}
@@ -387,7 +402,8 @@ function ProviderCard({
                       color: "accent",
                       closeButtonProps: { "aria-label": tAll("common.close") },
                     });
-                    if (!p.default_model && models[0]) patch({ default_model: models[0].id });
+                    const first = modelsFor({ models }, "chat")[0];
+                    if (answers && !p.default_model && first) patch({ default_model: first });
                   },
                   onError: (e) => notifyError(e, tAll),
                 })
@@ -404,7 +420,7 @@ function ProviderCard({
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
             {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
-            {!p.is_default && (
+            {answers && !p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
                 {t("makeDefault")}
               </Button>

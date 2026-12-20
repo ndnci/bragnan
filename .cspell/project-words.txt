@@ -162,6 +162,7 @@ fromdate
 Fruntime
 FSIZE
 ftyp
+ftypisom
 gapless
 geminicli
 getcontentlength

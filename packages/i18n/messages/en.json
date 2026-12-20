@@ -326,6 +326,7 @@
       "managedBadge": "Included",
       "managed": "Comes with your hosting: there is nothing to set up.",
       "noModels": "Test the connection to load the available models.",
+      "onlyCreates": "This service creates, it does not answer messages. What it is used for is chosen under “Models for”.",
       "replaceKey": "Replace key",
       "saveKey": "Save key",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Images",
         "embeddings": "Embeddings",
         "transcription": "Transcription",
-        "speech": "Speech"
+        "speech": "Speech",
+        "image": "Creates images",
+        "video": "Creates videos",
+        "music": "Creates music",
+        "sound": "Creates sound effects"
       },
       "providerPlaceholder": "Choose a provider",
       "groups": {
         "lab": "They make their own models",
         "gateway": "One key for the models of many",
         "host": "They run open models",
+        "studio": "They only create images, videos or sounds",
         "own": "Your own server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Only models on this machine or your local network. Nothing leaves your infrastructure."
       },
       "modelsFor": "Models for",
+      "groups": {
+        "thinking": "Thinking",
+        "creating": "Creating"
+      },
+      "uses": {
+        "image": {
+          "name": "Images",
+          "help": "Draws images from a description, and changes those you give it."
+        },
+        "video": {
+          "name": "Videos",
+          "help": "Makes short videos from a description or from an image."
+        },
+        "music": {
+          "name": "Music",
+          "help": "Composes music and songs, with or without words."
+        },
+        "sound": {
+          "name": "Sound effects",
+          "help": "Makes noises and atmospheres: rain, a door, a crowd."
+        },
+        "speech": {
+          "name": "Speech",
+          "help": "Reads a text aloud into an audio file. The voice that answers you is chosen in Voice."
+        },
+        "automatic": "No models chosen: {model} ({provider}) is used, from the first connected service that can do it.",
+        "keptPrivate": "A connected service could do it, but the private profile lets nothing leave your infrastructure. Connect a local model, or choose another profile.",
+        "nobody": "No connected service can do this yet. Add one in the Models section first.",
+        "fallbackHelp": "The next one is only tried when the one before it created nothing. A description one service refuses is not sent to another."
+      },
       "none": "No models chosen: the default provider’s model is used.",
       "noneLocal": "No models chosen: the default provider is used only if it is local.",
       "primary": "First",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Model prices",
-      "intro": "Prices you enter, per million tokens in {currency}. Bragnan never guesses a price: without one, the cost stays unknown.",
+      "intro": "Prices you enter, in {currency}: per million tokens, or per image, second or file for the models that create. Bragnan never guesses a price: without one, the cost stays unknown.",
       "none": "No prices yet.",
       "rates": "in {input} · out {output}",
       "cachedRate": "cached {cached}",
       "cacheWriteRate": "cache write {rate}",
+      "perUnit": {
+        "image": "{price} per image",
+        "second": "{price} per second",
+        "file": "{price} per file",
+        "thousand_characters": "{price} per 1,000 characters"
+      },
       "since": "since {date}",
       "delete": "Delete the price of {model}",
       "add": "New price",
       "provider": "Provider",
       "model": "Model",
+      "billedBy": "Billed by",
+      "units": {
+        "tokens": "Tokens",
+        "image": "Image",
+        "second": "Second of video or sound",
+        "file": "File",
+        "thousand_characters": "1,000 characters of text"
+      },
+      "unitPrice": "Price of one ({currency})",
       "input": "Input ({currency} / M tokens)",
       "output": "Output ({currency} / M tokens)",
       "cached": "Cached input (optional)",
@@ -898,6 +949,8 @@
       "too_repetitive": "This password is too repetitive.",
       "duplicate": "Listed twice.",
       "invalid_model": "Choose a valid model.",
+      "cannot_make": "This service does not create that. Choose another one.",
+      "only_creates": "This service only creates images, videos or sounds. Choose one that answers messages.",
       "not_local": "Private mode only accepts local models.",
       "out_of_range": "Value out of range.",
       "range": "Value out of range.",
@@ -1182,6 +1235,10 @@
       "person": "Open the card",
       "file": "Open the file",
       "app": "Open the app"
+    },
+    "created": {
+      "title": "What was created",
+      "gone": "This file is no longer in Files."
     },
     "live": {
       "open": "Watch the browser"
@@ -2327,6 +2384,7 @@
       "folder": "Folder",
       "tags": "Tags",
       "source": "Origin",
+      "madeWith": "Made with",
       "created": "Added",
       "modified": "Modified",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "Email",
       "files": "Files and drives",
       "web": "Web",
+      "creation": "Images, videos and sounds",
       "vault": "Vault and cards",
       "github": "GitHub",
       "code": "Code",

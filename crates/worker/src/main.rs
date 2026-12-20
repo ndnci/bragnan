@@ -340,7 +340,7 @@ impl Process {
             tools: bragnan_agent::tools::Registry::builtin()
                 .with_files(stores.clone())
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
-                    &cfg,
+                    cfg,
                     stores.clone(),
                 ))
                 .with_drives(drives, stores.clone())

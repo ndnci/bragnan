@@ -331,7 +331,7 @@ test("models: add a provider, test it and pick its model", async () => {
   await expect(card).toBeVisible();
   await expect(card.getByText("Default")).toBeVisible();
   // The offline model declares every capability.
-  await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(5);
+  await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(9);
   // Adding tests the connection and selects the first model it reports.
   await expect(card).toContainText("bragnan-offline-echo");
   await page.screenshot({ path: "e2e/.results/settings-models.png" });
@@ -620,6 +620,64 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(admin.getByRole("button", { name: "Save" })).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("creating: the model that draws, an image after approval, and a video to play", async () => {
+  // Without a choice, the first service that can do it is named; a list of one's own replaces it.
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
+  const profile = page.getByRole("region", { name: "Model profile" });
+  const target = profile.getByRole("combobox", { name: "Models for" });
+  await target.click();
+  await expect(page.getByRole("group", { name: "Thinking" }).getByRole("option")).toHaveCount(4);
+  const creating = page.getByRole("group", { name: "Creating" });
+  await expect(creating.getByRole("option")).toHaveCount(5);
+  await page.screenshot({ path: "e2e/.results/models-for.png" });
+  await creating.getByRole("option", { name: /^Images/ }).click();
+  await expect(profile).toContainText("No models chosen: bragnan-offline-image");
+  await expect(profile.getByTestId("route-light")).toHaveCount(0);
+  await profile.getByRole("button", { name: "Add a model" }).click();
+  await profile.getByRole("combobox", { name: "Provider 1" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await profile.getByRole("combobox", { name: "Model 1" }).click();
+  // Only what draws is offered, not what answers.
+  await expect(page.getByRole("option")).toHaveText(["bragnan-offline-image"]);
+  await page.getByRole("option", { name: "bragnan-offline-image" }).click();
+  await profile.getByRole("button", { name: "Save order" }).click();
+  await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // It asks first, with the service; then the image shows under the answer.
+  await send('Draw a fox [[tool:create_image {"prompt":"a fox in the snow","name":"Fox"}]]');
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Create or change images", { timeout: 30_000 });
+  await expect(card).toContainText("bragnan-offline-image");
+  await card.getByRole("button", { name: "Allow" }).click();
+  const created = page.getByRole("list", { name: "What was created" });
+  const image = created.getByRole("img", { name: "Fox.png" });
+  await expect(image).toBeVisible({ timeout: 30_000 });
+  await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/created-image.png" });
+  await created.getByRole("button", { name: "Open the file: Fox.png" }).click();
+  await expect(page.getByRole("region", { name: "Preview" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("bragnan-offline-image");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A video takes a task to follow; it can be moved through, as the file is served in parts.
+  await send('Film waves [[tool:create_video {"prompt":"waves at dusk","name":"Waves"}]]');
+  await expect(card).toContainText("Create a video", { timeout: 30_000 });
+  await card.getByRole("button", { name: "Allow" }).click();
+  const video = created.getByLabel("Waves.mp4", { exact: true });
+  await expect(video).toBeVisible({ timeout: 30_000 });
+  const part = await page.request.get((await video.getAttribute("src"))!, {
+    headers: { range: "bytes=0-9" },
+  });
+  expect(part.status()).toBe(206);
+  expect((await part.body()).length).toBe(10);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 });
 
 /** Opens My Bragnan or Administration from the menu of the avatar. */

@@ -294,7 +294,7 @@ async fn a_saved_card_pays_a_checkout_only_through_pay() {
         .refusal(&ctx(&db, ada, run, "pay-again"), &pay_args("24.90"))
         .await
         .expect("over the daily limit");
-    assert!(refused.contains("40.00 EUR per day"), "{refused}");
+    assert!(refused.told.contains("40.00 EUR per day"), "{}", refused.told);
     assert!(
         actor
             .refusal(&ctx(&db, ada, run, "pay-small"), &pay_args("15"))

@@ -326,6 +326,7 @@
       "managedBadge": "Ingår",
       "managed": "Ingår i din hosting: det finns inget att ställa in.",
       "noModels": "Testa anslutningen för att ladda tillgängliga modeller.",
+      "onlyCreates": "Den här tjänsten skapar, den svarar inte på meddelanden. Vad den används till väljs under ”Modeller för”.",
       "replaceKey": "Ersätt nyckel",
       "saveKey": "Spara nyckel",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Bilder",
         "embeddings": "Inbäddningar",
         "transcription": "Transkribering",
-        "speech": "Tal"
+        "speech": "Tal",
+        "image": "Skapar bilder",
+        "video": "Skapar videor",
+        "music": "Skapar musik",
+        "sound": "Skapar ljudeffekter"
       },
       "providerPlaceholder": "Välj en leverantör",
       "groups": {
         "lab": "De skapar egna modeller",
         "gateway": "En nyckel för mångas modeller",
         "host": "De kör öppna modeller",
+        "studio": "De skapar endast bilder, videor eller ljud",
         "own": "Din egen server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Endast modeller på den här datorn eller ditt lokala nätverk. Ingenting lämnar din infrastruktur."
       },
       "modelsFor": "Modeller för",
+      "groups": {
+        "thinking": "Tänkande",
+        "creating": "Skapande"
+      },
+      "uses": {
+        "image": {
+          "name": "Bilder",
+          "help": "Ritar bilder efter en beskrivning och ändrar dem du ger den."
+        },
+        "video": {
+          "name": "Videor",
+          "help": "Gör korta videor från en beskrivning eller från en bild."
+        },
+        "music": {
+          "name": "Musik",
+          "help": "Komponerar musik och sånger, med eller utan ord."
+        },
+        "sound": {
+          "name": "Ljudeffekter",
+          "help": "Gör ljud och stämningar: regn, en dörr, en folkmassa."
+        },
+        "speech": {
+          "name": "Uppläsning",
+          "help": "Läser upp en text i en ljudfil. Rösten som svarar dig väljs i Röst."
+        },
+        "automatic": "Inga modeller valda: {model} ({provider}) används, från den första anslutna tjänsten som kan göra det.",
+        "keptPrivate": "En ansluten tjänst skulle kunna göra det, men den privata profilen låter inget lämna din infrastruktur. Anslut en lokal modell, eller välj en annan profil.",
+        "nobody": "Ingen ansluten tjänst kan göra detta än. Lägg till en i avsnittet Modeller först.",
+        "fallbackHelp": "Nästa testas endast när den föregående inte skapade något. En beskrivning som en tjänst avvisar skickas inte till en annan."
+      },
       "none": "Inga modeller valda: standardleverantörens modell används.",
       "noneLocal": "Inga modeller valda: standardleverantören används endast om den är lokal.",
       "primary": "Första",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Modellpriser",
-      "intro": "Priser du anger, per miljon token i {currency}. Bragnan gissar aldrig ett pris: utan ett förblir kostnaden okänd.",
+      "intro": "Priser du anger, i {currency}: per miljon token, eller per bild, sekund eller fil för modeller som skapar. Bragnan gissar aldrig ett pris: utan pris förblir kostnaden okänd.",
       "none": "Inga priser än.",
       "rates": "in {input} · ut {output}",
       "cachedRate": "cachelagrad {cached}",
       "cacheWriteRate": "cache-skrivning {rate}",
+      "perUnit": {
+        "image": "{price} per bild",
+        "second": "{price} per sekund",
+        "file": "{price} per fil",
+        "thousand_characters": "{price} per 1 000 tecken"
+      },
       "since": "sedan {date}",
       "delete": "Ta bort priset för {model}",
       "add": "Nytt pris",
       "provider": "Leverantör",
       "model": "Modell",
+      "billedBy": "Debiteras per",
+      "units": {
+        "tokens": "Token",
+        "image": "Bild",
+        "second": "Sekund video eller ljud",
+        "file": "Fil",
+        "thousand_characters": "1 000 tecken text"
+      },
+      "unitPrice": "Pris per enhet ({currency})",
       "input": "Input ({currency} / M tokens)",
       "output": "Output ({currency} / M tokens)",
       "cached": "Cachelagrad input (valfritt)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Det här lösenordet är för repetitivt.",
       "duplicate": "Angiven två gånger.",
       "invalid_model": "Välj en giltig modell.",
+      "cannot_make": "Den här tjänsten skapar inte det. Välj en annan.",
+      "only_creates": "Denna tjänst skapar endast bilder, videor eller ljud. Välj en som svarar på meddelanden.",
       "not_local": "Privat läge accepterar endast lokala modeller.",
       "out_of_range": "Värdet är utanför intervallet.",
       "range": "Värdet är utanför intervallet.",
@@ -1182,6 +1235,10 @@
       "person": "Öppna kortet",
       "file": "Öppna filen",
       "app": "Öppna appen"
+    },
+    "created": {
+      "title": "Det som skapades",
+      "gone": "Den här filen finns inte längre i Filer."
     },
     "live": {
       "open": "Titta på webbläsaren"
@@ -2327,6 +2384,7 @@
       "folder": "Mapp",
       "tags": "Taggar",
       "source": "Ursprung",
+      "madeWith": "Skapat med",
       "created": "Tillagd",
       "modified": "Ändrad",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-post",
       "files": "Filer och enheter",
       "web": "Webb",
+      "creation": "Bilder, videor och ljud",
       "vault": "Valv och kort",
       "github": "GitHub",
       "code": "Kod",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Ändra ett automatiseringsprogram",
       "update_plan": "Uppdatera planen",
       "update_task": "Uppdatera en uppgift",
-      "use_skill": "Använd en färdighet"
+      "use_skill": "Använd en färdighet",
+      "create_image": "Skapa eller ändra bilder",
+      "create_video": "Skapa en video",
+      "create_audio": "Skapa musik, ljud eller uppläsning"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Skriver en ny version av ett automatiseringsprogram, för att godkännas igen.",
       "update_plan": "Skriver stegen för en längre uppgift och bockar av dem allt eftersom.",
       "update_task": "Ändrar en uppgift: titel, anteckningar, datum, prioritet, eller markerar den som klar.",
-      "use_skill": "Läser en av dina färdigheter innan den följer den."
+      "use_skill": "Läser en av dina färdigheter innan den följer den.",
+      "create_image": "Skapar bilder från dina ord, eller ändrar dina bilder.",
+      "create_video": "Skapar en kort video, från dina ord eller från en bild.",
+      "create_audio": "Skapar musik, en ljudeffekt, eller en uppläst text."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till 30 dagar. Du godkänner varje adress innan den skapas.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Skriver en ny version av programmet för en automatisering. Den väntar på ditt godkännande, och den version du godkände tidigare fortsätter att köras tills dess.",
       "update_plan": "Skriver stegen för en längre uppgift, som du följer på skärmen, och bockar av eller ändrar dem allt eftersom arbetet fortskrider. Den påverkar inget annat.",
       "update_task": "Ändrar en av dina uppgifter: titel, anteckningar, status, prioritet, datum, framsteg eller lista. En uppgift som väntar på andra kan inte markeras som klar före dem.",
-      "use_skill": "Läser en av de färdigheter du har godkänt, med dess referensfiler, innan den följs. Dess program körs separat, med ditt godkännande."
+      "use_skill": "Läser en av de färdigheter du har godkänt, med dess referensfiler, innan den följs. Dess program körs separat, med ditt godkännande.",
+      "create_image": "Ber en tjänst som du eller din administratör har anslutit att skapa en till fyra bilder, eller att ändra bilder från dina Filer. Dina ord och de bilder du valt skickas till den tjänsten, som debiterar dem. Bilderna sparas i dina Filer och visas med svaret. Innan den frågar dig säger den vilken tjänst och modell den använder, vad som skickas, och priset när det är känt. Dina utgiftsgränser kontrolleras först.",
+      "create_video": "Ber en tjänst som du eller din administratör har anslutit att skapa en video på några sekunder, vilket tar några minuter. Dina ord, och bilden den startar från om du valt en, skickas till den tjänsten, som debiterar den: en video kostar mer än en bild. Den sparas i dina Filer och visas med svaret. Innan den frågar dig säger den vilken tjänst och modell den använder, vad som skickas, och priset när det är känt. Dina utgiftsgränser kontrolleras först.",
+      "create_audio": "Ber en tjänst som du eller din administratör har anslutit att skapa ett musikstycke, en ljudeffekt, eller en uppläst text. Dina ord skickas till den tjänsten, som debiterar det. Filen sparas i dina Filer och visas med svaret. Innan den frågar dig säger den vilken tjänst och modell den använder, och priset när det är känt. Dina utgiftsgränser kontrolleras först."
     }
   },
   "notFound": {

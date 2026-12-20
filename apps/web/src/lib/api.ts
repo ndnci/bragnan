@@ -1,7 +1,14 @@
 "use client";
 
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
-import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  type QueryClient,
+  useInfiniteQuery,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
@@ -12,6 +19,7 @@ import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
+import { modelsFor, thinks } from "./modelUses";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -137,11 +145,19 @@ export type NewProvider = {
   skip_test?: boolean;
 };
 
+/** Connecting, changing or removing a provider may also change what creates images and sounds. */
+async function providersChanged(qc: QueryClient) {
+  await Promise.all([
+    qc.invalidateQueries({ queryKey: providerKeys.list }),
+    qc.invalidateQueries({ queryKey: billingKeys.uses }),
+  ]);
+}
+
 export function useCreateProvider() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: NewProvider) => unwrap(api.POST("/api/v1/providers", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+    onSuccess: () => providersChanged(qc),
   });
 }
 
@@ -170,7 +186,7 @@ export function useUpdateProvider() {
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: ProviderPatch }) =>
       unwrap(api.PATCH("/api/v1/providers/{id}", { params: { path: { id } }, body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+    onSuccess: () => providersChanged(qc),
   });
 }
 
@@ -178,7 +194,7 @@ export function useDeleteProvider() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/providers/{id}", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+    onSuccess: () => providersChanged(qc),
   });
 }
 
@@ -187,7 +203,7 @@ export function useRefreshModels() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.POST("/api/v1/providers/{id}/models", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+    onSuccess: () => providersChanged(qc),
   });
 }
 
@@ -222,18 +238,21 @@ export function useFinishOpenRouter() {
   return useMutation({
     mutationFn: (body: { state: string; code: string }) =>
       unwrap(api.POST("/api/v1/providers/openrouter/finish", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+    onSuccess: () => providersChanged(qc),
   });
 }
 
 /**
- * Whether a request can be sent: an enabled provider with a model, or the offline model that the
+ * Whether a request can be sent: an enabled provider with a model that answers, or the offline model that the
  * server provides in test/demo mode (listed in the catalog only in those modes).
  */
 export function useAgentReady() {
   const providers = useProviders();
   const catalog = useProviderCatalog();
-  const usable = (providers.data ?? []).some((p) => p.enabled && (p.default_model || p.models.length > 0));
+  const usable = (providers.data ?? []).some(
+    (p) =>
+      p.enabled && thinks(catalog.data?.find((c) => c.kind === p.kind)) && modelsFor(p, "chat").length > 0,
+  );
   const offline = (catalog.data ?? []).some((c) => c.kind === "fake");
   return { ready: usable || offline, loading: providers.isLoading || catalog.isLoading };
 }
@@ -1139,6 +1158,7 @@ export function usePendingApprovals(enabled: boolean) {
 
 export const billingKeys = {
   profiles: ["models", "profiles"] as const,
+  uses: ["models", "uses"] as const,
   prices: ["models", "prices"] as const,
   budgets: ["budgets"] as const,
   usage: (days: number) => ["usage", days] as const,
@@ -1244,7 +1264,11 @@ export function useSetModelProfile() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (profile: string | null) => unwrap(api.PUT("/api/v1/models/profile", { body: { profile } })),
-    onSuccess: (data) => qc.setQueryData(billingKeys.profiles, data),
+    onSuccess: (data) => {
+      qc.setQueryData(billingKeys.profiles, data);
+      // The private profile also decides where creations may go.
+      void qc.invalidateQueries({ queryKey: billingKeys.uses });
+    },
   });
 }
 
@@ -1270,6 +1294,20 @@ export function useSetModelRoutes() {
   });
 }
 
+/** Which models create images, videos, music, sounds and speech (ADR-0086). */
+export function useModelUses() {
+  return useQuery({ queryKey: billingKeys.uses, queryFn: () => unwrap(api.GET("/api/v1/models/uses")) });
+}
+
+export function useSetModelUseRoutes() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ use, models }: { use: string; models: { provider_id: string; model: string }[] }) =>
+      unwrap(api.PUT("/api/v1/models/uses/{use}/routes", { params: { path: { use } }, body: { models } })),
+    onSuccess: (data) => qc.setQueryData(billingKeys.uses, data),
+  });
+}
+
 export function usePrices() {
   return useQuery({ queryKey: billingKeys.prices, queryFn: () => unwrap(api.GET("/api/v1/models/prices")) });
 }
@@ -1281,6 +1319,9 @@ export type NewPrice = {
   output_per_mtok: number;
   cached_input_per_mtok?: number | null;
   cache_write_per_mtok?: number | null;
+  /** What else is billed, for a model that creates, and its price. */
+  unit?: string | null;
+  per_unit?: number | null;
   effective_from?: string | null;
   note?: string | null;
 };

@@ -258,6 +258,18 @@ export const EFFECTS: Record<string, Effect> = {
       ...(isItem(input.light) ? [route(input.light, 0, true)] : []),
     ];
   }),
+  "PUT /api/v1/models/uses/{use}/routes": (s, { input, params }) => {
+    const uses = items(s.entries.get(`GET ${V1}/models/uses`)?.body);
+    const one = uses.find((u) => u.use === params.use);
+    if (!one) return REFUSED;
+    const space = input.workspace_id ?? null;
+    const others = items(one.routes).filter((r) => (r.workspace_id ?? null) !== space);
+    const chosen = items(input.models).map((r, position): Item => ({ ...r, position, workspace_id: space }));
+    one.routes = [...others, ...chosen];
+    const first = chosen[0] ?? others[0];
+    if (first) one.current = { provider_id: first.provider_id, model: first.model };
+    return uses;
+  },
   "POST /api/v1/models/prices": creation("PriceDto", "/models/prices", (w, s) => ({
     currency: s.object(`${V1}/budgets`)?.currency ?? "USD",
     effective_from: w.input.effective_from ?? s.now(),

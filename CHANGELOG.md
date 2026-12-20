@@ -79,6 +79,18 @@ its Conventional Commits.
   a new instance, and models supplied with the hosting.
 
 ### Models
+- **Bragnan creates images, videos, music, sound effects and speech.** Ask for it in words, or give a
+  photo to change: the result shows under the answer, to see or play there, and is kept in Files.
+  Bragnan asks you first, with the service, the model and the price when it is known, and checks your
+  budgets.
+- **Nine services that only create**: fal, Replicate, Black Forest Labs, Stability AI, ElevenLabs,
+  Runway, Luma, Ideogram and Recraft. OpenAI, Gemini, xAI, MiniMax, Z.AI, OpenRouter, Vercel AI
+  Gateway, DeepInfra and Venice AI create too, with the key you already gave.
+- **Models for** has two groups, Thinking and Creating: choose which models draw, film, compose or read
+  aloud, in order.
+- Prices can be per image, second, file or thousand characters, and show as you entered them, without
+  rounding.
+- A video or a sound in Files can be moved through while it plays.
 - **A busy model no longer ends your request.** Bragnan tries again, up to five times with growing
   waits, then goes on with your other models and providers. The sphere says each attempt and each
   switch; in private mode only your own network's models take over. An administrator sets the number

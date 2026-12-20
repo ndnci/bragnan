@@ -173,7 +173,9 @@ function Details({
 
   const dirty =
     name.trim() !== f.name || folder !== (f.folder_id ?? "") || tags.join("\u0000") !== f.tags.join("\u0000");
-  const source = (f.provenance as { source?: string } | null)?.source ?? "upload";
+  const from = f.provenance as { source?: string; model?: string; service?: string } | null;
+  const source = from?.source ?? "upload";
+  const created = source === "created";
 
   return (
     <Card
@@ -239,7 +241,15 @@ function Details({
         </div>
         <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs text-muted">
           <dt>{t("fields.source")}</dt>
-          <dd className="m-0">{t(`sources.${source === "agent" ? "agent" : "upload"}`)}</dd>
+          <dd className="m-0">{t(`sources.${source === "agent" || created ? "agent" : "upload"}`)}</dd>
+          {created && from?.model && (
+            <>
+              <dt>{t("fields.madeWith")}</dt>
+              <dd className="m-0 [overflow-wrap:anywhere]">
+                {[from.model, from.service].filter(Boolean).join(" · ")}
+              </dd>
+            </>
+          )}
           <dt>{t("fields.created")}</dt>
           <dd className="m-0">
             {format.dateTime(new Date(f.created_at), { dateStyle: "medium", timeStyle: "short" })}
