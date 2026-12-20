@@ -44,6 +44,7 @@ jiff.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-platforms.workspace = true
 bragnan-providers.workspace = true
+bragnan-local-models.workspace = true
 bragnan-manager.workspace = true
 bragnan-addresses.workspace = true
 bragnan-domains.workspace = true

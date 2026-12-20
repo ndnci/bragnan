@@ -156,6 +156,7 @@ flate
 Flocalhost
 Foauth
 formatjs
+FOWNER
 fract
 frameloop
 fromdate
@@ -175,6 +176,8 @@ getrandom
 GEZD
 GEZDGNBV
 GEZDGNBVGY
+ggml
+GGUF
 Ghij
 gitc
 glpat
@@ -247,6 +250,7 @@ Libri
 LIMACTL
 listdir
 listrow
+LocalAI
 mailboxorg
 mailcom
 mailru
@@ -274,6 +278,7 @@ MPLE
 mrelease
 msword
 MTOK
+mudler
 multiarch
 multiget
 multistatus

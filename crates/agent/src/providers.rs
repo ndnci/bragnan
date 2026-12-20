@@ -68,9 +68,20 @@ impl ProviderRow {
             .collect()
     }
 
-    /// It answers messages: some services only create.
+    /// It answers messages: some services only create, and this server may only have models that do.
     pub fn thinks(&self) -> bool {
         ProviderKind::parse(&self.kind).is_some_and(|k| k.capabilities().chat)
+            && (!self.built_in() || self.default_model.is_some())
+    }
+
+    /// The models of this server (ADR-0087): Bragnan writes it from what is installed.
+    pub fn built_in(&self) -> bool {
+        ProviderKind::parse(&self.kind).is_some_and(ProviderKind::built_in)
+    }
+
+    /// Nobody edits or removes it from inside the instance, but for the default.
+    pub fn fixed(&self) -> bool {
+        self.managed || self.built_in()
     }
 }
 
@@ -141,6 +152,10 @@ fn validate_model(model: &str) -> Result<String, Error> {
 fn parse_kind(kind: &str, mode: Mode) -> Result<ProviderKind, Error> {
     let k = ProviderKind::parse(kind).ok_or_else(|| Error::field("kind", "unsupported"))?;
     if k == ProviderKind::Fake && !mode.allows_fake_providers() {
+        return Err(Error::field("kind", "unsupported"));
+    }
+    // Made by Bragnan from what is installed (ADR-0087).
+    if k.built_in() {
         return Err(Error::field("kind", "unsupported"));
     }
     // A ChatGPT plan has no key: it is added by signing in (ADR-0070).
@@ -471,6 +486,9 @@ async fn unshare_blocked(tx: &mut Tx, row: &ProviderRow) -> Result<Option<&'stat
     if row.managed {
         return Ok(Some("managed"));
     }
+    if row.built_in() {
+        return Ok(Some("built_in"));
+    }
     let searching: bool = sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM instance_settings WHERE embedding_mode = 'provider' AND embedding_provider_id = $1)",
     )
@@ -509,6 +527,7 @@ async fn needs_private_address(row: &ProviderRow) -> bool {
 fn cannot_unshare(code: &'static str) -> Error {
     let message = match code {
         "managed" => "This provider comes with your hosting: it stays shared.",
+        "built_in" => "The models of this server are for everyone here: they stay shared.",
         "memory_search" => {
             "Memory search uses this provider. Choose another one in Administration → Memory search first."
         }
@@ -597,10 +616,18 @@ pub async fn update(
     let settings_touched = up.label.is_some()
         || up.base_url.is_some()
         || up.api_key.is_some()
-        || up.default_model.is_some()
+        || (up.default_model.is_some() && !current.built_in())
         || up.enabled.is_some();
-    if current.managed && settings_touched {
-        return Err(managed_is_fixed());
+    if current.fixed() && settings_touched {
+        return Err(is_fixed(&current));
+    }
+    // Which installed model answers by default is an administrator's choice.
+    if let Some(m) = up.default_model.as_ref().filter(|_| current.built_in())
+        && !m
+            .as_ref()
+            .is_some_and(|m| current.listed_for(ModelUse::Chat).contains(m))
+    {
+        return Err(Error::field("default_model", "not_installed"));
     }
     let sharing = up.shared.filter(|s| *s != current.owner_user_id.is_none());
     // A ChatGPT plan is its owner's alone (ADR-0070).
@@ -687,8 +714,9 @@ pub async fn update(
 }
 
 pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
-    if get(tx, id).await?.managed {
-        return Err(managed_is_fixed());
+    let row = get(tx, id).await?;
+    if row.fixed() {
+        return Err(is_fixed(&row));
     }
     let n = sqlx::query("DELETE FROM model_providers WHERE id = $1")
         .bind(id)
@@ -767,8 +795,8 @@ pub async fn updated_config(
         return Ok(None);
     }
     let (row, mut cfg) = config(tx, env, scope, id).await?;
-    if row.managed {
-        return Err(managed_is_fixed());
+    if row.fixed() {
+        return Err(is_fixed(&row));
     }
     if cfg.kind == ProviderKind::Chatgpt {
         return Ok(None);
@@ -783,9 +811,10 @@ pub async fn updated_config(
     Ok(Some(cfg))
 }
 
-/// Stores a fetched model list (connectivity test result).
+/// Stores a fetched model list (connectivity test result). What is installed on this server is
+/// known better than a test says it (ADR-0087).
 pub async fn store_models(tx: &mut Tx, id: Uuid, models: &[ModelInfo]) -> Result<(), Error> {
-    sqlx::query("UPDATE model_providers SET models = $2, models_fetched_at = now() WHERE id = $1")
+    sqlx::query("UPDATE model_providers SET models = $2, models_fetched_at = now() WHERE id = $1 AND kind <> 'local_models'")
         .bind(id)
         .bind(serde_json::to_value(models).map_err(Error::internal)?)
         .execute(&mut **tx)
@@ -806,11 +835,43 @@ pub async fn resolve(tx: &mut Tx) -> Result<Option<ProviderRow>, Error> {
     .map_err(db_err)
 }
 
-fn managed_is_fixed() -> Error {
+fn is_fixed(row: &ProviderRow) -> Error {
     Error::new(
         ErrorKind::Conflict,
-        "This provider comes with your hosting: it cannot be changed or removed here.",
+        if row.managed {
+            "This provider comes with your hosting: it cannot be changed or removed here."
+        } else {
+            "These are the models of this server: an administrator installs and removes them in \
+             Administration → Local models."
+        },
     )
+}
+
+/// Whether the key stored for a provider is this one; one that no longer opens is not.
+pub(crate) async fn key_is(
+    tx: &mut Tx,
+    env: &Envelope,
+    tenant: Uuid,
+    id: Uuid,
+    key: &str,
+) -> Result<bool, Error> {
+    let sealed: Option<SealedKey> =
+        sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext FROM model_providers WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let Some((Some(v), Some(wrapped_dek), Some(ciphertext))) = sealed else {
+        return Ok(false);
+    };
+    let sealed = Sealed {
+        key_version: v as u32,
+        wrapped_dek,
+        ciphertext,
+    };
+    Ok(env
+        .open(tenant, id, KEY_PURPOSE, &sealed)
+        .is_ok_and(|plain| plain.as_slice() == key.as_bytes()))
 }
 
 /// What [`ensure_managed`] found or did.
@@ -826,8 +887,7 @@ pub enum Managed {
     Ready { changed: usize },
 }
 
-/// (id, label, base_url, default_model, profile_models, allow_private, enabled, key_version,
-/// wrapped_dek, ciphertext)
+/// (id, label, base_url, default_model, profile_models, allow_private, enabled)
 type ManagedRow = (
     Uuid,
     String,
@@ -836,9 +896,6 @@ type ManagedRow = (
     Option<Value>,
     bool,
     bool,
-    Option<i32>,
-    Option<Vec<u8>>,
-    Option<Vec<u8>>,
 );
 
 /// The host's per-profile models as stored: only the keys that are set, `None` when there are none.
@@ -938,17 +995,14 @@ pub async fn ensure_managed(
     let mut changed = 0;
     for (tenant, admin) in admins {
         let current: Option<ManagedRow> = sqlx::query_as(
-            "SELECT id, label, base_url, default_model, profile_models, allow_private, enabled,
-                    key_version, wrapped_dek, ciphertext
+            "SELECT id, label, base_url, default_model, profile_models, allow_private, enabled
              FROM model_providers WHERE tenant_id = $1 AND managed FOR UPDATE",
         )
         .bind(tenant)
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-        let Some((id, label, url, stored_model, stored_profiles, private, enabled, version, dek, ct)) =
-            current
-        else {
+        let Some((id, label, url, stored_model, stored_profiles, private, enabled)) = current else {
             let id = new_id();
             let sealed = env.seal(tenant, id, KEY_PURPOSE, key.as_bytes())?;
             sqlx::query(
@@ -985,21 +1039,7 @@ pub async fn ensure_managed(
             continue;
         };
         // A stored key that no longer opens is replaced like a different one.
-        let same_key = match (version, dek, ct) {
-            (Some(v), Some(wrapped_dek), Some(ciphertext)) => env
-                .open(
-                    tenant,
-                    id,
-                    KEY_PURPOSE,
-                    &Sealed {
-                        key_version: v as u32,
-                        wrapped_dek,
-                        ciphertext,
-                    },
-                )
-                .is_ok_and(|plain| plain.as_slice() == key.as_bytes()),
-            _ => false,
-        };
+        let same_key = key_is(&mut tx, env, tenant, id, key).await?;
         let model_differs = model.is_some() && model != stored_model;
         let same_settings = label == cfg.name
             && url == base_url

@@ -500,7 +500,7 @@ impl ChatProvider for OpenAiCompatible {
     fn transcribe(&self, req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
         Box::pin(async move {
             let url = self.endpoint.join("audio/transcriptions")?;
-            let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+            let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
             let file = multipart::Part::bytes(req.audio)
                 .file_name(format!("audio.{}", http::audio_extension(&req.mime)))
                 .mime_str(&req.mime)

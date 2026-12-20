@@ -475,6 +475,7 @@ dependencies = [
  "bragnan-files",
  "bragnan-github",
  "bragnan-identity",
+ "bragnan-local-models",
  "bragnan-mail",
  "bragnan-mcp",
  "bragnan-memory",
@@ -537,6 +538,7 @@ dependencies = [
  "bragnan-files",
  "bragnan-github",
  "bragnan-identity",
+ "bragnan-local-models",
  "bragnan-mail",
  "bragnan-manager",
  "bragnan-mcp",
@@ -919,6 +921,22 @@ dependencies = [
  "utoipa",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-local-models"
+version = "0.3.1"
+dependencies = [
+ "axum",
+ "bragnan-core",
+ "bragnan-net",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
 ]
 
 [[package]]

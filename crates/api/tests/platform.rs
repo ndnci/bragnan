@@ -467,6 +467,34 @@ async fn optional_services_are_turned_on_through_the_platform() {
 }
 
 #[tokio::test]
+async fn models_run_only_where_the_template_has_their_service() {
+    let all = json!({ "antivirus": false, "voice": false, "models": true });
+    let i = instance(DOKPLOY).await;
+    let fake = Fake::start(Platform::Dokploy).await;
+    i.connect(&fake).await;
+    let (_, v) = i.send("GET", "", Value::Null).await;
+    assert_eq!(v["offers_models"], false);
+    let (s, v) = i.send("PUT", "/services", all.clone()).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::CONFLICT, ("platform", "platform_old_template"))
+    );
+    assert_eq!(fake.shared().deployments, 0);
+
+    let token = ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef");
+    let i = instance(&[DOKPLOY, &[token]].concat()).await;
+    let fake = Fake::start(Platform::Dokploy).await;
+    i.connect(&fake).await;
+    let (s, v) = i.send("PUT", "/services", all).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert_eq!(
+        (&v["offers_models"], &v["change"]["target"]),
+        (&json!(true), &json!("models"))
+    );
+    assert!(fake.shared().env.contains("COMPOSE_PROFILES=models\n"));
+}
+
+#[tokio::test]
 async fn what_a_deployment_cannot_do_is_said() {
     // Coolify without the template: the all-in-one image, or a template without the variable.
     let i = instance(&[("COOLIFY_RESOURCE_UUID", RESOURCE)]).await;

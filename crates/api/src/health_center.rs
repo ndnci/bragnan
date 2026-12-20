@@ -9,6 +9,7 @@ use std::path::Path;
 use std::time::Duration;
 
 use bragnan_db::{Scope, sqlx};
+use bragnan_local_models::machine::Rating;
 use serde::Serialize;
 use serde_json::{Value, json};
 use utoipa::ToSchema;
@@ -87,6 +88,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         malware_scan(state).await,
         code_sandbox(state).await,
         voice(state).await,
+        local_models(state).await,
         single_sign_on(state),
         updates(state).await,
     ];
@@ -517,6 +519,47 @@ async fn voice(state: &AppState) -> Check {
     } else {
         check(ID, Category::Optional, Status::Ok, facts)
     }
+}
+
+/// The models that run on this server (ADR-0087): the part that runs them answers, with room left
+/// for them, and nothing failed to install.
+async fn local_models(state: &AppState) -> Check {
+    const ID: &str = "local_models";
+    let Some(service) = state.local_models.as_ref() else {
+        return check(ID, Category::Optional, Status::Off, json!({}));
+    };
+    let Ok(status) = service.status(&state.db).await else {
+        return check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "reachable": false }),
+        );
+    };
+    let failed: Vec<&str> = status
+        .installing
+        .iter()
+        .filter(|i| i.state == "failed")
+        .map(|i| i.name.as_str())
+        .collect();
+    let unfit: Vec<&str> = status
+        .installed
+        .iter()
+        .filter(|m| m.assessment.rating == Rating::CannotRun)
+        .map(|m| m.name.as_str())
+        .collect();
+    let facts = json!({
+        "installed": status.installed.len(),
+        "failed": failed.join(", "),
+        "unfit": unfit.join(", "),
+    });
+    let well = failed.is_empty() && unfit.is_empty();
+    check(
+        ID,
+        Category::Optional,
+        if well { Status::Ok } else { Status::Warning },
+        facts,
+    )
 }
 
 fn single_sign_on(state: &AppState) -> Check {

@@ -5,7 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
-use crate::platform::{CLAMAV_ADDR, Service, VOICE_URL};
+use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, Service, VOICE_URL};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -187,6 +187,8 @@ pub struct Config {
     pub platform: Option<crate::platform::Installation>,
     /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
     pub voice: Option<VoiceConfig>,
+    /// The models that run on this server, when that part is installed (`BRAGNAN_LOCAL_MODELS_URL`).
+    pub local_models: Option<LocalModelsConfig>,
     /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
     /// `BRAGNAN_MOBILE_PUSH=expo`.
     pub mobile_push: Option<MobilePushConfig>,
@@ -298,6 +300,18 @@ pub struct VoiceConfig {
     pub url: String,
     /// Shared with the service (`BRAGNAN_VOICE_TOKEN` or `_FILE`, at least 32 characters).
     pub token: Secret<String>,
+}
+
+/// The service that runs models on this server (LocalAI, ADR-0087), on the internal network.
+#[derive(Debug, Clone)]
+pub struct LocalModelsConfig {
+    /// Base URL of the service (`BRAGNAN_LOCAL_MODELS_URL`, for example `http://models:8080`).
+    pub url: String,
+    /// Shared with the service (`BRAGNAN_LOCAL_MODELS_TOKEN` or `_FILE`, at least 32 characters).
+    pub token: Secret<String>,
+    /// The most memory its container may use (`BRAGNAN_LOCAL_MODELS_MEMORY`), as Compose sets it:
+    /// the service itself only sees the memory of the machine.
+    pub memory_mb: Option<u64>,
 }
 
 /// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
@@ -727,6 +741,18 @@ impl Config {
             }
             value => value,
         })?;
+        let local_models = local_models_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
+            None if key == "BRAGNAN_LOCAL_MODELS_URL" && platform_service(Service::Models) => {
+                Some(LOCAL_MODELS_URL.to_owned())
+            }
+            value => value,
+        })?;
+        if local_models.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_LOCAL_MODELS_URL",
+                reason: crate::isolation::REAL_MODELS_NEED_THE_VM.into(),
+            });
+        }
         let mobile_push = mobile_push_from(&get, mode)?;
         let card_issuers_url = match get("BRAGNAN_CARD_ISSUERS_URL").filter(|v| !v.trim().is_empty()) {
             Some(_) => Some(subscription_url_from(&get, "BRAGNAN_CARD_ISSUERS_URL", "", mode)?),
@@ -884,6 +910,7 @@ impl Config {
             backups_by_host,
             platform,
             voice,
+            local_models,
             mobile_push,
             subscriptions,
             github,
@@ -1342,26 +1369,15 @@ fn relaynest_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<Relayn
 }
 
 fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxConfig>, ConfigError> {
-    let Some(url) = get("BRAGNAN_SANDBOX_URL")
-        .map(|v| v.trim().trim_end_matches('/').to_owned())
-        .filter(|v| !v.is_empty())
-    else {
+    let service = InternalService {
+        url: "BRAGNAN_SANDBOX_URL",
+        url_is: "must be the controller's base URL, such as http://sandbox:8095",
+        token: "BRAGNAN_SANDBOX_TOKEN",
+        token_file: "BRAGNAN_SANDBOX_TOKEN_FILE",
+    };
+    let Some((url, token)) = service.read(get)? else {
         return Ok(None);
     };
-    if !is_base_url(&url) {
-        return Err(ConfigError::Invalid {
-            key: "BRAGNAN_SANDBOX_URL",
-            reason: "must be the controller's base URL, such as http://sandbox:8095".into(),
-        });
-    }
-    let token = secret_from(get, "BRAGNAN_SANDBOX_TOKEN", "BRAGNAN_SANDBOX_TOKEN_FILE")?
-        .ok_or(ConfigError::Missing("BRAGNAN_SANDBOX_TOKEN"))?;
-    if token.trim().len() < 32 {
-        return Err(ConfigError::Invalid {
-            key: "BRAGNAN_SANDBOX_TOKEN",
-            reason: "must be at least 32 characters".into(),
-        });
-    }
     let internet = parse_or(get, "BRAGNAN_SANDBOX_INTERNET", false)?;
     let browser = parse_or(get, "BRAGNAN_SANDBOX_BROWSER", false)?;
     if browser && !internet {
@@ -1373,7 +1389,7 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
     let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
     Ok(Some(SandboxConfig {
         url,
-        token: Secret::new(token.trim().to_owned()),
+        token,
         internet,
         browser,
         app_builds,
@@ -1402,39 +1418,93 @@ fn mobile_push_from(
     }))
 }
 
+/// A service on the internal network, at its base URL with a shared token: the variables of both.
+struct InternalService {
+    url: &'static str,
+    /// What the URL must be, for whoever got it wrong.
+    url_is: &'static str,
+    token: &'static str,
+    token_file: &'static str,
+}
+
+impl InternalService {
+    /// `None` while its URL is empty.
+    fn read(
+        &self,
+        get: &impl Fn(&str) -> Option<String>,
+    ) -> Result<Option<(String, Secret<String>)>, ConfigError> {
+        let Some(url) = get(self.url)
+            .map(|v| v.trim().trim_end_matches('/').to_owned())
+            .filter(|v| !v.is_empty())
+        else {
+            return Ok(None);
+        };
+        if !is_base_url(&url) {
+            return Err(ConfigError::Invalid {
+                key: self.url,
+                reason: self.url_is.into(),
+            });
+        }
+        let token = secret_from(get, self.token, self.token_file)?.ok_or(ConfigError::Missing(self.token))?;
+        if token.trim().len() < 32 {
+            return Err(ConfigError::Invalid {
+                key: self.token,
+                reason: "must be at least 32 characters".into(),
+            });
+        }
+        Ok(Some((url, Secret::new(token.trim().to_owned()))))
+    }
+}
+
 fn voice_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<VoiceConfig>, ConfigError> {
-    let Some(url) = get("BRAGNAN_VOICE_URL")
-        .map(|v| v.trim().trim_end_matches('/').to_owned())
-        .filter(|v| !v.is_empty())
-    else {
+    let service = InternalService {
+        url: "BRAGNAN_VOICE_URL",
+        url_is: "must be the voice service's base URL, such as http://voice:8096",
+        token: "BRAGNAN_VOICE_TOKEN",
+        token_file: "BRAGNAN_VOICE_TOKEN_FILE",
+    };
+    Ok(service.read(get)?.map(|(url, token)| VoiceConfig { url, token }))
+}
+
+fn local_models_from(
+    get: &impl Fn(&str) -> Option<String>,
+) -> Result<Option<LocalModelsConfig>, ConfigError> {
+    let service = InternalService {
+        url: "BRAGNAN_LOCAL_MODELS_URL",
+        url_is: "must be the base URL of the local models service, such as http://models:8080",
+        token: "BRAGNAN_LOCAL_MODELS_TOKEN",
+        token_file: "BRAGNAN_LOCAL_MODELS_TOKEN_FILE",
+    };
+    let Some((url, token)) = service.read(get)? else {
         return Ok(None);
     };
-    let ok = url::Url::parse(&url).is_ok_and(|u| {
-        matches!(u.scheme(), "http" | "https")
-            && u.host_str().is_some()
-            && u.username().is_empty()
-            && u.password().is_none()
-            && u.path() == "/"
-            && u.query().is_none()
-    });
-    if !ok {
-        return Err(ConfigError::Invalid {
-            key: "BRAGNAN_VOICE_URL",
-            reason: "must be the voice service's base URL, such as http://voice:8096".into(),
-        });
-    }
-    let token = secret_from(get, "BRAGNAN_VOICE_TOKEN", "BRAGNAN_VOICE_TOKEN_FILE")?
-        .ok_or(ConfigError::Missing("BRAGNAN_VOICE_TOKEN"))?;
-    if token.trim().len() < 32 {
-        return Err(ConfigError::Invalid {
-            key: "BRAGNAN_VOICE_TOKEN",
-            reason: "must be at least 32 characters".into(),
-        });
-    }
-    Ok(Some(VoiceConfig {
+    let memory_mb = match get("BRAGNAN_LOCAL_MODELS_MEMORY").filter(|v| !v.trim().is_empty()) {
+        Some(v) => megabytes(&v).ok_or(ConfigError::Invalid {
+            key: "BRAGNAN_LOCAL_MODELS_MEMORY",
+            reason: "must be an amount of memory, such as 12g or 12288m".into(),
+        })?,
+        None => None,
+    };
+    Ok(Some(LocalModelsConfig {
         url,
-        token: Secret::new(token.trim().to_owned()),
+        token,
+        memory_mb,
     }))
+}
+
+/// An amount of memory as Docker Compose takes it (`12g`, `12288m`), in megabytes; `0` is no limit.
+fn megabytes(text: &str) -> Option<Option<u64>> {
+    let t = text.trim().to_ascii_lowercase();
+    let t = t.strip_suffix('b').unwrap_or(&t);
+    let (digits, bytes) = match t.chars().last()? {
+        'g' => (&t[..t.len() - 1], 1024 * 1024 * 1024),
+        'm' => (&t[..t.len() - 1], 1024 * 1024),
+        'k' => (&t[..t.len() - 1], 1024),
+        _ => (t, 1),
+    };
+    let n: u64 = digits.parse().ok()?;
+    let mb = n.checked_mul(bytes)? / (1024 * 1024);
+    Some((mb > 0).then_some(mb))
 }
 
 fn telegram_from(
@@ -2095,6 +2165,7 @@ mod tests {
             ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
             ("DATABASE_URL", "postgres://localhost/x"),
             ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
+            ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef"),
         ];
         let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
         let on = |services: &'static str| {
@@ -2106,7 +2177,9 @@ mod tests {
         };
         let none = on("");
         assert!(none.platform.is_some());
-        assert!(none.voice.is_none() && none.files.clamav_addr.is_none());
+        assert!(none.voice.is_none() && none.files.clamav_addr.is_none() && none.local_models.is_none());
+        let models = on("models").local_models;
+        assert_eq!(models.map(|m| m.url).as_deref(), Some("http://models:8080"));
         let both = on("antivirus,voice");
         assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
         assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));
@@ -2169,6 +2242,44 @@ mod tests {
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn the_local_models_know_the_memory_they_may_use() {
+        let load = |memory: &str, isolation| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_MODE", "development"),
+                ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+                ("DATABASE_URL", "postgres://x"),
+                ("BRAGNAN_LOCAL_MODELS_URL", "http://models:8080/"),
+                ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef"),
+                ("BRAGNAN_LOCAL_MODELS_MEMORY", memory),
+            ]
+            .into_iter()
+            .map(|(k, v)| (k.to_owned(), v.to_owned()))
+            .collect();
+            Config::from_lookup_in(|k| map.get(k).cloned(), isolation)
+        };
+        use crate::isolation::Isolation;
+        for (memory, mb) in [
+            ("", None),
+            ("0", None),
+            ("12g", Some(12_288)),
+            ("12288m", Some(12_288)),
+            ("2GB", Some(2048)),
+        ] {
+            let m = load(memory, Isolation::Vm)
+                .unwrap_or_else(|e| panic!("{e}"))
+                .local_models;
+            assert_eq!(
+                m.map(|m| (m.url, m.memory_mb)),
+                Some(("http://models:8080".to_owned(), mb)),
+                "{memory}"
+            );
+        }
+        assert!(load("plenty", Isolation::Vm).is_err());
+        // Real models never run on a developer's own computer.
+        assert!(load("", Isolation::Host).is_err_and(|e| e.to_string().contains("make dev-vm")));
     }
 
     #[test]

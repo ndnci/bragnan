@@ -47,6 +47,8 @@ pub enum ProviderKind {
     Recraft,
     /// Any server implementing the OpenAI chat completions API (vLLM, LM Studio, LiteLLM, ...).
     OpenaiCompatible,
+    /// The models that run on this server (LocalAI, ADR-0087): set up by Bragnan, never by hand.
+    LocalModels,
     /// A person's ChatGPT plan, through their ChatGPT sign-in (ADR-0070): no key.
     Chatgpt,
     Ollama,
@@ -418,7 +420,7 @@ const SERVICES: [Service; 30] = [
 ];
 
 impl ProviderKind {
-    pub const ALL: [ProviderKind; 40] = [
+    pub const ALL: [ProviderKind; 41] = [
         ProviderKind::Openai,
         ProviderKind::Anthropic,
         ProviderKind::Gemini,
@@ -456,6 +458,7 @@ impl ProviderKind {
         ProviderKind::Ideogram,
         ProviderKind::Recraft,
         ProviderKind::OpenaiCompatible,
+        ProviderKind::LocalModels,
         ProviderKind::Chatgpt,
         ProviderKind::Ollama,
         ProviderKind::Fake,
@@ -474,7 +477,10 @@ impl ProviderKind {
         match self {
             ProviderKind::Openrouter => ProviderGroup::Gateway,
             ProviderKind::Chatgpt => ProviderGroup::Plan,
-            ProviderKind::OpenaiCompatible | ProviderKind::Ollama | ProviderKind::Fake => ProviderGroup::Own,
+            ProviderKind::OpenaiCompatible
+            | ProviderKind::LocalModels
+            | ProviderKind::Ollama
+            | ProviderKind::Fake => ProviderGroup::Own,
             _ => self.service().map_or(ProviderGroup::Lab, |s| s.group),
         }
     }
@@ -500,6 +506,7 @@ impl ProviderKind {
             ProviderKind::Mistral => "mistral",
             ProviderKind::Openrouter => "openrouter",
             ProviderKind::OpenaiCompatible => "openai_compatible",
+            ProviderKind::LocalModels => "local_models",
             ProviderKind::Chatgpt => "chatgpt",
             ProviderKind::Ollama => "ollama",
             ProviderKind::Fake => "fake",
@@ -520,6 +527,7 @@ impl ProviderKind {
             ProviderKind::Mistral => "Mistral AI",
             ProviderKind::Openrouter => "OpenRouter",
             ProviderKind::OpenaiCompatible => "OpenAI-compatible server",
+            ProviderKind::LocalModels => "This server",
             ProviderKind::Chatgpt => "ChatGPT plan",
             ProviderKind::Ollama => "Ollama (local)",
             ProviderKind::Fake => "Offline test model",
@@ -536,7 +544,7 @@ impl ProviderKind {
             ProviderKind::Mistral => Some("https://api.mistral.ai/v1/"),
             ProviderKind::Openrouter => Some("https://openrouter.ai/api/v1/"),
             ProviderKind::Ollama => Some("http://127.0.0.1:11434/v1/"),
-            ProviderKind::OpenaiCompatible | ProviderKind::Fake => None,
+            ProviderKind::OpenaiCompatible | ProviderKind::LocalModels | ProviderKind::Fake => None,
             _ => self.service().map(|s| s.base_url),
         }
     }
@@ -577,6 +585,7 @@ impl ProviderKind {
             ProviderKind::Openrouter => Some("https://openrouter.ai/settings/keys"),
             ProviderKind::Ollama
             | ProviderKind::OpenaiCompatible
+            | ProviderKind::LocalModels
             | ProviderKind::Fake
             | ProviderKind::Chatgpt => None,
             _ => self.service().map(|s| s.key_url),
@@ -585,7 +594,16 @@ impl ProviderKind {
 
     /// Runs on the user's own machine/network (private mode compatible).
     pub fn is_local(self) -> bool {
-        matches!(self, ProviderKind::Ollama | ProviderKind::Fake)
+        matches!(
+            self,
+            ProviderKind::Ollama | ProviderKind::LocalModels | ProviderKind::Fake
+        )
+    }
+
+    /// Set up by Bragnan when the part of the install it stands for is on: nobody adds, edits or
+    /// deletes it as a provider.
+    pub fn built_in(self) -> bool {
+        self == ProviderKind::LocalModels
     }
 
     /// What the vendor's official API offers through this adapter. For generic OpenAI-compatible
@@ -626,7 +644,10 @@ impl ProviderKind {
             ..Capabilities::default()
         };
         match self {
-            ProviderKind::Openai | ProviderKind::OpenaiCompatible | ProviderKind::Fake => Capabilities {
+            ProviderKind::Openai
+            | ProviderKind::OpenaiCompatible
+            | ProviderKind::LocalModels
+            | ProviderKind::Fake => Capabilities {
                 vision: true,
                 embeddings: true,
                 transcription: true,
@@ -694,6 +715,8 @@ pub struct CatalogEntry {
     /// Where an API key is made, see [`ProviderKind::key_url`].
     pub key_url: Option<&'static str>,
     pub local: bool,
+    /// Set up by Bragnan, never added by hand, see [`ProviderKind::built_in`].
+    pub built_in: bool,
     pub group: ProviderGroup,
     /// See [`ProviderKind::notice`].
     pub notice: Option<&'static str>,
@@ -727,6 +750,7 @@ pub fn catalog_in(
             default_base_url: kind.default_base_url(),
             key_url: kind.key_url(),
             local: kind.is_local(),
+            built_in: kind.built_in(),
             group: kind.group(),
             notice: kind.notice(),
             capabilities: kind.capabilities(),
@@ -751,7 +775,7 @@ mod tests {
             assert_eq!(ProviderKind::parse(id), Some(kind));
             // The name saved in the database is the one of the API.
             assert_eq!(serde_json::to_value(kind).unwrap(), id);
-            if kind.requires_key() {
+            if kind.requires_key() && !kind.built_in() {
                 let key_page = kind.key_url().unwrap();
                 assert!(key_page.starts_with("https://"), "{id}");
                 let base = kind.default_base_url().unwrap();
