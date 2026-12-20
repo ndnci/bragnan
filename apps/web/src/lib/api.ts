@@ -4059,7 +4059,9 @@ export function useCheckApiConnection() {
 }
 
 export function useDeleteApiConnection() {
-  return useApisMutation((id: string) => unwrap(api.DELETE("/api/v1/apis/{id}", { params: { path: { id } } })));
+  return useApisMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/apis/{id}", { params: { path: { id } } })),
+  );
 }
 
 // MCP servers (C-003)

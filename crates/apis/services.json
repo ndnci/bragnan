@@ -14,9 +14,7 @@
       "method": "GET",
       "path": "/v0/meta/whoami"
     },
-    "read_posts": [
-      "/v0/{baseId}/{tableIdOrName}/listRecords"
-    ],
+    "read_posts": ["/v0/{baseId}/{tableIdOrName}/listRecords"],
     "operations": [
       {
         "method": "GET",
@@ -907,10 +905,7 @@
     "kind": "rest",
     "category": "writing",
     "base_url": "https://{domain}.deepl.com",
-    "choices": [
-      "api",
-      "api-free"
-    ],
+    "choices": ["api", "api-free"],
     "auth": {
       "as": "header",
       "name": "Authorization",
@@ -923,10 +918,7 @@
       "method": "GET",
       "path": "/v2/usage"
     },
-    "read_posts": [
-      "/v2/translate",
-      "/v2/write/rephrase"
-    ]
+    "read_posts": ["/v2/translate", "/v2/write/rephrase"]
   },
   {
     "id": "digitalocean",
@@ -1365,9 +1357,7 @@
       "method": "GET",
       "path": "/"
     },
-    "read_posts": [
-      "/template"
-    ],
+    "read_posts": ["/template"],
     "operations": [
       {
         "method": "GET",
@@ -2906,10 +2896,7 @@
       "method": "GET",
       "path": "/v1/users/me"
     },
-    "read_posts": [
-      "/v1/search",
-      "/v1/data_sources/{data_source_id}/query"
-    ],
+    "read_posts": ["/v1/search", "/v1/data_sources/{data_source_id}/query"],
     "operations": [
       {
         "method": "GET",
@@ -3522,9 +3509,7 @@
       "method": "GET",
       "path": "/v1/sites"
     },
-    "read_posts": [
-      "/v2/query"
-    ],
+    "read_posts": ["/v2/query"],
     "operations": [
       {
         "method": "GET",
@@ -3589,10 +3574,7 @@
     "kind": "rest",
     "category": "monitoring",
     "base_url": "https://{domain}.posthog.com",
-    "choices": [
-      "us",
-      "eu"
-    ],
+    "choices": ["us", "eu"],
     "auth": {
       "as": "bearer"
     },
@@ -3602,9 +3584,7 @@
       "method": "GET",
       "path": "/api/users/@me/"
     },
-    "read_posts": [
-      "/api/projects/{project_id}/query/"
-    ],
+    "read_posts": ["/api/projects/{project_id}/query/"],
     "operations": [
       {
         "method": "GET",
@@ -4099,10 +4079,7 @@
     "kind": "rest",
     "category": "monitoring",
     "base_url": "https://{domain}.sentry.io/api/0",
-    "choices": [
-      "us",
-      "de"
-    ],
+    "choices": ["us", "de"],
     "auth": {
       "as": "bearer"
     },
@@ -4644,9 +4621,7 @@
       "method": "GET",
       "path": "/v1/projects"
     },
-    "read_posts": [
-      "/v1/projects/{ref}/database/query/read-only"
-    ]
+    "read_posts": ["/v1/projects/{ref}/database/query/read-only"]
   },
   {
     "id": "tally",

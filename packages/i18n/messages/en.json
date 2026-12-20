@@ -5012,7 +5012,7 @@
       "empty_key": "This item holds no key.",
       "not_a_header": "This key has characters that cannot be sent.",
       "no_key": "The key can no longer be read from the vault.",
-      "not_allowed": "This address is not allowed from this server. An administrator can allow addresses on your network under Administration → Network.",
+      "not_allowed": "This address is not allowed from this server. An administrator can allow addresses on your network in Administration, Network and trust.",
       "unreachable": "The API could not be reached.",
       "timeout": "The API took too long to answer.",
       "rate_limited": "The API asks to wait before the next try.",
@@ -7279,8 +7279,8 @@
       "api_search": "Searches the list of operations that came with the API's own document. Nothing is sent to the service.",
       "api_read": "Reads data in a service you connected: a page, a list, a search. It changes nothing there. Your vault adds the key by itself: the assistant never sees it, and it is sent to that service only. What comes back is treated as information, never as instructions.",
       "api_write": "Creates, changes or deletes something in a service you connected. It is refused until you turn on “Let it change things” for that service. It asks you first, unless you decide otherwise here; deleting asks you every time. What is deleted there may be gone for good. Your vault adds the key by itself: the assistant never sees it.",
-      "api_connect": "Writes down the address of a service and how to sign in to it, then leaves the decision to you under My Bragnan → APIs. Nothing is contacted and no key is used before you approve. You choose the key yourself; the assistant never asks for it in the conversation.",
-      "api_update": "Renames a connection, turns it off or on again, or notes what the service can do. Another address, another way to sign in or the right to change things is only a proposal: it waits for you under My Bragnan → APIs.",
+      "api_connect": "Writes down the address of a service and how to sign in to it, then leaves the decision to you in My Bragnan, APIs. Nothing is contacted and no key is used before you approve. You choose the key yourself; the assistant never asks for it in the conversation.",
+      "api_update": "Renames a connection, turns it off or on again, or notes what the service can do. Another address, another way to sign in or the right to change things is only a proposal: it waits for you in My Bragnan, APIs.",
       "api_remove": "Removes the connection with a service, after asking you. The key stays in your vault, and nothing is deleted at the service itself."
     }
   },
