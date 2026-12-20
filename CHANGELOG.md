@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Languages
+- Counts read correctly in Arabic, Russian and Ukrainian everywhere: 22 texts used one plural where
+  these languages have three to five.
+
 ### The interface
 - **Answers you can see and use**: charts, tables to sort and save, key figures, steps, timelines,
   calendars, cards, diagrams, maps, quizzes… 26 kinds, chosen by your assistant or asked for. Sliders

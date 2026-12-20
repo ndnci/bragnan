@@ -86,7 +86,7 @@
     "export": "حفظ كملف CSV",
     "nothing": "لا شيء يطابق.",
     "nothingThere": "لا شيء هنا.",
-    "rows": "{count, plural, one {# صف} other {# صفوف}}",
+    "rows": "{count, plural, zero {# صفوف} one {# صف} two {# صفان} few {# صفوف} many {# صفًا} other {# صف}}",
     "previous": "الصفحة السابقة",
     "next": "الصفحة التالية",
     "total": "المجموع",
