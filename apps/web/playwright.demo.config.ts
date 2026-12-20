@@ -7,6 +7,10 @@ export default defineConfig({
   testDir: "./demo-e2e",
   fullyParallel: true,
   retries: 0,
+  // Without a graphics card, the processor draws the moving sky: a page takes seconds to be ready on a
+  // computer that leaves a share of itself to something else (scripts/guard.sh).
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
   reporter: [["list"]],
   outputDir: "./demo-e2e/.results",
   use: {

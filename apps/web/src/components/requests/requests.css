@@ -81,8 +81,7 @@
   padding: 9px 9px 10px 11px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   scroll-snap-align: start;
   transition:
     border-color 200ms,
@@ -145,8 +144,11 @@
 .request-dot:is([data-tone="work"], [data-tone="wait"], [data-tone="new"]) {
   box-shadow: 0 0 9px color-mix(in srgb, var(--tone) 75%, transparent);
 }
+/* In a few steps, not smoothly: over the moving sky, a constant fade costs a third of the frames of a
+   computer without a graphics card. */
 .request-dot[data-tone="work"] {
-  animation: request-work 1.6s ease-in-out infinite;
+  animation: request-work 1.6s steps(4) infinite;
+  will-change: opacity;
 }
 
 /* The steps in miniature: one piece each, lit up to the one it is at. */
@@ -168,9 +170,6 @@
 .request-steps
   > :is([data-state="now"], [data-state="waiting"], [data-state="paused"], [data-state="failed"]) {
   background: var(--tone);
-}
-.request-steps > [data-state="now"] {
-  animation: request-work 1.6s ease-in-out infinite;
 }
 .request-steps > [data-state="stopped"] {
   background: var(--muted);
@@ -245,8 +244,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .request-card,
-  .request-dot[data-tone="work"],
-  .request-steps > [data-state="now"] {
+  .request-dot[data-tone="work"] {
     animation: none;
   }
 }
