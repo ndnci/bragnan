@@ -25,13 +25,7 @@
   "app_ready_title": "{app} är redo på Bragnan",
   "app_ready_body": "Öppna Appar och slå på den för dig själv.",
   "app_declined_title": "{app} kommer inte att installeras för tillfället",
-  "features": [
-    "Kodsandlådan",
-    "Internetåtkomst för program",
-    "Webbläsaren",
-    "Appar i Rust",
-    "Verkstaden"
-  ],
+  "features": ["Kodsandlådan", "Internetåtkomst för program", "Webbläsaren", "Appar i Rust", "Verkstaden"],
   "feature_request_title": "{name} efterfrågar en funktion: {feature}",
   "feature_request_body": "Aktivera eller avslå i Administration, Instans: begäran finns överst i Kodsandlåda.",
   "feature_on_title": "Aktiverad: {feature}",
