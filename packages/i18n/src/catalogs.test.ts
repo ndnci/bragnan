@@ -36,6 +36,43 @@ function values(text: string): string[] {
   return [...found].sort();
 }
 
+/**
+ * The forms a count takes in a language, for the numbers people see here: Russian has three, Arabic
+ * five. What some languages keep for zero or for millions reads well without them.
+ */
+function forms(locale: string): string[] {
+  const rules = new Intl.PluralRules(locale);
+  const used = new Set(Array.from({ length: 1000 }, (_, i) => rules.select(i + 1)));
+  return [...used].filter((form) => form !== "other");
+}
+
+/** The texts that vary with a count, and lack one of the forms their language needs. */
+function incomplete(locale: string, catalog: Map<string, string>): string[] {
+  const needed = forms(locale);
+  const lacking = (parts: MessageFormatElement[]): boolean =>
+    parts.some((part) => {
+      if (part.type === TYPE.tag) return lacking(part.children);
+      if (part.type !== TYPE.plural && part.type !== TYPE.select) return false;
+      const given = Object.keys(part.options);
+      // A text whose words do not change with the count only has `other`.
+      const varies = part.type === TYPE.plural && given.some((g) => g !== "other" && !g.startsWith("="));
+      return (
+        (varies && needed.some((form) => !given.includes(form))) ||
+        Object.values(part.options).some((option) => lacking(option.value))
+      );
+    });
+  return [...catalog].filter(([, text]) => lacking(parse(text))).map(([key]) => key);
+}
+
+describe("counts", () => {
+  for (const locale of locales) {
+    it(`have every form ${locale} needs`, () => {
+      for (const app of ["", "mobile", "extension", "demo"])
+        expect(incomplete(locale, flatten(load(locale, app))), app || "web").toEqual([]);
+    });
+  }
+});
+
 for (const app of ["mobile", "extension", "demo"]) {
   describe(`${app} catalogs`, () => {
     const reference = flatten(load("en", app));

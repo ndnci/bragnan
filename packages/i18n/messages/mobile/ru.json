@@ -86,7 +86,7 @@
     "export": "Сохранить как CSV-файл",
     "nothing": "Ничего не найдено.",
     "nothingThere": "Здесь ничего нет.",
-    "rows": "{count, plural, one {# строка} other {# строк}}",
+    "rows": "{count, plural, one {# строка} few {# строки} many {# строк} other {# строк}}",
     "previous": "Предыдущая страница",
     "next": "Следующая страница",
     "total": "Итого",
