@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { FixedIds } from "./ids";
 
 // The same commit must give the same pictures, whatever the day and however long each step took.
 // The browser's clock is fixed, and the dates the server sends are moved onto that moment: dates
@@ -57,15 +58,22 @@ export function fixedDates(data: unknown[]) {
   };
 }
 
-/** From now on, the page runs at BROWSER_NOW and receives the API's dates moved by `map`. */
-export async function showFixedTime(page: Page, map: (s: string) => string) {
+/**
+ * From now on, the page runs at BROWSER_NOW and receives the API's dates moved by `map` and the
+ * fixed ids; what it asks for goes to the server with the ids it knows.
+ */
+export async function showFixed(page: Page, map: (s: string) => string, ids: FixedIds) {
   await page.clock.setFixedTime(BROWSER_NOW);
   await page.route("**/api/v1/**", async (route) => {
     const request = route.request();
-    if (request.method() !== "GET" || request.resourceType() === "eventsource") return route.fallback();
+    const url = ids.real(request.url());
+    if (request.method() !== "GET" || request.resourceType() === "eventsource") {
+      const sent = request.postData();
+      return route.fallback({ url, ...(sent === null ? {} : { postData: ids.real(sent) }) });
+    }
     let response;
     try {
-      response = await route.fetch();
+      response = await route.fetch({ url });
     } catch {
       // The page reloaded meanwhile: nobody waits for this answer any more.
       return route.abort().catch(() => {});
@@ -76,6 +84,10 @@ export async function showFixedTime(page: Page, map: (s: string) => string) {
       return route.fulfill({ response });
     delete headers["content-length"];
     delete headers["content-encoding"];
-    return route.fulfill({ response, headers, json: rewrite(JSON.parse(body), map) });
+    return route.fulfill({
+      response,
+      headers,
+      json: rewrite(JSON.parse(body), (s) => ids.shown(map(s))),
+    });
   });
 }

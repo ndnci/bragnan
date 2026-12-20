@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 // `make screenshots` (scripts/screenshots.sh), which starts a fresh demo instance.
 export default defineConfig({
   testDir: "./screenshots",
+  testMatch: "*.spec.ts",
   fullyParallel: false,
   workers: 1,
   retries: 0,
