@@ -4647,7 +4647,8 @@
     "loading": "Demo wird geladen",
     "failed": "Die Demo wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen.",
     "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen.",
-    "hide": "Hinweis ausblenden",
+    "hide": "Hinweis verkleinern",
+    "show": "Dies ist eine Demo: Hinweis öffnen",
     "current": "aktiv"
   },
   "agentImports": {

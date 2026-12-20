@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore Démo Installer
+// Sample text in other languages, on purpose. cspell:ignore Démo Installer Lisbonne
 // The static demo, as published: what a visitor sees first. Runs without a server (ADR-0047).
 import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
@@ -214,24 +214,130 @@ for (const locale of LOCALES) {
   });
 }
 
-test("on a phone the card is centred, just above the composer", async ({ page }) => {
+/** The note, whichever form it has. */
+const note = (page: Page) => page.locator(".demo-note");
+const pill = (page: Page) => page.locator(".demo-pill");
+
+test("on a phone the note starts small, and opens centred, just above the composer", async ({ page }) => {
   for (const size of [
     { width: 390, height: 844 },
     { width: 820, height: 1180 },
   ]) {
     await page.setViewportSize(size);
     await visit(page, "fr");
-    const card = (await page.locator(".demo-note").boundingBox())!;
     const composer = (await page.locator('[data-guide="composer"]').boundingBox())!;
+    const greeting = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    if (size.width <= 640) {
+      await expect(note(page)).toHaveCount(0);
+      // Small, it covers neither the greeting nor the composer.
+      const button = (await pill(page).boundingBox())!;
+      expect(button.y).toBeGreaterThanOrEqual(greeting.y + greeting.height);
+      expect(button.y + button.height).toBeLessThanOrEqual(composer.y);
+      await pill(page).click();
+    }
+    const card = (await note(page).boundingBox())!;
     expect(Math.abs(card.x + card.width / 2 - (composer.x + composer.width / 2))).toBeLessThan(2);
     const gap = composer.y - (card.y + card.height);
     expect(gap).toBeGreaterThanOrEqual(8);
     expect(gap).toBeLessThanOrEqual(20);
     // The greeting stays readable above it.
-    const greeting = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
-    expect(greeting.y + greeting.height).toBeLessThanOrEqual(card.y);
+    await expect
+      .poll(async () => {
+        const g = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+        return g.y + g.height;
+      })
+      .toBeLessThanOrEqual(card.y);
+    await page.evaluate(() => sessionStorage.removeItem("bragnan-demo-note"));
   }
 });
+
+test("the note is made small and opened again, by mouse and by keyboard, and stays so", async ({ page }) => {
+  const { demo } = texts("en");
+  await visit(page);
+  await note(page).getByRole("button", { name: demo.hide }).click();
+  await expect(note(page)).toHaveCount(0);
+  const button = page.getByRole("button", { name: demo.show });
+  await expect(button).toBeFocused();
+  // It says what it is.
+  await button.hover();
+  await expect(page.getByRole("tooltip")).toHaveText(demo.show!);
+  // Kept while the tab is open.
+  await page.reload();
+  await expect(button).toBeVisible();
+  await expect(note(page)).toHaveCount(0);
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(note(page)).toBeVisible();
+  await expect(note(page).getByRole("button", { name: demo.hide })).toBeFocused();
+  await page.reload();
+  await expect(note(page)).toBeVisible();
+});
+
+test("inside another page, the note starts small", async ({ page }) => {
+  // A page of this computer too: the browser keeps public sites from showing a local address.
+  await page.goto("./demo-data.json");
+  await page.evaluate(() => {
+    const frame = document.createElement("iframe");
+    frame.src = new URL("./", location.href).href;
+    frame.style.cssText = "width: 1200px; height: 800px";
+    document.body.replaceChildren(frame);
+  });
+  const frame = page.frameLocator("iframe");
+  await expect(frame.locator(".demo-pill")).toBeVisible();
+  await expect(frame.locator(".demo-note")).toHaveCount(0);
+  await frame.locator(".demo-pill").click();
+  await expect(frame.locator(".demo-note")).toBeVisible();
+});
+
+test("the small note's halo moves, unless less motion is asked for", async ({ browser }) => {
+  for (const [reducedMotion, name] of [
+    ["no-preference", "demo-halo"],
+    ["reduce", "none"],
+  ] as const) {
+    const context = await browser.newContext({ reducedMotion });
+    const page = await context.newPage();
+    await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-note", "small"));
+    await visit(page);
+    expect(await pill(page).evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe(name);
+    await context.close();
+  }
+});
+
+/** What the demo's account holds, in a language: every text of its catalog, by its place in it. */
+function fiction(locale: string) {
+  const all = new Map<string, string>();
+  const read = (value: unknown, at: string) => {
+    if (typeof value === "string") all.set(at, value);
+    else for (const [k, v] of Object.entries(value as object)) read(v, `${at}.${k}`);
+  };
+  read(JSON.parse(readFileSync(join(CATALOGS, "demo", `${locale}.json`), "utf8")), "");
+  return all;
+}
+
+for (const locale of LOCALES.filter((l) => l !== "en")) {
+  test(`what the account holds is in the language shown: ${locale}`, async ({ page }) => {
+    const english = fiction("en");
+    const here = fiction(locale);
+    await visit(page, locale);
+    const left = async (place: string) => {
+      const shown = await page.locator("body").innerText();
+      // As words of their own: "Lisbonne" is not "Lisbon".
+      const said = (text: string) =>
+        new RegExp(`(?<!\\p{L})${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u").test(shown);
+      const still = [...english].filter(([at, text]) => here.get(at) !== text && said(text));
+      expect(still, `${place} in ${locale}`).toEqual([]);
+      return shown;
+    };
+    await left("home");
+    await openPlace(page, "memory");
+    await expect(page.getByText(here.get(".memories.cats")!).first()).toBeVisible();
+    await left("memory");
+    await page.keyboard.press("Escape");
+    await openPlace(page, "tasks");
+    await expect(page.getByText(here.get(".tasks.quotes")!).first()).toBeVisible();
+    await left("tasks");
+  });
+}
 
 /** What breaks a page: an error React could not show past. */
 function crashesOf(page: Page) {

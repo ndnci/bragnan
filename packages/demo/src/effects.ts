@@ -350,13 +350,13 @@ export const EFFECTS: Record<string, Effect> = {
     return { queued: false, source };
   },
   "POST /api/v1/memory/search": (s, w) => {
-    // Every word asked, in any order: enough to find what the demo remembers.
+    // Every word asked, in any order, in the language of the page: enough to find what the demo remembers.
     const words = text(w.input.query).toLowerCase().split(/\s+/).filter(Boolean);
     const seen = new Set<unknown>();
     const hits: Item[] = [];
     for (const k of s.keysOf(`${V1}/memory/items`)) {
       for (const m of items(s.entries.get(k)?.body)) {
-        const content = text(m.content);
+        const content = s.shown(text(m.content));
         if (seen.has(m.id) || !words.every((x) => content.toLowerCase().includes(x))) continue;
         seen.add(m.id);
         hits.push({

@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Trip to Lisbon",
+    "garden": "Garden renovation",
+    "house": "House repairs",
+    "portuguese": "Learning Portuguese",
+    "club": "Reading club",
+    "birthday": "Nora's birthday"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lisbon, day by day",
+      "text": "Monday: the old town on foot. Tuesday: the river and the tower. Wednesday: the palace in the hills, by train. Thursday: markets, then dinner with Sam."
+    },
+    "garden": {
+      "title": "Garden plan",
+      "text": "The terrace first, in stone. Then three raised beds along the south wall, and a hedge of native plants between the garden and the lane."
+    },
+    "roof": {
+      "title": "Three quotes for the roof",
+      "text": "The first is the cheapest but leaves the gutters out. The second includes them. The third can only start in autumn."
+    },
+    "words": {
+      "title": "Words for the trip",
+      "text": "Greetings, numbers, ordering at a café, asking the way, buying a train ticket."
+    },
+    "books": {
+      "title": "Books of the season",
+      "text": "A short novel set by the sea, an essay on walking, and the letters Nora suggested."
+    }
+  },
+  "memories": {
+    "trains": "Prefers trains to planes for trips under eight hours",
+    "cats": "Allergic to cats",
+    "answers": "Likes short answers, with the reason behind them",
+    "dates": "Travelling to Lisbon from 12 to 16 May, with Sam",
+    "hotel": "Hotel near Alfama, booked and paid",
+    "museum": "Wants to see the tile museum on the first afternoon",
+    "tickets": "Sam keeps the train tickets",
+    "sun": "The vegetable beds get sun from 10 am to 4 pm",
+    "budget": "Budget for the garden: 3,000 euros, most of it for the terrace",
+    "plants": "Wants native plants that need little water, from Riverside Nursery",
+    "tools": "Leo lends his tools and helps with the terrace",
+    "tap": "Tom comes back for the kitchen tap, mornings only",
+    "deadline": "The roof must be done before October",
+    "roofer": "Leo had his roof redone last year and was happy with it",
+    "lesson": "Lesson with Grace every Wednesday at 18:30",
+    "reason": "Learns Portuguese for the trip to Lisbon",
+    "loans": "Grace lends books from the Old Town Library",
+    "club": "The club meets at the Old Town Library on the first Thursday",
+    "choice": "Nora chose the next book",
+    "dinner": "Nora's birthday dinner is at home, on the terrace if it is done",
+    "cake": "Sam brings the cake",
+    "lemon": "Nora would like a small lemon tree"
+  },
+  "things": {
+    "lisbon": "Lisbon",
+    "alfama": "Alfama",
+    "museum": "Tile museum",
+    "tickets": "Train tickets",
+    "terrace": "Terrace",
+    "beds": "Vegetable beds",
+    "budget": "Garden budget",
+    "nursery": "Riverside Nursery",
+    "kitchen": "Kitchen",
+    "roof": "Roof",
+    "lesson": "Wednesday lesson",
+    "portuguese": "Portuguese",
+    "library": "Old Town Library",
+    "evening": "Club evening",
+    "book": "Next book",
+    "dinner": "Birthday dinner"
+  },
+  "relationships": {
+    "teacher": "Portuguese teacher",
+    "plumber": "plumber"
+  },
+  "tasks": {
+    "plan": "Draft the garden plan",
+    "train": "Book the train to Lisbon",
+    "passport": "Renew the passport",
+    "quotes": "Compare three quotes for the roof",
+    "plumber": "Call the plumber back",
+    "receipts": "Sort last year's receipts",
+    "seeds": "Order seeds for spring",
+    "bill": "Pay the electricity bill"
+  },
+  "vault": {
+    "card": "Shopping card"
+  }
+}

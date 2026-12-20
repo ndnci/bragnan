@@ -1,6 +1,7 @@
 // The past of the demo's account with history: fictional topics, people, documents and memories that
 // speak of each other, so that the home screen and the memory map look lived in. About forty
-// things: enough to show how they connect, few enough to read.
+// things: enough to show how they connect, few enough to read. The demo shows it in the visitor's
+// language: each text is also in packages/i18n/messages/demo (fiction.test.ts checks).
 
 type Kind = "person" | "project" | "topic" | "organization" | "place" | "event" | "thing";
 type About = [name: string, kind: Kind];
@@ -39,7 +40,7 @@ export const TOPICS: Topic[] = [
     kind: "topic",
     note: {
       title: "Lisbon, day by day",
-      text: "# Lisbon, day by day\n\nMonday: the old town on foot. Tuesday: the river and the tower. Wednesday: the palace in the hills, by train. Thursday: markets, then dinner with Sam.",
+      text: "Monday: the old town on foot. Tuesday: the river and the tower. Wednesday: the palace in the hills, by train. Thursday: markets, then dinner with Sam.",
     },
     memories: [
       ["Travelling to Lisbon from 12 to 16 May, with Sam", LISBON, SAM],
@@ -53,7 +54,7 @@ export const TOPICS: Topic[] = [
     kind: "project",
     note: {
       title: "Garden plan",
-      text: "# Garden plan\n\nThe terrace first, in stone. Then three raised beds along the south wall, and a hedge of native plants between the garden and the lane.",
+      text: "The terrace first, in stone. Then three raised beds along the south wall, and a hedge of native plants between the garden and the lane.",
     },
     memories: [
       ["The vegetable beds get sun from 10 am to 4 pm", BEDS],
@@ -67,7 +68,7 @@ export const TOPICS: Topic[] = [
     kind: "project",
     note: {
       title: "Three quotes for the roof",
-      text: "# Three quotes for the roof\n\nThe first is the cheapest but leaves the gutters out. The second includes them. The third can only start in autumn.",
+      text: "The first is the cheapest but leaves the gutters out. The second includes them. The third can only start in autumn.",
     },
     memories: [
       ["Tom comes back for the kitchen tap, mornings only", TOM, ["Kitchen", "place"]],
@@ -80,7 +81,7 @@ export const TOPICS: Topic[] = [
     kind: "topic",
     note: {
       title: "Words for the trip",
-      text: "# Words for the trip\n\nGreetings, numbers, ordering at a café, asking the way, buying a train ticket.",
+      text: "Greetings, numbers, ordering at a café, asking the way, buying a train ticket.",
     },
     memories: [
       ["Lesson with Grace every Wednesday at 18:30", GRACE, ["Wednesday lesson", "event"]],
@@ -93,7 +94,7 @@ export const TOPICS: Topic[] = [
     kind: "topic",
     note: {
       title: "Books of the season",
-      text: "# Books of the season\n\nA short novel set by the sea, an essay on walking, and the letters Nora suggested.",
+      text: "A short novel set by the sea, an essay on walking, and the letters Nora suggested.",
     },
     memories: [
       ["The club meets at the Old Town Library on the first Thursday", LIBRARY, ["Club evening", "event"]],
@@ -122,3 +123,17 @@ export const ABOUT_ME = [
   "Allergic to cats",
   "Likes short answers, with the reason behind them",
 ];
+
+/** The tasks: title, status, priority, and the days until each is due. */
+export const TASKS: [string, string, number, number | null][] = [
+  ["Draft the garden plan", "in_progress", 3, 2],
+  ["Book the train to Lisbon", "todo", 2, 5],
+  ["Renew the passport", "todo", 4, 9],
+  ["Compare three quotes for the roof", "todo", 2, 12],
+  ["Call the plumber back", "todo", 1, 1],
+  ["Sort last year's receipts", "in_progress", 1, null],
+  ["Order seeds for spring", "done", 0, -3],
+  ["Pay the electricity bill", "done", 2, -1],
+];
+
+export const CARD = "Shopping card";

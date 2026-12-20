@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Viaggio a Lisbona",
+    "garden": "Ristrutturazione del giardino",
+    "house": "Riparazioni domestiche",
+    "portuguese": "Imparare il portoghese",
+    "club": "Club di lettura",
+    "birthday": "Compleanno di Nora"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lisbona, giorno per giorno",
+      "text": "Lunedì: il centro storico a piedi. Martedì: il fiume e la torre. Mercoledì: il palazzo sulle colline, in treno. Giovedì: mercati, poi cena con Sam."
+    },
+    "garden": {
+      "title": "Piano del giardino",
+      "text": "Prima la terrazza, in pietra. Poi tre aiuole rialzate lungo il muro sud, e una siepe di piante autoctone tra il giardino e il vicolo."
+    },
+    "roof": {
+      "title": "Tre preventivi per il tetto",
+      "text": "Il primo è il più economico ma non include le grondaie. Il secondo le include. Il terzo può iniziare solo in autunno."
+    },
+    "words": {
+      "title": "Parole per il viaggio",
+      "text": "Saluti, numeri, ordinare al bar, chiedere indicazioni, comprare un biglietto del treno."
+    },
+    "books": {
+      "title": "Libri della stagione",
+      "text": "Un breve romanzo ambientato in riva al mare, un saggio sul camminare e le lettere suggerite da Nora."
+    }
+  },
+  "memories": {
+    "trains": "Preferisce i treni agli aerei per viaggi sotto le otto ore",
+    "cats": "Allergico ai gatti",
+    "answers": "Gli piacciono le risposte brevi, con la motivazione",
+    "dates": "In viaggio a Lisbona dal 12 al 16 maggio, con Sam",
+    "hotel": "Hotel vicino all'Alfama, prenotato e pagato",
+    "museum": "Vuole vedere il museo delle piastrelle il primo pomeriggio",
+    "tickets": "Sam tiene i biglietti del treno",
+    "sun": "Le aiuole dell'orto prendono sole dalle 10 alle 16",
+    "budget": "Budget per il giardino: 3.000 euro, la maggior parte per la terrazza",
+    "plants": "Vuole piante autoctone che richiedono poca acqua, dal Riverside Nursery",
+    "tools": "Leo presta i suoi attrezzi e aiuta con la terrazza",
+    "tap": "Tom torna per il rubinetto della cucina, solo la mattina",
+    "deadline": "Il tetto deve essere finito prima di ottobre",
+    "roofer": "Leo ha rifatto il tetto l'anno scorso ed è stato soddisfatto",
+    "lesson": "Lezione con Grace ogni mercoledì alle 18:30",
+    "reason": "Impara il portoghese per il viaggio a Lisbona",
+    "loans": "Grace presta libri dalla Biblioteca del Centro Storico",
+    "club": "Il club si riunisce alla Biblioteca del Centro Storico il primo giovedì",
+    "choice": "Nora ha scelto il prossimo libro",
+    "dinner": "La cena di compleanno di Nora è a casa, sulla terrazza se è pronta",
+    "cake": "Sam porta la torta",
+    "lemon": "A Nora piacerebbe un piccolo albero di limoni"
+  },
+  "things": {
+    "lisbon": "Lisbona",
+    "alfama": "Alfama",
+    "museum": "Museo delle piastrelle",
+    "tickets": "Biglietti del treno",
+    "terrace": "Terrazza",
+    "beds": "Aiuole dell'orto",
+    "budget": "Budget del giardino",
+    "nursery": "Riverside Nursery",
+    "kitchen": "Cucina",
+    "roof": "Tetto",
+    "lesson": "Lezione del mercoledì",
+    "portuguese": "Portoghese",
+    "library": "Biblioteca del Centro Storico",
+    "evening": "Serata al club",
+    "book": "Prossimo libro",
+    "dinner": "Cena di compleanno"
+  },
+  "relationships": {
+    "teacher": "Insegnante di portoghese",
+    "plumber": "idraulico"
+  },
+  "tasks": {
+    "plan": "Preparare il progetto del giardino",
+    "train": "Prenotare il treno per Lisbona",
+    "passport": "Rinnovare il passaporto",
+    "quotes": "Confrontare tre preventivi per il tetto",
+    "plumber": "Richiamare l'idraulico",
+    "receipts": "Ordinare le ricevute dell'anno scorso",
+    "seeds": "Ordinare i semi per la primavera",
+    "bill": "Pagare la bolletta della luce"
+  },
+  "vault": {
+    "card": "Carta per la spesa"
+  }
+}

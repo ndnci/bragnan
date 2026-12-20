@@ -6,6 +6,7 @@
 
 import { Center, Loader, Text } from "@mantine/core";
 import { notifications, notificationsStore } from "@mantine/notifications";
+import { useQueryClient } from "@tanstack/react-query";
 import { install, isDemoData, type AccountName, type ApiDocument, type DemoData } from "@bragnan/demo";
 import { direction, isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
 import {
@@ -18,7 +19,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
 import { DemoBanner } from "./DemoBanner";
-import { inLanguage, replyInLanguage, stepInLanguage, type DemoTexts } from "./requests";
+import { inLanguage, translator, type DemoTexts, type Fiction } from "./requests";
 
 const LOCALE = "bragnan-demo-locale";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -29,6 +30,13 @@ type Said = {
   errors: { demo: string };
   common: { close: string };
 };
+
+/** What the fictional account holds, in one language (packages/i18n/messages/demo). */
+async function fictionOf(locale: Locale): Promise<Fiction> {
+  // Only the demo's build holds these texts: a real instance never asks for them.
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO !== "1") throw new Error("not the demo");
+  return (await import(`@bragnan/i18n/messages/demo/${locale}.json`)).default as Fiction;
+}
 
 type Loaded = { data: DemoData; account: AccountName };
 
@@ -69,15 +77,31 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   // What the demo says, in the language shown (read when it answers).
   const source = english as unknown as Said;
   const said = useRef(source);
+  const shown = useRef((text: string) => text);
+  const queries = useQueryClient();
 
-  const choose = useCallback(async (locale: Locale) => {
-    window.sessionStorage.setItem(LOCALE, locale);
-    const [messages] = await Promise.all([messagesOf(locale), missingFormats(locale)]);
-    document.documentElement.lang = locale;
-    document.documentElement.dir = direction(locale);
-    said.current = messages as unknown as Said;
-    setIntl({ locale, messages });
-  }, []);
+  const choose = useCallback(
+    async (locale: Locale) => {
+      window.sessionStorage.setItem(LOCALE, locale);
+      const [messages, told, recorded] = await Promise.all([
+        messagesOf(locale),
+        fictionOf(locale),
+        fictionOf("en"),
+        missingFormats(locale),
+      ]);
+      document.documentElement.lang = locale;
+      document.documentElement.dir = direction(locale);
+      said.current = messages as unknown as Said;
+      shown.current = translator(
+        { demo: source.demo, fiction: recorded },
+        { demo: said.current.demo, fiction: told },
+      );
+      setIntl({ locale, messages });
+      // What was read before is in the other language.
+      void queries.invalidateQueries();
+    },
+    [queries, source],
+  );
 
   useEffect(() => {
     let off: (() => void) | undefined;
@@ -92,8 +116,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           contract: document,
           unknownReply: () => said.current.demo.unknownReply,
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
-          translatedReply: (content) => replyInLanguage(content, source.demo, said.current.demo),
-          translatedStep: (step) => stepInLanguage(step, source.demo, said.current.demo),
+          shown: (text) => shown.current(text),
         });
         // A language chosen in Settings applies at once (a real instance reloads the page).
         off = api.on((e) => {

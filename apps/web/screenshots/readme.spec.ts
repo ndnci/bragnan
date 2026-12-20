@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
-import { offlineReply, type DemoTexts } from "../src/components/demo/requests";
-import { ABOUT_ME, PEOPLE, TOPICS } from "./history";
+import { documentText, offlineReply, type DemoTexts } from "../src/components/demo/requests";
+import { ABOUT_ME, CARD, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
 import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
 import { fixedDates, showFixed } from "./time";
@@ -156,17 +156,7 @@ test("a fresh instance with fictional data", async () => {
 
   const today = new Date();
   const day = (offset: number) => new Date(today.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
-  const tasks: [string, string, number, number | null][] = [
-    ["Draft the garden plan", "in_progress", 3, 2],
-    ["Book the train to Lisbon", "todo", 2, 5],
-    ["Renew the passport", "todo", 4, 9],
-    ["Compare three quotes for the roof", "todo", 2, 12],
-    ["Call the plumber back", "todo", 1, 1],
-    ["Sort last year's receipts", "in_progress", 1, null],
-    ["Order seeds for spring", "done", 0, -3],
-    ["Pay the electricity bill", "done", 2, -1],
-  ];
-  for (const [title, status, priority, due] of tasks) {
+  for (const [title, status, priority, due] of TASKS) {
     const task = { title, status, priority, due: due === null ? null : day(due) };
     const { id } = (await api("POST", "/tasks", task)) as { id: string };
     taskIds.set(title, id);
@@ -176,7 +166,12 @@ test("a fresh instance with fictional data", async () => {
   for (const content of ABOUT_ME) await api("POST", "/memory/items", { content });
   for (const { title, kind, note, memories } of TOPICS) {
     const topic = (await api("POST", "/memory/contexts", { title, kind })) as { id: string };
-    if (note) await api("POST", "/memory/sources/note", { ...note, context_id: topic.id });
+    if (note)
+      await api("POST", "/memory/sources/note", {
+        title: note.title,
+        text: documentText(note),
+        context_id: topic.id,
+      });
     for (const [content, ...about] of memories) {
       await api("POST", "/memory/items", {
         content,
@@ -193,7 +188,7 @@ test("a fresh instance with fictional data", async () => {
   // A card (the payment networks' test number), a purchase rule and the card's limits.
   const card = (await api("POST", "/vault/items", {
     kind: "card",
-    name: "Shopping card",
+    name: CARD,
     fields: { number: "4111 1111 1111 1111", expiry: "12/30", cvc: "123", holder: "Demo User" },
   })) as { id: string };
   await api("POST", "/vault/purchase-rules", {

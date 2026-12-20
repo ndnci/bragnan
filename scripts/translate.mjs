@@ -14,6 +14,7 @@ const CATALOGS = {
   web: "packages/i18n/messages",
   mobile: "packages/i18n/messages/mobile",
   extension: "packages/i18n/messages/extension",
+  demo: "packages/i18n/messages/demo",
   server: "crates/notify/messages",
 };
 const KEY = "OPENROUTER_TRANSLATION_API_KEY";

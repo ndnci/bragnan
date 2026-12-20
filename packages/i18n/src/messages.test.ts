@@ -36,7 +36,7 @@ function needs(message: string): string[] {
 }
 
 // A broken message only shows in the browser console, and its key is displayed instead of the text.
-for (const app of ["", "mobile", "extension"]) {
+for (const app of ["", "mobile", "extension", "demo"]) {
   describe(`${app || "web"} messages`, () => {
     const english = new Map(load(app, "en"));
     for (const locale of locales) {

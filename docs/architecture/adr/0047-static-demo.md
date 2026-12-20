@@ -54,8 +54,15 @@ unchanged if something in the browser answers those requests.
   requests would race it. Replacing `fetch` before the app renders has neither problem.
 - **What the visitor sees.** A banner says the data is fictional and changes are lost, switches
   between the two accounts (a reload, kept for the tab), suggests the recorded requests (they fill
-  the composer) and links to the installation guide. The demo opens in the browser's language;
-  choosing another in Settings applies at once.
+  the composer) and links to the installation guide. Its close button makes it a round button that
+  opens it again; it starts that way in a frame of another site, whose page already says what the
+  demo is, and on a small screen. The demo opens in the browser's language; choosing another in
+  Settings applies at once.
+- **Every language.** The recording is in English. The texts of the fictional account are catalogs of
+  their own (`packages/i18n/messages/demo`), loaded only by the demo, and every answer is shown
+  through them: a text of the account, or one quoted in a sentence, is replaced by its translation,
+  and the search looks in the words shown. A unit test keeps the English catalog word for word
+  equal to what the recorder creates (`apps/web/screenshots/history.ts`). People keep their names.
 - **Where it lives.** The recording is published with the screenshots: `publish.py` stores
   `demo-data.json` on the `screenshots` branch (`current/` for main, the PR preview for a branch of
   this repository, never a fork's) after checking its shape and size. The Docs workflow builds the
@@ -73,7 +80,8 @@ unchanged if something in the browser answers those requests.
   open (a file's preview, a draft's details) show the interface's usual "not found".
 - Requests are recorded in English. The card offers them in the page's language, and the offline
   model's reply is shown in it too (`apps/web/src/components/demo/requests.ts`, the `demo.requests`
-  texts); a request the texts do not know stays in English, as do the fictional tasks and memories.
+  texts). A text the recorder adds without its catalog entry would stay in English: the unit test
+  and the demo's tests in every language catch it.
 - The demo's build carries the OpenAPI document (about 100 KB compressed), loaded with the recording.
 - A subdomain of its own (`demo.<domain>`) would need a second Pages site that receives the same
   build; `/demo/` comes first.

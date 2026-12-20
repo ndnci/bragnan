@@ -82,10 +82,8 @@ export interface DemoOptions {
   unknownReply: () => string;
   /** The recorded request that a text stands for (its translation, say), if any. */
   recordedRequest?: (text: string) => string | undefined;
-  /** A recorded reply in the page's language, when it has one. */
-  translatedReply?: (content: string) => string | undefined;
-  /** A step of a recorded plan in the page's language. */
-  translatedStep?: (step: Item) => Item;
+  /** A recorded text in the page's language; a text the demo does not know stays as it is. */
+  shown?: (text: string) => string;
   now?: number;
   uuid?: () => string;
 }
@@ -110,7 +108,8 @@ export class DemoApi {
     this.now = () => options.now ?? Date.now();
     this.uuid = options.uuid ?? (() => crypto.randomUUID());
     this.contract = new Contract(options.contract);
-    this.state = new State(this.contract, () => new Date(this.now()).toISOString(), this.uuid);
+    const shown = options.shown ?? ((text: string) => text);
+    this.state = new State(this.contract, () => new Date(this.now()).toISOString(), this.uuid, shown);
     this.entries = this.state.entries;
     for (const [k, r] of Object.entries(account.responses)) {
       const isJson = r.type.endsWith("json");
@@ -176,7 +175,7 @@ export class DemoApi {
     if (typeof entry.body === "string") {
       return new Response(entry.body, { status: entry.status, headers: { "content-type": entry.type } });
     }
-    return new Response(JSON.stringify(entry.body), {
+    return new Response(JSON.stringify(this.inWords(entry.body)), {
       status: entry.status,
       headers: { "content-type": entry.type },
     });
@@ -186,6 +185,7 @@ export class DemoApi {
   private searched(url: URL): Entry | undefined {
     const words = (url.searchParams.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
     if (words.length === 0) return undefined;
+    // By the words on screen, in the page's language.
     const unasked = new URL(url);
     unasked.searchParams.delete("q");
     const size = (e: Entry | undefined) => JSON.stringify(e?.body ?? null).length;
@@ -202,7 +202,7 @@ export class DemoApi {
         const said = Object.values(v)
           .flat()
           .filter((x): x is string => typeof x === "string");
-        const all = said.join(" ").toLowerCase();
+        const all = said.map(this.state.shown).join(" ").toLowerCase();
         return words.every((w) => all.includes(w));
       });
     const body = Array.isArray(entry.body)
@@ -271,9 +271,9 @@ export class DemoApi {
   stream(url: URL): string | null {
     const id = STREAM.exec(url.pathname)?.[1];
     if (!id) return null;
-    return (
-      this.streams.get(id) ?? (this.entries.get(`GET ${url.pathname}`)?.body as string | undefined) ?? null
-    );
+    const events =
+      this.streams.get(id) ?? (this.entries.get(`GET ${url.pathname}`)?.body as string | undefined);
+    return events === undefined ? null : this.translated(events);
   }
 
   /**
@@ -292,7 +292,7 @@ export class DemoApi {
     if (path === "/api/v1/me" && typeof input.locale === "string") {
       this.emit({ kind: "locale", locale: input.locale });
     }
-    return json(op.status, op.answer ? answer : undefined);
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
   /** The page says it: a button that does nothing looks broken. */
@@ -337,7 +337,7 @@ export class DemoApi {
       const created = parse(recorded.created) as { run?: Item; message?: Item };
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
-      if (created.run?.id) this.streams.set(String(created.run.id), this.translated(recorded.events));
+      if (created.run?.id) this.streams.set(String(created.run.id), recorded.events);
       if (created.run) this.keep({ ...created.run, question: text });
       return json(201, created);
     }
@@ -372,24 +372,23 @@ export class DemoApi {
     return json(201, created);
   }
 
-  /** A recorded stream with its replies and its plans in the page's language. */
+  /** What the recording says, in the page's language. */
+  private inWords(value: unknown): unknown {
+    if (!this.options.shown) return value;
+    if (typeof value === "string") return this.options.shown(value);
+    if (Array.isArray(value)) return value.map((v) => this.inWords(v));
+    if (isItem(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, this.inWords(v)]));
+    return value;
+  }
+
+  /** A recorded stream in the page's language. */
   private translated(events: string): string {
-    const { translatedReply: reply, translatedStep: step } = this.options;
-    const ours = (type: string, payload: Item): Item => {
-      if (type === "message.created" && typeof payload.content === "string")
-        return { ...payload, content: reply?.(payload.content) ?? payload.content };
-      if (type === "plan.updated" && Array.isArray(payload.steps) && step)
-        return { ...payload, steps: payload.steps.map((s) => (isItem(s) ? step(s) : s)) };
-      return payload;
-    };
+    if (!this.options.shown) return events;
     return blocks(events)
-      .map((b) => {
-        const event = parse(b.data) as { payload?: Item };
-        const data = event.payload
-          ? JSON.stringify({ ...event, payload: ours(b.type, event.payload) })
-          : b.data;
-        return `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${data}\n\n`;
-      })
+      .map(
+        (b) =>
+          `${b.id ? `id: ${b.id}\n` : ""}event: ${b.type}\ndata: ${JSON.stringify(this.inWords(parse(b.data)))}\n\n`,
+      )
       .join("");
   }
 

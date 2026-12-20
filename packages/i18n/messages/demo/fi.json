@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Matka Lissaboniin",
+    "garden": "Puutarhan remontti",
+    "house": "Kodin korjaukset",
+    "portuguese": "Portugalin opiskelu",
+    "club": "Lukupiiri",
+    "birthday": "Noran syntymäpäivä"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lissabon, päivä päivältä",
+      "text": "Maanantaina: vanha kaupunki jalan. Tiistaina: joki ja torni. Keskiviikkona: palatsi kukkuloilla, junalla. Torstaina: markkinat, sitten illallinen Samin kanssa."
+    },
+    "garden": {
+      "title": "Puutarhasuunnitelma",
+      "text": "Terassi ensin, kivestä. Sitten kolme korotettua istutuslaatikkoa eteläseinustalla ja alkuperäiskasvien pensasaita puutarhan ja kujanteen välissä."
+    },
+    "roof": {
+      "title": "Kolme tarjousta katolle",
+      "text": "Ensimmäinen on halvin mutta jättää kourut pois. Toinen sisältää ne. Kolmas voi aloittaa vasta syksyllä."
+    },
+    "words": {
+      "title": "Sanoja matkalle",
+      "text": "Tervehdyksiä, numeroita, tilaaminen kahvilassa, tien kysyminen, junalipun ostaminen."
+    },
+    "books": {
+      "title": "Vuodenajan kirjat",
+      "text": "Lyhyt romaani meren rannalla, esseitä kävelystä ja Noran ehdottamat kirjeet."
+    }
+  },
+  "memories": {
+    "trains": "Suosii junia lentokoneiden sijaan alle kahdeksan tunnin matkoilla",
+    "cats": "Allerginen kissoille",
+    "answers": "Pitää lyhyistä vastauksista, joiden taustalla on syy",
+    "dates": "Matkalla Lissaboniin 12.–16. toukokuuta, Samin kanssa",
+    "hotel": "Hotelli lähellä Alfamaa, varattu ja maksettu",
+    "museum": "Haluaa nähdä laattamuseon ensimmäisenä iltapäivänä",
+    "tickets": "Sam pitää junaliput",
+    "sun": "Kasvimaat saavat aurinkoa klo 10–16",
+    "budget": "Puutarhan budjetti: 3 000 euroa, suurin osa terassille",
+    "plants": "Haluaa alkuperäiskasveja, jotka tarvitsevat vähän vettä, Riverside-taimitarhalta",
+    "tools": "Leo lainaa työkalujaan ja auttaa terassin kanssa",
+    "tap": "Tom palaa keittiön hanan vuoksi, vain aamuisin",
+    "deadline": "Katto on tehtävä ennen lokakuuta",
+    "roofer": "Leo uusi kattonsa viime vuonna ja oli tyytyväinen",
+    "lesson": "Oppitunti Gracen kanssa joka keskiviikko klo 18.30",
+    "reason": "Opiskelee portugalia Lissabonin matkaa varten",
+    "loans": "Grace lainaa kirjoja Vanhan kaupungin kirjastosta",
+    "club": "Lukupiiri kokoontuu Vanhan kaupungin kirjastossa ensimmäisenä torstaina",
+    "choice": "Nora valitsi seuraavan kirjan",
+    "dinner": "Noran syntymäpäiväillallinen on kotona, terassilla jos se on valmis",
+    "cake": "Sam tuo kakun",
+    "lemon": "Nora haluaisi pienen sitruunapuun"
+  },
+  "things": {
+    "lisbon": "Lissabon",
+    "alfama": "Alfama",
+    "museum": "Laattamuseo",
+    "tickets": "Junaliput",
+    "terrace": "Terassi",
+    "beds": "Kasvimaat",
+    "budget": "Puutarhan budjetti",
+    "nursery": "Riverside-taimitarha",
+    "kitchen": "Keittiö",
+    "roof": "Katto",
+    "lesson": "Keskiviikon oppitunti",
+    "portuguese": "Portugalin kieli",
+    "library": "Vanhan kaupungin kirjasto",
+    "evening": "Klubi-ilta",
+    "book": "Seuraava kirja",
+    "dinner": "Syntymäpäiväillallinen"
+  },
+  "relationships": {
+    "teacher": "Portugalin opettaja",
+    "plumber": "putkimies"
+  },
+  "tasks": {
+    "plan": "Laadi puutarhasuunnitelma",
+    "train": "Varaa juna Lissaboniin",
+    "passport": "Uusi passi",
+    "quotes": "Vertaa kolmea tarjousta katolle",
+    "plumber": "Soita putkimiehelle takaisin",
+    "receipts": "Järjestele viime vuoden kuitit",
+    "seeds": "Tilaa siemeniä kevääksi",
+    "bill": "Maksa sähkölasku"
+  },
+  "vault": {
+    "card": "Ostoskortti"
+  }
+}

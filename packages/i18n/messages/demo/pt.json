@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Viagem a Lisboa",
+    "garden": "Renovação do jardim",
+    "house": "Reparações da casa",
+    "portuguese": "Aprender português",
+    "club": "Clube de leitura",
+    "birthday": "Aniversário da Nora"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lisboa, dia a dia",
+      "text": "Segunda-feira: o centro histórico a pé. Terça-feira: o rio e a torre. Quarta-feira: o palácio nas colinas, de comboio. Quinta-feira: mercados, depois jantar com o Sam."
+    },
+    "garden": {
+      "title": "Plano do jardim",
+      "text": "Primeiro o terraço, em pedra. Depois três canteiros elevados ao longo da parede sul, e uma sebe de plantas nativas entre o jardim e o caminho."
+    },
+    "roof": {
+      "title": "Três orçamentos para o telhado",
+      "text": "O primeiro é o mais barato, mas deixa de fora as calhas. O segundo inclui-as. O terceiro só pode começar no outono."
+    },
+    "words": {
+      "title": "Palavras para a viagem",
+      "text": "Saudações, números, pedir num café, perguntar o caminho, comprar um bilhete de comboio."
+    },
+    "books": {
+      "title": "Livros da estação",
+      "text": "Um romance curto passado à beira-mar, um ensaio sobre caminhar, e as cartas que a Nora sugeriu."
+    }
+  },
+  "memories": {
+    "trains": "Prefere comboios a aviões para viagens de menos de oito horas",
+    "cats": "Tem alergia a gatos",
+    "answers": "Gosta de respostas curtas, com a razão por trás delas",
+    "dates": "Viajar para Lisboa de 12 a 16 de maio, com o Sam",
+    "hotel": "Hotel perto de Alfama, reservado e pago",
+    "museum": "Quer ver o museu do azulejo na primeira tarde",
+    "tickets": "O Sam guarda os bilhetes de comboio",
+    "sun": "Os canteiros de legumes recebem sol das 10h às 16h",
+    "budget": "Orçamento para o jardim: 3.000 euros, a maior parte para o terraço",
+    "plants": "Quer plantas nativas que precisam de pouca água, do Viveiro Riverside",
+    "tools": "O Leo empresta as suas ferramentas e ajuda com o terraço",
+    "tap": "O Tom volta para a torneira da cozinha, só de manhã",
+    "deadline": "O telhado deve estar pronto antes de outubro",
+    "roofer": "O Leo mandou refazer o telhado no ano passado e ficou satisfeito",
+    "lesson": "Aula com a Grace todas as quartas-feiras às 18:30",
+    "reason": "Aprende português para a viagem a Lisboa",
+    "loans": "A Grace empresta livros da Biblioteca do Centro Histórico",
+    "club": "O clube reúne-se na Biblioteca do Centro Histórico na primeira quinta-feira",
+    "choice": "A Nora escolheu o próximo livro",
+    "dinner": "O jantar de aniversário da Nora é em casa, no terraço se estiver pronto",
+    "cake": "O Sam traz o bolo",
+    "lemon": "A Nora gostaria de um pequeno limoeiro"
+  },
+  "things": {
+    "lisbon": "Lisboa",
+    "alfama": "Alfama",
+    "museum": "Museu do Azulejo",
+    "tickets": "Bilhetes de comboio",
+    "terrace": "Terraço",
+    "beds": "Canteiros de legumes",
+    "budget": "Orçamento do jardim",
+    "nursery": "Viveiro Riverside",
+    "kitchen": "Cozinha",
+    "roof": "Telhado",
+    "lesson": "Aula de quarta-feira",
+    "portuguese": "Português",
+    "library": "Biblioteca do Centro Histórico",
+    "evening": "Noite do clube",
+    "book": "Próximo livro",
+    "dinner": "Jantar de aniversário"
+  },
+  "relationships": {
+    "teacher": "Professora de português",
+    "plumber": "canalizador"
+  },
+  "tasks": {
+    "plan": "Elaborar o plano do jardim",
+    "train": "Reservar o comboio para Lisboa",
+    "passport": "Renovar o passaporte",
+    "quotes": "Comparar três orçamentos para o telhado",
+    "plumber": "Ligar novamente ao canalizador",
+    "receipts": "Organizar os recibos do ano passado",
+    "seeds": "Encomendar sementes para a primavera",
+    "bill": "Pagar a conta de eletricidade"
+  },
+  "vault": {
+    "card": "Cartão de compras"
+  }
+}

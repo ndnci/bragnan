@@ -4647,7 +4647,8 @@
     "loading": "Demo yükleniyor",
     "failed": "Demo yüklenemedi. Tekrar denemek için sayfayı yenileyin.",
     "unknownReply": "Bu demodur: yalnızca “Sormayı dene” altındaki isteklere yanıt verir. Her şeyi sormak için Bragnan'ı kendi sunucunuza kurun.",
-    "hide": "Bu notu gizle",
+    "hide": "Bu notu küçült",
+    "show": "Bu bir demo: notu aç",
     "current": "kullanımda"
   },
   "agentImports": {

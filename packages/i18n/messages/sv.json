@@ -4647,7 +4647,8 @@
     "loading": "Laddar demon",
     "failed": "Demon laddades inte. Ladda om sidan för att försöka igen.",
     "unknownReply": "Detta är demon: den svarar endast på förfrågningar under “Prova att fråga”. Installera Bragnan på din egen server för att fråga den om vad som helst.",
-    "hide": "Dölj denna anteckning",
+    "hide": "Förminska anteckningen",
+    "show": "Detta är en demo: öppna anteckningen",
     "current": "används"
   },
   "agentImports": {

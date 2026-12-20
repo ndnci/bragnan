@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Lissabona səyahət",
+    "garden": "Bağın təmiri",
+    "house": "Ev təmiri",
+    "portuguese": "Portuqal dili öyrənmək",
+    "club": "Oxu klubu",
+    "birthday": "Noranın ad günü"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lissabon, günbəgün",
+      "text": "Bazar ertəsi: köhnə şəhər piyada. Çərşənbə axşamı: çay və qüllə. Çərşənbə: təpələrdəki saray, qatarla. Cümə axşamı: bazarlar, sonra Sam ilə şam yeməyi."
+    },
+    "garden": {
+      "title": "Bağ planı",
+      "text": "Əvvəlcə terras, daşdan. Sonra cənub divarı boyunca üç yüksək lək, bağla yol arasında yerli bitkilərdən hasar."
+    },
+    "roof": {
+      "title": "Dam üçün üç təklif",
+      "text": "Birincisi ən ucuzdur, amma olukları çıxarır. İkincisi onları daxil edir. Üçüncüsü yalnız payızda başlaya bilər."
+    },
+    "words": {
+      "title": "Səyahət üçün sözlər",
+      "text": "Salamlaşmalar, rəqəmlər, kafedə sifariş vermək, yol soruşmaq, qatar bileti almaq."
+    },
+    "books": {
+      "title": "Mövsümün kitabları",
+      "text": "Dəniz kənarında keçən qısa bir roman, gəzinti haqqında esse və Noranın tövsiyə etdiyi məktublar."
+    }
+  },
+  "memories": {
+    "trains": "Səkkiz saatdan qısa səfərlər üçün təyyarəyə qatarı üstün tutur",
+    "cats": "Pişiklərə allergiyası var",
+    "answers": "Qısa cavabları, arxasındakı səbəblə birlikdə sevir",
+    "dates": "12-16 May tarixlərində Sam ilə Lissabona səyahət edir",
+    "hotel": "Alfama yaxınlığında otel, rezerv edilib və ödənilib",
+    "museum": "İlk gün günortadan sonra kafel muzeyini görmək istəyir",
+    "tickets": "Sam qatar biletlərini saxlayır",
+    "sun": "Tərəvəz ləkləri səhər 10-dan axşam 4-ə qədər günəş alır",
+    "budget": "Bağ üçün büdcə: 3,000 avro, çoxu terras üçün",
+    "plants": "Az su tələb edən yerli bitkilər istəyir, Riverside Tingliyindən",
+    "tools": "Leo alətlərini borc verir və terrasda kömək edir",
+    "tap": "Tom mətbəx kranı üçün qayıdır, yalnız səhərlər",
+    "deadline": "Dam oktyabrdan əvvəl bitirilməlidir",
+    "roofer": "Leo keçən il damını yenidən etdirdi və ondan razı qaldı",
+    "lesson": "Hər çərşənbə saat 18:30-da Grace ilə dərs",
+    "reason": "Lissabona səyahət üçün Portuqal dili öyrənir",
+    "loans": "Grace Köhnə Şəhər Kitabxanasından kitablar borc verir",
+    "club": "Klub hər ayın ilk cümə axşamı Köhnə Şəhər Kitabxanasında toplanır",
+    "choice": "Nora növbəti kitabı seçdi",
+    "dinner": "Noranın ad günü şam yeməyi evdədir, terras hazırdırsa orada",
+    "cake": "Sam tortu gətirir",
+    "lemon": "Nora kiçik bir limon ağacı istəyir"
+  },
+  "things": {
+    "lisbon": "Lissabon",
+    "alfama": "Alfama",
+    "museum": "Kafel muzeyi",
+    "tickets": "Qatar biletləri",
+    "terrace": "Terras",
+    "beds": "Tərəvəz ləkləri",
+    "budget": "Bağ büdcəsi",
+    "nursery": "Riverside Tingliyi",
+    "kitchen": "Mətbəx",
+    "roof": "Dam",
+    "lesson": "Çərşənbə dərsi",
+    "portuguese": "Portuqal dili",
+    "library": "Köhnə Şəhər Kitabxanası",
+    "evening": "Klub axşamı",
+    "book": "Növbəti kitab",
+    "dinner": "Ad günü şam yeməyi"
+  },
+  "relationships": {
+    "teacher": "Portuqal dili müəllimi",
+    "plumber": "santexnik"
+  },
+  "tasks": {
+    "plan": "Bağ planını hazırla",
+    "train": "Lissabona qatar bron et",
+    "passport": "Pasportu yenilə",
+    "quotes": "Dam üçün üç təklifi müqayisə et",
+    "plumber": "Santexnikə geri zəng et",
+    "receipts": "Keçən ilin qəbzlərini sırala",
+    "seeds": "Yaz üçün toxum sifariş et",
+    "bill": "Elektrik haqqını ödə"
+  },
+  "vault": {
+    "card": "Alış-veriş kartı"
+  }
+}

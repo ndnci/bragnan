@@ -4647,7 +4647,8 @@
     "loading": "Demo yüklənir",
     "failed": "Demo yüklənmədi. Yenidən cəhd etmək üçün səhifəni yeniləyin.",
     "unknownReply": "Bu demodur: o yalnız “Sual verməyə çalış” altındakı sorğulara cavab verir. Hər şeyi soruşmaq üçün Bragnanı öz serverinizə quraşdırın.",
-    "hide": "Bu qeydi gizlət",
+    "hide": "Bu qeydi kiçilt",
+    "show": "Bu bir demodur: qeydi aç",
     "current": "istifadədə"
   },
   "agentImports": {

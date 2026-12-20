@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Tur til Lisboa",
+    "garden": "Hageoppussing",
+    "house": "Husreparasjoner",
+    "portuguese": "Lære portugisisk",
+    "club": "Leseklubb",
+    "birthday": "Noras bursdag"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lisboa, dag for dag",
+      "text": "Mandag: gamlebyen til fots. Tirsdag: elven og tårnet. Onsdag: palasset i åsene, med tog. Torsdag: markeder, så middag med Sam."
+    },
+    "garden": {
+      "title": "Hageplan",
+      "text": "Terrassen først, i stein. Deretter tre opphøyde bed langs sørveggen, og en hekk av stedegne planter mellom hagen og veien."
+    },
+    "roof": {
+      "title": "Tre tilbud på taket",
+      "text": "Det første er billigst, men utelater takrennene. Det andre inkluderer dem. Det tredje kan bare starte om høsten."
+    },
+    "words": {
+      "title": "Ord for turen",
+      "text": "Hilsener, tall, bestille på kafé, spørre om veien, kjøpe togbillett."
+    },
+    "books": {
+      "title": "Sesongens bøker",
+      "text": "En kort roman ved sjøen, et essay om gåturer, og brevene Nora foreslo."
+    }
+  },
+  "memories": {
+    "trains": "Foretrekker tog fremfor fly for turer under åtte timer",
+    "cats": "Allergisk mot katter",
+    "answers": "Liker korte svar, med grunnen bak",
+    "dates": "Reiser til Lisboa fra 12. til 16. mai, med Sam",
+    "hotel": "Hotell nær Alfama, booket og betalt",
+    "museum": "Vil se flismuseet den første ettermiddagen",
+    "tickets": "Sam tar vare på togbillettene",
+    "sun": "Grønnsaksbedene får sol fra kl. 10 til 16",
+    "budget": "Budsjett for hagen: 3000 euro, mesteparten til terrassen",
+    "plants": "Ønsker stedegne planter som trenger lite vann, fra Riverside Nursery",
+    "tools": "Leo låner ut verktøyet sitt og hjelper med terrassen",
+    "tap": "Tom kommer tilbake for kjøkkenkranen, kun om morgenen",
+    "deadline": "Taket må være ferdig innen oktober",
+    "roofer": "Leo fikk taket sitt gjort om i fjor og var fornøyd med det",
+    "lesson": "Time med Grace hver onsdag kl. 18:30",
+    "reason": "Lærer portugisisk for turen til Lisboa",
+    "loans": "Grace låner ut bøker fra Gamlebybiblioteket",
+    "club": "Klubben møtes på Gamlebybiblioteket den første torsdagen",
+    "choice": "Nora valgte den neste boken",
+    "dinner": "Noras bursdagsmiddag er hjemme, på terrassen hvis den er ferdig",
+    "cake": "Sam tar med kaken",
+    "lemon": "Nora ønsker seg et lite sitrontre"
+  },
+  "things": {
+    "lisbon": "Lisboa",
+    "alfama": "Alfama",
+    "museum": "Flismuseet",
+    "tickets": "Togbilletter",
+    "terrace": "Terrasse",
+    "beds": "Grønnsaksbed",
+    "budget": "Hagebudsjett",
+    "nursery": "Riverside Nursery",
+    "kitchen": "Kjøkken",
+    "roof": "Tak",
+    "lesson": "Onsdagstime",
+    "portuguese": "Portugisisk",
+    "library": "Gamlebybiblioteket",
+    "evening": "Klubbkveld",
+    "book": "Neste bok",
+    "dinner": "Bursdagsmiddag"
+  },
+  "relationships": {
+    "teacher": "Portugisisklærer",
+    "plumber": "rørlegger"
+  },
+  "tasks": {
+    "plan": "Utkast til hageplanen",
+    "train": "Bestill toget til Lisboa",
+    "passport": "Forny passet",
+    "quotes": "Sammenlign tre tilbud på taket",
+    "plumber": "Ring rørleggeren tilbake",
+    "receipts": "Sorter fjorårets kvitteringer",
+    "seeds": "Bestill frø til våren",
+    "bill": "Betal strømregningen"
+  },
+  "vault": {
+    "card": "Handlekort"
+  }
+}

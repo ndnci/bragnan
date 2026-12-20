@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Reis naar Lissabon",
+    "garden": "Tuinrenovatie",
+    "house": "Huisreparaties",
+    "portuguese": "Portugees leren",
+    "club": "Leesclub",
+    "birthday": "Nora's verjaardag"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lissabon, dag na dag",
+      "text": "Maandag: de oude stad te voet. Dinsdag: de rivier en de toren. Woensdag: het paleis in de heuvels, met de trein. Donderdag: markten, dan diner met Sam."
+    },
+    "garden": {
+      "title": "Tuinplan",
+      "text": "Eerst het terras, in steen. Dan drie verhoogde bedden langs de zuidmuur, en een haag van inheemse planten tussen de tuin en het pad."
+    },
+    "roof": {
+      "title": "Drie offertes voor het dak",
+      "text": "De eerste is de goedkoopste maar laat de goten buiten beschouwing. De tweede omvat ze. De derde kan pas in de herfst beginnen."
+    },
+    "words": {
+      "title": "Woorden voor de reis",
+      "text": "Begroetingen, cijfers, bestellen in een café, de weg vragen, een treinkaartje kopen."
+    },
+    "books": {
+      "title": "Boeken van het seizoen",
+      "text": "Een korte roman aan zee, een essay over wandelen, en de brieven die Nora voorstelde."
+    }
+  },
+  "memories": {
+    "trains": "Geeft de voorkeur aan treinen boven vliegtuigen voor reizen onder de acht uur",
+    "cats": "Allergisch voor katten",
+    "answers": "Houdt van korte antwoorden, met de reden erachter",
+    "dates": "Reist naar Lissabon van 12 tot 16 mei, met Sam",
+    "hotel": "Hotel bij Alfama, geboekt en betaald",
+    "museum": "Wil het tegelmuseum zien op de eerste middag",
+    "tickets": "Sam bewaart de treinkaartjes",
+    "sun": "De groentebedden krijgen zon van 10:00 tot 16:00",
+    "budget": "Budget voor de tuin: 3.000 euro, het grootste deel voor het terras",
+    "plants": "Wil inheemse planten die weinig water nodig hebben, van Riverside Nursery",
+    "tools": "Leo leent zijn gereedschap uit en helpt met het terras",
+    "tap": "Tom komt terug voor de keukenkraan, alleen 's ochtends",
+    "deadline": "Het dak moet voor oktober klaar zijn",
+    "roofer": "Leo heeft vorig jaar zijn dak laten vernieuwen en was er blij mee",
+    "lesson": "Les met Grace elke woensdag om 18:30",
+    "reason": "Leert Portugees voor de reis naar Lissabon",
+    "loans": "Grace leent boeken uit van de Oude Stadsbibliotheek",
+    "club": "De club komt bijeen in de Oude Stadsbibliotheek op de eerste donderdag",
+    "choice": "Nora koos het volgende boek",
+    "dinner": "Nora's verjaardagsdiner is thuis, op het terras als het klaar is",
+    "cake": "Sam brengt de taart",
+    "lemon": "Nora zou graag een kleine citroenboom willen"
+  },
+  "things": {
+    "lisbon": "Lissabon",
+    "alfama": "Alfama",
+    "museum": "Tegelmuseum",
+    "tickets": "Treinkaartjes",
+    "terrace": "Terras",
+    "beds": "Groentebedden",
+    "budget": "Tuinbudget",
+    "nursery": "Riverside Nursery",
+    "kitchen": "Keuken",
+    "roof": "Dak",
+    "lesson": "Woensdagles",
+    "portuguese": "Portugees",
+    "library": "Oude Stadsbibliotheek",
+    "evening": "Clubavond",
+    "book": "Volgend boek",
+    "dinner": "Verjaardagsdiner"
+  },
+  "relationships": {
+    "teacher": "Docent Portugees",
+    "plumber": "loodgieter"
+  },
+  "tasks": {
+    "plan": "Ontwerp het tuinplan",
+    "train": "Boek de trein naar Lissabon",
+    "passport": "Vernieuw het paspoort",
+    "quotes": "Vergelijk drie offertes voor het dak",
+    "plumber": "Bel de loodgieter terug",
+    "receipts": "Sorteer de bonnetjes van vorig jaar",
+    "seeds": "Bestel zaden voor de lente",
+    "bill": "Betaal de elektriciteitsrekening"
+  },
+  "vault": {
+    "card": "Winkelkaart"
+  }
+}

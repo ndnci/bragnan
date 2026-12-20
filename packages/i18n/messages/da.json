@@ -4647,7 +4647,8 @@
     "loading": "Indlæser demoen",
     "failed": "Demoen blev ikke indlæst. Genindlæs siden for at prøve igen.",
     "unknownReply": "Dette er demoen: den svarer kun på forespørgsler under “Prøv at spørge”. Installer Bragnan på din egen server for at spørge om alt.",
-    "hide": "Skjul denne note",
+    "hide": "Gør denne note lille",
+    "show": "Dette er en demo: åbn noten",
     "current": "i brug"
   },
   "agentImports": {

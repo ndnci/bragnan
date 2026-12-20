@@ -3,7 +3,7 @@
 // What the static demo adds to the page (ADR-0047): it says the data is fictional, switches between
 // the two demo accounts and suggests the requests it can answer.
 
-import { Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
+import { Button, CloseButton, Group, Menu, Paper, Text, Tooltip, UnstyledButton } from "@mantine/core";
 import {
   IconBook2,
   IconBulb,
@@ -14,7 +14,8 @@ import {
 } from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
 import { useMessages, useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { keepNote, startsSmall } from "@/lib/demoNote";
 import { useUi } from "@/lib/store";
 import { WordBadge } from "../Explain";
 import { inLanguage, type DemoTexts } from "./requests";
@@ -33,7 +34,17 @@ export function DemoBanner({
   english: DemoTexts;
 }) {
   const t = useTranslations("demo");
-  const [hidden, setHidden] = useState(false);
+  const [small, setSmall] = useState(startsSmall);
+  // Opened or made small by the visitor: what they pressed is gone, so its other form has the focus.
+  const pressed = useRef(false);
+  const resize = (to: boolean) => {
+    pressed.current = true;
+    keepNote(to);
+    setSmall(to);
+  };
+  const takeFocus = useCallback((button: HTMLButtonElement | null) => {
+    if (button && pressed.current) button.focus({ preventScroll: true });
+  }, []);
   const draftRequest = useUi((s) => s.draftRequest);
   const shown = (useMessages() as unknown as { demo: DemoTexts }).demo;
   const requests = suggestions(data).map((r) => inLanguage(r, english, shown));
@@ -50,8 +61,21 @@ export function DemoBanner({
     return () => observer.disconnect();
   }, []);
 
-  // A small card in the corner, never over the composer (globals.css places and draws it).
-  if (hidden) return null;
+  // A small card in the corner, never over the composer (globals.css places and draws it), or a round
+  // button in its place.
+  if (small)
+    return (
+      <Tooltip label={t("show")} position="right">
+        <UnstyledButton
+          ref={takeFocus}
+          className="demo-pill"
+          aria-label={t("show")}
+          onClick={() => resize(false)}
+        >
+          <IconFlask2 size={20} stroke={1.8} aria-hidden="true" />
+        </UnstyledButton>
+      </Tooltip>
+    );
   return (
     <Paper ref={note} role="region" aria-label={t("badge")} radius="lg" p="sm" className="demo-note">
       <Group gap={10} wrap="nowrap" align="flex-start">
@@ -61,7 +85,9 @@ export function DemoBanner({
         <Text size="xs" c="dimmed" lh={1.45} style={{ flex: 1, minWidth: 0 }}>
           {t("notice")}
         </Text>
-        <CloseButton size="sm" aria-label={t("hide")} onClick={() => setHidden(true)} />
+        <Tooltip label={t("hide")}>
+          <CloseButton ref={takeFocus} size="sm" aria-label={t("hide")} onClick={() => resize(true)} />
+        </Tooltip>
       </Group>
       <Group gap={6} mt={10} justify="center">
         <Menu position="top" withinPortal>

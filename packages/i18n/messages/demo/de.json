@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Reise nach Lissabon",
+    "garden": "Gartenrenovierung",
+    "house": "Hausreparaturen",
+    "portuguese": "Portugiesisch lernen",
+    "club": "Leseklub",
+    "birthday": "Noras Geburtstag"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lissabon, Tag für Tag",
+      "text": "Montag: die Altstadt zu Fuß. Dienstag: der Fluss und der Turm. Mittwoch: der Palast in den Hügeln, mit dem Zug. Donnerstag: Märkte, dann Abendessen mit Sam."
+    },
+    "garden": {
+      "title": "Gartenplan",
+      "text": "Zuerst die Terrasse, aus Stein. Dann drei Hochbeete entlang der Südwand und eine Hecke aus einheimischen Pflanzen zwischen Garten und Weg."
+    },
+    "roof": {
+      "title": "Drei Angebote für das Dach",
+      "text": "Das erste ist das günstigste, lässt aber die Dachrinnen aus. Das zweite schließt sie ein. Das dritte kann erst im Herbst beginnen."
+    },
+    "words": {
+      "title": "Wörter für die Reise",
+      "text": "Begrüßungen, Zahlen, Bestellen im Café, nach dem Weg fragen, Zugticket kaufen."
+    },
+    "books": {
+      "title": "Bücher der Saison",
+      "text": "Ein kurzer Roman am Meer, ein Essay über das Gehen und die Briefe, die Nora vorgeschlagen hat."
+    }
+  },
+  "memories": {
+    "trains": "Bevorzugt Züge gegenüber Flugzeugen für Reisen unter acht Stunden",
+    "cats": "Allergisch gegen Katzen",
+    "answers": "Mag kurze Antworten, mit dem Grund dahinter",
+    "dates": "Reise nach Lissabon vom 12. bis 16. Mai, mit Sam",
+    "hotel": "Hotel in der Nähe von Alfama, gebucht und bezahlt",
+    "museum": "Möchte am ersten Nachmittag das Fliesenmuseum sehen",
+    "tickets": "Sam behält die Zugtickets",
+    "sun": "Die Gemüsebeete bekommen von 10 bis 16 Uhr Sonne",
+    "budget": "Budget für den Garten: 3.000 Euro, größtenteils für die Terrasse",
+    "plants": "Möchte einheimische Pflanzen, die wenig Wasser brauchen, von der Gärtnerei Riverside",
+    "tools": "Leo leiht seine Werkzeuge und hilft bei der Terrasse",
+    "tap": "Tom kommt für den Küchenhahn zurück, nur morgens",
+    "deadline": "Das Dach muss vor Oktober fertig sein",
+    "roofer": "Leo hat sein Dach letztes Jahr neu machen lassen und war zufrieden",
+    "lesson": "Unterricht mit Grace jeden Mittwoch um 18:30 Uhr",
+    "reason": "Lernt Portugiesisch für die Reise nach Lissabon",
+    "loans": "Grace leiht Bücher aus der Altstadtbibliothek",
+    "club": "Der Klub trifft sich in der Altstadtbibliothek am ersten Donnerstag",
+    "choice": "Nora hat das nächste Buch ausgewählt",
+    "dinner": "Noras Geburtstagsessen ist zu Hause, auf der Terrasse, wenn sie fertig ist",
+    "cake": "Sam bringt den Kuchen",
+    "lemon": "Nora hätte gern einen kleinen Zitronenbaum"
+  },
+  "things": {
+    "lisbon": "Lissabon",
+    "alfama": "Alfama",
+    "museum": "Fliesenmuseum",
+    "tickets": "Zugtickets",
+    "terrace": "Terrasse",
+    "beds": "Gemüsebeete",
+    "budget": "Gartenbudget",
+    "nursery": "Gärtnerei Riverside",
+    "kitchen": "Küche",
+    "roof": "Dach",
+    "lesson": "Mittwochsunterricht",
+    "portuguese": "Portugiesisch",
+    "library": "Altstadtbibliothek",
+    "evening": "Clubabend",
+    "book": "Nächstes Buch",
+    "dinner": "Geburtstagsessen"
+  },
+  "relationships": {
+    "teacher": "Portugiesischlehrerin",
+    "plumber": "Klempner"
+  },
+  "tasks": {
+    "plan": "Gartenplan entwerfen",
+    "train": "Zug nach Lissabon buchen",
+    "passport": "Reisepass verlängern",
+    "quotes": "Drei Angebote für das Dach vergleichen",
+    "plumber": "Klempner zurückrufen",
+    "receipts": "Belege vom letzten Jahr sortieren",
+    "seeds": "Samen für den Frühling bestellen",
+    "bill": "Stromrechnung bezahlen"
+  },
+  "vault": {
+    "card": "Karte für Einkäufe"
+  }
+}
