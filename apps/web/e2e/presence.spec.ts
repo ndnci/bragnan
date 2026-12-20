@@ -2360,7 +2360,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 11 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 12 · Profile" })).toBeVisible();
   await wizard.getByRole("button", { name: "Later" }).click();
   await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
