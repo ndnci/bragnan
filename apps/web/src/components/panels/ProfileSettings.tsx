@@ -18,8 +18,9 @@ import { ProviderMark } from "../ProviderMark";
 import { DisabledReason } from "../Explain";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
+import { ProfileSelect } from "../ProfileSelect";
+import { type Profile, profileOf } from "@/lib/profiles";
 
-const PROFILES = ["economical", "balanced", "performance", "local_private"] as const;
 const MAX_MODELS = 5;
 
 type Row = { provider_id: string | null; model: string };
@@ -53,11 +54,11 @@ export function ProfileSettings() {
   const providerName = useProviderName();
   const setProfile = useSetModelProfile();
   const setRoutes = useSetModelRoutes();
-  const [editing, setEditing] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Profile | null>(null);
   // Unsaved edits, for one profile; the saved order shows otherwise.
   const [draft, setDraft] = useState<Draft | null>(null);
 
-  const profile = editing ?? profiles.data?.effective ?? "balanced";
+  const profile = editing ?? profileOf(profiles.data?.effective);
   const saved = useMemo(() => {
     const own = (profiles.data?.routes ?? []).filter((r) => r.profile === profile && !r.workspace_id);
     const light = own.find((r) => r.light);
@@ -110,32 +111,28 @@ export function ProfileSettings() {
         </h3>
         <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
       </div>
-      <Select
+      <ProfileSelect
         label={t("profile")}
-        value={profiles.data.profile ?? "inherit"}
-        allowDeselect={false}
+        value={profiles.data.profile ? profileOf(profiles.data.profile) : null}
+        inherited={profileOf(profiles.data.workspace)}
         disabled={setProfile.isPending}
         onChange={(v) => {
           setEditing(null);
-          setProfile.mutate(v === "inherit" ? null : v, { onError });
+          setProfile.mutate(v, { onError });
         }}
-        data={[
-          { value: "inherit", label: t("inherit", { profile: t(`names.${profiles.data.effective}`) }) },
-          ...PROFILES.map((p) => ({ value: p, label: t(`names.${p}`) })),
-        ]}
-        description={t(`help.${profiles.data.effective}`)}
+        description={t(`help.${profileOf(profiles.data.effective)}`)}
       />
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <p className="m-0 text-sm font-medium">{t("modelsFor")}</p>
-          <Select
+          <ProfileSelect
             size="xs"
-            w={190}
+            w={210}
             aria-label={t("modelsFor")}
             value={profile}
-            allowDeselect={false}
-            onChange={(v) => setEditing(v)}
-            data={PROFILES.map((p) => ({ value: p, label: t(`names.${p}`) }))}
+            onChange={setEditing}
+            // Its sentences need more room than the field has.
+            comboboxProps={{ width: 300, position: "bottom-start" }}
           />
         </div>
         {rows.length === 0 ? (

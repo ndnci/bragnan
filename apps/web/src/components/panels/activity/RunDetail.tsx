@@ -23,6 +23,7 @@ import {
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
 import { DisabledReason, InfoBadge } from "../../Explain";
+import { ProfileIcon } from "../../ProfileSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
 import { RunMap } from "./RunMap";
 import { statusColor } from "./status";
@@ -172,6 +173,7 @@ function RunHeader({
                 size="xs"
                 variant="light"
                 color="accent"
+                leftSection={<ProfileIcon profile="performance" size={11} />}
               >
                 {t("performance")}
               </InfoBadge>

@@ -55,6 +55,9 @@ its Conventional Commits.
 - In the demo, the search finds what matches the words typed, instead of listing everything.
 - The demo's account with a history has a fuller one: more topics, people, memories and documents, and
   a request that follows a plan step by step.
+- **Model profiles say what they do**: in the lists, Economical, Balanced, Performance and Private each
+  have an icon and a sentence. "Follow the workspace" names the workspace's profile, not the one you
+  chose instead.
 
 ### Settings of the server, in the app
 - **Nothing to edit on the server any more to connect a service.** Administration has new screens:

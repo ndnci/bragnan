@@ -1030,6 +1030,8 @@ async fn profiles_prices_budgets_and_usage() {
     .await;
     assert_eq!(s, StatusCode::OK, "{p}");
     assert_eq!(p["effective"], "economical");
+    // Following the workspace again would still mean its own profile, not the one just chosen.
+    assert_eq!(p["workspace"], "balanced");
     let (s, _, _) = call(
         &app,
         send("PUT", "/api/v1/models/profile", Some(json!({"profile": "free"}))),

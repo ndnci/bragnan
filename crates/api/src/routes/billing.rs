@@ -67,6 +67,8 @@ pub struct ModelProfilesDto {
     pub profile: Option<String>,
     /// The profile used now.
     pub effective: String,
+    /// The workspace's profile, used by those who follow it.
+    pub workspace: String,
     /// The user's and their workspaces' ordered models per profile.
     pub routes: Vec<RouteDto>,
 }
@@ -83,12 +85,13 @@ async fn profiles_view(
         .await
         .map_err(db_err)?;
     let profile = routing::user_profile(&mut tx, scope).await?;
-    let effective = routing::effective_profile(&mut tx, scope, personal).await?;
+    let workspace = routing::workspace_profile(&mut tx, personal).await?;
     let routes = routing::list_routes(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(ModelProfilesDto {
         profile: profile.map(|p| p.as_str().into()),
-        effective: effective.as_str().into(),
+        effective: profile.unwrap_or(workspace).as_str().into(),
+        workspace: workspace.as_str().into(),
         routes: routes.into_iter().map(Into::into).collect(),
     })
 }

@@ -238,7 +238,7 @@ export const EFFECTS: Record<string, Effect> = {
   },
   "PUT /api/v1/models/profile": settings("/models/profiles", (m, { input }) => {
     m.profile = input.profile ?? null;
-    m.effective = input.profile ?? "balanced";
+    m.effective = input.profile ?? m.workspace ?? "balanced";
   }),
   "PUT /api/v1/models/profiles/{profile}/routes": settings("/models/profiles", (m, { input, params }) => {
     const route = (r: Item, position: number, light: boolean) => ({

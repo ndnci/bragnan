@@ -6,7 +6,6 @@ import {
   IconBrain,
   IconBrowser,
   IconCheck,
-  IconCode,
   IconCoins,
   IconCpu,
   IconFeather,
@@ -17,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import type { ActivityStep } from "@/lib/activityGraph";
 import { useContexts, useMoveRunToTopic } from "@/lib/api";
+import { PROFILE_ICONS } from "@/lib/profiles";
 import type { RunView } from "@/lib/runStream";
 import { openSubject } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
@@ -159,7 +159,7 @@ function routingIcon({ reason, tier }: Routing): ReactNode {
     reason === "chosen"
       ? IconCpu
       : tier === "performance"
-        ? IconCode
+        ? PROFILE_ICONS.performance
         : reason === "escalated"
           ? IconArrowsExchange
           : IconFeather;

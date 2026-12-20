@@ -10861,6 +10861,8 @@ export interface components {
             profile?: string | null;
             /** @description The user's and their workspaces' ordered models per profile. */
             routes: components["schemas"]["RouteDto"][];
+            /** @description The workspace's profile, used by those who follow it. */
+            workspace: string;
         };
         ModelSettingsDto: {
             /** @description Who may choose a model per message on this instance. */
