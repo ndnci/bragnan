@@ -1,0 +1,23 @@
+{
+  "ar": "Skill: مهارة. Catalog: الكتالوج.",
+  "az": "Address the person as \"siz\". Skill: bacarıq.",
+  "da": "Address the person as \"du\". Skill: færdighed.",
+  "de": "Address the person as \"du\" (dein, dir), never \"Sie\" or \"Ihr\". Skill: \"der Skill\", plural \"Skills\" (masculine), never \"Fähigkeit\". To approve: freigeben.",
+  "es": "Address the person as \"tú\" (tu, tus), never \"usted\". Skill: \"la skill\", plural \"las skills\" (feminine), never \"habilidad\". Video: \"vídeo\". Decimal comma.",
+  "fi": "Address the person as \"sinä\". Skill: taito.",
+  "fr": "Address the person as \"vous\". Skill: \"le skill\", plural \"les skills\" (masculine), never \"compétence\". Email: \"e-mail\". Apostrophe: ’. Space before : ; ? !",
+  "hi": "Address the person as \"आप\". Skill: कौशल.",
+  "hy": "Address the person as \"դուք\". Skill: հմտություն.",
+  "it": "Address the person as \"tu\" (tuo, tua), never \"Lei\". Skill: \"la skill\", plural \"le skill\" (feminine).",
+  "ja": "Polite form (です・ます). Skill: スキル.",
+  "ka": "Address the person as \"თქვენ\". Skill: უნარი.",
+  "ko": "Polite form (-요 or -습니다). Skill: 스킬.",
+  "nb": "Norwegian Bokmål. Address the person as \"du\". Skill: ferdighet.",
+  "nl": "Address the person as \"je\" (jouw), never \"u\" or \"uw\". Skill: vaardigheid. To uninstall: de-installeren.",
+  "pt": "European Portuguese (pt-PT), never Brazilian: \"ficheiro\" not \"arquivo\", \"ecrã\" not \"tela\", \"transferir\" not \"baixar\", \"partilhar\" not \"compartilhar\", \"eliminar\" not \"excluir\", \"aplicação\" not \"aplicativo\", \"a aguardar\" not \"aguardando\", an article before a possessive (\"as suas\"). Address the person in the third person without writing \"você\". Skill: \"competência\", never \"habilidade\".",
+  "ru": "Address the person as \"вы\" (lowercase). Skill: навык.",
+  "sv": "Address the person as \"du\". Skill: färdighet.",
+  "tr": "Address the person as \"siz\". Skill: beceri.",
+  "uk": "Address the person as \"ви\" (lowercase). Skill: навичка.",
+  "zh": "Simplified Chinese. Address the person as \"您\". Skill: 技能."
+}

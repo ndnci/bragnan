@@ -98,7 +98,9 @@ English first, in `packages/i18n/messages/en.json` (and its `mobile` and `extens
 `crates/notify/messages/en.json` for the emails and notifications of the server; the tests refuse a
 catalog where it is missing. `make translate` writes the missing texts of every language with
 [translify](https://github.com/ndnci/translify) and a model of OpenRouter (your key in
-`OPENROUTER_TRANSLATION_API_KEY`), and keeps those already there. Read what it wrote: corrections by
+`OPENROUTER_TRANSLATION_API_KEY`), and keeps those already there. It then reads the new ones once more
+with the wording of each language in `packages/i18n/wording.json` (how people are addressed, the word
+for a skill…): a correction that will come back belongs there. Read what it wrote: corrections by
 people who speak the language are very welcome, straight in the catalogs. ADR-0084 says how a
 language is added.
 
