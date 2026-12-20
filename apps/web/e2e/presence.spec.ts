@@ -4256,6 +4256,7 @@ test("settings: sections, theme and language", async () => {
     "Audit log",
     "Shared models",
     "Limits & prices",
+    "Local models",
     "Voice models",
     "Memory search",
     "Apps",
