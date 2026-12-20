@@ -108,15 +108,21 @@ async function shoot(name: string, open?: () => Promise<void>) {
 }
 
 async function send(text: string) {
+  const runs = async () => (await api("GET", "/activity/runs?limit=40")) as { status: string }[];
+  const before = (await runs()).length;
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   // The run is over before anything else happens, so the order of the dates is the same every time.
+  // It is counted first: just after the click the server may not know it yet, and the answer on
+  // screen may be the one before.
   const live = /^(queued|running|waiting_user|paused)$/;
-  const running = async () =>
-    ((await api("GET", "/activity/runs?limit=40")) as { status: string }[]).some((r) => live.test(r.status));
-  await expect.poll(running, { timeout: 30_000 }).toBe(false);
+  const over = async () => {
+    const now = await runs();
+    return now.length > before && !now.some((r) => live.test(r.status));
+  };
+  await expect.poll(over, { timeout: 30_000 }).toBe(true);
 }
 
 test("a fresh instance with fictional data", async () => {
