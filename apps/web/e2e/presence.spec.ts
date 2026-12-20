@@ -4427,6 +4427,7 @@ test("settings: sections, theme and language", async () => {
     "My addresses",
     "Chats",
     "Connected accounts",
+    "APIs",
     "Other apps (MCP)",
     "Storage",
     "Drives",
