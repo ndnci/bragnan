@@ -1558,6 +1558,20 @@
     "goOn": "Fortsæt",
     "goOnLabel": "Måder at fortsætte på"
   },
+  "answer": {
+    "title": "Svar",
+    "steps": "Trin i denne anmodning",
+    "showSteps": "Vis trinene",
+    "hideSteps": "Skjul trinene",
+    "fullScreen": "Fuld skærm",
+    "smaller": "Forlad fuld skærm",
+    "code": "Kode",
+    "copyCode": "Kopier koden",
+    "copied": "Kopieret",
+    "table": "Tabel",
+    "ticked": "Udført",
+    "notTicked": "Ikke udført"
+  },
   "memory": {
     "tabs": {
       "memories": "Erindringer",

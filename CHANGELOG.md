@@ -26,8 +26,13 @@ its Conventional Commits.
   short title and a few words, changing as its plan changes. With many steps, the row follows the
   one under way.
 - **The sphere says what it is doing and what it needs from you**: approve, refuse, resume or take the
-  browser over right beside it, while the step it waits at blinks softly. The answer is plain text in
-  the page, without a box.
+  browser over right beside it, while the step it waits at blinks softly.
+- **The answer is a card**, and takes the whole window with one button. Once the request is over, its
+  steps are at the top of the card, shown or put away as you last chose, for every answer and on all
+  your devices.
+- **Answers are laid out**: headings, lists, tables, ticked boxes, coloured code with a button to copy
+  it, formulas and pictures of your Files. On the phone too, and in Telegram and WhatsApp with their
+  own bold, italics and code instead of asterisks.
 - **See everything** opens the details of that request alone: its map or its timeline, each action with
   what it made, the memories used, the model and the cost.
 - **Every screen has its own address**: `/admin/domains`, `/account/voice`, `/memory/graph`, a task, a

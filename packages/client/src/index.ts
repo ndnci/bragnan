@@ -8,3 +8,5 @@ export * from "./pairing";
 export * from "./session";
 export * from "./sse";
 export * from "./run";
+export * from "./markdown";
+export * from "./math";

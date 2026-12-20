@@ -9,7 +9,8 @@ use bragnan_core::error::{Error, ErrorKind};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
-use crate::{Api, Inbound, Outgoing, bounded, unavailable};
+use crate::format::{Span, Style};
+use crate::{Api, Inbound, MAX_TEXT, Outgoing, bounded, unavailable};
 
 /// How long one `getUpdates` call waits for news.
 pub const POLL_SECONDS: u64 = 25;
@@ -205,18 +206,31 @@ impl Telegram {
     }
 }
 
-/// The `sendMessage` body: plain text (no parse mode, so nothing in it is interpreted), in a
-/// topic when one is given, otherwise under the subject's name in bold (a `bold` entity, whose
-/// offset and length count UTF-16 code units), and buttons on one row.
+/// The `sendMessage` body: the text and, beside it, what its parts are (entities, no parse mode, so
+/// nothing in the text is interpreted), in a topic when one is given, otherwise under the subject's
+/// name in bold, and buttons on one row.
 pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
-    let (text, bold) = match (&out.heading, out.thread) {
-        (Some(h), None) => (format!("{h}\n{}", out.text), Some(h.encode_utf16().count())),
-        _ => (out.text.clone(), None),
-    };
-    let mut body = json!({ "chat_id": chat_id, "text": bounded(&text),
+    let mut rich = out.rich();
+    if let (Some(h), None) = (&out.heading, out.thread) {
+        let before = h.len() + 1;
+        for s in &mut rich.spans {
+            s.start += before;
+            s.end += before;
+        }
+        rich.text = format!("{h}\n{}", rich.text);
+        let heading = Span {
+            style: Style::Bold,
+            start: 0,
+            end: h.len(),
+        };
+        rich.spans.insert(0, heading);
+    }
+    let rich = rich.bounded(MAX_TEXT);
+    let mut body = json!({ "chat_id": chat_id, "text": rich.text,
                            "link_preview_options": { "is_disabled": true } });
-    if let Some(len) = bold {
-        body["entities"] = json!([{ "type": "bold", "offset": 0, "length": len }]);
+    let entities = rich.telegram_entities();
+    if !entities.is_empty() {
+        body["entities"] = json!(entities);
     }
     if let Some(thread) = out.thread {
         body["message_thread_id"] = json!(thread);
@@ -310,6 +324,23 @@ mod tests {
                 from: "42".into()
             })
         );
+    }
+
+    #[test]
+    fn an_answer_is_laid_out_with_entities() {
+        let b = message_body("42", &Outgoing::markdown("**Porto** 🎮 `a*b`").headed("Trip"));
+        assert_eq!(b["text"], "Trip\nPorto 🎮 a*b");
+        assert_eq!(
+            b["entities"],
+            json!([{ "type": "bold", "offset": 0, "length": 4 },
+                   { "type": "bold", "offset": 5, "length": 5 },
+                   { "type": "code", "offset": 14, "length": 3 }])
+        );
+        assert_eq!(b.get("parse_mode"), None);
+        // Anything else is sent as it is.
+        let plain = message_body("42", &Outgoing::text("**not** marked"));
+        assert_eq!(plain["text"], "**not** marked");
+        assert_eq!(plain.get("entities"), None);
     }
 
     #[test]

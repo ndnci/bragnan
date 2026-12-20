@@ -227,16 +227,16 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         if claimed == 0 {
             continue;
         }
-        let text = match (status.as_str(), answer) {
-            ("succeeded", Some(a)) if !a.trim().is_empty() => a,
-            ("succeeded", _) => "Done.".to_owned(),
-            ("cancelled", _) => "Stopped.".to_owned(),
-            (_, _) => format!(
+        let out = match (status.as_str(), answer) {
+            ("succeeded", Some(a)) if !a.trim().is_empty() => Outgoing::markdown(a),
+            ("succeeded", _) => Outgoing::text("Done."),
+            ("cancelled", _) => Outgoing::text("Stopped."),
+            (_, _) => Outgoing::text(format!(
                 "I could not finish this{}",
                 error.map(|e| format!(": {e}")).unwrap_or_else(|| ".".into())
-            ),
+            )),
         };
-        match clients.send(&link, &Outgoing::text(text)).await {
+        match clients.send(&link, &out).await {
             Ok(_) => sent += 1,
             Err(e) => {
                 tracing::info!(channel = link.channel.as_str(), error = %e.message, "chat answer not sent")

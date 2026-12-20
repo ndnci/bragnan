@@ -56,7 +56,19 @@
     "listening": "Ti ascolto… rilascia per inviare",
     "transcribing": "Trasformo la tua voce in testo…",
     "dictate": "Usa il microfono della tastiera per dettare.",
-    "micDenied": "Consenti il microfono per parlare con il tuo assistente."
+    "micDenied": "Consenti il microfono per parlare con il tuo assistente.",
+    "codeOmitted": "(codice mostrato a schermo)"
+  },
+  "answer": {
+    "title": "Risposta",
+    "showSteps": "Mostra i passaggi",
+    "hideSteps": "Nascondi i passaggi",
+    "code": "Codice",
+    "copyCode": "Copia il codice",
+    "copied": "Copiato",
+    "table": "Tabella",
+    "ticked": "Fatto",
+    "notTicked": "Non fatto"
   },
   "approval": {
     "title": "Consentire: {title}?",

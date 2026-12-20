@@ -1,4 +1,6 @@
 // Sample text in other languages, on purpose. cspell:ignore amelie amélie aurélie español federica français italiano katja mujer paulina zira
+import { spokenText } from "@bragnan/client";
+
 /**
  * Voice helpers (VO-001): what is read aloud, in which pieces, and with which voice or recording
  * format. Pure functions, so they can be tested without a browser.
@@ -8,26 +10,11 @@
 export const CHUNK_CHARS = 280;
 
 /**
- * The text of an answer as it should be heard: no Markdown marks, links read by their text,
- * code blocks left out (with a word saying so).
+ * The text of an answer as it should be heard: no Markdown marks, links read by their text, code
+ * blocks left out (with a word saying so). The phone says it the same way.
  */
 export function speechText(markdown: string, codeOmitted = "(code)"): string {
-  return markdown
-    .replace(/```[\s\S]*?```/g, ` ${codeOmitted} `)
-    .replace(/`([^`]*)`/g, "$1")
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
-    .replace(/^\s{0,3}>\s?/gm, "")
-    .replace(/^\s*[-*+]\s+/gm, "")
-    .replace(/^\s*\|?[-:| ]+\|?\s*$/gm, "")
-    .replace(/\|/g, ", ")
-    .replace(/(\*\*|__|\*|_|~~)(\S[^*_~]*?\S|\S)\1/g, "$2")
-    .replace(/https?:\/\/\S+/g, "")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n */g, "\n")
-    .replace(/\n{2,}/g, "\n")
-    .trim();
+  return spokenText(markdown, codeOmitted);
 }
 
 /** Splits text into pieces of at most `max` characters, at sentence ends when possible. */

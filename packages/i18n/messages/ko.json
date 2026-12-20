@@ -1558,6 +1558,20 @@
     "goOn": "계속",
     "goOnLabel": "계속하는 방법"
   },
+  "answer": {
+    "title": "답변",
+    "steps": "이 요청의 단계",
+    "showSteps": "단계 보기",
+    "hideSteps": "단계 숨기기",
+    "fullScreen": "전체 화면",
+    "smaller": "전체 화면 종료",
+    "code": "코드",
+    "copyCode": "코드 복사",
+    "copied": "복사됨",
+    "table": "표",
+    "ticked": "완료",
+    "notTicked": "미완료"
+  },
   "memory": {
     "tabs": {
       "memories": "기억",

@@ -12578,6 +12578,11 @@ export interface components {
             /** @description One of the releases of `getUpdates`. */
             version: string;
         };
+        /** @description How the person likes the app to show things, on every device. */
+        Preferences: {
+            /** @description The steps of a finished request are shown at the top of its answer. */
+            steps_open: boolean;
+        };
         PriceDto: {
             /**
              * Format: int64
@@ -14133,12 +14138,17 @@ export interface components {
             display_name?: string | null;
             locale?: string | null;
             onboarding_done?: boolean | null;
+            preferences?: components["schemas"]["UpdatePreferencesRequest"] | null;
             theme?: string | null;
             timezone?: string | null;
         };
         UpdateMember: {
             /** @description `owner`, `admin`, `member` or `viewer`. */
             role: string;
+        };
+        /** @description The choices to change; those left out stay as they are. */
+        UpdatePreferencesRequest: {
+            steps_open?: boolean | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -14283,6 +14293,7 @@ export interface components {
             locale: string;
             mfa_enabled: boolean;
             onboarding_done: boolean;
+            preferences: components["schemas"]["Preferences"];
             theme: string;
             timezone: string;
         };

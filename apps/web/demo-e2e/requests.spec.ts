@@ -1,5 +1,5 @@
 // What a request looks like on screen (ADR-0082): its steps, what the sphere says of it, its
-// answer and its details. The demo's recording is played with other events, one story per test.
+// answer in its card (ADR-0092) and its details. The demo's recording is played with other events, one story per test.
 import { expect, test, type Page } from "@playwright/test";
 
 type Event = [type: string, payload: unknown];
@@ -92,6 +92,9 @@ const steps = (page: Page) => page.getByRole("list", { name: "Steps of your requ
 /** A step by its title and its state; what it says in between is part of its name too. */
 const step = (page: Page, title: string, state: string) =>
   steps(page).getByRole("button", { name: new RegExp(`^${title}\\b.*, ${state}$`) });
+/** Once it is over, the steps are in the card of the answer, put away until they are asked for. */
+const stepsToggle = (page: Page) =>
+  page.getByTestId("answer-card").getByRole("button", { name: "Steps of this request" });
 const says = (page: Page) => page.getByTestId("run-speech");
 
 /** How many steps are in sight, and whether they stay within the composer's width. */
@@ -112,6 +115,9 @@ async function inSight(page: Page) {
 test("a simple question: understood, then answered in the page", async ({ page }) => {
   await ask(page, [...started, answer("Pack light: it is warm in May."), succeeded]);
   await expect(page.getByTestId("agent-reply")).toHaveText("Pack light: it is warm in May.");
+  await expect(stepsToggle(page)).toHaveAttribute("aria-expanded", "false");
+  await expect(steps(page)).toHaveCount(0);
+  await stepsToggle(page).click();
   await expect(step(page, "Understanding", "done")).toBeVisible();
   await expect(step(page, "Answer", "done")).toBeVisible();
   await expect(says(page)).toContainText("Done.");
@@ -249,7 +255,7 @@ test("stopped before its end: the answers it offers, or going on from there", as
     succeeded,
   ]);
   await expect(says(page)).toContainText("I was going round in circles, so I stopped.");
-  await expect(page.getByTestId("agent-reply")).toHaveText("I find an empty list.\n\nWhere are your tasks?");
+  await expect(page.getByTestId("agent-reply")).toHaveText("I find an empty list.Where are your tasks?");
   const ways = page.getByRole("group", { name: "Ways to go on" });
   await expect(ways.getByRole("button")).toHaveText(asks);
   await ways.getByRole("button", { name: "Forget it" }).click();
@@ -270,6 +276,7 @@ test("on a phone the sphere speaks in the page, and three steps fit", async ({ p
   await page.setViewportSize({ width: 375, height: 740 });
   await ask(page, [...started, plan(many(5), 2), answer("Here is the plan. ".repeat(60)), succeeded]);
   await expect(says(page)).toContainText("Done.");
+  await stepsToggle(page).click();
   await expect.poll(() => inSight(page)).toBe(3);
   const bubble = (await says(page).boundingBox())!;
   const row = (await steps(page).boundingBox())!;
@@ -313,4 +320,83 @@ test("with motion reduced, nothing turns or breathes", async ({ page }) => {
     (list) => list.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
   );
   expect(moving).toBe(0);
+});
+
+test("the steps are above while it works, in the card once it is over, as last chosen", async ({ page }) => {
+  await ask(page, [...started, plan(["Find trains", "Tell Sam"], 1), answer("Two trains so far.")]);
+  await expect(step(page, "Tell Sam", "in progress")).toBeVisible();
+  await expect(page.getByTestId("answer-card")).toContainText("Two trains so far.");
+  await expect(stepsToggle(page)).toHaveCount(0);
+
+  await page.unrouteAll();
+  await ask(page, [...started, plan(["Find trains", "Tell Sam"], 2), answer("All set."), succeeded]);
+  await expect(steps(page)).toHaveCount(0);
+  await stepsToggle(page).click();
+  await expect(step(page, "Find trains", "done")).toBeVisible();
+  // The next one shows them too, without asking again.
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(REQUEST);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(stepsToggle(page)).toHaveAttribute("aria-expanded", "true");
+  await expect(steps(page)).toHaveCount(1);
+  await stepsToggle(page).click();
+  await expect(steps(page)).toHaveCount(0);
+});
+
+const FORMATTED = [
+  "## Trains to Lisbon",
+  "",
+  "The **9:12** is the best one:",
+  "",
+  "| Train | Leaves | Price |",
+  "|---|---|---:|",
+  "| Fast | 9:12 | 34 € |",
+  "| Slow | 11:40 | 19 € |",
+  "",
+  "- [x] seats",
+  "- [ ] tickets",
+  "",
+  "```python",
+  "price = 34 * 2  # for two",
+  "```",
+  "",
+  "That is $34 \\times 2 = 68$ euros. [Timetable](https://trains.example.org/lisbon)",
+].join("\n");
+
+test("an answer is laid out: headings, tables, boxes, code to copy and formulas", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await ask(page, [...started, answer(FORMATTED), succeeded]);
+  const reply = page.getByTestId("agent-reply");
+  await expect(reply.getByRole("heading", { name: "Trains to Lisbon" })).toBeVisible();
+  await expect(reply.getByRole("row")).toHaveText(["TrainLeavesPrice", "Fast9:1234 €", "Slow11:4019 €"]);
+  await expect(reply.getByRole("img", { name: "Not done" })).toBeVisible();
+  await expect(reply.locator('[data-scope="comment"]')).toHaveText("# for two");
+  await expect(reply.locator("math")).toBeVisible();
+  await expect(reply.getByRole("link", { name: "Timetable" })).toHaveAttribute(
+    "href",
+    "https://trains.example.org/lisbon",
+  );
+  await reply.getByRole("button", { name: "Copy the code" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("price = 34 * 2  # for two");
+});
+
+test("an answer takes the whole window, at its own address", async ({ page }) => {
+  await ask(page, [...started, plan(["Find trains"], 1), answer(FORMATTED), succeeded]);
+  await page.getByTestId("answer-card").getByRole("button", { name: "Full screen" }).click();
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/answer\/?$/);
+  const full = page.getByTestId("answer-full");
+  await expect(full).toContainText(REQUEST);
+  await expect(full.getByRole("heading", { name: "Trains to Lisbon" })).toBeVisible();
+  // Its steps are at its top there too.
+  await full.getByRole("button", { name: "Steps of this request" }).click();
+  await expect(step(page, "Find trains", "done")).toBeVisible();
+  const row = (await steps(page).boundingBox())!;
+  const reply = (await page.getByTestId("agent-reply").boundingBox())!;
+  expect(row.y + row.height).toBeLessThanOrEqual(reply.y);
+  await page.keyboard.press("Escape");
+  await expect(full).toHaveCount(0);
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/?$/);
+  await expect(page.getByTestId("answer-card")).toBeVisible();
 });

@@ -1558,6 +1558,20 @@
     "goOn": "続行",
     "goOnLabel": "続行方法"
   },
+  "answer": {
+    "title": "回答",
+    "steps": "このリクエストの手順",
+    "showSteps": "手順を表示",
+    "hideSteps": "手順を非表示",
+    "fullScreen": "全画面",
+    "smaller": "全画面を終了",
+    "code": "コード",
+    "copyCode": "コードをコピー",
+    "copied": "コピーしました",
+    "table": "表",
+    "ticked": "完了",
+    "notTicked": "未完了"
+  },
   "memory": {
     "tabs": {
       "memories": "記憶",

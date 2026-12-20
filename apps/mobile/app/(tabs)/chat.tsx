@@ -19,9 +19,18 @@ import { fetch as streamingFetch } from "expo/fetch";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
-import { applyEvent, emptyRun, follow, isTerminal, type RunView, type StreamingFetch } from "@bragnan/client";
+import {
+  applyEvent,
+  emptyRun,
+  follow,
+  isTerminal,
+  spokenText,
+  type RunView,
+  type StreamingFetch,
+} from "@bragnan/client";
 import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
+import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { Button, Note } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
@@ -83,11 +92,11 @@ export default function Chat() {
         follows.current.delete(runId);
         const s = settings.data;
         if (view.phase === "succeeded" && view.text && s?.speak_replies) {
-          void speak(view.text, s.mode, session, locale, s.rate ?? 1);
+          void speak(spokenText(view.text, t("codeOmitted")), s.mode, session, locale, s.rate ?? 1);
         }
       });
     },
-    [session, settings.data, locale],
+    [session, settings.data, locale, t],
   );
 
   const send = async (text: string) => {
@@ -154,20 +163,10 @@ export default function Chat() {
               <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
                 {turn.text}
               </Text>
-              {turn.view.steps.map((s) => (
-                <Text key={s.id} style={[styles.step, { color: theme.muted }]}>
-                  {s.title}
-                  {s.summary ? ` · ${s.summary}` : ""}
-                </Text>
-              ))}
+              <AnswerCard text={turn.view.text} steps={turn.view.steps} done={isTerminal(turn.view.phase)} />
               {turn.view.approvals.map((a) => (
                 <ApprovalCard key={a.id} a={a} />
               ))}
-              {turn.view.text ? (
-                <Text selectable style={[styles.answer, { color: theme.text }]}>
-                  {turn.view.text}
-                </Text>
-              ) : null}
               {!isTerminal(turn.view.phase) && (
                 <View style={styles.status}>
                   <Note>{turn.view.phase === "waiting_user" ? t("waiting") : t("working")}</Note>
@@ -253,8 +252,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     maxWidth: "85%",
   },
-  step: { fontSize: 13 },
-  answer: { fontSize: 16, lineHeight: 23 },
   status: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   composer: { borderTopWidth: StyleSheet.hairlineWidth, padding: 10, gap: 8 },
   input: { minHeight: 44, maxHeight: 140, fontSize: 16 },

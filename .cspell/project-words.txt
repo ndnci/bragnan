@@ -42,6 +42,7 @@ barchart
 bavail
 bitwarden
 blockedbyclient
+boldsymbol
 bragnan
 bragtgl
 brandmark
@@ -73,6 +74,7 @@ cand
 cardnumber
 ccnum
 cdef
+cdots
 cdylib
 CGNAT
 chacha
@@ -85,6 +87,7 @@ clamav
 clamd
 clamdcheck
 clientsecret
+cmark
 codegen
 composertools
 composerwrap
@@ -221,6 +224,7 @@ imageops
 imapmail
 imappro
 immich
+infty
 inlinebuttons
 inrel
 INSTREAM
@@ -252,6 +256,7 @@ lastname
 lastpass
 lavfi
 ldflags
+ldots
 lettre
 libapp
 libatomic
@@ -271,6 +276,13 @@ mailru
 MAKEFLAGS
 Malo
 MASTERKEY
+mathbb
+mathbf
+mathcal
+mathit
+mathml
+mathrm
+mathsf
 mawk
 maxmemory
 maxpagesize
@@ -350,6 +362,7 @@ opendocument
 openrouter
 openship
 openxmlformats
+operatorname
 orbglow
 otpauth
 pacman
@@ -383,6 +396,7 @@ PYTHONDONTWRITEBYTECODE
 pythonhosted
 PYTHONSTARTUP
 Qonto
+qquad
 quicktime
 QUJD
 Qulcy
@@ -464,6 +478,7 @@ sslmode
 standin
 standups
 statfs
+stix
 strerror
 strs
 stty
@@ -479,6 +494,7 @@ tabler
 targz
 taskset
 teamnotes
+temml
 thiserror
 threeds
 timedatectl

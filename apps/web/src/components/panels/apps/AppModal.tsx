@@ -7,7 +7,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useApps, useAppStorePage, useDeclineAppRequests, type AppStorePage } from "@/lib/api";
-import { Markdown } from "@/lib/markdown";
+import { Markdown } from "@/components/Markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
 import { LicenseBadge } from "../../LicenseSelect";
@@ -213,7 +213,7 @@ function About({ page }: { page: AppStorePage }) {
   return (
     <div className="flex flex-col gap-4">
       {page.readme ? (
-        <Markdown source={page.readme} />
+        <Markdown wrapped source={page.readme} />
       ) : (
         <p className="m-0 text-sm">{localized(page.item.description, locale)}</p>
       )}
@@ -327,7 +327,7 @@ export function Versions({
             )}
           </div>
           {v.changelog ? (
-            <Markdown source={v.changelog} className="text-sm" />
+            <Markdown wrapped source={v.changelog} className="text-sm" />
           ) : (
             <p className="m-0 text-xs text-muted">{t("page.noNotes")}</p>
           )}

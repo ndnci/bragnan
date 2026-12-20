@@ -56,7 +56,19 @@
     "listening": "正在聆听… 松开以发送",
     "transcribing": "正在将您的语音转为文字…",
     "dictate": "使用键盘的麦克风进行语音输入。",
-    "micDenied": "允许使用麦克风与您的助手对话。"
+    "micDenied": "允许使用麦克风与您的助手对话。",
+    "codeOmitted": "(屏幕上显示的代码)"
+  },
+  "answer": {
+    "title": "答案",
+    "showSteps": "显示步骤",
+    "hideSteps": "隐藏步骤",
+    "code": "代码",
+    "copyCode": "复制代码",
+    "copied": "已复制",
+    "table": "表格",
+    "ticked": "已完成",
+    "notTicked": "未完成"
   },
   "approval": {
     "title": "允许：{title}？",

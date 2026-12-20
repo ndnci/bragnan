@@ -56,7 +56,19 @@
     "listening": "Listening… release to send",
     "transcribing": "Turning your voice into text…",
     "dictate": "Use your keyboard’s microphone to dictate.",
-    "micDenied": "Allow the microphone to talk to your assistant."
+    "micDenied": "Allow the microphone to talk to your assistant.",
+    "codeOmitted": "(code shown on screen)"
+  },
+  "answer": {
+    "title": "Answer",
+    "showSteps": "Show the steps",
+    "hideSteps": "Hide the steps",
+    "code": "Code",
+    "copyCode": "Copy the code",
+    "copied": "Copied",
+    "table": "Table",
+    "ticked": "Done",
+    "notTicked": "Not done"
   },
   "approval": {
     "title": "Allow: {title}?",

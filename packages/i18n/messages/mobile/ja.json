@@ -56,7 +56,19 @@
     "listening": "聞いています… 離して送信",
     "transcribing": "音声をテキストに変換中…",
     "dictate": "キーボードのマイクを使って音声入力をしてください。",
-    "micDenied": "マイクを許可してアシスタントと話してください。"
+    "micDenied": "マイクを許可してアシスタントと話してください。",
+    "codeOmitted": "(画面に表示されているコード)"
+  },
+  "answer": {
+    "title": "回答",
+    "showSteps": "手順を表示してください",
+    "hideSteps": "手順を非表示にしてください",
+    "code": "コード",
+    "copyCode": "コードをコピーしてください",
+    "copied": "コピー済み",
+    "table": "表",
+    "ticked": "完了",
+    "notTicked": "未完了"
   },
   "approval": {
     "title": "{title}を許可しますか？",

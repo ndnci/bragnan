@@ -56,7 +56,19 @@
     "listening": "Lyssnar… släpp för att skicka",
     "transcribing": "Omvandlar din röst till text…",
     "dictate": "Använd ditt tangentbords mikrofon för att diktera.",
-    "micDenied": "Tillåt mikrofonen för att prata med din assistent."
+    "micDenied": "Tillåt mikrofonen för att prata med din assistent.",
+    "codeOmitted": "(kod visas på skärmen)"
+  },
+  "answer": {
+    "title": "Svar",
+    "showSteps": "Visa stegen",
+    "hideSteps": "Dölj stegen",
+    "code": "Kod",
+    "copyCode": "Kopiera koden",
+    "copied": "Kopierad",
+    "table": "Tabell",
+    "ticked": "Klar",
+    "notTicked": "Inte klar"
   },
   "approval": {
     "title": "Tillåt: {title}?",

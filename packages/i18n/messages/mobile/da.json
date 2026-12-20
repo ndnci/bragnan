@@ -56,7 +56,19 @@
     "listening": "Lytter… slip for at sende",
     "transcribing": "Konverterer din stemme til tekst…",
     "dictate": "Brug dit tastaturs mikrofon til at diktere.",
-    "micDenied": "Tillad mikrofonen for at tale med din assistent."
+    "micDenied": "Tillad mikrofonen for at tale med din assistent.",
+    "codeOmitted": "(kode vist på skærmen)"
+  },
+  "answer": {
+    "title": "Svar",
+    "showSteps": "Vis trinene",
+    "hideSteps": "Skjul trinene",
+    "code": "Kode",
+    "copyCode": "Kopier koden",
+    "copied": "Kopieret",
+    "table": "Tabel",
+    "ticked": "Udført",
+    "notTicked": "Ikke udført"
   },
   "approval": {
     "title": "Tillad: {title}?",

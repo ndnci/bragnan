@@ -56,7 +56,19 @@
     "listening": "Kuunnellaan… vapauta lähettääksesi",
     "transcribing": "Muunnetaan ääntäsi tekstiksi…",
     "dictate": "Käytä näppäimistön mikrofonia saneluun.",
-    "micDenied": "Salli mikrofoni puhuaksesi avustajallesi."
+    "micDenied": "Salli mikrofoni puhuaksesi avustajallesi.",
+    "codeOmitted": "(koodi näytöllä)"
+  },
+  "answer": {
+    "title": "Vastaus",
+    "showSteps": "Näytä vaiheet",
+    "hideSteps": "Piilota vaiheet",
+    "code": "Koodi",
+    "copyCode": "Kopioi koodi",
+    "copied": "Kopioitu",
+    "table": "Taulukko",
+    "ticked": "Tehty",
+    "notTicked": "Ei tehty"
   },
   "approval": {
     "title": "Sallitaanko: {title}?",

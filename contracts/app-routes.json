@@ -3,6 +3,7 @@
     "/",
     "/requests/{id}",
     "/requests/{id}/details",
+    "/requests/{id}/answer",
     "/inbox",
     "/inbox/{id}",
     "/activity",

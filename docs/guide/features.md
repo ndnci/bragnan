@@ -29,7 +29,16 @@ request lights up, and a new topic appears when it learns one.
 When you ask for something, its steps appear above the message box: understanding, what Bragnan
 does, the answer. They change as its plan changes. Beside the sphere, a sentence says what it is
 doing now; when it needs you (an approval, a page to sign in to), the buttons are there, and the
-step it waits at blinks softly. The answer comes as plain text under the steps.
+step it waits at blinks softly.
+
+The answer comes under the steps, in its card, laid out: headings, lists, tables, boxes that are
+ticked or not, code with a button to copy it, formulas, and pictures of your Files. Once the request
+is over, its steps move to the top of the card, put away. The button at its top right shows them, and
+your choice holds for every answer, on all your devices. The button beside it gives the answer the
+whole window. On Telegram and WhatsApp, the same answer arrives with the app's own bold, lists and
+code. A picture from the web is shown as a link: loading it would tell its owner what you read.
+([ADR-0092](../architecture/adr/0092-answer-card.md))
+
 **See everything** opens the details of the request: each action and what it made, the topic and
 the memories used, the model and the cost.
 ([ADR-0082](../architecture/adr/0082-steps-of-a-request.md))

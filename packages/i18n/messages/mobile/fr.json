@@ -56,7 +56,19 @@
     "listening": "J’écoute… relâchez pour envoyer",
     "transcribing": "Transcription de votre voix…",
     "dictate": "Utilisez le micro de votre clavier pour dicter.",
-    "micDenied": "Autorisez le micro pour parler à votre assistant."
+    "micDenied": "Autorisez le micro pour parler à votre assistant.",
+    "codeOmitted": "(code affiché à l’écran)"
+  },
+  "answer": {
+    "title": "Réponse",
+    "showSteps": "Afficher les étapes",
+    "hideSteps": "Masquer les étapes",
+    "code": "Code",
+    "copyCode": "Copier le code",
+    "copied": "Copié",
+    "table": "Tableau",
+    "ticked": "Fait",
+    "notTicked": "Non fait"
   },
   "approval": {
     "title": "Autoriser : {title} ?",

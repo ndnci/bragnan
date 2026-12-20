@@ -1558,6 +1558,20 @@
     "goOn": "Fortsett",
     "goOnLabel": "Måter å fortsette på"
   },
+  "answer": {
+    "title": "Svar",
+    "steps": "Trinn for denne forespørselen",
+    "showSteps": "Vis trinnene",
+    "hideSteps": "Skjul trinnene",
+    "fullScreen": "Fullskjerm",
+    "smaller": "Avslutt fullskjerm",
+    "code": "Kode",
+    "copyCode": "Kopier koden",
+    "copied": "Kopiert",
+    "table": "Tabell",
+    "ticked": "Fullført",
+    "notTicked": "Ikke fullført"
+  },
   "memory": {
     "tabs": {
       "memories": "Minner",

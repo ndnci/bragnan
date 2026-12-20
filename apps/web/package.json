@@ -14,10 +14,12 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@bragnan/client": "workspace:*",
     "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/reference": "workspace:*",
     "@bragnan/sdk": "workspace:*",
+    "@fontsource/stix-two-math": "5.3.1",
     "@formatjs/intl-datetimeformat": "8.2.3",
     "@formatjs/intl-numberformat": "10.2.1",
     "@mantine/core": "9.9.1",
@@ -36,6 +38,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sigma": "^4.1.0",
+    "temml": "0.14.1",
     "three": "0.187.0",
     "zustand": "5.1.0"
   },

@@ -1,7 +1,8 @@
 # ADR-0082: A request is shown by its steps, not as a chat card
 
 Status: Accepted · Date: 2026-12-19 · Replaces the checklist of
-[ADR-0009](0009-tools-policy-and-agent-loop.md)
+[ADR-0009](0009-tools-policy-and-agent-loop.md) ·
+Amended by [ADR-0092](0092-answer-card.md): the answer is a card, and takes the steps in once done
 
 ## Context
 A request opened a card under the sphere: the question, a checklist, a list of tool calls with

@@ -188,7 +188,12 @@ const run =
 export const EFFECTS: Record<string, Effect> = {
   // ── The person ─────────────────────────────────────────────────────────────
   "PATCH /api/v1/me": settings("/me", (me, { input }) => {
-    if (isItem(me.user)) me.user = { ...me.user, ...withoutNulls(input) };
+    if (!isItem(me.user)) return;
+    const { preferences, ...rest } = withoutNulls(input);
+    // Only the choices that are sent change.
+    const kept = isItem(me.user.preferences) ? me.user.preferences : {};
+    const chosen = isItem(preferences) ? { preferences: { ...kept, ...preferences } } : {};
+    me.user = { ...me.user, ...rest, ...chosen };
   }),
   "PUT /api/v1/me/avatar": settings("/me", (me, { input }) => {
     if (isItem(me.user)) me.user = { ...me.user, avatar: { drawn: input.drawn ?? null, picture_url: null } };

@@ -1558,6 +1558,20 @@
     "goOn": "Doorgaan",
     "goOnLabel": "Manieren om door te gaan"
   },
+  "answer": {
+    "title": "Antwoord",
+    "steps": "Stappen van dit verzoek",
+    "showSteps": "Toon de stappen",
+    "hideSteps": "Verberg de stappen",
+    "fullScreen": "Volledig scherm",
+    "smaller": "Volledig scherm verlaten",
+    "code": "Code",
+    "copyCode": "Kopieer de code",
+    "copied": "Gekopieerd",
+    "table": "Tabel",
+    "ticked": "Gedaan",
+    "notTicked": "Niet gedaan"
+  },
   "memory": {
     "tabs": {
       "memories": "Herinneringen",
