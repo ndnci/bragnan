@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "kind": "skill",
+  "id": "org.example.water-the-plants",
+  "version": "1.0.0",
+  "api": "^1",
+  "bragnan": ">=0.1",
+  "categories": ["home"],
+  "name": { "en": "Water the plants" },
+  "description": { "en": "Says which plant needs water today." },
+  "author": { "name": "Eve" },
+  "license": "CC-BY-4.0"
+}

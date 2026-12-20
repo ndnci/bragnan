@@ -154,6 +154,9 @@ if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -
     bragnan_cli app package "$LOG_DIR/habits-next" --key "$LOG_DIR/keys/publisher.key" \
       --out examples/apps/dist/habits-next.bragnan >>"$LOG_DIR/apps.log"
     cp examples/apps/dist/habits-next.bragnan "$LOG_DIR/catalog/"
+    # A skill somebody else published (ADR-0088).
+    bragnan_cli app package apps/web/e2e/skill --key "$LOG_DIR/keys/publisher.key" \
+      --out "$LOG_DIR/catalog/plants.bragnan" >>"$LOG_DIR/apps.log"
     REGISTRY_PACKAGE=/work/examples/apps/dist/habits-next.bragnan
     "$(host_cargo)" build -q -p bragnan-apps --features fake-registry --example fake_registry
     target/debug/examples/fake_registry "$LOG_DIR/catalog" >"$LOG_DIR/catalog.log" 2>&1 &
