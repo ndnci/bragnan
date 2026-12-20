@@ -20,6 +20,7 @@
     "name": "Bragnan examples"
   },
   "license": "Apache-2.0",
+  "homepage": "https://github.com/ndnci/bragnan/tree/main/examples/apps/shopping",
   "icon": "icon.svg",
   "permissions": {
     "storage": {

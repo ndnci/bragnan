@@ -1,8 +1,10 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "org.bragnan.examples.expenses",
   "version": "1.0.0",
   "api": "^1",
+  "bragnan": ">=0.3",
+  "categories": ["finance"],
   "name": {
     "en": "Expenses",
     "fr": "Dépenses",
@@ -18,6 +20,7 @@
     "name": "Bragnan examples"
   },
   "license": "Apache-2.0",
+  "homepage": "https://github.com/ndnci/bragnan/tree/main/examples/apps/expenses",
   "icon": "icon.svg",
   "permissions": {
     "storage": {
