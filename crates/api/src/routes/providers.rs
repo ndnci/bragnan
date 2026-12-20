@@ -35,7 +35,8 @@ pub struct CatalogEntryDto {
     /// Runs on your own infrastructure.
     pub local: bool,
     /// Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
-    /// models of many), `host` (runs open models), `own` (your server) or `plan` (a subscription).
+    /// models of many), `host` (runs open models), `studio` (only creates images, videos and
+    /// sounds), `own` (your server) or `plan` (a subscription).
     pub group: String,
     /// Something to know before using it: `token_pass`, `opencode_zen` or `opencode_go`.
     pub notice: Option<String>,
@@ -59,6 +60,11 @@ pub struct CapabilitiesDto {
     pub embeddings: bool,
     pub transcription: bool,
     pub speech: bool,
+    /// Creates images, videos, music, sound effects (ADR-0086).
+    pub image: bool,
+    pub video: bool,
+    pub music: bool,
+    pub sound: bool,
 }
 
 impl From<bragnan_providers::Capabilities> for CapabilitiesDto {
@@ -71,6 +77,10 @@ impl From<bragnan_providers::Capabilities> for CapabilitiesDto {
             embeddings: c.embeddings,
             transcription: c.transcription,
             speech: c.speech,
+            image: c.image,
+            video: c.video,
+            music: c.music,
+            sound: c.sound,
         }
     }
 }
@@ -108,11 +118,16 @@ pub struct ModelDto {
     pub id: String,
     pub display_name: Option<String>,
     pub context_window: Option<u64>,
+    /// What it is for: `chat`, `embedding`, `transcription`, `speech`, `image`, `video`, `music`,
+    /// `sound`.
+    #[serde(default)]
+    pub uses: Vec<String>,
 }
 
 impl From<ModelInfo> for ModelDto {
     fn from(m: ModelInfo) -> Self {
         ModelDto {
+            uses: m.uses().into_iter().map(|u| u.as_str().into()).collect(),
             id: m.id,
             display_name: m.display_name,
             context_window: m.context_window,
@@ -188,10 +203,7 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
             light: p.profile_model("light"),
         }
     });
-    let models = p
-        .models
-        .and_then(|m| serde_json::from_value::<Vec<ModelDto>>(m).ok())
-        .unwrap_or_default();
+    let models = p.listed().into_iter().map(Into::into).collect();
     ProviderDto {
         id: p.id,
         profile_models,

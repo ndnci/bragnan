@@ -4,17 +4,19 @@
 
 use std::collections::BTreeMap;
 
-use bragnan_net::reqwest::{header, multipart};
+use bragnan_net::reqwest::{self, header, multipart};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
 use crate::catalog::KeyTest;
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
+use crate::media::{self, Wire};
 use crate::prompt::{in_tool_loop, lay_out};
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
-    ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role,
-    Speech, SpeechRequest, TranscribeRequest, Transcript, Usage, endpoint, parse_arguments,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
+    Endpoint, ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, ModelUse, Part, Progress, ProviderConfig,
+    ProviderError, ProviderKind, Role, Speech, SpeechRequest, Started, Task, TranscribeRequest, Transcript,
+    Usage, endpoint, parse_arguments, uses,
 };
 
 pub struct OpenAiCompatible {
@@ -45,6 +47,23 @@ impl OpenAiCompatible {
             h.insert("X-Title", header::HeaderValue::from_static("Bragnan"));
         }
         Ok(h)
+    }
+
+    fn wire(&self) -> Result<Wire<'_>, ProviderError> {
+        Ok(Wire {
+            kind: self.kind,
+            endpoint: &self.endpoint,
+            headers: self.headers()?,
+            key: &self.key,
+        })
+    }
+
+    /// The lists of models a service keeps apart from the others.
+    fn other_lists(&self) -> &'static [&'static str] {
+        match self.kind {
+            ProviderKind::Xai => &["image-generation-models", "video-generation-models"],
+            _ => &[],
+        }
     }
 
     /// The headers of a chat request. OpenCode keeps a conversation on one server, where its
@@ -385,10 +404,44 @@ impl ChatProvider for OpenAiCompatible {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async move {
-            let v = http::get_json(&self.endpoint, "models", self.headers()?, &self.key)
+            // OpenRouter only lists the models that write unless asked for all of them.
+            let path = match self.kind {
+                ProviderKind::Openrouter => "models?output_modalities=all",
+                _ => "models",
+            };
+            let v = http::get_json(&self.endpoint, path, self.headers()?, &self.key)
                 .await
                 .map_err(refused_list)?;
-            Ok(parse_models(&v))
+            let mut models = parse_models(self.kind, &v);
+            for path in self.other_lists() {
+                // Without them the models that write are still there.
+                let v = match http::get_json(&self.endpoint, path, self.headers()?, &self.key).await {
+                    Ok(v) => v,
+                    Err(e) => {
+                        tracing::info!(list = path, error = e.kind.code(), "models not listed");
+                        continue;
+                    }
+                };
+                for m in parse_models(self.kind, &v) {
+                    match models.iter_mut().find(|known| known.id == m.id) {
+                        Some(known) => *known = m,
+                        None => models.push(m),
+                    }
+                }
+            }
+            let made = match self.kind {
+                ProviderKind::Venice => media::venice::models(&self.wire()?).await,
+                kind => Ok(media::shelf::models(kind)),
+            };
+            match made {
+                Ok(made) => {
+                    models.retain(|m| made.iter().all(|k| k.id != m.id));
+                    models.extend(made);
+                }
+                Err(e) => tracing::info!(error = e.kind.code(), "models that create not listed"),
+            }
+            models.sort_by(|a, b| a.id.cmp(&b.id));
+            Ok(models)
         })
     }
 
@@ -400,7 +453,11 @@ impl ChatProvider for OpenAiCompatible {
             }
             // Real models: some gateways look for the model before they read the key, and list some they
             // no longer have. "Not found" says nothing about the key, so the next one is asked.
-            let ids = models.iter().map(|m| m.id.as_str()).take(KEY_TEST_MODELS);
+            let ids = models
+                .iter()
+                .filter(|m| m.uses().contains(&ModelUse::Chat))
+                .map(|m| m.id.as_str())
+                .take(KEY_TEST_MODELS);
             for model in ids {
                 let empty = json!({ "model": model, "messages": [], "max_tokens": 1 });
                 let answer = http::post_json(
@@ -490,6 +547,22 @@ impl ChatProvider for OpenAiCompatible {
             Ok(Speech { mime, audio })
         })
     }
+
+    fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {
+        Box::pin(async move { media::create(&self.wire()?, &req).await })
+    }
+
+    fn follow<'a>(&'a self, task: &'a Task) -> BoxFuture<'a, Result<Progress, ProviderError>> {
+        Box::pin(async move { media::follow(&self.wire()?, task).await })
+    }
+
+    fn open<'a>(
+        &'a self,
+        url: &'a str,
+        with_key: bool,
+    ) -> BoxFuture<'a, Result<reqwest::Response, ProviderError>> {
+        Box::pin(async move { media::open(&self.wire()?, url, with_key, media::DOWNLOAD_TIMEOUT).await })
+    }
 }
 
 /// A list of models is asked without any parameter: "bad request" can only be about the key
@@ -498,21 +571,6 @@ fn refused_list(e: ProviderError) -> ProviderError {
     match e.kind {
         ErrorKind::BadRequest => ProviderError::new(ErrorKind::Auth, e.message),
         _ => e,
-    }
-}
-
-/// Whether a listed model answers in writing. Gateways list image, video or speech models beside
-/// the others, each with its own word for what a model does; a model without one is kept.
-fn writes(m: &Value) -> bool {
-    if let Some(kind) = m.get("type").and_then(Value::as_str) {
-        return matches!(
-            kind,
-            "chat" | "language" | "text" | "code" | "model" | "embedding"
-        );
-    }
-    match m.pointer("/metadata/tags").and_then(Value::as_array) {
-        Some(tags) if !tags.is_empty() => tags.iter().any(|t| t == "chat" || t == "embed"),
-        _ => true,
     }
 }
 
@@ -540,14 +598,18 @@ fn context_window(m: &Value) -> Option<u64> {
     })
 }
 
-/// The models of a list: `{"data": [...]}`, or the bare array of Together.
-fn parse_models(v: &Value) -> Vec<ModelInfo> {
-    let listed = v.get("data").unwrap_or(v).as_array();
+/// The models of a list that can be used for something here: `{"data": [...]}`, `{"models": [...]}`
+/// (xAI's own lists), or the bare array of Together.
+fn parse_models(kind: ProviderKind, v: &Value) -> Vec<ModelInfo> {
+    let listed = v.get("data").or_else(|| v.get("models")).unwrap_or(v).as_array();
     let mut models: Vec<ModelInfo> = listed
         .into_iter()
         .flatten()
-        .filter(|m| writes(m))
         .filter_map(|m| {
+            let uses = kind.usable(uses::of_listed(m));
+            if uses.is_empty() {
+                return None;
+            }
             Some(ModelInfo {
                 id: m.get("id")?.as_str()?.to_string(),
                 display_name: ["name", "display_name"]
@@ -555,6 +617,7 @@ fn parse_models(v: &Value) -> Vec<ModelInfo> {
                     .find_map(|k| m.get(k).and_then(Value::as_str))
                     .map(str::to_string),
                 context_window: context_window(m),
+                uses,
             })
         })
         .collect();

@@ -1097,6 +1097,21 @@ pub async fn open(
     store.get(&d.key).await.map_err(backends::store_err)
 }
 
+/// The bytes `from..=to` of a file, both inside it.
+pub async fn open_range(
+    stores: &Stores,
+    pool: &PgPool,
+    d: &Download,
+    from: u64,
+    to: u64,
+) -> Result<bragnan_storage::ByteStream, Error> {
+    let store: SharedStore = stores.open(pool, d.backend).await?;
+    store
+        .get_range(&d.key, from, to)
+        .await
+        .map_err(backends::store_err)
+}
+
 // ── Jobs ────────────────────────────────────────────────────────────────────
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]

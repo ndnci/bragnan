@@ -8,21 +8,35 @@
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
 //!   texts sharing words are closer;
 //! - transcription: a fixed sentence describing the audio received;
-//! - speech: a short silent WAV.
+//! - speech: a short silent WAV;
+//! - creations (ADR-0086): a small drawn image, a two-second video that takes one question to be
+//!   ready, a short melody, a click and a silent spoken file. `[[fail]]` in the description makes
+//!   the service refuse it.
 
 use bragnan_core::config::Mode;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
+use crate::media::{Created, Creation, Source, Wish, nothing};
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, ErrorKind,
-    ModelInfo, Part, ProviderError, ProviderKind, Role, Speech, SpeechRequest, TranscribeRequest, Transcript,
-    Usage,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
+    ErrorKind, ModelInfo, ModelUse, Part, Progress, ProviderError, ProviderKind, Role, Speech, SpeechRequest,
+    Started, Task, TranscribeRequest, Transcript, Usage,
 };
 
 pub const MODEL: &str = "bragnan-offline-echo";
 pub const EMBEDDING_MODEL: &str = "bragnan-offline-embed";
 pub const EMBEDDING_DIM: usize = 384;
+/// The models that create, and what each makes.
+pub const CREATING: [(&str, &str, ModelUse); 5] = [
+    ("bragnan-offline-image", "Offline test images", ModelUse::Image),
+    ("bragnan-offline-video", "Offline test videos", ModelUse::Video),
+    ("bragnan-offline-music", "Offline test music", ModelUse::Music),
+    ("bragnan-offline-sound", "Offline test sounds", ModelUse::Sound),
+    ("bragnan-offline-speech", "Offline test voice", ModelUse::Speech),
+];
+/// Two seconds of colour bars.
+const CLIP: &[u8] = include_bytes!("fake/clip.mp4");
 
 pub fn allowed(mode: Mode) -> bool {
     mode.allows_fake_providers()
@@ -205,8 +219,78 @@ pub fn embed_text(text: &str) -> Vec<f32> {
 
 /// A valid 16-bit mono PCM WAV of `ms` milliseconds of silence at 16 kHz.
 pub fn silent_wav(ms: u32) -> Vec<u8> {
-    let samples = 16 * ms;
-    let data_len = samples * 2;
+    wav(&vec![0; 16 * ms as usize])
+}
+
+/// The first `ms` milliseconds of a short melody: three notes, 200 ms each.
+fn melody(ms: u32) -> Vec<u8> {
+    let samples: Vec<i16> = (0..16 * ms)
+        .map(|i| {
+            let note = [440.0, 554.4, 659.3][(i / 3_200) as usize % 3];
+            let t = f64::from(i) / 16_000.0;
+            ((t * note * std::f64::consts::TAU).sin() * 8_000.0) as i16
+        })
+        .collect();
+    wav(&samples)
+}
+
+/// A valid PNG of `side` by `side` pixels whose colour depends on the description.
+fn drawing(prompt: &str, side: u32) -> Vec<u8> {
+    let h = Sha256::digest(prompt.as_bytes());
+    let mut rows = Vec::with_capacity((side * (side * 3 + 1)) as usize);
+    for y in 0..side {
+        rows.push(0); // no filter
+        for x in 0..side {
+            let shade = |c: u8, at: u32| (u32::from(c) / 2 + at * 127 / side) as u8;
+            rows.extend([shade(h[0], x), shade(h[1], y), shade(h[2], (x + y) / 2)]);
+        }
+    }
+    let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+    let mut header = Vec::new();
+    header.extend(side.to_be_bytes());
+    header.extend(side.to_be_bytes());
+    header.extend([8, 2, 0, 0, 0]); // 8 bits, RGB
+    png_chunk(&mut out, b"IHDR", &header);
+    // Stored, not compressed: a block holds 65,535 bytes.
+    let mut data = vec![0x78, 0x01];
+    let mut blocks = rows.chunks(0xFFFF).peekable();
+    while let Some(b) = blocks.next() {
+        data.push(u8::from(blocks.peek().is_none()));
+        data.extend((b.len() as u16).to_le_bytes());
+        data.extend((!(b.len() as u16)).to_le_bytes());
+        data.extend(b);
+    }
+    let (mut a, mut b) = (1u32, 0u32);
+    for byte in &rows {
+        a = (a + u32::from(*byte)) % 65_521;
+        b = (b + a) % 65_521;
+    }
+    data.extend(((b << 16) | a).to_be_bytes());
+    png_chunk(&mut out, b"IDAT", &data);
+    png_chunk(&mut out, b"IEND", &[]);
+    out
+}
+
+fn png_chunk(out: &mut Vec<u8>, name: &[u8; 4], data: &[u8]) {
+    out.extend((data.len() as u32).to_be_bytes());
+    let mut crc = !0u32;
+    for byte in name.iter().chain(data) {
+        crc ^= u32::from(*byte);
+        for _ in 0..8 {
+            crc = if crc & 1 == 1 {
+                (crc >> 1) ^ 0xEDB8_8320
+            } else {
+                crc >> 1
+            };
+        }
+    }
+    out.extend(name);
+    out.extend(data);
+    out.extend((!crc).to_be_bytes());
+}
+
+fn wav(samples: &[i16]) -> Vec<u8> {
+    let data_len = samples.len() as u32 * 2;
     let mut b = Vec::with_capacity(44 + data_len as usize);
     b.extend_from_slice(b"RIFF");
     b.extend_from_slice(&(36 + data_len).to_le_bytes());
@@ -220,8 +304,15 @@ pub fn silent_wav(ms: u32) -> Vec<u8> {
     b.extend_from_slice(&16u16.to_le_bytes()); // bits per sample
     b.extend_from_slice(b"data");
     b.extend_from_slice(&data_len.to_le_bytes());
-    b.resize(44 + data_len as usize, 0);
+    b.extend(samples.iter().flat_map(|s| s.to_le_bytes()));
     b
+}
+
+fn file(mime: &str, bytes: Vec<u8>) -> Creation {
+    Creation {
+        mime: Some(mime.into()),
+        source: Source::Bytes(bytes),
+    }
 }
 
 impl ChatProvider for Fake {
@@ -261,18 +352,27 @@ impl ChatProvider for Fake {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async {
-            Ok(vec![
+            let mut models = vec![
                 ModelInfo {
                     id: MODEL.into(),
                     display_name: Some("Offline test model".into()),
                     context_window: Some(8192),
+                    uses: vec![ModelUse::Chat],
                 },
                 ModelInfo {
                     id: EMBEDDING_MODEL.into(),
                     display_name: Some("Offline test embeddings".into()),
                     context_window: Some(512),
+                    uses: vec![ModelUse::Embedding],
                 },
-            ])
+            ];
+            models.extend(CREATING.map(|(id, name, makes)| ModelInfo {
+                id: id.into(),
+                display_name: Some(name.into()),
+                context_window: None,
+                uses: vec![makes],
+            }));
+            Ok(models)
         })
     }
 
@@ -307,6 +407,49 @@ impl ChatProvider for Fake {
                 mime: "audio/wav".into(),
                 audio: silent_wav(250),
             })
+        })
+    }
+
+    fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {
+        Box::pin(async move {
+            let words = match &req.wish {
+                Wish::Image { prompt, .. }
+                | Wish::Video { prompt, .. }
+                | Wish::Music { prompt, .. }
+                | Wish::Sound { prompt, .. } => prompt,
+                Wish::Speech { text, .. } => text,
+            };
+            if words.contains("[[fail]]") {
+                return Err(nothing(Some("the test asked for a refusal")));
+            }
+            let files = match &req.wish {
+                Wish::Image { prompt, count, .. } => (0..*count)
+                    .map(|i| file("image/png", drawing(&format!("{prompt}{i}"), 256)))
+                    .collect(),
+                Wish::Video { .. } => {
+                    return Ok(Started::Working(Task {
+                        model: req.model,
+                        id: "offline-video".into(),
+                        more: Value::Null,
+                    }));
+                }
+                Wish::Music { .. } => vec![file("audio/wav", melody(600))],
+                Wish::Sound { .. } => vec![file("audio/wav", melody(100))],
+                Wish::Speech { .. } => vec![file("audio/wav", silent_wav(400))],
+            };
+            Ok(Started::Done(Created::of(files)))
+        })
+    }
+
+    fn follow<'a>(&'a self, task: &'a Task) -> BoxFuture<'a, Result<Progress, ProviderError>> {
+        Box::pin(async move {
+            if task.id != "offline-video" {
+                return Err(ProviderError::new(ErrorKind::Protocol, "unknown task"));
+            }
+            Ok(Progress::Done(Created::of(vec![file(
+                "video/mp4",
+                CLIP.to_vec(),
+            )])))
         })
     }
 }

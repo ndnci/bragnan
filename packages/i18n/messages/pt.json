@@ -326,6 +326,7 @@
       "managedBadge": "Incluso",
       "managed": "Vem com a sua hospedagem: não há nada para configurar.",
       "noModels": "Teste a ligação para carregar os modelos disponíveis.",
+      "onlyCreates": "Este serviço cria, não responde a mensagens. Para que serve escolhe-se em «Modelos para».",
       "replaceKey": "Substituir chave",
       "saveKey": "Guardar chave",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Imagens",
         "embeddings": "Embeddings",
         "transcription": "Transcrição",
-        "speech": "Fala"
+        "speech": "Fala",
+        "image": "Cria imagens",
+        "video": "Cria vídeos",
+        "music": "Cria música",
+        "sound": "Cria efeitos sonoros"
       },
       "providerPlaceholder": "Escolha um provedor",
       "groups": {
         "lab": "Eles criam os seus próprios modelos",
         "gateway": "Uma chave para os modelos de muitos",
         "host": "Eles executam modelos abertos",
+        "studio": "Só criam imagens, vídeos ou sons",
         "own": "O seu próprio servidor"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Apenas modelos nesta máquina ou na sua rede local. Nada sai da sua infraestrutura."
       },
       "modelsFor": "Modelos para",
+      "groups": {
+        "thinking": "Pensar",
+        "creating": "Criar"
+      },
+      "uses": {
+        "image": {
+          "name": "Imagens",
+          "help": "Desenha imagens a partir de uma descrição e altera as que lhe der."
+        },
+        "video": {
+          "name": "Vídeos",
+          "help": "Faz vídeos curtos a partir de uma descrição ou de uma imagem."
+        },
+        "music": {
+          "name": "Música",
+          "help": "Compõe música e canções, com ou sem letra."
+        },
+        "sound": {
+          "name": "Efeitos sonoros",
+          "help": "Faz ruídos e ambientes: chuva, uma porta, uma multidão."
+        },
+        "speech": {
+          "name": "Leitura em voz alta",
+          "help": "Lê um texto em voz alta para um ficheiro de áudio. A voz que lhe responde escolhe-se em Voz."
+        },
+        "automatic": "Nenhum modelo escolhido: é usado {model} ({provider}), do primeiro serviço ligado que o consegue fazer.",
+        "keptPrivate": "Um serviço ligado poderia fazê-lo, mas o perfil privado não deixa sair nada da sua infraestrutura. Ligue um modelo local ou escolha outro perfil.",
+        "nobody": "Ainda nenhum serviço ligado o consegue fazer. Adicione primeiro um na secção Modelos.",
+        "fallbackHelp": "O seguinte só é tentado quando o anterior não criou nada. Uma descrição que um serviço recusa não é enviada a outro."
+      },
       "none": "Nenhum modelo escolhido: o modelo do provedor padrão é usado.",
       "noneLocal": "Nenhum modelo escolhido: o provedor padrão é usado apenas se for local.",
       "primary": "Primeiro",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Preços dos modelos",
-      "intro": "Preços que insere, por milhão de tokens em {currency}. O Bragnan nunca adivinha um preço: sem um, o custo permanece desconhecido.",
+      "intro": "Preços que introduz, em {currency}: por milhão de tokens, ou por imagem, segundo ou ficheiro para os modelos que criam. O Bragnan nunca adivinha um preço: sem ele, o custo fica desconhecido.",
       "none": "Ainda sem preços.",
       "rates": "Entrada {input} · Saída {output}",
       "cachedRate": "em cache {cached}",
       "cacheWriteRate": "escrita em cache {rate}",
+      "perUnit": {
+        "image": "{price} por imagem",
+        "second": "{price} por segundo",
+        "file": "{price} por ficheiro",
+        "thousand_characters": "{price} por 1.000 caracteres"
+      },
       "since": "desde {date}",
       "delete": "Eliminar o preço de {model}",
       "add": "Novo preço",
       "provider": "Fornecedor",
       "model": "Modelo",
+      "billedBy": "Cobrado por",
+      "units": {
+        "tokens": "Tokens",
+        "image": "Imagem",
+        "second": "Segundo de vídeo ou som",
+        "file": "Ficheiro",
+        "thousand_characters": "1.000 caracteres de texto"
+      },
+      "unitPrice": "Preço da unidade ({currency})",
       "input": "Entrada ({currency} / M tokens)",
       "output": "Saída ({currency} / M tokens)",
       "cached": "Entrada em cache (opcional)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Esta palavra-passe é muito repetitiva.",
       "duplicate": "Listado duas vezes.",
       "invalid_model": "Escolha um modelo válido.",
+      "cannot_make": "Este serviço não cria isso. Escolha outro.",
+      "only_creates": "Este serviço só cria imagens, vídeos ou sons. Escolha um que responda a mensagens.",
       "not_local": "O modo privado só aceita modelos locais.",
       "out_of_range": "Valor fora do intervalo.",
       "range": "Valor fora do intervalo.",
@@ -1182,6 +1235,10 @@
       "person": "Abrir o cartão",
       "file": "Abrir o ficheiro",
       "app": "Abrir a aplicação"
+    },
+    "created": {
+      "title": "O que foi criado",
+      "gone": "Este ficheiro já não está em Ficheiros."
     },
     "live": {
       "open": "Assistir ao navegador"
@@ -2327,6 +2384,7 @@
       "folder": "Pasta",
       "tags": "Tags",
       "source": "Origem",
+      "madeWith": "Criado com",
       "created": "Adicionado",
       "modified": "Modificado",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-mail",
       "files": "Ficheiros e unidades",
       "web": "Web",
+      "creation": "Imagens, vídeos e sons",
       "vault": "Cofre e cartões",
       "github": "GitHub",
       "code": "Código",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Alterar um programa de automação",
       "update_plan": "Atualizar o plano",
       "update_task": "Atualizar uma tarefa",
-      "use_skill": "Usar uma habilidade"
+      "use_skill": "Usar uma habilidade",
+      "create_image": "Criar ou alterar imagens",
+      "create_video": "Criar um vídeo",
+      "create_audio": "Criar música, sons ou leituras em voz alta"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Escreve uma nova versão do programa de uma automação, para aprovação novamente.",
       "update_plan": "Escreve os passos de uma tarefa mais longa e marca-os como concluídos à medida que avança.",
       "update_task": "Altera uma tarefa: título, notas, data, prioridade, ou marca-a como concluída.",
-      "use_skill": "Lê uma das suas skills antes de a seguir."
+      "use_skill": "Lê uma das suas skills antes de a seguir.",
+      "create_image": "Cria imagens a partir das suas palavras ou altera as suas.",
+      "create_video": "Cria um vídeo curto, a partir das suas palavras ou de uma imagem.",
+      "create_audio": "Cria música, um efeito sonoro ou um texto lido em voz alta."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a 30 dias. Aprova cada endereço antes de existir.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Escreve uma nova versão do programa de uma automação. Aguarda pela sua aprovação, e a versão que aprovou anteriormente continua a ser executada até lá.",
       "update_plan": "Escreve os passos de uma tarefa mais longa, que segue no ecrã, e marca-os como concluídos ou altera-os à medida que o trabalho avança. Não age sobre mais nada.",
       "update_task": "Altera uma das suas tarefas: título, notas, estado, prioridade, data, progresso ou lista. Uma tarefa que aguarda por outras não pode ser marcada como concluída antes delas.",
-      "use_skill": "Lê uma das skills que aprovou, com os seus ficheiros de referência, antes de a seguir. Os seus programas são executados separadamente, com a sua aprovação."
+      "use_skill": "Lê uma das skills que aprovou, com os seus ficheiros de referência, antes de a seguir. Os seus programas são executados separadamente, com a sua aprovação.",
+      "create_image": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie uma a quatro imagens, ou que altere imagens dos seus Ficheiros. As suas palavras e as imagens escolhidas são enviadas a esse serviço, que as cobra. As imagens são guardadas nos seus Ficheiros e mostradas com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa, o que é enviado e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro.",
+      "create_video": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie um vídeo de alguns segundos, o que demora alguns minutos. As suas palavras, e a imagem de partida se escolheu uma, são enviadas a esse serviço, que o cobra: um vídeo custa mais do que uma imagem. É guardado nos seus Ficheiros e mostrado com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa, o que é enviado e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro.",
+      "create_audio": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie uma música, um efeito sonoro ou um texto lido em voz alta. As suas palavras são enviadas a esse serviço, que o cobra. O ficheiro é guardado nos seus Ficheiros e mostrado com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro."
     }
   },
   "notFound": {

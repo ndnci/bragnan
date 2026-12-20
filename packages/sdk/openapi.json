@@ -9573,6 +9573,20 @@
               }
             }
           },
+          "206": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -9581,7 +9595,8 @@
                 }
               }
             }
-          }
+          },
+          "416": {}
         }
       }
     },
@@ -10027,6 +10042,20 @@
               }
             }
           },
+          "206": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
           "403": {
             "content": {
               "application/json": {
@@ -10044,7 +10073,8 @@
                 }
               }
             }
-          }
+          },
+          "416": {}
         }
       }
     },
@@ -15921,6 +15951,90 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ModelProfilesDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/uses": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "What creates images, videos, music, sound effects and speech, and which models were chosen.",
+        "operationId": "listModelUses",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModelUseDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/uses/{use}/routes": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Chooses the models that create one kind of thing: `image`, `video`, `music`, `sound` or\n`speech`.",
+        "operationId": "setModelUseRoutes",
+        "parameters": [
+          {
+            "name": "use",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUseRoutesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModelUseDto"
+                  }
                 }
               }
             }
@@ -28161,13 +28275,27 @@
           "vision",
           "embeddings",
           "transcription",
-          "speech"
+          "speech",
+          "image",
+          "video",
+          "music",
+          "sound"
         ],
         "properties": {
           "chat": {
             "type": "boolean"
           },
           "embeddings": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "boolean",
+            "description": "Creates images, videos, music, sound effects (ADR-0086)."
+          },
+          "music": {
+            "type": "boolean"
+          },
+          "sound": {
             "type": "boolean"
           },
           "speech": {
@@ -28180,6 +28308,9 @@
             "type": "boolean"
           },
           "transcription": {
+            "type": "boolean"
+          },
+          "video": {
             "type": "boolean"
           },
           "vision": {
@@ -28545,7 +28676,7 @@
           },
           "group": {
             "type": "string",
-            "description": "Where it stands among the others: `lab` (makes its models), `gateway` (one key for the\nmodels of many), `host` (runs open models), `own` (your server) or `plan` (a subscription)."
+            "description": "Where it stands among the others: `lab` (makes its models), `gateway` (one key for the\nmodels of many), `host` (runs open models), `studio` (only creates images, videos and\nsounds), `own` (your server) or `plan` (a subscription)."
           },
           "key_url": {
             "type": [
@@ -29763,6 +29894,22 @@
           "currency": {
             "type": "string",
             "description": "ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered."
+          }
+        }
+      },
+      "CurrentMakerDto": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -35053,6 +35200,13 @@
           },
           "id": {
             "type": "string"
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it is for: `chat`, `embedding`, `transcription`, `speech`, `image`, `video`, `music`,\n`sound`."
           }
         }
       },
@@ -35135,6 +35289,42 @@
           "performance_configured": {
             "type": "boolean",
             "description": "Someone here has performance models (their own, a space's, or the host's): without any,\n`code_on_performance` changes nothing."
+          }
+        }
+      },
+      "ModelUseDto": {
+        "type": "object",
+        "required": [
+          "use",
+          "routes",
+          "kept_private"
+        ],
+        "properties": {
+          "current": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CurrentMakerDto",
+                "description": "The service and the model used now for the user's own work."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kept_private": {
+            "type": "boolean",
+            "description": "Services that make it exist, and the private profile keeps requests from going there."
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UseRouteDto"
+            },
+            "description": "The user's and their workspaces' ordered models. Without any, `current` is chosen among the\nconnected services."
+          },
+          "use": {
+            "type": "string",
+            "description": "`image`, `video`, `music`, `sound` or `speech`."
           }
         }
       },
@@ -35508,9 +35698,24 @@
             "type": "integer",
             "format": "int64"
           },
+          "per_unit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Millionths of the currency unit for one unit."
+          },
           "provider_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What else is billed, for a model that creates: `image`, `second`, `file` or\n`thousand_characters`. Given with `per_unit`, or not at all."
           }
         }
       },
@@ -37348,9 +37553,24 @@
             "type": "integer",
             "format": "int64"
           },
+          "per_unit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Millionths of the currency unit for one unit."
+          },
           "provider_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What else is billed, for a model that creates: `image`, `second`, `file` or\n`thousand_characters` (ADR-0086)."
           }
         }
       },
@@ -39965,6 +40185,29 @@
           }
         }
       },
+      "SetUseRoutesRequest": {
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteModel"
+            },
+            "description": "Ordered: the first is used, the next ones when it fails (at most 5). Empty goes back to the\nautomatic choice."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set the workspace's shared models instead of your own (workspace owners and admins)."
+          }
+        }
+      },
       "SetWorkspaceIconRequest": {
         "type": "object",
         "properties": {
@@ -42101,6 +42344,35 @@
             "type": "integer",
             "format": "int64",
             "description": "Calls without a known price in the instance currency: their cost is unknown, not zero."
+          }
+        }
+      },
+      "UseRouteDto": {
+        "type": "object",
+        "required": [
+          "position",
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set for a workspace's shared models; absent for the user's own."
           }
         }
       },

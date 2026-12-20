@@ -181,6 +181,10 @@ impl Configured {
                 }),
             tools: Registry::builtin()
                 .with_files(files.clone())
+                .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
+                    cfg,
+                    files.clone(),
+                ))
                 .with_drives(drives.clone(), files.clone())
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),

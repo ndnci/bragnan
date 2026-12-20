@@ -3,6 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::uses::ModelUse;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ProviderKind {
@@ -33,6 +35,16 @@ pub enum ProviderKind {
     Scaleway,
     Ovhcloud,
     Nebius,
+    /// Services that only create images, videos and sounds (ADR-0086).
+    Fal,
+    Replicate,
+    Bfl,
+    Stability,
+    Elevenlabs,
+    Runway,
+    Luma,
+    Ideogram,
+    Recraft,
     /// Any server implementing the OpenAI chat completions API (vLLM, LM Studio, LiteLLM, ...).
     OpenaiCompatible,
     /// A person's ChatGPT plan, through their ChatGPT sign-in (ADR-0070): no key.
@@ -52,6 +64,8 @@ pub enum ProviderGroup {
     Gateway,
     /// Runs open models on its own servers.
     Host,
+    /// Creates images, videos and sounds, and answers no message.
+    Studio,
     /// A server of one's own.
     Own,
     /// A plan one already pays for, without a key.
@@ -64,6 +78,7 @@ impl ProviderGroup {
             ProviderGroup::Lab => "lab",
             ProviderGroup::Gateway => "gateway",
             ProviderGroup::Host => "host",
+            ProviderGroup::Studio => "studio",
             ProviderGroup::Own => "own",
             ProviderGroup::Plan => "plan",
         }
@@ -78,9 +93,12 @@ pub enum KeyTest {
     /// The list of models is public and answers any key. A chat request without a message is sent
     /// too: a wrong key is refused before the request is read, a good one gets "no message".
     EmptyRequest,
+    /// A free request of the service's own (its balance, its account, a price).
+    Own,
 }
 
-/// A service speaking the OpenAI chat completions API at one address.
+/// A service at one address: those of the [`ProviderGroup::Studio`] group have an API of their own,
+/// the others speak the OpenAI chat completions API.
 ///
 /// The addresses, the pages where keys are made and the answers to a wrong key were checked on the
 /// services themselves in December 2026.
@@ -96,7 +114,7 @@ struct Service {
     notice: Option<&'static str>,
 }
 
-const SERVICES: [Service; 21] = [
+const SERVICES: [Service; 30] = [
     Service {
         kind: ProviderKind::Vercel,
         id: "vercel",
@@ -307,10 +325,100 @@ const SERVICES: [Service; 21] = [
         key_test: KeyTest::Models,
         notice: None,
     },
+    Service {
+        kind: ProviderKind::Fal,
+        id: "fal",
+        label: "fal",
+        base_url: "https://queue.fal.run/",
+        key_url: "https://fal.ai/dashboard/keys",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Replicate,
+        id: "replicate",
+        label: "Replicate",
+        base_url: "https://api.replicate.com/v1/",
+        key_url: "https://replicate.com/account/api-tokens",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Bfl,
+        id: "bfl",
+        label: "Black Forest Labs (FLUX)",
+        base_url: "https://api.bfl.ai/",
+        key_url: "https://dashboard.bfl.ai",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Stability,
+        id: "stability",
+        label: "Stability AI",
+        base_url: "https://api.stability.ai/",
+        key_url: "https://platform.stability.ai/dashboard/api-keys",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Elevenlabs,
+        id: "elevenlabs",
+        label: "ElevenLabs",
+        base_url: "https://api.elevenlabs.io/",
+        key_url: "https://elevenlabs.io/app/api/api-keys",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Runway,
+        id: "runway",
+        label: "Runway",
+        base_url: "https://api.dev.runwayml.com/",
+        key_url: "https://dev.runway.com",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Luma,
+        id: "luma",
+        label: "Luma",
+        base_url: "https://agents.lumalabs.ai/v1/",
+        key_url: "https://platform.lumalabs.ai",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Ideogram,
+        id: "ideogram",
+        label: "Ideogram",
+        base_url: "https://api.ideogram.ai/",
+        key_url: "https://ideogram.ai/platform",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
+    Service {
+        kind: ProviderKind::Recraft,
+        id: "recraft",
+        label: "Recraft",
+        base_url: "https://external.api.recraft.ai/v1/",
+        key_url: "https://www.recraft.ai/app/api/api-keys",
+        group: ProviderGroup::Studio,
+        key_test: KeyTest::Own,
+        notice: None,
+    },
 ];
 
 impl ProviderKind {
-    pub const ALL: [ProviderKind; 31] = [
+    pub const ALL: [ProviderKind; 40] = [
         ProviderKind::Openai,
         ProviderKind::Anthropic,
         ProviderKind::Gemini,
@@ -338,6 +446,15 @@ impl ProviderKind {
         ProviderKind::Scaleway,
         ProviderKind::Ovhcloud,
         ProviderKind::Nebius,
+        ProviderKind::Fal,
+        ProviderKind::Replicate,
+        ProviderKind::Bfl,
+        ProviderKind::Stability,
+        ProviderKind::Elevenlabs,
+        ProviderKind::Runway,
+        ProviderKind::Luma,
+        ProviderKind::Ideogram,
+        ProviderKind::Recraft,
         ProviderKind::OpenaiCompatible,
         ProviderKind::Chatgpt,
         ProviderKind::Ollama,
@@ -346,6 +463,11 @@ impl ProviderKind {
 
     fn service(self) -> Option<&'static Service> {
         SERVICES.iter().find(|s| s.kind == self)
+    }
+
+    /// Whether it answers messages: everything but the services that only create.
+    pub fn thinks(self) -> bool {
+        self.group() != ProviderGroup::Studio
     }
 
     pub fn group(self) -> ProviderGroup {
@@ -469,6 +591,34 @@ impl ProviderKind {
     /// What the vendor's official API offers through this adapter. For generic OpenAI-compatible
     /// servers every endpoint of that protocol is attempted; the server reports what it lacks.
     pub fn capabilities(self) -> Capabilities {
+        let makes = |u| crate::media::makes(self).contains(&u);
+        Capabilities {
+            image: makes(ModelUse::Image),
+            video: makes(ModelUse::Video),
+            music: makes(ModelUse::Music),
+            sound: makes(ModelUse::Sound),
+            ..self.understands()
+        }
+    }
+
+    /// The uses of a model this kind can be asked for through its adapter.
+    pub fn usable(self, uses: Vec<ModelUse>) -> Vec<ModelUse> {
+        let caps = self.capabilities();
+        uses.into_iter()
+            .filter(|u| match u {
+                ModelUse::Chat => caps.chat,
+                ModelUse::Embedding => true,
+                ModelUse::Transcription => caps.transcription,
+                ModelUse::Speech => caps.speech,
+                ModelUse::Image => caps.image,
+                ModelUse::Video => caps.video,
+                ModelUse::Music => caps.music,
+                ModelUse::Sound => caps.sound,
+            })
+            .collect()
+    }
+
+    fn understands(self) -> Capabilities {
         let chat = Capabilities {
             chat: true,
             streaming: true,
@@ -505,6 +655,11 @@ impl ProviderKind {
                 ..chat
             },
             ProviderKind::Deepseek => chat,
+            ProviderKind::Elevenlabs => Capabilities {
+                speech: true,
+                ..Capabilities::default()
+            },
+            kind if !kind.thinks() => Capabilities::default(),
             // Each serves models that read images, among others that do not.
             _ => Capabilities { vision: true, ..chat },
         }
@@ -522,6 +677,11 @@ pub struct Capabilities {
     pub embeddings: bool,
     pub transcription: bool,
     pub speech: bool,
+    /// Creates images, videos, music, sound effects (ADR-0086).
+    pub image: bool,
+    pub video: bool,
+    pub music: bool,
+    pub sound: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]

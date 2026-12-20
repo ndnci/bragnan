@@ -122,6 +122,26 @@ export interface ModelRouting {
   chosenBy: string | null;
 }
 
+/** Images, videos or sounds a model created in this request, kept in Files (ADR-0086). */
+export interface CreatedMedia {
+  model: string;
+  service: string;
+  files: { id: string; name: string; mime: string }[];
+}
+
+/** Reads what the server says was created; a reconnection says it again. */
+export function withCreated(shown: CreatedMedia[], payload: Record<string, unknown>): CreatedMedia[] {
+  const known = new Set(shown.flatMap((m) => m.files.map((f) => f.id)));
+  const files = (Array.isArray(payload.files) ? (payload.files as Record<string, unknown>[]) : []).flatMap(
+    (f) =>
+      typeof f.id === "string" && !known.has(f.id)
+        ? [{ id: f.id, name: String(f.name ?? ""), mime: String(f.mime ?? "") }]
+        : [],
+  );
+  if (files.length === 0) return shown;
+  return [...shown, { model: String(payload.model ?? ""), service: String(payload.service ?? ""), files }];
+}
+
 export interface RunView {
   phase: RunPhase;
   pauseRequested: boolean;
@@ -147,6 +167,7 @@ export interface RunView {
   budgets: BudgetNotice[];
   context: RoutedContext | null;
   memory: UsedMemory[];
+  created: CreatedMedia[];
   routing: ModelRouting | null;
   /** Places the agent wants to show (the last guide it prepared). */
   guide: { id: string; steps: GuideStep[] } | null;
@@ -181,6 +202,7 @@ export function useRunStream(runId: string): RunView {
     budgets: [],
     context: null,
     memory: [],
+    created: [],
     routing: null,
     guide: null,
   });
@@ -445,6 +467,10 @@ export function useRunStream(runId: string): RunView {
           sourceTitle: i.source_title ?? null,
         })),
       }));
+    });
+    source.addEventListener("media.created", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as Record<string, unknown>;
+      setView((v) => ({ ...v, created: withCreated(v.created, p) }));
     });
     source.addEventListener("guide.shown", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {

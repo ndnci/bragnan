@@ -12,8 +12,8 @@ use axum::{
 };
 use bragnan_core::config::Mode;
 use bragnan_providers::{
-    ChatEvent, ChatMessage, ChatRequest, EmbedRequest, ErrorKind, ProviderConfig, ProviderKind, Role,
-    SpeechRequest, ToolSpec, TranscribeRequest, Usage, build,
+    ChatEvent, ChatMessage, ChatRequest, EmbedRequest, ErrorKind, ModelUse, ProviderConfig, ProviderKind,
+    Role, SpeechRequest, ToolSpec, TranscribeRequest, Usage, build,
 };
 use futures_util::StreamExt;
 use zeroize::Zeroizing;
@@ -604,20 +604,22 @@ async fn a_wrong_key_is_refused_even_when_the_list_of_models_is_public() {
         ProviderKind::Nvidia,
         ProviderKind::OllamaCloud,
     ] {
+        // An image model is listed where images can be made.
+        let listed = if kind == ProviderKind::Openrouter { 4 } else { 3 };
         let wrong = build(cfg(kind, base.clone(), Some("not-the-right-key")), Mode::Test).unwrap();
-        assert_eq!(wrong.models().await.unwrap().len(), 3, "{kind:?}");
+        assert_eq!(wrong.models().await.unwrap().len(), listed, "{kind:?}");
         assert_eq!(
             wrong.check_key().await.unwrap_err().kind,
             ErrorKind::Auth,
             "{kind:?}"
         );
         let right = build(cfg(kind, base.clone(), Some(KEY)), Mode::Test).unwrap();
-        assert_eq!(right.check_key().await.unwrap().len(), 3, "{kind:?}");
+        assert_eq!(right.check_key().await.unwrap().len(), listed, "{kind:?}");
     }
 }
 
 #[tokio::test]
-async fn gateways_list_the_models_that_write_with_what_they_can_read() {
+async fn gateways_list_their_models_with_what_each_is_for_and_can_read() {
     let base = format!("{}/gateway/v1", server().await);
     let p = build(cfg(ProviderKind::Vercel, base, Some(KEY)), Mode::Test).unwrap();
     let models: Vec<_> = p
@@ -625,20 +627,28 @@ async fn gateways_list_the_models_that_write_with_what_they_can_read() {
         .await
         .unwrap()
         .into_iter()
-        .map(|m| (m.id, m.display_name, m.context_window))
+        .map(|m| (m.id, m.display_name, m.context_window, m.uses))
         .collect();
+    let writes = || vec![ModelUse::Chat];
     assert_eq!(
         models,
         [
-            ("lab/anywhere".to_string(), None, Some(131_072)),
-            ("lab/chats".to_string(), None, Some(64_000)),
+            ("lab/anywhere".to_string(), None, Some(131_072), writes()),
+            ("lab/chats".to_string(), None, Some(64_000), writes()),
+            ("lab/paints".to_string(), None, None, vec![ModelUse::Image]),
             (
                 "lab/writes".to_string(),
                 Some("Writes".to_string()),
-                Some(200_000)
+                Some(200_000),
+                writes()
             ),
         ]
     );
+    // Where no image can be made, an image model is of no use.
+    let base = format!("{}/gateway/v1", server().await);
+    let p = build(cfg(ProviderKind::Groq, base, Some(KEY)), Mode::Test).unwrap();
+    let models = p.models().await.unwrap();
+    assert!(models.iter().all(|m| m.uses == writes()) && models.len() == 3);
 }
 
 #[tokio::test]

@@ -70,7 +70,7 @@ describe("modelSuggestions", () => {
           label: "Team",
           kind: "openai",
           default_model: "gpt-mini",
-          models: [{ id: "gpt-big" }, { id: "gpt-mini" }],
+          models: [{ id: "gpt-big" }, { id: "gpt-mini" }, { id: "gpt-image", uses: ["image"] }],
         },
         { label: "Router", kind: "openrouter", models: [{ id: "gpt-big" }, { id: "anthropic/claude" }] },
         { label: "Empty", kind: "mistral", models: [] },

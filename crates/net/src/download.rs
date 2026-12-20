@@ -69,6 +69,16 @@ pub(crate) async fn follow(
     Err(FollowError::Redirect)
 }
 
+/// Opens `raw`, whose size is not known beforehand: the caller bounds what it reads. `timeout`
+/// covers the whole download; the answer may be any status but a redirect.
+pub async fn fetch(raw: &str, policy: Policy, timeout: Duration) -> Result<reqwest::Response, NetError> {
+    follow(raw, policy, timeout).await.map_err(|e| match e {
+        FollowError::Address(e) | FollowError::Net(e) => e,
+        FollowError::Failed(_) => NetError::Unresolvable,
+        FollowError::Redirect => NetError::Client,
+    })
+}
+
 /// Opens `raw` for reading. `timeout` covers the whole download.
 pub async fn open(
     raw: &str,

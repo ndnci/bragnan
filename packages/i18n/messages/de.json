@@ -326,6 +326,7 @@
       "managedBadge": "Inklusive",
       "managed": "Gehört zu deinem Hosting: Es gibt nichts einzurichten.",
       "noModels": "Teste die Verbindung, um die verfügbaren Modelle zu laden.",
+      "onlyCreates": "Dieser Dienst erstellt etwas, er beantwortet keine Nachrichten. Wofür er verwendet wird, wählst du unter „Modelle für“.",
       "replaceKey": "Schlüssel ersetzen",
       "saveKey": "Schlüssel speichern",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Bilder",
         "embeddings": "Embeddings",
         "transcription": "Transkription",
-        "speech": "Sprachausgabe"
+        "speech": "Sprachausgabe",
+        "image": "Erstellt Bilder",
+        "video": "Erstellt Videos",
+        "music": "Erstellt Musik",
+        "sound": "Erstellt Geräusche"
       },
       "providerPlaceholder": "Anbieter wählen",
       "groups": {
         "lab": "Eigene Modelle",
         "gateway": "Ein Schlüssel für die Modelle vieler Anbieter",
         "host": "Hosten offene Modelle",
+        "studio": "Sie erstellen nur Bilder, Videos oder Töne",
         "own": "Eigener Server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Nur Modelle auf diesem Rechner oder in deinem lokalen Netz. Nichts verlässt deine Infrastruktur."
       },
       "modelsFor": "Modelle für",
+      "groups": {
+        "thinking": "Denken",
+        "creating": "Erstellen"
+      },
+      "uses": {
+        "image": {
+          "name": "Bilder",
+          "help": "Zeichnet Bilder nach einer Beschreibung und ändert Bilder, die du ihm gibst."
+        },
+        "video": {
+          "name": "Videos",
+          "help": "Erstellt kurze Videos aus einer Beschreibung oder einem Bild."
+        },
+        "music": {
+          "name": "Musik",
+          "help": "Komponiert Musik und Lieder, mit oder ohne Text."
+        },
+        "sound": {
+          "name": "Geräusche",
+          "help": "Macht Geräusche und Stimmungen: Regen, eine Tür, eine Menschenmenge."
+        },
+        "speech": {
+          "name": "Vorlesen",
+          "help": "Liest einen Text in eine Audiodatei vor. Die Stimme, die dir antwortet, wählst du unter Sprache."
+        },
+        "automatic": "Keine Modelle gewählt: {model} ({provider}) wird verwendet, vom ersten verbundenen Dienst, der das kann.",
+        "keptPrivate": "Ein verbundener Dienst könnte es, aber das private Profil lässt nichts aus deiner Infrastruktur hinaus. Verbinde ein lokales Modell oder wähle ein anderes Profil.",
+        "nobody": "Noch kann das kein verbundener Dienst. Füge zuerst einen im Abschnitt Modelle hinzu.",
+        "fallbackHelp": "Das nächste wird nur versucht, wenn das vorherige nichts erstellt hat. Eine Beschreibung, die ein Dienst ablehnt, geht nicht an einen anderen."
+      },
       "none": "Keine Modelle gewählt: Das Modell des Standardanbieters wird verwendet.",
       "noneLocal": "Keine Modelle gewählt: Der Standardanbieter wird nur genutzt, wenn er lokal ist.",
       "primary": "Zuerst",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Modellpreise",
-      "intro": "Von dir eingegebene Preise pro Million Tokens in {currency}. Bragnan rät nie einen Preis: Ohne Preis bleiben die Kosten unbekannt.",
+      "intro": "Preise, die du eingibst, in {currency}: pro Million Token, oder pro Bild, Sekunde oder Datei bei Modellen, die etwas erstellen. Bragnan rät nie einen Preis: Ohne ihn bleiben die Kosten unbekannt.",
       "none": "Noch keine Preise.",
       "rates": "Eingabe {input} · Ausgabe {output}",
       "cachedRate": "Cache {cached}",
       "cacheWriteRate": "Cache-Schreiben {rate}",
+      "perUnit": {
+        "image": "{price} pro Bild",
+        "second": "{price} pro Sekunde",
+        "file": "{price} pro Datei",
+        "thousand_characters": "{price} pro 1.000 Zeichen"
+      },
       "since": "seit {date}",
       "delete": "Preis von {model} löschen",
       "add": "Neuer Preis",
       "provider": "Anbieter",
       "model": "Modell",
+      "billedBy": "Abgerechnet nach",
+      "units": {
+        "tokens": "Token",
+        "image": "Bild",
+        "second": "Sekunde Video oder Ton",
+        "file": "Datei",
+        "thousand_characters": "1.000 Zeichen Text"
+      },
+      "unitPrice": "Preis pro Einheit ({currency})",
       "input": "Eingabe ({currency} / Mio. Tokens)",
       "output": "Ausgabe ({currency} / Mio. Tokens)",
       "cached": "Gecachte Eingabe (optional)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Dieses Passwort wiederholt sich zu stark.",
       "duplicate": "Doppelt aufgeführt.",
       "invalid_model": "Wähle ein gültiges Modell.",
+      "cannot_make": "Dieser Dienst erstellt das nicht. Wähle einen anderen.",
+      "only_creates": "Dieser Dienst erstellt nur Bilder, Videos oder Töne. Wähle einen, der Nachrichten beantwortet.",
       "not_local": "Der private Modus akzeptiert nur lokale Modelle.",
       "out_of_range": "Wert außerhalb des Bereichs.",
       "range": "Wert außerhalb des Bereichs.",
@@ -1182,6 +1235,10 @@
       "person": "Karte öffnen",
       "file": "Datei öffnen",
       "app": "App öffnen"
+    },
+    "created": {
+      "title": "Was erstellt wurde",
+      "gone": "Diese Datei ist nicht mehr in Dateien."
     },
     "live": {
       "open": "Browser ansehen"
@@ -2327,6 +2384,7 @@
       "folder": "Ordner",
       "tags": "Schlagwörter",
       "source": "Herkunft",
+      "madeWith": "Erstellt mit",
       "created": "Hinzugefügt",
       "modified": "Geändert",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-Mail",
       "files": "Dateien und Cloud-Speicher",
       "web": "Web",
+      "creation": "Bilder, Videos und Töne",
       "vault": "Tresor und Karten",
       "github": "GitHub",
       "code": "Code",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Ein Automationsprogramm ändern",
       "update_plan": "Den Plan aktualisieren",
       "update_task": "Eine Aufgabe ändern",
-      "use_skill": "Einen Skill verwenden"
+      "use_skill": "Einen Skill verwenden",
+      "create_image": "Bilder erstellen oder ändern",
+      "create_video": "Ein Video erstellen",
+      "create_audio": "Musik, Geräusche oder Vorgelesenes erstellen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Schreibt eine neue Version des Programms, die du erneut freigibst.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf und hakt sie nach und nach ab.",
       "update_task": "Ändert eine Aufgabe: Titel, Notizen, Datum, Priorität, oder erledigt sie.",
-      "use_skill": "Liest eine deiner Fähigkeiten, bevor sie angewendet wird."
+      "use_skill": "Liest eine deiner Fähigkeiten, bevor sie angewendet wird.",
+      "create_image": "Erstellt Bilder nach deinen Worten oder ändert deine Bilder.",
+      "create_video": "Erstellt ein kurzes Video nach deinen Worten oder aus einem Bild.",
+      "create_audio": "Erstellt Musik, ein Geräusch oder einen vorgelesenen Text."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu 30 Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",
       "update_task": "Ändert eine deiner Aufgaben: Titel, Notizen, Status, Priorität, Datum, Fortschritt oder Liste. Eine Aufgabe, die auf andere wartet, kann nicht vor ihnen erledigt werden.",
-      "use_skill": "Liest eine deiner genehmigten Fähigkeiten samt ihren Referenzdateien, bevor es ihr folgt. Ihre Programme laufen getrennt, mit deiner Genehmigung."
+      "use_skill": "Liest eine deiner genehmigten Fähigkeiten samt ihren Referenzdateien, bevor es ihr folgt. Ihre Programme laufen getrennt, mit deiner Genehmigung.",
+      "create_image": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein bis vier Bilder erstellen oder Bilder aus deinen Dateien ändern. Deine Worte und die gewählten Bilder gehen an diesen Dienst, der sie berechnet. Die Bilder werden in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird, was gesendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft.",
+      "create_video": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein Video von einigen Sekunden erstellen, was einige Minuten dauert. Deine Worte und das Startbild, falls du eines gewählt hast, gehen an diesen Dienst, der es berechnet: Ein Video kostet mehr als ein Bild. Es wird in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird, was gesendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft.",
+      "create_audio": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein Musikstück, ein Geräusch oder einen vorgelesenen Text erstellen. Deine Worte gehen an diesen Dienst, der es berechnet. Die Datei wird in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft."
     }
   },
   "notFound": {

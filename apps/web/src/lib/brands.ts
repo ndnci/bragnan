@@ -37,6 +37,15 @@ export const providerBrands: Record<string, Brand | null> = {
   scaleway: "scaleway",
   ovhcloud: "ovh",
   nebius: null,
+  fal: null,
+  replicate: "replicate",
+  bfl: null,
+  stability: null,
+  elevenlabs: "elevenlabs",
+  runway: null,
+  luma: null,
+  ideogram: null,
+  recraft: null,
 };
 
 /** Not services: a server of one's own, and the offline model of the demo. They get an icon. */

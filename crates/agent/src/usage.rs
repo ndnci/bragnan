@@ -37,6 +37,10 @@ pub struct Price {
     pub cached_input_per_mtok: Option<i64>,
     /// Writing input to the provider's prompt cache; `None`: billed as normal input.
     pub cache_write_per_mtok: Option<i64>,
+    /// What else is billed, for a model that creates (ADR-0086): see [`Unit`].
+    pub unit: Option<String>,
+    /// Millionths of the currency unit for one unit.
+    pub per_unit: Option<i64>,
     #[serde(with = "time::serde::rfc3339")]
     pub effective_from: OffsetDateTime,
     pub note: Option<String>,
@@ -44,8 +48,68 @@ pub struct Price {
     pub created_at: OffsetDateTime,
 }
 
+/// How services bill what they create, besides or instead of tokens.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Unit {
+    Image,
+    Second,
+    File,
+    ThousandCharacters,
+}
+
+impl Unit {
+    pub const ALL: [Unit; 4] = [Unit::Image, Unit::Second, Unit::File, Unit::ThousandCharacters];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Unit::Image => "image",
+            Unit::Second => "second",
+            Unit::File => "file",
+            Unit::ThousandCharacters => "thousand_characters",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|u| u.as_str() == s)
+    }
+}
+
+/// What a call created, in every unit it may be billed by.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Made {
+    pub makes: bragnan_providers::ModelUse,
+    pub files: u32,
+    /// How long it was asked to last.
+    pub seconds: Option<u32>,
+    pub characters: u32,
+    /// What the service says it cost, in millionths of a US dollar.
+    pub usd_micros: Option<i64>,
+}
+
+impl Made {
+    /// How many of `unit` it is; `None` when it is not known (a length nobody asked for).
+    pub fn count(&self, unit: Unit) -> Option<i64> {
+        Some(match unit {
+            Unit::Image | Unit::File => i64::from(self.files),
+            Unit::Second => i64::from(self.seconds?) * i64::from(self.files),
+            Unit::ThousandCharacters => i64::from(self.characters.div_ceil(1_000)),
+        })
+    }
+
+    /// The unit such a creation is counted in when its price does not say.
+    fn natural(&self) -> Unit {
+        use bragnan_providers::ModelUse;
+        match self.makes {
+            ModelUse::Image => Unit::Image,
+            ModelUse::Video if self.seconds.is_some() => Unit::Second,
+            ModelUse::Speech => Unit::ThousandCharacters,
+            _ => Unit::File,
+        }
+    }
+}
+
 const PRICE_COLUMNS: &str = "id, provider_id, model, currency, input_per_mtok, output_per_mtok,
-     cached_input_per_mtok, cache_write_per_mtok, effective_from, note, created_at";
+     cached_input_per_mtok, cache_write_per_mtok, unit, per_unit, effective_from, note, created_at";
 
 /// Tokens of one model call. `tokens_in` includes cached input and cache writes; `tokens_out`
 /// includes reasoning.
@@ -59,6 +123,8 @@ pub struct CallUsage {
     pub cache_write: u64,
     pub reasoning: u64,
     pub estimated: bool,
+    /// What it created, for a model that creates.
+    pub made: Option<Made>,
 }
 
 impl Price {
@@ -73,7 +139,12 @@ impl Price {
             + cached * cached_rate
             + written * write_rate
             + u.tokens_out as i128 * self.output_per_mtok as i128;
-        let micros = (total + 999_999) / 1_000_000;
+        let units = u
+            .made
+            .zip(self.unit.as_deref().and_then(Unit::parse))
+            .and_then(|(m, unit)| m.count(unit))
+            .unwrap_or(0) as i128;
+        let micros = (total + 999_999) / 1_000_000 + units * self.per_unit.unwrap_or(0) as i128;
         micros.clamp(0, i64::MAX as i128) as i64
     }
 }
@@ -123,12 +194,15 @@ pub struct NewPrice {
     pub output_per_mtok: i64,
     pub cached_input_per_mtok: Option<i64>,
     pub cache_write_per_mtok: Option<i64>,
+    pub per_unit: Option<(Unit, i64)>,
     pub effective_from: Option<OffsetDateTime>,
     pub note: Option<String>,
 }
 
 /// Maximum accepted price: 1,000 currency units per million tokens (catches unit mistakes).
 const MAX_PRICE_MICROS_PER_MTOK: i64 = 1_000_000_000;
+/// And 1,000 for one image, second, file or thousand characters.
+const MAX_PRICE_MICROS_PER_UNIT: i64 = 1_000_000_000;
 
 fn rls_denied(e: sqlx::Error) -> Error {
     match e.as_database_error().and_then(|d| d.code()) {
@@ -158,6 +232,11 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
             return Err(Error::field(field, "out_of_range"));
         }
     }
+    if p.per_unit
+        .is_some_and(|(_, v)| !(0..=MAX_PRICE_MICROS_PER_UNIT).contains(&v))
+    {
+        return Err(Error::field("per_unit", "out_of_range"));
+    }
     let note = p.note.map(|n| n.trim().to_string()).filter(|n| !n.is_empty());
     if note.as_ref().is_some_and(|n| n.chars().count() > 200) {
         return Err(Error::field("note", "too_long"));
@@ -173,8 +252,10 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
     let currency = instance_currency(tx).await?;
     sqlx::query_as::<_, Price>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO model_prices (id, tenant_id, provider_id, model, currency, input_per_mtok, output_per_mtok,
-                                   cached_input_per_mtok, cache_write_per_mtok, effective_from, note, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, coalesce($10, now()), $11, $12) RETURNING {PRICE_COLUMNS}"
+                                   cached_input_per_mtok, cache_write_per_mtok, effective_from, note, created_by,
+                                   unit, per_unit)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, coalesce($10, now()), $11, $12, $13, $14)
+         RETURNING {PRICE_COLUMNS}"
     )))
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -188,6 +269,8 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
     .bind(p.effective_from)
     .bind(note)
     .bind(scope.user_id)
+    .bind(p.per_unit.map(|(u, _)| u.as_str()))
+    .bind(p.per_unit.map(|(_, v)| v))
     .fetch_one(&mut **tx)
     .await
     .map_err(rls_denied)
@@ -322,13 +405,20 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
         None => None,
     };
     let price = price.filter(|p| p.currency == currency);
-    let cost = price.as_ref().map(|p| p.cost(&c.usage));
     let u = c.usage;
+    // Some services say what a creation cost, in dollars: used when nobody entered a price.
+    let said = u.made.and_then(|m| m.usd_micros).filter(|_| currency == "USD");
+    let cost = price.as_ref().map(|p| p.cost(&u)).or(said);
+    let unit = u.made.map(|m| {
+        let unit = price.as_ref().and_then(|p| Unit::parse(p.unit.as_deref()?));
+        let unit = unit.unwrap_or_else(|| m.natural());
+        (unit, m.count(unit).unwrap_or(i64::from(m.files)))
+    });
     sqlx::query(
         "INSERT INTO usage_records (id, tenant_id, workspace_id, user_id, agent_id, run_id, step_id, provider_id,
                                     model, tokens_in, tokens_out, cached_tokens, cache_write_tokens, reasoning_tokens,
-                                    estimated, cost_micros, currency, price_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)",
+                                    estimated, cost_micros, currency, price_id, unit, units)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)",
     )
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -348,11 +438,14 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     .bind(cost)
     .bind(&currency)
     .bind(price.as_ref().map(|p| p.id))
+    .bind(unit.map(|(u, _)| u.as_str()))
+    .bind(unit.map(|(_, n)| n))
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
     sqlx::query(
-        "UPDATE runs SET model = $2, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,
+        // The run's model is the one that answers, not one it creates with.
+        "UPDATE runs SET model = CASE WHEN $6 THEN model ELSE $2 END, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,
              cost_micros = cost_micros + $5 WHERE id = $1",
     )
     .bind(c.run.id)
@@ -360,6 +453,7 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     .bind(u.tokens_in as i64)
     .bind(u.tokens_out as i64)
     .bind(cost.unwrap_or(0))
+    .bind(u.made.is_some())
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -371,7 +465,8 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
         EventType::Usage,
         json!({ "model": c.model, "tokens_in": u.tokens_in, "tokens_out": u.tokens_out,
                 "cached_tokens": u.cached, "cache_write_tokens": u.cache_write, "reasoning_tokens": u.reasoning, "estimated": u.estimated,
-                "cost_micros": cost, "currency": currency }),
+                "cost_micros": cost, "currency": currency,
+                "unit": unit.map(|(u, _)| u.as_str()), "units": unit.map(|(_, n)| n) }),
     )
     .await?;
     let rows: Vec<AlertRow> = sqlx::query_as(
@@ -413,6 +508,18 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     })
 }
 
+/// Keeps a hold while a long creation is made.
+pub async fn keep(db: &Db, scope: Scope, run_id: Uuid, reservation: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("SELECT budget_keep($1, $2)")
+        .bind(run_id)
+        .bind(reservation)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}
+
 /// Releases a hold whose call never happened (provider unreachable before any token).
 pub async fn release(db: &Db, scope: Scope, run_id: Uuid, reservation: Uuid) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
@@ -440,6 +547,8 @@ mod tests {
             output_per_mtok: output,
             cached_input_per_mtok: cached,
             cache_write_per_mtok: None,
+            unit: None,
+            per_unit: None,
             effective_from: OffsetDateTime::UNIX_EPOCH,
             note: None,
             created_at: OffsetDateTime::UNIX_EPOCH,
@@ -497,6 +606,44 @@ mod tests {
         p.cache_write_per_mtok = Some(3_750_000);
         // 900 + 60 + 500*3.75 = 2835.
         assert_eq!(p.cost(&u), 2_835);
+    }
+
+    #[test]
+    fn creations_cost_what_their_unit_costs() {
+        use bragnan_providers::ModelUse;
+        let made = |makes, files, seconds, characters| CallUsage {
+            made: Some(Made {
+                makes,
+                files,
+                seconds,
+                characters,
+                usd_micros: None,
+            }),
+            ..CallUsage::default()
+        };
+        let per = |unit: Unit, micros: i64| Price {
+            unit: Some(unit.as_str().into()),
+            per_unit: Some(micros),
+            ..price(0, 0, None)
+        };
+        let images = made(ModelUse::Image, 3, None, 40);
+        assert_eq!(per(Unit::Image, 40_000).cost(&images), 120_000);
+        let video = made(ModelUse::Video, 1, Some(8), 40);
+        assert_eq!(per(Unit::Second, 70_000).cost(&video), 560_000);
+        let speech = made(ModelUse::Speech, 1, None, 1_001);
+        assert_eq!(per(Unit::ThousandCharacters, 10).cost(&speech), 20);
+        // A length nobody asked for is not invented, and tokens add up with the rest.
+        let unknown = made(ModelUse::Video, 1, None, 40);
+        assert_eq!(per(Unit::Second, 70_000).cost(&unknown), 0);
+        let mut both = price(5_000_000, 0, None);
+        both.unit = Some("image".into());
+        both.per_unit = Some(40_000);
+        let usage = CallUsage {
+            tokens_in: 1_000,
+            ..images
+        };
+        assert_eq!(both.cost(&usage), 125_000);
+        assert!(Unit::ALL.iter().all(|u| Unit::parse(u.as_str()) == Some(*u)));
     }
 
     #[test]

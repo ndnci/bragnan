@@ -360,6 +360,7 @@ impl ChatProvider for ChatgptPlan {
                         .filter(|m| m.get("visibility").and_then(Value::as_str) == Some("list"))
                         .filter_map(|m| {
                             Some(ModelInfo {
+                                uses: vec![crate::ModelUse::Chat],
                                 id: m.get("slug")?.as_str()?.to_owned(),
                                 display_name: m
                                     .get("display_name")

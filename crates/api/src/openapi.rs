@@ -484,6 +484,8 @@ use crate::{error, routes};
         routes::billing::get_profiles,
         routes::billing::set_profile,
         routes::billing::set_routes,
+        routes::billing::list_uses,
+        routes::billing::set_use_routes,
         routes::billing::list_prices,
         routes::billing::add_price,
         routes::billing::delete_price,

@@ -326,6 +326,7 @@
       "managedBadge": "Dahil",
       "managed": "Barındırma hizmetinizle birlikte gelir: kurulum gerektirmez.",
       "noModels": "Mevcut modelleri yüklemek için bağlantıyı test edin.",
+      "onlyCreates": "Bu hizmet oluşturur, mesajları yanıtlamaz. Ne için kullanılacağı “Modeller için” altında seçilir.",
       "replaceKey": "Anahtarı değiştir",
       "saveKey": "Anahtarı kaydet",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Görseller",
         "embeddings": "Gömme",
         "transcription": "Transkripsiyon",
-        "speech": "Konuşma"
+        "speech": "Konuşma",
+        "image": "Görseller oluşturur",
+        "video": "Videolar oluşturur",
+        "music": "Müzik oluşturur",
+        "sound": "Ses efektleri oluşturur"
       },
       "providerPlaceholder": "Bir sağlayıcı seçin",
       "groups": {
         "lab": "Kendi modellerini üretirler",
         "gateway": "Birçok model için tek anahtar",
         "host": "Açık modelleri çalıştırırlar",
+        "studio": "Yalnızca görsel, video veya ses oluştururlar",
         "own": "Kendi sunucunuz"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Yalnızca bu makinedeki veya yerel ağınızdaki modeller. Hiçbir şey altyapınızdan çıkmaz."
       },
       "modelsFor": "Modeller için",
+      "groups": {
+        "thinking": "Düşünme",
+        "creating": "Oluşturma"
+      },
+      "uses": {
+        "image": {
+          "name": "Görseller",
+          "help": "Bir açıklamadan görseller çizer ve verdiklerinizi değiştirir."
+        },
+        "video": {
+          "name": "Videolar",
+          "help": "Bir açıklamadan veya bir görselden kısa videolar yapar."
+        },
+        "music": {
+          "name": "Müzik",
+          "help": "Sözlü veya sözsüz müzik ve şarkılar besteler."
+        },
+        "sound": {
+          "name": "Ses efektleri",
+          "help": "Sesler ve ortamlar oluşturur: yağmur, bir kapı, bir kalabalık."
+        },
+        "speech": {
+          "name": "Seslendirme",
+          "help": "Bir metni sesli okuyup ses dosyasına kaydeder. Size yanıt veren ses, Ses bölümünde seçilir."
+        },
+        "automatic": "Hiçbir model seçilmedi: bunu yapabilen ilk bağlı hizmetten {model} ({provider}) kullanılır.",
+        "keptPrivate": "Bağlı bir hizmet bunu yapabilir, ancak özel profil hiçbir şeyin altyapınızdan çıkmasına izin vermez. Yerel bir model bağlayın veya başka bir profil seçin.",
+        "nobody": "Henüz hiçbir bağlı hizmet bunu yapamıyor. Önce Modeller bölümünden bir tane ekleyin.",
+        "fallbackHelp": "Bir sonraki, yalnızca bir önceki hiçbir şey oluşturmadığında denenir. Bir hizmetin reddettiği bir açıklama başka bir hizmete gönderilmez."
+      },
       "none": "Hiçbir model seçilmedi: varsayılan sağlayıcının modeli kullanılır.",
       "noneLocal": "Hiçbir model seçilmedi: varsayılan sağlayıcı yalnızca yerel ise kullanılır.",
       "primary": "İlk",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Model fiyatları",
-      "intro": "Girdiğiniz fiyatlar, milyon token başına {currency} cinsinden. Bragnan asla bir fiyat tahmin etmez: fiyat olmadan maliyet bilinmez kalır.",
+      "intro": "Girdiğiniz fiyatlar, {currency} cinsinden: milyon token başına; içerik oluşturan modellerde ise görsel, saniye veya dosya başına. Bragnan asla fiyat tahmin etmez: fiyat yoksa maliyet bilinmez kalır.",
       "none": "Henüz fiyat yok.",
       "rates": "giriş {input} · çıkış {output}",
       "cachedRate": "önbellek {cached}",
       "cacheWriteRate": "önbellek yazma {rate}",
+      "perUnit": {
+        "image": "görsel başına {price}",
+        "second": "saniye başına {price}",
+        "file": "dosya başına {price}",
+        "thousand_characters": "1.000 karakter başına {price}"
+      },
       "since": "{date} tarihinden beri",
       "delete": "{model} fiyatını sil",
       "add": "Yeni fiyat",
       "provider": "Sağlayıcı",
       "model": "Model",
+      "billedBy": "Faturalandırma birimi",
+      "units": {
+        "tokens": "Token",
+        "image": "Görsel",
+        "second": "Bir saniye video veya ses",
+        "file": "Dosya",
+        "thousand_characters": "1.000 karakter metin"
+      },
+      "unitPrice": "Birim fiyatı ({currency})",
       "input": "Giriş ({currency} / M token)",
       "output": "Çıkış ({currency} / M token)",
       "cached": "Önbellek girişi (isteğe bağlı)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Bu parola çok tekrarlı.",
       "duplicate": "İki kez listelenmiş.",
       "invalid_model": "Geçerli bir model seçin.",
+      "cannot_make": "Bu hizmet bunu oluşturmaz. Başka birini seçin.",
+      "only_creates": "Bu hizmet yalnızca görsel, video veya ses oluşturur. Mesajlara yanıt veren birini seçin.",
       "not_local": "Özel mod yalnızca yerel modelleri kabul eder.",
       "out_of_range": "Değer aralık dışında.",
       "range": "Değer aralık dışında.",
@@ -1182,6 +1235,10 @@
       "person": "Kartı aç",
       "file": "Dosyayı aç",
       "app": "Uygulamayı aç"
+    },
+    "created": {
+      "title": "Oluşturulanlar",
+      "gone": "Bu dosya artık Dosyalar'da değil."
     },
     "live": {
       "open": "Tarayıcıyı izle"
@@ -2327,6 +2384,7 @@
       "folder": "Klasör",
       "tags": "Etiketler",
       "source": "Kaynak",
+      "madeWith": "Oluşturan model",
       "created": "Ekleme tarihi",
       "modified": "Değiştirilme tarihi",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-posta",
       "files": "Dosyalar ve sürücüler",
       "web": "Web",
+      "creation": "Görseller, videolar ve sesler",
       "vault": "Kasa ve kartlar",
       "github": "GitHub",
       "code": "Kod",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Bir otomasyon programını değiştir",
       "update_plan": "Planı güncelle",
       "update_task": "Görevi güncelle",
-      "use_skill": "Bir beceri kullan"
+      "use_skill": "Bir beceri kullan",
+      "create_image": "Görsel oluştur veya değiştir",
+      "create_video": "Video oluştur",
+      "create_audio": "Müzik, ses veya seslendirme oluştur"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar, tekrar onaylanmak üzere.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar ve ilerledikçe işaretler.",
       "update_task": "Bir görevi değiştirir: başlık, notlar, tarih, öncelik veya tamamlandı olarak işaretler.",
-      "use_skill": "Bir becerinizi okur ve ardından uygular."
+      "use_skill": "Bir becerinizi okur ve ardından uygular.",
+      "create_image": "Sözlerinizden görseller oluşturur veya görsellerinizi değiştirir.",
+      "create_video": "Sözlerinizden veya bir görselden kısa bir video oluşturur.",
+      "create_audio": "Müzik, ses efekti veya sesli okunan bir metin oluşturur."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten 30 güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar. Onayınızı bekler ve daha önce onayladığınız sürüm o zamana kadar çalışmaya devam eder.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar, ekranda takip edersiniz ve çalışma ilerledikçe bunları işaretler veya değiştirirsiniz. Başka hiçbir şeye etki etmez.",
       "update_task": "Görevlerinizden birini değiştirir: başlık, notlar, durum, öncelik, tarih, ilerleme veya liste. Başkalarını bekleyen bir görev, onlardan önce tamamlanmış olarak işaretlenemez.",
-      "use_skill": "Onayladığınız yeteneklerden birini, referans dosyalarıyla birlikte, takip etmeden önce okur. Programları, sizin onayınızla ayrı ayrı çalışır."
+      "use_skill": "Onayladığınız yeteneklerden birini, referans dosyalarıyla birlikte, takip etmeden önce okur. Programları, sizin onayınızla ayrı ayrı çalışır.",
+      "create_image": "Sizin veya yöneticinizin bağladığı bir hizmetten bir ila dört görsel oluşturmasını veya Dosyalarınızdaki resimleri değiştirmesini ister. Sözcükleriniz ve seçtiğiniz resimler, bunları faturalandıran hizmete gönderilir. Görseller Dosyalarınıza kaydedilir ve yanıtla birlikte gösterilir. Sormadan önce hangi hizmet ve modeli kullandığını, neyin gönderildiğini ve biliniyorsa fiyatı söyler. Harcama limitleriniz önce kontrol edilir.",
+      "create_video": "Sizin veya yöneticinizin bağladığı bir hizmetten birkaç saniyelik bir video oluşturmasını ister; bu birkaç dakika sürer. Sözcükleriniz ve başlangıç resmi (seçtiyseniz), bunları faturalandıran hizmete gönderilir: bir video, bir görselden daha pahalıdır. Dosyalarınıza kaydedilir ve yanıtla birlikte gösterilir. Sormadan önce hangi hizmet ve modeli kullandığını, neyin gönderildiğini ve biliniyorsa fiyatı söyler. Harcama limitleriniz önce kontrol edilir.",
+      "create_audio": "Sizin veya yöneticinizin bağladığı bir hizmetten bir müzik parçası, ses efekti veya sesli okunan bir metin oluşturmasını ister. Sözcükleriniz, bunları faturalandıran hizmete gönderilir. Dosya Dosyalarınıza kaydedilir ve yanıtla birlikte gösterilir. Sormadan önce hangi hizmet ve modeli kullandığını ve biliniyorsa fiyatı söyler. Harcama limitleriniz önce kontrol edilir."
     }
   },
   "notFound": {

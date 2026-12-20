@@ -5,16 +5,17 @@
 //! ai.google.dev/api/embeddings, ai.google.dev/gemini-api/docs/audio.
 
 use base64::Engine;
-use bragnan_net::reqwest::header;
+use bragnan_net::reqwest::{self, header};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
+use crate::media::{self, Wire};
 use crate::prompt::lay_out;
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
-    ErrorKind, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, TranscribeRequest,
-    Transcript, Usage, endpoint,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
+    Endpoint, ErrorKind, ModelInfo, Part, Progress, ProviderConfig, ProviderError, ProviderKind, Role,
+    Started, Task, TranscribeRequest, Transcript, Usage, endpoint, uses,
 };
 
 /// Inline request data is limited to 20 MB, base64 included.
@@ -47,6 +48,15 @@ impl Gemini {
         v.set_sensitive(true);
         h.insert("x-goog-api-key", v);
         Ok(h)
+    }
+
+    fn wire(&self) -> Result<Wire<'_>, ProviderError> {
+        Ok(Wire {
+            kind: ProviderKind::Gemini,
+            endpoint: &self.endpoint,
+            headers: self.headers()?,
+            key: &self.key,
+        })
     }
 }
 
@@ -250,15 +260,28 @@ impl ChatProvider for Gemini {
                 .map(|a| {
                     a.iter()
                         .filter(|m| {
-                            m.get("supportedGenerationMethods")
-                                .and_then(Value::as_array)
-                                .is_some_and(|s| {
-                                    s.iter().any(|x| x == "generateContent" || x == "embedContent")
-                                })
+                            // Video models are asked through another API.
+                            let films = m
+                                .get("name")
+                                .and_then(Value::as_str)
+                                .is_some_and(|n| uses::by_name(n) == [crate::ModelUse::Video]);
+                            films
+                                || m.get("supportedGenerationMethods")
+                                    .and_then(Value::as_array)
+                                    .is_some_and(|s| {
+                                        s.iter().any(|x| x == "generateContent" || x == "embedContent")
+                                    })
                         })
                         .filter_map(|m| {
+                            let id = m.get("name")?.as_str()?.trim_start_matches("models/").to_string();
+                            // The list says the same of a model that writes, draws or sings.
+                            let uses = ProviderKind::Gemini.usable(uses::by_name(&id));
+                            if uses.is_empty() {
+                                return None;
+                            }
                             Some(ModelInfo {
-                                id: m.get("name")?.as_str()?.trim_start_matches("models/").to_string(),
+                                id,
+                                uses,
                                 display_name: m
                                     .get("displayName")
                                     .and_then(Value::as_str)
@@ -338,6 +361,22 @@ impl ChatProvider for Gemini {
                 text: text.trim().to_string(),
             })
         })
+    }
+
+    fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {
+        Box::pin(async move { media::create(&self.wire()?, &req).await })
+    }
+
+    fn follow<'a>(&'a self, task: &'a Task) -> BoxFuture<'a, Result<Progress, ProviderError>> {
+        Box::pin(async move { media::follow(&self.wire()?, task).await })
+    }
+
+    fn open<'a>(
+        &'a self,
+        url: &'a str,
+        with_key: bool,
+    ) -> BoxFuture<'a, Result<reqwest::Response, ProviderError>> {
+        Box::pin(async move { media::open(&self.wire()?, url, with_key, media::DOWNLOAD_TIMEOUT).await })
     }
 }
 

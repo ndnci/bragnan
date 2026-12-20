@@ -1074,6 +1074,53 @@ async fn profiles_prices_budgets_and_usage() {
     .await;
     assert_eq!(s, StatusCode::OK);
 
+    // What it creates with, and a price by the image.
+    let (s, _, uses) = call(&app, send("GET", "/api/v1/models/uses", None)).await;
+    assert_eq!(s, StatusCode::OK, "{uses}");
+    let names: Vec<&str> = uses
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|u| u["use"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["image", "video", "music", "sound", "speech"]);
+    let set = |what: &str, model: &str| {
+        send(
+            "PUT",
+            &format!("/api/v1/models/uses/{what}/routes"),
+            Some(json!({"models": [{"provider_id": pid, "model": model}]})),
+        )
+    };
+    let (s, _, uses) = call(&app, set("image", "offline-image")).await;
+    assert_eq!(s, StatusCode::OK, "{uses}");
+    assert_eq!(uses[0]["routes"][0]["model"], "offline-image");
+    assert_eq!(uses[0]["current"]["model"], "offline-image");
+    assert_eq!(uses[0]["kept_private"], false);
+    let (s, _, _) = call(&app, set("chat", "offline-image")).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let priced = |more: Value| {
+        let mut body =
+            json!({"provider_id": pid, "model": "offline-image", "input_per_mtok": 0, "output_per_mtok": 0});
+        body.as_object_mut()
+            .unwrap()
+            .extend(more.as_object().unwrap().clone());
+        send("POST", "/api/v1/models/prices", Some(body))
+    };
+    let (s, _, price) = call(&app, priced(json!({"unit": "image", "per_unit": 40000}))).await;
+    assert_eq!(s, StatusCode::CREATED, "{price}");
+    assert_eq!(
+        (&price["unit"], &price["per_unit"]),
+        (&json!("image"), &json!(40000))
+    );
+    for wrong in [
+        json!({"unit": "image"}),
+        json!({"per_unit": 1}),
+        json!({"unit": "hour", "per_unit": 1}),
+    ] {
+        let (s, _, p) = call(&app, priced(wrong)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{p}");
+    }
+
     let (s, _, b) = call(
         &app,
         send(
@@ -1609,6 +1656,23 @@ async fn files_upload_download_share_and_storage_admin() {
             .starts_with("inline")
     );
     assert_eq!(h[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    // A player asks for parts to move through a video.
+    let part = |range: &str| {
+        let req = Request::get(format!("/api/v1/files/{id}/content"))
+            .header(header::COOKIE, &cookie)
+            .header(header::RANGE, range)
+            .body(Body::empty())
+            .unwrap();
+        app.clone().oneshot(req)
+    };
+    let res = part("bytes=10-13").await.unwrap();
+    assert_eq!(res.status(), StatusCode::PARTIAL_CONTENT);
+    assert_eq!(res.headers()[header::CONTENT_RANGE], "bytes 10-13/17");
+    assert_eq!(res.headers()[header::CONTENT_LENGTH], "4");
+    assert_eq!(&res.into_body().collect().await.unwrap().to_bytes()[..], b"numb");
+    let res = part("bytes=17-").await.unwrap();
+    assert_eq!(res.status(), StatusCode::RANGE_NOT_SATISFIABLE);
+    assert_eq!(res.headers()[header::CONTENT_RANGE], "bytes */17");
     assert!(
         h[header::CONTENT_SECURITY_POLICY]
             .to_str()

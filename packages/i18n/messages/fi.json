@@ -326,6 +326,7 @@
       "managedBadge": "Sisältyy",
       "managed": "Tulee hostingisi mukana: mitään ei tarvitse määrittää.",
       "noModels": "Testaa yhteys ladataksesi saatavilla olevat mallit.",
+      "onlyCreates": "Tämä palvelu luo sisältöä, se ei vastaa viesteihin. Käyttötarkoitus valitaan kohdassa ”Mallit kohteelle”.",
       "replaceKey": "Vaihda avain",
       "saveKey": "Tallenna avain",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Kuvat",
         "embeddings": "Upotukset",
         "transcription": "Transkriptio",
-        "speech": "Puhe"
+        "speech": "Puhe",
+        "image": "Luo kuvia",
+        "video": "Luo videoita",
+        "music": "Luo musiikkia",
+        "sound": "Luo äänitehosteita"
       },
       "providerPlaceholder": "Valitse palveluntarjoaja",
       "groups": {
         "lab": "He tekevät omia mallejaan",
         "gateway": "Yksi avain monien malleille",
         "host": "He pyörittävät avoimia malleja",
+        "studio": "Ne luovat vain kuvia, videoita tai ääniä",
         "own": "Oma palvelimesi"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Vain tämän tietokoneen tai paikallisen verkon mallit. Mikään ei poistu infrastruktuuristasi."
       },
       "modelsFor": "Mallit kohteelle",
+      "groups": {
+        "thinking": "Ajattelu",
+        "creating": "Luominen"
+      },
+      "uses": {
+        "image": {
+          "name": "Kuvat",
+          "help": "Piirtää kuvia kuvauksesta ja muokkaa antamiasi kuvia."
+        },
+        "video": {
+          "name": "Videot",
+          "help": "Tekee lyhyitä videoita kuvauksesta tai kuvasta."
+        },
+        "music": {
+          "name": "Musiikki",
+          "help": "Säveltää musiikkia ja lauluja, sanoilla tai ilman."
+        },
+        "sound": {
+          "name": "Äänitehosteet",
+          "help": "Tekee ääniä ja tunnelmia: sade, ovi, väkijoukko."
+        },
+        "speech": {
+          "name": "Ääneen luku",
+          "help": "Lukee tekstin ääneen äänitiedostoon. Sinulle vastaava ääni valitaan kohdassa Ääni."
+        },
+        "automatic": "Malleja ei ole valittu: käytössä on {model} ({provider}), ensimmäisestä yhdistetystä palvelusta, joka pystyy siihen.",
+        "keptPrivate": "Yhdistetty palvelu voisi tehdä sen, mutta yksityinen profiili ei päästä mitään pois infrastruktuuristasi. Yhdistä paikallinen malli tai valitse toinen profiili.",
+        "nobody": "Mikään yhdistetty palvelu ei vielä pysty tähän. Lisää ensin sellainen Mallit-osiossa.",
+        "fallbackHelp": "Seuraavaa yritetään vain, jos edellinen ei luonut mitään. Kuvausta, jonka yksi palvelu hylkää, ei lähetetä toiselle."
+      },
       "none": "Ei valittuja malleja: käytetään oletuspalveluntarjoajan mallia.",
       "noneLocal": "Ei valittuja malleja: oletuspalveluntarjoajaa käytetään vain, jos se on paikallinen.",
       "primary": "Ensimmäinen",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Mallien hinnat",
-      "intro": "Syöttämäsi hinnat, miljoonaa tokenia kohden {currency}:ssa. Bragnan ei koskaan arvaa hintaa: ilman hintaa kustannus pysyy tuntemattomana.",
+      "intro": "Syöttämäsi hinnat, {currency}: miljoonalta tokenilta, tai kuvalta, sekunnilta tai tiedostolta malleille, jotka luovat sisältöä. Bragnan ei koskaan arvaa hintaa: ilman hintaa kustannus jää tuntemattomaksi.",
       "none": "Ei vielä hintoja.",
       "rates": "sisään {input} · ulos {output}",
       "cachedRate": "välimuistitettu {cached}",
       "cacheWriteRate": "välimuistin kirjoitus {rate}",
+      "perUnit": {
+        "image": "{price} / kuva",
+        "second": "{price} / sekunti",
+        "file": "{price} / tiedosto",
+        "thousand_characters": "{price} / 1 000 merkkiä"
+      },
       "since": "alkaen {date}",
       "delete": "Poista mallin {model} hinta",
       "add": "Uusi hinta",
       "provider": "Palveluntarjoaja",
       "model": "Malli",
+      "billedBy": "Laskutusperuste",
+      "units": {
+        "tokens": "Token",
+        "image": "Kuva",
+        "second": "Sekunti videota tai ääntä",
+        "file": "Tiedosto",
+        "thousand_characters": "1 000 merkkiä tekstiä"
+      },
+      "unitPrice": "Yksikköhinta ({currency})",
       "input": "Syöte ({currency} / M tokenia)",
       "output": "Tulos ({currency} / M tokenia)",
       "cached": "Välimuistitettu syöte (valinnainen)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Tämä salasana on liian toisteinen.",
       "duplicate": "Listattu kahdesti.",
       "invalid_model": "Valitse kelvollinen malli.",
+      "cannot_make": "Tämä palvelu ei luo tätä. Valitse toinen.",
+      "only_creates": "Tämä palvelu luo vain kuvia, videoita tai ääniä. Valitse sellainen, joka vastaa viesteihin.",
       "not_local": "Yksityinen tila hyväksyy vain paikallisia malleja.",
       "out_of_range": "Arvo on sallitun alueen ulkopuolella.",
       "range": "Arvo on sallitun alueen ulkopuolella.",
@@ -1182,6 +1235,10 @@
       "person": "Avaa kortti",
       "file": "Avaa tiedosto",
       "app": "Avaa sovellus"
+    },
+    "created": {
+      "title": "Mitä luotiin",
+      "gone": "Tämä tiedosto ei ole enää Tiedostoissa."
     },
     "live": {
       "open": "Katso selainta"
@@ -2327,6 +2384,7 @@
       "folder": "Kansio",
       "tags": "Tunnisteet",
       "source": "Alkuperä",
+      "madeWith": "Luotu mallilla",
       "created": "Lisätty",
       "modified": "Muokattu",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "Sähköposti",
       "files": "Tiedostot ja asemat",
       "web": "Verkko",
+      "creation": "Kuvat, videot ja äänet",
       "vault": "Holvi ja kortit",
       "github": "GitHub",
       "code": "Koodi",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Muuta automaatio-ohjelmaa",
       "update_plan": "Päivitä suunnitelma",
       "update_task": "Päivitä tehtävä",
-      "use_skill": "Käytä taitoa"
+      "use_skill": "Käytä taitoa",
+      "create_image": "Luo tai muuta kuvia",
+      "create_video": "Luo video",
+      "create_audio": "Luo musiikkia, ääniä tai ääneen luettua tekstiä"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta hyväksyttäväksi uudelleen.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet ja merkitsee ne tehdyiksi edetessään.",
       "update_task": "Muuttaa tehtävää: otsikko, muistiinpanot, päivämäärä, prioriteetti tai merkitsee sen tehdyksi.",
-      "use_skill": "Lukee yhden taidoistasi ennen sen noudattamista."
+      "use_skill": "Lukee yhden taidoistasi ennen sen noudattamista.",
+      "create_image": "Luo kuvia sanojesi mukaan tai muuttaa kuviasi.",
+      "create_video": "Luo lyhyen videon sanojesi mukaan tai kuvasta.",
+      "create_audio": "Luo musiikkia, äänitehosteen tai ääneen luetun tekstin."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista 30 päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta. Se odottaa hyväksyntääsi, ja aiemmin hyväksymäsi versio toimii siihen asti.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet, joita seuraat näytöltä, ja ruksaat ne tai muutat niitä työn edetessä. Se ei vaikuta mihinkään muuhun.",
       "update_task": "Muuttaa yhtä tehtävistäsi: otsikko, muistiinpanot, tila, prioriteetti, päivämäärä, edistyminen tai lista. Tehtävää, joka odottaa muita, ei voi merkitä valmiiksi ennen niitä.",
-      "use_skill": "Lukee yhden hyväksymistäsi taidoista viitetiedostoineen ennen sen noudattamista. Sen ohjelmat suoritetaan erikseen hyväksynnälläsi."
+      "use_skill": "Lukee yhden hyväksymistäsi taidoista viitetiedostoineen ennen sen noudattamista. Sen ohjelmat suoritetaan erikseen hyväksynnälläsi.",
+      "create_image": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan yhdestä neljään kuvaa tai muuttamaan kuvia Tiedostoistasi. Sanasi ja valitsemasi kuvat lähetetään palvelulle, joka laskuttaa niistä. Kuvat tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, mitä lähetetään ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin.",
+      "create_video": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan muutaman sekunnin videon, mikä kestää muutaman minuutin. Sanasi ja aloituskuva, jos valitsit sellaisen, lähetetään palvelulle, joka laskuttaa siitä: video maksaa enemmän kuin kuva. Se tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, mitä lähetetään ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin.",
+      "create_audio": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan musiikkikappaleen, äänitehosteen tai tekstin luettuna ääneen. Sanasi lähetetään palvelulle, joka laskuttaa siitä. Tiedosto tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin."
     }
   },
   "notFound": {

@@ -55,7 +55,7 @@ export function FileBadges({ file }: { file: FileEntry }) {
   const source = (file.provenance as { source?: string } | null)?.source;
   return (
     <>
-      {source === "agent" && (
+      {(source === "agent" || source === "created") && (
         <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
           {t("byAgent")}
         </InfoBadge>

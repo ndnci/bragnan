@@ -16,6 +16,18 @@ use bragnan_storage::sigv4::{self, Credentials};
 use bragnan_storage::{LocalStore, ObjectStore, S3Config, S3Store, StoreError, probe, read_all, stage};
 use zeroize::Zeroizing;
 
+async fn part(store: &dyn ObjectStore, key: &str, from: u64, to: u64) -> Vec<u8> {
+    use futures_util::TryStreamExt;
+    let chunks: Vec<_> = store
+        .get_range(key, from, to)
+        .await
+        .unwrap()
+        .try_collect()
+        .await
+        .unwrap();
+    chunks.concat()
+}
+
 fn scratch() -> PathBuf {
     let dir = std::env::temp_dir().join(format!("bragnan-storage-{}", uuid::Uuid::now_v7()));
     std::fs::create_dir_all(&dir).unwrap();
@@ -35,6 +47,8 @@ async fn local_store_round_trip_and_limits() {
     store.put("t/1/a.bin", &staged).await.unwrap();
     assert_eq!(store.head("t/1/a.bin").await.unwrap(), Some(11));
     assert_eq!(read_all(&store, "t/1/a.bin", 100).await.unwrap(), b"hello world");
+    assert_eq!(part(&store, "t/1/a.bin", 6, 8).await, b"wor");
+    assert_eq!(part(&store, "t/1/a.bin", 10, 10).await, b"d");
     assert!(matches!(
         read_all(&store, "t/1/a.bin", 5).await,
         Err(StoreError::TooLarge)
@@ -178,7 +192,14 @@ async fn handle(
             StatusCode::OK.into_response()
         }
         ("GET", None, None) | ("HEAD", None, None) => match f.objects.get(&key) {
-            Some(o) if method == Method::GET => o.clone().into_response(),
+            Some(o) if method == Method::GET => match headers.get("range").and_then(|r| r.to_str().ok()) {
+                Some(r) => {
+                    let (from, to) = r.strip_prefix("bytes=").unwrap().split_once('-').unwrap();
+                    let (from, to): (usize, usize) = (from.parse().unwrap(), to.parse().unwrap());
+                    (StatusCode::PARTIAL_CONTENT, o[from..=to].to_vec()).into_response()
+                }
+                None => o.clone().into_response(),
+            },
             Some(o) => ([("content-length", o.len().to_string())], "").into_response(),
             None => StatusCode::NOT_FOUND.into_response(),
         },
@@ -242,6 +263,8 @@ async fn s3_store_signs_checks_and_streams() {
     );
     assert_eq!(store.head("t/x/file.bin").await.unwrap(), Some(9));
     assert_eq!(read_all(&store, "t/x/file.bin", 100).await.unwrap(), b"some file");
+    // A part is asked for with a signed header, and only a part is taken for one.
+    assert_eq!(part(&store, "t/x/file.bin", 5, 8).await, b"file");
     store.delete("t/x/file.bin").await.unwrap();
     assert_eq!(store.head("t/x/file.bin").await.unwrap(), None);
     assert!(matches!(

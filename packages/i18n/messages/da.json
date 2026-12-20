@@ -326,6 +326,7 @@
       "managedBadge": "Inkluderet",
       "managed": "Følger med din hosting: der er intet at konfigurere.",
       "noModels": "Test forbindelsen for at indlæse de tilgængelige modeller.",
+      "onlyCreates": "Denne tjeneste skaber noget, den svarer ikke på beskeder. Hvad den bruges til, vælges under “Modeller til”.",
       "replaceKey": "Erstat nøgle",
       "saveKey": "Gem nøgle",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Billeder",
         "embeddings": "Indlejringer",
         "transcription": "Transskription",
-        "speech": "Tale"
+        "speech": "Tale",
+        "image": "Skaber billeder",
+        "video": "Skaber videoer",
+        "music": "Skaber musik",
+        "sound": "Skaber lydeffekter"
       },
       "providerPlaceholder": "Vælg en udbyder",
       "groups": {
         "lab": "De laver deres egne modeller",
         "gateway": "Én nøgle til mange modeller",
         "host": "De kører åbne modeller",
+        "studio": "De skaber kun billeder, videoer eller lyde",
         "own": "Din egen server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Kun modeller på denne maskine eller dit lokale netværk. Intet forlader din infrastruktur."
       },
       "modelsFor": "Modeller til",
+      "groups": {
+        "thinking": "Tænke",
+        "creating": "Skabe"
+      },
+      "uses": {
+        "image": {
+          "name": "Billeder",
+          "help": "Tegner billeder ud fra en beskrivelse og ændrer dem, du giver den."
+        },
+        "video": {
+          "name": "Videoer",
+          "help": "Laver korte videoer ud fra en beskrivelse eller et billede."
+        },
+        "music": {
+          "name": "Musik",
+          "help": "Komponerer musik og sange, med eller uden ord."
+        },
+        "sound": {
+          "name": "Lydeffekter",
+          "help": "Laver lyde og stemninger: regn, en dør, en menneskemængde."
+        },
+        "speech": {
+          "name": "Oplæsning",
+          "help": "Læser en tekst højt i en lydfil. Stemmen, der svarer dig, vælges i Stemme."
+        },
+        "automatic": "Ingen modeller valgt: {model} ({provider}) bruges, fra den første tilsluttede tjeneste, der kan gøre det.",
+        "keptPrivate": "En tilsluttet tjeneste kunne gøre det, men den private profil lader intet forlade din infrastruktur. Tilslut en lokal model, eller vælg en anden profil.",
+        "nobody": "Ingen tilsluttet tjeneste kan gøre dette endnu. Tilføj først en i sektionen Modeller.",
+        "fallbackHelp": "Den næste prøves kun, når den forrige ikke skabte noget. En beskrivelse, som én tjeneste afviser, sendes ikke til en anden."
+      },
       "none": "Ingen modeller valgt: standardudbyderens model bruges.",
       "noneLocal": "Ingen modeller valgt: standardudbyderen bruges kun, hvis den er lokal.",
       "primary": "Første",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Modelpriser",
-      "intro": "Priser du indtaster, per million tokens i {currency}. Bragnan gætter aldrig på en pris: uden en, forbliver omkostningen ukendt.",
+      "intro": "Priser du indtaster, i {currency}: pr. million tokens, eller pr. billede, sekund eller fil for modeller, der skaber noget. Bragnan gætter aldrig en pris: uden den forbliver omkostningen ukendt.",
       "none": "Ingen priser endnu.",
       "rates": "ind {input} · ud {output}",
       "cachedRate": "cachet {cached}",
       "cacheWriteRate": "cache-skrivning {rate}",
+      "perUnit": {
+        "image": "{price} pr. billede",
+        "second": "{price} pr. sekund",
+        "file": "{price} pr. fil",
+        "thousand_characters": "{price} pr. 1.000 tegn"
+      },
       "since": "siden {date}",
       "delete": "Slet prisen for {model}",
       "add": "Ny pris",
       "provider": "Udbyder",
       "model": "Model",
+      "billedBy": "Faktureres efter",
+      "units": {
+        "tokens": "Tokens",
+        "image": "Billede",
+        "second": "Sekund af video eller lyd",
+        "file": "Fil",
+        "thousand_characters": "1.000 tegn tekst"
+      },
+      "unitPrice": "Pris pr. enhed ({currency})",
       "input": "Input ({currency} / M tokens)",
       "output": "Output ({currency} / M tokens)",
       "cached": "Cachet input (valgfrit)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Denne adgangskode er for gentagende.",
       "duplicate": "Angivet to gange.",
       "invalid_model": "Vælg en gyldig model.",
+      "cannot_make": "Denne tjeneste skaber ikke det. Vælg en anden.",
+      "only_creates": "Denne tjeneste skaber kun billeder, videoer eller lyde. Vælg en, der svarer på beskeder.",
       "not_local": "Privat tilstand accepterer kun lokale modeller.",
       "out_of_range": "Værdi uden for rækkevidde.",
       "range": "Værdi uden for rækkevidde.",
@@ -1182,6 +1235,10 @@
       "person": "Åbn kortet",
       "file": "Åbn filen",
       "app": "Åbn appen"
+    },
+    "created": {
+      "title": "Det, der blev skabt",
+      "gone": "Denne fil er ikke længere i Filer."
     },
     "live": {
       "open": "Se browseren"
@@ -2327,6 +2384,7 @@
       "folder": "Mappe",
       "tags": "Tags",
       "source": "Oprindelse",
+      "madeWith": "Lavet med",
       "created": "Tilføjet",
       "modified": "Ændret",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-mail",
       "files": "Filer og drev",
       "web": "Web",
+      "creation": "Billeder, videoer og lyde",
       "vault": "Boks og kort",
       "github": "GitHub",
       "code": "Kode",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Ændr et automatiseringsprogram",
       "update_plan": "Opdater planen",
       "update_task": "Opdater en opgave",
-      "use_skill": "Brug en færdighed"
+      "use_skill": "Brug en færdighed",
+      "create_image": "Skab eller ret billeder",
+      "create_video": "Skab en video",
+      "create_audio": "Skab musik, lyde eller oplæsning"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Skriver en ny version af en automatiseringsprogram, til at godkende igen.",
       "update_plan": "Skriver trinene for en længere opgave og krydser dem af undervejs.",
       "update_task": "Ændrer en opgave: titel, noter, dato, prioritet eller markerer den som udført.",
-      "use_skill": "Læser en af dine færdigheder, før den følger den."
+      "use_skill": "Læser en af dine færdigheder, før den følger den.",
+      "create_image": "Skaber billeder ud fra dine ord eller ændrer dine billeder.",
+      "create_video": "Skaber en kort video ud fra dine ord eller et billede.",
+      "create_audio": "Skaber musik, en lydeffekt eller en tekst læst højt."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til 30 dage. Du godkender hver adresse, før den oprettes.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Skriver en ny version af programmet for en automatisering. Den venter på din godkendelse, og den version du godkendte før, fortsætter med at køre indtil da.",
       "update_plan": "Skriver trinene for en længere opgave, som du følger på skærmen, og markerer dem eller ændrer dem efterhånden som arbejdet skrider frem. Den handler ikke på noget andet.",
       "update_task": "Ændrer en af dine opgaver: titel, noter, status, prioritet, dato, fremskridt eller liste. En opgave, der venter på andre, kan ikke markeres som færdig før dem.",
-      "use_skill": "Læser en af de færdigheder, du har godkendt, med dens referencefiler, før den følger den. Dens programmer kører separat med din godkendelse."
+      "use_skill": "Læser en af de færdigheder, du har godkendt, med dens referencefiler, før den følger den. Dens programmer kører separat med din godkendelse.",
+      "create_image": "Beder en tjeneste, som du eller din administrator har tilsluttet, om at oprette et til fire billeder eller ændre billeder fra dine Filer. Dine ord og de billeder, du har valgt, sendes til den tjeneste, som fakturerer dem. Billederne gemmes i dine Filer og vises med svaret. Før den spørger dig, fortæller den, hvilken tjeneste og model den bruger, hvad der sendes, og prisen, når den er kendt. Dine forbrugsgrænser kontrolleres først.",
+      "create_video": "Beder en tjeneste, som du eller din administrator har tilsluttet, om at oprette en video på et par sekunder, hvilket tager et par minutter. Dine ord, og det billede den starter fra, hvis du har valgt et, sendes til den tjeneste, som fakturerer det: en video koster mere end et billede. Den gemmes i dine Filer og vises med svaret. Før den spørger dig, fortæller den, hvilken tjeneste og model den bruger, hvad der sendes, og prisen, når den er kendt. Dine forbrugsgrænser kontrolleres først.",
+      "create_audio": "Beder en tjeneste, som du eller din administrator har tilsluttet, om at oprette et stykke musik, en lydeffekt eller en tekst læst højt. Dine ord sendes til den tjeneste, som fakturerer det. Filen gemmes i dine Filer og vises med svaret. Før den spørger dig, fortæller den, hvilken tjeneste og model den bruger, og prisen, når den er kendt. Dine forbrugsgrænser kontrolleres først."
     }
   },
   "notFound": {

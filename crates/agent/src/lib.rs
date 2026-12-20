@@ -25,6 +25,8 @@ pub mod executor;
 pub mod hub;
 pub mod imports;
 pub mod mcp_server;
+pub mod media_jobs;
+pub mod media_routes;
 pub mod memory;
 pub mod model_choice;
 pub mod policy;

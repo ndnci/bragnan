@@ -326,6 +326,7 @@
       "managedBadge": "Inbegrepen",
       "managed": "Inbegrepen bij uw hosting: er is niets in te stellen.",
       "noModels": "Test de verbinding om de beschikbare modellen te laden.",
+      "onlyCreates": "Deze dienst maakt dingen, hij beantwoordt geen berichten. Waarvoor hij wordt gebruikt, kies je bij ‘Modellen voor’.",
       "replaceKey": "Sleutel vervangen",
       "saveKey": "Sleutel opslaan",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Afbeeldingen",
         "embeddings": "Inbeddingen",
         "transcription": "Transcriptie",
-        "speech": "Spraak"
+        "speech": "Spraak",
+        "image": "Maakt afbeeldingen",
+        "video": "Maakt video's",
+        "music": "Maakt muziek",
+        "sound": "Maakt geluidseffecten"
       },
       "providerPlaceholder": "Kies een provider",
       "groups": {
         "lab": "Ze maken hun eigen modellen",
         "gateway": "Eén sleutel voor de modellen van velen",
         "host": "Ze draaien open modellen",
+        "studio": "Ze maken alleen afbeeldingen, video's of geluiden",
         "own": "Uw eigen server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Alleen modellen op deze machine of uw lokale netwerk. Niets verlaat uw infrastructuur."
       },
       "modelsFor": "Modellen voor",
+      "groups": {
+        "thinking": "Denken",
+        "creating": "Maken"
+      },
+      "uses": {
+        "image": {
+          "name": "Afbeeldingen",
+          "help": "Tekent afbeeldingen op basis van een beschrijving en past de afbeeldingen aan die je geeft."
+        },
+        "video": {
+          "name": "Video's",
+          "help": "Maakt korte video's op basis van een beschrijving of een afbeelding."
+        },
+        "music": {
+          "name": "Muziek",
+          "help": "Componeert muziek en liedjes, met of zonder woorden."
+        },
+        "sound": {
+          "name": "Geluidseffecten",
+          "help": "Maakt geluiden en sferen: regen, een deur, een menigte."
+        },
+        "speech": {
+          "name": "Voorlezen",
+          "help": "Leest een tekst voor in een audiobestand. De stem die je antwoordt, kies je bij Stem."
+        },
+        "automatic": "Geen modellen gekozen: {model} ({provider}) wordt gebruikt, van de eerste verbonden dienst die het kan.",
+        "keptPrivate": "Een verbonden dienst zou het kunnen, maar het privéprofiel laat niets je infrastructuur verlaten. Verbind een lokaal model of kies een ander profiel.",
+        "nobody": "Nog geen verbonden dienst kan dit. Voeg er eerst een toe in het gedeelte Modellen.",
+        "fallbackHelp": "De volgende wordt alleen geprobeerd als de vorige niets heeft gemaakt. Een beschrijving die een dienst weigert, gaat niet naar een andere."
+      },
       "none": "Geen modellen gekozen: het model van de standaardprovider wordt gebruikt.",
       "noneLocal": "Geen modellen gekozen: de standaardprovider wordt alleen gebruikt als deze lokaal is.",
       "primary": "Eerste",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Modelprijzen",
-      "intro": "Prijzen die je invoert, per miljoen tokens in {currency}. Bragnan raadt nooit een prijs: zonder prijs blijven de kosten onbekend.",
+      "intro": "Prijzen die je invoert, in {currency}: per miljoen tokens, of per afbeelding, seconde of bestand voor de modellen die iets maken. Bragnan raadt nooit een prijs: zonder prijs blijven de kosten onbekend.",
       "none": "Nog geen prijzen.",
       "rates": "in {input} · uit {output}",
       "cachedRate": "cached {cached}",
       "cacheWriteRate": "cache write {rate}",
+      "perUnit": {
+        "image": "{price} per afbeelding",
+        "second": "{price} per seconde",
+        "file": "{price} per bestand",
+        "thousand_characters": "{price} per 1.000 tekens"
+      },
       "since": "sinds {date}",
       "delete": "Verwijder de prijs van {model}",
       "add": "Nieuwe prijs",
       "provider": "Provider",
       "model": "Model",
+      "billedBy": "Gefactureerd per",
+      "units": {
+        "tokens": "Tokens",
+        "image": "Afbeelding",
+        "second": "Seconde video of geluid",
+        "file": "Bestand",
+        "thousand_characters": "1.000 tekens tekst"
+      },
+      "unitPrice": "Prijs per eenheid ({currency})",
       "input": "Invoer ({currency} / M tokens)",
       "output": "Uitvoer ({currency} / M tokens)",
       "cached": "Cached invoer (optioneel)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Dit wachtwoord is te repetitief.",
       "duplicate": "Twee keer vermeld.",
       "invalid_model": "Kies een geldig model.",
+      "cannot_make": "Deze dienst maakt dat niet. Kies een andere.",
+      "only_creates": "Deze dienst maakt alleen afbeeldingen, video’s of geluiden. Kies er een die berichten beantwoordt.",
       "not_local": "Privémodus accepteert alleen lokale modellen.",
       "out_of_range": "Waarde buiten bereik.",
       "range": "Waarde buiten bereik.",
@@ -1182,6 +1235,10 @@
       "person": "Open de kaart",
       "file": "Open het bestand",
       "app": "Open de app"
+    },
+    "created": {
+      "title": "Wat er is gemaakt",
+      "gone": "Dit bestand staat niet meer in Bestanden."
     },
     "live": {
       "open": "Bekijk de browser"
@@ -2327,6 +2384,7 @@
       "folder": "Map",
       "tags": "Tags",
       "source": "Herkomst",
+      "madeWith": "Gemaakt met",
       "created": "Toegevoegd",
       "modified": "Gewijzigd",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-mail",
       "files": "Bestanden en schijven",
       "web": "Web",
+      "creation": "Afbeeldingen, video's en geluiden",
       "vault": "Kluis en kaarten",
       "github": "GitHub",
       "code": "Code",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Een automatiseringsprogramma wijzigen",
       "update_plan": "Het plan bijwerken",
       "update_task": "Een taak bijwerken",
-      "use_skill": "Een vaardigheid gebruiken"
+      "use_skill": "Een vaardigheid gebruiken",
+      "create_image": "Afbeeldingen maken of wijzigen",
+      "create_video": "Een video maken",
+      "create_audio": "Muziek, geluiden of spraak maken"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Schrijft een nieuwe versie van een automatisering, die opnieuw moet worden goedgekeurd.",
       "update_plan": "Schrijft de stappen van een langere taak en vinkt ze af naarmate het vordert.",
       "update_task": "Wijzigt een taak: titel, notities, datum, prioriteit, of markeert deze als voltooid.",
-      "use_skill": "Leest een van je vaardigheden voordat je deze uitvoert."
+      "use_skill": "Leest een van je vaardigheden voordat je deze uitvoert.",
+      "create_image": "Maakt afbeeldingen op basis van jouw woorden of past jouw afbeeldingen aan.",
+      "create_video": "Maakt een korte video, op basis van jouw woorden of een afbeelding.",
+      "create_audio": "Maakt muziek, een geluidseffect of een voorgelezen tekst."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot 30 dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Schrijft een nieuwe versie van het programma van een automatisering. Het wacht op uw goedkeuring, en de versie die u eerder goedkeurde blijft draaien tot die tijd.",
       "update_plan": "Schrijft de stappen van een langere taak, die u op het scherm volgt, en vinkt ze af of verandert ze naarmate het werk vordert. Het doet niets anders.",
       "update_task": "Wijzigt een van uw taken: titel, notities, status, prioriteit, datum, voortgang of lijst. Een taak die op andere wacht, kan niet als voltooid worden gemarkeerd voordat zij dat zijn.",
-      "use_skill": "Leest een van de vaardigheden die u hebt goedgekeurd, met de bijbehorende referentiebestanden, voordat het deze volgt. De programma's worden afzonderlijk uitgevoerd, met uw goedkeuring."
+      "use_skill": "Leest een van de vaardigheden die u hebt goedgekeurd, met de bijbehorende referentiebestanden, voordat het deze volgt. De programma's worden afzonderlijk uitgevoerd, met uw goedkeuring.",
+      "create_image": "Vraagt een service die jij of je beheerder heeft verbonden om één tot vier afbeeldingen te maken of om afbeeldingen uit jouw Bestanden aan te passen. Jouw woorden en de gekozen afbeeldingen worden naar die service gestuurd, die ze factureert. De afbeeldingen worden opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt, wat er wordt verzonden en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd.",
+      "create_video": "Vraagt een service die jij of je beheerder heeft verbonden om een video van een paar seconden te maken, wat een paar minuten duurt. Jouw woorden en de afbeelding waar het van start gaat als je er een hebt gekozen, worden naar die service gestuurd, die het factureert: een video kost meer dan een afbeelding. Het wordt opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt, wat er wordt verzonden en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd.",
+      "create_audio": "Vraagt een service die jij of je beheerder heeft verbonden om een muziekstuk, een geluidseffect of een voorgelezen tekst te maken. Jouw woorden worden naar die service gestuurd, die het factureert. Het bestand wordt opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd."
     }
   },
   "notFound": {

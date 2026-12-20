@@ -19,7 +19,7 @@ import {
   useUsage,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { formatMoney, toMicros } from "@/lib/money";
+import { formatMoney, formatPrice, toMicros } from "@/lib/money";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -28,6 +28,9 @@ import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
+
+/** What models that create are billed by, apart from tokens (`crates/agent/src/usage.rs`). */
+const UNITS = ["image", "second", "file", "thousand_characters"] as const;
 
 /** Administration: the currency every price and limit on this instance is in (P-005). */
 export function CurrencySettings() {
@@ -468,6 +471,18 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
     const p = provider(id);
     return p ? providerName(p) : "—";
   };
+  const priceText = (p: (typeof prices.data)[number]) => {
+    const price = (micros: number) => formatPrice(format, micros, p.currency);
+    const unit = UNITS.find((u) => u === p.unit);
+    const byUnit = unit && p.per_unit != null ? t(`perUnit.${unit}`, { price: price(p.per_unit) }) : null;
+    const tokens = [
+      t("rates", { input: price(p.input_per_mtok), output: price(p.output_per_mtok) }),
+      p.cached_input_per_mtok != null && t("cachedRate", { cached: price(p.cached_input_per_mtok) }),
+      p.cache_write_per_mtok != null && t("cacheWriteRate", { rate: price(p.cache_write_per_mtok) }),
+    ];
+    const free = p.input_per_mtok === 0 && p.output_per_mtok === 0;
+    return [byUnit, ...(byUnit && free ? [] : tokens)].filter(Boolean).join(" · ");
+  };
   // Yours are set here, those of the shared models in Administration; you see both.
   const priced = providers.data.filter((p) => p.shared === everyone);
   const shown = everyone ? prices.data.filter((p) => provider(p.provider_id)?.shared) : prices.data;
@@ -504,16 +519,7 @@ function Prices({ everyone = false }: { everyone?: boolean }) {
               <span className="min-w-0 text-sm font-medium">
                 {p.model} <span className="font-normal text-muted">· {label(p.provider_id)}</span>
               </span>
-              <span className="text-xs text-muted tabular-nums">
-                {t("rates", {
-                  input: formatMoney(format, p.input_per_mtok, p.currency),
-                  output: formatMoney(format, p.output_per_mtok, p.currency),
-                })}
-                {p.cached_input_per_mtok != null &&
-                  ` · ${t("cachedRate", { cached: formatMoney(format, p.cached_input_per_mtok, p.currency) })}`}
-                {p.cache_write_per_mtok != null &&
-                  ` · ${t("cacheWriteRate", { rate: formatMoney(format, p.cache_write_per_mtok, p.currency) })}`}
-              </span>
+              <span className="text-xs text-muted tabular-nums">{priceText(p)}</span>
               <span className="text-xs text-muted">
                 {t("since", { date: format.dateTime(new Date(p.effective_from), { dateStyle: "medium" }) })}
                 {p.note && ` · ${p.note}`}
@@ -559,6 +565,8 @@ function NewPrice({
   const notify = useNotify();
   const [provider, setProvider] = useState<string | null>(null);
   const [model, setModel] = useState("");
+  const [unit, setUnit] = useState<(typeof UNITS)[number] | null>(null);
+  const [perUnit, setPerUnit] = useState<string | number>("");
   const [input, setInput] = useState<string | number>("");
   const [output, setOutput] = useState<string | number>("");
   const [cached, setCached] = useState<string | number>("");
@@ -566,9 +574,12 @@ function NewPrice({
   const [from, setFrom] = useState("");
   const [note, setNote] = useState("");
   const errs = fieldErrors(add.error, tc);
-  const inMicros = input === "" ? null : toMicros(input);
-  const outMicros = output === "" ? null : toMicros(output);
-  const valid = provider && model.trim() && inMicros != null && outMicros != null;
+  // Billed by the image or the second: its tokens cost nothing.
+  const inMicros = unit ? 0 : input === "" ? null : toMicros(input);
+  const outMicros = unit ? 0 : output === "" ? null : toMicros(output);
+  const unitMicros = unit && perUnit !== "" ? toMicros(perUnit) : null;
+  const valid =
+    provider && model.trim() && inMicros != null && outMicros != null && (!unit || unitMicros != null);
 
   return (
     <form
@@ -583,8 +594,10 @@ function NewPrice({
             model: model.trim(),
             input_per_mtok: inMicros,
             output_per_mtok: outMicros,
-            cached_input_per_mtok: cached === "" ? null : toMicros(cached),
-            cache_write_per_mtok: cacheWrite === "" ? null : toMicros(cacheWrite),
+            cached_input_per_mtok: unit || cached === "" ? null : toMicros(cached),
+            cache_write_per_mtok: unit || cacheWrite === "" ? null : toMicros(cacheWrite),
+            unit,
+            per_unit: unitMicros,
             effective_from: from ? new Date(`${from}T00:00:00Z`).toISOString() : null,
             note: note.trim() || null,
           },
@@ -615,38 +628,61 @@ function NewPrice({
           onChange={(e) => setModel(e.currentTarget.value)}
           error={errs.model}
         />
-        <NumberInput
-          label={t("input", { currency: cur })}
-          min={0}
-          decimalScale={6}
-          value={input}
-          onChange={setInput}
-          error={errs.input_per_mtok}
+        <Select
+          label={t("billedBy")}
+          allowDeselect={false}
+          value={unit ?? "tokens"}
+          onChange={(v) => setUnit(UNITS.find((u) => u === v) ?? null)}
+          data={[
+            { value: "tokens", label: t("units.tokens") },
+            ...UNITS.map((u) => ({ value: u, label: t(`units.${u}`) })),
+          ]}
         />
-        <NumberInput
-          label={t("output", { currency: cur })}
-          min={0}
-          decimalScale={6}
-          value={output}
-          onChange={setOutput}
-          error={errs.output_per_mtok}
-        />
-        <NumberInput
-          label={t("cached", { currency: cur })}
-          min={0}
-          decimalScale={6}
-          value={cached}
-          onChange={setCached}
-          error={errs.cached_input_per_mtok}
-        />
-        <NumberInput
-          label={t("cacheWrite", { currency: cur })}
-          min={0}
-          decimalScale={6}
-          value={cacheWrite}
-          onChange={setCacheWrite}
-          error={errs.cache_write_per_mtok}
-        />
+        {unit ? (
+          <NumberInput
+            label={t("unitPrice", { currency: cur })}
+            min={0}
+            decimalScale={6}
+            value={perUnit}
+            onChange={setPerUnit}
+            error={errs.per_unit ?? errs.unit}
+          />
+        ) : (
+          <>
+            <NumberInput
+              label={t("input", { currency: cur })}
+              min={0}
+              decimalScale={6}
+              value={input}
+              onChange={setInput}
+              error={errs.input_per_mtok}
+            />
+            <NumberInput
+              label={t("output", { currency: cur })}
+              min={0}
+              decimalScale={6}
+              value={output}
+              onChange={setOutput}
+              error={errs.output_per_mtok}
+            />
+            <NumberInput
+              label={t("cached", { currency: cur })}
+              min={0}
+              decimalScale={6}
+              value={cached}
+              onChange={setCached}
+              error={errs.cached_input_per_mtok}
+            />
+            <NumberInput
+              label={t("cacheWrite", { currency: cur })}
+              min={0}
+              decimalScale={6}
+              value={cacheWrite}
+              onChange={setCacheWrite}
+              error={errs.cache_write_per_mtok}
+            />
+          </>
+        )}
         <TextInput
           type="date"
           label={t("from")}

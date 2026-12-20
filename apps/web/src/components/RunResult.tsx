@@ -17,6 +17,7 @@ import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
+import { Created } from "./run/Created";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 
@@ -165,7 +166,7 @@ export function RunResult({
         <div className="w-full shrink-0">
           <RunSteps stages={stages} onOpen={() => showDetails(true)} />
         </div>
-        {(text || scripts.length > 0) && (
+        {(text || scripts.length > 0 || view.created.length > 0) && (
           <div aria-live="polite" aria-busy={!done} className="run-answer flex min-h-0 w-full flex-col gap-4">
             {text && (
               <p
@@ -175,6 +176,7 @@ export function RunResult({
                 {shownText}
               </p>
             )}
+            <Created media={view.created} />
             {/* A program the assistant wrote waits for the person's approval, under the reply that
                 presents it (ADR-0066). */}
             {scripts.map((id) => (

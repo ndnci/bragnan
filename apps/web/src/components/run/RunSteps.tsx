@@ -27,6 +27,7 @@ import {
   IconMessage,
   IconPencil,
   IconPhoto,
+  IconPhotoSpark,
   IconPlayerPause,
   IconPlayerStop,
   IconPuzzle,
@@ -75,6 +76,7 @@ const ACTIONS: Record<ToolGroup | "installed" | "helper", Icon> = {
   mail: IconMail,
   files: IconFile,
   web: IconWorld,
+  creation: IconPhotoSpark,
   automations: IconRepeat,
   vault: IconKey,
   code: IconCode,
@@ -221,7 +223,12 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
                 maw={260}
                 events={{ hover: true, focus: true, touch: false }}
               >
-                <button type="button" onClick={onOpen} aria-label={`${title}, ${state}`}>
+                {/* Named by all it shows, then its state: people who speak to their device say what they see. */}
+                <button
+                  type="button"
+                  onClick={onOpen}
+                  aria-label={`${about ? `${title} ${about}` : title}, ${state}`}
+                >
                   <span className="run-step-icon" aria-hidden="true">
                     <StageIcon size={24} stroke={1.5} />
                     {Mark && (
@@ -231,7 +238,13 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
                     )}
                   </span>
                   <span className="run-step-title">{title}</span>
-                  {about && <span className="run-step-about">{about}</span>}
+                  {/* The space keeps the last word of one line and the first of the next apart when read. */}
+                  {about && (
+                    <>
+                      {" "}
+                      <span className="run-step-about">{about}</span>
+                    </>
+                  )}
                 </button>
               </Tooltip>
             </li>

@@ -7,6 +7,7 @@
 | They make their own models | OpenAI, Anthropic, Gemini, Mistral, DeepSeek, xAI (Grok), Moonshot AI (Kimi), Z.AI (GLM), MiniMax, Cohere |
 | One key for the models of many | OpenRouter (also in one click), Vercel AI Gateway, OpenCode Zen and Go, Hugging Face |
 | They run open models | Groq, Cerebras, Together AI, Fireworks AI, DeepInfra, NVIDIA, Novita AI, Venice AI, Ollama Cloud, Scaleway, OVHcloud, Nebius |
+| They only create images, videos or sounds | fal, Replicate, Black Forest Labs, Stability AI, ElevenLabs, Runway, Luma, Ideogram, Recraft: see [Creating images, videos and sounds](#creating-images-videos-and-sounds) |
 | OpenAI-compatible | any server that speaks the OpenAI chat completions API: vLLM, LM Studio, LiteLLM… |
 | Ollama | models on your own hardware |
 | ChatGPT plan | your ChatGPT plan, after you sign in with ChatGPT: see [Use a subscription you already have](subscriptions.md) |
@@ -113,6 +114,37 @@ models if you have some. If that is not enough, it tells you what it found and a
 with answers to choose from. A request that reached one of its limits offers **Continue**: it goes on
 from where it stopped.
 
+## Creating images, videos and sounds
+
+Ask for it: "draw a logo for my bakery", "make the sky of this photo orange", "a ten-second video of
+waves", "read this text aloud into a file". Bragnan asks a service you connected, and shows the
+result under its answer. It is also in Files.
+
+| To create | Services |
+|---|---|
+| Images, and changes to yours | OpenAI, Gemini, xAI, MiniMax, Z.AI, OpenRouter, Vercel AI Gateway, DeepInfra, Venice AI, fal, Replicate, Black Forest Labs, Runway, Luma, Ideogram, Recraft, ElevenLabs |
+| Videos | Gemini, xAI, MiniMax, Z.AI, OpenRouter, Venice AI, fal, Replicate, Black Forest Labs, Runway, Luma, Ideogram, ElevenLabs |
+| Music | Gemini, OpenRouter, Venice AI, fal, Replicate, Runway, Stability AI, ElevenLabs |
+| Sound effects | Venice AI, fal, Replicate, Runway, Stability AI, ElevenLabs |
+| Speech, into a file | OpenAI, ElevenLabs |
+
+An OpenAI-compatible server of your own can create images and speech, when it offers them.
+
+- **Which model creates** is chosen in **My Bragnan → Models → Models for**, under **Creating**: up to
+  five models in order for each kind. Without a choice, the first connected service that can do it is
+  used, and the screen names it.
+- **You are asked first**, each time: the question says which service and model, which of your pictures
+  leave, and the price when you entered one. Change that in Permissions.
+- **Budgets** are checked before the service is asked. Enter the price per image, second, file or
+  thousand characters in **Usage & budgets**.
+- **The next model** takes over when a service does not answer, as
+  [for answers](#when-a-model-does-not-answer). A description one service refuses is not sent to
+  another.
+- In the **local and private** profile, nothing is sent to a service outside your infrastructure.
+- A video takes a few minutes. You can leave the page: it goes on, even if the server restarts.
+
+A service that only creates does not answer messages: you also need a model that does.
+
 ## Choosing a model for a message
 
 The **+** button of the message box has **Choose a model**. The window lists the models you can
@@ -163,7 +195,8 @@ when nobody has performance models.
 Provider prices change and depend on your contract, so Bragnan ships none. In
 **My Bragnan → Usage & budgets** for your own models, or **Administration → Limits & prices** for
 the shared ones, enter the price per million tokens of the models you use (input, output,
-and cached input when the provider discounts it), with the date it applies from. Each call is
+and cached input when the provider discounts it), or per image, second, file or thousand characters
+for the models that create, with the date it applies from. Each call is
 priced with the price in force when it happened.
 
 A model without a price has an **unknown** cost, shown as such, never as zero. When a provider

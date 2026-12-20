@@ -33,6 +33,10 @@ const account: DemoAccount = {
     "GET /api/v1/memory/items?limit=50": recorded([
       { ...blank("MemoryItem"), id: "m1", content: "Allergic to cats" },
     ]),
+    "GET /api/v1/models/uses": recorded([
+      { ...blank("ModelUseDto"), use: "image", routes: [], current: null },
+      { ...blank("ModelUseDto"), use: "video", routes: [], current: null },
+    ]),
     "GET /api/v1/tools": recorded({
       halted: false,
       instance_halted: false,
@@ -179,6 +183,22 @@ describe("writes stay in memory", () => {
     expect(await rule("PUT", "allow")).toMatchObject({ rule: "allow", effective: "allow" });
     expect(await rule("PUT", "deny")).toMatchObject({ rule: "deny", effective: "deny" });
     expect(await rule("DELETE")).toMatchObject({ rule: null, effective: "ask" });
+  });
+
+  it("the models that create are kept, for their use only", async () => {
+    const api = make();
+    const chosen = { provider_id: "p1", model: "gpt-image-2" };
+    const put = api.handle(
+      "PUT",
+      at("/api/v1/models/uses/image/routes"),
+      JSON.stringify({ models: [chosen] }),
+    );
+    const expected = [
+      { use: "image", current: chosen, routes: [{ ...chosen, position: 0, workspace_id: null }] },
+      { use: "video", current: null, routes: [] },
+    ];
+    expect(await body(put)).toMatchObject(expected);
+    expect(await body(api.handle("GET", at("/api/v1/models/uses"), null))).toMatchObject(expected);
   });
 
   it("what needs a real instance is refused, and said", async () => {

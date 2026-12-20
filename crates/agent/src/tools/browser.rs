@@ -44,7 +44,7 @@ use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
 use crate::purchases;
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const OPEN: &str = "browser_open";
 pub const READ: &str = "browser_read";
@@ -1176,12 +1176,16 @@ impl Tool for BrowserTool {
     }
 
     /// A payment over a limit of its card is refused (ADR-0054).
-    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
             if !matches!(self.kind, Kind::Act) || args["action"].as_str() != Some("pay") {
                 return None;
             }
-            self.shared.pay_refusal(ctx, args).await.ok().flatten()
+            let told = self.shared.pay_refusal(ctx, args).await.ok().flatten()?;
+            Some(Refusal {
+                summary: "Refused by a limit you set.",
+                told,
+            })
         })
     }
 

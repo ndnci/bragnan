@@ -8,3 +8,4 @@ docs/assets/reference/
 packages/sdk/src/schema.d.ts
 packages/sdk/openapi.json
 *.md
+crates/providers/src/media/models.json

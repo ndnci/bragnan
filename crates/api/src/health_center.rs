@@ -324,7 +324,7 @@ async fn own_sign_in(state: &AppState, scope: Scope) -> Check {
 }
 
 async fn models(state: &AppState) -> Check {
-    match scalar_i64(state, "SELECT count(*) FROM model_providers").await {
+    match scalar_i64(state, "SELECT count(*) FROM model_providers WHERE thinks").await {
         Some(0) => check(
             "models",
             Category::Required,

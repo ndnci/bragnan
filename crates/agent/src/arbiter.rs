@@ -74,6 +74,7 @@ impl LightArbiter<'_> {
             cache_write: 0,
             reasoning: 0,
             estimated: true,
+            made: None,
         };
         let micros = match self.provider_id {
             Some(id) => {
@@ -144,6 +145,7 @@ impl LightArbiter<'_> {
                 cache_write: u.cache_write_input_tokens,
                 reasoning: u.reasoning_tokens,
                 estimated: false,
+                made: None,
             },
             None => CallUsage {
                 tokens_in: usage::estimate_tokens(chars + INSTRUCTIONS.len()),
@@ -152,6 +154,7 @@ impl LightArbiter<'_> {
                 cache_write: 0,
                 reasoning: 0,
                 estimated: true,
+                made: None,
             },
         };
         let record = CallRecord {

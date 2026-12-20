@@ -67,7 +67,7 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
-fn size_text(n: i64) -> String {
+pub(super) fn size_text(n: i64) -> String {
     match n {
         n if n < 1024 => format!("{n} B"),
         n if n < 1024 * 1024 => format!("{} KB", n / 1024),

@@ -9,12 +9,14 @@ use axum::{
 };
 use bragnan_agent::{
     budgets::{self, Budget, BudgetInput, BudgetPatch, UsageDay},
+    media_routes,
     routing::{self, Profile, Route, RouteOwner},
-    usage::{self, NewPrice, Price},
+    usage::{self, NewPrice, Price, Unit},
 };
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{db_err, sqlx};
+use bragnan_providers::ModelUse;
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
@@ -73,17 +75,22 @@ pub struct ModelProfilesDto {
     pub routes: Vec<RouteDto>,
 }
 
+/// The space the user's own requests work in.
+async fn personal_workspace(tx: &mut bragnan_db::Tx, scope: bragnan_db::Scope) -> Result<Uuid, Error> {
+    sqlx::query_scalar("SELECT workspace_id FROM agents WHERE owner_user_id = $1")
+        .bind(scope.user_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
 async fn profiles_view(
     state: &AppState,
     ctx: &bragnan_identity::session::AuthContext,
 ) -> Result<ModelProfilesDto, Error> {
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
-    let personal: Uuid = sqlx::query_scalar("SELECT workspace_id FROM agents WHERE owner_user_id = $1")
-        .bind(scope.user_id)
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    let personal = personal_workspace(&mut tx, scope).await?;
     let profile = routing::user_profile(&mut tx, scope).await?;
     let workspace = routing::workspace_profile(&mut tx, personal).await?;
     let routes = routing::list_routes(&mut tx).await?;
@@ -161,6 +168,110 @@ pub async fn set_routes(
     Ok(Json(profiles_view(&state, &ctx).await?))
 }
 
+// ── What creates images, videos and sounds (ADR-0086) ────────────────────────
+
+#[derive(Serialize, ToSchema)]
+pub struct UseRouteDto {
+    pub position: i16,
+    pub provider_id: Uuid,
+    pub model: String,
+    /// Set for a workspace's shared models; absent for the user's own.
+    pub workspace_id: Option<Uuid>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ModelUseDto {
+    /// `image`, `video`, `music`, `sound` or `speech`.
+    #[serde(rename = "use")]
+    pub makes: String,
+    /// The user's and their workspaces' ordered models. Without any, `current` is chosen among the
+    /// connected services.
+    pub routes: Vec<UseRouteDto>,
+    /// The service and the model used now for the user's own work.
+    pub current: Option<CurrentMakerDto>,
+    /// Services that make it exist, and the private profile keeps requests from going there.
+    pub kept_private: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct CurrentMakerDto {
+    pub provider_id: Uuid,
+    pub model: String,
+}
+
+async fn uses_view(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+) -> Result<Vec<ModelUseDto>, Error> {
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let personal = personal_workspace(&mut tx, scope).await?;
+    let routes = media_routes::list(&mut tx).await?;
+    let mut out = Vec::new();
+    for makes in ModelUse::CREATING {
+        let m = media_routes::makers(&mut tx, scope, personal, makes).await?;
+        out.push(ModelUseDto {
+            makes: makes.as_str().into(),
+            routes: routes
+                .iter()
+                .filter(|r| r.makes == makes.as_str())
+                .map(|r| UseRouteDto {
+                    position: r.position,
+                    provider_id: r.provider_id,
+                    model: r.model.clone(),
+                    workspace_id: r.workspace_id,
+                })
+                .collect(),
+            current: m.first.into_iter().next().map(|c| CurrentMakerDto {
+                provider_id: c.provider.id,
+                model: c.model,
+            }),
+            kept_private: m.kept_private,
+        });
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(out)
+}
+
+/// What creates images, videos, music, sound effects and speech, and which models were chosen.
+#[utoipa::path(get, operation_id = "listModelUses", path = "/api/v1/models/uses", tag = "billing",
+    responses((status = 200, body = Vec<ModelUseDto>)))]
+pub async fn list_uses(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<ModelUseDto>>> {
+    Ok(Json(uses_view(&state, &ctx).await?))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SetUseRoutesRequest {
+    /// Ordered: the first is used, the next ones when it fails (at most 5). Empty goes back to the
+    /// automatic choice.
+    pub models: Vec<RouteModel>,
+    /// Set the workspace's shared models instead of your own (workspace owners and admins).
+    pub workspace_id: Option<Uuid>,
+}
+
+/// Chooses the models that create one kind of thing: `image`, `video`, `music`, `sound` or
+/// `speech`.
+#[utoipa::path(put, operation_id = "setModelUseRoutes", path = "/api/v1/models/uses/{use}/routes", tag = "billing",
+    params(("use" = String, Path)), request_body = SetUseRoutesRequest,
+    responses((status = 200, body = Vec<ModelUseDto>), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_use_routes(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(makes): Path<String>,
+    Json(req): Json<SetUseRoutesRequest>,
+) -> ApiResult<Json<Vec<ModelUseDto>>> {
+    let makes = ModelUse::parse(&makes).ok_or_else(|| Error::field("use", "invalid"))?;
+    let owner = req.workspace_id.map_or(RouteOwner::User, RouteOwner::Workspace);
+    let models: Vec<(Uuid, String)> = req.models.into_iter().map(|m| (m.provider_id, m.model)).collect();
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    media_routes::set(&mut tx, ctx.scope(), owner, makes, &models).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(uses_view(&state, &ctx).await?))
+}
+
 // ── Prices ───────────────────────────────────────────────────────────────────
 
 #[derive(Serialize, ToSchema)]
@@ -175,6 +286,11 @@ pub struct PriceDto {
     pub cached_input_per_mtok: Option<i64>,
     /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
     pub cache_write_per_mtok: Option<i64>,
+    /// What else is billed, for a model that creates: `image`, `second`, `file` or
+    /// `thousand_characters` (ADR-0086).
+    pub unit: Option<String>,
+    /// Millionths of the currency unit for one unit.
+    pub per_unit: Option<i64>,
     #[schema(format = DateTime)]
     pub effective_from: String,
     pub note: Option<String>,
@@ -191,6 +307,8 @@ impl From<Price> for PriceDto {
             output_per_mtok: p.output_per_mtok,
             cached_input_per_mtok: p.cached_input_per_mtok,
             cache_write_per_mtok: p.cache_write_per_mtok,
+            unit: p.unit,
+            per_unit: p.per_unit,
             effective_from: rfc3339(p.effective_from),
             note: p.note,
         }
@@ -218,6 +336,11 @@ pub struct NewPriceRequest {
     pub cached_input_per_mtok: Option<i64>,
     /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
     pub cache_write_per_mtok: Option<i64>,
+    /// What else is billed, for a model that creates: `image`, `second`, `file` or
+    /// `thousand_characters`. Given with `per_unit`, or not at all.
+    pub unit: Option<String>,
+    /// Millionths of the currency unit for one unit.
+    pub per_unit: Option<i64>,
     /// Defaults to now. A later price replaces an earlier one from its date on.
     #[schema(format = DateTime)]
     pub effective_from: Option<String>,
@@ -238,6 +361,15 @@ pub async fn add_price(
         .map(|s| time::OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339))
         .transpose()
         .map_err(|_| Error::field("effective_from", "invalid"))?;
+    let per_unit = match (req.unit.as_deref(), req.per_unit) {
+        (None, None) => None,
+        (Some(unit), Some(price)) => Some((
+            Unit::parse(unit).ok_or_else(|| Error::field("unit", "invalid"))?,
+            price,
+        )),
+        (None, Some(_)) => return Err(Error::field("unit", "required").into()),
+        (Some(_), None) => return Err(Error::field("per_unit", "required").into()),
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let p = usage::add_price(
         &mut tx,
@@ -249,6 +381,7 @@ pub async fn add_price(
             output_per_mtok: req.output_per_mtok,
             cached_input_per_mtok: req.cached_input_per_mtok,
             cache_write_per_mtok: req.cache_write_per_mtok,
+            per_unit,
             effective_from,
             note: req.note,
         },

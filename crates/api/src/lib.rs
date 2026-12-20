@@ -473,6 +473,8 @@ pub fn router(state: AppState) -> Router {
             "/models/profiles/{profile}/routes",
             axum::routing::put(routes::billing::set_routes),
         )
+        .route("/models/uses", get(routes::billing::list_uses))
+        .route("/models/uses/{use}/routes", put(routes::billing::set_use_routes))
         .route(
             "/models/prices",
             get(routes::billing::list_prices).post(routes::billing::add_price),

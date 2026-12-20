@@ -165,13 +165,19 @@ pub(crate) async fn post_for_bytes(
 ) -> Result<(String, Vec<u8>), ProviderError> {
     let url = endpoint.join(path)?;
     let client = bragnan_net::client_for(&url, endpoint.policy, crate::REQUEST_TIMEOUT).await?;
-    let res = client
-        .post(url)
-        .headers(headers)
-        .json(body)
-        .send()
-        .await
-        .map_err(|e| network_error(&e))?;
+    let req = client.post(url).headers(headers).json(body);
+    let (_, mime, out) = send_for_bytes(req, key, max_bytes).await?;
+    Ok((mime, out))
+}
+
+/// Sends a prepared request and returns its status, the type of its body and the body.
+pub(crate) async fn send_for_bytes(
+    req: reqwest::RequestBuilder,
+    key: &Option<Zeroizing<String>>,
+    max_bytes: usize,
+) -> Result<(u16, String, Vec<u8>), ProviderError> {
+    let res = req.send().await.map_err(|e| network_error(&e))?;
+    let status = res.status().as_u16();
     if !res.status().is_success() {
         return Err(error_from(res, key).await);
     }
@@ -190,14 +196,11 @@ pub(crate) async fn post_for_bytes(
     while let Some(chunk) = stream.next().await {
         let chunk = chunk.map_err(|e| network_error(&e))?;
         if out.len() + chunk.len() > max_bytes {
-            return Err(ProviderError::new(
-                ErrorKind::Protocol,
-                "the audio answer is too large",
-            ));
+            return Err(ProviderError::new(ErrorKind::Protocol, "the answer is too large"));
         }
         out.extend_from_slice(&chunk);
     }
-    Ok((mime, out))
+    Ok((status, mime, out))
 }
 
 /// Extension for an audio MIME type (multipart file names need one).

@@ -326,6 +326,7 @@
       "managedBadge": "Daxildir",
       "managed": "Hostinqinizlə birlikdə gəlir: heç nə qurmağa ehtiyac yoxdur.",
       "noModels": "Mövcud modelləri yükləmək üçün bağlantını sınayın.",
+      "onlyCreates": "Bu xidmət yaradır, mesajlara cavab vermir. Nə üçün istifadə edildiyi “Modellər” siyahısında seçilir.",
       "replaceKey": "Açarı dəyişdir",
       "saveKey": "Açarı yadda saxla",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Şəkillər",
         "embeddings": "Gömülmələr",
         "transcription": "Transkripsiya",
-        "speech": "Nitq"
+        "speech": "Nitq",
+        "image": "Şəkillər yaradır",
+        "video": "Videolar yaradır",
+        "music": "Musiqi yaradır",
+        "sound": "Səs effektləri yaradır"
       },
       "providerPlaceholder": "Provayder seçin",
       "groups": {
         "lab": "Öz modellərini yaradırlar",
         "gateway": "Çox model üçün bir açar",
         "host": "Açıq modelləri işlədirlər",
+        "studio": "Yalnız şəkil, video və ya səs yaradırlar",
         "own": "Öz serveriniz"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Yalnız bu maşında və ya yerli şəbəkənizdə olan modellər. Heç nə infrastrukturunuzu tərk etmir."
       },
       "modelsFor": "Modellər",
+      "groups": {
+        "thinking": "Düşünmə",
+        "creating": "Yaratma"
+      },
+      "uses": {
+        "image": {
+          "name": "Şəkillər",
+          "help": "Təsvirdən şəkillər çəkir və verdiyiniz şəkilləri dəyişir."
+        },
+        "video": {
+          "name": "Videolar",
+          "help": "Təsvirdən və ya şəkildən qısa videolar hazırlayır."
+        },
+        "music": {
+          "name": "Musiqi",
+          "help": "Sözlü və ya sözsüz musiqi və mahnılar bəstələyir."
+        },
+        "sound": {
+          "name": "Səs effektləri",
+          "help": "Səslər və ab-hava yaradır: yağış, qapı, izdiham."
+        },
+        "speech": {
+          "name": "Səsləndirmə",
+          "help": "Mətni ucadan oxuyub audio fayla yazır. Sizə cavab verən səs Səs bölməsində seçilir."
+        },
+        "automatic": "Heç bir model seçilməyib: bunu edə bilən ilk qoşulmuş xidmətdən {model} ({provider}) istifadə olunur.",
+        "keptPrivate": "Qoşulmuş xidmət bunu edə bilərdi, lakin özəl profil heç nəyin infrastrukturunuzdan çıxmasına icazə vermir. Yerli model qoşun və ya başqa profil seçin.",
+        "nobody": "Hələ heç bir qoşulmuş xidmət bunu edə bilmir. Əvvəlcə Modellər bölməsində birini əlavə edin.",
+        "fallbackHelp": "Növbəti yalnız əvvəlki heç nə yaratmadıqda sınanır. Bir xidmətin rədd etdiyi təsvir digərinə göndərilmir."
+      },
       "none": "Heç bir model seçilməyib: standart provayderin modeli istifadə olunur.",
       "noneLocal": "Heç bir model seçilməyib: standart provayder yalnız lokaldırsa istifadə olunur.",
       "primary": "Birinci",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Model qiymətləri",
-      "intro": "Milyon token üçün {currency} ilə daxil etdiyiniz qiymətlər. Bragnan heç vaxt qiyməti təxmin etmir: qiymət olmadan xərc naməlum qalır.",
+      "intro": "Daxil etdiyiniz qiymətlər, {currency} ilə: milyon token üçün, yaradan modellərdə isə şəkil, saniyə və ya fayl üçün. Bragnan heç vaxt qiyməti təxmin etmir: qiymət yoxdursa, xərc naməlum qalır.",
       "none": "Hələ qiymət yoxdur.",
       "rates": "giriş {input} · çıxış {output}",
       "cachedRate": "keşlənmiş {cached}",
       "cacheWriteRate": "keş yazma {rate}",
+      "perUnit": {
+        "image": "şəkil üçün {price}",
+        "second": "saniyə üçün {price}",
+        "file": "fayl üçün {price}",
+        "thousand_characters": "1.000 simvol üçün {price}"
+      },
       "since": "{date} tarixindən",
       "delete": "{model} modelinin qiymətini sil",
       "add": "Yeni qiymət",
       "provider": "Provayder",
       "model": "Model",
+      "billedBy": "Hesablanma vahidi",
+      "units": {
+        "tokens": "Tokenlər",
+        "image": "Şəkil",
+        "second": "Bir saniyə video və ya səs",
+        "file": "Fayl",
+        "thousand_characters": "1.000 simvol mətn"
+      },
+      "unitPrice": "Vahidin qiyməti ({currency})",
       "input": "Giriş ({currency} / M token)",
       "output": "Çıxış ({currency} / M token)",
       "cached": "Keşlənmiş giriş (istəyə bağlı)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Bu şifrə çox təkrarlanandır.",
       "duplicate": "İki dəfə qeyd edilib.",
       "invalid_model": "Etibarlı bir model seçin.",
+      "cannot_make": "Bu xidmət bunu yaratmır. Başqa birini seçin.",
+      "only_creates": "Bu xidmət yalnız şəkillər, videolar və ya səslər yaradır. Mesajlara cavab verən birini seçin.",
       "not_local": "Şəxsi rejim yalnız yerli modelləri qəbul edir.",
       "out_of_range": "Dəyər aralıqdan kənardır.",
       "range": "Dəyər aralıqdan kənardır.",
@@ -1182,6 +1235,10 @@
       "person": "Kartı aç",
       "file": "Faylı aç",
       "app": "Tətbiqi aç"
+    },
+    "created": {
+      "title": "Yaradılanlar",
+      "gone": "Bu fayl artıq Fayllar bölməsində deyil."
     },
     "live": {
       "open": "Brauzeri izlə"
@@ -2327,6 +2384,7 @@
       "folder": "Qovluq",
       "tags": "Teqlər",
       "source": "Mənbə",
+      "madeWith": "Yaradan model",
       "created": "Əlavə edildi",
       "modified": "Dəyişdirildi",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "E-poçt",
       "files": "Fayllar və disklər",
       "web": "Veb",
+      "creation": "Şəkillər, videolar və səslər",
       "vault": "Anbar və kartlar",
       "github": "GitHub",
       "code": "Kod",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Avtomatlaşdırma proqramını dəyiş",
       "update_plan": "Planı yenilə",
       "update_task": "Tapşırığı yenilə",
-      "use_skill": "Bacarıqdan istifadə et"
+      "use_skill": "Bacarıqdan istifadə et",
+      "create_image": "Şəkillər yarat və ya dəyiş",
+      "create_video": "Video yarat",
+      "create_audio": "Musiqi, səs və ya səsləndirmə yarat"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır, yenidən təsdiq edilməsi üçün.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır və irəlilədikcə onları işarələyir.",
       "update_task": "Tapşırığı dəyişir: başlıq, qeydlər, tarix, prioritet və ya onu tamamlanmış kimi qeyd edir.",
-      "use_skill": "Bacarıqlarınızdan birini izləməzdən əvvəl oxuyur."
+      "use_skill": "Bacarıqlarınızdan birini izləməzdən əvvəl oxuyur.",
+      "create_image": "Sözlərinizdən şəkillər yaradır və ya şəkillərinizi dəyişir.",
+      "create_video": "Sözlərinizdən və ya şəkildən qısa video yaradır.",
+      "create_audio": "Musiqi, səs effekti və ya ucadan oxunan mətn yaradır."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan 30 günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",
       "update_task": "Tapşırıqlarınızdan birini dəyişir: başlıq, qeydlər, status, prioritet, tarix, irəliləyiş və ya siyahı. Başqalarını gözləyən tapşırıq onlardan əvvəl tamamlanmış kimi qeyd oluna bilməz.",
-      "use_skill": "Təsdiq etdiyiniz bacarıqlardan birini, istinad faylları ilə birlikdə, onu izləməzdən əvvəl oxuyur. Proqramları sizin təsdiqinizlə ayrıca işləyir."
+      "use_skill": "Təsdiq etdiyiniz bacarıqlardan birini, istinad faylları ilə birlikdə, onu izləməzdən əvvəl oxuyur. Proqramları sizin təsdiqinizlə ayrıca işləyir.",
+      "create_image": "Sizin və ya administratorunuzun qoşduğu xidmətdən bir-dörd şəkil yaratmağı və ya Fayllarınızdakı şəkilləri dəyişməyi xahiş edir. Sözləriniz və seçdiyiniz şəkillər həmin xidmətə göndərilir, o da onları hesablayır. Şəkillər Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini, nəyin göndərildiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır.",
+      "create_video": "Sizin və ya administratorunuzun qoşduğu xidmətdən bir neçə saniyəlik video yaratmağı xahiş edir, bu bir neçə dəqiqə çəkir. Sözləriniz və əgər seçmisinizsə, başlanğıc şəkliniz həmin xidmətə göndərilir, o da onu hesablayır: video şəkildən daha bahadır. Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini, nəyin göndərildiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır.",
+      "create_audio": "Sizin və ya administratorunuzun qoşduğu xidmətdən musiqi parçası, səs effekti və ya mətnin səslə oxunmasını yaratmağı xahiş edir. Sözləriniz həmin xidmətə göndərilir, o da onu hesablayır. Fayl Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır."
     }
   },
   "notFound": {

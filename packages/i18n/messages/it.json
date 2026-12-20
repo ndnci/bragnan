@@ -326,6 +326,7 @@
       "managedBadge": "Incluso",
       "managed": "Fornito con il tuo hosting: non c’è nulla da configurare.",
       "noModels": "Verifica la connessione per caricare i modelli disponibili.",
+      "onlyCreates": "Questo servizio crea, non risponde ai messaggi. A cosa serve si sceglie in «Modelli per».",
       "replaceKey": "Sostituisci chiave",
       "saveKey": "Salva chiave",
       "caps": {
@@ -334,13 +335,18 @@
         "vision": "Immagini",
         "embeddings": "Embedding",
         "transcription": "Trascrizione",
-        "speech": "Sintesi vocale"
+        "speech": "Sintesi vocale",
+        "image": "Crea immagini",
+        "video": "Crea video",
+        "music": "Crea musica",
+        "sound": "Crea effetti sonori"
       },
       "providerPlaceholder": "Scegli un fornitore",
       "groups": {
         "lab": "Creano i propri modelli",
         "gateway": "Una sola chiave per i modelli di più servizi",
         "host": "Ospitano modelli aperti",
+        "studio": "Creano solo immagini, video o suoni",
         "own": "Il tuo server"
       },
       "notice": {
@@ -518,6 +524,36 @@
         "local_private": "Solo modelli su questa macchina o sulla tua rete locale. Nulla lascia la tua infrastruttura."
       },
       "modelsFor": "Modelli per",
+      "groups": {
+        "thinking": "Pensare",
+        "creating": "Creare"
+      },
+      "uses": {
+        "image": {
+          "name": "Immagini",
+          "help": "Disegna immagini da una descrizione e modifica quelle che fornisci."
+        },
+        "video": {
+          "name": "Video",
+          "help": "Realizza brevi video da una descrizione o da un'immagine."
+        },
+        "music": {
+          "name": "Musica",
+          "help": "Compone musica e canzoni, con o senza parole."
+        },
+        "sound": {
+          "name": "Effetti sonori",
+          "help": "Crea rumori e atmosfere: pioggia, una porta, una folla."
+        },
+        "speech": {
+          "name": "Lettura ad alta voce",
+          "help": "Legge un testo ad alta voce in un file audio. La voce che ti risponde si sceglie in Voce."
+        },
+        "automatic": "Nessun modello scelto: viene usato {model} ({provider}), del primo servizio connesso in grado di farlo.",
+        "keptPrivate": "Un servizio connesso potrebbe farlo, ma il profilo privato non lascia uscire nulla dalla tua infrastruttura. Collega un modello locale o scegli un altro profilo.",
+        "nobody": "Nessun servizio connesso può ancora farlo. Aggiungine prima uno nella sezione Modelli.",
+        "fallbackHelp": "Il successivo viene provato solo se il precedente non ha creato nulla. Una descrizione rifiutata da un servizio non viene inviata a un altro."
+      },
       "none": "Nessun modello scelto: viene usato il modello del fornitore predefinito.",
       "noneLocal": "Nessun modello scelto: il fornitore predefinito è usato solo se è locale.",
       "primary": "Principale",
@@ -610,16 +646,31 @@
     },
     "prices": {
       "title": "Prezzi dei modelli",
-      "intro": "I prezzi che inserisci, per milione di token in {currency}. Bragnan non indovina mai un prezzo: senza, il costo resta sconosciuto.",
+      "intro": "I prezzi che inserisci, in {currency}: per milione di token, oppure per immagine, secondo o file per i modelli che creano. Bragnan non inventa mai un prezzo: senza, il costo resta sconosciuto.",
       "none": "Ancora nessun prezzo.",
       "rates": "input {input} · output {output}",
       "cachedRate": "in cache {cached}",
       "cacheWriteRate": "scrittura in cache {rate}",
+      "perUnit": {
+        "image": "{price} per immagine",
+        "second": "{price} al secondo",
+        "file": "{price} per file",
+        "thousand_characters": "{price} per 1.000 caratteri"
+      },
       "since": "dal {date}",
       "delete": "Elimina il prezzo di {model}",
       "add": "Nuovo prezzo",
       "provider": "Fornitore",
       "model": "Modello",
+      "billedBy": "Si paga per",
+      "units": {
+        "tokens": "Token",
+        "image": "Immagine",
+        "second": "Secondo di video o suono",
+        "file": "File",
+        "thousand_characters": "1.000 caratteri di testo"
+      },
+      "unitPrice": "Prezzo unitario ({currency})",
       "input": "Input ({currency} / M token)",
       "output": "Output ({currency} / M token)",
       "cached": "Input in cache (facoltativo)",
@@ -898,6 +949,8 @@
       "too_repetitive": "Questa password è troppo ripetitiva.",
       "duplicate": "Presente due volte.",
       "invalid_model": "Scegli un modello valido.",
+      "cannot_make": "Questo servizio non lo crea. Scegline un altro.",
+      "only_creates": "Questo servizio crea solo immagini, video o suoni. Scegline uno che risponda ai messaggi.",
       "not_local": "La modalità privata accetta solo modelli locali.",
       "out_of_range": "Valore fuori intervallo.",
       "range": "Valore fuori intervallo.",
@@ -1182,6 +1235,10 @@
       "person": "Apri la scheda",
       "file": "Apri il file",
       "app": "Apri l'app"
+    },
+    "created": {
+      "title": "Cosa è stato creato",
+      "gone": "Questo file non è più in File."
     },
     "live": {
       "open": "Guarda il browser"
@@ -2327,6 +2384,7 @@
       "folder": "Cartella",
       "tags": "Etichette",
       "source": "Origine",
+      "madeWith": "Creato con",
       "created": "Aggiunto",
       "modified": "Modificato",
       "checksum": "SHA-256"
@@ -6130,6 +6188,7 @@
       "mail": "Email",
       "files": "File e archivi cloud",
       "web": "Web",
+      "creation": "Immagini, video e suoni",
       "vault": "Cassaforte e carte",
       "github": "GitHub",
       "code": "Codice",
@@ -6214,7 +6273,10 @@
       "update_automation_script": "Modificare un programma di automazione",
       "update_plan": "Aggiornare il piano",
       "update_task": "Aggiornare un’attività",
-      "use_skill": "Usare una skill"
+      "use_skill": "Usare una skill",
+      "create_image": "Crea o modifica immagini",
+      "create_video": "Crea un video",
+      "create_audio": "Crea musica, suoni o parlato"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -6293,7 +6355,10 @@
       "update_automation_script": "Scrive una nuova versione del programma, da approvare di nuovo.",
       "update_plan": "Scrive i passaggi di un’attività lunga e li spunta man mano.",
       "update_task": "Modifica un’attività: titolo, note, data, priorità, oppure la completa.",
-      "use_skill": "Legge una delle tue competenze prima di seguirla."
+      "use_skill": "Legge una delle tue competenze prima di seguirla.",
+      "create_image": "Crea immagini dalle tue parole o modifica le tue foto.",
+      "create_video": "Crea un breve video, dalle tue parole o da un'immagine.",
+      "create_audio": "Crea musica, un effetto sonoro o un testo letto ad alta voce."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a 30 giorni. Approvi ogni indirizzo prima che esista.",
@@ -6372,7 +6437,10 @@
       "update_automation_script": "Scrive una nuova versione del programma di un’automazione. Aspetta la tua approvazione e, fino ad allora, continua a girare quella approvata prima.",
       "update_plan": "Scrive i passaggi di un lavoro più lungo, che segui sullo schermo, e li spunta o li cambia man mano. Non agisce su nient’altro.",
       "update_task": "Modifica una delle tue attività: titolo, note, stato, priorità, data, avanzamento o elenco. Un’attività che ne aspetta altre non può essere completata prima di loro.",
-      "use_skill": "Legge una delle competenze che hai approvato, con i suoi file di riferimento, prima di seguirla. I suoi programmi girano a parte, con la tua approvazione."
+      "use_skill": "Legge una delle competenze che hai approvato, con i suoi file di riferimento, prima di seguirla. I suoi programmi girano a parte, con la tua approvazione.",
+      "create_image": "Chiede a un servizio connesso da te o dal tuo amministratore di creare da una a quattro immagini o di modificare foto dai tuoi File. Le tue parole e le foto scelte vengono inviate a quel servizio, che le addebita. Le immagini vengono salvate nei tuoi File e mostrate con la risposta. Prima di chiedertelo, indica quale servizio e modello usa, cosa viene inviato e il prezzo quando noto. I tuoi limiti di spesa vengono verificati per primi.",
+      "create_video": "Chiede a un servizio connesso da te o dal tuo amministratore di creare un video di pochi secondi, che richiede alcuni minuti. Le tue parole e l'immagine da cui parte, se ne hai scelta una, vengono inviate a quel servizio, che lo addebita: un video costa più di un'immagine. Viene salvato nei tuoi File e mostrato con la risposta. Prima di chiedertelo, indica quale servizio e modello usa, cosa viene inviato e il prezzo quando noto. I tuoi limiti di spesa vengono verificati per primi.",
+      "create_audio": "Chiede a un servizio connesso da te o dal tuo amministratore di creare un brano musicale, un effetto sonoro o un testo letto ad alta voce. Le tue parole vengono inviate a quel servizio, che lo addebita. Il file viene salvato nei tuoi File e mostrato con la risposta. Prima di chiedertelo, indica quale servizio e modello usa e il prezzo quando noto. I tuoi limiti di spesa vengono verificati per primi."
     }
   },
   "notFound": {

@@ -1,3 +1,4 @@
+import { modelsFor } from "./modelUses";
 import type { OptionGroup } from "./options";
 
 /**
@@ -108,11 +109,11 @@ export type ListedProvider = {
   label: string;
   kind: string;
   default_model?: string | null;
-  models?: readonly { id: string }[] | null;
+  models?: readonly { id: string; uses?: readonly string[] }[] | null;
 };
 
 /**
- * The models to suggest for an allow-list, grouped by the provider that offers them. The list
+ * The models that answer to suggest for an allow-list, grouped by the provider that offers them. The list
  * holds model names, so a name offered by two providers is suggested once, under the first.
  */
 export function modelSuggestions(
@@ -122,8 +123,8 @@ export function modelSuggestions(
   const seen = new Set<string>();
   const groups: { group: string; items: string[] }[] = [];
   for (const p of providers) {
-    const ids = [...(p.default_model ? [p.default_model] : []), ...(p.models ?? []).map((m) => m.id)];
-    const items = [...new Set(ids.map((id) => id.trim()).filter((id) => id && !seen.has(id)))].sort();
+    const ids = modelsFor(p, "chat").map((id) => id.trim());
+    const items = [...new Set(ids.filter((id) => id && !seen.has(id)))].sort();
     items.forEach((id) => seen.add(id));
     if (items.length === 0) continue;
     const group = name(p);

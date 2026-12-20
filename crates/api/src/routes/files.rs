@@ -11,7 +11,7 @@ use axum::{
     Json,
     body::Body,
     extract::{Path, Query, State},
-    http::{HeaderValue, StatusCode, header},
+    http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
 use bragnan_core::{Error, error::ErrorKind};
@@ -382,9 +382,69 @@ pub async fn upload(
 
 // ── Download ────────────────────────────────────────────────────────────────
 
-/// Streams a stored version with headers that keep active content from running.
-async fn serve(state: &AppState, d: Download, attachment: bool) -> Result<Response, Error> {
-    let stream = files::open(&state.files, state.db.system(), &d).await?;
+/// What a request asks of a file (RFC 9110, `Range`).
+#[derive(Debug, PartialEq, Eq)]
+enum Part {
+    Whole,
+    /// First and last byte.
+    Bytes(u64, u64),
+    /// Nothing of the file is in what was asked.
+    Outside,
+}
+
+/// The part of a file of `size` bytes that the headers ask for: one range, as players ask for to
+/// move through a video. Anything else (several ranges, another unit, a file that changed since)
+/// is answered with the whole file, as the standard allows.
+fn part(headers: &HeaderMap, size: u64, etag: &str) -> Part {
+    let text = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());
+    if text(header::IF_RANGE).is_some_and(|v| v != etag) {
+        return Part::Whole;
+    }
+    let Some((from, to)) = text(header::RANGE)
+        .and_then(|r| r.strip_prefix("bytes="))
+        .filter(|r| !r.contains(','))
+        .and_then(|r| r.trim().split_once('-'))
+    else {
+        return Part::Whole;
+    };
+    let last = size.saturating_sub(1);
+    let (from, to) = match (from.parse::<u64>(), to.parse::<u64>()) {
+        (Ok(from), Ok(to)) if from <= to => (from, to.min(last)),
+        (Ok(from), Err(_)) if to.is_empty() => (from, last),
+        // The last bytes.
+        (Err(_), Ok(n)) if from.is_empty() && n > 0 => (size.saturating_sub(n), last),
+        (Err(_), Ok(0)) if from.is_empty() => return Part::Outside,
+        _ => return Part::Whole,
+    };
+    if from >= size {
+        Part::Outside
+    } else {
+        Part::Bytes(from, to)
+    }
+}
+
+/// Streams a stored version, or the part asked for, with headers that keep active content from
+/// running.
+async fn serve(
+    state: &AppState,
+    d: Download,
+    attachment: bool,
+    asked: &HeaderMap,
+) -> Result<Response, Error> {
+    let size = d.size.max(0) as u64;
+    let etag = format!("\"{}\"", d.sha256);
+    let part = part(asked, size, &etag);
+    if part == Part::Outside {
+        let range = [
+            (header::CONTENT_RANGE, format!("bytes */{size}")),
+            (header::ACCEPT_RANGES, "bytes".into()),
+        ];
+        return Ok((StatusCode::RANGE_NOT_SATISFIABLE, range).into_response());
+    }
+    let stream = match part {
+        Part::Bytes(from, to) => files::open_range(&state.files, state.db.system(), &d, from, to).await?,
+        _ => files::open(&state.files, state.db.system(), &d).await?,
+    };
     let forced = attachment || sniff::must_download(&d.mime);
     let content_type = if sniff::must_download(&d.mime) {
         "application/octet-stream".to_owned()
@@ -398,14 +458,28 @@ async fn serve(state: &AppState, d: Download, attachment: bool) -> Result<Respon
         |s: &str| HeaderValue::from_str(s).map_err(|_| Error::new(ErrorKind::Internal, "invalid header"));
     h.insert(header::CONTENT_TYPE, value(&content_type)?);
     h.insert(header::CONTENT_DISPOSITION, value(&disposition)?);
-    h.insert(header::CONTENT_LENGTH, HeaderValue::from(d.size.max(0) as u64));
-    h.insert(header::ETAG, value(&format!("\"{}\"", d.sha256))?);
+    h.insert(header::ACCEPT_RANGES, HeaderValue::from_static("bytes"));
+    h.insert(header::ETAG, value(&etag)?);
+    let length = match part {
+        Part::Bytes(from, to) => {
+            h.insert(
+                header::CONTENT_RANGE,
+                value(&format!("bytes {from}-{to}/{size}"))?,
+            );
+            to - from + 1
+        }
+        _ => size,
+    };
+    h.insert(header::CONTENT_LENGTH, HeaderValue::from(length));
     // Shown inside the app (images, video, PDF): framing by the app itself only, nothing runs.
     h.insert(
         header::CONTENT_SECURITY_POLICY,
         HeaderValue::from_static("default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox; frame-ancestors 'self'"),
     );
     h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("SAMEORIGIN"));
+    if matches!(part, Part::Bytes(..)) {
+        *res.status_mut() = StatusCode::PARTIAL_CONTENT;
+    }
     Ok(res)
 }
 
@@ -420,17 +494,18 @@ pub struct ContentParams {
 
 #[utoipa::path(get, operation_id = "downloadFile", path = "/api/v1/files/{id}/content", tag = "files",
     params(("id" = Uuid, Path), ContentParams),
-    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 403, body = Problem), (status = 404, body = Problem)))]
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 206, content_type = "application/octet-stream", body = Vec<u8>), (status = 416), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn content(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
     Query(q): Query<ContentParams>,
+    headers: HeaderMap,
 ) -> ApiResult<Response> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let d = files::download(&mut tx, id, q.version).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(serve(&state, d, q.download).await?)
+    Ok(serve(&state, d, q.download, &headers).await?)
 }
 
 async fn signer(state: &AppState) -> Result<&UrlSigner, Error> {
@@ -488,11 +563,12 @@ pub struct SignedParams {
 
 #[utoipa::path(get, operation_id = "downloadSignedFile", path = "/api/v1/files/signed/{id}", tag = "files",
     params(("id" = Uuid, Path), SignedParams),
-    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 404, body = Problem)))]
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 206, content_type = "application/octet-stream", body = Vec<u8>), (status = 416), (status = 404, body = Problem)))]
 pub async fn signed(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
     Query(q): Query<SignedParams>,
+    headers: HeaderMap,
 ) -> ApiResult<Response> {
     let now = OffsetDateTime::now_utc();
     if !signer(&state)
@@ -502,7 +578,7 @@ pub async fn signed(
         return Err(Error::not_found().into());
     }
     let d = files::download_system(state.db.system(), id, Some(q.v)).await?;
-    Ok(serve(&state, d, q.dl == 1).await?)
+    Ok(serve(&state, d, q.dl == 1, &headers).await?)
 }
 
 // ── Share links ─────────────────────────────────────────────────────────────
@@ -557,7 +633,8 @@ pub async fn revoke_link(
     responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 404, body = Problem)))]
 pub async fn shared(State(state): State<AppState>, Path(token): Path<String>) -> ApiResult<Response> {
     let d = links::resolve(state.db.system(), &token, OffsetDateTime::now_utc()).await?;
-    Ok(serve(&state, d, true).await?)
+    // The whole file every time: a link may allow a number of downloads, and parts are not those.
+    Ok(serve(&state, d, true, &HeaderMap::new()).await?)
 }
 
 // ── Storage backends (instance administrators) ──────────────────────────────
@@ -889,4 +966,40 @@ pub async fn decide_sorting(
     };
     tx.commit().await.map_err(db_err)?;
     Ok(Json(a))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_range_gives_a_part_and_anything_else_the_whole_file() {
+        let of = |range: &'static str, size| {
+            let mut h = HeaderMap::new();
+            h.insert(header::RANGE, HeaderValue::from_static(range));
+            part(&h, size, "\"a\"")
+        };
+        assert_eq!(part(&HeaderMap::new(), 10, "\"a\""), Part::Whole);
+        assert_eq!(of("bytes=0-3", 10), Part::Bytes(0, 3));
+        assert_eq!(of("bytes=4-", 10), Part::Bytes(4, 9));
+        assert_eq!(of("bytes=4-400", 10), Part::Bytes(4, 9));
+        assert_eq!(of("bytes=-3", 10), Part::Bytes(7, 9));
+        assert_eq!(of("bytes=-30", 10), Part::Bytes(0, 9));
+        for outside in ["bytes=10-", "bytes=10-12", "bytes=-0"] {
+            assert_eq!(of(outside, 10), Part::Outside, "{outside}");
+        }
+        assert_eq!(of("bytes=0-", 0), Part::Outside);
+        for whole in ["bytes=0-1,4-5", "lines=0-3", "bytes=5-2", "bytes=x-y", "bytes=-"] {
+            assert_eq!(of(whole, 10), Part::Whole, "{whole}");
+        }
+    }
+
+    #[test]
+    fn a_file_that_changed_is_sent_whole() {
+        let mut h = HeaderMap::new();
+        h.insert(header::RANGE, HeaderValue::from_static("bytes=0-3"));
+        h.insert(header::IF_RANGE, HeaderValue::from_static("\"old\""));
+        assert_eq!(part(&h, 10, "\"new\""), Part::Whole);
+        assert_eq!(part(&h, 10, "\"old\""), Part::Bytes(0, 3));
+    }
 }

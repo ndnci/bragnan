@@ -73,6 +73,13 @@ what you choose to learn from it like it learns from you. It can also fetch the 
 the server the other assistant runs on, over SSH, with a key made for that import only.
 ([Moving from another assistant](import-from-another-assistant.md))
 
+## Images, videos and sounds
+
+Ask for an image, a change to one of your photos, a short video, a piece of music, a sound effect or
+a text read aloud: Bragnan has it made by a service you connected, after asking you, and shows it
+under its answer. It is kept in Files. ([Models and costs](models.md#creating-images-videos-and-sounds),
+[ADR-0086](../architecture/adr/0086-creating-images-videos-and-sounds.md))
+
 ## Files
 
 Upload files and folders, share them in workspaces, attach them to a request: pick them, drop
