@@ -69,7 +69,9 @@ function Mode({ now }: { now: Autonomy }) {
         opensFeatures={closed.length > 0}
         busy={apply.isPending}
       />
-      {mode && (picked || now.mode) && changed && (
+      {/* A chosen mode says all it changes. The one in place comes back only when a setting
+          was changed since: what was left closed then is not offered again and again. */}
+      {mode && (picked ? changed : changes.length > 0) && (
         <section
           className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
           aria-labelledby="autonomy-changes"

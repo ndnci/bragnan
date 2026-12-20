@@ -9,15 +9,15 @@ const useOpenForms = create<{ count: number }>(() => ({ count: 0 }));
 
 /** The windows open over the panels, the last one opened on top. */
 const layers: { escape: () => void }[] = [];
-/** The presses of Escape that were for a window of `layers`, decided before anyone heard them. */
-const forLayers = new WeakSet<KeyboardEvent>();
 
 /**
- * Before any window hears the key: whether it is for the top one. Not when a list or a menu inside
- * it closes with it, as Mantine's own windows decide.
+ * Escape closes the top window. It is heard on the document as it goes down: after the panels,
+ * which listen on the window and leave it alone while a window is open over them, and before
+ * anything in the page, which could stop it (a tooltip that is open closes with the same key). Not
+ * when a list or a menu inside the window closes with it, as Mantine's own windows decide.
  */
-function decide(event: KeyboardEvent) {
-  if (event.key !== "Escape" || event.isComposing || layers.length === 0) return;
+function close(event: KeyboardEvent) {
+  if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
   const target = event.target as HTMLElement | null;
   if (target?.getAttribute?.("data-mantine-stop-propagation") === "true") return;
   const layer = event
@@ -27,15 +27,6 @@ function decide(event: KeyboardEvent) {
         t instanceof Element && t.matches('[data-mantine-escape-popover], [aria-modal="true"]'),
     );
   if (layer?.hasAttribute("data-mantine-escape-popover")) return;
-  forLayers.add(event);
-}
-
-/**
- * After every window heard the key, the top one closes. The panels heard it while it was still
- * open, and left it alone: closing it then, never earlier, keeps the panel behind it open.
- */
-function close(event: KeyboardEvent) {
-  if (!forLayers.has(event) || event.defaultPrevented) return;
   layers.at(-1)?.escape();
 }
 
@@ -60,18 +51,12 @@ export function useHoldsEscape(opened: boolean, escape?: () => void) {
   useEffect(() => {
     if (!opened) return;
     const layer = { escape: () => latest.current?.() };
-    if (layers.length === 0) {
-      window.addEventListener("keydown", decide, { capture: true });
-      window.addEventListener("keydown", close);
-    }
+    if (layers.length === 0) document.addEventListener("keydown", close, { capture: true });
     layers.push(layer);
     useOpenForms.setState((s) => ({ count: s.count + 1 }));
     return () => {
       layers.splice(layers.indexOf(layer), 1);
-      if (layers.length === 0) {
-        window.removeEventListener("keydown", decide, { capture: true });
-        window.removeEventListener("keydown", close);
-      }
+      if (layers.length === 0) document.removeEventListener("keydown", close, { capture: true });
       useOpenForms.setState((s) => ({ count: s.count - 1 }));
     };
   }, [opened]);
