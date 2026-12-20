@@ -19,6 +19,7 @@
 //! - [`images`]: the app build image, pulled when app builds are turned on, removed when off.
 //! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
 //!   servers over stdio), in the same containers.
+//! - [`workshop`]: a home that stays, for the software a person's assistant installs.
 //! - [`server`]: the controller's HTTP API.
 //! - [`client`]: what the worker uses to ask for a run.
 
@@ -31,6 +32,7 @@ pub mod server;
 pub mod session;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod workshop;
 
 use serde::{Deserialize, Serialize};
 

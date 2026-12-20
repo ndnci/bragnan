@@ -244,6 +244,7 @@
       "models": "Modelli",
       "permissions": "Permessi",
       "budgets": "Uso e budget",
+      "workshop": "Officina",
       "memory": "Ricerca nella memoria",
       "storage": "Archiviazione",
       "notifications": "Notifiche",
@@ -843,6 +844,14 @@
         "downloading": "Download dell’immagine di compilazione (circa 1,2 GB)…",
         "ready": "L’immagine di compilazione è sul server.",
         "failed": "Non è stato possibile scaricare l’immagine di compilazione: {error}. Disattiva e riattiva l’opzione per riprovare."
+      },
+      "workshop": {
+        "label": "Officina",
+        "hint": "Ogni persona ha uno spazio dove il suo assistente installa software e lo conserva: strumenti, librerie, progetti. Il sandbox scarica la propria immagine (circa 300 MB); ogni officina può contenere fino a 4 GB a meno che il server non dica diversamente. Quando è spenta, l'immagine viene rimossa e ciò che le persone hanno installato resta, per quando viene riaccesa.",
+        "missing": "Il sandbox non offre officina: necessita di gVisor e di BRAGNAN_SANDBOX_WORKSHOP_IMAGE sul server.",
+        "downloading": "Scaricamento dell'immagine dell'officina (circa 300 MB)…",
+        "ready": "L'immagine dell'officina è sul server.",
+        "failed": "L'immagine dell'officina non può essere scaricata: {error}. Disattiva e riattiva l'opzione per riprovare."
       },
       "sites": {
         "title": "Siti raggiungibili dai programmi",
@@ -1461,7 +1470,8 @@
       "person": "Apri la scheda",
       "file": "Apri il file",
       "app": "Apri l'app",
-      "api": "Apri le API"
+      "api": "Apri le API",
+      "workshop": "Apri l'officina"
     },
     "created": {
       "title": "Cosa è stato creato",
@@ -5101,6 +5111,53 @@
       "zendesk": "Ticket, utenti e articoli."
     }
   },
+  "workshop": {
+    "title": "Officina",
+    "intro": "Uno spazio dove il tuo assistente installa software e lo conserva per la prossima volta: strumenti, librerie, interi progetti. Chiedi qualcosa che necessita di un programma e lui lo installa qui, con il tuo consenso.",
+    "unused": "Ancora niente qui. Per esempio, chiedi: “Installa ffmpeg e trasforma questo video in MP3.”",
+    "apart": "La tua officina è separata da questo server, dai tuoi file e dal tuo vault. Ciò che contiene non fa parte dei backup di Bragnan: la lista di ciò che è installato sì, così può essere reinstallato.",
+    "off": "L'officina è disattivata qui. Un amministratore può attivarla.",
+    "offAdmin": "L'officina è disattivata. Quando è attiva, ogni persona qui ha la propria; niente viene installato su questo server stesso.",
+    "turnOn": "Apri le impostazioni del sandbox del codice",
+    "measuring": "Misurazione dello spazio occupato…",
+    "space": "{used} usato di {limit}",
+    "failed": "L'ultima azione non ha funzionato",
+    "working": {
+      "uninstall": "Disinstallazione in corso…",
+      "snapshot": "Salvataggio dell'officina in corso…",
+      "restore": "Ripristino dell'officina allo stato originale…",
+      "reinstall": "Reinstallazione di tutto: potrebbe richiedere diversi minuti…",
+      "reset": "Svuotamento dell'officina in corso…"
+    },
+    "installed": "Installato",
+    "installedIntro": "Ciò che il tuo assistente ha installato su tua richiesta, dal più recente.",
+    "nothing": "Nessun software installato.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programmi)"
+    },
+    "uninstall": "Disinstalla {name}",
+    "uninstallConfirm": "Disinstallare {name}? Altro software nell'officina potrebbe averne bisogno.",
+    "lost": "Il software non c'è più",
+    "lostHow": "Questa lista proviene dal backup di Bragnan, ma l'officina stessa è vuota: era su un altro server, o è stata persa.",
+    "reinstall": "Reinstalla tutto",
+    "snapshots": "Copie salvate",
+    "snapshotsIntro": "L'officina viene salvata prima di ogni installazione e quando richiedi. Le ultime tre sono conservate.",
+    "save": "Salva ora",
+    "noSnapshot": "Ancora nessuna copia salvata.",
+    "before": "Prima di installare {names}",
+    "asked": "Salvata su richiesta",
+    "packages": "{count, plural, =0 {nessun software installato} one {# software installato} other {# software installati}}",
+    "restore": "Ripristina",
+    "restoreOf": "Ripristina la copia del {when}",
+    "restoreConfirm": "Ripristinare l'officina come era il {when}? Tutto ciò che è stato fatto lì da allora è perso.",
+    "reset": "Ricomincia da capo",
+    "resetIntro": "Svuota l'officina: il software, i file lasciati lì e le copie salvate. I tuoi file in Bragnan non vengono toccati.",
+    "resetConfirm": "Svuotare l'officina? Tutto ciò che contiene viene eliminato definitivamente, comprese le copie salvate.",
+    "resetDo": "Svuota l'officina",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "Server MCP",
     "intro": "Collega gli strumenti di altre app che parlano il Model Context Protocol. Il tuo assistente può usarli come i propri, con gli stessi permessi.",
@@ -7003,6 +7060,7 @@
       "vault": "Cassaforte e carte",
       "github": "GitHub",
       "code": "Codice",
+      "workshop": "Officina",
       "apps": "Scrittura di app",
       "general": "Generale",
       "installed": "App installate"
@@ -7097,7 +7155,12 @@
       "api_write": "Modifica qualcosa tramite un'API",
       "api_connect": "Proponi un'API da connettere",
       "api_update": "Modifica un'API connessa",
-      "api_remove": "Rimuovi un'API connessa"
+      "api_remove": "Rimuovi un'API connessa",
+      "workshop_files": "File dell'officina",
+      "workshop_install": "Installa software nell'officina",
+      "workshop_manage": "Gestisci l'officina",
+      "workshop_run": "Lavora nell'officina",
+      "workshop_run_online": "Lavora nell'officina con accesso a Internet"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -7189,7 +7252,12 @@
       "api_write": "Crea, modifica o elimina qualcosa in un servizio che hai connesso.",
       "api_connect": "Prepara la connessione con un nuovo servizio, per la tua approvazione.",
       "api_update": "Rinomina una connessione, la attiva o disattiva, o propone un altro indirizzo.",
-      "api_remove": "Dimentica un servizio che hai connesso."
+      "api_remove": "Dimentica un servizio che hai connesso.",
+      "workshop_files": "Copia file tra i tuoi File e la tua officina.",
+      "workshop_install": "Installa software nella tua officina, dove rimane.",
+      "workshop_manage": "Mostra cosa è installato nella tua officina, disinstalla, la salva o la ripristina.",
+      "workshop_run": "Esegue comandi nella tua officina, con il software installato, offline.",
+      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a 30 giorni. Approvi ogni indirizzo prima che esista.",
@@ -7281,7 +7349,12 @@
       "api_write": "Crea, modifica o elimina qualcosa in un servizio che hai connesso. Viene rifiutato finché non attivi 'Permetti modifiche' per quel servizio. Chiede prima a te, a meno che tu non decida diversamente qui; l'eliminazione chiede ogni volta. Ciò che viene eliminato potrebbe essere perso per sempre. Il tuo vault aggiunge la chiave automaticamente: l'assistente non la vede mai.",
       "api_connect": "Annota l'indirizzo di un servizio e come accedervi, poi lascia la decisione a te in My Bragnan, API. Non viene contattato nulla e nessuna chiave viene usata prima della tua approvazione. Scegli tu stesso la chiave; l'assistente non la chiede mai nella conversazione.",
       "api_update": "Rinomina una connessione, la disattiva o riattiva, o annota cosa può fare il servizio. Un altro indirizzo, un altro metodo di accesso o il permesso di modificare cose è solo una proposta: ti aspetta in My Bragnan, API.",
-      "api_remove": "Rimuove la connessione con un servizio, dopo averti chiesto. La chiave rimane nel tuo vault e nulla viene eliminato dal servizio stesso."
+      "api_remove": "Rimuove la connessione con un servizio, dopo averti chiesto. La chiave rimane nel tuo vault e nulla viene eliminato dal servizio stesso.",
+      "workshop_files": "Copia uno dei tuoi file nella tua officina in modo che il software lì possa lavorarci, salva un risultato dall'officina nei tuoi File, o elenca cosa c'è nell'officina. I tuoi File non vengono mai aperti all'officina nel suo insieme: ogni file viene copiato per nome, fino a 512 MB. Non ti chiede prima.",
+      "workshop_install": "Installa strumenti e librerie da PyPI (Python), npm (Node.js) o conda-forge (programmi come ffmpeg o pandoc) nella tua officina, dove rimangono per la prossima volta. Ti chiede prima, con i nomi esatti: chiunque può pubblicare un pacchetto in questi posti. Niente viene installato sul server stesso, niente viene eseguito come amministratore, e l'installazione raggiunge solo quei posti. L'officina viene salvata prima, così puoi tornare indietro.",
+      "workshop_manage": "Mostra cosa è installato nella tua officina e lo spazio che occupa, disinstalla software e salva l'officina (gli ultimi tre vengono conservati) senza chiedere. Ripristinarla come era ti chiede prima: ciò che è stato fatto da allora viene perso. Svuotarla ti chiede ogni volta: tutto ciò che contiene viene cancellato definitivamente, incluse le sue copie salvate.",
+      "workshop_run": "Esegue comandi nella tua officina: uno spazio che rimane da una richiesta all'altra, con il software installato. Non ha Internet, nessun accesso ai tuoi file tranne quelli copiati, e nessuno al server o al tuo vault. Niente continua a funzionare una volta che un comando termina. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
+      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet, ma solo i siti che l'amministratore consente: per scaricare un progetto o un file, per esempio. Ti chiede prima, poiché ciò che è nell'officina potrebbe poi uscire."
     }
   },
   "notFound": {

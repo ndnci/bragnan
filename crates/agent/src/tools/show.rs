@@ -69,6 +69,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.chats", "Telegram, WhatsApp and other chats"),
     ("section.connections", "accounts of other services"),
     ("section.mcp", "MCP servers"),
+    ("section.workshop", "the workshop: software Bragnan installed for the person, its snapshots"),
     ("section.apis", "API connections: Notion, Linear, Stripe, any REST or GraphQL API"),
     ("section.storage", "space used"),
     ("section.drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3"),

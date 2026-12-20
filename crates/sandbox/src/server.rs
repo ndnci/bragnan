@@ -1,6 +1,7 @@
 //! The controller's HTTP API, for the worker only: `GET /healthz`, and behind a bearer token
-//! `POST /v1/runs`, sessions and `PUT /v1/images/build` (the app build image on demand). A fixed number of runs at a time; the others wait briefly, then are told
-//! the sandbox is busy.
+//! `POST /v1/runs`, sessions, workshops, and the images pulled on demand (`PUT /v1/images/build` and
+//! `/workshop`). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
+//! is busy.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -19,6 +20,7 @@ use zeroize::Zeroizing;
 use crate::docker::Docker;
 use crate::runner::{self, Settings};
 use crate::session::{MessageRequest, SessionError, SessionRequest, Sessions};
+use crate::workshop::{OpenRequest, Workshops};
 use crate::{RunError, RunRequest};
 
 /// Largest request: the program and its inputs, base64-encoded.
@@ -33,16 +35,25 @@ pub struct Controller {
     /// Runs and sessions in progress share these.
     pub slots: Arc<Semaphore>,
     pub sessions: Sessions,
+    pub workshops: Workshops,
 }
 
 impl Controller {
-    pub fn new(docker: Docker, settings: Settings, token: Zeroizing<String>, max_runs: usize) -> Self {
+    /// `max_workshops` is how many workshops may be open at a time, beside the runs.
+    pub fn new(
+        docker: Docker,
+        settings: Settings,
+        token: Zeroizing<String>,
+        max_runs: usize,
+        max_workshops: usize,
+    ) -> Self {
         Self {
             docker,
             settings,
             token,
             slots: Arc::new(Semaphore::new(max_runs)),
             sessions: Sessions::default(),
+            workshops: Workshops::new(max_workshops),
         }
     }
 }
@@ -56,12 +67,18 @@ pub fn router(c: Arc<Controller>) -> Router {
             tick.tick().await;
             let Some(c) = weak.upgrade() else { return };
             c.sessions.reap(&c.docker).await;
+            c.workshops.reap(&c.docker, &c.settings, &c.sessions).await;
         }
     });
     Router::new()
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
         .route("/v1/images/build", axum::routing::put(want_build_image))
+        .route("/v1/images/workshop", axum::routing::put(want_workshop_image))
+        .route("/v1/workshops/{id}", get(workshop_usage).delete(delete_workshop))
+        .route("/v1/workshops/{id}/open", post(open_workshop))
+        .route("/v1/workshops/{id}/snapshots", post(snapshot_workshop))
+        .route("/v1/workshops/{id}/restore", post(restore_workshop))
         .route("/v1/sessions", post(open_session))
         .route("/v1/sessions/{id}/messages", post(session_message))
         .route("/v1/sessions/{id}", axum::routing::delete(close_session))
@@ -81,9 +98,7 @@ async fn not_from_runs(
         .extensions()
         .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
         .map(|i| i.0.ip());
-    if let (Some(peer), Some(egress)) = (peer, &c.settings.egress)
-        && egress.subnets.contains(peer)
-    {
+    if peer.is_some_and(|p| c.settings.from_a_run(p)) {
         return StatusCode::FORBIDDEN.into_response();
     }
     next.run(req).await
@@ -108,6 +123,9 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             // Builds work once the build image is on this host (it is pulled on demand).
             "builds": c.settings.builds.as_ref().is_some_and(|b| b.on_demand.ready()),
             "build_image": c.settings.builds.as_ref().map(|b| b.on_demand.status()),
+            "workshop": c.settings.workshop.as_ref().is_some_and(|w| w.on_demand.ready()),
+            "workshop_image": c.settings.workshop.as_ref().map(|w| w.on_demand.status()),
+            "registries": c.settings.workshop.as_ref().map(|w| w.registries.rules.sites()).unwrap_or_default(),
         })),
     )
         .into_response()
@@ -138,6 +156,127 @@ async fn want_build_image(
         );
     };
     Json(b.on_demand.want(&c.docker, req.on).await).into_response()
+}
+
+async fn want_workshop_image(
+    State(c): State<Arc<Controller>>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<WantImage>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    };
+    let Some(w) = &c.settings.workshop else {
+        return problem(StatusCode::NOT_FOUND, "This sandbox has no workshop.");
+    };
+    if !req.on {
+        // Their containers use the image; the homes stay.
+        c.workshops.close_all(&c.docker, &c.sessions).await;
+    }
+    Json(w.on_demand.want(&c.docker, req.on).await).into_response()
+}
+
+async fn open_workshop(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<uuid::Uuid>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<OpenRequest>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    };
+    match c
+        .workshops
+        .open(&c.docker, &c.settings, &c.sessions, id, &req)
+        .await
+    {
+        Ok(session) => {
+            tracing::info!(reach = ?req.reach, "workshop open");
+            Json(json!({ "id": session })).into_response()
+        }
+        Err(e) => run_error(&e),
+    }
+}
+
+async fn workshop_usage(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<uuid::Uuid>,
+    headers: HeaderMap,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    match c.workshops.usage(&c.docker, &c.settings, id).await {
+        Ok(usage) => Json(usage).into_response(),
+        Err(e) => run_error(&e),
+    }
+}
+
+#[derive(serde::Deserialize)]
+struct SnapshotName {
+    name: String,
+}
+
+async fn snapshot_workshop(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<uuid::Uuid>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<SnapshotName>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    };
+    done(
+        c.workshops
+            .snapshot(&c.docker, &c.settings, &c.sessions, id, &req.name)
+            .await,
+    )
+}
+
+async fn restore_workshop(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<uuid::Uuid>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<SnapshotName>(&body) else {
+        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    };
+    done(
+        c.workshops
+            .restore(&c.docker, &c.settings, &c.sessions, id, &req.name)
+            .await,
+    )
+}
+
+async fn delete_workshop(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<uuid::Uuid>,
+    headers: HeaderMap,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    done(c.workshops.delete(&c.docker, &c.sessions, id).await)
+}
+
+fn done(result: Result<(), RunError>) -> Response {
+    match result {
+        Ok(()) => StatusCode::NO_CONTENT.into_response(),
+        Err(e) => run_error(&e),
+    }
 }
 
 fn problem(status: StatusCode, message: &str) -> Response {

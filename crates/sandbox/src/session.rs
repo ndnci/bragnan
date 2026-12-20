@@ -42,6 +42,9 @@ pub const MAX_LIFE: Duration = Duration::from_secs(15 * 60);
 /// The same for a browser session.
 pub const BROWSER_IDLE: Duration = Duration::from_secs(5 * 60);
 pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
+/// The same for a workshop (ADR-0090): its home stays, so nothing is lost when it closes.
+pub const IDLE_WORKSHOP: Duration = Duration::from_secs(10 * 60);
+pub const MAX_LIFE_WORKSHOP: Duration = Duration::from_secs(60 * 60);
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
@@ -173,6 +176,8 @@ struct Live {
 
 struct Entry {
     live: Mutex<Option<Live>>,
+    /// The task that reads the program's output: it ends with the program.
+    output: tokio::task::AbortHandle,
     started: Instant,
     last_used: StdMutex<Instant>,
     idle: Duration,
@@ -193,6 +198,17 @@ impl Entry {
     fn life_left(&self) -> Duration {
         self.max_life.saturating_sub(self.started.elapsed())
     }
+}
+
+/// A container to start as a session.
+pub(crate) struct Launch {
+    pub id: String,
+    pub name: String,
+    pub spec: Value,
+    pub net: Option<RunNet>,
+    pub permit: OwnedSemaphorePermit,
+    pub idle: Duration,
+    pub max_life: Duration,
 }
 
 /// The sessions of one controller.
@@ -249,6 +265,49 @@ impl Sessions {
         } else {
             settings.session_spec(net.as_ref(), &req.command, &env)
         };
+        self.launch(
+            docker,
+            Launch {
+                id: id.clone(),
+                name,
+                spec,
+                net,
+                permit,
+                idle: if req.browser { BROWSER_IDLE } else { IDLE },
+                max_life: if req.browser { BROWSER_MAX_LIFE } else { MAX_LIFE },
+            },
+        )
+        .await?;
+        Ok(id)
+    }
+
+    /// Whether a session is still there, with its program running.
+    pub(crate) fn alive(&self, id: &str) -> bool {
+        self.get(id)
+            .is_some_and(|e| !e.output.is_finished() && !e.expired(Instant::now()))
+    }
+
+    /// Whether a session has time left for the longest exchange, and will not be closed for being
+    /// idle before it starts.
+    pub(crate) fn renew(&self, id: &str) -> bool {
+        self.alive(id)
+            && self.get(id).is_some_and(|e| {
+                e.touch();
+                e.life_left() > Duration::from_secs(MAX_WAIT.into())
+            })
+    }
+
+    /// Starts a container and keeps it as a session; returns the container's ID.
+    pub(crate) async fn launch(&self, docker: &Docker, l: Launch) -> Result<String, RunError> {
+        let Launch {
+            id,
+            name,
+            spec,
+            net,
+            permit,
+            idle,
+            max_life,
+        } = l;
         let started = start(docker, &name, &spec).await;
         let (container, stream) = match started {
             Ok(s) => s,
@@ -268,8 +327,9 @@ impl Sessions {
         let stderr = Arc::new(StdMutex::new(Vec::new()));
         let reader = tokio::spawn(read(rd, tx, stderr.clone()));
         let entry = Arc::new(Entry {
+            output: reader.abort_handle(),
             live: Mutex::new(Some(Live {
-                container,
+                container: container.clone(),
                 net,
                 writer,
                 lines,
@@ -279,14 +339,14 @@ impl Sessions {
             })),
             started: Instant::now(),
             last_used: StdMutex::new(Instant::now()),
-            idle: if req.browser { BROWSER_IDLE } else { IDLE },
-            max_life: if req.browser { BROWSER_MAX_LIFE } else { MAX_LIFE },
+            idle,
+            max_life,
         });
         self.map
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
-            .insert(id.clone(), entry);
-        Ok(id)
+            .insert(id, entry);
+        Ok(container)
     }
 
     /// Sends a message and, when asked, waits for the answer.

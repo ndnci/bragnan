@@ -74,8 +74,8 @@ the other services.
 
 **Features, in the interface.** Administrators turn the optional features on and off in
 **Administration → Instance → Code sandbox** (ADR-0045): internet access for programs, the
-browser and apps in Rust. The card also shows what the controller can do (gVisor, allowed hosts,
-browser and build images); a feature it cannot offer stays off. Each change applies to the next
+browser, apps in Rust and workshops. The card also shows what the controller can do (gVisor, allowed hosts,
+browser, build and workshop images); a feature it cannot offer stays off. Each change applies to the next
 requests and is audited. The assistant has no tool to change them.
 
 The variables below set the **initial** state of those features, until an administrator changes
@@ -90,6 +90,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
 | `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
+| `BRAGNAN_SANDBOX_WORKSHOP` | `false` | Initially give each person a workshop (see [Workshops](#workshops)); needs gVisor and the controller's `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`. |
 
 The controller (`bragnan-sandbox`):
 
@@ -114,6 +115,13 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | `2048` | Memory of each app build, no swap. |
 | `BRAGNAN_SANDBOX_BUILD_CPUS` | `2` | CPUs of each app build. |
 | `BRAGNAN_SANDBOX_BUILD_WORK_MB` | `1024` | Size of an app build's working directory (sources, cache copy, output). |
+| `BRAGNAN_SANDBOX_WORKSHOP_IMAGE` | — | The workshop image (see [Workshops](#workshops)), downloaded when workshops are turned on and removed when they are turned off. Empty: no workshops. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` | `2048` | Memory of each open workshop, no swap. |
+| `BRAGNAN_SANDBOX_WORKSHOP_CPUS` | `2` | CPUs of each open workshop. |
+| `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` | `4096` | What each person's workshop may hold, its saved copies not counted. |
+| `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` | `5120` | With less free space than this on the disk, no workshop opens and the open ones stop. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MAX` | `2` | Workshops open at the same time, beside `BRAGNAN_SANDBOX_MAX_RUNS`; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` | `pypi.org, files.pythonhosted.org, registry.npmjs.org, conda.anaconda.org` | The only hosts an installation reaches, in the format of `BRAGNAN_SANDBOX_EGRESS_ALLOW`. |
 
 Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time limit of 1 to 300
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
@@ -247,6 +255,40 @@ BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # f
 - People see their drafts as cards in **Apps**. Installing one is for its author alone; publishing
   sends it to the app catalog (see [`docs/apps/registry.md`](../apps/registry.md)).
 
+## Workshops
+
+A run starts from nothing and leaves nothing. In a workshop, the assistant installs software and
+finds it again at the next request (design: ADR-0090; for people: [The workshop](../guide/workshop.md)).
+Each person has their own: a directory that stays, opened in containers locked down like a run, as
+`nobody`, under gVisor. Nothing is installed on the server and nothing runs as root.
+
+Turn **Workshop** on in **Administration → Instance → Code sandbox**: the sandbox downloads its image
+(about 300 MB, 750 MB on the disk), and the switch shows when it is ready. The installer names the image
+of the release; set it yourself on other installs:
+
+```
+# The sandbox service
+BRAGNAN_SANDBOX_WORKSHOP_IMAGE=ghcr.io/OWNER/bragnan-sandbox-workshop:latest
+```
+
+- **gVisor is required**, with no exception: with `BRAGNAN_SANDBOX_RUNTIME=runc`, workshops are not
+  offered.
+- **Network.** A command has none. Installing reaches the registries only: PyPI, npm and conda-forge, or
+  those of `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` (a mirror of yours, for example). A command that needs
+  the internet asks the person, needs **Internet access for programs** and reaches the sites allowed there.
+- **Disk.** Plan for what each workshop may hold (4 GB) and its three saved copies, compressed. The home
+  is measured every two seconds rather than limited by the disk, so a command can pass the limit for a
+  moment before it is stopped. `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` protects the server's disk whatever
+  happens.
+- **Where it is.** Each person has two volumes, `bragnan-workshop-<id>` and
+  `bragnan-workshop-<id>-snapshots`, labelled `bragnan.sandbox=workshop`. They are not in Bragnan's
+  backups: the list of what is installed is, and people can install everything again from it.
+- **Turning it off** removes the image and keeps the volumes. They are deleted when a person empties their
+  workshop or when their account is deleted. After uninstalling Bragnan, `docker volume ls -q --filter
+  label=bragnan.sandbox=workshop` lists those left.
+- **Build the image yourself** with
+  `docker build -f deploy/docker/sandbox-workshop.Dockerfile -t bragnan-sandbox-workshop .`.
+
 ## Libraries
 
 The runtime image has only the Python and Node.js standard libraries. The **data image**
@@ -273,7 +315,8 @@ USER 65534:65534
 ```
 
 Keep the entry point (`/usr/local/bin/bragnan-run`), `/usr/local/lib/bragnan/` and the `nobody`
-user. Without internet access, programs cannot install anything themselves.
+user. Without internet access, programs cannot install anything themselves; what people want to
+install and keep goes into their [workshop](#workshops).
 
 ## MCP servers in the runtime image
 
@@ -324,6 +367,11 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 - **"The build image could not be downloaded"** under Apps in Rust: the reason is the container
   engine's (no space left, registry not reachable, image not found). Fix it, then turn the option
   off and on again; the worker also tries every hour.
+- **"The sandbox offers no workshop"**: the controller runs without gVisor, or has no
+  `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`; its log says which.
+- **"The server's disk is nearly full"**: less than `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` is free.
+- **An installation does not find a registry**: another channel or mirror needs its host in
+  `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES`.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
   loads resources from other hosts that are not. Try the image by hand; with no network, it
   answers with an empty page:

@@ -22,8 +22,8 @@ pub fn image() -> String {
     std::env::var("BRAGNAN_TEST_SANDBOX_IMAGE").unwrap_or_else(|_| "bragnan-sandbox-runtime:dev".into())
 }
 
-/// Checks that the engine answers and builds the runtime image when it is missing.
-pub async fn ensure_image(docker: &Docker, image: &str) {
+/// Builds an image of the repository when the engine does not have it.
+async fn build_when_missing(docker: &Docker, image: &str, dockerfile: &str) {
     docker
         .ping()
         .await
@@ -31,21 +31,17 @@ pub async fn ensure_image(docker: &Docker, image: &str) {
     if docker.image_exists(image).await.unwrap() {
         return;
     }
-    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
     let status = std::process::Command::new("docker")
-        .args([
-            "build",
-            "-q",
-            "-f",
-            "deploy/docker/sandbox-runtime.Dockerfile",
-            "-t",
-            image,
-            ".",
-        ])
-        .current_dir(root)
+        .args(["build", "-q", "-f", dockerfile, "-t", image, "."])
+        .current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
         .status()
         .expect("docker build");
-    assert!(status.success(), "building the sandbox runtime image failed");
+    assert!(status.success(), "building {image} from {dockerfile} failed");
+}
+
+/// Checks that the engine answers and builds the runtime image when it is missing.
+pub async fn ensure_image(docker: &Docker, image: &str) {
+    build_when_missing(docker, image, "deploy/docker/sandbox-runtime.Dockerfile").await;
 }
 
 /// The browser image tests use (`BRAGNAN_TEST_SANDBOX_BROWSER_IMAGE`, else a local build).
@@ -56,24 +52,74 @@ pub fn browser_image() -> String {
 
 /// Builds the browser image when it is missing (the first build downloads Playwright's image).
 pub async fn ensure_browser_image(docker: &Docker, image: &str) {
-    if docker.image_exists(image).await.unwrap() {
-        return;
-    }
-    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
-    let status = std::process::Command::new("docker")
-        .args([
-            "build",
-            "-q",
-            "-f",
-            "deploy/docker/sandbox-browser.Dockerfile",
-            "-t",
+    build_when_missing(docker, image, "deploy/docker/sandbox-browser.Dockerfile").await;
+}
+
+/// The workshop image tests use (`BRAGNAN_TEST_SANDBOX_WORKSHOP_IMAGE`, else a local build).
+pub fn workshop_image() -> String {
+    std::env::var("BRAGNAN_TEST_SANDBOX_WORKSHOP_IMAGE")
+        .unwrap_or_else(|_| "bragnan-sandbox-workshop:dev".into())
+}
+
+/// A running controller with workshops whose homes hold `home_mb` (ADR-0090). Builds the image when
+/// it is missing. On this engine's default runtime: only `bragnan-sandbox` itself asks for gVisor.
+pub async fn controller_with_workshops(home_mb: u64) -> (SandboxClient, Docker) {
+    controller_keeping_free(home_mb, 64 << 20).await
+}
+
+/// The same, on a server that keeps this much of its disk free.
+pub async fn controller_keeping_free(home_mb: u64, keep_free_bytes: u64) -> (SandboxClient, Docker) {
+    let _ = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::WARN)
+        .with_test_writer()
+        .try_init();
+    let docker = Docker::new("/var/run/docker.sock");
+    let image = workshop_image();
+    build_when_missing(&docker, &image, "deploy/docker/sandbox-workshop.Dockerfile").await;
+    let runtime = docker.has_runtime("runsc").await.unwrap();
+    let settings = Settings {
+        image: self::image(),
+        runtime: runtime.then(|| "runsc".into()),
+        memory_bytes: 256 << 20,
+        nano_cpus: 1_000_000_000,
+        pids: 64,
+        work_bytes: 32 << 20,
+        egress: None,
+        browser: None,
+        builds: None,
+        workshop: Some(crate::workshop::Workshop {
+            on_demand: Arc::new(crate::images::OnDemandImage::with_state(
+                image.clone(),
+                crate::images::ImageState::Ready,
+            )),
             image,
-            ".",
-        ])
-        .current_dir(root)
-        .status()
-        .expect("docker build");
-    assert!(status.success(), "building the sandbox browser image failed");
+            memory_bytes: 512 << 20,
+            nano_cpus: 1_000_000_000,
+            home_bytes: home_mb << 20,
+            keep_free_bytes,
+            registries: Egress {
+                rules: Arc::default(),
+                container: None,
+                subnets: Default::default(),
+            },
+        }),
+    };
+    let c = Arc::new(Controller::new(
+        docker.clone(),
+        settings,
+        Zeroizing::new(TOKEN.into()),
+        2,
+        2,
+    ));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, router(c)).await.unwrap();
+    });
+    (
+        SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap(),
+        docker,
+    )
 }
 
 /// The app build image tests use (`BRAGNAN_TEST_SANDBOX_BUILD_IMAGE`); app builds are offered
@@ -142,11 +188,13 @@ pub async fn controller_on_demand(build_image: &str) -> (SandboxClient, Docker) 
             nano_cpus: 1_000_000_000,
             work_bytes: 512 << 20,
         }),
+        workshop: None,
     };
     let c = Arc::new(Controller::new(
         docker.clone(),
         settings,
         Zeroizing::new(TOKEN.into()),
+        2,
         2,
     ));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -195,11 +243,13 @@ pub async fn controller_with(
         egress,
         browser,
         builds: builds_settings(),
+        workshop: None,
     };
     let c = Arc::new(Controller::new(
         docker.clone(),
         settings,
         Zeroizing::new(TOKEN.into()),
+        2,
         2,
     ));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

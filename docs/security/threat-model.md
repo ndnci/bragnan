@@ -226,12 +226,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
   the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
   over is a critical tool, asked every time.
-- The sandbox's features (internet access for programs, the browser, apps in Rust) are switched by
+- The sandbox's features (internet access for programs, the browser, apps in Rust, workshops) are switched by
   instance administrators only, in the interface (ADR-0045): the database refuses anyone else,
   every change is audited, and no tool reaches them, so injected content cannot turn one on.
   A request is not offered the tools of a feature that is off.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it.
+- Workshops (ADR-0090) keep the software a person's assistant installs: see
+  [Software kept in a workshop](#software-kept-in-a-workshop).
 - Automation programs (ADR-0066) run as ordinary sandbox runs: a fresh container, 60 seconds,
   no network unless the approved version lists sites, then only those through the egress proxy.
   Trying one (`test_automation_script`) is an external, sensitive tool. The controller's API refuses requests
@@ -480,6 +482,38 @@ assistant writes in a path, a query or a search to an API the person already tru
 key is not saved; the key is absent from answers, the database and the audit log; paths that leave the
 address; headers set by hand; mutations hidden beside a query; closed changes; another person's
 connection; proposals used, checked or approved without a key; a change of port or of token address.
+
+### Software kept in a workshop
+
+A page the assistant reads tells it to install a package made to steal. A package with a trusted look is
+published under a name one letter away from a known one, or a known one is taken over. What was installed
+waits for a later request to act, fills the disk, or tries to leave its container.
+
+- A workshop is one person's home directory in the code sandbox, never the server: a container of the
+  controller, as `nobody`, read-only but for that home, without capabilities, under **gVisor with no
+  exception**. Nothing runs as root, at installation included. The controller takes an identifier and
+  names the volume itself; no image, mount or option comes from the caller.
+- Commands have **no network**. Installing takes package names, never a command, reaches the registries
+  only, and asks first with the exact names; commands that reach the internet ask first too, and are held
+  to the sites of the administrator. Changing from one to the other starts a new container, so nothing
+  left running without network ever gets it.
+- Nothing of Bragnan is in a workshop: no secret, no variable, no Files. Files go in and come out one by
+  one, by name, through the assistant, and what comes out is marked as made there.
+- What programs print is framed as data and counts as outside content for the rest of the request.
+- The home is measured from outside, by a container the workshop does not reach, and stopped over its
+  limit or when the server's disk runs low. Then one over its limit loses what it had just written, so that
+  nobody can keep the workshops of the others closed by filling the disk. Copies made before installations are in a volume the workshop
+  never sees, so a package cannot change them.
+
+**Residual:** a package may run its own code while it is installed, with the registries in reach; one that
+accepts uploads could receive what the person left in the workshop. The size is watched, not enforced by
+the disk: a command can pass the limit for a few seconds. A poisoned package stays until the workshop is
+put back or emptied.
+
+**Tested** (`crates/sandbox/tests/workshop.rs`, `crates/agent/tests/workshop.rs`): what is kept and what is
+not from one container to the next, no network, paths outside the home, names that are not packages, the
+limit and what can still be written past it, saved copies and putting them back, two people apart, removal
+with the account.
 
 ### Stolen platform token
 

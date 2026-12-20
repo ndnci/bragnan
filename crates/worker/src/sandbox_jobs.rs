@@ -1,6 +1,6 @@
-//! The code sandbox's app build image (ADR-0045): pulled by the controller while apps in Rust are
-//! on, removed when they are off. Queued on each change of the features and every hour, so an
-//! image of a new version comes after an update.
+//! The code sandbox's images pulled on demand (ADR-0045): by the controller while apps in Rust or the
+//! workshop (ADR-0090) are on, removed when they are off. Queued on each change of the features and
+//! every hour, so an image of a new version comes after an update.
 
 use bragnan_agent::sandbox_features::{self, Features};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -23,7 +23,7 @@ impl Handler for BuildImage {
         let sandbox = self.sandbox.clone();
         let initial = self.initial;
         Box::pin(async move {
-            sandbox_features::reconcile_build_image(ctx.db().system(), initial, sandbox.as_ref())
+            sandbox_features::reconcile_images(ctx.db().system(), initial, sandbox.as_ref())
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
         })

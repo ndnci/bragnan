@@ -40,6 +40,8 @@ pub struct Settings {
     pub browser: Option<Browser>,
     /// App builds (ADR-0032); `None`: not offered.
     pub builds: Option<Builds>,
+    /// Workshops (ADR-0090); `None`: not offered.
+    pub workshop: Option<crate::workshop::Workshop>,
 }
 
 /// The app build image and the room a Rust build needs.
@@ -169,6 +171,15 @@ pub(crate) struct RunNet {
 }
 
 impl Settings {
+    /// Whether an address belongs to the network of a run or of a workshop in progress.
+    pub fn from_a_run(&self, ip: IpAddr) -> bool {
+        self.egress.as_ref().is_some_and(|e| e.subnets.contains(ip))
+            || self
+                .workshop
+                .as_ref()
+                .is_some_and(|w| w.registries.subnets.contains(ip))
+    }
+
     /// The container of a run without network.
     pub fn spec(&self) -> Value {
         self.spec_for(None)
@@ -248,7 +259,7 @@ impl Settings {
 
     /// The container: no capabilities, read-only root, unprivileged user, limits, and either no
     /// network or the run's own internal network with the proxy as the only way out.
-    fn spec_for(&self, net: Option<&RunNet>) -> Value {
+    pub(crate) fn spec_for(&self, net: Option<&RunNet>) -> Value {
         let mut host = json!({
             "NetworkMode": net.map_or("none", |n| n.name.as_str()),
             "ReadonlyRootfs": true,
@@ -321,8 +332,30 @@ impl Settings {
     }
 }
 
+/// What the runtime image answers when its input did not arrive whole: the program never started.
+const NO_INPUT: i64 = 71;
+
 /// Runs a request to the end. The container is removed whatever happens.
 pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunResult, RunError> {
+    match attempt(docker, s, req).await? {
+        Attempt::Ran(result) => Ok(*result),
+        // Seen once on a loaded server. Nothing ran, so nothing can be done twice.
+        Attempt::NeverStarted => {
+            tracing::warn!("the input of a sandbox run was lost: running it again");
+            match attempt(docker, s, req).await? {
+                Attempt::Ran(result) => Ok(*result),
+                Attempt::NeverStarted => Err(RunError::Failed),
+            }
+        }
+    }
+}
+
+enum Attempt {
+    Ran(Box<RunResult>),
+    NeverStarted,
+}
+
+async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Attempt, RunError> {
     let timeout = req.timeout_secs.unwrap_or(DEFAULT_TIMEOUT).clamp(1, MAX_TIMEOUT);
     let input = archive::input(req, timeout)?;
     let name = format!("bragnan-sbx-{}", uuid::Uuid::now_v7().simple());
@@ -375,11 +408,11 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
         Some(n) => close_network(docker, n).await,
         None => Vec::new(),
     };
-    let (demux, finished) = outcome?;
+    let (demux, finished, status) = outcome?;
     let duration_ms = started.elapsed().as_millis() as u64;
 
     if !finished {
-        return Ok(RunResult {
+        return Ok(Attempt::Ran(Box::new(RunResult {
             outcome: Outcome::TimedOut,
             exit_code: None,
             stdout: String::new(),
@@ -390,11 +423,15 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
             duration_ms,
             isolation: s.isolation().into(),
             network,
-        });
+        })));
+    }
+    if demux.stdout.is_empty() && status == Some(NO_INPUT) {
+        return Ok(Attempt::NeverStarted);
     }
     if demux.overflow || demux.stdout.is_empty() {
         // No results archive: the runtime itself failed (bad image, nothing written).
         tracing::warn!(
+            ?status,
             diagnostic = %String::from_utf8_lossy(&demux.stderr).chars().take(300).collect::<String>(),
             "sandbox run produced no results"
         );
@@ -407,7 +444,7 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
         Some(code) => (Outcome::Exited, Some(code)),
         None => (Outcome::Killed, None),
     };
-    Ok(RunResult {
+    Ok(Attempt::Ran(Box::new(RunResult {
         outcome,
         exit_code,
         stdout: String::from_utf8_lossy(&r.stdout).into_owned(),
@@ -418,7 +455,7 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
         duration_ms,
         isolation: s.isolation().into(),
         network,
-    })
+    })))
 }
 
 fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
@@ -538,13 +575,14 @@ pub(crate) async fn close_network(docker: &Docker, n: RunNet) -> Vec<NetworkUse>
 }
 
 /// Attaches, starts, sends the input, collects the output until the container stops or the
-/// deadline passes (then kills it). Returns the output and whether it finished in time.
+/// deadline passes (then kills it). Returns the output, whether it finished in time, and the
+/// status the container ended with.
 async fn drive(
     docker: &Docker,
     id: &str,
     input: Vec<u8>,
     limit: Duration,
-) -> Result<(Demux, bool), RunError> {
+) -> Result<(Demux, bool, Option<i64>), RunError> {
     let failed = |e: crate::docker::DockerError| {
         tracing::error!(error = %e, "sandbox run failed");
         RunError::Failed
@@ -586,12 +624,12 @@ async fn drive(
     match tokio::time::timeout(deadline, both).await {
         Ok(demux) => {
             // The streams closed: the container has stopped or is about to.
-            let _ = docker.wait(id, Duration::from_secs(10)).await;
-            Ok((demux, true))
+            let status = docker.wait(id, Duration::from_secs(10)).await.ok();
+            Ok((demux, true, status))
         }
         Err(_) => {
             let _ = docker.kill(id).await;
-            Ok((Demux::default(), false))
+            Ok((Demux::default(), false, None))
         }
     }
 }
@@ -635,6 +673,7 @@ mod tests {
             egress: None,
             browser: None,
             builds: None,
+            workshop: None,
         };
         let spec = s.spec();
         let h = &spec["HostConfig"];

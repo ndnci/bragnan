@@ -292,6 +292,9 @@ pub struct SandboxConfig {
     /// Offer the app writing tools (`BRAGNAN_SANDBOX_APP_BUILDS`, default off, ADR-0032): the
     /// controller needs `BRAGNAN_SANDBOX_BUILD_IMAGE` to compile and test apps.
     pub app_builds: bool,
+    /// Offer the workshop (`BRAGNAN_SANDBOX_WORKSHOP`, default off, ADR-0090): the controller needs
+    /// `BRAGNAN_SANDBOX_WORKSHOP_IMAGE` and gVisor.
+    pub workshop: bool,
 }
 
 /// The voice service (VO-001, ADR-0031): speech to text and text to speech on the instance's own
@@ -1392,12 +1395,14 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         });
     }
     let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
+    let workshop = parse_or(get, "BRAGNAN_SANDBOX_WORKSHOP", false)?;
     Ok(Some(SandboxConfig {
         url,
         token,
         internet,
         browser,
         app_builds,
+        workshop,
     }))
 }
 
@@ -2331,7 +2336,11 @@ mod tests {
             ("BRAGNAN_SANDBOX_APP_BUILDS", "true"),
         ])
         .unwrap_or_else(|e| panic!("{e}"));
-        assert!(building.sandbox.is_some_and(|s| s.app_builds && !s.internet));
+        assert!(
+            building
+                .sandbox
+                .is_some_and(|s| s.app_builds && !s.internet && !s.workshop)
+        );
         assert!(
             cfg(&[
                 ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),

@@ -143,7 +143,12 @@ impl OnDemandImage {
                     tracing::info!(image = %me.image, "on-demand image ready");
                     me.set(ImageState::Ready, None);
                 }
-                (Err(e), _) => {
+                // A host without the registry, whose administrator loaded the image by hand.
+                (Err(e), true) => {
+                    tracing::info!(image = %me.image, error = %e, "the registry did not give the on-demand image, already on this host");
+                    me.set(ImageState::Ready, None);
+                }
+                (Err(e), false) => {
                     tracing::warn!(image = %me.image, error = %e, "could not pull an on-demand image");
                     me.set(ImageState::Failed, Some(e.to_string()));
                 }

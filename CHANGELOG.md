@@ -135,6 +135,16 @@ its Conventional Commits.
 - Bragnan can read an API's documentation and propose the connection: you see where your key would go,
   choose it and approve.
 
+### A workshop for your assistant
+- **Your assistant can install software, and keep it**: ffmpeg, pandoc, R, Python and Node.js packages, whole
+  projects. It asks you first, and finds them again at your next request.
+- **Never on the server.** Each person has a space of their own in the sandbox, without root, under gVisor,
+  apart from their files and their vault. What runs there has no internet; installing reaches PyPI, npm and
+  conda-forge only.
+- **My Bragnan → Workshop** shows what is installed and the space it takes, saves the workshop before
+  installations, puts it back as it was, installs everything again on a new server, or empties it.
+- Off until an administrator turns it on, in Administration → Code sandbox.
+
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
   top, and going back resumes where you were, also after a reload; before, the new page opened

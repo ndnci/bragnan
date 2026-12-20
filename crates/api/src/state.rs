@@ -201,6 +201,10 @@ impl Configured {
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                     cfg,
                     files.clone(),
+                ))
+                .with_workshop(bragnan_agent::tools::workshop::WorkshopAccess::from_config(
+                    cfg,
+                    files.clone(),
                 )),
             outgoing: bragnan_notify::outgoing::Outgoing::from_config(cfg).unwrap_or_else(|e| {
                 tracing::error!(error = %e.message, "outgoing email is unavailable");

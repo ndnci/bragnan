@@ -127,6 +127,9 @@ x-server-env: &server-env
   # Let the assistant build apps in Rust (ADR-0032) until an administrator chooses; needs the
   # sandbox service's BRAGNAN_SANDBOX_BUILD_IMAGE, downloaded once this is on.
   BRAGNAN_SANDBOX_APP_BUILDS: ${BRAGNAN_SANDBOX_APP_BUILDS:-false}
+  # Give each person a workshop, where their assistant installs software and keeps it (ADR-0090);
+  # needs gVisor and the sandbox service's BRAGNAN_SANDBOX_WORKSHOP_IMAGE, downloaded once this is on.
+  BRAGNAN_SANDBOX_WORKSHOP: ${BRAGNAN_SANDBOX_WORKSHOP:-false}
   # The voice service (docs/operations/voice.md): http://voice:8096 with `--profile voice`;
   # without it people use their browser's speech or a model provider.
   BRAGNAN_VOICE_URL: ${BRAGNAN_VOICE_URL:-}
@@ -288,6 +291,16 @@ services:
       BRAGNAN_SANDBOX_BUILD_MEMORY_MB: ${BRAGNAN_SANDBOX_BUILD_MEMORY_MB:-2048}
       BRAGNAN_SANDBOX_BUILD_CPUS: ${BRAGNAN_SANDBOX_BUILD_CPUS:-2}
       BRAGNAN_SANDBOX_BUILD_WORK_MB: ${BRAGNAN_SANDBOX_BUILD_WORK_MB:-1024}
+      # Workshops (ADR-0090), under gVisor only: empty means none. Downloaded only when an
+      # administrator turns them on. Each person's home is a volume, bragnan-workshop-<id>.
+      BRAGNAN_SANDBOX_WORKSHOP_IMAGE: ${BRAGNAN_SANDBOX_WORKSHOP_IMAGE:-}
+      BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB: ${BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB:-2048}
+      BRAGNAN_SANDBOX_WORKSHOP_CPUS: ${BRAGNAN_SANDBOX_WORKSHOP_CPUS:-2}
+      BRAGNAN_SANDBOX_WORKSHOP_DISK_MB: ${BRAGNAN_SANDBOX_WORKSHOP_DISK_MB:-4096}
+      BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB: ${BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB:-5120}
+      BRAGNAN_SANDBOX_WORKSHOP_MAX: ${BRAGNAN_SANDBOX_WORKSHOP_MAX:-2}
+      # Where software is installed from. Empty: PyPI, npm and conda-forge.
+      BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES: ${BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES:-}
       BRAGNAN_LOG_FORMAT: json
       RUST_LOG: ${RUST_LOG:-info}
     group_add: ["${BRAGNAN_DOCKER_GID:-999}"]

@@ -16,11 +16,12 @@ import { Card, PanelSkeleton, useNotify } from "./ui";
 type Feature = keyof SandboxFeatures;
 
 /** Each feature, and what the sandbox's controller needs to offer it. */
-const FEATURES: { id: Feature; needs: "network" | "browser" | "build_image" }[] = [
+const FEATURES: { id: Feature; needs: "network" | "browser" | "build_image" | "workshop_image" }[] = [
   { id: "internet", needs: "network" },
   { id: "browser", needs: "browser" },
-  // The build image is downloaded when the feature is turned on: its name is enough.
+  // These images are downloaded when the feature is turned on: their name is enough.
   { id: "app_builds", needs: "build_image" },
+  { id: "workshop", needs: "workshop_image" },
 ];
 
 /** Administration → Instance: the code sandbox's optional features, for everyone (ADR-0045). */
@@ -65,6 +66,8 @@ export function SandboxSettings() {
       <div className="flex flex-col gap-3">
         {FEATURES.map((f) => {
           const missing = controller !== null && !controller[f.needs];
+          const image =
+            f.needs === "build_image" || f.needs === "workshop_image" ? controller?.[f.needs] : null;
           return (
             <div key={f.id} className="flex flex-col gap-1">
               <Switch
@@ -75,8 +78,8 @@ export function SandboxSettings() {
                 disabled={save.isPending || (missing && !s.features[f.id])}
                 onChange={(e) => change(f.id, e.currentTarget.checked)}
               />
-              {f.id === "app_builds" && s.features.app_builds && controller?.build_image && (
-                <BuildImage state={controller.build_image.state} error={controller.build_image.error} />
+              {(f.id === "app_builds" || f.id === "workshop") && s.features[f.id] && image && (
+                <FeatureImage feature={f.id} state={image.state} error={image.error} />
               )}
             </div>
           );
@@ -97,9 +100,17 @@ export function SandboxSettings() {
   );
 }
 
-/** Where the Rust build image stands while apps in Rust are on (ADR-0045). */
-function BuildImage({ state, error }: { state: string; error?: string | null }) {
-  const t = useTranslations("settings.sandbox.app_builds");
+/** Where the image of a feature stands while the feature is on (ADR-0045). */
+function FeatureImage({
+  feature,
+  state,
+  error,
+}: {
+  feature: "app_builds" | "workshop";
+  state: string;
+  error?: string | null;
+}) {
+  const t = useTranslations(`settings.sandbox.${feature}`);
   if (state === "ready") {
     return (
       <p className="m-0 ps-12 text-xs text-muted" role="status">

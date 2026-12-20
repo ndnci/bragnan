@@ -238,6 +238,7 @@ JBSWY
 jellyfin
 jsqr
 Jxpf
+killpg
 Kiritimati
 klass
 KLMNOP
@@ -252,10 +253,12 @@ lavfi
 ldflags
 lettre
 libapp
+libatomic
 libexec
 libgomp
 libonnxruntime
 Libri
+libstdcxx
 LIMACTL
 linkding
 listdir
@@ -274,6 +277,7 @@ MAXTIME
 memsize
 messageformat
 Meteo
+micromamba
 MILTERD
 miniflux
 minilm
@@ -306,6 +310,7 @@ ndnci
 nent
 networkidle
 newbot
+newerct
 nextest
 nistp
 NOARCH
@@ -364,6 +369,7 @@ Posteo
 preopened
 presentationml
 Pressable
+procps
 prodid
 PROPFIND
 propstat
@@ -386,6 +392,7 @@ rdates
 readwise
 readyz
 REALBASE
+recordset
 redir
 REEXEC
 refreshtoken
@@ -454,6 +461,7 @@ sslmode
 standin
 standups
 statfs
+strerror
 strs
 stty
 subsec

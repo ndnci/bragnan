@@ -137,8 +137,10 @@ disk. These rules are not optional.
   that build at once, and delete a worktree's `target/` (or the worktree) when its work is done.
 - **Test databases clean up after themselves.** `bragnan_db::testing::fresh_db` names each
   database `bragnan_test_<unix seconds>_<random>` and drops those older than an hour at the
-  first test of a run. Never create test databases another way. A database made by hand for a
-  manual check (a lab, an E2E run) is dropped when the check ends.
+  first test of a run. Never create test databases another way. It also deletes what earlier runs
+  left in the temporary folder (in memory on many computers): name a folder there
+  `bragnan-<what>-<uuid>`. A database made by hand for a manual check (a lab, an E2E run) is
+  dropped when the check ends.
 - **Check before a big build or a full test run**: `make doctor` (its Disk section shows free
   space, the size of `target/`, Docker volumes holding build output and the number of test
   databases). Under 20 GB free, run `make test-db-clean` and `make prune-build APPLY=1` first.

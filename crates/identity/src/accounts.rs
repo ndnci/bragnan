@@ -160,6 +160,7 @@ pub const DETAIL_KEYS: &[&str] = &[
     "trusted",
     "version",
     "via",
+    "workshop",
 ];
 
 /// Keeps the allowed details, and only plain values (no nested objects or lists).

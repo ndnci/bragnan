@@ -244,6 +244,7 @@
       "models": "Modellər",
       "permissions": "İcazələr",
       "budgets": "İstifadə və büdcələr",
+      "workshop": "Emalatxana",
       "memory": "Yaddaş axtarışı",
       "storage": "Yaddaş",
       "notifications": "Bildirişlər",
@@ -843,6 +844,14 @@
         "downloading": "Qurma təsviri endirilir (təxminən 1.2 GB)…",
         "ready": "Qurma təsviri serverdədir.",
         "failed": "Qurma təsviri endirilə bilmədi: {error}. Seçimi söndürüb açaraq yenidən cəhd edin."
+      },
+      "workshop": {
+        "label": "Emalatxana",
+        "hint": "Hər kəs köməkçisinin proqram təminatı quraşdırdığı və saxladığı bir yer əldə edir: alətlər, kitabxanalar, layihələr. Sandbox öz görüntüsünü (təxminən 300 MB) yükləyir; server başqa cür demədiyi halda hər emalatxana 4 GB-a qədər yer tutur. Söndürüldükdə görüntü silinir və insanların quraşdırdıqları qalır, yenidən açıldıqda istifadə üçün.",
+        "missing": "Sandbox emalatxana təklif etmir: bunun üçün gVisor və serverdə BRAGNAN_SANDBOX_WORKSHOP_IMAGE tələb olunur.",
+        "downloading": "Emalatxananın görüntüsü yüklənir (təxminən 300 MB)…",
+        "ready": "Emalatxananın görüntüsü serverdədir.",
+        "failed": "Emalatxananın görüntüsü yüklənə bilmədi: {error}. Yenidən cəhd etmək üçün seçimi söndürüb açın."
       },
       "sites": {
         "title": "Proqramların çata biləcəyi saytlar",
@@ -1461,7 +1470,8 @@
       "person": "Kartı aç",
       "file": "Faylı aç",
       "app": "Tətbiqi aç",
-      "api": "API-ləri açın"
+      "api": "API-ləri açın",
+      "workshop": "Emalatxananı açın"
     },
     "created": {
       "title": "Yaradılanlar",
@@ -5101,6 +5111,53 @@
       "zendesk": "Biletlər, istifadəçilər və məqalələr."
     }
   },
+  "workshop": {
+    "title": "Emalatxana",
+    "intro": "Köməkçinizin proqram təminatı quraşdırdığı və növbəti dəfəyə qədər saxladığı bir yer: alətlər, kitabxanalar, bütün layihələr. Proqram tələb edən bir şey istəyin və o, Sizin razılığınızla onu burada quraşdıracaq.",
+    "unused": "Hələ heç nə yoxdur. Məsələn, soruşun: “ffmpeg quraşdır və bu videonu MP3-ə çevir.”",
+    "apart": "Emalatxananız bu serverdən, fayllarınızdan və anbarınızdan ayrıdır. Oradakılar Bragnan-ın ehtiyat nüsxələrinin bir hissəsi deyil: quraşdırılanların siyahısı isə ehtiyat nüsxəyə daxildir ki, yenidən quraşdırıla bilsin.",
+    "off": "Emalatxana burada söndürülmüşdür. Administrator onu işə sala bilər.",
+    "offAdmin": "Emalatxana söndürülmüşdür. İşə salındıqda, buradakı hər kəs öz emalatxanasını əldə edir; bu serverin özündə heç nə quraşdırılmır.",
+    "turnOn": "Kod sandbox parametrlərini açın",
+    "measuring": "Tutduğu yer ölçülür…",
+    "space": "{used} istifadə edilib, cəmi {limit}",
+    "failed": "Son əməliyyat işə yaramadı",
+    "working": {
+      "uninstall": "Silinir…",
+      "snapshot": "Emalatxana saxlanılır…",
+      "restore": "Emalatxana əvvəlki vəziyyətinə qaytarılır…",
+      "reinstall": "Hər şey yenidən quraşdırılır: bu, bir neçə dəqiqə çəkə bilər…",
+      "reset": "Emalatxana təmizlənir…"
+    },
+    "installed": "Quraşdırılmış",
+    "installedIntro": "Köməkçinizin Sizin tələbinizlə quraşdırdığı, ən sonuncusu birinci.",
+    "nothing": "Heç bir proqram quraşdırılmamışdır.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (proqramlar)"
+    },
+    "uninstall": "{name} sil",
+    "uninstallConfirm": "{name} silinsin? Emalatxanadakı digər proqramlar ona ehtiyac duya bilər.",
+    "lost": "Proqram artıq yoxdur",
+    "lostHow": "Bu siyahı Bragnan-ın ehtiyat nüsxəsindən gəlir, lakin emalatxana özü boşdur: o, başqa serverdə idi və ya itib.",
+    "reinstall": "Hər şeyi yenidən quraşdır",
+    "snapshots": "Saxlanmış nüsxələr",
+    "snapshotsIntro": "Emalatxana hər quraşdırmadan əvvəl və Siz istədikdə saxlanılır. Son üç nüsxə saxlanılır.",
+    "save": "İndi saxla",
+    "noSnapshot": "Hələ saxlanmış nüsxə yoxdur.",
+    "before": "{names} quraşdırmazdan əvvəl",
+    "asked": "Tələb əsasında saxlanılmışdır",
+    "packages": "{count, plural, =0 {heç bir proqram quraşdırılmamışdır} one {# proqram təminatı} other {# proqram təminatı}}",
+    "restore": "Geri qaytar",
+    "restoreOf": "{when} tarixli nüsxəni geri qaytar",
+    "restoreConfirm": "Emalatxana {when} tarixində olduğu kimi geri qaytarılsın? O vaxtdan bəri edilən hər şey itir.",
+    "reset": "Yenidən başla",
+    "resetIntro": "Emalatxananı təmizləyir: proqram təminatı, orada qalan fayllar və saxlanmış nüsxələr. Bragnan-dakı Fayllarınıza təsir edilmir.",
+    "resetConfirm": "Emalatxana təmizlənsin? Oradakı hər şey, o cümlədən saxlanmış nüsxələr əbədi olaraq silinir.",
+    "resetDo": "Emalatxananı təmizlə",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP serverləri",
     "intro": "Model Kontekst Protokolunu danışan digər tətbiqlərdən alətləri birləşdirin. Köməkçiniz onlardan öz alətləri kimi, eyni icazələr altında istifadə edə bilər.",
@@ -7003,6 +7060,7 @@
       "vault": "Anbar və kartlar",
       "github": "GitHub",
       "code": "Kod",
+      "workshop": "Emalatxana",
       "apps": "Tətbiq yazma",
       "general": "Ümumi",
       "installed": "Quraşdırılmış tətbiqlər"
@@ -7097,7 +7155,12 @@
       "api_write": "API vasitəsilə nəyisə dəyişin",
       "api_connect": "Qoşulmaq üçün API təklif edin",
       "api_update": "Qoşulmuş API-ni dəyişin",
-      "api_remove": "Qoşulmuş API-ni silin"
+      "api_remove": "Qoşulmuş API-ni silin",
+      "workshop_files": "Emalatxana faylları",
+      "workshop_install": "Emalatxanada proqram quraşdırın",
+      "workshop_manage": "Emalatxananı idarə edin",
+      "workshop_run": "Emalatxanada işləyin",
+      "workshop_run_online": "Emalatxanada internetə çıxışla işləyin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -7189,7 +7252,12 @@
       "api_write": "Qoşduğunuz xidmətdə nəyisə yaradır, dəyişir və ya silir.",
       "api_connect": "Yeni xidmətlə əlaqəni hazırlayır, sizin təsdiqiniz üçün.",
       "api_update": "Qoşulmanın adını dəyişir, onu yandırır və ya söndürür, yaxud ona başqa ünvan təklif edir.",
-      "api_remove": "Qoşduğunuz xidməti unudur."
+      "api_remove": "Qoşduğunuz xidməti unudur.",
+      "workshop_files": "Fayllarınızla emalatxananız arasında faylları kopyalayır.",
+      "workshop_install": "Proqramı emalatxananızda quraşdırır və orada qalır.",
+      "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını göstərir, proqramı silir, emalatxananı saxlayır və ya əvvəlki vəziyyətinə qaytarır.",
+      "workshop_run": "Emalatxananızda quraşdırılmış proqramlarla oflayn əmrləri icra edir.",
+      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan 30 günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -7281,7 +7349,12 @@
       "api_write": "Qoşduğunuz xidmətdə nəyisə yaradır, dəyişir və ya silir. Həmin xidmət üçün “Nəyisə dəyişməyə icazə ver”i yandırmasanız, rədd edilir. Əvvəlcə sizdən soruşur, əgər burada başqa cür qərar verməsəniz; silmək hər dəfə sizdən soruşur. Orada silinən şey birdəfəlik itə bilər. Sizin anbar açarı özü əlavə edir: köməkçi onu heç vaxt görmür.",
       "api_connect": "Xidmətin ünvanını və ona necə daxil olmağı yazır, sonra qərarı sizə buraxır: Mənim Bragnan, API-lər bölməsində. Siz təsdiq etməyincə heç nə ilə əlaqə saxlanılmır və heç bir açar istifadə edilmir. Açarı özünüz seçirsiniz; köməkçi söhbətdə onu heç vaxt istəmir.",
       "api_update": "Qoşulmanın adını dəyişir, onu söndürür və ya yenidən yandırır, yaxud xidmətin nə edə biləcəyini qeyd edir. Başqa ünvan, başqa daxil olma üsulu və ya nəyisə dəyişmək hüququ yalnız təklifdir: sizi Mənim Bragnan, API-lər bölməsində gözləyir.",
-      "api_remove": "Sizdən soruşduqdan sonra xidmətlə əlaqəni silir. Açar anbarınızda qalır və xidmətin özündə heç nə silinmir."
+      "api_remove": "Sizdən soruşduqdan sonra xidmətlə əlaqəni silir. Açar anbarınızda qalır və xidmətin özündə heç nə silinmir.",
+      "workshop_files": "Fayllarınızdan birini emalatxanıza kopyalayır ki, oradakı proqram onun üzərində işləyə bilsin, emalatxanadan bir nəticəni Fayllarınızda saxlayır və ya emalatxanada nə olduğunu siyahılayır. Fayllarınız heç vaxt bütövlükdə emalatxanaya açılmır: hər bir fayl adı ilə, 512 MB-a qədər kopyalanır. O, sizdən əvvəlcədən soruşmur.",
+      "workshop_install": "PyPI (Python), npm (Node.js) və ya conda-forge (ffmpeg və ya pandoc kimi proqramlar) vasitəsilə alətləri və kitabxanaları emalatxananızda quraşdırır, onlar növbəti dəfə üçün orada qalır. O, sizdən əvvəlcədən soruşur, dəqiq adlarla: hər kəs bu yerlərdə paket dərc edə bilər. Serverin özündə heç nə quraşdırılmır, heç nə onun administratoru kimi işləmir və quraşdırma yalnız həmin yerlərə çatır. Emalatxana əvvəlcədən saxlanılır ki, geri qayıda biləsiniz.",
+      "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",
+      "workshop_run": "Emalatxananızda əmrləri icra edir: bir sorğudan digərinə qalan, orada quraşdırılmış proqramlarla bir məkan. Onun interneti yoxdur, kopyalananlar istisna olmaqla fayllarınıza girişi yoxdur və serverə və ya anbarınıza girişi yoxdur. Bir əmr bitdikdən sonra heç nə işləməyə davam etmir. O, sizdən əvvəlcədən soruşmur, çünki onun etdiyi heç nə emalatxananı tərk edə bilməz.",
+      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər."
     }
   },
   "notFound": {

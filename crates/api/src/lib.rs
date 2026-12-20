@@ -481,6 +481,9 @@ pub fn router(state: AppState) -> Router {
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
+        .route("/workshop", get(routes::workshop::get))
+        .route("/workshop/space", get(routes::workshop::space))
+        .route("/workshop/work", post(routes::workshop::work))
         .route("/approvals", get(routes::agent::list_approvals))
         .route("/models/profiles", get(routes::billing::get_profiles))
         .route(

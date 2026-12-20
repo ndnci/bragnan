@@ -277,6 +277,12 @@ impl Process {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
         })
+        .register(bragnan_worker::workshop_jobs::WorkOn {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+        })
+        .register(bragnan_worker::workshop_jobs::Removals {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+        })
         .register(bragnan_worker::app_jobs::PythonRuntime {
             apps_dir: cfg.apps.data_dir.clone(),
             production: cfg.mode == bragnan_core::config::Mode::Production,
@@ -357,6 +363,10 @@ impl Process {
                 .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
+                    cfg,
+                    stores.clone(),
+                ))
+                .with_workshop(bragnan_agent::tools::workshop::WorkshopAccess::from_config(
                     cfg,
                     stores.clone(),
                 ))

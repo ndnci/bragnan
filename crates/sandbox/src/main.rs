@@ -26,6 +26,13 @@
 //!   when it is set. It is pulled when an administrator turns apps in Rust on and removed when
 //!   they turn them off (`PUT /v1/images/build`, ADR-0045), not when the controller starts. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` (2048), `BRAGNAN_SANDBOX_BUILD_CPUS` (2),
 //!   `BRAGNAN_SANDBOX_BUILD_WORK_MB` (1024).
+//! - `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`: the workshop image (ADR-0090); workshops are offered only when
+//!   it is set, and only with gVisor. Pulled when an administrator turns the workshop on and removed
+//!   when they turn it off; the homes stay. `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` (2048),
+//!   `BRAGNAN_SANDBOX_WORKSHOP_CPUS` (2), `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` (4096, for each person),
+//!   `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` (5120: under this much free disk, workshops stop),
+//!   `BRAGNAN_SANDBOX_WORKSHOP_MAX` (2 open at a time), `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` (what
+//!   installations may reach; PyPI, npm and conda-forge by default).
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
 //!
 //! `bragnan-sandbox check` asks the running controller on the bind address whether it is healthy
@@ -36,7 +43,11 @@ use std::sync::Arc;
 use bragnan_sandbox::docker::{Docker, valid_image};
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
+use bragnan_sandbox::workshop::Workshop;
 use zeroize::Zeroizing;
+
+/// Where installations of a workshop download from: PyPI, npm, conda-forge.
+const REGISTRIES: &str = "pypi.org, files.pythonhosted.org, registry.npmjs.org, conda.anaconda.org";
 
 fn var(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
@@ -175,6 +186,13 @@ async fn start() -> Result<(), String> {
             })
         }
     };
+    let workshop_image = var("BRAGNAN_SANDBOX_WORKSHOP_IMAGE");
+    let registries = bragnan_net::proxy::Rules::parse(
+        &var("BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES").unwrap_or_else(|| REGISTRIES.into()),
+        "",
+    )
+    .map_err(|e| format!("BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES: {e}"))?;
+    let max_workshops: usize = number("BRAGNAN_SANDBOX_WORKSHOP_MAX", 2, 1, 64)?;
     let me = own_container(&docker).await;
     runner::clean_leftovers(&docker, me.as_deref()).await;
     if !rules.is_empty() && me.is_none() && var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() != Some("true") {
@@ -184,6 +202,48 @@ async fn start() -> Result<(), String> {
                 .into(),
         );
     }
+    let on_host = var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() == Some("true");
+    let workshop = match workshop_image {
+        None => None,
+        // Software downloaded and kept is never run on the host's own kernel.
+        Some(_) if runtime.as_deref() != Some("runsc") => {
+            tracing::warn!("the workshop needs gVisor (runsc): it is not offered");
+            None
+        }
+        Some(_) if me.is_none() && !on_host => {
+            tracing::warn!(
+                "the workshop needs the controller in a container, or BRAGNAN_SANDBOX_PROXY_ON_HOST=true: it \
+                 is not offered"
+            );
+            None
+        }
+        Some(image) => {
+            if !valid_image(&image) {
+                return Err("BRAGNAN_SANDBOX_WORKSHOP_IMAGE is not a valid image reference".into());
+            }
+            let on_demand = bragnan_sandbox::images::OnDemandImage::new(&docker, image.clone())
+                .await
+                .map_err(|e| e.to_string())?;
+            tracing::info!(%image, state = ?on_demand.status().state, "workshop image");
+            let memory_mb: i64 = number("BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB", 2048, 512, 65536)?;
+            let cpus: f64 = number("BRAGNAN_SANDBOX_WORKSHOP_CPUS", 2.0, 0.5, 64.0)?;
+            let disk_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_DISK_MB", 4096, 256, 1_048_576)?;
+            let free_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB", 5120, 512, 1_048_576)?;
+            Some(Workshop {
+                image,
+                on_demand: Arc::new(on_demand),
+                memory_bytes: memory_mb << 20,
+                nano_cpus: (cpus * 1e9) as i64,
+                home_bytes: disk_mb << 20,
+                keep_free_bytes: free_mb << 20,
+                registries: Egress {
+                    rules: Arc::new(registries),
+                    container: me.clone(),
+                    subnets: Default::default(),
+                },
+            })
+        }
+    };
     let egress = (!rules.is_empty()).then(|| Egress {
         rules: Arc::new(rules),
         container: me,
@@ -210,9 +270,10 @@ async fn start() -> Result<(), String> {
         egress,
         browser,
         builds,
+        workshop,
     };
     tracing::info!(isolation = settings.isolation(), %bind, max_runs, "sandbox controller ready");
-    let controller = Arc::new(Controller::new(docker, settings, token, max_runs));
+    let controller = Arc::new(Controller::new(docker, settings, token, max_runs, max_workshops));
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
@@ -223,7 +284,11 @@ async fn start() -> Result<(), String> {
     .with_graceful_shutdown(shutdown())
     .await
     .map_err(|e| e.to_string());
-    // Programs and browsers stop with the controller.
+    // Programs, browsers and workshops stop with the controller.
+    controller
+        .workshops
+        .close_all(&controller.docker, &controller.sessions)
+        .await;
     controller.sessions.close_all(&controller.docker).await;
     served
 }

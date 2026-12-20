@@ -244,6 +244,7 @@
       "models": "Modeller",
       "permissions": "Tillatelser",
       "budgets": "Bruk og budsjetter",
+      "workshop": "Verksted",
       "memory": "Minne-søk",
       "storage": "Lagring",
       "notifications": "Varsler",
@@ -843,6 +844,14 @@
         "downloading": "Laster ned byggeavbildningen (omtrent 1,2 GB)…",
         "ready": "Byggeavbildningen er på serveren.",
         "failed": "Byggeavbildningen kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
+      },
+      "workshop": {
+        "label": "Verksted",
+        "hint": "Hver person får et område der assistenten din installerer programvare og vedlikeholder det: verktøy, biblioteker, prosjekter. Sandkassen laster ned bildet sitt (omtrent 300 MB); hvert verksted har plass til opptil 4 GB med mindre serveren sier noe annet. Når det er av, fjernes bildet og det folk har installert blir værende, til det slås på igjen.",
+        "missing": "Sandkassen tilbyr intet verksted: den trenger gVisor, og BRAGNAN_SANDBOX_WORKSHOP_IMAGE på serveren.",
+        "downloading": "Laster ned verkstedets bilde (omtrent 300 MB)…",
+        "ready": "Verkstedets bilde er på serveren.",
+        "failed": "Verkstedets bilde kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
       "sites": {
         "title": "Nettsteder programmer kan nå",
@@ -1461,7 +1470,8 @@
       "person": "Åpne kortet",
       "file": "Åpne filen",
       "app": "Åpne appen",
-      "api": "Åpne API-ene"
+      "api": "Åpne API-ene",
+      "workshop": "Åpne verkstedet"
     },
     "created": {
       "title": "Det som ble laget",
@@ -5101,6 +5111,53 @@
       "zendesk": "Saker, brukere og artikler."
     }
   },
+  "workshop": {
+    "title": "Verksted",
+    "intro": "Et område der assistenten din installerer programvare og holder det ved like til neste gang: verktøy, biblioteker, hele prosjekter. Be om noe som trenger et program, og det installeres her, med ditt samtykke.",
+    "unused": "Ingenting her ennå. For eksempel, spør: «Installer ffmpeg og gjør denne videoen om til en MP3.»",
+    "apart": "Verkstedet ditt er adskilt fra denne serveren, fra filene dine og fra hvelvet ditt. Det som er i det er ikke en del av Bragnans sikkerhetskopier: listen over hva som er installert er det, slik at det kan installeres på nytt.",
+    "off": "Verkstedet er slått av her. En administrator kan slå det på.",
+    "offAdmin": "Verkstedet er slått av. Når det er på, får hver person her sin egen; ingenting installeres på selve serveren.",
+    "turnOn": "Åpne innstillingene for kodesandkassen",
+    "measuring": "Måler plassen det tar…",
+    "space": "{used} brukt av {limit}",
+    "failed": "Den siste handlingen fungerte ikke",
+    "working": {
+      "uninstall": "Avinstallerer…",
+      "snapshot": "Lagrer verkstedet…",
+      "restore": "Gjenoppretter verkstedet slik det var…",
+      "reinstall": "Installerer alt på nytt: dette kan ta flere minutter…",
+      "reset": "Tømmer verkstedet…"
+    },
+    "installed": "Installert",
+    "installedIntro": "Det assistenten din installerte på din forespørsel, de nyeste først.",
+    "nothing": "Ingen programvare installert.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programmer)"
+    },
+    "uninstall": "Avinstaller {name}",
+    "uninstallConfirm": "Avinstaller {name}? Annen programvare i verkstedet kan trenge det.",
+    "lost": "Programvaren er ikke der lenger",
+    "lostHow": "Denne listen kommer fra Bragnans sikkerhetskopi, men verkstedet i seg selv er tomt: det var på en annen server, eller har gått tapt.",
+    "reinstall": "Installer alt på nytt",
+    "snapshots": "Lagrede kopier",
+    "snapshotsIntro": "Verkstedet lagres før hver installasjon, og når du ber om det. De tre nyeste beholdes.",
+    "save": "Lagre nå",
+    "noSnapshot": "Ingen lagret kopi ennå.",
+    "before": "Før installering av {names}",
+    "asked": "Lagret på forespørsel",
+    "packages": "{count, plural, =0 {ingenting installert} one {# programvare} other {# programvarer}}",
+    "restore": "Gjenopprett",
+    "restoreOf": "Gjenopprett kopien fra {when}",
+    "restoreConfirm": "Gjenopprett verkstedet slik det var {when}? Alt gjort der siden da går tapt.",
+    "reset": "Start på nytt",
+    "resetIntro": "Tømmer verkstedet: programvaren, filene som er lagt igjen der og de lagrede kopiene. Filene dine i Bragnan blir ikke berørt.",
+    "resetConfirm": "Tømme verkstedet? Alt i det slettes for godt, inkludert lagrede kopier.",
+    "resetDo": "Tøm verkstedet",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-servere",
     "intro": "Koble til verktøy fra andre apper som snakker Model Context Protocol. Assistenten din kan bruke dem som sine egne, under samme tillatelser.",
@@ -7003,6 +7060,7 @@
       "vault": "Hvelv og kort",
       "github": "GitHub",
       "code": "Kode",
+      "workshop": "Verksted",
       "apps": "Skriveapper",
       "general": "Generelt",
       "installed": "Installerte apper"
@@ -7097,7 +7155,12 @@
       "api_write": "Endre noe via et API",
       "api_connect": "Foreslå et API å koble til",
       "api_update": "Endre et tilkoblet API",
-      "api_remove": "Fjern et tilkoblet API"
+      "api_remove": "Fjern et tilkoblet API",
+      "workshop_files": "Filer i verkstedet",
+      "workshop_install": "Installer programvare i verkstedet",
+      "workshop_manage": "Administrer verkstedet",
+      "workshop_run": "Arbeid i verkstedet",
+      "workshop_run_online": "Arbeid i verkstedet med internettilgang"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -7189,7 +7252,12 @@
       "api_write": "Oppretter, endrer eller sletter noe i en tjeneste du har koblet til.",
       "api_connect": "Forbereder tilkoblingen til en ny tjeneste, for at du skal godkjenne.",
       "api_update": "Gir nytt navn til en tilkobling, slår den av eller på, eller foreslår en annen adresse for den.",
-      "api_remove": "Glemmer en tjeneste du har koblet til."
+      "api_remove": "Glemmer en tjeneste du har koblet til.",
+      "workshop_files": "Kopierer filer mellom Dine filer og verkstedet ditt.",
+      "workshop_install": "Installerer programvare i verkstedet ditt, der den blir værende.",
+      "workshop_manage": "Viser hva som er installert i verkstedet ditt, avinstallerer, lagrer det eller setter det tilbake.",
+      "workshop_run": "Kjører kommandoer i verkstedet ditt, med programvaren installert der, uten nett.",
+      "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til 30 dager. Du godkjenner hver adresse før den opprettes.",
@@ -7281,7 +7349,12 @@
       "api_write": "Oppretter, endrer eller sletter noe i en tjeneste du har koblet til. Det blir avvist inntil du slår på «La den endre ting» for den tjenesten. Den spør deg først, med mindre du bestemmer noe annet her; sletting spør deg hver gang. Det som slettes der kan være borte for godt. Din vault legger til nøkkelen selv: assistenten ser den aldri.",
       "api_connect": "Skriver ned adressen til en tjeneste og hvordan du logger inn på den, og overlater deretter avgjørelsen til deg i Min Bragnan, API-er. Ingenting kontaktes og ingen nøkkel brukes før du godkjenner. Du velger nøkkelen selv; assistenten ber aldri om den i samtalen.",
       "api_update": "Gir nytt navn til en tilkobling, slår den av eller på igjen, eller noterer hva tjenesten kan gjøre. En annen adresse, en annen måte å logge inn på eller retten til å endre ting er bare et forslag: det venter på deg i Min Bragnan, API-er.",
-      "api_remove": "Fjerner tilkoblingen til en tjeneste, etter å ha spurt deg. Nøkkelen blir værende i din vault, og ingenting slettes hos selve tjenesten."
+      "api_remove": "Fjerner tilkoblingen til en tjeneste, etter å ha spurt deg. Nøkkelen blir værende i din vault, og ingenting slettes hos selve tjenesten.",
+      "workshop_files": "Kopierer én av filene dine inn i verkstedet ditt slik at programvaren der kan arbeide med den, lagrer et resultat fra verkstedet i Dine filer, eller viser hva som er i verkstedet. Dine filer blir aldri åpnet for verkstedet som helhet: hver fil kopieres ved navn, opptil 512 MB. Den spør deg ikke først.",
+      "workshop_install": "Installerer verktøy og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i verkstedet ditt, der de blir værende til neste gang. Den spør deg først, med de nøyaktige navnene: hvem som helst kan publisere en pakke på disse stedene. Ingenting installeres på selve serveren, ingenting kjøres som administrator, og installasjonen når bare disse stedene. Verkstedet lagres på forhånd, slik at du kan gå tilbake.",
+      "workshop_manage": "Viser hva som er installert i verkstedet ditt og hvor mye plass det tar, avinstallerer programvare og lagrer verkstedet (de tre siste beholdes) uten å spørre. Å sette det tilbake som det var, spør deg først: det som er gjort der siden, går tapt. Å tømme det spør deg hver gang: alt i det slettes for godt, inkludert de lagrede kopiene.",
+      "workshop_run": "Kjører kommandoer i verkstedet ditt: et rom som består fra én forespørsel til den neste, med programvaren installert der. Det har ikke internett, ingen tilgang til filene dine bortsett fra de som er kopiert inn, og ingen tilgang til serveren eller hvelvet ditt. Ingenting fortsetter å kjøre når en kommando avsluttes. Den spør deg ikke først, siden ingenting den gjør kan forlate verkstedet.",
+      "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett, men bare nettstedene administratoren tillater: for å laste ned et prosjekt eller en fil, for eksempel. Den spør deg først, siden det som er i verkstedet da kan forlate det."
     }
   },
   "notFound": {

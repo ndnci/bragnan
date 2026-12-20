@@ -244,6 +244,7 @@
       "models": "Modellen",
       "permissions": "Machtigingen",
       "budgets": "Gebruik en budgetten",
+      "workshop": "Werkplaats",
       "memory": "Geheugen zoeken",
       "storage": "Opslag",
       "notifications": "Meldingen",
@@ -843,6 +844,14 @@
         "downloading": "Build-image wordt gedownload (ongeveer 1,2 GB)…",
         "ready": "De build-image is aanwezig op de server.",
         "failed": "De build-image kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
+      },
+      "workshop": {
+        "label": "Werkplaats",
+        "hint": "Elke persoon krijgt een ruimte waar zijn assistent software installeert en bewaart: tools, bibliotheken, projecten. De sandbox downloadt zijn image (ongeveer 300 MB); elke werkplaats kan tot 4 GB bevatten tenzij de server anders aangeeft. Uitgeschakeld wordt de image verwijderd; wat mensen hebben geïnstalleerd blijft behouden, zodat het bij heraan weer beschikbaar is.",
+        "missing": "De sandbox biedt geen werkplaats: hiervoor zijn gVisor en BRAGNAN_SANDBOX_WORKSHOP_IMAGE op de server nodig.",
+        "downloading": "De image van de werkplaats wordt gedownload (ongeveer 300 MB)…",
+        "ready": "De image van de werkplaats is op de server.",
+        "failed": "De image van de werkplaats kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
       "sites": {
         "title": "Sites die programma's mogen bereiken",
@@ -1461,7 +1470,8 @@
       "person": "Open de kaart",
       "file": "Open het bestand",
       "app": "Open de app",
-      "api": "Open de API's"
+      "api": "Open de API's",
+      "workshop": "Open de werkplaats"
     },
     "created": {
       "title": "Wat er is gemaakt",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, gebruikers en artikelen."
     }
   },
+  "workshop": {
+    "title": "Werkplaats",
+    "intro": "Een ruimte waar je assistent software installeert en bewaart voor de volgende keer: tools, bibliotheken, hele projecten. Vraag om iets dat een programma nodig heeft, en hij installeert het hier, met jouw toestemming.",
+    "unused": "Nog niets hier. Vraag bijvoorbeeld: “Installeer ffmpeg en zet deze video om in een MP3.”",
+    "apart": "Je werkplaats is apart van deze server, van je bestanden en van je kluis. Wat erin zit maakt geen deel uit van de back-ups van Bragnan: de lijst met wat is geïnstalleerd wel, zodat het opnieuw kan worden geïnstalleerd.",
+    "off": "De werkplaats is hier uitgeschakeld. Een beheerder kan deze inschakelen.",
+    "offAdmin": "De werkplaats is uitgeschakeld. Ingeschakeld krijgt elke persoon hier zijn eigen; er wordt niets op deze server zelf geïnstalleerd.",
+    "turnOn": "Open de instellingen van de code-sandbox",
+    "measuring": "Bezig met het meten van de benodigde ruimte…",
+    "space": "{used} gebruikt van {limit}",
+    "failed": "De laatste actie is niet gelukt",
+    "working": {
+      "uninstall": "Bezig met de-installeren…",
+      "snapshot": "Bezig met opslaan van de werkplaats…",
+      "restore": "Bezig met terugzetten van de werkplaats zoals hij was…",
+      "reinstall": "Bezig met opnieuw installeren van alles: dit kan enkele minuten duren…",
+      "reset": "Bezig met leegmaken van de werkplaats…"
+    },
+    "installed": "Geïnstalleerd",
+    "installedIntro": "Wat je assistent op je verzoek heeft geïnstalleerd, de nieuwste eerst.",
+    "nothing": "Geen software geïnstalleerd.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programma's)"
+    },
+    "uninstall": "De-installeren {name}",
+    "uninstallConfirm": "De-installeren {name}? Andere software in de werkplaats heeft het misschien nodig.",
+    "lost": "De software is er niet meer",
+    "lostHow": "Deze lijst komt uit de back-up van Bragnan, maar de werkplaats zelf is leeg: deze stond op een andere server of is verloren gegaan.",
+    "reinstall": "Alles opnieuw installeren",
+    "snapshots": "Opgeslagen kopieën",
+    "snapshotsIntro": "De werkplaats wordt opgeslagen voor elke installatie, en wanneer je erom vraagt. De laatste drie worden bewaard.",
+    "save": "Nu opslaan",
+    "noSnapshot": "Nog geen opgeslagen kopie.",
+    "before": "Vóór installatie van {names}",
+    "asked": "Op verzoek opgeslagen",
+    "packages": "{count, plural, =0 {niets geïnstalleerd} one {# stuk software} other {# stukken software}}",
+    "restore": "Terugzetten",
+    "restoreOf": "Zet de kopie van {when} terug",
+    "restoreConfirm": "Zet de werkplaats terug zoals hij was op {when}? Alles wat sindsdien is gedaan, is verloren.",
+    "reset": "Opnieuw beginnen",
+    "resetIntro": "Maakt de werkplaats leeg: de software, de bestanden die er zijn achtergelaten en de opgeslagen kopieën. Je bestanden in Bragnan worden niet aangeraakt.",
+    "resetConfirm": "De werkplaats leegmaken? Alles erin wordt definitief verwijderd, inclusief opgeslagen kopieën.",
+    "resetDo": "Maak de werkplaats leeg",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-servers",
     "intro": "Verbind tools van andere apps die het Model Context Protocol spreken. Je assistent kan ze gebruiken als de eigen tools, onder dezelfde machtigingen.",
@@ -7003,6 +7060,7 @@
       "vault": "Kluis en kaarten",
       "github": "GitHub",
       "code": "Code",
+      "workshop": "Werkplaats",
       "apps": "Apps schrijven",
       "general": "Algemeen",
       "installed": "Geïnstalleerde apps"
@@ -7097,7 +7155,12 @@
       "api_write": "Iets wijzigen via een API",
       "api_connect": "Een API voorstellen om aan te sluiten",
       "api_update": "Een aangesloten API wijzigen",
-      "api_remove": "Een aangesloten API verwijderen"
+      "api_remove": "Een aangesloten API verwijderen",
+      "workshop_files": "Bestanden van de workshop",
+      "workshop_install": "Software installeren in de workshop",
+      "workshop_manage": "De workshop beheren",
+      "workshop_run": "Werken in de workshop",
+      "workshop_run_online": "Werken in de workshop met internettoegang"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -7189,7 +7252,12 @@
       "api_write": "Maakt, wijzigt of verwijdert iets in een service die je hebt aangesloten.",
       "api_connect": "Bereidt de verbinding met een nieuwe service voor, zodat je deze kunt goedkeuren.",
       "api_update": "Hernoemt een verbinding, schakelt deze in of uit, of stelt een ander adres voor.",
-      "api_remove": "Vergeet een service die je hebt aangesloten."
+      "api_remove": "Vergeet een service die je hebt aangesloten.",
+      "workshop_files": "Kopieert bestanden tussen je Bestanden en je workshop.",
+      "workshop_install": "Installeert software in je workshop, waar het blijft.",
+      "workshop_manage": "Toont wat er in je workshop is geïnstalleerd, verwijdert, slaat het op of zet het terug.",
+      "workshop_run": "Voert opdrachten uit in je workshop, met de daar geïnstalleerde software, offline.",
+      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot 30 dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -7281,7 +7349,12 @@
       "api_write": "Maakt, wijzigt of verwijdert iets in een service die je hebt aangesloten. Het wordt geweigerd totdat je 'Laat het dingen wijzigen' voor die service inschakelt. Het vraagt je eerst, tenzij je hier anders beslist; verwijderen vraagt je elke keer. Wat daar wordt verwijderd, kan voorgoed verdwenen zijn. Jouw kluis voegt de sleutel zelf toe: de assistent ziet deze nooit.",
       "api_connect": "Schrijft het adres van een service op en hoe je je daarbij aanmeldt, en laat de beslissing aan je over in Mijn Bragnan, API's. Er wordt geen contact opgenomen en er wordt geen sleutel gebruikt voordat je goedkeurt. Je kiest zelf de sleutel; de assistent vraagt er nooit naar in het gesprek.",
       "api_update": "Hernoemt een verbinding, schakelt deze uit of weer in, of noteert wat de service kan doen. Een ander adres, een andere manier om aan te melden of het recht om dingen te wijzigen is slechts een voorstel: het wacht op je in Mijn Bragnan, API's.",
-      "api_remove": "Verwijdert de verbinding met een service, na je te hebben gevraagd. De sleutel blijft in jouw kluis en er wordt niets verwijderd bij de service zelf."
+      "api_remove": "Verwijdert de verbinding met een service, na je te hebben gevraagd. De sleutel blijft in jouw kluis en er wordt niets verwijderd bij de service zelf.",
+      "workshop_files": "Kopieert een van je bestanden naar je workshop, zodat de software eraan kan werken, slaat een resultaat uit de workshop op in je Bestanden, of toont wat er in de workshop staat. Je Bestanden worden nooit als geheel geopend voor de workshop: elk bestand wordt op naam gekopieerd, tot 512 MB. Het vraagt niet eerst.",
+      "workshop_install": "Installeert tools en bibliotheken van PyPI (Python), npm (Node.js) of conda-forge (programma's zoals ffmpeg of pandoc) in je workshop, waar ze blijven voor de volgende keer. Het vraagt je eerst, met de exacte namen: iedereen kan een pakket publiceren op deze plaatsen. Er wordt niets op de server zelf geïnstalleerd, niets wordt uitgevoerd als beheerder, en de installatie bereikt alleen die plaatsen. De workshop wordt van tevoren opgeslagen, zodat je terug kunt gaan.",
+      "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
+      "workshop_run": "Voert opdrachten uit in je workshop: een ruimte die blijft bestaan van de ene aanvraag naar de volgende, met de daar geïnstalleerde software. Het heeft geen internet, geen toegang tot je bestanden behalve de gekopieerde, en geen toegang tot de server of je kluis. Er blijft niets draaien zodra een opdracht eindigt. Het vraagt niet eerst, omdat niets wat het doet de workshop kan verlaten.",
+      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken, maar alleen de sites die de beheerder toestaat: om bijvoorbeeld een project of bestand te downloaden. Het vraagt je eerst, omdat wat er in de workshop staat het dan kan verlaten."
     }
   },
   "notFound": {
