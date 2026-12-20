@@ -25,6 +25,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { LOCAL_USES } from "@/lib/localModels";
 import { modelsFor, thinks } from "@/lib/modelUses";
 import { providerKind } from "@/lib/providers";
 import { useUi } from "@/lib/store";
@@ -32,6 +33,7 @@ import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { Uses } from "./localModels/Rating";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
 import { OptionCard } from "./OptionsSettings";
 import { ProfileSettings } from "./ProfileSettings";
@@ -249,6 +251,63 @@ function ServiceNotice({ entry, shared }: { entry: CatalogEntry; shared: boolean
   );
 }
 
+/** What the models installed on this server are for. */
+function InstalledUses({ provider: p }: { provider: Provider }) {
+  const uses = new Set(p.models.flatMap((m) => m.uses ?? []));
+  return (
+    <div className="mt-2">
+      <Uses uses={LOCAL_USES.filter((u) => uses.has(u))} />
+    </div>
+  );
+}
+
+/** The provider made of the models of this server (ADR-0087): they are managed on their own screen. */
+function ThisServer({
+  provider: p,
+  manage,
+  options,
+  patch,
+}: {
+  provider: Provider;
+  manage: boolean;
+  options: { value: string; label: string }[];
+  patch: (body: { default_model?: string; is_default?: boolean }) => void;
+}) {
+  const t = useTranslations("settings.models");
+  const tl = useTranslations("settings.localModels");
+  const openSettings = useUi((s) => s.openSettings);
+  if (!manage)
+    return (
+      <p className="m-0 mt-2 text-xs text-muted">
+        {[t("readOnly"), p.default_model].filter(Boolean).join(" · ")}
+      </p>
+    );
+  return (
+    <div className="mt-3 flex flex-col gap-3">
+      <p className="m-0 text-xs text-muted">{tl("providerHelp", { count: p.models.length })}</p>
+      {options.length > 0 && (
+        <Select
+          label={t("model")}
+          data={options}
+          value={p.default_model ?? null}
+          allowDeselect={false}
+          onChange={(v) => v && patch({ default_model: v })}
+        />
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="compact-sm" variant="light" onClick={() => openSettings("localModels")}>
+          {tl("manage")}
+        </Button>
+        {p.default_model && !p.is_default && (
+          <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+            {t("makeDefault")}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** The services of the list, by what they are; the families keep this order. */
 const GROUPS = ["lab", "gateway", "host", "studio", "own"] as const;
 
@@ -273,7 +332,8 @@ function ProviderCard({
   const isAdmin = me.data?.user.is_instance_admin ?? false;
   const [confirm, setConfirm] = useState(false);
   const [replacing, setReplacing] = useState(false);
-  const kind = providerKind(p, entry && [entry]);
+  const name = p.built_in ? tAll("settings.localModels.provider") : p.label;
+  const kind = p.built_in ? null : providerKind(p, entry && [entry]);
   // A service that only creates images, videos or sounds answers no message: it has no default.
   const answers = thinks(entry);
   const modelOptions = modelsFor(p, "chat").map((id) => {
@@ -285,10 +345,10 @@ function ProviderCard({
     update.mutate({ id: p.id, body }, { onError: (e) => notifyError(e, tAll) });
 
   return (
-    <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={p.label}>
+    <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={name}>
       <div className="flex flex-wrap items-center gap-2">
         <ProviderMark kind={p.kind} size={20} />
-        <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
+        <h4 className="m-0 text-[15px] font-semibold">{name}</h4>
         {kind && <span className="text-xs text-muted">{kind}</span>}
         {p.is_default && !hideDefault && (
           <InfoBadge info={t("defaultInfo")} variant="light" color="accent">
@@ -311,7 +371,7 @@ function ProviderCard({
             {t("local")}
           </InfoBadge>
         )}
-        {!p.managed && manage && (
+        {!p.managed && !p.built_in && manage && (
           <span className="ms-auto text-xs text-muted">
             {p.connection
               ? p.connection.account && t("subs.card.account", { email: p.connection.account })
@@ -326,9 +386,11 @@ function ProviderCard({
       {p.base_url && !p.managed && manage && (
         <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>
       )}
-      <CapabilityList entry={entry} />
+      {p.built_in ? <InstalledUses provider={p} /> : <CapabilityList entry={entry} />}
 
-      {p.managed ? (
+      {p.built_in ? (
+        <ThisServer provider={p} manage={manage && isAdmin} options={modelOptions} patch={patch} />
+      ) : p.managed ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="m-0 text-xs text-muted">
             {t("managed")} {!p.profile_models && p.default_model && `· ${p.default_model}`}
@@ -631,7 +693,7 @@ function AddProvider({
         data={GROUPS.map((group) => ({
           group: t(`groups.${group}`),
           items: catalog
-            .filter((c) => c.group === group)
+            .filter((c) => c.group === group && !c.built_in)
             .map((c) => ({
               value: c.kind,
               label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,

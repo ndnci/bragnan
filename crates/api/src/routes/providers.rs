@@ -34,6 +34,8 @@ pub struct CatalogEntryDto {
     pub key_url: Option<String>,
     /// Runs on your own infrastructure.
     pub local: bool,
+    /// Made of what is installed on this server (ADR-0087): nobody connects one by hand.
+    pub built_in: bool,
     /// Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
     /// models of many), `host` (runs open models), `studio` (only creates images, videos and
     /// sounds), `own` (your server) or `plan` (a subscription).
@@ -105,6 +107,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 default_base_url: c.default_base_url.map(Into::into),
                 key_url: c.key_url.map(Into::into),
                 local: c.local,
+                built_in: c.built_in,
                 group: c.group.as_str().into(),
                 notice: c.notice.map(Into::into),
                 capabilities: c.capabilities.into(),

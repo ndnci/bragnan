@@ -1,3 +1,4 @@
+// Sample text in French, on purpose. cspell:ignore serveur
 import { describe, expect, it } from "vitest";
 import { providerKind, providerName } from "./providers";
 
@@ -24,6 +25,12 @@ describe("providerName", () => {
     expect(providerName({ label: "OpenRouter (work)", kind: "openrouter" }, catalog)).toBe(
       "OpenRouter (work) (OpenRouter)",
     );
+  });
+
+  it("names the models of this server in the person's language, whatever their label", () => {
+    const p = { label: "This server", kind: "local_models" };
+    expect(providerName(p, catalog, "Ce serveur")).toBe("Ce serveur");
+    expect(providerName(p, undefined)).toBe("This server");
   });
 
   it("leaves out what the catalog adds in brackets", () => {

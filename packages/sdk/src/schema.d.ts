@@ -8890,6 +8890,8 @@ export interface components {
             week?: string | null;
         };
         CatalogEntryDto: {
+            /** @description Made of what is installed on this server (ADR-0087): nobody connects one by hand. */
+            built_in: boolean;
             capabilities: components["schemas"]["CapabilitiesDto"];
             /** @description Whether a custom base URL can be set. */
             custom_base_url: boolean;

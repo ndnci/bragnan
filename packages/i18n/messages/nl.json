@@ -277,7 +277,8 @@
       "signOn": "Eenmalige aanmelding",
       "chatApps": "Chat-apps en telefoons",
       "retention": "Limieten en retentie",
-      "network": "Netwerk en vertrouwen"
+      "network": "Netwerk en vertrouwen",
+      "localModels": "Lokale modellen"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Geheugenzoekopdracht gebruikt deze provider. Kies er eerst een andere voor in Geheugenzoekopdracht.",
           "private_address": "Het bevindt zich op een privéadres, dat alleen gedeelde providers kunnen bereiken.",
-          "managed": "Het wordt bij uw hosting geleverd en blijft gedeeld."
+          "managed": "Het wordt bij uw hosting geleverd en blijft gedeeld.",
+          "built_in": "Het bestaat uit de modellen van deze server: het blijft gedeeld."
         }
       },
       "defaultInfo": "Uw assistent gebruikt deze provider als er niets anders is gekozen.",
@@ -882,7 +884,219 @@
       "label": "Aanwijzer met licht",
       "help": "Bragnans eigen aanwijzer, met een zacht licht eromheen. Alleen op dit apparaat."
     },
-    "currentDeviceInfo": "Het apparaat dat je nu gebruikt."
+    "currentDeviceInfo": "Het apparaat dat je nu gebruikt.",
+    "localModels": {
+      "title": "Modellen op deze server",
+      "intro": "Ze draaien hier, op je eigen hardware: wat mensen aan ze schrijven, tonen of zeggen, verlaat deze server nooit, en er wordt niets in rekening gebracht.",
+      "provider": "Deze server",
+      "providerHelp": "{count, plural, one {Er draait # model op deze server. Niets dat ernaartoe wordt gestuurd, verlaat het.} other {Er draaien # modellen op deze server. Niets dat ernaartoe wordt gestuurd, verlaat ze.}}",
+      "manage": "Beheer de modellen",
+      "notInstalled": "Het onderdeel dat modellen uitvoert is niet geïnstalleerd: het neemt geen ruimte in totdat je erom vraagt. Zodra het er is, kies je wat je wilt downloaden uit {count, number} modellen, voor:",
+      "needs": "Het heeft 4 GB geheugen nodig voor kleine modellen, veel meer voor de capabele, en de schijfruimte die ze innemen. Een grafische kaart maakt ze veel sneller. De meeste mensen zijn beter af met een modelprovider en hebben dit allemaal niet nodig.",
+      "install": "Installeren",
+      "uninstall": "De-installeren",
+      "installByHand": "Voer op deze server dit commando uit in Bragnans map:",
+      "uninstallByHand": "Om het te de-installeren, voer je dit commando uit in de map van Bragnan. Voeg --delete-models toe om ook de modellen te verwijderen:",
+      "starting": "Het onderdeel dat de modellen uitvoert, reageert nog niet. Het wordt mogelijk gestart: dit kan een minuut of twee duren.",
+      "views": {
+        "installed": "Op deze server",
+        "catalog": "Catalogus",
+        "service": "Geheugen"
+      },
+      "machine": {
+        "memory": "Geheugen voor de modellen",
+        "cores": "Processorkernen",
+        "gpu": "Grafische kaart",
+        "noGpu": "Geen die hij kan gebruiken",
+        "disk": "Vrij op de schijf",
+        "unknown": "Onbekend"
+      },
+      "usesLabel": "Wat het doet",
+      "uses": {
+        "chat": {
+          "name": "Antwoorden",
+          "help": "Praat, schrijft, vat samen en werkt met de tools van de assistent."
+        },
+        "code": {
+          "name": "Code",
+          "help": "Antwoordt ook, voornamelijk getraind om code te schrijven en uit te leggen."
+        },
+        "vision": {
+          "name": "Ziet afbeeldingen",
+          "help": "Antwoordt over de foto’s, schermafbeeldingen en gescande pagina’s die je het geeft."
+        },
+        "image": {
+          "name": "Afbeeldingen",
+          "help": "Maakt afbeeldingen op basis van een beschrijving."
+        },
+        "video": {
+          "name": "Video's",
+          "help": "Maakt korte video's van een beschrijving of een afbeelding."
+        },
+        "music": {
+          "name": "Muziek",
+          "help": "Componeert muziek en liedjes."
+        },
+        "sound": {
+          "name": "Geluidseffecten",
+          "help": "Maakt geluiden en atmosferen."
+        },
+        "speech": {
+          "name": "Leest voor",
+          "help": "Zet tekst om in een stem."
+        },
+        "transcription": {
+          "name": "Begrijpt spraak",
+          "help": "Zet wat er wordt gezegd om in tekst."
+        },
+        "embedding": {
+          "name": "Geheugen zoeken",
+          "help": "Helpt het geheugen teksten te vinden op basis van hun betekenis."
+        }
+      },
+      "rating": {
+        "suited": "Draait goed op deze server.",
+        "limited": "Draait op deze server, langzaam of met weinig geheugen over.",
+        "cannot_run": "Kan niet draaien op deze server.",
+        "estimate": "Een schatting, op basis van de grootte van het model."
+      },
+      "reasons": {
+        "gpu_fits": "Het heeft ongeveer {needed} grafisch geheugen nodig, en de kaart heeft {available}.",
+        "memory_fits": "Het heeft ongeveer {needed} geheugen nodig, en {available} zijn beschikbaar voor de modellen.",
+        "gpu_shared": "Het heeft ongeveer {needed} nodig en de grafische kaart heeft {available}: de rest draait op de processor, langzamer.",
+        "memory_tight": "Het heeft ongeveer {needed} van het {available} geheugen nodig dat er is voor de modellen: er blijft weinig over voor lange gesprekken.",
+        "memory_low": "Het heeft ongeveer {needed} geheugen nodig, en er is slechts {available} beschikbaar voor de modellen.",
+        "cpu_slow": "Zonder grafische kaart duurt het minuten in plaats van seconden.",
+        "cpu_few": "{cores, plural, one {Met één processorkern is het traag.} other {Met slechts # processorkernen is het traag.}}",
+        "gpu_needed": "Het heeft een grafische kaart nodig met ongeveer {needed} geheugen, en deze heeft {available}.",
+        "gpu_none": "Het heeft een grafische kaart nodig, en deze server heeft geen die hij kan gebruiken.",
+        "disk_low": "Het heeft {needed} vrije ruimte op de schijf nodig, en er is {available}."
+      },
+      "facts": {
+        "params": "{params} parameters",
+        "license": "licentie {license}",
+        "context": "leest {tokens} tokens tegelijk"
+      },
+      "noncommercial": "Niet voor zakelijk gebruik",
+      "noncommercialInfo": "De licentie verbiedt commercieel gebruik. Lees die op de pagina van het model voordat je het op het werk gebruikt.",
+      "unfiltered": "Ongefilterd",
+      "unfilteredInfo": "Gepubliceerd zonder de training die een model schadelijke verzoeken laat weigeren. Denk na over wie deze server gebruikt voordat je het installeert.",
+      "heavy": "De benodigde engine wordt ermee gedownload: een paar gigabyte extra.",
+      "page": "Zijn pagina",
+      "pageOf": "De pagina van {name}",
+      "installed": "Geïnstalleerd",
+      "installedInfo": "Het staat op deze server. Gebruik het, stel het in of verwijder het in ‘Op deze server’.",
+      "download": "Downloaden",
+      "downloadName": "Download {name}",
+      "downloading": "Bezig met downloaden van {name}",
+      "waiting": "Wachten: modellen worden één voor één gedownload.",
+      "received": "{percent}%, {done} van {total} voor het huidige bestand",
+      "percent": "{percent}%",
+      "cancel": "Annuleren",
+      "tooLateToStop": "Het kan niet meer worden gestopt: wacht tot het klaar is en verwijder het dan.",
+      "failed": "Het is niet geïnstalleerd.",
+      "failedStopped": "De download is te vaak onderbroken.",
+      "dismiss": "Sluiten",
+      "retry": "Opnieuw proberen",
+      "catalog": {
+        "title": "Catalogus",
+        "intro": "{count, number} modellen, gratis te downloaden. Hun uitgevers bepalen waarvoor ze gebruikt mogen worden: lees de licentie.",
+        "search": "Zoeken",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Voor",
+        "anyUse": "Alles",
+        "sort": "Sorteren",
+        "sorts": {
+          "suggested": "Beste voor deze server",
+          "smallest": "Kleinste eerst",
+          "largest": "Grootste eerst",
+          "name": "Op naam"
+        },
+        "fits": "Alleen wat deze server kan draaien",
+        "fitsHelp": "Wanneer dit uit staat, worden de anderen ook vermeld, met wat er ontbreekt om ze te laten draaien.",
+        "found": "{count, plural, =0 {Geen model} one {# model} other {# modellen}}",
+        "none": "Niets komt overeen. Probeer een ander woord, of kijk wat deze server niet kan draaien.",
+        "more": "Meer tonen"
+      },
+      "byAddress": {
+        "open": "Toevoegen via adres",
+        "title": "Voeg een model toe via zijn adres",
+        "what": "Voor een model dat niet in de catalogus staat. Niemand heeft het gecontroleerd: of deze server het kan draaien, is pas bekend zodra het is gedownload.",
+        "label": "Adres op Hugging Face",
+        "help": "De pagina van het model, een van de bestanden, of eigenaar/model. Bestanden in GGUF-formaat werken het beste.",
+        "add": "Downloaden",
+        "asked": "De download is aangevraagd."
+      },
+      "mine": {
+        "title": "Op deze server",
+        "intro": "Ze nemen {size} in beslag op de schijf. Iedereen hier kan ze kiezen, in Modellen.",
+        "introEmpty": "Iedereen hier kan de modellen kiezen die jij installeert, in Modellen.",
+        "empty": "Nog geen model. Kies er een in de catalogus.",
+        "default": "Standaard",
+        "defaultInfo": "Het model waarmee “Deze server” antwoordt, voor mensen die geen van zijn modellen hebben gekozen.",
+        "makeDefault": "Maak het de standaard"
+      },
+      "remove": {
+        "open": "Verwijderen",
+        "title": "{name} verwijderen?",
+        "what": "Het wordt van deze server verwijderd, wat {size} vrijmaakt. Het kan opnieuw worden gedownload.",
+        "confirm": "Verwijderen",
+        "usedTitle": "Het wordt gebruikt",
+        "places": {
+          "profiles": "{count, plural, one {in # profiel} other {in # profielen}}",
+          "creations": "{count, plural, one {in # lijst van modellen die creëren} other {in # lijsten van modellen die creëren}}",
+          "voices": "{count, plural, one {voor de stem van # persoon} other {voor de stem van # mensen}}",
+          "choices": "{count, plural, one {door # persoon die het voor zijn berichten heeft gekozen} other {door # mensen die het voor hun berichten hebben gekozen}}"
+        },
+        "usedThen": "Als je het verwijdert, gaan ze verder met hun volgende model.",
+        "anyway": "Toch verwijderen",
+        "keptTitle": "Geheugen zoeken gebruikt het",
+        "kept": "Zonder dit model zou het geheugen niets meer op betekenis vinden. Kies eerst een ander model in Geheugen zoeken."
+      },
+      "advanced": {
+        "open": "Instellingen",
+        "title": "Instellingen van {name}",
+        "intro": "Laat een veld leeg om de server de beste waarde voor zijn hardware te laten bepalen: dat raden we aan.",
+        "automatic": "Automatisch (aanbevolen)",
+        "recommended": "Gebruik de aanbevolen waarden",
+        "fields": {
+          "context": {
+            "name": "Grootte van de context, in tokens",
+            "help": "Hoeveel van een gesprek het in één keer leest. Meer onthoudt verder terug en neemt meer geheugen in beslag. Van 512 tot 1.048.576."
+          },
+          "gpu_layers": {
+            "name": "Lagen op de grafische kaart",
+            "help": "Hoeveel van zijn lagen de kaart vasthoudt. Hoe meer er zijn, hoe sneller hij antwoordt en hoe meer grafisch geheugen het kost. 0 houdt het op de processor, 999 plaatst het allemaal op de kaart."
+          },
+          "threads": {
+            "name": "Processorthreads",
+            "help": "Met hoeveel threads het werkt. Meer dan het aantal kernen vertraagt het. Van 1 tot 256."
+          },
+          "parallel": {
+            "name": "Gelijktijdige verzoeken",
+            "help": "Hoeveel mensen het tegelijkertijd beantwoordt. Ze delen de context. Van 1 tot 16."
+          }
+        }
+      },
+      "service": {
+        "title": "Het geheugen delen",
+        "intro": "Een model wordt geladen wanneer iemand erom vraagt en verlaat later het geheugen.",
+        "fields": {
+          "loaded": {
+            "name": "Modellen tegelijk in het geheugen",
+            "help": "Als er een ander nodig is, vertrekt het model dat het langst niet is gebruikt. Twee modellen hebben geheugen nodig voor allebei. Aanbevolen: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minuten voordat een ongebruikt model vertrekt",
+            "help": "Langer antwoordt sneller na een pauze, korter maakt het geheugen sneller vrij. Aanbevolen: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Maximaal geheugen dat ze mogen vullen",
+            "help": "Daarboven verlaten modellen het geheugen. Aanbevolen: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Volgende",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 van je apps wachten al op beoordeling. Stuur de volgende zodra ze zijn beoordeeld.",
       "instance_daily_limit": "Deze instantie heeft in de afgelopen 24 uur 10 apps naar de catalogus verzonden, het maximum per dag. Probeer het later opnieuw.",
       "instance_pending_limit": "10 apps van deze instantie wachten al op beoordeling. Probeer het opnieuw zodra er enkele zijn beoordeeld.",
-      "by_host": "De service die deze Bragnan host, zorgt voor deze instelling."
+      "by_host": "De service die deze Bragnan host, zorgt voor deze instelling.",
+      "disk_low": "Er is niet genoeg vrije ruimte op de schijf van deze server.",
+      "memory_low": "Deze server heeft niet genoeg geheugen hiervoor.",
+      "gpu_needed": "Het heeft een grafische kaart nodig die deze server niet heeft."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3654,6 +3871,17 @@
         "missing": "De spraakdienst reageert, maar er ontbreekt een spraak-naar-tekstmodel of een stem. Installeer deze in Beheer <arrow></arrow> Spraakmodellen.",
         "unfit": "Deze server is te klein voor sommige geïnstalleerde modellen ({unfit}): spraak kan erg traag zijn. Kies een kleiner model.",
         "actionOff": "Spraakdienst installeren"
+      },
+      "local_models": {
+        "title": "Lokale modellen",
+        "ok": "{installed, plural, one {# model draait op deze server.} other {# modellen draaien op deze server.}}",
+        "empty": "Modellen kunnen op deze server draaien; er is nog geen geïnstalleerd.",
+        "off": "Er draait geen model op deze server; mensen gebruiken modelproviders.",
+        "unreachable": "De dienst die de modellen draait, reageert niet. Verzoeken gaan naar de volgende provider totdat hij weer reageert.",
+        "failed": "Sommige modellen zijn niet geïnstalleerd ({failed}). De reden staat in Beheer <arrow></arrow> Lokale modellen.",
+        "unfit": "Deze server is te klein voor sommige geïnstalleerde modellen ({unfit}). Kies kleinere.",
+        "action": "Open de lokale modellen",
+        "actionOff": "Bekijk wat hier kan draaien"
       }
     }
   },
@@ -5012,6 +5240,15 @@
         "name": "Spraakservice",
         "what": "Spraak naar tekst en stemmen op deze server: audio verlaat deze nooit.",
         "removing": "Mensen gebruiken dan de spraak van hun browser of een modelprovider. Geïnstalleerde spraakmodellen worden verwijderd."
+      },
+      "models": {
+        "name": "Lokale modellen (LocalAI)",
+        "what": "Draait modellen op deze server: tekst, afbeeldingen, video’s, muziek en spraak. Je kiest welke je downloadt.",
+        "needs": "Neemt ongeveer 1,5 GB schijfruimte in, enkele GB meer met een NVIDIA-kaart, en daarna het geheugen en de schijfruimte van de modellen die je kiest.",
+        "before": "Het neemt ongeveer 1,5 GB schijfruimte in vóór het eerste model, enkele GB meer met een NVIDIA-kaart, en {disk} is nu vrij. Kies daarna je modellen in Beheer, Lokale modellen.",
+        "removing": "Mensen gaan verder met hun volgende modelprovider. Hun keuzes komen terug als je het opnieuw installeert.",
+        "delete": "Verwijder ook de gedownloade modellen",
+        "deleteHelp": "Anders blijven ze op de schijf staan, klaar voor als je het opnieuw installeert."
       },
       "sandbox": {
         "name": "Code-sandbox",

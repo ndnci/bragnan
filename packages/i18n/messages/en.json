@@ -277,7 +277,8 @@
       "signOn": "Single sign-on",
       "chatApps": "Chat apps and phones",
       "retention": "Limits and retention",
-      "network": "Network and trust"
+      "network": "Network and trust",
+      "localModels": "Local models"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Memory search uses this provider. Choose another one for it in Memory search first.",
           "private_address": "It is on a private address, which only shared providers may reach.",
-          "managed": "It comes with your hosting and stays shared."
+          "managed": "It comes with your hosting and stays shared.",
+          "built_in": "It is made of the models of this server: it stays shared."
         }
       },
       "defaultInfo": "Your assistant uses this provider when nothing else was chosen.",
@@ -882,7 +884,219 @@
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
     },
-    "currentDeviceInfo": "The device you are using right now."
+    "currentDeviceInfo": "The device you are using right now.",
+    "localModels": {
+      "title": "Models on this server",
+      "intro": "They run here, on your own hardware: what people write, show or say to them never leaves this server, and nothing is billed.",
+      "provider": "This server",
+      "providerHelp": "{count, plural, one {# model runs on this server. Nothing sent to it leaves it.} other {# models run on this server. Nothing sent to them leaves it.}}",
+      "manage": "Manage the models",
+      "notInstalled": "The part that runs models is not installed: it takes no room until you ask for it. Once it is, you choose what to download among {count, number} models, for:",
+      "needs": "It needs 4 GB of memory for small models, much more for the capable ones, and the disk they take. A graphics card makes them far faster. Most people are better off with a model provider, and need none of this.",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "installByHand": "On this server, run this command in Bragnan’s folder:",
+      "uninstallByHand": "To uninstall it, run this command in Bragnan’s folder. Add --delete-models to delete the models too:",
+      "starting": "The part that runs the models does not answer yet. It may be starting: this can take a minute or two.",
+      "views": {
+        "installed": "On this server",
+        "catalog": "Catalog",
+        "service": "Memory"
+      },
+      "machine": {
+        "memory": "Memory for the models",
+        "cores": "Processor cores",
+        "gpu": "Graphics card",
+        "noGpu": "None it can use",
+        "disk": "Free on the disk",
+        "unknown": "Unknown"
+      },
+      "usesLabel": "What it does",
+      "uses": {
+        "chat": {
+          "name": "Answers",
+          "help": "Talks, writes, sums up and works with the assistant’s tools."
+        },
+        "code": {
+          "name": "Code",
+          "help": "Answers too, trained above all to write and explain code."
+        },
+        "vision": {
+          "name": "Sees images",
+          "help": "Answers about the photos, screenshots and scanned pages you give it."
+        },
+        "image": {
+          "name": "Images",
+          "help": "Draws images from a description."
+        },
+        "video": {
+          "name": "Videos",
+          "help": "Makes short videos from a description or an image."
+        },
+        "music": {
+          "name": "Music",
+          "help": "Composes music and songs."
+        },
+        "sound": {
+          "name": "Sound effects",
+          "help": "Makes noises and atmospheres."
+        },
+        "speech": {
+          "name": "Reads aloud",
+          "help": "Turns text into a voice."
+        },
+        "transcription": {
+          "name": "Understands speech",
+          "help": "Turns what is said into text."
+        },
+        "embedding": {
+          "name": "Memory search",
+          "help": "Helps memory find texts by their meaning."
+        }
+      },
+      "rating": {
+        "suited": "Runs well on this server.",
+        "limited": "Runs on this server, slowly or with little memory to spare.",
+        "cannot_run": "Cannot run on this server.",
+        "estimate": "An estimate, from the size of the model."
+      },
+      "reasons": {
+        "gpu_fits": "It needs about {needed} of graphics memory, and the card has {available}.",
+        "memory_fits": "It needs about {needed} of memory, and {available} are there for the models.",
+        "gpu_shared": "It needs about {needed} and the graphics card has {available}: the rest runs on the processor, more slowly.",
+        "memory_tight": "It needs about {needed} of the {available} of memory there for the models: little is left for long conversations.",
+        "memory_low": "It needs about {needed} of memory, and only {available} are there for the models.",
+        "cpu_slow": "Without a graphics card, it takes minutes rather than seconds.",
+        "cpu_few": "{cores, plural, one {With a single processor core, it is slow.} other {With only # processor cores, it is slow.}}",
+        "gpu_needed": "It needs a graphics card with about {needed} of memory, and this one has {available}.",
+        "gpu_none": "It needs a graphics card, and this server has none it can use.",
+        "disk_low": "It needs {needed} free on the disk, and {available} are."
+      },
+      "facts": {
+        "params": "{params} parameters",
+        "license": "license {license}",
+        "context": "reads {tokens} tokens at once"
+      },
+      "noncommercial": "Not for business",
+      "noncommercialInfo": "Its license forbids commercial use. Read it on the model’s page before using it at work.",
+      "unfiltered": "Unfiltered",
+      "unfilteredInfo": "Published without the training that makes a model refuse harmful requests. Think about who uses this server before installing it.",
+      "heavy": "The engine it needs is downloaded with it: a few gigabytes more.",
+      "page": "Its page",
+      "pageOf": "The page of {name}",
+      "installed": "Installed",
+      "installedInfo": "It is on this server. Use, set or remove it in “On this server”.",
+      "download": "Download",
+      "downloadName": "Download {name}",
+      "downloading": "Downloading {name}",
+      "waiting": "Waiting: models are downloaded one at a time.",
+      "received": "{percent}%, {done} of {total} for the current file",
+      "percent": "{percent}%",
+      "cancel": "Cancel",
+      "tooLateToStop": "It can no longer be stopped: wait for it to finish, then remove it.",
+      "failed": "It was not installed.",
+      "failedStopped": "The download was interrupted too many times.",
+      "dismiss": "Dismiss",
+      "retry": "Try again",
+      "catalog": {
+        "title": "Catalog",
+        "intro": "{count, number} models, free to download. Their publishers decide what they may be used for: read the license.",
+        "search": "Search",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "For",
+        "anyUse": "Anything",
+        "sort": "Order",
+        "sorts": {
+          "suggested": "Best for this server",
+          "smallest": "Smallest first",
+          "largest": "Largest first",
+          "name": "By name"
+        },
+        "fits": "Only what this server can run",
+        "fitsHelp": "When this is off, the others are listed too, with what is missing to run them.",
+        "found": "{count, plural, =0 {No model} one {# model} other {# models}}",
+        "none": "Nothing matches. Try another word, or look at what this server cannot run.",
+        "more": "Show more"
+      },
+      "byAddress": {
+        "open": "Add by address",
+        "title": "Add a model by its address",
+        "what": "For a model that is not in the catalog. Nobody checked it: whether this server can run it is only known once it is downloaded.",
+        "label": "Address on Hugging Face",
+        "help": "The model’s page, one of its files, or owner/model. Files in the GGUF format work best.",
+        "add": "Download",
+        "asked": "The download was asked for."
+      },
+      "mine": {
+        "title": "On this server",
+        "intro": "They take {size} on the disk. Everyone here can choose them, in Models.",
+        "introEmpty": "Everyone here can choose the models you install, in Models.",
+        "empty": "No model yet. Choose one in the catalog.",
+        "default": "Default",
+        "defaultInfo": "The model “This server” answers with, for people who did not choose one of its models.",
+        "makeDefault": "Make it the default"
+      },
+      "remove": {
+        "open": "Remove",
+        "title": "Remove {name}?",
+        "what": "It is deleted from this server, which frees {size}. It can be downloaded again.",
+        "confirm": "Remove",
+        "usedTitle": "It is used",
+        "places": {
+          "profiles": "{count, plural, one {in # profile} other {in # profiles}}",
+          "creations": "{count, plural, one {in # list of models that create} other {in # lists of models that create}}",
+          "voices": "{count, plural, one {for the voice of # person} other {for the voice of # people}}",
+          "choices": "{count, plural, one {by # person who chose it for their messages} other {by # people who chose it for their messages}}"
+        },
+        "usedThen": "If you remove it, they go on with their next model.",
+        "anyway": "Remove anyway",
+        "keptTitle": "Memory search uses it",
+        "kept": "Without it, memory would find nothing by meaning any more. Choose another model in Memory search first."
+      },
+      "advanced": {
+        "open": "Settings",
+        "title": "Settings of {name}",
+        "intro": "Leave a field empty to let the server work out the best value for its hardware: that is what we recommend.",
+        "automatic": "Automatic (recommended)",
+        "recommended": "Use the recommended values",
+        "fields": {
+          "context": {
+            "name": "Size of the context, in tokens",
+            "help": "How much of a conversation it reads at once. More remembers further back, and takes more memory. From 512 to 1,048,576."
+          },
+          "gpu_layers": {
+            "name": "Layers on the graphics card",
+            "help": "How many of its layers the card holds. The more there are, the faster it answers and the more graphics memory it takes. 0 keeps it on the processor, 999 puts it all on the card."
+          },
+          "threads": {
+            "name": "Processor threads",
+            "help": "How many it works with. More than the number of cores slows it down. From 1 to 256."
+          },
+          "parallel": {
+            "name": "Requests at once",
+            "help": "How many people it answers at the same time. They share its context. From 1 to 16."
+          }
+        }
+      },
+      "service": {
+        "title": "Sharing the memory",
+        "intro": "A model is loaded when somebody asks for it, and leaves the memory later.",
+        "fields": {
+          "loaded": {
+            "name": "Models in memory at once",
+            "help": "When another one is needed, the one that rested longest leaves. Two models need memory for both. Recommended: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minutes before an unused model leaves",
+            "help": "Longer answers faster after a pause, shorter frees the memory sooner. Recommended: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Most memory they may fill",
+            "help": "Above it, models leave the memory. Recommended: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Next",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 of your apps are already waiting for review. Send the next one once they are reviewed.",
       "instance_daily_limit": "This instance sent 10 apps to the catalog in the last 24 hours, the most a day. Try again later.",
       "instance_pending_limit": "10 apps from this instance are already waiting for review. Try again once some are reviewed.",
-      "by_host": "The service that hosts this Bragnan takes care of this setting."
+      "by_host": "The service that hosts this Bragnan takes care of this setting.",
+      "disk_low": "There is not enough free space on this server’s disk.",
+      "memory_low": "This server does not have enough memory for it.",
+      "gpu_needed": "It needs a graphics card that this server does not have."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3654,6 +3871,17 @@
         "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Administration <arrow></arrow> Voice models.",
         "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model.",
         "actionOff": "Install the voice service"
+      },
+      "local_models": {
+        "title": "Local models",
+        "ok": "{installed, plural, one {# model runs on this server.} other {# models run on this server.}}",
+        "empty": "Models can run on this server; none is installed yet.",
+        "off": "No model runs on this server; people use model providers.",
+        "unreachable": "The service that runs the models does not answer. Requests go to the next provider until it does.",
+        "failed": "Some models were not installed ({failed}). Their reason is in Administration <arrow></arrow> Local models.",
+        "unfit": "This server is too small for some installed models ({unfit}). Choose smaller ones.",
+        "action": "Open the local models",
+        "actionOff": "See what can run here"
       }
     }
   },
@@ -5002,7 +5230,7 @@
       "running": "Running",
       "stopped": "Stopped",
       "install": "Install",
-      "remove": "Remove",
+      "remove": "Uninstall",
       "antivirus": {
         "name": "Antivirus (ClamAV)",
         "what": "Checks every file that is added for known malware.",
@@ -5012,6 +5240,15 @@
         "name": "Voice service",
         "what": "Speech to text and voices on this server: audio never leaves it.",
         "removing": "People will use their browser’s speech or a model provider instead. Installed voice models are removed."
+      },
+      "models": {
+        "name": "Local models (LocalAI)",
+        "what": "Runs models on this server: text, images, videos, music and speech. You choose which ones to download.",
+        "needs": "Takes about 1.5 GB of disk, several more with an NVIDIA card, then the memory and the disk of the models you choose.",
+        "before": "It takes about 1.5 GB of disk before the first model, several more with an NVIDIA card, and {disk} are free now. Then choose your models in Administration, Local models.",
+        "removing": "People go on with their next model provider. Their choices come back if you install it again.",
+        "delete": "Delete the downloaded models too",
+        "deleteHelp": "Otherwise they stay on the disk, ready if you install it again."
       },
       "sandbox": {
         "name": "Code sandbox",
@@ -5070,7 +5307,7 @@
       "update": "Update to {version}",
       "backup": "Back up now",
       "install": "Install: {part}",
-      "uninstall": "Remove: {part}",
+      "uninstall": "Uninstall: {part}",
       "signInAgain": "Sign out and in again first: this acts on the whole server.",
       "password": "Your password",
       "passwordWhy": "This acts on the whole server.",

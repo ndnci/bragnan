@@ -29118,10 +29118,15 @@
           "requires_key",
           "custom_base_url",
           "local",
+          "built_in",
           "group",
           "capabilities"
         ],
         "properties": {
+          "built_in": {
+            "type": "boolean",
+            "description": "Made of what is installed on this server (ADR-0087): nobody connects one by hand."
+          },
           "capabilities": {
             "$ref": "#/components/schemas/CapabilitiesDto"
           },

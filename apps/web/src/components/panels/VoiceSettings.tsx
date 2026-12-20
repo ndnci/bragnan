@@ -90,7 +90,10 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const voiceProviders = useMemo(() => {
     const caps = new Map((catalog.data ?? []).map((c) => [c.kind, c.capabilities]));
     return (providers.data ?? []).filter(
-      (p) => p.enabled && (caps.get(p.kind)?.transcription || caps.get(p.kind)?.speech),
+      (p) =>
+        p.enabled &&
+        (caps.get(p.kind)?.transcription || caps.get(p.kind)?.speech) &&
+        (!p.built_in || p.models.some((m) => m.uses?.some((u) => u === "transcription" || u === "speech"))),
     );
   }, [catalog.data, providers.data]);
 

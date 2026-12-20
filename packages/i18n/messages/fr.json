@@ -277,7 +277,8 @@
       "signOn": "Connexion unique (SSO)",
       "chatApps": "Messageries et téléphones",
       "retention": "Limites et conservation",
-      "network": "Réseau et confiance"
+      "network": "Réseau et confiance",
+      "localModels": "Modèles locaux"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "La recherche dans la mémoire utilise ce fournisseur. Choisissez-en d’abord un autre dans l’onglet Recherche dans la mémoire.",
           "private_address": "Il est sur une adresse privée, que seuls les fournisseurs partagés peuvent joindre.",
-          "managed": "Il est fourni avec votre hébergement et reste partagé."
+          "managed": "Il est fourni avec votre hébergement et reste partagé.",
+          "built_in": "Il est constitué des modèles de ce serveur : il reste partagé."
         }
       },
       "defaultInfo": "Votre assistant utilise ce fournisseur quand rien d’autre n’a été choisi.",
@@ -882,7 +884,219 @@
       "label": "Curseur lumineux",
       "help": "Le curseur de Bragnan, entouré d’une lumière douce. Sur cet appareil seulement."
     },
-    "currentDeviceInfo": "L’appareil que vous utilisez en ce moment."
+    "currentDeviceInfo": "L’appareil que vous utilisez en ce moment.",
+    "localModels": {
+      "title": "Modèles sur ce serveur",
+      "intro": "Ils tournent ici, sur votre propre matériel : ce que les gens leur écrivent, leur montrent ou leur disent ne quitte jamais ce serveur, et rien n’est facturé.",
+      "provider": "Ce serveur",
+      "providerHelp": "{count, plural, one {# modèle tourne sur ce serveur. Rien de ce qui lui est envoyé ne le quitte.} other {# modèles tournent sur ce serveur. Rien de ce qui leur est envoyé ne les quitte.}}",
+      "manage": "Gérer les modèles",
+      "notInstalled": "La partie qui exécute les modèles n’est pas installée : elle ne prend pas de place tant que vous ne le demandez pas. Une fois installée, vous choisissez quoi télécharger parmi {count, number} modèles, pour :",
+      "needs": "Il faut 4 Go de mémoire pour les petits modèles, bien plus pour les plus performants, et l’espace disque qu’ils occupent. Une carte graphique les rend bien plus rapides. Pour la plupart des gens, un fournisseur de modèles convient mieux, et rien de tout cela n’est nécessaire.",
+      "install": "Installer",
+      "uninstall": "Désinstaller",
+      "installByHand": "Sur ce serveur, exécutez cette commande dans le dossier de Bragnan :",
+      "uninstallByHand": "Pour la désinstaller, exécutez cette commande dans le dossier de Bragnan. Ajoutez --delete-models pour supprimer aussi les modèles :",
+      "starting": "La partie qui exécute les modèles ne répond pas encore. Elle est peut-être en train de démarrer : cela peut prendre une minute ou deux.",
+      "views": {
+        "installed": "Sur ce serveur",
+        "catalog": "Catalogue",
+        "service": "Mémoire"
+      },
+      "machine": {
+        "memory": "Mémoire pour les modèles",
+        "cores": "Cœurs du processeur",
+        "gpu": "Carte graphique",
+        "noGpu": "Aucune utilisable",
+        "disk": "Espace libre sur le disque",
+        "unknown": "Inconnu"
+      },
+      "usesLabel": "Ce qu’il fait",
+      "uses": {
+        "chat": {
+          "name": "Réponses",
+          "help": "Parle, écrit, résume et travaille avec les outils de l’assistant."
+        },
+        "code": {
+          "name": "Code",
+          "help": "Répond aussi, entraîné surtout à écrire et expliquer du code."
+        },
+        "vision": {
+          "name": "Voit les images",
+          "help": "Répond à propos des photos, captures d’écran et pages scannées que vous lui donnez."
+        },
+        "image": {
+          "name": "Images",
+          "help": "Dessine des images à partir d’une description."
+        },
+        "video": {
+          "name": "Vidéos",
+          "help": "Crée de courtes vidéos à partir d’une description ou d’une image."
+        },
+        "music": {
+          "name": "Musique",
+          "help": "Compose de la musique et des chansons."
+        },
+        "sound": {
+          "name": "Effets sonores",
+          "help": "Produit des bruits et des ambiances."
+        },
+        "speech": {
+          "name": "Lit à voix haute",
+          "help": "Transforme le texte en voix."
+        },
+        "transcription": {
+          "name": "Comprend la parole",
+          "help": "Transforme ce qui est dit en texte."
+        },
+        "embedding": {
+          "name": "Recherche dans la mémoire",
+          "help": "Aide la mémoire à trouver des textes par leur sens."
+        }
+      },
+      "rating": {
+        "suited": "Fonctionne bien sur ce serveur.",
+        "limited": "Fonctionne sur ce serveur, lentement ou avec peu de mémoire disponible.",
+        "cannot_run": "Ne peut pas fonctionner sur ce serveur.",
+        "estimate": "Une estimation, basée sur la taille du modèle."
+      },
+      "reasons": {
+        "gpu_fits": "Il nécessite environ {needed} de mémoire graphique, et la carte en a {available}.",
+        "memory_fits": "Il nécessite environ {needed} de mémoire, et {available} sont disponibles pour les modèles.",
+        "gpu_shared": "Il faut environ {needed} et la carte graphique en a {available} : le reste tourne sur le processeur, plus lentement.",
+        "memory_tight": "Il faut environ {needed} des {available} de mémoire disponibles pour les modèles : il en reste peu pour les longues conversations.",
+        "memory_low": "Il faut environ {needed} de mémoire, et seulement {available} sont disponibles pour les modèles.",
+        "cpu_slow": "Sans carte graphique, cela prend des minutes plutôt que des secondes.",
+        "cpu_few": "{cores, plural, one {Avec un seul cœur de processeur, c’est lent.} other {Avec seulement # cœurs de processeur, c’est lent.}}",
+        "gpu_needed": "Il faut une carte graphique avec environ {needed} de mémoire, et celle-ci en a {available}.",
+        "gpu_none": "Il faut une carte graphique, et ce serveur n’en a aucune qu’il puisse utiliser.",
+        "disk_low": "Il faut {needed} d’espace libre sur le disque, et {available} sont disponibles."
+      },
+      "facts": {
+        "params": "{params} paramètres",
+        "license": "licence {license}",
+        "context": "lit {tokens} jetons à la fois"
+      },
+      "noncommercial": "Pas pour un usage commercial",
+      "noncommercialInfo": "Sa licence interdit l’utilisation commerciale. Lisez-la sur la page du modèle avant de l’utiliser au travail.",
+      "unfiltered": "Non filtré",
+      "unfilteredInfo": "Publié sans l’entraînement qui fait qu’un modèle refuse les demandes nuisibles. Réfléchissez à qui utilise ce serveur avant de l’installer.",
+      "heavy": "Le moteur dont il a besoin est téléchargé avec lui : quelques gigaoctets de plus.",
+      "page": "Sa page",
+      "pageOf": "La page de {name}",
+      "installed": "Installé",
+      "installedInfo": "Il est sur ce serveur. Utilisez-le, configurez-le ou supprimez-le dans « Sur ce serveur ».",
+      "download": "Télécharger",
+      "downloadName": "Télécharger {name}",
+      "downloading": "Téléchargement de {name}",
+      "waiting": "En attente : les modèles sont téléchargés un par un.",
+      "received": "{percent}%, {done} sur {total} pour le fichier actuel",
+      "percent": "{percent}%",
+      "cancel": "Annuler",
+      "tooLateToStop": "Il ne peut plus être arrêté : attendez qu’il se termine, puis supprimez-le.",
+      "failed": "Il n’a pas été installé.",
+      "failedStopped": "Le téléchargement a été interrompu trop de fois.",
+      "dismiss": "Ignorer",
+      "retry": "Réessayer",
+      "catalog": {
+        "title": "Catalogue",
+        "intro": "{count, number} modèles, gratuits à télécharger. Leurs éditeurs décident de l’usage permis : lisez la licence.",
+        "search": "Rechercher",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Pour",
+        "anyUse": "Tout",
+        "sort": "Ordre",
+        "sorts": {
+          "suggested": "Meilleur pour ce serveur",
+          "smallest": "Du plus petit au plus grand",
+          "largest": "Du plus grand au plus petit",
+          "name": "Par nom"
+        },
+        "fits": "Seulement ce que ce serveur peut exécuter",
+        "fitsHelp": "Quand c’est désactivé, les autres sont listés aussi, avec ce qui manque pour les exécuter.",
+        "found": "{count, plural, =0 {Aucun modèle} one {# modèle} other {# modèles}}",
+        "none": "Rien ne correspond. Essayez un autre mot, ou regardez ce que ce serveur ne peut pas exécuter.",
+        "more": "Afficher plus"
+      },
+      "byAddress": {
+        "open": "Ajouter par adresse",
+        "title": "Ajouter un modèle par son adresse",
+        "what": "Pour un modèle qui n’est pas dans le catalogue. Personne ne l’a vérifié : on ne sait si ce serveur peut l’exécuter qu’une fois téléchargé.",
+        "label": "Adresse sur Hugging Face",
+        "help": "La page du modèle, l’un de ses fichiers, ou propriétaire/modèle. Les fichiers au format GGUF fonctionnent le mieux.",
+        "add": "Télécharger",
+        "asked": "Le téléchargement a été demandé."
+      },
+      "mine": {
+        "title": "Sur ce serveur",
+        "intro": "Ils occupent {size} sur le disque. Tout le monde ici peut les choisir, dans Modèles.",
+        "introEmpty": "Tout le monde ici peut choisir les modèles que vous installez, dans Modèles.",
+        "empty": "Pas encore de modèle. Choisissez-en un dans le catalogue.",
+        "default": "Par défaut",
+        "defaultInfo": "Le modèle avec lequel « Ce serveur » répond, pour les personnes qui n’ont pas choisi l’un de ses modèles.",
+        "makeDefault": "Utiliser par défaut"
+      },
+      "remove": {
+        "open": "Supprimer",
+        "title": "Supprimer {name} ?",
+        "what": "Il est supprimé de ce serveur, ce qui libère {size}. Il peut être téléchargé à nouveau.",
+        "confirm": "Supprimer",
+        "usedTitle": "Il est utilisé",
+        "places": {
+          "profiles": "{count, plural, one {dans # profil} other {dans # profils}}",
+          "creations": "{count, plural, one {dans # liste de modèles qui créent} other {dans # listes de modèles qui créent}}",
+          "voices": "{count, plural, one {pour la voix de # personne} other {pour la voix de # personnes}}",
+          "choices": "{count, plural, one {par # personne qui l’a choisi pour ses messages} other {par # personnes qui l’ont choisi pour leurs messages}}"
+        },
+        "usedThen": "Si vous le supprimez, elles continuent avec leur modèle suivant.",
+        "anyway": "Supprimer quand même",
+        "keptTitle": "La recherche dans la mémoire l’utilise",
+        "kept": "Sans lui, la mémoire ne trouverait plus rien par le sens. Choisissez d’abord un autre modèle dans Recherche dans la mémoire."
+      },
+      "advanced": {
+        "open": "Paramètres",
+        "title": "Paramètres de {name}",
+        "intro": "Laissez un champ vide pour laisser le serveur déterminer la meilleure valeur pour son matériel : c’est ce que nous recommandons.",
+        "automatic": "Automatique (recommandé)",
+        "recommended": "Utiliser les valeurs recommandées",
+        "fields": {
+          "context": {
+            "name": "Taille du contexte, en jetons",
+            "help": "Quelle partie d’une conversation il lit à la fois. Plus il y en a, plus il se souvient loin, et plus il prend de mémoire. De 512 à 1 048 576."
+          },
+          "gpu_layers": {
+            "name": "Couches sur la carte graphique",
+            "help": "Combien de ses couches la carte conserve. Plus il y en a, plus la réponse est rapide et plus la mémoire graphique est utilisée. 0 le maintient sur le processeur, 999 le place entièrement sur la carte."
+          },
+          "threads": {
+            "name": "Fils d’exécution du processeur",
+            "help": "Combien il en utilise. En mettre plus que le nombre de cœurs le ralentit. De 1 à 256."
+          },
+          "parallel": {
+            "name": "Demandes à la fois",
+            "help": "À combien de personnes il répond en même temps. Elles partagent son contexte. De 1 à 16."
+          }
+        }
+      },
+      "service": {
+        "title": "Partage de la mémoire",
+        "intro": "Un modèle est chargé quand quelqu’un le demande, et quitte la mémoire plus tard.",
+        "fields": {
+          "loaded": {
+            "name": "Modèles en mémoire à la fois",
+            "help": "Quand il en faut un autre, celui qui n’a pas servi depuis le plus longtemps part. Deux modèles demandent de la mémoire pour les deux. Recommandé : {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minutes avant qu’un modèle inutilisé quitte la mémoire",
+            "help": "Une durée plus longue répond plus vite après une pause, une plus courte libère la mémoire plus tôt. Recommandé : {recommended}."
+          },
+          "memory_percent": {
+            "name": "Mémoire maximale qu’ils peuvent remplir",
+            "help": "Au-dessus, les modèles quittent la mémoire. Recommandé : {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Suivant",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 de vos apps attendent déjà d’être relues. Envoyez la suivante une fois qu’elles le sont.",
       "instance_daily_limit": "Cette instance a envoyé 10 apps au catalogue ces dernières 24 heures, le maximum par jour. Réessayez plus tard.",
       "instance_pending_limit": "10 apps de cette instance attendent déjà d’être relues. Réessayez quand certaines le seront.",
-      "by_host": "Le service qui héberge ce Bragnan s’occupe de ce réglage."
+      "by_host": "Le service qui héberge ce Bragnan s’occupe de ce réglage.",
+      "disk_low": "Il n’y a pas assez d’espace libre sur le disque de ce serveur.",
+      "memory_low": "Ce serveur n’a pas assez de mémoire pour cela.",
+      "gpu_needed": "Cela nécessite une carte graphique que ce serveur n’a pas."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -3654,6 +3871,17 @@
         "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Administration <arrow></arrow> Modèles vocaux.",
         "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit.",
         "actionOff": "Installer le service vocal"
+      },
+      "local_models": {
+        "title": "Modèles locaux",
+        "ok": "{installed, plural, one {# modèle fonctionne sur ce serveur.} other {# modèles fonctionnent sur ce serveur.}}",
+        "empty": "Des modèles peuvent tourner sur ce serveur ; aucun n’est encore installé.",
+        "off": "Aucun modèle ne tourne sur ce serveur ; les utilisateurs utilisent des fournisseurs de modèles.",
+        "unreachable": "Le service qui exécute les modèles ne répond pas. Les requêtes vont au fournisseur suivant jusqu’à ce qu’il réponde.",
+        "failed": "Certains modèles n’ont pas été installés ({failed}). Leur raison se trouve dans Administration <arrow></arrow> Modèles locaux.",
+        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}). Choisissez des modèles plus petits.",
+        "action": "Ouvrir les modèles locaux",
+        "actionOff": "Voir ce qui peut tourner ici"
       }
     }
   },
@@ -5002,7 +5230,7 @@
       "running": "En marche",
       "stopped": "Arrêté",
       "install": "Installer",
-      "remove": "Retirer",
+      "remove": "Désinstaller",
       "antivirus": {
         "name": "Antivirus (ClamAV)",
         "what": "Analyse chaque fichier ajouté à la recherche de logiciels malveillants connus.",
@@ -5012,6 +5240,15 @@
         "name": "Service vocal",
         "what": "Reconnaissance vocale et voix sur ce serveur : l’audio ne le quitte jamais.",
         "removing": "Chacun utilisera à la place la voix de son navigateur ou un fournisseur de modèles. Les modèles vocaux installés sont supprimés."
+      },
+      "models": {
+        "name": "Modèles locaux (LocalAI)",
+        "what": "Exécute des modèles sur ce serveur : texte, images, vidéos, musique et parole. Vous choisissez lesquels télécharger.",
+        "needs": "Prend environ 1,5 Go de disque, plusieurs de plus avec une carte NVIDIA, puis la mémoire et le disque des modèles que vous choisissez.",
+        "before": "Il prend environ 1,5 Go de disque avant le premier modèle, plusieurs de plus avec une carte NVIDIA, et {disk} sont libres maintenant. Choisissez ensuite vos modèles dans Administration, Modèles locaux.",
+        "removing": "Les utilisateurs continuent avec leur prochain fournisseur de modèles. Leurs choix reviennent si vous le réinstallez.",
+        "delete": "Supprimer aussi les modèles téléchargés",
+        "deleteHelp": "Sinon, ils restent sur le disque, prêts si vous le réinstallez."
       },
       "sandbox": {
         "name": "Bac à sable de code",
@@ -5070,7 +5307,7 @@
       "update": "Mettre à jour vers {version}",
       "backup": "Sauvegarder maintenant",
       "install": "Installer : {part}",
-      "uninstall": "Retirer : {part}",
+      "uninstall": "Désinstaller : {part}",
       "signInAgain": "Déconnectez-vous puis reconnectez-vous d’abord : cela agit sur tout le serveur.",
       "password": "Votre mot de passe",
       "passwordWhy": "Cela agit sur tout le serveur.",

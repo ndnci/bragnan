@@ -277,7 +277,8 @@
       "signOn": "Tək giriş",
       "chatApps": "Söhbət tətbiqləri və telefonlar",
       "retention": "Limitlər və saxlama",
-      "network": "Şəbəkə və etibar"
+      "network": "Şəbəkə və etibar",
+      "localModels": "Yerli modellər"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "Yaddaş axtarışı bu provayderdən istifadə edir. Əvvəlcə Yaddaş axtarışında bunun üçün başqa bir provayder seçin.",
           "private_address": "Bu, yalnız paylaşılan provayderlərin çata biləcəyi özəl ünvandadır.",
-          "managed": "Bu, hostinqinizlə gəlir və paylaşılan olaraq qalır."
+          "managed": "Bu, hostinqinizlə gəlir və paylaşılan olaraq qalır.",
+          "built_in": "Bu serverin modellərindən hazırlanıb: paylaşılmış olaraq qalır."
         }
       },
       "defaultInfo": "Köməkçiniz başqa bir şey seçilmədikdə bu provayderdən istifadə edir.",
@@ -882,7 +884,219 @@
       "label": "İşıqlı göstərici",
       "help": "Bragnanın öz göstəricisi, ətrafında yumşaq işıqla. Yalnız bu cihazda."
     },
-    "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz."
+    "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
+    "localModels": {
+      "title": "Bu serverdəki modellər",
+      "intro": "Onlar burada, öz avadanlığınızda işləyir: insanların onlara yazdıqları, göstərdikləri və ya söylədikləri heç vaxt bu serveri tərk etmir və heç nə üçün pul ödənilmir.",
+      "provider": "Bu server",
+      "providerHelp": "{count, plural, one {# model bu serverdə işləyir. Ona göndərilən heç nə onu tərk etmir.} other {# model bu serverdə işləyir. Onlara göndərilən heç nə onları tərk etmir.}}",
+      "manage": "Modelləri idarə et",
+      "notInstalled": "Modelləri işlədən hissə quraşdırılmayıb: siz istəyənə qədər yer tutmur. Quraşdırıldıqdan sonra {count, number} model arasından nəyi endirəcəyinizi seçirsiniz, bunlar üçün:",
+      "needs": "Kiçik modellər üçün 4 GB yaddaş, güclü olanlar üçün daha çox, üstəlik onların tutduğu disk yeri lazımdır. Qrafik kart onları xeyli sürətləndirir. Əksər insanlar üçün model provayderi daha uyğundur və bunların heç biri lazım deyil.",
+      "install": "Quraşdır",
+      "uninstall": "Sil",
+      "installByHand": "Bu serverdə, Bragnan qovluğunda bu əmri işə salın:",
+      "uninstallByHand": "Onu silmək üçün Bragnan qovluğunda bu əmri işə salın. Modelləri də silmək üçün --delete-models əlavə edin:",
+      "starting": "Modelləri işlədən hissə hələ cavab vermir. O, işə düşür: bu, bir-iki dəqiqə çəkə bilər.",
+      "views": {
+        "installed": "Bu serverdə",
+        "catalog": "Kataloq",
+        "service": "Yaddaş"
+      },
+      "machine": {
+        "memory": "Modellər üçün yaddaş",
+        "cores": "Prosessor nüvələri",
+        "gpu": "Qrafik kartı",
+        "noGpu": "İstifadə edə biləcəyi yoxdur",
+        "disk": "Diskdə boş yer",
+        "unknown": "Naməlum"
+      },
+      "usesLabel": "Nə edir",
+      "uses": {
+        "chat": {
+          "name": "Cavablar",
+          "help": "Danışır, yazır, xülasə edir və köməkçinin alətləri ilə işləyir."
+        },
+        "code": {
+          "name": "Kod",
+          "help": "Həmçinin cavab verir, əsasən kod yazmaq və izah etmək üçün təlim keçib."
+        },
+        "vision": {
+          "name": "Şəkilləri görür",
+          "help": "Ona verdiyiniz fotoşəkillər, ekran görüntüləri və skan edilmiş səhifələr haqqında cavab verir."
+        },
+        "image": {
+          "name": "Şəkillər",
+          "help": "Təsvirdən şəkillər çəkir."
+        },
+        "video": {
+          "name": "Videolar",
+          "help": "Təsvirdən və ya şəkildən qısa videolar hazırlayır."
+        },
+        "music": {
+          "name": "Musiqi",
+          "help": "Musiqi və mahnılar bəstələyir."
+        },
+        "sound": {
+          "name": "Səs effektləri",
+          "help": "Səslər və atmosferlər yaradır."
+        },
+        "speech": {
+          "name": "Ucadan oxuyur",
+          "help": "Mətni səsə çevirir."
+        },
+        "transcription": {
+          "name": "Nitqi başa düşür",
+          "help": "Deyilənləri mətnə çevirir."
+        },
+        "embedding": {
+          "name": "Yaddaş axtarışı",
+          "help": "Yaddaşa mətnləri mənalarına görə tapmağa kömək edir."
+        }
+      },
+      "rating": {
+        "suited": "Bu serverdə yaxşı işləyir.",
+        "limited": "Bu serverdə işləyir, lakin yavaş və ya az yaddaşla.",
+        "cannot_run": "Bu serverdə işləyə bilməz.",
+        "estimate": "Modelin ölçüsünə əsaslanan təxmin."
+      },
+      "reasons": {
+        "gpu_fits": "Təxminən {needed} qrafik yaddaşı tələb edir, kartda isə {available} var.",
+        "memory_fits": "Təxminən {needed} yaddaş tələb edir, modellər üçün {available} mövcuddur.",
+        "gpu_shared": "Təxminən {needed} lazımdır və qrafik kartda {available} var: qalanı prosessorda işləyir, daha yavaş.",
+        "memory_tight": "Modellər üçün mövcud olan {available} yaddaşın təxminən {needed}-i lazımdır: uzun söhbətlər üçün az qalır.",
+        "memory_low": "Təxminən {needed} yaddaş lazımdır və modellər üçün yalnız {available} var.",
+        "cpu_slow": "Qrafik kart olmadan, saniyələr əvəzinə dəqiqələr çəkir.",
+        "cpu_few": "{cores, plural, one {Bir prosessor nüvəsi ilə yavaşdır.} other {Yalnız # prosessor nüvəsi ilə yavaşdır.}}",
+        "gpu_needed": "Təxminən {needed} yaddaşa malik qrafik kart lazımdır və bu kartda {available} var.",
+        "gpu_none": "Qrafik kart lazımdır və bu serverdə istifadə edilə bilən heç biri yoxdur.",
+        "disk_low": "Diskdə {needed} boş yer lazımdır və {available} var."
+      },
+      "facts": {
+        "params": "{params} parametr",
+        "license": "lisenziya {license}",
+        "context": "bir dəfədə {tokens} token oxuyur"
+      },
+      "noncommercial": "Biznes üçün deyil",
+      "noncommercialInfo": "Onun lisenziyası kommersiya istifadəsini qadağan edir. İşdə istifadə etməzdən əvvəl modelin səhifəsində oxuyun.",
+      "unfiltered": "Filtrlənməmiş",
+      "unfilteredInfo": "Modelin zərərli sorğuları rədd etməsini təmin edən təlim olmadan dərc edilmişdir. Quraşdırmadan əvvəl bu serverdən kimin istifadə etdiyini düşünün.",
+      "heavy": "Ehtiyac duyduğu mühərrik onunla birlikdə endirilir: bir neçə giqabayt da əlavə olunur.",
+      "page": "Onun səhifəsi",
+      "pageOf": "{name} səhifəsi",
+      "installed": "Quraşdırılıb",
+      "installedInfo": "Bu serverdədir. “Bu serverdə” bölməsində istifadə edin, təyin edin və ya silin.",
+      "download": "Yüklə",
+      "downloadName": "{name} yüklə",
+      "downloading": "{name} yüklənir",
+      "waiting": "Gözləyir: modellər bir-bir yüklənir.",
+      "received": "{percent}%, cari fayl üçün {done} / {total}",
+      "percent": "{percent}%",
+      "cancel": "Ləğv et",
+      "tooLateToStop": "Artıq dayandırıla bilməz: bitməsini gözləyin, sonra silin.",
+      "failed": "Quraşdırılmadı.",
+      "failedStopped": "Yükləmə çox dəfə kəsildi.",
+      "dismiss": "Bağla",
+      "retry": "Yenidən cəhd edin",
+      "catalog": {
+        "title": "Kataloq",
+        "intro": "{count, number} model, pulsuz endirilir. Nə üçün istifadə oluna biləcəklərinə naşirləri qərar verir: lisenziyanı oxuyun.",
+        "search": "Axtar",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Təyinat",
+        "anyUse": "Hər şey",
+        "sort": "Sırala",
+        "sorts": {
+          "suggested": "Bu server üçün ən yaxşı",
+          "smallest": "Ən kiçikdən",
+          "largest": "Ən böyükdən",
+          "name": "Ada görə"
+        },
+        "fits": "Yalnız bu serverin işlədə biləcəyi",
+        "fitsHelp": "Bu söndürüldükdə, digərləri də siyahıya alınır, onları işə salmaq üçün nəyin çatışmadığı ilə birlikdə.",
+        "found": "{count, plural, =0 {Heç bir model} one {# model} other {# model}}",
+        "none": "Heç nə uyğun gəlmir. Başqa söz sınayın və ya bu serverin nəyi işlədə bilmədiyinə baxın.",
+        "more": "Daha çox göstər"
+      },
+      "byAddress": {
+        "open": "Ünvanla əlavə et",
+        "title": "Modeli ünvanı ilə əlavə et",
+        "what": "Kataloqda olmayan bir model üçün. Heç kim onu yoxlamayıb: bu serverin onu işlədə biləcəyi yalnız endirildikdən sonra məlum olur.",
+        "label": "Hugging Face ünvanı",
+        "help": "Modelin səhifəsi, onun fayllarından biri və ya sahib/model. GGUF formatındakı fayllar ən yaxşı işləyir.",
+        "add": "Endir",
+        "asked": "Endirmə tələb edildi."
+      },
+      "mine": {
+        "title": "Bu serverdə",
+        "intro": "Onlar diskdə {size} yer tutur. Buradakı hər kəs onları Modellər bölməsində seçə bilər.",
+        "introEmpty": "Buradakı hər kəs sizin quraşdırdığınız modelləri Modellər bölməsində seçə bilər.",
+        "empty": "Hələ model yoxdur. Kataloqdan birini seçin.",
+        "default": "Defolt",
+        "defaultInfo": "“Bu server”in, modellərindən birini seçməmiş insanlara cavab verdiyi model.",
+        "makeDefault": "Onu defolt et"
+      },
+      "remove": {
+        "open": "Sil",
+        "title": "{name} silinsin?",
+        "what": "Bu serverdən silinir, bu da {size} yer boşaldır. Yenidən endirilə bilər.",
+        "confirm": "Sil",
+        "usedTitle": "İstifadə olunur",
+        "places": {
+          "profiles": "{count, plural, one {# profildə} other {# profildə}}",
+          "creations": "{count, plural, one {# yaradıcı model siyahısında} other {# yaradıcı model siyahısında}}",
+          "voices": "{count, plural, one {# şəxsin səsi üçün} other {# şəxsin səsi üçün}}",
+          "choices": "{count, plural, one {# onu mesajları üçün seçən şəxs tərəfindən} other {# onu mesajları üçün seçən şəxs tərəfindən}}"
+        },
+        "usedThen": "Onu silsəniz, onlar növbəti modellərinə davam edirlər.",
+        "anyway": "Yenə də sil",
+        "keptTitle": "Yaddaş axtarışı ondan istifadə edir",
+        "kept": "Onsuz, yaddaş məna ilə heç nə tapa bilməz. Əvvəlcə Yaddaş axtarışında başqa bir model seçin."
+      },
+      "advanced": {
+        "open": "Parametrlər",
+        "title": "{name} parametrləri",
+        "intro": "Serverin öz avadanlığı üçün ən yaxşı dəyəri tapmasına icazə vermək üçün bir sahəni boş buraxın: biz bunu tövsiyə edirik.",
+        "automatic": "Avtomatik (tövsiyə olunur)",
+        "recommended": "Tövsiyə olunan dəyərlərdən istifadə edin",
+        "fields": {
+          "context": {
+            "name": "Kontekstin ölçüsü, tokenlərlə",
+            "help": "Söhbətin nə qədərini bir dəfəyə oxuyur. Nə qədər böyükdürsə, bir o qədər geriyə xatırlayır və çox yaddaş tutur. 512-dən 1 048 576-ya qədər."
+          },
+          "gpu_layers": {
+            "name": "Qrafik kartındakı təbəqələr",
+            "help": "Kartın modelin neçə qatını saxladığı. Nə qədər çox olarsa, bir o qədər sürətli cavab verir və daha çox qrafik yaddaş tutur. 0 onu prosessorda saxlayır, 999 hamısını karta qoyur."
+          },
+          "threads": {
+            "name": "Prosessor ipləri",
+            "help": "Neçə axından istifadə edir. Nüvələrin sayından çoxu onu yavaşladır. 1-dən 256-ya qədər."
+          },
+          "parallel": {
+            "name": "Eyni anda sorğular",
+            "help": "Eyni anda neçə nəfərə cavab verir. Onlar onun kontekstini paylaşırlar. 1-dən 16-ya qədər."
+          }
+        }
+      },
+      "service": {
+        "title": "Yaddaşın paylaşılması",
+        "intro": "Bir model kimsə onu istədikdə yüklənir və sonra yaddaşı tərk edir.",
+        "fields": {
+          "loaded": {
+            "name": "Eyni anda yaddaşdakı modellər",
+            "help": "Başqası lazım olanda ən uzun müddət istifadə olunmayan çıxır. İki model hər ikisi üçün yaddaş tələb edir. Tövsiyə olunur: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "İstifadə olunmayan modelin ayrılmasına qədər dəqiqələr",
+            "help": "Daha uzun fasilədən sonra daha sürətli cavab verir, daha qısa yaddaşı daha tez boşaldır. Tövsiyə olunur: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Doldura biləcəkləri ən çox yaddaş",
+            "help": "Bundan yuxarı, modellər yaddaşı tərk edir. Tövsiyə olunur: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Növbəti",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "Tətbiqlərinizdən 3-ü artıq nəzərdən keçirilməyi gözləyir. Növbətini onlar nəzərdən keçirildikdən sonra göndərin.",
       "instance_daily_limit": "Bu nüsxə son 24 saat ərzində kataloqa 10 tətbiq göndərdi, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
       "instance_pending_limit": "Bu nüsxədən 10 tətbiq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
-      "by_host": "Bu Bragnan-ı yerləşdirən xidmət bu parametrlə məşğul olur."
+      "by_host": "Bu Bragnan-ı yerləşdirən xidmət bu parametrlə məşğul olur.",
+      "disk_low": "Bu serverin diskində kifayət qədər boş yer yoxdur.",
+      "memory_low": "Bu serverin bunun üçün kifayət qədər yaddaşı yoxdur.",
+      "gpu_needed": "Bu serverdə olmayan bir qrafik kartı tələb edir."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3654,6 +3871,17 @@
         "missing": "Səs xidməti cavab verir, lakin nitqdən mətnə modeli və ya səs yoxdur. Onları İdarəetmə <arrow></arrow> Səs modelləri bölməsində quraşdırın.",
         "unfit": "Bu server bəzi quraşdırılmış modellər üçün çox kiçikdir ({unfit}): nitq çox yavaş ola bilər. Daha kiçik bir model seçin.",
         "actionOff": "Səs xidmətini quraşdırın"
+      },
+      "local_models": {
+        "title": "Yerli modellər",
+        "ok": "{installed, plural, one {# model bu serverdə işləyir.} other {# modellər bu serverdə işləyirlər.}}",
+        "empty": "Modellər bu serverdə işləyə bilər; hələ heç biri quraşdırılmayıb.",
+        "off": "Bu serverdə heç bir model işləmir; insanlar model provayderlərindən istifadə edir.",
+        "unreachable": "Modelləri işlədən xidmət cavab vermir. Cavab verənə qədər sorğular növbəti provayderə gedir.",
+        "failed": "Bəzi modellər quraşdırılmayıb ({failed}). Səbəbi Administrasiya <arrow></arrow> Yerli modellər bölməsindədir.",
+        "unfit": "Bu server quraşdırılmış bəzi modellər üçün çox kiçikdir ({unfit}). Daha kiçik olanları seçin.",
+        "action": "Yerli modelləri açın",
+        "actionOff": "Burada nə işləyə biləcəyinə baxın"
       }
     }
   },
@@ -5012,6 +5240,15 @@
         "name": "Səs xidməti",
         "what": "Bu serverdə nitqdən mətnə və səslər: audio heç vaxt onu tərk etmir.",
         "removing": "İnsanlar bunun əvəzinə brauzerinin nitqindən və ya model təminatçısından istifadə edəcək. Quraşdırılmış səs modelləri silinir."
+      },
+      "models": {
+        "name": "Yerli modellər (LocalAI)",
+        "what": "Bu serverdə modelləri işlədir: mətn, şəkillər, videolar, musiqi və nitq. Hansını yükləyəcəyinizi siz seçirsiniz.",
+        "needs": "Təxminən 1,5 GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, sonra seçdiyiniz modellərin yaddaşı və diski.",
+        "before": "İlk modeldən əvvəl təxminən 1,5 GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, hazırda isə {disk} boşdur. Sonra modellərinizi İdarəetmə, Yerli modellər bölməsində seçin.",
+        "removing": "İnsanlar növbəti model provayderi ilə davam edir. Onu yenidən quraşdırsanız, seçimləri geri qayıdır.",
+        "delete": "Yüklənmiş modelləri də silin",
+        "deleteHelp": "Əks halda, diskdə qalır, yenidən quraşdırmağa hazır olur."
       },
       "sandbox": {
         "name": "Kod qum qutusu",

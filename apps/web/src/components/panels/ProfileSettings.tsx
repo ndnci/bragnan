@@ -86,7 +86,9 @@ export function ProfileSettings() {
     const entry = catalog.data.find((c) => c.kind === p.kind);
     // The provider the host pays for only answers messages.
     const fits = use ? !p.managed && creates(entry, use) : thinks(entry);
-    return p.enabled && fits && (!onlyLocal || isLocal(p.id));
+    // The models of this server: only what is installed there.
+    const has = !p.built_in || modelsFor(p, use ?? "chat").length > 0;
+    return p.enabled && fits && has && (!onlyLocal || isLocal(p.id));
   });
   const modelOptions = (id: string | null) =>
     modelsFor(

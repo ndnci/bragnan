@@ -277,7 +277,8 @@
       "signOn": "Accesso unico (SSO)",
       "chatApps": "Chat e telefoni",
       "retention": "Limiti e conservazione",
-      "network": "Rete e fiducia"
+      "network": "Rete e fiducia",
+      "localModels": "Modelli locali"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -376,7 +377,8 @@
         "blocked": {
           "memory_search": "La ricerca nella memoria usa questo fornitore. Scegline prima un altro nella scheda Ricerca nella memoria.",
           "private_address": "È su un indirizzo privato, che solo i fornitori condivisi possono raggiungere.",
-          "managed": "È incluso nel tuo hosting e resta condiviso."
+          "managed": "È incluso nel tuo hosting e resta condiviso.",
+          "built_in": "È composto dai modelli di questo server: rimane condiviso."
         }
       },
       "defaultInfo": "Il tuo assistente usa questo fornitore quando non è stato scelto altro.",
@@ -882,7 +884,219 @@
       "label": "Puntatore luminoso",
       "help": "Il puntatore di Bragnan, con una luce soffusa intorno. Solo su questo dispositivo."
     },
-    "currentDeviceInfo": "Il dispositivo che stai usando adesso."
+    "currentDeviceInfo": "Il dispositivo che stai usando adesso.",
+    "localModels": {
+      "title": "Modelli su questo server",
+      "intro": "Vengono eseguiti qui, sul tuo hardware: ciò che le persone scrivono, mostrano o dicono loro non lascia mai questo server e non viene addebitato nulla.",
+      "provider": "Questo server",
+      "providerHelp": "{count, plural, one {# modello viene eseguito su questo server. Nulla di inviato ad esso lo lascia.} other {# modelli vengono eseguiti su questo server. Nulla di inviato ad essi li lascia.}}",
+      "manage": "Gestisci i modelli",
+      "notInstalled": "La parte che esegue i modelli non è installata: non occupa spazio finché non lo richiedi. Una volta installata, scegli cosa scaricare tra {count, number} modelli, per:",
+      "needs": "Servono 4 GB di memoria per i modelli piccoli, molto di più per quelli potenti, e il disco che occupano. Una scheda grafica li rende molto più veloci. La maggior parte delle persone sta meglio con un provider di modelli e non ha bisogno di tutto questo.",
+      "install": "Installa",
+      "uninstall": "Disinstalla",
+      "installByHand": "Su questo server, esegui questo comando nella cartella di Bragnan:",
+      "uninstallByHand": "Per disinstallarlo, esegui questo comando nella cartella di Bragnan. Aggiungi --delete-models per eliminare anche i modelli:",
+      "starting": "La parte che esegue i modelli non risponde ancora. Potrebbe essere in fase di avvio: potrebbe richiedere un minuto o due.",
+      "views": {
+        "installed": "Su questo server",
+        "catalog": "Catalogo",
+        "service": "Memoria"
+      },
+      "machine": {
+        "memory": "Memoria per i modelli",
+        "cores": "Core del processore",
+        "gpu": "Scheda grafica",
+        "noGpu": "Nessuna utilizzabile",
+        "disk": "Spazio libero sul disco",
+        "unknown": "Sconosciuto"
+      },
+      "usesLabel": "Cosa fa",
+      "uses": {
+        "chat": {
+          "name": "Risposte",
+          "help": "Parla, scrive, riassume e lavora con gli strumenti dell'assistente."
+        },
+        "code": {
+          "name": "Codice",
+          "help": "Risponde anche, addestrato soprattutto a scrivere e spiegare codice."
+        },
+        "vision": {
+          "name": "Vede immagini",
+          "help": "Risponde riguardo a foto, screenshot e pagine scansionate che gli fornisci."
+        },
+        "image": {
+          "name": "Immagini",
+          "help": "Disegna immagini da una descrizione."
+        },
+        "video": {
+          "name": "Video",
+          "help": "Crea brevi video da una descrizione o un'immagine."
+        },
+        "music": {
+          "name": "Musica",
+          "help": "Compone musica e canzoni."
+        },
+        "sound": {
+          "name": "Effetti sonori",
+          "help": "Crea rumori e atmosfere."
+        },
+        "speech": {
+          "name": "Legge ad alta voce",
+          "help": "Trasforma il testo in voce."
+        },
+        "transcription": {
+          "name": "Comprende il parlato",
+          "help": "Trasforma ciò che viene detto in testo."
+        },
+        "embedding": {
+          "name": "Ricerca nella memoria",
+          "help": "Aiuta la memoria a trovare testi in base al loro significato."
+        }
+      },
+      "rating": {
+        "suited": "Funziona bene su questo server.",
+        "limited": "Funziona su questo server, lentamente o con poca memoria disponibile.",
+        "cannot_run": "Non può funzionare su questo server.",
+        "estimate": "Una stima, basata sulla dimensione del modello."
+      },
+      "reasons": {
+        "gpu_fits": "Richiede circa {needed} di memoria grafica e la scheda ne ha {available}.",
+        "memory_fits": "Richiede circa {needed} di memoria e {available} sono disponibili per i modelli.",
+        "gpu_shared": "Necessita circa {needed} e la scheda grafica ha {available}: il resto gira sul processore, più lentamente.",
+        "memory_tight": "Necessita circa {needed} dei {available} di memoria disponibili per i modelli: ne rimane poca per conversazioni lunghe.",
+        "memory_low": "Necessita circa {needed} di memoria, e solo {available} sono disponibili per i modelli.",
+        "cpu_slow": "Senza scheda grafica, ci vogliono minuti invece di secondi.",
+        "cpu_few": "{cores, plural, one {Con un singolo core del processore, è lento.} other {Con solo # core del processore, è lento.}}",
+        "gpu_needed": "Necessita una scheda grafica con circa {needed} di memoria, e questa ne ha {available}.",
+        "gpu_none": "Necessita una scheda grafica, e questo server non ne ha una utilizzabile.",
+        "disk_low": "Necessita {needed} liberi sul disco, e {available} sono disponibili."
+      },
+      "facts": {
+        "params": "{params} parametri",
+        "license": "licenza {license}",
+        "context": "legge {tokens} token alla volta"
+      },
+      "noncommercial": "Non per uso commerciale",
+      "noncommercialInfo": "La sua licenza vieta l'uso commerciale. Leggila sulla pagina del modello prima di usarlo al lavoro.",
+      "unfiltered": "Non filtrato",
+      "unfilteredInfo": "Pubblicato senza l'addestramento che fa rifiutare a un modello richieste dannose. Pensa a chi usa questo server prima di installarlo.",
+      "heavy": "Il motore di cui ha bisogno viene scaricato con esso: qualche gigabyte in più.",
+      "page": "La sua pagina",
+      "pageOf": "La pagina di {name}",
+      "installed": "Installato",
+      "installedInfo": "È su questo server. Usalo, configuralo o rimuovilo in \"Su questo server\".",
+      "download": "Scarica",
+      "downloadName": "Scarica {name}",
+      "downloading": "Scaricamento di {name}",
+      "waiting": "In attesa: i modelli vengono scaricati uno alla volta.",
+      "received": "{percent}%, {done} di {total} per il file corrente",
+      "percent": "{percent}%",
+      "cancel": "Annulla",
+      "tooLateToStop": "Non può più essere fermato: attendi che finisca, poi rimuovilo.",
+      "failed": "Non è stato installato.",
+      "failedStopped": "Il download è stato interrotto troppe volte.",
+      "dismiss": "Ignora",
+      "retry": "Riprova",
+      "catalog": {
+        "title": "Catalogo",
+        "intro": "{count, number} modelli, scaricabili gratuitamente. I loro editori decidono per cosa possono essere usati: leggi la licenza.",
+        "search": "Cerca",
+        "searchExample": "qwen 8b, flux, whisper, apache…",
+        "use": "Per",
+        "anyUse": "Qualsiasi cosa",
+        "sort": "Ordine",
+        "sorts": {
+          "suggested": "Migliori per questo server",
+          "smallest": "Prima i più piccoli",
+          "largest": "Prima i più grandi",
+          "name": "Per nome"
+        },
+        "fits": "Solo ciò che questo server può eseguire",
+        "fitsHelp": "Quando è disattivato, vengono elencati anche gli altri, con ciò che manca per eseguirli.",
+        "found": "{count, plural, =0 {Nessun modello} one {# modello} other {# modelli}}",
+        "none": "Niente corrisponde. Prova un'altra parola, o guarda cosa questo server non può eseguire.",
+        "more": "Mostra altro"
+      },
+      "byAddress": {
+        "open": "Aggiungi per indirizzo",
+        "title": "Aggiungi un modello tramite il suo indirizzo",
+        "what": "Per un modello che non è nel catalogo. Nessuno lo ha verificato: se questo server può eseguirlo si saprà solo dopo il download.",
+        "label": "Indirizzo su Hugging Face",
+        "help": "La pagina del modello, uno dei suoi file, o proprietario/modello. I file in formato GGUF funzionano meglio.",
+        "add": "Scarica",
+        "asked": "Il download è stato richiesto."
+      },
+      "mine": {
+        "title": "Su questo server",
+        "intro": "Occupano {size} sul disco. Tutti qui possono sceglierli, in Modelli.",
+        "introEmpty": "Tutti qui possono scegliere i modelli che installi, in Modelli.",
+        "empty": "Ancora nessun modello. Scegline uno nel catalogo.",
+        "default": "Predefinito",
+        "defaultInfo": "Il modello con cui risponde “Questo server” per le persone che non hanno scelto uno dei suoi modelli.",
+        "makeDefault": "Rendilo predefinito"
+      },
+      "remove": {
+        "open": "Rimuovi",
+        "title": "Rimuovere {name}?",
+        "what": "Viene eliminato da questo server, liberando {size}. Può essere scaricato di nuovo.",
+        "confirm": "Rimuovi",
+        "usedTitle": "È in uso",
+        "places": {
+          "profiles": "{count, plural, one {in # profilo} other {in # profili}}",
+          "creations": "{count, plural, one {in # elenco di modelli che creano} other {in # elenchi di modelli che creano}}",
+          "voices": "{count, plural, one {per la voce di # persona} other {per la voce di # persone}}",
+          "choices": "{count, plural, one {da # persona che lo ha scelto per i propri messaggi} other {da # persone che lo hanno scelto per i propri messaggi}}"
+        },
+        "usedThen": "Se lo rimuovi, proseguono con il modello successivo.",
+        "anyway": "Rimuovi comunque",
+        "keptTitle": "La ricerca nella memoria lo utilizza",
+        "kept": "Senza di esso, la memoria non troverebbe più nulla per significato. Scegli prima un altro modello in Ricerca nella memoria."
+      },
+      "advanced": {
+        "open": "Impostazioni",
+        "title": "Impostazioni di {name}",
+        "intro": "Lascia un campo vuoto per permettere al server di determinare il valore migliore per il suo hardware: è ciò che raccomandiamo.",
+        "automatic": "Automatico (consigliato)",
+        "recommended": "Usa i valori consigliati",
+        "fields": {
+          "context": {
+            "name": "Dimensione del contesto, in token",
+            "help": "Quanta conversazione legge in una volta. Più è grande, più ricorda indietro e più memoria occupa. Da 512 a 1.048.576."
+          },
+          "gpu_layers": {
+            "name": "Layer sulla scheda grafica",
+            "help": "Quanti dei suoi livelli la scheda contiene. Più sono, più velocemente risponde e più memoria grafica occupa. 0 lo mantiene sul processore, 999 lo mette tutto sulla scheda."
+          },
+          "threads": {
+            "name": "Thread del processore",
+            "help": "Con quanti lavora. Più del numero di core lo rallenta. Da 1 a 256."
+          },
+          "parallel": {
+            "name": "Richieste contemporanee",
+            "help": "Quante persone risponde contemporaneamente. Condividono il suo contesto. Da 1 a 16."
+          }
+        }
+      },
+      "service": {
+        "title": "Condivisione della memoria",
+        "intro": "Un modello viene caricato quando qualcuno lo richiede e lascia la memoria in seguito.",
+        "fields": {
+          "loaded": {
+            "name": "Modelli in memoria contemporaneamente",
+            "help": "Quando ne serve un altro, esce quello inutilizzato da più tempo. Due modelli richiedono memoria per entrambi. Consigliato: {recommended}."
+          },
+          "idle_minutes": {
+            "name": "Minuti prima che un modello inutilizzato venga rimosso",
+            "help": "Più lungo risponde più velocemente dopo una pausa, più breve libera la memoria prima. Consigliato: {recommended}."
+          },
+          "memory_percent": {
+            "name": "Massima memoria che possono occupare",
+            "help": "Al di sopra, i modelli lasciano la memoria. Consigliato: {recommended}%."
+          }
+        }
+      }
+    }
   },
   "guide": {
     "next": "Avanti",
@@ -1123,7 +1337,10 @@
       "person_pending_limit": "3 delle tue app sono già in attesa di revisione. Invia la prossima quando saranno esaminate.",
       "instance_daily_limit": "Questa istanza ha inviato 10 app al catalogo nelle ultime 24 ore, il massimo giornaliero. Riprova più tardi.",
       "instance_pending_limit": "10 app di questa istanza sono già in attesa di revisione. Riprova quando alcune saranno esaminate.",
-      "by_host": "Il servizio che ospita questo Bragnan si occupa di questa impostazione."
+      "by_host": "Il servizio che ospita questo Bragnan si occupa di questa impostazione.",
+      "disk_low": "Non c'è abbastanza spazio libero sul disco di questo server.",
+      "memory_low": "Questo server non ha abbastanza memoria per questo.",
+      "gpu_needed": "Necessita di una scheda grafica che questo server non ha."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3654,6 +3871,17 @@
         "missing": "Il servizio vocale risponde, ma manca un modello di trascrizione o una voce. Installali in Amministrazione <arrow></arrow> Modelli vocali.",
         "unfit": "Questo server è troppo piccolo per alcuni modelli installati ({unfit}): la voce può essere molto lenta. Scegli un modello più piccolo.",
         "actionOff": "Installa il servizio vocale"
+      },
+      "local_models": {
+        "title": "Modelli locali",
+        "ok": "{installed, plural, one {# modello funziona su questo server.} other {# modelli funzionano su questo server.}}",
+        "empty": "I modelli possono funzionare su questo server; nessuno è ancora installato.",
+        "off": "Nessun modello è in esecuzione su questo server; gli utenti utilizzano i provider di modelli.",
+        "unreachable": "Il servizio che esegue i modelli non risponde. Le richieste vengono inviate al provider successivo finché non risponde.",
+        "failed": "Alcuni modelli non sono stati installati ({failed}). Il motivo si trova in Amministrazione <arrow></arrow> Modelli locali.",
+        "unfit": "Questo server è troppo piccolo per alcuni modelli installati ({unfit}). Scegli modelli più piccoli.",
+        "action": "Apri i modelli locali",
+        "actionOff": "Vedi cosa può funzionare qui"
       }
     }
   },
@@ -5002,7 +5230,7 @@
       "running": "In esecuzione",
       "stopped": "Fermo",
       "install": "Installa",
-      "remove": "Rimuovi",
+      "remove": "Disinstalla",
       "antivirus": {
         "name": "Antivirus (ClamAV)",
         "what": "Controlla ogni file aggiunto alla ricerca di malware noti.",
@@ -5012,6 +5240,15 @@
         "name": "Servizio vocale",
         "what": "Riconoscimento vocale e voci su questo server: l’audio non lo lascia mai.",
         "removing": "Si userà invece la voce del browser o un fornitore di modelli. I modelli vocali installati vengono rimossi."
+      },
+      "models": {
+        "name": "Modelli locali (LocalAI)",
+        "what": "Esegue modelli su questo server: testo, immagini, video, musica e parlato. Scegli tu quali scaricare.",
+        "needs": "Occupa circa 1,5 GB di disco, diversi GB in più con una scheda NVIDIA, poi la memoria e il disco dei modelli che scegli.",
+        "before": "Occupa circa 1,5 GB di disco prima del primo modello, diversi GB in più con una scheda NVIDIA, e ora sono liberi {disk}. Poi scegli i tuoi modelli in Amministrazione, Modelli locali.",
+        "removing": "Gli utenti proseguono con il loro prossimo provider di modelli. Le loro scelte tornano se lo installi di nuovo.",
+        "delete": "Elimina anche i modelli scaricati",
+        "deleteHelp": "Altrimenti rimangono sul disco, pronti se lo installi di nuovo."
       },
       "sandbox": {
         "name": "Sandbox del codice",
@@ -5070,7 +5307,7 @@
       "update": "Aggiorna a {version}",
       "backup": "Esegui backup ora",
       "install": "Installa: {part}",
-      "uninstall": "Rimuovi: {part}",
+      "uninstall": "Disinstalla: {part}",
       "signInAgain": "Esci e accedi di nuovo prima: questo agisce su tutto il server.",
       "password": "La tua password",
       "passwordWhy": "Questo agisce su tutto il server.",

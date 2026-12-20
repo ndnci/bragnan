@@ -46,6 +46,7 @@ import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { LocalModelsSettings } from "./LocalModelsSettings";
 import { McpSettings } from "./McpSettings";
 import {
   ChatAppsSettings,
@@ -95,6 +96,7 @@ export const sections: Record<string, React.ComponentType> = {
   instance: InstanceSettings,
   providers: SharedModelsSettings,
   limits: InstanceLimitsSettings,
+  localModels: LocalModelsSettings,
   voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   apps: AppsSettings,
