@@ -4567,6 +4567,7 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Members",
+    "Roles",
     "Instance",
     "Single sign-on",
     "Audit log",

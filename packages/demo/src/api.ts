@@ -96,8 +96,8 @@ export interface DemoOptions {
   shown?: (text: string) => string;
   /** The recorded requests have their cards when the page opens, the first two still at work. */
   cards?: boolean;
-  /** What a member may do, for a recording made before people had roles (ADR-0096). */
-  member?: readonly string[];
+  /** What an owner and a member may do, for a recording made before people had roles (ADR-0096). */
+  roles?: { owner: readonly string[]; member: readonly string[] };
   now?: number;
   uuid?: () => string;
 }
@@ -132,8 +132,9 @@ export class DemoApi {
       this.entries.set(shiftKey(k, days), { status: r.status, type: r.type, body });
     }
     const me = this.state.object("/api/v1/me");
-    if (me && !me.role && options.member) {
-      me.role = this.state.make("MyRole", { key: "member", capabilities: [...options.member] });
+    if (me && !me.role && options.roles) {
+      const key = isItem(me.user) && me.user.is_instance_admin === true ? "owner" : "member";
+      me.role = this.state.make("MyRole", { key, capabilities: [...options.roles[key]] });
     }
     for (const run of runs) {
       const created = parse(run.created) as { run?: Item };
