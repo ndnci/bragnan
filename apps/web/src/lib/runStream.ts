@@ -51,6 +51,34 @@ export interface ModelFallback {
   toProvider: string;
 }
 
+/** A model that did not answer, and what is done about it, until something comes of it (ADR-0085). */
+export type ModelTrouble =
+  | {
+      kind: "retry";
+      model: string;
+      /** The new attempt, from 1, and how many there can be. */
+      attempt: number;
+      attempts: number;
+      /** How long before it is made, in milliseconds. */
+      wait: number;
+    }
+  | ({ kind: "fallback" } & ModelFallback);
+
+/** Why a request stopped before its end, as the server names it. */
+export const STOP_REASONS = [
+  "max_steps",
+  "max_tool_calls",
+  "budget_exceeded",
+  "loop_detected",
+  "no_progress",
+] as const;
+
+/** A request that stopped before its end, and the answers to choose from to go on (or none). */
+export interface RunStopped {
+  reason: (typeof STOP_REASONS)[number] | null;
+  choices: string[];
+}
+
 export interface BudgetNotice {
   /** `alert` (threshold reached) or `exceeded`. */
   level: string;
@@ -83,7 +111,8 @@ export interface ModelRouting {
   tier: "light" | "main" | "performance";
   /**
    * `simple`, `action`, `long_request`…, `escalated` when the light model handed over, `chosen`
-   * for a model the person chose, `writes_code` or `code_helper` for the performance models.
+   * for a model the person chose, `writes_code`, `code_helper` or `stuck` (it went round in
+   * circles) for the performance models.
    */
   reason: string;
   model: string;
@@ -112,6 +141,9 @@ export interface RunView {
   currency: string | null;
   estimated: boolean;
   fallbacks: ModelFallback[];
+  trouble: ModelTrouble | null;
+  /** Set when it stopped before its end. */
+  stopped: RunStopped | null;
   budgets: BudgetNotice[];
   context: RoutedContext | null;
   memory: UsedMemory[];
@@ -144,6 +176,8 @@ export function useRunStream(runId: string): RunView {
     currency: null,
     estimated: false,
     fallbacks: [],
+    trouble: null,
+    stopped: null,
     budgets: [],
     context: null,
     memory: [],
@@ -174,13 +208,13 @@ export function useRunStream(runId: string): RunView {
         streamed = true;
         setPresence("speaking");
       }
-      setView((v) => ({ ...v, phase: "running", text: v.text + text }));
+      setView((v) => ({ ...v, phase: "running", trouble: null, text: v.text + text }));
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
       // User messages (instructions added while working) do not replace the answer.
       if (payload.role === "user") return;
-      if (payload.content) setView((v) => ({ ...v, text: payload.content ?? v.text }));
+      if (payload.content) setView((v) => ({ ...v, trouble: null, text: payload.content ?? v.text }));
     });
     source.addEventListener("step.created", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -201,7 +235,9 @@ export function useRunStream(runId: string): RunView {
         summary: null,
         subject: null,
       };
-      setView((v) => (v.steps.some((s) => s.id === step.id) ? v : { ...v, steps: [...v.steps, step] }));
+      setView((v) =>
+        v.steps.some((s) => s.id === step.id) ? v : { ...v, trouble: null, steps: [...v.steps, step] },
+      );
     });
     source.addEventListener("step.updated", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -297,7 +333,7 @@ export function useRunStream(runId: string): RunView {
         tool?: string | null;
         chosen_by?: string | null;
       };
-      const handedOver = p.reason === "escalated" || p.reason === "writes_code";
+      const handedOver = ["escalated", "writes_code", "stuck"].includes(p.reason ?? "");
       setView((v) => ({
         ...v,
         // The partial text of the model that handed over is superseded by the next one's answer.
@@ -317,13 +353,38 @@ export function useRunStream(runId: string): RunView {
         to_model?: string;
         to_provider?: string;
       };
+      const fallback = {
+        fromModel: p.from_model ?? "",
+        toModel: p.to_model ?? "",
+        toProvider: p.to_provider ?? "",
+      };
       setView((v) => ({
         ...v,
-        fallbacks: [
-          ...v.fallbacks,
-          { fromModel: p.from_model ?? "", toModel: p.to_model ?? "", toProvider: p.to_provider ?? "" },
-        ],
+        fallbacks: [...v.fallbacks, fallback],
+        trouble: { kind: "fallback", ...fallback },
       }));
+    });
+    source.addEventListener("model.retry", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        model?: string;
+        attempt?: number;
+        attempts?: number;
+        wait_ms?: number;
+      };
+      const trouble: ModelTrouble = {
+        kind: "retry",
+        model: p.model ?? "",
+        attempt: p.attempt ?? 1,
+        attempts: p.attempts ?? 1,
+        wait: p.wait_ms ?? 0,
+      };
+      setView((v) => ({ ...v, trouble }));
+    });
+    source.addEventListener("run.choices", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as { reason?: string; choices?: unknown };
+      const choices = Array.isArray(p.choices) ? p.choices.filter((c) => typeof c === "string") : [];
+      const reason = STOP_REASONS.find((r) => r === p.reason) ?? null;
+      setView((v) => ({ ...v, stopped: { reason, choices } }));
     });
     source.addEventListener("budget.alert", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -407,6 +468,7 @@ export function useRunStream(runId: string): RunView {
       setView((v) => ({
         ...v,
         phase,
+        trouble: phase === "running" ? v.trouble : null,
         error: p.error ?? v.error,
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         cancelRequested: p.cancel_requested ?? v.cancelRequested,
@@ -435,6 +497,16 @@ export function useRunStream(runId: string): RunView {
   }, [runId, setPresence, qc]);
 
   return view;
+}
+
+/**
+ * The answer of a request that asks how to go on ends with the numbered list of its choices
+ * (other screens have no buttons): without it, where the choices are buttons.
+ */
+export function withoutChoices(text: string, choices: readonly string[]): string {
+  if (choices.length === 0) return text;
+  const list = choices.map((c, i) => `${i + 1}. ${c}`).join("\n");
+  return text.endsWith(list) ? text.slice(0, -list.length).trimEnd() : text;
 }
 
 export function isTerminal(phase: RunPhase) {

@@ -100,3 +100,11 @@ code. Helpers started with `delegate` for code have the same need.
   sign. Rejected.
 - **Lists of provider and model pairs.** Providers differ per person (their own keys); model ids
   are what an administrator knows. Rejected for model ids.
+
+## Addendum (2026-12-20): when a chosen model fails
+
+[ADR-0085](0085-requests-that-hold-on.md) changes one thing here: a chosen model that does not answer
+after several attempts is followed by the models of the profile, then by the other providers of the
+person, unless an administrator turned that off (Administration → Shared models). The window where
+the model is chosen says which of the two applies, and the switch is shown. Everything else stands:
+no light model first, no escalation, no move to the performance models.

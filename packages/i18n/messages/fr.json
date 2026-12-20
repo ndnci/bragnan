@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Cette demande"
     },
-    "success": "C’est fait."
+    "success": "C’est fait.",
+    "retrying": "{model} ne répond pas. Nouvelle tentative dans {seconds, plural, one {# seconde} other {# secondes}} ({attempt} sur {attempts}).",
+    "retryingNow": "{model} n’a pas répondu. Nouvelle tentative en cours ({attempt} sur {attempts})…",
+    "stuck": "Il tournait en rond : reprise à neuf avec {model}",
+    "stoppedAt": {
+      "max_steps": "Je me suis arrêté à la limite d’étapes d’une demande.",
+      "max_tool_calls": "Je me suis arrêté à la limite d’actions d’une demande.",
+      "budget_exceeded": "Je me suis arrêté à la limite de jetons d’une demande.",
+      "loop_detected": "Je tournais en rond, je me suis donc arrêté.",
+      "no_progress": "Plusieurs actions de suite ont échoué, je me suis donc arrêté."
+    },
+    "goOn": "Continuer",
+    "goOnLabel": "Façons de continuer"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "modèles performants",
     "performanceInfo": {
       "writes_code": "Il est passé aux modèles performants pour écrire du code.",
-      "code_helper": "Un assistant a écrit du code sur les modèles performants."
+      "code_helper": "Un assistant a écrit du code sur les modèles performants.",
+      "stuck": "Il tournait en rond : il a repris à neuf avec les modèles performants."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Choisir un modèle",
     "loading": "Chargement des modèles",
     "intro": "Le modèle choisi répond tel quel : pas de modèle léger d’abord, pas d’autre modèle s’il échoue.",
+    "introFailover": "Le modèle choisi répond tel quel : pas de modèle léger d’abord. S’il ne répond pas, un autre prend le relais et vous êtes prévenu.",
     "search": "Rechercher un modèle",
     "models": "Modèles que vous pouvez choisir",
     "none": "Aucun modèle ne peut encore être choisi ici. Les modèles viennent de vos fournisseurs et de ceux partagés (Mon Bragnan, Modèles).",
@@ -6610,17 +6624,32 @@
         "about": "Les versions bêta arrivent plus tôt et peuvent encore avoir des problèmes. Rien n’est jamais installé sans vous.",
         "value_stable": "Versions stables",
         "value_beta": "Versions stables et bêta"
+      },
+      "model_retries": {
+        "name": "Nouvelles tentatives",
+        "about": "Combien de fois un appel est refait quand le fournisseur est occupé, injoignable ou trop lent à commencer. Une clé refusée ou un modèle inconnu n’est jamais réessayé."
+      },
+      "model_failover": {
+        "name": "Continuer avec un autre fournisseur",
+        "about": "Quand tous les modèles réglés par une personne ont échoué, les autres fournisseurs qu’elle peut utiliser prennent le relais, même si elle avait choisi le modèle elle-même. En mode privé, seulement des modèles de votre propre réseau.",
+        "value_on": "Activé",
+        "value_off": "Désactivé : seulement les modèles réglés par chaque personne"
       }
     },
     "amounts": {
       "mb": "{n, number} Mo",
       "days": "{n, plural, one {# jour} other {# jours}}",
       "hours": "{n, plural, one {# heure} other {# heures}}",
-      "perMinute": "{n, number} par minute"
+      "perMinute": "{n, number} par minute",
+      "times": "{n, plural, =0 {Aucune} one {# tentative} other {# tentatives}}"
     },
     "unlimited": "Sans limite",
     "none": "Aucun",
     "goSetUp": "Configurer",
-    "goAllow": "Autoriser un serveur"
+    "goAllow": "Autoriser un serveur",
+    "models": {
+      "title": "Quand un modèle ne répond pas",
+      "intro": "Un fournisseur peut être surchargé ou injoignable un moment. Bragnan réessaie alors, en attendant un peu plus à chaque fois, puis laisse un autre modèle prendre le relais si rien ne vient. La personne le voit à chaque fois."
+    }
   }
 }

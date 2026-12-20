@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Denna begäran"
     },
-    "success": "Klar."
+    "success": "Klar.",
+    "retrying": "{model} svarar inte. Nytt försök om {seconds, plural, one {# sekund} other {# sekunder}} ({attempt} av {attempts}).",
+    "retryingNow": "{model} svarade inte. Försöker igen ({attempt} av {attempts})…",
+    "stuck": "Den gick runt i cirklar: började om med {model}",
+    "stoppedAt": {
+      "max_steps": "Jag stannade vid gränsen för steg i en förfrågan.",
+      "max_tool_calls": "Jag stannade vid gränsen för åtgärder i en förfrågan.",
+      "budget_exceeded": "Jag stannade vid gränsen för tokens i en förfrågan.",
+      "loop_detected": "Jag gick runt i cirklar, så jag stannade.",
+      "no_progress": "Flera åtgärder i rad misslyckades, så jag stannade."
+    },
+    "goOn": "Fortsätt",
+    "goOnLabel": "Sätt att fortsätta"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "prestandamodeller",
     "performanceInfo": {
       "writes_code": "Den flyttade till prestandamodellerna för att skriva kod.",
-      "code_helper": "En hjälpare skrev kod på prestandamodellerna."
+      "code_helper": "En hjälpare skrev kod på prestandamodellerna.",
+      "stuck": "Den gick runt i cirklar och började om med prestandamodellerna."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Välj en modell",
     "loading": "Laddar modellerna",
     "intro": "Modellen du väljer svarar som den är: ingen lättare modell först, ingen annan modell om den misslyckas.",
+    "introFailover": "Modellen du väljer svarar som den är: ingen lättare modell först. Om den inte svarar tar en annan över och du får veta det.",
     "search": "Sök modeller",
     "models": "Modeller du kan välja",
     "none": "Ingen modell kan väljas här än. Modeller kommer från dina leverantörer och de delade (Min Bragnan, Modeller).",
@@ -6610,17 +6624,32 @@
         "about": "Betaversioner kommer tidigare och kan fortfarande ha problem. Ingenting installeras någonsin utan dig.",
         "value_stable": "Stabila versioner",
         "value_beta": "Stabila och betaversioner"
+      },
+      "model_retries": {
+        "name": "Nya försök",
+        "about": "Hur många gånger ett anrop görs om när leverantören är upptagen, oåtkomlig eller för långsam att börja. En nekad nyckel eller en okänd modell försöks aldrig igen."
+      },
+      "model_failover": {
+        "name": "Fortsätt med en annan leverantör",
+        "about": "När alla modeller som en person har ställt in har misslyckats tar de andra leverantörer som personen kan använda över, även om personen valde modellen själv. I privat läge endast modeller i ditt eget nätverk.",
+        "value_on": "På",
+        "value_off": "Av: endast modellerna varje person ställt in"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# dag} other {# dagar}}",
       "hours": "{n, plural, one {# timme} other {# timmar}}",
-      "perMinute": "{n, number} per minut"
+      "perMinute": "{n, number} per minut",
+      "times": "{n, plural, =0 {Inga} one {# försök} other {# försök}}"
     },
     "unlimited": "Ingen gräns",
     "none": "Ingen",
     "goSetUp": "Sätt upp det",
-    "goAllow": "Tillåt en server"
+    "goAllow": "Tillåt en server",
+    "models": {
+      "title": "När en modell inte svarar",
+      "intro": "En leverantör kan vara överbelastad eller oåtkomlig för tillfället. Bragnan försöker då igen, väntar lite längre varje gång, och låter en annan modell ta över om inget kommer. Personen ser det varje gång."
+    }
   }
 }

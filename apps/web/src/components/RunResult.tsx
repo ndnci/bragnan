@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,7 +10,7 @@ import { createPortal } from "react-dom";
 import { useVoiceSettings } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
-import { isTerminal, useRunStream } from "@/lib/runStream";
+import { isTerminal, useRunStream, withoutChoices, type RunStopped } from "@/lib/runStream";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
@@ -34,6 +35,9 @@ export function RunResult({
   onPhase,
   speak = false,
   beside,
+  onAsk,
+  onRetry,
+  asking,
 }: {
   runId: string;
   question: string;
@@ -44,6 +48,12 @@ export function RunResult({
   speak?: boolean;
   /** Where the sphere speaks from, beside it. */
   beside: HTMLElement | null;
+  /** Sends the next message of this conversation. */
+  onAsk: (text: string) => void;
+  /** Asks the same thing again, with the same files. */
+  onRetry: () => void;
+  /** A message is being sent. */
+  asking: boolean;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
@@ -133,8 +143,12 @@ export function RunResult({
       inline={narrow}
       onOpen={() => showDetails(true)}
       onLive={(reason) => setLive({ reason })}
+      onRetry={onRetry}
+      asking={asking}
     />
   );
+  const stopped = phase === "succeeded" ? view.stopped : null;
+  const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
     <>
@@ -158,7 +172,7 @@ export function RunResult({
                 className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed [overflow-wrap:anywhere]"
                 data-testid="agent-reply"
               >
-                {text}
+                {shownText}
               </p>
             )}
             {/* A program the assistant wrote waits for the person's approval, under the reply that
@@ -166,6 +180,7 @@ export function RunResult({
             {scripts.map((id) => (
               <ScriptReview key={id} automationId={id} inChat />
             ))}
+            {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </div>
         )}
       </section>
@@ -182,5 +197,44 @@ export function RunResult({
         />
       )}
     </>
+  );
+}
+
+/** It stopped before its end: the answers it offers, or asking it to go on from there. */
+function GoOn({
+  stopped,
+  onAsk,
+  asking,
+}: {
+  stopped: RunStopped;
+  onAsk: (text: string) => void;
+  asking: boolean;
+}) {
+  const t = useTranslations("run");
+  const [picked, setPicked] = useState<string | null>(null);
+  const answers = stopped.choices.length > 0 ? stopped.choices : [t("goOn")];
+  return (
+    <div role="group" aria-label={t("goOnLabel")} className="flex flex-wrap gap-2" data-testid="run-go-on">
+      {answers.map((a) => (
+        <Button
+          key={a}
+          size="sm"
+          radius="xl"
+          variant="light"
+          loading={asking && picked === a}
+          className="h-auto max-w-full py-1.5"
+          styles={{
+            label: { whiteSpace: "normal", overflow: "visible", lineHeight: 1.35, textAlign: "start" },
+          }}
+          onClick={() => {
+            if (asking) return;
+            setPicked(a);
+            onAsk(a);
+          }}
+        >
+          <span dir="auto">{a}</span>
+        </Button>
+      ))}
+    </div>
   );
 }

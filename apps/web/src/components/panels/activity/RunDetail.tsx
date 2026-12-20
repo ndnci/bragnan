@@ -31,6 +31,10 @@ import { StepInspector } from "./StepInspector";
 import { Timeline } from "./Timeline";
 import { useLiveRun } from "./useLiveRun";
 
+/** One the server has and this version does not know reads as writing code, the first there was. */
+const performanceReason = (reason: string) =>
+  reason === "code_helper" || reason === "stuck" ? reason : "writes_code";
+
 /**
  * One run: what it was asked, its plan, and its steps as a map or in order. Shown by Activity,
  * and by a request's own details, which give `heading` (in place of the run's title), `children`
@@ -167,9 +171,7 @@ function RunHeader({
             )}
             {run.performance_reason && (
               <InfoBadge
-                info={t(
-                  `performanceInfo.${run.performance_reason === "code_helper" ? "code_helper" : "writes_code"}`,
-                )}
+                info={t(`performanceInfo.${performanceReason(run.performance_reason)}`)}
                 size="xs"
                 variant="light"
                 color="accent"

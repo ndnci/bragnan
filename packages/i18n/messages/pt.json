@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Esta solicitação"
     },
-    "success": "Feito."
+    "success": "Feito.",
+    "retrying": "{model} não responde. Nova tentativa em {seconds, plural, one {# segundo} other {# segundos}} ({attempt} de {attempts}).",
+    "retryingNow": "{model} não respondeu. Nova tentativa em curso ({attempt} de {attempts})…",
+    "stuck": "Andava em círculos: recomeçou com {model}",
+    "stoppedAt": {
+      "max_steps": "Parei no limite de etapas de uma solicitação.",
+      "max_tool_calls": "Parei no limite de ações de uma solicitação.",
+      "budget_exceeded": "Parei no limite de tokens de uma solicitação.",
+      "loop_detected": "Estava a andar em círculos, por isso parei.",
+      "no_progress": "Várias ações seguidas falharam, por isso parei."
+    },
+    "goOn": "Continuar",
+    "goOnLabel": "Formas de continuar"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "modelos de desempenho",
     "performanceInfo": {
       "writes_code": "Mudou para os modelos de desempenho para escrever código.",
-      "code_helper": "Um ajudante escreveu código nos modelos de desempenho."
+      "code_helper": "Um ajudante escreveu código nos modelos de desempenho.",
+      "stuck": "Andava em círculos: recomeçou com os modelos de desempenho."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Escolher um modelo",
     "loading": "A carregar os modelos",
     "intro": "O modelo que escolher responde como é: nenhum modelo mais leve primeiro, nenhum outro modelo se falhar.",
+    "introFailover": "O modelo que escolher responde como é: nenhum modelo mais leve primeiro. Se não responder, outro assume e é informado.",
     "search": "Pesquisar modelos",
     "models": "Modelos que pode escolher",
     "none": "Ainda não é possível escolher nenhum modelo aqui. Os modelos vêm dos seus fornecedores e dos partilhados (O meu Bragnan, Modelos).",
@@ -6610,17 +6624,32 @@
         "about": "As versões beta chegam mais cedo e podem ainda ter problemas. Nada é instalado sem si.",
         "value_stable": "Versões estáveis",
         "value_beta": "Versões estáveis e beta"
+      },
+      "model_retries": {
+        "name": "Novas tentativas",
+        "about": "Quantas vezes uma chamada é repetida quando o fornecedor está ocupado, inacessível ou demora demasiado a começar. Uma chave recusada ou um modelo desconhecido nunca é tentado novamente."
+      },
+      "model_failover": {
+        "name": "Continuar com outro fornecedor",
+        "about": "Quando todos os modelos definidos por uma pessoa falharam, assumem os outros fornecedores que ela pode usar, mesmo que tenha escolhido o modelo. No modo privado, apenas modelos da sua própria rede.",
+        "value_on": "Ativado",
+        "value_off": "Desativado: apenas os modelos que cada pessoa definiu"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# dia} other {# dias}}",
       "hours": "{n, plural, one {# hora} other {# horas}}",
-      "perMinute": "{n, number} por minuto"
+      "perMinute": "{n, number} por minuto",
+      "times": "{n, plural, =0 {Nenhuma} one {# tentativa} other {# tentativas}}"
     },
     "unlimited": "Sem limite",
     "none": "Nenhum",
     "goSetUp": "Configurar",
-    "goAllow": "Permitir um servidor"
+    "goAllow": "Permitir um servidor",
+    "models": {
+      "title": "Quando um modelo não responde",
+      "intro": "Um fornecedor pode estar sobrecarregado ou inacessível por um momento. O Bragnan tenta então novamente, esperando um pouco mais de cada vez, e deixa outro modelo assumir se nada chegar. A pessoa vê isso de cada vez."
+    }
   }
 }

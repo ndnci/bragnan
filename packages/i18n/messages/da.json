@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Denne anmodning"
     },
-    "success": "Udført."
+    "success": "Udført.",
+    "retrying": "{model} svarer ikke. Nyt forsøg om {seconds, plural, one {# sekund} other {# sekunder}} ({attempt} af {attempts}).",
+    "retryingNow": "{model} svarede ikke. Prøver igen ({attempt} af {attempts})…",
+    "stuck": "Den kørte i ring: startet forfra med {model}",
+    "stoppedAt": {
+      "max_steps": "Jeg stoppede ved grænsen for trin i én anmodning.",
+      "max_tool_calls": "Jeg stoppede ved grænsen for handlinger i én anmodning.",
+      "budget_exceeded": "Jeg stoppede ved grænsen for tokens i én anmodning.",
+      "loop_detected": "Jeg kørte i ring, så jeg stoppede.",
+      "no_progress": "Flere handlinger i træk mislykkedes, så jeg stoppede."
+    },
+    "goOn": "Fortsæt",
+    "goOnLabel": "Måder at fortsætte på"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "præstationsmodeller",
     "performanceInfo": {
       "writes_code": "Den skiftede til præstationsmodellerne for at skrive kode.",
-      "code_helper": "En hjælper skrev kode på præstationsmodellerne."
+      "code_helper": "En hjælper skrev kode på præstationsmodellerne.",
+      "stuck": "Den kørte i ring og startede forfra med præstationsmodellerne."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Vælg en model",
     "loading": "Indlæser modellerne",
     "intro": "Modellen du vælger svarer som den er: ingen lettere model først, ingen anden model hvis den fejler.",
+    "introFailover": "Den model, du vælger, svarer som den er: ingen lettere model først. Hvis den ikke svarer, overtager en anden, og du får besked.",
     "search": "Søg efter modeller",
     "models": "Modeller du kan vælge",
     "none": "Ingen model kan vælges her endnu. Modeller kommer fra dine udbydere og de delte (Min Bragnan, Modeller).",
@@ -6610,17 +6624,32 @@
         "about": "Betaversioner kommer tidligere og kan stadig have problemer. Intet installeres uden dig.",
         "value_stable": "Stabile versioner",
         "value_beta": "Stabile og beta-versioner"
+      },
+      "model_retries": {
+        "name": "Nye forsøg",
+        "about": "Hvor mange gange et kald foretages igen, når udbyderen er optaget, utilgængelig eller for længe om at begynde. En afvist nøgle eller en ukendt model forsøges aldrig igen."
+      },
+      "model_failover": {
+        "name": "Fortsæt med en anden udbyder",
+        "about": "Når alle de modeller, en person har indstillet, har fejlet, overtager de andre udbydere, personen kan bruge, også selvom personen selv valgte modellen. I privat tilstand kun modeller på dit eget netværk.",
+        "value_on": "Til",
+        "value_off": "Fra: kun de modeller, hver person har indstillet"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# dag} other {# dage}}",
       "hours": "{n, plural, one {# time} other {# timer}}",
-      "perMinute": "{n, number} per minut"
+      "perMinute": "{n, number} per minut",
+      "times": "{n, plural, =0 {Ingen} one {# forsøg} other {# forsøg}}"
     },
     "unlimited": "Ingen grænse",
     "none": "Ingen",
     "goSetUp": "Opsæt det",
-    "goAllow": "Tillad en server"
+    "goAllow": "Tillad en server",
+    "models": {
+      "title": "Når en model ikke svarer",
+      "intro": "En udbyder kan være overbelastet eller utilgængelig et øjeblik. Bragnan prøver så igen, venter lidt længere hver gang, og lader en anden model overtage, hvis der ikke kommer noget. Personen ser det hver gang."
+    }
   }
 }

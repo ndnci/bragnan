@@ -7,17 +7,18 @@ import {
   IconBrowser,
   IconPlayerPause,
   IconPlayerPlay,
+  IconRefresh,
   IconRoute,
   IconShieldQuestion,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useClearModelChoice, useDecideApproval, useModelChoice, usePauseRun, useResumeRun } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { handoverReason } from "@/lib/liveBrowser";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
-import { isTerminal, type PendingApproval, type RunView } from "@/lib/runStream";
+import { isTerminal, type ModelTrouble, type PendingApproval, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
@@ -37,6 +38,8 @@ export function RunSpeech({
   inline,
   onOpen,
   onLive,
+  onRetry,
+  asking,
 }: {
   view: RunView;
   stages: readonly Stage[];
@@ -45,6 +48,10 @@ export function RunSpeech({
   inline: boolean;
   onOpen: () => void;
   onLive: (reason?: string) => void;
+  /** Asks the same thing again. */
+  onRetry: () => void;
+  /** A request is being sent. */
+  asking: boolean;
 }) {
   const t = useTranslations("run");
   const label = useTranslations("presence.speech")("label");
@@ -53,7 +60,7 @@ export function RunSpeech({
   const tone =
     view.phase === "failed"
       ? "danger"
-      : approval || view.phase === "paused" || view.phase === "waiting_user"
+      : approval || view.phase === "paused" || view.phase === "waiting_user" || view.trouble
         ? "warn"
         : "accent";
   return (
@@ -81,7 +88,7 @@ export function RunSpeech({
           )}
         </Approval>
       ) : (
-        <Now view={view} stages={stages} runId={runId} onLive={onLive}>
+        <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking}>
           <SeeAll onOpen={onOpen} />
         </Now>
       )}
@@ -100,18 +107,41 @@ function SeeAll({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+/** What is done about a model that does not answer: the wait, then the new attempt, or another model. */
+function useTrouble(trouble: ModelTrouble | null): string | null {
+  const t = useTranslations("run");
+  // The attempt whose wait is over: it is being made.
+  const [made, setMade] = useState<ModelTrouble | null>(null);
+  useEffect(() => {
+    if (trouble?.kind !== "retry") return;
+    const wait = setTimeout(() => setMade(trouble), trouble.wait);
+    return () => clearTimeout(wait);
+  }, [trouble]);
+  if (!trouble) return null;
+  if (trouble.kind === "fallback")
+    return t("fallback", { from: trouble.fromModel, to: trouble.toModel, provider: trouble.toProvider });
+  const { model, attempt, attempts } = trouble;
+  return made === trouble
+    ? t("retryingNow", { model, attempt, attempts })
+    : t("retrying", { model, attempt, attempts, seconds: Math.max(1, Math.round(trouble.wait / 1000)) });
+}
+
 /** One sentence on where it is, and what can be done about it. */
 function Now({
   view,
   stages,
   runId,
   onLive,
+  onRetry,
+  asking,
   children,
 }: {
   view: RunView;
   stages: readonly Stage[];
   runId: string;
   onLive: (reason?: string) => void;
+  onRetry: () => void;
+  asking: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("run");
@@ -122,6 +152,7 @@ function Now({
   const startGuide = useGuide((s) => s.start);
   const { phase, guide } = view;
   const done = isTerminal(phase);
+  const trouble = useTrouble(done ? null : view.trouble);
   const action = doing(view.steps);
   const at = stages[currentStage(stages)]?.from;
   const spent = view.budgets.at(-1);
@@ -136,8 +167,10 @@ function Now({
       scope: t(`budgetScope.${spent.scope}`),
       period: t(`budgetPeriod.${spent.period}`),
     });
+  else if (done && view.stopped?.reason) text = t(`stoppedAt.${view.stopped.reason}`);
   else if (done) text = actions > 0 ? t("say.done", { count: actions }) : t("success");
   else if (view.pauseRequested) text = t("pauseRequested");
+  else if (trouble) text = trouble;
   else if (phase === "queued") text = t("say.queued");
   else if (action) text = t("say.doing", { what: title(action.tool, action.title) });
   else if (view.text) text = t("say.answering");
@@ -212,15 +245,24 @@ function Now({
         )}
         {children}
       </div>
-      {phase === "failed" && <Failure error={view.error} />}
+      {phase === "failed" && <Failure error={view.error} onRetry={onRetry} asking={asking} />}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>
   );
 }
 
 /** Why it could not answer, with what puts it right when Bragnan knows. */
-function Failure({ error }: { error: RunView["error"] }) {
+function Failure({
+  error,
+  onRetry,
+  asking,
+}: {
+  error: RunView["error"];
+  onRetry: () => void;
+  asking: boolean;
+}) {
   const t = useTranslations("run");
+  const tc = useTranslations("common");
   const notify = useNotify();
   const openSettings = useUi((s) => s.openSettings);
   const setModelPicker = useUi((s) => s.setModelPicker);
@@ -230,47 +272,59 @@ function Failure({ error }: { error: RunView["error"] }) {
     error !== null && ["no_model_provider", "no_model_selected", "no_local_model"].includes(error.code);
   // A chosen model could not be used: choose another, or go back to the settings.
   const choiceFailed = error !== null && (CHOICE_RUN_ERRORS as readonly string[]).includes(error.code);
-  const choice = useModelChoice(choicePlace(useCurrentWorkspace()), choiceFailed);
+  // The model answered nothing after every attempt: the same again later, or another model now.
+  const modelFailed = error !== null && error.code.startsWith("provider_");
+  const choice = useModelChoice(choicePlace(useCurrentWorkspace()), choiceFailed || modelFailed);
+  const canChoose = choiceFailed || (modelFailed && choice.data?.allowed === true);
   const clearChoice = useClearModelChoice();
-  const canReset = nextModel !== null || (choice.data?.kept ?? null) !== null;
+  const canReset = choiceFailed && (nextModel !== null || (choice.data?.kept ?? null) !== null);
   if (!error) return null;
   return (
     <div role="alert" className="mt-1 text-start">
       <p className="m-0 text-xs text-muted [overflow-wrap:anywhere]">
         {choiceFailed ? t(`errors.${error.code}`) : error.message}
       </p>
-      {(choiceFailed || needsModels) && (
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {needsModels && (
-            <Button size="compact-sm" radius="xl" variant="light" onClick={() => openSettings("models")}>
-              {t("openModels")}
-            </Button>
-          )}
-          {choiceFailed && (
-            <Button size="compact-sm" radius="xl" variant="light" onClick={() => setModelPicker(true)}>
-              {t("chooseModel")}
-            </Button>
-          )}
-          {choiceFailed && canReset && (
-            <Button
-              size="compact-sm"
-              radius="xl"
-              variant="subtle"
-              loading={clearChoice.isPending}
-              onClick={() => {
-                setNextModel(null);
-                if (choice.data?.kept)
-                  clearChoice.mutate(undefined, {
-                    onSuccess: () => notifications.show({ message: t("settingsBack"), color: "accent" }),
-                    onError: notify.error,
-                  });
-              }}
-            >
-              {t("useSettings")}
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        {needsModels ? (
+          <Button size="compact-sm" radius="xl" variant="light" onClick={() => openSettings("models")}>
+            {t("openModels")}
+          </Button>
+        ) : (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            leftSection={<IconRefresh size={14} aria-hidden="true" />}
+            loading={asking}
+            onClick={onRetry}
+          >
+            {tc("retry")}
+          </Button>
+        )}
+        {canChoose && (
+          <Button size="compact-sm" radius="xl" variant="light" onClick={() => setModelPicker(true)}>
+            {t("chooseModel")}
+          </Button>
+        )}
+        {canReset && (
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="subtle"
+            loading={clearChoice.isPending}
+            onClick={() => {
+              setNextModel(null);
+              if (choice.data?.kept)
+                clearChoice.mutate(undefined, {
+                  onSuccess: () => notifications.show({ message: t("settingsBack"), color: "accent" }),
+                  onError: notify.error,
+                });
+            }}
+          >
+            {t("useSettings")}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

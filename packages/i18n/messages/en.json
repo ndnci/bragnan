@@ -1236,7 +1236,19 @@
     "details": {
       "title": "This request"
     },
-    "success": "Done."
+    "success": "Done.",
+    "retrying": "{model} does not answer. New attempt in {seconds, plural, one {# second} other {# seconds}} ({attempt} of {attempts}).",
+    "retryingNow": "{model} did not answer. Trying again ({attempt} of {attempts})…",
+    "stuck": "It was going round in circles, so {model} started afresh",
+    "stoppedAt": {
+      "max_steps": "I stopped at the limit of steps for one request.",
+      "max_tool_calls": "I stopped at the limit of actions for one request.",
+      "budget_exceeded": "I stopped at the limit of tokens for one request.",
+      "loop_detected": "I was going round in circles, so I stopped.",
+      "no_progress": "Several actions in a row failed, so I stopped."
+    },
+    "goOn": "Continue",
+    "goOnLabel": "Ways to go on"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "performance models",
     "performanceInfo": {
       "writes_code": "It moved to the performance models to write code.",
-      "code_helper": "A helper wrote code on the performance models."
+      "code_helper": "A helper wrote code on the performance models.",
+      "stuck": "It was going round in circles: it started afresh on the performance models."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Choose a model",
     "loading": "Loading the models",
     "intro": "The model you pick answers as it is: no lighter model first, no other model if it fails.",
+    "introFailover": "The model you pick answers as it is: no lighter model first. If it does not answer, another one takes over and you are told.",
     "search": "Search models",
     "models": "Models you can choose",
     "none": "No model can be chosen here yet. Models come from your providers and the shared ones (My Bragnan, Models).",
@@ -6610,17 +6624,32 @@
         "about": "Beta versions come earlier and may still have problems. Nothing is ever installed without you.",
         "value_stable": "Stable versions",
         "value_beta": "Stable and beta versions"
+      },
+      "model_retries": {
+        "name": "New attempts",
+        "about": "How many times a call is made again when the provider is busy, unreachable or too slow to start. A refused key or an unknown model is never tried again."
+      },
+      "model_failover": {
+        "name": "Go on with another provider",
+        "about": "When every model someone set has failed, the other providers they can use take over, even if they picked the model themselves. In private mode, only models of your own network do.",
+        "value_on": "On",
+        "value_off": "Off: only the models each person set"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# day} other {# days}}",
       "hours": "{n, plural, one {# hour} other {# hours}}",
-      "perMinute": "{n, number} per minute"
+      "perMinute": "{n, number} per minute",
+      "times": "{n, plural, =0 {None} one {# attempt} other {# attempts}}"
     },
     "unlimited": "No limit",
     "none": "None",
     "goSetUp": "Set it up",
-    "goAllow": "Allow a server"
+    "goAllow": "Allow a server",
+    "models": {
+      "title": "When a model does not answer",
+      "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
+    }
   }
 }

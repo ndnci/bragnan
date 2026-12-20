@@ -67,6 +67,13 @@ correct prices.
   normal retry policy applies) rather than being silently replaced.
 - Tasks (T-001+) will reuse budgets and profiles per task.
 
+## Addendum (2026-12-20): new attempts and other providers
+
+[ADR-0085](0085-requests-that-hold-on.md) adds two steps around the fallbacks: a call that failed
+for a passing reason is made again before the next model is tried, and once the list is exhausted
+the other providers the person can use take over, unless an administrator turned that off. Fallbacks
+are still never silent, and `local_private` still never leaves the user's infrastructure.
+
 ## Addendum (2026-12-17): taking a shared provider back
 
 An administrator can share a provider of theirs, or take a shared one back; before, sharing was

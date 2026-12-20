@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Diese Anfrage"
     },
-    "success": "Fertig."
+    "success": "Fertig.",
+    "retrying": "{model} antwortet nicht. Neuer Versuch in {seconds, plural, one {# Sekunde} other {# Sekunden}} ({attempt} von {attempts}).",
+    "retryingNow": "{model} hat nicht geantwortet. Erneuter Versuch ({attempt} von {attempts})…",
+    "stuck": "Es drehte sich im Kreis: Neustart mit {model}",
+    "stoppedAt": {
+      "max_steps": "Ich habe am Limit der Schritte für eine Anfrage aufgehört.",
+      "max_tool_calls": "Ich habe am Limit der Aktionen für eine Anfrage aufgehört.",
+      "budget_exceeded": "Ich habe am Limit der Tokens für eine Anfrage aufgehört.",
+      "loop_detected": "Ich habe mich im Kreis gedreht und deshalb aufgehört.",
+      "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört."
+    },
+    "goOn": "Weiter",
+    "goOnLabel": "Möglichkeiten, weiterzumachen"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "Leistungsmodelle",
     "performanceInfo": {
       "writes_code": "Es ist zu den Leistungsmodellen gewechselt, um Code zu schreiben.",
-      "code_helper": "Ein Helfer hat Code auf den Leistungsmodellen geschrieben."
+      "code_helper": "Ein Helfer hat Code auf den Leistungsmodellen geschrieben.",
+      "stuck": "Es drehte sich im Kreis und hat mit den Leistungsmodellen neu begonnen."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Modell wählen",
     "loading": "Modelle werden geladen",
     "intro": "Das gewählte Modell antwortet so, wie es ist: kein leichtes Modell vorher, kein anderes Modell, wenn es scheitert.",
+    "introFailover": "Das gewählte Modell antwortet so, wie es ist: kein leichtes Modell vorher. Antwortet es nicht, übernimmt ein anderes, und du wirst informiert.",
     "search": "Modell suchen",
     "models": "Modelle, die du wählen kannst",
     "none": "Hier kann noch kein Modell gewählt werden. Modelle kommen von deinen Anbietern und den geteilten (Mein Bragnan, Modelle).",
@@ -6610,17 +6624,32 @@
         "about": "Beta-Versionen kommen früher und können noch Probleme haben. Ohne Sie wird nie etwas installiert.",
         "value_stable": "Stabile Versionen",
         "value_beta": "Stabile und Beta-Versionen"
+      },
+      "model_retries": {
+        "name": "Neue Versuche",
+        "about": "Wie oft ein Aufruf wiederholt wird, wenn der Anbieter ausgelastet oder nicht erreichbar ist oder zu langsam beginnt. Ein abgelehnter Schlüssel oder ein unbekanntes Modell wird nie erneut versucht."
+      },
+      "model_failover": {
+        "name": "Mit einem anderen Anbieter fortfahren",
+        "about": "Wenn alle eingestellten Modelle einer Person gescheitert sind, übernehmen die anderen Anbieter, die sie nutzen kann, auch wenn sie das Modell selbst gewählt hat. Im privaten Modus nur Modelle aus deinem eigenen Netz.",
+        "value_on": "Ein",
+        "value_off": "Aus: nur die Modelle, die jede Person eingestellt hat"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# Tag} other {# Tage}}",
       "hours": "{n, plural, one {# Stunde} other {# Stunden}}",
-      "perMinute": "{n, number} pro Minute"
+      "perMinute": "{n, number} pro Minute",
+      "times": "{n, plural, =0 {Keine} one {# Versuch} other {# Versuche}}"
     },
     "unlimited": "Keine Grenze",
     "none": "Keine",
     "goSetUp": "Einrichten",
-    "goAllow": "Einen Server erlauben"
+    "goAllow": "Einen Server erlauben",
+    "models": {
+      "title": "Wenn ein Modell nicht antwortet",
+      "intro": "Ein Anbieter kann kurzzeitig überlastet oder nicht erreichbar sein. Bragnan versucht es dann erneut, wartet jedes Mal etwas länger und lässt ein anderes Modell übernehmen, wenn nichts kommt. Die Person sieht es jedes Mal."
+    }
   }
 }

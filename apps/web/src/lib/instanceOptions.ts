@@ -18,12 +18,13 @@ export const OPTION_CARDS = {
   private: ["private_mail", "private_calendars", "private_mcp", "private_vaults", "private_ssh"],
   trusted: ["app_registries", "app_publishers"],
   updates: ["update_channel"],
+  models: ["model_retries", "model_failover"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;
 
 /** What a number counts: how it is written. */
-export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute"> = {
+export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute" | "times"> = {
   max_upload: "mb",
   storage_quota: "mb",
   trash: "days",
@@ -31,6 +32,7 @@ export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute"> = {
   session: "hours",
   device: "days",
   api_rate: "perMinute",
+  model_retries: "times",
 };
 
 /** Where to register Bragnan at the service, and the page that explains it all. */

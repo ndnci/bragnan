@@ -15,6 +15,7 @@ import {
   useCancelRun,
   useInboxCount,
   useMe,
+  requestQuery,
   useRequest,
   useSetupStatus,
   useStartRun,
@@ -147,9 +148,15 @@ export function Presence({ opening }: { opening?: string }) {
   const place = choicePlace(useCurrentWorkspace());
 
   /** Resolves to false when the message did not leave. */
-  const send = async (text: string, files: OutgoingFile[], newTopic: boolean): Promise<boolean> => {
+  const send = async (
+    text: string,
+    files: OutgoingFile[],
+    newTopic: boolean,
+    /** Files already in Files: those of a request asked again. */
+    again: { ids: string[]; names: string[] } = { ids: [], names: [] },
+  ): Promise<boolean> => {
     signalUniverse({ type: "sent" });
-    const attachments: string[] = [];
+    const attachments = [...again.ids];
     if (files.length > 0) {
       setUploading(0);
       try {
@@ -183,7 +190,7 @@ export function Presence({ opening }: { opening?: string }) {
           setRun({
             id: created.run.id,
             question: text,
-            files: files.map((f) => f.label),
+            files: [...again.names, ...files.map((f) => f.label)],
             conversationId: created.run.conversation_id,
             fresh: true,
           });
@@ -200,6 +207,23 @@ export function Presence({ opening }: { opening?: string }) {
       },
     );
     return left;
+  };
+
+  /** Sends the request on screen again: its words as they were typed, with its files. */
+  const askAgain = async () => {
+    if (!run) return;
+    // One sent from here without files is known whole; a recent one is cut, its files are not known.
+    if (run.fresh && !run.files?.length) {
+      await send(run.question, [], false);
+      return;
+    }
+    try {
+      const whole = await qc.fetchQuery(requestQuery(run.id));
+      const ids = whole.attachments ?? [];
+      await send(whole.question ?? run.question, [], false, { ids, names: run.files ?? [] });
+    } catch (e) {
+      fail(e);
+    }
   };
 
   // Route unauthenticated visitors to setup (fresh instance) or sign-in.
@@ -431,6 +455,9 @@ export function Presence({ opening }: { opening?: string }) {
             onPhase={onPhase}
             speak={run.fresh}
             beside={beside}
+            onAsk={(text) => void send(text, [], false)}
+            onRetry={() => void askAgain()}
+            asking={startRun.isPending}
           />
         ) : waitingForRun ? null : (
           <h1

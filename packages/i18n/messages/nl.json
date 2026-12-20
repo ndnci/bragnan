@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Dit verzoek"
     },
-    "success": "Klaar."
+    "success": "Klaar.",
+    "retrying": "{model} antwoordt niet. Nieuwe poging over {seconds, plural, one {# seconde} other {# seconden}} ({attempt} van {attempts}).",
+    "retryingNow": "{model} antwoordde niet. Opnieuw proberen ({attempt} van {attempts})…",
+    "stuck": "Het draaide in een kringetje rond: opnieuw begonnen met {model}",
+    "stoppedAt": {
+      "max_steps": "Ik ben gestopt bij de limiet van stappen voor één aanvraag.",
+      "max_tool_calls": "Ik ben gestopt bij de limiet van acties voor één aanvraag.",
+      "budget_exceeded": "Ik ben gestopt bij de limiet van tokens voor één aanvraag.",
+      "loop_detected": "Ik draaide in een kringetje rond en ben daarom gestopt.",
+      "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt."
+    },
+    "goOn": "Doorgaan",
+    "goOnLabel": "Manieren om door te gaan"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "prestatiemodellen",
     "performanceInfo": {
       "writes_code": "Het is overgestapt naar de prestatiemodellen om code te schrijven.",
-      "code_helper": "Een helper heeft code geschreven op de prestatiemodellen."
+      "code_helper": "Een helper heeft code geschreven op de prestatiemodellen.",
+      "stuck": "Het draaide in een kringetje rond en is opnieuw begonnen met de prestatiemodellen."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Kies een model",
     "loading": "Modellen laden",
     "intro": "Het model dat je kiest, antwoordt zoals het is: geen lichter model eerst, geen ander model als het faalt.",
+    "introFailover": "Het model dat je kiest, antwoordt zoals het is: geen lichter model eerst. Als het niet antwoordt, neemt een ander het over en krijg je dat te zien.",
     "search": "Zoek modellen",
     "models": "Modellen die je kunt kiezen",
     "none": "Er kan hier nog geen model worden gekozen. Modellen komen van je providers en de gedeelde (Mijn Bragnan, Modellen).",
@@ -6610,17 +6624,32 @@
         "about": "Bètaversies komen eerder en kunnen nog problemen hebben. Er wordt nooit iets geïnstalleerd zonder u.",
         "value_stable": "Stabiele versies",
         "value_beta": "Stabiele en bètaversies"
+      },
+      "model_retries": {
+        "name": "Nieuwe pogingen",
+        "about": "Hoe vaak een aanroep opnieuw wordt gedaan als de provider bezet of onbereikbaar is, of te traag begint. Een geweigerde sleutel of een onbekend model wordt nooit opnieuw geprobeerd."
+      },
+      "model_failover": {
+        "name": "Doorgaan met een andere provider",
+        "about": "Als alle modellen die iemand heeft ingesteld zijn mislukt, nemen de andere providers die diegene kan gebruiken het over, ook als die persoon het model zelf koos. In de privémodus alleen modellen van je eigen netwerk.",
+        "value_on": "Aan",
+        "value_off": "Uit: alleen de modellen die elke persoon heeft ingesteld"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# dag} other {# dagen}}",
       "hours": "{n, plural, one {# uur} other {# uren}}",
-      "perMinute": "{n, number} per minuut"
+      "perMinute": "{n, number} per minuut",
+      "times": "{n, plural, =0 {Geen} one {# poging} other {# pogingen}}"
     },
     "unlimited": "Geen limiet",
     "none": "Geen",
     "goSetUp": "Instellen",
-    "goAllow": "Een server toestaan"
+    "goAllow": "Een server toestaan",
+    "models": {
+      "title": "Wanneer een model niet antwoordt",
+      "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
+    }
   }
 }

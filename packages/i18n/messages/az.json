@@ -1236,7 +1236,19 @@
     "details": {
       "title": "Bu sorğu"
     },
-    "success": "Tamamlandı."
+    "success": "Tamamlandı.",
+    "retrying": "{model} cavab vermir. Yeni cəhd {seconds, plural, one {# saniyə} other {# saniyə}} sonra ({attempt} / {attempts}).",
+    "retryingNow": "{model} cavab vermədi. Yenidən cəhd edilir ({attempt} / {attempts})…",
+    "stuck": "Eyni yerdə fırlanırdı: {model} ilə yenidən başladı",
+    "stoppedAt": {
+      "max_steps": "Bir sorğu üçün addım limitində dayandım.",
+      "max_tool_calls": "Bir sorğu üçün hərəkət limitində dayandım.",
+      "budget_exceeded": "Bir sorğu üçün token limitində dayandım.",
+      "loop_detected": "Eyni yerdə fırlanırdım, ona görə dayandım.",
+      "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım."
+    },
+    "goOn": "Davam et",
+    "goOnLabel": "Davam etmə yolları"
   },
   "memory": {
     "tabs": {
@@ -2690,7 +2702,8 @@
     "performance": "performans modelləri",
     "performanceInfo": {
       "writes_code": "Kod yazmaq üçün performans modellərinə keçdi.",
-      "code_helper": "Köməkçi performans modellərində kod yazdı."
+      "code_helper": "Köməkçi performans modellərində kod yazdı.",
+      "stuck": "Eyni yerdə fırlanırdı: performans modelləri ilə yenidən başladı."
     }
   },
   "vault": {
@@ -6055,6 +6068,7 @@
     "title": "Model seçin",
     "loading": "Modellər yüklənir",
     "intro": "Seçdiyiniz model olduğu kimi cavab verir: əvvəlcə daha yüngül model yox, uğursuz olarsa başqa model yox.",
+    "introFailover": "Seçdiyiniz model olduğu kimi cavab verir: əvvəlcə daha yüngül model yox. Cavab verməzsə, başqası onu əvəz edir və sizə xəbər verilir.",
     "search": "Modelləri axtar",
     "models": "Seçə biləcəyiniz modellər",
     "none": "Hələ burada heç bir model seçilə bilməz. Modellər provayderlərinizdən və paylaşılanlardan (Mənim Bragnan, Modellər) gəlir.",
@@ -6610,17 +6624,32 @@
         "about": "Beta versiyalar daha tez gəlir və hələ də problemləri ola bilər. Siz olmadan heç nə quraşdırılmır.",
         "value_stable": "Sabit versiyalar",
         "value_beta": "Sabit və beta versiyalar"
+      },
+      "model_retries": {
+        "name": "Yeni cəhdlər",
+        "about": "Provayder məşğul, əlçatmaz və ya başlamaqda çox yavaş olduqda çağırışın neçə dəfə təkrarlandığı. Rədd edilmiş açar və ya naməlum model heç vaxt yenidən yoxlanılmır."
+      },
+      "model_failover": {
+        "name": "Başqa provayderlə davam et",
+        "about": "Şəxsin təyin etdiyi bütün modellər uğursuz olduqda, istifadə edə bildiyi digər provayderlər işi davam etdirir, modeli özü seçmiş olsa belə. Şəxsi rejimdə yalnız öz şəbəkənizin modelləri.",
+        "value_on": "Açıq",
+        "value_off": "Qapalı: yalnız hər kəsin təyin etdiyi modellər"
       }
     },
     "amounts": {
       "mb": "{n, number} MB",
       "days": "{n, plural, one {# gün} other {# gün}}",
       "hours": "{n, plural, one {# saat} other {# saat}}",
-      "perMinute": "{n, number} dəqiqədə"
+      "perMinute": "{n, number} dəqiqədə",
+      "times": "{n, plural, =0 {Yoxdur} one {# cəhd} other {# cəhd}}"
     },
     "unlimited": "Məhdudiyyət yoxdur",
     "none": "Heç biri",
     "goSetUp": "Quraşdırın",
-    "goAllow": "Serverə icazə verin"
+    "goAllow": "Serverə icazə verin",
+    "models": {
+      "title": "Model cavab vermədikdə",
+      "intro": "Provayder bir müddət həddindən artıq yüklənmiş və ya əlçatmaz ola bilər. Onda Bragnan hər dəfə bir az daha çox gözləyərək yenidən cəhd edir və heç nə gəlməzsə, yerini başqa modelə verir. Şəxs bunu hər dəfə görür."
+    }
   }
 }

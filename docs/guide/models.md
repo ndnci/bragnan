@@ -89,6 +89,30 @@ Your choice wins over your workspace's.
 For each profile you can list up to five models in order. The next one is tried only when a model
 fails before producing anything, and you see the switch. Fallbacks are never silent.
 
+## When a model does not answer
+
+A provider can be overloaded, or out of reach for a moment. Bragnan then:
+1. **tries again**, up to five times, waiting a little longer each time (or as long as the provider
+   asks, up to 30 seconds). The sphere says which attempt it is. A refused key or an unknown model is
+   not tried again: it would fail the same way;
+2. goes on with the **next models of your list**;
+3. then with your **other providers**, the shared ones included.
+
+In the local and private profile, only models of your own infrastructure take over, always. If
+nothing answers, the sphere says why and offers **Try again**, which sends the same message and files
+again, and **Choose another model**.
+
+An administrator sets the number of attempts, from none to ten, and turns step 3 off in
+**Administration → Shared models → When a model does not answer**.
+
+## When a request goes round in circles
+
+A model sometimes repeats an action that brings nothing new. Bragnan tells it, then stops repeating
+the action, then makes it start afresh once from what it already learned, with your performance
+models if you have some. If that is not enough, it tells you what it found and asks one question,
+with answers to choose from. A request that reached one of its limits offers **Continue**: it goes on
+from where it stopped.
+
 ## Choosing a model for a message
 
 The **+** button of the message box has **Choose a model**. The window lists the models you can
@@ -102,8 +126,9 @@ A chip above the message box shows the chosen model; its tooltip says for which 
 goes back to your settings. **See everything** says which model you chose, and Activity marks the
 run "chosen by you".
 
-A chosen model answers as it is: no light model first, no other model when it fails, even in the
-local and private profile. If it cannot be used (its provider was removed or turned off, it is no
+A chosen model answers as it is, even in the local and private profile: no light model first, and
+another one takes over only [when it does not answer](#when-a-model-does-not-answer), unless an
+administrator turned that off. If it cannot be used (its provider was removed or turned off, it is no
 longer offered or no longer allowed), the sphere says so and offers **Choose another model** or
 **Use my settings**. A model you chose for every message that is no longer allowed is removed,
 and you are told once. Budgets apply as usual.

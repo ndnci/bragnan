@@ -13,6 +13,7 @@ restarted. A few settings stay on the server, in its environment. Design:
 | **Chat apps and phones** (`/admin/chat-apps`) | The [Telegram bot and the WhatsApp number](chat-apps.md), and [notifications on phones](mobile.md#notifications-on-phones) |
 | **Limits and retention** (`/admin/retention`) | The largest file, the space per person, the trash, how long a sign-in or a paired device lasts, the details of model calls, requests per minute, the contact given to push services |
 | **Network and trust** (`/admin/network`) | The servers of your network Bragnan may reach, app catalogs and trusted publishers |
+| **Shared models** (`/admin/providers`) | How many times a busy or unreachable model is tried again, and whether [another provider takes over](../guide/models.md#when-a-model-does-not-answer) |
 | **Updates** (`/admin/updates`) | Whether beta versions are offered |
 | **Outgoing email** (`/admin/outgoing`) | The account Bragnan sends its own [email](notifications.md#outgoing-email) from |
 
@@ -47,6 +48,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Contact for browser notifications | `BRAGNAN_PUSH_CONTACT` |
 | Servers on your network | `BRAGNAN_MAIL_PRIVATE_HOSTS`, `BRAGNAN_CALENDAR_PRIVATE`, `BRAGNAN_MCP_PRIVATE`, `BRAGNAN_VAULT_IMPORT_PRIVATE`, `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS` |
 | App catalogs, trusted publishers | `BRAGNAN_APP_REGISTRIES`, `BRAGNAN_APP_PUBLISHER_KEYS` |
+| New attempts (0 to 10), going on with another provider (`on` or `off`) | `BRAGNAN_MODEL_RETRIES`, `BRAGNAN_MODEL_FAILOVER` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
