@@ -2239,7 +2239,14 @@ impl AgentLoop<'_> {
                 embedder: self.embedder.clone(),
                 envelope: self.envelope.clone(),
             };
-            return match t.reconcile(ctx, args).await {
+            let known = tokio::select! {
+                _ = self.cancel.cancelled() => {
+                    // Still `running`: the next attempt finds out.
+                    return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                }
+                r = t.reconcile(ctx, args) => r,
+            };
+            return match known {
                 Ok(Some(out)) => {
                     let record = ToolResultRecord {
                         content: bounded(&out.content),
@@ -2310,15 +2317,15 @@ impl AgentLoop<'_> {
             saved.map_err(retry)?;
         }
 
-        // A limit the person set refuses it outright: never asked (ADR-0054).
+        // A limit the person set refuses it outright, or nothing can do it: never asked (ADR-0054).
         if let Some(refused) = tool.refusal(&ctx, &args).await {
             return self
                 .finish_call(
                     run,
                     step.id,
                     StepStatus::Failed,
-                    "Refused by a limit you set.",
-                    error_record(refused),
+                    refused.summary,
+                    error_record(refused.told),
                 )
                 .await;
         }

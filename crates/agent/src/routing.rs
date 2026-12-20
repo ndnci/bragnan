@@ -90,32 +90,10 @@ pub enum RouteOwner {
     Workspace(Uuid),
 }
 
-/// Replaces the ordered models of `profile`, and its optional light model, for the user or a
-/// workspace (workspace owners and admins only, enforced by RLS).
-pub async fn set_routes(
-    tx: &mut Tx,
-    scope: Scope,
-    owner: RouteOwner,
-    profile: Profile,
-    models: &[(Uuid, String)],
-    light: Option<&(Uuid, String)>,
-) -> Result<Vec<Route>, Error> {
+/// The rules of every ordered list of models: not too long, real names, none twice.
+pub(crate) fn check_list(models: &[(Uuid, String)]) -> Result<(), Error> {
     if models.len() > MAX_ROUTE_MODELS {
         return Err(Error::field("models", "too_many"));
-    }
-    if light.is_some() && models.is_empty() {
-        // A light model only takes simple requests: the profile needs a main model too.
-        return Err(Error::field("light", "required"));
-    }
-    if let Some((provider_id, model)) = light {
-        let model = model.trim();
-        if model.is_empty() || model.chars().count() > 200 {
-            return Err(Error::field("light", "invalid_model"));
-        }
-        let row = providers::get(tx, *provider_id).await?;
-        if profile == Profile::LocalPrivate && !is_local(&row) {
-            return Err(Error::field("light", "not_local"));
-        }
     }
     for (i, (provider_id, model)) in models.iter().enumerate() {
         let model = model.trim();
@@ -128,24 +106,67 @@ pub async fn set_routes(
         {
             return Err(Error::field("models", "duplicate"));
         }
+    }
+    Ok(())
+}
+
+/// Everyone chooses their own models; a space's are chosen by its owners and admins.
+pub(crate) async fn may_choose_for(tx: &mut Tx, owner: RouteOwner) -> Result<(), Error> {
+    let RouteOwner::Workspace(ws) = owner else {
+        return Ok(());
+    };
+    let role: Option<String> = sqlx::query_scalar("SELECT app_workspace_role($1)::text")
+        .bind(ws)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if matches!(role.as_deref(), Some("owner" | "admin")) {
+        return Ok(());
+    }
+    Err(Error::new(
+        ErrorKind::Forbidden,
+        "Only the workspace's owners and admins can choose its models.",
+    ))
+}
+
+/// Replaces the ordered models of `profile`, and its optional light model, for the user or a
+/// workspace (workspace owners and admins only, enforced by RLS).
+pub async fn set_routes(
+    tx: &mut Tx,
+    scope: Scope,
+    owner: RouteOwner,
+    profile: Profile,
+    models: &[(Uuid, String)],
+    light: Option<&(Uuid, String)>,
+) -> Result<Vec<Route>, Error> {
+    if light.is_some() && models.is_empty() {
+        // A light model only takes simple requests: the profile needs a main model too.
+        return Err(Error::field("light", "required"));
+    }
+    if let Some((provider_id, model)) = light {
+        let model = model.trim();
+        if model.is_empty() || model.chars().count() > 200 {
+            return Err(Error::field("light", "invalid_model"));
+        }
         let row = providers::get(tx, *provider_id).await?;
+        if !row.thinks() {
+            return Err(Error::field("light", "only_creates"));
+        }
+        if profile == Profile::LocalPrivate && !is_local(&row) {
+            return Err(Error::field("light", "not_local"));
+        }
+    }
+    check_list(models)?;
+    for (provider_id, _) in models {
+        let row = providers::get(tx, *provider_id).await?;
+        if !row.thinks() {
+            return Err(Error::field("models", "only_creates"));
+        }
         if profile == Profile::LocalPrivate && !is_local(&row) {
             return Err(Error::field("models", "not_local"));
         }
     }
-    if let RouteOwner::Workspace(ws) = owner {
-        let role: Option<String> = sqlx::query_scalar("SELECT app_workspace_role($1)::text")
-            .bind(ws)
-            .fetch_one(&mut **tx)
-            .await
-            .map_err(db_err)?;
-        if !matches!(role.as_deref(), Some("owner" | "admin")) {
-            return Err(Error::new(
-                ErrorKind::Forbidden,
-                "Only the workspace's owners and admins can choose its models.",
-            ));
-        }
-    }
+    may_choose_for(tx, owner).await?;
     let (user_id, workspace_id) = match owner {
         RouteOwner::User => (Some(scope.user_id), None),
         RouteOwner::Workspace(ws) => (None, Some(ws)),

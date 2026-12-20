@@ -11,6 +11,7 @@
 mod bfl;
 mod elevenlabs;
 mod fal;
+mod favourites;
 mod fit;
 mod gemini;
 mod ideogram;
@@ -26,6 +27,8 @@ mod stability;
 pub(crate) mod venice;
 mod xai;
 mod zai;
+
+pub use favourites::favourites;
 
 use std::time::Duration;
 

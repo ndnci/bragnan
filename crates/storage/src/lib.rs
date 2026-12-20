@@ -73,6 +73,14 @@ pub trait ObjectStore: Send + Sync {
     /// Streams an object.
     fn get<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<ByteStream, StoreError>>;
 
+    /// Streams the bytes `from..=to` of an object. Both are inside it: whoever asks knows its size.
+    fn get_range<'a>(
+        &'a self,
+        key: &'a str,
+        from: u64,
+        to: u64,
+    ) -> BoxFuture<'a, Result<ByteStream, StoreError>>;
+
     /// Size of an object, or `None` when it does not exist.
     fn head<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<Option<u64>, StoreError>>;
 

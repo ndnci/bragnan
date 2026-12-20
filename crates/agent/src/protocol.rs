@@ -172,6 +172,9 @@ pub enum EventType {
     /// Places of the app the agent shows, with its words (`show_in_app`, ADR-0059).
     #[serde(rename = "guide.shown")]
     GuideShown,
+    /// Files the agent created: images, videos, music, sounds, speech (ADR-0086).
+    #[serde(rename = "media.created")]
+    MediaCreated,
 }
 
 impl EventType {
@@ -193,6 +196,7 @@ impl EventType {
             EventType::MemoryUsed => "memory.used",
             EventType::ModelRouted => "model.routed",
             EventType::GuideShown => "guide.shown",
+            EventType::MediaCreated => "media.created",
         }
     }
 }

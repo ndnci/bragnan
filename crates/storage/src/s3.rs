@@ -391,6 +391,35 @@ impl ObjectStore for S3Store {
         })
     }
 
+    fn get_range<'a>(
+        &'a self,
+        key: &'a str,
+        from: u64,
+        to: u64,
+    ) -> BoxFuture<'a, Result<ByteStream, StoreError>> {
+        Box::pin(async move {
+            let path = self.object_path(key)?;
+            let range = format!("bytes={from}-{to}");
+            let res = self
+                .send(self.request(
+                    reqwest::Method::GET,
+                    &path,
+                    &[],
+                    EMPTY_SHA256,
+                    &[("range", &range)],
+                ))
+                .await?;
+            // A server that ignores the range would send the beginning of the file instead.
+            if res.status() != reqwest::StatusCode::PARTIAL_CONTENT {
+                return Err(StoreError::Refused(
+                    "the store does not give parts of a file".into(),
+                ));
+            }
+            let stream: ByteStream = Box::pin(res.bytes_stream().map_err(std::io::Error::other));
+            Ok(stream)
+        })
+    }
+
     fn head<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<Option<u64>, StoreError>> {
         Box::pin(async move {
             let path = self.object_path(key)?;

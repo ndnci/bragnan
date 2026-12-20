@@ -6,6 +6,7 @@
 use std::path::{Path, PathBuf};
 
 use futures_util::TryStreamExt;
+use tokio::io::{AsyncReadExt, AsyncSeekExt};
 use tokio_util::io::ReaderStream;
 
 use crate::{BoxFuture, ByteStream, ObjectStore, Staged, StoreError, valid_key};
@@ -86,6 +87,26 @@ impl ObjectStore for LocalStore {
                 .map_err(|e| io_err("open", e))?;
             let stream: ByteStream =
                 Box::pin(ReaderStream::with_capacity(file, 64 * 1024).map_err(std::io::Error::other));
+            Ok(stream)
+        })
+    }
+
+    fn get_range<'a>(
+        &'a self,
+        key: &'a str,
+        from: u64,
+        to: u64,
+    ) -> BoxFuture<'a, Result<ByteStream, StoreError>> {
+        Box::pin(async move {
+            let mut file = tokio::fs::File::open(self.path(key)?)
+                .await
+                .map_err(|e| io_err("open", e))?;
+            file.seek(std::io::SeekFrom::Start(from))
+                .await
+                .map_err(|e| io_err("seek", e))?;
+            let part = file.take(to.saturating_sub(from) + 1);
+            let stream: ByteStream =
+                Box::pin(ReaderStream::with_capacity(part, 64 * 1024).map_err(std::io::Error::other));
             Ok(stream)
         })
     }

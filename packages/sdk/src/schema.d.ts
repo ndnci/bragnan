@@ -4792,6 +4792,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/models/uses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What creates images, videos, music, sound effects and speech, and which models were chosen. */
+        get: operations["listModelUses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/uses/{use}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Chooses the models that create one kind of thing: `image`, `video`, `music`, `sound` or
+         *     `speech`.
+         */
+        put: operations["setModelUseRoutes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -8594,10 +8631,15 @@ export interface components {
         CapabilitiesDto: {
             chat: boolean;
             embeddings: boolean;
+            /** @description Creates images, videos, music, sound effects (ADR-0086). */
+            image: boolean;
+            music: boolean;
+            sound: boolean;
             speech: boolean;
             streaming: boolean;
             tools: boolean;
             transcription: boolean;
+            video: boolean;
             vision: boolean;
         };
         /** @description A connection, as the person sees it: never a credential. */
@@ -8727,7 +8769,8 @@ export interface components {
             default_base_url?: string | null;
             /**
              * @description Where it stands among the others: `lab` (makes its models), `gateway` (one key for the
-             *     models of many), `host` (runs open models), `own` (your server) or `plan` (a subscription).
+             *     models of many), `host` (runs open models), `studio` (only creates images, videos and
+             *     sounds), `own` (your server) or `plan` (a subscription).
              */
             group: string;
             /** @description The vendor's page where an API key is made. */
@@ -9154,6 +9197,11 @@ export interface components {
         CurrencyRequest: {
             /** @description ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered. */
             currency: string;
+        };
+        CurrentMakerDto: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
         };
         DecideApprovalRequest: {
             approve: boolean;
@@ -10844,6 +10892,11 @@ export interface components {
             context_window?: number | null;
             display_name?: string | null;
             id: string;
+            /**
+             * @description What it is for: `chat`, `embedding`, `transcription`, `speech`, `image`, `video`, `music`,
+             *     `sound`.
+             */
+            uses?: string[];
         };
         ModelMachineDto: {
             /** Format: int32 */
@@ -10876,6 +10929,18 @@ export interface components {
              *     `code_on_performance` changes nothing.
              */
             performance_configured: boolean;
+        };
+        ModelUseDto: {
+            current?: components["schemas"]["CurrentMakerDto"] | null;
+            /** @description Services that make it exist, and the private profile keeps requests from going there. */
+            kept_private: boolean;
+            /**
+             * @description The user's and their workspaces' ordered models. Without any, `current` is chosen among the
+             *     connected services.
+             */
+            routes: components["schemas"]["UseRouteDto"][];
+            /** @description `image`, `video`, `music`, `sound` or `speech`. */
+            use: string;
         };
         /** @description Where to read from. */
         NewAgentImportRemote: {
@@ -11014,8 +11079,18 @@ export interface components {
             note?: string | null;
             /** Format: int64 */
             output_per_mtok: number;
+            /**
+             * Format: int64
+             * @description Millionths of the currency unit for one unit.
+             */
+            per_unit?: number | null;
             /** Format: uuid */
             provider_id: string;
+            /**
+             * @description What else is billed, for a model that creates: `image`, `second`, `file` or
+             *     `thousand_characters`. Given with `per_unit`, or not at all.
+             */
+            unit?: string | null;
         };
         /** @description A purchase rule: payments the assistant may make without asking. */
         NewPurchaseRule: {
@@ -11617,8 +11692,18 @@ export interface components {
             note?: string | null;
             /** Format: int64 */
             output_per_mtok: number;
+            /**
+             * Format: int64
+             * @description Millionths of the currency unit for one unit.
+             */
+            per_unit?: number | null;
             /** Format: uuid */
             provider_id: string;
+            /**
+             * @description What else is billed, for a model that creates: `image`, `second`, `file` or
+             *     `thousand_characters` (ADR-0086).
+             */
+            unit?: string | null;
         };
         /** @enum {string} */
         Priority: "low" | "normal" | "high";
@@ -12469,6 +12554,18 @@ export interface components {
             /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
             decision: string;
         };
+        SetUseRoutesRequest: {
+            /**
+             * @description Ordered: the first is used, the next ones when it fails (at most 5). Empty goes back to the
+             *     automatic choice.
+             */
+            models: components["schemas"]["RouteModel"][];
+            /**
+             * Format: uuid
+             * @description Set the workspace's shared models instead of your own (workspace owners and admins).
+             */
+            workspace_id?: string | null;
+        };
         SetWorkspaceIconRequest: {
             /** @description `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`. */
             color?: string | null;
@@ -13163,6 +13260,18 @@ export interface components {
              * @description Calls without a known price in the instance currency: their cost is unknown, not zero.
              */
             unpriced_calls: number;
+        };
+        UseRouteDto: {
+            model: string;
+            /** Format: int32 */
+            position: number;
+            /** Format: uuid */
+            provider_id: string;
+            /**
+             * Format: uuid
+             * @description Set for a workspace's shared models; absent for the user's own.
+             */
+            workspace_id?: string | null;
         };
         UserDto: {
             avatar: components["schemas"]["Avatar"];
@@ -20946,6 +21055,14 @@ export interface operations {
                     "application/octet-stream": number[];
                 };
             };
+            206: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -20953,6 +21070,12 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+            416: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -21221,6 +21344,14 @@ export interface operations {
                     "application/octet-stream": number[];
                 };
             };
+            206: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -21236,6 +21367,12 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+            416: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -25690,6 +25827,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listModelUses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelUseDto"][];
+                };
+            };
+        };
+    };
+    setModelUseRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                use: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetUseRoutesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelUseDto"][];
                 };
             };
             403: {

@@ -339,6 +339,10 @@ impl Process {
             mode: cfg.mode,
             tools: bragnan_agent::tools::Registry::builtin()
                 .with_files(stores.clone())
+                .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
+                    &cfg,
+                    stores.clone(),
+                ))
                 .with_drives(drives, stores.clone())
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())

@@ -26,6 +26,7 @@ pub mod files;
 pub mod github;
 pub mod mail;
 pub mod mcp;
+pub mod media;
 pub mod memory;
 pub mod reminders;
 pub mod settings;
@@ -153,6 +154,15 @@ impl Subject {
     }
 }
 
+/// A call refused before it is put to anyone.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Refusal {
+    /// Shown with the step.
+    pub summary: &'static str,
+    /// What the model is told.
+    pub told: String,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum ToolError {
     /// The arguments or the request are wrong: the model may correct itself.
@@ -210,11 +220,11 @@ pub trait Tool: Send + Sync {
         Box::pin(async { None })
     }
 
-    /// A limit the person wrote on screen that refuses this very call, whatever the policy and
-    /// whoever would approve it (a card's spending limit, ADR-0054): what the model is told. It is
-    /// asked before anything else, so a refused call is never put to the person. It may record the
-    /// call. Default: none.
-    fn refusal<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+    /// What refuses this very call, whatever the policy and whoever would approve it: a limit the
+    /// person wrote on screen (a card's spending limit, ADR-0054), or nothing connected that could
+    /// do it. It is asked before anything else, so a refused call is never put to the person. It
+    /// may record the call. Default: none.
+    fn refusal<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async { None })
     }
 
@@ -431,6 +441,17 @@ impl Registry {
         for t in files::reading(stores) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools that create images, videos, music, sounds and speech (ADR-0086), with the
+    /// services people connect.
+    pub fn with_media(mut self, access: media::MediaAccess) -> Self {
+        for t in media::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "creating tool rejected");
             }
         }
         self

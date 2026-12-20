@@ -6214,7 +6214,10 @@
       "update_automation_script": "Change an automation program",
       "update_plan": "Update the plan",
       "update_task": "Update a task",
-      "use_skill": "Use a skill"
+      "use_skill": "Use a skill",
+      "create_image": "Create or change images",
+      "create_video": "Create a video",
+      "create_audio": "Create music, sounds or speech"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -6293,7 +6296,10 @@
       "update_automation_script": "Writes a new version of an automation’s program, to approve again.",
       "update_plan": "Writes the steps of a longer task and ticks them off as it goes.",
       "update_task": "Changes a task: title, notes, date, priority, or marks it done.",
-      "use_skill": "Reads one of your skills before following it."
+      "use_skill": "Reads one of your skills before following it.",
+      "create_image": "Creates images from your words, or changes your pictures.",
+      "create_video": "Creates a short video, from your words or from a picture.",
+      "create_audio": "Creates music, a sound effect, or a text read aloud."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to 30 days. You approve each address before it exists.",
@@ -6372,7 +6378,10 @@
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",
       "update_task": "Changes one of your tasks: title, notes, status, priority, date, progress or list. A task that waits for others cannot be marked done before them.",
-      "use_skill": "Reads one of the skills you approved, with its reference files, before following it. Its programs run separately, with your approval."
+      "use_skill": "Reads one of the skills you approved, with its reference files, before following it. Its programs run separately, with your approval.",
+      "create_image": "Asks a service you or your administrator connected to create one to four images, or to change pictures from your Files. Your words and the pictures you chose are sent to that service, which bills them. The images are saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, what is sent, and the price when it is known. Your spending limits are checked first.",
+      "create_video": "Asks a service you or your administrator connected to create a video of a few seconds, which takes a few minutes. Your words, and the picture it starts from if you chose one, are sent to that service, which bills it: a video costs more than an image. It is saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, what is sent, and the price when it is known. Your spending limits are checked first.",
+      "create_audio": "Asks a service you or your administrator connected to create a piece of music, a sound effect, or a text read aloud. Your words are sent to that service, which bills it. The file is saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, and the price when it is known. Your spending limits are checked first."
     }
   },
   "notFound": {

@@ -29,6 +29,16 @@ fn every_tool() -> Registry {
     });
     Registry::builtin()
         .with_files(stores.clone())
+        .with_media(bragnan_agent::tools::media::MediaAccess {
+            stores: stores.clone(),
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+            mode: bragnan_core::config::Mode::Production,
+            reliability: bragnan_agent::reliability::Reliability::NONE,
+            first_look: std::time::Duration::ZERO,
+        })
         .with_drives(drives, stores.clone())
         .with_mail(Default::default())
         .with_calendar(Default::default())
