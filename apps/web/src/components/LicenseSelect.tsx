@@ -75,7 +75,13 @@ export function LicenseSelect({
       {chosen && (
         <p className="m-0 text-xs text-muted">
           {about(chosen)}{" "}
-          <Anchor href={licenseUrl(chosen.id)} target="_blank" rel="noopener noreferrer" size="xs">
+          <Anchor
+            underline="always"
+            href={licenseUrl(chosen.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="xs"
+          >
             {t("read")}
           </Anchor>
         </p>
