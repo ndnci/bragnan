@@ -60,11 +60,15 @@ async function pick(field: Locator, text: string) {
   await page.getByRole("option").filter({ hasText: text }).first().click();
 }
 
+/** What a request that changes something carries, as the app sends it. */
+async function csrfToken(): Promise<string> {
+  return (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+}
+
 /** Creates a task through the API and returns its id: deleting one is the reference sensitive action. */
 async function newTask(title: string): Promise<string> {
-  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
   const res = await page.request.post("/api/v1/tasks", {
-    headers: { "x-csrf-token": csrf },
+    headers: { "x-csrf-token": await csrfToken() },
     data: { title },
   });
   expect(res.status()).toBe(201);
@@ -679,6 +683,17 @@ test("creating: the model that draws, an image after approval, and a video to pl
   expect(part.status()).toBe(206);
   expect((await part.body()).length).toBe(10);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // Both are ordinary files of the person; the next tests start from none.
+  const { files } = (await (await page.request.get("/api/v1/files")).json()) as {
+    files: { id: string; name: string }[];
+  };
+  expect(files.map((f) => f.name).sort()).toEqual(["Fox.png", "Waves.mp4"]);
+  const headers = { "x-csrf-token": await csrfToken() };
+  for (const { id } of files) {
+    expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
+    expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
+  }
 });
 
 /** Opens My Bragnan or Administration from the menu of the avatar. */
