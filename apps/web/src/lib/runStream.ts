@@ -2,10 +2,13 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
 import { signalUniverse } from "./universe";
+
+export type { PlanStep } from "@bragnan/client/stages";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -19,15 +22,6 @@ export interface RunStep {
   summary: string | null;
   /** What the step created or changed (a task, an automation…), to open from the result. */
   subject: { kind: string; id: string } | null;
-}
-
-export interface PlanStep {
-  title: string;
-  status: "pending" | "in_progress" | "done";
-  /** What it is for, in a few words. */
-  about?: string | null;
-  /** One of `PLAN_ICONS` (lib/runSteps.ts). */
-  icon?: string | null;
 }
 
 export interface PendingApproval {
@@ -519,6 +513,8 @@ export function useRunStream(runId: string): RunView {
     return () => {
       source.close();
       if (settle) clearTimeout(settle);
+      // No longer on screen: the sphere does not go on with a request that does.
+      if (useUi.getState().presence !== "offline") setPresence("idle");
     };
   }, [runId, setPresence, qc]);
 

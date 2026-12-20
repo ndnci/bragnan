@@ -5,6 +5,7 @@
 // someone sends in the chat replays a recorded run when its text matches one, and otherwise says
 // it is a demo.
 
+import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
 import { EFFECTS, REFUSED } from "./effects";
@@ -16,6 +17,15 @@ import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
+const BOARD = `${RUNS}/board`;
+/** `GET` and `POST` about one request of the board, and the removal of a card. */
+const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
+const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
+const CANCEL = /^\/api\/v1\/runs\/([^/]+)\/cancel$/;
+const CARD = /^\/api\/v1\/runs\/board\/([^/]+)$/;
+/** Milliseconds between two events of a request followed from its card alone. */
+const PACE = 450;
+const HOUR_MS = 3_600_000;
 const STREAM = /^\/api\/v1\/runs\/([^/]+)\/events\/stream$/;
 const DAY_MS = 86_400_000;
 const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
@@ -84,6 +94,8 @@ export interface DemoOptions {
   recordedRequest?: (text: string) => string | undefined;
   /** A recorded text in the page's language; a text the demo does not know stays as it is. */
   shown?: (text: string) => string;
+  /** The recorded requests have their cards when the page opens, the first two still at work. */
+  cards?: boolean;
   now?: number;
   uuid?: () => string;
 }
@@ -94,6 +106,7 @@ export class DemoApi {
   private readonly entries: Map<string, Entry>;
   private readonly streams = new Map<string, string>();
   private readonly listeners = new Set<(e: DemoEvent) => void>();
+  private readonly board: DemoBoard;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -123,6 +136,27 @@ export class DemoApi {
       // Opened by its address after a reload, it says what was asked, like a real one.
       this.keep({ ...created.run, question: run.request });
     }
+    this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
+    if (options.cards) this.deal();
+  }
+
+  /** Cards to look at from the start: two requests at work side by side, the others over. */
+  private deal() {
+    const at = this.now();
+    this.runs.forEach((recorded, i) => {
+      const { run } = parse(recorded.created) as { run?: Item };
+      if (!run) return;
+      const how =
+        i < 2
+          ? { startedAt: at - i * 1_000, pace: i === 0 ? 1_400 : 2_400 }
+          : { startedAt: at - i * HOUR_MS, pace: PACE, seen: i > 2 };
+      this.board.add(run, recorded.request, recorded.events, how);
+    });
+  }
+
+  /** The cards of the requests as they are now. */
+  cards(): unknown {
+    return this.inWords(this.board.cards());
   }
 
   on(listener: (e: DemoEvent) => void): () => void {
@@ -150,12 +184,30 @@ export class DemoApi {
       return json(200, { status: "authenticated" });
     }
     if (m === "POST" && path === RUNS) return this.startRun(input);
+    const seen = m === "POST" && SEEN.exec(path)?.[1];
+    if (seen) {
+      this.board.seen(seen);
+      return json(204, undefined);
+    }
+    const away = m === "DELETE" && CARD.exec(path)?.[1];
+    if (away) {
+      this.board.putAway(away);
+      return json(204, undefined);
+    }
+    const stopped = m === "POST" && CANCEL.exec(path)?.[1];
+    if (stopped) this.board.stop(stopped);
     return this.write(m, path, isItem(input) ? input : {});
   }
 
   private read(url: URL): Response {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
+    if (path === BOARD) return json(200, this.cards());
+    const topic = TOPIC.exec(path)?.[1];
+    if (topic) {
+      const found = this.board.topic(topic);
+      return found ? json(200, this.inWords(found)) : problem(404, "No such request.", "not_found");
+    }
     const stream = this.stream(url);
     if (stream !== null) {
       return new Response(stream, { status: 200, headers: { "content-type": "text/event-stream" } });
@@ -276,6 +328,11 @@ export class DemoApi {
     return events === undefined ? null : this.translated(events);
   }
 
+  /** How many events of the request a stream follows happened before it was opened. */
+  happened(url: URL): number {
+    return this.board.happened(STREAM.exec(url.pathname)?.[1] ?? "");
+  }
+
   /**
    * A write: what it does here (effects.ts) or, failing that, what its contract says it changes.
    * The answer always has the shape the API promises, since the app keeps it as the server's.
@@ -338,7 +395,10 @@ export class DemoApi {
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
       if (created.run?.id) this.streams.set(String(created.run.id), recorded.events);
-      if (created.run) this.keep({ ...created.run, question: text });
+      if (created.run) {
+        this.keep({ ...created.run, question: text });
+        this.ask(created.run, text, recorded.events, input);
+      }
       return json(201, created);
     }
 
@@ -369,7 +429,14 @@ export class DemoApi {
       ),
     );
     this.keep({ ...created.run, question: text });
+    this.ask(created.run, text, this.streams.get(id) ?? "", input);
     return json(201, created);
+  }
+
+  /** A request sent here has its card, or joins the one of the topic it goes on with. */
+  private ask(run: Item, text: string, events: string, input: unknown) {
+    const topic = isItem(input) && typeof input.context_id === "string" ? input.context_id : undefined;
+    this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic });
   }
 
   /** What the recording says, in the page's language. */

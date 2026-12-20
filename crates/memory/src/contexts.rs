@@ -240,6 +240,36 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, p: ContextPatch) -> Res
     get(tx, id).await
 }
 
+/// Gives a context a better title than `from`, unless somebody renamed it meanwhile. Returns whether
+/// it changed.
+pub async fn name(tx: &mut Tx, scope: Scope, id: Uuid, from: &str, to: &str) -> Result<bool, Error> {
+    let to = clean_title(to)?;
+    let changed = sqlx::query(
+        "UPDATE contexts SET title = $3, updated_at = now()
+         WHERE id = $1 AND title = $2 AND title <> $3 AND merged_into IS NULL",
+    )
+    .bind(id)
+    .bind(from)
+    .bind(&to)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected()
+        > 0;
+    if changed {
+        record(
+            tx,
+            scope,
+            id,
+            "renamed",
+            "system",
+            json!({ "from": from, "to": to }),
+        )
+        .await?;
+    }
+    Ok(changed)
+}
+
 /// Appends `text` to the context's routing words, keeping the most recent ones.
 pub fn append_words(existing: &str, text: &str) -> String {
     let mut s = format!("{existing} {text}");

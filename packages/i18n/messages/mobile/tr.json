@@ -59,6 +59,31 @@
     "micDenied": "Asistanınızla konuşmak için mikrofona izin verin.",
     "codeOmitted": "(ekranda gösterilen kod)"
   },
+  "cards": {
+    "title": "İstekler",
+    "close": "İstekleri kapatın",
+    "topics": "{count, plural, one {# istek} other {# istek}}",
+    "count": "{count, plural, one {# soru} other {# soru}}",
+    "openLabel": "“{title}” açın: {state}",
+    "new": "Yeni istek",
+    "putAway": "“{title}” kaldırın",
+    "step": "Adım {at} / {count}: {title}",
+    "state": {
+      "queued": "Sırasını bekliyor",
+      "running": "Çalışıyor",
+      "waiting": "Sizi bekliyor",
+      "paused": "Duraklatıldı",
+      "blocked": "Engellendi: tamamlanamadı",
+      "stopped": "Sizin tarafınızdan durduruldu",
+      "unread": "Tamamlandı: yeni cevap",
+      "done": "Tamamlandı"
+    },
+    "held": {
+      "label": "“{title}” devam ediyor",
+      "about": "Bir sonraki mesajınız, ne söylerse söylesin, bu konuyla devam eder.",
+      "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin."
+    }
+  },
   "answer": {
     "title": "Cevap",
     "showSteps": "Adımları gösterin",

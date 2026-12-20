@@ -59,6 +59,31 @@
     "micDenied": "Sta de microfoon toe om met je assistent te praten.",
     "codeOmitted": "(code weergegeven op scherm)"
   },
+  "cards": {
+    "title": "Verzoeken",
+    "close": "Sluit de verzoeken",
+    "topics": "{count, plural, one {# verzoek} other {# verzoeken}}",
+    "count": "{count, plural, one {# vraag} other {# vragen}}",
+    "openLabel": "Open “{title}”: {state}",
+    "new": "Nieuw verzoek",
+    "putAway": "Berg “{title}” op",
+    "step": "Stap {at} van {count}: {title}",
+    "state": {
+      "queued": "Wacht op zijn beurt",
+      "running": "Bezig",
+      "waiting": "Wacht op je",
+      "paused": "Gepauzeerd",
+      "blocked": "Geblokkeerd: het kon niet worden afgerond",
+      "stopped": "Gestopt door jou",
+      "unread": "Voltooid: nieuw antwoord",
+      "done": "Voltooid"
+    },
+    "held": {
+      "label": "Gaat verder met “{title}”",
+      "about": "Je volgende bericht gaat verder met dit onderwerp, wat het ook zegt.",
+      "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
+    }
+  },
   "answer": {
     "title": "Antwoord",
     "showSteps": "Toon de stappen",

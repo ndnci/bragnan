@@ -12,6 +12,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
+import { CARD_HOURS, useCardHours } from "@/lib/preferences";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
@@ -268,7 +269,9 @@ function General() {
           description={t("settings.pointer.help")}
           checked={pointerLight}
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
+          mb="sm"
         />
+        <CardHours />
       </section>
       <ProfileForm
         key={`${me.user.display_name}|${me.user.timezone}`}
@@ -279,6 +282,22 @@ function General() {
         onSave={(display_name, timezone) => save({ display_name, timezone })}
       />
     </div>
+  );
+}
+
+/** How long the card of a request that ended stays beside the sphere, once its answer was read. */
+function CardHours() {
+  const t = useTranslations("cards.keep");
+  const [hours, setHours] = useCardHours();
+  return (
+    <Select
+      label={t("label")}
+      description={t("about")}
+      value={String(hours)}
+      data={CARD_HOURS.map((h) => ({ value: String(h), label: t(`hours.h${h}`) }))}
+      onChange={(v) => v && setHours(Number(v))}
+      allowDeselect={false}
+    />
   );
 }
 

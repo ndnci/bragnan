@@ -1573,6 +1573,58 @@
     "goOn": "Jatka",
     "goOnLabel": "Tapoja jatkaa"
   },
+  "cards": {
+    "title": "Pyynnöt",
+    "close": "Sulje pyynnöt",
+    "topics": "{count, plural, one {# pyyntö} other {# pyyntöä}}",
+    "count": "{count, plural, one {# kysymys} other {# kysymystä}}",
+    "open": "Avaa tämä pyyntö",
+    "openLabel": "Avaa “{title}”: {state}",
+    "new": "Uusi pyyntö",
+    "fold": "Kutista pyynnöt",
+    "unfold": "Näytä pyynnöt",
+    "putAway": "Laita “{title}” sivuun",
+    "putAwayAbout": "Laita se sivuun. Se pysyy viimeaikaisissa pyynnöissäsi ja Toiminnassa.",
+    "step": "Vaihe {at}/{count}: {title}",
+    "above": "{count, plural, one {# lisää ylhäällä} other {# lisää ylhäällä}}",
+    "below": "{count, plural, one {# lisää alhaalla} other {# lisää alhaalla}}",
+    "previous": "Edellinen kysymys tästä aiheesta",
+    "next": "Seuraava kysymys tästä aiheesta",
+    "noPrevious": "Tämä on ensimmäinen kysymys tästä aiheesta.",
+    "noNext": "Tämä on viimeinen kysymys tästä aiheesta.",
+    "position": "{at}/{count}",
+    "state": {
+      "queued": "Odottaa vuoroaan",
+      "running": "Työn alla",
+      "waiting": "Odottaa sinua",
+      "paused": "Keskeytetty",
+      "blocked": "Estetty: se ei voinut valmistua",
+      "stopped": "Sinun pysäyttämä",
+      "unread": "Valmis: uusi vastaus",
+      "done": "Valmis"
+    },
+    "news": {
+      "unread": "Uusi vastaus: {title}.",
+      "waiting": "“{title}” odottaa sinua.",
+      "blocked": "“{title}” ei voinut valmistua."
+    },
+    "held": {
+      "label": "Jatkaa “{title}”",
+      "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mikä tahansa.",
+      "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
+    },
+    "keep": {
+      "label": "Valmiit pyynnöt pallon vieressä",
+      "about": "Kuinka kauan valmiin pyynnön kortti pysyy, kun olet lukenut sen vastauksen. Itse pyyntöä ei koskaan poisteta.",
+      "hours": {
+        "h1": "1 tunti",
+        "h6": "6 tuntia",
+        "h24": "1 päivä",
+        "h72": "3 päivää",
+        "h168": "1 viikko"
+      }
+    }
+  },
   "answer": {
     "title": "Vastaus",
     "steps": "Tämän pyynnön vaiheet",

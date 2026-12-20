@@ -1573,6 +1573,58 @@
     "goOn": "계속",
     "goOnLabel": "계속하는 방법"
   },
+  "cards": {
+    "title": "요청",
+    "close": "요청 닫으세요",
+    "topics": "{count, plural, one {#개 요청} other {#개 요청}}",
+    "count": "{count, plural, one {#개 질문} other {#개 질문}}",
+    "open": "이 요청 열으세요",
+    "openLabel": "“{title}” 열으세요: {state}",
+    "new": "새 요청",
+    "fold": "요청 접으세요",
+    "unfold": "요청 보여주세요",
+    "putAway": "“{title}” 치우세요",
+    "putAwayAbout": "치워두세요. 최근 요청 및 활동에 계속 남아 있습니다.",
+    "step": "{count}단계 중 {at}단계: {title}",
+    "above": "{count, plural, one {#개 더 위} other {#개 더 위}}",
+    "below": "{count, plural, one {#개 더 아래} other {#개 더 아래}}",
+    "previous": "이 주제의 이전 질문",
+    "next": "이 주제의 다음 질문",
+    "noPrevious": "이 주제의 첫 번째 질문입니다.",
+    "noNext": "이 주제의 마지막 질문입니다.",
+    "position": "{count}개 중 {at}",
+    "state": {
+      "queued": "대기 중",
+      "running": "처리 중",
+      "waiting": "사용자 응답 대기",
+      "paused": "일시 중지됨",
+      "blocked": "차단됨: 완료할 수 없음",
+      "stopped": "사용자에 의해 중지됨",
+      "unread": "완료됨: 새 답변",
+      "done": "완료됨"
+    },
+    "news": {
+      "unread": "새 답변: {title}.",
+      "waiting": "“{title}”이(가) 사용자 응답을 기다리고 있습니다.",
+      "blocked": "“{title}”을(를) 완료할 수 없습니다."
+    },
+    "held": {
+      "label": "“{title}” 계속 진행합니다",
+      "about": "다음 메시지는 내용에 관계없이 이 주제로 계속됩니다.",
+      "leave": "Bragnan이 다음 메시지의 주제를 선택하도록 하세요"
+    },
+    "keep": {
+      "label": "구 옆에 완료된 요청을 유지합니다",
+      "about": "완료된 요청의 카드가 답변을 읽은 후 유지되는 시간입니다. 요청 자체는 삭제되지 않습니다.",
+      "hours": {
+        "h1": "1시간",
+        "h6": "6시간",
+        "h24": "1일",
+        "h72": "3일",
+        "h168": "1주"
+      }
+    }
+  },
   "answer": {
     "title": "답변",
     "steps": "이 요청의 단계",

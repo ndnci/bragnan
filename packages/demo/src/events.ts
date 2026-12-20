@@ -44,6 +44,9 @@ export function pieces(text: string, size = 24): string[] {
 
 const PAUSE = 250;
 const TYPING = 35;
+/** How often the cards of the requests are looked at again. */
+const LOOK = 400;
+const BOARD = "/api/v1/runs/board/stream";
 
 export function demoEventSource(api: DemoApi) {
   return class DemoEventSource extends EventTarget {
@@ -79,7 +82,20 @@ export function demoEventSource(api: DemoApi) {
       this.timers.push(setTimeout(() => this.readyState !== 2 && f(), delay));
     }
 
+    /** The cards, at first and each time one changes. */
+    private follow(told = "") {
+      const now = JSON.stringify(api.cards());
+      if (now !== told) this.fire(new MessageEvent("board", { data: now }));
+      this.later(LOOK, () => this.follow(now));
+    }
+
     private play() {
+      if (new URL(this.url).pathname === BOARD) {
+        this.readyState = 1;
+        this.fire(new Event("open"));
+        this.follow();
+        return;
+      }
       const text = api.stream(new URL(this.url));
       if (text === null) {
         this.readyState = 2;
@@ -89,9 +105,14 @@ export function demoEventSource(api: DemoApi) {
       this.readyState = 1;
       this.fire(new Event("open"));
       let at = 0;
+      let past = api.happened(new URL(this.url));
       for (const b of blocks(text)) {
         // Typed below from the whole message, in its language.
         if (b.type === "message.delta") continue;
+        if (past-- > 0) {
+          this.later(0, () => this.fire(new MessageEvent(b.type, { data: b.data, lastEventId: b.id })));
+          continue;
+        }
         if (b.type === "message.created") {
           const content = (JSON.parse(b.data) as { payload?: { role?: string; content?: string } }).payload;
           if (content?.role !== "user" && content?.content) {

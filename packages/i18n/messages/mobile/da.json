@@ -59,6 +59,31 @@
     "micDenied": "Tillad mikrofonen for at tale med din assistent.",
     "codeOmitted": "(kode vist på skærmen)"
   },
+  "cards": {
+    "title": "Anmodninger",
+    "close": "Luk anmodningerne",
+    "topics": "{count, plural, one {# anmodning} other {# anmodninger}}",
+    "count": "{count, plural, one {# spørgsmål} other {# spørgsmål}}",
+    "openLabel": "Åbn “{title}”: {state}",
+    "new": "Ny anmodning",
+    "putAway": "Læg “{title}” væk",
+    "step": "Trin {at} af {count}: {title}",
+    "state": {
+      "queued": "Venter på sin tur",
+      "running": "Arbejder",
+      "waiting": "Venter på dig",
+      "paused": "Pauset",
+      "blocked": "Blokeret: den kunne ikke afslutte",
+      "stopped": "Stoppet af dig",
+      "unread": "Afsluttet: nyt svar",
+      "done": "Afsluttet"
+    },
+    "held": {
+      "label": "Fortsætter “{title}”",
+      "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
+      "leave": "Lad Bragnan vælge emnet for din næste besked"
+    }
+  },
   "answer": {
     "title": "Svar",
     "showSteps": "Vis trinene",

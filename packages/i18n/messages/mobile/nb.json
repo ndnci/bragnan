@@ -59,6 +59,31 @@
     "micDenied": "Tillat mikrofonen for å snakke med assistenten din.",
     "codeOmitted": "(kode vist på skjermen)"
   },
+  "cards": {
+    "title": "Forespørsler",
+    "close": "Lukk forespørslene",
+    "topics": "{count, plural, one {# forespørsel} other {# forespørsler}}",
+    "count": "{count, plural, one {# spørsmål} other {# spørsmål}}",
+    "openLabel": "Åpne “{title}”: {state}",
+    "new": "Ny forespørsel",
+    "putAway": "Legg bort “{title}”",
+    "step": "Trinn {at} av {count}: {title}",
+    "state": {
+      "queued": "Venter på tur",
+      "running": "Pågår",
+      "waiting": "Venter på deg",
+      "paused": "Pauset",
+      "blocked": "Blokkert: kunne ikke fullføres",
+      "stopped": "Stoppet av deg",
+      "unread": "Fullført: nytt svar",
+      "done": "Fullført"
+    },
+    "held": {
+      "label": "Fortsetter “{title}”",
+      "about": "Din neste melding fortsetter med dette emnet, uansett hva den sier.",
+      "leave": "La Bragnan velge emnet for din neste melding"
+    }
+  },
   "answer": {
     "title": "Svar",
     "showSteps": "Vis trinnene",

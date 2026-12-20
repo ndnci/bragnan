@@ -59,6 +59,31 @@
     "micDenied": "Köməkçinizlə danışmaq üçün mikrofonuna icazə verin.",
     "codeOmitted": "(ekranda göstərilən kod)"
   },
+  "cards": {
+    "title": "Sorğular",
+    "close": "Sorğuları bağlayın",
+    "topics": "{count, plural, one {# sorğu} other {# sorğu}}",
+    "count": "{count, plural, one {# sual} other {# sual}}",
+    "openLabel": "“{title}” açın: {state}",
+    "new": "Yeni sorğu",
+    "putAway": "“{title}” kənara qoyun",
+    "step": "Addım {at} / {count}: {title}",
+    "state": {
+      "queued": "Öz növbəsini gözləyir",
+      "running": "İşləyir",
+      "waiting": "Sizi gözləyir",
+      "paused": "Fasilə verildi",
+      "blocked": "Bloklandı: bitirə bilmədi",
+      "stopped": "Sizin tərəfindən dayandırıldı",
+      "unread": "Bitdi: yeni cavab",
+      "done": "Bitdi"
+    },
+    "held": {
+      "label": "“{title}” davam edir",
+      "about": "Növbəti mesajınız bu mövzu ilə davam edir, nə desə də.",
+      "leave": "Qoyun Bragnan növbəti mesajınızın mövzusunu seçsin"
+    }
+  },
   "answer": {
     "title": "Cavab",
     "showSteps": "Addımları göstərin",

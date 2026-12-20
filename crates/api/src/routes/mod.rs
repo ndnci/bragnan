@@ -10,6 +10,7 @@ pub mod auth;
 pub mod automations;
 pub mod avatars;
 pub mod billing;
+pub mod board;
 pub mod browser;
 pub mod calendar;
 pub mod card_issuers;

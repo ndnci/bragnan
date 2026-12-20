@@ -78,6 +78,10 @@ A run that needs your approval waits with the status `waiting_user`; approve or 
 app or with `GET /api/v1/approvals` and `POST /api/v1/approvals/{id}/decide`. `POST /api/v1/runs/{id}/cancel`, `/pause`, `/resume`
 and `/steer` control it while it runs.
 
+`GET /api/v1/runs/board` gives the cards shown beside the sphere: one per topic, with the state of its
+request, its steps and its title. `/runs/board/stream` sends the whole list again, as a `board`
+event, each time it changes; it ends after ten minutes, so connect again to go on.
+
 ## The TypeScript SDK
 
 `@bragnan/sdk`, in `packages/sdk`, is a typed client generated from the OpenAPI document; the web

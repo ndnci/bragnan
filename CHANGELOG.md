@@ -16,6 +16,12 @@ its Conventional Commits.
   change the figures, charts and sentences of the answer as you move them; a form or a choice answers with
   one press. The phone app shows all of them; Telegram and WhatsApp receive charts as pictures and
   choices as buttons.
+- **Several requests at once, each in sight**: a card per topic beside the sphere says where it is at,
+  with its steps in miniature. Its arrow brings it back, and your next message goes on with it. A
+  question on the same topic joins its card. Finished ones leave a day after you read them (your choice,
+  from one hour to one week) and stay in your recent requests. On a phone, they open from a pill above the
+  message box.
+- New topics get a short title of their own instead of the first words of your question.
 
 ## 0.4.0 — 2026-12-20
 

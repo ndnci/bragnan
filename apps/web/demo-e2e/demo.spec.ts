@@ -242,7 +242,10 @@ test("on a phone the note starts small, and opens centred, just above the compos
     }
     const card = (await note(page).boundingBox())!;
     expect(Math.abs(card.x + card.width / 2 - (composer.x + composer.width / 2))).toBeLessThan(2);
-    const gap = composer.y - (card.y + card.height);
+    // Just above what is above the composer: the requests of the moment have their button there.
+    const requests = page.getByTestId("request-pill");
+    const below = (await requests.isVisible()) ? (await requests.boundingBox())! : composer;
+    const gap = below.y - (card.y + card.height);
     expect(gap).toBeGreaterThanOrEqual(8);
     expect(gap).toBeLessThanOrEqual(20);
     // The greeting stays readable above it.

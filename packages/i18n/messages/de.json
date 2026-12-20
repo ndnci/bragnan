@@ -1573,6 +1573,58 @@
     "goOn": "Weiter",
     "goOnLabel": "Möglichkeiten, weiterzumachen"
   },
+  "cards": {
+    "title": "Anfragen",
+    "close": "Anfragen schließen",
+    "topics": "{count, plural, one {# Anfrage} other {# Anfragen}}",
+    "count": "{count, plural, one {# Frage} other {# Fragen}}",
+    "open": "Diese Anfrage öffnen",
+    "openLabel": "„{title}“ öffnen: {state}",
+    "new": "Neue Anfrage",
+    "fold": "Anfragen einklappen",
+    "unfold": "Anfragen anzeigen",
+    "putAway": "„{title}“ weglegen",
+    "putAwayAbout": "Weglegen. Es bleibt in deinen letzten Anfragen und in Aktivitäten.",
+    "step": "Schritt {at} von {count}: {title}",
+    "above": "{count, plural, one {# weitere oben} other {# weitere oben}}",
+    "below": "{count, plural, one {# weitere unten} other {# weitere unten}}",
+    "previous": "Vorherige Frage zu diesem Thema",
+    "next": "Nächste Frage zu diesem Thema",
+    "noPrevious": "Dies ist die erste Frage zu diesem Thema.",
+    "noNext": "Dies ist die letzte Frage zu diesem Thema.",
+    "position": "{at} von {count}",
+    "state": {
+      "queued": "Wartet auf seine Reihe",
+      "running": "In Bearbeitung",
+      "waiting": "Wartet auf dich",
+      "paused": "Pausiert",
+      "blocked": "Blockiert: konnte nicht abgeschlossen werden",
+      "stopped": "Von dir gestoppt",
+      "unread": "Abgeschlossen: neue Antwort",
+      "done": "Abgeschlossen"
+    },
+    "news": {
+      "unread": "Neue Antwort: {title}.",
+      "waiting": "„{title}“ wartet auf dich.",
+      "blocked": "„{title}“ konnte nicht abgeschlossen werden."
+    },
+    "held": {
+      "label": "Setzt „{title}“ fort",
+      "about": "Deine nächste Nachricht setzt dieses Thema fort, egal was sie sagt.",
+      "leave": "Lass Bragnan das Thema deiner nächsten Nachricht wählen"
+    },
+    "keep": {
+      "label": "Abgeschlossene Anfragen neben der Sphäre",
+      "about": "Wie lange die Karte einer abgeschlossenen Anfrage bleibt, nachdem du ihre Antwort gelesen hast. Die Anfrage selbst wird nie gelöscht.",
+      "hours": {
+        "h1": "1 Stunde",
+        "h6": "6 Stunden",
+        "h24": "1 Tag",
+        "h72": "3 Tage",
+        "h168": "1 Woche"
+      }
+    }
+  },
   "answer": {
     "title": "Antwort",
     "steps": "Schritte dieser Anfrage",

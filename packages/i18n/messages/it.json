@@ -1573,6 +1573,58 @@
     "goOn": "Continua",
     "goOnLabel": "Modi per continuare"
   },
+  "cards": {
+    "title": "Richieste",
+    "close": "Chiudi le richieste",
+    "topics": "{count, plural, one {# richiesta} other {# richieste}}",
+    "count": "{count, plural, one {# domanda} other {# domande}}",
+    "open": "Apri questa richiesta",
+    "openLabel": "Apri “{title}”: {state}",
+    "new": "Nuova richiesta",
+    "fold": "Ripiega le richieste",
+    "unfold": "Mostra le richieste",
+    "putAway": "Metti via “{title}”",
+    "putAwayAbout": "Mettilo via. Rimane tra le tue richieste recenti e in Attività.",
+    "step": "Passaggio {at} di {count}: {title}",
+    "above": "{count, plural, one {# altro sopra} other {# altri sopra}}",
+    "below": "{count, plural, one {# altro sotto} other {# altri sotto}}",
+    "previous": "Domanda precedente su questo argomento",
+    "next": "Domanda successiva su questo argomento",
+    "noPrevious": "Questa è la prima domanda su questo argomento.",
+    "noNext": "Questa è l'ultima domanda su questo argomento.",
+    "position": "{at} di {count}",
+    "state": {
+      "queued": "In attesa del suo turno",
+      "running": "In lavorazione",
+      "waiting": "In attesa di te",
+      "paused": "In pausa",
+      "blocked": "Bloccato: non è potuto terminare",
+      "stopped": "Fermato da te",
+      "unread": "Completato: nuova risposta",
+      "done": "Completato"
+    },
+    "news": {
+      "unread": "Nuova risposta: {title}.",
+      "waiting": "“{title}” ti aspetta.",
+      "blocked": "“{title}” non è potuto terminare."
+    },
+    "held": {
+      "label": "Continua “{title}”",
+      "about": "Il tuo prossimo messaggio prosegue su questo argomento, qualunque cosa dica.",
+      "leave": "Lascia che Bragnan scelga l'argomento del tuo prossimo messaggio"
+    },
+    "keep": {
+      "label": "Richieste completate accanto alla sfera",
+      "about": "Per quanto tempo la scheda di una richiesta completata rimane dopo aver letto la risposta. La richiesta stessa non viene mai eliminata.",
+      "hours": {
+        "h1": "1 ora",
+        "h6": "6 ore",
+        "h24": "1 giorno",
+        "h72": "3 giorni",
+        "h168": "1 settimana"
+      }
+    }
+  },
   "answer": {
     "title": "Risposta",
     "steps": "Passaggi di questa richiesta",

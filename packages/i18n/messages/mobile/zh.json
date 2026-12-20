@@ -59,6 +59,31 @@
     "micDenied": "允许使用麦克风与您的助手对话。",
     "codeOmitted": "(屏幕上显示的代码)"
   },
+  "cards": {
+    "title": "请求",
+    "close": "关闭请求",
+    "topics": "{count, plural, one {# 个请求} other {# 个请求}}",
+    "count": "{count, plural, one {# 个问题} other {# 个问题}}",
+    "openLabel": "打开“{title}”: {state}",
+    "new": "新请求",
+    "putAway": "收起“{title}”",
+    "step": "第 {at} 步，共 {count} 步: {title}",
+    "state": {
+      "queued": "排队等待中",
+      "running": "正在处理",
+      "waiting": "等待您",
+      "paused": "已暂停",
+      "blocked": "受阻：无法完成",
+      "stopped": "您已停止",
+      "unread": "已完成：有新回复",
+      "done": "已完成"
+    },
+    "held": {
+      "label": "继续“{title}”",
+      "about": "您的下一条消息将继续此话题，无论内容如何。",
+      "leave": "让 Bragnan 选择您下一条消息的话题"
+    }
+  },
   "answer": {
     "title": "答案",
     "showSteps": "显示步骤",

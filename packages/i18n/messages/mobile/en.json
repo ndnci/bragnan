@@ -59,6 +59,31 @@
     "micDenied": "Allow the microphone to talk to your assistant.",
     "codeOmitted": "(code shown on screen)"
   },
+  "cards": {
+    "title": "Requests",
+    "close": "Close the requests",
+    "topics": "{count, plural, one {# request} other {# requests}}",
+    "count": "{count, plural, one {# question} other {# questions}}",
+    "openLabel": "Open “{title}”: {state}",
+    "new": "New request",
+    "putAway": "Put “{title}” away",
+    "step": "Step {at} of {count}: {title}",
+    "state": {
+      "queued": "Waiting its turn",
+      "running": "At work",
+      "waiting": "Waiting for you",
+      "paused": "Paused",
+      "blocked": "Blocked: it could not finish",
+      "stopped": "Stopped by you",
+      "unread": "Finished: new answer",
+      "done": "Finished"
+    },
+    "held": {
+      "label": "Continues “{title}”",
+      "about": "Your next message goes on with this topic, whatever it says.",
+      "leave": "Let Bragnan choose the topic of your next message"
+    }
+  },
   "answer": {
     "title": "Answer",
     "showSteps": "Show the steps",

@@ -155,7 +155,10 @@ async fn full_web_and_mobile_flow() {
     .await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(b["user"]["theme"], "dark");
-    assert_eq!(b["user"]["preferences"], json!({ "steps_open": false }));
+    assert_eq!(
+        b["user"]["preferences"],
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 24 })
+    );
 
     // How answers are shown is kept with the account, and other changes leave it alone.
     for (patch, open) in [
@@ -175,6 +178,29 @@ async fn full_web_and_mobile_flow() {
         .await;
         assert_eq!(s, StatusCode::OK, "{patch}");
         assert_eq!(b["user"]["preferences"]["steps_open"], open, "{patch}");
+    }
+
+    // How long a card stays is one of the durations offered.
+    for (hours, status) in [(72, StatusCode::OK), (5, StatusCode::UNPROCESSABLE_ENTITY)] {
+        let patch = json!({ "preferences": { "cards_hours": hours, "cards_open": false } });
+        let (s, _, b) = call(
+            &app,
+            json_req("PATCH", "/api/v1/me", patch.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(patch.to_string()))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(s, status, "{b}");
+        if status == StatusCode::OK {
+            assert_eq!(
+                b["user"]["preferences"],
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72 })
+            );
+        } else {
+            assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
+        }
     }
 
     // Validation errors are structured.
@@ -2875,4 +2901,113 @@ async fn subjects_and_reminders_belong_to_their_person() {
     assert_eq!(s, StatusCode::NO_CONTENT);
     let (_, _, mine) = ada("GET", "/api/v1/reminders", Value::Null).await;
     assert_eq!(mine, json!([]));
+}
+
+/// The cards told by the next event of their stream.
+async fn next_board(body: &mut Body) -> Vec<Value> {
+    let read = async {
+        let mut text = String::new();
+        while let Some(frame) = body.frame().await {
+            if let Ok(data) = frame.unwrap().into_data() {
+                text.push_str(std::str::from_utf8(&data).unwrap());
+            }
+            if let Some(data) = text
+                .lines()
+                .find_map(|l| l.strip_prefix("data:"))
+                .filter(|_| text.ends_with("\n\n"))
+            {
+                assert!(text.contains("event: board"), "{text}");
+                return serde_json::from_str(data.trim()).unwrap();
+            }
+        }
+        panic!("the stream ended: {text}");
+    };
+    tokio::time::timeout(std::time::Duration::from_secs(10), read)
+        .await
+        .expect("the cards in time")
+}
+
+#[tokio::test]
+async fn the_cards_of_the_requests_follow_them() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: String, body: Value| {
+        json_req(method, &uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: String| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+    let (s, _, _) = call(
+        &app,
+        Request::get("/api/v1/runs/board").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+
+    let res = app
+        .clone()
+        .oneshot(get("/api/v1/runs/board/stream".into()))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let mut stream = res.into_body();
+    assert_eq!(next_board(&mut stream).await, Vec::<Value>::new());
+
+    // Sent from anywhere, it shows up by itself.
+    let (_, _, created) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/runs".into(),
+            json!({ "text": "Plan the garden" }),
+        ),
+    )
+    .await;
+    let run = created["run"]["id"].as_str().unwrap().to_owned();
+    let card = next_board(&mut stream).await.remove(0);
+    assert_eq!(
+        (&card["run_id"], &card["state"], &card["title"], &card["requests"]),
+        (
+            &json!(run),
+            &json!("queued"),
+            &json!("Plan the garden"),
+            &json!(1)
+        )
+    );
+    let id = card["id"].as_str().unwrap().to_owned();
+
+    // Not over: it stays.
+    let put_away = || send("DELETE", format!("/api/v1/runs/board/{id}"), json!({}));
+    let (s, _, b) = call(&app, put_away()).await;
+    assert_eq!(s, StatusCode::CONFLICT, "{b}");
+    call(
+        &app,
+        send("POST", format!("/api/v1/runs/{run}/cancel"), json!({})),
+    )
+    .await;
+    assert_eq!(next_board(&mut stream).await[0]["state"], "stopped");
+    let (s, _, _) = call(&app, send("POST", format!("/api/v1/runs/{run}/seen"), json!({}))).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, topic) = call(&app, get(format!("/api/v1/runs/{run}/topic"))).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(topic["requests"][0]["question"], "Plan the garden");
+    let (s, _, _) = call(&app, put_away()).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(next_board(&mut stream).await, Vec::<Value>::new());
+
+    let unknown = uuid::Uuid::new_v4();
+    for (method, uri) in [
+        ("POST", format!("/api/v1/runs/{unknown}/seen")),
+        ("DELETE", format!("/api/v1/runs/board/{unknown}")),
+    ] {
+        let (s, _, _) = call(&app, send(method, uri.clone(), json!({}))).await;
+        assert_eq!(s, StatusCode::NOT_FOUND, "{uri}");
+    }
 }

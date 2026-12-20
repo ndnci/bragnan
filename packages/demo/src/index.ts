@@ -45,7 +45,10 @@ export function isDemoData(v: unknown): v is DemoData {
 /** Answers the page's API requests from the recording, for the chosen account. */
 export function install(data: DemoData, options: DemoOptions): { api: DemoApi; account: AccountName } {
   const account = chosenAccount();
-  const api = new DemoApi(data.accounts[account], data.runs, data.recordedAt, options);
+  const api = new DemoApi(data.accounts[account], data.runs, data.recordedAt, {
+    cards: account === "lived",
+    ...options,
+  });
   const ours = (url: URL) =>
     url.origin === window.location.origin &&
     (url.pathname.startsWith("/api/") || url.pathname === "/healthz" || url.pathname === "/readyz");

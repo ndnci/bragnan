@@ -48,6 +48,11 @@ pub struct UserDto {
 pub struct PreferencesDto {
     /// The steps of a finished request are shown at the top of its answer.
     pub steps_open: bool,
+    /// The cards of the requests are unfolded beside the sphere.
+    pub cards_open: bool,
+    /// How many hours the card of a request that ended stays once its answer was read: 1, 6, 24,
+    /// 72 or 168.
+    pub cards_hours: i32,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -120,6 +125,8 @@ impl From<Me> for MeDto {
                 onboarding_done: m.user.onboarding_done,
                 preferences: PreferencesDto {
                     steps_open: m.user.preferences.steps_open,
+                    cards_open: m.user.preferences.cards_open,
+                    cards_hours: m.user.preferences.cards_hours,
                 },
                 avatar,
             },
@@ -187,6 +194,9 @@ pub struct UpdateMeRequest {
 #[derive(Deserialize, ToSchema, Default)]
 pub struct UpdatePreferencesRequest {
     pub steps_open: Option<bool>,
+    pub cards_open: Option<bool>,
+    /// 1, 6, 24, 72 or 168.
+    pub cards_hours: Option<i32>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -207,6 +217,8 @@ pub async fn update_me(
             onboarding_done: req.onboarding_done,
             preferences: req.preferences.map(|p| PreferencesUpdate {
                 steps_open: p.steps_open,
+                cards_open: p.cards_open,
+                cards_hours: p.cards_hours,
             }),
         },
     )

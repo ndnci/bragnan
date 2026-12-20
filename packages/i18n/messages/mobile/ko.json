@@ -59,6 +59,31 @@
     "micDenied": "어시스턴트와 대화하려면 마이크를 허용하세요.",
     "codeOmitted": "(화면에 표시된 코드)"
   },
+  "cards": {
+    "title": "요청",
+    "close": "요청 닫으세요",
+    "topics": "{count, plural, one {#개 요청} other {#개 요청}}",
+    "count": "{count, plural, one {#개 질문} other {#개 질문}}",
+    "openLabel": "\"{title}\" 열으세요: {state}",
+    "new": "새 요청",
+    "putAway": "\"{title}\" 치우세요",
+    "step": "{at}단계 / 총 {count}단계: {title}",
+    "state": {
+      "queued": "차례 대기 중",
+      "running": "작업 중",
+      "waiting": "사용자 대기 중",
+      "paused": "일시 중지됨",
+      "blocked": "차단됨: 완료할 수 없음",
+      "stopped": "사용자가 중지함",
+      "unread": "완료: 새 답변 있음",
+      "done": "완료"
+    },
+    "held": {
+      "label": "\"{title}\" 계속합니다",
+      "about": "다음 메시지는 내용에 관계없이 이 주제로 계속됩니다.",
+      "leave": "Bragnan이 다음 메시지의 주제를 선택하도록 하세요"
+    }
+  },
   "answer": {
     "title": "답변",
     "showSteps": "단계 보기",

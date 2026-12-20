@@ -1573,6 +1573,58 @@
     "goOn": "Fortsätt",
     "goOnLabel": "Sätt att fortsätta"
   },
+  "cards": {
+    "title": "Ärenden",
+    "close": "Stäng ärendena",
+    "topics": "{count, plural, one {# ärende} other {# ärenden}}",
+    "count": "{count, plural, one {# fråga} other {# frågor}}",
+    "open": "Öppna detta ärende",
+    "openLabel": "Öppna ”{title}”: {state}",
+    "new": "Nytt ärende",
+    "fold": "Fäll ihop ärendena",
+    "unfold": "Visa ärendena",
+    "putAway": "Lägg undan ”{title}”",
+    "putAwayAbout": "Lägg undan det. Det finns kvar bland dina senaste ärenden och i aktivitet.",
+    "step": "Steg {at} av {count}: {title}",
+    "above": "{count, plural, one {# fler ovanför} other {# fler ovanför}}",
+    "below": "{count, plural, one {# fler nedanför} other {# fler nedanför}}",
+    "previous": "Föregående fråga i detta ämne",
+    "next": "Nästa fråga i detta ämne",
+    "noPrevious": "Detta är den första frågan i detta ämne.",
+    "noNext": "Detta är den sista frågan i detta ämne.",
+    "position": "{at} av {count}",
+    "state": {
+      "queued": "Väntar på sin tur",
+      "running": "Arbetar",
+      "waiting": "Väntar på dig",
+      "paused": "Pausad",
+      "blocked": "Blockerad: kunde inte slutföras",
+      "stopped": "Stoppad av dig",
+      "unread": "Slutförd: nytt svar",
+      "done": "Slutförd"
+    },
+    "news": {
+      "unread": "Nytt svar: {title}.",
+      "waiting": "”{title}” väntar på dig.",
+      "blocked": "”{title}” kunde inte slutföras."
+    },
+    "held": {
+      "label": "Fortsätter ”{title}”",
+      "about": "Ditt nästa meddelande fortsätter med detta ämne, oavsett vad det säger.",
+      "leave": "Låt Bragnan välja ämne för ditt nästa meddelande"
+    },
+    "keep": {
+      "label": "Slutförda ärenden vid sidan av sfären",
+      "about": "Hur länge kortet för ett slutfört ärende visas efter att du läst svaret. Ärendet i sig raderas aldrig.",
+      "hours": {
+        "h1": "1 timme",
+        "h6": "6 timmar",
+        "h24": "1 dag",
+        "h72": "3 dagar",
+        "h168": "1 vecka"
+      }
+    }
+  },
   "answer": {
     "title": "Svar",
     "steps": "Steg för denna begäran",

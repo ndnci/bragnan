@@ -139,7 +139,10 @@ export function Search() {
       description: r.context_title ? t("topic", { title: r.context_title }) : undefined,
       icon: <IconHistory size={20} stroke={1.6} aria-hidden="true" />,
       strong: true,
-      run: () => ui.openRequest({ id: r.run_id, question: r.question, conversationId: r.conversation_id }),
+      run: () => {
+        ui.holdTopic(null);
+        ui.openRequest({ id: r.run_id, question: r.question, conversationId: r.conversation_id });
+      },
     })),
   );
   const memoryResults = found(

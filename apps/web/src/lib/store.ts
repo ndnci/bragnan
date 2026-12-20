@@ -1,6 +1,7 @@
 "use client";
 
 import type { NextModel } from "./modelChoice";
+import type { RequestCard } from "@bragnan/client/cards";
 import { create } from "zustand";
 import { leave, written, type Trail } from "./history";
 import {
@@ -84,6 +85,11 @@ interface UiState {
   /** What is known of the request on the presence screen (`home.request`). */
   request: ShownRequest | null;
   openRequest: (r: ShownRequest) => void;
+  /** Shows the request of a card; the next messages go on with its topic. */
+  openCard: (card: RequestCard) => void;
+  /** The topic of the card that was opened, until the person leaves it. */
+  heldTopic: string | null;
+  holdTopic: (topic: string | null) => void;
   /** Opens the details of the request on screen, or closes them. */
   showDetails: (open: boolean) => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
@@ -135,7 +141,15 @@ function onScreen(route: Route, trail: Trail | null) {
 }
 
 /** What nobody signed in yet sees: nothing of the person before. */
-export const CLOSED = { route: HOME, home: HOME, shown: null, trail: null, panel: null, request: null };
+export const CLOSED = {
+  route: HOME,
+  home: HOME,
+  shown: null,
+  trail: null,
+  panel: null,
+  request: null,
+  heldTopic: null,
+};
 
 export const useUi = create<UiState>((set, get) => ({
   presence: "idle",
@@ -201,6 +215,11 @@ export const useUi = create<UiState>((set, get) => ({
     set({ request });
     get().go({ panel: null, request: request.id });
   },
+  openCard: (card) => {
+    set({ heldTopic: card.context_id ?? null });
+    get().openRequest({ id: card.run_id, question: card.question, conversationId: card.conversation_id });
+  },
+  holdTopic: (heldTopic) => set({ heldTopic }),
   showDetails: (open) => {
     const { home, go } = get();
     if (home.request) go({ panel: null, request: home.request, ...(open && { details: true }) });

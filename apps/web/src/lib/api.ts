@@ -279,6 +279,8 @@ export function useStartRun() {
       text: string;
       new_topic?: boolean;
       conversation_id?: string;
+      /** The topic to go on with; without it the agent files the message itself. */
+      context_id?: string;
       attachments?: string[];
       /** A model chosen for this message only (ADR-0076). */
       model?: { provider_id: string; model: string };
@@ -322,7 +324,8 @@ export function useMoveRunToTopic() {
       unwrap(api.POST("/api/v1/runs/{id}/topic", { params: { path: { id } }, body })),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: memoryKeys.all });
-      void qc.invalidateQueries({ queryKey: ["runs", "recent"] });
+      for (const list of ["recent", "board", "topic"])
+        void qc.invalidateQueries({ queryKey: ["runs", list] });
     },
   });
 }

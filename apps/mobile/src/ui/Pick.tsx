@@ -1,11 +1,11 @@
 /** Lists to choose from and dates, in a sheet at the bottom of the screen. */
 import { useState, type ReactNode } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { addMonths, utc, weeksOf } from "@bragnan/client/calendar";
 import { fold } from "@bragnan/client/table";
 import { Button } from "./kit";
+import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
 
 /** From this many options, the list has its own search, as on the web. */
@@ -37,7 +37,7 @@ export function Pick({
   const shown = options.filter((o) => words.every((w) => fold(o.label).includes(w)));
   const said = options.filter((o) => chosen.includes(o.value)).map((o) => o.label);
   return (
-    <Sheet label={label} value={said.join(", ")} onClose={() => setSearch("")} done={many}>
+    <Opener label={label} value={said.join(", ")} onClose={() => setSearch("")} done={many}>
       {(close) => (
         <>
           {options.length >= SEARCH_FROM && (
@@ -75,7 +75,7 @@ export function Pick({
           </ScrollView>
         </>
       )}
-    </Sheet>
+    </Opener>
   );
 }
 
@@ -99,7 +99,7 @@ export function PickDate({
   const weeks = weeksOf(month, locale === "en" ? 0 : 1);
   const say = (day: string) => format.dateTime(utc(day), { dateStyle: "full", timeZone: "UTC" });
   return (
-    <Sheet label={label} value={value && say(value)}>
+    <Opener label={label} value={value && say(value)}>
       {(close) => (
         <>
           <View style={styles.months}>
@@ -162,12 +162,12 @@ export function PickDate({
           ))}
         </>
       )}
-    </Sheet>
+    </Opener>
   );
 }
 
 /** What is chosen, and the sheet it opens. */
-function Sheet({
+function Opener({
   label,
   value,
   done = false,
@@ -202,21 +202,9 @@ function Sheet({
         </Text>
         <Text style={{ color: theme.muted }}>▾</Text>
       </Pressable>
-      <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
-        <Pressable accessible={false} style={styles.shade} onPress={close} />
-        <SafeAreaView edges={["bottom"]} style={[styles.sheet, { backgroundColor: theme.surface }]}>
-          <View style={styles.months}>
-            <Text
-              accessibilityRole="header"
-              style={[styles.text, styles.strong, styles.grow, { color: theme.text }]}
-            >
-              {label}
-            </Text>
-            <Button kind="plain" label={t(done ? "done" : "close")} onPress={close} />
-          </View>
-          {children(close)}
-        </SafeAreaView>
-      </Modal>
+      <Sheet open={open} title={label} close={t(done ? "done" : "close")} onClose={close}>
+        {children(close)}
+      </Sheet>
     </>
   );
 }
@@ -234,8 +222,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     gap: 8,
   },
-  shade: { flex: 1, backgroundColor: "#0006" },
-  sheet: { borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, gap: 10, maxHeight: "75%" },
   search: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
   options: { flexGrow: 0 },
   option: {

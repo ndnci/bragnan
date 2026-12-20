@@ -462,7 +462,14 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
-        .route("/runs/{id}/topic", post(routes::runs::refile))
+        .route("/runs/board", get(routes::board::cards))
+        .route("/runs/board/stream", get(routes::board::stream))
+        .route("/runs/board/{card}", delete(routes::board::put_away))
+        .route(
+            "/runs/{id}/topic",
+            post(routes::runs::refile).get(routes::board::topic),
+        )
+        .route("/runs/{id}/seen", post(routes::board::seen))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
