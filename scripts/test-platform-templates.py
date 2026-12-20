@@ -16,7 +16,7 @@ creates the first administrator through the setup link, restarts the server to c
 and the data persist, signs in, and removes everything it created.
 
 For Coolify and Dokploy it also checks what the update and the optional services rely on: every
-Bragnan image follows BRAGNAN_VERSION, COMPOSE_PROFILES starts the antivirus or the voice service,
+Bragnan image follows BRAGNAN_VERSION, COMPOSE_PROFILES starts the antivirus, the voice service or the local models,
 and the voice service takes the token the server has (started when its image is here).
 
   scripts/test-platform-templates.py [coolify] [dokploy] [openship]
@@ -52,7 +52,7 @@ NAMES = {
 }
 SERVER, WEB, VOICE = (f"{name}:{TAG}" for name in NAMES.values())
 # The optional services of the Compose templates: the profile that starts each one.
-OPTIONAL = {"antivirus": "clamav", "voice": "voice"}
+OPTIONAL = {"antivirus": "clamav", "voice": "voice", "models": "models"}
 OPENSHIP_SCHEMA = "https://openship.io/app.schema.json"
 
 
@@ -343,7 +343,7 @@ def config(project, work, env):
 def check_variables(name, project, work, env):
     """The two variables Bragnan sets through the platform do what they say."""
     base = set(config(project, work, env))
-    for profiles in ("antivirus", "voice", "antivirus,voice"):
+    for profiles in ("antivirus", "voice", "models", "antivirus,voice,models"):
         services = config(project, work, {**env, "COMPOSE_PROFILES": profiles, "BRAGNAN_VERSION": "9.8.7"})
         if set(services) - base != {OPTIONAL[p] for p in profiles.split(",")}:
             fail(f"{name}: COMPOSE_PROFILES={profiles} starts {sorted(set(services) - base)}")

@@ -38,6 +38,8 @@ services:
       - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
       - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
       - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+      - BRAGNAN_LOCAL_MODELS_TOKEN_FILE=/run/secrets/bragnan-models/token
+      - BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}
       # Update checks: the signed release list (docs/operations/updates.md).
       - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
       - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
@@ -65,6 +67,7 @@ services:
       - bragnan-objects:/var/lib/bragnan
       - bragnan-secrets:/run/secrets/bragnan:ro
       - bragnan-voice-token:/run/secrets/bragnan-voice:ro
+      - bragnan-models-token:/run/secrets/bragnan-models:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -94,6 +97,8 @@ services:
       - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
       - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
       - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+      - BRAGNAN_LOCAL_MODELS_TOKEN_FILE=/run/secrets/bragnan-models/token
+      - BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}
       - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
       - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
       - BRAGNAN_UPDATE_CHANNEL=${BRAGNAN_UPDATE_CHANNEL:-}
@@ -112,6 +117,7 @@ services:
       - bragnan-objects:/var/lib/bragnan
       - bragnan-secrets:/run/secrets/bragnan:ro
       - bragnan-voice-token:/run/secrets/bragnan-voice:ro
+      - bragnan-models-token:/run/secrets/bragnan-models:ro
     depends_on:
       api:
         condition: service_healthy
@@ -125,8 +131,9 @@ services:
       disable: true
 
   # PostgreSQL with pgvector. Before the server starts it creates the vault master key in the
-  # bragnan-secrets volume (from BRAGNAN_MASTER_KEY on the first start, kept afterwards), the token
-  # the server and the voice service share and, on the first start only, the Bragnan roles and
+  # bragnan-secrets volume (from BRAGNAN_MASTER_KEY on the first start, kept afterwards), the
+  # tokens the server shares with the voice service and with the local models and, on the first
+  # start only, the Bragnan roles and
   # extensions.
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
@@ -142,6 +149,7 @@ services:
       - bragnan-pgdata:/var/lib/postgresql/data
       - bragnan-secrets:/secrets
       - bragnan-voice-token:/voice-secret
+      - bragnan-models-token:/models-secret
     entrypoint:
       - sh
       - -c
@@ -158,6 +166,11 @@ services:
         fi
         chown 10001:10001 /voice-secret/token
         chmod 600 /voice-secret/token
+        if [ ! -s /models-secret/token ]; then
+          head -c 48 /dev/urandom | base64 -w 0 > /models-secret/token
+        fi
+        chown 10001:10001 /models-secret/token
+        chmod 600 /models-secret/token
         umask 022
         cat > /docker-entrypoint-initdb.d/01-bragnan.sql <<'SQL'
         \set ON_ERROR_STOP on
@@ -184,8 +197,8 @@ services:
       timeout: 3s
       retries: 30
 
-  # Optional services, off unless COMPOSE_PROFILES names them: antivirus, voice, or both with a
-  # comma between them. The server uses the ones that are on.
+  # Optional services, off unless COMPOSE_PROFILES names them: antivirus, voice, models, or several with
+  # commas between them. The server uses the ones that are on.
 
   # ClamAV checks every file added. It needs about 1.5 GB of memory, twice that while it reads new
   # signatures, and downloads them on its first start.
@@ -220,10 +233,59 @@ services:
     cpus: 2
     pids_limit: 128
 
+  # Models that run on this server, with LocalAI (docs/operations/local-models.md). An administrator
+  # chooses which ones to download, in Bragnan. Give it a limit with BRAGNAN_LOCAL_MODELS_MEMORY
+  # (12g for example): without one it may use all the memory of the machine.
+  models:
+    profiles: [models]
+    image: localai/localai:v5.3.0@sha256:251caca25f7544de6d276c6d0786aa5330a86cac471645899784218af3ffd862
+    restart: unless-stopped
+    # It starts as root to take its folders over, then runs as an unprivileged user.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint:
+      - /bin/bash
+      - -c
+      - LOCALAI_API_KEY="$$(cat /run/secrets/bragnan-models/token)" exec /entrypoint.sh "$$@"
+      - models
+    environment:
+      - LOCALAI_ADDRESS=:8080
+      - 'LOCALAI_GALLERIES=[{"name":"localai","url":"github:mudler/LocalAI/gallery/index.yaml@v5.3.0"}]'
+      # Administration changes these five.
+      - LOCALAI_MAX_ACTIVE_BACKENDS=1
+      - LOCALAI_WATCHDOG_IDLE=true
+      - LOCALAI_WATCHDOG_IDLE_TIMEOUT=15m
+      - LOCALAI_MEMORY_RECLAIMER=true
+      - LOCALAI_MEMORY_RECLAIMER_THRESHOLD=0.9
+      - LOCALAI_ADDONS_ENABLED=false
+      - LOCALAI_CHATS_HOST_EXEC=off
+      - LOCALAI_DISABLE_CHATS=true
+      - LOCALAI_DISABLE_COLLECTIONS=true
+      - LOCALAI_DISABLE_MCP=true
+      - LOCALAI_DISABLE_METRICS_ENDPOINT=true
+      - LOCALAI_P2P_MODE=off
+    volumes:
+      - bragnan-local-models:/models
+      - bragnan-local-models-engines:/backends
+      - bragnan-local-models-settings:/configuration
+      - bragnan-local-models-data:/data
+      - bragnan-models-token:/run/secrets/bragnan-models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: ${BRAGNAN_LOCAL_MODELS_MEMORY:-0}
+    pids_limit: 4096
+
 volumes:
   bragnan-pgdata:
   bragnan-objects:
   bragnan-secrets:
   bragnan-voice-token:
   bragnan-voice-models:
+  bragnan-models-token:
+  bragnan-local-models:
+  bragnan-local-models-engines:
+  bragnan-local-models-settings:
+  bragnan-local-models-data:
   bragnan-clamav:
