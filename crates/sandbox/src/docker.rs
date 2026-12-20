@@ -134,6 +134,26 @@ impl Docker {
         Ok(info["Runtimes"].get(name).is_some())
     }
 
+    /// The memory and the processors of the server.
+    pub async fn machine(&self) -> Result<crate::fit::Machine, DockerError> {
+        let info = self.call(Method::GET, "/info", None).await?;
+        Ok(crate::fit::Machine {
+            memory_mb: info["MemTotal"].as_i64().unwrap_or_default() >> 20,
+            cpus: info["NCPU"].as_f64().unwrap_or_default(),
+        })
+    }
+
+    /// The free space where the engine keeps its images, as far as this process can tell: a
+    /// container's own files are on the same disk.
+    pub async fn free_bytes(&self) -> Option<u64> {
+        let info = self.call(Method::GET, "/info", None).await.ok()?;
+        let root = info["DockerRootDir"].as_str().unwrap_or("/");
+        let stat = rustix::fs::statvfs(root)
+            .or_else(|_| rustix::fs::statvfs("/"))
+            .ok()?;
+        Some(stat.f_bavail.saturating_mul(stat.f_frsize))
+    }
+
     pub async fn image_exists(&self, image: &str) -> Result<bool, DockerError> {
         let (status, _) = self
             .request(

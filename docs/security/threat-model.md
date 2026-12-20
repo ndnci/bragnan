@@ -228,8 +228,12 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   over is a critical tool, asked every time.
 - The sandbox's features (internet access for programs, the browser, apps in Rust, workshops) are switched by
   instance administrators only, in the interface (ADR-0045): the database refuses anyone else,
-  every change is audited, and no tool reaches them, so injected content cannot turn one on.
-  A request is not offered the tools of a feature that is off.
+  and every change is audited. The assistant can only ask for one (`request_feature`, ADR-0091): a
+  critical tool, approved every time, which turns the feature on with the rights of the administrator
+  who approves and otherwise sends the administrators a request. Injected content can make it ask, never
+  turn one on. A request is not offered the tools of a feature that is off.
+- The containers of the sandbox follow the size of the server and give way first when memory or
+  processors run short (ADR-0091), so that a program cannot take Bragnan or its database down with it.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it.
 - Workshops (ADR-0090) keep the software a person's assistant installs: see

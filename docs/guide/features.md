@@ -208,7 +208,12 @@ it ran; **Make it an app** turns one you want to keep into an app.
 In the **workshop**, the assistant installs software and keeps it for next time: ffmpeg, pandoc, Python and
 Node.js packages, whole projects. Each person has their own, apart from the server, from their files and from
 their vault. It asks before it installs anything, what runs there has no internet, and the workshop can be put
-back as it was or emptied. An administrator turns it on. ([The workshop](workshop.md))
+back as it was or emptied. ([The workshop](workshop.md))
+
+Internet access for programs, the browser, apps in Rust and the workshop are **off until someone needs
+them**. Your assistant then asks: an administrator approves and the request goes on, anyone else sends the
+administrators a request and is told of their answer.
+([ADR-0091](../architecture/adr/0091-features-on-request.md))
 
 ## Apps, skills, APIs and MCP
 

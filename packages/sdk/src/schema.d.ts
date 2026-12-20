@@ -876,6 +876,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox/requests/{feature}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["answerFeatureRequests"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox/sites": {
         parameters: {
             query?: never;
@@ -2978,6 +2994,23 @@ export interface paths {
          *     `BRAGNAN_MAX_UPLOAD_MB`).
          */
         post: operations["uploadToDrive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/feature-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The requests for a feature that nobody answered yet: one's own, everyone's for an administrator. */
+        get: operations["listFeatureRequests"];
+        put?: never;
+        post: operations["requestFeature"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10306,6 +10339,24 @@ export interface components {
         FavoriteRequest: {
             favorite: boolean;
         };
+        /** @description An administrator's answer to everyone who asked for a feature. */
+        FeatureAnswer: {
+            /** @description Turn it on for everyone, or leave it off. */
+            accept: boolean;
+        };
+        /** @description A request to the administrators. */
+        FeatureRequest: {
+            /** Format: date-time */
+            created_at: string;
+            feature: components["schemas"]["SandboxFeature"];
+            /** Format: uuid */
+            id: string;
+            /** @description What it is for. */
+            note: string;
+            /** Format: uuid */
+            user_id: string;
+            user_name: string;
+        };
         FetchAgentImportRemote: {
             /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
             host_key: string;
@@ -11911,6 +11962,12 @@ export interface components {
             /** @description This instance's public URL. */
             url: string;
         };
+        /** @description Asking the administrators for a feature that is off. */
+        NewFeatureRequest: {
+            feature: components["schemas"]["SandboxFeature"];
+            /** @description What it is for, at most 500 characters. */
+            note?: string;
+        };
         NewFileLink: {
             /**
              * Format: int64
@@ -13249,16 +13306,18 @@ export interface components {
         SandboxBuildImage: {
             /** @description Why the last download or removal failed, as the container engine said. */
             error?: string | null;
-            /** @description `absent`, `downloading`, `ready` or `failed`. */
+            /** @description `absent`, `downloading`, `ready`, `failed` or `no_room` (the server's disk is nearly full). */
             state: string;
         };
         /** @description What the sandbox's controller can do, as it says. */
         SandboxCapabilities: {
-            /** @description Browser sessions: the controller has the browser image. */
+            /** @description Browser sessions work now: the controller has the browser image on its host. */
             browser: boolean;
+            browser_image?: components["schemas"]["SandboxBuildImage"] | null;
             build_image?: components["schemas"]["SandboxBuildImage"] | null;
             /** @description App builds work now: the controller has the build image on its host. */
             builds: boolean;
+            capacity?: components["schemas"]["SandboxCapacity"] | null;
             /** @description `gvisor`, or `container` when gVisor was refused (ADR-0044). */
             isolation: string;
             /** @description Runs can be given network: the controller allows some hosts. */
@@ -13272,6 +13331,34 @@ export interface components {
             sites: string[];
             workshop_image?: components["schemas"]["SandboxBuildImage"] | null;
         };
+        /**
+         * @description What the sandbox may take of the server: limits that follow its memory and processors until they
+         *     are set, never memory kept aside.
+         */
+        SandboxCapacity: {
+            /** Format: int64 */
+            browser_memory_mb: number;
+            /** Format: int64 */
+            run_memory_mb: number;
+            /** @description Programs and browsers at the same time. */
+            runs: number;
+            /** Format: double */
+            workshop_cpus: number;
+            /**
+             * Format: int64
+             * @description What each person's workshop may hold.
+             */
+            workshop_disk_mb: number;
+            /** Format: int64 */
+            workshop_memory_mb: number;
+            /** @description Workshops open at the same time. */
+            workshops: number;
+        };
+        /**
+         * @description What may be off on an instance.
+         * @enum {string}
+         */
+        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop";
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
             /**
@@ -17033,6 +17120,47 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerFeatureRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                feature: components["schemas"]["SandboxFeature"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeatureAnswer"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22514,6 +22642,64 @@ export interface operations {
                 };
             };
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFeatureRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureRequest"][];
+                };
+            };
+        };
+    };
+    requestFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewFeatureRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureRequest"][];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

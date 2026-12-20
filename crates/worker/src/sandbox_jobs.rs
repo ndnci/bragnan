@@ -1,7 +1,10 @@
-//! The code sandbox's images pulled on demand (ADR-0045): by the controller while apps in Rust or the
-//! workshop (ADR-0090) are on, removed when they are off. Queued on each change of the features and
-//! every hour, so an image of a new version comes after an update.
+//! The code sandbox's images pulled on demand (ADR-0045): by the controller while the browser, apps in
+//! Rust or the workshop (ADR-0090) are on, removed when they are off. Queued on each change of the
+//! features, at the start of the worker and every hour, so an image of a new version comes after an
+//! update. People who asked for a feature that is on now are told (ADR-0091): the code sandbox itself
+//! is installed on the server, not turned on from a screen.
 
+use bragnan_agent::feature_requests;
 use bragnan_agent::sandbox_features::{self, Features};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_sandbox::client::SandboxClient;
@@ -24,6 +27,12 @@ impl Handler for BuildImage {
         let initial = self.initial;
         Box::pin(async move {
             sandbox_features::reconcile_images(ctx.db().system(), initial, sandbox.as_ref())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
+            let on = sandbox_features::for_instance(ctx.db().system(), initial)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
+            feature_requests::settle(ctx.db(), None, on, sandbox.is_some())
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
         })

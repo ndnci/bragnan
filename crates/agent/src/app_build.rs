@@ -238,7 +238,10 @@ async fn run(
                 Err(e) => notes.push(format!("No screenshots: {e}")),
             }
         } else {
-            notes.push("No screenshots: this server's code sandbox has no browser.".into());
+            notes.push(
+                "No screenshots: they need the sandbox's browser, which is off or still being downloaded."
+                    .into(),
+            );
         }
     }
 

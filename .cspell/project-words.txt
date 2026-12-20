@@ -167,6 +167,7 @@ FOWNER
 fract
 frameloop
 fromdate
+frsize
 Fruntime
 FSIZE
 ftyp
@@ -443,6 +444,7 @@ russh
 RUSTDOCFLAGS
 RUSTFLAGS
 RUSTSEC
+rustix
 rustls
 rustpython
 SAMEORIGIN
@@ -478,6 +480,7 @@ sslmode
 standin
 standups
 statfs
+statvfs
 stix
 strerror
 strs

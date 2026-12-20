@@ -456,8 +456,9 @@ async fn code_sandbox(state: &AppState) -> Check {
     let on = bragnan_agent::sandbox_features::for_instance(state.db.system(), initial).await;
     let browser_on = on.unwrap_or(initial).browser;
     match client.health().await {
-        // Browser tools turned on, but the controller has no browser image (ADR-0028).
-        Ok(h) if h.engine && browser_on && !h.browser => check(
+        // Browser tools turned on, but the controller has no browser image (ADR-0028). One that is
+        // being downloaded is no trouble.
+        Ok(h) if h.engine && browser_on && h.browser_image.is_none() => check(
             ID,
             Category::Optional,
             Status::Warning,

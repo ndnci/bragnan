@@ -827,7 +827,7 @@
       "title": "Koodihiekkalaatikko",
       "intro": "Missä avustaja suorittaa kirjoittamiaan ohjelmia kaikille tässä instanssissa. Jokainen alla oleva ominaisuus voidaan kytkeä pois päältä milloin tahansa.",
       "notConfigured": "Koodihiekkalaatikkoa ei ole määritetty tällä palvelimella.",
-      "notConfiguredHow": "Määrittääksesi sen, suorita ./install.sh install --sandbox asennuskansiossa palvelimella.",
+      "notConfiguredHow": "Jos palvelin ei voi asentaa sitä täällä, suorita ./install.sh install --sandbox asennuskansiossa palvelimella.",
       "gvisor": "Eristetty gVisorilla",
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internet-yhteys ohjelmille",
         "hint": "Ohjelmat ja MCP-palvelimet voivat käyttää sivustoja, jotka hiekkalaatikko sallii. Jokainen käyttö kysyy ensin henkilöltä, ellei hän ole sallinut sitä.",
-        "missing": "Hiekkalaatikko ei salli vielä yhtään sivustoa (BRAGNAN_SANDBOX_EGRESS_ALLOW palvelimella)."
+        "missing": "Tämän palvelimen hiekkalaatikko ei salli sivustoja: BRAGNAN_SANDBOX_EGRESS_ALLOW jätettiin tyhjäksi palvelimella."
       },
       "browser": {
         "label": "Selain",
-        "hint": "Avustaja voi avata, lukea ja käyttää verkkosivuja. Tarvitsee internet-yhteyden ohjelmille.",
-        "missing": "Hiekkalaatikolla ei ole selainkuvaa (BRAGNAN_SANDBOX_BROWSER_IMAGE palvelimella)."
+        "hint": "Avustaja voi avata, lukea ja käyttää verkkosivuja. Tarvitsee internet-yhteyden ohjelmia varten. Hiekkalaatikko lataa kuvansa (noin 2,6 Gt levyä); kun asetus on pois päältä, kuva poistetaan.",
+        "missing": "Hiekkalaatikolla ei ole selainkuvaa (BRAGNAN_SANDBOX_BROWSER_IMAGE palvelimella).",
+        "downloading": "Ladataan selaimen kuvaa…",
+        "ready": "Selaimen kuva on palvelimella.",
+        "failed": "Selaimen kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
       "app_builds": {
         "label": "Sovellukset Rustissa",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Ohjelmat toimivat ylimääräisen seinän, gVisorin, takana, joka pitää ne erillään tästä palvelimesta.",
       "containerInfo": "Ohjelmat toimivat kontissa ilman gVisorin ylimääräistä seinää. Se on vähemmän turvallinen: asenna gVisor palvelimelle lisätäksesi sen.",
-      "unreachableInfo": "Hiekkalaatikko ei vastaa: mikään ohjelma ei voi toimia ennen kuin se on palannut."
+      "unreachableInfo": "Hiekkalaatikko ei vastaa: mikään ohjelma ei voi toimia ennen kuin se on palannut.",
+      "openServer": "Avaa Palvelin asentaaksesi sen",
+      "noRoom": "Ei ladattu: palvelimen levy on lähes täynnä. Vapauta tilaa (tarvitaan 5 Gt); sitä yritetään uudelleen joka tunti.",
+      "capacity": "Mitoitettu tälle palvelimelle: enintään {count, plural, one {# verstas} other {# verstasta}} auki kerrallaan, kukin enintään {memory} muistia ja {disk} levyä. Muistia käytetään vain verstaan ollessa auki, ja Bragnan on etusijalla, kun palvelimen resurssit loppuvat.",
+      "requests": {
+        "title": "Pyydetty: {feature}",
+        "someone": "Joku",
+        "installFirst": "Koodihiekkalaatikko asennetaan kohdasta Hallinta, Palvelin. Pyytäjille ilmoitetaan, kun se on asennettu.",
+        "accept": "Ota se käyttöön kaikille",
+        "decline": "Hylkää",
+        "accepted": "Käyttöön otettu: {feature}. Pyytäjille ilmoitetaan.",
+        "declined": "Hylätty: {feature}. Pyytäjille ilmoitetaan."
+      }
     },
     "groups": {
       "you": "Sinä",
@@ -5149,6 +5164,9 @@
     "apart": "Verstaasi on erillään tästä palvelimesta, tiedostoistasi ja holvistasi. Sen sisältö ei kuulu Bragnanin varmuuskopioihin: asennettujen ohjelmien luettelo kuuluu, jotta ne voidaan asentaa uudelleen.",
     "off": "Verstas on kytketty pois päältä täällä. Ylläpitäjä voi kytkeä sen päälle.",
     "offAdmin": "Verstas on kytketty pois päältä. Päälle kytkettynä jokainen henkilö saa oman verstaansa; mitään ei asenneta tälle palvelimelle itselleen.",
+    "ask": "Pyydä ylläpitäjiä ottamaan se käyttöön",
+    "askSent": "Ylläpitäjäsi ovat vastaanottaneet pyyntösi.",
+    "askedOn": "Pyysit {when}. Sinulle ilmoitetaan heidän vastauksestaan.",
     "turnOn": "Avaa koodihiekkalaatikon asetukset",
     "measuring": "Mitataan sen viemää tilaa…",
     "space": "{used} käytetty {limit}",
@@ -7172,6 +7190,7 @@
       "save_skill": "Ehdota taitoa",
       "search_conversations": "Hae aiempia keskusteluja",
       "show_in_app": "Näytä sovelluksessa",
+      "request_feature": "Pyydä ominaisuutta, joka on pois päältä",
       "test_automation_script": "Testaa automaatio-ohjelma",
       "update_automation_script": "Muuta automaatio-ohjelmaa",
       "update_plan": "Päivitä suunnitelma",
@@ -7269,6 +7288,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta voit tarkastella sitä.",
       "search_conversations": "Etsii sanaa tai lausetta aiemmista viesteistäsi.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
+      "request_feature": "Pyytää ominaisuutta, joka on pois päältä, kun pyyntösi sitä tarvitsee, aina hyväksynnälläsi.",
       "test_automation_script": "Kokeilee automaation ohjelmaa kerran, ilmoittamatta kenellekään.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta hyväksyttäväksi uudelleen.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet ja merkitsee ne tehdyiksi edetessään.",
@@ -7366,6 +7386,7 @@
       "save_skill": "Kirjoittaa muistiin tavan tehdä jotain, askel askeleelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa Taidoissa, eikä sitä käytetä ennen kuin olet tarkistanut sen.",
       "search_conversations": "Löytää sanan tai lauseen aiemmin lähettämistäsi viesteistä niiden päivämäärän kanssa, uusin ensin.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
+      "request_feature": "Kun pyyntösi tarvitsee ominaisuutta, joka on pois päältä täällä (koodin suoritus, internet-yhteys ohjelmille, selain, sovellukset Rustissa, verstas), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen ottaa ominaisuuden käyttöön kaikille tässä Bragnanissa. Jos et ole, ylläpitäjäsi vastaanottavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan ottaa mitään käyttöön itsestään.",
       "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Ketään ei ilmoiteta eikä mitään säilytetä.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta. Se odottaa hyväksyntääsi, ja aiemmin hyväksymäsi versio toimii siihen asti.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet, joita seuraat näytöltä, ja ruksaat ne tai muutat niitä työn edetessä. Se ei vaikuta mihinkään muuhun.",

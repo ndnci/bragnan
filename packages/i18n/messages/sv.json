@@ -827,7 +827,7 @@
       "title": "Kodsandlåda",
       "intro": "Där assistenten kör programmen den skriver, för alla på denna instans. Varje funktion nedan kan stängas av när som helst.",
       "notConfigured": "Kodsandlådan är inte konfigurerad på denna server.",
-      "notConfiguredHow": "För att konfigurera den, kör ./install.sh install --sandbox i installationsmappen på servern.",
+      "notConfiguredHow": "Om Server inte kan installera det här, kör ./install.sh install --sandbox i installationsmappen på servern.",
       "gvisor": "Isolerad med gVisor",
       "container": "Utan gVisor",
       "unreachable": "Svarar inte",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internetåtkomst för program",
         "hint": "Program och MCP-servrar kan nå de webbplatser som sandlådan tillåter. Varje användning frågar personen först om de inte har tillåtit det.",
-        "missing": "Sandlådan tillåter ännu ingen webbplats (BRAGNAN_SANDBOX_EGRESS_ALLOW på servern)."
+        "missing": "Denna servers sandlåda tillåter ingen webbplats: BRAGNAN_SANDBOX_EGRESS_ALLOW lämnades tom på servern."
       },
       "browser": {
         "label": "Webbläsare",
-        "hint": "Assistenten kan öppna, läsa och använda webbsidor. Kräver internetåtkomst för program.",
-        "missing": "Sandlådan har ingen webbläsaravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE på servern)."
+        "hint": "Assistenten kan öppna, läsa och använda webbsidor. Behöver internetåtkomst för program. Sandlådan laddar ner sin avbildning (cirka 2,6 GB disk); när den är avstängd tas avbildningen bort.",
+        "missing": "Sandlådan har ingen webbläsaravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE på servern).",
+        "downloading": "Laddar ner webbläsarens avbildning…",
+        "ready": "Webbläsarens avbildning finns på servern.",
+        "failed": "Webbläsarens avbildning kunde inte laddas ner: {error}. Stäng av och sätt på alternativet för att försöka igen."
       },
       "app_builds": {
         "label": "Appar i Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Program körs bakom en extra vägg, gVisor, som håller dem borta från denna server.",
       "containerInfo": "Program körs i en container, utan gVisors extra vägg. Det är mindre säkert: installera gVisor på servern för att lägga till det.",
-      "unreachableInfo": "Sandlådan svarar inte: inget program kan köras förrän den är tillbaka."
+      "unreachableInfo": "Sandlådan svarar inte: inget program kan köras förrän den är tillbaka.",
+      "openServer": "Öppna Server för att installera det",
+      "noRoom": "Inte nedladdat: serverns disk är nästan full. Frigör lite utrymme (5 GB behövs); det försöks igen varje timme.",
+      "capacity": "Anpassad för denna server: högst {count, plural, one {# verkstad} other {# verkstäder}} öppna samtidigt, var och en med upp till {memory} minne och {disk} disk. Minne tas endast medan en verkstad är öppen, och Bragnan prioriteras när servern har ont om resurser.",
+      "requests": {
+        "title": "Efterfrågat: {feature}",
+        "someone": "Någon",
+        "installFirst": "Kodsandlådan installeras från Administration, Server. De som frågat meddelas när den är på plats.",
+        "accept": "Slå på det för alla",
+        "decline": "Avböj",
+        "accepted": "Påslaget: {feature}. De som frågat meddelas.",
+        "declined": "Avböjt: {feature}. De som frågat meddelas."
+      }
     },
     "groups": {
       "you": "Du",
@@ -5149,6 +5164,9 @@
     "apart": "Din verkstad är skild från denna server, från dina filer och från ditt valv. Det som finns i den är inte en del av Bragnans säkerhetskopior: listan över vad som är installerat är det, så att det kan installeras igen.",
     "off": "Verkstaden är avstängd här. En administratör kan slå på den.",
     "offAdmin": "Verkstaden är avstängd. När den är påslagen får varje person här sin egen; inget installeras på själva servern.",
+    "ask": "Be administratörerna att slå på det",
+    "askSent": "Dina administratörer har mottagit din begäran.",
+    "askedOn": "Du frågade den {when}. Du kommer att meddelas om deras svar.",
     "turnOn": "Öppna inställningarna för kod-sandlådan",
     "measuring": "Mäter utrymmet det tar…",
     "space": "{used} använt av {limit}",
@@ -7172,6 +7190,7 @@
       "save_skill": "Föreslå en färdighet",
       "search_conversations": "Sök i tidigare konversationer",
       "show_in_app": "Visa i appen",
+      "request_feature": "Begär en funktion som är avstängd",
       "test_automation_script": "Testa ett automatiseringsprogram",
       "update_automation_script": "Ändra ett automatiseringsprogram",
       "update_plan": "Uppdatera planen",
@@ -7269,6 +7288,7 @@
       "save_skill": "Skriver ett sätt att göra något som en färdighet, för dig att granska.",
       "search_conversations": "Hittar ett ord eller en fras i dina tidigare meddelanden.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
+      "request_feature": "Begär en funktion som är avstängd när din begäran behöver den, alltid med ditt godkännande.",
       "test_automation_script": "Provar ett automatiseringsprogram en gång, utan att meddela någon.",
       "update_automation_script": "Skriver en ny version av ett automatiseringsprogram, för att godkännas igen.",
       "update_plan": "Skriver stegen för en längre uppgift och bockar av dem allt eftersom.",
@@ -7366,6 +7386,7 @@
       "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter och används inte förrän du har granskat den.",
       "search_conversations": "Hittar ett ord eller en fras i meddelanden du har skickat tidigare, med deras datum, de senaste först.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
+      "request_feature": "När din begäran behöver en funktion som är avstängd här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden), begär den istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet funktionen för alla på denna Bragnan. Om du inte är det, får dina administratörer begäran med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
       "test_automation_script": "Provar programmet för en automatisering en gång, i isolering och når endast sina egna webbplatser, för att se vad det skulle göra. Ingen meddelas och inget sparas.",
       "update_automation_script": "Skriver en ny version av programmet för en automatisering. Den väntar på ditt godkännande, och den version du godkände tidigare fortsätter att köras tills dess.",
       "update_plan": "Skriver stegen för en längre uppgift, som du följer på skärmen, och bockar av eller ändrar dem allt eftersom arbetet fortskrider. Den påverkar inget annat.",

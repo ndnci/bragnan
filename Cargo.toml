@@ -23,6 +23,7 @@ unwrap_used = "warn"
 
 [workspace.dependencies]
 sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
+rustix = { version = "1.1", default-features = false, features = ["std", "fs"] }
 # Internal crates
 bragnan-core = { path = "crates/core" }
 bragnan-db = { path = "crates/db" }

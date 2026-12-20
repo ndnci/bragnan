@@ -4,7 +4,10 @@ Some requests need a program: convert a video, turn a document into a PDF, run a
 workshop, your assistant installs what it needs and finds it again next time. Nothing is installed on
 the server itself.
 
-An administrator turns it on first: [Administration → Code sandbox](../operations/sandbox.md#workshops).
+It is off until someone needs it. Just ask for what you want: if the workshop is off, your assistant
+proposes to turn it on. An administrator approves and the request goes on; anyone else sends the
+administrators a request, also possible from **My Bragnan → Workshop**. Administrators find the switch in
+[Administration → Instance → Code sandbox](../operations/sandbox.md#workshops).
 
 ## Ask for it
 

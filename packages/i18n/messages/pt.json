@@ -827,7 +827,7 @@
       "title": "Sandbox de código",
       "intro": "Onde o assistente executa os programas que escreve, para todos nesta instância. Cada recurso abaixo pode ser desativado a qualquer momento.",
       "notConfigured": "O sandbox de código não está configurado neste servidor.",
-      "notConfiguredHow": "Para configurá-lo, execute ./install.sh install --sandbox na pasta de instalação no servidor.",
+      "notConfiguredHow": "Se o Servidor não puder instalá-lo aqui, execute ./install.sh install --sandbox na pasta de instalação no servidor.",
       "gvisor": "Isolado com gVisor",
       "container": "Sem gVisor",
       "unreachable": "Não está a responder",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Acesso à internet para programas",
         "hint": "Programas e servidores MCP podem aceder aos sites que o sandbox permite. Cada uso pergunta primeiro à pessoa, a menos que ela tenha permitido.",
-        "missing": "O sandbox ainda não permite nenhum site (BRAGNAN_SANDBOX_EGRESS_ALLOW no servidor)."
+        "missing": "A sandbox deste servidor não permite nenhum site: BRAGNAN_SANDBOX_EGRESS_ALLOW foi deixado vazio no servidor."
       },
       "browser": {
         "label": "Navegador",
-        "hint": "O assistente pode abrir, ler e usar páginas da web. Precisa de acesso à internet para programas.",
-        "missing": "O sandbox não tem imagem de navegador (BRAGNAN_SANDBOX_BROWSER_IMAGE no servidor)."
+        "hint": "O assistente pode abrir, ler e usar páginas da web. Precisa de acesso à internet para programas. A sandbox transfere a sua imagem (cerca de 2,6 GB de disco); desligada, a imagem é removida.",
+        "missing": "O sandbox não tem imagem de navegador (BRAGNAN_SANDBOX_BROWSER_IMAGE no servidor).",
+        "downloading": "A transferir a imagem do navegador…",
+        "ready": "A imagem do navegador está no servidor.",
+        "failed": "A imagem do navegador não pôde ser transferida: {error}. Desligue e ligue a opção para tentar novamente."
       },
       "app_builds": {
         "label": "Aplicações em Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Os programas são executados atrás de uma parede extra, o gVisor, que os mantém afastados deste servidor.",
       "containerInfo": "Os programas são executados em um contentor, sem a parede extra do gVisor. É menos seguro: instale o gVisor no servidor para adicioná-lo.",
-      "unreachableInfo": "O sandbox não responde: nenhum programa pode ser executado até que ele volte."
+      "unreachableInfo": "O sandbox não responde: nenhum programa pode ser executado até que ele volte.",
+      "openServer": "Abrir Servidor para instalá-lo",
+      "noRoom": "Não transferido: o disco do servidor está quase cheio. Liberte algum espaço (5 GB são necessários); a tentativa é repetida a cada hora.",
+      "capacity": "Dimensionado para este servidor: no máximo {count, plural, one {# oficina} other {# oficinas}} abertas por vez, cada uma com até {memory} de memória e {disk} de disco. A memória é usada apenas enquanto uma oficina está aberta, e o Bragnan tem prioridade quando o servidor fica com pouca memória.",
+      "requests": {
+        "title": "Solicitado: {feature}",
+        "someone": "Alguém",
+        "installFirst": "A sandbox de código é instalada a partir de Administração, Servidor. As pessoas que solicitaram são avisadas assim que estiver lá.",
+        "accept": "Ativar para todos",
+        "decline": "Recusar",
+        "accepted": "Ativado: {feature}. As pessoas que solicitaram são avisadas.",
+        "declined": "Recusado: {feature}. As pessoas que solicitaram são avisadas."
+      }
     },
     "groups": {
       "you": "O senhor",
@@ -5149,6 +5164,9 @@
     "apart": "A sua oficina é separada deste servidor, dos seus ficheiros e do seu cofre. O que está nela não faz parte dos backups do Bragnan: a lista do que está instalado sim, para que possa ser instalado novamente.",
     "off": "A oficina está desligada aqui. Um administrador pode ligá-la.",
     "offAdmin": "A oficina está desligada. Ligada, cada pessoa aqui tem a sua; nada é instalado neste servidor em si.",
+    "ask": "Pedir aos administradores para o ativar",
+    "askSent": "Os seus administradores receberam a sua solicitação.",
+    "askedOn": "Solicitou em {when}. Será informado sobre a resposta deles.",
     "turnOn": "Abrir as configurações da sandbox de código",
     "measuring": "A medir o espaço que ocupa…",
     "space": "{used} usado de {limit}",
@@ -7172,6 +7190,7 @@
       "save_skill": "Propor uma competência",
       "search_conversations": "Pesquisar conversas passadas",
       "show_in_app": "Mostrar na aplicação",
+      "request_feature": "Solicitar um recurso que está desativado",
       "test_automation_script": "Testar um programa de automação",
       "update_automation_script": "Alterar um programa de automação",
       "update_plan": "Atualizar o plano",
@@ -7269,6 +7288,7 @@
       "save_skill": "Escreve uma forma de fazer algo como uma skill, para sua revisão.",
       "search_conversations": "Encontra uma palavra ou frase nas suas mensagens passadas.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
+      "request_feature": "Solicita um recurso que está desativado quando o seu pedido precisa dele, sempre com a sua aprovação.",
       "test_automation_script": "Testa o programa de uma automação uma vez, sem notificar ninguém.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação, para aprovação novamente.",
       "update_plan": "Escreve os passos de uma tarefa mais longa e marca-os como concluídos à medida que avança.",
@@ -7366,6 +7386,7 @@
       "save_skill": "Regista uma forma de fazer algo, passo a passo, para que possa segui-la da próxima vez. A skill aguarda em Skills e não é usada até que a tenha revisto.",
       "search_conversations": "Encontra uma palavra ou frase nas mensagens que enviou antes, com a sua data, as mais recentes primeiro.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
+      "request_feature": "Quando o seu pedido precisa de um recurso que está desativado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina), o assistente solicita-o em vez de desistir. Aprova todas as vezes. Se for um administrador, aprovar ativa o recurso para todos neste Bragnan. Se não for, os seus administradores recebem a solicitação com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
       "test_automation_script": "Testa o programa de uma automação uma vez, em isolamento e acedendo apenas aos seus próprios sites, para ver o que faria. Ninguém é notificado e nada é guardado.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação. Aguarda pela sua aprovação, e a versão que aprovou anteriormente continua a ser executada até lá.",
       "update_plan": "Escreve os passos de uma tarefa mais longa, que segue no ecrã, e marca-os como concluídos ou altera-os à medida que o trabalho avança. Não age sobre mais nada.",

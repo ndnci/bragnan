@@ -827,7 +827,7 @@
       "title": "代码沙箱",
       "intro": "助手在此运行其编写的程序，供此实例上的所有人使用。以下每个功能均可随时关闭。",
       "notConfigured": "该服务器上未配置代码沙箱。",
-      "notConfiguredHow": "要设置它，请在服务器上的安装文件夹中运行 ./install.sh install --sandbox。",
+      "notConfiguredHow": "如果服务器无法在此处安装，请您在服务器上的安装文件夹中运行 ./install.sh install --sandbox。",
       "gvisor": "使用 gVisor 隔离",
       "container": "不使用 gVisor",
       "unreachable": "无响应",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "程序的互联网访问",
         "hint": "程序和 MCP 服务器可以访问沙箱允许的站点。每次使用时都会先询问用户，除非用户已允许。",
-        "missing": "沙箱尚未允许任何站点（服务器上的 BRAGNAN_SANDBOX_EGRESS_ALLOW）。"
+        "missing": "此服务器的沙箱不允许任何站点：服务器上的 BRAGNAN_SANDBOX_EGRESS_ALLOW 为空。"
       },
       "browser": {
         "label": "浏览器",
-        "hint": "助手可以打开、阅读和使用网页。需要程序的互联网访问权限。",
-        "missing": "沙箱没有浏览器镜像（服务器上的 BRAGNAN_SANDBOX_BROWSER_IMAGE）。"
+        "hint": "助手可以打开、阅读和使用网页。程序需要互联网访问。沙箱会下载其镜像（约占用 2.6 GB 磁盘）；关闭后，镜像将被移除。",
+        "missing": "沙箱没有浏览器镜像（服务器上的 BRAGNAN_SANDBOX_BROWSER_IMAGE）。",
+        "downloading": "正在下载浏览器镜像…",
+        "ready": "浏览器镜像已在服务器上。",
+        "failed": "无法下载浏览器镜像：{error}。请您关闭并重新打开该选项以重试。"
       },
       "app_builds": {
         "label": "Rust 应用",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "程序在额外的屏障 gVisor 后面运行，使其与该服务器隔离。",
       "containerInfo": "程序在容器中运行，没有 gVisor 的额外屏障。安全性较低：请在服务器上安装 gVisor 以添加此功能。",
-      "unreachableInfo": "沙箱无响应：在恢复之前，无法运行任何程序。"
+      "unreachableInfo": "沙箱无响应：在恢复之前，无法运行任何程序。",
+      "openServer": "打开服务器以安装",
+      "noRoom": "未下载：服务器磁盘几乎已满。请您释放一些空间（需要 5 GB）；系统会每小时重试一次。",
+      "capacity": "针对此服务器的容量：同时最多打开 {count, plural, one {# 个工坊} other {# 个工坊}}，每个工坊最多使用 {memory} 内存和 {disk} 磁盘。内存仅在工坊打开时占用，当服务器资源不足时，Bragnan 会优先使用。",
+      "requests": {
+        "title": "请求：{feature}",
+        "someone": "某人",
+        "installFirst": "代码沙箱从“管理”>“服务器”安装。一旦安装完成，会通知请求过的人。",
+        "accept": "为所有人开启",
+        "decline": "拒绝",
+        "accepted": "已开启：{feature}。已通知请求过的人。",
+        "declined": "已拒绝：{feature}。已通知请求过的人。"
+      }
     },
     "groups": {
       "you": "您",
@@ -5149,6 +5164,9 @@
     "apart": "您的工坊独立于本服务器、您的文件和您的保险库。其中的内容不属于 Bragnan 备份的一部分：已安装软件的列表属于备份，以便可以重新安装。",
     "off": "此处工坊已关闭。管理员可以将其开启。",
     "offAdmin": "工坊已关闭。开启后，这里的每个人都会拥有自己的工坊；本服务器本身不会安装任何内容。",
+    "ask": "请您向管理员请求开启",
+    "askSent": "您的管理员已收到您的请求。",
+    "askedOn": "您于 {when} 提出请求。您将会收到他们的答复。",
     "turnOn": "打开代码沙箱设置",
     "measuring": "正在测量占用的空间……",
     "space": "已使用 {used}，共 {limit}",
@@ -7172,6 +7190,7 @@
       "save_skill": "提议技能",
       "search_conversations": "搜索历史对话",
       "show_in_app": "在应用中显示",
+      "request_feature": "请求一个已关闭的功能",
       "test_automation_script": "测试自动化程序",
       "update_automation_script": "修改自动化程序",
       "update_plan": "更新计划",
@@ -7269,6 +7288,7 @@
       "save_skill": "将做某事的方法编写为技能，供你审查。",
       "search_conversations": "在你过去的消息中查找单词或短语。",
       "show_in_app": "打开正确的屏幕并指向按钮或设置，但不点击。",
+      "request_feature": "当您的请求需要某个已关闭的功能时，会请求该功能，且始终需要您的批准。",
       "test_automation_script": "尝试运行一次自动化的程序，不通知任何人。",
       "update_automation_script": "编写自动化程序的新版本，需要再次批准。",
       "update_plan": "编写较长任务的步骤，并逐步勾选完成。",
@@ -7366,6 +7386,7 @@
       "save_skill": "逐步记录做某事的方法，以便下次遵循。技能会保存在“技能”中，待您审核后方可使用。",
       "search_conversations": "在您之前发送的消息中查找单词或短语，按日期排序，最新优先。",
       "show_in_app": "在 Bragnan 中显示某物的位置：打开正确界面并高亮按钮或设置，附带简短说明。不会替您点击任何内容。",
+      "request_feature": "当您的请求需要这里已关闭的功能时（运行代码、程序的互联网访问、浏览器、Rust 应用、工坊），它会请求该功能而不是放弃。您每次都要批准。如果您是管理员，批准后将为该 Bragnan 上的所有人开启该功能。如果您不是管理员，您的管理员会收到请求以及显示的原因，并做出决定。它永远不会自行开启任何功能。",
       "test_automation_script": "尝试运行一次自动化程序，在隔离环境中仅访问其自身网站，以查看其效果。不会通知任何人，也不保留任何内容。",
       "update_automation_script": "编写自动化程序的新版本。需等待您批准，在此之前已批准的旧版本继续运行。",
       "update_plan": "编写较长任务的步骤，您可在屏幕上跟随操作，并根据工作进展勾选或修改步骤。不会影响其他内容。",

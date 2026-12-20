@@ -30,6 +30,7 @@ pub const DEFAULT_QUEUE: &str = "default";
 /// several worker replicas and across restarts: each period runs exactly one job.
 pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken) {
     let mut tick = tokio::time::interval(Duration::from_secs(60));
+    let mut started = true;
     loop {
         tokio::select! {
             _ = shutdown.cancelled() => return,
@@ -85,7 +86,12 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             sandbox_jobs::BUILD_IMAGE_KIND,
             serde_json::json!({}),
         )
-        .idempotency_key(format!("sandbox.build_image:{hour_key}"))
+        // Once at the start too: an update or an installation of the sandbox was perhaps just made.
+        .idempotency_key(if std::mem::take(&mut started) {
+            format!("sandbox.build_image:start:{}", now.unix_timestamp() / 60)
+        } else {
+            format!("sandbox.build_image:{hour_key}")
+        })
         .max_attempts(1);
         if let Err(e) = queue.enqueue(build_image).await {
             tracing::warn!(error = %e, "could not schedule the sandbox images check");
