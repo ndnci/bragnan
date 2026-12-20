@@ -67,7 +67,7 @@ pub fn router(c: Arc<Controller>) -> Router {
             tick.tick().await;
             let Some(c) = weak.upgrade() else { return };
             c.sessions.reap(&c.docker).await;
-            c.workshops.reap(&c.docker, &c.sessions).await;
+            c.workshops.reap(&c.docker, &c.settings, &c.sessions).await;
         }
     });
     Router::new()

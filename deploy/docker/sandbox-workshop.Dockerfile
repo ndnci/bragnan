@@ -19,7 +19,7 @@ ARG UPDATES_OF=""
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends python3 python3-venv bash coreutils findutils tar gzip \
-       xz-utils bzip2 unzip zip file procps less curl ca-certificates git build-essential pkg-config \
+       xz-utils bzip2 zstd unzip zip file procps less curl ca-certificates git build-essential pkg-config \
        python3-dev libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=node /usr/local/bin/node /usr/local/bin/node

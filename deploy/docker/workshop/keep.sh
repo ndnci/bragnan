@@ -1,10 +1,19 @@
-#!/bin/sh
+#!/bin/bash
 # What the sandbox controller does to the home of a workshop from outside (ADR-0090), in a container
 # of its own without network: the commands of the workshop never see the snapshots. The home is at
 # /home/workshop, the snapshots at /snapshots, one archive each, named by the controller.
 set -u
 
-used() { du -sk /home/workshop 2>/dev/null | cut -f1; }
+# A folder closed to its own owner would hide what it holds: opened again, then measured.
+reachable() { find /home/workshop -type d ! -perm -700 -exec chmod u+rwx {} \; 2>/dev/null; }
+used() {
+  local size
+  if ! size=$(du -sk /home/workshop 2>/dev/null); then
+    reachable
+    size=$(du -sk /home/workshop 2>/dev/null)
+  fi
+  echo "${size%%[!0-9]*}"
+}
 free() { df -Pk /home/workshop | awk 'NR==2{print $4}'; }
 
 case "${1:-}" in
@@ -18,8 +27,8 @@ watch)
 # Kilobytes used, kilobytes free, then each snapshot with its size in bytes.
 measure)
   echo "$(used) $(free)"
-  for f in /snapshots/*.tar.gz; do
-    [ -f "$f" ] && echo "$(basename "$f" .tar.gz) $(stat -c %s "$f")"
+  for f in /snapshots/*.tar.zst; do
+    [ -f "$f" ] && echo "$(basename "$f" .tar.zst) $(stat -c %s "$f")"
   done
   exit 0
   ;;
@@ -27,20 +36,35 @@ measure)
 snapshot)
   name=${2:?}
   keep=${3:?}
-  if ! tar -C /home/workshop --exclude=./.cache -czf "/snapshots/.${name:?}" .; then
+  # One that was cut short.
+  find /snapshots -maxdepth 1 -name '.*' -type f -delete
+  reachable
+  if ! tar -C /home/workshop --exclude=./.cache -I "zstd -q -1 -T0" -cf "/snapshots/.${name:?}" .; then
     rm -f "/snapshots/.${name:?}"
     exit 1
   fi
-  mv "/snapshots/.$name" "/snapshots/$name.tar.gz" || exit 1
-  find /snapshots -maxdepth 1 -name '*.tar.gz' | sort -r | tail -n "+$((keep + 1))" |
+  mv "/snapshots/.$name" "/snapshots/$name.tar.zst" || exit 1
+  find /snapshots -maxdepth 1 -name '*.tar.zst' | sort -r | tail -n "+$((keep + 1))" |
     while read -r old; do rm -f "/snapshots/$(basename "${old:?}")"; done
+  ;;
+# trim LIMIT SINCE: what was written since that time (seconds), the largest files first, is deleted
+# until the home holds LIMIT kilobytes. For a home that took the space the server itself needs: a
+# disk with a quota would have refused these writes.
+trim)
+  limit=${2:?}
+  since=${3:?}
+  left=$(used)
+  while [ "$left" -gt "$limit" ] && IFS= read -r -d '' line; do
+    rm -f -- "${line#* }" && left=$((left - ${line%% *}))
+  done < <(find /home/workshop -type f -newerct "@$since" -printf '%k %p\0' | sort -z -rn)
   ;;
 # restore NAME: the home as it was. The archive is read whole before anything is deleted.
 restore)
-  archive="/snapshots/${2:?}.tar.gz"
-  gzip -t "$archive" || exit 1
+  archive="/snapshots/${2:?}.tar.zst"
+  zstd -q -t "$archive" || exit 1
+  reachable
   find /home/workshop -mindepth 1 -delete || exit 1
-  tar -C /home/workshop -xzf "$archive" || exit 1
+  tar -C /home/workshop -I zstd -xf "$archive" || exit 1
   ;;
 *) exit 64 ;;
 esac

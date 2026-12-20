@@ -270,7 +270,8 @@ impl SandboxClient {
                     "The workshop was stopped: it holds more than its space allows. Delete files or uninstall \
                  software first."
                 } else {
-                    "The workshop was stopped: it ran out of memory, or the server's disk is nearly full."
+                    "The workshop was stopped: it ran out of memory, or the server's disk is nearly full. The \
+                     largest files it was writing may have been removed."
                 },
             ));
         }

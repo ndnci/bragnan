@@ -61,16 +61,19 @@ by hand skips their configuration and breaks fixed paths.
 
 ### Space
 - Each home has a size limit (4 GiB by default). The engine's volumes have no quota on common file
-  systems, so it is **watched, not enforced by the disk**: a second container, without network and
-  with the home read-only, measures it every two seconds while the workshop is open, and one over its
-  limit is stopped. One command can therefore pass the limit for a few seconds. A workshop over its
-  limit opens again only to delete: it may write 16 MiB more, no further.
+  systems, so it is **watched, not enforced by the disk**: a second container, without network,
+  measures it every two seconds while the workshop is open, and one over its limit is stopped. One
+  command can therefore pass the limit for a few seconds. Folders closed to their own owner are opened
+  again, so that they hide nothing. A workshop over its limit opens again only to delete: it may write
+  16 MiB more, no further.
 - The controller also refuses to open, and stops, any workshop when the disk has less than a set free
-  space (5 GiB), which protects the server itself.
+  space (5 GiB), which protects the server itself. A workshop stopped that way while over its own limit
+  loses the largest files it wrote since it was opened, down to the limit: one person filling the disk
+  does not close everyone's workshop.
 - **Snapshots**: the home is archived before an installation, unless one was made less than ten
-  minutes ago, and when the person asks. The last three are kept in a second volume that the
-  workshop's own container never sees, beside the limit of the home. With each one, the database keeps
-  the list of what was installed then: putting the home back puts the list back.
+  minutes ago, and when the person asks. It is refused when the disk has no room for it. The last three
+  are kept, compressed with Zstandard, in a second volume that the workshop's own container never sees,
+  beside the limit of the home. With each one, the database keeps the list of what was installed then: putting the home back puts the list back.
 
 ### Off by default, switched by an administrator
 - A fourth feature next to internet access, the browser and apps in Rust (ADR-0045): the image is

@@ -501,7 +501,8 @@ waits for a later request to act, fills the disk, or tries to leave its containe
   one, by name, through the assistant, and what comes out is marked as made there.
 - What programs print is framed as data and counts as outside content for the rest of the request.
 - The home is measured from outside, by a container the workshop does not reach, and stopped over its
-  limit or when the server's disk runs low. Copies made before installations are in a volume the workshop
+  limit or when the server's disk runs low. Then one over its limit loses what it had just written, so that
+  nobody can keep the workshops of the others closed by filling the disk. Copies made before installations are in a volume the workshop
   never sees, so a package cannot change them.
 
 **Residual:** a package may run its own code while it is installed, with the registries in reach; one that

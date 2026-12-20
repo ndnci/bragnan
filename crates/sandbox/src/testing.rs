@@ -64,6 +64,11 @@ pub fn workshop_image() -> String {
 /// A running controller with workshops whose homes hold `home_mb` (ADR-0090). Builds the image when
 /// it is missing. On this engine's default runtime: only `bragnan-sandbox` itself asks for gVisor.
 pub async fn controller_with_workshops(home_mb: u64) -> (SandboxClient, Docker) {
+    controller_keeping_free(home_mb, 64 << 20).await
+}
+
+/// The same, on a server that keeps this much of its disk free.
+pub async fn controller_keeping_free(home_mb: u64, keep_free_bytes: u64) -> (SandboxClient, Docker) {
     let _ = tracing_subscriber::fmt()
         .with_max_level(tracing::Level::WARN)
         .with_test_writer()
@@ -91,7 +96,7 @@ pub async fn controller_with_workshops(home_mb: u64) -> (SandboxClient, Docker) 
             memory_bytes: 512 << 20,
             nano_cpus: 1_000_000_000,
             home_bytes: home_mb << 20,
-            keep_free_bytes: 64 << 20,
+            keep_free_bytes,
             registries: Egress {
                 rules: Arc::default(),
                 container: None,

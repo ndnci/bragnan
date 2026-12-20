@@ -9,7 +9,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::ErrorKind;
 use bragnan_sandbox::client::SandboxClient;
-use bragnan_sandbox::testing::controller_with_workshops;
+use bragnan_sandbox::testing::{controller_keeping_free, controller_with_workshops};
 use bragnan_sandbox::workshop::{OpenRequest, Reach};
 use serde_json::{Value, json};
 use uuid::Uuid;
@@ -171,4 +171,64 @@ async fn a_workshop_over_its_space_is_stopped_and_can_clean_itself_up() {
     assert_eq!(out["stdout"], "gone\n", "{out}");
     assert!(c.workshop_usage(id).await.unwrap().used_bytes < 1 << 20);
     c.delete_workshop(id).await.unwrap();
+}
+
+#[tokio::test]
+async fn a_folder_closed_to_its_owner_hides_nothing() {
+    let (c, _) = controller_with_workshops(256).await;
+    let id = Uuid::new_v4();
+    let hide = "mkdir -p a/b && head -c 20M /dev/urandom > a/b/big && chmod 000 a/b a && echo hidden";
+    assert_eq!(run(&c, id, hide).await["stdout"], "hidden\n");
+    assert!(c.workshop_usage(id).await.unwrap().used_bytes > 20 << 20);
+    c.snapshot_workshop(id, "s1").await.unwrap();
+    c.restore_workshop(id, "s1").await.unwrap();
+    let out = run(&c, id, "stat -c %s a/b/big").await;
+    assert_eq!(out["stdout"], format!("{}\n", 20 << 20), "{out}");
+    c.delete_workshop(id).await.unwrap();
+}
+
+/// One person filling the disk at once must not close the workshops of everyone else.
+#[tokio::test]
+async fn a_workshop_that_takes_the_space_of_the_server_gives_it_back() {
+    let free = free_bytes();
+    let (c, _) = controller_keeping_free(64, free.saturating_sub(2 << 30)).await;
+    let id = Uuid::new_v4();
+    run(&c, id, "echo mine > kept; head -c 30M /dev/urandom > before").await;
+    let fill = json!({ "command": "echo x > small; fallocate -l 4G hole; sleep 30", "timeout_secs": 60 });
+    let e = c.workshop_call(id, &OFFLINE, "run", &fill).await.unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Validation, "{e}");
+    // The next one to open a workshop waits for no administrator; what was there stays.
+    let out = run(&c, id, "cat kept small; ls").await;
+    assert_eq!(out["stdout"], "mine\nx\nbefore\nkept\nsmall\n", "{out}");
+    c.delete_workshop(id).await.unwrap();
+}
+
+/// The free space where the engine keeps its volumes, as a container sees it.
+fn free_bytes() -> u64 {
+    let image = bragnan_sandbox::testing::image();
+    let out = std::process::Command::new("docker")
+        .args([
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            "--entrypoint",
+            "df",
+            &image,
+            "-Pk",
+            "/",
+        ])
+        .output()
+        .unwrap();
+    let text = String::from_utf8(out.stdout).unwrap();
+    let free: u64 = text
+        .lines()
+        .nth(1)
+        .unwrap()
+        .split_whitespace()
+        .nth(3)
+        .unwrap()
+        .parse()
+        .unwrap();
+    free * 1024
 }

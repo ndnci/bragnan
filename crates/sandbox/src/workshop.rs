@@ -12,7 +12,7 @@
 //! workshop's own container never sees.
 
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex as StdMutex, PoisonError};
 use std::time::Duration;
 
@@ -174,11 +174,21 @@ struct Open {
     meter: Meter,
 }
 
+/// What the measures of an open workshop said.
+#[derive(Default)]
+struct Seen {
+    used: AtomicU64,
+    /// It was stopped because the server's disk ran low.
+    low: AtomicBool,
+}
+
 /// The container that measures an open workshop, and the task that reads it.
 struct Meter {
     container: String,
     task: JoinHandle<()>,
-    used: Arc<AtomicU64>,
+    seen: Arc<Seen>,
+    /// When it was opened, in seconds.
+    since: u64,
 }
 
 /// The workshops of one controller.
@@ -226,7 +236,7 @@ impl Workshops {
         {
             return Ok(o.session.clone());
         }
-        close(docker, sessions, slot.take()).await;
+        self.finish(docker, settings, sessions, id, slot.take()).await;
 
         let permit = tokio::time::timeout(QUEUE_WAIT, self.places.clone().acquire_owned())
             .await
@@ -293,10 +303,10 @@ impl Workshops {
         id: Uuid,
         container: String,
     ) -> Result<Meter, RunError> {
-        let spec = settings.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", true)]));
+        let spec = settings.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", false)]));
         let name = format!("bragnan-sbx-{}", Uuid::new_v4().simple());
         let (keeper, stream) = start(docker, &name, &spec).await?;
-        let used = Arc::new(AtomicU64::new(0));
+        let seen = Arc::new(Seen::default());
         let (first, measured) = oneshot::channel();
         let task = tokio::spawn(watch(
             docker.clone(),
@@ -304,13 +314,16 @@ impl Workshops {
             stream,
             w.home_bytes,
             w.keep_free_bytes,
-            used.clone(),
+            seen.clone(),
             first,
         ));
         let meter = Meter {
             container: keeper,
             task,
-            used,
+            seen,
+            since: std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_secs()),
         };
         match tokio::time::timeout(FIRST_MEASURE, measured).await {
             Ok(Ok(free)) if free >= w.keep_free_bytes => Ok(meter),
@@ -344,7 +357,7 @@ impl Workshops {
         {
             return Ok(usage);
         }
-        let out = self.keep(docker, settings, w, id, &["measure"], true).await?;
+        let out = self.keep(docker, settings, w, id, &["measure"]).await?;
         let mut lines = out.lines();
         let (used, _) = lines.next().and_then(numbers).ok_or(RunError::Failed)?;
         usage.used_bytes = used;
@@ -375,9 +388,18 @@ impl Workshops {
         let name = checked(name)?;
         let slot = self.slot(id);
         let mut slot = slot.lock().await;
-        close(docker, sessions, slot.take()).await;
+        self.finish(docker, settings, sessions, id, slot.take()).await;
+        let out = self.keep(docker, settings, w, id, &["measure"]).await?;
+        let (used, free) = out.lines().next().and_then(numbers).ok_or(RunError::Failed)?;
+        if free < w.keep_free_bytes.saturating_add(used) {
+            return Err(RunError::Invalid(
+                "The server's disk has no room for a snapshot of the workshop: an administrator has to free \
+                 some space."
+                    .into(),
+            ));
+        }
         let keep = SNAPSHOTS.to_string();
-        self.keep(docker, settings, w, id, &["snapshot", name, &keep], true)
+        self.keep(docker, settings, w, id, &["snapshot", name, &keep])
             .await
             .map(|_| ())
     }
@@ -396,7 +418,7 @@ impl Workshops {
         let slot = self.slot(id);
         let mut slot = slot.lock().await;
         close(docker, sessions, slot.take()).await;
-        self.keep(docker, settings, w, id, &["restore", name], false)
+        self.keep(docker, settings, w, id, &["restore", name])
             .await
             .map(|_| ())
     }
@@ -416,19 +438,47 @@ impl Workshops {
     }
 
     /// Stops measuring the workshops whose session has ended.
-    pub async fn reap(&self, docker: &Docker, sessions: &Sessions) {
+    pub async fn reap(&self, docker: &Docker, settings: &Settings, sessions: &Sessions) {
         let all: Vec<_> = self
             .open
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
-            .values()
-            .cloned()
+            .iter()
+            .map(|(id, slot)| (*id, slot.clone()))
             .collect();
-        for slot in all {
+        for (id, slot) in all {
             // One being opened or saved is busy, not idle.
             let Ok(mut slot) = slot.try_lock() else { continue };
             if slot.as_ref().is_some_and(|o| !sessions.alive(&o.session)) {
-                close(docker, sessions, slot.take()).await;
+                self.finish(docker, settings, sessions, id, slot.take()).await;
+            }
+        }
+    }
+
+    /// Closes a workshop. One that was stopped because the server's disk ran low, and that holds more
+    /// than its limit, loses the largest files it had just written, down to its limit: left there, they
+    /// would keep every workshop of the server closed.
+    async fn finish(
+        &self,
+        docker: &Docker,
+        settings: &Settings,
+        sessions: &Sessions,
+        id: Uuid,
+        open: Option<Open>,
+    ) {
+        let Some(o) = open else { return };
+        let (low, since) = (o.meter.seen.low.load(Ordering::Relaxed), o.meter.since);
+        close(docker, sessions, Some(o)).await;
+        if let (true, Ok(w)) = (low, ready(settings)) {
+            let (limit, since) = ((w.home_bytes / 1024).to_string(), since.to_string());
+            match self
+                .keep(docker, settings, w, id, &["trim", &limit, &since])
+                .await
+            {
+                Ok(_) => {
+                    tracing::warn!("a workshop that took the server's space was brought back to its limit")
+                }
+                Err(e) => tracing::error!(error = %e, "a workshop could not be brought back to its limit"),
             }
         }
     }
@@ -455,10 +505,9 @@ impl Workshops {
         w: &Workshop,
         id: Uuid,
         args: &[&str],
-        home_read_only: bool,
     ) -> Result<String, RunError> {
         let mounts = json!([
-            mount(&home(id), "/home/workshop", home_read_only),
+            mount(&home(id), "/home/workshop", false),
             mount(&snapshots(id), "/snapshots", args[0] != "snapshot"),
         ]);
         docker
@@ -564,7 +613,7 @@ async fn close(docker: &Docker, sessions: &Sessions, open: Option<Open>) {
 async fn stop_meter(docker: &Docker, meter: Meter) {
     meter.task.abort();
     tracing::debug!(
-        used = meter.used.load(Ordering::Relaxed),
+        used = meter.seen.used.load(Ordering::Relaxed),
         "a workshop is no longer measured"
     );
     if let Err(e) = docker.remove(&meter.container).await {
@@ -595,7 +644,7 @@ async fn watch(
     mut stream: UnixStream,
     limit: u64,
     keep_free: u64,
-    used: Arc<AtomicU64>,
+    seen: Arc<Seen>,
     first: oneshot::Sender<u64>,
 ) {
     let mut first = Some(first);
@@ -615,12 +664,13 @@ async fn watch(
         let Some((now, free)) = text.lines().next_back().and_then(numbers) else {
             continue;
         };
-        used.store(now, Ordering::Relaxed);
+        seen.used.store(now, Ordering::Relaxed);
         if let Some(tx) = first.take() {
             at_start = now;
             let _ = tx.send(free);
         }
         if free < keep_free {
+            seen.low.store(true, Ordering::Relaxed);
             break "the disk is nearly full";
         }
         if too_much(at_start, now, limit) {
@@ -693,9 +743,9 @@ mod tests {
                 "ReadOnly": false
             }])
         );
-        let keeper = s.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", true)]));
+        let keeper = s.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", false)]));
         assert_eq!(keeper["HostConfig"]["NetworkMode"], "none");
-        assert_eq!(keeper["HostConfig"]["Mounts"][0]["ReadOnly"], true);
+        assert_eq!(keeper["HostConfig"]["CapDrop"], json!(["ALL"]));
         assert_eq!(keeper["User"], "65534:65534");
     }
 
