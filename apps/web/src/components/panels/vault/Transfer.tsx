@@ -10,7 +10,13 @@ import {
   Table,
   TextInput,
 } from "@mantine/core";
-import { IconAlertTriangle, IconDownload, IconFileImport, IconPlugConnected } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconDownload,
+  IconFileImport,
+  IconFileTypeCsv,
+  IconPlugConnected,
+} from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -25,12 +31,20 @@ import {
   type VaultImportPreview,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { BrandLogo } from "../../BrandLogo";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { OpenOption } from "../OptionsSettings";
 import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
 import { Select } from "../../Select";
+
+const withLogo = (brand: "bitwarden" | "onepassword", name: string) => (
+  <span className="inline-flex items-center gap-1.5">
+    <BrandLogo brand={brand} size={14} />
+    {name}
+  </span>
+);
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -322,8 +336,8 @@ export function ImportLive({
             reset();
           }}
           data={[
-            { value: "bitwarden_serve", label: tl("bitwarden") },
-            { value: "1password_connect", label: tl("onepassword") },
+            { value: "bitwarden_serve", label: withLogo("bitwarden", tl("bitwarden")) },
+            { value: "1password_connect", label: withLogo("onepassword", tl("onepassword")) },
           ]}
         />
       )}
@@ -447,7 +461,7 @@ function PreviewTable({
               <Table.Td>
                 <span className="flex items-center gap-2">
                   <span className="text-accent">
-                    <KindIcon kind={i.kind} />
+                    <KindIcon kind={i.kind} network={i.card?.brand} />
                   </span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm text-ink">{i.name}</span>
@@ -537,8 +551,16 @@ function ExportForm({ onDone }: { onDone: () => void }) {
         value={format}
         onChange={(v) => v && setFormat(v)}
         data={[
-          { value: "bitwarden_json", label: t("formats.bitwarden_json") },
-          { value: "csv", label: t("formats.csv") },
+          {
+            value: "bitwarden_json",
+            label: t("formats.bitwarden_json"),
+            icon: <BrandLogo brand="bitwarden" />,
+          },
+          {
+            value: "csv",
+            label: t("formats.csv"),
+            icon: <IconFileTypeCsv size={18} stroke={1.6} aria-hidden="true" />,
+          },
         ]}
       />
       <PasswordInput

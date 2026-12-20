@@ -20,6 +20,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
+import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
@@ -602,7 +603,11 @@ function NewPrice({
           label={t("provider")}
           value={provider}
           onChange={setProvider}
-          data={providers.map((p) => ({ value: p.id, label: providerName(p) }))}
+          data={providers.map((p) => ({
+            value: p.id,
+            label: providerName(p),
+            icon: <ProviderMark kind={p.kind} size={16} />,
+          }))}
         />
         <TextInput
           label={t("model")}

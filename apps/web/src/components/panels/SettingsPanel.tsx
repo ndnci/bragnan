@@ -3,7 +3,7 @@
 import { Button, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconDeviceDesktop, IconDevices, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
+import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
@@ -16,6 +16,7 @@ import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
@@ -371,7 +372,7 @@ function Sessions() {
       <ul className="m-0 list-none divide-y divide-line p-0" aria-label={t("pairing.devices")}>
         {data?.map((s) => (
           <li key={s.id} className="flex items-center gap-3 py-3">
-            <IconDevices size={20} className="text-accent" aria-hidden="true" />
+            <DeviceIcon name={s.device_name ?? s.user_agent} size={20} />
             <div className="min-w-0 flex-1">
               <b className="block truncate text-[13px] font-medium">
                 {s.device_name ?? s.user_agent ?? t("settings.unknownDevice")}

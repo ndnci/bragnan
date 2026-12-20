@@ -1,9 +1,10 @@
 "use client";
 
 import { Alert, Badge, Button, Checkbox, CopyButton, NumberInput, TextInput } from "@mantine/core";
-import { IconAlertTriangle, IconCheck, IconCopy, IconKey, IconServer } from "@tabler/icons-react";
+import { IconAlertTriangle, IconCheck, IconCopy, IconFolder, IconKey, IconServer } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { assistantBrands } from "@/lib/brands";
 import {
   useAgentImportHostKey,
   useAgentImportRemotes,
@@ -16,6 +17,7 @@ import {
 } from "@/lib/api";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { ServiceMark } from "../BrandLogo";
 import { DisabledReason } from "../Explain";
 import { OpenOption } from "./OptionsSettings";
 import { ListSkeleton } from "./ui";
@@ -116,7 +118,16 @@ function NewRemoteForm() {
         label={t("folder")}
         value={folder}
         onChange={(v) => setFolder((v as FolderChoice | null) ?? "openclaw")}
-        data={FOLDERS.map((f) => ({ value: f, label: t(`folders.${f}`) }))}
+        data={FOLDERS.map((f) => ({
+          value: f,
+          label: t(`folders.${f}`),
+          icon:
+            f === "path" ? (
+              <IconFolder size={18} stroke={1.6} aria-hidden="true" />
+            ) : (
+              <ServiceMark brand={assistantBrands[f]} name={t(`folders.${f}`)} />
+            ),
+        }))}
         allowDeselect={false}
       />
       {folder === "path" && (

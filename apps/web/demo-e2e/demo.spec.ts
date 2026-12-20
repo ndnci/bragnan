@@ -439,17 +439,23 @@ test("the search finds what the demo remembers, as it is typed", async ({ page }
   const search = page.getByRole("dialog", { name: "Search" });
   const field = search.getByRole("textbox");
   const list = search.locator(".mantine-Spotlight-actionsList");
-  const line = () => list.evaluate((el) => getComputedStyle(el).borderTopColor);
-  // Typed in, the field has a surface of its own: no line under it.
+  // One field over its results: no title in sight, and neither the field nor the line under it
+  // changes when it is typed in.
+  const look = async () => [
+    await field.evaluate((el) => getComputedStyle(el).backgroundColor),
+    await list.evaluate((el) => getComputedStyle(el).borderTopColor),
+  ];
+  const title = await search.locator(".mantine-Spotlight-header").boundingBox();
+  expect(title?.height).toBeLessThanOrEqual(1);
   await expect(field).toBeFocused();
-  expect(await line()).toBe("rgba(0, 0, 0, 0)");
+  const typing = await look();
+  expect(typing[1]).not.toBe("rgba(0, 0, 0, 0)");
   await field.pressSequentially("lisbon", { delay: 30 });
   await expect(search.getByRole("button", { name: /Lisbon/ }).first()).toBeVisible();
   await field.fill("0000");
   await expect(search.getByText("Nothing found.")).toBeVisible();
-  // Left, the line is back.
   await field.evaluate((el) => (el as HTMLElement).blur());
-  expect(await line()).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await look()).toEqual(typing);
 });
 
 test("activity opens on its first run, and on the list on a phone", async ({ page }) => {

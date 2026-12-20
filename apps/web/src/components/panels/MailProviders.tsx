@@ -4,16 +4,23 @@ import { Anchor } from "@mantine/core";
 import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMe, useOAuthProviders } from "@/lib/api";
+import { BASE } from "@/lib/history";
 import { OTHER, findProvider, mailProviders, matchesProvider, type MailProvider } from "@/lib/mailProviders";
 import { Select } from "../Select";
 
 /** A provider's mark in a 20 px tile, its first letter when there is no mark, an envelope for another server. */
-export function ProviderLogo({ provider, size = 20 }: { provider?: MailProvider; size?: number }) {
+export function ProviderLogo({
+  provider,
+  size = 20,
+}: {
+  provider?: Pick<MailProvider, "name" | "logo">;
+  size?: number;
+}) {
   if (provider?.logo)
     return (
       // eslint-disable-next-line @next/next/no-img-element -- a 20 px SVG: nothing to optimize
       <img
-        src={`/mail-providers/${provider.logo}.svg`}
+        src={`${BASE}/mail-providers/${provider.logo}.svg`}
         alt=""
         aria-hidden="true"
         width={size}

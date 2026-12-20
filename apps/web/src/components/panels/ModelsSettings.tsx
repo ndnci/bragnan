@@ -20,6 +20,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { providerKind } from "@/lib/providers";
 import { useUi } from "@/lib/store";
+import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
@@ -265,6 +266,7 @@ function ProviderCard({
   return (
     <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={p.label}>
       <div className="flex flex-wrap items-center gap-2">
+        <ProviderMark kind={p.kind} size={20} />
         <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
         {kind && <span className="text-xs text-muted">{kind}</span>}
         {p.is_default && !hideDefault && (
@@ -603,6 +605,7 @@ function AddProvider({
               value: c.kind,
               label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
               disabled: Boolean(c.unavailable),
+              icon: <ProviderMark kind={c.kind} />,
             })),
         }))}
         value={kind}

@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import { useClearModelChoice, useKeepModelChoice, useModelChoice, useProviderName } from "@/lib/api";
 import { currentKey, groupModels, modelKey, type ChoosableModel } from "@/lib/modelChoice";
 import { useUi } from "@/lib/store";
+import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { FormModal } from "../FormModal";
 import { useNotify } from "../panels/ui";
@@ -123,7 +124,10 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
             <div className="mt-2 flex flex-col gap-3">
               {groups.map((g) => (
                 <div key={g.provider_id} role="group" aria-label={g.label} className="flex flex-col gap-1.5">
-                  <p className="m-0 text-xs font-semibold text-muted">{g.label}</p>
+                  <p className="m-0 flex items-center gap-1.5 text-xs font-semibold text-muted">
+                    <ProviderMark kind={g.kind} size={14} />
+                    {g.label}
+                  </p>
                   {g.models.map((m) => {
                     const key = modelKey(m);
                     return (
