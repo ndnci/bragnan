@@ -58,6 +58,10 @@ its Conventional Commits.
 - **Model profiles say what they do**: in the lists, Economical, Balanced, Performance and Private each
   have an icon and a sentence. "Follow the workspace" names the workspace's profile, not the one you
   chose instead.
+- **The demo speaks your language all the way**: its topics, memories, notes, tasks and places are
+  translated too, and its search finds them in the language shown.
+- The demo's note can be made small: a round button keeps its place and opens it again. It starts
+  small on a phone and inside another site's page.
 
 ### Settings of the server, in the app
 - **Nothing to edit on the server any more to connect a service.** Administration has new screens:

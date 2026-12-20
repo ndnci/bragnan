@@ -36,7 +36,7 @@ function values(text: string): string[] {
   return [...found].sort();
 }
 
-for (const app of ["mobile", "extension"]) {
+for (const app of ["mobile", "extension", "demo"]) {
   describe(`${app} catalogs`, () => {
     const reference = flatten(load("en", app));
     for (const locale of locales) {

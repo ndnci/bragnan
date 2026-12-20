@@ -4647,7 +4647,8 @@
     "loading": "Demo laden",
     "failed": "De demo is niet geladen. Herlaad de pagina om het opnieuw te proberen.",
     "unknownReply": "Dit is de demo: hij beantwoordt alleen de verzoeken onder 'Probeer te vragen'. Installeer Bragnan op je eigen server om hem alles te vragen.",
-    "hide": "Verberg deze notitie",
+    "hide": "Maak deze notitie klein",
+    "show": "Dit is een demo: open de notitie",
     "current": "in gebruik"
   },
   "agentImports": {

@@ -357,6 +357,55 @@ textarea {
   }
 }
 
+/* The same note made small: a round button with a slow halo around it. */
+.demo-pill {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: 16px;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--accent);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--surface) 88%, transparent),
+        color-mix(in srgb, var(--surface) 88%, transparent)
+      )
+      padding-box,
+    linear-gradient(135deg, var(--accent), color-mix(in srgb, #67d4e8 70%, transparent)) border-box;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28);
+}
+.demo-pill::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: demo-halo 2.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes demo-halo {
+  to {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-pill::before {
+    animation: none;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+@media (max-width: 1320px) {
+  .demo-pill {
+    bottom: calc(var(--composer-height, 0px) + 4px);
+  }
+}
+
 /*
  * What the sphere says (components/sphere/SphereSpeech.tsx): a bubble beside it with a tail pointing
  * at it, edged in the colour the sphere shows. Under the sphere on narrow screens.

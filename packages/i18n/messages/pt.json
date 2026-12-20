@@ -4647,7 +4647,8 @@
     "loading": "A carregar a demonstração",
     "failed": "A demonstração não carregou. Recarregue a página para tentar novamente.",
     "unknownReply": "Esta é a demonstração: ela responde apenas aos pedidos em “Tente perguntar”. Instale o Bragnan no seu próprio servidor para perguntar qualquer coisa.",
-    "hide": "Ocultar esta nota",
+    "hide": "Reduzir esta nota",
+    "show": "Isto é uma demonstração: abrir a nota",
     "current": "em uso"
   },
   "agentImports": {

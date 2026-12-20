@@ -4647,7 +4647,8 @@
     "loading": "Laster demoen",
     "failed": "Demoen lastet ikke. Last inn siden på nytt for å prøve igjen.",
     "unknownReply": "Dette er demoen: den svarer bare på forespørslene under «Prøv å spørre». Installer Bragnan på din egen server for å spørre den om hva som helst.",
-    "hide": "Skjul denne meldingen",
+    "hide": "Gjør dette notatet lite",
+    "show": "Dette er en demo: åpne notatet",
     "current": "i bruk"
   },
   "agentImports": {

@@ -33,6 +33,8 @@ export class State {
     /** The time, as the API writes it. */
     readonly now: () => string,
     readonly uuid: () => string,
+    /** A recorded text as the page shows it, in its language. */
+    readonly shown: (text: string) => string = (text) => text,
   ) {}
 
   /** Every recorded answer for this path, whatever its query. */

@@ -1,4 +1,4 @@
-// A request in French, on purpose. cspell:ignore tâches semaine
+// A request in French, on purpose. cspell:ignore tâches semaine Renouveler passeport Allergique
 import { describe, expect, it } from "vitest";
 import openapi from "@bragnan/sdk/openapi.json";
 import { DemoApi, key } from "./api";
@@ -240,6 +240,36 @@ describe("the chat", () => {
       run: { id: "r1" },
       message: { content: "Mes tâches de la semaine ?" },
     });
+  });
+
+  it("speaks the page's language: its lists, its searches, its answers and its streams", async () => {
+    const words: Record<string, string> = {
+      "Renew the passport": "Renouveler le passeport",
+      "Allergic to cats": "Allergique aux chats",
+      Hello: "Bonjour",
+    };
+    const said = { seq: 1, payload: { role: "assistant", content: "Hello" } };
+    const spoken = { ...run, events: `id: 1\nevent: message.created\ndata: ${JSON.stringify(said)}\n\n` };
+    const api = new DemoApi(account, [spoken], "2026-04-20T10:00:00Z", {
+      contract: document,
+      unknownReply: () => "",
+      shown: (t) => words[t] ?? t,
+    });
+    const tasks = at("/api/v1/tasks?place=all&status=todo");
+    expect(await body(api.handle("GET", tasks, null))).toMatchObject([{ title: "Renouveler le passeport" }]);
+    const found = async (q: string) =>
+      (await body(api.handle("GET", at(`/api/v1/tasks?place=all&q=${q}`), null))) as unknown[];
+    expect(await found("passeport")).toHaveLength(1);
+    expect(await found("passport")).toHaveLength(0);
+    const search = JSON.stringify({ query: "chats" });
+    expect(await body(api.handle("POST", at("/api/v1/memory/search"), search))).toMatchObject({
+      hits: [{ content: "Allergique aux chats" }],
+    });
+    // What a visitor wrote stays as they wrote it.
+    const done = api.handle("PATCH", at("/api/v1/tasks/t1"), JSON.stringify({ title: "Mon passeport" }));
+    expect(await body(done)).toMatchObject({ title: "Mon passeport" });
+    api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: run.request }));
+    expect(api.stream(at("/api/v1/runs/r1/events/stream"))).toContain("Bonjour");
   });
 
   it("answers any other request as a demo", async () => {

@@ -4647,7 +4647,8 @@
     "loading": "Cargando la demo",
     "failed": "La demo no se ha cargado. Recarga la página para volver a intentarlo.",
     "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras.",
-    "hide": "Ocultar este aviso",
+    "hide": "Reducir esta nota",
+    "show": "Esto es una demostración: abrir la nota",
     "current": "en uso"
   },
   "agentImports": {

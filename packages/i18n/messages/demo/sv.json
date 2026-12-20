@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Resa till Lissabon",
+    "garden": "Trädgårdsrenovering",
+    "house": "Husreparationer",
+    "portuguese": "Lära sig portugisiska",
+    "club": "Läsklubb",
+    "birthday": "Noras födelsedag"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lissabon, dag för dag",
+      "text": "Måndag: gamla stan till fots. Tisdag: floden och tornet. Onsdag: palatset i kullarna, med tåg. Torsdag: marknader, sedan middag med Sam."
+    },
+    "garden": {
+      "title": "Trädgårdsplan",
+      "text": "Först terrassen, i sten. Sedan tre upphöjda odlingsbäddar längs södra väggen, och en häck av inhemska växter mellan trädgården och gränden."
+    },
+    "roof": {
+      "title": "Tre offerter för taket",
+      "text": "Den första är billigast men utesluter hängrännorna. Den andra inkluderar dem. Den tredje kan bara börja på hösten."
+    },
+    "words": {
+      "title": "Ord för resan",
+      "text": "Hälsningar, siffror, beställa på café, fråga om vägen, köpa tågbiljett."
+    },
+    "books": {
+      "title": "Säsongens böcker",
+      "text": "En kort roman vid havet, en essä om att gå, och breven som Nora föreslog."
+    }
+  },
+  "memories": {
+    "trains": "Föredrar tåg framför flyg för resor under åtta timmar",
+    "cats": "Allergisk mot katter",
+    "answers": "Gillar korta svar, med anledningen bakom dem",
+    "dates": "Reser till Lissabon från 12 till 16 maj, med Sam",
+    "hotel": "Hotell nära Alfama, bokat och betalt",
+    "museum": "Vill se kakelmuseet första eftermiddagen",
+    "tickets": "Sam har hand om tågbiljetterna",
+    "sun": "Grönsaksbäddarna får sol från 10 till 16",
+    "budget": "Budget för trädgården: 3 000 euro, mestadels till terrassen",
+    "plants": "Vill ha inhemska växter som behöver lite vatten, från Riverside Nursery",
+    "tools": "Leo lånar ut sina verktyg och hjälper till med terrassen",
+    "tap": "Tom kommer tillbaka för kökskranen, bara på morgnarna",
+    "deadline": "Taket måste vara klart före oktober",
+    "roofer": "Leo lade om sitt tak förra året och var nöjd med det",
+    "lesson": "Lektion med Grace varje onsdag kl. 18:30",
+    "reason": "Lär sig portugisiska inför resan till Lissabon",
+    "loans": "Grace lånar ut böcker från Gamla stans bibliotek",
+    "club": "Klubben träffas på Gamla stans bibliotek första torsdagen",
+    "choice": "Nora valde nästa bok",
+    "dinner": "Noras födelsedagsmiddag är hemma, på terrassen om den är klar",
+    "cake": "Sam tar med tårtan",
+    "lemon": "Nora skulle vilja ha ett litet citronträd"
+  },
+  "things": {
+    "lisbon": "Lissabon",
+    "alfama": "Alfama",
+    "museum": "Kakelmuseum",
+    "tickets": "Tågbiljetter",
+    "terrace": "Terrass",
+    "beds": "Grönsaksbäddar",
+    "budget": "Trädgårdsbudget",
+    "nursery": "Riverside Nursery",
+    "kitchen": "Kök",
+    "roof": "Tak",
+    "lesson": "Onsdagslektion",
+    "portuguese": "Portugisiska",
+    "library": "Gamla stans bibliotek",
+    "evening": "Klubbkväll",
+    "book": "Nästa bok",
+    "dinner": "Födelsedagsmiddag"
+  },
+  "relationships": {
+    "teacher": "Lärare i portugisiska",
+    "plumber": "rörmokare"
+  },
+  "tasks": {
+    "plan": "Gör utkast till trädgårdsplanen",
+    "train": "Boka tåget till Lissabon",
+    "passport": "Förnya passet",
+    "quotes": "Jämför tre offerter för taket",
+    "plumber": "Ring tillbaka rörmokaren",
+    "receipts": "Sortera förra årets kvitton",
+    "seeds": "Beställ frön till våren",
+    "bill": "Betala elräkningen"
+  },
+  "vault": {
+    "card": "Shoppingkort"
+  }
+}

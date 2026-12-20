@@ -4647,7 +4647,8 @@
     "loading": "Ladataan demoa",
     "failed": "Demo ei latautunut. Lataa sivu uudelleen yrittääksesi uudelleen.",
     "unknownReply": "Tämä on demo: se vastaa vain “Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa.",
-    "hide": "Piilota tämä huomautus",
+    "hide": "Pienennä tämä muistiinpano",
+    "show": "Tämä on demo: avaa muistiinpano",
     "current": "käytössä"
   },
   "agentImports": {

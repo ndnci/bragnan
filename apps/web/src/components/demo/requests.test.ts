@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
-import { inLanguage, offlineReply, replyInLanguage, stepInLanguage, type DemoTexts } from "./requests";
+import { documentText, inLanguage, offlineReply, translator, type DemoTexts, type Fiction } from "./requests";
 
 const root = join(__dirname, "../../../../..");
 const texts = (locale: string) =>
@@ -11,6 +11,9 @@ const texts = (locale: string) =>
       demo: DemoTexts;
     }
   ).demo;
+const fiction = (locale: string) =>
+  JSON.parse(readFileSync(join(root, `packages/i18n/messages/demo/${locale}.json`), "utf8")) as Fiction;
+const spoken = (locale: string) => ({ demo: texts(locale), fiction: fiction(locale) });
 const en = texts("en");
 
 describe("the demo's requests in the page's language", () => {
@@ -27,23 +30,40 @@ describe("the demo's requests in the page's language", () => {
 
   it.each(locales.filter((code) => code !== "en"))("go to %s and back", (locale) => {
     const other = texts(locale);
+    const say = translator(spoken("en"), spoken(locale));
     for (const [name, request] of Object.entries(en.requests)) {
       const shown = inLanguage(request, en, other);
       expect(shown).not.toBe(request);
       expect(inLanguage(shown, other, en)).toBe(request);
-      const reply = replyInLanguage(offlineReply(en, request), en, other);
-      expect(reply).toContain(other.requests[name]);
+      expect(say(offlineReply(en, request))).toBe(offlineReply(other, other.requests[name]!));
     }
     expect(Object.keys(other.plan)).toEqual(Object.keys(en.plan));
     for (const [name, step] of Object.entries(en.plan)) {
-      const said = stepInLanguage({ ...step, status: "done" }, en, other);
-      expect(said).toEqual({ ...other.plan[name], status: "done" });
+      expect(say(step.title)).toBe(other.plan[name]!.title);
+      expect(say(step.about)).toBe(other.plan[name]!.about);
+    }
+  });
+
+  it.each(locales.filter((code) => code !== "en"))("so does what the account holds: %s", (locale) => {
+    const say = translator(spoken("en"), spoken(locale));
+    const [from, to] = [fiction("en"), fiction(locale)];
+    for (const [id, document] of Object.entries(from.documents)) {
+      expect(say(document.title)).toBe(to.documents[id]!.title);
+      expect(say(documentText(document))).toBe(documentText(to.documents[id]!));
+    }
+    for (const [id, title] of Object.entries(from.tasks!)) {
+      expect(say(title as string)).toBe(to.tasks![id]);
+      expect(say(`Updated the task “${title as string}”.`)).toBe(
+        `Updated the task “${to.tasks![id] as string}”.`,
+      );
     }
   });
 
   it("leave a text they do not know as it is", () => {
     expect(inLanguage("Book a flight", en, texts("fr"))).toBe("Book a flight");
-    expect(replyInLanguage("Done.", en, texts("fr"))).toBeUndefined();
-    expect(stepInLanguage({ title: "Fly" }, en, texts("fr"))).toEqual({ title: "Fly" });
+    const say = translator(spoken("en"), spoken("fr"));
+    expect(say("Done.")).toBe("Done.");
+    expect(say("Sam Rivera")).toBe("Sam Rivera");
+    expect(say("Updated the task “Feed the cat”.")).toBe("Updated the task “Feed the cat”.");
   });
 });

@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "trip": "Lizbon'a Seyahat",
+    "garden": "Bahçe yenileme",
+    "house": "Ev onarımları",
+    "portuguese": "Portekizce öğrenmek",
+    "club": "Okuma kulübü",
+    "birthday": "Nora'nın doğum günü"
+  },
+  "documents": {
+    "lisbon": {
+      "title": "Lizbon, gün gün",
+      "text": "Pazartesi: eski şehir yürüyerek. Salı: nehir ve kule. Çarşamba: tepedeki saray, trenle. Perşembe: pazarlar, ardından Sam ile akşam yemeği."
+    },
+    "garden": {
+      "title": "Bahçe planı",
+      "text": "Önce teras, taştan. Sonra güney duvarı boyunca üç yükseltilmiş tarh ve bahçe ile yol arasında yerli bitkilerden bir çit."
+    },
+    "roof": {
+      "title": "Çatı için üç teklif",
+      "text": "Birincisi en ucuzu ama olukları hariç tutuyor. İkincisi onları dahil ediyor. Üçüncüsü ancak sonbaharda başlayabilir."
+    },
+    "words": {
+      "title": "Seyahat için kelimeler",
+      "text": "Selamlaşmalar, sayılar, kafede sipariş verme, yol sorma, tren bileti alma."
+    },
+    "books": {
+      "title": "Sezonun kitapları",
+      "text": "Deniz kenarında geçen kısa bir roman, yürüyüş üzerine bir deneme ve Nora'nın önerdiği mektuplar."
+    }
+  },
+  "memories": {
+    "trains": "Sekiz saatten kısa yolculuklar için uçak yerine treni tercih eder",
+    "cats": "Kedilere alerjisi var",
+    "answers": "Kısa cevapları, arkasındaki nedenle birlikte sever",
+    "dates": "12-16 Mayıs arası Sam ile Lizbon'a seyahat ediyor",
+    "hotel": "Alfama yakınında otel, rezerve edilmiş ve ödenmiş",
+    "museum": "İlk öğleden sonra çini müzesini görmek istiyor",
+    "tickets": "Sam tren biletlerini saklıyor",
+    "sun": "Sebze tarhları sabah 10'dan akşam 4'e kadar güneş alıyor",
+    "budget": "Bahçe bütçesi: 3.000 euro, çoğu teras için",
+    "plants": "Riverside Fidanlığı'ndan az su isteyen yerli bitkiler istiyor",
+    "tools": "Leo aletlerini ödünç veriyor ve terasta yardım ediyor",
+    "tap": "Tom mutfak musluğu için geri geliyor, sadece sabahları",
+    "deadline": "Çatı Ekim'den önce bitmeli",
+    "roofer": "Leo geçen yıl çatısını yaptırdı ve memnun kaldı",
+    "lesson": "Her Çarşamba 18:30'da Grace ile ders",
+    "reason": "Lizbon seyahati için Portekizce öğreniyor",
+    "loans": "Grace, Eski Şehir Kütüphanesi'nden kitaplar ödünç veriyor",
+    "club": "Kulüp, ilk Perşembe günü Eski Şehir Kütüphanesi'nde buluşuyor",
+    "choice": "Nora bir sonraki kitabı seçti",
+    "dinner": "Nora'nın doğum günü yemeği evde, teras bitmişse terasta",
+    "cake": "Sam pastayı getiriyor",
+    "lemon": "Nora küçük bir limon ağacı istiyor"
+  },
+  "things": {
+    "lisbon": "Lizbon",
+    "alfama": "Alfama",
+    "museum": "Çini müzesi",
+    "tickets": "Tren biletleri",
+    "terrace": "Teras",
+    "beds": "Sebze tarhları",
+    "budget": "Bahçe bütçesi",
+    "nursery": "Riverside Fidanlığı",
+    "kitchen": "Mutfak",
+    "roof": "Çatı",
+    "lesson": "Çarşamba dersi",
+    "portuguese": "Portekizce",
+    "library": "Eski Şehir Kütüphanesi",
+    "evening": "Kulüp akşamı",
+    "book": "Sonraki kitap",
+    "dinner": "Doğum günü yemeği"
+  },
+  "relationships": {
+    "teacher": "Portekizce öğretmeni",
+    "plumber": "tesisatçı"
+  },
+  "tasks": {
+    "plan": "Bahçe planının taslağını hazırla",
+    "train": "Lizbon trenini ayırt",
+    "passport": "Pasaportu yenile",
+    "quotes": "Çatı için üç teklifi karşılaştır",
+    "plumber": "Tesisatçıyı geri ara",
+    "receipts": "Geçen yılın fişlerini düzenle",
+    "seeds": "Bahar için tohum sipariş et",
+    "bill": "Elektrik faturasını öde"
+  },
+  "vault": {
+    "card": "Alışveriş kartı"
+  }
+}
