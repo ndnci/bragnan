@@ -10348,8 +10348,7 @@ export interface components {
         FeatureRequest: {
             /** Format: date-time */
             created_at: string;
-            /** @description `code`, `internet`, `browser`, `app_builds` or `workshop`. */
-            feature: string;
+            feature: components["schemas"]["SandboxFeature"];
             /** Format: uuid */
             id: string;
             /** @description What it is for. */

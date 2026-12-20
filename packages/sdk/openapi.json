@@ -33548,8 +33548,7 @@
             "format": "date-time"
           },
           "feature": {
-            "type": "string",
-            "description": "`code`, `internet`, `browser`, `app_builds` or `workshop`."
+            "$ref": "#/components/schemas/SandboxFeature"
           },
           "id": {
             "type": "string",

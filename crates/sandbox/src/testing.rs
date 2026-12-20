@@ -315,7 +315,7 @@ pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
         Json(json!({ "state": if on { state } else { ImageState::Absent } }))
     };
     let app = Router::new()
-        .route("/v1/health", get(health))
+        .route("/healthz", get(health))
         .route("/v1/images/{which}", put(want));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
