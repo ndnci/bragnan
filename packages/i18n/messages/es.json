@@ -244,6 +244,7 @@
       "models": "Modelos",
       "permissions": "Permisos",
       "budgets": "Uso y presupuestos",
+      "workshop": "Taller",
       "memory": "Búsqueda en la memoria",
       "storage": "Almacenamiento",
       "notifications": "Notificaciones",
@@ -843,6 +844,14 @@
         "downloading": "Descargando la imagen de compilación (unos 1,2 GB)…",
         "ready": "La imagen de compilación está en el servidor.",
         "failed": "No se pudo descargar la imagen de compilación: {error}. Desactive y vuelva a activar la opción para reintentarlo."
+      },
+      "workshop": {
+        "label": "Taller",
+        "hint": "Cada persona obtiene un espacio donde su asistente instala software y lo mantiene: herramientas, bibliotecas, proyectos. El sandbox descarga su imagen (aproximadamente 300 MB); cada taller almacena hasta 4 GB a menos que el servidor indique lo contrario. Cuando está apagado, la imagen se elimina y lo que la gente instaló permanece, para cuando se encienda de nuevo.",
+        "missing": "El sandbox no ofrece taller: necesita gVisor y BRAGNAN_SANDBOX_WORKSHOP_IMAGE en el servidor.",
+        "downloading": "Descargando la imagen del taller (aproximadamente 300 MB)…",
+        "ready": "La imagen del taller está en el servidor.",
+        "failed": "No se pudo descargar la imagen del taller: {error}. Desactiva y activa la opción para intentarlo de nuevo."
       },
       "sites": {
         "title": "Sitios a los que llegan los programas",
@@ -1461,7 +1470,8 @@
       "person": "Abrir la ficha",
       "file": "Abrir el archivo",
       "app": "Abrir la aplicación",
-      "api": "Abre las APIs"
+      "api": "Abre las APIs",
+      "workshop": "Abrir el taller"
     },
     "created": {
       "title": "Lo que se creó",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, usuarios y artículos."
     }
   },
+  "workshop": {
+    "title": "Taller",
+    "intro": "Un espacio donde tu asistente instala software y lo guarda para la próxima vez: herramientas, bibliotecas, proyectos completos. Pide algo que necesite un programa, y lo instala aquí, con tu acuerdo.",
+    "unused": "Nada aquí todavía. Por ejemplo, pide: “Instala ffmpeg y convierte este vídeo a MP3.”",
+    "apart": "Tu taller está aparte de este servidor, de tus archivos y de tu bóveda. Lo que contiene no forma parte de las copias de seguridad de Bragnan: la lista de lo instalado sí, para que pueda instalarse de nuevo.",
+    "off": "El taller está desactivado aquí. Un administrador puede activarlo.",
+    "offAdmin": "El taller está desactivado. Activado, cada persona aquí obtiene el suyo; no se instala nada en el propio servidor.",
+    "turnOn": "Abrir la configuración del sandbox de código",
+    "measuring": "Midiendo el espacio que ocupa…",
+    "space": "{used} usado de {limit}",
+    "failed": "La última acción no funcionó",
+    "working": {
+      "uninstall": "Desinstalando…",
+      "snapshot": "Guardando el taller…",
+      "restore": "Restaurando el taller a su estado anterior…",
+      "reinstall": "Instalando todo de nuevo: esto puede tomar varios minutos…",
+      "reset": "Vaciando el taller…"
+    },
+    "installed": "Instalado",
+    "installedIntro": "Lo que tu asistente instaló a petición tuya, lo más reciente primero.",
+    "nothing": "Ningún software instalado.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programas)"
+    },
+    "uninstall": "Desinstalar {name}",
+    "uninstallConfirm": "¿Desinstalar {name}? Otro software en el taller podría necesitarlo.",
+    "lost": "El software ya no está",
+    "lostHow": "Esta lista proviene de la copia de seguridad de Bragnan, pero el taller en sí está vacío: estaba en otro servidor o se perdió.",
+    "reinstall": "Instalar todo de nuevo",
+    "snapshots": "Copias guardadas",
+    "snapshotsIntro": "El taller se guarda antes de cada instalación y cuando lo pidas. Se conservan las tres más recientes.",
+    "save": "Guardar ahora",
+    "noSnapshot": "Aún no hay copia guardada.",
+    "before": "Antes de instalar {names}",
+    "asked": "Guardado a petición",
+    "packages": "{count, plural, =0 {nada instalado} one {# pieza de software} other {# piezas de software}}",
+    "restore": "Restaurar",
+    "restoreOf": "Restaurar la copia de {when}",
+    "restoreConfirm": "¿Restaurar el taller a como estaba el {when}? Todo lo hecho allí desde entonces se pierde.",
+    "reset": "Empezar de nuevo",
+    "resetIntro": "Vacía el taller: el software, los archivos dejados allí y las copias guardadas. Tus Archivos en Bragnan no se tocan.",
+    "resetConfirm": "¿Vaciar el taller? Todo lo que contiene se elimina permanentemente, incluidas las copias guardadas.",
+    "resetDo": "Vaciar el taller",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "Servidores MCP",
     "intro": "Conecta herramientas de otras apps que hablan el Model Context Protocol. Tu asistente puede usarlas como las suyas, con los mismos permisos.",
@@ -7003,6 +7060,7 @@
       "vault": "Bóveda y tarjetas",
       "github": "GitHub",
       "code": "Código",
+      "workshop": "Taller",
       "apps": "Escribir apps",
       "general": "General",
       "installed": "Apps instaladas"
@@ -7097,7 +7155,12 @@
       "api_write": "Cambia algo a través de una API",
       "api_connect": "Propón una API para conectar",
       "api_update": "Cambia una API conectada",
-      "api_remove": "Elimina una API conectada"
+      "api_remove": "Elimina una API conectada",
+      "workshop_files": "Archivos del taller",
+      "workshop_install": "Instalar software en el taller",
+      "workshop_manage": "Gestionar el taller",
+      "workshop_run": "Trabajar en el taller",
+      "workshop_run_online": "Trabajar en el taller con acceso a internet"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -7189,7 +7252,12 @@
       "api_write": "Crea, cambia o elimina algo en un servicio que conectaste.",
       "api_connect": "Prepara la conexión con un nuevo servicio para que tú la apruebes.",
       "api_update": "Renombra una conexión, la activa o desactiva, o propone otra dirección para ella.",
-      "api_remove": "Olvida un servicio que conectaste."
+      "api_remove": "Olvida un servicio que conectaste.",
+      "workshop_files": "Copia archivos entre tus Archivos y tu taller.",
+      "workshop_install": "Instala software en tu taller, donde permanece.",
+      "workshop_manage": "Muestra lo que está instalado en tu taller, desinstala, lo guarda o lo restaura.",
+      "workshop_run": "Ejecuta comandos en tu taller, con el software instalado allí, sin conexión.",
+      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a 30 días. Apruebas cada dirección antes de que exista.",
@@ -7281,7 +7349,12 @@
       "api_write": "Crea, cambia o elimina algo en un servicio que conectaste. Se rechaza hasta que actives \"Permitir cambios\" para ese servicio. Primero te pregunta, a menos que decidas lo contrario aquí; eliminar te pregunta cada vez. Lo que se elimina allí puede perderse para siempre. Tu bóveda añade la clave por sí misma: el asistente nunca la ve.",
       "api_connect": "Anota la dirección de un servicio y cómo iniciar sesión en él, luego deja la decisión en Mis Bragnan, APIs. No se contacta nada ni se usa ninguna clave antes de que apruebes. Tú eliges la clave tú mismo; el asistente nunca la pide en la conversación.",
       "api_update": "Renombra una conexión, la desactiva o la reactiva, o anota lo que el servicio puede hacer. Otra dirección, otra forma de iniciar sesión o el derecho a cambiar cosas es solo una propuesta: te espera en Mis Bragnan, APIs.",
-      "api_remove": "Elimina la conexión con un servicio, después de preguntarte. La clave permanece en tu bóveda y no se elimina nada en el servicio mismo."
+      "api_remove": "Elimina la conexión con un servicio, después de preguntarte. La clave permanece en tu bóveda y no se elimina nada en el servicio mismo.",
+      "workshop_files": "Copia uno de tus archivos en tu taller para que el software allí pueda trabajar con él, guarda un resultado del taller en tus Archivos, o lista lo que hay en el taller. Tus Archivos nunca se abren al taller en su totalidad: cada archivo se copia por nombre, hasta 512 MB. No te pregunta primero.",
+      "workshop_install": "Instala herramientas y bibliotecas de PyPI (Python), npm (Node.js) o conda-forge (programas como ffmpeg o pandoc) en tu taller, donde permanecen para la próxima vez. Te pregunta primero, con los nombres exactos: cualquiera puede publicar un paquete en estos lugares. No se instala nada en el servidor mismo, nada se ejecuta como administrador, y la instalación solo llega a esos lugares. El taller se guarda antes, para que puedas volver atrás.",
+      "workshop_manage": "Muestra lo que está instalado en tu taller y el espacio que ocupa, desinstala software y guarda el taller (se conservan los tres más recientes) sin preguntar. Restaurarlo a como estaba te pregunta primero: lo que se hizo allí desde entonces se pierde. Vaciarlo te pregunta cada vez: todo lo que contiene se elimina para siempre, incluidas sus copias guardadas.",
+      "workshop_run": "Ejecuta comandos en tu taller: un espacio que permanece de una solicitud a la siguiente, con el software instalado allí. No tiene internet, ni acceso a tus archivos excepto los copiados, ni al servidor ni a tu bóveda. Nada sigue ejecutándose una vez que un comando termina. No te pregunta primero, ya que nada de lo que hace puede salir del taller.",
+      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él."
     }
   },
   "notFound": {

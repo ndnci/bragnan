@@ -244,6 +244,7 @@
       "models": "Modèles",
       "permissions": "Permissions",
       "budgets": "Usage et budgets",
+      "workshop": "Atelier",
       "memory": "Recherche dans la mémoire",
       "storage": "Stockage",
       "notifications": "Notifications",
@@ -843,6 +844,14 @@
         "downloading": "Téléchargement de l’image de compilation (environ 1,2 Go)…",
         "ready": "L’image de compilation est sur le serveur.",
         "failed": "L’image de compilation n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
+      },
+      "workshop": {
+        "label": "Atelier",
+        "hint": "Chaque personne dispose d’un espace où son assistant installe et conserve des logiciels : outils, bibliothèques, projets. Le bac à sable télécharge son image (environ 300 Mo) ; chaque atelier peut contenir jusqu’à 4 Go, sauf indication contraire du serveur. Lorsqu’il est désactivé, l’image est supprimée et ce que les gens ont installé reste, pour quand il sera réactivé.",
+        "missing": "Le bac à sable ne propose pas d’atelier : il nécessite gVisor et BRAGNAN_SANDBOX_WORKSHOP_IMAGE sur le serveur.",
+        "downloading": "Téléchargement de l’image de l’atelier (environ 300 Mo)…",
+        "ready": "L’image de l’atelier est sur le serveur.",
+        "failed": "L’image de l’atelier n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
       "sites": {
         "title": "Sites accessibles aux programmes",
@@ -1461,7 +1470,8 @@
       "person": "Ouvrir la fiche",
       "file": "Ouvrir le fichier",
       "app": "Ouvrir l'application",
-      "api": "Ouvrir les API"
+      "api": "Ouvrir les API",
+      "workshop": "Ouvrir l’atelier"
     },
     "created": {
       "title": "Ce qui a été créé",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, utilisateurs et articles."
     }
   },
+  "workshop": {
+    "title": "Atelier",
+    "intro": "Un espace où votre assistant installe des logiciels et les conserve pour la prochaine fois : outils, bibliothèques, projets entiers. Demandez quelque chose qui nécessite un programme, et il l’installe ici, avec votre accord.",
+    "unused": "Rien ici pour l’instant. Par exemple, demandez : « Installez ffmpeg et transformez cette vidéo en MP3. »",
+    "apart": "Votre atelier est séparé de ce serveur, de vos fichiers et de votre coffre. Ce qu’il contient ne fait pas partie des sauvegardes de Bragnan : la liste de ce qui est installé l’est, afin de pouvoir le réinstaller.",
+    "off": "L’atelier est désactivé ici. Un administrateur peut l’activer.",
+    "offAdmin": "L’atelier est désactivé. Une fois activé, chaque personne ici obtient le sien ; rien n’est installé sur ce serveur lui-même.",
+    "turnOn": "Ouvrir les paramètres du bac à sable de code",
+    "measuring": "Mesure de l’espace qu’il occupe…",
+    "space": "{used} utilisé sur {limit}",
+    "failed": "La dernière action n’a pas fonctionné",
+    "working": {
+      "uninstall": "Désinstallation…",
+      "snapshot": "Sauvegarde de l’atelier…",
+      "restore": "Remise en état de l’atelier…",
+      "reinstall": "Réinstallation de tout : cela peut prendre plusieurs minutes…",
+      "reset": "Vidage de l’atelier…"
+    },
+    "installed": "Installé",
+    "installedIntro": "Ce que votre assistant a installé à votre demande, du plus récent au plus ancien.",
+    "nothing": "Aucun logiciel installé.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programmes)"
+    },
+    "uninstall": "Désinstaller {name}",
+    "uninstallConfirm": "Désinstaller {name} ? D’autres logiciels de l’atelier peuvent en avoir besoin.",
+    "lost": "Les logiciels ne sont plus là",
+    "lostHow": "Cette liste provient de la sauvegarde de Bragnan, mais l’atelier lui-même est vide : il était sur un autre serveur, ou a été perdu.",
+    "reinstall": "Tout réinstaller",
+    "snapshots": "Copies sauvegardées",
+    "snapshotsIntro": "L’atelier est sauvegardé avant chaque installation, et quand vous le demandez. Les trois dernières copies sont conservées.",
+    "save": "Sauvegarder maintenant",
+    "noSnapshot": "Aucune copie sauvegardée pour l’instant.",
+    "before": "Avant d’installer {names}",
+    "asked": "Sauvegardé sur demande",
+    "packages": "{count, plural, =0 {rien d’installé} one {# logiciel} other {# logiciels}}",
+    "restore": "Restaurer",
+    "restoreOf": "Restaurer la copie du {when}",
+    "restoreConfirm": "Remettre l’atelier comme il était le {when} ? Tout ce qui a été fait depuis est perdu.",
+    "reset": "Recommencer",
+    "resetIntro": "Vide l’atelier : les logiciels, les fichiers qui y sont laissés et les copies sauvegardées. Vos fichiers dans Bragnan ne sont pas touchés.",
+    "resetConfirm": "Vider l’atelier ? Tout ce qu’il contient est définitivement supprimé, y compris les copies sauvegardées.",
+    "resetDo": "Vider l’atelier",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "Serveurs MCP",
     "intro": "Connectez les outils d'autres applications qui parlent le Model Context Protocol. Votre assistant peut les utiliser comme les siens, avec les mêmes autorisations.",
@@ -7003,6 +7060,7 @@
       "vault": "Coffre et cartes",
       "github": "GitHub",
       "code": "Code",
+      "workshop": "Atelier",
       "apps": "Écriture d’apps",
       "general": "Général",
       "installed": "Apps installées"
@@ -7097,7 +7155,12 @@
       "api_write": "Modifier quelque chose via une API",
       "api_connect": "Proposer une API à connecter",
       "api_update": "Modifier une API connectée",
-      "api_remove": "Supprimer une API connectée"
+      "api_remove": "Supprimer une API connectée",
+      "workshop_files": "Fichiers de l’atelier",
+      "workshop_install": "Installer un logiciel dans l’atelier",
+      "workshop_manage": "Gérer l’atelier",
+      "workshop_run": "Travailler dans l’atelier",
+      "workshop_run_online": "Travailler dans l’atelier avec accès Internet"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -7189,7 +7252,12 @@
       "api_write": "Crée, modifie ou supprime quelque chose dans un service que vous avez connecté.",
       "api_connect": "Prépare la connexion avec un nouveau service, pour que vous l'approuviez.",
       "api_update": "Renomme une connexion, l'active ou la désactive, ou propose une autre adresse pour celle-ci.",
-      "api_remove": "Oublie un service que vous avez connecté."
+      "api_remove": "Oublie un service que vous avez connecté.",
+      "workshop_files": "Copie des fichiers entre vos Fichiers et votre atelier.",
+      "workshop_install": "Installe un logiciel dans votre atelier, où il reste.",
+      "workshop_manage": "Affiche ce qui est installé dans votre atelier, désinstalle, sauvegarde ou restaure.",
+      "workshop_run": "Exécute des commandes dans votre atelier, avec les logiciels qui y sont installés, hors ligne.",
+      "workshop_run_online": "Exécute des commandes dans votre atelier qui peuvent également accéder à Internet."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à 30 jours. Vous approuvez chaque adresse avant sa création.",
@@ -7281,7 +7349,12 @@
       "api_write": "Crée, modifie ou supprime quelque chose dans un service que vous avez connecté. L'action est refusée tant que vous n'activez pas « Permettre les modifications » pour ce service. Il vous demande d'abord, sauf si vous décidez autrement ici ; la suppression vous demande à chaque fois. Ce qui est supprimé peut l'être définitivement. Votre coffre ajoute la clé automatiquement : l'assistant ne la voit jamais.",
       "api_connect": "Enregistre l'adresse d'un service et comment s'y connecter, puis laisse la décision dans Mes Bragnan, API. Rien n'est contacté et aucune clé n'est utilisée avant votre approbation. Vous choisissez vous-même la clé ; l'assistant ne la demande jamais dans la conversation.",
       "api_update": "Renomme une connexion, la désactive ou la réactive, ou note ce que le service peut faire. Une autre adresse, une autre méthode de connexion ou le droit de modifier des choses n'est qu'une proposition : elle vous attend dans Mes Bragnan, API.",
-      "api_remove": "Supprime la connexion avec un service, après vous avoir demandé. La clé reste dans votre coffre, et rien n'est supprimé chez le service lui-même."
+      "api_remove": "Supprime la connexion avec un service, après vous avoir demandé. La clé reste dans votre coffre, et rien n'est supprimé chez le service lui-même.",
+      "workshop_files": "Copie un de vos fichiers dans votre atelier pour que les logiciels qui s’y trouvent puissent travailler dessus, enregistre un résultat de l’atelier dans vos Fichiers, ou liste le contenu de l’atelier. Vos Fichiers ne sont jamais ouverts à l’atelier dans leur ensemble : chaque fichier est copié par son nom, jusqu’à 512 Mo. Il ne demande pas votre accord au préalable.",
+      "workshop_install": "Installe des outils et bibliothèques depuis PyPI (Python), npm (Node.js) ou conda-forge (programmes comme ffmpeg ou pandoc) dans votre atelier, où ils restent pour la prochaine fois. Il demande votre accord au préalable, avec les noms exacts : n’importe qui peut publier un paquet dans ces dépôts. Rien n’est installé sur le serveur lui-même, rien ne s’exécute en tant qu’administrateur, et l’installation n’accède qu’à ces dépôts. L’atelier est sauvegardé avant, pour pouvoir revenir en arrière.",
+      "workshop_manage": "Affiche ce qui est installé dans votre atelier et l’espace qu’il occupe, désinstalle un logiciel et sauvegarde l’atelier (les trois dernières sauvegardes sont conservées) sans demander. La restauration de l’état antérieur demande votre accord : ce qui a été fait depuis est perdu. La vidange de l’atelier demande votre accord à chaque fois : tout ce qu’il contient est définitivement supprimé, y compris ses copies sauvegardées.",
+      "workshop_run": "Exécute des commandes dans votre atelier : un espace qui persiste d’une demande à l’autre, avec les logiciels qui y sont installés. Il n’a pas accès à Internet, ni à vos fichiers sauf ceux copiés, ni au serveur ou à votre coffre. Rien ne continue de s’exécuter une fois qu’une commande se termine. Il ne demande pas votre accord au préalable, car rien de ce qu’il fait ne peut quitter l’atelier.",
+      "workshop_run_online": "Exécute des commandes dans votre atelier qui peuvent également accéder à Internet, mais uniquement aux sites autorisés par l’administrateur : pour télécharger un projet ou un fichier, par exemple. Il demande votre accord au préalable, car ce qui se trouve dans l’atelier pourrait alors en sortir."
     }
   },
   "notFound": {

@@ -321,6 +321,36 @@ impl Docker {
             .unwrap_or_default())
     }
 
+    /// Creates a named volume, or keeps the one there is.
+    pub async fn create_volume(&self, name: &str, labels: &Value) -> Result<(), DockerError> {
+        let body = serde_json::json!({ "Name": name, "Driver": "local", "Labels": labels });
+        self.call(Method::POST, "/volumes/create", Some(&body))
+            .await
+            .map(|_| ())
+    }
+
+    pub async fn volume_exists(&self, name: &str) -> Result<bool, DockerError> {
+        match self
+            .call(Method::GET, &format!("/volumes/{}", encode(name)), None)
+            .await
+        {
+            Ok(_) => Ok(true),
+            Err(DockerError::Refused { status: 404, .. }) => Ok(false),
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Removes a volume; one that is not there is fine.
+    pub async fn remove_volume(&self, name: &str) -> Result<(), DockerError> {
+        match self
+            .call(Method::DELETE, &format!("/volumes/{}", encode(name)), None)
+            .await
+        {
+            Ok(_) | Err(DockerError::Refused { status: 404, .. }) => Ok(()),
+            Err(e) => Err(e),
+        }
+    }
+
     /// Inspects a container (`/containers/{id}/json`).
     pub async fn inspect(&self, id: &str) -> Result<Value, DockerError> {
         self.call(Method::GET, &format!("/containers/{}/json", encode(id)), None)

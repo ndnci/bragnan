@@ -244,6 +244,7 @@
       "models": "Modeller",
       "permissions": "Behörigheter",
       "budgets": "Användning och budgetar",
+      "workshop": "Verkstad",
       "memory": "Minnessökning",
       "storage": "Lagring",
       "notifications": "Aviseringar",
@@ -843,6 +844,14 @@
         "downloading": "Laddar ner byggavbildningen (cirka 1,2 GB)…",
         "ready": "Byggavbildningen finns på servern.",
         "failed": "Byggavbildningen kunde inte laddas ner: {error}. Stäng av och sätt på alternativet för att försöka igen."
+      },
+      "workshop": {
+        "label": "Verkstad",
+        "hint": "Varje person får ett utrymme där sin assistent installerar programvara och behåller den: verktyg, bibliotek, projekt. Sandlådan laddar ner sin avbildning (cirka 300 MB); varje verkstad rymmer upp till 4 GB om inte servern säger något annat. När den är avstängd tas avbildningen bort och det som personer installerat finns kvar, för när den är på igen.",
+        "missing": "Sandlådan erbjuder ingen verkstad: den behöver gVisor och BRAGNAN_SANDBOX_WORKSHOP_IMAGE på servern.",
+        "downloading": "Laddar ner verkstadens avbildning (cirka 300 MB)…",
+        "ready": "Verkstadens avbildning finns på servern.",
+        "failed": "Verkstadens avbildning kunde inte laddas ner: {error}. Stäng av och sätt på alternativet för att försöka igen."
       },
       "sites": {
         "title": "Webbplatser program får nå",
@@ -1461,7 +1470,8 @@
       "person": "Öppna kortet",
       "file": "Öppna filen",
       "app": "Öppna appen",
-      "api": "Öppna API:erna"
+      "api": "Öppna API:erna",
+      "workshop": "Öppna verkstaden"
     },
     "created": {
       "title": "Det som skapades",
@@ -5101,6 +5111,53 @@
       "zendesk": "Ärenden, användare och artiklar."
     }
   },
+  "workshop": {
+    "title": "Verkstad",
+    "intro": "Ett utrymme där din assistent installerar programvara och behåller den till nästa gång: verktyg, bibliotek, hela projekt. Be om något som behöver ett program, så installerar den det här, med ditt godkännande.",
+    "unused": "Inget här ännu. Till exempel, fråga: ”Installera ffmpeg och gör om den här videon till en MP3.”",
+    "apart": "Din verkstad är skild från denna server, från dina filer och från ditt valv. Det som finns i den är inte en del av Bragnans säkerhetskopior: listan över vad som är installerat är det, så att det kan installeras igen.",
+    "off": "Verkstaden är avstängd här. En administratör kan slå på den.",
+    "offAdmin": "Verkstaden är avstängd. När den är påslagen får varje person här sin egen; inget installeras på själva servern.",
+    "turnOn": "Öppna inställningarna för kod-sandlådan",
+    "measuring": "Mäter utrymmet det tar…",
+    "space": "{used} använt av {limit}",
+    "failed": "Den senaste åtgärden fungerade inte",
+    "working": {
+      "uninstall": "Avinstallerar…",
+      "snapshot": "Sparar verkstaden…",
+      "restore": "Återställer verkstaden som den var…",
+      "reinstall": "Installerar allt igen: detta kan ta flera minuter…",
+      "reset": "Tömmer verkstaden…"
+    },
+    "installed": "Installerat",
+    "installedIntro": "Vad din assistent installerade på din begäran, de senaste först.",
+    "nothing": "Ingen programvara installerad.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (program)"
+    },
+    "uninstall": "Avinstallera {name}",
+    "uninstallConfirm": "Avinstallera {name}? Annan programvara i verkstaden kan behöva den.",
+    "lost": "Programvaran finns inte där längre",
+    "lostHow": "Denna lista kommer från Bragnans säkerhetskopia, men verkstaden i sig är tom: den var på en annan server, eller har förlorats.",
+    "reinstall": "Installera allt igen",
+    "snapshots": "Sparade kopior",
+    "snapshotsIntro": "Verkstaden sparas före varje installation, och när du ber om det. De tre senaste behålls.",
+    "save": "Spara nu",
+    "noSnapshot": "Ingen sparad kopia än.",
+    "before": "Innan installation av {names}",
+    "asked": "Sparad på begäran",
+    "packages": "{count, plural, =0 {inget installerat} one {# program} other {# program}}",
+    "restore": "Återställ",
+    "restoreOf": "Återställ kopian från {when}",
+    "restoreConfirm": "Återställ verkstaden som den var den {when}? Allt som gjorts där sedan dess går förlorat.",
+    "reset": "Börja om",
+    "resetIntro": "Tömmer verkstaden: programvaran, filerna som lämnats där och de sparade kopiorna. Dina filer i Bragnan påverkas inte.",
+    "resetConfirm": "Tömma verkstaden? Allt i den raderas för gott, inklusive sparade kopior.",
+    "resetDo": "Töm verkstaden",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-servrar",
     "intro": "Anslut verktyg från andra appar som talar Model Context Protocol. Din assistent kan använda dem som sina egna, under samma behörigheter.",
@@ -7003,6 +7060,7 @@
       "vault": "Valv och kort",
       "github": "GitHub",
       "code": "Kod",
+      "workshop": "Verkstad",
       "apps": "Skriva appar",
       "general": "Allmänt",
       "installed": "Installerade appar"
@@ -7097,7 +7155,12 @@
       "api_write": "Ändra något via ett API",
       "api_connect": "Föreslå ett API att ansluta",
       "api_update": "Ändra ett anslutet API",
-      "api_remove": "Ta bort ett anslutet API"
+      "api_remove": "Ta bort ett anslutet API",
+      "workshop_files": "Verkstadens filer",
+      "workshop_install": "Installera programvara i verkstaden",
+      "workshop_manage": "Hantera verkstaden",
+      "workshop_run": "Arbeta i verkstaden",
+      "workshop_run_online": "Arbeta i verkstaden med internetåtkomst"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -7189,7 +7252,12 @@
       "api_write": "Skapar, ändrar eller tar bort något i en tjänst du anslutit.",
       "api_connect": "Förbereder anslutningen till en ny tjänst, för dig att godkänna.",
       "api_update": "Döper om en anslutning, aktiverar eller avaktiverar den, eller föreslår en annan adress för den.",
-      "api_remove": "Glömmer en tjänst du anslutit."
+      "api_remove": "Glömmer en tjänst du anslutit.",
+      "workshop_files": "Kopierar filer mellan dina filer och din verkstad.",
+      "workshop_install": "Installerar programvara i din verkstad, där den stannar kvar.",
+      "workshop_manage": "Visar vad som är installerat i din verkstad, avinstallerar, sparar den eller återställer den.",
+      "workshop_run": "Kör kommandon i din verkstad, med den installerade programvaran, offline.",
+      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till 30 dagar. Du godkänner varje adress innan den skapas.",
@@ -7281,7 +7349,12 @@
       "api_write": "Skapar, ändrar eller tar bort något i en tjänst du anslutit. Det nekas tills du aktiverar ”Låt det ändra saker” för den tjänsten. Det frågar dig först, om du inte bestämmer annat här; borttagning frågar dig varje gång. Det som tas bort där kan vara borta för alltid. Ditt valv lägger till nyckeln själv: assistenten ser den aldrig.",
       "api_connect": "Skriver ner adressen till en tjänst och hur man loggar in på den, och lämnar sedan beslutet till dig i Mitt Bragnan, API:er. Ingenting kontaktas och ingen nyckel används innan du godkänner. Du väljer nyckeln själv; assistenten frågar aldrig efter den i konversationen.",
       "api_update": "Döper om en anslutning, stänger av eller sätter på den igen, eller antecknar vad tjänsten kan göra. En annan adress, ett annat sätt att logga in eller rätten att ändra saker är bara ett förslag: det väntar på dig i Mitt Bragnan, API:er.",
-      "api_remove": "Tar bort anslutningen till en tjänst, efter att ha frågat dig. Nyckeln finns kvar i ditt valv, och ingenting tas bort på själva tjänsten."
+      "api_remove": "Tar bort anslutningen till en tjänst, efter att ha frågat dig. Nyckeln finns kvar i ditt valv, och ingenting tas bort på själva tjänsten.",
+      "workshop_files": "Kopierar en av dina filer till din verkstad så att programvaran där kan arbeta med den, sparar ett resultat från verkstaden i dina filer, eller listar vad som finns i verkstaden. Dina filer öppnas aldrig för verkstaden som helhet: varje fil kopieras med namn, upp till 512 MB. Den frågar dig inte först.",
+      "workshop_install": "Installerar verktyg och bibliotek från PyPI (Python), npm (Node.js) eller conda-forge (program som ffmpeg eller pandoc) i din verkstad, där de stannar kvar till nästa gång. Den frågar dig först, med exakta namn: vem som helst kan publicera ett paket på dessa platser. Ingenting installeras på själva servern, ingenting körs som dess administratör, och installationen når endast dessa platser. Verkstaden sparas innan, så att du kan gå tillbaka.",
+      "workshop_manage": "Visar vad som är installerat i din verkstad och hur mycket utrymme det tar, avinstallerar programvara och sparar verkstaden (de tre senaste behålls) utan att fråga. Att återställa den som den var frågar dig först: det som gjorts där sedan dess går förlorat. Att tömma den frågar dig varje gång: allt i den raderas för gott, inklusive dess sparade kopior.",
+      "workshop_run": "Kör kommandon i din verkstad: ett utrymme som består från en begäran till nästa, med den installerade programvaran. Den har ingen internetåtkomst, ingen åtkomst till dina filer förutom de som kopierats in, och ingen åtkomst till servern eller ditt valv. Ingenting fortsätter att köras när ett kommando avslutas. Den frågar dig inte först, eftersom inget den gör kan lämna verkstaden.",
+      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet, men endast de webbplatser som administratören tillåter: för att till exempel ladda ner ett projekt eller en fil. Den frågar dig först, eftersom det som finns i verkstaden då skulle kunna lämna den."
     }
   },
   "notFound": {

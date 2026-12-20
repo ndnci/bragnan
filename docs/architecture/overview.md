@@ -47,7 +47,8 @@ mitigations in the [threat model](../security/threat-model.md).
   (ADR-0025, ADR-0027), and the browser the assistant uses for web pages, a Chromium in such a
   container that reaches pages only through the egress proxy (ADR-0028,
   [operations](../operations/sandbox.md)); its owner can watch it and take it over from the web
-  app, through the API (ADR-0029).
+  app, through the API (ADR-0029). It also holds the workshops, under gVisor only: one home
+  directory per person, where the software their assistant installs stays (ADR-0090).
 - **bragnan-voice** (optional) turns speech into text and text into speech on the instance's own
   machine, for people who choose it over their browser's speech or a provider; it has no route
   out, and the worker hands it the pinned, checksummed models an administrator installs
@@ -116,7 +117,7 @@ limits.
 | `crates/channels` | Telegram and WhatsApp APIs, chat links |
 | `crates/mcp` | MCP client (Streamable HTTP, and stdio through code sandbox sessions), tool validation, connected servers |
 | `crates/apis` | Web APIs people connect (ADR-0089): ready-made services, OpenAPI documents and GraphQL schemas, calls signed with a key of the vault, proposals |
-| `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs and the browser) and the client the agent's `run_code` and browser tools use |
+| `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs, the browser and workshops) and the client the agent's `run_code` and browser tools use |
 | `services/browser` | The browser driver started in the sandbox: Chromium through Playwright, JSON-RPC on its standard streams (ADR-0028) |
 | `services/voice` | The voice service: whisper.cpp and Piper behind a small Node server, with the pinned model catalog (ADR-0031) |
 | `crates/local-models` | Models that run on the server: the catalog made from LocalAI's index, its client, whether this machine can run a model, the settings (ADR-0087) |

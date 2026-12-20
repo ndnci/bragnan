@@ -52,7 +52,8 @@ on macOS nothing is needed; on Windows, run it in WSL 2.
 - **`make try` resumes**: the VM and the instance's data are kept, and only what changed is
   rebuilt.
 - **The code sandbox is on** in `make dev-vm` and `make try`, with gVisor, as on a server
-  installed by `install.sh`; `VM_SANDBOX=0` leaves it out.
+  installed by `install.sh`; `VM_SANDBOX=0` leaves it out, and
+  `VM_WORKSHOP=1` also builds the workshop's image, to turn on in Administration.
 
 The server itself enforces this ([ADR-0037](architecture/adr/0037-dev-vm-and-real-model-guard.md)):
 in development and demo modes outside the VM, real providers are listed but disabled with the

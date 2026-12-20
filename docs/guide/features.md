@@ -196,6 +196,11 @@ a file from your Files (a CV, a scan) after you approve that file for that site,
 it ran; **Make it an app** turns one you want to keep into an app.
 ([Code sandbox and browser](../operations/sandbox.md))
 
+In the **workshop**, the assistant installs software and keeps it for next time: ffmpeg, pandoc, Python and
+Node.js packages, whole projects. Each person has their own, apart from the server, from their files and from
+their vault. It asks before it installs anything, what runs there has no internet, and the workshop can be put
+back as it was or emptied. An administrator turns it on. ([The workshop](workshop.md))
+
 ## Apps, skills, APIs and MCP
 
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,

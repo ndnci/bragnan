@@ -1,0 +1,73 @@
+# The workshop
+
+Some requests need a program: convert a video, turn a document into a PDF, run a project. In its
+workshop, your assistant installs what it needs and finds it again next time. Nothing is installed on
+the server itself.
+
+An administrator turns it on first: [Administration → Code sandbox](../operations/sandbox.md#workshops).
+
+## Ask for it
+
+You do not need to name the software:
+
+- "Turn this video into an MP3."
+- "Make a PDF of these notes, with a table of contents."
+- "Get this project from GitHub and tell me why its tests fail."
+- "Install pandas and compare these two spreadsheets."
+
+Your assistant copies the files it needs into the workshop, works there, and saves the result in your
+**Files**.
+
+## What it asks you first
+
+| What it does | Does it ask? |
+| --- | --- |
+| Run a command in the workshop | No: there is no internet there, so nothing can leave |
+| Copy a file in, or a result out | No |
+| Install software | Yes, with the exact names |
+| Run a command that reaches the internet | Yes, and only the sites your administrator allows |
+| Uninstall software, or save the workshop | No |
+| Put the workshop back as it was | Yes: what was done since is lost |
+| Empty the workshop | Yes, every time |
+
+You can change this in **My Bragnan → Permissions**, except for emptying it.
+
+## Where the software comes from
+
+| Source | For | Examples |
+| --- | --- | --- |
+| PyPI | Python | pandas, yt-dlp, openpyxl |
+| npm | Node.js | prettier, typescript |
+| conda-forge | Programs | ffmpeg, pandoc, ImageMagick, R |
+
+Anyone can publish a package in these places. Before you agree to one you do not know, check its name:
+a letter changed is an old trick.
+
+Python, Node.js, Git and a C compiler are there from the start.
+
+## See what is there
+
+**My Bragnan → Workshop** shows:
+
+- **What is installed**, where it comes from and when, with a button to uninstall it.
+- **The space it takes.** Each workshop holds 4 GB, unless your administrator chose otherwise. One that
+  goes over is stopped, and opens again so that your assistant can delete something.
+- **Saved copies.** The workshop is saved before an installation (once in ten minutes at most) and when
+  you ask. The latest three are kept. **Put back** returns to one of them, software included.
+- **Start over** empties it: the software, the files left there and the saved copies. Your Files are not
+  touched.
+
+## What it cannot do
+
+- **See your files or your passwords.** Files are copied in one by one, and nothing of your vault ever
+  goes there.
+- **Keep something running.** A command and everything it started end together, after five minutes at
+  most. The workshop is not a server: a website or a bot that must stay on belongs on the server itself,
+  with whoever looks after it.
+- **Use `apt` or `sudo`.** Nothing runs as an administrator; programs come from conda-forge instead.
+
+## If the server changes
+
+Bragnan's backups hold the list of what is installed, not the workshop itself. When the list is there and
+the software is not, the page says so and offers **Install everything again**. Keep your results in
+**Files**, which the backups do hold.

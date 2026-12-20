@@ -244,6 +244,7 @@
       "models": "Modeller",
       "permissions": "Tilladelser",
       "budgets": "Forbrug og budgetter",
+      "workshop": "Værksted",
       "memory": "Hukommelsessøgning",
       "storage": "Lager",
       "notifications": "Notifikationer",
@@ -843,6 +844,14 @@
         "downloading": "Downloader byggebilledet (ca. 1,2 GB)…",
         "ready": "Byggebilledet er på serveren.",
         "failed": "Byggebilledet kunne ikke downloades: {error}. Slå indstillingen fra og til for at prøve igen."
+      },
+      "workshop": {
+        "label": "Værksted",
+        "hint": "Hver person får et område, hvor sin assistent installerer software og opbevarer det: værktøjer, biblioteker, projekter. Sandkassen downloader sit image (ca. 300 MB); hvert værksted har plads til op til 4 GB, medmindre serveren siger andet. Når det er slukket, fjernes image, og det, folk har installeret, bliver, til det tændes igen.",
+        "missing": "Sandkassen tilbyder intet værksted: den kræver gVisor og BRAGNAN_SANDBOX_WORKSHOP_IMAGE på serveren.",
+        "downloading": "Downloader værkstedets image (ca. 300 MB)…",
+        "ready": "Værkstedets image er på serveren.",
+        "failed": "Værkstedets image kunne ikke downloades: {error}. Slå indstillingen fra og til for at prøve igen."
       },
       "sites": {
         "title": "Sider programmer må nå",
@@ -1461,7 +1470,8 @@
       "person": "Åbn kortet",
       "file": "Åbn filen",
       "app": "Åbn appen",
-      "api": "Åbn API'erne"
+      "api": "Åbn API'erne",
+      "workshop": "Åbn værkstedet"
     },
     "created": {
       "title": "Det, der blev skabt",
@@ -5101,6 +5111,53 @@
       "zendesk": "Billetter, brugere og artikler."
     }
   },
+  "workshop": {
+    "title": "Værksted",
+    "intro": "Et område, hvor din assistent installerer software og gemmer det til næste gang: værktøjer, biblioteker, hele projekter. Spørg efter noget, der kræver et program, og det installeres her med din godkendelse.",
+    "unused": "Intet her endnu. Spørg f.eks.: “Installer ffmpeg og konverter denne video til MP3.”",
+    "apart": "Dit værksted er adskilt fra denne server, dine filer og din boks. Det, der er i det, er ikke en del af Bragnans sikkerhedskopier: listen over, hvad der er installeret, er det, så det kan installeres igen.",
+    "off": "Værkstedet er slukket her. En administrator kan tænde det.",
+    "offAdmin": "Værkstedet er slukket. Når det er tændt, får hver person her sit eget; intet installeres på selve serveren.",
+    "turnOn": "Åbn kodesandkassens indstillinger",
+    "measuring": "Måler den plads, det optager…",
+    "space": "{used} brugt af {limit}",
+    "failed": "Den sidste handling virkede ikke",
+    "working": {
+      "uninstall": "Afinstallerer…",
+      "snapshot": "Gemmer værkstedet…",
+      "restore": "Gendanner værkstedet, som det var…",
+      "reinstall": "Installerer alt igen: dette kan tage flere minutter…",
+      "reset": "Tømmer værkstedet…"
+    },
+    "installed": "Installeret",
+    "installedIntro": "Hvad din assistent installerede efter din anmodning, de nyeste først.",
+    "nothing": "Ingen software installeret.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programmer)"
+    },
+    "uninstall": "Afinstaller {name}",
+    "uninstallConfirm": "Afinstaller {name}? Anden software i værkstedet kan have brug for det.",
+    "lost": "Softwaren er der ikke længere",
+    "lostHow": "Denne liste kommer fra Bragnans sikkerhedskopi, men selve værkstedet er tomt: det var på en anden server eller gik tabt.",
+    "reinstall": "Installer alt igen",
+    "snapshots": "Gemte kopier",
+    "snapshotsIntro": "Værkstedet gemmes før hver installation, og når du beder om det. De seneste tre beholdes.",
+    "save": "Gem nu",
+    "noSnapshot": "Ingen gemt kopi endnu.",
+    "before": "Før installation af {names}",
+    "asked": "Gemt efter anmodning",
+    "packages": "{count, plural, =0 {intet installeret} one {# stykke software} other {# stykker software}}",
+    "restore": "Gendan",
+    "restoreOf": "Gendan kopien fra {when}",
+    "restoreConfirm": "Gendan værkstedet, som det var den {when}? Alt, der er gjort der siden, går tabt.",
+    "reset": "Start forfra",
+    "resetIntro": "Tømmer værkstedet: softwaren, filerne efterladt der og de gemte kopier. Dine filer i Bragnan berøres ikke.",
+    "resetConfirm": "Tøm værkstedet? Alt i det slettes permanent, inklusive gemte kopier.",
+    "resetDo": "Tøm værkstedet",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-servere",
     "intro": "Forbind værktøjer fra andre apps, der taler Model Context Protocol. Din assistent kan bruge dem som sine egne, under de samme tilladelser.",
@@ -7003,6 +7060,7 @@
       "vault": "Boks og kort",
       "github": "GitHub",
       "code": "Kode",
+      "workshop": "Værksted",
       "apps": "Skrive apps",
       "general": "Generelt",
       "installed": "Installerede apps"
@@ -7097,7 +7155,12 @@
       "api_write": "Ændr noget via et API",
       "api_connect": "Foreslå et API at tilslutte",
       "api_update": "Ændr et tilsluttet API",
-      "api_remove": "Fjern et tilsluttet API"
+      "api_remove": "Fjern et tilsluttet API",
+      "workshop_files": "Værkstedets filer",
+      "workshop_install": "Installer software i værkstedet",
+      "workshop_manage": "Administrer værkstedet",
+      "workshop_run": "Arbejd i værkstedet",
+      "workshop_run_online": "Arbejd i værkstedet med internetadgang"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -7189,7 +7252,12 @@
       "api_write": "Opretter, ændrer eller sletter noget i en tjeneste, du har tilsluttet.",
       "api_connect": "Forbereder forbindelsen til en ny tjeneste, så du kan godkende.",
       "api_update": "Omdøber en forbindelse, slår den til eller fra, eller foreslår en anden adresse til den.",
-      "api_remove": "Glemmer en tjeneste, du har tilsluttet."
+      "api_remove": "Glemmer en tjeneste, du har tilsluttet.",
+      "workshop_files": "Kopierer filer mellem dine Filer og dit værksted.",
+      "workshop_install": "Installerer software i dit værksted, hvor det bliver.",
+      "workshop_manage": "Viser, hvad der er installeret i dit værksted, afinstallerer, gemmer det eller sætter det tilbage.",
+      "workshop_run": "Kører kommandoer i dit værksted med den installerede software, offline.",
+      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til 30 dage. Du godkender hver adresse, før den oprettes.",
@@ -7281,7 +7349,12 @@
       "api_write": "Opretter, ændrer eller sletter noget i en tjeneste, du har tilsluttet. Det afvises, indtil du slår “Lad den ændre ting” til for den tjeneste. Den spørger dig først, medmindre du beslutter andet her; sletning spørger dig hver gang. Det, der slettes der, kan være væk for altid. Din boks tilføjer nøglen selv: assistenten ser den aldrig.",
       "api_connect": "Noterer adressen på en tjeneste og hvordan du logger ind på den, og overlader derefter beslutningen til dig i Mine Bragnan, API'er. Intet kontaktes og ingen nøgle bruges, før du godkender. Du vælger nøglen selv; assistenten spørger aldrig efter den i samtalen.",
       "api_update": "Omdøber en forbindelse, slår den fra eller til igen, eller noterer hvad tjenesten kan gøre. En anden adresse, en anden måde at logge ind på eller retten til at ændre ting er kun et forslag: det venter på dig i Mine Bragnan, API'er.",
-      "api_remove": "Fjerner forbindelsen til en tjeneste, efter at have spurgt dig. Nøglen bliver i din boks, og intet slettes på selve tjenesten."
+      "api_remove": "Fjerner forbindelsen til en tjeneste, efter at have spurgt dig. Nøglen bliver i din boks, og intet slettes på selve tjenesten.",
+      "workshop_files": "Kopierer en af dine filer ind i dit værksted, så softwaren der kan arbejde på den, gemmer et resultat fra værkstedet i dine Filer, eller viser, hvad der er i værkstedet. Dine Filer åbnes aldrig for værkstedet som helhed: hver fil kopieres efter navn, op til 512 MB. Den spørger dig ikke først.",
+      "workshop_install": "Installerer værktøjer og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i dit værksted, hvor de bliver til næste gang. Den spørger dig først med de præcise navne: alle kan udgive en pakke på disse steder. Intet installeres på serveren selv, intet kører som dens administrator, og installationen når kun disse steder. Værkstedet gemmes før, så du kan gå tilbage.",
+      "workshop_manage": "Viser, hvad der er installeret i dit værksted og den plads, det tager, afinstallerer software og gemmer værkstedet (de seneste tre bevares) uden at spørge. At sætte det tilbage, som det var, spørger dig først: hvad der er gjort der siden, går tabt. At tømme det spørger dig hver gang: alt i det slettes for altid, inklusive dets gemte kopier.",
+      "workshop_run": "Kører kommandoer i dit værksted: et rum, der bliver fra en anmodning til den næste, med den installerede software. Det har intet internet, ingen adgang til dine filer undtagen dem, der er kopieret ind, og ingen til serveren eller din boks. Intet fortsætter med at køre, når en kommando slutter. Den spørger dig ikke først, da intet, den gør, kan forlade værkstedet.",
+      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet, men kun de websteder, administratoren tillader: for eksempel for at downloade et projekt eller en fil. Den spørger dig først, da det, der er i værkstedet, derefter kunne forlade det."
     }
   },
   "notFound": {

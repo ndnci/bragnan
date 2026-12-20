@@ -37,6 +37,7 @@ pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
 pub mod virtual_cards;
+pub mod workshop;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -430,6 +431,20 @@ impl Registry {
         for t in access.into_iter().flat_map(browser::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "browser tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the workshop's tools, when the sandbox is set up (ADR-0090). Whether they are offered is
+    /// the instance's choice (ADR-0045), initially the client's.
+    pub fn with_workshop(mut self, access: Option<workshop::WorkshopAccess>) -> Self {
+        if let Some(a) = &access {
+            self.sandbox_initial.workshop = a.client.workshop();
+        }
+        for t in access.into_iter().flat_map(workshop::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "workshop tool rejected");
             }
         }
         self

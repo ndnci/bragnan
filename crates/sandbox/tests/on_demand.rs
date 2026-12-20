@@ -73,4 +73,19 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
     assert_eq!(last.state, ImageState::Failed, "{last:?}");
     assert!(last.error.is_some_and(|e| !e.is_empty()));
     assert!(!c.health().await.unwrap().builds);
+
+    // Loaded by hand on a server the registry does not answer: it is there, and it works.
+    copy_of_runtime(&docker, &format!("bragnan-test-missing-{tag}"), "none").await;
+    let mut last = c.want_build_image(true).await.unwrap();
+    for _ in 0..120 {
+        if last.state != ImageState::Downloading {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+        last = c.health().await.unwrap().build_image.unwrap();
+    }
+    assert_eq!(last.state, ImageState::Ready, "{last:?}");
+    assert!(c.health().await.unwrap().builds);
+    let s = c.want_build_image(false).await.unwrap();
+    assert_eq!(s.state, ImageState::Absent, "{s:?}");
 }

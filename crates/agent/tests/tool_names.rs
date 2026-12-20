@@ -57,6 +57,14 @@ fn every_tool() -> Registry {
             dns_json_url: String::new(),
         })
         .with_sandbox(Some(sandbox.clone()))
+        .with_workshop(Some(bragnan_agent::tools::workshop::WorkshopAccess {
+            client: sandbox.clone(),
+            stores: stores.clone(),
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+        }))
         .with_browser(Some(BrowserAccess {
             client: sandbox.clone(),
             stores,

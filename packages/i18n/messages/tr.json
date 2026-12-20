@@ -244,6 +244,7 @@
       "models": "Modeller",
       "permissions": "İzinler",
       "budgets": "Kullanım ve bütçeler",
+      "workshop": "Atölye",
       "memory": "Bellek araması",
       "storage": "Depolama",
       "notifications": "Bildirimler",
@@ -843,6 +844,14 @@
         "downloading": "Derleme imajı indiriliyor (yaklaşık 1,2 GB)…",
         "ready": "Derleme imajı sunucuda.",
         "failed": "Derleme imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
+      },
+      "workshop": {
+        "label": "Atölye",
+        "hint": "Her kişi, asistanının yazılım yüklediği ve sakladığı bir alan alır: araçlar, kütüphaneler, projeler. Sandbox, görüntüsünü (yaklaşık 300 MB) indirir; sunucu aksini söylemediği sürece her atölye en fazla 4 GB tutar. Kapalıyken görüntü kaldırılır ve kişilerin yükledikleri kalır, tekrar açıldığında kullanılmak üzere.",
+        "missing": "Sandbox atölye sunmuyor: gVisor gerekiyor ve sunucuda BRAGNAN_SANDBOX_WORKSHOP_IMAGE ayarı olmalı.",
+        "downloading": "Atölyenin görüntüsü indiriliyor (yaklaşık 300 MB)…",
+        "ready": "Atölyenin görüntüsü sunucuda hazır.",
+        "failed": "Atölyenin görüntüsü indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
       "sites": {
         "title": "Programların erişebileceği siteler",
@@ -1461,7 +1470,8 @@
       "person": "Kartı aç",
       "file": "Dosyayı aç",
       "app": "Uygulamayı aç",
-      "api": "API'leri açın"
+      "api": "API'leri açın",
+      "workshop": "Atölyeyi aç"
     },
     "created": {
       "title": "Oluşturulanlar",
@@ -5101,6 +5111,53 @@
       "zendesk": "Biletler, kullanıcılar ve makaleler."
     }
   },
+  "workshop": {
+    "title": "Atölye",
+    "intro": "Asistanınızın yazılımları yüklediği ve bir sonraki sefere kadar sakladığı bir alan: araçlar, kütüphaneler, tüm projeler. Bir program gerektiren bir şey isteyin, o da sizin onayınızla buraya yükler.",
+    "unused": "Burada henüz bir şey yok. Örneğin, şunu isteyin: “ffmpeg'i yükleyin ve bu videoyu MP3'e dönüştürün.”",
+    "apart": "Atölyeniz bu sunucudan, dosyalarınızdan ve kasanızdan ayrıdır. İçindekiler Bragnan yedeklerinin bir parçası değildir: yüklenenlerin listesi yedeklenir, böylece tekrar yüklenebilir.",
+    "off": "Atölye burada kapalı. Bir yönetici açabilir.",
+    "offAdmin": "Atölye kapalı. Açıldığında buradaki herkes kendi atölyesini alır; bu sunucunun kendisine hiçbir şey yüklenmez.",
+    "turnOn": "Kod sandbox ayarlarını aç",
+    "measuring": "Kapladığı alan ölçülüyor…",
+    "space": "{used} kullanıldı / {limit}",
+    "failed": "Son işlem çalışmadı",
+    "working": {
+      "uninstall": "Kaldırılıyor…",
+      "snapshot": "Atölye kaydediliyor…",
+      "restore": "Atölye eski haline getiriliyor…",
+      "reinstall": "Her şey yeniden yükleniyor: bu birkaç dakika sürebilir…",
+      "reset": "Atölye boşaltılıyor…"
+    },
+    "installed": "Yüklendi",
+    "installedIntro": "Asistanınızın isteğiniz üzerine yükledikleri, en yenisi en üstte.",
+    "nothing": "Hiçbir yazılım yüklenmemiş.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programlar)"
+    },
+    "uninstall": "{name} kaldırın",
+    "uninstallConfirm": "{name} kaldırılsın mı? Atölyedeki diğer yazılımlar buna ihtiyaç duyabilir.",
+    "lost": "Yazılım artık burada değil",
+    "lostHow": "Bu liste Bragnan yedeğinden geliyor, ancak atölyenin kendisi boş: başka bir sunucudaydı veya kayboldu.",
+    "reinstall": "Her şeyi yeniden yükleyin",
+    "snapshots": "Kaydedilmiş kopyalar",
+    "snapshotsIntro": "Atölye her yüklemeden önce ve istediğinizde kaydedilir. En son üç kopya saklanır.",
+    "save": "Şimdi kaydedin",
+    "noSnapshot": "Henüz kaydedilmiş kopya yok.",
+    "before": "{names} yüklenmeden önce",
+    "asked": "İstek üzerine kaydedildi",
+    "packages": "{count, plural, =0 {hiçbir şey yüklenmemiş} one {# yazılım} other {# yazılım}}",
+    "restore": "Geri yükleyin",
+    "restoreOf": "{when} tarihli kopyayı geri yükleyin",
+    "restoreConfirm": "Atölye {when} tarihindeki haline geri yüklensin mi? O zamandan beri yapılan her şey kaybolur.",
+    "reset": "Sıfırlayın",
+    "resetIntro": "Atölyeyi boşaltır: yazılımlar, orada bırakılan dosyalar ve kaydedilmiş kopyalar. Bragnan'daki Dosyalarınız etkilenmez.",
+    "resetConfirm": "Atölye boşaltılsın mı? İçindeki her şey, kaydedilmiş kopyalar dahil, kalıcı olarak silinir.",
+    "resetDo": "Atölyeyi boşaltın",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP sunucuları",
     "intro": "Model Bağlam Protokolü'nü konuşan diğer uygulamalardan araçlar bağlayın. Asistanınız bunları kendi araçları gibi, aynı izinler altında kullanabilir.",
@@ -7003,6 +7060,7 @@
       "vault": "Kasa ve kartlar",
       "github": "GitHub",
       "code": "Kod",
+      "workshop": "Atölye",
       "apps": "Uygulama yazma",
       "general": "Genel",
       "installed": "Yüklü uygulamalar"
@@ -7097,7 +7155,12 @@
       "api_write": "Bir API aracılığıyla bir şeyi değiştirin",
       "api_connect": "Bağlanmak için bir API önerin",
       "api_update": "Bağlı bir API'yi değiştirin",
-      "api_remove": "Bağlı bir API'yi kaldırın"
+      "api_remove": "Bağlı bir API'yi kaldırın",
+      "workshop_files": "Atölye dosyaları",
+      "workshop_install": "Atölyeye yazılım yükle",
+      "workshop_manage": "Atölyeyi yönet",
+      "workshop_run": "Atölyede çalış",
+      "workshop_run_online": "İnternet erişimiyle atölyede çalış"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -7189,7 +7252,12 @@
       "api_write": "Bağladığınız bir hizmette bir şey oluşturur, değiştirir veya siler.",
       "api_connect": "Onaylamanız için yeni bir hizmetle bağlantıyı hazırlar.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, açar veya kapatır veya ona başka bir adres önerir.",
-      "api_remove": "Bağladığınız bir hizmeti unutur."
+      "api_remove": "Bağladığınız bir hizmeti unutur.",
+      "workshop_files": "Dosyalarınız ile atölyeniz arasında dosya kopyalar.",
+      "workshop_install": "Atölyenize yazılım yükler ve orada kalır.",
+      "workshop_manage": "Atölyenizde nelerin yüklü olduğunu gösterir, kaldırır, kaydeder veya geri yükler.",
+      "workshop_run": "Atölyenizde, yüklü yazılımla, çevrimdışı olarak komutları çalıştırır.",
+      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten 30 güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -7281,7 +7349,12 @@
       "api_write": "Bağladığınız bir hizmette bir şey oluşturur, değiştirir veya siler. O hizmet için 'Şeyleri değiştirmesine izin ver' seçeneğini açmadığınız sürece reddedilir. Önce size sorar, burada aksine karar vermediyseniz; silme her seferinde size sorar. Orada silinen şey sonsuza kadar gitmiş olabilir. Kasanız anahtarı kendisi ekler: asistan onu hiç görmez.",
       "api_connect": "Bir hizmetin adresini ve ona nasıl giriş yapılacağını yazar, ardından kararı size bırakır: My Bragnan, API'ler. Onaylamadan önce hiçbir şeyle iletişim kurulmaz ve hiçbir anahtar kullanılmaz. Anahtarı kendiniz seçersiniz; asistan bunu konuşmada hiç sormaz.",
       "api_update": "Bir bağlantıyı yeniden adlandırır, kapatır veya yeniden açar veya hizmetin ne yapabileceğini not eder. Başka bir adres, başka bir giriş yöntemi veya şeyleri değiştirme yetkisi yalnızca bir öneridir: sizi My Bragnan, API'ler'de bekler.",
-      "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez."
+      "api_remove": "Size sorduktan sonra bir hizmetle bağlantıyı kaldırır. Anahtar kasanızda kalır ve hizmetin kendisinde hiçbir şey silinmez.",
+      "workshop_files": "Dosyalarınızdan birini atölyenize kopyalar, böylece oradaki yazılım üzerinde çalışabilir; atölyeden bir sonucu Dosyalarınıza kaydeder veya atölyedekileri listeler. Dosyalarınız bir bütün olarak atölyeye açılmaz: her dosya adıyla, en fazla 512 MB olacak şekilde kopyalanır. Önceden sormaz.",
+      "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
+      "workshop_manage": "Atölyenizde nelerin yüklü olduğunu ve kapladığı alanı gösterir, yazılımı kaldırır ve atölyeyi (son üçü saklanır) sormadan kaydeder. Eski haline döndürmek önce sizi sorar: o zamandan beri yapılanlar kaybolur. Boşaltmak her seferinde sorar: içindeki her şey kalıcı olarak silinir, kaydedilmiş kopyaları da dahil.",
+      "workshop_run": "Atölyenizde komutları çalıştırır: bir istekten diğerine kalan, yüklü yazılımın bulunduğu bir alan. İnterneti yoktur, kopyalananlar dışında dosyalarınıza erişimi yoktur ve sunucuya veya kasanıza erişimi yoktur. Bir komut sona erdiğinde hiçbir şey çalışmaya devam etmez. Önceden sormaz, çünkü yaptığı hiçbir şey atölyeden çıkamaz.",
+      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır, ancak yalnızca yöneticinin izin verdiği sitelere: örneğin bir proje veya dosya indirmek için. Önce sizi sorar, çünkü atölyedekiler daha sonra dışarı çıkabilir."
     }
   },
   "notFound": {

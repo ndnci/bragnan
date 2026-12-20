@@ -36,6 +36,7 @@ import {
   IconScale,
   IconSearch,
   IconSparkles,
+  IconTool,
   IconUser,
   IconUsers,
   IconWorld,
@@ -84,6 +85,7 @@ const ACTIONS: Record<ToolGroup | "installed" | "helper", Icon> = {
   github: IconBrandGithub,
   apps: IconApps,
   apis: IconApi,
+  workshop: IconTool,
   installed: IconPuzzle,
   helper: IconUsers,
 };

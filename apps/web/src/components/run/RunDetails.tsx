@@ -187,7 +187,7 @@ function routingText(
 }
 
 /** Kinds a step can link to (see `openSubject`). */
-const OPENABLE = new Set(["task", "automation", "person", "file", "app", "api"]);
+const OPENABLE = new Set(["task", "automation", "person", "file", "app", "api", "workshop"]);
 
 /** Each action in order, with what came out of it and a way to open what it made. */
 function StepList({

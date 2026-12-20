@@ -7195,6 +7195,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workshop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkshop"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workshop/space": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The space the workshop takes now, and its snapshots. Measured each time: a second or two. */
+        get: operations["getWorkshopSpace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workshop/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks for something to be done to the workshop. The answer comes at once: `working` says when it
+         *     is finished.
+         */
+        post: operations["workOnWorkshop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces": {
         parameters: {
             query?: never;
@@ -13140,7 +13193,7 @@ export interface components {
             created: boolean;
             title: string;
         };
-        /** @description Where the sandbox's app build image stands. */
+        /** @description Where an image of the sandbox pulled on demand stands. */
         SandboxBuildImage: {
             /** @description Why the last download or removal failed, as the container engine said. */
             error?: string | null;
@@ -13158,11 +13211,14 @@ export interface components {
             isolation: string;
             /** @description Runs can be given network: the controller allows some hosts. */
             network: boolean;
+            /** @description The package registries installations in workshops reach. */
+            registries: string[];
             /**
              * @description The sites runs with network may reach, as the controller allows them
              *     (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow.
              */
             sites: string[];
+            workshop_image?: components["schemas"]["SandboxBuildImage"] | null;
         };
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
@@ -13175,6 +13231,11 @@ export interface components {
             browser: boolean;
             /** @description Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs). */
             internet: boolean;
+            /**
+             * @description Each person has a workshop, where their assistant installs software that stays. Commands
+             *     there reach the sites only when `internet` is on too.
+             */
+            workshop?: boolean;
         };
         /**
          * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
@@ -14456,6 +14517,86 @@ export interface components {
         WhatsAppInfo: {
             /** @description The business number (digits), when the administrator gave it. */
             number?: string | null;
+        };
+        /** @description The person's workshop, as Bragnan knows it. */
+        Workshop: {
+            /** @description An administrator turned the workshop on (Administration, Assistant). */
+            available: boolean;
+            /** Format: date-time */
+            created_at?: string | null;
+            /** @description Why the last thing asked from here failed. */
+            error?: string | null;
+            /** @description It was used at least once. */
+            exists: boolean;
+            /** @description What is installed, latest first. */
+            packages: components["schemas"]["WorkshopPackage"][];
+            /**
+             * @description What is being done at the person's request: `uninstall`, `snapshot`, `restore`, `reinstall`
+             *     or `reset`.
+             */
+            working?: string | null;
+        };
+        WorkshopPackage: {
+            /** Format: date-time */
+            installed_at: string;
+            name: string;
+            /**
+             * Format: uuid
+             * @description The request that installed it.
+             */
+            run_id?: string | null;
+            source: components["schemas"]["WorkshopSource"];
+            /** @description As it was asked for, its version included. */
+            spec: string;
+        };
+        /** @description A snapshot of the home. */
+        WorkshopSnapshot: {
+            /** @description What was about to be installed; empty when the person asked for it. */
+            before: string[];
+            /** Format: int64 */
+            bytes: number;
+            /** Format: date-time */
+            created_at?: string | null;
+            name: string;
+            /** @description How many packages were installed then. */
+            packages: number;
+        };
+        /**
+         * @description Where software comes from.
+         * @enum {string}
+         */
+        WorkshopSource: "python" | "node" | "system";
+        /** @description What the home holds, measured now. */
+        WorkshopSpace: {
+            /**
+             * Format: int64
+             * @description The home may not hold more.
+             */
+            limit_bytes: number;
+            /** @description Newest first; they are kept beside the home and do not count in what it holds. */
+            snapshots: components["schemas"]["WorkshopSnapshot"][];
+            /** Format: int64 */
+            used_bytes: number;
+        };
+        /** @description What the person may ask from the screen. */
+        WorkshopWork: {
+            /** @enum {string} */
+            action: "uninstall";
+            name: string;
+            source: components["schemas"]["WorkshopSource"];
+        } | {
+            /** @enum {string} */
+            action: "snapshot";
+        } | {
+            /** @enum {string} */
+            action: "restore";
+            snapshot: string;
+        } | {
+            /** @enum {string} */
+            action: "reinstall";
+        } | {
+            /** @enum {string} */
+            action: "reset";
         };
         WorkspaceDto: {
             /**
@@ -32562,6 +32703,99 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWorkshop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workshop"];
+                };
+            };
+        };
+    };
+    getWorkshopSpace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkshopSpace"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    workOnWorkshop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkshopWork"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workshop"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

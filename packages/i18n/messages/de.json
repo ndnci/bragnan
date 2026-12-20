@@ -244,6 +244,7 @@
       "models": "Modelle",
       "permissions": "Berechtigungen",
       "budgets": "Nutzung & Budgets",
+      "workshop": "Werkstatt",
       "memory": "Gedächtnissuche",
       "storage": "Speicher",
       "notifications": "Benachrichtigungen",
@@ -843,6 +844,14 @@
         "downloading": "Das Build-Image wird heruntergeladen (etwa 1,2 GB) …",
         "ready": "Das Build-Image ist auf dem Server.",
         "failed": "Das Build-Image konnte nicht heruntergeladen werden: {error}. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen."
+      },
+      "workshop": {
+        "label": "Werkstatt",
+        "hint": "Jede Person bekommt einen Bereich, in dem ihr Assistent Software installiert und aufbewahrt: Werkzeuge, Bibliotheken, Projekte. Die Sandbox lädt ihr Image herunter (ca. 300 MB); jede Werkstatt fasst bis zu 4 GB, es sei denn, der Server gibt etwas anderes vor. Im ausgeschalteten Zustand wird das Image entfernt, aber die installierten Programme bleiben erhalten, falls die Werkstatt wieder eingeschaltet wird.",
+        "missing": "Die Sandbox bietet keine Werkstatt: sie benötigt gVisor und BRAGNAN_SANDBOX_WORKSHOP_IMAGE auf dem Server.",
+        "downloading": "Das Image der Werkstatt wird heruntergeladen (ca. 300 MB)…",
+        "ready": "Das Image der Werkstatt befindet sich auf dem Server.",
+        "failed": "Das Image der Werkstatt konnte nicht heruntergeladen werden: {error}. Schalte die Option aus und wieder ein, um es erneut zu versuchen."
       },
       "sites": {
         "title": "Erreichbare Websites für Programme",
@@ -1461,7 +1470,8 @@
       "person": "Karte öffnen",
       "file": "Datei öffnen",
       "app": "App öffnen",
-      "api": "APIs öffnen"
+      "api": "APIs öffnen",
+      "workshop": "Werkstatt öffnen"
     },
     "created": {
       "title": "Was erstellt wurde",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, Benutzer und Artikel."
     }
   },
+  "workshop": {
+    "title": "Werkstatt",
+    "intro": "Ein Bereich, in dem dein Assistent Software installiert und für das nächste Mal aufbewahrt: Werkzeuge, Bibliotheken, ganze Projekte. Bitte um etwas, das ein Programm erfordert, und es wird hier mit deiner Zustimmung installiert.",
+    "unused": "Noch nichts hier. Frage zum Beispiel: „Installiere ffmpeg und wandle dieses Video in eine MP3-Datei um.“",
+    "apart": "Deine Werkstatt ist getrennt von diesem Server, deinen Dateien und deinem Tresor. Was darin ist, ist nicht Teil der Backups von Bragnan: Die Liste der installierten Programme ist es, damit sie erneut installiert werden können.",
+    "off": "Die Werkstatt ist hier ausgeschaltet. Ein Administrator kann sie einschalten.",
+    "offAdmin": "Die Werkstatt ist ausgeschaltet. Wenn eingeschaltet, erhält jede Person hier ihre eigene; auf diesem Server selbst wird nichts installiert.",
+    "turnOn": "Code-Sandbox-Einstellungen öffnen",
+    "measuring": "Der benötigte Speicherplatz wird gemessen…",
+    "space": "{used} von {limit} genutzt",
+    "failed": "Die letzte Aktion war nicht erfolgreich",
+    "working": {
+      "uninstall": "Deinstallieren…",
+      "snapshot": "Werkstatt wird gespeichert…",
+      "restore": "Werkstatt wird wiederhergestellt…",
+      "reinstall": "Alles wird erneut installiert: Dies kann mehrere Minuten dauern…",
+      "reset": "Werkstatt wird geleert…"
+    },
+    "installed": "Installiert",
+    "installedIntro": "Was dein Assistent auf deine Anfrage hin installiert hat, die neuesten zuerst.",
+    "nothing": "Keine Software installiert.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (Programme)"
+    },
+    "uninstall": "{name} deinstallieren",
+    "uninstallConfirm": "{name} deinstallieren? Andere Software in der Werkstatt könnte es benötigen.",
+    "lost": "Die Software ist nicht mehr vorhanden",
+    "lostHow": "Diese Liste stammt aus dem Backup von Bragnan, aber die Werkstatt selbst ist leer: Sie befand sich auf einem anderen Server oder wurde verloren.",
+    "reinstall": "Alles erneut installieren",
+    "snapshots": "Gespeicherte Kopien",
+    "snapshotsIntro": "Die Werkstatt wird vor jeder Installation und auf Anfrage gespeichert. Die letzten drei werden aufbewahrt.",
+    "save": "Jetzt speichern",
+    "noSnapshot": "Noch keine gespeicherte Kopie.",
+    "before": "Vor der Installation von {names}",
+    "asked": "Auf Anfrage gespeichert",
+    "packages": "{count, plural, =0 {nichts installiert} one {# Programm} other {# Programme}}",
+    "restore": "Wiederherstellen",
+    "restoreOf": "Kopie von {when} wiederherstellen",
+    "restoreConfirm": "Die Werkstatt so wiederherstellen, wie sie am {when} war? Alle seitdem vorgenommenen Änderungen gehen verloren.",
+    "reset": "Zurücksetzen",
+    "resetIntro": "Leert die Werkstatt: die Software, die dort hinterlassenen Dateien und die gespeicherten Kopien. Deine Dateien in Bragnan bleiben unberührt.",
+    "resetConfirm": "Die Werkstatt leeren? Alles darin wird endgültig gelöscht, einschließlich der gespeicherten Kopien.",
+    "resetDo": "Werkstatt leeren",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-Server",
     "intro": "Verbinde Werkzeuge anderer Apps, die das Model Context Protocol sprechen. Dein Assistent nutzt sie wie seine eigenen, mit denselben Berechtigungen.",
@@ -7003,6 +7060,7 @@
       "vault": "Tresor und Karten",
       "github": "GitHub",
       "code": "Code",
+      "workshop": "Werkstatt",
       "apps": "Apps schreiben",
       "general": "Allgemein",
       "installed": "Installierte Apps"
@@ -7097,7 +7155,12 @@
       "api_write": "Über eine API etwas ändern",
       "api_connect": "API zum Verbinden vorschlagen",
       "api_update": "Verbundene API ändern",
-      "api_remove": "Verbundene API entfernen"
+      "api_remove": "Verbundene API entfernen",
+      "workshop_files": "Dateien der Werkstatt",
+      "workshop_install": "Software in der Werkstatt installieren",
+      "workshop_manage": "Werkstatt verwalten",
+      "workshop_run": "In der Werkstatt arbeiten",
+      "workshop_run_online": "In der Werkstatt mit Internetzugang arbeiten"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -7189,7 +7252,12 @@
       "api_write": "Erstellt, ändert oder löscht etwas in einem von dir verbundenen Dienst.",
       "api_connect": "Bereitet die Verbindung mit einem neuen Dienst vor, damit du sie freigeben kannst.",
       "api_update": "Benennt eine Verbindung um, schaltet sie ein oder aus oder schlägt eine andere Adresse vor.",
-      "api_remove": "Vergisst einen von dir verbundenen Dienst."
+      "api_remove": "Vergisst einen von dir verbundenen Dienst.",
+      "workshop_files": "Kopiert Dateien zwischen deinen Dateien und deiner Werkstatt.",
+      "workshop_install": "Installiert Software in deiner Werkstatt, wo sie dauerhaft bleibt.",
+      "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist, deinstalliert, speichert oder stellt es wieder her.",
+      "workshop_run": "Führt Befehle in deiner Werkstatt aus, mit der dort installierten Software, offline.",
+      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu 30 Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -7281,7 +7349,12 @@
       "api_write": "Erstellt, ändert oder löscht etwas in einem von dir verbundenen Dienst. Es wird abgelehnt, bis du „Änderungen zulassen“ für diesen Dienst aktivierst. Es fragt dich zuerst, es sei denn, du entscheidest hier anders; Löschen fragt dich jedes Mal. Was dort gelöscht wird, kann für immer verschwunden sein. Dein Tresor fügt den Schlüssel selbst hinzu: Der Assistent sieht ihn nie.",
       "api_connect": "Schreibt die Adresse eines Dienstes und die Anmeldemethode auf und überlässt die Entscheidung dir in „Mein Bragnan, APIs“. Es wird nichts kontaktiert und kein Schlüssel verwendet, bevor du zustimmst. Du wählst den Schlüssel selbst; der Assistent fragt nie danach im Gespräch.",
       "api_update": "Benennt eine Verbindung um, schaltet sie aus oder wieder ein oder notiert, was der Dienst tun kann. Eine andere Adresse, eine andere Anmeldemethode oder das Recht, Dinge zu ändern, ist nur ein Vorschlag: Es wartet auf dich in „Mein Bragnan, APIs“.",
-      "api_remove": "Entfernt die Verbindung zu einem Dienst, nachdem du gefragt wurdest. Der Schlüssel bleibt in deinem Tresor, und beim Dienst selbst wird nichts gelöscht."
+      "api_remove": "Entfernt die Verbindung zu einem Dienst, nachdem du gefragt wurdest. Der Schlüssel bleibt in deinem Tresor, und beim Dienst selbst wird nichts gelöscht.",
+      "workshop_files": "Kopiert eine deiner Dateien in deine Werkstatt, damit die dortige Software daran arbeiten kann, speichert ein Ergebnis aus der Werkstatt in deinen Dateien oder listet auf, was sich in der Werkstatt befindet. Deine Dateien werden der Werkstatt nie als Ganzes geöffnet: Jede Datei wird namentlich kopiert, bis zu 512 MB. Es fragt nicht vorher.",
+      "workshop_install": "Installiert Werkzeuge und Bibliotheken von PyPI (Python), npm (Node.js) oder conda-forge (Programme wie ffmpeg oder pandoc) in deiner Werkstatt, wo sie für das nächste Mal bleiben. Es fragt dich vorher mit den genauen Namen: Jeder kann an diesen Orten ein Paket veröffentlichen. Nichts wird auf dem Server selbst installiert, nichts läuft als dessen Administrator, und die Installation erreicht nur diese Orte. Die Werkstatt wird vorher gespeichert, sodass du zurückgehen kannst.",
+      "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist und wie viel Platz es belegt, deinstalliert Software und speichert die Werkstatt (die letzten drei werden behalten) ohne Nachfrage. Das Wiederherstellen des ursprünglichen Zustands fragt vorher: Was seitdem dort gemacht wurde, geht verloren. Das Leeren fragt jedes Mal: Alles darin wird endgültig gelöscht, einschließlich der gespeicherten Kopien.",
+      "workshop_run": "Führt Befehle in deiner Werkstatt aus: einem Bereich, der von einer Anfrage zur nächsten bestehen bleibt, mit der dort installierten Software. Er hat kein Internet, keinen Zugriff auf deine Dateien außer den hineinkopierten und keinen auf den Server oder deinen Tresor. Nichts läuft weiter, sobald ein Befehl endet. Es fragt nicht vorher, da nichts, was es tut, die Werkstatt verlassen kann.",
+      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können, aber nur die vom Administrator erlaubten Seiten: um beispielsweise ein Projekt oder eine Datei herunterzuladen. Es fragt vorher, da das, was in der Werkstatt ist, sie dann verlassen könnte."
     }
   },
   "notFound": {

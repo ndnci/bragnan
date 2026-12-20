@@ -49,6 +49,7 @@ import { ImportSettings } from "./ImportSettings";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
+import { WorkshopSettings } from "./WorkshopSettings";
 import {
   ChatAppsSettings,
   NetworkSettings,
@@ -81,6 +82,7 @@ export const sections: Record<string, React.ComponentType> = {
   chats: ChatsSettings,
   connections: ConnectionsSettings,
   apis: ApisSettings,
+  workshop: WorkshopSettings,
   mcp: McpSettings,
   import: ImportSettings,
   people: PeopleSettings,

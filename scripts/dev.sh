@@ -144,6 +144,7 @@ $CARGO build -p bragnan-api
 $CARGO build -p bragnan-worker
 
 # In the dev VM, the code sandbox runs too, under gVisor, unless DEV_SANDBOX=0 or .env names one.
+# DEV_WORKSHOP=1 also builds the workshop's image (ADR-0090), to turn on in Administration.
 if [ "$IN_VM" = 1 ] && [ "${DEV_SANDBOX:-1}" = 1 ] && [ -z "${BRAGNAN_SANDBOX_URL:-}" ]; then
   step "The code sandbox (gVisor)"
   if ! grep -q runsc <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"; then
@@ -154,6 +155,12 @@ if [ "$IN_VM" = 1 ] && [ "${DEV_SANDBOX:-1}" = 1 ] && [ -z "${BRAGNAN_SANDBOX_UR
     (umask 077 && rand_secret 32 >"$RUN_DIR/sandbox.token")
     export BRAGNAN_SANDBOX_URL=http://127.0.0.1:8095 BRAGNAN_SANDBOX_TOKEN_FILE="$RUN_DIR/sandbox.token"
     export BRAGNAN_SANDBOX_IMAGE=bragnan-sandbox-runtime:dev BRAGNAN_SANDBOX_RUNTIME=runsc
+    if [ "${DEV_WORKSHOP:-0}" = 1 ]; then
+      c_info "building the workshop's image"
+      docker build -q -f deploy/docker/sandbox-workshop.Dockerfile -t bragnan-sandbox-workshop:dev . >/dev/null
+      # The controller is not in a container here, so its proxy listens on the VM, which is disposable.
+      export BRAGNAN_SANDBOX_WORKSHOP_IMAGE=bragnan-sandbox-workshop:dev BRAGNAN_SANDBOX_PROXY_ON_HOST=true
+    fi
     # shellcheck disable=SC2086
     $CARGO build -p bragnan-sandbox
     # shellcheck disable=SC2086
