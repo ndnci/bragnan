@@ -87,5 +87,13 @@
   },
   "vault": {
     "card": "Carta per la spesa"
+  },
+  "skills": {
+    "project": "Quando chiedo a che punto è un progetto",
+    "projectBefore": "1. Leggi ciò che è stato ricordato del progetto.\n2. Elenca i suoi compiti aperti.\n3. Di' cosa è stato fatto, cosa c'è dopo e cosa è bloccato, al massimo in cinque righe.",
+    "projectSteps": "1. Leggi ciò che è stato ricordato del progetto.\n2. Elenca le sue attività aperte, prima quelle in ritardo.\n3. Di' cosa è stato fatto, cosa c'è dopo e cosa è bloccato, al massimo in cinque righe.",
+    "projectReason": "I compiti in ritardo sono arrivati per ultimi, e li hai chiesti due volte.",
+    "week": "Quando chiedo cosa è in scadenza questa settimana",
+    "weekSteps": "1. Elenca le attività in scadenza nei prossimi sette giorni.\n2. Raggruppale per giorno e metti in cima quelle in ritardo.\n3. Proponi un'attività con cui iniziare."
   }
 }

@@ -3104,7 +3104,9 @@
       "automation": "Automação",
       "system": "Sistema",
       "channel": "Aplicação de chat",
-      "mcp": "Outra aplicação (MCP)"
+      "mcp": "Outra aplicação (MCP)",
+      "import": "Importar",
+      "learning": "A aprender com uma solicitação"
     },
     "steps": "{count, plural, one {# etapa} other {# etapas}}",
     "helpers": "{count, plural, one {# ajudante} other {# ajudantes}}",
@@ -4475,14 +4477,14 @@
     "import": "Importar um ficheiro",
     "imported": "{name} importado: reveja-o antes que Bragnan possa usá-lo.",
     "reviewTitle": "A aguardar a sua revisão",
-    "reviewIntro": "Bragnan pode usá-los apenas após os aprovar.",
+    "reviewIntro": "Bragnan pode usar uma nova competência, ou alterar uma que já tenha, somente após a sua aprovação.",
     "status": {
       "review": "Rever",
       "disabled": "Desativado"
     },
     "source": {
       "user": "Escrito por si",
-      "agent": "Proposto por Bragnan",
+      "agent": "Escrito por Bragnan",
       "import": "Importado",
       "bragnan": "Vem com o Bragnan",
       "catalog": "Do catálogo"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Quais competências mostrar",
       "mine": "As minhas competências",
+      "learned": "Aprendidas",
       "catalog": "Catálogo"
     },
     "search": "Pesquisar as suas competências",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Plano de treino",
         "description": "Cria um plano que se adapta ao seu nível, ao seu equipamento e à sua semana."
+      }
+    },
+    "learning": {
+      "title": "O que Bragnan aprende",
+      "intro": "Após uma solicitação difícil, Bragnan analisa o que funcionou e guarda-o como uma competência, para que a próxima seja mais rápida. Quando uma competência o levou ao erro, ele corrige essa competência.",
+      "change": "Alterar",
+      "mode": {
+        "off": "Bragnan não guarda nada por si próprio. Ainda pode pedir-lhe que escreva uma competência.",
+        "propose": "Bragnan propõe o que aprendeu, e nada muda até que aprove.",
+        "apply": "Bragnan usa o que aprendeu de imediato e informa na caixa de entrada. O que aprendeu após ler conteúdo externo e alterações em competências que escreveu ainda aguardam a sua aprovação."
+      },
+      "empty": "Nada aprendido ainda. As competências aparecem aqui após solicitações que exigiram muitas etapas ou que corrigiu.",
+      "decideTitle": "A decidir",
+      "decideIntro": "Abra cada uma para a ler e, em seguida, aceite ou recuse.",
+      "weekTitle": "Aprendidas esta semana",
+      "weekIntro": "Já em uso. Abra uma para ver o que mudou e porquê, ou para restaurar o seu texto anterior.",
+      "earlierTitle": "Aprendidas anteriormente",
+      "earlierIntro": "Competências que Bragnan escreveu ou melhorou antes desta semana.",
+      "line": "{count, plural, =0 {Ainda não usada} one {Usada uma vez} other {Usada # vezes}} · alterada {when}",
+      "proposed": "Alteração proposta",
+      "proposedInfo": "Bragnan alteraria esta competência. Abra-a para decidir.",
+      "proposal": {
+        "improve": "Bragnan propõe um texto melhor",
+        "improveBody": "Aqui está o que mudaria. Até que aceite, Bragnan continua a seguir o texto que tem.",
+        "improveAccept": "Usar o novo texto",
+        "merge": "Bragnan propõe mesclar duas competências",
+        "mergeBody": "Esta competência cobriria também “{other}”, e “{other}” seria desativada. Pode reativá-la mais tarde.",
+        "mergeAccept": "Mesclá-las",
+        "retire": "Bragnan propõe desativar esta competência",
+        "retireBody": "Não foi usada por muito tempo. Ela permanece na sua lista e pode reativá-la.",
+        "retireAccept": "Desativá-la"
+      },
+      "why": "Porquê: {reason}",
+      "diff": "O que muda",
+      "refuse": "Manter como está",
+      "accepted": "Feito.",
+      "refused": "A competência permanece como está.",
+      "usesTitle": "Como funciona",
+      "usesIntro": "As solicitações que usaram esta competência. Solicitações feitas em modo privado não são contadas.",
+      "notUsed": "Nenhuma solicitação a usou ainda.",
+      "followed": "Usada",
+      "worked": "Solicitações bem-sucedidas",
+      "failed": "Solicitações que falharam",
+      "last": "Última vez",
+      "times": "{count, plural, =0 {Nunca} one {Uma vez} other {# vezes}}",
+      "historyTitle": "Histórico",
+      "historyIntro": "Os últimos 50 textos desta competência. Abra um para ver o que mudou. Restaurar um mantém todos os outros.",
+      "revision": "Revisão {version}",
+      "revisionNow": "Revisão {version}, a em uso",
+      "by": {
+        "user": "Escrito por si",
+        "agent": "Escrito por Bragnan",
+        "import": "Importado",
+        "bragnan": "Veio com uma atualização do Bragnan",
+        "catalog": "Veio do catálogo"
+      },
+      "restored": "Restaurado da revisão {version}.",
+      "putBack": "Restaurar este texto",
+      "putBackConfirm": "Restaurar a revisão {version}? O texto atual permanece no histórico.",
+      "isBack": "A revisão {version} foi restaurada.",
+      "setting": {
+        "title": "Aprender com os seus pedidos",
+        "about": "Após um pedido difícil, o Bragnan pode manter o que funcionou como uma competência e corrigir uma competência que não funcionou. Vê tudo em Competências, onde pode desfazer cada alteração.",
+        "label": "O que o Bragnan faz com o que aprende",
+        "offHere": "Os seus administradores desativaram a aprendizagem nesta instância.",
+        "value_instance": "O que os seus administradores escolheram",
+        "value_propose": "Perguntar-me sempre primeiro",
+        "hint_propose": "O Bragnan propõe o que aprendeu, e nada muda até que aprove.",
+        "value_off": "Não aprender",
+        "hint_off": "O Bragnan não guarda nada por si. Ainda pode pedir-lhe que escreva uma competência."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Retirou uma aplicação do registo",
       "session_revoke": "Terminou sessão num dispositivo",
       "skill_approved": "Aprovou uma competência",
+      "skill_change_accepted": "Aceitou uma alteração numa competência",
       "storage_activate": "Tornou um local de armazenamento o ativo",
       "storage_create": "Adicionou um local de armazenamento",
       "storage_delete": "Removeu um local de armazenamento",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Executar código com acesso à Internet",
       "run_skill_script": "Executar o script de uma competência",
       "save_person": "Atualizar um cartão de contacto",
-      "save_skill": "Propor uma competência",
+      "save_skill": "Manter uma competência",
+      "improve_skill": "Melhorar uma competência",
       "search_conversations": "Pesquisar conversas passadas",
       "show_in_app": "Mostrar na aplicação",
       "view_help": "Consulte como mostrar algo",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Executa um pequeno programa que pode aceder aos sites que o administrador permite.",
       "run_skill_script": "Executa um programa que vem com uma skill, isolado e offline.",
       "save_person": "Adiciona ou atualiza o cartão de alguém: relação, aniversário, notas.",
-      "save_skill": "Escreve uma forma de fazer algo como uma skill, para sua revisão.",
-      "search_conversations": "Encontra uma palavra ou frase nas suas mensagens passadas.",
+      "save_skill": "Escreve uma maneira de fazer algo como uma competência, para o fazer novamente mais tarde.",
+      "improve_skill": "Corrige os passos de uma das suas competências que não funcionou bem.",
+      "search_conversations": "Encontra o que foi dito nas suas conversas passadas, por palavras ou por significado.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
       "view_help": "Consulta como desenhar um gráfico, um mapa, um formulário e mais numa resposta.",
       "request_feature": "Solicita um recurso que está desativado quando o seu pedido precisa dele, sempre com a sua aprovação.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Executa um pequeno programa que também pode aceder à internet, mas apenas aos sites que o administrador permite. Está isolado do resto, e todos os sites que tentou aceder são listados no resultado.",
       "run_skill_script": "Executa um programa que vem com uma das suas skills, isolado e sem internet, apenas com os ficheiros que lhe são fornecidos. Aprova cada execução.",
       "save_person": "Adiciona ou atualiza o cartão de alguém que conhece: relação, alcunha, aniversário, notas. O que confirmou pessoalmente nunca é sobrescrito.",
-      "save_skill": "Regista uma forma de fazer algo, passo a passo, para que possa segui-la da próxima vez. A skill aguarda em Skills e não é usada até que a tenha revisto.",
-      "search_conversations": "Encontra uma palavra ou frase nas mensagens que enviou antes, com a sua data, as mais recentes primeiro.",
+      "save_skill": "Escreve uma maneira de fazer algo, passo a passo, para que possa segui-la da próxima vez. A competência aguarda em Competências até que a tenha revisto, a menos que a aprendizagem esteja configurada para aplicar imediatamente. O que escreveu após ler conteúdo externo espera sempre por si. Pode alterar ou desfazer cada uma.",
+      "improve_skill": "Escreve um texto melhor para uma competência que acabou de seguir, quando um passo estava errado ou em falta, com o motivo. Uma competência que escreveu ou instalou nunca é alterada sem si: a alteração é proposta em Competências. Cada texto anterior é mantido, e pode restaurá-lo.",
+      "search_conversations": "Pesquisa as suas conversas passadas, o que escreveu e o que respondeu, por palavras e por significado. Lê excertos curtos com as suas datas, apenas das suas próprias conversas.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
       "request_feature": "Quando o seu pedido precisa de um recurso que está desativado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina), o assistente solicita-o em vez de desistir. Aprova todas as vezes. Se for um administrador, aprovar ativa o recurso para todos neste Bragnan. Se não for, os seus administradores recebem a solicitação com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
@@ -7816,6 +7893,13 @@
         "about": "Quando todos os modelos definidos por uma pessoa falharam, assumem os outros fornecedores que ela pode usar, mesmo que tenha escolhido o modelo. No modo privado, apenas modelos da sua própria rede.",
         "value_on": "Ativado",
         "value_off": "Desativado: apenas os modelos que cada pessoa definiu"
+      },
+      "learning": {
+        "name": "Aprendizagem com pedidos",
+        "about": "Após um pedido difícil, o Bragnan pode escrever o que funcionou como uma competência dessa pessoa e corrigir uma competência que não funcionou. Cada pessoa pode escolher ser consultada primeiro ou não aprender nada.",
+        "value_off": "Desligado: nada é aprendido",
+        "value_propose": "Propor: cada pessoa aprova o que é aprendido",
+        "value_apply": "Aplicar imediatamente: apenas o que veio de conteúdo externo e alterações numa competência que a pessoa escreveu são propostos"
       }
     },
     "amounts": {

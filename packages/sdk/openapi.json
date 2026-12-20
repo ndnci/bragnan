@@ -20716,6 +20716,56 @@
         }
       }
     },
+    "/api/v1/skills/changes/{id}": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Accepts or refuses a change the assistant proposes. Returns the skill it is about.",
+        "operationId": "decideSkillChange",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillChangeDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/skills/import": {
       "post": {
         "tags": [
@@ -20777,6 +20827,34 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/learning": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "operationId": "skillLearning",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillLearning"
+                }
+              }
+            }
+          },
+          "401": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21150,6 +21228,98 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}/versions": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "A skill's earlier texts, the latest first.",
+        "operationId": "listSkillVersions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SkillVersion"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}/versions/{version}/restore": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Puts an earlier text back. It becomes the latest version: the one it replaces is kept too.",
+        "operationId": "restoreSkillVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -40625,7 +40795,8 @@
         "required": [
           "steps_open",
           "cards_open",
-          "cards_hours"
+          "cards_hours",
+          "learning"
         ],
         "properties": {
           "cards_hours": {
@@ -40636,6 +40807,10 @@
           "cards_open": {
             "type": "boolean",
             "description": "The cards of the requests are unfolded beside the sphere."
+          },
+          "learning": {
+            "type": "string",
+            "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
           },
           "steps_open": {
             "type": "boolean",
@@ -43756,9 +43931,28 @@
           "status",
           "version",
           "files",
-          "updated_at"
+          "updated_at",
+          "learned",
+          "changed_by",
+          "changed_at",
+          "uses"
         ],
         "properties": {
+          "change_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant changed, and why."
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed_by": {
+            "type": "string",
+            "description": "Who wrote the text it has now: `user`, `agent`, `import`, `bragnan` or `catalog`."
+          },
           "description": {
             "type": "string"
           },
@@ -43776,12 +43970,35 @@
           "instructions": {
             "type": "string"
           },
+          "learned": {
+            "type": "boolean",
+            "description": "The assistant wrote it by itself and nobody changed it since (ADR-0095)."
+          },
           "name": {
             "type": "string"
           },
           "origin": {
             "type": "object",
             "description": "Provenance: file name, sha256, author, url, license, version (imports); run id (agent)."
+          },
+          "proposal": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SkillChange",
+                "description": "What the assistant would change, for the person to decide."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "restored_from": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The earlier version this text was put back from."
           },
           "shipped": {
             "oneOf": [
@@ -43818,6 +44035,9 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "uses": {
+            "$ref": "#/components/schemas/SkillUses"
           },
           "version": {
             "type": "integer",
@@ -43860,6 +44080,82 @@
             "minimum": 0
           }
         }
+      },
+      "SkillChange": {
+        "type": "object",
+        "description": "A change the assistant proposes.",
+        "required": [
+          "id",
+          "kind",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SkillChangeKind",
+            "description": "`improve` (another text), `merge` (one text for two skills, the other one turned off) or\n`retire` (turned off)."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replaces": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The skill that would be turned off (merge)."
+          },
+          "tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SkillChangeDecision": {
+        "type": "object",
+        "required": [
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SkillChangeKind": {
+        "type": "string",
+        "enum": [
+          "improve",
+          "merge",
+          "retire"
+        ]
       },
       "SkillFileDto": {
         "type": "object",
@@ -43924,6 +44220,24 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "SkillLearning": {
+        "type": "object",
+        "description": "How the assistant learns here, for this person.",
+        "required": [
+          "instance",
+          "mode"
+        ],
+        "properties": {
+          "instance": {
+            "type": "string",
+            "description": "What the instance does with what is learned: `off`, `propose` or `apply`."
+          },
+          "mode": {
+            "type": "string",
+            "description": "What happens for this person, who may want it more careful."
           }
         }
       },
@@ -44055,6 +44369,92 @@
           "status": {
             "type": "string",
             "description": "`active` (approve, or turn back on) or `disabled`."
+          }
+        }
+      },
+      "SkillUses": {
+        "type": "object",
+        "description": "The requests that followed a skill.",
+        "required": [
+          "count",
+          "worked",
+          "failed"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "last_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "worked": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Those that got where they were going."
+          }
+        }
+      },
+      "SkillVersion": {
+        "type": "object",
+        "description": "An earlier text of a skill.",
+        "required": [
+          "version",
+          "name",
+          "description",
+          "instructions",
+          "tools",
+          "changed_by",
+          "changed_at"
+        ],
+        "properties": {
+          "changed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed_by": {
+            "type": "string",
+            "description": "`user`, `agent`, `import`, `bragnan` or `catalog`."
+          },
+          "description": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "restored_from": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -45747,6 +46147,13 @@
               "boolean",
               "null"
             ]
+          },
+          "learning": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`instance`, `propose` or `off`."
           },
           "steps_open": {
             "type": [

@@ -21,6 +21,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Vectors of a previous embedding model | Until the new model covers everything | Deleted when the switch completes (see ADR-0011). |
 | Notifications | 90 days after being read; 365 days if never read | Users can remove one at any time from the inbox. |
 | Notification deliveries (email/push status) | Deleted with their notification | Status and a short reason code, and for each device its name, whether it took the message and the status the service answered; no content. |
+| Skills: their last 50 texts, the changes proposed, and which requests followed them | Deleted with the skill | Nothing is counted in private mode, and such requests are never looked back at. |
 | Linked chats (Telegram, WhatsApp) | Until the person unlinks (in the app or with `/stop`) or is deleted | The chat ID, the name the app shows and the time of the last message; no message content. Linking and unlinking are audited. |
 | Chat link codes | One day after they expire | Only a hash of the code. |
 | Chat updates already handled | 7 days | App and update ID only, to handle retries once. |

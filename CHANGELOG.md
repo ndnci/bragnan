@@ -10,6 +10,16 @@ its Conventional Commits.
 - Counts read correctly in Arabic, Russian and Ukrainian everywhere: 22 texts used one plural where
   these languages have three to five.
 
+### The assistant
+- **It learns from its requests**: after a hard one, it keeps what worked as a skill, corrects the skill
+  that led it wrong, and remembers short lessons. By default nothing changes until you approve it;
+  administrators can let it apply what it learned at once, and each person can choose to be asked first or
+  not to learn at all. What comes from outside content, and changes to skills you wrote, are always
+  proposed.
+- **Skills have a history**: the last fifty texts with what changed, who changed it and why, each one a press
+  away from coming back. Each skill says how many requests followed it and how many finished well.
+- **Past conversations are found by meaning too**, not only by the exact words.
+
 ### The interface
 - **Answers you can see and use**: charts, tables to sort and save, key figures, steps, timelines,
   calendars, cards, diagrams, maps, quizzes… 26 kinds, chosen by your assistant or asked for. Sliders

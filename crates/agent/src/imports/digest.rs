@@ -927,7 +927,7 @@ impl Digester {
                 .await
                 .ok(),
         };
-        let run = runs::start_reading(db, scope, conversation_id, context_id).await?;
+        let run = runs::start_reading(db, scope, conversation_id, context_id, "import").await?;
         {
             let mut tx = db.scoped(scope).await?;
             sqlx::query(

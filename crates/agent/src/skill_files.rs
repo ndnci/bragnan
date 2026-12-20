@@ -484,6 +484,10 @@ mod tests {
             created_at: time::OffsetDateTime::UNIX_EPOCH,
             updated_at: time::OffsetDateTime::UNIX_EPOCH,
             reviewed_at: None,
+            changed_by: "user".into(),
+            change_reason: None,
+            restored_from: None,
+            changed_at: time::OffsetDateTime::UNIX_EPOCH,
         };
         let bytes = export_archive(&skill, &f.files).unwrap();
         let names: Vec<String> = {

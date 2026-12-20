@@ -92,8 +92,8 @@ struct SearchConversations;
 static SEARCH_CONVERSATIONS: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: "search_conversations",
     title: "Search past conversations",
-    description: "Searches the user's previous messages with you for a word or phrase. \
-                  Returns the most recent matches with their date.",
+    description: "Searches the user's past conversations with you, by words and by meaning. Returns the \
+                  messages that match best, with their date.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -126,31 +126,28 @@ impl Tool for SearchConversations {
             let query = str_arg(&args, "query").unwrap_or_default().trim().to_string();
             let limit = args.get("limit").and_then(Value::as_i64).unwrap_or(8);
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            let rows: Vec<(String, String, time::OffsetDateTime)> = sqlx::query_as(
-                "SELECT role::text, content, created_at FROM messages
-                 WHERE content ILIKE $1 ESCAPE '\\' AND (run_id IS NULL OR run_id <> $2)
-                 ORDER BY created_at DESC LIMIT $3",
+            let rows = bragnan_memory::search::messages(
+                &mut tx,
+                ctx.embedder.as_deref(),
+                &query,
+                Some(ctx.run_id),
+                limit,
             )
-            .bind(like_pattern(&query))
-            .bind(ctx.run_id)
-            .bind(limit)
-            .fetch_all(&mut *tx)
-            .await
-            .map_err(db_err)?;
+            .await?;
             tx.commit().await.map_err(db_err)?;
             if rows.is_empty() {
                 return Ok(ToolOutput {
-                    content: format!("No past message contains “{query}”."),
+                    content: format!("No past message is about “{query}”."),
                     summary: "Searched past conversations: nothing found.".into(),
                     subject: None,
                 });
             }
             let lines: Vec<String> = rows
                 .iter()
-                .map(|(role, content, at)| {
-                    let who = if role == "agent" { "you" } else { "user" };
-                    let snippet: String = content.chars().take(300).collect();
-                    format!("- {} ({who}): {snippet}", at.date())
+                .map(|m| {
+                    let who = if m.role == "agent" { "you" } else { "user" };
+                    let excerpt: String = m.excerpt.chars().take(500).collect();
+                    format!("- {} ({who}): {excerpt}", m.created_at.date())
                 })
                 .collect();
             Ok(ToolOutput {

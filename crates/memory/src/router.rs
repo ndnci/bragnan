@@ -340,7 +340,7 @@ async fn score(
          FROM contexts c, q
          WHERE c.user_id = app_user() AND c.merged_into IS NULL AND c.archived_at IS NULL
            AND numnode(q.query) > 0 AND c.tsv @@ q.query
-         ORDER BY 3 DESC LIMIT 10",
+         ORDER BY 3 DESC, c.id LIMIT 10",
     )
     .bind(text)
     .bind(config)
@@ -366,11 +366,16 @@ async fn score(
         return Ok((out, None));
     };
     let dim = v.len();
+    // Compared one by one, never through the approximate index: it filters after it has searched,
+    // among everybody's vectors, and can miss the right topic. A person has few topics.
     let rows: Vec<(Uuid, String, String)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT c.id, c.title, e.embedding::text FROM embeddings e JOIN contexts c ON c.id = e.target_id
-         WHERE e.target_kind = 'context' AND e.model = $1 AND e.dim = {dim} AND c.user_id = app_user()
-           AND c.merged_into IS NULL AND c.archived_at IS NULL
-         ORDER BY e.embedding::vector({dim}) <=> $2::vector({dim}) LIMIT 10"
+        "WITH mine AS MATERIALIZED (
+             SELECT c.id, c.title, e.embedding FROM contexts c
+               JOIN embeddings e ON e.target_id = c.id AND e.target_kind = 'context'
+              WHERE c.user_id = app_user() AND c.merged_into IS NULL AND c.archived_at IS NULL
+                AND e.model = $1 AND e.dim = {dim})
+         SELECT id, title, embedding::text FROM mine
+         ORDER BY embedding::vector({dim}) <=> $2::vector({dim}), id LIMIT 10"
     )))
     .bind(&model)
     .bind(to_sql(&v))

@@ -23,6 +23,33 @@ They stay up to date with Bragnan, and they are yours to change:
 
 Their steps are written in English, which models follow best; Bragnan still answers in your language.
 
+## The ones Bragnan learns
+
+When a request was hard (many steps, errors it got past, a skill that led it wrong, or instructions you
+gave on the way), Bragnan looks back at it once it is over and keeps what will help next time: a new
+skill, a better text for the one it followed, or a short lesson in its memory. Once a week it also
+looks over what it learned, and proposes to turn off what nobody follows and to merge two skills that
+look alike.
+
+**Skills → Learned** shows all of it: what waits for your decision, what is new this week, and the rest. Open
+a skill to see:
+
+- **what would change or what changed**, line by line, and why;
+- **how it goes**: how many requests followed it, and how many finished well;
+- **its history**: its last fifty texts. **Put this text back** undoes a change without losing the others.
+
+Your administrators choose how far it goes (Administration → Shared models → Learning from requests):
+
+| | What Bragnan learned | A skill you wrote, imported or installed |
+|---|---|---|
+| **Off** | Nothing is learned by itself | Never changed |
+| **Propose** (default) | Waits for your approval | The change is proposed to you |
+| **Apply at once** | Used at once, and told in your inbox | The change is proposed to you |
+
+You can choose to be asked first, or not to learn at all, in My Bragnan → Assistant. Even with **Apply at
+once**, what Bragnan learned from a request that read a web page, an email or a document waits for you:
+a page must not teach it a habit. Requests made in private mode are never looked back at.
+
 ## The catalog
 
 **Catalog**, at the top of the screen, has the skills other people shared. Search by words or
@@ -85,8 +112,9 @@ open each file, scripts in full, then **Approve**. Until then Bragnan cannot rea
 
 **Export** gives back a `SKILL.md` for a skill without files, and a `.zip` folder otherwise.
 
-Skills Bragnan proposes in a conversation are text only and also wait for your review. Editing a
-skill counts as your review.
+Skills Bragnan writes are text only, never scripts, and wait for your review unless your instance
+applies them at once ([above](#the-ones-bragnan-learns)). Editing a skill counts as your review, and
+makes it yours: from then on Bragnan only proposes changes to it.
 
 Design: [ADR-0019](../architecture/adr/0019-skills.md),
 [ADR-0053](../architecture/adr/0053-skill-folders.md) and

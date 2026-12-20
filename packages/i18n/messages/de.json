@@ -3104,7 +3104,9 @@
       "automation": "Automatisierung",
       "system": "System",
       "channel": "Chat-App",
-      "mcp": "Andere App (MCP)"
+      "mcp": "Andere App (MCP)",
+      "import": "Importieren",
+      "learning": "Aus einer Anfrage lernen"
     },
     "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
     "helpers": "{count, plural, one {# Helfer} other {# Helfer}}",
@@ -4475,14 +4477,14 @@
     "import": "Datei importieren",
     "imported": "{name} importiert: prüfe ihn, bevor Bragnan ihn nutzen kann.",
     "reviewTitle": "Wartet auf deine Prüfung",
-    "reviewIntro": "Bragnan kann sie erst nach deiner Freigabe nutzen.",
+    "reviewIntro": "Bragnan kann einen neuen Skill nutzen oder einen vorhandenen ändern, erst nachdem du ihn freigegeben hast.",
     "status": {
       "review": "Zu prüfen",
       "disabled": "Aus"
     },
     "source": {
       "user": "Von dir geschrieben",
-      "agent": "Von Bragnan vorgeschlagen",
+      "agent": "Geschrieben von Bragnan",
       "import": "Importiert",
       "bragnan": "Wird mit Bragnan mitgeliefert",
       "catalog": "Aus dem Katalog"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Welche Skills anzeigen",
       "mine": "Meine Skills",
+      "learned": "Gelernt",
       "catalog": "Katalog"
     },
     "search": "Deine Skills durchsuchen",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Trainingsplan",
         "description": "Erstellt einen Plan, der zu deinem Niveau, deiner Ausrüstung und deiner Woche passt."
+      }
+    },
+    "learning": {
+      "title": "Was Bragnan lernt",
+      "intro": "Nach einer schwierigen Anfrage schaut Bragnan zurück, was funktioniert hat, und behält es als Skill, damit die nächste schneller geht. Wenn ein Skill in die Irre geführt hat, korrigiert Bragnan diesen Skill.",
+      "change": "Ändern",
+      "mode": {
+        "off": "Bragnan behält nichts von selbst. Du kannst es trotzdem bitten, einen Skill zu schreiben.",
+        "propose": "Bragnan schlägt vor, was es gelernt hat, und nichts ändert sich, bis du es freigibst.",
+        "apply": "Bragnan wendet das Gelernte sofort an und teilt es dir im Posteingang mit. Was es nach dem Lesen externer Inhalte gelernt hat, und Änderungen an von dir geschriebenen Skills warten weiterhin auf dich."
+      },
+      "empty": "Noch nichts gelernt. Skills erscheinen hier nach Anfragen, die viele Schritte erforderten oder die du korrigiert hast.",
+      "decideTitle": "Zu entscheiden",
+      "decideIntro": "Öffne jeden, um ihn zu lesen, und akzeptiere oder lehne ihn ab.",
+      "weekTitle": "Diese Woche gelernt",
+      "weekIntro": "Bereits in Gebrauch. Öffne einen, um zu sehen, was sich geändert hat und warum, oder um seinen vorherigen Text wiederherzustellen.",
+      "earlierTitle": "Früher gelernt",
+      "earlierIntro": "Skills, die Bragnan vor dieser Woche geschrieben oder verbessert hat.",
+      "line": "{count, plural, =0 {Noch nicht verwendet} one {Einmal verwendet} other {# Mal verwendet}} · geändert {when}",
+      "proposed": "Änderung vorgeschlagen",
+      "proposedInfo": "Bragnan würde diesen Skill ändern. Öffne ihn, um zu entscheiden.",
+      "proposal": {
+        "improve": "Bragnan schlägt einen besseren Text vor",
+        "improveBody": "Hier ist, was sich ändern würde. Bis du zustimmst, folgt Bragnan weiterhin dem Text, den du hast.",
+        "improveAccept": "Den neuen Text verwenden",
+        "merge": "Bragnan schlägt vor, zwei Skills zusammenzuführen.",
+        "mergeBody": "Dieser Skill würde auch „{other}“ abdecken, und „{other}“ würde deaktiviert werden. Du kannst ihn später wieder aktivieren.",
+        "mergeAccept": "Zusammenführen",
+        "retire": "Bragnan schlägt vor, diesen Skill zu deaktivieren.",
+        "retireBody": "Er wurde lange nicht verwendet. Er bleibt in deiner Liste, und du kannst ihn wieder aktivieren.",
+        "retireAccept": "Deaktivieren"
+      },
+      "why": "Warum: {reason}",
+      "diff": "Was sich ändert",
+      "refuse": "So lassen, wie es ist",
+      "accepted": "Erledigt.",
+      "refused": "Der Skill bleibt, wie er ist.",
+      "usesTitle": "Wie es läuft",
+      "usesIntro": "Die Anfragen, die diesen Skill verwendet haben. Anfragen im privaten Modus werden nicht gezählt.",
+      "notUsed": "Noch hat keine Anfrage ihn verwendet.",
+      "followed": "Verwendet",
+      "worked": "Anfragen, die gut verliefen",
+      "failed": "Anfragen, die fehlgeschlagen sind",
+      "last": "Letztes Mal",
+      "times": "{count, plural, =0 {Nie} one {Einmal} other {# Mal}}",
+      "historyTitle": "Verlauf",
+      "historyIntro": "Die letzten 50 Texte dieses Skills. Öffne einen, um zu sehen, was sich geändert hat. Das Wiederherstellen eines Textes behält alle anderen.",
+      "revision": "Revision {version}",
+      "revisionNow": "Revision {version}, die aktuelle",
+      "by": {
+        "user": "Von dir geschrieben",
+        "agent": "Von Bragnan geschrieben",
+        "import": "Importiert",
+        "bragnan": "Kam mit einem Update von Bragnan",
+        "catalog": "Kam aus dem Katalog"
+      },
+      "restored": "Aus Revision {version} wiederhergestellt.",
+      "putBack": "Diesen Text wiederherstellen",
+      "putBackConfirm": "Revision {version} wiederherstellen? Der aktuelle Text bleibt im Verlauf.",
+      "isBack": "Revision {version} ist wieder da.",
+      "setting": {
+        "title": "Lernen aus deinen Anfragen",
+        "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill behalten und einen Skill korrigieren, der nicht funktioniert hat. Du siehst alles in den Skills, wo du jede Änderung rückgängig machen kannst.",
+        "label": "Was Bragnan mit dem Gelernten macht",
+        "offHere": "Deine Administratoren haben das Lernen auf dieser Instanz deaktiviert.",
+        "value_instance": "Was deine Administratoren gewählt haben",
+        "value_propose": "Immer mich zuerst fragen",
+        "hint_propose": "Bragnan schlägt vor, was es gelernt hat, und nichts ändert sich, bis du es freigibst.",
+        "value_off": "Nicht lernen",
+        "hint_off": "Bragnan behält von sich aus nichts. Du kannst es trotzdem bitten, einen Skill zu schreiben."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Hat eine App aus dem Verzeichnis zurückgezogen",
       "session_revoke": "Hat ein Gerät abgemeldet",
       "skill_approved": "Hat einen Skill freigegeben",
+      "skill_change_accepted": "Änderung an einem Skill akzeptiert",
       "storage_activate": "Hat einen Speicherort aktiviert",
       "storage_create": "Hat einen Speicherort hinzugefügt",
       "storage_delete": "Hat einen Speicherort entfernt",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Code mit Internetzugang ausführen",
       "run_skill_script": "Das Skript eines Skills ausführen",
       "save_person": "Eine Kontaktkarte aktualisieren",
-      "save_skill": "Einen Skill vorschlagen",
+      "save_skill": "Einen Skill behalten",
+      "improve_skill": "Einen Skill verbessern",
       "search_conversations": "Frühere Gespräche durchsuchen",
       "show_in_app": "In der App zeigen",
       "view_help": "Nachschlagen, wie man etwas anzeigt",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Führt ein kurzes Programm aus, das die vom Administrator erlaubten Websites erreicht.",
       "run_skill_script": "Führt ein Programm eines Skills aus, isoliert und offline.",
       "save_person": "Legt die Karte einer Person an oder aktualisiert sie: Beziehung, Geburtstag, Notizen.",
-      "save_skill": "Hält eine Vorgehensweise als Skill fest, den du prüfst.",
-      "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten.",
+      "save_skill": "Schreibt eine Vorgehensweise als Skill, um sie später wieder auszuführen.",
+      "improve_skill": "Korrigiert die Schritte eines deiner Skills, der nicht gut funktioniert hat.",
+      "search_conversations": "Findet, was in deinen vergangenen Unterhaltungen gesagt wurde, nach Wörtern oder nach Bedeutung.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "view_help": "Schlägt nach, wie man ein Diagramm, eine Karte, ein Formular und mehr in einer Antwort zeichnet.",
       "request_feature": "Fragt eine Funktion an, die deaktiviert ist, wenn deine Anfrage sie benötigt, stets mit deiner Zustimmung.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Führt ein kurzes Programm aus, das auch ins Internet kann, aber nur zu den Websites, die die Administration erlaubt. Vom Rest ist es isoliert, und das Ergebnis nennt jede Website, die es erreichen wollte.",
       "run_skill_script": "Führt ein Programm aus, das zu einem deiner Skills gehört, isoliert und ohne Internet, nur mit den übergebenen Dateien. Du genehmigst jede Ausführung.",
       "save_person": "Legt die Karte einer Person an, die du kennst, oder aktualisiert sie: Beziehung, Spitzname, Geburtstag, Notizen. Was du selbst bestätigt hast, wird nie überschrieben.",
-      "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, um ihr beim nächsten Mal zu folgen. Der Skill wartet unter Skills und wird erst verwendet, wenn du ihn geprüft hast.",
-      "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten, mit Datum, die neuesten zuerst.",
+      "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, damit sie sie das nächste Mal befolgen kann. Der Skill wartet in den Skills, bis du ihn überprüft hast, es sei denn, das Lernen ist auf sofortiges Anwenden eingestellt. Was sie nach dem Lesen externer Inhalte geschrieben hat, wartet immer auf dich. Du kannst jeden einzelnen ändern oder rückgängig machen.",
+      "improve_skill": "Schreibt einen besseren Text für einen Skill, den es gerade befolgt hat, wenn ein Schritt falsch war oder fehlte, mit der Begründung. Ein von dir geschriebener oder installierter Skill wird nie ohne dich geändert: Die Änderung wird in den Skills vorgeschlagen. Jeder frühere Text wird aufbewahrt, und du kannst ihn wiederherstellen.",
+      "search_conversations": "Durchsucht deine vergangenen Unterhaltungen, was du geschrieben hast und was es geantwortet hat, nach Wörtern und nach Bedeutung. Es liest kurze Auszüge mit ihrem Datum, nur aus deinen eigenen Unterhaltungen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
       "request_feature": "Wenn deine Anfrage eine Funktion benötigt, die hier deaktiviert ist (Code ausführen, Internetzugang für Programme, der Browser, Apps in Rust, die Werkstatt), wird danach gefragt, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung die Funktion für alle auf diesem Bragnan. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
@@ -7816,6 +7893,13 @@
         "about": "Wenn alle eingestellten Modelle einer Person gescheitert sind, übernehmen die anderen Anbieter, die sie nutzen kann, auch wenn sie das Modell selbst gewählt hat. Im privaten Modus nur Modelle aus deinem eigenen Netz.",
         "value_on": "Ein",
         "value_off": "Aus: nur die Modelle, die jede Person eingestellt hat"
+      },
+      "learning": {
+        "name": "Lernen aus Anfragen",
+        "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill dieser Person schreiben und einen Skill korrigieren, der nicht funktioniert hat. Jede Person kann wählen, ob sie zuerst gefragt werden möchte oder gar nicht lernen möchte.",
+        "value_off": "Aus: Es wird nichts gelernt",
+        "value_propose": "Vorschlagen: Jede Person genehmigt, was gelernt wird",
+        "value_apply": "Sofort anwenden: Nur das, was aus externen Inhalten stammt, und Änderungen an einem von der Person geschriebenen Skill werden vorgeschlagen"
       }
     },
     "amounts": {

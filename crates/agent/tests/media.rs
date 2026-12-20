@@ -239,6 +239,7 @@ impl World {
             cancel: CancellationToken::new(),
             embedder: None,
             envelope: env(),
+            outside: false,
         }
     }
 

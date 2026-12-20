@@ -414,3 +414,125 @@ async fn unsafe_or_oversized_skill_folders_are_refused() {
     let (_, _, list) = call(&i.app, get("/api/v1/skills", &i.ada)).await;
     assert_eq!(own(&list), 0, "{list}");
 }
+
+/// A skill's history and the changes the assistant proposes (ADR-0095): earlier texts come back, a
+/// proposal is applied only when its owner accepts it, and nobody else sees any of it.
+#[tokio::test]
+async fn a_skill_keeps_its_history_and_changes_wait_for_their_owner() {
+    let i = instance().await;
+    let text =
+        |steps: &str| json!({"name": "morning-brief", "description": "Each morning", "instructions": steps});
+    let read = |body: &str| serde_json::from_str::<Value>(body).unwrap();
+
+    let (s, _, body) = call(&i.app, get("/api/v1/skills/learning", &i.ada)).await;
+    assert_eq!(
+        (s, read(&body)),
+        (StatusCode::OK, json!({"instance": "propose", "mode": "propose"}))
+    );
+    let careful = json!({"preferences": {"learning": "off"}});
+    assert_eq!(
+        call(&i.app, req("PATCH", "/api/v1/me", &i.ada, careful)).await.0,
+        StatusCode::OK
+    );
+    let (_, _, body) = call(&i.app, get("/api/v1/skills/learning", &i.ada)).await;
+    assert_eq!(read(&body)["mode"], "off");
+    let unknown = json!({"preferences": {"learning": "apply"}});
+    let (s, _, body) = call(&i.app, req("PATCH", "/api/v1/me", &i.ada, unknown)).await;
+    assert_eq!(
+        s,
+        StatusCode::UNPROCESSABLE_ENTITY,
+        "only the instance opens more: {body}"
+    );
+
+    let (_, _, body) = call(&i.app, req("POST", "/api/v1/skills", &i.ada, text("Weather."))).await;
+    let id = read(&body)["id"].as_str().unwrap().to_owned();
+    let one = format!("/api/v1/skills/{id}");
+    let (s, _, body) = call(&i.app, req("PUT", &one, &i.ada, text("Weather, then tasks."))).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert_eq!(
+        (&read(&body)["version"], &read(&body)["learned"]),
+        (&json!(2), &json!(false))
+    );
+    let history = format!("{one}/versions");
+    let (_, _, body) = call(&i.app, get(&history, &i.ada)).await;
+    let v = read(&body);
+    assert_eq!(v.as_array().unwrap().len(), 1);
+    assert_eq!(
+        (&v[0]["version"], &v[0]["instructions"]),
+        (&json!(1), &json!("Weather."))
+    );
+
+    let back = format!("{history}/1/restore");
+    assert_eq!(
+        call(&i.app, req("POST", &back, &i.bob, Value::Null)).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let (s, _, body) = call(&i.app, req("POST", &back, &i.ada, Value::Null)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let v = read(&body);
+    assert_eq!(
+        (&v["version"], &v["instructions"], &v["restored_from"]),
+        (&json!(3), &json!("Weather."), &json!(1))
+    );
+    let (s, _, _) = call(&i.app, get(&history, &i.bob)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    let propose = async |steps: &str| -> uuid::Uuid {
+        sqlx::query_scalar(
+            "INSERT INTO skill_changes (id, tenant_id, user_id, skill_id, based_on, kind, description, instructions, tools, reason)
+             SELECT gen_random_uuid(), tenant_id, user_id, id, version, 'improve', description, $2, tools, 'A step was missing'
+             FROM skills WHERE id = $1 RETURNING id",
+        )
+        .bind(uuid::Uuid::parse_str(&id).unwrap())
+        .bind(steps)
+        .fetch_one(i.db.system())
+        .await
+        .unwrap()
+    };
+    let no = propose("Nothing.").await;
+    let (_, _, body) = call(&i.app, get("/api/v1/skills", &i.ada)).await;
+    let shown = read(&body)
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["id"] == id.as_str())
+        .unwrap()
+        .clone();
+    assert_eq!(shown["proposal"]["reason"], "A step was missing");
+    assert_eq!(
+        shown["instructions"], "Weather.",
+        "a proposal changes nothing by itself"
+    );
+    let answer = |change: uuid::Uuid, who, accept: bool| {
+        req(
+            "POST",
+            &format!("/api/v1/skills/changes/{change}"),
+            who,
+            json!({"accept": accept}),
+        )
+    };
+    assert_eq!(
+        call(&i.app, answer(no, &i.bob, true)).await.0,
+        StatusCode::CONFLICT
+    );
+    let (s, _, body) = call(&i.app, answer(no, &i.ada, false)).await;
+    assert_eq!(
+        (s, &read(&body)["instructions"]),
+        (StatusCode::OK, &json!("Weather."))
+    );
+    let yes = propose("Weather, tasks, then mail.").await;
+    let (s, _, body) = call(&i.app, answer(yes, &i.ada, true)).await;
+    assert_eq!(
+        (s, &read(&body)["instructions"]),
+        (StatusCode::OK, &json!("Weather, tasks, then mail."))
+    );
+    assert_eq!(read(&body)["proposal"], Value::Null);
+    let accepted: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM audit_log WHERE action = 'skill.change_accepted' AND target_id = $1",
+    )
+    .bind(&id)
+    .fetch_one(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(accepted, 1);
+}

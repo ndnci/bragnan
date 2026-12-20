@@ -124,6 +124,8 @@ pub async fn call(
         cancel: CancellationToken::new(),
         embedder,
         envelope: envelope.clone(),
+        // What another app writes is outside content.
+        outside: true,
     };
     let outcome = tokio::time::timeout(def.timeout, tool.call(ctx, args)).await;
     let (status, summary, record): (StepStatus, String, ToolResultRecord) = match outcome {

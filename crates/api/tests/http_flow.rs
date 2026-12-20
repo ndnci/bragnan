@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 24 })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 24, "learning": "instance" })
     );
 
     // How answers are shown is kept with the account, and other changes leave it alone.
@@ -196,7 +196,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72 })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "learning": "instance" })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");

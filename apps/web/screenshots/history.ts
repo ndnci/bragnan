@@ -14,6 +14,28 @@ interface Topic {
   memories: [content: string, ...about: About[]][];
 }
 
+/**
+ * What the assistant learned from its requests (ADR-0095): a skill it already corrected once, and one
+ * still to read. The offline model learns nothing: `withLearned` (record.ts) puts them in the demo.
+ */
+export const LEARNED = {
+  project: {
+    name: "project-status",
+    description: "When I ask where a project stands",
+    before:
+      "1. Read what is remembered about the project.\n2. List its open tasks.\n3. Say what is done, what is next and what is blocked, in five lines at most.",
+    instructions:
+      "1. Read what is remembered about the project.\n2. List its open tasks, the late ones first.\n3. Say what is done, what is next and what is blocked, in five lines at most.",
+    reason: "The late tasks came last, and you asked for them twice.",
+  },
+  week: {
+    name: "week-at-a-glance",
+    description: "When I ask what is due this week",
+    instructions:
+      "1. List the tasks due in the next seven days.\n2. Group them by day, and put what is late on top.\n3. Propose one task to start with.",
+  },
+};
+
 export const PEOPLE = [
   { name: "Sam Rivera", relationship: "friend" },
   { name: "Nora Blake", relationship: "sister" },

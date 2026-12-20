@@ -109,6 +109,7 @@ impl Hand {
             cancel: CancellationToken::new(),
             embedder: None,
             envelope: env(),
+            outside: false,
         }
     }
 

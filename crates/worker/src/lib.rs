@@ -103,6 +103,18 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(homes).await {
             tracing::warn!(error = %e, "could not schedule the removal of workshops");
         }
+        // The skills the agents learned, looked over once a week (ADR-0095).
+        let (year, week, _) = now.to_iso_week_date();
+        let learned = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_agent::learning::REVIEW_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("learning.review:{year}-{week}"))
+        .max_attempts(3);
+        if let Err(e) = queue.enqueue(learned).await {
+            tracing::warn!(error = %e, "could not schedule the review of learned skills");
+        }
         // Embedding catch-up every two minutes.
         let sweep = NewJob::new(
             bragnan_agent::memory::MEMORY_QUEUE,

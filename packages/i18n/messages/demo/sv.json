@@ -87,5 +87,13 @@
   },
   "vault": {
     "card": "Shoppingkort"
+  },
+  "skills": {
+    "project": "När jag frågar var ett projekt står",
+    "projectBefore": "1. Läs vad som är känt om projektet.\n2. Lista dess öppna uppgifter.\n3. Berätta vad som är gjort, vad som är nästa och vad som är blockerat, på högst fem rader.",
+    "projectSteps": "1. Läs vad som är känt om projektet.\n2. Lista dess öppna uppgifter, de sena först.\n3. Berätta vad som är gjort, vad som är nästa och vad som är blockerat, på högst fem rader.",
+    "projectReason": "De sena uppgifterna kom sist, och du bad om dem två gånger.",
+    "week": "När jag frågar vad som ska göras denna vecka",
+    "weekSteps": "1. Lista uppgifterna som ska göras inom de närmaste sju dagarna.\n2. Gruppera dem efter dag, och lägg det som är sent överst.\n3. Föreslå en uppgift att börja med."
   }
 }

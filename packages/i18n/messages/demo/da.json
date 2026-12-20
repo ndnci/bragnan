@@ -87,5 +87,13 @@
   },
   "vault": {
     "card": "Indkøbskort"
+  },
+  "skills": {
+    "project": "Når jeg spørger, hvor et projekt står",
+    "projectBefore": "1. Læs, hvad der er husket om projektet.\n2. Oplist dets åbne opgaver.\n3. Sig, hvad der er gjort, hvad der er næste, og hvad der er blokeret, på højst fem linjer.",
+    "projectSteps": "1. Læs, hvad der er husket om projektet.\n2. List dets åbne opgaver, de forsinkede først.\n3. Sig, hvad der er gjort, hvad der er næste, og hvad der er blokeret, på højst fem linjer.",
+    "projectReason": "De sene opgaver kom sidst, og du bad om dem to gange.",
+    "week": "Når jeg spørger, hvad der forfalder denne uge",
+    "weekSteps": "1. List de opgaver, der forfalder inden for de næste syv dage.\n2. Gruppér dem efter dag, og sæt det forsinkede øverst.\n3. Foreslå én opgave at starte med."
   }
 }

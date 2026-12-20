@@ -87,5 +87,13 @@
   },
   "vault": {
     "card": "Carte pour les achats"
+  },
+  "skills": {
+    "project": "Quand je demande où en est un projet",
+    "projectBefore": "1. Lire ce qui est retenu du projet.\n2. Lister ses tâches ouvertes.\n3. Dire ce qui est fait, ce qui est à venir et ce qui est bloqué, en cinq lignes maximum.",
+    "projectSteps": "1. Lire ce qui est retenu du projet.\n2. Lister ses tâches ouvertes, les tâches en retard en premier.\n3. Dire ce qui est fait, ce qui est à venir et ce qui est bloqué, en cinq lignes maximum.",
+    "projectReason": "Les tâches en retard arrivaient en dernier, et vous les avez demandées deux fois.",
+    "week": "Quand je demande ce qui est à rendre cette semaine",
+    "weekSteps": "1. Lister les tâches à rendre dans les sept prochains jours.\n2. Les regrouper par jour, et placer ce qui est en retard en haut.\n3. Proposer une tâche par laquelle commencer."
   }
 }

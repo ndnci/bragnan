@@ -30,6 +30,7 @@ fn ctx(db: &Db, scope: Scope) -> ToolCtx {
         cancel: CancellationToken::new(),
         embedder: None,
         envelope: common::env(),
+        outside: false,
     }
 }
 

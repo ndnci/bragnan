@@ -17,8 +17,8 @@ import type {
   Tone,
   TreeView,
 } from "@bragnan/client/views";
-import { diffLines } from "@bragnan/client/diff";
 import { siteOf } from "@bragnan/client/views";
+import { DiffText } from "../../DiffText";
 import {
   IconAlertTriangle,
   IconBulb,
@@ -381,18 +381,9 @@ export function Board({ title, columns }: BoardView) {
 /** What changed between two texts, line by line. */
 export function Diff({ title, before, after }: DiffView) {
   const t = useTranslations("views");
-  const said = { same: "", added: `${t("added")}: `, removed: `${t("removed")}: ` };
   return (
     <Frame title={title ?? t("changes")} bare>
-      <div className="view-diff" tabIndex={0} role="group" aria-label={title ?? t("changes")}>
-        {diffLines(before, after).map((line, i) => (
-          <div key={i} data-kind={line.kind}>
-            <span aria-hidden="true">{{ same: " ", added: "+", removed: "−" }[line.kind]}</span>
-            <span className="sr-only">{said[line.kind]}</span>
-            <span>{line.text || " "}</span>
-          </div>
-        ))}
-      </div>
+      <DiffText label={title ?? t("changes")} before={before} after={after} />
     </Frame>
   );
 }

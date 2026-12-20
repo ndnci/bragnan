@@ -6,9 +6,11 @@ import {
   type Request,
   type Response,
 } from "@playwright/test";
+import type { Schemas } from "@bragnan/sdk";
 import { key } from "../../../packages/demo/src/api";
 import { blocks } from "../../../packages/demo/src/events";
 import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/src/types";
+import { LEARNED } from "./history";
 
 // The static demo's recording (ADR-0047): what the API answered while a person looked through
 // every screen, and the runs of a few requests. Fictional data on a throwaway instance; even so,
@@ -267,6 +269,71 @@ export async function visitEverything(page: Page) {
       await settle(page);
     }
   });
+}
+
+type Skill = Schemas["Skill"];
+type Version = Schemas["SkillVersion"];
+
+/**
+ * The recorded account with the skills it learned (history.ts), as the API gives them: one corrected two
+ * days ago and used since, one that waits for the person.
+ */
+export function withLearned(account: DemoAccount, recordedAt: string): DemoAccount {
+  const path = "GET /api/v1/skills";
+  const recorded = account.responses[path];
+  if (!recorded) throw new Error("the skills were not recorded");
+  const ago = (days: number) => new Date(Date.parse(recordedAt) - days * 86_400_000).toISOString();
+  const skill = (id: string, { name, description, instructions }: typeof LEARNED.week): Skill => ({
+    id: `0198c0de-0095-7000-8000-00000000000${id}`,
+    name,
+    description,
+    instructions,
+    tools: ["recall", "list_tasks"],
+    unknown_tools: [],
+    source: "agent",
+    shipped: null,
+    origin: {},
+    status: "review",
+    version: 1,
+    files: [],
+    updated_at: ago(0),
+    changed_at: ago(0),
+    learned: true,
+    changed_by: "agent",
+    change_reason: null,
+    restored_from: null,
+    uses: { count: 0, worked: 0, failed: 0, last_at: null },
+    proposal: null,
+  });
+  const project: Skill = {
+    ...skill("1", LEARNED.project),
+    status: "active",
+    version: 2,
+    change_reason: LEARNED.project.reason,
+    changed_at: ago(2),
+    updated_at: ago(2),
+    uses: { count: 4, worked: 4, failed: 0, last_at: ago(1) },
+  };
+  const first: Version = {
+    version: 1,
+    name: project.name,
+    description: project.description,
+    instructions: LEARNED.project.before,
+    tools: project.tools,
+    changed_by: "agent",
+    reason: null,
+    restored_from: null,
+    changed_at: ago(9),
+  };
+  const json = (value: unknown): Recorded => ({ ...recorded, body: JSON.stringify(value) });
+  const all = JSON.parse(recorded.body) as Skill[];
+  return {
+    responses: {
+      ...account.responses,
+      [path]: json([project, skill("2", LEARNED.week), ...all]),
+      [`${path}/${project.id}/versions`]: json([first]),
+    },
+  };
 }
 
 /** What the offline model is told to do is not part of the request: taken out of every text. */

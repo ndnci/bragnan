@@ -28,6 +28,11 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
     ]
 }
 
+/// The tool that remembers, alone: for a look back at a request (ADR-0095).
+pub fn remember() -> Arc<dyn Tool> {
+    Arc::new(Remember { reading: false })
+}
+
 /// The only tools of a run that reads an import (ADR-0056): remember, recall and save_person,
 /// under the same names so the person's rules for them apply. What they store is marked as
 /// learned from the import (`author = import`, inferred), with the imported document or

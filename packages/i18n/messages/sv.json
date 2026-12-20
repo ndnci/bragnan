@@ -3104,7 +3104,9 @@
       "automation": "Automatisering",
       "system": "System",
       "channel": "Chattapp",
-      "mcp": "Annan app (MCP)"
+      "mcp": "Annan app (MCP)",
+      "import": "Importera",
+      "learning": "Lärande från en begäran"
     },
     "steps": "{count, plural, one {# steg} other {# steg}}",
     "helpers": "{count, plural, one {# hjälpare} other {# hjälpare}}",
@@ -4475,14 +4477,14 @@
     "import": "Importera en fil",
     "imported": "{name} importerad: granska den innan Bragnan kan använda den.",
     "reviewTitle": "Väntar på din granskning",
-    "reviewIntro": "Bragnan kan bara använda dessa efter att du godkänt dem.",
+    "reviewIntro": "Bragnan kan använda en ny färdighet, eller ändra en du har, först efter att du godkänner den.",
     "status": {
       "review": "Att granska",
       "disabled": "Av"
     },
     "source": {
       "user": "Skriven av dig",
-      "agent": "Föreslagen av Bragnan",
+      "agent": "Skriven av Bragnan",
       "import": "Importerad",
       "bragnan": "Kommer med Bragnan",
       "catalog": "Från katalogen"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Vilka färdigheter som ska visas",
       "mine": "Mina färdigheter",
+      "learned": "Lärda",
       "catalog": "Katalog"
     },
     "search": "Sök dina färdigheter",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Träningsplan",
         "description": "Bygger en plan som passar din nivå, din utrustning och din vecka."
+      }
+    },
+    "learning": {
+      "title": "Vad Bragnan lär sig",
+      "intro": "Efter en svår begäran ser Bragnan tillbaka på vad som fungerade och behåller det som en färdighet, så att nästa går snabbare. När en färdighet ledde fel, korrigerar den den färdigheten.",
+      "change": "Ändra",
+      "mode": {
+        "off": "Bragnan behåller inget själv. Du kan fortfarande be den att skriva en färdighet.",
+        "propose": "Bragnan föreslår vad den har lärt sig, och inget ändras förrän du godkänner det.",
+        "apply": "Bragnan använder vad den har lärt sig direkt och meddelar dig i inkorgen. Vad den har lärt sig efter att ha läst externt innehåll, och ändringar av färdigheter du skrivit, väntar fortfarande på dig."
+      },
+      "empty": "Inget har lärts än. Färdigheter visas här efter begäranden som tog många steg eller som du korrigerade.",
+      "decideTitle": "Att bestämma",
+      "decideIntro": "Öppna var och en för att läsa den, acceptera eller avvisa den.",
+      "weekTitle": "Lärda denna vecka",
+      "weekIntro": "Redan i användning. Öppna en för att se vad som ändrats och varför, eller för att återställa dess tidigare text.",
+      "earlierTitle": "Lärda tidigare",
+      "earlierIntro": "Färdigheter som Bragnan skrev eller förbättrade före denna vecka.",
+      "line": "{count, plural, =0 {Inte använd än} one {Använd en gång} other {Använd # gånger}} · ändrad {when}",
+      "proposed": "Ändring föreslagen",
+      "proposedInfo": "Bragnan skulle ändra denna färdighet. Öppna den för att besluta.",
+      "proposal": {
+        "improve": "Bragnan föreslår en bättre text",
+        "improveBody": "Här är vad som skulle ändras. Tills du accepterar fortsätter Bragnan att följa texten du har.",
+        "improveAccept": "Använd den nya texten",
+        "merge": "Bragnan föreslår att slå samman två färdigheter",
+        "mergeBody": "Denna färdighet skulle även täcka “{other}”, och “{other}” skulle stängas av. Du kan slå på den igen senare.",
+        "mergeAccept": "Slå samman dem",
+        "retire": "Bragnan föreslår att stänga av denna färdighet",
+        "retireBody": "Den har inte använts på länge. Den finns kvar i din lista, och du kan aktivera den igen.",
+        "retireAccept": "Stäng av den"
+      },
+      "why": "Anledning: {reason}",
+      "diff": "Vad som ändras",
+      "refuse": "Behåll den som den är",
+      "accepted": "Klart.",
+      "refused": "Färdigheten behålls som den är.",
+      "usesTitle": "Hur det går",
+      "usesIntro": "Förfrågningarna som använde denna färdighet. Förfrågningar som gjorts i privat läge räknas inte.",
+      "notUsed": "Ingen förfrågan har använt den än.",
+      "followed": "Använd",
+      "worked": "Förfrågningar som gick bra",
+      "failed": "Förfrågningar som misslyckades",
+      "last": "Senaste gången",
+      "times": "{count, plural, =0 {Aldrig} one {En gång} other {# gånger}}",
+      "historyTitle": "Historik",
+      "historyIntro": "De senaste 50 texterna för denna färdighet. Öppna en för att se vad den ändrade. Att återställa en behåller alla andra.",
+      "revision": "Revision {version}",
+      "revisionNow": "Revision {version}, den som används",
+      "by": {
+        "user": "Skriven av dig",
+        "agent": "Skriven av Bragnan",
+        "import": "Importerad",
+        "bragnan": "Kom med en uppdatering av Bragnan",
+        "catalog": "Kom från katalogen"
+      },
+      "restored": "Återställd från revision {version}.",
+      "putBack": "Sätt tillbaka den här texten",
+      "putBackConfirm": "Sätt tillbaka revision {version}? Texten du har nu finns kvar i historiken.",
+      "isBack": "Revision {version} är tillbaka.",
+      "setting": {
+        "title": "Lärande från dina förfrågningar",
+        "about": "Efter en svår förfrågan kan Bragnan behålla vad som fungerade som en färdighet och korrigera en färdighet som inte fungerade. Du ser allt i Färdigheter, där du kan ångra varje ändring.",
+        "label": "Vad Bragnan gör med vad det lär sig",
+        "offHere": "Dina administratörer har stängt av lärande för denna instans.",
+        "value_instance": "Vad dina administratörer valde",
+        "value_propose": "Fråga mig alltid först",
+        "hint_propose": "Bragnan föreslår vad det har lärt sig, och inget ändras förrän du godkänner det.",
+        "value_off": "Lär inte",
+        "hint_off": "Bragnan behåller inget på egen hand. Du kan fortfarande be det att skriva en färdighet."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Tog bort en app från registret",
       "session_revoke": "Loggade ut en enhet",
       "skill_approved": "Godkände en färdighet",
+      "skill_change_accepted": "Accepterade en ändring av en färdighet",
       "storage_activate": "Gjorde en lagringsplats till den aktiva",
       "storage_create": "Lade till en lagringsplats",
       "storage_delete": "Tog bort en lagringsplats",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Kör kod med internetåtkomst",
       "run_skill_script": "Kör ett färdighetsskript",
       "save_person": "Uppdatera ett kontaktkort",
-      "save_skill": "Föreslå en färdighet",
+      "save_skill": "Behåll en färdighet",
+      "improve_skill": "Förbättra en färdighet",
       "search_conversations": "Sök i tidigare konversationer",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Kör ett kort program som kan nå de webbplatser administratören tillåter.",
       "run_skill_script": "Kör ett program som följer med en färdighet, isolerat och offline.",
       "save_person": "Lägger till eller uppdaterar någons kort: relation, födelsedag, anteckningar.",
-      "save_skill": "Skriver ett sätt att göra något som en färdighet, för dig att granska.",
-      "search_conversations": "Hittar ett ord eller en fras i dina tidigare meddelanden.",
+      "save_skill": "Skriver ett sätt att göra något som en färdighet, för att göra det igen senare.",
+      "improve_skill": "Korrigerar stegen i en av dina färdigheter som inte fungerade bra.",
+      "search_conversations": "Hittar vad som sades i dina tidigare konversationer, efter ord eller efter mening.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
       "request_feature": "Begär en funktion som är avstängd när din begäran behöver den, alltid med ditt godkännande.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Kör ett kort program som också kan nå internet, men bara de webbplatser som administratören tillåter. Det är isolerat från resten, och varje webbplats det försökte nå listas i resultatet.",
       "run_skill_script": "Kör ett program som följer med en av dina färdigheter, isolerat och utan internet, med endast de filer som ges till det. Du godkänner varje körning.",
       "save_person": "Lägger till eller uppdaterar kortet för någon du känner: relation, smeknamn, födelsedag, anteckningar. Det du själv har bekräftat skrivs aldrig över.",
-      "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter och används inte förrän du har granskat den.",
-      "search_conversations": "Hittar ett ord eller en fras i meddelanden du har skickat tidigare, med deras datum, de senaste först.",
+      "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter tills du har granskat den, om inte lärande är inställt på att appliceras direkt. Vad det skrev efter att ha läst externt innehåll väntar alltid på dig. Du kan ändra eller ångra varje enskild.",
+      "improve_skill": "Skriver en bättre text för en färdighet som det just har följt, när ett steg var fel eller saknades, med anledningen. En färdighet som du skrev eller installerade ändras aldrig utan dig: ändringen föreslås i Färdigheter. Varje tidigare text behålls, och du kan sätta tillbaka den.",
+      "search_conversations": "Söker i dina tidigare konversationer, vad du skrev och vad det svarade, efter ord och efter mening. Den läser korta utdrag med datum, endast från dina egna konversationer.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
       "request_feature": "När din begäran behöver en funktion som är avstängd här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden), begär den istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet funktionen för alla på denna Bragnan. Om du inte är det, får dina administratörer begäran med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
@@ -7816,6 +7893,13 @@
         "about": "När alla modeller som en person har ställt in har misslyckats tar de andra leverantörer som personen kan använda över, även om personen valde modellen själv. I privat läge endast modeller i ditt eget nätverk.",
         "value_on": "På",
         "value_off": "Av: endast modellerna varje person ställt in"
+      },
+      "learning": {
+        "name": "Lärande från förfrågningar",
+        "about": "Efter en svår förfrågan kan Bragnan skriva vad som fungerade som en färdighet för den personen, och korrigera en färdighet som inte fungerade. Varje person kan välja att bli tillfrågad först, eller att inte lära sig alls.",
+        "value_off": "Av: inget lärs in",
+        "value_propose": "Föreslå: varje person godkänner vad som lärs in",
+        "value_apply": "Applicera direkt: endast vad som kom från externt innehåll, och ändringar av en färdighet som personen skrev, föreslås"
       }
     },
     "amounts": {

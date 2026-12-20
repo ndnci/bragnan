@@ -3,7 +3,7 @@ import { expect, test, type Browser, type Locator, type Page } from "@playwright
 import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
 import { ABOUT_ME, CARD, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
-import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
+import { listen, recordRuns, tour, visitEverything, withLearned, type ViewPath } from "./record";
 import { fixedDates, showFixed } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
@@ -331,7 +331,7 @@ test("the static demo's recording", async ({ browser }) => {
   const lived = await signedIn(browser, { email, password });
   const stopLived = listen(lived.page);
   await visitEverything(lived.page);
-  const livedAccount = await stopLived();
+  const livedAccount = withLearned(await stopLived(), recordedAt);
 
   // A person invited a moment ago: the first visit, with the setup assistant.
   const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };

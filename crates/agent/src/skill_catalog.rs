@@ -336,6 +336,10 @@ mod tests {
             created_at: OffsetDateTime::UNIX_EPOCH,
             updated_at: OffsetDateTime::UNIX_EPOCH,
             reviewed_at: None,
+            changed_by: "user".into(),
+            change_reason: None,
+            restored_from: None,
+            changed_at: OffsetDateTime::UNIX_EPOCH,
         }
     }
 

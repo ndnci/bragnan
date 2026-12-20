@@ -286,6 +286,145 @@ async fn vector(
     Ok(out)
 }
 
+/// A past message that answers a search.
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct MessageHit {
+    pub id: Uuid,
+    pub conversation_id: Uuid,
+    pub role: String,
+    /// The part of the message around the words searched for.
+    pub excerpt: String,
+    pub created_at: OffsetDateTime,
+}
+
+/// The words of `$1`, whole or as the start of a longer one: `to_tsvector` of a language gives stems,
+/// and messages are indexed as they were written.
+const PREFIXES: &str = "(SELECT coalesce(string_agg(quote_literal(l) || ':*', ' | '), '')::tsquery
+                           FROM unnest(tsvector_to_array(to_tsvector($2::regconfig, $1)
+                                                         || to_tsvector('simple', $1))) l)";
+
+/// Searches the caller's past messages by their words and, with an embedder, by their meaning: the
+/// best first. Messages of `without` (the request that searches) are left out.
+pub async fn messages(
+    tx: &mut Tx,
+    embedder: Option<&dyn Embedder>,
+    text: &str,
+    without: Option<Uuid>,
+    limit: i64,
+) -> Result<Vec<MessageHit>, Error> {
+    let text = text.trim();
+    if text.is_empty() {
+        return Ok(Vec::new());
+    }
+    let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let config = crate::store::text_config(text, &locale);
+    const MINE: &str = "m.user_id = app_user() AND NOT m.ephemeral AND m.role IN ('user', 'agent')
+         AND m.run_id IS DISTINCT FROM $3
+         AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning'))";
+    let mut ranked: HashMap<Uuid, f32> = HashMap::new();
+    let mut add = |ids: Vec<Uuid>| {
+        for (rank, id) in ids.into_iter().enumerate() {
+            *ranked.entry(id).or_default() += 1.0 / (RRF_K + rank as f32 + 1.0);
+        }
+    };
+    let by_words: Vec<Uuid> = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "WITH q AS (SELECT {PREFIXES} AS query)
+         SELECT m.id FROM messages m, q
+         WHERE {MINE} AND numnode(q.query) > 0 AND to_tsvector('simple'::regconfig, m.content) @@ q.query
+         ORDER BY ts_rank_cd(to_tsvector('simple'::regconfig, m.content), q.query, 1) DESC, m.created_at DESC
+         LIMIT $4"
+    )))
+    .bind(text)
+    .bind(config)
+    .bind(without)
+    .bind(CANDIDATES)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let nothing = by_words.is_empty();
+    add(by_words);
+    if nothing {
+        // Languages written without spaces, and pieces of words.
+        let pattern = format!(
+            "%{}%",
+            text.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")
+        );
+        add(sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+            "SELECT m.id FROM messages m WHERE {MINE} AND m.content ILIKE $1 ESCAPE '\\' AND $2::text IS NOT NULL
+             ORDER BY m.created_at DESC LIMIT $4"
+        )))
+        .bind(pattern)
+        .bind(config)
+        .bind(without)
+        .bind(CANDIDATES)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?);
+    }
+    if let Some(e) = embedder {
+        match e.embed(vec![text.to_owned()], EmbedKind::Query).await {
+            Ok(mut v) => {
+                if let Some(v) = v.pop() {
+                    add(messages_near(tx, e.model(), &v).await?);
+                }
+            }
+            Err(err) => tracing::warn!(error = %err.message, "query embedding failed; words only"),
+        }
+    }
+    let mut best: Vec<(Uuid, f32)> = ranked.into_iter().collect();
+    best.sort_by(|a, b| b.1.total_cmp(&a.1).then(b.0.cmp(&a.0)));
+    let ids: Vec<Uuid> = best.iter().map(|(id, _)| *id).collect();
+    let found: Vec<MessageHit> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "WITH q AS (SELECT {PREFIXES} AS query)
+         SELECT m.id, m.conversation_id, m.role::text AS role, m.created_at,
+                ts_headline('simple', left(m.content, 20000), q.query,
+                            'StartSel=\"\", StopSel=\"\", MaxWords=60, MinWords=30') AS excerpt
+         FROM messages m, q WHERE {MINE} AND m.id = ANY($4)"
+    )))
+    .bind(text)
+    .bind(config)
+    .bind(without)
+    .bind(&ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut found: HashMap<Uuid, MessageHit> = found.into_iter().map(|m| (m.id, m)).collect();
+    Ok(ids
+        .iter()
+        .filter_map(|id| found.remove(id))
+        .take(limit.max(0) as usize)
+        .collect())
+}
+
+/// The caller's messages whose vectors are the closest to `v`, the closest first.
+async fn messages_near(tx: &mut Tx, model: &str, v: &[f32]) -> Result<Vec<Uuid>, Error> {
+    let dim = v.len();
+    if dim == 384 {
+        sqlx::query("SET LOCAL hnsw.iterative_scan = relaxed_order")
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
+    let mut near: Vec<(Uuid, f64)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT e.target_id, (e.embedding::vector({dim}) <=> $2::vector({dim}))::float8 FROM embeddings e
+         WHERE e.target_kind = 'message' AND e.model = $1 AND e.dim = {dim} AND e.user_id = app_user()
+         ORDER BY e.embedding::vector({dim}) <=> $2::vector({dim}) LIMIT $3"
+    )))
+    .bind(model)
+    .bind(to_sql(v))
+    .bind(CANDIDATES)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    // As for memories: what shares nothing with the question is not an answer.
+    near.retain(|(_, distance)| *distance < 1.0);
+    near.sort_by(|a, b| a.1.total_cmp(&b.1));
+    Ok(near.into_iter().map(|(id, _)| id).collect())
+}
+
 fn recency(observed: OffsetDateTime, now: OffsetDateTime, layer: Option<&str>) -> f32 {
     // Episodic memories fade faster than facts and procedures.
     let half_life_days = match layer {

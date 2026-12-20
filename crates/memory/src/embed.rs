@@ -374,6 +374,9 @@ pub enum Target {
     Chunk,
     Memory,
     Context,
+    /// A past message, found again by its meaning (ADR-0095). Never waited for: search uses a new
+    /// model as soon as everything else has its vectors.
+    Message,
 }
 
 impl Target {
@@ -382,6 +385,7 @@ impl Target {
             Target::Chunk => "chunk",
             Target::Memory => "memory",
             Target::Context => "context",
+            Target::Message => "message",
         }
     }
 }
@@ -395,6 +399,18 @@ pub struct Pending {
     pub content_hash: String,
     pub shared: bool,
 }
+
+/// The caller's messages without a vector, the latest first. Not those of private mode, nor what
+/// the agent writes to itself while it reads something. Their first 4,000 characters: what a model
+/// reads at once.
+const MESSAGES: &str = "
+    SELECT m.id AS target_id, c.workspace_id, left(m.content, 4000) AS text,
+           encode(sha256(convert_to(left(m.content, 4000), 'UTF8')), 'hex') AS content_hash, false AS shared
+    FROM messages m JOIN conversations c ON c.id = m.conversation_id
+    WHERE m.user_id = app_user() AND NOT m.ephemeral AND m.role IN ('user', 'agent') AND char_length(m.content) >= 20
+      AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning'))
+      AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.target_kind = 'message' AND e.target_id = m.id AND e.model = $1)
+    ORDER BY m.created_at DESC LIMIT $2";
 
 /// Texts of `target` without a vector for `model` (at most `limit`), in the caller's scope.
 pub async fn pending(tx: &mut Tx, target: Target, model: &str, limit: i64) -> Result<Vec<Pending>, Error> {
@@ -427,6 +443,7 @@ pub async fn pending(tx: &mut Tx, target: Target, model: &str, limit: i64) -> Re
                      AND e.content_hash = encode(sha256(convert_to(c.title || coalesce(c.summary, '') || right(c.keywords, 1500), 'UTF8')), 'hex'))
              ORDER BY c.last_active_at DESC LIMIT $2"
         }
+        Target::Message => MESSAGES,
     };
     sqlx::query_as::<_, Pending>(sql)
         .bind(model)
@@ -441,7 +458,11 @@ pub async fn pending(tx: &mut Tx, target: Target, model: &str, limit: i64) -> Re
 /// recomputed. Returns how many vectors were written.
 pub async fn embed_pending(tx: &mut Tx, embedder: &dyn Embedder, limit: i64) -> Result<usize, Error> {
     let mut written = 0;
-    for target in [Target::Memory, Target::Context, Target::Chunk] {
+    for target in [Target::Memory, Target::Context, Target::Chunk, Target::Message] {
+        // Past messages come last: they may be many, and nothing waits for them.
+        if target == Target::Message && written > 0 {
+            break;
+        }
         let items = pending(tx, target, embedder.model(), limit).await?;
         if items.is_empty() {
             continue;
@@ -517,10 +538,16 @@ const MISSING: &str = "
      WHERE c.merged_into IS NULL AND c.archived_at IS NULL
        AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.target_kind = 'context' AND e.target_id = c.id AND e.model = $1)";
 
+const MISSING_MESSAGES: &str = "
+    SELECT m.tenant_id, m.user_id FROM messages m
+     WHERE NOT m.ephemeral AND m.role IN ('user', 'agent') AND char_length(m.content) >= 20
+       AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning'))
+       AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.target_kind = 'message' AND e.target_id = m.id AND e.model = $1)";
+
 /// Users with texts that have no vector for `model` yet: (tenant, user).
 pub async fn users_missing(pool: &sqlx::PgPool, model: &str, limit: i64) -> Result<Vec<(Uuid, Uuid)>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT DISTINCT tenant_id, user_id FROM ({MISSING}) x LIMIT $2"
+        "SELECT DISTINCT tenant_id, user_id FROM ({MISSING} UNION {MISSING_MESSAGES}) x LIMIT $2"
     )))
     .bind(model)
     .bind(limit)

@@ -15,7 +15,12 @@ pub struct Preferences {
     /// How long the card of a request that ended stays once its answer was read: one of
     /// [`CARD_HOURS`].
     pub cards_hours: i32,
+    /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
+    pub learning: String,
 }
+
+/// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
+pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
 /// An hour, six, a day, three days, a week.
 pub const CARD_HOURS: [i32; 5] = [1, 6, 24, 72, 168];
@@ -26,6 +31,7 @@ impl Default for Preferences {
             steps_open: false,
             cards_open: true,
             cards_hours: 24,
+            learning: LEARNING[0].into(),
         }
     }
 }
@@ -39,14 +45,23 @@ pub struct PreferencesUpdate {
     pub cards_open: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards_hours: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub learning: Option<String>,
 }
 
 impl PreferencesUpdate {
     pub fn check(&self) -> Result<(), Error> {
-        match self.cards_hours {
-            Some(hours) if !CARD_HOURS.contains(&hours) => Err(Error::field("cards_hours", "invalid")),
-            _ => Ok(()),
+        if self.cards_hours.is_some_and(|hours| !CARD_HOURS.contains(&hours)) {
+            return Err(Error::field("cards_hours", "invalid"));
         }
+        if self
+            .learning
+            .as_deref()
+            .is_some_and(|how| !LEARNING.contains(&how))
+        {
+            return Err(Error::field("learning", "invalid"));
+        }
+        Ok(())
     }
 }
 

@@ -353,6 +353,16 @@ pub const UNITS: &[Unit] = &[
         &[field("value", "BRAGNAN_MODEL_FAILOVER", Kind::Choice(&["on", "off"])).or("on")],
     ),
     alone(
+        "learning",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_LEARNING",
+            Kind::Choice(&["off", "propose", "apply"]),
+        )
+        .or("propose")],
+    ),
+    alone(
         "private_mail",
         Group::Network,
         &[field("value", "BRAGNAN_MAIL_PRIVATE_HOSTS", Kind::List)],

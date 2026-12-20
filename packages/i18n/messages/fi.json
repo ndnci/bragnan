@@ -3104,7 +3104,9 @@
       "automation": "Automaatio",
       "system": "Järjestelmä",
       "channel": "Chat-sovellus",
-      "mcp": "Toinen sovellus (MCP)"
+      "mcp": "Toinen sovellus (MCP)",
+      "import": "Tuonti",
+      "learning": "Oppiminen pyynnöstä"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -4475,14 +4477,14 @@
     "import": "Tuo tiedosto",
     "imported": "{name} tuotu: tarkista se ennen kuin Bragnan voi käyttää sitä.",
     "reviewTitle": "Odottaa tarkistustasi",
-    "reviewIntro": "Bragnan voi käyttää näitä vasta, kun hyväksyt ne.",
+    "reviewIntro": "Bragnan voi käyttää uutta taitoa tai muuttaa olemassa olevaa vain, kun hyväksyt sen.",
     "status": {
       "review": "Tarkistettava",
       "disabled": "Pois päältä"
     },
     "source": {
       "user": "Sinun kirjoittamasi",
-      "agent": "Bragnanin ehdottama",
+      "agent": "Bragnanin kirjoittama",
       "import": "Tuotu",
       "bragnan": "Tulee Bragnanin mukana",
       "catalog": "Luettelosta"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Mitkä taidot näytetään",
       "mine": "Omat taitoni",
+      "learned": "Opitut",
       "catalog": "Luettelo"
     },
     "search": "Hae taitojasi",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Harjoitussuunnitelma",
         "description": "Rakentaa suunnitelman, joka sopii tasollesi, varusteisiisi ja viikkoosi."
+      }
+    },
+    "learning": {
+      "title": "Mitä Bragnan oppii",
+      "intro": "Vaikean pyynnön jälkeen Bragnan tarkastelee, mikä toimi, ja tallentaa sen taitona, jotta seuraava pyyntö sujuu nopeammin. Kun taito johti sen harhaan, se korjaa taitoa.",
+      "change": "Muutos",
+      "mode": {
+        "off": "Bragnan ei pidä mitään itsestään. Voit silti pyytää sitä kirjoittamaan taidon.",
+        "propose": "Bragnan ehdottaa oppimaansa, eikä mikään muutu ennen kuin hyväksyt sen.",
+        "apply": "Bragnan käyttää oppimaansa heti ja kertoo siitä saapuneissa. Se, mitä se oppi lukiessaan ulkopuolista sisältöä, ja muutokset taitoihin, jotka kirjoitit, odottavat silti sinua."
+      },
+      "empty": "Ei vielä opittuja taitoja. Taidot ilmestyvät tänne pyyntöjen jälkeen, jotka vaativat monta vaihetta tai joita korjasit.",
+      "decideTitle": "Päätettäväksi",
+      "decideIntro": "Avaa jokainen lukeaksesi sen, ja hyväksy tai hylkää se.",
+      "weekTitle": "Tällä viikolla opitut",
+      "weekIntro": "Käytössä jo. Avaa yksi nähdäksesi, mikä muuttui ja miksi, tai palauttaaksesi sen aiemman tekstin.",
+      "earlierTitle": "Aiemmin opitut",
+      "earlierIntro": "Taidot, jotka Bragnan kirjoitti tai paransi ennen tätä viikkoa.",
+      "line": "{count, plural, =0 {Ei vielä käytetty} one {Käytetty kerran} other {Käytetty # kertaa}} · muutettu {when}",
+      "proposed": "Muutosta ehdotettu",
+      "proposedInfo": "Bragnan muuttaisi tätä taitoa. Avaa se päättääksesi.",
+      "proposal": {
+        "improve": "Bragnan ehdottaa parempaa tekstiä",
+        "improveBody": "Tässä on, mikä muuttuisi. Ennen kuin hyväksyt, Bragnan seuraa edelleen nykyistä tekstiäsi.",
+        "improveAccept": "Käytä uutta tekstiä",
+        "merge": "Bragnan ehdottaa kahden taidon yhdistämistä",
+        "mergeBody": "Tämä taito kattaisi myös “{other}”, ja “{other}” poistettaisiin käytöstä. Voit palauttaa sen myöhemmin.",
+        "mergeAccept": "Yhdistä ne",
+        "retire": "Bragnan ehdottaa tämän taidon poistamista käytöstä",
+        "retireBody": "Sitä ei ole käytetty pitkään aikaan. Se pysyy listallasi, ja voit ottaa sen uudelleen käyttöön.",
+        "retireAccept": "Poista käytöstä"
+      },
+      "why": "Syy: {reason}",
+      "diff": "Mikä muuttuu",
+      "refuse": "Pidä ennallaan",
+      "accepted": "Valmis.",
+      "refused": "Taito pysyy ennallaan.",
+      "usesTitle": "Kulku",
+      "usesIntro": "Pyynnöt, jotka käyttivät tätä taitoa. Yksityisessä tilassa tehtyjä pyyntöjä ei lasketa.",
+      "notUsed": "Yksikään pyyntö ei ole vielä käyttänyt sitä.",
+      "followed": "Käytetty",
+      "worked": "Pyynnöt, jotka menivät hyvin",
+      "failed": "Pyynnöt, jotka epäonnistuivat",
+      "last": "Viimeksi",
+      "times": "{count, plural, =0 {Ei koskaan} one {Kerran} other {# kertaa}}",
+      "historyTitle": "Historia",
+      "historyIntro": "Tämän taidon viimeiset 50 tekstiä. Avaa yksi nähdäksesi, mitä se muutti. Yhden palauttaminen säilyttää kaikki muut.",
+      "revision": "Versio {version}",
+      "revisionNow": "Versio {version}, käytössä oleva",
+      "by": {
+        "user": "Sinun kirjoittamasi",
+        "agent": "Bragnanin kirjoittama",
+        "import": "Tuotu",
+        "bragnan": "Tuli Bragnanin päivityksen mukana",
+        "catalog": "Tuli katalogista"
+      },
+      "restored": "Palautettu versiosta {version}.",
+      "putBack": "Palauta tämä teksti",
+      "putBackConfirm": "Palautetaanko versio {version}? Nykyinen tekstisi jää historiaan.",
+      "isBack": "Versio {version} on palautettu.",
+      "setting": {
+        "title": "Oppiminen pyynnöistäsi",
+        "about": "Vaikean pyynnön jälkeen Bragnan voi säilyttää toimineen osan taitona ja korjata taidon, joka ei toiminut. Näet kaiken taidoissa, jossa voit peruuttaa jokaisen muutoksen.",
+        "label": "Mitä Bragnan tekee oppimallaan",
+        "offHere": "Ylläpitäjät ovat poistaneet oppimisen käytöstä tässä instanssissa.",
+        "value_instance": "Mitä ylläpitäjät valitsivat",
+        "value_propose": "Kysy aina minulta ensin",
+        "hint_propose": "Bragnan ehdottaa oppimaansa, eikä mikään muutu ennen kuin hyväksyt sen.",
+        "value_off": "Älä opi",
+        "hint_off": "Bragnan ei säilytä mitään itsestään. Voit silti pyytää sitä kirjoittamaan taidon."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Poisti sovelluksen rekisteristä",
       "session_revoke": "Kirjasi laitteen ulos",
       "skill_approved": "Hyväksyi taidon",
+      "skill_change_accepted": "Hyväksyi muutoksen taitoon",
       "storage_activate": "Asetti tallennuspaikan aktiiviseksi",
       "storage_create": "Lisäsi tallennuspaikan",
       "storage_delete": "Poisti tallennuspaikan",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Suorita koodi internet-yhteydellä",
       "run_skill_script": "Suorita taidon skripti",
       "save_person": "Päivitä yhteystietokortti",
-      "save_skill": "Ehdota taitoa",
+      "save_skill": "Säilytä taito",
+      "improve_skill": "Paranna taitoa",
       "search_conversations": "Hae aiempia keskusteluja",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Suorittaa lyhyen ohjelman, joka voi ottaa yhteyttä ylläpitäjän sallimiin sivustoihin.",
       "run_skill_script": "Suorittaa taidon mukana tulevan ohjelman, eristettynä ja offline-tilassa.",
       "save_person": "Lisää tai päivittää jonkun kortin: suhde, syntymäpäivä, muistiinpanot.",
-      "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta voit tarkastella sitä.",
-      "search_conversations": "Etsii sanaa tai lausetta aiemmista viesteistäsi.",
+      "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta se voidaan tehdä uudelleen myöhemmin.",
+      "improve_skill": "Korjaa yhden taitosi vaiheet, jotka eivät toimineet hyvin.",
+      "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
       "request_feature": "Pyytää ominaisuutta, joka on pois päältä, kun pyyntösi sitä tarvitsee, aina hyväksynnälläsi.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Suorittaa lyhyen ohjelman, joka voi myös päästä internetiin, mutta vain sivustoille, jotka ylläpitäjä sallii. Se on eristetty muusta, ja jokainen sivusto, johon se yritti päästä, on listattu tuloksessa.",
       "run_skill_script": "Suorittaa ohjelman, joka tulee yhden taitosi mukana, eristettynä ja ilman internetiä, vain sille annettujen tiedostojen kanssa. Hyväksyt jokaisen suorituksen.",
       "save_person": "Lisää tai päivittää tuntemasi henkilön kortin: suhde, lempinimi, syntymäpäivä, muistiinpanot. Sitä, minkä olet itse vahvistanut, ei koskaan ylikirjoiteta.",
-      "save_skill": "Kirjoittaa muistiin tavan tehdä jotain, askel askeleelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa Taidoissa, eikä sitä käytetä ennen kuin olet tarkistanut sen.",
-      "search_conversations": "Löytää sanan tai lauseen aiemmin lähettämistäsi viesteistä niiden päivämäärän kanssa, uusin ensin.",
+      "save_skill": "Kirjoittaa tavan tehdä jotain vaihe vaiheelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa taidoissa, kunnes olet tarkistanut sen, ellei oppimista ole asetettu sovellettavaksi heti. Se, mitä se kirjoitti luettuaan ulkopuolista sisältöä, odottaa aina sinua. Voit muuttaa tai peruuttaa jokaisen.",
+      "improve_skill": "Kirjoittaa paremman tekstin taidolle, jota se on juuri noudattanut, kun vaihe oli väärä tai puuttui, syyn kera. Taitoa, jonka olet kirjoittanut tai asentanut, ei koskaan muuteta ilman sinua: muutos ehdotetaan taidoissa. Jokainen aiempi teksti säilytetään, ja voit palauttaa sen.",
+      "search_conversations": "Etsii aiemmista keskusteluistasi, mitä kirjoitit ja mitä se vastasi, sanojen ja merkityksen perusteella. Se lukee lyhyitä otteita päivämäärineen, vain omista keskusteluistasi.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
       "request_feature": "Kun pyyntösi tarvitsee ominaisuutta, joka on pois päältä täällä (koodin suoritus, internet-yhteys ohjelmille, selain, sovellukset Rustissa, verstas), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen ottaa ominaisuuden käyttöön kaikille tässä Bragnanissa. Jos et ole, ylläpitäjäsi vastaanottavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan ottaa mitään käyttöön itsestään.",
@@ -7816,6 +7893,13 @@
         "about": "Kun kaikki henkilön asettamat mallit ovat epäonnistuneet, muut hänen käytettävissään olevat palveluntarjoajat ottavat ohjat, vaikka hän olisi itse valinnut mallin. Yksityistilassa vain oman verkkosi mallit.",
         "value_on": "Päällä",
         "value_off": "Pois: vain kunkin henkilön asettamat mallit"
+      },
+      "learning": {
+        "name": "Oppiminen pyynnöistä",
+        "about": "Vaikean pyynnön jälkeen Bragnan voi kirjoittaa toimineen osan henkilön taitona ja korjata taidon, joka ei toiminut. Jokainen voi valita, kysytäänkö ensin vai ei opita lainkaan.",
+        "value_off": "Pois: mitään ei opita",
+        "value_propose": "Ehdota: jokainen hyväksyy, mitä opitaan",
+        "value_apply": "Sovella heti: vain ulkopuolisesta sisällöstä tulleet ja henkilön kirjoittaman taidon muutokset ehdotetaan"
       }
     },
     "amounts": {

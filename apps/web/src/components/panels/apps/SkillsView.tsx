@@ -21,7 +21,6 @@ import {
   useRestoreSkill,
   useSetSkillStatus,
   useSkillFiles,
-  useSkillPublications,
   useSkills,
   useUpdateSkill,
   type Skill,
@@ -36,8 +35,10 @@ import { confirmAction } from "@/lib/confirm";
 import { categoryOf, matches, useSkillText } from "@/lib/skills";
 import { MultiSelect } from "../../Select";
 import { LicenseBadge } from "../../LicenseSelect";
-import { PublicationBadge, PublishSkill } from "./PublishSkill";
+import { PublishSkill } from "./PublishSkill";
 import { SkillCatalog } from "./SkillCatalog";
+import { LearnedSkills, SkillHistory, SkillProposal, SkillUse, toDecide } from "./SkillLearning";
+import { SkillList } from "./SkillList";
 
 /**
  * Skills (PL-006): procedures the agent follows. They grant nothing; a skill folder's scripts run
@@ -55,9 +56,10 @@ export function SkillsView() {
       className="self-start"
       aria-label={t("label")}
       value={view ?? "mine"}
-      onChange={(v) => go({ panel: "skills", view: v === "catalog" ? "catalog" : undefined })}
+      onChange={(v) => go({ panel: "skills", view: v === "catalog" || v === "learned" ? v : undefined })}
       data={[
         { value: "mine", label: t("mine") },
+        { value: "learned", label: t("learned") },
         { value: "catalog", label: t("catalog") },
       ]}
     />
@@ -70,6 +72,8 @@ export function SkillsView() {
         <SkillCatalog />
       </div>
     );
+  if (view === "learned")
+    return <LearnedSkills views={views} onOpen={(id) => go({ panel: "skills", skill: id })} />;
   return <MySkills views={views} />;
 }
 
@@ -106,9 +110,9 @@ function MySkills({ views }: { views: ReactNode }) {
     const { title, description } = text(s);
     return matches(q, title, description, s.name);
   });
-  const review = found.filter((s) => s.status === "review");
-  const rest = found.filter((s) => s.status !== "review" && s.source !== "bragnan");
-  const shipped = found.filter((s) => s.status !== "review" && s.source === "bragnan");
+  const review = found.filter(toDecide);
+  const rest = found.filter((s) => !toDecide(s) && s.source !== "bragnan");
+  const shipped = found.filter((s) => !toDecide(s) && s.source === "bragnan");
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -265,80 +269,6 @@ function RemovedSkills({ query }: { query: string }) {
   );
 }
 
-function SkillList({
-  skills,
-  label,
-  onOpen,
-}: {
-  skills: Skill[];
-  label: string;
-  onOpen: (id: string) => void;
-}) {
-  const t = useTranslations("skills");
-  const text = useSkillText();
-  const sent = useSkillPublications();
-  return (
-    <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={label}>
-      {skills.map((s) => {
-        const { title, description } = text(s);
-        const publication = sent.data?.items.find((p) => p.skill_id === s.id);
-        return (
-          <li key={s.id}>
-            <button
-              type="button"
-              onClick={() => onOpen(s.id)}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-start"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm">{title}</span>
-                <span className="block truncate text-xs text-muted">{description}</span>
-              </span>
-              <span className="flex flex-wrap items-center justify-end gap-1">
-                {s.status === "review" && (
-                  <InfoBadge info={t("statusInfo.review")} size="xs" variant="light" color="yellow">
-                    {t("status.review")}
-                  </InfoBadge>
-                )}
-                {s.status === "disabled" && (
-                  <InfoBadge info={t("statusInfo.disabled")} size="xs" variant="light" color="gray">
-                    {t("status.disabled")}
-                  </InfoBadge>
-                )}
-                <ShippedBadges skill={s} />
-                {publication && <PublicationBadge publication={publication} />}
-                {s.source !== "user" && s.source !== "bragnan" && (
-                  <InfoBadge info={t(`sourceInfo.${s.source}`)} size="xs" variant="light" color="accent">
-                    {t(`source.${s.source}`)}
-                  </InfoBadge>
-                )}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** Where a skill that came with Bragnan stands, once it is no longer simply kept up to date. */
-function ShippedBadges({ skill }: { skill: Skill }) {
-  const t = useTranslations("skills.shippedState");
-  const s = skill.shipped;
-  if (!s) return null;
-  const state = s.retired ? "retired" : s.update ? "update" : s.edited ? "edited" : null;
-  if (!state) return null;
-  return (
-    <InfoBadge
-      info={t(`${state}Info`)}
-      size="xs"
-      variant="light"
-      color={state === "update" ? "accent" : "gray"}
-    >
-      {t(state)}
-    </InfoBadge>
-  );
-}
-
 /** A skill that came with Bragnan: how updates treat it, and the way back to the original. */
 function ShippedNotice({ skill }: { skill: Skill }) {
   const t = useTranslations("skills.shippedState");
@@ -446,6 +376,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
           {t("unknownTools", { tools: skill.unknown_tools.join(", ") })}
         </Alert>
       )}
+      {skill && <SkillProposal skill={skill} />}
       {skill?.shipped && <ShippedNotice skill={skill} />}
       <Card id="skill-edit" title={skill ? text(skill).title : t("newTitle")} intro={t("editorIntro")}>
         <TextInput
@@ -529,6 +460,8 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
       </Card>
       {skill && skill.files.length > 0 && <SkillFiles id={skill.id} />}
       {skill && skill.source !== "bragnan" && skill.source !== "catalog" && <PublishSkill skill={skill} />}
+      {skill && skill.status !== "review" && <SkillUse skill={skill} />}
+      {skill && <SkillHistory skill={skill} />}
       {skill && (
         <Card id="skill-origin" title={t("originTitle")}>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">

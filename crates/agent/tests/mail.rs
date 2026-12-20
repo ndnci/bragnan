@@ -105,6 +105,7 @@ async fn drafts_and_sends_are_never_repeated() {
         cancel: CancellationToken::new(),
         embedder: None,
         envelope: common::env(),
+        outside: false,
     };
     let tool = |name: &str| registry.get(name).expect("registered");
 

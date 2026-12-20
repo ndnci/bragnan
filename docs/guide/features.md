@@ -243,6 +243,9 @@ administrators a request and is told of their answer.
   installed from the catalog, where you can share yours. Skills that come from elsewhere wait for your
   review, and a skill's script runs only in the sandbox, after you approve each run.
   ([Skills](../apps/skills.md))
+- **Bragnan learns from its requests**: after a hard one, it keeps what worked as a skill and corrects
+  a skill that led it wrong. You approve each change, or let it apply them at once; every earlier text
+  can be put back. ([What it learns](../apps/skills.md#the-ones-bragnan-learns))
 - **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
