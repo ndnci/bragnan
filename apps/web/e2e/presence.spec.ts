@@ -3088,9 +3088,9 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
   await page.getByRole("menuitem", { name: "Administration" }).click();
   await page.getByRole("tab", { name: "Apps", exact: true }).click();
   const admin = page.getByRole("tabpanel", { name: "Apps", exact: true });
-  // On its label: unlike a forced click, it waits for the card to stay in place.
+  // Not a forced click: it waits for the card to stay in place.
   const open = admin.getByRole("switch", { name: /Members can install apps/ });
-  await admin.getByText("Members can install apps from the catalog too").click();
+  await open.click();
   await expect(open).toBeChecked();
   await expect(admin.getByText("Members brought 0 of the 10 apps they may add.")).toBeVisible();
   await admin.getByRole("button", { name: "Change the limit" }).click();
@@ -3098,7 +3098,7 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
   await limit.getByRole("textbox", { name: "Limit" }).fill("3");
   await limit.getByRole("button", { name: "Save" }).click();
   await expect(admin.getByText("Members brought 0 of the 3 apps they may add.")).toBeVisible();
-  await admin.getByText("Members can install apps from the catalog too").click();
+  await open.click();
   await expect(open).not.toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
