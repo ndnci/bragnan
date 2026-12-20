@@ -1070,11 +1070,11 @@ export function useSandboxSettings() {
     // While the app build image comes or goes (ADR-0045), its state is asked again.
     refetchInterval: (q) => {
       const d = q.state.data;
-      const image = d?.controller?.build_image?.state;
+      const moving = (image: string | undefined, on: boolean | undefined) =>
+        image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
-        d !== undefined &&
-        image !== undefined &&
-        (image === "downloading" || (d.features.app_builds ? image === "absent" : image === "ready"));
+        moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
+        moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
     },
   });
@@ -4062,6 +4062,46 @@ export function useDeleteApiConnection() {
   return useApisMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/apis/{id}", { params: { path: { id } } })),
   );
+}
+
+// The workshop (ADR-0090)
+
+export type WorkshopPackage = Schemas["WorkshopPackage"];
+export type WorkshopSnapshot = Schemas["WorkshopSnapshot"];
+export type WorkshopSpace = Schemas["WorkshopSpace"];
+export type WorkshopWork = Schemas["WorkshopWork"];
+
+const workshopKeys = { get: ["workshop"] as const, space: ["workshop-space"] as const };
+
+/** Read again every other second while something is being done to it. */
+export function useWorkshop() {
+  return useQuery({
+    queryKey: workshopKeys.get,
+    queryFn: () => unwrap(api.GET("/api/v1/workshop")),
+    refetchInterval: (q) => (q.state.data?.working ? 2000 : false),
+  });
+}
+
+/** The space it takes and its snapshots, measured once nothing is being done to it. */
+export function useWorkshopSpace(enabled: boolean, working: string | null) {
+  return useQuery({
+    queryKey: [...workshopKeys.space, working],
+    queryFn: () => unwrap(api.GET("/api/v1/workshop/space")),
+    enabled: enabled && working === null,
+    staleTime: 0,
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useWorkOnWorkshop() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: WorkshopWork) => unwrap(api.POST("/api/v1/workshop/work", { body })),
+    onSuccess: (data) => {
+      qc.setQueryData(workshopKeys.get, data);
+      return qc.invalidateQueries({ queryKey: workshopKeys.space });
+    },
+  });
 }
 
 // MCP servers (C-003)

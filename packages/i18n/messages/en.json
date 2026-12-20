@@ -244,6 +244,7 @@
       "models": "Models",
       "permissions": "Permissions",
       "budgets": "Usage & budgets",
+      "workshop": "Workshop",
       "memory": "Memory search",
       "storage": "Storage",
       "notifications": "Notifications",
@@ -843,6 +844,14 @@
         "downloading": "Downloading the build image (about 1.2 GB)…",
         "ready": "The build image is on the server.",
         "failed": "The build image could not be downloaded: {error}. Turn the option off and on to try again."
+      },
+      "workshop": {
+        "label": "Workshop",
+        "hint": "Each person gets a space where their assistant installs software and keeps it: tools, libraries, projects. The sandbox downloads its image (about 300 MB); each workshop holds up to 4 GB unless the server says otherwise. Off, the image is removed and what people installed stays, for when it is on again.",
+        "missing": "The sandbox offers no workshop: it needs gVisor, and BRAGNAN_SANDBOX_WORKSHOP_IMAGE on the server.",
+        "downloading": "Downloading the workshop's image (about 300 MB)…",
+        "ready": "The workshop's image is on the server.",
+        "failed": "The workshop's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "sites": {
         "title": "Sites programs may reach",
@@ -1461,7 +1470,8 @@
       "person": "Open the card",
       "file": "Open the file",
       "app": "Open the app",
-      "api": "Open the APIs"
+      "api": "Open the APIs",
+      "workshop": "Open the workshop"
     },
     "created": {
       "title": "What was created",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, users and articles."
     }
   },
+  "workshop": {
+    "title": "Workshop",
+    "intro": "A space where your assistant installs software and keeps it for next time: tools, libraries, whole projects. Ask for something that needs a program, and it installs it here, with your agreement.",
+    "unused": "Nothing here yet. For example, ask: “Install ffmpeg and turn this video into an MP3.”",
+    "apart": "Your workshop is apart from this server, from your files and from your vault. What is in it is not part of Bragnan's backups: the list of what is installed is, so it can be installed again.",
+    "off": "The workshop is turned off here. An administrator can turn it on.",
+    "offAdmin": "The workshop is turned off. Turned on, every person here gets their own; nothing is installed on this server itself.",
+    "turnOn": "Open the code sandbox settings",
+    "measuring": "Measuring the space it takes…",
+    "space": "{used} used of {limit}",
+    "failed": "The last action did not work",
+    "working": {
+      "uninstall": "Uninstalling…",
+      "snapshot": "Saving the workshop…",
+      "restore": "Putting the workshop back as it was…",
+      "reinstall": "Installing everything again: this can take several minutes…",
+      "reset": "Emptying the workshop…"
+    },
+    "installed": "Installed",
+    "installedIntro": "What your assistant installed at your request, the latest first.",
+    "nothing": "No software installed.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programs)"
+    },
+    "uninstall": "Uninstall {name}",
+    "uninstallConfirm": "Uninstall {name}? Other software in the workshop may need it.",
+    "lost": "The software is not there any more",
+    "lostHow": "This list comes from Bragnan's backup, but the workshop itself is empty: it was on another server, or was lost.",
+    "reinstall": "Install everything again",
+    "snapshots": "Saved copies",
+    "snapshotsIntro": "The workshop is saved before each installation, and when you ask. The latest three are kept.",
+    "save": "Save now",
+    "noSnapshot": "No saved copy yet.",
+    "before": "Before installing {names}",
+    "asked": "Saved on request",
+    "packages": "{count, plural, =0 {nothing installed} one {# piece of software} other {# pieces of software}}",
+    "restore": "Put back",
+    "restoreOf": "Put back the copy of {when}",
+    "restoreConfirm": "Put the workshop back as it was on {when}? Everything done there since is lost.",
+    "reset": "Start over",
+    "resetIntro": "Empties the workshop: the software, the files left there and the saved copies. Your Files in Bragnan are not touched.",
+    "resetConfirm": "Empty the workshop? Everything in it is deleted for good, saved copies included.",
+    "resetDo": "Empty the workshop",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP servers",
     "intro": "Connect tools from other apps that speak the Model Context Protocol. Your assistant can use them like its own, under the same permissions.",
@@ -7003,6 +7060,7 @@
       "vault": "Vault and cards",
       "github": "GitHub",
       "code": "Code",
+      "workshop": "Workshop",
       "apps": "Writing apps",
       "general": "General",
       "installed": "Installed apps"
@@ -7097,7 +7155,12 @@
       "api_write": "Change something through an API",
       "api_connect": "Propose an API to connect",
       "api_update": "Change a connected API",
-      "api_remove": "Remove a connected API"
+      "api_remove": "Remove a connected API",
+      "workshop_files": "Files of the workshop",
+      "workshop_install": "Install software in the workshop",
+      "workshop_manage": "Manage the workshop",
+      "workshop_run": "Work in the workshop",
+      "workshop_run_online": "Work in the workshop with internet access"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -7189,7 +7252,12 @@
       "api_write": "Creates, changes or deletes something in a service you connected.",
       "api_connect": "Prepares the connection with a new service, for you to approve.",
       "api_update": "Renames a connection, turns it on or off, or proposes another address for it.",
-      "api_remove": "Forgets a service you connected."
+      "api_remove": "Forgets a service you connected.",
+      "workshop_files": "Copies files between your Files and your workshop.",
+      "workshop_install": "Installs software in your workshop, where it stays.",
+      "workshop_manage": "Shows what is installed in your workshop, uninstalls, saves it or puts it back.",
+      "workshop_run": "Runs commands in your workshop, with the software installed there, offline.",
+      "workshop_run_online": "Runs commands in your workshop that can also reach the internet."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to 30 days. You approve each address before it exists.",
@@ -7281,7 +7349,12 @@
       "api_write": "Creates, changes or deletes something in a service you connected. It is refused until you turn on “Let it change things” for that service. It asks you first, unless you decide otherwise here; deleting asks you every time. What is deleted there may be gone for good. Your vault adds the key by itself: the assistant never sees it.",
       "api_connect": "Writes down the address of a service and how to sign in to it, then leaves the decision to you in My Bragnan, APIs. Nothing is contacted and no key is used before you approve. You choose the key yourself; the assistant never asks for it in the conversation.",
       "api_update": "Renames a connection, turns it off or on again, or notes what the service can do. Another address, another way to sign in or the right to change things is only a proposal: it waits for you in My Bragnan, APIs.",
-      "api_remove": "Removes the connection with a service, after asking you. The key stays in your vault, and nothing is deleted at the service itself."
+      "api_remove": "Removes the connection with a service, after asking you. The key stays in your vault, and nothing is deleted at the service itself.",
+      "workshop_files": "Copies one of your files into your workshop so that the software there can work on it, saves a result from the workshop in your Files, or lists what is in the workshop. Your Files are never opened to the workshop as a whole: each file is copied by name, up to 512 MB. It does not ask you first.",
+      "workshop_install": "Installs tools and libraries from PyPI (Python), npm (Node.js) or conda-forge (programs such as ffmpeg or pandoc) in your workshop, where they stay for next time. It asks you first, with the exact names: anyone can publish a package in these places. Nothing is installed on the server itself, nothing runs as its administrator, and the installation reaches those places only. The workshop is saved before, so you can go back.",
+      "workshop_manage": "Shows what is installed in your workshop and the space it takes, uninstalls software and saves the workshop (the latest three are kept) without asking. Putting it back as it was asks you first: what was done there since is lost. Emptying it asks you every time: everything in it is deleted for good, its saved copies included.",
+      "workshop_run": "Runs commands in your workshop: a space that stays from one request to the next, with the software installed there. It has no internet, no access to your files except those copied in, and none to the server or your vault. Nothing keeps running once a command ends. It does not ask you first, since nothing it does can leave the workshop.",
+      "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it."
     }
   },
   "notFound": {

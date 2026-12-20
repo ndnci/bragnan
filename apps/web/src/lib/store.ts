@@ -251,6 +251,7 @@ export function openSubject(
   else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else if (subject.kind === "app" && subject.id) ui.openApp(subject.id);
   else if (subject.kind === "api") ui.openSettings("apis");
+  else if (subject.kind === "workshop") ui.openSettings("workshop");
   // Submissions to an instance's own registry (ADR-0020) now live in the Apps screen.
   else if (subject.kind === "app_submission") ui.openPanel("apps");
   else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);

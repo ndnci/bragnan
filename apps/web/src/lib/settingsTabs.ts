@@ -31,6 +31,7 @@ import {
   IconShieldCheck,
   IconShieldLock,
   IconSparkles,
+  IconTool,
   IconTopologyStar3,
   IconUser,
   IconUserCog,
@@ -115,6 +116,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconCoins,
     search: ["settings.budgets", "settings.usage", "settings.prices"],
   },
+  { id: "workshop", panel: "account", group: "assistant", icon: IconTool, search: ["workshop"] },
 
   {
     id: "notifications",
