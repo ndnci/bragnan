@@ -353,6 +353,10 @@ services:
       LOCALAI_WATCHDOG_IDLE_TIMEOUT: 15m
       LOCALAI_MEMORY_RECLAIMER: "true"
       LOCALAI_MEMORY_RECLAIMER_THRESHOLD: "0.9"
+      # What its models create is in the Files of whoever asked: its own copy goes after an hour.
+      LOCALAI_GENERATED_CONTENT_PATH: /tmp/generated
+      LOCALAI_RECLAIM_OUTPUTS_ENABLED: "true"
+      LOCALAI_RECLAIM_OUTPUTS_TTL: 1h
       LOCALAI_ADDONS_ENABLED: "false"
       LOCALAI_CHATS_HOST_EXEC: "off"
       LOCALAI_DISABLE_CHATS: "true"

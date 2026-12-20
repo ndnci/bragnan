@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
-use axum::extract::{Path, State};
+use axum::extract::{Path, RawQuery, State};
 use axum::{Json, Router, body::Body, routing::get, routing::post};
 use bragnan_agent::local_models::{LocalModels, put_aside};
 use bragnan_api::{AppState, router};
@@ -52,7 +52,7 @@ impl Fake {
             disk: 200 * GB,
             settings: json!({ "max_active_backends": 1, "watchdog_idle_timeout": "15m0s",
                               "memory_reclaimer_threshold": 0.9 }),
-            config: json!({ "name": CHAT, "options": ["use_jinja:true"] }),
+            config: json!({ "name": CHAT, "context_size": 128_000, "options": ["use_jinja:true"] }),
             ..Has::default()
         })))
     }
@@ -96,9 +96,9 @@ impl Fake {
 
     async fn serve(&self) -> String {
         let can = |name: &str| match name {
-            DRAWS => json!(["image"]),
-            READS => json!(["embeddings"]),
-            _ => json!(["chat", "completion"]),
+            DRAWS => json!(["FLAG_IMAGE"]),
+            READS => json!(["FLAG_EMBEDDINGS"]),
+            _ => json!(["FLAG_CHAT", "FLAG_COMPLETION"]),
         };
         let app = Router::new()
             .route(
@@ -136,9 +136,13 @@ impl Fake {
             )
             .route(
                 "/api/models/install/{name}",
-                post(|State(f): State<Fake>, Path(name): Path<String>| async move {
-                    ok(json!({ "jobID": f.start(&name) }))
-                }),
+                post(
+                    |State(f): State<Fake>, Path(name): Path<String>, RawQuery(q): RawQuery| async move {
+                        // The build of that name, never one LocalAI picks by itself.
+                        assert_eq!(q, Some(format!("variant={name}")));
+                        ok(json!({ "jobID": f.start(&name) }))
+                    },
+                ),
             )
             .route(
                 "/models/import-uri",
@@ -175,16 +179,21 @@ impl Fake {
                 }),
             )
             .route(
+                "/api/models/edit/{name}",
+                // JSON is YAML too.
+                get(|State(f): State<Fake>| async move {
+                    ok(json!({ "config": f.0.lock().unwrap().config.to_string() }))
+                }),
+            )
+            .route(
                 "/api/models/config-json/{name}",
-                get(|State(f): State<Fake>| async move { ok(f.0.lock().unwrap().config.clone()) }).patch(
-                    |State(f): State<Fake>, Json(b): Json<Value>| async move {
-                        let mut has = f.0.lock().unwrap();
-                        for (k, v) in b.as_object().unwrap() {
-                            has.config[k] = v.clone();
-                        }
-                        ok(json!({}))
-                    },
-                ),
+                axum::routing::patch(|State(f): State<Fake>, Json(b): Json<Value>| async move {
+                    let mut has = f.0.lock().unwrap();
+                    for (k, v) in b.as_object().unwrap() {
+                        has.config[k] = v.clone();
+                    }
+                    ok(json!({}))
+                }),
             )
             .route("/backend/shutdown", post(|| async { ok(json!({})) }))
             .route(
@@ -460,6 +469,11 @@ async fn a_model_is_installed_then_everybody_has_it() {
     let v = lab.ada.view().await;
     assert_eq!(v["status"]["installed"][0]["name"], CHAT);
     assert_eq!(v["status"]["installed"][0]["context"], 8192);
+    assert_eq!(
+        lab.fake.0.lock().unwrap().config["context_size"],
+        Value::Null,
+        "the service fits the context to the machine"
+    );
     assert_eq!(lab.fake.downloading(), [DRAWS]);
     lab.fake.finish(None);
     let models = lab.models.clone().unwrap();

@@ -54,7 +54,8 @@ pub struct Installed {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Abilities {
     pub id: String,
-    /// In LocalAI's words: `chat`, `embeddings`, `tts`, `transcript`, `image`...
+    /// In LocalAI's words, without their `FLAG_`: `chat`, `embeddings`, `tts`, `transcript`,
+    /// `image`...
     #[serde(default, rename = "capabilities")]
     pub can: Vec<String>,
     /// The context of one request in tokens, which LocalAI fits to the machine when nobody set it.
@@ -257,7 +258,11 @@ impl LocalAi {
     /// What each installed model can be asked for.
     pub async fn abilities(&self) -> Result<Vec<Abilities>, LocalAiError> {
         let v = self.get(&["api", "models", "capabilities"]).await?;
-        Ok(serde_json::from_value(v["data"].clone()).unwrap_or_default())
+        let mut all: Vec<Abilities> = serde_json::from_value(v["data"].clone()).unwrap_or_default();
+        for can in all.iter_mut().flat_map(|a| &mut a.can) {
+            *can = can.trim_start_matches("FLAG_").to_lowercase();
+        }
+        Ok(all)
     }
 
     fn job(v: &Value, key: &str) -> Result<Uuid, LocalAiError> {
@@ -268,11 +273,15 @@ impl LocalAi {
     }
 
     /// Starts the installation of a model of the catalog; it goes on from what it had received.
+    /// The build is the one of that name: LocalAI would otherwise pick another of its builds,
+    /// larger or smaller than what the catalog says and the disk was checked for.
     pub async fn install(&self, name: &str) -> Result<Uuid, LocalAiError> {
         if !valid_name(name) {
             return Err(LocalAiError::NotFound);
         }
-        let v = self.post(&["api", "models", "install", name], None).await?;
+        let mut url = self.at(&["api", "models", "install", name])?;
+        url.query_pairs_mut().append_pair("variant", name);
+        let v = self.ask(reqwest::Method::POST, url, None, TIMEOUT).await?;
         Self::job(&v, "jobID")
     }
 
@@ -326,19 +335,28 @@ impl LocalAi {
         if !valid_name(name) {
             return Err(LocalAiError::NotFound);
         }
-        let v = self.get(&["api", "models", "config-json", name]).await?;
-        Ok(ModelSettings::read(&v))
+        Ok(ModelSettings::read(&self.file(name).await?))
+    }
+
+    /// The model's file, which holds what was set. LocalAI's other answer about a model
+    /// (`config-json`) is filled in with what it works out, as if somebody had chosen it.
+    async fn file(&self, name: &str) -> Result<Value, LocalAiError> {
+        let v = self.get(&["api", "models", "edit", name]).await?;
+        let text = v["config"].as_str().unwrap_or_default();
+        serde_saphyr::from_str(text).map_err(|e| {
+            tracing::warn!(model = %name, error = %e, "the file of a model could not be read");
+            LocalAiError::Refused("the file of this model could not be read".into())
+        })
     }
 
     pub async fn set_model_settings(&self, name: &str, s: &ModelSettings) -> Result<(), LocalAiError> {
         if !valid_name(name) {
             return Err(LocalAiError::NotFound);
         }
-        let path = ["api", "models", "config-json", name];
-        let now = self.get(&path).await?;
+        let now = self.file(name).await?;
         self.ask(
             reqwest::Method::PATCH,
-            self.at(&path)?,
+            self.at(&["api", "models", "config-json", name])?,
             Some(&s.patch(&now)),
             TIMEOUT,
         )
@@ -348,6 +366,17 @@ impl LocalAi {
             .post(&["backend", "shutdown"], Some(&json!({ "model": name })))
             .await;
         Ok(())
+    }
+
+    /// Lets LocalAI fit the context of a new model to this machine. Many entries of its index come
+    /// with one of their own, up to 262,144 tokens, whatever the memory.
+    pub async fn fit_context(&self, name: &str) -> Result<(), LocalAiError> {
+        let now = self.model_settings(name).await?;
+        if now.context.is_none() {
+            return Ok(());
+        }
+        let fitted = ModelSettings { context: None, ..now };
+        self.set_model_settings(name, &fitted).await
     }
 
     pub async fn service_settings(&self) -> Result<ServiceSettings, LocalAiError> {

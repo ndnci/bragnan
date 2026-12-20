@@ -84,7 +84,7 @@ impl ModelSettings {
                 .ok()
         });
         Self {
-            context: number(&config["context_size"]),
+            context: number(&config["context_size"]).filter(|c| *c > 0),
             gpu_layers: number(&config["gpu_layers"]),
             threads: number(&config["threads"]),
             parallel,

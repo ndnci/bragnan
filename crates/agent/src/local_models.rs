@@ -135,10 +135,12 @@ fn uses(name: &str, abilities: &[String]) -> Vec<Use> {
     let music = ["music", "song", "ace-step", "yue"]
         .iter()
         .any(|w| lower.contains(w));
+    // One that reads for a search is said to chat as well: it does not.
+    let reads = abilities.iter().any(|a| a == "embeddings");
     let mut out = Vec::new();
     for a in abilities {
         let u = match a.as_str() {
-            "chat" | "completion" => Use::Chat,
+            "chat" | "completion" if !reads => Use::Chat,
             "vision" => Use::Vision,
             "embeddings" => Use::Embedding,
             "transcript" => Use::Transcription,
@@ -396,6 +398,22 @@ impl LocalModels {
         Ok(was)
     }
 
+    /// A model that answers gets the context this server can hold. Failing to is no reason to say
+    /// that it is not installed: it stays a setting of the model.
+    async fn fit(&self, name: &str) {
+        let done = async {
+            let all = self.client.abilities().await?;
+            let known = all.iter().find(|a| a.id == name);
+            if uses(name, known.map_or(&[], |a| &a.can)).contains(&Use::Chat) {
+                self.client.fit_context(name).await?;
+            }
+            Ok::<_, LocalAiError>(())
+        };
+        if let Err(e) = done.await {
+            tracing::warn!(model = %name, error = %e, "the context of the new model was left as it came");
+        }
+    }
+
     /// Looks at the download in progress, then starts the next one. Returns whether something is
     /// left to do.
     pub async fn advance(&self, db: &Db) -> Result<bool, Error> {
@@ -414,6 +432,7 @@ impl LocalModels {
                 Ok(Progress::Working { .. }) => return Ok(true),
                 Ok(Progress::Done) => {
                     tracing::info!(model = %name, "local model installed");
+                    self.fit(&name).await;
                     forget(&mut tx, &name).await?;
                     installed = true;
                 }
@@ -777,6 +796,7 @@ mod tests {
         assert_eq!(uses("my-music-maker", &can(&["sound_generation"])), [Use::Music]);
         assert_eq!(uses("my-door-slam", &can(&["sound_generation"])), [Use::Sound]);
         assert!(uses("a-sorter", &can(&["rerank"])).is_empty());
+        assert_eq!(uses("a-reader", &can(&["chat", "embeddings"])), [Use::Embedding]);
         let known = catalog::catalog()
             .iter()
             .find(|m| m.uses == [Use::Image])
