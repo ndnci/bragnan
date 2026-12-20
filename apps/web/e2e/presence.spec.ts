@@ -3449,6 +3449,7 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   await expect(dialog.getByRole("list", { name: "Skills you removed" })).toContainText("Plan the meals");
   await dialog.getByRole("button", { name: "Put back · Plan the meals" }).click();
   await expect(dialog.getByRole("list", { name: "Skills you removed" })).toHaveCount(0);
+  await search.fill("");
 
   const chooser = page.waitForEvent("filechooser");
   await dialog.getByRole("button", { name: "Import a file" }).click();

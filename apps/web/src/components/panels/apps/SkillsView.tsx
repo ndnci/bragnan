@@ -174,7 +174,7 @@ function MySkills({ views }: { views: ReactNode }) {
         )}
       </Card>
       <ShippedSkills skills={shipped} searching={q !== ""} onOpen={setOpen} />
-      {!q && <RemovedSkills />}
+      <RemovedSkills query={q} />
     </div>
   );
 }
@@ -217,48 +217,48 @@ function ShippedSkills({
   );
 }
 
-/** The ones the person deleted: they stay away until asked back. */
-function RemovedSkills() {
+/** The ones the person deleted: they stay away until asked back, and the search finds them too. */
+function RemovedSkills({ query }: { query: string }) {
   const t = useTranslations("skills");
   const text = useSkillText();
   const notify = useNotify();
   const missing = useMissingSkills();
   const restore = useRestoreSkill();
-  if (!missing.data?.length) return null;
+  const removed = (missing.data ?? [])
+    .map((s) => ({
+      name: s.name,
+      ...text({ ...s, shipped: { name: s.name, edited: false, update: false, retired: false } }),
+    }))
+    .filter((s) => matches(query, s.title, s.description, s.name));
+  if (!removed.length) return null;
   return (
     <Card id="skills-removed" title={t("removedTitle")} intro={t("removedIntro")}>
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("removedTitle")}>
-        {missing.data.map((s) => {
-          const { title, description } = text({
-            ...s,
-            shipped: { name: s.name, edited: false, update: false, retired: false },
-          });
-          return (
-            <li
-              key={s.name}
-              className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+        {removed.map(({ name, title, description }) => (
+          <li
+            key={name}
+            className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm">{title}</span>
+              <span className="block truncate text-xs text-muted">{description}</span>
+            </span>
+            <Button
+              size="compact-sm"
+              variant="default"
+              aria-label={`${t("putBack")} · ${title}`}
+              loading={restore.isPending && restore.variables === name}
+              onClick={() =>
+                restore.mutate(name, {
+                  onSuccess: () => notify.saved(t("isBack", { name: title })),
+                  onError: notify.error,
+                })
+              }
             >
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm">{title}</span>
-                <span className="block truncate text-xs text-muted">{description}</span>
-              </span>
-              <Button
-                size="compact-sm"
-                variant="default"
-                aria-label={`${t("putBack")} · ${title}`}
-                loading={restore.isPending && restore.variables === s.name}
-                onClick={() =>
-                  restore.mutate(s.name, {
-                    onSuccess: () => notify.saved(t("isBack", { name: title })),
-                    onError: notify.error,
-                  })
-                }
-              >
-                {t("putBack")}
-              </Button>
-            </li>
-          );
-        })}
+              {t("putBack")}
+            </Button>
+          </li>
+        ))}
       </ul>
     </Card>
   );
