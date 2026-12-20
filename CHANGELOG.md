@@ -227,6 +227,11 @@ its Conventional Commits.
   each instance on top. Submissions to a registry an instance serves itself are limited per person
   too (ADR-0077).
 
+### Running it
+- **A busy server no longer restarts its own database.** PostgreSQL took a health check that timed out for
+  a crash and closed every connection. Its container now has an init process; an existing installation
+  gets it with its next update.
+
 ## 0.3.1 — 2026-12-18
 
 ### Apps

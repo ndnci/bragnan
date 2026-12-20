@@ -182,6 +182,9 @@ x-hardening: &hardening
 services:
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
+    # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
+    # timed out for one of its own that crashed, and restarts every connection (seen under load).
+    init: true
     restart: unless-stopped
     logging: *logging
     shm_size: 256m
@@ -438,6 +441,7 @@ services:
   relaynest-postgres:
     profiles: [relaynest]
     image: postgres:18-alpine
+    init: true # As for postgres above.
     restart: unless-stopped
     logging: *logging
     environment:

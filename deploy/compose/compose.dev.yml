@@ -3,6 +3,9 @@ name: bragnan-dev
 services:
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
+    # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
+    # timed out for one of its own that crashed, and restarts every connection (seen under load).
+    init: true
     restart: unless-stopped
     # Parallel queries from many test databases at once outgrow Docker's 64 MB default.
     shm_size: 256m

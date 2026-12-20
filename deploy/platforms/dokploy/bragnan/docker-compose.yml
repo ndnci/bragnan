@@ -137,6 +137,9 @@ services:
   # extensions.
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
+    # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
+    # timed out for one of its own that crashed, and restarts every connection (seen under load).
+    init: true
     restart: unless-stopped
     shm_size: 256m
     environment:

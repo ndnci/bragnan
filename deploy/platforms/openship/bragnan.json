@@ -30,7 +30,7 @@
         "set -e\numask 077\nif [ ! -s /secrets/master.key ]; then\n  printenv BRAGNAN_MASTER_KEY | grep . > /secrets/master.key || head -c 32 /dev/urandom | base64 > /secrets/master.key\nfi\nchown 10001:10001 /secrets/master.key\nchmod 600 /secrets/master.key\numask 022\ncat > /docker-entrypoint-initdb.d/01-bragnan.sql <<'SQL'\n\\set ON_ERROR_STOP on\n\\getenv owner_pw BRAGNAN_DB_OWNER_PASSWORD\nCREATE ROLE bragnan_owner LOGIN CREATEDB PASSWORD :'owner_pw';\nCREATE ROLE bragnan_app NOLOGIN NOBYPASSRLS;\nGRANT bragnan_app TO bragnan_owner;\n\\connect template1\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE EXTENSION IF NOT EXISTS pgcrypto;\nCREATE EXTENSION IF NOT EXISTS citext;\n\\connect postgres\nCREATE DATABASE bragnan OWNER bragnan_owner;\n\\connect bragnan\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE EXTENSION IF NOT EXISTS pgcrypto;\nCREATE EXTENSION IF NOT EXISTS citext;\nALTER SCHEMA public OWNER TO bragnan_owner;\nSQL\nexec docker-entrypoint.sh postgres\n"
       ],
       "healthcheck": {
-        "test": "pg_isready -h 127.0.0.1 -U postgres -d bragnan",
+        "test": "pg_isready -t 1 -h 127.0.0.1 -U postgres -d bragnan",
         "interval": "5s",
         "timeout": "3s",
         "retries": 30
