@@ -339,6 +339,8 @@ impl Settings {
 
 /// What the runtime image answers when its input did not arrive whole: the program never started.
 const NO_INPUT: i64 = 71;
+/// A container whose first process was killed (128 + SIGKILL).
+const KILLED: i64 = 137;
 
 /// Runs a request to the end. The container is removed whatever happens.
 pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunResult, RunError> {
@@ -416,10 +418,10 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
     let (demux, finished, status) = outcome?;
     let duration_ms = started.elapsed().as_millis() as u64;
 
-    if !finished {
+    if let Some((outcome, exit_code)) = cut_short(finished, demux.stdout.is_empty(), status) {
         return Ok(Attempt::Ran(Box::new(RunResult {
-            outcome: Outcome::TimedOut,
-            exit_code: None,
+            outcome,
+            exit_code,
             stdout: String::new(),
             stderr: String::new(),
             stdout_truncated: false,
@@ -461,6 +463,17 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
         isolation: s.isolation().into(),
         network,
     })))
+}
+
+/// How a run ended when its launcher could not say it: past the time limit, or killed with its
+/// program. Out of memory, the system picks what to kill in the container, and that is sometimes
+/// the launcher: the person is told the program was killed, not that the sandbox is broken.
+fn cut_short(finished: bool, silent: bool, status: Option<i64>) -> Option<(Outcome, Option<i32>)> {
+    match status {
+        _ if !finished => Some((Outcome::TimedOut, None)),
+        Some(KILLED) if silent => Some((Outcome::Killed, Some(137))),
+        _ => None,
+    }
 }
 
 fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
@@ -665,6 +678,20 @@ pub async fn clean_leftovers(docker: &Docker, me: Option<&str>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_launcher_killed_with_its_program_is_not_a_broken_sandbox() {
+        assert_eq!(
+            cut_short(true, true, Some(137)),
+            Some((Outcome::Killed, Some(137)))
+        );
+        // It wrote its results first: they say how the program ended.
+        assert_eq!(cut_short(true, false, Some(137)), None);
+        assert_eq!(cut_short(false, true, None), Some((Outcome::TimedOut, None)));
+        // Nothing written for another reason: the runtime failed.
+        assert_eq!(cut_short(true, true, Some(1)), None);
+        assert_eq!(cut_short(true, true, Some(NO_INPUT)), None);
+    }
 
     #[test]
     fn containers_are_locked_down() {

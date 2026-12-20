@@ -153,6 +153,8 @@ its Conventional Commits.
   are in Administration → Instance → Code sandbox.
 - **Containers fit the server.** Their memory, their processors and how many run at a time follow the size of
   the server, and they give way first when it runs short.
+- A program that uses up its memory is always reported as killed; now and then, Bragnan said that the
+  sandbox could not run it.
 
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the
