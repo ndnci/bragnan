@@ -1,5 +1,6 @@
 //! Shared foundations used by every Bragnan crate.
 
+pub mod access;
 pub mod app_links;
 pub mod config;
 pub mod error;

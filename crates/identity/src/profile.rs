@@ -8,12 +8,14 @@ use uuid::Uuid;
 
 use crate::avatar::Avatar;
 use crate::preferences::{Preferences, PreferencesUpdate};
+use crate::roles::MyRole;
 use crate::validate;
 use crate::workspace::{Icon, PERSONAL_NAME};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Me {
     pub user: UserProfile,
+    pub role: MyRole,
     pub agent: Option<AgentInfo>,
     pub workspaces: Vec<WorkspaceInfo>,
 }
@@ -26,7 +28,6 @@ pub struct UserProfile {
     pub locale: String,
     pub theme: String,
     pub timezone: String,
-    pub is_instance_admin: bool,
     pub mfa_enabled: bool,
     /// `false` for an account made by the sign-in provider that has not chosen a password yet.
     pub has_password: bool,
@@ -80,7 +81,7 @@ impl WorkspaceInfo {
 pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     let mut tx = db.scoped(scope).await?;
     let user = sqlx::query_as::<_, UserProfile>(
-        "SELECT id, email::text AS email, display_name, locale, theme, timezone, is_instance_admin,
+        "SELECT id, email::text AS email, display_name, locale, theme, timezone,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
                 password_hash IS NOT NULL AS has_password,
                 onboarding_done_at IS NOT NULL AS onboarding_done, preferences, avatar_drawn,
@@ -106,9 +107,11 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
+    let role = crate::roles::mine(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Me {
         user,
+        role,
         agent,
         workspaces,
     })

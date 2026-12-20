@@ -279,7 +279,9 @@ async fn vault_keys(state: &AppState) -> Check {
 async fn admins_sign_in(state: &AppState) -> Check {
     let n = scalar_i64(
         state,
-        "SELECT count(*) FROM users u WHERE u.is_instance_admin AND u.disabled_at IS NULL
+        "SELECT count(*) FROM users u JOIN roles r ON r.id = u.role_id
+         WHERE u.disabled_at IS NULL
+           AND r.capabilities && ARRAY['owners','people','roles','models','features','apps','connections','server']
            AND NOT EXISTS (SELECT 1 FROM user_totp t WHERE t.id = u.id AND t.confirmed_at IS NOT NULL)
            AND NOT EXISTS (SELECT 1 FROM user_passkeys p WHERE p.user_id = u.id)",
     )

@@ -8,7 +8,6 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use bragnan_core::error::ErrorKind;
 use bragnan_core::{Error, hostname};
 use bragnan_db::{AuditEntry, audit, db_err};
 use bragnan_domains::{Checked, Domain, Row, Status};
@@ -30,17 +29,6 @@ use crate::{
 /// The paths other services send people back to after a sign-in: their full address, on the new
 /// main domain, must be registered with those services again.
 pub const SIGN_IN_PATHS: [&str; 2] = [bragnan_oauth::CALLBACK_PATH, "/api/v1/auth/oidc/callback"];
-
-fn admin_only(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only instance administrators can do this.",
-        ))
-    }
-}
 
 /// The host of `BRAGNAN_PUBLIC_URL`.
 pub fn main_host(state: &AppState) -> String {
@@ -179,7 +167,6 @@ fn not_in_the_cloud(state: &AppState) -> Result<(), Error> {
 #[utoipa::path(get, operation_id = "listInstanceDomains", path = "/api/v1/admin/domains", tag = "domains",
     responses((status = 200, body = DomainsView), (status = 403, body = Problem)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<DomainsView>> {
-    admin_only(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
@@ -200,7 +187,6 @@ pub async fn add(
     Authed(ctx): Authed,
     Json(req): Json<NewDomain>,
 ) -> ApiResult<(StatusCode, Json<Domain>)> {
-    admin_only(&ctx)?;
     not_in_the_cloud(&state)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -229,7 +215,6 @@ pub async fn check(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<CheckResult>> {
-    admin_only(&ctx)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let row = bragnan_domains::get(&mut tx, id).await?;
@@ -268,7 +253,6 @@ pub async fn use_for_mail(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Domain>> {
-    admin_only(&ctx)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let wanted = bragnan_domains::get(&mut tx, id).await?;
@@ -367,7 +351,6 @@ pub async fn make_main(
     Path(id): Path<Uuid>,
     Json(req): Json<MainRequest>,
 ) -> ApiResult<(StatusCode, Json<MainChange>)> {
-    admin_only(&ctx)?;
     not_in_the_cloud(&state)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -449,7 +432,6 @@ pub async fn serve_on_platform(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Domain>> {
-    admin_only(&ctx)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let row = bragnan_domains::get(&mut tx, id).await?;
@@ -476,7 +458,6 @@ pub async fn remove(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
-    admin_only(&ctx)?;
     let main = main_host(&state);
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let row: Row = bragnan_domains::get(&mut tx, id).await?;

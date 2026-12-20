@@ -61,7 +61,7 @@ Activity. The column folds down to its points. On a phone and in a narrow window
 message box opens the cards. ([ADR-0094](../architecture/adr/0094-request-cards.md))
 
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
-**Administration**, for administrators only.
+**Administration**, where each section is for the [roles](roles.md) that open it.
 
 Every screen has its own address, down to a section, a task or a folder: `/admin/domains`,
 `/account/voice`, `/memory/graph`. Reloading or going back in the browser comes back to the same
@@ -271,7 +271,7 @@ instance with a one-time code and check its signed key; no third-party account i
 - [Health center](../operations/health.md) and diagnostics
 - [Statistics](../operations/statistics.md) and budgets
 - [Updates](../operations/updates.md): notices from a signed release list, never automatic
-- People, invitations, [single sign-on](../operations/single-sign-on.md) (OIDC) and API tokens
+- People, [roles](roles.md), invitations, [single sign-on](../operations/single-sign-on.md) (OIDC) and API tokens
 - [Settings](../operations/settings.md) of the server in the app: connected services, chat apps,
   limits, network, with nothing to restart
 - The [command line](../operations/cli.md)

@@ -22,8 +22,8 @@ instance (ADR-0008, ADR-0035).
   security property of the app as it is.
 - **`instance_domains`**, one row per extra domain: the name, a random 128-bit token, a status
   (`pending`, `verified`, `failing`), the last problem, whether email uses it and whether the
-  hosting platform serves it. Row-level security lets instance administrators only
-  (`app_is_instance_admin()`); the two system paths (Caddy's question and the daily check) use the
+  hosting platform serves it. Row-level security lets in only those whose role
+  allows `connections` (ADR-0096); the two system paths (Caddy's question and the daily check) use the
   system pool and read names and statuses only.
 - **Names are normalized once, in `bragnan_core::hostname`**: scheme, final slash and final dot
   removed, lower case, internationalized names to punycode (UTS 46, through `url::Host`), then

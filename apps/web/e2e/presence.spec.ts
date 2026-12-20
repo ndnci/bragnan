@@ -2543,7 +2543,9 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   await page.getByRole("tab", { name: "Members" }).click();
   const accounts = page.getByRole("list", { name: "Accounts" });
   const account = accounts.getByRole("listitem").filter({ hasText: "byron@example.test" });
-  await expect(accounts.getByRole("listitem").filter({ hasText: email }).getByRole("button")).toBeDisabled();
+  const own = accounts.getByRole("listitem").filter({ hasText: email });
+  await expect(own.getByRole("button", { name: "Deactivate" })).toBeDisabled();
+  await expect(own.getByRole("button", { name: /^Change role/ })).toBeDisabled();
   await account.getByRole("button", { name: "Deactivate" }).click();
   const confirm = page.getByRole("dialog", { name: "Deactivate an account" });
   await confirm.getByRole("button", { name: "Deactivate" }).click();
@@ -2579,6 +2581,72 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   await expect(entries).toContainText("By Ada Lovelace");
   await expect(entries.getByRole("listitem")).toHaveCount(1);
   await page.screenshot({ path: "e2e/.results/audit-log.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("roles: one written from a provided one, given to somebody, who sees what it leaves out", async ({
+  browser,
+}) => {
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Roles" }).click();
+  // The provided ones open, and cannot change.
+  await expect(page.getByTestId("role-owner").getByText("Your role")).toBeVisible();
+  await page.getByRole("button", { name: "Open: Guest" }).click();
+  const guest = page.getByRole("form", { name: "Guest" });
+  await expect(guest.getByRole("switch", { name: "Give Bragnan work" })).toBeDisabled();
+  await expect(guest.getByRole("button", { name: "Save" })).toHaveCount(0);
+  await guest.getByRole("button", { name: "Duplicate" }).click();
+
+  const form = page.getByRole("form", { name: "New role" });
+  await form.getByRole("textbox", { name: "Name", exact: true }).fill("Trainee");
+  await form.getByRole("textbox", { name: "Description" }).fill("People here for a few weeks.");
+  await form.getByRole("switch", { name: "Add and change things" }).click({ force: true });
+  await form.getByRole("textbox", { name: "Requests at once" }).fill("2");
+  await page.screenshot({ path: "e2e/.results/role-form.png" });
+  await form.getByRole("button", { name: "Create the role" }).click();
+  await expect(page.getByText("The role “Trainee” is ready to give.")).toBeVisible();
+  await expect(page.getByTestId("role-own")).toContainText("2 requests at once");
+
+  const give = async (role: string) => {
+    await page.getByRole("tab", { name: "Members" }).click();
+    await page.getByRole("button", { name: "Change role: Lord Byron" }).click();
+    const window = page.getByRole("form", { name: "Role of Lord Byron" });
+    await window.getByRole("combobox", { name: "Role" }).click();
+    await page.getByRole("option", { name: new RegExp(`^${role}`) }).click();
+    await window.getByRole("button", { name: "Give this role" }).click();
+    await expect(page.getByText(`Lord Byron now has the role ${role}.`)).toBeVisible();
+  };
+  await give("Trainee");
+
+  // Lord Byron writes his things, and cannot give Bragnan work: the screen says why.
+  const byron = await (await browser.newContext()).newPage();
+  await byron.goto("/login");
+  await byron.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+  await byron.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
+  await byron.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(byron.getByText("Your role does not let you ask Bragnan for work.")).toBeVisible();
+  await byron.goto("/account/general");
+  const mine = byron.getByTestId("my-role");
+  await expect(mine).toContainText("Your role here: Trainee");
+  await expect(mine).toContainText("Give Bragnan work");
+  await byron.screenshot({ path: "e2e/.results/my-role.png" });
+  // Administration is not his, by its address either.
+  await byron.goto("/admin/roles");
+  await expect(byron.getByText("Your role opens nothing of Administration.")).toBeVisible();
+  await byron.context().close();
+
+  await give("Member");
+  await page.getByRole("tab", { name: "Roles" }).click();
+  await page.getByRole("button", { name: "Delete: Trainee" }).click();
+  await page
+    .getByRole("dialog", { name: "Are you sure?" })
+    .getByRole("button", { name: "Delete", exact: true })
+    .click();
+  await expect(page.getByTestId("role-own")).toHaveCount(0);
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -4499,6 +4567,7 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Members",
+    "Roles",
     "Instance",
     "Single sign-on",
     "Audit log",

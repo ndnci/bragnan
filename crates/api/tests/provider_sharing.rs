@@ -387,8 +387,8 @@ async fn sharing_stays_within_the_tenant_and_with_administrators() {
     let (tenant, user, theirs) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
     for q in [
         "INSERT INTO tenants (id, name) SELECT $1, 'other' WHERE $2::uuid <> $3::uuid",
-        "INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin)
-         SELECT $2, $1, 'eve@example.test', 'Eve', true WHERE $3::uuid IS NOT NULL",
+        "INSERT INTO users (id, tenant_id, email, display_name, role_id)
+         SELECT $2, $1, 'eve@example.test', 'Eve', provided_role($1, 'owner') WHERE $3::uuid IS NOT NULL",
         "INSERT INTO model_providers (id, tenant_id, kind, label, created_by) VALUES ($3, $1, 'openai', 'Theirs', $2)",
     ] {
         sqlx::query(q)
@@ -403,12 +403,12 @@ async fn sharing_stays_within_the_tenant_and_with_administrators() {
     assert_eq!(ada.share(&theirs, false).await.0, StatusCode::NOT_FOUND);
     assert_eq!(ada.impact(&theirs).await.0, StatusCode::NOT_FOUND);
 
-    // The counts themselves answer administrators only, whatever the caller.
+    // The counts themselves answer only those whose role covers the models, whatever the caller.
     let mut tx = db.scoped(bob.scope).await.unwrap();
     let e = sqlx::query("SELECT * FROM provider_sharing_impact($1::uuid)")
         .bind(&mine)
         .fetch_one(&mut *tx)
         .await
         .unwrap_err();
-    assert!(e.to_string().contains("only instance administrators"), "{e}");
+    assert!(e.to_string().contains("your role does not let you see"), "{e}");
 }

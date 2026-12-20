@@ -5,6 +5,7 @@
     "save": "Gem",
     "back": "Tilbage",
     "error": "Noget gik galt.",
+    "role": "Din rolle på denne instans tillader ikke dette. Spørg en, der administrerer folk der.",
     "offline": "Kan ikke nå {host}. Tjek din forbindelse.",
     "done": "Færdig"
   },

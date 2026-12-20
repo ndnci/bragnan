@@ -9,6 +9,7 @@
 //! their keys, spending limits, connected accounts and everything an administrator sets. What the
 //! model writes never widens what it may do (ADR-0009).
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, db_err};
 use bragnan_identity::profile::{self, ProfileUpdate};
@@ -141,13 +142,31 @@ pub fn get(id: &str) -> Option<&'static Setting> {
     CATALOG.iter().find(|s| s.id == id)
 }
 
+/// What a section of Administration asks of the role of the person (ADR-0096); none for the
+/// sections of My Bragnan. The same as `needs` in `settingsTabs.ts`, compared by a test.
+pub fn needs(section: &str) -> Option<Capability> {
+    Some(match section {
+        "members" => Capability::People,
+        "roles" => Capability::Roles,
+        "audit" => Capability::Audit,
+        "providers" | "localModels" | "voices" | "memory" => Capability::Models,
+        "limits" => Capability::Limits,
+        "instance" => Capability::Features,
+        "apps" => Capability::Apps,
+        "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
+            Capability::Connections
+        }
+        "signOn" | "server" | "locations" | "retention" | "network" | "updates" => Capability::Server,
+        _ => return None,
+    })
+}
+
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
-    match section {
-        "instance" | "providers" | "limits" | "localModels" | "voices" | "memory" | "locations"
-        | "outgoing" | "updates" | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps"
-        | "githubApp" | "services" | "signOn" | "chatApps" | "retention" | "network" => "Administration",
-        _ => "My Bragnan",
+    if needs(section).is_some() {
+        "Administration"
+    } else {
+        "My Bragnan"
     }
 }
 

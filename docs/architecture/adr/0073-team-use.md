@@ -36,9 +36,10 @@ reading a person's own data.
   API tokens and file share links in the same transaction. Sign-in by every method, chat links,
   inbound email commands, automations and notifications already ignore disabled accounts. Data is
   kept; reactivation clears `disabled_at` and nothing else. An administrator cannot deactivate
-  themselves, and the last active administrator stays active.
+  themselves, and the last active administrator stays active. (Who may do it, and to whom, is now
+  said by roles: ADR-0096.)
 - **The audit log is readable by instance administrators** (`GET /admin/audit`, a policy on
-  `audit_log` for `app_is_instance_admin()`), filtered by action, person, result and period and
+  `audit_log` for those whose role allows `audit`, ADR-0096), filtered by action, person, result and period and
   paged by id. Metadata is shown through an allowlist of keys that say how something was done
   (method, count, version, kind…), never what a person wrote or keeps. Each entry reads as a
   translated sentence; what it is about is named by `admin_audit_target_name`, a `SECURITY

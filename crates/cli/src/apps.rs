@@ -90,7 +90,10 @@ pub enum AppAction {
 
 async fn admin_scope(db: &Db, email: &str) -> anyhow::Result<Scope> {
     let row: Option<(uuid::Uuid, uuid::Uuid, bool)> =
-        sqlx::query_as("SELECT tenant_id, id, is_instance_admin FROM users WHERE lower(email) = lower($1)")
+        sqlx::query_as(
+            "SELECT u.tenant_id, u.id, 'apps' = ANY (r.capabilities) FROM users u JOIN roles r ON r.id = u.role_id
+              WHERE lower(u.email) = lower($1)",
+        )
             .bind(email)
             .fetch_optional(db.system())
             .await?;

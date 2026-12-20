@@ -10,7 +10,7 @@
 use axum::{Json, extract::State, http::StatusCode};
 use base64::Engine;
 use bragnan_agent::runs::{self, StartRun};
-use bragnan_core::Error;
+use bragnan_core::{Error, access::Capability};
 use bragnan_db::{AuditEntry, Tx, db_err, sqlx};
 use bragnan_files::{self as files, File, Limits, Upload};
 use serde::{Deserialize, Serialize};
@@ -204,6 +204,10 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<ClipRequest>,
 ) -> ApiResult<(StatusCode, Json<ClipCreated>)> {
+    // Before anything is kept: a role that does not allow requests refuses the whole clip.
+    if req.ask {
+        ctx.capabilities.require(Capability::Ask)?;
+    }
     let (url, host) = page_url(&req.url)?;
     too_long("title", &req.title, MAX_TITLE)?;
     too_long("selection", &req.selection, MAX_SELECTION)?;

@@ -87,14 +87,6 @@ pub struct UpdateRequest {
     pub version: String,
 }
 
-fn admin_only(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 /// A refusal with a stable field code, for what is not a mistake in a form.
 pub(crate) fn conflict(field: &str, code: &str, message: &str) -> Error {
     let mut e = Error::new(ErrorKind::Conflict, message);
@@ -106,8 +98,7 @@ pub(crate) fn conflict(field: &str, code: &str, message: &str) -> Error {
 }
 
 /// The installation, for administrators of an instance that runs on a platform.
-fn installed<'a>(state: &'a AppState, ctx: &AuthContext) -> Result<&'a Installation, Error> {
-    admin_only(ctx)?;
+fn installed(state: &AppState) -> Result<&Installation, Error> {
     state.cfg.platform.as_ref().ok_or_else(|| {
         conflict(
             "platform",
@@ -239,7 +230,6 @@ pub async fn get_platform(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<PlatformDto>> {
-    admin_only(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
@@ -253,7 +243,7 @@ pub async fn connect(
     Authed(ctx): Authed,
     Json(req): Json<ConnectRequest>,
 ) -> ApiResult<Json<PlatformDto>> {
-    let i = installed(&state, &ctx)?;
+    let i = installed(&state)?;
     if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
         return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
     }
@@ -319,7 +309,7 @@ pub async fn connect(
     description = "Forgets the address and the token. Delete the token on the platform too.",
     responses((status = 204), (status = 403, body = Problem), (status = 409, body = Problem)))]
 pub async fn disconnect(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
-    installed(&state, &ctx)?;
+    installed(&state)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::delete(&mut tx, ctx.scope()).await?;
     tx.commit().await.map_err(db_err)?;
@@ -330,7 +320,7 @@ pub async fn disconnect(State(state): State<AppState>, Authed(ctx): Authed) -> A
     description = "Tests the saved connection; the outcome is in `connection.last_test_error`.",
     responses((status = 200, body = PlatformDto), (status = 403, body = Problem), (status = 409, body = Problem)))]
 pub async fn test(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<PlatformDto>> {
-    let i = installed(&state, &ctx)?;
+    let i = installed(&state)?;
     let (c, token) = open(&state, &ctx, i).await?.ok_or_else(not_connected)?;
     let outcome = match bragnan_platforms::connect(i.platform, &c.address, token, &c.resource_id) {
         Ok(client) => client.test().await.map(|_| ()),
@@ -345,7 +335,7 @@ pub async fn test(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
 /// Writes one variable on the platform and deploys. When the deployment is refused, the variable
 /// goes back to what runs now, so that a later deployment by hand changes nothing by surprise.
 async fn apply(state: AppState, ctx: AuthContext, variable: Variable, before: Variable) -> Result<(), Error> {
-    let i = installed(&state, &ctx)?.clone();
+    let i = installed(&state)?.clone();
     let (c, token) = open(&state, &ctx, &i).await?.ok_or_else(not_connected)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let started = store::begin(&mut tx, ctx.scope(), &variable).await?;
@@ -408,7 +398,7 @@ pub async fn update(
     Authed(ctx): Authed,
     Json(req): Json<UpdateRequest>,
 ) -> ApiResult<(StatusCode, Json<PlatformDto>)> {
-    let i = installed(&state, &ctx)?;
+    let i = installed(&state)?;
     if update_blocked(i).is_some() {
         return Err(conflict(
             "platform",
@@ -442,7 +432,7 @@ pub async fn set_services(
     Authed(ctx): Authed,
     Json(req): Json<Services>,
 ) -> ApiResult<(StatusCode, Json<PlatformDto>)> {
-    let i = installed(&state, &ctx)?;
+    let i = installed(&state)?;
     if let Some(code) = services_blocked(i) {
         let code = match code {
             "not_supported" => "platform_no_services",
@@ -484,7 +474,7 @@ pub async fn set_services(
     description = "Asks the platform where the last change stands. It has succeeded once this server is the new one.",
     responses((status = 200, body = Option<Change>), (status = 403, body = Problem), (status = 409, body = Problem)))]
 pub async fn change(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Option<Change>>> {
-    let i = installed(&state, &ctx)?;
+    let i = installed(&state)?;
     let Some((mut c, token)) = open(&state, &ctx, i).await? else {
         return Ok(Json(None));
     };

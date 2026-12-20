@@ -1,5 +1,6 @@
 //! Bragnan HTTP API.
 
+pub mod access;
 pub mod auth;
 pub mod error;
 pub mod health_center;
@@ -389,6 +390,15 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/users", get(routes::team::accounts))
         .route("/admin/users/{id}/deactivate", post(routes::team::deactivate))
         .route("/admin/users/{id}/reactivate", post(routes::team::reactivate))
+        .route("/admin/users/{id}/role", put(routes::roles::give))
+        .route(
+            "/admin/roles",
+            get(routes::roles::list).post(routes::roles::create),
+        )
+        .route(
+            "/admin/roles/{id}",
+            put(routes::roles::update).delete(routes::roles::remove),
+        )
         .route("/admin/audit", get(routes::team::audit_log))
         .route("/admin/audit/actions", get(routes::team::audit_actions))
         .route(

@@ -5,6 +5,7 @@
     "save": "Save",
     "back": "Back",
     "error": "Something went wrong.",
+    "role": "Your role on this instance does not allow this. Ask someone who manages people there.",
     "offline": "Cannot reach {host}. Check your connection.",
     "done": "Done"
   },

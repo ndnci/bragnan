@@ -39,14 +39,6 @@ pub struct SwitchBody {
     pub enabled: bool,
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 async fn view(state: &AppState) -> Result<PythonAppsDto, Error> {
     let s = instance::status(&state.db).await?;
     Ok(PythonAppsDto {
@@ -61,8 +53,7 @@ async fn view(state: &AppState) -> Result<PythonAppsDto, Error> {
 
 #[utoipa::path(get, operation_id = "getPythonApps", path = "/api/v1/admin/apps/python", tag = "apps",
     responses((status = 200, body = PythonAppsDto), (status = 403, body = Problem)))]
-pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<PythonAppsDto>> {
-    admin_only(&ctx)?;
+pub async fn status(State(state): State<AppState>, _: Authed) -> ApiResult<Json<PythonAppsDto>> {
     Ok(Json(view(&state).await?))
 }
 
@@ -74,7 +65,6 @@ pub async fn set(
     Authed(ctx): Authed,
     Json(req): Json<SwitchBody>,
 ) -> ApiResult<Json<PythonAppsDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     instance::set(&mut tx, ctx.scope(), req.enabled).await?;
     tx.commit().await.map_err(db_err)?;

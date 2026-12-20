@@ -7,13 +7,13 @@ use axum::{
     Json,
     extract::{Path, State},
 };
+use bragnan_agent::tools::needs;
 use bragnan_agent::{
     approvals::{self, Approval, Remember},
     policy::{self, Origin, Rule},
     tools::ToolDef,
 };
 use bragnan_core::Error;
-use bragnan_core::error::ErrorKind;
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -91,14 +91,16 @@ async fn tools_view(
     let rules = policy::list(&mut tx).await?;
     let halted = policy::agent_halted(&mut tx, ctx.scope()).await?;
     let instance_halted = policy::instance_halted(&mut tx).await?;
+    let role = bragnan_db::capabilities(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let apps = bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope()).await?;
-    // Tools of sandbox features that are off are not listed (ADR-0045).
+    // Tools of sandbox features that are off (ADR-0045), or that the role of the person does not
+    // allow (ADR-0096), are not listed.
     let off = super::sandbox::features_on(state, ctx.scope()).await?.off_tools();
     let tools = state
         .tools
         .defs()
-        .filter(|d| !d.internal && !off.contains(&d.name))
+        .filter(|d| !d.internal && !off.contains(&d.name) && needs::missing(d.name, role).is_none())
         .chain(apps.iter())
         .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name)))
         .collect();
@@ -200,9 +202,6 @@ pub async fn set_instance_halted(
     Authed(ctx): Authed,
     Json(req): Json<HaltRequest>,
 ) -> ApiResult<Json<ToolsDto>> {
-    if !ctx.is_instance_admin {
-        return Err(Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.").into());
-    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     policy::set_instance_halted(&mut tx, req.halted).await?;
     tx.commit().await.map_err(db_err)?;

@@ -19,6 +19,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { useCan } from "@/lib/access";
 import {
   goToSignIn,
   useAddS3Drive,
@@ -69,7 +70,7 @@ export function DrivesSettings() {
   const t = useTranslations("drives");
   const tc = useTranslations();
   const me = useMe();
-  const admin = me.data?.user.is_instance_admin ?? false;
+  const admin = useCan("connections");
   const { data, isLoading, error, refetch } = useDrives();
   const start = useStartDriveSignIn();
   const notify = useNotify();

@@ -38,14 +38,6 @@ pub struct LocalModelsView {
     pub default_model: Option<String>,
 }
 
-fn admin_only(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 fn service(state: &AppState) -> Result<&LocalModels, Error> {
     state.local_models.as_ref().ok_or_else(|| {
         Error::new(
@@ -98,7 +90,6 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<LocalModelsView, Er
 #[utoipa::path(get, operation_id = "getLocalModels", path = "/api/v1/admin/local-models", tag = "local-models",
     responses((status = 200, body = LocalModelsView), (status = 403, body = Problem)))]
 pub async fn get(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<LocalModelsView>> {
-    admin_only(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
@@ -182,10 +173,9 @@ fn suggested(m: &CatalogModel, a: &Assessment) -> (Rating, bool, i128) {
     responses((status = 200, body = LocalCatalogPage), (status = 403, body = Problem), (status = 409, body = Problem)))]
 pub async fn list_catalog(
     State(state): State<AppState>,
-    Authed(ctx): Authed,
+    _: Authed,
     Query(q): Query<CatalogQuery>,
 ) -> ApiResult<Json<LocalCatalogPage>> {
-    admin_only(&ctx)?;
     let machine = service(&state)?.machine().await?;
     let mut found: Vec<(&CatalogModel, Assessment)> = catalog::search(q.wanted, &q.q)
         .map(|m| (m, machine.assess(&m.needs(), false)))
@@ -241,7 +231,6 @@ pub async fn install(
     Authed(ctx): Authed,
     Json(req): Json<InstallLocalModel>,
 ) -> ApiResult<(StatusCode, Json<LocalModelsView>)> {
-    admin_only(&ctx)?;
     let models = service(&state)?;
     let name = match (req.id, req.address) {
         (Some(id), None) => models.request(&state.db, &id).await?.then_some(id),
@@ -263,7 +252,6 @@ pub async fn cancel(
     Authed(ctx): Authed,
     Path(name): Path<String>,
 ) -> ApiResult<Json<LocalModelsView>> {
-    admin_only(&ctx)?;
     if service(&state)?.cancel(&state.db, &name).await? {
         record(&state, &ctx, "local_models.cancel", Some(&name), json!({})).await?;
     }
@@ -296,7 +284,6 @@ pub async fn remove(
     Path(name): Path<String>,
     Query(q): Query<RemoveQuery>,
 ) -> ApiResult<Json<LocalModelRemoval>> {
-    admin_only(&ctx)?;
     let used = match service(&state)?.remove(&state.db, &name, q.force).await? {
         Removal::Used(places) => Some(places),
         Removal::Removed => {
@@ -317,10 +304,9 @@ pub async fn remove(
     responses((status = 200, body = ModelSettings), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn model_settings(
     State(state): State<AppState>,
-    Authed(ctx): Authed,
+    _: Authed,
     Path(name): Path<String>,
 ) -> ApiResult<Json<ModelSettings>> {
-    admin_only(&ctx)?;
     Ok(Json(service(&state)?.model_settings(&name).await?))
 }
 
@@ -336,7 +322,6 @@ pub async fn set_model_settings(
     Path(name): Path<String>,
     Json(req): Json<ModelSettings>,
 ) -> ApiResult<Json<ModelSettings>> {
-    admin_only(&ctx)?;
     let models = service(&state)?;
     models.set_model_settings(&state.db, &name, &req).await?;
     let note = serde_json::to_value(&req).unwrap_or_default();
@@ -353,7 +338,6 @@ pub async fn set_settings(
     Authed(ctx): Authed,
     Json(req): Json<ServiceSettings>,
 ) -> ApiResult<Json<LocalModelsView>> {
-    admin_only(&ctx)?;
     service(&state)?.set_service_settings(&req).await?;
     let note = serde_json::to_value(&req).unwrap_or_default();
     record(&state, &ctx, "local_models.configure", None, note).await?;

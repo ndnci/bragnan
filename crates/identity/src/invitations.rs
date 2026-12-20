@@ -8,6 +8,7 @@
 //! - Members are listed to every member; owners and admins change roles and remove people; anyone
 //!   can leave. A workspace always keeps an owner, and personal workspaces have no other members.
 
+use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind, redact::Secret, token};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use serde::Serialize;
@@ -91,6 +92,8 @@ pub struct Invitation {
     pub workspace_id: Option<Uuid>,
     pub workspace_name: Option<String>,
     pub role: String,
+    /// The role of the account it creates, for those who manage people.
+    pub account_role_id: Option<Uuid>,
     pub invited_by_name: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
@@ -102,7 +105,7 @@ pub struct Invitation {
 
 const SELECT: &str =
     "SELECT i.id, i.email::text AS email, i.workspace_id, i.workspace_name, i.role::text AS role,
-        i.invited_by_name, i.expires_at, i.accepted_at, i.created_at
+        CASE WHEN app_can('people') THEN i.role_id END AS account_role_id, i.invited_by_name, i.expires_at, i.accepted_at, i.created_at
    FROM invitations i";
 
 pub struct NewInvitation {
@@ -110,21 +113,24 @@ pub struct NewInvitation {
     pub token: Secret<String>,
 }
 
-/// Invites `email` to the instance and/or a shared workspace with `role`.
+/// Invites `email` to the instance and/or a shared workspace with `role`. The account it creates
+/// gets `account_role` (those who manage people only), else the one everyone starts with: member,
+/// or the inviter's own when it allows less.
 pub async fn create(
     tx: &mut Tx,
     scope: Scope,
-    is_instance_admin: bool,
+    manages_people: bool,
     email: &str,
     workspace_id: Option<Uuid>,
     role: Role,
+    account_role: Option<Uuid>,
 ) -> Result<NewInvitation, Error> {
     let email = validate::email(email)?;
     if role == Role::Owner {
         return Err(Error::field("role", "invalid"));
     }
     match workspace_id {
-        None if !is_instance_admin => return Err(Error::forbidden()),
+        None if !manages_people => return Err(Capability::People.refusal()),
         None => {}
         Some(ws) => {
             let (mine, kind) = my_role(tx, scope, ws).await?;
@@ -134,6 +140,21 @@ pub async fn create(
             if !matches!(mine, Role::Owner | Role::Admin) {
                 return Err(Error::forbidden());
             }
+        }
+    }
+    if let Some(r) = account_role {
+        if !manages_people {
+            return Err(Capability::People.refusal());
+        }
+        let holds: Option<bool> = sqlx::query_scalar("SELECT app_holds(r) FROM roles r WHERE r.id = $1")
+            .bind(r)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+        match holds {
+            None => return Err(Error::field("account_role_id", "invalid")),
+            Some(false) => return Err(Error::field("account_role_id", "role_above_yours")),
+            Some(true) => {}
         }
     }
     // Does the person already have an account here? (system-level fact, asked without RLS.)
@@ -189,9 +210,10 @@ pub async fn create(
     let id = bragnan_core::ids::new_id();
     sqlx::query(
         "INSERT INTO invitations (id, tenant_id, invited_by, email, token_hash, workspace_id, role, expires_at,
-                                  workspace_name, invited_by_name)
+                                  workspace_name, invited_by_name, role_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7::member_role, $8,
-                 (SELECT name FROM workspaces WHERE id = $6), (SELECT display_name FROM users WHERE id = $3))",
+                 (SELECT name FROM workspaces WHERE id = $6), (SELECT display_name FROM users WHERE id = $3),
+                 coalesce($9, app_default_role()))",
     )
     .bind(id)
     .bind(scope.tenant_id)
@@ -201,6 +223,7 @@ pub async fn create(
     .bind(workspace_id)
     .bind(role.as_str())
     .bind(OffsetDateTime::now_utc() + INVITE_TTL)
+    .bind(account_role)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -228,7 +251,7 @@ pub async fn create(
 }
 
 /// Pending invitations the caller can see: sent by them, to workspaces they run (or all, for
-/// instance administrators), excluding those addressed to themselves.
+/// those who manage people), excluding those addressed to themselves.
 pub async fn list_sent(tx: &mut Tx, scope: Scope) -> Result<Vec<Invitation>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SELECT} WHERE i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()
@@ -405,8 +428,8 @@ pub async fn accept_new(
     let password_hash = password::hash(input.password).await?;
     let user = bragnan_core::ids::new_id();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)",
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, role_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, (SELECT role_id FROM invitations WHERE id = $8))",
     )
     .bind(user)
     .bind(tenant)
@@ -415,6 +438,7 @@ pub async fn accept_new(
     .bind(&locale)
     .bind(&timezone)
     .bind(&password_hash)
+    .bind(id)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;

@@ -6,6 +6,7 @@
 //!   administrator rights, and the API refuses it for account security, the vault and
 //!   administration (see `bragnan-api`'s authentication).
 
+use bragnan_core::access::Capabilities;
 use bragnan_core::{Error, ErrorKind, redact::Secret, token};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use serde::{Deserialize, Serialize};
@@ -166,27 +167,28 @@ pub async fn authenticate(db: &Db, plain: &str) -> Result<Option<(AuthContext, A
     if !plain.starts_with(PREFIX) || plain.len() > 200 {
         return Ok(None);
     }
-    let row: Option<(Uuid, Uuid, Uuid, String)> = sqlx::query_as(
+    let row: Option<(Uuid, Uuid, Uuid, String, Vec<String>)> = sqlx::query_as(
         "UPDATE api_tokens t SET last_used_at = CASE
              WHEN t.last_used_at IS NULL OR t.last_used_at < now() - interval '1 minute' THEN now()
              ELSE t.last_used_at END
-         FROM users u
+         FROM users u JOIN roles r ON r.id = u.role_id
          WHERE t.token_hash = $1 AND t.revoked_at IS NULL AND t.expires_at > now()
-           AND u.id = t.user_id AND u.disabled_at IS NULL
-         RETURNING t.id, t.tenant_id, t.user_id, t.access",
+           AND u.id = t.user_id AND u.disabled_at IS NULL AND 'api' = ANY (r.capabilities)
+         RETURNING t.id, t.tenant_id, t.user_id, t.access, r.capabilities",
     )
     .bind(token::hash_token(plain))
     .fetch_optional(db.system())
     .await
     .map_err(db_err)?;
-    Ok(row.map(|(id, tenant_id, user_id, access)| {
+    Ok(row.map(|(id, tenant_id, user_id, access, capabilities)| {
         (
             AuthContext {
                 tenant_id,
                 user_id,
                 // Not a session: signing out or listing sessions never matches it.
                 session_id: id,
-                is_instance_admin: false,
+                // A token uses Bragnan as the person does; it never runs the instance.
+                capabilities: Capabilities::read(&capabilities).without_administration(),
             },
             Access::parse(&access),
         )

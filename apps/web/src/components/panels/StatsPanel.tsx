@@ -4,6 +4,7 @@ import { Alert, Button, Menu, SegmentedControl, Switch } from "@mantine/core";
 import { IconChevronDown, IconDownload, IconTable } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { useCan } from "@/lib/access";
 import { useExportStats, useMe, useStats, type Stats } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
@@ -18,7 +19,7 @@ type Group = "model" | "provider" | "agent" | "user" | "workspace";
 export default function StatsPanel() {
   const t = useTranslations("stats");
   const tc = useTranslations();
-  const admin = Boolean(useMe().data?.user.is_instance_admin);
+  const admin = useCan("limits");
   const [days, setDays] = useState<(typeof PERIODS)[number]>("30");
   const [everyone, setEveryone] = useState(false);
   const stats = useStats(Number(days), everyone && admin);

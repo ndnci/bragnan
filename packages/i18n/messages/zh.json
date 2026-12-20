@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {有一个操作等待你的回答。} other {有 # 个操作等待你的回答。}}",
       "see": "查看",
       "dismiss": "隐藏此消息",
-      "label": "Bragnan 说"
+      "label": "Bragnan 说",
+      "noModelAsk": "我需要一个模型来思考。请向运行此实例的人请求连接一个模型。"
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "管理员已关闭选择模型的功能。",
     "modelOffHere": "此空间的所有者已关闭在此处选择模型的功能。",
     "modelLoading": "正在加载可供选择的模型…",
-    "connect": "连接模型"
+    "connect": "连接模型",
+    "roleOff": "您的角色不允许您向Bragnan请求工作。请向管理此实例人员的人请求。"
   },
   "panel": {
     "unavailableTitle": "此版本中尚不可用",
@@ -273,6 +275,7 @@
       "calendars": "日历",
       "drives": "网盘",
       "members": "成员",
+      "roles": "角色",
       "audit": "审计日志",
       "addresses": "我的地址",
       "domains": "域名",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "您的管理员已阻止此技能。",
       "not_an_app": "此包是一个技能，而非应用。技能需从“技能”屏幕安装。",
       "invalid_license": "请从列表中选择一个许可证。",
-      "invalid_currency": "请从列表中选择一种货币。"
+      "invalid_currency": "请从列表中选择一种货币。",
+      "above_you": "此人权限比您高：您无法更改其账户。",
+      "role_above_yours": "此角色权限比您的角色高。",
+      "provided": "此角色由Bragnan提供，无法更改。请复制一份。",
+      "in_use": "有人拥有此角色，或存在未关闭的邀请赋予该角色。",
+      "at_once": "您的角色允许的请求数已达到上限。请等待其中一个结束。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -2578,6 +2586,7 @@
         "rate_limited": "本小时运行次数过多",
         "paused": "自动化已暂停",
         "user_disabled": "账户已禁用",
+        "role": "您的角色不再允许此操作",
         "failed": "Bragnan 运行失败",
         "not_approved": "程序未获批准",
         "script_error": "程序因错误停止",
@@ -3823,7 +3832,9 @@
       "admin": "邀请人员，分配角色并更改此空间中的内容。",
       "member": "查看并更改此空间中的内容。",
       "viewer": "查看此空间中的内容，但无法更改。"
-    }
+    },
+    "accountRole": "在此实例中的角色",
+    "accountRoleHelp": "如果此邮箱尚无账户。已有账户的人保留其角色。"
   },
   "invite": {
     "title": "您已被邀请",
@@ -3855,7 +3866,7 @@
     "menu": "{name} 的账户菜单"
   },
   "admin": {
-    "onlyAdmins": "仅管理员可以更改这些。"
+    "onlyAdmins": "您的角色无法访问任何管理功能。请向管理此实例人员的人请求。"
   },
   "passkeys": {
     "title": "通行密钥",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "账户",
-    "intro": "此实例上拥有账户的所有人。停用已离开者的账户：拒绝登录，他们将在所有地方被登出，其 API 令牌和共享链接将停止工作，其数据将保留，直到您重新激活他们。您永远不会看到他们保留的内容。",
+    "intro": "此实例上拥有账户的每个人及其角色：他们可以做什么。停用离开者的账户：登录被拒绝，他们会在所有设备上退出登录，其API令牌和分享链接失效，他们的数据会保留直到您重新激活他们。您永远不会看到他们保留的内容。",
     "you": "您",
-    "admin": "管理员",
-    "adminInfo": "在管理页面中管理适用于此实例上所有人的设置。",
     "active": "活跃",
     "activeInfo": "此人可以登录。",
     "deactivated": "已停用",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "停用 {name} 的账户？他们将在所有地方被登出且无法登录，其 API 令牌和共享链接将停止工作，且任何操作都不会运行。其数据将被保留：您可以稍后重新激活该账户。",
     "reactivateConfirm": "允许 {name} 再次登录？他们将找回之前的所有内容。其旧的 API 令牌和共享链接将保持撤销状态。",
     "reactivated": "{name} 可以再次登录。",
-    "deactivatedDone": "{name} 的账户已停用。"
+    "deactivatedDone": "{name} 的账户已停用。",
+    "role": "角色",
+    "changeRole": "更改角色",
+    "changeRoleOf": "{name}的角色",
+    "changeRoleHelp": "立即生效，适用于其所有设备。他们保留的内容仍归他们所有；新角色不允许的操作将停止。",
+    "giveRole": "赋予此角色",
+    "roleGiven": "{name}现在拥有{role}角色。",
+    "sameRole": "请先选择另一个角色。",
+    "notYourRole": "您不能更改自己的角色。",
+    "aboveYou": "此人权限比您高：必须由与您同级或更高角色的人操作。"
   },
   "audit": {
     "title": "审计日志",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "建议连接一个 API",
       "api_connection_declined": "拒绝了提议的API",
       "api_connection_updated": "更改了已连接的API",
-      "api_connection_removed": "移除了已连接的API"
+      "api_connection_removed": "移除了已连接的API",
+      "admin_role_created": "创建了一个角色",
+      "admin_role_changed": "更改了一个角色",
+      "admin_role_deleted": "删除了一个角色",
+      "admin_user_role_changed": "为账户赋予了另一个角色"
     },
     "areas": {
       "admin": "管理",
@@ -6814,7 +6836,9 @@
       "version": "版本 {version}",
       "role": "角色：{role}",
       "count": "{count, plural, one {# 个项目} other {# 个项目}}",
-      "person": "人员：{name}"
+      "person": "人员：{name}",
+      "gained": "{count, plural, one {#项新增权限} other {#项新增权限}}",
+      "lost": "{count, plural, one {#项权限不再允许} other {#项权限不再允许}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "适用于代码：由欧盟编写，在其所有语言中有效；基于它制作的内容保持开放。",
       "unlicense": "适用于代码：任何人都可以对其做任何事，无需注明您的姓名。"
     }
+  },
+  "roles": {
+    "title": "角色",
+    "intro": "角色规定了人员在此可以做什么、使用什么以及可以花费多少。Bragnan自带的角色保持不变：复制一份来编写您自己的角色。",
+    "provided": "Bragnan自带的角色",
+    "own": "此实例的角色",
+    "noneOwn": "还没有您自己的角色。复制最接近的角色，或者从头编写一个。",
+    "new": "新建角色",
+    "edit": "更改角色“{name}”",
+    "view": "角色“{name}”",
+    "open": "打开",
+    "change": "更改",
+    "duplicate": "复制",
+    "copyOf": "{name}（副本）",
+    "delete": "删除",
+    "deleteAsk": "删除角色“{name}”？",
+    "deleted": "角色“{name}”已删除。",
+    "locked": "Bragnan自带",
+    "lockedInfo": "此角色无法更改或删除。请您复制一份并修改副本。",
+    "people": "{count, plural, =0 {无人拥有} one {#人拥有} other {#人拥有}}",
+    "inUse": "有人拥有此角色。请您先赋予他们另一个角色。",
+    "yours": "您的角色",
+    "yoursInfo": "这是您当前的角色。需要由其他人更改。",
+    "aboveYours": "此角色权限比您的角色高：您可以查看，但不能更改或赋予。",
+    "name": "名称",
+    "namePlaceholder": "学员",
+    "description": "描述",
+    "descriptionHelp": "适用于谁。人们在选择角色时会阅读它，拥有该角色的人也会阅读它。",
+    "groups": {
+      "administration": "管理实例",
+      "use": "使用 Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "每个选项都会打开其对应的管理部分。",
+      "use": "拥有此角色的人可以为自己做什么，以及可以要求 Bragnan 做什么。"
+    },
+    "allOn": "允许所有",
+    "allOff": "不允许任何",
+    "notYours": "您自己的角色不允许此操作，因此您无法授予此权限。",
+    "ownersOnly": "只有 Bragnan 自带的所有者角色拥有此权限。",
+    "limits": "限制",
+    "limitsHelp": "它们会叠加到管理部分的消费限制上：以最严格的为准。留空表示无限制。",
+    "period": "周期",
+    "periods": {
+      "day": "一天",
+      "week": "一周",
+      "month": "一个月"
+    },
+    "amount": "最多 ({currency})",
+    "perRequest": "每次请求 ({currency})",
+    "perRequestHelp": "包括其助手的劳动。",
+    "atOnce": "同时请求数",
+    "atOnceHelp": "范围 1 到 50。后续请求将被拒绝，直到其中一个结束。",
+    "limitLine": {
+      "day": "每天 {amount}",
+      "week": "每周 {amount}",
+      "month": "每月 {amount}",
+      "request": "每次请求 {amount}",
+      "atOnce": "{count, plural, one {同时 # 个请求} other {同时 # 个请求}}"
+    },
+    "noLimits": "无限制",
+    "create": "创建角色",
+    "save": "保存",
+    "created": "角色“{name}”已准备好授予。",
+    "saved": "角色“{name}”已更改，适用于所有拥有该角色的人。",
+    "names": {
+      "owner": "所有者",
+      "administrator": "管理员",
+      "manager": "经理",
+      "member": "成员",
+      "restricted": "受限成员",
+      "guest": "访客",
+      "custom": "此实例的角色"
+    },
+    "descriptions": {
+      "owner": "拥有所有权限，并且是唯一可以创建所有者的角色。始终至少有一个所有者。",
+      "administrator": "管理实例：人员、模型、限制、连接和服务器。不能更改所有者。",
+      "manager": "管理人员和消费，并查看审计日志。不涉及服务器或模型。",
+      "member": "使用 Bragnan 能为他们做的一切。不涉及管理部分。",
+      "restricted": "向 Bragnan 提问并保存文件、任务和记忆。无代码、无浏览器、无关联账户、无支付。",
+      "guest": "仅读取与其共享的内容，并管理自己的账户。"
+    },
+    "capabilities": {
+      "owners": {
+        "name": "所有者",
+        "help": "将某人设为所有者，以及更改或停用所有者的账户。只有所有者角色拥有此权限。"
+      },
+      "people": {
+        "name": "人员",
+        "help": "邀请某人、授予角色、停用账户和重新激活账户。"
+      },
+      "roles": {
+        "name": "角色",
+        "help": "编写、更改和删除此实例的角色，但不得超过自身角色所允许的范围。"
+      },
+      "audit": {
+        "name": "审计日志",
+        "help": "查看谁在何时做了什么。它从不显示人们编写或保留的内容。"
+      },
+      "models": {
+        "name": "模型",
+        "help": "与所有人共享的模型、此服务器的模型、语音、记忆搜索以及谁可以选择模型。"
+      },
+      "limits": {
+        "name": "消费",
+        "help": "为任何人设置消费限额、价格和货币，并查看每个人的使用情况。"
+      },
+      "features": {
+        "name": "Bragnan 可执行的操作",
+        "help": "开启或关闭代码沙箱可执行的操作、其可访问的网站，并立即停止所有助手。"
+      },
+      "apps": {
+        "name": "应用",
+        "help": "每个人可以安装哪些应用、这些应用来自哪些目录，以及审核人们发布的内容。"
+      },
+      "connections": {
+        "name": "已连接的服务",
+        "help": "人们登录的服务、聊天应用、GitHub 应用、外发邮件、域名和地址。"
+      },
+      "server": {
+        "name": "服务器",
+        "help": "存储、保留、网络、单点登录、更新、备份和服务器健康状况。"
+      },
+      "ask": {
+        "name": "给 Bragnan 分配工作",
+        "help": "在此处、手机上、聊天中以及从其他程序向 Bragnan 发送请求。"
+      },
+      "write": {
+        "name": "添加和更改内容",
+        "help": "添加、更改和删除其文件、任务、事件、记忆、密码、技能和空间。没有此权限，他们只能读取。"
+      },
+      "automations": {
+        "name": "自动化",
+        "help": "创建自动化，让工作自动运行。"
+      },
+      "code": {
+        "name": "运行代码",
+        "help": "让 Bragnan 编写程序并在沙箱中运行，与互联网隔离。"
+      },
+      "code_online": {
+        "name": "在互联网上运行代码",
+        "help": "让这些程序访问互联网，但仅限于实例允许的网站。"
+      },
+      "workshop": {
+        "name": "工作坊",
+        "help": "维护一个 Linux 工作坊，Bragnan 可在其中安装软件并运行长时间的工作。"
+      },
+      "browser": {
+        "name": "网页浏览器",
+        "help": "让 Bragnan 打开网站、阅读内容并执行操作。"
+      },
+      "media": {
+        "name": "图像、视频和声音",
+        "help": "让 Bragnan 创建图像、视频、音乐和声音，这通常比文本更耗费资源。"
+      },
+      "connect": {
+        "name": "连接账户",
+        "help": "连接他们的电子邮件、日历、云盘、聊天、GitHub、API 和 MCP 服务器。"
+      },
+      "own_models": {
+        "name": "他们自己的模型",
+        "help": "使用他们自己的密钥连接他们自己的模型服务。"
+      },
+      "publish": {
+        "name": "发布",
+        "help": "向此实例上的所有人提供应用或技能。"
+      },
+      "api": {
+        "name": "API 令牌",
+        "help": "让其他程序以他们的名义使用 Bragnan。"
+      },
+      "share_links": {
+        "name": "分享链接",
+        "help": "通过链接向没有账户的人提供文件。"
+      },
+      "cards": {
+        "name": "支付卡",
+        "help": "连接卡服务，让 Bragnan 申请一次性卡。"
+      },
+      "payments": {
+        "name": "支付",
+        "help": "让 Bragnan 在其设定的限额内进行支付。"
+      }
+    },
+    "mine": {
+      "title": "您在此处的角色",
+      "intro": "您在此实例上可以执行的操作。管理用户的人可以为您分配其他角色。",
+      "may": "您可以",
+      "mayNot": "您不可以",
+      "nothing": "仅可阅读与您共享的内容。",
+      "spent": "已使用 {spent} / {limit}"
+    },
+    "notice": {
+      "title": "您的角色不包含此权限",
+      "body": "“{capability}”不属于您的角色 {role}。您可以查看此处内容，但无法添加。请咨询此实例的管理人员。",
+      "admin": "您的角色无法打开管理功能的此部分。"
+    },
+    "refused": "您的角色不允许此操作：{capability}。请咨询此实例的管理人员。"
   }
 }

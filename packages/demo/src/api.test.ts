@@ -228,6 +228,25 @@ describe("writes stay in memory", () => {
     expect(await body(api.handle("GET", at("/api/v1/me"), null))).toMatchObject({ user: { locale: "fr" } });
   });
 
+  it("a recording made before people had roles: who ran the instance is its owner", async () => {
+    const roles = { owner: ["owners", "ask"], member: ["ask", "write"] };
+    const role = async (admin: boolean) => {
+      const key = "GET /api/v1/me";
+      const me = account.responses[key]!;
+      const said = JSON.parse(me.body) as { user: object };
+      const body_ = JSON.stringify({ ...said, user: { ...said.user, is_instance_admin: admin } });
+      const old = new DemoApi(
+        { ...account, responses: { ...account.responses, [key]: { ...me, body: body_ } } },
+        [run],
+        "2026-04-20T10:00:00Z",
+        { contract: document, unknownReply: () => "This is a demo.", roles },
+      );
+      return ((await body(old.handle("GET", at("/api/v1/me"), null))) as { role: unknown }).role;
+    };
+    expect(await role(true)).toMatchObject({ key: "owner", capabilities: roles.owner });
+    expect(await role(false)).toMatchObject({ key: "member", capabilities: roles.member });
+  });
+
   it("signing out and in", () => {
     const api = make();
     api.handle("POST", at("/api/v1/auth/logout"), null);

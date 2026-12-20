@@ -5,6 +5,7 @@
     "save": "Lagre",
     "back": "Tilbake",
     "error": "Noe gikk galt.",
+    "role": "Rollen din på denne instansen tillater ikke dette. Spør noen som administrerer personer der.",
     "offline": "Kan ikke nå {host}. Sjekk tilkoblingen din.",
     "done": "Ferdig"
   },

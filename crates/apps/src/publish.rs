@@ -6,6 +6,7 @@
 //! The index is rebuilt and signed in the same transaction as every publish or unpublish, with a
 //! serial that only grows. Everything is audited and the submitter is told of each decision.
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
@@ -531,11 +532,7 @@ pub async fn submit(
 }
 
 async fn tell_reviewers(db: &Db, s: &Submission) -> Result<(), Error> {
-    let admins: Vec<(Uuid, String)> =
-        sqlx::query_as("SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL")
-            .fetch_all(db.system())
-            .await
-            .map_err(db_err)?;
+    let admins = bragnan_db::who_can(db.system(), Capability::Apps, None).await?;
     for (id, locale) in admins {
         let t = text::texts(&locale);
         let app = manifest::localized(&s.manifest.name, &locale);

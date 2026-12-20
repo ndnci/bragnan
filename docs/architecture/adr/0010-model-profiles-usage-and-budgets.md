@@ -55,8 +55,8 @@ correct prices.
   for the workspace's owners and admins. User and agent budgets are for the user, except a budget an
   administrator set on someone else (`set_by_admin`), which only administrators can lift.
 - Hardening found along the way: the application role may only update the specific columns it
-  needs on `users`, `workspaces` and `agents`. It can no longer write privilege columns such as
-  `is_instance_admin`.
+  needs on `users`, `workspaces` and `agents`. It can no longer write privilege columns, such as the
+  role of an account (ADR-0096).
 
 ## Consequences
 - Costs are exact for priced models and visibly unknown otherwise. Self-hosters keep control of their

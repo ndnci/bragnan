@@ -15,6 +15,7 @@ use bragnan_apps::{
     remote::{self, InstanceSigner, RemoteApp, Search},
 };
 use bragnan_core::Error;
+use bragnan_core::access::Capability;
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
@@ -344,7 +345,7 @@ pub async fn publications(
     let catalog = catalog_of(&state).is_some();
     Ok(Json(PublicationsDto {
         catalog,
-        may_publish: catalog && policy.may_publish(ctx.is_instance_admin),
+        may_publish: catalog && policy.may_publish(ctx.can(Capability::Apps)),
         next_versions: list
             .iter()
             .filter_map(|p| p.skill_id)

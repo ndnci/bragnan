@@ -1,5 +1,6 @@
 //! Opaque session tokens (only SHA-256 hashes stored), lookup, listing and per-device revocation.
 
+use bragnan_core::access::{Capabilities, Capability};
 use bragnan_core::{Error, redact::Secret, token};
 use bragnan_db::{Db, Scope, Tx, db_err};
 use serde::Serialize;
@@ -81,10 +82,20 @@ pub struct AuthContext {
     pub tenant_id: Uuid,
     pub user_id: Uuid,
     pub session_id: Uuid,
-    pub is_instance_admin: bool,
+    /// What their role lets them do (ADR-0096); nothing to run the instance for an API token.
+    pub capabilities: Capabilities,
 }
 
 impl AuthContext {
+    pub fn can(&self, c: Capability) -> bool {
+        self.capabilities.has(c)
+    }
+
+    /// Refuses someone whose role does not have `c`.
+    pub fn require(&self, c: Capability) -> Result<(), Error> {
+        self.capabilities.require(c)
+    }
+
     pub fn scope(&self) -> Scope {
         Scope {
             tenant_id: self.tenant_id,
@@ -264,27 +275,27 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
         return Ok(None);
     }
     let hash = token::hash_token(token_plain);
-    let row: Option<(Uuid, Uuid, Uuid, bool)> = sqlx::query_as(
+    let row: Option<(Uuid, Uuid, Uuid, Vec<String>)> = sqlx::query_as(
         "UPDATE sessions s SET last_seen_at = CASE WHEN s.last_seen_at < now() - interval '1 minute'
                                                    THEN now() ELSE s.last_seen_at END
-         FROM users u
+         FROM users u JOIN roles r ON r.id = u.role_id
          WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now()
            AND (s.access_expires_at IS NULL OR s.access_expires_at > now())
            AND u.id = s.user_id AND u.disabled_at IS NULL
-         RETURNING s.id, s.tenant_id, s.user_id, u.is_instance_admin",
+         RETURNING s.id, s.tenant_id, s.user_id, r.capabilities",
     )
     .bind(hash)
     .fetch_optional(db.system())
     .await
     .map_err(db_err)?;
-    Ok(row.map(
-        |(session_id, tenant_id, user_id, is_instance_admin)| AuthContext {
+    Ok(
+        row.map(|(session_id, tenant_id, user_id, capabilities)| AuthContext {
             tenant_id,
             user_id,
             session_id,
-            is_instance_admin,
-        },
-    ))
+            capabilities: Capabilities::read(&capabilities),
+        }),
+    )
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]

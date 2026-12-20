@@ -95,12 +95,9 @@ impl Handler for DomainsRecheck {
             if lost.is_empty() {
                 return Ok(());
             }
-            let admins: Vec<(uuid::Uuid, String)> = sqlx::query_as(
-                "SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL",
-            )
-            .fetch_all(pool)
-            .await
-            .map_err(|e| JobError::Retryable(e.to_string()))?;
+            let admins = bragnan_db::who_can(pool, bragnan_core::access::Capability::Connections, None)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             let day = time::OffsetDateTime::now_utc().date();
             for l in &lost {
                 tracing::warn!(domain = %l.domain, error = %l.error, "a domain no longer reaches the server");

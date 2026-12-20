@@ -10,7 +10,7 @@ use bragnan_automations::engine::{self, RunStarter, StartFuture};
 use bragnan_automations::{
     self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger, webhook,
 };
-use bragnan_db::testing::fresh_db;
+use bragnan_db::testing::{fresh_db, give_role};
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_vault::{Envelope, Keyring};
 use serde_json::{Value, json};
@@ -640,4 +640,62 @@ async fn reminders_go_off_once_under_reminders_and_stay_personal() {
     reminders::delete(&mut tx, pills.id).await.unwrap();
     assert!(reminders::list(&mut tx).await.unwrap().is_empty());
     tx.commit().await.unwrap();
+}
+
+/// Work that runs by itself stops with the role that allowed it (ADR-0096); reminders go on.
+#[tokio::test]
+async fn an_automation_stops_with_the_role_that_allowed_it_and_a_reminder_goes_on() {
+    use bragnan_automations::reminders::{self, NewReminder, Repeat};
+
+    let db = fresh_db().await;
+    let pool = db.system();
+    let starter = Starter(db.clone());
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let created_at = datetime!(2027-03-01 12:00 UTC);
+    let mut d = def(
+        "Daily review",
+        Trigger::Schedule,
+        Action::CreateTask,
+        json!({"title": "Review"}),
+    );
+    d.schedule_kind = Some("cron".into());
+    d.schedule = Some("0 8 * * *".into());
+    let a = create(&db, ada, &d, created_at).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    reminders::create(
+        &mut tx,
+        &NewReminder {
+            text: "Call the bank".into(),
+            at: "2027-03-02T08:00:00+01:00".into(),
+            repeat: Repeat::Never,
+            timezone: None,
+        },
+        false,
+        created_at,
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+
+    give_role(&db, ada.user_id, "restricted").await;
+    let tuesday = datetime!(2027-03-02 07:00:30 UTC);
+    engine::schedule_due(pool, tuesday).await.unwrap();
+    engine::execute(&db, &starter, tuesday).await.unwrap();
+    let runs = history(&db, ada, a.id).await;
+    assert_eq!(runs[0].status, RunStatus::Cancelled);
+    assert_eq!(runs[0].error_code.as_deref(), Some("role"));
+    let reminded: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE user_id = $1 AND title = 'Call the bank'",
+    )
+    .bind(ada.user_id)
+    .fetch_one(pool)
+    .await
+    .unwrap();
+    assert_eq!(reminded, 1);
+
+    give_role(&db, ada.user_id, "member").await;
+    let wednesday = datetime!(2027-03-03 07:00:30 UTC);
+    engine::schedule_due(pool, wednesday).await.unwrap();
+    engine::execute(&db, &starter, wednesday).await.unwrap();
+    assert_eq!(history(&db, ada, a.id).await[0].status, RunStatus::Succeeded);
 }

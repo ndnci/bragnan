@@ -14,13 +14,16 @@ import {
   IconUserCircle,
   type Icon,
 } from "@tabler/icons-react";
+import { administers, type Capability } from "./access";
 import type { PanelId } from "./store";
 
 export interface MenuItem {
   id: PanelId;
   icon: Icon;
-  /** Shown to administrators of the instance only. */
+  /** Shown to those whose role opens something of it (ADR-0096). */
   admin?: true;
+  /** What adding something there asks of the role; what is there is shown. */
+  uses?: Capability;
 }
 
 /**
@@ -29,23 +32,23 @@ export interface MenuItem {
  */
 export const menuItems: MenuItem[] = [
   { id: "activity", icon: IconEye },
-  { id: "files", icon: IconFolder },
-  { id: "memory", icon: IconBrain },
-  { id: "vault", icon: IconLock },
-  { id: "tasks", icon: IconChecklist },
-  { id: "calendar", icon: IconCalendar },
-  { id: "automations", icon: IconClockPlay },
+  { id: "files", uses: "write", icon: IconFolder },
+  { id: "memory", uses: "write", icon: IconBrain },
+  { id: "vault", uses: "write", icon: IconLock },
+  { id: "tasks", uses: "write", icon: IconChecklist },
+  { id: "calendar", uses: "write", icon: IconCalendar },
+  { id: "automations", uses: "automations", icon: IconClockPlay },
   { id: "stats", icon: IconChartBar },
-  { id: "apps", icon: IconApps },
-  { id: "skills", icon: IconBulb },
+  { id: "apps", uses: "write", icon: IconApps },
+  { id: "skills", uses: "write", icon: IconBulb },
   { id: "health", icon: IconHeartbeat },
   { id: "account", icon: IconUserCircle },
   { id: "admin", icon: IconServerCog, admin: true },
 ];
 
 /** The places this person can open. */
-export function menuFor(user: { is_instance_admin: boolean } | null | undefined): MenuItem[] {
-  return menuItems.filter((m) => !m.admin || user?.is_instance_admin);
+export function menuFor(role: Parameters<typeof administers>[0]): MenuItem[] {
+  return menuItems.filter((m) => !m.admin || administers(role));
 }
 
 /**

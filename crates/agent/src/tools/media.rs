@@ -478,8 +478,9 @@ impl Create {
         match usage::reserve(&ctx.db, ctx.scope, ctx.run_id, micros, tokens).await? {
             Hold::Granted(id) => Ok(id),
             Hold::Refused(hit) => Err(ToolError::Failed(format!(
-                "Not created, to stay under a spending limit: {}. The person can raise it in My Bragnan → Budgets.",
-                hit.describe()
+                "Not created, to stay under a spending limit: {}. {}",
+                hit.describe(),
+                hit.raise()
             ))),
         }
     }

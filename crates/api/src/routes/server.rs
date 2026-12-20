@@ -21,17 +21,6 @@ use crate::{
 /// How long after signing in an administrator acts without typing their password again.
 const RECENT_SIGN_IN: time::Duration = time::Duration::minutes(10);
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only instance administrators can do this.",
-        ))
-    }
-}
-
 fn rfc3339(t: OffsetDateTime) -> Option<String> {
     t.format(&time::format_description::well_known::Rfc3339).ok()
 }
@@ -177,7 +166,6 @@ async fn view(state: &AppState, ctx: &bragnan_identity::session::AuthContext) ->
 #[utoipa::path(get, operation_id = "getServer", path = "/api/v1/admin/server", tag = "health",
     responses((status = 200, body = ServerDto), (status = 403, body = Problem)))]
 pub async fn get_server(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<ServerDto>> {
-    admin_only(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
@@ -198,7 +186,6 @@ pub async fn start_job(
     Authed(ctx): Authed,
     Json(req): Json<JobRequest>,
 ) -> ApiResult<(axum::http::StatusCode, Json<Job>)> {
-    admin_only(&ctx)?;
     let manager = state.manager.as_ref().ok_or_else(|| {
         Error::new(
             ErrorKind::Conflict,
@@ -245,8 +232,7 @@ pub async fn start_job(
 #[utoipa::path(get, operation_id = "getServerJobLog", path = "/api/v1/admin/server/jobs/log", tag = "health",
     responses((status = 200, body = String, content_type = "text/plain"), (status = 403, body = Problem),
               (status = 503, body = Problem)))]
-pub async fn job_log(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<String> {
-    admin_only(&ctx)?;
+pub async fn job_log(State(state): State<AppState>, _: Authed) -> ApiResult<String> {
     let manager = state
         .manager
         .as_ref()
@@ -269,7 +255,6 @@ pub async fn set_backups(
     Authed(ctx): Authed,
     Json(req): Json<BackupSettings>,
 ) -> ApiResult<Json<ServerDto>> {
-    admin_only(&ctx)?;
     if req.nightly && state.manager.is_none() {
         return Err(Error::field("nightly", "no_manager").into());
     }
@@ -308,7 +293,6 @@ pub async fn set_antivirus(
     Authed(ctx): Authed,
     Json(req): Json<AntivirusChoice>,
 ) -> ApiResult<Json<ServerDto>> {
-    admin_only(&ctx)?;
     let address = match req.address.as_deref().map(str::trim).filter(|a| !a.is_empty()) {
         Some(a) => {
             // Only kept if a ClamAV daemon answers there.

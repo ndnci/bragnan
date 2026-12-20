@@ -20,6 +20,16 @@ its Conventional Commits.
   away from coming back. Each skill says how many requests followed it and how many finished well.
 - **Past conversations are found by meaning too**, not only by the exact words.
 
+### People
+- **Roles**: each person has one, which says what they may do, what they may use and how much they may spend.
+  Six come with Bragnan (owner, administrator, manager, member, restricted member, guest) and never change;
+  duplicate one to write your own, with 25 switches and limits over a period, for a request and at once.
+  Give it in Administration → Members or in an invitation, never more than your own role allows.
+- The assistant, automations, API tokens, share links and other programs follow the role, at once.
+- Whoever set the instance up is now its owner; other administrators stay administrators, everyone else is a
+  member, with the same rights as before. If no owner can sign in, `bragnan admin give-role` gives the
+  role back from the server.
+
 ### The interface
 - **Answers you can see and use**: charts, tables to sort and save, key figures, steps, timelines,
   calendars, cards, diagrams, maps, quizzes… 26 kinds, chosen by your assistant or asked for. Sliders

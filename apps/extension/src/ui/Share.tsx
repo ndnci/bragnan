@@ -6,12 +6,16 @@
 import { useEffect, useState } from "react";
 import { browser } from "wxt/browser";
 import type { BragnanClient } from "@bragnan/sdk";
-import type { Instance } from "@bragnan/client";
+import { refusedByRole, type Instance } from "@bragnan/client";
 import { useTranslations } from "use-intl";
 import { clipBody, defaultChoices, shareable, type Choices, type PageCapture } from "../lib/clip";
 import { readPage, screenshot, target, type Target } from "../lib/page";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; asked: boolean } | { kind: "error" };
+type Status =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent"; asked: boolean }
+  | { kind: "error"; role?: boolean };
 
 export function Share({
   instance,
@@ -63,7 +67,12 @@ export function Share({
     setStatus({ kind: "sending" });
     const body = clipBody(page, choices, { screenshot: shot, note, workspaceId: workspace, ask });
     void api.POST("/api/v1/clips", { body }).then(
-      ({ response }) => setStatus(response.ok ? { kind: "sent", asked: ask } : { kind: "error" }),
+      ({ response, error }) =>
+        setStatus(
+          response.ok
+            ? { kind: "sent", asked: ask }
+            : { kind: "error", role: !!refusedByRole({ status: response.status, fields: error?.fields }) },
+        ),
       () => setStatus({ kind: "error" }),
     );
   };
@@ -192,7 +201,7 @@ export function Share({
           </div>
           {status.kind === "error" && (
             <p className="error" role="alert">
-              {tc("error")}
+              {tc(status.role ? "role" : "error")}
             </p>
           )}
           <p className="muted small">{t("privacy")}</p>

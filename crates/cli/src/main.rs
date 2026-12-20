@@ -159,6 +159,16 @@ enum AdminAction {
         #[arg(long)]
         email: String,
     },
+    /// Give an account one of the roles that come with Bragnan, for an instance whose owners cannot
+    /// sign in any more
+    GiveRole {
+        /// Email of the account
+        #[arg(long)]
+        email: String,
+        /// owner, administrator, manager, member, restricted or guest
+        #[arg(long)]
+        role: admin::RoleArg,
+    },
 }
 
 #[derive(Subcommand)]
@@ -700,6 +710,13 @@ async fn main() -> anyhow::Result<()> {
             } else {
                 println!("Two-step sign-in was not on for {email}; nothing changed.");
             }
+        }
+        Command::Admin {
+            action: AdminAction::GiveRole { email, role },
+        } => {
+            let (_, db) = connect().await?;
+            admin::give_role(&db, &email, role).await?;
+            println!("{email} now has the role \"{}\".", role.key());
         }
         Command::Vault { action } => {
             let (cfg, db) = connect().await?;

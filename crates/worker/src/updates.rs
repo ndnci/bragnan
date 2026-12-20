@@ -67,11 +67,9 @@ pub async fn check(
 
 /// One notification per administrator and version, in their language.
 async fn announce(db: &bragnan_db::Db, version: &str) -> Result<(), String> {
-    let admins: Vec<(uuid::Uuid, String)> =
-        sqlx::query_as("SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL")
-            .fetch_all(db.system())
-            .await
-            .map_err(|e| e.to_string())?;
+    let admins = bragnan_db::who_can(db.system(), bragnan_core::access::Capability::Server, None)
+        .await
+        .map_err(|e| e.to_string())?;
     for (id, locale) in admins {
         let t = text::texts(&locale);
         notify_system(

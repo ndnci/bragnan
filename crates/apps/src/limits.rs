@@ -18,6 +18,7 @@
 //! `publishing_admins_only`, `person_daily_limit`, `person_pending_limit`, `instance_daily_limit`,
 //! `instance_pending_limit`. Its message says when the next one is allowed, when that is known.
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
@@ -179,10 +180,7 @@ pub async fn check_publication(tx: &mut Tx) -> Result<(), Error> {
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-    let admin: bool = sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    let admin = bragnan_db::can(tx, Capability::Apps).await?;
     let publishers = publishers(tx).await?;
     let c = counts(tx).await?;
     check(publishers, admin, &c)
@@ -191,7 +189,7 @@ pub async fn check_publication(tx: &mut Tx) -> Result<(), Error> {
 /// Checks a submission to the registry this instance serves: per person, administrators aside.
 pub async fn check_submission(tx: &mut Tx) -> Result<(), Error> {
     let (admin, day, pending): (bool, i64, i64) = sqlx::query_as(
-        "SELECT app_is_instance_admin(),
+        "SELECT app_can('apps'),
                 count(*) FILTER (WHERE created_at > now() - interval '24 hours'
                                  AND NOT (status = 'rejected' AND reviewed_by IS NULL)),
                 count(*) FILTER (WHERE status = 'pending')

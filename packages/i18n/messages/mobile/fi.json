@@ -5,6 +5,7 @@
     "save": "Tallenna",
     "back": "Takaisin",
     "error": "Jotain meni pieleen.",
+    "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "offline": "Ei yhteyttä kohteeseen {host}. Tarkista verkkoyhteys.",
     "done": "Valmis"
   },

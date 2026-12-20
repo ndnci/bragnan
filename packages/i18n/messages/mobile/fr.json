@@ -5,6 +5,7 @@
     "save": "Enregistrer",
     "back": "Retour",
     "error": "Une erreur s’est produite.",
+    "role": "Votre rôle sur cette instance ne le permet pas. Demandez à une personne qui y gère les comptes.",
     "offline": "Impossible de joindre {host}. Vérifiez votre connexion.",
     "done": "Terminé"
   },

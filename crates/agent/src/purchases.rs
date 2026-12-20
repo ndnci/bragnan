@@ -10,6 +10,7 @@
 //! where, for how much, the rule that covered it or the person's approval, and what happened.
 //! Amounts are kept in hundredths of the currency unit.
 
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
@@ -451,6 +452,14 @@ pub async fn ask(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<(), Error>
 /// (`card_limit`), with what the assistant is told. The limits stay locked until the transaction
 /// ends.
 pub async fn over_card_limit(tx: &mut Tx, scope: Scope, a: &NewAttempt) -> Result<Option<String>, Error> {
+    // Whatever their rules say, a role may not let them buy (ADR-0096).
+    if !bragnan_db::can(tx, Capability::Payments).await? {
+        return Ok(Some(
+            "Their role on this instance does not allow payments: nothing was paid. An administrator can \
+             change it."
+                .into(),
+        ));
+    }
     let card = card_limits::check(tx, a.card_id, &a.currency, a.amount, Some(&a.call_key), true).await?;
     let Some(refused) = card.refusal() else {
         return Ok(None);

@@ -147,9 +147,12 @@ pub async fn resolve(pool: &PgPool, token: &str, now: OffsetDateTime) -> Result<
     }
     let mut tx = pool.begin().await.map_err(db_err)?;
     let file: Option<Uuid> = sqlx::query_scalar(
-        "UPDATE file_links SET downloads = downloads + 1
+        "UPDATE file_links l SET downloads = downloads + 1
          WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > $2
            AND (max_downloads IS NULL OR downloads < max_downloads)
+           -- Whoever made it may still share this way (ADR-0096).
+           AND EXISTS (SELECT 1 FROM users u JOIN roles r ON r.id = u.role_id
+                        WHERE u.id = l.created_by AND 'share_links' = ANY (r.capabilities))
          RETURNING file_id",
     )
     .bind(token_hash(token))

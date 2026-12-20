@@ -7,6 +7,7 @@
 
 use std::time::Duration;
 
+use bragnan_core::access::{Capabilities, Capability};
 use bragnan_core::{Error, ErrorKind};
 use sqlx::{
     PgPool, Postgres, Transaction,
@@ -138,6 +139,43 @@ impl Db {
             .collect();
         Ok((applied, pending))
     }
+}
+
+/// Whether the person of a scoped transaction may do `c` (their role, ADR-0096).
+pub async fn can(tx: &mut Tx, c: Capability) -> Result<bool, Error> {
+    sqlx::query_scalar("SELECT app_can($1)")
+        .bind(c.as_str())
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
+/// What the role of the person of a scoped transaction lets them do.
+pub async fn capabilities(tx: &mut Tx) -> Result<Capabilities, Error> {
+    let names: Option<Vec<String>> =
+        sqlx::query_scalar("SELECT capabilities FROM roles WHERE id = app_role()")
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    Ok(Capabilities::read(&names.unwrap_or_default()))
+}
+
+/// The active accounts that may do `c`, with their language: who is told about what needs them
+/// (system path). Those of one tenant when it is given.
+pub async fn who_can(
+    system: &sqlx::PgPool,
+    c: Capability,
+    tenant: Option<Uuid>,
+) -> Result<Vec<(Uuid, String)>, Error> {
+    sqlx::query_as(
+        "SELECT id, locale FROM users_who_can($1) WHERE $2::uuid IS NULL OR tenant_id = $2
+         ORDER BY created_at, id",
+    )
+    .bind(c.as_str())
+    .bind(tenant)
+    .fetch_all(system)
+    .await
+    .map_err(db_err)
 }
 
 /// Maps a database error to the shared error model (unique violations become conflicts).
@@ -351,6 +389,18 @@ pub mod testing {
             dropped += usize::from(gone.is_ok());
         }
         dropped
+    }
+
+    /// Gives an account one of the provided roles (`owner`, `member`, `guest`…), as the system.
+    pub async fn give_role(db: &Db, user: Uuid, key: &str) {
+        let n = sqlx::query("UPDATE users SET role_id = provided_role(tenant_id, $2) WHERE id = $1")
+            .bind(user)
+            .bind(key)
+            .execute(db.system())
+            .await
+            .expect("giving a role")
+            .rows_affected();
+        assert_eq!(n, 1, "no such account");
     }
 
     /// Returns a migrated, uniquely named database. The first call of a test process also drops

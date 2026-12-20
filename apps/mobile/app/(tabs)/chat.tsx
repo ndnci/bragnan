@@ -25,6 +25,7 @@ import {
   emptyRun,
   follow,
   isTerminal,
+  refusedByRole,
   spokenText,
   type RunView,
   type StreamingFetch,
@@ -51,6 +52,7 @@ const SHOWN = 10;
 
 export default function Chat() {
   const t = useTranslations("chat");
+  const tc = useTranslations("common");
   const theme = useTheme();
   const locale = useLocale();
   const api = useApi();
@@ -142,6 +144,9 @@ export default function Chat() {
     ).then(() => qc.invalidateQueries({ queryKey: ["board"] }));
   }, [api, qc, inFront, over]);
 
+  /** A failure in words: the role of the person says no in their language. */
+  const said = (e: unknown) => (refusedByRole(e) ? tc("role") : e instanceof Error ? e.message : String(e));
+
   /** Leaves what is on screen, which goes on by itself, for something else. */
   const leave = () => {
     opened.current++;
@@ -168,7 +173,7 @@ export default function Chat() {
       for (const r of shown) followRun(r.run_id, !isTerminal(r.status as RunView["phase"]));
       setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 300);
     } catch (e) {
-      if (opened.current === mine) setError(e instanceof Error ? e.message : String(e));
+      if (opened.current === mine) setError(said(e));
     }
   };
 
@@ -189,7 +194,7 @@ export default function Chat() {
       followRun(created.run.id);
       setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(said(e));
     } finally {
       setSending(false);
     }
@@ -215,7 +220,7 @@ export default function Chat() {
       const text = await transcribe(recorder, session, locale);
       if (text) await send(text);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(said(e));
     } finally {
       setVoice("idle");
     }

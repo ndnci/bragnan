@@ -1,6 +1,7 @@
 {
   "common": {
     "error": "Noget gik galt.",
+    "role": "Din rolle på denne instans tillader ikke dette. Spørg en, der administrerer folk der.",
     "cancel": "Annuller",
     "close": "Luk"
   },

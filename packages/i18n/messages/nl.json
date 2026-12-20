@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {Er wacht een actie op je antwoord.} other {# acties wachten op je antwoord.}}",
       "see": "Bekijk",
       "dismiss": "Verberg dit bericht",
-      "label": "Bragnan zegt"
+      "label": "Bragnan zegt",
+      "noModelAsk": "Ik heb een model nodig om mee te denken. Vraag degene die deze instantie beheert om er een aan te sluiten."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "Een beheerder heeft het kiezen van een model uitgeschakeld.",
     "modelOffHere": "De eigenaren van deze ruimte hebben het kiezen van een model voor werk hier uitgeschakeld.",
     "modelLoading": "De beschikbare modellen worden geladen…",
-    "connect": "Een model verbinden"
+    "connect": "Een model verbinden",
+    "roleOff": "Je rol staat niet toe dat je Bragnan om werk vraagt. Vraag iemand die mensen beheert op deze instantie."
   },
   "panel": {
     "unavailableTitle": "Nog niet beschikbaar in deze versie",
@@ -273,6 +275,7 @@
       "calendars": "Kalenders",
       "drives": "Schijven",
       "members": "Leden",
+      "roles": "Rollen",
       "audit": "Auditlogboek",
       "addresses": "Mijn adressen",
       "domains": "Domeinen",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "Je beheerders hebben deze vaardigheid geblokkeerd.",
       "not_an_app": "Dit pakket is een vaardigheid, geen app. Vaardigheden worden geïnstalleerd via het scherm Vaardigheden.",
       "invalid_license": "Kies een licentie uit de lijst.",
-      "invalid_currency": "Kies een valuta uit de lijst."
+      "invalid_currency": "Kies een valuta uit de lijst.",
+      "above_you": "Deze persoon mag meer dan jij: je kunt hun account niet wijzigen.",
+      "role_above_yours": "Deze rol staat meer toe dan de jouwe.",
+      "provided": "Deze rol wordt meegeleverd met Bragnan en kan niet worden gewijzigd. Dupliceer hem.",
+      "in_use": "Iemand heeft deze rol, of een openstaande uitnodiging geeft hem.",
+      "at_once": "Er lopen al evenveel verzoeken als je rol toestaat. Wacht tot er een is afgerond."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2578,6 +2586,7 @@
         "rate_limited": "te veel uitvoeringen dit uur",
         "paused": "automatisering gepauzeerd",
         "user_disabled": "account uitgeschakeld",
+        "role": "je rol staat het niet langer toe",
         "failed": "Bragnan's uitvoering mislukt",
         "not_approved": "programma niet goedgekeurd",
         "script_error": "het programma stopte vanwege een fout",
@@ -3823,7 +3832,9 @@
       "admin": "Nodigt mensen uit, geeft hen rollen en wijzigt wat er in deze ruimte staat.",
       "member": "Ziet en wijzigt wat er in deze ruimte staat.",
       "viewer": "Ziet wat er in deze ruimte staat, maar kan het niet wijzigen."
-    }
+    },
+    "accountRole": "Rol op deze instantie",
+    "accountRoleHelp": "Als dit e-mailadres nog geen account heeft. Iemand die er al een heeft, behoudt zijn rol."
   },
   "invite": {
     "title": "U bent uitgenodigd",
@@ -3855,7 +3866,7 @@
     "menu": "Accountmenu voor {name}"
   },
   "admin": {
-    "onlyAdmins": "Alleen beheerders kunnen deze wijzigen."
+    "onlyAdmins": "Je rol geeft geen toegang tot Beheer. Vraag iemand die mensen beheert op deze instantie."
   },
   "passkeys": {
     "title": "Passkeys",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Accounts",
-    "intro": "Iedereen met een account op deze instantie. Deactiveer het account van iemand die vertrokken is: aanmelden wordt geweigerd, ze worden overal uitgelogd, hun API-tokens en deellinks werken niet meer en hun gegevens worden bewaard totdat u ze opnieuw activeert. U ziet nooit wat zij bewaren.",
+    "intro": "Iedereen die een account heeft op deze instantie, en hun rol: wat ze mogen doen. Deactiveer het account van iemand die is weggegaan: inloggen wordt geweigerd, ze worden overal uitgelogd, hun API-tokens en deellinks stoppen met werken, en hun gegevens worden bewaard totdat je ze opnieuw activeert. Je ziet nooit wat ze bewaren.",
     "you": "jij",
-    "admin": "Beheerder",
-    "adminInfo": "Beheert wat voor iedereen op deze instantie geldt, in Beheer.",
     "active": "Actief",
     "activeInfo": "Deze persoon kan zich aanmelden.",
     "deactivated": "Gedeactiveerd",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "{name}'s account deactiveren? Ze worden overal uitgelogd en kunnen zich niet aanmelden, hun API-tokens en deellinks werken niet meer en er wordt niets voor hen uitgevoerd. Hun gegevens worden bewaard: u kunt het account later opnieuw activeren.",
     "reactivateConfirm": "{name} weer laten aanmelden? Ze vinden alles wat ze hadden. Hun oude API-tokens en deellinks blijven ingetrokken.",
     "reactivated": "{name} kan zich weer aanmelden.",
-    "deactivatedDone": "{name}'s account is gedeactiveerd."
+    "deactivatedDone": "{name}'s account is gedeactiveerd.",
+    "role": "Rol",
+    "changeRole": "Rol wijzigen",
+    "changeRoleOf": "Rol van {name}",
+    "changeRoleHelp": "Het wordt meteen van toepassing op al hun apparaten. Wat ze bewaren blijft van hen; wat de nieuwe rol niet toestaat, stopt.",
+    "giveRole": "Deze rol geven",
+    "roleGiven": "{name} heeft nu de rol {role}.",
+    "sameRole": "Kies eerst een andere rol.",
+    "notYourRole": "Je kunt je eigen rol niet wijzigen.",
+    "aboveYou": "Deze persoon mag meer dan jij: iemand met dezelfde of een hogere rol moet het doen."
   },
   "audit": {
     "title": "Auditlogboek",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Een API voorgesteld om te verbinden",
       "api_connection_declined": "Een voorgestelde API geweigerd",
       "api_connection_updated": "Een aangesloten API gewijzigd",
-      "api_connection_removed": "Een aangesloten API verwijderd"
+      "api_connection_removed": "Een aangesloten API verwijderd",
+      "admin_role_created": "Rol aangemaakt",
+      "admin_role_changed": "Rol gewijzigd",
+      "admin_role_deleted": "Rol verwijderd",
+      "admin_user_role_changed": "Account een andere rol gegeven"
     },
     "areas": {
       "admin": "administratie",
@@ -6814,7 +6836,9 @@
       "version": "Versie {version}",
       "role": "Rol: {role}",
       "count": "{count, plural, one {# item} other {# items}}",
-      "person": "Persoon: {name}"
+      "person": "Persoon: {name}",
+      "gained": "{count, plural, one {# ding meer toegestaan} other {# dingen meer toegestaan}}",
+      "lost": "{count, plural, one {# ding niet langer toegestaan} other {# dingen niet langer toegestaan}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "Voor code: geschreven door de Europese Unie, geldig in al haar talen; wat ervan wordt gemaakt blijft open.",
       "unlicense": "Voor code: iedereen mag er alles mee doen, zonder jou te noemen."
     }
+  },
+  "roles": {
+    "title": "Rollen",
+    "intro": "Een rol bepaalt wat een persoon hier mag doen en gebruiken, en hoeveel ze mogen uitgeven. De rollen die bij Bragnan worden meegeleverd, blijven zoals ze zijn: dupliceer er een om je eigen te schrijven.",
+    "provided": "Rollen die bij Bragnan worden meegeleverd",
+    "own": "Rollen van deze instantie",
+    "noneOwn": "Nog geen eigen rol. Dupliceer de meest geschikte, of schrijf er een vanaf het begin.",
+    "new": "Nieuwe rol",
+    "edit": "Wijzig de rol “{name}”",
+    "view": "De rol “{name}”",
+    "open": "Openen",
+    "change": "Wijzigen",
+    "duplicate": "Dupliceren",
+    "copyOf": "{name} (kopie)",
+    "delete": "Verwijderen",
+    "deleteAsk": "De rol “{name}” verwijderen?",
+    "deleted": "De rol “{name}” is verwijderd.",
+    "locked": "Wordt meegeleverd met Bragnan",
+    "lockedInfo": "Deze rol kan niet worden gewijzigd of verwijderd. Dupliceer hem en wijzig de kopie.",
+    "people": "{count, plural, =0 {Niemand heeft hem} one {# persoon heeft hem} other {# mensen hebben hem}}",
+    "inUse": "Iemand heeft deze rol. Geef hen eerst een andere.",
+    "yours": "Jouw rol",
+    "yoursInfo": "Dit is de rol die je hebt. Iemand anders moet hem wijzigen.",
+    "aboveYours": "Deze rol staat meer toe dan de jouwe: je kunt hem lezen, maar niet wijzigen of geven.",
+    "name": "Naam",
+    "namePlaceholder": "Stagiair",
+    "description": "Beschrijving",
+    "descriptionHelp": "Voor wie het is. Mensen lezen het wanneer ze een rol kiezen, en wie de rol heeft leest het ook.",
+    "groups": {
+      "administration": "Beheer de instantie",
+      "use": "Gebruik Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "Elk van deze opent zijn secties van Beheer.",
+      "use": "Wat mensen met deze rol voor zichzelf kunnen doen, en Bragnan kunnen vragen te doen."
+    },
+    "allOn": "Alles toestaan",
+    "allOff": "Niets toestaan",
+    "notYours": "Je eigen rol staat dit niet toe, dus je kunt het niet geven.",
+    "ownersOnly": "Alleen de Eigenaar-rol die bij Bragnan hoort heeft het.",
+    "limits": "Limieten",
+    "limitsHelp": "Ze worden toegevoegd aan de uitgavenlimieten van Beheer: de strengste telt. Laat een veld leeg voor geen limiet.",
+    "period": "Over",
+    "periods": {
+      "day": "Een dag",
+      "week": "Een week",
+      "month": "Een maand"
+    },
+    "amount": "Maximaal ({currency})",
+    "perRequest": "Per verzoek ({currency})",
+    "perRequestHelp": "Met het werk van de helpers.",
+    "atOnce": "Gelijktijdige verzoeken",
+    "atOnceHelp": "Van 1 tot 50. De volgende worden geweigerd totdat er een eindigt.",
+    "limitLine": {
+      "day": "{amount} per dag",
+      "week": "{amount} per week",
+      "month": "{amount} per maand",
+      "request": "{amount} per verzoek",
+      "atOnce": "{count, plural, one {# verzoek tegelijk} other {# verzoeken tegelijk}}"
+    },
+    "noLimits": "Geen limiet",
+    "create": "Rol aanmaken",
+    "save": "Opslaan",
+    "created": "De rol “{name}” is klaar om te geven.",
+    "saved": "De rol “{name}” is gewijzigd, voor iedereen die hem heeft.",
+    "names": {
+      "owner": "Eigenaar",
+      "administrator": "Beheerder",
+      "manager": "Manager",
+      "member": "Lid",
+      "restricted": "Beperkt lid",
+      "guest": "Gast",
+      "custom": "een rol van deze instantie"
+    },
+    "descriptions": {
+      "owner": "Alles, en de enige rol die eigenaren kan maken. Er is altijd minstens één.",
+      "administrator": "Beheert de instantie: mensen, modellen, limieten, verbindingen en de server. Kan geen eigenaar wijzigen.",
+      "manager": "Zorgt voor mensen en uitgaven, en leest het auditlogboek. Raakt de server of de modellen niet aan.",
+      "member": "Gebruikt alles wat Bragnan voor hen kan doen. Niets van Beheer.",
+      "restricted": "Vraagt Bragnan en bewaart bestanden, taken en herinneringen. Geen code, geen browser, geen gekoppelde accounts, geen betalingen.",
+      "guest": "Leest alleen wat met hen wordt gedeeld en beheert hun eigen account."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Eigenaren",
+        "help": "Iemand tot eigenaar maken, en het account van een eigenaar wijzigen of deactiveren. Alleen de Eigenaar-rol heeft dit."
+      },
+      "people": {
+        "name": "Mensen",
+        "help": "Iemand uitnodigen, een rol geven, een account deactiveren en opnieuw activeren."
+      },
+      "roles": {
+        "name": "Rollen",
+        "help": "Schrijven, wijzigen en verwijderen van rollen van deze instantie, nooit meer dan de eigen rol toestaat."
+      },
+      "audit": {
+        "name": "Auditlogboek",
+        "help": "Lezen wie wat en wanneer deed. Het toont nooit wat mensen schrijven of bewaren."
+      },
+      "models": {
+        "name": "Modellen",
+        "help": "De modellen die met iedereen worden gedeeld, de modellen van deze server, de stemmen, geheugenzoekopdracht en wie een model mag kiezen."
+      },
+      "limits": {
+        "name": "Uitgaven",
+        "help": "Stel uitgavenlimieten in voor iedereen, de prijzen en de valuta, en zie wat iedereen heeft gebruikt."
+      },
+      "features": {
+        "name": "Wat Bragnan mag doen",
+        "help": "Openen of sluiten wat de code-sandbox mag doen, de sites die het bereikt, en stop elke assistent tegelijk."
+      },
+      "apps": {
+        "name": "Apps",
+        "help": "Welke apps iedereen kan installeren, de catalogi waar ze vandaan komen, en de beoordeling van wat mensen publiceren."
+      },
+      "connections": {
+        "name": "Verbonden diensten",
+        "help": "De diensten waarmee mensen inloggen, de chat-apps, de GitHub-app, uitgaande e-mail, domeinen en adressen."
+      },
+      "server": {
+        "name": "Server",
+        "help": "Opslag, retentie, netwerk, eenmalige aanmelding, updates, back-ups en de gezondheid van de server."
+      },
+      "ask": {
+        "name": "Geef Bragnan werk",
+        "help": "Verzoeken naar Bragnan sturen, hier, op de telefoon, in chats en vanuit andere programma's."
+      },
+      "write": {
+        "name": "Dingen toevoegen en wijzigen",
+        "help": "Toevoegen, wijzigen en verwijderen van hun bestanden, taken, gebeurtenissen, herinneringen, wachtwoorden, vaardigheden en ruimtes. Zonder dit kunnen ze alleen lezen."
+      },
+      "automations": {
+        "name": "Automatiseringen",
+        "help": "Automatiseringen maken en werk vanzelf laten lopen."
+      },
+      "code": {
+        "name": "Code uitvoeren",
+        "help": "Laat Bragnan programma's schrijven en uitvoeren in de sandbox, afgesloten van het internet."
+      },
+      "code_online": {
+        "name": "Code op het internet",
+        "help": "Laat die programma's het internet bereiken, op de sites die de instantie toestaat."
+      },
+      "workshop": {
+        "name": "Werkplaats",
+        "help": "Een Linux-werkplaats onderhouden waar Bragnan software installeert en langdurig werk uitvoert."
+      },
+      "browser": {
+        "name": "Webbrowser",
+        "help": "Laat Bragnan websites openen, lezen en erop reageren."
+      },
+      "media": {
+        "name": "Afbeeldingen, video's en geluiden",
+        "help": "Laat Bragnan afbeeldingen, video's, muziek en geluiden maken, wat vaak meer kost dan tekst."
+      },
+      "connect": {
+        "name": "Accounts verbinden",
+        "help": "Hun e-mail, agenda's, schijven, chats, GitHub, API's en MCP-servers verbinden."
+      },
+      "own_models": {
+        "name": "Eigen modellen",
+        "help": "Eigen modelservices verbinden, met eigen sleutels."
+      },
+      "publish": {
+        "name": "Publiceren",
+        "help": "Een app of vaardigheid aanbieden aan iedereen op deze instantie."
+      },
+      "api": {
+        "name": "API-tokens",
+        "help": "Andere programma's Bragnan laten gebruiken in hun naam."
+      },
+      "share_links": {
+        "name": "Deellinks",
+        "help": "Een bestand geven aan mensen zonder account, via een link."
+      },
+      "cards": {
+        "name": "Betaalkaarten",
+        "help": "Een kaartdienst verbinden en Bragnan vragen om eenmalige kaarten."
+      },
+      "payments": {
+        "name": "Betalingen",
+        "help": "Laat Bragnan betalen, binnen de door hen ingestelde limieten."
+      }
+    },
+    "mine": {
+      "title": "Jouw rol hier",
+      "intro": "Wat je mag doen op deze instantie. Iemand die mensen beheert, kan je een andere geven.",
+      "may": "Je mag",
+      "mayNot": "Je mag niet",
+      "nothing": "Lees alleen wat met jou is gedeeld.",
+      "spent": "{spent} van {limit} gebruikt"
+    },
+    "notice": {
+      "title": "Je rol omvat dit niet",
+      "body": "“{capability}” is geen onderdeel van je rol, {role}. Je kunt bekijken wat er is, maar niets toevoegen. Vraag iemand die mensen beheert op deze instantie.",
+      "admin": "Je rol opent dit deel van Beheer niet."
+    },
+    "refused": "Je rol staat dit niet toe: {capability}. Vraag iemand die mensen beheert op deze instantie."
   }
 }

@@ -14,6 +14,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { DisabledReason } from "@/components/Explain";
+import { useCan } from "@/lib/access";
 import {
   useAddPushDevice,
   useDeletePushDevice,
@@ -338,7 +339,7 @@ function ChannelsForm({
   const tk = useTranslations("inbox.kinds");
   const notify = useNotify();
   const save = useSaveNotificationSettings();
-  const admin = useMe().data?.user.is_instance_admin ?? false;
+  const admin = useCan("connections");
   const noEmail = emailAvailable
     ? null
     : t(admin ? "channels.emailUnavailableAdmin" : "channels.emailUnavailable");

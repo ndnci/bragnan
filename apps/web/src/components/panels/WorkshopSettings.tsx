@@ -13,6 +13,7 @@ import {
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { useCan } from "@/lib/access";
 import {
   type WorkshopPackage,
   type WorkshopSnapshot,
@@ -182,7 +183,7 @@ export function WorkshopSettings() {
 /** Nothing can be installed until an administrator turns the workshop on. */
 function TurnedOff() {
   const t = useTranslations("workshop");
-  const admin = Boolean(useMe().data?.user.is_instance_admin);
+  const admin = useCan("features");
   const openSettings = useUi((s) => s.openSettings);
   const requests = useFeatureRequests();
   const ask = useRequestFeature();

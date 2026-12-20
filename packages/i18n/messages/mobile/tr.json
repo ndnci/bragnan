@@ -5,6 +5,7 @@
     "save": "Kaydet",
     "back": "Geri",
     "error": "Bir şeyler ters gitti.",
+    "role": "Bu örnekteki rolünüz buna izin vermiyor. Orada insanları yöneten birine sorun.",
     "offline": "{host} adresine ulaşılamıyor. Bağlantınızı kontrol edin.",
     "done": "Tamam"
   },

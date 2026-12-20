@@ -12,6 +12,7 @@ use axum::{
 };
 use bragnan_agent::voice::{self, Engine, Settings};
 use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, audit, db_err};
 use bragnan_identity::session::AuthContext;
@@ -290,7 +291,7 @@ pub async fn local(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRes
         return Ok(Json(LocalVoiceDto {
             configured: false,
             reachable: false,
-            can_manage: ctx.is_instance_admin,
+            can_manage: ctx.can(Capability::Models),
             status: None,
             installing: vec![],
             failed: vec![],
@@ -307,17 +308,14 @@ pub async fn local(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRes
     Ok(Json(LocalVoiceDto {
         configured: true,
         reachable: status.is_some(),
-        can_manage: ctx.is_instance_admin,
+        can_manage: ctx.can(Capability::Models),
         installing: installing.into_iter().filter(|id| !installed(id)).collect(),
         failed: failed.into_iter().filter(|f| !installed(&f.model)).collect(),
         status,
     }))
 }
 
-fn managed(state: &AppState, ctx: &AuthContext, id: &str) -> Result<voice_local::LocalVoice, Error> {
-    if !ctx.is_instance_admin {
-        return Err(Error::forbidden());
-    }
+fn managed(state: &AppState, id: &str) -> Result<voice_local::LocalVoice, Error> {
     let service = state.voice.clone().ok_or_else(no_local)?;
     voice_local::model(id)
         .ok_or_else(|| Error::new(ErrorKind::NotFound, "This model is not in the catalog."))?;
@@ -354,7 +352,7 @@ pub async fn install(
     Authed(ctx): Authed,
     Path(id): Path<String>,
 ) -> ApiResult<StatusCode> {
-    managed(&state, &ctx, &id)?;
+    managed(&state, &id)?;
     let (installing, _) = install_jobs(&state).await?;
     if !installing.contains(&id) {
         let job = bragnan_queue::NewJob::new("default", voice_local::INSTALL_KIND, json!({ "model": id }))
@@ -375,7 +373,7 @@ pub async fn remove(
     Authed(ctx): Authed,
     Path(id): Path<String>,
 ) -> ApiResult<StatusCode> {
-    let service = managed(&state, &ctx, &id)?;
+    let service = managed(&state, &id)?;
     service.remove(&id).await?;
     record(&state, &ctx, &id, "voice.model.removed").await?;
     Ok(StatusCode::NO_CONTENT)
@@ -387,9 +385,9 @@ pub async fn remove(
     responses((status = 200, body = Benchmark), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn benchmark(
     State(state): State<AppState>,
-    Authed(ctx): Authed,
+    _: Authed,
     Path(id): Path<String>,
 ) -> ApiResult<Json<Benchmark>> {
-    let service = managed(&state, &ctx, &id)?;
+    let service = managed(&state, &id)?;
     Ok(Json(service.benchmark(&id).await?))
 }

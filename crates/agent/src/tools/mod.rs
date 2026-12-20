@@ -30,6 +30,7 @@ pub mod mail;
 pub mod mcp;
 pub mod media;
 pub mod memory;
+pub mod needs;
 pub mod reminders;
 pub mod settings;
 pub mod show;
@@ -45,6 +46,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
+use bragnan_core::access::Capabilities;
 use bragnan_core::config::Learning;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
@@ -346,6 +348,13 @@ impl Registry {
     pub fn without(&self, names: &[&str]) -> Self {
         let mut r = self.clone();
         r.tools.retain(|name, _| !names.contains(name));
+        r
+    }
+
+    /// This registry without the tools the person's role does not allow (ADR-0096).
+    pub fn for_role(&self, has: Capabilities) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|name, _| needs::missing(name, has).is_none());
         r
     }
 

@@ -6,6 +6,7 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_core::access::Capabilities;
 use bragnan_core::error::Error;
 use bragnan_db::{db_err, sqlx};
 use bragnan_providers::BoxFuture;
@@ -87,7 +88,8 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.domains", "the domains that open this Bragnan, their DNS records, the main domain"),
     ("section.server", "the server's optional parts, backups and antivirus"),
     ("section.updates", "new versions"),
-    ("section.members", "accounts of the instance: deactivate or reactivate one"),
+    ("section.members", "accounts of the instance: give one a role, deactivate or reactivate it"),
+    ("section.roles", "roles: what each person may do and use, and how much they may spend"),
     ("section.audit", "the audit log: who did what and when"),
     ("section.apps", "who may install apps, Python apps"),
     ("section.githubApp", "the instance's GitHub App: create, test or remove it"),
@@ -98,12 +100,15 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.network", "servers of the private network that may be reached, app catalogs, trusted publishers"),
 ];
 
-/// Places only an administrator has.
-fn admin_only(place: &str) -> bool {
-    place == "menu.admin"
-        || place
-            .strip_prefix("section.")
-            .is_some_and(|s| settings_catalog::space(s) == "Administration")
+/// Whether a place is there for someone whose role allows `has` (ADR-0096).
+fn there(place: &str, has: Capabilities) -> bool {
+    if place == "menu.admin" {
+        return has.any_administration();
+    }
+    place
+        .strip_prefix("section.")
+        .and_then(settings_catalog::needs)
+        .is_none_or(|c| has.has(c))
 }
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
@@ -183,13 +188,11 @@ impl Tool for ShowInApp {
                         .into(),
                 ));
             }
-            let admin: bool = sqlx::query_scalar("SELECT app_is_instance_admin()")
-                .fetch_one(&mut *tx)
-                .await
-                .map_err(db_err)?;
-            if !admin && let Some((place, _)) = steps.iter().find(|(p, _)| admin_only(p)) {
+            let has = bragnan_db::capabilities(&mut tx).await?;
+            if let Some((place, _)) = steps.iter().find(|(p, _)| !there(p, has)) {
                 return Err(ToolError::Invalid(format!(
-                    "{place} is only there for administrators of this instance: tell the person to ask one."
+                    "{place} is not there for this person: their role on this instance does not allow it. \
+                     Tell them to ask an administrator."
                 )));
             }
             let shown: Vec<Value> = steps
@@ -232,6 +235,7 @@ async fn asked_on_screen(tx: &mut bragnan_db::Tx, run_id: Uuid) -> Result<bool, 
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+    use bragnan_core::access::Capability;
 
     /// Every place exists in the web app, and every place of the web app is offered.
     #[test]
@@ -267,10 +271,13 @@ mod tests {
     }
 
     #[test]
-    fn administration_is_for_administrators() {
-        assert!(admin_only("menu.admin") && admin_only("section.updates") && admin_only("section.apps"));
-        assert!(admin_only("section.githubApp") && !admin_only("section.github"));
-        assert!(!admin_only("menu.account") && !admin_only("section.models") && !admin_only("sphere"));
+    fn administration_is_for_the_roles_that_allow_it() {
+        let none = Capabilities::default();
+        assert!(there("menu.account", none) && there("section.models", none) && there("sphere", none));
+        assert!(there("section.github", none) && !there("section.githubApp", none));
+        assert!(!there("menu.admin", none) && !there("section.updates", none));
+        let audit: Capabilities = [Capability::Audit].into_iter().collect();
+        assert!(there("menu.admin", audit) && there("section.audit", audit) && !there("section.apps", audit));
         // Every section, in the space the web app has it in.
         let tabs = include_str!("../../../../apps/web/src/lib/settingsTabs.ts");
         let mut read = 0;
@@ -279,7 +286,9 @@ mod tests {
             let Some(panel) = entry.split("panel: \"").nth(1).and_then(|s| s.split('"').next()) else {
                 continue;
             };
-            assert_eq!(admin_only(&format!("section.{id}")), panel == "admin", "{id}");
+            let needs = entry.split("needs: \"").nth(1).and_then(|s| s.split('"').next());
+            assert_eq!(settings_catalog::needs(id).map(Capability::as_str), needs, "{id}");
+            assert_eq!(needs.is_some(), panel == "admin", "{id}");
             read += 1;
         }
         assert!(read > 30, "{read}");

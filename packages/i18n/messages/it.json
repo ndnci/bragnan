@@ -54,7 +54,8 @@
       "approvals": "{count, plural, one {Un’azione attende la tua risposta.} other {# azioni attendono la tua risposta.}}",
       "see": "Vedi",
       "dismiss": "Nascondi questo messaggio",
-      "label": "Bragnan dice"
+      "label": "Bragnan dice",
+      "noModelAsk": "Ho bisogno di un modello per pensare. Chiedi a chi gestisce questa istanza di collegarne uno."
     }
   },
   "menu": {
@@ -190,7 +191,8 @@
     "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
     "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
     "modelLoading": "Caricamento dei modelli che puoi scegliere…",
-    "connect": "Collega un modello"
+    "connect": "Collega un modello",
+    "roleOff": "Il tuo ruolo non ti consente di chiedere lavoro a Bragnan. Chiedi a qualcuno che gestisce le persone su questa istanza."
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -273,6 +275,7 @@
       "calendars": "Calendari",
       "drives": "Archivi cloud",
       "members": "Membri",
+      "roles": "Ruoli",
       "audit": "Registro di audit",
       "addresses": "I miei indirizzi",
       "domains": "Domini",
@@ -1387,7 +1390,12 @@
       "skill_blocked": "I tuoi amministratori hanno bloccato questa skill.",
       "not_an_app": "Questo pacchetto è una skill, non un'app. Le skill vengono installate dalla schermata Skill.",
       "invalid_license": "Scegli una licenza dall'elenco.",
-      "invalid_currency": "Scegli una valuta dall'elenco."
+      "invalid_currency": "Scegli una valuta dall'elenco.",
+      "above_you": "Questa persona può fare più di te: non puoi modificare il suo account.",
+      "role_above_yours": "Questo ruolo consente più del tuo.",
+      "provided": "Questo ruolo è fornito con Bragnan e non può essere modificato. Duplicalo.",
+      "in_use": "Qualcuno ha questo ruolo, o un invito aperto lo assegna.",
+      "at_once": "Il numero massimo di richieste consentite dal tuo ruolo è già in corso. Aspetta che una finisca."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -2578,6 +2586,7 @@
         "rate_limited": "troppe esecuzioni in quest'ora",
         "paused": "automazione in pausa",
         "user_disabled": "account disattivato",
+        "role": "il tuo ruolo non lo consente più",
         "failed": "l'esecuzione di Bragnan non è riuscita",
         "not_approved": "programma non approvato",
         "script_error": "il programma si è fermato per un errore",
@@ -3823,7 +3832,9 @@
       "admin": "Invita persone, assegna ruoli e modifica ciò che c’è in questo spazio.",
       "member": "Vede e modifica ciò che c’è in questo spazio.",
       "viewer": "Vede ciò che c’è in questo spazio ma non può modificarlo."
-    }
+    },
+    "accountRole": "Ruolo su questa istanza",
+    "accountRoleHelp": "Se questa email non ha ancora un account. Chi ne ha già uno mantiene il proprio ruolo."
   },
   "invite": {
     "title": "Sei invitato",
@@ -3855,7 +3866,7 @@
     "menu": "Menu dell’account di {name}"
   },
   "admin": {
-    "onlyAdmins": "Solo gli amministratori possono modificarlo."
+    "onlyAdmins": "Il tuo ruolo non apre nulla dell'Amministrazione. Chiedi a qualcuno che gestisce le persone su questa istanza."
   },
   "passkeys": {
     "title": "Passkey",
@@ -6590,10 +6601,8 @@
   },
   "accounts": {
     "title": "Account",
-    "intro": "Tutte le persone che hanno un account su questa istanza. Disattiva l’account di chi se n’è andato: l’accesso viene rifiutato, viene disconnesso ovunque, i suoi token API e link di condivisione smettono di funzionare e i suoi dati restano finché non lo riattivi. Non vedi mai ciò che conserva.",
+    "intro": "Tutti coloro che hanno un account su questa istanza e il loro ruolo: cosa possono fare. Disattiva l'account di qualcuno che se n'è andato: l'accesso viene rifiutato, vengono disconnessi ovunque, i loro token API e i link di condivisione smettono di funzionare e i loro dati vengono conservati fino a quando non li riattivi. Non vedi mai cosa conservano.",
     "you": "tu",
-    "admin": "Amministratore",
-    "adminInfo": "Gestisce ciò che vale per tutti su questa istanza, in Amministrazione.",
     "active": "Attivo",
     "activeInfo": "Questa persona può accedere.",
     "deactivated": "Disattivato",
@@ -6608,7 +6617,16 @@
     "deactivateConfirm": "Disattivare l’account di {name}? Viene disconnesso ovunque e non può più accedere, i suoi token API e link di condivisione smettono di funzionare e nulla viene eseguito per lui. I suoi dati restano: potrai riattivare l’account più tardi.",
     "reactivateConfirm": "Permettere a {name} di accedere di nuovo? Ritrova tutto ciò che aveva. I vecchi token API e link di condivisione restano revocati.",
     "reactivated": "{name} può accedere di nuovo.",
-    "deactivatedDone": "L’account di {name} è disattivato."
+    "deactivatedDone": "L’account di {name} è disattivato.",
+    "role": "Ruolo",
+    "changeRole": "Cambia ruolo",
+    "changeRoleOf": "Ruolo di {name}",
+    "changeRoleHelp": "Si applica immediatamente su tutti i loro dispositivi. Ciò che conservano rimane loro; ciò che il nuovo ruolo non consente si ferma.",
+    "giveRole": "Assegna questo ruolo",
+    "roleGiven": "{name} ora ha il ruolo {role}.",
+    "sameRole": "Scegli prima un altro ruolo.",
+    "notYourRole": "Non puoi cambiare il tuo ruolo.",
+    "aboveYou": "Questa persona può fare più di te: qualcuno con lo stesso ruolo o superiore deve farlo."
   },
   "audit": {
     "title": "Registro di audit",
@@ -6775,7 +6793,11 @@
       "api_connection_proposed": "Proposta un'API da connettere",
       "api_connection_declined": "Rifiutata un'API proposta",
       "api_connection_updated": "Modificata un'API connessa",
-      "api_connection_removed": "Rimossa un'API connessa"
+      "api_connection_removed": "Rimossa un'API connessa",
+      "admin_role_created": "Ruolo creato",
+      "admin_role_changed": "Ruolo modificato",
+      "admin_role_deleted": "Ruolo eliminato",
+      "admin_user_role_changed": "Assegnato un altro ruolo a un account"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -6814,7 +6836,9 @@
       "version": "Versione {version}",
       "role": "Ruolo: {role}",
       "count": "{count, plural, one {# elemento} other {# elementi}}",
-      "person": "Persona: {name}"
+      "person": "Persona: {name}",
+      "gained": "{count, plural, one {# cosa in più consentita} other {# cose in più consentite}}",
+      "lost": "{count, plural, one {# cosa non più consentita} other {# cose non più consentite}}"
     }
   },
   "addresses": {
@@ -7956,5 +7980,203 @@
       "eupl": "Per il codice: scritta dall'Unione Europea, valida in tutte le sue lingue; ciò che ne deriva rimane aperto.",
       "unlicense": "Per il codice: chiunque può farne qualsiasi cosa, senza doverti citare."
     }
+  },
+  "roles": {
+    "title": "Ruoli",
+    "intro": "Un ruolo definisce cosa una persona può fare e usare qui e quanto può spendere. I ruoli forniti con Bragnan rimangono invariati: duplicane uno per crearne uno tuo.",
+    "provided": "Ruoli forniti con Bragnan",
+    "own": "Ruoli di questa istanza",
+    "noneOwn": "Ancora nessun ruolo tuo. Duplica quello più simile o creane uno da zero.",
+    "new": "Nuovo ruolo",
+    "edit": "Modifica il ruolo “{name}”",
+    "view": "Il ruolo “{name}”",
+    "open": "Apri",
+    "change": "Modifica",
+    "duplicate": "Duplica",
+    "copyOf": "{name} (copia)",
+    "delete": "Elimina",
+    "deleteAsk": "Eliminare il ruolo “{name}”?",
+    "deleted": "Il ruolo “{name}” è stato eliminato.",
+    "locked": "Fornito con Bragnan",
+    "lockedInfo": "Questo ruolo non può essere modificato o eliminato. Duplicalo e modifica la copia.",
+    "people": "{count, plural, =0 {Nessuno ce l'ha} one {# persona ce l'ha} other {# persone ce l'hanno}}",
+    "inUse": "Qualcuno ha questo ruolo. Assegna loro un altro ruolo prima.",
+    "yours": "Il tuo ruolo",
+    "yoursInfo": "Questo è il tuo ruolo. Qualcun altro deve cambiarlo.",
+    "aboveYours": "Questo ruolo consente più del tuo: puoi leggerlo, non modificarlo o assegnarlo.",
+    "name": "Nome",
+    "namePlaceholder": "Tirocinante",
+    "description": "Descrizione",
+    "descriptionHelp": "A chi è destinato. Le persone lo leggono quando scelgono un ruolo, e anche chi lo possiede lo legge.",
+    "groups": {
+      "administration": "Gestire l'istanza",
+      "use": "Usare Bragnan"
+    },
+    "groupsHelp": {
+      "administration": "Ognuno di questi apre le proprie sezioni di Amministrazione.",
+      "use": "Cosa le persone con questo ruolo possono fare per sé stesse e chiedere a Bragnan di fare."
+    },
+    "allOn": "Consenti tutto",
+    "allOff": "Non consentire nulla",
+    "notYours": "Il tuo stesso ruolo non lo consente, quindi non puoi concederlo.",
+    "ownersOnly": "Solo il ruolo Proprietario che viene con Bragnan lo possiede.",
+    "limits": "Limiti",
+    "limitsHelp": "Si aggiungono ai limiti di spesa di Amministrazione: conta quello più restrittivo. Lascia vuoto un campo per nessun limite.",
+    "period": "Per",
+    "periods": {
+      "day": "Un giorno",
+      "week": "Una settimana",
+      "month": "Un mese"
+    },
+    "amount": "Al massimo ({currency})",
+    "perRequest": "Per una richiesta ({currency})",
+    "perRequestHelp": "Con il lavoro dei suoi aiutanti.",
+    "atOnce": "Richieste contemporanee",
+    "atOnceHelp": "Da 1 a 50. Le successive vengono rifiutate finché una non termina.",
+    "limitLine": {
+      "day": "{amount} al giorno",
+      "week": "{amount} a settimana",
+      "month": "{amount} al mese",
+      "request": "{amount} per una richiesta",
+      "atOnce": "{count, plural, one {# richiesta contemporanea} other {# richieste contemporanee}}"
+    },
+    "noLimits": "Nessun limite",
+    "create": "Crea il ruolo",
+    "save": "Salva",
+    "created": "Il ruolo “{name}” è pronto per essere concesso.",
+    "saved": "Il ruolo “{name}” è cambiato, per tutti coloro che lo possiedono.",
+    "names": {
+      "owner": "Proprietario",
+      "administrator": "Amministratore",
+      "manager": "Manager",
+      "member": "Membro",
+      "restricted": "Membro limitato",
+      "guest": "Ospite",
+      "custom": "un ruolo di questa istanza"
+    },
+    "descriptions": {
+      "owner": "Tutto, e l'unico ruolo che può creare proprietari. Ce n'è sempre almeno uno.",
+      "administrator": "Gestisce l'istanza: persone, modelli, limiti, connessioni e il server. Non può modificare un proprietario.",
+      "manager": "Si occupa delle persone e delle spese, e legge il registro di controllo. Non tocca il server o i modelli.",
+      "member": "Usa tutto ciò che Bragnan può fare per loro. Niente di Amministrazione.",
+      "restricted": "Chiede a Bragnan e conserva file, attività e ricordi. Nessun codice, nessun browser, nessun account collegato, nessun pagamento.",
+      "guest": "Legge solo ciò che è condiviso con loro e gestisce il proprio account."
+    },
+    "capabilities": {
+      "owners": {
+        "name": "Proprietari",
+        "help": "Rendere qualcuno proprietario, e modificare o disattivare l'account di un proprietario. Solo il ruolo Proprietario la possiede."
+      },
+      "people": {
+        "name": "Persone",
+        "help": "Invitare qualcuno, assegnare un ruolo, disattivare un account e riattivarlo."
+      },
+      "roles": {
+        "name": "Ruoli",
+        "help": "Scrivere, modificare ed eliminare i ruoli di questa istanza, mai con più di quanto il proprio ruolo consenta."
+      },
+      "audit": {
+        "name": "Registro di controllo",
+        "help": "Leggere chi ha fatto cosa e quando. Non mostra mai cosa le persone scrivono o conservano."
+      },
+      "models": {
+        "name": "Modelli",
+        "help": "I modelli condivisi con tutti, i modelli di questo server, le voci, la ricerca nella memoria e chi può scegliere un modello."
+      },
+      "limits": {
+        "name": "Spesa",
+        "help": "Impostare limiti di spesa per chiunque, i prezzi e la valuta, e vedere cosa ha usato ciascuno."
+      },
+      "features": {
+        "name": "Cosa può fare Bragnan",
+        "help": "Aprire o chiudere ciò che la sandbox del codice può fare, i siti che raggiunge, e fermare tutti gli assistenti contemporaneamente."
+      },
+      "apps": {
+        "name": "App",
+        "help": "Quali app tutti possono installare, i cataloghi da cui provengono e la revisione di ciò che le persone pubblicano."
+      },
+      "connections": {
+        "name": "Servizi collegati",
+        "help": "I servizi a cui le persone accedono, le app di chat, l'app GitHub, la posta in uscita, i domini e gli indirizzi."
+      },
+      "server": {
+        "name": "Server",
+        "help": "Archiviazione, conservazione, rete, accesso unico, aggiornamenti, backup e salute del server."
+      },
+      "ask": {
+        "name": "Dare lavoro a Bragnan",
+        "help": "Inviare richieste a Bragnan, qui, sul telefono, nelle chat e da altri programmi."
+      },
+      "write": {
+        "name": "Aggiungere e modificare cose",
+        "help": "Aggiungere, modificare ed eliminare i propri file, attività, eventi, ricordi, password, le skill e spazi. Senza di essa, possono solo leggere."
+      },
+      "automations": {
+        "name": "Automazioni",
+        "help": "Creare automazioni e far funzionare il lavoro da solo."
+      },
+      "code": {
+        "name": "Eseguire codice",
+        "help": "Lasciare che Bragnan scriva programmi e li esegua nella sandbox, isolata da internet."
+      },
+      "code_online": {
+        "name": "Codice su internet",
+        "help": "Lasciare che quei programmi raggiungano internet, sui siti consentiti dall'istanza."
+      },
+      "workshop": {
+        "name": "Officina",
+        "help": "Mantenere un'officina Linux dove Bragnan installa software ed esegue lavori lunghi."
+      },
+      "browser": {
+        "name": "Browser web",
+        "help": "Lasciare che Bragnan apra siti web, li legga e interagisca con essi."
+      },
+      "media": {
+        "name": "Immagini, video e suoni",
+        "help": "Lasciare che Bragnan crei immagini, video, musica e suoni, che spesso costano più del testo."
+      },
+      "connect": {
+        "name": "Collegare account",
+        "help": "Collegare la tua email, calendari, drive, chat, GitHub, API e server MCP."
+      },
+      "own_models": {
+        "name": "I tuoi modelli",
+        "help": "Collegare i tuoi servizi di modelli, con le tue chiavi."
+      },
+      "publish": {
+        "name": "Pubblicare",
+        "help": "Offrire un'app o una skill a tutti su questa istanza."
+      },
+      "api": {
+        "name": "Token API",
+        "help": "Lasciare che altri programmi usino Bragnan a tuo nome."
+      },
+      "share_links": {
+        "name": "Link di condivisione",
+        "help": "Dare un file a persone senza account, tramite un link."
+      },
+      "cards": {
+        "name": "Carte di pagamento",
+        "help": "Collegare un servizio di carte e lasciare che Bragnan richieda carte monouso."
+      },
+      "payments": {
+        "name": "Pagamenti",
+        "help": "Lasciare che Bragnan paghi, entro i limiti che hai impostato."
+      }
+    },
+    "mine": {
+      "title": "Il tuo ruolo qui",
+      "intro": "Cosa puoi fare su questa istanza. Qualcuno che gestisce le persone può dartene un altro.",
+      "may": "Puoi",
+      "mayNot": "Non puoi",
+      "nothing": "Leggi solo ciò che è condiviso con te.",
+      "spent": "{spent} di {limit} usati"
+    },
+    "notice": {
+      "title": "Il tuo ruolo non include questo",
+      "body": "“{capability}” non fa parte del tuo ruolo, {role}. Puoi guardare ciò che è qui, ma non aggiungere. Chiedi a qualcuno che gestisce le persone su questa istanza.",
+      "admin": "Il tuo ruolo non apre questa parte dell'Amministrazione."
+    },
+    "refused": "Il tuo ruolo non consente questo: {capability}. Chiedi a qualcuno che gestisce le persone su questa istanza."
   }
 }

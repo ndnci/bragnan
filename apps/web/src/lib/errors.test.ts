@@ -39,6 +39,17 @@ describe("field errors", () => {
     expect(missing.map(([code, file]) => `${code} (${file})`)).toEqual([]);
   });
 
+  it("a refusal by the role names what it does not allow", () => {
+    const t = (key: string, values?: Record<string, string>) =>
+      values ? `${key} ${Object.values(values).join()}` : key;
+    const refused = (code: string) =>
+      new ApiError(403, { code: "forbidden", fields: [{ field: "role", code }] } as never);
+    const said = "roles.refused roles.capabilities.code.name";
+    expect(errorMessage(refused("code"), t)).toBe(said);
+    expect(fieldErrors(refused("code"), t)).toEqual({ role: said });
+    expect(errorMessage(refused("from_the_future"), t)).toBe("errors.forbidden");
+  });
+
   it("an unknown code still says the value is wrong", () => {
     const t = Object.assign((key: string) => key, { has: (key: string) => key === "errors.fields.required" });
     const error = new ApiError(422, {

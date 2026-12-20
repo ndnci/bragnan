@@ -210,14 +210,6 @@ pub struct ModelSettingsDto {
     pub performance_configured: bool,
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 async fn settings_view(tx: &mut Tx) -> Result<ModelSettingsDto, Error> {
     Ok(ModelSettingsDto {
         choice: model_choice::instance_policy(tx).await?.into(),
@@ -232,7 +224,6 @@ pub async fn get_settings(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<ModelSettingsDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let v = settings_view(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
@@ -247,7 +238,6 @@ pub async fn set_instance_choice(
     Authed(ctx): Authed,
     Json(req): Json<ModelChoicePolicyDto>,
 ) -> ApiResult<Json<ModelSettingsDto>> {
-    admin_only(&ctx)?;
     let policy = Policy::new(&req.mode, req.models)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     model_choice::set_instance_policy(&mut tx, ctx.scope(), &policy).await?;
@@ -269,7 +259,6 @@ pub async fn set_code_on_performance(
     Authed(ctx): Authed,
     Json(req): Json<CodeOnPerformanceRequest>,
 ) -> ApiResult<Json<ModelSettingsDto>> {
-    admin_only(&ctx)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     routing::set_code_on_performance(&mut tx, ctx.scope(), req.enabled).await?;
     let v = settings_view(&mut tx).await?;

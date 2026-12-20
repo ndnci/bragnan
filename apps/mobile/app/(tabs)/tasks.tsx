@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Field, Note } from "@/ui/kit";
@@ -10,6 +11,7 @@ import { useTheme } from "@/ui/theme";
 
 export default function Tasks() {
   const t = useTranslations("tasks");
+  const tc = useTranslations("common");
   const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
@@ -41,6 +43,7 @@ export default function Tasks() {
       ),
     onSuccess: refresh,
   });
+  const failed = add.error ?? toggle.error;
   const list = (tasks.data ?? []).filter((x) => !x.parent_id);
 
   return (
@@ -70,6 +73,7 @@ export default function Tasks() {
           onPress={() => add.mutate(title.trim())}
         />
       </View>
+      {failed && <Note tone="danger">{tc(refusedByRole(failed) ? "role" : "error")}</Note>}
       {list.length === 0 && !tasks.isLoading && <Note>{t("empty")}</Note>}
       {list.map((task) => {
         const done = task.status === "done";

@@ -91,14 +91,6 @@ pub struct InstanceSettingInput {
     pub password: Option<String>,
 }
 
-fn admin(ctx: &AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 async fn stored(state: &AppState) -> Result<Stored, Error> {
     bragnan_settings::load(state.db.system(), &state.envelope).await
 }
@@ -177,8 +169,13 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, E
             .map(|id| InstanceSettingsGroup {
                 id,
                 by_host: state.environment.locks(id),
-                settings: UNITS.iter().filter(|u| u.group == id).map(setting).collect(),
+                settings: UNITS
+                    .iter()
+                    .filter(|u| u.group == id && ctx.can(u.capability()))
+                    .map(setting)
+                    .collect(),
             })
+            .filter(|g| !g.settings.is_empty())
             .collect(),
         oauth_callback: state.oauth.redirect_uri.clone(),
         oidc_callback: format!("{base}/api/v1/auth/oidc/callback"),
@@ -194,13 +191,13 @@ pub async fn get_all(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<InstanceSettings>> {
-    admin(&ctx)?;
     Ok(Json(view(&state, &ctx).await?))
 }
 
 /// The unit, when it can be changed here.
-fn editable(state: &AppState, id: &str) -> Result<&'static Unit, Error> {
+fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<&'static Unit, Error> {
     let unit = bragnan_settings::catalog::unit(id).ok_or_else(Error::not_found)?;
+    ctx.require(unit.capability())?;
     if state.environment.locks(unit.group) {
         return Err(Error::field("setting", "by_host"));
     }
@@ -330,8 +327,7 @@ pub async fn put_unit(
     Path(unit): Path<String>,
     Json(body): Json<InstanceSettingInput>,
 ) -> ApiResult<Json<InstanceSettings>> {
-    admin(&ctx)?;
-    let unit = editable(&state, &unit)?;
+    let unit = editable(&state, &ctx, &unit)?;
     let stored = stored(&state).await?;
     let values = bragnan_settings::read(unit, &body.values, &stored)?;
     let cfg = checked(&state, &stored.with(unit, Some(values.clone())), unit)?;
@@ -362,8 +358,7 @@ pub async fn delete_unit(
     Path(unit): Path<String>,
     Json(body): Json<InstanceSettingRemoval>,
 ) -> ApiResult<Json<InstanceSettings>> {
-    admin(&ctx)?;
-    let unit = editable(&state, &unit)?;
+    let unit = editable(&state, &ctx, &unit)?;
     if unit.sensitive {
         super::server::confirm(&state, &ctx, body.password).await?;
     }

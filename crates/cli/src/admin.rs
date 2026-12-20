@@ -35,6 +35,30 @@ pub enum AccessArg {
     Full,
 }
 
+/// The roles that come with Bragnan (ADR-0096).
+#[derive(Clone, Copy, ValueEnum)]
+pub enum RoleArg {
+    Owner,
+    Administrator,
+    Manager,
+    Member,
+    Restricted,
+    Guest,
+}
+
+impl RoleArg {
+    pub fn key(self) -> &'static str {
+        match self {
+            RoleArg::Owner => "owner",
+            RoleArg::Administrator => "administrator",
+            RoleArg::Manager => "manager",
+            RoleArg::Member => "member",
+            RoleArg::Restricted => "restricted",
+            RoleArg::Guest => "guest",
+        }
+    }
+}
+
 #[derive(Subcommand)]
 pub enum TokenAction {
     /// List the API tokens that still work for an account
@@ -383,7 +407,10 @@ pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Resu
 
 async fn account(db: &Db, email: &str) -> anyhow::Result<(Scope, bool)> {
     let row: Option<(Uuid, Uuid, bool)> =
-        sqlx::query_as("SELECT tenant_id, id, is_instance_admin FROM users WHERE lower(email) = lower($1)")
+        sqlx::query_as(
+            "SELECT u.tenant_id, u.id, 'server' = ANY (r.capabilities) FROM users u JOIN roles r ON r.id = u.role_id
+              WHERE lower(u.email) = lower($1)",
+        )
             .bind(email)
             .fetch_optional(db.system())
             .await?;
@@ -487,13 +514,47 @@ pub async fn create_token(
     Ok(plain.expose().clone())
 }
 
+/// Gives `email` a role that comes with Bragnan, from the server's console. Never leaves an instance
+/// without an owner who can sign in.
+pub async fn give_role(db: &Db, email: &str, role: RoleArg) -> anyhow::Result<()> {
+    let (scope, _) = account(db, email).await?;
+    let mut tx = db.system().begin().await?;
+    sqlx::query("UPDATE users SET role_id = provided_role(tenant_id, $2), updated_at = now() WHERE id = $1")
+        .bind(scope.user_id)
+        .bind(role.key())
+        .execute(&mut *tx)
+        .await?;
+    let owners: i64 = sqlx::query_scalar("SELECT count(*) FROM users_who_can('owners') WHERE tenant_id = $1")
+        .bind(scope.tenant_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    if owners == 0 {
+        bail!("{email} is the only owner: give the owner role to someone else first");
+    }
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "system",
+            target_type: Some("user"),
+            target_id: Some(scope.user_id.to_string()),
+            metadata: serde_json::json!({ "role": role.key() }),
+            ..AuditEntry::new("admin.user.role_changed", "success")
+        },
+    )
+    .await
+    .map_err(|e| anyhow::anyhow!(e.message))?;
+    tx.commit().await?;
+    Ok(())
+}
+
 // ---------------------------------------------------------------------------------------------
 // agent kill switch
 
 /// The oldest administrator: the instance switch is changed in an administrator's name.
 async fn first_admin(db: &Db) -> anyhow::Result<Scope> {
     let row: Option<(Uuid, Uuid)> =
-        sqlx::query_as("SELECT tenant_id, id FROM users WHERE is_instance_admin ORDER BY created_at LIMIT 1")
+        sqlx::query_as("SELECT tenant_id, id FROM users_who_can('features') ORDER BY created_at LIMIT 1")
             .fetch_optional(db.system())
             .await?;
     let (tenant_id, user_id) = row.context("the instance is not set up yet")?;
@@ -737,7 +798,8 @@ mod tests {
             .await
             .unwrap();
         sqlx::query(
-            "INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'A', $4)",
+            "INSERT INTO users (id, tenant_id, email, display_name, role_id)
+             VALUES ($1, $2, $3, 'A', provided_role($2, CASE WHEN $4 THEN 'owner' ELSE 'member' END))",
         )
         .bind(user)
         .bind(tenant)
@@ -786,7 +848,7 @@ mod tests {
         assert!(plain.starts_with(api_tokens::PREFIX));
         let (ctx, access) = api_tokens::authenticate(&db, &plain).await.unwrap().unwrap();
         // A token acts as the person, never with administrator powers.
-        assert!(!ctx.is_instance_admin);
+        assert!(!ctx.capabilities.any_administration());
         assert_eq!(access, Access::Full);
         let n: i64 = sqlx::query_scalar(
             "SELECT count(*) FROM audit_log WHERE action = 'auth.api_token.created_by_operator'",
@@ -795,6 +857,32 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(n, 1);
+    }
+
+    #[tokio::test]
+    async fn the_console_gives_a_role_back_and_never_takes_the_last_owner() {
+        let db = fresh_db().await;
+        seed(&db, "admin@example.test", true).await;
+        let ada = seed(&db, "ada@example.test", false).await;
+        let role = async || -> String {
+            sqlx::query_scalar("SELECT r.key FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = $1")
+                .bind(ada.user_id)
+                .fetch_one(db.system())
+                .await
+                .unwrap()
+        };
+        give_role(&db, "ADA@example.test", RoleArg::Owner).await.unwrap();
+        assert_eq!(role().await, "owner");
+        let err = give_role(&db, "ada@example.test", RoleArg::Guest)
+            .await
+            .unwrap_err();
+        assert!(err.to_string().contains("only owner"));
+        assert_eq!(role().await, "owner");
+        assert!(
+            give_role(&db, "nobody@example.test", RoleArg::Owner)
+                .await
+                .is_err()
+        );
     }
 
     #[tokio::test]

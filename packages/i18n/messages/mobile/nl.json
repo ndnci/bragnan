@@ -5,6 +5,7 @@
     "save": "Opslaan",
     "back": "Terug",
     "error": "Er is iets misgegaan.",
+    "role": "Jouw rol op deze instantie staat dit niet toe. Vraag iemand die daar mensen beheert.",
     "offline": "Kan {host} niet bereiken. Controleer je verbinding.",
     "done": "Gereed"
   },

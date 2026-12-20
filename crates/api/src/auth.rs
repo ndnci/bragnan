@@ -5,7 +5,7 @@
 use std::net::SocketAddr;
 
 use axum::{
-    extract::{ConnectInfo, FromRequestParts},
+    extract::{ConnectInfo, FromRequestParts, MatchedPath},
     http::request::Parts,
 };
 use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
@@ -13,7 +13,7 @@ use bragnan_core::{Error, ErrorKind, token};
 use bragnan_identity::{AuthContext, IssuedSession, SessionMeta, api_tokens};
 use http::{Method, header};
 
-use crate::{error::ApiError, state::AppState};
+use crate::{access, error::ApiError, state::AppState};
 
 pub const SESSION_COOKIE: &str = "bragnan_session";
 pub const CSRF_COOKIE: &str = "bragnan_csrf";
@@ -57,54 +57,65 @@ fn token_allowed(path: &str, method: &Method, access: api_tokens::Access) -> Res
     Ok(())
 }
 
-/// Extractor for authenticated requests.
+/// Extractor for authenticated requests, refused when the role of the person does not allow the
+/// address they call ([`crate::access`]).
 pub struct Authed(pub AuthContext);
 
 impl FromRequestParts<AppState> for Authed {
     type Rejection = ApiError;
 
     async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
-        if let Some(bearer) = parts
-            .headers
-            .get(header::AUTHORIZATION)
-            .and_then(|v| v.to_str().ok())
-            .and_then(|v| v.strip_prefix("Bearer "))
-        {
-            let bearer = bearer.trim();
-            if bearer.starts_with(api_tokens::PREFIX) {
-                let Some((ctx, access)) = api_tokens::authenticate(&state.db, bearer).await? else {
-                    return Err(Error::unauthenticated().into());
-                };
-                token_allowed(parts.uri.path(), &parts.method, access)?;
-                return Ok(Authed(ctx));
-            }
-            return match bragnan_identity::session::authenticate(&state.db, bearer).await? {
-                Some(ctx) => Ok(Authed(ctx)),
-                None => Err(Error::unauthenticated().into()),
+        let ctx = signed_in(parts, state).await?;
+        let template = parts
+            .extensions
+            .get::<MatchedPath>()
+            .ok_or_else(Error::forbidden)?;
+        access::needs(&parts.method, template.as_str()).check(ctx.capabilities)?;
+        Ok(Authed(ctx))
+    }
+}
+
+async fn signed_in(parts: &Parts, state: &AppState) -> Result<AuthContext, ApiError> {
+    if let Some(bearer) = parts
+        .headers
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "))
+    {
+        let bearer = bearer.trim();
+        if bearer.starts_with(api_tokens::PREFIX) {
+            let Some((ctx, access)) = api_tokens::authenticate(&state.db, bearer).await? else {
+                return Err(Error::unauthenticated().into());
             };
+            token_allowed(parts.uri.path(), &parts.method, access)?;
+            return Ok(ctx);
         }
-        let jar = CookieJar::from_headers(&parts.headers);
-        let Some(session) = jar.get(SESSION_COOKIE).map(|c| c.value().to_owned()) else {
-            return Err(Error::unauthenticated().into());
-        };
-        if !matches!(parts.method, Method::GET | Method::HEAD | Method::OPTIONS) {
-            let cookie = jar
-                .get(CSRF_COOKIE)
-                .map(|c| c.value().to_owned())
-                .unwrap_or_default();
-            let header = parts
-                .headers
-                .get(CSRF_HEADER)
-                .and_then(|v| v.to_str().ok())
-                .unwrap_or_default();
-            if cookie.is_empty() || !token::ct_eq(cookie.as_bytes(), header.as_bytes()) {
-                return Err(Error::new(ErrorKind::Forbidden, "Missing or invalid CSRF token.").into());
-            }
-        }
-        match bragnan_identity::session::authenticate(&state.db, &session).await? {
-            Some(ctx) => Ok(Authed(ctx)),
+        return match bragnan_identity::session::authenticate(&state.db, bearer).await? {
+            Some(ctx) => Ok(ctx),
             None => Err(Error::unauthenticated().into()),
+        };
+    }
+    let jar = CookieJar::from_headers(&parts.headers);
+    let Some(session) = jar.get(SESSION_COOKIE).map(|c| c.value().to_owned()) else {
+        return Err(Error::unauthenticated().into());
+    };
+    if !matches!(parts.method, Method::GET | Method::HEAD | Method::OPTIONS) {
+        let cookie = jar
+            .get(CSRF_COOKIE)
+            .map(|c| c.value().to_owned())
+            .unwrap_or_default();
+        let header = parts
+            .headers
+            .get(CSRF_HEADER)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or_default();
+        if cookie.is_empty() || !token::ct_eq(cookie.as_bytes(), header.as_bytes()) {
+            return Err(Error::new(ErrorKind::Forbidden, "Missing or invalid CSRF token.").into());
         }
+    }
+    match bragnan_identity::session::authenticate(&state.db, &session).await? {
+        Some(ctx) => Ok(ctx),
+        None => Err(Error::unauthenticated().into()),
     }
 }
 

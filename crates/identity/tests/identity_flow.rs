@@ -58,7 +58,7 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
         .expect("auth")
         .expect("valid session");
     assert_eq!(ctx.user_id, out.user_id);
-    assert!(ctx.is_instance_admin);
+    assert!(ctx.can(bragnan_core::access::Capability::Owners));
 
     let me = profile::me(&db, ctx.scope()).await.expect("me");
     assert_eq!(me.user.email, "admin@example.test");

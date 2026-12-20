@@ -1734,6 +1734,7 @@ export function useSearchKnowledge(workspace: string, q: string) {
 
 export const adminKeys = {
   accounts: ["admin", "accounts"] as const,
+  roles: ["admin", "roles"] as const,
   audit: (filter: object) => ["admin", "audit", filter] as const,
   auditActions: ["admin", "audit", "actions"] as const,
 };
@@ -1756,6 +1757,50 @@ export function useSetAccountActive() {
       void qc.invalidateQueries({ queryKey: adminKeys.accounts });
       void qc.invalidateQueries({ queryKey: ["admin", "audit"] });
     },
+  });
+}
+
+/** The roles of the instance (ADR-0096), for those who manage people or roles. */
+export function useRoles(enabled = true) {
+  return useQuery({
+    queryKey: adminKeys.roles,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/roles")),
+  });
+}
+
+/** A change of a role or of who has it: the accounts, the log and one's own rights follow. */
+function rolesChanged(qc: ReturnType<typeof useQueryClient>) {
+  void qc.invalidateQueries({ queryKey: adminKeys.roles });
+  void qc.invalidateQueries({ queryKey: adminKeys.accounts });
+  void qc.invalidateQueries({ queryKey: ["admin", "audit"] });
+}
+
+export function useSaveRole() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string | null; body: Schemas["RoleInput"] }) =>
+      id
+        ? unwrap(api.PUT("/api/v1/admin/roles/{id}", { params: { path: { id } }, body }))
+        : unwrap(api.POST("/api/v1/admin/roles", { body })),
+    onSuccess: () => rolesChanged(qc),
+  });
+}
+
+export function useDeleteRole() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/admin/roles/{id}", { params: { path: { id } } })),
+    onSuccess: () => rolesChanged(qc),
+  });
+}
+
+export function useSetAccountRole() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, role_id }: { id: string; role_id: string }) =>
+      unwrap(api.PUT("/api/v1/admin/users/{id}/role", { params: { path: { id } }, body: { role_id } })),
+    onSuccess: () => rolesChanged(qc),
   });
 }
 

@@ -54,13 +54,6 @@ async fn commit(tx: Tx) -> Result<(), Error> {
     tx.commit().await.map_err(db_err)
 }
 
-async fn is_admin(tx: &mut Tx) -> Result<bool, Error> {
-    sqlx::query_scalar("SELECT app_is_instance_admin()")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)
-}
-
 // ── Status and private mode ─────────────────────────────────────────────────
 
 #[derive(Serialize, ToSchema)]
@@ -1482,12 +1475,6 @@ async fn embeddings_view(
 ) -> Result<EmbeddingSettingsDto, Error> {
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
-    if !is_admin(&mut tx).await? {
-        return Err(Error::new(
-            ErrorKind::Forbidden,
-            "Only administrators can change embeddings.",
-        ));
-    }
     let s = agent_memory::settings(&mut tx).await?;
     commit(tx).await?;
     let st = state.embedders.state(&state.db, scope).await?;
@@ -1555,9 +1542,6 @@ pub async fn set_embeddings(
     }
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
-    if !is_admin(&mut tx).await? {
-        return Err(Error::new(ErrorKind::Forbidden, "Only administrators can change embeddings.").into());
-    }
     // A model being removed cannot be chosen meanwhile, and the other way round.
     embedding_models::lock(&mut tx).await?;
     if req.mode == "local"
@@ -1638,14 +1622,6 @@ async fn record_model(
     commit(tx).await
 }
 
-fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
-    if ctx.is_instance_admin {
-        Ok(())
-    } else {
-        Err(Error::forbidden())
-    }
-}
-
 /// Installs a model of the catalog on this server, in the background (administrators). The files
 /// come from the catalog's fixed addresses and are kept only when their checksums match. Asking
 /// again while it downloads changes nothing.
@@ -1658,7 +1634,6 @@ pub async fn install_model(
     Authed(ctx): Authed,
     Path(id): Path<String>,
 ) -> ApiResult<Response> {
-    admin_only(&ctx)?;
     if matches!(state.embedders.engine(&state.db).await, Err("build" | "library"))
         && !state.cfg.mode.allows_fake_providers()
     {
@@ -1679,7 +1654,6 @@ pub async fn cancel_model(
     Authed(ctx): Authed,
     Path(id): Path<String>,
 ) -> ApiResult<Json<EmbeddingSettingsDto>> {
-    admin_only(&ctx)?;
     if embedding_models::cancel(&state.db, &id).await? {
         record_model(&state, &ctx, &id, "embeddings.model.cancel").await?;
     }
@@ -1696,7 +1670,6 @@ pub async fn remove_model(
     Authed(ctx): Authed,
     Path(id): Path<String>,
 ) -> ApiResult<Json<EmbeddingSettingsDto>> {
-    admin_only(&ctx)?;
     embedding_models::remove(&state.db, state.embedders.store(), &id).await?;
     record_model(&state, &ctx, &id, "embeddings.model.remove").await?;
     Ok(Json(embeddings_view(&state, &ctx).await?))

@@ -682,7 +682,12 @@ impl FromRequestParts<AppState> for Caller {
                 .map(|r| r.map(|ctx| (ctx, Access::Full)))
         };
         match found {
-            Ok(Some((ctx, access))) => Ok(Caller(ctx, access)),
+            Ok(Some((ctx, access))) => {
+                match crate::access::needs(&parts.method, ENDPOINT).check(ctx.capabilities) {
+                    Ok(()) => Ok(Caller(ctx, access)),
+                    Err(e) => Err(crate::error::ApiError::from(e).into_response()),
+                }
+            }
             Ok(None) => Err(unauthenticated()),
             Err(e) => Err(crate::error::ApiError::from(e).into_response()),
         }
@@ -779,7 +784,7 @@ pub async fn endpoint(
             )
         }
         "ping" => protocol::result(&id, json!({})),
-        "tools/list" => match registry(&state, scope).await {
+        "tools/list" => match registry(&state, &ctx).await {
             Ok(reg) => match mcp_server::tools(&state.db, scope, &reg, access).await {
                 Ok(defs) => {
                     let tools: Vec<Value> = defs
@@ -812,7 +817,7 @@ pub async fn endpoint(
                 None | Some(Value::Null) => json!({}),
                 Some(a) => a.clone(),
             };
-            let reg = match registry(&state, scope).await {
+            let reg = match registry(&state, &ctx).await {
                 Ok(r) => r,
                 Err(e) => return rpc(StatusCode::OK, internal(&id, &e)),
             };
@@ -851,15 +856,13 @@ fn internal(id: &Value, e: &Error) -> Value {
 }
 
 /// The person's tools: built-in, email and their apps' (never another MCP server's).
-async fn registry(
-    state: &AppState,
-    scope: bragnan_db::Scope,
-) -> Result<bragnan_agent::tools::Registry, Error> {
+async fn registry(state: &AppState, ctx: &AuthContext) -> Result<bragnan_agent::tools::Registry, Error> {
     let host = std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
         runtime: state.app_runtime()?,
         data_dir: state.cfg.apps.data_dir.clone(),
     });
-    Ok(bragnan_agent::tools::apps::registry_for(&state.db, scope, &state.tools, &host).await)
+    let all = bragnan_agent::tools::apps::registry_for(&state.db, ctx.scope(), &state.tools, &host).await;
+    Ok(all.for_role(ctx.capabilities))
 }
 
 async fn record(

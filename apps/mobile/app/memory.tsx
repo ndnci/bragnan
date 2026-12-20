@@ -4,6 +4,7 @@ import { Alert } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
@@ -41,7 +42,7 @@ export default function Memory() {
       setNote(t("forgotten"));
       void qc.invalidateQueries({ queryKey: ["memory"] });
     },
-    onError: () => setNote(tc("error")),
+    onError: (e) => setNote(tc(refusedByRole(e) ? "role" : "error")),
   });
   const items: Item[] = asked
     ? (found.data?.hits ?? [])

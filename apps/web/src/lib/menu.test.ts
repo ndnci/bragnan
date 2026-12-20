@@ -19,12 +19,12 @@ describe("the menu around the sphere", () => {
     expect(360 - angles.at(-1)!).toBeCloseTo(360 / n);
   });
 
-  it("is one list, with Administration for administrators only", () => {
-    const admin = menuFor({ is_instance_admin: true }).map((m) => m.id);
+  it("is one list, with Administration for the roles that open some of it", () => {
+    const admin = menuFor({ capabilities: ["audit"] }).map((m) => m.id);
     expect(admin).toEqual(menuItems.map((m) => m.id));
     expect(admin[0]).toBe("activity");
     expect(admin.slice(-2)).toEqual(["account", "admin"]);
-    expect(menuFor({ is_instance_admin: false }).map((m) => m.id)).toEqual(admin.slice(0, -1));
+    expect(menuFor({ capabilities: ["ask", "write"] }).map((m) => m.id)).toEqual(admin.slice(0, -1));
     expect(menuFor(null).map((m) => m.id)).not.toContain("admin");
   });
 

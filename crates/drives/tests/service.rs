@@ -47,7 +47,8 @@ async fn user(db: &Db, tenant: Uuid, name: &str, admin: bool) -> Scope {
         .await
         .unwrap();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, $4, $5)",
+        "INSERT INTO users (id, tenant_id, email, display_name, role_id)
+         VALUES ($1, $2, $3, $4, provided_role($2, CASE WHEN $5 THEN 'owner' ELSE 'member' END))",
     )
     .bind(id)
     .bind(tenant)

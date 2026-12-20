@@ -615,8 +615,7 @@ impl LocalModels {
             .await
             .map_err(db_err)?;
         let admins: Vec<(Uuid, Uuid)> = sqlx::query_as(
-            "SELECT DISTINCT ON (tenant_id) tenant_id, id FROM users
-             WHERE is_instance_admin AND disabled_at IS NULL ORDER BY tenant_id, created_at, id",
+            "SELECT DISTINCT ON (tenant_id) tenant_id, id FROM users_who_can('models') ORDER BY tenant_id, created_at, id",
         )
         .fetch_all(&mut *tx)
         .await
