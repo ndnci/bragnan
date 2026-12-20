@@ -221,7 +221,7 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
       className="flex w-full items-center gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-start hover:bg-surface aria-[current=true]:border-accent aria-[current=true]:bg-surface"
     >
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line text-accent">
-        <KindIcon kind={item.managed ? "managed" : item.kind} />
+        <KindIcon kind={item.managed ? "managed" : item.kind} network={item.card?.brand} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-sm text-ink">{item.name}</span>

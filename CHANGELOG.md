@@ -16,6 +16,12 @@ its Conventional Commits.
   Finnish, Turkish, Russian and Ukrainian.
 
 ### The interface
+- **The logo of each service beside its name**, wherever a list asks you to choose one or a screen shows
+  one: model providers, subscriptions, outgoing email, calendar servers, the assistant an import comes
+  from, the password manager an export is for, the network of a card, the browser of a device.
+- **The search window is one field and its results**: no title above it, and neither the field nor the
+  line under it changes when you type.
+- Signing in with Microsoft to add a mailbox no longer shows Google's logo.
 - **A request shows its steps**: understanding, what Bragnan does, the answer, as big icons with a
   short title and a few words, changing as its plan changes. With many steps, the row follows the
   one under way.

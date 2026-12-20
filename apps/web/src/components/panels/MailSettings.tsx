@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, NumberInput, PasswordInput, Switch, TagsInput, TextInput } from "@mantine/core";
-import { IconBrandGoogle, IconMail } from "@tabler/icons-react";
+import { IconBrandGoogle, IconBrandWindows, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -312,7 +312,13 @@ function AddAccount({ onClose }: { onClose: () => void }) {
           <DisabledReason reason={oauthOff(oauth)} className="inline-flex self-start">
             <Button
               variant="default"
-              leftSection={<IconBrandGoogle size={16} aria-hidden="true" />}
+              leftSection={
+                oauth === "google" ? (
+                  <IconBrandGoogle size={16} aria-hidden="true" />
+                ) : (
+                  <IconBrandWindows size={16} aria-hidden="true" />
+                )
+              }
               disabled={oauthOff(oauth) !== null}
               loading={start.isPending}
               onClick={() => signIn(oauth)}

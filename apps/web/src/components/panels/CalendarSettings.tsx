@@ -11,7 +11,7 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { confirmAction } from "@/components/Confirm";
 import {
   goToSignIn,
@@ -28,6 +28,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { BrandLogo, ServiceMark } from "../BrandLogo";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { colorOf } from "./calendar/layout";
@@ -45,6 +46,12 @@ const presets = {
   other: "https://",
 } as const;
 type Preset = keyof typeof presets;
+const presetIcons: Record<Preset, ReactNode> = {
+  icloud: <BrandLogo brand="icloud" />,
+  fastmail: <ServiceMark name="Fastmail" />,
+  nextcloud: <BrandLogo brand="nextcloud" />,
+  other: <IconServer size={18} stroke={1.6} aria-hidden="true" />,
+};
 
 const icons: Record<string, Icon> = {
   local: IconCalendar,
@@ -361,7 +368,11 @@ function CalDavForm({ onClose }: { onClose: () => void }) {
         label={t("caldav.service")}
         value={preset}
         allowDeselect={false}
-        data={(Object.keys(presets) as Preset[]).map((p) => ({ value: p, label: t(`caldav.presets.${p}`) }))}
+        data={(Object.keys(presets) as Preset[]).map((p) => ({
+          value: p,
+          label: t(`caldav.presets.${p}`),
+          icon: presetIcons[p],
+        }))}
         onChange={(p) => {
           const next = (p ?? "other") as Preset;
           setPreset(next);

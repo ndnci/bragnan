@@ -7,7 +7,9 @@ import {
   IconShieldLock,
   type Icon,
 } from "@tabler/icons-react";
+import { cardBrands } from "@/lib/brands";
 import type { VaultKind } from "@/lib/api";
+import { BrandLogo } from "../../BrandLogo";
 
 export const vaultKinds: VaultKind[] = ["login", "api_key", "note", "totp", "card"];
 
@@ -19,8 +21,20 @@ const icons: Record<string, Icon> = {
   card: IconCreditCard,
 };
 
-/** The icon of a kind; secrets managed by connections share one icon. */
-export function KindIcon({ kind, size = 16 }: { kind: string; size?: number }) {
+/** The icon of a kind, or the logo of a card's network; secrets managed by connections share one icon. */
+export function KindIcon({
+  kind,
+  network,
+  size = 16,
+}: {
+  kind: string;
+  /** Of a card: its payment network. */
+  network?: string | null;
+  size?: number;
+}) {
+  const brand = network ? cardBrands[network] : null;
+  // A network's logo is wide: it needs more room to be read.
+  if (brand) return <BrandLogo brand={brand} size={size + 6} />;
   const Glyph = icons[kind] ?? IconPlugConnected;
   return <Glyph size={size} stroke={1.6} aria-hidden="true" />;
 }

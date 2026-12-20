@@ -7,7 +7,7 @@ import { IconBrain, IconChecklist, IconFile, IconHistory, IconSearch, IconUser }
 import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { api, useMe } from "@/lib/api";
 import { menuFor } from "@/lib/menu";
 import { rich } from "@/lib/rich";
@@ -16,6 +16,17 @@ import { settingsTabs } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 
 const [store, spotlight] = createSpotlight();
+
+const visuallyHidden: CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  minHeight: 0,
+  padding: 0,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+};
 
 /** Live results need at least this many characters. */
 const MIN_LIVE = 2;
@@ -203,7 +214,8 @@ export function Search() {
         size="lg"
         radius="lg"
         title={t("title")}
-        styles={{ header: { padding: "var(--mantine-spacing-md)", minHeight: 0 } }}
+        // The window's name, for screen readers: the field and its placeholder say it to the eye.
+        styles={{ header: visuallyHidden }}
       >
         <Spotlight.Search
           data-autofocus

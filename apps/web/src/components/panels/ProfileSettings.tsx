@@ -14,6 +14,7 @@ import {
   useSetModelRoutes,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { ProviderMark } from "../ProviderMark";
 import { DisabledReason } from "../Explain";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
@@ -156,7 +157,11 @@ export function ProfileSettings() {
                     aria-label={t("provider", { n: i + 1 })}
                     placeholder={t("chooseProvider")}
                     value={r.provider_id}
-                    data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
+                    data={usable.map((p) => ({
+                      value: p.id,
+                      label: providerName(p),
+                      icon: <ProviderMark kind={p.kind} size={16} />,
+                    }))}
                     onChange={(v) =>
                       setRows((all) => all.map((x, j) => (j === i ? { provider_id: v, model: "" } : x)))
                     }
@@ -246,7 +251,11 @@ export function ProfileSettings() {
                 aria-label={t("light.provider")}
                 placeholder={t("chooseProvider")}
                 value={light.provider_id}
-                data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
+                data={usable.map((p) => ({
+                  value: p.id,
+                  label: providerName(p),
+                  icon: <ProviderMark kind={p.kind} size={16} />,
+                }))}
                 onChange={(v) => setLight({ provider_id: v, model: "" })}
               />
               <Select

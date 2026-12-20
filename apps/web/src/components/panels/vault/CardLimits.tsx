@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Progress, TextInput } from "@mantine/core";
-import { IconAdjustmentsDollar, IconCreditCard } from "@tabler/icons-react";
+import { IconAdjustmentsDollar } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -15,7 +15,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
-import { cardLabel, VIRTUAL_CARD_TAG } from "./kinds";
+import { cardLabel, KindIcon, VIRTUAL_CARD_TAG } from "./kinds";
 
 const PERIODS = ["payment", "day", "week", "month", "total"] as const;
 type Period = (typeof PERIODS)[number];
@@ -75,7 +75,9 @@ function CardRow({ card, limits, onEdit }: { card: VaultItem; limits?: Limits; o
     <div className="flex flex-col gap-2 rounded-xl border border-line bg-bg px-3 py-2">
       <div className="flex items-center justify-between gap-3">
         <span className="flex min-w-0 items-center gap-2">
-          <IconCreditCard size={16} className="shrink-0 text-accent" aria-hidden="true" />
+          <span className="shrink-0 text-accent">
+            <KindIcon kind="card" network={card.card?.brand} />
+          </span>
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-sm text-ink">{card.name}</span>
             <span className="truncate text-xs text-muted">{label}</span>

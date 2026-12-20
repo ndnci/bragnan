@@ -14,6 +14,7 @@ import {
 import { IconAlertTriangle, IconBrain, IconFileImport, IconMessages } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { assistantBrands } from "@/lib/brands";
 import {
   useAgentImportDigest,
   useAgentImports,
@@ -29,6 +30,8 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { ServiceMark } from "../BrandLogo";
+import { ProviderMark } from "../ProviderMark";
 import { InfoBadge } from "../Explain";
 import { SshImport } from "./ImportSsh";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -63,6 +66,11 @@ export function ImportSettings() {
                 key={i.id}
                 className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
               >
+                <ServiceMark
+                  brand={assistantBrands[i.platform]}
+                  name={t(`platforms.${i.platform}`)}
+                  size={20}
+                />
                 <div className="min-w-0 flex-1">
                   <b className="block text-[13px] font-medium">{t(`platforms.${i.platform}`)}</b>
                   <small className="block truncate text-[11px] text-muted">
@@ -284,7 +292,12 @@ function PreviewCard({ item }: { item: AgentImport }) {
                       const on = e.currentTarget.checked;
                       setChosen((c) => ({ ...c, [s.id]: { id: s.id, as_provider: on } }));
                     }}
-                    label={t("preview.asProvider", { provider: t(`providers.${s.provider}`) })}
+                    label={
+                      <span className="inline-flex items-center gap-1.5">
+                        <ProviderMark kind={s.provider} size={14} />
+                        {t("preview.asProvider", { provider: t(`providers.${s.provider}`) })}
+                      </span>
+                    }
                   />
                 )}
                 {s.channel && (

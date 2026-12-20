@@ -38,6 +38,7 @@ import {
 import { useUi } from "@/lib/store";
 import { finished, testLines, type TestLine } from "@/lib/testDelivery";
 import { useRelativeTime } from "@/lib/time";
+import { DeviceIcon } from "../DeviceIcon";
 import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
@@ -288,7 +289,7 @@ function ThisBrowser({
           <ul className="m-0 flex list-none flex-col divide-y divide-line p-0">
             {devices.data?.map((d) => (
               <li key={d.id} className="flex items-center gap-3 py-2">
-                <IconDeviceDesktop size={18} className="text-accent" aria-hidden="true" />
+                <DeviceIcon name={d.label} size={18} />
                 <div className="min-w-0 flex-1">
                   <b className="block truncate text-[13px] font-medium">{d.label ?? d.service}</b>
                   <small className="block text-[11px] text-muted">

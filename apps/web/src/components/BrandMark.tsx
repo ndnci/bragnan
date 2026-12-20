@@ -1,8 +1,10 @@
+import { BASE } from "@/lib/history";
+
 /** The Bragnan logo (docs/assets/brand; sizes made by scripts/brand-assets.mjs). */
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- a fixed, pre-sized file: nothing to optimize
-    <img src="/logo.png" alt="" aria-hidden="true" width={size} height={size} className="shrink-0" />
+    <img src={`${BASE}/logo.png`} alt="" aria-hidden="true" width={size} height={size} className="shrink-0" />
   );
 }
 
