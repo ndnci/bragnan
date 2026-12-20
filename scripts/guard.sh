@@ -59,6 +59,12 @@ stalled() { # pressure file
   awk '$1 == "full" { sub(/^avg10=/, "", $2); print int($2); found = 1; exit } END { if (!found) print 0 }' "$1" 2>/dev/null || echo 0
 }
 
+# The memory a group cannot give back, without the files it read or wrote: those only wait for the
+# disk, and a slow disk is no reason to stop a command.
+held_mb() { # folder of the group
+  awk '$1 == "anon" || $1 == "shmem" { total += $2 } END { print int(total / 1048576) }' "$1/memory.stat" 2>/dev/null || echo 0
+}
+
 processors() { nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2; }
 
 measure() {
@@ -77,11 +83,11 @@ measure() {
   fi
   if [ "$TOTAL_MB" -gt 0 ] && [ -n "${BRAGNAN_GUARD_MEMORY_MB:-}" ]; then MEMORY_MB="$BRAGNAN_GUARD_MEMORY_MB"; fi
   CPUS="${BRAGNAN_GUARD_CPUS:-$(clamp $((CORES / 2)) 1 "$CORES")}"
-  # About 3 GiB for a compiler at work on a large crate and the linking of its tests.
+  # About 2 GiB for a compiler at work on a large crate, or for a test worker.
   if [ -n "${BRAGNAN_GUARD_JOBS:-}" ]; then
     JOBS="$BRAGNAN_GUARD_JOBS"
   elif [ "$TOTAL_MB" -gt 0 ]; then
-    JOBS="$(clamp $((MEMORY_MB / 3072)) 1 "$CPUS")"
+    JOBS="$(clamp $((MEMORY_MB / 2048)) 1 "$CPUS")"
   else
     JOBS="$CPUS"
   fi
@@ -179,7 +185,8 @@ watch() { # pid, scope unit or "", folder for notes
     # of the computer.
     elif [ "${available:-0}" -lt "$KEEP_MB" ] && [ "$(stalled "$PROC/pressure/memory")" -ge 20 ]; then
       why="the whole computer was waiting for memory"
-    elif [ -n "$group" ] && [ "$(stalled "$group/memory.pressure")" -ge 40 ]; then
+    elif [ -n "$group" ] && [ "$(stalled "$group/memory.pressure")" -ge 40 ] &&
+      [ "$(held_mb "$group")" -ge $((MEMORY_MB * 3 / 4)) ]; then
       why="the command was stuck at its own memory limit ($(gib "$MEMORY_MB"))"
     elif [ -z "$2" ] && [ "$TOTAL_MB" -gt 0 ]; then
       local used

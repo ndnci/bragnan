@@ -61,7 +61,7 @@ for scope in 0 1; do
   out="$(guard run -- bash -c 'echo "$CARGO_BUILD_JOBS $VITEST_MAX_WORKERS $BRAGNAN_GUARD_MEMORY_MB"' 2>/dev/null)"
   cores="$(nproc)"
   jobs=$((cores / 2 < 1 ? 1 : cores / 2))
-  [ "$jobs" -le 5 ] || jobs=5
+  [ "$jobs" -le 7 ] || jobs=7
   expect "compilers and test runners are told how many jobs fit" "$jobs $jobs 15808" "$out"
   if [ "$cores" -gt 1 ] && command -v taskset >/dev/null; then
     expect "half of the processors stay free" $((cores / 2)) "$(guard run -- nproc 2>/dev/null)"
@@ -107,6 +107,12 @@ for scope in 0 1; do
   says "and the reason is given" "the whole computer was waiting for memory" "$tmp/said"
   wait
   if [ "$scope" = 1 ]; then
+    # On a disk: /tmp may be in memory.
+    file="$(mktemp -p /var/tmp)"
+    BRAGNAN_GUARD_MEMORY_MB=100 guard run --name files -- \
+      bash -c 'head -c 400m /dev/zero >"$1"; for _ in 1 2 3; do cat "$1" >/dev/null; done' _ "$file" 2>"$tmp/said"
+    expect "files read and written do not count as memory it needs" 0 $?
+    rm -f "$file"
     BRAGNAN_GUARD_MEMORY_MB=100 guard run --name greedy -- bash -c 'head -c 300m /dev/zero | tail >/dev/null' 2>"$tmp/said"
     expect "a command over its limit fails, alone" 137 $?
     says "and the reason is given" "went over its 0.1 GiB" "$tmp/said"
