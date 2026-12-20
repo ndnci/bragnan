@@ -2983,7 +2983,7 @@ test("local models: find one this server can run, download it, set it, use it, s
   const gone = page.getByRole("dialog", { name: /^Uninstall/ });
   await expect(gone.getByRole("checkbox", { name: "Delete the downloaded models too" })).not.toBeChecked();
   await page.screenshot({ path: "e2e/.results/local-models-uninstall.png" });
-  await page.keyboard.press("Escape");
+  await gone.getByRole("button", { name: "Cancel" }).click();
   await expect(gone).toHaveCount(0);
 
   // Removed, it leaves the lists of models too.
