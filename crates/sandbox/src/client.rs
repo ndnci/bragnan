@@ -8,9 +8,16 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
 use serde_json::Value;
+use uuid::Uuid;
 
 use crate::session::{MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
+use crate::workshop::{OpenRequest, Usage};
 use crate::{MAX_TIMEOUT, RunRequest, RunResult};
+
+/// Opening a workshop another way first waits for the command in progress there.
+const WORKSHOP_WAIT: Duration = Duration::from_secs(420);
+/// The same, then an archive of a whole home.
+const KEEP_WAIT: Duration = Duration::from_secs(1000);
 
 #[derive(Clone)]
 pub struct SandboxClient {
@@ -19,6 +26,7 @@ pub struct SandboxClient {
     internet: bool,
     browser: bool,
     builds: bool,
+    workshop: bool,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -50,6 +58,15 @@ pub struct Health {
     /// The app build image, when the controller has one: pulled on demand (ADR-0045).
     #[serde(default)]
     pub build_image: Option<crate::images::ImageStatus>,
+    /// Whether workshops can be opened now (ADR-0090): their image is on the host.
+    #[serde(default)]
+    pub workshop: bool,
+    /// The workshop's image, when the controller has one: pulled on demand.
+    #[serde(default)]
+    pub workshop_image: Option<crate::images::ImageStatus>,
+    /// The package registries installations reach.
+    #[serde(default)]
+    pub registries: Vec<String>,
 }
 
 impl SandboxClient {
@@ -60,7 +77,8 @@ impl SandboxClient {
             Ok(c) => Some(
                 c.with_internet(sb.internet)
                     .with_browser(sb.browser)
-                    .with_builds(sb.app_builds),
+                    .with_builds(sb.app_builds)
+                    .with_workshop(sb.workshop),
             ),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
@@ -78,6 +96,7 @@ impl SandboxClient {
             internet: false,
             browser: false,
             builds: false,
+            workshop: false,
         })
     }
 
@@ -89,6 +108,16 @@ impl SandboxClient {
 
     pub fn builds(&self) -> bool {
         self.builds
+    }
+
+    /// Whether the workshop's tools are offered (ADR-0090).
+    pub fn with_workshop(mut self, workshop: bool) -> Self {
+        self.workshop = workshop;
+        self
+    }
+
+    pub fn workshop(&self) -> bool {
+        self.workshop
     }
 
     /// Whether browser sessions are offered (ADR-0028).
@@ -170,6 +199,131 @@ impl SandboxClient {
             "v1/images/build",
             Some(&serde_json::json!({ "on": on })),
             Duration::from_secs(90),
+        )
+        .await
+    }
+
+    /// Asks the controller to pull the workshop's image (`on`, in the background), or to close the
+    /// workshops and remove it. The homes stay.
+    pub async fn want_workshop_image(&self, on: bool) -> Result<crate::images::ImageStatus, Error> {
+        self.send(
+            reqwest::Method::PUT,
+            "v1/images/workshop",
+            Some(&serde_json::json!({ "on": on })),
+            WORKSHOP_WAIT,
+        )
+        .await
+    }
+
+    /// Opens a workshop, creating its home the first time; returns its session.
+    pub async fn open_workshop(&self, id: Uuid, req: &OpenRequest) -> Result<SandboxSession, Error> {
+        let v: Value = self
+            .send(
+                reqwest::Method::POST,
+                &format!("v1/workshops/{id}/open"),
+                Some(req),
+                WORKSHOP_WAIT,
+            )
+            .await?;
+        self.session(v["id"].as_str().unwrap_or_default())
+            .ok_or_else(Self::unavailable)
+    }
+
+    /// One request to the driver of a workshop (`run`, `install`, `list`…): opens it as asked, sends
+    /// the request and waits for its answer. What the driver refuses is a validation error, with its
+    /// reason.
+    pub async fn workshop_call(
+        &self,
+        id: Uuid,
+        open: &OpenRequest,
+        method: &str,
+        params: &Value,
+    ) -> Result<Value, Error> {
+        // An answer that comes after its request was given up must not be taken for another's.
+        let request = u64::from(Uuid::new_v4().as_fields().0);
+        let message = serde_json::json!({
+            "jsonrpc": "2.0", "id": request, "method": method, "params": params
+        });
+        let wait = Duration::from_secs(MAX_WAIT.into());
+        let mut tries = 0;
+        let reply = loop {
+            tries += 1;
+            let session = self.open_workshop(id, open).await?;
+            match session.exchange(&message, Some(request), wait).await {
+                Ok(r) => break r,
+                // Another request opened the workshop another way in between.
+                Err(e) if e.kind == ErrorKind::NotFound && tries < 4 => {}
+                Err(e) => {
+                    session.close().await;
+                    return Err(e);
+                }
+            }
+        };
+        if reply.ended {
+            let full = self
+                .workshop_usage(id)
+                .await
+                .is_ok_and(|u| u.used_bytes >= u.limit_bytes);
+            return Err(Error::new(
+                ErrorKind::Validation,
+                if full {
+                    "The workshop was stopped: it holds more than its space allows. Delete files or uninstall \
+                 software first."
+                } else {
+                    "The workshop was stopped: it ran out of memory, or the server's disk is nearly full."
+                },
+            ));
+        }
+        let mut answer = reply.reply.unwrap_or_default();
+        if let Some(refused) = answer.get("error") {
+            let why = refused["message"]
+                .as_str()
+                .unwrap_or("The workshop could not do it.");
+            return Err(Error::new(ErrorKind::Validation, why));
+        }
+        Ok(answer["result"].take())
+    }
+
+    /// What a workshop holds, and its snapshots.
+    pub async fn workshop_usage(&self, id: Uuid) -> Result<Usage, Error> {
+        self.send(
+            reqwest::Method::GET,
+            &format!("v1/workshops/{id}"),
+            None::<&Value>,
+            WORKSHOP_WAIT,
+        )
+        .await
+    }
+
+    /// Archives the home of a workshop under `name`.
+    pub async fn snapshot_workshop(&self, id: Uuid, name: &str) -> Result<(), Error> {
+        self.send(
+            reqwest::Method::POST,
+            &format!("v1/workshops/{id}/snapshots"),
+            Some(&serde_json::json!({ "name": name })),
+            KEEP_WAIT,
+        )
+        .await
+    }
+
+    /// Puts the home of a workshop back as it was.
+    pub async fn restore_workshop(&self, id: Uuid, name: &str) -> Result<(), Error> {
+        self.send(
+            reqwest::Method::POST,
+            &format!("v1/workshops/{id}/restore"),
+            Some(&serde_json::json!({ "name": name })),
+            KEEP_WAIT,
+        )
+        .await
+    }
+
+    /// Deletes a workshop, its home and its snapshots.
+    pub async fn delete_workshop(&self, id: Uuid) -> Result<(), Error> {
+        self.send(
+            reqwest::Method::DELETE,
+            &format!("v1/workshops/{id}"),
+            None::<&Value>,
+            WORKSHOP_WAIT,
         )
         .await
     }
