@@ -13,6 +13,7 @@ use bragnan_apps::package::{self, Package};
 use bragnan_apps::remote::{AppPage, Catalog, InstanceSigner, RemoteError};
 use bragnan_apps::{drafts, publish};
 use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::reference;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_vault::Envelope;
 use serde_json::{Value, json};
@@ -109,6 +110,9 @@ fn check(d: &Details) -> Result<(), Error> {
     }
     if d.categories.is_empty() {
         return Err(Error::field("category", "required"));
+    }
+    if reference::license_expression(&d.license).is_none() {
+        return Err(Error::field("license", "invalid_license"));
     }
     Ok(())
 }
@@ -297,6 +301,11 @@ pub fn explain(e: &Error) -> String {
         }
         "skill_to_review" => "The person has not approved this skill yet.".into(),
         "taken" => "The person already has a skill with this name: rename or delete it first.".into(),
+        "invalid_license" => {
+            "This license does not exist: give an identifier of the SPDX list, such as CC-BY-4.0, CC0-1.0, \
+             MIT or Apache-2.0."
+                .into()
+        }
         "skill_incompatible" => "No version of this skill works with this Bragnan.".into(),
         "skill_blocked" => "The administrators blocked this skill or its publisher.".into(),
         "publishing_off" => "Publishing to the catalog is turned off on this instance.".into(),
@@ -327,6 +336,18 @@ mod tests {
             created_at: OffsetDateTime::UNIX_EPOCH,
             updated_at: OffsetDateTime::UNIX_EPOCH,
             reviewed_at: None,
+        }
+    }
+
+    #[test]
+    fn a_skill_is_published_under_a_license_that_exists() {
+        let with = |l: &str| Details {
+            license: l.into(),
+            ..details()
+        };
+        check(&with("CC-BY-4.0")).unwrap();
+        for l in ["", "whatever", "my own"] {
+            assert!(check(&with(l)).is_err(), "{l}");
         }
     }
 

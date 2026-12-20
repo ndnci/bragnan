@@ -18,6 +18,7 @@ import {
   useUpdateBudget,
   useUsage,
 } from "@/lib/api";
+import type { Schemas } from "@bragnan/sdk";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, formatPrice, toMicros } from "@/lib/money";
 import { ProviderMark } from "../ProviderMark";
@@ -26,6 +27,8 @@ import { FormActions, FormModal } from "../FormModal";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
+import { CurrencySelect } from "../CurrencySelect";
+import { ModelSelect } from "../ModelSelect";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
 
@@ -44,21 +47,18 @@ export function CurrencySettings() {
   return (
     <Card id="currency-title" title={t("currency")} intro={t("currencyHelp")}>
       <div className="flex flex-wrap items-end gap-2">
-        <TextInput
-          className="w-28"
+        <CurrencySelect
+          className="w-64"
           size="xs"
           aria-label={t("currency")}
-          maxLength={3}
           value={currency ?? cur}
-          onChange={(e) => setCurrencyInput(e.currentTarget.value.toUpperCase())}
+          onChange={setCurrencyInput}
         />
-        <DisabledReason
-          reason={!currency || currency === cur || currency.length !== 3 ? t("currencyNeeds") : null}
-        >
+        <DisabledReason reason={!currency || currency === cur ? t("currencyNeeds") : null}>
           <Button
             size="xs"
             variant="default"
-            disabled={!currency || currency === cur || currency.length !== 3}
+            disabled={!currency || currency === cur}
             loading={setCurrency.isPending}
             onClick={() =>
               currency &&
@@ -555,7 +555,7 @@ function NewPrice({
   onDone,
 }: {
   currency: string;
-  providers: { id: string; label: string; kind: string }[];
+  providers: Schemas["ProviderDto"][];
   onDone: () => void;
 }) {
   const t = useTranslations("settings.prices");
@@ -615,17 +615,21 @@ function NewPrice({
         <Select
           label={t("provider")}
           value={provider}
-          onChange={setProvider}
+          onChange={(id) => {
+            setProvider(id);
+            setModel("");
+          }}
           data={providers.map((p) => ({
             value: p.id,
             label: providerName(p),
             icon: <ProviderMark kind={p.kind} size={16} />,
           }))}
         />
-        <TextInput
+        <ModelSelect
           label={t("model")}
+          provider={providers.find((p) => p.id === provider)}
           value={model}
-          onChange={(e) => setModel(e.currentTarget.value)}
+          onChange={setModel}
           error={errs.model}
         />
         <Select

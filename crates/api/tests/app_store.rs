@@ -721,12 +721,39 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
     assert!(fake.publications().is_empty());
     let (s, v) = call(&i.app, req("POST", &uri, &i.ada, json!({"confirm": true}))).await;
     assert_eq!(s, StatusCode::NOT_FOUND, "{v}");
+    // Only a license that exists; the draft takes the one chosen here and stays built.
     let (s, v) = call(
         &i.app,
-        req("POST", &uri, &i.bob, json!({"confirm": true, "notes": "Try it"})),
+        req(
+            "POST",
+            &uri,
+            &i.bob,
+            json!({"confirm": true, "license": "whatever"}),
+        ),
+    )
+    .await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, "invalid_license")
+    );
+    assert!(fake.publications().is_empty());
+    let (s, v) = call(
+        &i.app,
+        req(
+            "POST",
+            &uri,
+            &i.bob,
+            json!({"confirm": true, "notes": "Try it", "license": "Apache-2.0"}),
+        ),
     )
     .await;
     assert_eq!(s, StatusCode::CREATED, "{v}");
+    let (_, draft) = call(&i.app, get(&format!("/api/v1/apps/drafts/{}", d.id), &i.bob)).await;
+    assert_eq!(
+        (&draft["license"], &draft["built"], &draft["revision"]),
+        (&json!("Apache-2.0"), &json!(true), &json!(2)),
+        "{draft}"
+    );
     assert_eq!(v["status"], "pending");
     let sent = fake.publications();
     let (remote_id, p) = sent.iter().next().unwrap();

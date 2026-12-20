@@ -9,7 +9,8 @@ import { fieldErrors } from "@/lib/errors";
 import { categoryOf, titleOf } from "@/lib/skills";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
-import { MultiSelect, Select } from "../../Select";
+import { LicenseSelect } from "../../LicenseSelect";
+import { MultiSelect } from "../../Select";
 import { Card, useNotify } from "../ui";
 
 /** The categories of the catalog (`bragnan_apps::manifest::CATEGORIES`), in their order. */
@@ -28,9 +29,6 @@ const CATEGORIES = [
   "data",
   "utilities",
 ] as const;
-
-/** What most people share a text under; what each allows is said in the list. */
-const LICENSES = { "CC-BY-4.0": "by", "CC0-1.0": "zero", MIT: "mit", "Apache-2.0": "apache" } as const;
 
 const COLORS = { pending: "yellow", accepted: "green", refused: "red" } as const;
 
@@ -194,17 +192,12 @@ function PublishForm({ skill, version, onClose }: { skill: Skill; version: strin
             onChange={(e) => set("version", e.currentTarget.value)}
           />
         </div>
-        <Select
+        <LicenseSelect
           label={t("fields.license")}
           description={t("fields.licenseHint")}
-          allowDeselect={false}
           value={form.license}
-          onChange={(v) => v && set("license", v)}
-          data={Object.entries(LICENSES).map(([l, key]) => ({
-            value: l,
-            label: l,
-            hint: t(`licenses.${key}`),
-          }))}
+          error={errs.license}
+          onChange={(v) => set("license", v)}
         />
         <Textarea
           label={t("fields.notes")}

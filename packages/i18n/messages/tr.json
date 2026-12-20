@@ -23,7 +23,12 @@
     "nothingChanged": "Henüz hiçbir şey değişmedi.",
     "noMatch": "Eşleşen bir şey yok.",
     "searchList": "Bu listeyi ara",
-    "useTyped": "“{text}” kullan"
+    "useTyped": "“{text}” kullan",
+    "regionHelp": "Amazon S3 bölgeleri. Başka bir hizmetle, size verdiği bölgeyi yazın.",
+    "currencies": {
+      "common": "En çok kullanılan",
+      "others": "Diğerlerinin tümü"
+    }
   },
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
@@ -594,7 +599,7 @@
       "intro": "Para ve/veya token cinsinden limitler. Sert limit Bragnan'ı durdurur; yumuşak limit sadece sizi uyarır.",
       "currency": "Para birimi",
       "saveCurrency": "Para birimini değiştir",
-      "currencyHelp": "ISO kodu (EUR, USD…). Fiyatlar ve limitler dönüştürülmez: yeni para biriminde yeniden girin.",
+      "currencyHelp": "Her fiyat ve limitin para birimi. Fiyatlar ve limitler dönüştürülmez: yeni para biriminde yeniden girin.",
       "none": "Henüz harcama limiti yok.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Limit ekle",
       "limitHelp": "Bir tutar, bir token sayısı veya her ikisini ayarlayın. Dönemler UTC'yi takip eder. Bilinen bir fiyatı olmayan modeller yalnızca token limitlerine dahil edilir.",
       "byAdminInfo": "Bu limit bir yönetici tarafından ayarlandı: yalnızca bir yönetici değiştirebilir.",
-      "currencyNeeds": "Önce başka bir para birimi yazın: üç harf, örneğin EUR veya USD.",
+      "currencyNeeds": "Önce başka bir para birimi seçin.",
       "needsAmount": "Bir tutar, bir token sayısı veya her ikisini girin.",
       "everyoneIntro": "Tüm örnek veya bir çalışma alanı üzerindeki limitler ve kişilerin kendileri için belirledikleri limitler. Sert limit Bragnan'ı durdurur; yumuşak limit yalnızca uyarır.",
       "someone": "Başka biri"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Bunun için uygun",
+      "others": "Bu sağlayıcının diğer modelleri",
+      "pick": "Bir model seçin",
+      "providerFirst": "Önce bir sağlayıcı seçin",
+      "none": "Bu sağlayıcı modellerinin listesini vermiyor: istediğiniz modelin adını yazın."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "Bu geçerli bir kart numarası değil.",
       "invalid_expiry": "Son kullanma tarihini AA/YY olarak yazın.",
       "invalid_cvc": "Güvenlik kodu 3 veya 4 hanelidir.",
-      "invalid_country": "Ülkeyi iki harf olarak yazın, örneğin FR.",
+      "invalid_country": "Listeden bir ülke seçin.",
       "auth_failed": "Sunucu bu kullanıcı adı ve parolayı reddetti.",
       "unreachable": "Sunucu bu adreste yanıt vermedi.",
       "tls": "Güvenli bir bağlantı kurulamadı.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Bu beceri olduğu gibi yayınlanamaz: başlığını, sürümünü ve lisansını kontrol edin.",
       "skill_incompatible": "Bu Bragnan sürümü bu beceriyi kullanamaz.",
       "skill_blocked": "Yöneticileriniz bu beceriyi engelledi.",
-      "not_an_app": "Bu paket bir beceri, uygulama değil. Beceriler Beceriler ekranından yüklenir."
+      "not_an_app": "Bu paket bir beceri, uygulama değil. Beceriler Beceriler ekranından yüklenir.",
+      "invalid_license": "Listeden bir lisans seçin.",
+      "invalid_currency": "Listeden bir para birimi seçin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -2769,7 +2783,17 @@
         "undone": "Dosya eski yerine geri döndü."
       },
       "runNeeds": "Önce bu kuralı açın.",
-      "checkNeeds": "Önce dosyaların yerleştirileceği klasörü seçin."
+      "checkNeeds": "Önce dosyaların yerleştirileceği klasörü seçin.",
+      "extensionGroups": {
+        "documents": "Belgeler",
+        "tables": "Hesap tabloları",
+        "slides": "Sunumlar",
+        "images": "Görseller",
+        "audio": "Ses",
+        "video": "Video",
+        "archives": "Arşivler",
+        "data": "Veri"
+      }
     },
     "readOnly": "Bu dosyayı açabilir ancak değiştiremezsiniz: yalnızca okuma yetkiniz olan bir alana ait.",
     "trashIsEmpty": "Çöp kutusunda hiçbir şey yok.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Tek kullanımlık kodu kaldır",
       "save": "Kaydet",
       "expiryPlaceholder": "AA/YY",
-      "countryHelp": "İki harf, örneğin TR veya US.",
       "cardHelp": "Asistan bu kartı asla görmez: ödeme sayfasını onunla doldurur ve yalnızca siz onayladığınızda veya bir satın alma kuralı izin verdiğinde ödeme yapar. Birçok bankanın sunduğu harcama limiti olan sanal kart en güvenli seçenektir.",
       "codeDropping": "Yeni bir kod girmek için “Tek kullanımlık kodu kaldır” seçeneğinin işaretini kaldırın."
     },
@@ -4465,12 +4488,6 @@
         "notes": "İnceleyenler için notlar",
         "notesHint": "İsteğe bağlı: ne için olduğu, nasıl kullandığınız."
       },
-      "licenses": {
-        "by": "Herkes kullanabilir ve değiştirebilir, sizi ad olarak belirtmeleri koşuluyla.",
-        "zero": "Herkes, sizi ad olarak belirtmeden, onunla her şeyi yapabilir.",
-        "mit": "Betik içeren beceriler için: kısa ve izin verici, adınız korunur.",
-        "apache": "Betik içeren beceriler için: patent maddesiyle birlikte izin verici."
-      },
       "read": "Tüm beceriyi okudum: gizli veya özel hiçbir şey içermiyor ve yayınlamak istiyorum.",
       "needsFields": "Bir başlık, bir yazar, bir sürüm ve en az bir kategori verin.",
       "needsRead": "Önce okuduğunuzu belirtmek için yukarıdaki kutuyu işaretleyin.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "Sunucu bu modeli getiriyor. Bu sayfadan ayrılabilirsiniz."
     },
     "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
-    "manageModels": "Bu sunucunun ses modelleri"
+    "manageModels": "Bu sunucunun ses modelleri",
+    "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın."
   },
   "drafts": {
     "untitled": "Adsız uygulama",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Önce baktığınızı belirtmek için üstteki kutuyu işaretleyin.",
     "publishSent": "{name} katalog inceleyenlerine gönderildi.",
-    "modalTitle": "Bragnan'ın sizin için yazdığı bir uygulama"
+    "modalTitle": "Bragnan'ın sizin için yazdığı bir uygulama",
+    "license": "Lisans",
+    "licenseHint": "Başkalarının onunla ne yapabileceği."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Bir depo seçin",
       "noRepository": "Gönderebileceğiniz bir depo yok. GitHub'da bir tane ekleyin (Bragnan'ım, GitHub).",
       "branch": "Dal",
-      "branchHelp": "Boş: varsayılan dal. Yeni bir dal ondan başlar.",
+      "branchHelp": "Boş: varsayılan dal. Oradan yeni bir dal oluşturmak için adını yazın.",
       "emptyRepository": "Bragnan'ın depo oluşturma yetkisi yok: GitHub'da boş bir tane oluşturun ve uygulamaya erişim izni verin.",
       "holdsSecrets": "Bazı satırlar sır gibi görünüyor: önce onları kaldırın.",
       "chooseFirst": "Önce bir depo seçin.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Bir model cevap vermediğinde",
       "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
+    }
+  },
+  "licenses": {
+    "common": "En çok kullanılan",
+    "read": "Metnini okuyun",
+    "kinds": {
+      "permissive": "Az koşullu",
+      "public_domain": "Koşulsuz",
+      "weak_copyleft": "Değişiklikler açık kalır",
+      "copyleft": "Ondan yapılan her şey açık kalır",
+      "non_commercial": "Ticari kullanım için değil",
+      "restricted": "Kendi sınırlamaları olan"
+    },
+    "about": {
+      "permissive": "Adınız ve lisans metni korunduğu sürece herkes kullanabilir, değiştirebilir ve satabilir.",
+      "public_domain": "Herkes, adınızı belirtmeden, onunla her şeyi yapabilir.",
+      "weak_copyleft": "Herkes, kapalı bir şeyin içinde bile kullanabilir, ancak yapılan değişiklikler aynı lisans altında kalır.",
+      "copyleft": "Herkes kullanabilir ve satabilir, ancak ondan yaptıkları aynı lisans altında kalır.",
+      "non_commercial": "Herkes kullanabilir, ancak para kazanmak için değil.",
+      "restricted": "Metni, kimin ya da nasıl kullanabileceğini sınırlar: önce okuyun."
+    },
+    "of": {
+      "by": "Adınızı belirten herkes kullanabilir ve değiştirebilir.",
+      "bySa": "Adınızı belirten ve yaptığını aynı şekilde paylaşan herkes kullanabilir ve değiştirebilir.",
+      "byNc": "Adınızı belirten ve ondan para kazanmayan herkes kullanabilir ve değiştirebilir.",
+      "byNcSa": "Adınızı belirten, para kazanmayan ve yaptığını aynı şekilde paylaşan herkes kullanabilir ve değiştirebilir.",
+      "byNd": "Adınızı belirten ve hiçbir şeyi değiştirmeyen herkes paylaşabilir.",
+      "zero": "Herkes, adınızı belirtmeden, onunla her şeyi yapabilir.",
+      "mit": "Kod için iyi: kısa ve izin verici, adınız korunur.",
+      "apache": "Kod için iyi: izin verici, adınız korunur, patent maddesi ile.",
+      "bsd2": "Kod için iyi: MIT kadar izin verici, adınız korunur.",
+      "bsd3": "Kod için iyi: BSD 2-Clause gibi, ayrıca kimse adınızı kendi tanıtımı için kullanamaz.",
+      "isc": "Kod için iyi: izin vericilerin en kısası, adınız korunur.",
+      "mpl": "Kod için: kapalı yazılıma girebilir, ancak dosyalarındaki değişiklikler açık kalır.",
+      "lgpl": "Kod kütüphaneleri için: kapalı yazılım kullanabilir, ancak kütüphanedeki değişiklikler açık kalır.",
+      "gpl": "Kod için: ondan yapılan ve başkalarına verilen her şey, aynı lisans altında açık olmalıdır.",
+      "agpl": "Kod için: GPL gibidir ve ayrıca yalnızca bir web sitesi aracılığıyla kullanan kişiler için de geçerlidir.",
+      "eupl": "Kod için: Avrupa Birliği tarafından yazılmıştır, tüm dillerinde geçerlidir; ondan yapılan açık kalır.",
+      "unlicense": "Kod için: herkes, adınızı belirtmeden onunla her şeyi yapabilir."
     }
   }
 }

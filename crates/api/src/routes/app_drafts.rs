@@ -61,6 +61,8 @@ pub struct DraftDto {
     pub version: Option<String>,
     /// The manifest's English name, when it is valid.
     pub name: Option<String>,
+    /// The license its manifest names (SPDX), when it is valid.
+    pub license: Option<String>,
     pub revision: i32,
     pub files: Vec<FileDto>,
     /// Why the manifest is not valid yet.
@@ -143,6 +145,7 @@ fn draft_dto(d: &Draft) -> DraftDto {
         app_id: d.app_id.clone(),
         version: d.version.clone(),
         name: d.name(),
+        license: m.as_ref().ok().map(|m| m.license.clone()),
         revision: d.revision,
         files: d
             .files
@@ -246,6 +249,8 @@ pub struct SubmitBody {
     /// For the reviewers (up to 4000 characters).
     #[serde(default)]
     pub notes: String,
+    /// Another license than the manifest's (SPDX): the draft takes it before it is sent.
+    pub license: Option<String>,
     /// The person confirmed they reviewed the app and want it published.
     pub confirm: bool,
 }
@@ -275,6 +280,9 @@ pub async fn submit(
         .into());
     }
     let runtime = state.app_runtime()?;
+    if let Some(l) = &body.license {
+        drafts::set_license(&state.db, ctx.scope(), id, l).await?;
+    }
     let s = drafts::submit(&state.db, &state.envelope, ctx.scope(), &runtime, id, &body.notes).await?;
     Ok((StatusCode::CREATED, Json(submission_dto(s))))
 }

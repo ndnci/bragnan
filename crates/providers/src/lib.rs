@@ -238,6 +238,16 @@ pub struct SpeechRequest {
     pub voice: String,
 }
 
+/// A voice a provider reads with.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Voice {
+    /// What [`SpeechRequest::voice`] takes.
+    pub id: String,
+    pub name: String,
+    /// In the provider's own words.
+    pub description: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Speech {
     pub mime: String,
@@ -402,6 +412,11 @@ pub trait ChatProvider: Send + Sync {
     fn speak(&self, _req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
         let kind = self.kind();
         Box::pin(async move { Err(ProviderError::unsupported(kind, "speech synthesis")) })
+    }
+
+    /// The voices it reads with; empty when the provider has no list of them.
+    fn voices(&self) -> BoxFuture<'_, Result<Vec<Voice>, ProviderError>> {
+        Box::pin(async move { Ok(Vec::new()) })
     }
 
     /// Creates an image, a video, music, a sound effect or a spoken file (ADR-0086): at once, or
@@ -666,6 +681,10 @@ impl ChatProvider for Guarded {
             }
             self.inner.speak(req).await
         })
+    }
+
+    fn voices(&self) -> BoxFuture<'_, Result<Vec<Voice>, ProviderError>> {
+        self.inner.voices()
     }
 
     fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {

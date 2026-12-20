@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Button, Progress, SegmentedControl, Switch, TextInput } from "@mantine/core";
+import { Anchor, Button, Progress, SegmentedControl, Switch } from "@mantine/core";
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -31,6 +31,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
+import { ModelSelect } from "../ModelSelect";
 
 type Settings = Schemas["EmbeddingSettingsDto"];
 type Model = Schemas["LocalModelDto"];
@@ -452,7 +453,7 @@ function ProviderForm({ s }: { s: Settings }) {
           size="xs"
           label={t("provider")}
           value={d.provider_id}
-          onChange={(v) => setDraft({ ...d, provider_id: v })}
+          onChange={(v) => setDraft({ ...d, provider_id: v, model: "" })}
           data={shared.map((p) => ({
             value: p.id,
             label: providerName(p),
@@ -460,13 +461,14 @@ function ProviderForm({ s }: { s: Settings }) {
           }))}
           error={errs.provider_id}
         />
-        <TextInput
+        <ModelSelect
           size="xs"
           label={t("model")}
-          placeholder="nomic-embed-text"
+          provider={shared.find((p) => p.id === d.provider_id)}
+          use="embedding"
           value={d.model}
           error={errs.model}
-          onChange={(e) => setDraft({ ...d, model: e.currentTarget.value })}
+          onChange={(model) => setDraft({ ...d, model })}
         />
         <Switch
           className="sm:col-span-2"

@@ -148,7 +148,9 @@ fn parse_manifest(files: &BTreeMap<String, String>) -> Result<Manifest, String> 
     let mut v: Value = serde_json::from_str(text).map_err(|e| format!("manifest.json is not JSON: {e}"))?;
     patch_manifest(&mut v, files.contains_key("src/lib.rs"), &[]);
     let bytes = serde_json::to_vec(&v).map_err(|e| e.to_string())?;
-    Manifest::parse(&bytes).map_err(|e| e.to_string())
+    let m = Manifest::parse(&bytes).map_err(|e| e.to_string())?;
+    m.check_license().map_err(|e| e.to_string())?;
+    Ok(m)
 }
 
 /// What the build decides in the manifest: the module when there is code, the screenshots it took.
@@ -606,6 +608,53 @@ pub fn draft_version(version: &str, revision: i32) -> Result<String, Error> {
     v.pre = semver::Prerelease::new(&pre).map_err(|e| bad(e.to_string()))?;
     v.build = semver::BuildMetadata::EMPTY;
     Ok(v.to_string())
+}
+
+/// Puts a draft under another license (SPDX): its manifest and the package it was built into, which
+/// stays built, since nothing that runs changed.
+pub async fn set_license(db: &Db, scope: Scope, id: Uuid, license: &str) -> Result<(), Error> {
+    let license = bragnan_core::reference::license_expression(license)
+        .ok_or_else(|| Error::field("license", "invalid_license"))?;
+    let (d, bytes) = built_package(db, scope, id).await?;
+    let current = d.manifest().map_err(bad)?.license;
+    if current == license {
+        return Ok(());
+    }
+    let relicensed = |raw: &[u8]| -> Result<Vec<u8>, Error> {
+        let mut v: Value = serde_json::from_slice(raw).map_err(Error::internal)?;
+        v["license"] = json!(license);
+        serde_json::to_vec_pretty(&v).map_err(Error::internal)
+    };
+    let missing = || Error::new(ErrorKind::Internal, "manifest.json");
+    let mut files = d.files.clone();
+    let text = files.get_mut("manifest.json").ok_or_else(missing)?;
+    *text = String::from_utf8(relicensed(text.as_bytes())?).map_err(Error::internal)?;
+    let mut packed = package::read(&bytes)?.files;
+    let raw = packed.get_mut("manifest.json").ok_or_else(missing)?;
+    *raw = relicensed(raw)?;
+    let (bytes, pkg) = package::pack(packed, None)?;
+    let mut build = d.build.clone().ok_or_else(missing)?;
+    build.revision = d.revision + 1;
+    let mut tx = db.scoped(scope).await?;
+    let done = sqlx::query(
+        "UPDATE app_drafts SET files = $2, revision = $3, build = $4, package = $5, checksum = $6, updated_at = now()
+         WHERE id = $1 AND revision = $7",
+    )
+    .bind(id)
+    .bind(serde_json::to_value(&files).map_err(Error::internal)?)
+    .bind(build.revision)
+    .bind(serde_json::to_value(&build).map_err(Error::internal)?)
+    .bind(bytes)
+    .bind(pkg.checksum)
+    .bind(d.revision)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    if done.rows_affected() == 0 {
+        return Err(conflict("The draft changed meanwhile. Look at it again."));
+    }
+    Ok(())
 }
 
 fn repack(

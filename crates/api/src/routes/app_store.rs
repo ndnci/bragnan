@@ -1087,6 +1087,8 @@ pub struct PublishBody {
     /// For the catalog's reviewers: what the app does and how to try it.
     #[serde(default)]
     pub notes: String,
+    /// Another license than the manifest's (SPDX): the draft takes it before it is sent.
+    pub license: Option<String>,
 }
 
 #[utoipa::path(post, operation_id = "publishAppDraft", path = "/api/v1/apps/drafts/{id}/publish", tag = "apps",
@@ -1102,6 +1104,9 @@ pub async fn publish(
         return Err(Error::field("confirm", "required").into());
     }
     let cat = catalog_of(&state).ok_or_else(|| Error::field("app", "catalog_off"))?;
+    if let Some(l) = &body.license {
+        drafts::set_license(&state.db, ctx.scope(), id, l).await?;
+    }
     let identity = bragnan_identity::pairing::identity(&state.db, &state.envelope).await?;
     let sign = |m: &[u8]| identity.sign(m);
     let signer = InstanceSigner {

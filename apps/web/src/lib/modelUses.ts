@@ -34,6 +34,25 @@ export const thinks = (entry: Entry) => entry?.capabilities.chat !== false;
 /** Whether Bragnan can ask this provider to create it. */
 export const creates = (entry: Entry, use: ModelUse) => !!entry?.capabilities[use];
 
+/** What a model can be picked for, reading speech and turning texts into vectors included. */
+export type ListedUse = ModelUse | "chat" | "transcription" | "embedding";
+
+/** The models a provider listed: those for a use, then its others. */
+export function modelGroups(
+  provider: (Listed & { kind?: string }) | undefined,
+  use?: ListedUse,
+): { fit: string[]; others: string[] } {
+  // Gemini's models that answer also listen: it has none that only transcribes.
+  const wanted = use === "transcription" && provider?.kind === "gemini" ? "chat" : use;
+  const all = [...new Set((provider?.models ?? []).map((m) => m.id))];
+  const fits = new Set(
+    (provider?.models ?? [])
+      .filter((m) => !wanted || !m.uses?.length || m.uses.includes(wanted))
+      .map((m) => m.id),
+  );
+  return { fit: all.filter((m) => fits.has(m)), others: all.filter((m) => !fits.has(m)) };
+}
+
 /** The models of a provider that answer (`chat`) or that create something, as it listed them. */
 export function modelsFor(provider: Listed | undefined, use: ModelUse | "chat"): string[] {
   const listed = (provider?.models ?? []).filter((m) => !m.uses?.length || m.uses.includes(use));

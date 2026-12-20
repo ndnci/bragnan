@@ -359,6 +359,7 @@ pub fn pack(
             .get(MANIFEST)
             .ok_or_else(|| bad("manifest.json is missing"))?,
     )?;
+    manifest.check_license()?;
     if let Some(missing) = manifest
         .referenced_files()
         .into_iter()

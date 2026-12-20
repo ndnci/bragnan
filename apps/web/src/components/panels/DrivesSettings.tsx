@@ -35,11 +35,13 @@ import {
   type DriveKind,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { regionOptions } from "@/lib/reference";
 import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+import { Select } from "../Select";
 
 const KINDS: DriveKind[] = ["google_drive", "onedrive", "dropbox", "webdav", "s3"];
 const SIGNED_IN: DriveKind[] = ["google_drive", "onedrive", "dropbox"];
@@ -469,6 +471,7 @@ function WebDavForm({ admin, onDone }: { admin: boolean; onDone: () => void }) {
 function S3Form({ admin, onDone }: { admin: boolean; onDone: () => void }) {
   const t = useTranslations("drives");
   const notify = useNotify();
+  const tc = useTranslations("common");
   const add = useAddS3Drive();
   const [f, setF] = useState({
     label: "",
@@ -524,12 +527,16 @@ function S3Form({ admin, onDone }: { admin: boolean; onDone: () => void }) {
         onChange={(e) => set("endpoint", e.currentTarget.value)}
       />
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextInput
+        <Select
           label={t("form.region")}
+          description={tc("regionHelp")}
           placeholder="eu-west-3"
-          value={f.region}
+          data={regionOptions}
+          creatable
+          allowDeselect={false}
+          value={f.region || null}
           error={errs.region}
-          onChange={(e) => set("region", e.currentTarget.value)}
+          onChange={(region) => set("region", region ?? "")}
         />
         <TextInput
           label={t("form.bucket")}

@@ -9,6 +9,7 @@
 
 use std::collections::BTreeMap;
 
+use bragnan_core::reference;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -707,9 +708,22 @@ impl Manifest {
         Ok(())
     }
 
-    /// Extra rules for publishing to a registry: screenshots and a homepage or author link. A skill
-    /// has nothing to take a picture of, and its whole text is on its page.
+    /// A package that is made or published names licenses that exist (SPDX). Reading one that
+    /// someone already has does not ask for it: what is installed keeps working.
+    pub fn check_license(&self) -> Result<(), AppError> {
+        match reference::license_expression(&self.license) {
+            Some(_) => Ok(()),
+            None => Err(bad(format!(
+                "\"license\" {} is not in the SPDX list (https://spdx.org/licenses/): name one or several, such as MIT or \"MIT OR Apache-2.0\"",
+                self.license
+            ))),
+        }
+    }
+
+    /// Extra rules for publishing to a registry: a license that exists, screenshots and a homepage
+    /// or author link. A skill has nothing to take a picture of, and its whole text is on its page.
     pub fn check_publishable(&self) -> Result<(), AppError> {
+        self.check_license()?;
         if self.kind == Kind::Skill {
             return Ok(());
         }
@@ -822,6 +836,22 @@ pub(crate) mod tests {
 
     fn parse(v: Value) -> Result<Manifest, AppError> {
         Manifest::parse(&serde_json::to_vec(&v).unwrap())
+    }
+
+    #[test]
+    fn a_license_is_one_of_the_spdx_list() {
+        let with = |l: &str| {
+            let mut v = sample();
+            v["license"] = json!(l);
+            parse(v).unwrap()
+        };
+        for l in ["MIT", "MIT OR Apache-2.0", "CC-BY-NC-4.0"] {
+            with(l).check_license().unwrap();
+        }
+        // Read, so that what is installed keeps working, but neither made nor published.
+        let m = with("whatever");
+        assert!(m.check_license().unwrap_err().to_string().contains("SPDX"));
+        assert!(m.check_publishable().is_err());
     }
 
     #[test]

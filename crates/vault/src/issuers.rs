@@ -175,11 +175,8 @@ fn billing(given: &BTreeMap<String, String>) -> Result<BTreeMap<String, String>,
             return Err(Error::field(&format!("billing.{k}"), "length"));
         }
         let v = if k == "country" {
-            let c = v.to_ascii_uppercase();
-            if c.len() != 2 || !c.bytes().all(|b| b.is_ascii_uppercase()) {
-                return Err(Error::field("billing.country", "invalid_country"));
-            }
-            c
+            bragnan_core::reference::country(v)
+                .ok_or_else(|| Error::field("billing.country", "invalid_country"))?
         } else {
             v.to_owned()
         };

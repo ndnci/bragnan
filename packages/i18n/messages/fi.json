@@ -23,7 +23,12 @@
     "nothingChanged": "Ei mitään ole vielä muuttunut.",
     "noMatch": "Ei osumia.",
     "searchList": "Etsi tästä listasta",
-    "useTyped": "Käytä “{text}”"
+    "useTyped": "Käytä “{text}”",
+    "regionHelp": "Amazon S3:n alueet. Jos käytät toista palvelua, kirjoita se, jonka se antaa sinulle.",
+    "currencies": {
+      "common": "Eniten käytetyt",
+      "others": "Kaikki muut"
+    }
   },
   "presence": {
     "greeting": "Mitä mielessäsi on?",
@@ -594,7 +599,7 @@
       "intro": "Raja rahassa ja/tai tokeneissa. Kova raja pysäyttää Bragnanin; pehmeä vain varoittaa sinua.",
       "currency": "Valuutta",
       "saveCurrency": "Vaihda valuutta",
-      "currencyHelp": "ISO-koodi (EUR, USD...). Hintoja ja rajoja ei muunneta: kirjoita ne uudelleen uudessa valuutassa.",
+      "currencyHelp": "Kaikkien hintojen ja rajojen valuutta. Hintoja ja rajoja ei muunneta: syötä ne uudelleen uudessa valuutassa.",
       "none": "Ei vielä kulutusrajaa.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Lisää raja",
       "limitHelp": "Aseta määrä, tokenien lukumäärä tai molemmat. Jaksot noudattavat UTC-aikaa. Mallit, joilla ei ole tunnettua hintaa, lasketaan vain token-rajoihin.",
       "byAdminInfo": "Ylläpitäjä on asettanut tämän rajan: vain ylläpitäjä voi muuttaa sitä.",
-      "currencyNeeds": "Kirjoita ensin toinen valuutta: kolme kirjainta, kuten EUR tai USD.",
+      "currencyNeeds": "Valitse ensin toinen valuutta.",
       "needsAmount": "Anna määrä, tokenien lukumäärä tai molemmat.",
       "everyoneIntro": "Rajoitukset koko instanssille tai työtilalle, ja ihmisten itselleen asettamat. Kova raja pysäyttää Bragnanin; pehmeä vain varoittaa.",
       "someone": "Joku muu"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Tehty tähän",
+      "others": "Tämän tarjoajan muut mallit",
+      "pick": "Valitse malli",
+      "providerFirst": "Valitse ensin tarjoaja",
+      "none": "Tämä tarjoaja ei anna listaa malleistaan: kirjoita haluamasi mallin nimi."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "Tämä ei ole kelvollinen korttinumero.",
       "invalid_expiry": "Kirjoita voimassaolopäivä muodossa KK/VV.",
       "invalid_cvc": "Turvakoodissa on 3 tai 4 numeroa.",
-      "invalid_country": "Kirjoita maa kahdella kirjaimella, esim. FI.",
+      "invalid_country": "Valitse maa listasta.",
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tässä osoitteessa.",
       "tls": "Suojattua yhteyttä ei voitu muodostaa.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Tätä taitoa ei voi julkaista sellaisenaan: tarkista sen otsikko, versio ja lisenssi.",
       "skill_incompatible": "Tämä Bragnanin versio ei voi käyttää tätä taitoa.",
       "skill_blocked": "Ylläpitäjäsi ovat estäneet tämän taidon.",
-      "not_an_app": "Tämä paketti on taito, ei sovellus. Taidot asennetaan Taitoja-näytöltä."
+      "not_an_app": "Tämä paketti on taito, ei sovellus. Taidot asennetaan Taitoja-näytöltä.",
+      "invalid_license": "Valitse lisenssi listasta.",
+      "invalid_currency": "Valitse valuutta listasta."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -2769,7 +2783,17 @@
         "undone": "Tiedosto palasi takaisin sinne missä se oli."
       },
       "runNeeds": "Ota tämä sääntö ensin käyttöön.",
-      "checkNeeds": "Valitse ensin kansio, johon tiedostot sijoitetaan."
+      "checkNeeds": "Valitse ensin kansio, johon tiedostot sijoitetaan.",
+      "extensionGroups": {
+        "documents": "Asiakirjat",
+        "tables": "Taulukot",
+        "slides": "Esitykset",
+        "images": "Kuvat",
+        "audio": "Ääni",
+        "video": "Video",
+        "archives": "Arkistot",
+        "data": "Data"
+      }
     },
     "readOnly": "Voit avata tämän tiedoston, mutta et muuttaa sitä: se kuuluu tilaan, jossa sinulla on vain lukuoikeus.",
     "trashIsEmpty": "Roskakorissa ei ole mitään.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Poista kertakäyttökoodi",
       "save": "Tallenna",
       "expiryPlaceholder": "KK/VV",
-      "countryHelp": "Kaksi kirjainta, esim. FI tai US.",
       "cardHelp": "Avustaja ei koskaan näe tätä korttia: se täyttää kassan sillä ja maksaa vain, kun hyväksyt tai ostosääntö sallii sen. Virtuaalikortti, jolla on kulutusraja ja jota monet pankit tarjoavat, on turvallisin valinta.",
       "codeDropping": "Poista valinta kohdasta \"Poista kertakäyttökoodi\" syöttääksesi uuden."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Muistiinpanot arvioijille",
         "notesHint": "Valinnainen: mihin se on tarkoitettu, miten käytät sitä."
       },
-      "licenses": {
-        "by": "Kuka tahansa voi käyttää ja muuttaa sitä, jos he mainitsevat sinut.",
-        "zero": "Kuka tahansa voi tehdä sillä mitä tahansa, mainitsematta sinua.",
-        "mit": "Taitoihin, joissa on skriptejä: lyhyt ja salliva, nimesi säilyy.",
-        "apache": "Taitoihin, joissa on skriptejä: salliva, patenttilausekkeella."
-      },
       "read": "Olen lukenut koko taidon: se ei sisällä salaisuuksia eikä yksityisiä tietoja, ja haluan julkaista sen.",
       "needsFields": "Anna sille otsikko, tekijä, versio ja vähintään yksi luokka.",
       "needsRead": "Valitse yllä oleva ruutu sanoaksesi, että luit sen ensin.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "Palvelin hakee tätä mallia. Voit poistua tältä sivulta."
     },
     "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
-    "manageModels": "Tämän palvelimen äänimallit"
+    "manageModels": "Tämän palvelimen äänimallit",
+    "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi."
   },
   "drafts": {
     "untitled": "Nimetön sovellus",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Valitse yllä oleva ruutu osoittaaksesi, että tarkistit sen ensin.",
     "publishSent": "{name} lähetettiin luettelon arvioijille.",
-    "modalTitle": "Sovellus, jonka Bragnan kirjoitti sinulle"
+    "modalTitle": "Sovellus, jonka Bragnan kirjoitti sinulle",
+    "license": "Lisenssi",
+    "licenseHint": "Mitä muut saavat sillä tehdä."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Valitse arkisto",
       "noRepository": "Ei arkistoa, johon voit työntää. Lisää se GitHubissa (Oma Bragnan, GitHub).",
       "branch": "Haara",
-      "branchHelp": "Tyhjä: oletushaara. Uusi haara alkaa siitä.",
+      "branchHelp": "Tyhjä: oletushaara. Kirjoita uuden haaran nimi luodaksesi sen siitä.",
       "emptyRepository": "Bragnanilla ei ole oikeutta luoda arkistoja: luo tyhjä arkisto GitHubissa ja anna sovellukselle pääsy siihen.",
       "holdsSecrets": "Jotkut rivit näyttävät salaisuuksilta: poista ne ensin.",
       "chooseFirst": "Valitse ensin repositorio.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
+    }
+  },
+  "licenses": {
+    "common": "Eniten käytetyt",
+    "read": "Lue sen teksti",
+    "kinds": {
+      "permissive": "Vähän ehtoja",
+      "public_domain": "Ei ehtoja",
+      "weak_copyleft": "Muutokset pysyvät avoimina",
+      "copyleft": "Kaikki siitä tehty pysyy avoimena",
+      "non_commercial": "Ei kaupalliseen käyttöön",
+      "restricted": "Omilla rajoituksillaan"
+    },
+    "about": {
+      "permissive": "Kuka tahansa saa käyttää, muuttaa ja myydä sitä, jos nimesi ja sen teksti pysyvät sen mukana.",
+      "public_domain": "Kuka tahansa saa tehdä sillä mitä tahansa, mainitsematta sinua.",
+      "weak_copyleft": "Kuka tahansa saa käyttää sitä, jopa suljetussa, mutta muutokset siihen pysyvät saman lisenssin alla.",
+      "copyleft": "Kuka tahansa saa käyttää ja myydä sitä, mutta mitä he tekevät siitä, pysyy saman lisenssin alla.",
+      "non_commercial": "Kuka tahansa saa käyttää sitä, mutta ei rahan ansaitsemiseen.",
+      "restricted": "Sen teksti rajoittaa, kuka saa käyttää sitä tai miten: lue se ensin."
+    },
+    "of": {
+      "by": "Kuka tahansa voi käyttää ja muuttaa sitä, jos he mainitsevat sinut.",
+      "bySa": "Kuka tahansa saa käyttää ja muuttaa sitä, jos he mainitsevat sinut ja jakavat tekemänsä samalla tavalla.",
+      "byNc": "Kuka tahansa saa käyttää ja muuttaa sitä, jos he mainitsevat sinut eivätkä ansaitse sillä rahaa.",
+      "byNcSa": "Kuka tahansa saa käyttää ja muuttaa sitä ansaitsematta rahaa, jos he mainitsevat sinut ja jakavat tekemänsä samalla tavalla.",
+      "byNd": "Kuka tahansa saa jakaa sen, jos he mainitsevat sinut eivätkä muuta mitään.",
+      "zero": "Kuka tahansa voi tehdä sillä mitä tahansa, mainitsematta sinua.",
+      "mit": "Hyvä koodille: lyhyt ja salliva, nimesi säilyy.",
+      "apache": "Hyvä koodille: salliva, nimesi säilyy, patenttilausekkeella.",
+      "bsd2": "Hyvä koodille: yhtä salliva kuin MIT, nimesi säilyy.",
+      "bsd3": "Hyvä koodille: kuten BSD 2-Clause, eikä kukaan saa käyttää nimeäsi mainostaakseen omaansa.",
+      "isc": "Hyvä koodille: lyhyin sallivista, nimesi säilyy.",
+      "mpl": "Koodille: se voi mennä suljettuun ohjelmistoon, mutta muutokset sen tiedostoihin pysyvät avoimina.",
+      "lgpl": "Koodikirjastoille: suljettu ohjelmisto voi käyttää sitä, mutta muutokset kirjastoon pysyvät avoimina.",
+      "gpl": "Koodille: kaikki, mitä siitä tehdään ja annetaan muille, on oltava avointa samalla lisenssillä.",
+      "agpl": "Koodille: kuten GPL, ja se koskee myös henkilöitä, jotka käyttävät sitä vain verkkosivuston kautta.",
+      "eupl": "Koodille: Euroopan unionin kirjoittama, voimassa kaikilla sen kielillä; siitä tehty pysyy avoimena.",
+      "unlicense": "Koodille: kuka tahansa voi tehdä sillä mitä tahansa, mainitsematta sinua."
     }
   }
 }

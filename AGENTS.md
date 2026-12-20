@@ -41,7 +41,7 @@ apps/web           Next.js app (the "presence" UI)
 apps/mobile        Expo app            apps/extension  WXT browser extension
 apps/website       marketing site      apps/docs       VitePress documentation
 services/browser   Node + Playwright browser service
-packages/*         shared TS packages (sdk generated from OpenAPI, i18n, ui, plugin-sdk)
+packages/*         shared TS packages (sdk generated from OpenAPI, i18n, reference lists, ui, plugin-sdk)
 deploy/            compose files, installer, PaaS templates
 evals/             reproducible retrieval/memory/cost evaluations
 ```
@@ -98,6 +98,12 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
    what is chosen. An option has an icon, a hint or other words to find it when they help; models
    from several providers are grouped by provider. Languages and time zones have their own lists
    (`LanguageSelect`, `TimeZoneSelect`).
+   **A field is a list whenever its values are known**: licenses, currencies, countries, models,
+   voices, regions, branches… (`LicenseSelect`, `CurrencySelect`, `CountrySelect`, `ModelSelect`),
+   with the complete official list (`packages/reference`), a title and a description each. The
+   server, the agent's tools and the catalog refuse anything else (`bragnan_core::reference`).
+   Typing stays only for what is people's own words, or where a service gives no list of its
+   values (`creatable`).
 10. **Tools**: what people read of an agent tool is in the catalogs: its name (`tools.names`), one
     sentence saying what it does, for lists (`tools.about`), and everything they need to decide what
     it may do, for Permissions (`tools.details`): its limits, what asks them first, what is for good,

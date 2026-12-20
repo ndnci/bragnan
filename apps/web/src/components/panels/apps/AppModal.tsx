@@ -10,6 +10,7 @@ import { useApps, useAppStorePage, useDeclineAppRequests, type AppStorePage } fr
 import { Markdown } from "@/lib/markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
+import { LicenseBadge } from "../../LicenseSelect";
 import { Empty, useNotify } from "../ui";
 import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
@@ -114,7 +115,7 @@ function Page({
       <header className="flex flex-wrap items-start gap-4">
         <StoreIcon url={item.icon_url} size={64} />
         <div className="min-w-0 flex-[1_1_240px]">
-          <p className="m-0 text-sm text-muted">
+          <div className="text-sm text-muted">
             {page.author_url ? (
               <Anchor href={page.author_url} target="_blank" rel="noopener noreferrer" size="sm">
                 {item.author}
@@ -124,8 +125,13 @@ function Page({
             )}
             {" · "}
             {t("versionLine", { version: item.installed ?? item.version })}
-            {page.license ? ` · ${page.license}` : ""}
-          </p>
+            {page.license && (
+              <>
+                {" · "}
+                <LicenseBadge id={page.license} />
+              </>
+            )}
+          </div>
           <p className="m-0 mt-1 text-sm">{localized(item.description, locale)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1">
             {item.categories.map((c) => (

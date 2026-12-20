@@ -19,12 +19,13 @@ import {
   type FileSorting,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { cleanExtension, EXTENSIONS, type ExtensionGroup } from "@/lib/extensions";
 import { rich } from "@/lib/rich";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
-import { Select } from "../../Select";
+import { MultiSelect, Select } from "../../Select";
 
 const TYPES = ["image/", "application/pdf", "audio/", "video/", "text/"] as const;
 const TYPE_KEYS: Record<string, string> = {
@@ -303,11 +304,16 @@ function RuleForm({
             onChange={(e) => set({ name_contains: e.currentTarget.value })}
             error={errors.name_contains}
           />
-          <TagsInput
+          <MultiSelect
             label={t("fields.extensions")}
             placeholder={t("fields.extensionsPlaceholder")}
+            data={Object.entries(EXTENSIONS).map(([group, list]) => ({
+              group: t(`extensionGroups.${group as ExtensionGroup}`),
+              items: list.map((e) => ({ value: e, label: e })),
+            }))}
+            creatable
             value={form.extensions ?? []}
-            onChange={(v) => set({ extensions: v })}
+            onChange={(v) => set({ extensions: [...new Set(v.map(cleanExtension))].filter(Boolean) })}
             error={errors.extensions}
           />
           <Select

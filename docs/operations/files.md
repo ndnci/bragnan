@@ -26,7 +26,8 @@ In **Administration → File storage** (account menu), an administrator adds a b
 
 - **Endpoint URL**: for example `https://s3.eu-west-3.amazonaws.com`,
   `https://<account>.r2.cloudflarestorage.com` or `https://s3.us-west-004.backblazeb2.com`.
-- **Region**: the bucket's region (`auto` for R2).
+- **Region**: the bucket's region, in the list for Amazon S3 (`auto` for R2); with another service,
+  type the one it gives you.
 - **Path-style addressing**: on for MinIO and most self-hosted services.
 - **Allow a private network address**: only for a store on this machine or your LAN. Otherwise
   the egress guard refuses private addresses.

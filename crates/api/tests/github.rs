@@ -447,6 +447,13 @@ async fn an_administrator_makes_the_app_and_people_connect_with_their_own_token(
         .map(|r| r["full_name"].as_str().unwrap())
         .collect();
     assert_eq!(names, vec![gh::SITE.1, gh::EMPTY.1, gh::NOTES.1]);
+    let branches = |repo: &str| format!("/api/v1/github/branches?repository={repo}");
+    let (s, v) = i.ada("GET", &branches(gh::NOTES.1), Value::Null).await;
+    assert_eq!((s, v), (StatusCode::OK, json!(["main"])));
+    let (_, v) = i.ada("GET", &branches(gh::EMPTY.1), Value::Null).await;
+    assert_eq!(v, json!([]));
+    let (s, _) = i.ada("GET", &branches(gh::PLANS.1), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "not a repository Ada reaches");
 
     // Bob sees none of it.
     let (_, v) = i.bob("GET", "/api/v1/github", Value::Null).await;

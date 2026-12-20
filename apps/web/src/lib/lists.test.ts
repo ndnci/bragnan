@@ -23,7 +23,29 @@ function mantineLists(dir = root): string[] {
   });
 }
 
+/** What has a list of its own (`LicenseSelect`, `CurrencySelect`, `CountrySelect`, `ModelSelect`…). */
+const KNOWN =
+  /label=\{\w+\("(?:[\w.]+\.)?(license|currency|country|region|model|sttModel|ttsModel|branch)"\)\}/i;
+
+/** Fields to type in, for something whose values are known, as `file: name`. */
+function typedKnown(dir = root): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return typedKnown(path);
+    if (!entry.name.endsWith(".tsx")) return [];
+    const fields = readFileSync(path, "utf8").matchAll(/<(?:TextInput|Autocomplete|TagsInput)\b[\s\S]*?\/>/g);
+    return [...fields].flatMap((m) => {
+      const name = KNOWN.exec(m[0])?.[1];
+      return name ? [`${relative(root, path)}: ${name}`] : [];
+    });
+  });
+}
+
 describe("lists", () => {
+  it("are offered wherever the values are known: nobody types a license or a currency", () => {
+    expect(typedKnown()).toEqual([]);
+  });
+
   it("are all ours, which have their own search once they are long (AGENTS.md, Lists)", () => {
     expect(mantineLists()).toEqual([]);
   });

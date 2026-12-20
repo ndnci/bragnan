@@ -23,7 +23,12 @@
     "nothingChanged": "Er is nog niets veranderd.",
     "noMatch": "Geen overeenkomsten.",
     "searchList": "Doorzoek deze lijst",
-    "useTyped": "Gebruik “{text}”"
+    "useTyped": "Gebruik “{text}”",
+    "regionHelp": "De regio's van Amazon S3. Typ bij een andere service de regio die je krijgt.",
+    "currencies": {
+      "common": "Meest gebruikt",
+      "others": "Alle overige"
+    }
   },
   "presence": {
     "greeting": "Waar denk je aan?",
@@ -594,7 +599,7 @@
       "intro": "Limieten in geld en/of tokens. Een harde limiet stopt Bragnan; een zachte waarschuwt u alleen.",
       "currency": "Valuta",
       "saveCurrency": "Valuta wijzigen",
-      "currencyHelp": "ISO-code (EUR, USD…). Prijzen en limieten worden niet omgerekend: voer ze opnieuw in in de nieuwe valuta.",
+      "currencyHelp": "De valuta van elke prijs en limiet. Prijzen en limieten worden niet omgezet: voer ze opnieuw in in de nieuwe valuta.",
       "none": "Nog geen uitgavenlimiet.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Limiet toevoegen",
       "limitHelp": "Stel een bedrag, een aantal tokens, of beide in. Perioden volgen UTC. Modellen zonder bekende prijs tellen alleen mee voor tokenlimieten.",
       "byAdminInfo": "Een beheerder heeft deze limiet ingesteld: alleen een beheerder kan deze wijzigen.",
-      "currencyNeeds": "Typ eerst een andere valuta: drie letters, zoals EUR of USD.",
+      "currencyNeeds": "Kies eerst een andere valuta.",
       "needsAmount": "Voer een bedrag, een aantal tokens, of beide in.",
       "everyoneIntro": "Limieten op de hele instantie of op een werkruimte, en die mensen voor zichzelf instellen. Een harde limiet stopt Bragnan; een zachte waarschuwt alleen.",
       "someone": "Iemand anders"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Gemaakt hiervoor",
+      "others": "Andere modellen van deze provider",
+      "pick": "Kies een model",
+      "providerFirst": "Kies eerst een provider",
+      "none": "Deze provider geeft geen lijst van zijn modellen: typ de naam van het model dat je wilt."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "Dit is geen geldig kaartnummer.",
       "invalid_expiry": "Vul de vervaldatum in als MM/JJ.",
       "invalid_cvc": "De beveiligingscode heeft 3 of 4 cijfers.",
-      "invalid_country": "Vul het land in als twee letters, bijvoorbeeld NL.",
+      "invalid_country": "Kies een land uit de lijst.",
       "auth_failed": "De server heeft deze gebruikersnaam en dit wachtwoord geweigerd.",
       "unreachable": "De server reageerde niet op dit adres.",
       "tls": "Er kon geen beveiligde verbinding worden opgezet.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Deze vaardigheid kan niet worden gepubliceerd zoals hij is: controleer de titel, de versie en de licentie.",
       "skill_incompatible": "Deze versie van Bragnan kan deze vaardigheid niet gebruiken.",
       "skill_blocked": "Je beheerders hebben deze vaardigheid geblokkeerd.",
-      "not_an_app": "Dit pakket is een vaardigheid, geen app. Vaardigheden worden geïnstalleerd via het scherm Vaardigheden."
+      "not_an_app": "Dit pakket is een vaardigheid, geen app. Vaardigheden worden geïnstalleerd via het scherm Vaardigheden.",
+      "invalid_license": "Kies een licentie uit de lijst.",
+      "invalid_currency": "Kies een valuta uit de lijst."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2769,7 +2783,17 @@
         "undone": "Het bestand ging terug naar waar het was."
       },
       "runNeeds": "Schakel deze regel eerst in.",
-      "checkNeeds": "Kies eerst de map om bestanden in te plaatsen."
+      "checkNeeds": "Kies eerst de map om bestanden in te plaatsen.",
+      "extensionGroups": {
+        "documents": "Documenten",
+        "tables": "Spreadsheets",
+        "slides": "Presentaties",
+        "images": "Afbeeldingen",
+        "audio": "Audio",
+        "video": "Video",
+        "archives": "Archieven",
+        "data": "Gegevens"
+      }
     },
     "readOnly": "U kunt dit bestand openen maar niet wijzigen: het behoort tot een ruimte waar u alleen leesrechten heeft.",
     "trashIsEmpty": "Er is niets in de prullenbak.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Verwijder de eenmalige code",
       "save": "Opslaan",
       "expiryPlaceholder": "MM/JJ",
-      "countryHelp": "Twee letters, zoals NL of BE.",
       "cardHelp": "De assistent ziet deze kaart nooit: hij vult er een afrekenpagina mee en betaalt alleen wanneer u goedkeurt of een aankoopregel dit toestaat. Een virtuele kaart met een bestedingslimiet, die veel banken aanbieden, is de veiligste keuze.",
       "codeDropping": "Schakel 'Verwijder de eenmalige code' uit om een nieuwe in te voeren."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Notities voor de beoordelaars",
         "notesHint": "Optioneel: waarvoor het dient, hoe je het gebruikt."
       },
-      "licenses": {
-        "by": "Iedereen mag het gebruiken en wijzigen, mits ze jou vermelden.",
-        "zero": "Iedereen mag er alles mee doen, zonder jou te vermelden.",
-        "mit": "Voor vaardigheden met scripts: kort en toestemmend, jouw naam blijft behouden.",
-        "apache": "Voor vaardigheden met scripts: toestemmend, met een patentclausule."
-      },
       "read": "Ik heb de hele vaardigheid gelezen: hij bevat geen geheimen en niets privés, en ik wil hem publiceren.",
       "needsFields": "Geef hem een titel, een auteur, een versie en ten minste één categorie.",
       "needsRead": "Vink het vakje hierboven aan om aan te geven dat je hem eerst hebt gelezen.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "De server haalt dit model op. U kunt deze pagina verlaten."
     },
     "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
-    "manageModels": "Spraakmodellen van deze server"
+    "manageModels": "Spraakmodellen van deze server",
+    "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt."
   },
   "drafts": {
     "untitled": "Naamloze app",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Vink het vakje hierboven aan om aan te geven dat je het eerst hebt bekeken.",
     "publishSent": "{name} is naar de reviewers van de catalogus gestuurd.",
-    "modalTitle": "Een app die Bragnan voor je schreef"
+    "modalTitle": "Een app die Bragnan voor je schreef",
+    "license": "Licentie",
+    "licenseHint": "Wat anderen ermee mogen doen."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Kies een repository",
       "noRepository": "Geen repository waar u naar kunt pushen. Voeg er een toe op GitHub (Mijn Bragnan, GitHub).",
       "branch": "Branch",
-      "branchHelp": "Leeg: de standaardbranch. Een nieuwe branch start hiervan.",
+      "branchHelp": "Leeg: de standaardbranch. Typ de naam van een nieuwe branch om deze vanaf daar aan te maken.",
       "emptyRepository": "Bragnan heeft geen recht om repositories aan te maken: maak een lege aan op GitHub en geef de app er toegang toe.",
       "holdsSecrets": "Sommige regels lijken op geheimen: verwijder ze eerst.",
       "chooseFirst": "Kies eerst een repository.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
+    }
+  },
+  "licenses": {
+    "common": "Meest gebruikt",
+    "read": "Lees de tekst",
+    "kinds": {
+      "permissive": "Weinig voorwaarden",
+      "public_domain": "Geen voorwaarden",
+      "weak_copyleft": "Wijzigingen blijven open",
+      "copyleft": "Alles wat ervan wordt gemaakt blijft open",
+      "non_commercial": "Niet voor commercieel gebruik",
+      "restricted": "Met eigen beperkingen"
+    },
+    "about": {
+      "permissive": "Iedereen mag het gebruiken, wijzigen en verkopen, zolang jouw naam en de tekst erbij blijven.",
+      "public_domain": "Iedereen mag er alles mee doen, zonder jou te noemen.",
+      "weak_copyleft": "Iedereen mag het gebruiken, zelfs in gesloten software, maar wijzigingen eraan blijven onder dezelfde licentie.",
+      "copyleft": "Iedereen mag het gebruiken en verkopen, maar wat ze ervan maken blijft onder dezelfde licentie.",
+      "non_commercial": "Iedereen mag het gebruiken, maar niet om geld te verdienen.",
+      "restricted": "De tekst beperkt wie het mag gebruiken of hoe: lees het eerst."
+    },
+    "of": {
+      "by": "Iedereen mag het gebruiken en wijzigen, mits ze jou vermelden.",
+      "bySa": "Iedereen mag het gebruiken en wijzigen, als ze jou noemen en wat ze maken op dezelfde manier delen.",
+      "byNc": "Iedereen mag het gebruiken en wijzigen, als ze jou noemen en er geen geld mee verdienen.",
+      "byNcSa": "Iedereen mag het gebruiken en wijzigen zonder geld te verdienen, als ze jou noemen en wat ze maken op dezelfde manier delen.",
+      "byNd": "Iedereen mag het delen, als ze jou noemen en niets wijzigen.",
+      "zero": "Iedereen mag er alles mee doen, zonder jou te vermelden.",
+      "mit": "Goed voor code: kort en permissief, je naam blijft behouden.",
+      "apache": "Goed voor code: permissief, je naam blijft behouden, met een patentclausule.",
+      "bsd2": "Goed voor code: net zo permissief als MIT, je naam blijft behouden.",
+      "bsd3": "Goed voor code: zoals BSD 2-Clause, en niemand mag jouw naam gebruiken om de hunne te promoten.",
+      "isc": "Goed voor code: de kortste van de permissieve, je naam blijft behouden.",
+      "mpl": "Voor code: het kan in gesloten software worden gebruikt, maar wijzigingen aan de bestanden blijven open.",
+      "lgpl": "Voor codebibliotheken: gesloten software mag het gebruiken, maar wijzigingen aan de bibliotheek blijven open.",
+      "gpl": "Voor code: alles wat ervan wordt gemaakt en aan anderen wordt gegeven, moet open zijn, onder dezelfde licentie.",
+      "agpl": "Voor code: zoals de GPL, en het geldt ook voor mensen die het alleen via een website gebruiken.",
+      "eupl": "Voor code: geschreven door de Europese Unie, geldig in al haar talen; wat ervan wordt gemaakt blijft open.",
+      "unlicense": "Voor code: iedereen mag er alles mee doen, zonder jou te noemen."
     }
   }
 }

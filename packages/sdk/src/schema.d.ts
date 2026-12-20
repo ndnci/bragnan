@@ -3411,6 +3411,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/github/branches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The branches of a repository the person reaches, the default one first. */
+        get: operations["listGithubBranches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/github/callback": {
         parameters: {
             query?: never;
@@ -5641,6 +5658,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getProviderSharing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/{id}/voices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The voices a provider reads with (a free call); empty when it has no list of them. */
+        get: operations["listProviderVoices"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8251,6 +8285,8 @@ export interface components {
             files: components["schemas"]["AppDraftFile"][];
             /** Format: uuid */
             id: string;
+            /** @description The license its manifest names (SPDX), when it is valid. */
+            license?: string | null;
             /** @description Why the manifest is not valid yet. */
             manifest_problem?: string | null;
             /** @description The manifest's English name, when it is valid. */
@@ -8301,6 +8337,8 @@ export interface components {
         AppDraftSubmit: {
             /** @description The person confirmed they reviewed the app and want it published. */
             confirm: boolean;
+            /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
+            license?: string | null;
             /** @description For the reviewers (up to 4000 characters). */
             notes?: string;
         };
@@ -8384,6 +8422,8 @@ export interface components {
         AppPublishBody: {
             /** @description The person read the draft's files and wants it public once reviewed. */
             confirm: boolean;
+            /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
+            license?: string | null;
             /** @description For the catalog's reviewers: what the app does and how to try it. */
             notes?: string;
         };
@@ -12683,6 +12723,13 @@ export interface components {
              * @description Workspaces with other members whose models name it.
              */
             workspaces: number;
+        };
+        ProviderVoice: {
+            /** @description In the provider's own words. */
+            description?: string | null;
+            /** @description What the voice settings keep. */
+            id: string;
+            name: string;
         };
         /** @description One purchase attempt as the person sees it. */
         PurchaseAttempt: {
@@ -23464,6 +23511,44 @@ export interface operations {
             };
         };
     };
+    listGithubBranches: {
+        parameters: {
+            query: {
+                /** @description `owner/name`. */
+                repository: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     githubCallback: {
         parameters: {
             query?: {
@@ -28809,6 +28894,35 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listProviderVoices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderVoice"][];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -735,6 +735,38 @@ async fn stability_gives_the_sound_itself_when_it_is_ready() {
 }
 
 #[tokio::test]
+async fn elevenlabs_lists_its_voices_page_after_page() {
+    let s = Service::new(vec![
+        (
+            200,
+            "application/json",
+            br#"{"voices":[{"voice_id":"v1","name":"Alice","description":"Clear",
+                 "labels":{"gender":"female","accent":"british"}}],"has_more":true,"next_page_token":"abc"}"#
+                .to_vec(),
+        ),
+        (
+            200,
+            "application/json",
+            br#"{"voices":[{"voice_id":"v2","name":"Bob"}],"has_more":false}"#.to_vec(),
+        ),
+    ])
+    .await;
+    let voices = s.provider(ProviderKind::Elevenlabs).voices().await.unwrap();
+    let said: Vec<_> = voices
+        .iter()
+        .map(|v| (v.id.as_str(), v.name.as_str(), v.description.as_deref()))
+        .collect();
+    assert_eq!(
+        said,
+        [
+            ("v1", "Alice", Some("female · british · Clear")),
+            ("v2", "Bob", None)
+        ]
+    );
+    assert!(s.asked(1).0.ends_with("&next_page_token=abc"), "{}", s.asked(1).0);
+}
+
+#[tokio::test]
 async fn elevenlabs_sings_speaks_and_films() {
     let s = Service::new(vec![
         (200, "audio/mpeg", b"song".to_vec()),

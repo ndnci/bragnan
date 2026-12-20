@@ -148,6 +148,9 @@ importers:
       '@bragnan/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@bragnan/reference':
+        specifier: workspace:*
+        version: link:../../packages/reference
       '@bragnan/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
@@ -321,6 +324,8 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.1(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35))(terser@5.51.4))
+
+  packages/reference: {}
 
   packages/sdk:
     dependencies:

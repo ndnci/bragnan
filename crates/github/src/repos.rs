@@ -89,6 +89,26 @@ pub async fn repository(ctx: &Ctx<'_>, full: &str) -> Result<Repository, Error> 
     Ok(account::repository(&v).ok_or(Failure::InvalidResponse)?)
 }
 
+/// The names of a repository's branches, the default one first (100 a page, 500 at most).
+pub async fn branches(ctx: &Ctx<'_>, full: &str) -> Result<Vec<String>, Error> {
+    let path = repo_path(full)?;
+    let default = repository(ctx, full).await?.default_branch;
+    let mut names: Vec<String> = Vec::new();
+    for page in 1..=5 {
+        let v = ctx
+            .get(&format!("{path}/branches?per_page=100&page={page}"))
+            .await?;
+        let found = v.as_array().ok_or(Failure::InvalidResponse)?;
+        names.extend(found.iter().filter_map(|b| b["name"].as_str()).map(str::to_owned));
+        if found.len() < 100 {
+            break;
+        }
+    }
+    // Others in the order GitHub gives them: by name.
+    names.sort_by_key(|n| *n != default);
+    Ok(names)
+}
+
 /// An entry of a folder.
 #[derive(Debug, Clone, Serialize)]
 pub struct Entry {

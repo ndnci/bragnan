@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Radio, Slider, Switch, TextInput } from "@mantine/core";
+import { Button, Radio, Slider, Switch } from "@mantine/core";
+import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -13,6 +14,7 @@ import {
   useProviderCatalog,
   useProviderName,
   useProviders,
+  useProviderVoices,
   useRemoveVoiceModel,
   useSetVoiceSettings,
   useVoiceSettings,
@@ -26,6 +28,7 @@ import { ProviderMark } from "../ProviderMark";
 import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
+import { ModelSelect } from "../ModelSelect";
 
 type Mode = VoiceSettingsDto["mode"];
 type LocalModel = NonNullable<LocalVoice["status"]>["models"][number];
@@ -63,6 +66,41 @@ function useBrowserVoices() {
   return voices;
 }
 
+/** The voices a provider reads with; one without a list leaves a name to type. */
+function ProviderVoice({
+  provider,
+  value,
+  onChange,
+  error,
+}: {
+  provider: Schemas["ProviderDto"] | undefined;
+  value: string;
+  onChange: (voice: string) => void;
+  error?: string;
+}) {
+  const t = useTranslations("voice");
+  const voices = useProviderVoices(provider?.id ?? null);
+  const listed = (voices.data ?? []).map((v) => ({
+    value: v.id,
+    label: v.name,
+    hint: v.description ?? undefined,
+  }));
+  const own = value && !listed.some((v) => v.value === value) ? [{ value, label: value }] : [];
+  const none = !!provider && !voices.isPending && listed.length === 0;
+  return (
+    <Select
+      label={t("voiceName")}
+      description={none ? t("voicesNone") : undefined}
+      data={[{ value: "", label: t("usual"), always: true }, ...own, ...listed]}
+      value={value}
+      allowDeselect={false}
+      creatable={none}
+      onChange={(v) => onChange(v ?? "")}
+      error={error}
+    />
+  );
+}
+
 function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const t = useTranslations("voice");
   const tc = useTranslations();
@@ -96,6 +134,8 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         (!p.built_in || p.models.some((m) => m.uses?.some((u) => u === "transcription" || u === "speech"))),
     );
   }, [catalog.data, providers.data]);
+
+  const provider = voiceProviders.find((p) => p.id === providerId);
 
   const installed = (kind: "stt" | "tts") =>
     (local.data?.status?.models ?? []).filter((m) => m.kind === kind && m.installed);
@@ -182,33 +222,37 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
               icon: <ProviderMark kind={p.kind} size={16} />,
             }))}
             value={providerId}
-            onChange={setProviderId}
+            onChange={(id) => {
+              setProviderId(id);
+              // Models and voices belong to a provider.
+              setSttModel("");
+              setTtsModel("");
+              setVoice("");
+            }}
             error={errs.provider_id}
             allowDeselect={false}
             className="max-w-sm"
           />
           <div className="grid gap-3 sm:grid-cols-3">
-            <TextInput
+            <ModelSelect
               label={t("sttModel")}
-              placeholder={t("usual")}
+              provider={provider}
+              use="transcription"
+              usual={t("usual")}
               value={sttModel}
-              onChange={(e) => setSttModel(e.currentTarget.value)}
+              onChange={setSttModel}
               error={errs.stt_model}
             />
-            <TextInput
+            <ModelSelect
               label={t("ttsModel")}
-              placeholder={t("usual")}
+              provider={provider}
+              use="speech"
+              usual={t("usual")}
               value={ttsModel}
-              onChange={(e) => setTtsModel(e.currentTarget.value)}
+              onChange={setTtsModel}
               error={errs.tts_model}
             />
-            <TextInput
-              label={t("voiceName")}
-              placeholder={t("usual")}
-              value={voice}
-              onChange={(e) => setVoice(e.currentTarget.value)}
-              error={errs.voice}
-            />
+            <ProviderVoice provider={provider} value={voice} onChange={setVoice} error={errs.voice} />
           </div>
           <p className="m-0 text-xs text-muted">{t("providerCost")}</p>
         </div>

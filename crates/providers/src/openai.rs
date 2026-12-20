@@ -16,8 +16,15 @@ use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     Endpoint, ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, ModelUse, Part, Progress, ProviderConfig,
     ProviderError, ProviderKind, Role, Speech, SpeechRequest, Started, Task, TranscribeRequest, Transcript,
-    Usage, endpoint, parse_arguments, uses,
+    Usage, Voice, endpoint, parse_arguments, uses,
 };
+
+/// The voices of OpenAI's speech models (platform.openai.com/docs/guides/text-to-speech); the API
+/// has no list of them.
+const VOICES: [&str; 13] = [
+    "alloy", "ash", "ballad", "cedar", "coral", "echo", "fable", "marin", "nova", "onyx", "sage", "shimmer",
+    "verse",
+];
 
 pub struct OpenAiCompatible {
     kind: ProviderKind,
@@ -524,6 +531,25 @@ impl ChatProvider for OpenAiCompatible {
             Ok(Transcript {
                 text: text.trim().to_string(),
             })
+        })
+    }
+
+    fn voices(&self) -> BoxFuture<'_, Result<Vec<Voice>, ProviderError>> {
+        // Compatible servers have voices of their own, and no common way to list them.
+        let known: &[&str] = if self.kind == ProviderKind::Openai {
+            &VOICES
+        } else {
+            &[]
+        };
+        Box::pin(async move {
+            Ok(known
+                .iter()
+                .map(|id| Voice {
+                    id: (*id).to_owned(),
+                    name: id[..1].to_uppercase() + &id[1..],
+                    description: None,
+                })
+                .collect())
         })
     }
 

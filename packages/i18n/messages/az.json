@@ -23,7 +23,12 @@
     "nothingChanged": "Hələ heç nə dəyişməyib.",
     "noMatch": "Heç nə uyğun gəlmir.",
     "searchList": "Bu siyahını axtar",
-    "useTyped": "“{text}” istifadə et"
+    "useTyped": "“{text}” istifadə et",
+    "regionHelp": "Amazon S3 regionları. Başqa xidmətdə onun sizə verdiyi regionu yazın.",
+    "currencies": {
+      "common": "Ən çox istifadə olunan",
+      "others": "Qalanları"
+    }
   },
   "presence": {
     "greeting": "Nə düşünürsünüz?",
@@ -594,7 +599,7 @@
       "intro": "Pul və/və ya token limitləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız sizi xəbərdar edir.",
       "currency": "Valyuta",
       "saveCurrency": "Valyutanı dəyiş",
-      "currencyHelp": "ISO kodu (EUR, USD…). Qiymətlər və limitlər çevrilmir: onları yeni valyutada yenidən daxil edin.",
+      "currencyHelp": "Hər bir qiymət və limitin valyutası. Qiymətlər və limitlər çevrilmir: onları yeni valyutada yenidən daxil edin.",
       "none": "Hələ xərc limiti yoxdur.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Limit əlavə et",
       "limitHelp": "Məbləğ, token sayı və ya hər ikisini təyin edin. Dövrlər UTC-yə uyğundur. Qiyməti məlum olmayan modellər yalnız token limitlərinə daxil edilir.",
       "byAdminInfo": "Bu limit administrator tərəfindən təyin edilib: yalnız administrator dəyişə bilər.",
-      "currencyNeeds": "Əvvəlcə başqa valyuta daxil edin: üç hərf, məsələn EUR və ya USD.",
+      "currencyNeeds": "Əvvəlcə başqa bir valyuta seçin.",
       "needsAmount": "Məbləğ, token sayı və ya hər ikisini daxil edin.",
       "everyoneIntro": "Bütün nüsxə və ya iş məkanı üçün limitlər və insanların özləri üçün təyin etdikləri. Sərt limit Bragnanı dayandırır; yumşaq limit yalnız xəbərdarlıq edir.",
       "someone": "Başqa biri"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Bunun üçün hazırlanmışdır",
+      "others": "Bu provayderin digər modelləri",
+      "pick": "Model seçin",
+      "providerFirst": "Əvvəlcə bir provayder seçin",
+      "none": "Bu provayder modellərinin siyahısını vermir: istədiyinizin adını yazın."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
       "invalid_expiry": "Son istifadə tarixini AA/YY formatında yazın.",
       "invalid_cvc": "Təhlükəsizlik kodu 3 və ya 4 rəqəmdən ibarətdir.",
-      "invalid_country": "Ölkəni iki hərflə, məsələn, AZ kimi yazın.",
+      "invalid_country": "Siyahıdan bir ölkə seçin.",
       "auth_failed": "Server bu istifadəçi adı və şifrəni rədd etdi.",
       "unreachable": "Server bu ünvana cavab vermədi.",
       "tls": "Təhlükəsiz əlaqə qurula bilmədi.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Bu bacarıq olduğu kimi nəşr edilə bilməz: başlığını, versiyasını və lisenziyasını yoxlayın.",
       "skill_incompatible": "Bragnanın bu versiyası bu bacarıqdan istifadə edə bilməz.",
       "skill_blocked": "Administratorlarınız bu bacarığı blokladı.",
-      "not_an_app": "Bu paket bir bacarıqdır, tətbiq deyil. Bacarıqlar Bacarıqlar ekranından quraşdırılır."
+      "not_an_app": "Bu paket bir bacarıqdır, tətbiq deyil. Bacarıqlar Bacarıqlar ekranından quraşdırılır.",
+      "invalid_license": "Siyahıdan bir lisenziya seçin.",
+      "invalid_currency": "Siyahıdan bir valyuta seçin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2769,7 +2783,17 @@
         "undone": "Fayl əvvəlki yerinə qayıtdı."
       },
       "runNeeds": "Əvvəlcə bu qaydanı aktivləşdirin.",
-      "checkNeeds": "Əvvəlcə faylların yerləşdiriləcəyi qovluğu seçin."
+      "checkNeeds": "Əvvəlcə faylların yerləşdiriləcəyi qovluğu seçin.",
+      "extensionGroups": {
+        "documents": "Sənədlər",
+        "tables": "Cədvəllər",
+        "slides": "Təqdimatlar",
+        "images": "Şəkillər",
+        "audio": "Səs",
+        "video": "Video",
+        "archives": "Arxivlər",
+        "data": "Məlumat"
+      }
     },
     "readOnly": "Bu faylı aça bilərsiniz, lakin dəyişdirə bilməzsiniz: o, yalnız oxumaq hüququnuz olan bir məkana aiddir.",
     "trashIsEmpty": "Zibil qutusunda heç nə yoxdur.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Birdəfəlik kodu silin",
       "save": "Yadda saxla",
       "expiryPlaceholder": "AA/İL",
-      "countryHelp": "İki hərf, məsələn, FR və ya US.",
       "cardHelp": "Köməkçi bu kartı heç vaxt görmür: o, ondan ödəniş məlumatlarını doldurur və yalnız siz təsdiq etdikdə və ya satınalma qaydası icazə verdikdə ödəyir. Bir çox bankın təklif etdiyi xərcləmə limiti olan virtual kart ən təhlükəsiz seçimdir.",
       "codeDropping": "Yenisini daxil etmək üçün “Birdəfəlik kodu silin” işarəsini silin."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Rəyçilər üçün qeydlər",
         "notesHint": "İstəyə bağlı: nə üçün olduğu, necə istifadə etdiyiniz."
       },
-      "licenses": {
-        "by": "Hər kəs ondan istifadə edə və dəyişdirə bilər, əgər sizi ad çəkirlərsə.",
-        "zero": "Hər kəs onunla hər şey edə bilər, sizi ad çəkmədən.",
-        "mit": "Skriptləri olan bacarıqlar üçün: qısa və icazəverici, adınız qalır.",
-        "apache": "Skriptləri olan bacarıqlar üçün: icazəverici, patent bəndi ilə."
-      },
       "read": "Mən bütün bacarığı oxudum: onda heç bir sirr və şəxsi məlumat yoxdur və mən onu dərc etmək istəyirəm.",
       "needsFields": "Ona başlıq, müəllif, versiya və ən azı bir kateqoriya verin.",
       "needsRead": "Yuxarıdakı qutuyu işarələyin ki, əvvəlcə oxuduğunuzu deyəsiniz.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "Server bu modeli əldə edir. Bu səhifəni tərk edə bilərsiniz."
     },
     "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
-    "manageModels": "Bu serverin səs modelləri"
+    "manageModels": "Bu serverin səs modelləri",
+    "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın."
   },
   "drafts": {
     "untitled": "Adsız tətbiq",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Yuxarıdakı qutuyu işarələyin ki, əvvəlcə ona baxdığınızı söyləyin.",
     "publishSent": "{name} kataloqun rəyçilərinə göndərildi.",
-    "modalTitle": "Bragnan'ın sizin üçün yazdığı bir tətbiq"
+    "modalTitle": "Bragnan'ın sizin üçün yazdığı bir tətbiq",
+    "license": "Lisenziya",
+    "licenseHint": "Başqalarının onunla nə edə biləcəyi."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Depo seçin",
       "noRepository": "İtələyə biləcəyiniz depo yoxdur. GitHub-da birini əlavə edin (Mənim Bragnan, GitHub).",
       "branch": "Budaq",
-      "branchHelp": "Boş: standart budaq. Yeni budaq ondan başlayır.",
+      "branchHelp": "Boş: standart budaq. Oradan yeni bir budaq yaratmaq üçün adını yazın.",
       "emptyRepository": "Bragnanın depo yaratmaq hüququ yoxdur: GitHub-da boş bir depo yaradın və tətbiqə ona giriş icazəsi verin.",
       "holdsSecrets": "Bəzi sətirlər sirr kimi görünür: əvvəlcə onları silin.",
       "chooseFirst": "Əvvəlcə bir depo seçin.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Model cavab vermədikdə",
       "intro": "Provayder bir müddət həddindən artıq yüklənmiş və ya əlçatmaz ola bilər. Onda Bragnan hər dəfə bir az daha çox gözləyərək yenidən cəhd edir və heç nə gəlməzsə, yerini başqa modelə verir. Şəxs bunu hər dəfə görür."
+    }
+  },
+  "licenses": {
+    "common": "Ən çox istifadə olunan",
+    "read": "Mətnini oxuyun",
+    "kinds": {
+      "permissive": "Az şərt",
+      "public_domain": "Heç bir şərt yoxdur",
+      "weak_copyleft": "Dəyişikliklər açıq qalır",
+      "copyleft": "Ondan hazırlanan hər şey açıq qalır",
+      "non_commercial": "Biznes üçün deyil",
+      "restricted": "Öz məhdudiyyətləri ilə"
+    },
+    "about": {
+      "permissive": "Adınız və lisenziyanın mətni onunla qaldıqca, hər kəs onu istifadə edə, dəyişdirə və sata bilər.",
+      "public_domain": "Hər kəs adınızı çəkmədən onunla istədiyini edə bilər.",
+      "weak_copyleft": "Hər kəs onu istifadə edə bilər, hətta qapalı bir şeydə belə, lakin ona edilən dəyişikliklər eyni lisenziya altında qalır.",
+      "copyleft": "Hər kəs onu istifadə edə və sata bilər, lakin ondan hazırladıqları eyni lisenziya altında qalır.",
+      "non_commercial": "Hər kəs onu istifadə edə bilər, lakin pul qazanmaq üçün deyil.",
+      "restricted": "Mətni onu kimin və ya necə istifadə edə biləcəyini məhdudlaşdırır: əvvəlcə oxuyun."
+    },
+    "of": {
+      "by": "Adınızı çəkən hər kəs onu istifadə edə və dəyişdirə bilər.",
+      "bySa": "Adınızı çəkən və hazırladığını eyni şəkildə paylaşan hər kəs onu istifadə edə və dəyişdirə bilər.",
+      "byNc": "Adınızı çəkən və ondan pul qazanmayan hər kəs onu istifadə edə və dəyişdirə bilər.",
+      "byNcSa": "Adınızı çəkən, pul qazanmayan və hazırladığını eyni şəkildə paylaşan hər kəs onu istifadə edə və dəyişdirə bilər.",
+      "byNd": "Adınızı çəkən və heç nəyi dəyişməyən hər kəs onu paylaşa bilər.",
+      "zero": "Hər kəs adınızı çəkmədən onunla istədiyini edə bilər.",
+      "mit": "Kod üçün yaxşıdır: qısa və icazəli, adınız qorunur.",
+      "apache": "Kod üçün yaxşıdır: icazəli, adınız qorunur, patent bəndi ilə.",
+      "bsd2": "Kod üçün yaxşıdır: MIT qədər icazəli, adınız qorunur.",
+      "bsd3": "Kod üçün yaxşıdır: BSD 2-Clause kimi, üstəlik heç kim adınızı özünü tanıtmaq üçün istifadə edə bilməz.",
+      "isc": "Kod üçün yaxşıdır: icazəli olanların ən qısası, adınız qorunur.",
+      "mpl": "Kod üçün: qapalı proqrama daxil ola bilər, lakin fayllarına edilən dəyişikliklər açıq qalır.",
+      "lgpl": "Kod kitabxanaları üçün: qapalı proqram onu istifadə edə bilər, lakin kitabxanaya edilən dəyişikliklər açıq qalır.",
+      "gpl": "Kod üçün: ondan hazırlanan və başqalarına verilən hər şey açıq olmalıdır, eyni lisenziya altında.",
+      "agpl": "Kod üçün: GPL kimi, həmçinin yalnız vebsayt vasitəsilə istifadə edənlərə də aiddir.",
+      "eupl": "Kod üçün: Avropa İttifaqı tərəfindən yazılmış, bütün dillərində etibarlıdır; ondan hazırlanan hər şey açıq qalır.",
+      "unlicense": "Kod üçün: hər kəs adınızı çəkmədən onunla istədiyini edə bilər."
     }
   }
 }

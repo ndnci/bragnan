@@ -16,6 +16,7 @@
   "dependencies": {
     "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
+    "@bragnan/reference": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@formatjs/intl-datetimeformat": "8.2.3",
     "@formatjs/intl-numberformat": "10.2.1",

@@ -23,7 +23,12 @@
     "nothingChanged": "Todavía no ha cambiado nada.",
     "noMatch": "Ningún resultado.",
     "searchList": "Buscar en la lista",
-    "useTyped": "Usar «{text}»"
+    "useTyped": "Usar «{text}»",
+    "regionHelp": "Las regiones de Amazon S3. Con otro servicio, escribe la que te proporcione.",
+    "currencies": {
+      "common": "Más usadas",
+      "others": "Todas las demás"
+    }
   },
   "presence": {
     "greeting": "¿Qué tienes en mente?",
@@ -594,7 +599,7 @@
       "intro": "Límites en dinero y/o tokens. Un límite estricto detiene a Bragnan; uno flexible solo te avisa.",
       "currency": "Moneda",
       "saveCurrency": "Cambiar moneda",
-      "currencyHelp": "Código ISO (EUR, USD…). Los precios y límites no se convierten: vuelve a introducirlos en la nueva moneda.",
+      "currencyHelp": "La moneda de cada precio y límite. Los precios y límites no se convierten: vuelve a introducirlos en la nueva moneda.",
       "none": "Aún no hay límites de gasto.",
       "label": "{scope} · {period}",
       "scope": {
@@ -630,7 +635,7 @@
       "create": "Añadir límite",
       "limitHelp": "Indica un importe, un número de tokens o ambos. Los periodos siguen la hora UTC. Los modelos sin precio conocido solo cuentan para los límites de tokens.",
       "byAdminInfo": "Un administrador ha fijado este límite: solo un administrador puede cambiarlo.",
-      "currencyNeeds": "Escribe primero otra moneda: tres letras, como EUR o USD.",
+      "currencyNeeds": "Elige primero otra moneda.",
       "needsAmount": "Introduce un importe, un número de tokens o ambos.",
       "everyoneIntro": "Los límites de toda la instancia o de un espacio, y los que cada persona se ha puesto. Un límite estricto detiene a Bragnan; uno flexible solo avisa.",
       "someone": "Otra persona"
@@ -1106,6 +1111,13 @@
           }
         }
       }
+    },
+    "modelList": {
+      "fit": "Hecho para esto",
+      "others": "Otros modelos de este proveedor",
+      "pick": "Elige un modelo",
+      "providerFirst": "Elige primero un proveedor",
+      "none": "Este proveedor no proporciona una lista de sus modelos: escribe el nombre del que quieras."
     }
   },
   "guide": {
@@ -1224,7 +1236,7 @@
       "invalid_card_number": "No es un número de tarjeta válido.",
       "invalid_expiry": "Escribe la caducidad como MM/AA.",
       "invalid_cvc": "El código de seguridad tiene 3 o 4 cifras.",
-      "invalid_country": "Escribe el país con dos letras, como ES.",
+      "invalid_country": "Elige un país de la lista.",
       "auth_failed": "El servidor rechazó este usuario y esta contraseña.",
       "unreachable": "El servidor no respondió en esta dirección.",
       "tls": "No se pudo establecer una conexión segura.",
@@ -1358,7 +1370,9 @@
       "skill_not_publishable": "Esta skill no se puede publicar tal como está: revisa su título, su versión y su licencia.",
       "skill_incompatible": "Esta versión de Bragnan no puede usar esta skill.",
       "skill_blocked": "Tus administradores bloquearon esta skill.",
-      "not_an_app": "Este paquete es una skill, no una aplicación. Las skills se instalan desde la pantalla de Skills."
+      "not_an_app": "Este paquete es una skill, no una aplicación. Las skills se instalan desde la pantalla de Skills.",
+      "invalid_license": "Elige una licencia de la lista.",
+      "invalid_currency": "Elige una moneda de la lista."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2769,7 +2783,17 @@
         "undone": "El archivo volvió a donde estaba."
       },
       "runNeeds": "Activa primero esta regla.",
-      "checkNeeds": "Elige primero la carpeta donde poner los archivos."
+      "checkNeeds": "Elige primero la carpeta donde poner los archivos.",
+      "extensionGroups": {
+        "documents": "Documentos",
+        "tables": "Hojas de cálculo",
+        "slides": "Presentaciones",
+        "images": "Imágenes",
+        "audio": "Audio",
+        "video": "Vídeo",
+        "archives": "Archivos",
+        "data": "Datos"
+      }
     },
     "readOnly": "Puedes abrir este archivo pero no cambiarlo: está en un espacio donde solo puedes leer.",
     "trashIsEmpty": "No hay nada en la papelera.",
@@ -3073,7 +3097,6 @@
       "dropCode": "Quitar el código de un solo uso",
       "save": "Guardar",
       "expiryPlaceholder": "MM/AA",
-      "countryHelp": "Dos letras, como ES o US.",
       "cardHelp": "El asistente nunca ve esta tarjeta: rellena un pago con ella y solo paga cuando tú lo apruebas o una regla de compra lo permite. Una tarjeta virtual con límite de gasto, que ofrecen muchos bancos, es la opción más segura.",
       "codeDropping": "Desmarca la eliminación del código de un solo uso para introducir otro."
     },
@@ -4465,12 +4488,6 @@
         "notes": "Notas para los revisores",
         "notesHint": "Opcional: para qué sirve, cómo se usa."
       },
-      "licenses": {
-        "by": "Cualquiera puede usarla y modificarla, si te nombra.",
-        "zero": "Cualquiera puede hacer cualquier cosa con ella, sin nombrarte.",
-        "mit": "Para skills con scripts: corta y permisiva, tu nombre se conserva.",
-        "apache": "Para skills con scripts: permisiva, con una cláusula de patentes."
-      },
       "read": "He leído toda la skill: no contiene secretos ni nada privado, y quiero publicarla.",
       "needsFields": "Dale un título, un autor, una versión y al menos una categoría.",
       "needsRead": "Marca la casilla de arriba para indicar que la has leído primero.",
@@ -5468,7 +5485,8 @@
       "receivingInfo": "El servidor está descargando este modelo. Puedes salir de esta página."
     },
     "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta.",
-    "manageModels": "Modelos de voz de este servidor"
+    "manageModels": "Modelos de voz de este servidor",
+    "voicesNone": "Este proveedor no proporciona una lista de sus voces: escribe el nombre de la que quieras."
   },
   "drafts": {
     "untitled": "App sin título",
@@ -5530,7 +5548,9 @@
     },
     "needsReviewed": "Marca primero la casilla de arriba para indicar que la has revisado.",
     "publishSent": "{name} se envió a los revisores del catálogo.",
-    "modalTitle": "Una app que Bragnan escribió para ti"
+    "modalTitle": "Una app que Bragnan escribió para ti",
+    "license": "Licencia",
+    "licenseHint": "Lo que otros pueden hacer con ello."
   },
   "demo": {
     "badge": "Demo",
@@ -6950,7 +6970,7 @@
       "repositoryPlaceholder": "Elige un repositorio",
       "noRepository": "Ningún repositorio en el que puedas hacer push. Añade uno en GitHub (Mi Bragnan, GitHub).",
       "branch": "Rama",
-      "branchHelp": "Vacío: la rama predeterminada. Una rama nueva parte de ella.",
+      "branchHelp": "Vacío: la rama por defecto. Escribe el nombre de una nueva rama para crearla a partir de ahí.",
       "emptyRepository": "Bragnan no tiene derecho a crear repositorios: crea uno vacío en GitHub y da acceso a la app.",
       "holdsSecrets": "Algunas líneas parecen secretos: quítalas primero.",
       "chooseFirst": "Elige primero un repositorio.",
@@ -7638,6 +7658,45 @@
     "models": {
       "title": "Cuando un modelo no responde",
       "intro": "Un proveedor puede estar saturado o inaccesible por un momento. Bragnan lo intenta de nuevo, esperando un poco más cada vez, y deja que otro modelo lo releve si no llega nada. La persona lo ve cada vez."
+    }
+  },
+  "licenses": {
+    "common": "Más usadas",
+    "read": "Leer su texto",
+    "kinds": {
+      "permissive": "Pocas condiciones",
+      "public_domain": "Sin condiciones",
+      "weak_copyleft": "Los cambios permanecen abiertos",
+      "copyleft": "Todo lo que se haga a partir de ello permanece abierto",
+      "non_commercial": "No para uso comercial",
+      "restricted": "Con sus propias limitaciones"
+    },
+    "about": {
+      "permissive": "Cualquiera puede usarlo, modificarlo y venderlo, siempre que tu nombre y su texto permanezcan con él.",
+      "public_domain": "Cualquiera puede hacer cualquier cosa con ello, sin necesidad de nombrarte.",
+      "weak_copyleft": "Cualquiera puede usarlo, incluso en algo cerrado, pero los cambios realizados permanecen bajo la misma licencia.",
+      "copyleft": "Cualquiera puede usarlo y venderlo, pero lo que hagan a partir de ello permanece bajo la misma licencia.",
+      "non_commercial": "Cualquiera puede usarlo, pero no para obtener beneficios económicos.",
+      "restricted": "Su texto limita quién puede usarlo o cómo: léelo primero."
+    },
+    "of": {
+      "by": "Cualquiera puede usarlo y modificarlo, si te nombra.",
+      "bySa": "Cualquiera puede usarlo y modificarlo, si te nombra y comparte lo que haga de la misma manera.",
+      "byNc": "Cualquiera puede usarlo y modificarlo, si te nombra y no obtiene beneficios económicos de ello.",
+      "byNcSa": "Cualquiera puede usarlo y modificarlo sin obtener beneficios económicos, si te nombra y comparte lo que haga de la misma manera.",
+      "byNd": "Cualquiera puede compartirlo, si te nombra y no modifica nada.",
+      "zero": "Cualquiera puede hacer cualquier cosa con ello, sin nombrarte.",
+      "mit": "Buena para código: corta y permisiva, se conserva tu nombre.",
+      "apache": "Buena para código: permisiva, se conserva tu nombre, con una cláusula de patentes.",
+      "bsd2": "Buena para código: tan permisiva como MIT, se conserva tu nombre.",
+      "bsd3": "Buena para código: como BSD 2-Clause, y nadie puede usar tu nombre para promocionar el suyo.",
+      "isc": "Buena para código: la más corta de las permisivas, se conserva tu nombre.",
+      "mpl": "Para código: puede integrarse en software cerrado, pero los cambios en sus archivos permanecen abiertos.",
+      "lgpl": "Para bibliotecas de código: el software cerrado puede usarla, pero los cambios en la biblioteca permanecen abiertos.",
+      "gpl": "Para el código: todo lo que se haga a partir de él y se entregue a otros debe ser abierto, bajo la misma licencia.",
+      "agpl": "Para el código: como la GPL, y también se aplica a quienes solo lo usan a través de un sitio web.",
+      "eupl": "Para el código: escrito por la Unión Europea, válido en todos sus idiomas; lo que se haga a partir de él permanece abierto.",
+      "unlicense": "Para el código: cualquiera puede hacer cualquier cosa con él, sin necesidad de nombrarte."
     }
   }
 }
