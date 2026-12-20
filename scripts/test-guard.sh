@@ -61,7 +61,7 @@ for scope in 0 1; do
   out="$(guard run -- bash -c 'echo "$CARGO_BUILD_JOBS $VITEST_MAX_WORKERS $BRAGNAN_GUARD_MEMORY_MB"' 2>/dev/null)"
   cores="$(nproc)"
   jobs=$((cores / 2 < 1 ? 1 : cores / 2))
-  [ "$jobs" -le 7 ] || jobs=7
+  [ "$jobs" -le 5 ] || jobs=5
   expect "compilers and test runners are told how many jobs fit" "$jobs $jobs 15808" "$out"
   if [ "$cores" -gt 1 ] && command -v taskset >/dev/null; then
     expect "half of the processors stay free" $((cores / 2)) "$(guard run -- nproc 2>/dev/null)"
@@ -82,6 +82,29 @@ for scope in 0 1; do
   says "and the reason is given" "the computer had only 0.5 GiB of memory left" "$tmp/said"
   sleep 0.3
   if kill -0 "$(cat "$tmp/child")" 2>/dev/null; then bad "its children are stopped too"; else ok "its children are stopped too"; fi
+  wait
+
+  # Everything waits for memory: a danger when little is left, the command's own limit otherwise.
+  waiting='some avg10=60.00 avg60=0.00\nfull avg10=50.00 avg60=0.00\n'
+  computer "$tmp/waiting" 32 6000
+  # shellcheck disable=SC2059 # the text is ours
+  printf "$waiting" >"$tmp/waiting/pressure/memory"
+  computer "$tmp/held" 32 24000
+  # shellcheck disable=SC2059
+  printf "$waiting" >"$tmp/held/pressure/memory"
+  expect "a command held at its own limit does not pass for a computer in trouble" finished \
+    "$(BRAGNAN_GUARD_PROC="$tmp/held" guard run -- bash -c 'sleep 1; echo finished' 2>/dev/null)"
+  computer "$tmp/held" 32 24000
+  rm -f "$tmp/begun"
+  (
+    later "$tmp/begun"
+    cp "$tmp/waiting/pressure/memory" "$tmp/held/pressure/memory"
+    cp "$tmp/waiting/meminfo" "$tmp/held/meminfo.new"
+    mv "$tmp/held/meminfo.new" "$tmp/held/meminfo"
+  ) &
+  BRAGNAN_GUARD_PROC="$tmp/held" guard run -- bash -c 'touch "$1"; sleep 60' _ "$tmp/begun" 2>"$tmp/said"
+  expect "it is stopped when the rest of the computer waits too" 75 $?
+  says "and the reason is given" "the whole computer was waiting for memory" "$tmp/said"
   wait
   if [ "$scope" = 1 ]; then
     BRAGNAN_GUARD_MEMORY_MB=100 guard run --name greedy -- bash -c 'head -c 300m /dev/zero | tail >/dev/null' 2>"$tmp/said"

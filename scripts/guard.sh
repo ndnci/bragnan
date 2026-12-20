@@ -77,11 +77,11 @@ measure() {
   fi
   if [ "$TOTAL_MB" -gt 0 ] && [ -n "${BRAGNAN_GUARD_MEMORY_MB:-}" ]; then MEMORY_MB="$BRAGNAN_GUARD_MEMORY_MB"; fi
   CPUS="${BRAGNAN_GUARD_CPUS:-$(clamp $((CORES / 2)) 1 "$CORES")}"
-  # About 2 GiB for a compiler at work on a large crate, or for a test worker.
+  # About 3 GiB for a compiler at work on a large crate and the linking of its tests.
   if [ -n "${BRAGNAN_GUARD_JOBS:-}" ]; then
     JOBS="$BRAGNAN_GUARD_JOBS"
   elif [ "$TOTAL_MB" -gt 0 ]; then
-    JOBS="$(clamp $((MEMORY_MB / 2048)) 1 "$CPUS")"
+    JOBS="$(clamp $((MEMORY_MB / 3072)) 1 "$CPUS")"
   else
     JOBS="$CPUS"
   fi
@@ -175,7 +175,9 @@ watch() { # pid, scope unit or "", folder for notes
       why="the computer had only $(gib "$available") of memory left"
       # No time to look again when it is nearly all gone.
       [ "$available" -ge $((FLOOR_MB / 2)) ] || bad="$BREACHES"
-    elif [ "$(stalled "$PROC/pressure/memory")" -ge 20 ]; then
+    # This figure counts a command held at its own limit too: alone, it says nothing about the rest
+    # of the computer.
+    elif [ "${available:-0}" -lt "$KEEP_MB" ] && [ "$(stalled "$PROC/pressure/memory")" -ge 20 ]; then
       why="the whole computer was waiting for memory"
     elif [ -n "$group" ] && [ "$(stalled "$group/memory.pressure")" -ge 40 ]; then
       why="the command was stuck at its own memory limit ($(gib "$MEMORY_MB"))"
