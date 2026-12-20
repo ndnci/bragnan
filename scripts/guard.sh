@@ -109,9 +109,15 @@ last_processors() { # how many
   )
 }
 
+# Sets OOM_POLICY on the way: a process over the limit is stopped, and the others go on to say what
+# happened. Before systemd 253, a scope has no such choice.
+OOM_POLICY=()
 can_scope() {
-  [ "${BRAGNAN_GUARD_SCOPE:-1}" = 1 ] && command -v systemd-run >/dev/null 2>&1 \
-    && systemd-run --user --scope --quiet --collect -p MemoryMax=64M true >/dev/null 2>&1
+  [ "${BRAGNAN_GUARD_SCOPE:-1}" = 1 ] && command -v systemd-run >/dev/null 2>&1 || return 1
+  OOM_POLICY=(-p OOMPolicy=continue)
+  systemd-run --user --scope --quiet --collect -p MemoryMax=64M "${OOM_POLICY[@]}" true >/dev/null 2>&1 && return 0
+  OOM_POLICY=()
+  systemd-run --user --scope --quiet --collect -p MemoryMax=64M true >/dev/null 2>&1
 }
 
 # ---- The command and everything it started -------------------------------------------------------
@@ -301,7 +307,7 @@ run() {
   # not hold everybody else back.
   if [ -n "$unit" ]; then
     systemd-run --user --scope --quiet --collect --unit "$unit" \
-      -p MemoryMax="${MEMORY_MB}M" -p MemorySwapMax=0 -p CPUWeight=20 -p TimeoutStopSec=15 \
+      -p MemoryMax="${MEMORY_MB}M" -p MemorySwapMax=0 -p CPUWeight=20 -p TimeoutStopSec=15 "${OOM_POLICY[@]}" \
       -- "${prefix[@]}" "$SELF" inside "$NOTES" "$@" <&0 9>&- &
   else
     "${prefix[@]}" "$@" <&0 9>&- &
@@ -326,8 +332,9 @@ run() {
   kill "$watcher" 2>/dev/null
   # Whatever the command left running ends with it.
   if [ -n "$unit" ] && systemctl --user is-active --quiet "$unit" 2>/dev/null; then stop_all "$child" "$unit"; fi
-  if [ "$status" -ne 0 ] && [ -s "$NOTES/killed" ]; then
-    say "$name went over its $(gib "$MEMORY_MB"), so Linux stopped $(cat "$NOTES/killed") of its processes: that is why it failed. Give it fewer jobs (BRAGNAN_GUARD_JOBS=2) or run a smaller part."
+  # 137 without a note: Linux stopped the whole group, the process that takes the notes included.
+  if [ "$status" -ne 0 ] && { [ -s "$NOTES/killed" ] || { [ -n "$unit" ] && [ "$status" = 137 ]; }; }; then
+    say "$name went over its $(gib "$MEMORY_MB"), so Linux stopped $(cat "$NOTES/killed" 2>/dev/null || echo all) of its processes: that is why it failed. Give it fewer jobs (BRAGNAN_GUARD_JOBS=2) or run a smaller part."
   fi
   exit "$status"
 }
