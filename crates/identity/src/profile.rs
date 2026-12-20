@@ -7,6 +7,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::avatar::Avatar;
+use crate::preferences::{Preferences, PreferencesUpdate};
 use crate::validate;
 use crate::workspace::{Icon, PERSONAL_NAME};
 
@@ -30,6 +31,8 @@ pub struct UserProfile {
     /// `false` for an account made by the sign-in provider that has not chosen a password yet.
     pub has_password: bool,
     pub onboarding_done: bool,
+    #[sqlx(json)]
+    pub preferences: Preferences,
     #[serde(skip)]
     pub avatar_drawn: Option<String>,
     #[serde(skip)]
@@ -80,7 +83,7 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
         "SELECT id, email::text AS email, display_name, locale, theme, timezone, is_instance_admin,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
                 password_hash IS NOT NULL AS has_password,
-                onboarding_done_at IS NOT NULL AS onboarding_done, avatar_drawn,
+                onboarding_done_at IS NOT NULL AS onboarding_done, preferences, avatar_drawn,
                 (SELECT p.updated_at FROM user_pictures p WHERE p.user_id = users.id) AS picture_at
          FROM users WHERE id = app_user()",
     )
@@ -118,6 +121,7 @@ pub struct ProfileUpdate {
     pub theme: Option<String>,
     pub timezone: Option<String>,
     pub onboarding_done: Option<bool>,
+    pub preferences: Option<PreferencesUpdate>,
 }
 
 pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
@@ -136,6 +140,7 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
                 theme = coalesce($3, theme), timezone = coalesce($4, timezone),
                 onboarding_done_at = CASE WHEN $5::bool IS NULL THEN onboarding_done_at
                                           WHEN $5 THEN coalesce(onboarding_done_at, now()) ELSE NULL END,
+                preferences = preferences || coalesce($6, '{}'::jsonb),
                 updated_at = now()
          WHERE id = app_user()",
     )
@@ -144,6 +149,7 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     .bind(theme)
     .bind(timezone)
     .bind(u.onboarding_done)
+    .bind(u.preferences.map(sqlx::types::Json))
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;

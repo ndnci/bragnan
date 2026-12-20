@@ -242,9 +242,10 @@ impl WhatsApp {
 /// The text with the subject's name on its first line, in bold (`*name*`, WhatsApp's own
 /// formatting; asterisks in the name are dropped so it stays one bold run).
 pub fn with_heading(out: &Outgoing) -> String {
+    let text = out.rich().whatsapp();
     match &out.heading {
-        Some(h) => format!("*{}*\n{}", h.replace('*', ""), out.text),
-        None => out.text.clone(),
+        Some(h) => format!("*{}*\n{}", h.replace('*', ""), text),
+        None => text,
     }
 }
 

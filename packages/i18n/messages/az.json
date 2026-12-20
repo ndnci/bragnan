@@ -1573,6 +1573,20 @@
     "goOn": "Davam et",
     "goOnLabel": "Davam etmə yolları"
   },
+  "answer": {
+    "title": "Cavab",
+    "steps": "Bu sorğunun addımları",
+    "showSteps": "Addımları göstərin",
+    "hideSteps": "Addımları gizlədin",
+    "fullScreen": "Tam ekran",
+    "smaller": "Tam ekrandan çıxın",
+    "code": "Kod",
+    "copyCode": "Kodu kopyalayın",
+    "copied": "Kopyalandı",
+    "table": "Cədvəl",
+    "ticked": "Tamamlandı",
+    "notTicked": "Tamamlanmadı"
+  },
   "memory": {
     "tabs": {
       "memories": "Xatirələr",

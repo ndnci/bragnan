@@ -23,8 +23,13 @@ trap 'rm -f "$DATA"' EXIT
 
 (cd apps/web && BRAGNAN_DEMO_BUILD=1 BRAGNAN_DEMO_BASE_PATH=/demo NEXT_TELEMETRY_DISABLED=1 pnpm exec next build)
 
+# Playwright counts the processors of the computer, not those the guard leaves to the container: half
+# of these, as it does by itself, or pages drawn too slowly fail on time.
+workers=()
+[ -z "${BRAGNAN_GUARD_CPUS:-}" ] || workers=("--workers=$((BRAGNAN_GUARD_CPUS > 3 ? BRAGNAN_GUARD_CPUS / 2 : 1))")
+
 # shellcheck disable=SC2046 # several flags
 docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
-  node node_modules/@playwright/test/cli.js test --config playwright.demo.config.ts "$@"
+  node node_modules/@playwright/test/cli.js test --config playwright.demo.config.ts "${workers[@]}" "$@"

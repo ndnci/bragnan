@@ -40467,6 +40467,19 @@
           }
         }
       },
+      "Preferences": {
+        "type": "object",
+        "description": "How the person likes the app to show things, on every device.",
+        "required": [
+          "steps_open"
+        ],
+        "properties": {
+          "steps_open": {
+            "type": "boolean",
+            "description": "The steps of a finished request are shown at the top of its answer."
+          }
+        }
+      },
       "PriceDto": {
         "type": "object",
         "required": [
@@ -45349,6 +45362,16 @@
               "null"
             ]
           },
+          "preferences": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UpdatePreferencesRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "theme": {
             "type": [
               "string",
@@ -45372,6 +45395,18 @@
           "role": {
             "type": "string",
             "description": "`owner`, `admin`, `member` or `viewer`."
+          }
+        }
+      },
+      "UpdatePreferencesRequest": {
+        "type": "object",
+        "description": "The choices to change; those left out stay as they are.",
+        "properties": {
+          "steps_open": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         }
       },
@@ -45708,6 +45743,7 @@
           "mfa_enabled",
           "has_password",
           "onboarding_done",
+          "preferences",
           "avatar"
         ],
         "properties": {
@@ -45739,6 +45775,9 @@
           },
           "onboarding_done": {
             "type": "boolean"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences"
           },
           "theme": {
             "type": "string"

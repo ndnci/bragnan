@@ -61,6 +61,7 @@ export function Button({
   kind = "primary",
   busy,
   disabled,
+  expanded,
   accessibilityLabel,
 }: {
   label: string;
@@ -68,6 +69,8 @@ export function Button({
   kind?: "primary" | "plain" | "danger";
   busy?: boolean;
   disabled?: boolean;
+  /** Whether what it shows or puts away is in sight. */
+  expanded?: boolean;
   accessibilityLabel?: string;
 }) {
   const t = useTheme();
@@ -78,7 +81,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!off, busy: !!busy }}
+      accessibilityState={{ disabled: !!off, busy: !!busy, expanded }}
       disabled={off}
       onPress={onPress}
       style={({ pressed }) => [

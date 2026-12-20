@@ -1573,6 +1573,20 @@
     "goOn": "Jatka",
     "goOnLabel": "Tapoja jatkaa"
   },
+  "answer": {
+    "title": "Vastaus",
+    "steps": "Tämän pyynnön vaiheet",
+    "showSteps": "Näytä vaiheet",
+    "hideSteps": "Piilota vaiheet",
+    "fullScreen": "Koko näyttö",
+    "smaller": "Poistu koko näytöstä",
+    "code": "Koodi",
+    "copyCode": "Kopioi koodi",
+    "copied": "Kopioitu",
+    "table": "Taulukko",
+    "ticked": "Tehty",
+    "notTicked": "Ei tehty"
+  },
   "memory": {
     "tabs": {
       "memories": "Muistot",

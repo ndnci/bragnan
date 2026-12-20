@@ -1573,6 +1573,20 @@
     "goOn": "继续",
     "goOnLabel": "继续的方式"
   },
+  "answer": {
+    "title": "答案",
+    "steps": "此请求的步骤",
+    "showSteps": "显示步骤",
+    "hideSteps": "隐藏步骤",
+    "fullScreen": "全屏",
+    "smaller": "退出全屏",
+    "code": "代码",
+    "copyCode": "复制代码",
+    "copied": "已复制",
+    "table": "表格",
+    "ticked": "已完成",
+    "notTicked": "未完成"
+  },
   "memory": {
     "tabs": {
       "memories": "记忆",

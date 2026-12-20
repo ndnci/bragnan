@@ -3,6 +3,7 @@
 use axum::{Json, extract::State, http::StatusCode};
 use bragnan_agent::policy;
 use bragnan_core::{Error, ErrorKind};
+use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -37,7 +38,16 @@ pub struct UserDto {
     /// the changes that ask for the password need one first (`PUT /me/password`).
     pub has_password: bool,
     pub onboarding_done: bool,
+    pub preferences: PreferencesDto,
     pub avatar: AvatarDto,
+}
+
+/// How the person likes the app to show things, on every device.
+#[derive(Serialize, ToSchema)]
+#[schema(as = Preferences)]
+pub struct PreferencesDto {
+    /// The steps of a finished request are shown at the top of its answer.
+    pub steps_open: bool,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -108,6 +118,9 @@ impl From<Me> for MeDto {
                 mfa_enabled: m.user.mfa_enabled,
                 has_password: m.user.has_password,
                 onboarding_done: m.user.onboarding_done,
+                preferences: PreferencesDto {
+                    steps_open: m.user.preferences.steps_open,
+                },
                 avatar,
             },
             agent: m.agent.map(|a| AgentDto {
@@ -167,6 +180,13 @@ pub struct UpdateMeRequest {
     pub theme: Option<String>,
     pub timezone: Option<String>,
     pub onboarding_done: Option<bool>,
+    pub preferences: Option<UpdatePreferencesRequest>,
+}
+
+/// The choices to change; those left out stay as they are.
+#[derive(Deserialize, ToSchema, Default)]
+pub struct UpdatePreferencesRequest {
+    pub steps_open: Option<bool>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -185,6 +205,9 @@ pub async fn update_me(
             theme: req.theme,
             timezone: req.timezone,
             onboarding_done: req.onboarding_done,
+            preferences: req.preferences.map(|p| PreferencesUpdate {
+                steps_open: p.steps_open,
+            }),
         },
     )
     .await?;

@@ -20,14 +20,16 @@ import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
+import { AnswerCard } from "./answer/AnswerCard";
+import { Markdown } from "./Markdown";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
 /**
  * The request on screen (ADR-0082): the steps it goes through, what the sphere says of it, then
- * the answer as it streams, in the page itself rather than in a box. Plain text only (no HTML
- * injection); whitespace and line breaks kept. Everything else is in its details.
+ * the answer as it streams, in its card (ADR-0092), which takes the steps in once it is over.
+ * Markdown, never HTML. Everything else is in its details.
  */
 export function RunResult({
   runId,
@@ -133,6 +135,8 @@ export function RunResult({
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
   const showDetails = useUi((s) => s.showDetails);
+  const full = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.answer);
+  const showAnswer = useUi((s) => s.showAnswer);
   // Beside the sphere there is room on a wide screen; on a narrow one it is in the page, under it.
   const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false });
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
@@ -149,6 +153,7 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
+  const answered = text !== "" || scripts.length > 0 || view.created.length > 0;
   const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
@@ -163,18 +168,24 @@ export function RunResult({
           {question}
         </p>
         <Attached files={files} />
-        <div className="w-full shrink-0">
-          <RunSteps stages={stages} onOpen={() => showDetails(true)} />
-        </div>
-        {(text || scripts.length > 0 || view.created.length > 0) && (
-          <div aria-live="polite" aria-busy={!done} className="run-answer flex min-h-0 w-full flex-col gap-4">
+        {!(done && answered) && (
+          <div className="w-full shrink-0">
+            <RunSteps stages={stages} onOpen={() => showDetails(true)} />
+          </div>
+        )}
+        {answered && (
+          <AnswerCard
+            stages={stages}
+            done={done}
+            full={full}
+            onFull={showAnswer}
+            onDetails={() => showDetails(true)}
+            question={question}
+          >
             {text && (
-              <p
-                className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed [overflow-wrap:anywhere]"
-                data-testid="agent-reply"
-              >
-                {shownText}
-              </p>
+              <div data-testid="agent-reply">
+                <Markdown source={shownText} className="answer-text" />
+              </div>
             )}
             <Created media={view.created} />
             {/* A program the assistant wrote waits for the person's approval, under the reply that
@@ -183,7 +194,7 @@ export function RunResult({
               <ScriptReview key={id} automationId={id} inChat />
             ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
-          </div>
+          </AnswerCard>
         )}
       </section>
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}

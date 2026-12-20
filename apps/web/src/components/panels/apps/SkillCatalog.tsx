@@ -12,7 +12,7 @@ import {
   type CatalogSkill,
   type CatalogSkillPage,
 } from "@/lib/api";
-import { Markdown } from "@/lib/markdown";
+import { Markdown } from "@/components/Markdown";
 import { useScrollMemoryAround } from "@/lib/scrollMemory";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, WordBadge } from "../../Explain";
@@ -281,7 +281,7 @@ function Page({ page }: { page: CatalogSkillPage }) {
         <div className="pt-4">
           <Tabs.Panel value="about">
             <div className="flex flex-col gap-4">
-              <Markdown source={page.readme} />
+              <Markdown wrapped source={page.readme} />
               {page.homepage && (
                 <Anchor href={page.homepage} target="_blank" rel="noopener noreferrer" size="sm">
                   {ta("details.homepage")}

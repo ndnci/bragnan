@@ -13,6 +13,7 @@ pub mod oidc;
 pub mod pairing;
 pub mod passkeys;
 pub mod password;
+pub mod preferences;
 pub mod profile;
 pub mod session;
 pub mod validate;

@@ -1573,6 +1573,20 @@
     "goOn": "Fortsätt",
     "goOnLabel": "Sätt att fortsätta"
   },
+  "answer": {
+    "title": "Svar",
+    "steps": "Steg för denna begäran",
+    "showSteps": "Visa stegen",
+    "hideSteps": "Dölj stegen",
+    "fullScreen": "Fullskärm",
+    "smaller": "Lämna fullskärm",
+    "code": "Kod",
+    "copyCode": "Kopiera koden",
+    "copied": "Kopierad",
+    "table": "Tabell",
+    "ticked": "Klar",
+    "notTicked": "Inte klar"
+  },
   "memory": {
     "tabs": {
       "memories": "Minne",

@@ -39,6 +39,8 @@ export interface HomeRoute {
   request?: string;
   /** Its details are open: everything the agent did for it. */
   details?: true;
+  /** Its answer takes the whole window. */
+  answer?: true;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
 }
@@ -104,6 +106,7 @@ const ENTRIES: Entry[] = [
   { path: "/", read: () => HOME },
   { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
   { path: "/requests/{id}/details", read: ({ id }) => ({ panel: null, request: id, details: true }) },
+  { path: "/requests/{id}/answer", read: ({ id }) => ({ panel: null, request: id, answer: true }) },
   { path: "/inbox", read: () => ({ panel: null, inbox: true }) },
   { path: "/inbox/{id}", read: ({ id }) => ({ panel: null, inbox: id }) },
 
@@ -257,7 +260,9 @@ export function pathOf(route: Route): string {
   switch (route.panel) {
     case null:
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
-      return route.request ? join("requests", route.request, route.details && "details") : "/";
+      return route.request
+        ? join("requests", route.request, route.details ? "details" : route.answer && "answer")
+        : "/";
     case "activity":
       return join("activity", route.run);
     case "files":

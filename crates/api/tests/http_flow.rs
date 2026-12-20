@@ -155,6 +155,27 @@ async fn full_web_and_mobile_flow() {
     .await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(b["user"]["theme"], "dark");
+    assert_eq!(b["user"]["preferences"], json!({ "steps_open": false }));
+
+    // How answers are shown is kept with the account, and other changes leave it alone.
+    for (patch, open) in [
+        (json!({ "preferences": { "steps_open": true } }), true),
+        (json!({ "theme": "light" }), true),
+        (json!({ "preferences": {} }), true),
+        (json!({ "preferences": { "steps_open": false } }), false),
+    ] {
+        let (s, _, b) = call(
+            &app,
+            json_req("PATCH", "/api/v1/me", patch.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(patch.to_string()))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(s, StatusCode::OK, "{patch}");
+        assert_eq!(b["user"]["preferences"]["steps_open"], open, "{patch}");
+    }
 
     // Validation errors are structured.
     let bad = json!({"locale": "xx"});

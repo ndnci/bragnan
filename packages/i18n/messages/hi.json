@@ -1573,6 +1573,20 @@
     "goOn": "जारी रखें",
     "goOnLabel": "जारी रखने के तरीके"
   },
+  "answer": {
+    "title": "उत्तर",
+    "steps": "इस अनुरोध के चरण",
+    "showSteps": "चरण दिखाएँ",
+    "hideSteps": "चरण छिपाएँ",
+    "fullScreen": "पूर्ण स्क्रीन",
+    "smaller": "पूर्ण स्क्रीन से बाहर निकलें",
+    "code": "कोड",
+    "copyCode": "कोड कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "table": "तालिका",
+    "ticked": "पूर्ण",
+    "notTicked": "अपूर्ण"
+  },
   "memory": {
     "tabs": {
       "memories": "यादें",

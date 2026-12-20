@@ -1573,6 +1573,20 @@
     "goOn": "Continuer",
     "goOnLabel": "Façons de continuer"
   },
+  "answer": {
+    "title": "Réponse",
+    "steps": "Étapes de cette demande",
+    "showSteps": "Afficher les étapes",
+    "hideSteps": "Masquer les étapes",
+    "fullScreen": "Plein écran",
+    "smaller": "Quitter le plein écran",
+    "code": "Code",
+    "copyCode": "Copier le code",
+    "copied": "Copié",
+    "table": "Tableau",
+    "ticked": "Fait",
+    "notTicked": "Non fait"
+  },
   "memory": {
     "tabs": {
       "memories": "Souvenirs",

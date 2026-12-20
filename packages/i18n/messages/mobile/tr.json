@@ -56,7 +56,19 @@
     "listening": "Dinleniyor… göndermek için bırakın",
     "transcribing": "Sesiniz metne dönüştürülüyor…",
     "dictate": "Dikte etmek için klavyenizin mikrofonunu kullanın.",
-    "micDenied": "Asistanınızla konuşmak için mikrofona izin verin."
+    "micDenied": "Asistanınızla konuşmak için mikrofona izin verin.",
+    "codeOmitted": "(ekranda gösterilen kod)"
+  },
+  "answer": {
+    "title": "Cevap",
+    "showSteps": "Adımları gösterin",
+    "hideSteps": "Adımları gizleyin",
+    "code": "Kod",
+    "copyCode": "Kodu kopyalayın",
+    "copied": "Kopyalandı",
+    "table": "Tablo",
+    "ticked": "Yapıldı",
+    "notTicked": "Yapılmadı"
   },
   "approval": {
     "title": "İzin ver: {title}?",

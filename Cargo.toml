@@ -69,6 +69,7 @@ tower-http = { version = "0.7", features = ["trace", "cors", "request-id", "set-
 http = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "json", "http2", "charset", "multipart"] }
 url = "2.5"
+pulldown-cmark = { version = "0.13.6", default-features = false }
 futures-util = "0.3"
 bytes = "1"
 async-stream = "0.3"

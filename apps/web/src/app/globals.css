@@ -278,12 +278,144 @@ textarea {
   ) {
   transform: scaleX(-1);
 }
+.markdown li > p + p {
+  margin-top: 0.5em;
+}
+.markdown-task {
+  display: flex;
+  gap: 0.6em;
+  margin-inline-start: -1.4em;
+  list-style: none;
+}
+.markdown-box {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.3em;
+  border: 1.5px solid var(--muted);
+  border-radius: 4px;
+}
+.markdown-box[data-on] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.markdown-box[data-on]::after {
+  content: "";
+  display: block;
+  width: 0.3em;
+  height: 0.58em;
+  margin: 0.04em auto 0;
+  border: solid var(--surface);
+  border-width: 0 0.14em 0.14em 0;
+  transform: rotate(45deg);
+}
+/* A shadow on the side where there is more to scroll to: it stays, and the cover over it leaves with
+   the table (`local`). */
+.markdown-table {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface) 55%, transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 55%, transparent) right / 36px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 30%, transparent), transparent) left / 14px
+      100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--accent) 30%, transparent), transparent) right / 14px
+      100% no-repeat scroll;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.markdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown-table :is(th, td) {
+  min-width: 6em;
+  padding: 0.5em 0.85em;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px) {
+  .markdown-table :is(th, td) {
+    min-width: 4em;
+    padding-inline: 0.6em;
+  }
+}
+.markdown-table th {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  font-weight: 600;
+}
+.markdown-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.markdown-math {
+  display: block;
+  overflow-x: auto;
+  text-align: center;
+}
+.markdown-picture {
+  display: block;
+  max-width: 100%;
+  max-height: min(520px, 60vh);
+  margin-block: 0.5em;
+  border-radius: 14px;
+}
+.markdown-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+}
+.markdown-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+[dir="rtl"] .markdown-code-head {
+  padding: 4px 14px 4px 6px;
+}
 .markdown pre {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  margin: 0;
   padding: 0.75em 1em;
+  overflow-wrap: normal;
+}
+/* The colours of code, from the inks of the theme: each is readable on both surfaces. */
+.markdown [data-scope="comment"],
+.markdown [data-scope="quote"],
+.markdown [data-scope="meta"] {
+  color: var(--muted);
+}
+.markdown
+  :is(
+    [data-scope="keyword"],
+    [data-scope="built_in"],
+    [data-scope="selector-tag"],
+    [data-scope="name"],
+    [data-scope="section"]
+  ) {
+  color: var(--accent);
+}
+.markdown :is([data-scope="string"], [data-scope="regexp"], [data-scope="addition"], [data-scope="symbol"]) {
+  color: var(--ok);
+}
+.markdown
+  :is(
+    [data-scope="number"],
+    [data-scope="literal"],
+    [data-scope="type"],
+    [data-scope="attr"],
+    [data-scope="attribute"],
+    [data-scope="variable"],
+    [data-scope="title"]
+  ) {
+  color: var(--warn);
+}
+.markdown [data-scope="deletion"] {
+  color: var(--danger);
 }
 .markdown pre code {
   background: none;
@@ -534,11 +666,72 @@ textarea {
     transform: translateY(6px) scale(0.97);
   }
 }
-/* A long answer scrolls in the page, and fades where it goes on. */
+/* The answer of a request (components/answer/AnswerCard.tsx), in the page or over it. */
+.answer-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.answer-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 4px 18px;
+}
+[dir="rtl"] .answer-head {
+  padding: 8px 18px 4px 8px;
+}
+.answer-steps {
+  flex-shrink: 0;
+  margin: 0 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+/* The marks of the steps are cut out of what is behind them. */
+.answer-steps .run-step-mark,
+.answer-page .run-step-mark {
+  border-color: var(--surface);
+}
+.answer-text {
+  font-size: 15px;
+  line-height: 1.65;
+}
+/* A long answer scrolls in its card, and fades where it goes on. */
 .run-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
   overflow-y: auto;
-  padding: 2px 4px 14px;
-  mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+  padding: 2px 18px 18px;
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+}
+.answer-full .mantine-Modal-body {
+  height: 100%;
+  padding: 0;
+}
+.answer-page {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  height: 100dvh;
+  margin-inline: auto;
+  padding: 12px 12px 0;
+}
+.answer-page .run-steps {
+  width: 100%;
+}
+.answer-page .run-answer {
+  flex: 1;
+  padding-bottom: 40px;
+}
+.answer-page .answer-text {
+  font-size: 16px;
 }
 /* With little room the steps scroll away with it: all the room left is for reading. */
 @media (max-width: 899px), (max-height: 700px) {

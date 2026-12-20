@@ -56,7 +56,19 @@
     "listening": "듣는 중… 놓으면 전송",
     "transcribing": "음성을 텍스트로 변환 중…",
     "dictate": "키보드의 마이크를 사용하여 받아쓰기하세요.",
-    "micDenied": "어시스턴트와 대화하려면 마이크를 허용하세요."
+    "micDenied": "어시스턴트와 대화하려면 마이크를 허용하세요.",
+    "codeOmitted": "(화면에 표시된 코드)"
+  },
+  "answer": {
+    "title": "답변",
+    "showSteps": "단계 보기",
+    "hideSteps": "단계 숨기기",
+    "code": "코드",
+    "copyCode": "코드 복사",
+    "copied": "복사됨",
+    "table": "표",
+    "ticked": "완료",
+    "notTicked": "미완료"
   },
   "approval": {
     "title": "{title}을(를) 허용하시겠습니까?",

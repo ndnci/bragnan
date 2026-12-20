@@ -1,0 +1,45 @@
+"use client";
+
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { unwrap, type Schemas } from "@bragnan/sdk";
+import { useNotify } from "@/components/panels/ui";
+import { api, keys, useMe } from "./api";
+
+type Me = Schemas["MeDto"];
+type Preferences = Me["user"]["preferences"];
+
+/**
+ * A choice of how things are shown, kept with the account (ADR-0092): it changes at once here, then
+ * on every other device. Goes back, and says why, when the server refuses it.
+ */
+function usePreference<K extends keyof Preferences>(
+  name: K,
+  otherwise: Preferences[K],
+): [Preferences[K], (value: Preferences[K]) => void] {
+  const qc = useQueryClient();
+  const notify = useNotify();
+  const value = useMe().data?.user.preferences?.[name] ?? otherwise;
+  const save = useMutation({
+    mutationFn: (value: Preferences[K]) =>
+      unwrap(api.PATCH("/api/v1/me", { body: { preferences: { [name]: value } } })),
+    onMutate: async (value) => {
+      await qc.cancelQueries({ queryKey: keys.me });
+      const before = qc.getQueryData<Me>(keys.me);
+      if (before)
+        qc.setQueryData<Me>(keys.me, {
+          ...before,
+          user: { ...before.user, preferences: { ...before.user.preferences, [name]: value } },
+        });
+      return { before };
+    },
+    onSuccess: (me) => qc.setQueryData(keys.me, me),
+    onError: (error, _, context) => {
+      if (context?.before) qc.setQueryData(keys.me, context.before);
+      notify.error(error);
+    },
+  });
+  return [value, save.mutate];
+}
+
+/** Whether the steps of a finished request show at the top of its answer. */
+export const useStepsOpen = () => usePreference("steps_open", false);

@@ -1573,6 +1573,20 @@
     "goOn": "متابعة",
     "goOnLabel": "طرق المتابعة"
   },
+  "answer": {
+    "title": "إجابة",
+    "steps": "خطوات هذا الطلب",
+    "showSteps": "عرض الخطوات",
+    "hideSteps": "إخفاء الخطوات",
+    "fullScreen": "ملء الشاشة",
+    "smaller": "إنهاء ملء الشاشة",
+    "code": "الرمز",
+    "copyCode": "نسخ الرمز",
+    "copied": "تم النسخ",
+    "table": "جدول",
+    "ticked": "تم",
+    "notTicked": "لم يتم"
+  },
   "memory": {
     "tabs": {
       "memories": "الذكريات",

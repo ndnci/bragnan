@@ -8,6 +8,7 @@
 //! Every request goes through the egress guard. Tokens are only ever put in request paths or
 //! headers, never logged.
 
+pub mod format;
 pub mod links;
 pub mod telegram;
 pub mod whatsapp;
@@ -108,6 +109,9 @@ pub struct Outgoing {
     pub heading: Option<String>,
     /// The Telegram forum topic to post in (private chats with topics on, Bot API 9.3+).
     pub thread: Option<i64>,
+    /// The text is Markdown, as the assistant writes: each app shows it its own way. Otherwise it
+    /// is sent as it is.
+    pub markdown: bool,
 }
 
 impl Outgoing {
@@ -115,6 +119,26 @@ impl Outgoing {
         Self {
             text: text.into(),
             ..Self::default()
+        }
+    }
+
+    /// An answer of the assistant, written in Markdown.
+    pub fn markdown(text: impl Into<String>) -> Self {
+        Self {
+            markdown: true,
+            ..Self::text(text)
+        }
+    }
+
+    /// The words to send and what each part of them is, at most what one message can hold.
+    pub(crate) fn rich(&self) -> format::Rich {
+        if self.markdown {
+            format::rich(&self.text).bounded(MAX_TEXT)
+        } else {
+            format::Rich {
+                text: self.text.clone(),
+                spans: Vec::new(),
+            }
         }
     }
 

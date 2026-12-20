@@ -1573,6 +1573,20 @@
     "goOn": "Continue",
     "goOnLabel": "Ways to go on"
   },
+  "answer": {
+    "title": "Answer",
+    "steps": "Steps of this request",
+    "showSteps": "Show the steps",
+    "hideSteps": "Hide the steps",
+    "fullScreen": "Full screen",
+    "smaller": "Leave full screen",
+    "code": "Code",
+    "copyCode": "Copy the code",
+    "copied": "Copied",
+    "table": "Table",
+    "ticked": "Done",
+    "notTicked": "Not done"
+  },
   "memory": {
     "tabs": {
       "memories": "Memories",
