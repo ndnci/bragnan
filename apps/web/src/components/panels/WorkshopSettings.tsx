@@ -18,7 +18,9 @@ import {
   type WorkshopSnapshot,
   type WorkshopSpace,
   type WorkshopWork,
+  useFeatureRequests,
   useMe,
+  useRequestFeature,
   useWorkOnWorkshop,
   useWorkshop,
   useWorkshopSpace,
@@ -182,9 +184,33 @@ function TurnedOff() {
   const t = useTranslations("workshop");
   const admin = Boolean(useMe().data?.user.is_instance_admin);
   const openSettings = useUi((s) => s.openSettings);
+  const requests = useFeatureRequests();
+  const ask = useRequestFeature();
+  const notify = useNotify();
+  const format = useFormatter();
+  const asked = admin ? undefined : requests.data?.find((r) => r.feature === "workshop");
   return (
     <div className="flex flex-col items-start gap-2">
       <p className="m-0 text-sm">{admin ? t("offAdmin") : t("off")}</p>
+      {!admin && asked && (
+        <p className="m-0 text-xs text-muted" role="status">
+          {t("askedOn", { when: format.dateTime(new Date(asked.created_at), { dateStyle: "medium" }) })}
+        </p>
+      )}
+      {!admin && requests.data && !asked && (
+        <Button
+          size="compact-sm"
+          loading={ask.isPending}
+          onClick={() =>
+            ask.mutate(
+              { feature: "workshop", note: "" },
+              { onError: notify.error, onSuccess: () => notify.saved(t("askSent")) },
+            )
+          }
+        >
+          {t("ask")}
+        </Button>
+      )}
       {admin && (
         <Button size="compact-sm" onClick={() => openSettings("instance")}>
           {t("turnOn")}

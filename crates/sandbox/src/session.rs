@@ -243,8 +243,17 @@ impl Sessions {
         req: &SessionRequest,
     ) -> Result<String, RunError> {
         let env = validate(req)?;
-        if req.browser && settings.browser.is_none() {
-            return Err(RunError::Invalid("This sandbox has no browser.".into()));
+        if req.browser {
+            let Some(b) = &settings.browser else {
+                return Err(RunError::Invalid("This sandbox has no browser.".into()));
+            };
+            if !b.on_demand.ready() {
+                return Err(RunError::Invalid(
+                    "The browser's image is not on this server yet: it is downloaded when an administrator \
+                     turns the browser on, which takes a few minutes."
+                        .into(),
+                ));
+            }
         }
         let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
             .await

@@ -8,6 +8,7 @@
 use std::time::Duration;
 
 use bragnan_core::error::ErrorKind;
+use bragnan_sandbox::client::Image;
 use bragnan_sandbox::docker::Docker;
 use bragnan_sandbox::images::ImageState;
 use bragnan_sandbox::testing::{controller_on_demand, copy_of_runtime, image};
@@ -37,7 +38,7 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
     let h = c.health().await.unwrap();
     assert!(h.builds);
     assert_eq!(h.build_image.unwrap().state, ImageState::Ready);
-    let s = c.want_build_image(false).await.unwrap();
+    let s = c.want_image(Image::Build, false).await.unwrap();
     assert_eq!(s.state, ImageState::Absent, "{s:?}");
     assert!(!docker.image_exists(&format!("{repo}:{tag}")).await.unwrap());
     assert!(docker.image_exists(&image()).await.unwrap());
@@ -48,7 +49,10 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
     assert_eq!(e.kind, ErrorKind::Validation);
     assert!(e.message.contains("apps in Rust"), "{}", e.message);
     // Turning off again changes nothing.
-    assert_eq!(c.want_build_image(false).await.unwrap().state, ImageState::Absent);
+    assert_eq!(
+        c.want_image(Image::Build, false).await.unwrap().state,
+        ImageState::Absent
+    );
 
     // An image no registry has: the pull runs in the background, then fails, and says why.
     let missing = format!("bragnan-test-missing-{tag}:none");
@@ -57,7 +61,7 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
         c.health().await.unwrap().build_image.unwrap().state,
         ImageState::Absent
     );
-    let s = c.want_build_image(true).await.unwrap();
+    let s = c.want_image(Image::Build, true).await.unwrap();
     assert!(
         matches!(s.state, ImageState::Downloading | ImageState::Failed),
         "{s:?}"
@@ -76,7 +80,7 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
 
     // Loaded by hand on a server the registry does not answer: it is there, and it works.
     copy_of_runtime(&docker, &format!("bragnan-test-missing-{tag}"), "none").await;
-    let mut last = c.want_build_image(true).await.unwrap();
+    let mut last = c.want_image(Image::Build, true).await.unwrap();
     for _ in 0..120 {
         if last.state != ImageState::Downloading {
             break;
@@ -86,6 +90,6 @@ async fn the_build_image_comes_and_goes_with_the_switch() {
     }
     assert_eq!(last.state, ImageState::Ready, "{last:?}");
     assert!(c.health().await.unwrap().builds);
-    let s = c.want_build_image(false).await.unwrap();
+    let s = c.want_image(Image::Build, false).await.unwrap();
     assert_eq!(s.state, ImageState::Absent, "{s:?}");
 }

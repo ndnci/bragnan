@@ -63,6 +63,8 @@ const BUILD_FILES: i64 = 4096;
 #[derive(Debug, Clone)]
 pub struct Browser {
     pub image: String,
+    /// Whether the image is on this host: it is pulled when the browser is turned on.
+    pub on_demand: std::sync::Arc<crate::images::OnDemandImage>,
     pub memory_bytes: i64,
 }
 
@@ -270,6 +272,9 @@ impl Settings {
             "MemorySwap": self.memory_bytes,
             "NanoCpus": self.nano_cpus,
             "PidsLimit": self.pids,
+            // Bragnan comes first when the processor or the memory runs short.
+            "CpuShares": crate::fit::CPU_SHARES,
+            "OomScoreAdj": crate::fit::OOM_SCORE,
             "Ulimits": [
                 { "Name": "nofile", "Soft": 256, "Hard": 256 },
                 { "Name": "core", "Soft": 0, "Hard": 0 }
@@ -334,6 +339,8 @@ impl Settings {
 
 /// What the runtime image answers when its input did not arrive whole: the program never started.
 const NO_INPUT: i64 = 71;
+/// A container whose first process was killed (128 + SIGKILL).
+const KILLED: i64 = 137;
 
 /// Runs a request to the end. The container is removed whatever happens.
 pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunResult, RunError> {
@@ -411,10 +418,10 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
     let (demux, finished, status) = outcome?;
     let duration_ms = started.elapsed().as_millis() as u64;
 
-    if !finished {
+    if let Some((outcome, exit_code)) = cut_short(finished, demux.stdout.is_empty(), status) {
         return Ok(Attempt::Ran(Box::new(RunResult {
-            outcome: Outcome::TimedOut,
-            exit_code: None,
+            outcome,
+            exit_code,
             stdout: String::new(),
             stderr: String::new(),
             stdout_truncated: false,
@@ -456,6 +463,17 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
         isolation: s.isolation().into(),
         network,
     })))
+}
+
+/// How a run ended when its launcher could not say it: past the time limit, or killed with its
+/// program. Out of memory, the system picks what to kill in the container, and that is sometimes
+/// the launcher: the person is told the program was killed, not that the sandbox is broken.
+fn cut_short(finished: bool, silent: bool, status: Option<i64>) -> Option<(Outcome, Option<i32>)> {
+    match status {
+        _ if !finished => Some((Outcome::TimedOut, None)),
+        Some(KILLED) if silent => Some((Outcome::Killed, Some(137))),
+        _ => None,
+    }
 }
 
 fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
@@ -662,6 +680,20 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_launcher_killed_with_its_program_is_not_a_broken_sandbox() {
+        assert_eq!(
+            cut_short(true, true, Some(137)),
+            Some((Outcome::Killed, Some(137)))
+        );
+        // It wrote its results first: they say how the program ended.
+        assert_eq!(cut_short(true, false, Some(137)), None);
+        assert_eq!(cut_short(false, true, None), Some((Outcome::TimedOut, None)));
+        // Nothing written for another reason: the runtime failed.
+        assert_eq!(cut_short(true, true, Some(1)), None);
+        assert_eq!(cut_short(true, true, Some(NO_INPUT)), None);
+    }
+
+    #[test]
     fn containers_are_locked_down() {
         let s = Settings {
             image: "runtime:test".into(),
@@ -683,6 +715,8 @@ mod tests {
         assert_eq!(h["Privileged"], false);
         assert_eq!(h["Runtime"], "runsc");
         assert_eq!(h["MemorySwap"], h["Memory"]);
+        assert!(h["CpuShares"].as_i64().unwrap_or(1024) < 1024);
+        assert!(h["OomScoreAdj"].as_i64().unwrap_or_default() > 0);
         assert!(h.get("Binds").is_none() && h.get("Mounts").is_none());
         assert_eq!(spec["User"], USER);
         assert_eq!(spec["NetworkDisabled"], true);
@@ -696,6 +730,10 @@ mod tests {
         let with_browser = Settings {
             browser: Some(Browser {
                 image: "browser:test".into(),
+                on_demand: std::sync::Arc::new(crate::images::OnDemandImage::with_state(
+                    "browser:test".into(),
+                    crate::images::ImageState::Ready,
+                )),
                 memory_bytes: 1536 << 20,
             }),
             ..plain

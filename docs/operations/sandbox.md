@@ -75,8 +75,20 @@ the other services.
 **Features, in the interface.** Administrators turn the optional features on and off in
 **Administration → Instance → Code sandbox** (ADR-0045): internet access for programs, the
 browser, apps in Rust and workshops. The card also shows what the controller can do (gVisor, allowed hosts,
-browser, build and workshop images); a feature it cannot offer stays off. Each change applies to the next
-requests and is audited. The assistant has no tool to change them.
+browser, build and workshop images) and what this server has room for; a feature it cannot offer stays
+off. Each change applies to the next requests and is audited.
+
+**Off until someone needs them.** All four start turned off. When the assistant needs one that is off, it
+says so and asks (design: ADR-0091):
+
+- an **administrator** gets an approval request naming the feature and what it opens. Once approved, the
+  feature is turned on for the instance, its image is downloaded if it has one, and the request goes on;
+- **anyone else** can send the administrators a request. They get a notification, accept or decline in
+  **Administration → Instance → Code sandbox**, and the person is told. One request per person and feature
+  waits at a time.
+
+The assistant never turns a feature on by itself: the approval is asked every time, whatever was allowed in
+My Bragnan → Permissions.
 
 The variables below set the **initial** state of those features, until an administrator changes
 one in the interface.
@@ -105,23 +117,42 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_CPUS` | `1` | CPUs per run. |
 | `BRAGNAN_SANDBOX_PIDS` | `128` | Processes and threads per run. |
 | `BRAGNAN_SANDBOX_WORK_MB` | `256` | Size of the run's working directory. |
-| `BRAGNAN_SANDBOX_MAX_RUNS` | `2` | Runs at the same time; others wait up to 30 seconds. |
-| `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. |
+| `BRAGNAN_SANDBOX_MAX_RUNS` | follows the server | Runs at the same time; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. The installer writes `*`, so that administrators decide in the app. |
 | `BRAGNAN_SANDBOX_EGRESS_PRIVATE` | — | Private `host:port` destinations they may reach as well. |
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
-| `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)). Empty: no browser. |
-| `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | `1536` | Memory of each browser, no swap. |
+| `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)), downloaded when the browser is turned on and removed when it is turned off. Empty: no browser. |
+| `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | follows the server | Memory of each browser, no swap. |
 | `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)), downloaded when apps in Rust are turned on and removed when they are turned off. Empty: no app builds. |
-| `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | `2048` | Memory of each app build, no swap. |
-| `BRAGNAN_SANDBOX_BUILD_CPUS` | `2` | CPUs of each app build. |
+| `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | follows the server | Memory of each app build, no swap. |
+| `BRAGNAN_SANDBOX_BUILD_CPUS` | follows the server | CPUs of each app build. |
 | `BRAGNAN_SANDBOX_BUILD_WORK_MB` | `1024` | Size of an app build's working directory (sources, cache copy, output). |
 | `BRAGNAN_SANDBOX_WORKSHOP_IMAGE` | — | The workshop image (see [Workshops](#workshops)), downloaded when workshops are turned on and removed when they are turned off. Empty: no workshops. |
-| `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` | `2048` | Memory of each open workshop, no swap. |
-| `BRAGNAN_SANDBOX_WORKSHOP_CPUS` | `2` | CPUs of each open workshop. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` | follows the server | Memory of each open workshop, no swap. |
+| `BRAGNAN_SANDBOX_WORKSHOP_CPUS` | follows the server | CPUs of each open workshop. |
 | `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` | `4096` | What each person's workshop may hold, its saved copies not counted. |
 | `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` | `5120` | With less free space than this on the disk, no workshop opens and the open ones stop. |
-| `BRAGNAN_SANDBOX_WORKSHOP_MAX` | `2` | Workshops open at the same time, beside `BRAGNAN_SANDBOX_MAX_RUNS`; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_WORKSHOP_MAX` | follows the server | Workshops open at the same time, beside `BRAGNAN_SANDBOX_MAX_RUNS`; others wait up to 30 seconds. |
 | `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` | `pypi.org, files.pythonhosted.org, registry.npmjs.org, conda.anaconda.org` | The only hosts an installation reaches, in the format of `BRAGNAN_SANDBOX_EGRESS_ALLOW`. |
+
+### Limits that follow the server
+
+A limit left empty is worked out from the server's memory and processors when the controller starts, so that
+the containers never take the whole server. The **Code sandbox** card shows the result.
+
+| Limit | How | 2 GB, 1 CPU | 4 GB, 2 CPUs | 8 GB, 4 CPUs | 32 GB, 16 CPUs |
+|---|---|---|---|---|---|
+| Programs and browsers at the same time | 4 from 16 GB and 4 CPUs, 2 below | 2 | 2 | 2 | 4 |
+| Memory of a browser | half of the memory, 768 MB to 1.5 GB | 980 MB | 1.5 GB | 1.5 GB | 1.5 GB |
+| Memory of an app build | half of the memory, 1 to 2 GB | 1 GB | 1.9 GB | 2 GB | 2 GB |
+| CPUs of an app build | 2 at most | 1 | 2 | 2 | 2 |
+| Workshops open at the same time | half of the memory for all of them, 4 at most | 1 | 2 | 2 | 4 |
+| Memory of a workshop | a quarter of the memory, 512 MB to 2 GB | 512 MB | 980 MB | 1.9 GB | 2 GB |
+| CPUs of a workshop | half of the processors, 1 to 4 | 1 | 1 | 2 | 4 |
+
+Processors are never more than the server has. Every container has no swap and a lower share of the
+processors than Bragnan itself, and when the server runs out of memory Linux stops a container first, never
+the database. An image is downloaded only if 5 GB stay free on the disk.
 
 Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time limit of 1 to 300
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
@@ -137,11 +168,12 @@ You read and send that request yourself; nothing is built until you do.
 ## Internet access
 
 By default programs have no network at all. To let the assistant fetch data or install pure
-Python and JavaScript packages, name the destinations on the controller, then turn **Internet access for
-programs** on in **Administration → Instance → Code sandbox** (design: ADR-0026):
+Python and JavaScript packages, turn **Internet access for programs** on in **Administration → Instance →
+Code sandbox**, or approve it when the assistant asks (design: ADR-0026). The installer leaves the choice of
+sites to that screen. On other installs, name the destinations the controller allows first:
 
 ```
-BRAGNAN_SANDBOX_EGRESS_ALLOW=pypi.org,files.pythonhosted.org,registry.npmjs.org
+BRAGNAN_SANDBOX_EGRESS_ALLOW=*        # the sites are then chosen in the app; or a list, which the app cannot go beyond
 ```
 
 - Entries are host names (`pypi.org`), a domain's subdomains (`*.example.com`, not the domain
@@ -160,8 +192,8 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=pypi.org,files.pythonhosted.org,registry.npmjs.org
   programs**, choose **Only these sites** and list them, one per line, in the same format. Each
   request that uses the network sends that list, and the controller allows a destination only
   when both lists do: the interface can never allow more than the controller. To manage the
-  sites only in the interface, set `BRAGNAN_SANDBOX_EGRESS_ALLOW=*` on the controller and list
-  the sites there (ADR-0045).
+  sites only in the interface, set `BRAGNAN_SANDBOX_EGRESS_ALLOW=*` on the controller, as the
+  installer does, and list the sites there (ADR-0045).
 
 With Docker Compose the controller runs in a container and nothing more is needed: run networks
 have no gateway, so a run cannot reach the host. If you run `bragnan-sandbox` directly on a host,
@@ -177,16 +209,18 @@ Files (design: ADR-0028). The browser is a Chromium started by the controller in
 locked down like a run, and it reaches pages through the same egress proxy as code with internet
 access, so the same allowlist applies to every page and to everything a page loads.
 
+Turn **Browser** on in **Administration → Instance → Code sandbox**, or approve it when the assistant asks:
+the sandbox downloads its image, which takes a few minutes, and the switch shows when it is ready. Turning it
+off removes the image. The installer names the image of the release; set it yourself on other installs:
+
 ```
 # The sandbox service
 BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest
 BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 ```
 
-Then turn **Browser** on in **Administration → Instance → Code sandbox**.
-
-- The image is large (about 2.5 GB); the controller pulls it when it starts. Build it yourself
-  with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
+- The image is large (about 2.5 GB), and is downloaded only once the browser, or apps in Rust (for
+  their screenshots), are on. Build it yourself with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
 - A browser lasts while a request uses it: it closes after five idle minutes, at thirty minutes,
   or when the assistant is done. Each person has at most two at once, and each takes one of the
   controller's run slots (`BRAGNAN_SANDBOX_MAX_RUNS`).
@@ -358,15 +392,18 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
   same arguments (`docker run --rm -i <image> <program> <args…>`) and send it an
   `initialize` line; its error output is never logged by Bragnan, since it may hold secrets.
 - **"This sandbox has no network access"**: internet access for programs is on but the
-  controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
+  controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW` (installs from before the installer wrote it:
+  run `install.sh update`, or set it to `*`).
 - **"This sandbox has no browser"** (or the health center says so): the browser is on but the
   controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
 - **"This sandbox does not build apps"**: apps in Rust are on but the controller has no
   `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
-- **"The build image could not be downloaded"** under Apps in Rust: the reason is the container
+- **"The image could not be downloaded"** under a feature: the reason is the container
   engine's (no space left, registry not reachable, image not found). Fix it, then turn the option
   off and on again; the worker also tries every hour.
+- **Not enough room for an image**: 5 GB must stay free on the disk. Free some space; the download
+  starts by itself within the hour.
 - **"The sandbox offers no workshop"**: the controller runs without gVisor, or has no
   `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`; its log says which.
 - **"The server's disk is nearly full"**: less than `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` is free.

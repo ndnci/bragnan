@@ -91,6 +91,8 @@ check "no container was created" test -z "$(docker ps -aq --filter "label=com.do
 check "with --sandbox it would run programs under gVisor" grep -q "would set: BRAGNAN_SANDBOX_RUNTIME=runsc" "$log"
 check "and pin the runtime image to the release" grep -q "would set: BRAGNAN_SANDBOX_IMAGE=.*bragnan-sandbox-runtime:$TAG" "$log"
 check "and name the app build image, downloaded only when turned on" grep -q "would set: BRAGNAN_SANDBOX_BUILD_IMAGE=.*bragnan-sandbox-build:$TAG" "$log"
+check "and the browser image, the same way" grep -q "would set: BRAGNAN_SANDBOX_BROWSER_IMAGE=.*bragnan-sandbox-browser:$TAG" "$log"
+check "and leave the choice of sites to the app" grep -qF "would set: BRAGNAN_SANDBOX_EGRESS_ALLOW=*" "$log"
 check "and the workshop image, the same way" grep -q "would set: BRAGNAN_SANDBOX_WORKSHOP_IMAGE=.*bragnan-sandbox-workshop:$TAG" "$log"
 
 step "install"

@@ -85,6 +85,7 @@ fn every_tool() -> Registry {
             }),
             production: true,
         }))
+        .with_feature_requests()
 }
 
 #[tokio::test]

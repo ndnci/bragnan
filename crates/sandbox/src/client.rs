@@ -49,9 +49,12 @@ pub struct Health {
     /// The sites runs with network may reach, as the controller allows them.
     #[serde(default)]
     pub sites: Vec<String>,
-    /// Whether browser sessions are offered (ADR-0028).
+    /// Whether browser sessions work now (ADR-0028): their image is on the host.
     #[serde(default)]
     pub browser: bool,
+    /// The browser's image, when the controller has one: pulled on demand (ADR-0045).
+    #[serde(default)]
+    pub browser_image: Option<crate::images::ImageStatus>,
     /// Whether app builds work now (ADR-0032): the build image is on the host.
     #[serde(default)]
     pub builds: bool,
@@ -67,6 +70,38 @@ pub struct Health {
     /// The package registries installations reach.
     #[serde(default)]
     pub registries: Vec<String>,
+    /// What the sandbox may take of the server.
+    #[serde(default)]
+    pub capacity: Option<crate::fit::Capacity>,
+}
+
+/// An image pulled when its feature is turned on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Image {
+    Browser,
+    Build,
+    Workshop,
+}
+
+impl Image {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Browser => "browser",
+            Self::Build => "build",
+            Self::Workshop => "workshop",
+        }
+    }
+}
+
+impl Health {
+    /// Where an image stands; `None`: the controller has none.
+    pub fn image(&self, which: Image) -> Option<&crate::images::ImageStatus> {
+        match which {
+            Image::Browser => self.browser_image.as_ref(),
+            Image::Build => self.build_image.as_ref(),
+            Image::Workshop => self.workshop_image.as_ref(),
+        }
+    }
 }
 
 impl SandboxClient {
@@ -192,25 +227,18 @@ impl SandboxClient {
         answer(res).await
     }
 
-    /// Asks the controller to pull the app build image (`on`, in the background) or remove it.
-    pub async fn want_build_image(&self, on: bool) -> Result<crate::images::ImageStatus, Error> {
+    /// Asks the controller to pull an image (`on`, in the background) or to remove it. The workshops
+    /// are closed before theirs is removed; the homes stay.
+    pub async fn want_image(&self, which: Image, on: bool) -> Result<crate::images::ImageStatus, Error> {
         self.send(
             reqwest::Method::PUT,
-            "v1/images/build",
+            &format!("v1/images/{}", which.name()),
             Some(&serde_json::json!({ "on": on })),
-            Duration::from_secs(90),
-        )
-        .await
-    }
-
-    /// Asks the controller to pull the workshop's image (`on`, in the background), or to close the
-    /// workshops and remove it. The homes stay.
-    pub async fn want_workshop_image(&self, on: bool) -> Result<crate::images::ImageStatus, Error> {
-        self.send(
-            reqwest::Method::PUT,
-            "v1/images/workshop",
-            Some(&serde_json::json!({ "on": on })),
-            WORKSHOP_WAIT,
+            if which == Image::Workshop {
+                WORKSHOP_WAIT
+            } else {
+                Duration::from_secs(90)
+            },
         )
         .await
     }

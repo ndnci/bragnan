@@ -827,7 +827,7 @@
       "title": "Kodesandkasse",
       "intro": "Der assistenten kjører programmene den skriver, for alle på denne instansen. Hver funksjon nedenfor kan slås av når som helst.",
       "notConfigured": "Kodesandkassen er ikke satt opp på denne serveren.",
-      "notConfiguredHow": "For å sette den opp, kjør ./install.sh install --sandbox i installasjonsmappen på serveren.",
+      "notConfiguredHow": "Hvis Server ikke kan installere det her, kjør ./install.sh install --sandbox i installasjonsmappen på serveren.",
       "gvisor": "Isolert med gVisor",
       "container": "Uten gVisor",
       "unreachable": "Svarer ikke",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internettilgang for programmer",
         "hint": "Programmer og MCP-servere kan nå nettstedene sandkassen tillater. Hver bruk spør personen først med mindre de har tillatt det.",
-        "missing": "Sandkassen tillater ingen nettsteder ennå (BRAGNAN_SANDBOX_EGRESS_ALLOW på serveren)."
+        "missing": "Denne serverens sandkasse tillater ikke noe nettsted: BRAGNAN_SANDBOX_EGRESS_ALLOW var tom på serveren."
       },
       "browser": {
         "label": "Nettleser",
-        "hint": "Assistenten kan åpne, lese og bruke nettsider. Trenger internettilgang for programmer.",
-        "missing": "Sandkassen har ingen nettleseravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE på serveren)."
+        "hint": "Assistenten kan åpne, lese og bruke nettsider. Trenger internettilgang for programmer. Sandkassen laster ned avbildningen sin (omtrent 2,6 GB disk); når den er av, fjernes avbildningen.",
+        "missing": "Sandkassen har ingen nettleseravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE på serveren).",
+        "downloading": "Laster ned nettleserens avbildning…",
+        "ready": "Nettleserens avbildning er på serveren.",
+        "failed": "Nettleserens avbildning kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
       "app_builds": {
         "label": "Apper i Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Programmer kjører bak en ekstra mur, gVisor, som holder dem unna denne serveren.",
       "containerInfo": "Programmer kjører i en container, uten gVisors ekstra mur. Det er mindre sikkert: installer gVisor på serveren for å legge den til.",
-      "unreachableInfo": "Sandkassen svarer ikke: ingen programmer kan kjøre før den er tilbake."
+      "unreachableInfo": "Sandkassen svarer ikke: ingen programmer kan kjøre før den er tilbake.",
+      "openServer": "Åpne Server for å installere det",
+      "noRoom": "Ikke lastet ned: serverens disk er nesten full. Frigjør litt plass (5 GB er nødvendig); det prøves igjen hver time.",
+      "capacity": "Dimensjonert for denne serveren: maksimalt {count, plural, one {# verksted} other {# verksteder}} åpne samtidig, hver med opptil {memory} minne og {disk} disk. Minne brukes bare mens et verksted er åpent, og Bragnan kommer først når serveren går tom.",
+      "requests": {
+        "title": "Spurt om: {feature}",
+        "someone": "Noen",
+        "installFirst": "Kodesandkassen installeres fra Administrasjon, Server. De som spurte blir informert når den er på plass.",
+        "accept": "Slå på for alle",
+        "decline": "Avslå",
+        "accepted": "Slått på: {feature}. De som spurte blir informert.",
+        "declined": "Avslått: {feature}. De som spurte blir informert."
+      }
     },
     "groups": {
       "you": "Du",
@@ -5135,6 +5150,9 @@
     "apart": "Verkstedet ditt er adskilt fra denne serveren, fra filene dine og fra hvelvet ditt. Det som er i det er ikke en del av Bragnans sikkerhetskopier: listen over hva som er installert er det, slik at det kan installeres på nytt.",
     "off": "Verkstedet er slått av her. En administrator kan slå det på.",
     "offAdmin": "Verkstedet er slått av. Når det er på, får hver person her sin egen; ingenting installeres på selve serveren.",
+    "ask": "Be administratorene om å slå det på",
+    "askSent": "Dine administratorer har mottatt forespørselen din.",
+    "askedOn": "Du spurte den {when}. Du vil bli informert om svaret deres.",
     "turnOn": "Åpne innstillingene for kodesandkassen",
     "measuring": "Måler plassen det tar…",
     "space": "{used} brukt av {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Foreslå en ferdighet",
       "search_conversations": "Søke i tidligere samtaler",
       "show_in_app": "Vise i appen",
+      "request_feature": "Be om en funksjon som er av",
       "test_automation_script": "Teste et automatiseringsprogram",
       "update_automation_script": "Endre et automatiseringsprogram",
       "update_plan": "Oppdatere planen",
@@ -7255,6 +7274,7 @@
       "save_skill": "Skriver en måte å gjøre noe på som en ferdighet, for deg å gjennomgå.",
       "search_conversations": "Finner et ord eller en frase i dine tidligere meldinger.",
       "show_in_app": "Åpner riktig skjerm og peker på en knapp eller en innstilling, uten å klikke.",
+      "request_feature": "Ber om en funksjon som er av når forespørselen din trenger det, alltid med din godkjenning.",
       "test_automation_script": "Prøver en automatiserings program én gang, uten å varsle noen.",
       "update_automation_script": "Skriver en ny versjon av en automatiserings program, for å godkjenne på nytt.",
       "update_plan": "Skriver trinnene i en lengre oppgave og krysser dem av etter hvert.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Skriver ned en måte å gjøre noe på, steg for steg, slik at den kan følge den neste gang. Ferdigheten venter i Ferdigheter og blir ikke brukt før du har gjennomgått den.",
       "search_conversations": "Finner et ord eller en frase i meldingene du har sendt før, med datoen deres, de nyeste først.",
       "show_in_app": "Viser deg hvor noe er i Bragnan: åpner riktig skjerm og fremhever knappen eller innstillingen, med noen få ord ved siden av. Den klikker aldri for deg.",
+      "request_feature": "Når forespørselen din trenger en funksjon som er av her (kjøre kode, internettilgang for programmer, nettleseren, apper i Rust, verkstedet), ber den om det i stedet for å gi opp. Du godkjenner hver gang. Hvis du er administrator, slår godkjenning funksjonen på for alle på denne Bragnan. Hvis du ikke er det, mottar administratorene dine forespørselen med den viste grunnen, og bestemmer. Den kan aldri slå på noe av seg selv.",
       "test_automation_script": "Prøver programmet til en automatisering én gang, isolert og når bare sine egne nettsteder, for å se hva det ville gjøre. Ingen blir varslet og ingenting lagres.",
       "update_automation_script": "Skriver en ny versjon av programmet til en automatisering. Den venter på godkjenningen din, og versjonen du godkjente før fortsetter å kjøre inntil da.",
       "update_plan": "Skriver stegene til en lengre oppgave, som du følger på skjermen, og haker dem av eller endrer dem mens arbeidet pågår. Den påvirker ingenting annet.",

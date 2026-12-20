@@ -226,6 +226,10 @@ pub async fn controller_with(
         let image = browser_image();
         ensure_browser_image(&docker, &image).await;
         Some(Browser {
+            on_demand: Arc::new(crate::images::OnDemandImage::with_state(
+                image.clone(),
+                crate::images::ImageState::Ready,
+            )),
             image,
             memory_bytes: 1536 << 20,
         })
@@ -259,4 +263,68 @@ pub async fn controller_with(
     });
     let client = SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap();
     (client, url, docker)
+}
+
+/// A controller without a container engine, for tests about features (ADR-0091): it has the images
+/// of the browser, of app builds and of workshops, `state` says where one stands once wanted, and it
+/// notes what is wanted. It runs nothing.
+pub struct StandIn {
+    pub client: SandboxClient,
+    pub url: String,
+    wanted: Arc<std::sync::Mutex<std::collections::BTreeMap<String, bool>>>,
+}
+
+impl StandIn {
+    /// The images wanted now.
+    pub fn wanted(&self) -> Vec<String> {
+        let all = self.wanted.lock().unwrap();
+        all.iter()
+            .filter(|(_, on)| **on)
+            .map(|(i, _)| i.clone())
+            .collect()
+    }
+}
+
+pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
+    use axum::extract::Path;
+    use axum::routing::{get, put};
+    use axum::{Json, Router};
+    use serde_json::{Value, json};
+
+    use crate::images::ImageState;
+
+    let wanted: Arc<std::sync::Mutex<std::collections::BTreeMap<String, bool>>> = Arc::default();
+    let (seen, asked) = (wanted.clone(), wanted.clone());
+    let health = move || async move {
+        let all = seen.lock().unwrap();
+        let image = |which: &str| {
+            let on = all.get(which).copied().unwrap_or_default();
+            json!({ "state": if on { state } else { ImageState::Absent } })
+        };
+        let ready = |which: &str| image(which)["state"] == json!(ImageState::Ready);
+        Json(json!({
+            "engine": true, "isolation": "gvisor", "free_slots": 2, "network": true, "sites": ["*"],
+            "browser": ready("browser"), "browser_image": image("browser"),
+            "builds": ready("build"), "build_image": image("build"),
+            "workshop": ready("workshop"), "workshop_image": image("workshop"),
+        }))
+    };
+    let want = move |Path(which): Path<String>, Json(body): Json<Value>| async move {
+        let on = body["on"] == json!(true);
+        asked.lock().unwrap().insert(which, on);
+        Json(json!({ "state": if on { state } else { ImageState::Absent } }))
+    };
+    let app = Router::new()
+        .route("/healthz", get(health))
+        .route("/v1/images/{which}", put(want));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    StandIn {
+        client: SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap(),
+        url,
+        wanted,
+    }
 }

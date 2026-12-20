@@ -827,7 +827,7 @@
       "title": "Kod qum qutusu",
       "intro": "Köməkçinin yazdığı proqramları bu nüsxədəki hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
       "notConfigured": "Kod qum qutusu bu serverdə quraşdırılmayıb.",
-      "notConfiguredHow": "Quraşdırmaq üçün serverdəki install qovluğunda ./install.sh install --sandbox əmrini işlədin.",
+      "notConfiguredHow": "Əgər Server onu burada quraşdıra bilmirsə, serverdəki quraşdırma qovluğunda ./install.sh install --sandbox əmrini işlədin.",
       "gvisor": "gVisor ilə təcrid olunmuş",
       "container": "gVisor olmadan",
       "unreachable": "Cavab vermir",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Proqramlar üçün internetə giriş",
         "hint": "Proqramlar və MCP serverləri qum qutusunun icazə verdiyi saytlara çata bilər. Hər istifadə əvvəlcə şəxsdən soruşur, icazə verməyibsə.",
-        "missing": "Qum qutusu hələ heç bir sayta icazə vermir (serverdə BRAGNAN_SANDBOX_EGRESS_ALLOW)."
+        "missing": "Bu serverin qum qutusu heç bir sayta icazə vermir: BRAGNAN_SANDBOX_EGRESS_ALLOW serverdə boş buraxılıb."
       },
       "browser": {
         "label": "Brauzer",
-        "hint": "Köməkçi veb səhifələri aça, oxuya və istifadə edə bilər. Proqramlar üçün internetə giriş tələb olunur.",
-        "missing": "Qum qutusunda brauzer təsviri yoxdur (serverdə BRAGNAN_SANDBOX_BROWSER_IMAGE)."
+        "hint": "Köməkçi veb səhifələri aça, oxuya və istifadə edə bilər. Proqramlar üçün internetə giriş tələb olunur. Qum qutusu öz görüntüsünü (təxminən 2.6 GB disk) endirir; söndürüldükdə, görüntü silinir.",
+        "missing": "Qum qutusunda brauzer təsviri yoxdur (serverdə BRAGNAN_SANDBOX_BROWSER_IMAGE).",
+        "downloading": "Brauzerin görüntüsü endirilir…",
+        "ready": "Brauzerin görüntüsü serverdədir.",
+        "failed": "Brauzerin görüntüsü endirilə bilmədi: {error}. Təkrar cəhd etmək üçün seçimi söndürüb yandırın."
       },
       "app_builds": {
         "label": "Rust ilə tətbiqlər",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Proqramlar əlavə divar olan gVisor arxasında işləyir və onları bu serverdən uzaq saxlayır.",
       "containerInfo": "Proqramlar gVisor-un əlavə divarı olmadan konteynerdə işləyir. Bu daha az təhlükəsizdir: əlavə etmək üçün serverdə gVisor quraşdırın.",
-      "unreachableInfo": "Qum qutusu cavab vermir: geri qayıtmadıqca heç bir proqram işləyə bilməz."
+      "unreachableInfo": "Qum qutusu cavab vermir: geri qayıtmadıqca heç bir proqram işləyə bilməz.",
+      "openServer": "Quraşdırmaq üçün Serveri açın",
+      "noRoom": "Endirilmədi: serverin diski demək olar ki, doludur. Bir az yer boşaldın (5 GB tələb olunur); hər saat yenidən cəhd edilir.",
+      "capacity": "Bu serverə uyğun ölçülüb: eyni vaxtda ən çox {count, plural, one {# emalatxana} other {# emalatxana}} açıq, hər biri {memory} yaddaş və {disk} diskə qədər. Yaddaş yalnız emalatxana açıq olduqda götürülür və serverin resursları çatmadıqda Bragnan üstünlük alır.",
+      "requests": {
+        "title": "İstənilən: {feature}",
+        "someone": "Kimsə",
+        "installFirst": "Kod qum qutusu İdarəetmə, Server bölməsindən quraşdırılır. İstəyən şəxslərə quraşdırıldıqdan sonra bildirilir.",
+        "accept": "Hamı üçün yandırın",
+        "decline": "Rədd et",
+        "accepted": "Yandırıldı: {feature}. İstəyən şəxslərə bildirilir.",
+        "declined": "Rədd edildi: {feature}. İstəyən şəxslərə bildirilir."
+      }
     },
     "groups": {
       "you": "Siz",
@@ -5135,6 +5150,9 @@
     "apart": "Emalatxananız bu serverdən, fayllarınızdan və anbarınızdan ayrıdır. Oradakılar Bragnan-ın ehtiyat nüsxələrinin bir hissəsi deyil: quraşdırılanların siyahısı isə ehtiyat nüsxəyə daxildir ki, yenidən quraşdırıla bilsin.",
     "off": "Emalatxana burada söndürülmüşdür. Administrator onu işə sala bilər.",
     "offAdmin": "Emalatxana söndürülmüşdür. İşə salındıqda, buradakı hər kəs öz emalatxanasını əldə edir; bu serverin özündə heç nə quraşdırılmır.",
+    "ask": "İdarəçilərdən onu yandırmalarını istəyin",
+    "askSent": "İdarəçiləriniz sorğunuzu aldı.",
+    "askedOn": "Siz {when} tarixində istədiniz. Onların cavabı sizə bildiriləcək.",
     "turnOn": "Kod sandbox parametrlərini açın",
     "measuring": "Tutduğu yer ölçülür…",
     "space": "{used} istifadə edilib, cəmi {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Bacarıq təklif et",
       "search_conversations": "Keçmiş söhbətləri axtar",
       "show_in_app": "Tətbiqdə göstər",
+      "request_feature": "Söndürülmüş bir funksiya istəyin",
       "test_automation_script": "Avtomatlaşdırma proqramını sınaqdan keçir",
       "update_automation_script": "Avtomatlaşdırma proqramını dəyiş",
       "update_plan": "Planı yenilə",
@@ -7255,6 +7274,7 @@
       "save_skill": "Bir şeyi etmə üsulunu bacarıq kimi yazır, nəzərdən keçirməyiniz üçün.",
       "search_conversations": "Keçmiş mesajlarınızda bir söz və ya ifadəni tapır.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
+      "request_feature": "Sorğunuz tələb etdikdə söndürülmüş bir funksiya istəyir, həmişə sizin razılığınızla.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə sınayır, heç kimi xəbərdar etmədən.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır, yenidən təsdiq edilməsi üçün.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır və irəlilədikcə onları işarələyir.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Bir işi addım-addım yerinə yetirmə üsulunu yazır ki, növbəti dəfə onu izləyə bilsin. Bacarıq Bacarıqlar bölməsində gözləyir və siz onu nəzərdən keçirməyincə istifadə olunmur.",
       "search_conversations": "Əvvəllər göndərdiyiniz mesajlarda bir söz və ya ifadəni, tarixləri ilə birlikdə, ən yenisi ilk olmaqla tapır.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
+      "request_feature": "Sorğunuz burada söndürülmüş bir funksiya tələb etdikdə (kod işlətmə, proqramlar üçün internetə giriş, brauzer, Rust proqramları, emalatxana), o, təslim olmaq əvəzinə onu istəyir. Hər dəfə siz təsdiq edirsiniz. Əgər siz idarəçisinizsə, təsdiq funksiyanı bu Bragnandakı hamı üçün yandırır. Əgər siz idarəçi deyilsinizsə, idarəçiləriniz səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə bir şeyi yandıra bilməz.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Heç kimə xəbər verilmir və heç nə saxlanmır.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",

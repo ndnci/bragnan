@@ -482,6 +482,11 @@ pub fn router(state: AppState) -> Router {
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
+        .route("/admin/sandbox/requests/{feature}", post(routes::sandbox::answer))
+        .route(
+            "/feature-requests",
+            get(routes::sandbox::list_requests).post(routes::sandbox::ask),
+        )
         .route("/workshop", get(routes::workshop::get))
         .route("/workshop/space", get(routes::workshop::space))
         .route("/workshop/work", post(routes::workshop::work))

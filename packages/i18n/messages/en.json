@@ -827,7 +827,7 @@
       "title": "Code sandbox",
       "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
       "notConfigured": "The code sandbox is not set up on this server.",
-      "notConfiguredHow": "To set it up, run ./install.sh install --sandbox in the install folder on the server.",
+      "notConfiguredHow": "If Server cannot install it here, run ./install.sh install --sandbox in the install folder on the server.",
       "gvisor": "Isolated with gVisor",
       "container": "Without gVisor",
       "unreachable": "Not answering",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Internet access for programs",
         "hint": "Programs and MCP servers may reach the sites the sandbox allows. Each use asks the person first unless they allowed it.",
-        "missing": "The sandbox allows no site yet (BRAGNAN_SANDBOX_EGRESS_ALLOW on the server)."
+        "missing": "This server's sandbox allows no site: BRAGNAN_SANDBOX_EGRESS_ALLOW was left empty on the server."
       },
       "browser": {
         "label": "Browser",
-        "hint": "The assistant can open, read and use web pages. Needs internet access for programs.",
-        "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server)."
+        "hint": "The assistant can open, read and use web pages. Needs internet access for programs. The sandbox downloads its image (about 2.6 GB of disk); off, the image is removed.",
+        "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server).",
+        "downloading": "Downloading the browser's image…",
+        "ready": "The browser's image is on the server.",
+        "failed": "The browser's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "app_builds": {
         "label": "Apps in Rust",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Programs run behind an extra wall, gVisor, that keeps them away from this server.",
       "containerInfo": "Programs run in a container, without gVisor’s extra wall. It is less safe: install gVisor on the server to add it.",
-      "unreachableInfo": "The sandbox does not answer: no program can run until it is back."
+      "unreachableInfo": "The sandbox does not answer: no program can run until it is back.",
+      "openServer": "Open Server to install it",
+      "noRoom": "Not downloaded: the server's disk is nearly full. Free some space (5 GB are needed); it is tried again every hour.",
+      "capacity": "Sized for this server: at most {count, plural, one {# workshop} other {# workshops}} open at a time, each with up to {memory} of memory and {disk} of disk. Memory is taken only while a workshop is open, and Bragnan comes first when the server runs short.",
+      "requests": {
+        "title": "Asked for: {feature}",
+        "someone": "Someone",
+        "installFirst": "The code sandbox is installed from Administration, Server. The people who asked are told once it is there.",
+        "accept": "Turn it on for everyone",
+        "decline": "Decline",
+        "accepted": "Turned on: {feature}. The people who asked are told.",
+        "declined": "Declined: {feature}. The people who asked are told."
+      }
     },
     "groups": {
       "you": "You",
@@ -5135,6 +5150,9 @@
     "apart": "Your workshop is apart from this server, from your files and from your vault. What is in it is not part of Bragnan's backups: the list of what is installed is, so it can be installed again.",
     "off": "The workshop is turned off here. An administrator can turn it on.",
     "offAdmin": "The workshop is turned off. Turned on, every person here gets their own; nothing is installed on this server itself.",
+    "ask": "Ask the administrators to turn it on",
+    "askSent": "Your administrators received your request.",
+    "askedOn": "You asked on {when}. You will be told of their answer.",
     "turnOn": "Open the code sandbox settings",
     "measuring": "Measuring the space it takes…",
     "space": "{used} used of {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Propose a skill",
       "search_conversations": "Search past conversations",
       "show_in_app": "Show in the app",
+      "request_feature": "Ask for a feature that is off",
       "test_automation_script": "Test an automation program",
       "update_automation_script": "Change an automation program",
       "update_plan": "Update the plan",
@@ -7255,6 +7274,7 @@
       "save_skill": "Writes a way of doing something as a skill, for you to review.",
       "search_conversations": "Finds a word or a phrase in your past messages.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
+      "request_feature": "Asks for a feature that is off when your request needs it, always with your approval.",
       "test_automation_script": "Tries an automation’s program once, without notifying anyone.",
       "update_automation_script": "Writes a new version of an automation’s program, to approve again.",
       "update_plan": "Writes the steps of a longer task and ticks them off as it goes.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Writes down a way of doing something, step by step, so that it can follow it next time. The skill waits in Skills and is not used until you have reviewed it.",
       "search_conversations": "Finds a word or a phrase in the messages you sent before, with their date, the most recent first.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
+      "request_feature": "When your request needs a feature that is off here (running code, internet access for programs, the browser, apps in Rust, the workshop), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns the feature on for everyone on this Bragnan. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
       "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. Nobody is notified and nothing is kept.",
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",

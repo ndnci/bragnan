@@ -827,7 +827,7 @@
       "title": "Kod kum havuzu",
       "intro": "Asistanın yazdığı programları bu örnekteki herkes için çalıştırdığı yerdir. Aşağıdaki her özellik istediğiniz zaman kapatılabilir.",
       "notConfigured": "Kod kum havuzu bu sunucuda kurulu değil.",
-      "notConfiguredHow": "Kurmak için sunucudaki kurulum klasöründe ./install.sh install --sandbox komutunu çalıştırın.",
+      "notConfiguredHow": "Sunucu buraya yükleyemezse, sunucudaki yükleme klasöründe ./install.sh install --sandbox komutunu çalıştırın.",
       "gvisor": "gVisor ile izole edilmiş",
       "container": "gVisor olmadan",
       "unreachable": "Yanıt vermiyor",
@@ -835,12 +835,15 @@
       "internet": {
         "label": "Programlar için internet erişimi",
         "hint": "Programlar ve MCP sunucuları, kum havuzunun izin verdiği sitelere erişebilir. Her kullanım, kişi izin vermedikçe önce kişiye sorar.",
-        "missing": "Kum havuzu henüz hiçbir siteye izin vermiyor (sunucuda BRAGNAN_SANDBOX_EGRESS_ALLOW)."
+        "missing": "Bu sunucunun kum havuzu hiçbir siteye izin vermiyor: Sunucuda BRAGNAN_SANDBOX_EGRESS_ALLOW boş bırakıldı."
       },
       "browser": {
         "label": "Tarayıcı",
-        "hint": "Asistan web sayfalarını açabilir, okuyabilir ve kullanabilir. Programlar için internet erişimi gerektirir.",
-        "missing": "Kum havuzunda tarayıcı imajı yok (sunucuda BRAGNAN_SANDBOX_BROWSER_IMAGE)."
+        "hint": "Asistan web sayfalarını açabilir, okuyabilir ve kullanabilir. Programlar için internet erişimi gerektirir. Kum havuzu kendi imajını indirir (yaklaşık 2,6 GB disk); kapatıldığında imaj kaldırılır.",
+        "missing": "Kum havuzunda tarayıcı imajı yok (sunucuda BRAGNAN_SANDBOX_BROWSER_IMAGE).",
+        "downloading": "Tarayıcının imajı indiriliyor…",
+        "ready": "Tarayıcının imajı sunucuda.",
+        "failed": "Tarayıcının imajı indirilemedi: {error}. Tekrar denemek için seçeneği kapatıp açın."
       },
       "app_builds": {
         "label": "Rust uygulamaları",
@@ -873,7 +876,19 @@
       },
       "gvisorInfo": "Programlar, onları bu sunucudan uzak tutan ek bir duvar olan gVisor'un arkasında çalışır.",
       "containerInfo": "Programlar, gVisor'un ek duvarı olmadan bir kapsayıcıda çalışır. Daha az güvenlidir: eklemek için sunucuya gVisor'u kurun.",
-      "unreachableInfo": "Kum havuzu yanıt vermiyor: geri gelene kadar hiçbir program çalışamaz."
+      "unreachableInfo": "Kum havuzu yanıt vermiyor: geri gelene kadar hiçbir program çalışamaz.",
+      "openServer": "Yüklemek için Sunucuyu Aç",
+      "noRoom": "İndirilmedi: sunucunun diski neredeyse dolu. Biraz yer açın (5 GB gerekli); her saat tekrar denenir.",
+      "capacity": "Bu sunucu için boyutlandırılmış: aynı anda en fazla {count, plural, one {# atölye} other {# atölye}} açık, her biri en fazla {memory} bellek ve {disk} disk ile. Bellek yalnızca bir atölye açıkken alınır ve sunucu yetersiz kaldığında Bragnan önceliklidir.",
+      "requests": {
+        "title": "İstenen: {feature}",
+        "someone": "Birisi",
+        "installFirst": "Kod kum havuzu Yönetim, Sunucu'dan yüklenir. İsteyen kişilere yüklendiğinde haber verilir.",
+        "accept": "Herkese aç",
+        "decline": "Reddet",
+        "accepted": "Açıldı: {feature}. İsteyen kişilere haber verildi.",
+        "declined": "Reddedildi: {feature}. İsteyen kişilere haber verildi."
+      }
     },
     "groups": {
       "you": "Siz",
@@ -5135,6 +5150,9 @@
     "apart": "Atölyeniz bu sunucudan, dosyalarınızdan ve kasanızdan ayrıdır. İçindekiler Bragnan yedeklerinin bir parçası değildir: yüklenenlerin listesi yedeklenir, böylece tekrar yüklenebilir.",
     "off": "Atölye burada kapalı. Bir yönetici açabilir.",
     "offAdmin": "Atölye kapalı. Açıldığında buradaki herkes kendi atölyesini alır; bu sunucunun kendisine hiçbir şey yüklenmez.",
+    "ask": "Yöneticilerden açmasını iste",
+    "askSent": "Yöneticileriniz talebinizi aldı.",
+    "askedOn": "{when} tarihinde istediniz. Cevapları size bildirilecek.",
     "turnOn": "Kod sandbox ayarlarını aç",
     "measuring": "Kapladığı alan ölçülüyor…",
     "space": "{used} kullanıldı / {limit}",
@@ -7158,6 +7176,7 @@
       "save_skill": "Beceri öner",
       "search_conversations": "Geçmiş konuşmaları ara",
       "show_in_app": "Uygulamada göster",
+      "request_feature": "Kapalı bir özellik iste",
       "test_automation_script": "Bir otomasyon programını test et",
       "update_automation_script": "Bir otomasyon programını değiştir",
       "update_plan": "Planı güncelle",
@@ -7255,6 +7274,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu beceri olarak yazar, incelemeniz için.",
       "search_conversations": "Geçmiş mesajlarınızda bir kelime veya ifade arar.",
       "show_in_app": "Doğru ekranı açar ve bir düğmeye veya ayara işaret eder, tıklamadan.",
+      "request_feature": "Talebiniz gerektirdiğinde kapalı bir özellik ister, her zaman onayınızla.",
       "test_automation_script": "Bir otomasyonun programını bir kez dener, kimseye haber vermeden.",
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar, tekrar onaylanmak üzere.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar ve ilerledikçe işaretler.",
@@ -7352,6 +7372,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu adım adım yazar, böylece bir dahaki sefere onu takip edebilir. Yetenek, Yetenekler'de bekler ve siz inceleyene kadar kullanılmaz.",
       "search_conversations": "Daha önce gönderdiğiniz mesajlarda bir kelime veya ifadeyi, tarihleriyle birlikte, en yeniden en eskiye doğru bulur.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
+      "request_feature": "Talebiniz burada kapalı bir özellik gerektirdiğinde (kod çalıştırma, programlar için internet erişimi, tarayıcı, Rust uygulamaları, atölye), pes etmek yerine onu ister. Her seferinde onaylarsınız. Yöneticiyseniz, onaylamak bu Bragnan'daki herkes için özelliği açar. Yönetici değilseniz, yöneticileriniz talebi gösterilen nedenle alır ve karar verir. Kendi kendine hiçbir şeyi açamaz.",
       "test_automation_script": "Bir otomasyonun programını bir kez, izole bir şekilde ve yalnızca kendi sitelerine erişerek, ne yapacağını görmek için dener. Kimse bilgilendirilmez ve hiçbir şey saklanmaz.",
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar. Onayınızı bekler ve daha önce onayladığınız sürüm o zamana kadar çalışmaya devam eder.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar, ekranda takip edersiniz ve çalışma ilerledikçe bunları işaretler veya değiştirirsiniz. Başka hiçbir şeye etki etmez.",

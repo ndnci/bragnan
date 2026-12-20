@@ -19,13 +19,14 @@ use bragnan_memory::embed::{EmbedKind, Embedder, cosine};
 use bragnan_providers::{ChatMessage, Part};
 
 use crate::tools::builtin::FIND_TOOLS;
+use crate::tools::features::REQUEST;
 use crate::tools::{Registry, ToolDef};
 
 /// At most this many tools are offered at once (discovered ones come on top).
 pub const MAX_OFFERED: usize = 12;
 /// Tools returned by one `find_tools` search.
 pub const FOUND_PER_SEARCH: usize = 4;
-const FOUND_PREFIX: &str = "Tools now available: ";
+pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 
 /// Tool description vectors per embedding model, computed once per process.
 #[derive(Clone, Default)]
@@ -180,7 +181,8 @@ fn names(text: &str, name: &str) -> bool {
     })
 }
 
-/// Tools that `find_tools` made available earlier in the run.
+/// Tools that `find_tools` made available earlier in the run, or a feature turned on for it
+/// (`request_feature`, ADR-0091).
 pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
     transcript
         .iter()
@@ -191,7 +193,7 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 content,
                 is_error: false,
                 ..
-            } if name == FIND_TOOLS => content.lines().next()?.strip_prefix(FOUND_PREFIX),
+            } if name == FIND_TOOLS || name == REQUEST => content.lines().next()?.strip_prefix(FOUND_PREFIX),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))

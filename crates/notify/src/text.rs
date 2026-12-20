@@ -49,6 +49,23 @@ pub struct Texts {
     pub app_ready_body: &'static str,
     /// `{app}`: to the member who asked, an administrator declined.
     pub app_declined_title: &'static str,
+    /// The features of the code sandbox people can ask for, in the order of
+    /// `bragnan_agent::feature_requests::Feature::ALL` (ADR-0091).
+    pub features: [&'static str; 5],
+    /// `{name}`, `{feature}`: to administrators, someone asks for a feature that is off; the body
+    /// starts with what it is for.
+    pub feature_request_title: &'static str,
+    pub feature_request_body: &'static str,
+    /// `{feature}`: to who asked, an administrator turned it on.
+    pub feature_on_title: &'static str,
+    pub feature_on_body: &'static str,
+    /// `{feature}`: to who asked, an administrator declined.
+    pub feature_declined_title: &'static str,
+    pub feature_declined_body: &'static str,
+    /// `{feature}`: what approving does, to an administrator whose assistant needs it.
+    pub feature_note_admin: &'static str,
+    /// The same, to someone who is not an administrator.
+    pub feature_note_member: &'static str,
     /// A tool call of the assistant waits for the person's approval.
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
