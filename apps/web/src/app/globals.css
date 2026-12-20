@@ -118,17 +118,13 @@ body {
 :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea):focus-visible {
   outline: none;
 }
-[data-variant="default"] > .mantine-Input-input:focus {
+/* The search window is one field and its results: that field keeps the surface of the window. */
+[data-variant="default"] > .mantine-Input-input:not(.mantine-Spotlight-search):focus {
   border-color: var(--line);
   background: var(--surface-2);
 }
 [data-variant="default"][data-error] > .mantine-Input-input:focus {
   border-color: var(--mantine-color-error);
-}
-/* The search window: its field has a surface of its own while it is typed in, and the line under it
-   would touch that surface. It comes back when the field is left. */
-.mantine-Spotlight-content:has(.mantine-Spotlight-search:focus) .mantine-Spotlight-actionsList {
-  border-color: transparent;
 }
 /* Mantine's error red is too faint for small text on our surfaces (WCAG AA): field errors and
    error borders use our danger ink. More specific than Mantine's own `:root[...]` rule. */

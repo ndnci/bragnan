@@ -26,6 +26,7 @@ import {
   removeBlocked,
 } from "@/lib/embeddingModels";
 import { fieldErrors } from "@/lib/errors";
+import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
@@ -452,7 +453,11 @@ function ProviderForm({ s }: { s: Settings }) {
           label={t("provider")}
           value={d.provider_id}
           onChange={(v) => setDraft({ ...d, provider_id: v })}
-          data={shared.map((p) => ({ value: p.id, label: providerName(p) }))}
+          data={shared.map((p) => ({
+            value: p.id,
+            label: providerName(p),
+            icon: <ProviderMark kind={p.kind} size={16} />,
+          }))}
           error={errs.provider_id}
         />
         <TextInput

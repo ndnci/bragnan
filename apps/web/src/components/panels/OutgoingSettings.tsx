@@ -6,6 +6,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
+import { findProvider } from "@/lib/mailProviders";
 import {
   useOutgoingEmail,
   useRemoveOutgoingEmail,
@@ -14,6 +15,7 @@ import {
   type OutgoingEmailAccount,
 } from "@/lib/api";
 import { mailServers, useMailErrors, useServerError, type MailSecurity } from "@/lib/mailServers";
+import { ProviderLogo } from "./MailProviders";
 import { InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -201,8 +203,12 @@ function Fields({ account, onClose }: { account: OutgoingEmailAccount | null; on
         value={preset}
         allowDeselect={false}
         data={[
-          ...Object.entries(mailServers).map(([value, { label }]) => ({ value, label })),
-          { value: "other", label: tm("otherProvider") },
+          ...Object.entries(mailServers).map(([value, { label }]) => ({
+            value,
+            label,
+            icon: <ProviderLogo provider={findProvider(value) ?? { name: label, logo: value }} />,
+          })),
+          { value: "other", label: tm("otherProvider"), icon: <ProviderLogo /> },
         ]}
         onChange={(v) => {
           setPreset(v ?? "other");

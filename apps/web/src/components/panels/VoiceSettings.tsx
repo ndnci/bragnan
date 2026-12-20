@@ -22,6 +22,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
+import { ProviderMark } from "../ProviderMark";
 import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
@@ -172,7 +173,11 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         <div className="flex flex-col gap-3">
           <Select
             label={t("provider")}
-            data={voiceProviders.map((p) => ({ value: p.id, label: providerName(p) }))}
+            data={voiceProviders.map((p) => ({
+              value: p.id,
+              label: providerName(p),
+              icon: <ProviderMark kind={p.kind} size={16} />,
+            }))}
             value={providerId}
             onChange={setProviderId}
             error={errs.provider_id}

@@ -30,6 +30,7 @@ export interface KeptChoice {
 
 export interface ProviderGroup {
   provider_id: string;
+  kind: string;
   label: string;
   models: ChoosableModel[];
 }
@@ -47,7 +48,7 @@ export function groupModels(
     if (q && !m.model.toLowerCase().includes(q) && !label.toLowerCase().includes(q)) continue;
     let g = groups.find((x) => x.provider_id === m.provider_id);
     if (!g) {
-      g = { provider_id: m.provider_id, label, models: [] };
+      g = { provider_id: m.provider_id, kind: m.provider_kind, label, models: [] };
       groups.push(g);
     }
     g.models.push(m);

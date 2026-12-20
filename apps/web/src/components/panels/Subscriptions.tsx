@@ -2,7 +2,7 @@
 
 import { Button, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconBrandOpenai, IconExternalLink, IconRoute } from "@tabler/icons-react";
+import { IconExternalLink } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
@@ -17,6 +17,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { chatgptAccounts, readReturn, returnMessageKey } from "@/lib/subscriptions";
+import { BrandLogo } from "../BrandLogo";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNotify } from "./ui";
@@ -47,7 +48,7 @@ export function Subscriptions() {
         <ChatgptRow info={subs.data.chatgpt} />
         <OpenRouterRow info={subs.data.openrouter} />
         <Row
-          icon={null}
+          icon={<BrandLogo brand="claude" />}
           name={t("claude.name")}
           badge={
             <InfoBadge info={t("claude.info")} variant="outline" color="gray">
@@ -119,7 +120,7 @@ function ChatgptRow({ info }: { info: Schemas["ChatgptPlanInfo"] }) {
   const hasProvider = (providers.data ?? []).some((p) => p.kind === "chatgpt");
   return (
     <Row
-      icon={<IconBrandOpenai size={16} aria-hidden="true" />}
+      icon={<BrandLogo brand="openai" />}
       name={t("chatgpt.name")}
       what={t("chatgpt.what")}
       next={
@@ -133,7 +134,7 @@ function ChatgptRow({ info }: { info: Schemas["ChatgptPlanInfo"] }) {
                 size="xs"
                 color="dark"
                 data-oai-siwc-button
-                leftSection={<IconBrandOpenai size={14} aria-hidden="true" />}
+                leftSection={<BrandLogo brand="openai" size={14} />}
                 disabled={Boolean(reason)}
                 loading={start.isPending}
                 onClick={() => signIn(saved?.id ?? null)}
@@ -168,7 +169,7 @@ function OpenRouterRow({ info }: { info: Schemas["OpenRouterConnectInfo"] }) {
   const reason = info.unavailable ? t("devVmOnly") : null;
   return (
     <Row
-      icon={<IconRoute size={16} aria-hidden="true" />}
+      icon={<BrandLogo brand="openrouter" />}
       name={t("openrouter.name")}
       what={t("openrouter.what")}
       next={info.back === "paste" ? t("openrouter.nextPaste") : t("openrouter.next")}
