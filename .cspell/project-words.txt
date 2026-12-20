@@ -310,6 +310,7 @@ ndnci
 nent
 networkidle
 newbot
+newerct
 nistp
 NOARCH
 NOBYPASSRLS
