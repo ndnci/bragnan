@@ -1023,10 +1023,17 @@ sandbox() { # fresh: 1 on a first install, which may ask
   image="${prefix}bragnan-sandbox-build"
   current="$(env_get BRAGNAN_SANDBOX_BUILD_IMAGE)"
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BUILD_IMAGE "$image:$VERSION_CHOSEN" ;; esac
-  # So is the workshop image (about 300 MB to download), for when they turn the workshop on (ADR-0090).
+  # So is the browser image (about 2.5 GB), for when they turn the browser on (ADR-0091).
+  image="${prefix}bragnan-sandbox-browser"
+  current="$(env_get BRAGNAN_SANDBOX_BROWSER_IMAGE)"
+  case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BROWSER_IMAGE "$image:$VERSION_CHOSEN" ;; esac
+  # And the workshop image (about 300 MB to download), for when they turn the workshop on (ADR-0090).
   image="${prefix}bragnan-sandbox-workshop"
   current="$(env_get BRAGNAN_SANDBOX_WORKSHOP_IMAGE)"
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_WORKSHOP_IMAGE "$image:$VERSION_CHOSEN" ;; esac
+  # Internet access stays off until an administrator turns it on in the app, where they also choose
+  # the sites; the controller's own list only has to leave them that choice (ADR-0091).
+  env_default BRAGNAN_SANDBOX_EGRESS_ALLOW '*'
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token

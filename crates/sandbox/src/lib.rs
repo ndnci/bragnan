@@ -16,7 +16,8 @@
 //!
 //! - [`docker`]: a minimal Docker Engine API client over the Unix socket (controller only).
 //! - [`runner`]: one run, from request to result (controller only).
-//! - [`images`]: the app build image, pulled when app builds are turned on, removed when off.
+//! - [`images`]: the images pulled when their feature is turned on, and removed when it is off.
+//! - [`fit`]: the limits that follow the server the sandbox runs on.
 //! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
 //!   servers over stdio), in the same containers.
 //! - [`workshop`]: a home that stays, for the software a person's assistant installs.
@@ -26,6 +27,7 @@
 pub mod archive;
 pub mod client;
 pub mod docker;
+pub mod fit;
 pub mod images;
 pub mod runner;
 pub mod server;

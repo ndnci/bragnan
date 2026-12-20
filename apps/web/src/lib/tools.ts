@@ -14,6 +14,7 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "find_settings",
     "change_setting",
     "show_in_app",
+    "request_feature",
     "use_skill",
     "save_skill",
     "skill_catalog_search",

@@ -1,6 +1,6 @@
 //! The controller's HTTP API, for the worker only: `GET /healthz`, and behind a bearer token
-//! `POST /v1/runs`, sessions, workshops, and the images pulled on demand (`PUT /v1/images/build` and
-//! `/workshop`). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
+//! `POST /v1/runs`, sessions, workshops, and the images pulled on demand (`PUT /v1/images/browser`,
+//! `/build` and `/workshop`). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
 //! is busy.
 
 use std::sync::Arc;
@@ -36,6 +36,8 @@ pub struct Controller {
     pub slots: Arc<Semaphore>,
     pub sessions: Sessions,
     pub workshops: Workshops,
+    max_runs: usize,
+    max_workshops: usize,
 }
 
 impl Controller {
@@ -54,6 +56,23 @@ impl Controller {
             slots: Arc::new(Semaphore::new(max_runs)),
             sessions: Sessions::default(),
             workshops: Workshops::new(max_workshops),
+            max_runs,
+            max_workshops,
+        }
+    }
+
+    /// What the sandbox may take of the server, for administrators.
+    fn capacity(&self) -> crate::fit::Capacity {
+        let s = &self.settings;
+        let w = s.workshop.as_ref();
+        crate::fit::Capacity {
+            runs: self.max_runs,
+            run_memory_mb: s.memory_bytes >> 20,
+            browser_memory_mb: s.browser.as_ref().map_or(0, |b| b.memory_bytes >> 20),
+            workshops: w.map_or(0, |_| self.max_workshops),
+            workshop_memory_mb: w.map_or(0, |w| w.memory_bytes >> 20),
+            workshop_cpus: w.map_or(0.0, |w| w.nano_cpus as f64 / 1e9),
+            workshop_disk_mb: w.map_or(0, |w| w.home_bytes >> 20),
         }
     }
 }
@@ -73,8 +92,7 @@ pub fn router(c: Arc<Controller>) -> Router {
     Router::new()
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
-        .route("/v1/images/build", axum::routing::put(want_build_image))
-        .route("/v1/images/workshop", axum::routing::put(want_workshop_image))
+        .route("/v1/images/{which}", axum::routing::put(want_image))
         .route("/v1/workshops/{id}", get(workshop_usage).delete(delete_workshop))
         .route("/v1/workshops/{id}/open", post(open_workshop))
         .route("/v1/workshops/{id}/snapshots", post(snapshot_workshop))
@@ -119,27 +137,30 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
             "sites": c.settings.egress.as_ref().map(|e| e.rules.sites()).unwrap_or_default(),
-            "browser": c.settings.browser.is_some(),
+            "browser": c.settings.browser.as_ref().is_some_and(|b| b.on_demand.ready()),
+            "browser_image": c.settings.browser.as_ref().map(|b| b.on_demand.status()),
             // Builds work once the build image is on this host (it is pulled on demand).
             "builds": c.settings.builds.as_ref().is_some_and(|b| b.on_demand.ready()),
             "build_image": c.settings.builds.as_ref().map(|b| b.on_demand.status()),
             "workshop": c.settings.workshop.as_ref().is_some_and(|w| w.on_demand.ready()),
             "workshop_image": c.settings.workshop.as_ref().map(|w| w.on_demand.status()),
+            "capacity": c.capacity(),
             "registries": c.settings.workshop.as_ref().map(|w| w.registries.rules.sites()).unwrap_or_default(),
         })),
     )
         .into_response()
 }
 
-/// Whether the app build image should be on this host (ADR-0045): pulled in the background when
-/// app builds are turned on, removed when they are turned off.
+/// Whether the image of a feature should be on this host (ADR-0045): pulled in the background when
+/// the feature is turned on, removed when it is turned off.
 #[derive(serde::Deserialize)]
 struct WantImage {
     on: bool,
 }
 
-async fn want_build_image(
+async fn want_image(
     State(c): State<Arc<Controller>>,
+    axum::extract::Path(which): axum::extract::Path<String>,
     headers: HeaderMap,
     body: axum::body::Bytes,
 ) -> Response {
@@ -149,34 +170,21 @@ async fn want_build_image(
     let Ok(req) = serde_json::from_slice::<WantImage>(&body) else {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
     };
-    let Some(b) = &c.settings.builds else {
-        return problem(
-            StatusCode::NOT_FOUND,
-            "This sandbox has no app build image (BRAGNAN_SANDBOX_BUILD_IMAGE).",
-        );
+    let s = &c.settings;
+    let image = match which.as_str() {
+        "browser" => s.browser.as_ref().map(|b| &b.on_demand),
+        "build" => s.builds.as_ref().map(|b| &b.on_demand),
+        "workshop" => s.workshop.as_ref().map(|w| &w.on_demand),
+        _ => None,
     };
-    Json(b.on_demand.want(&c.docker, req.on).await).into_response()
-}
-
-async fn want_workshop_image(
-    State(c): State<Arc<Controller>>,
-    headers: HeaderMap,
-    body: axum::body::Bytes,
-) -> Response {
-    if !authorized(&c, &headers) {
-        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
-    }
-    let Ok(req) = serde_json::from_slice::<WantImage>(&body) else {
-        return problem(StatusCode::UNPROCESSABLE_ENTITY, "The request is not valid.");
+    let Some(image) = image else {
+        return problem(StatusCode::NOT_FOUND, "This sandbox has no such image.");
     };
-    let Some(w) = &c.settings.workshop else {
-        return problem(StatusCode::NOT_FOUND, "This sandbox has no workshop.");
-    };
-    if !req.on {
+    if which == "workshop" && !req.on {
         // Their containers use the image; the homes stay.
         c.workshops.close_all(&c.docker, &c.sessions).await;
     }
-    Json(w.on_demand.want(&c.docker, req.on).await).into_response()
+    Json(image.want(&c.docker, req.on).await).into_response()
 }
 
 async fn open_workshop(

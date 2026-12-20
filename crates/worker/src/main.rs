@@ -370,7 +370,8 @@ impl Process {
                     cfg,
                     stores.clone(),
                 ))
-                .with_app_authoring(app_authoring),
+                .with_app_authoring(app_authoring)
+                .with_feature_requests(),
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

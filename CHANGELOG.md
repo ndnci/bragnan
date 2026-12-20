@@ -143,7 +143,16 @@ its Conventional Commits.
   conda-forge only.
 - **My Bragnan → Workshop** shows what is installed and the space it takes, saves the workshop before
   installations, puts it back as it was, installs everything again on a new server, or empties it.
-- Off until an administrator turns it on, in Administration → Code sandbox.
+- Off until someone needs it.
+
+### Features that are off ask to be turned on
+- **Your assistant says which feature it needs.** Internet access for programs, the browser, apps in Rust and
+  the workshop stay off for safety. When a request needs one, the assistant asks: an administrator approves
+  and the request goes on; anyone else sends the administrators a request, and is told of their answer.
+- **Nothing to set on the server any more** for internet access and the browser: switches, sites and downloads
+  are in Administration → Instance → Code sandbox.
+- **Containers fit the server.** Their memory, their processors and how many run at a time follow the size of
+  the server, and they give way first when it runs short.
 
 ### Pages and the demo
 - **Each page keeps its own scroll.** Opening another section, tab, folder or detail starts at the

@@ -6,6 +6,7 @@
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_sandbox::client::Image;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -113,9 +114,9 @@ pub async fn for_instance(pool: &sqlx::PgPool, initial: Features) -> Result<Feat
 /// an administrator changes the features, and every hour.
 pub const BUILD_IMAGE_KIND: &str = "sandbox.build_image";
 
-/// Has the sandbox's controller pull the app build image when apps in Rust are on and the workshop's
-/// when it is on, and remove them when they are off. Nothing to do without a sandbox, or for an
-/// image its controller does not have.
+/// Has the sandbox's controller pull the images of the features that are on (the browser, apps in
+/// Rust, the workshop) and remove those of the features that are off. Nothing to do without a
+/// sandbox, or for an image its controller does not have.
 pub async fn reconcile_images(
     pool: &sqlx::PgPool,
     initial: Features,
@@ -125,14 +126,14 @@ pub async fn reconcile_images(
         return Ok(());
     };
     let on = for_instance(pool, initial).await?;
-    let builds = sandbox.want_build_image(on.app_builds).await;
-    let workshop = sandbox.want_workshop_image(on.workshop).await;
-    for (image, on, asked) in [
-        ("app builds", on.app_builds, builds),
-        ("workshop", on.workshop, workshop),
+    for (image, on) in [
+        // Apps are photographed with it too, for the catalog.
+        (Image::Browser, on.browser || on.app_builds),
+        (Image::Build, on.app_builds),
+        (Image::Workshop, on.workshop),
     ] {
-        match asked {
-            Ok(s) => tracing::info!(image, on, state = ?s.state, "sandbox image"),
+        match sandbox.want_image(image, on).await {
+            Ok(s) => tracing::info!(?image, on, state = ?s.state, "sandbox image"),
             // The controller has no such image configured: the feature cannot be used there.
             Err(e) if e.kind == ErrorKind::NotFound => {}
             Err(e) => return Err(e),

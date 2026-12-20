@@ -1,7 +1,7 @@
-//! Images downloaded only when a feature is turned on: the app build image (ADR-0032) is large
-//! (about 1.2 GB), and only instances that build apps in Rust need it. The controller knows its
-//! name from the start; an administrator turning "Apps in Rust" on has it pulled, turning it off
-//! has it removed (ADR-0045).
+//! Images downloaded only when a feature is turned on: the browser's (ADR-0028), the app build's
+//! (ADR-0032) and the workshop's (ADR-0090) are large, and an instance pays only for what it uses.
+//! The controller knows their names from the start; an administrator turning a feature on has its
+//! image pulled, turning it off has it removed (ADR-0045).
 
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
@@ -9,6 +9,7 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 
 use crate::docker::{Docker, DockerError};
+use crate::fit::ROOM_FOR_IMAGE;
 
 /// Time allowed for pulling a large image on a slow connection.
 const PULL_TIMEOUT: Duration = Duration::from_secs(3600);
@@ -25,6 +26,8 @@ pub enum ImageState {
     Ready,
     /// The last pull failed (see the error).
     Failed,
+    /// Not pulled: the server's disk is nearly full.
+    NoRoom,
 }
 
 /// What [`OnDemandImage::status`] reports.
@@ -87,7 +90,7 @@ impl OnDemandImage {
                     ImageState::Downloading => return s.clone(),
                     // Removed by hand meanwhile? Then pull it again.
                     ImageState::Ready => {}
-                    ImageState::Absent | ImageState::Failed => {
+                    ImageState::Absent | ImageState::Failed | ImageState::NoRoom => {
                         *s = ImageStatus {
                             state: ImageState::Downloading,
                             error: None,
@@ -134,6 +137,15 @@ impl OnDemandImage {
     fn spawn_pull(self: &Arc<Self>, docker: Docker) {
         let me = self.clone();
         tokio::spawn(async move {
+            // Never the download that fills the server's disk. An image already here needs nothing.
+            let free = docker.free_bytes().await;
+            if free.is_some_and(|f| f < ROOM_FOR_IMAGE)
+                && !docker.image_exists(&me.image).await.unwrap_or(false)
+            {
+                tracing::warn!(image = %me.image, free, needed = ROOM_FOR_IMAGE, "not enough disk for an on-demand image");
+                me.set(ImageState::NoRoom, None);
+                return;
+            }
             tracing::info!(image = %me.image, "pulling an on-demand image");
             let pulled = docker.pull_within(&me.image, PULL_TIMEOUT).await;
             // The engine may report success without the image (a stream cut short): check.

@@ -2,24 +2,30 @@
 
 import { Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
+  type FeatureRequest,
+  type SandboxFeature,
   type SandboxFeatures,
+  useAnswerFeatureRequests,
+  useFeatureRequests,
   useSandboxSettings,
   useSetSandboxFeatures,
   useSetSandboxSites,
 } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
+import { useSizes } from "./localModels/Rating";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Feature = keyof SandboxFeatures;
 
 /** Each feature, and what the sandbox's controller needs to offer it. */
-const FEATURES: { id: Feature; needs: "network" | "browser" | "build_image" | "workshop_image" }[] = [
+const FEATURES: { id: Feature; needs: "network" | "browser_image" | "build_image" | "workshop_image" }[] = [
   { id: "internet", needs: "network" },
-  { id: "browser", needs: "browser" },
   // These images are downloaded when the feature is turned on: their name is enough.
+  { id: "browser", needs: "browser_image" },
   { id: "app_builds", needs: "build_image" },
   { id: "workshop", needs: "workshop_image" },
 ];
@@ -29,12 +35,17 @@ export function SandboxSettings() {
   const t = useTranslations("settings.sandbox");
   const settings = useSandboxSettings();
   const save = useSetSandboxFeatures();
+  const openSettings = useUi((x) => x.openSettings);
   const notify = useNotify();
   if (!settings.data) return <PanelSkeleton />;
   const s = settings.data;
   if (!s.configured) {
     return (
       <Card id="sandbox-title" title={t("title")} intro={t("notConfigured")}>
+        <Requests />
+        <Button size="compact-sm" className="self-start" onClick={() => openSettings("server")}>
+          {t("openServer")}
+        </Button>
         <p className="m-0 text-xs text-muted">{t("notConfiguredHow")}</p>
         <GuideLink page="docs/operations/sandbox" />
       </Card>
@@ -63,11 +74,11 @@ export function SandboxSettings() {
   );
   return (
     <Card id="sandbox-title" title={t("title")} intro={t("intro")} actions={isolation}>
+      <Requests />
       <div className="flex flex-col gap-3">
         {FEATURES.map((f) => {
           const missing = controller !== null && !controller[f.needs];
-          const image =
-            f.needs === "build_image" || f.needs === "workshop_image" ? controller?.[f.needs] : null;
+          const image = f.needs === "network" ? null : controller?.[f.needs];
           return (
             <div key={f.id} className="flex flex-col gap-1">
               <Switch
@@ -78,7 +89,7 @@ export function SandboxSettings() {
                 disabled={save.isPending || (missing && !s.features[f.id])}
                 onChange={(e) => change(f.id, e.currentTarget.checked)}
               />
-              {(f.id === "app_builds" || f.id === "workshop") && s.features[f.id] && image && (
+              {f.id !== "internet" && s.features[f.id] && image && (
                 <FeatureImage feature={f.id} state={image.state} error={image.error} />
               )}
             </div>
@@ -86,6 +97,13 @@ export function SandboxSettings() {
         })}
         {controller !== null && FEATURES.some((f) => !controller[f.needs]) && (
           <GuideLink page="docs/operations/sandbox#settings" />
+        )}
+        {s.features.workshop && controller?.capacity && controller.workshop_image && (
+          <Capacity
+            workshops={controller.capacity.workshops}
+            memory={controller.capacity.workshop_memory_mb}
+            disk={controller.capacity.workshop_disk_mb}
+          />
         )}
         {!s.chosen && <p className="m-0 text-xs text-muted">{t("initial")}</p>}
         {s.features.internet && (
@@ -100,16 +118,94 @@ export function SandboxSettings() {
   );
 }
 
+/** What open workshops may take of this server, at most. */
+function Capacity({ workshops, memory, disk }: { workshops: number; memory: number; disk: number }) {
+  const t = useTranslations("settings.sandbox");
+  const { bytes } = useSizes();
+  return (
+    <p className="m-0 text-xs text-muted">
+      {t("capacity", { count: workshops, memory: bytes(memory * 2 ** 20), disk: bytes(disk * 2 ** 20) })}
+    </p>
+  );
+}
+
+/** Who asked for a feature that is off, and what to answer (ADR-0091). */
+function Requests() {
+  const requests = useFeatureRequests();
+  const features = new Map<string, FeatureRequest[]>();
+  for (const r of requests.data ?? []) features.set(r.feature, [...(features.get(r.feature) ?? []), r]);
+  return (
+    <>
+      {[...features.values()].map((asked) => (
+        <Asked key={asked[0]!.feature} feature={asked[0]!.feature} asked={asked} />
+      ))}
+    </>
+  );
+}
+
+function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequest[] }) {
+  const t = useTranslations("settings.sandbox");
+  const r = useTranslations("settings.sandbox.requests");
+  const format = useFormatter();
+  const notify = useNotify();
+  const answer = useAnswerFeatureRequests();
+  const name = feature === "code" ? t("title") : t(`${feature}.label`);
+  const reply = (accept: boolean) =>
+    answer.mutate(
+      { feature, accept },
+      {
+        onSuccess: () => notify.saved(r(accept ? "accepted" : "declined", { feature: name })),
+        onError: notify.error,
+      },
+    );
+  return (
+    <section
+      className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3"
+      aria-label={r("title", { feature: name })}
+    >
+      <h4 className="m-0 text-sm font-semibold">{r("title", { feature: name })}</h4>
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
+        {asked.map((a) => (
+          <li key={a.id} className="text-sm">
+            <b className="font-medium">{a.user_name || r("someone")}</b>{" "}
+            <span className="text-xs text-muted">
+              {format.dateTime(new Date(a.created_at), { dateStyle: "medium" })}
+            </span>
+            {a.note && <p className="m-0 mt-0.5 break-words">{a.note}</p>}
+          </li>
+        ))}
+      </ul>
+      {feature === "code" && <p className="m-0 text-xs text-muted">{r("installFirst")}</p>}
+      <div className="flex flex-wrap gap-2">
+        {feature !== "code" && (
+          <Button size="compact-sm" loading={answer.isPending} onClick={() => reply(true)}>
+            {r("accept")}
+          </Button>
+        )}
+        <Button
+          size="compact-sm"
+          variant="default"
+          loading={answer.isPending}
+          onClick={() => reply(false)}
+        >
+          {r("decline")}
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 /** Where the image of a feature stands while the feature is on (ADR-0045). */
 function FeatureImage({
   feature,
   state,
   error,
 }: {
-  feature: "app_builds" | "workshop";
+  feature: "browser" | "app_builds" | "workshop";
   state: string;
   error?: string | null;
 }) {
+  const all = useTranslations("settings.sandbox");
   const t = useTranslations(`settings.sandbox.${feature}`);
   if (state === "ready") {
     return (
@@ -118,10 +214,10 @@ function FeatureImage({
       </p>
     );
   }
-  if (state === "failed") {
+  if (state === "failed" || state === "no_room") {
     return (
       <p className="m-0 ps-12 text-xs text-red-600" role="alert">
-        {t("failed", { error: error ?? "" })}
+        {state === "failed" ? t("failed", { error: error ?? "" }) : all("noRoom")}
       </p>
     );
   }

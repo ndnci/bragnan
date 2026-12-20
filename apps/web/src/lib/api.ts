@@ -1078,12 +1078,13 @@ export function useSandboxSettings() {
   return useQuery({
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
-    // While the app build image comes or goes (ADR-0045), its state is asked again.
+    // While the image of a feature comes or goes (ADR-0045), its state is asked again.
     refetchInterval: (q) => {
       const d = q.state.data;
       const moving = (image: string | undefined, on: boolean | undefined) =>
         image === "downloading" || image === (on ? "absent" : "ready");
       const busy =
+        moving(d?.controller?.browser_image?.state, d?.features.browser || d?.features.app_builds) ||
         moving(d?.controller?.build_image?.state, d?.features.app_builds) ||
         moving(d?.controller?.workshop_image?.state, d?.features.workshop);
       return busy ? 3000 : false;
@@ -1098,6 +1099,47 @@ export function useSetSandboxFeatures() {
     onSuccess: (data) => {
       qc.setQueryData(sandboxKeys.settings, data);
       void qc.invalidateQueries({ queryKey: toolKeys.list });
+      void qc.invalidateQueries({ queryKey: featureRequestKeys.open });
+    },
+  });
+}
+
+export type SandboxFeature = Schemas["SandboxFeature"];
+export type FeatureRequest = Schemas["FeatureRequest"];
+const featureRequestKeys = { open: ["feature-requests"] as const };
+
+/** Requests for a feature that is off (ADR-0091): one's own, everyone's for an administrator. */
+export function useFeatureRequests() {
+  return useQuery({
+    queryKey: featureRequestKeys.open,
+    queryFn: () => unwrap(api.GET("/api/v1/feature-requests")),
+  });
+}
+
+export function useRequestFeature() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["NewFeatureRequest"]) =>
+      unwrap(api.POST("/api/v1/feature-requests", { body })),
+    onSuccess: (data) => qc.setQueryData(featureRequestKeys.open, data),
+  });
+}
+
+/** An administrator's answer to everyone who asked for a feature. */
+export function useAnswerFeatureRequests() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ feature, accept }: { feature: SandboxFeature; accept: boolean }) =>
+      unwrap(
+        api.POST("/api/v1/admin/sandbox/requests/{feature}", {
+          params: { path: { feature } },
+          body: { accept },
+        }),
+      ),
+    onSuccess: (data) => {
+      qc.setQueryData(sandboxKeys.settings, data);
+      void qc.invalidateQueries({ queryKey: toolKeys.list });
+      return qc.invalidateQueries({ queryKey: featureRequestKeys.open });
     },
   });
 }

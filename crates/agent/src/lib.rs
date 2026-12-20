@@ -22,6 +22,7 @@ pub mod chat;
 pub mod embedding_models;
 pub mod events;
 pub mod executor;
+pub mod feature_requests;
 pub mod hub;
 pub mod imports;
 pub mod local_models;

@@ -1,7 +1,13 @@
 //! The code sandbox's optional features, for instance administrators (ADR-0045): what the
-//! controller can do, and which features are on. The assistant has no tool that reaches this.
+//! controller can do, and which features are on. An assistant may ask for one that is off, and only an
+//! administrator's answer turns it on (ADR-0091).
 
-use axum::{Json, extract::State};
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
+use bragnan_agent::feature_requests::{self as requests, Feature, Request};
 use bragnan_agent::sandbox_features::{self as features, Features};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
@@ -36,8 +42,11 @@ pub struct Capabilities {
     pub isolation: String,
     /// Runs can be given network: the controller allows some hosts.
     pub network: bool,
-    /// Browser sessions: the controller has the browser image.
+    /// Browser sessions work now: the controller has the browser image on its host.
     pub browser: bool,
+    /// The browser's image, when the controller has one configured: downloaded when the browser is
+    /// turned on, removed when it is turned off.
+    pub browser_image: Option<BuildImage>,
     /// App builds work now: the controller has the build image on its host.
     pub builds: bool,
     /// The app build image, when the controller has one configured: downloaded when apps in Rust
@@ -51,13 +60,46 @@ pub struct Capabilities {
     /// The sites runs with network may reach, as the controller allows them
     /// (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow.
     pub sites: Vec<String>,
+    /// What the sandbox may take of the server (ADR-0091).
+    pub capacity: Option<Capacity>,
+}
+
+/// What the sandbox may take of the server: limits that follow its memory and processors until they
+/// are set, never memory kept aside.
+#[derive(Serialize, ToSchema)]
+#[schema(as = SandboxCapacity)]
+pub struct Capacity {
+    /// Programs and browsers at the same time.
+    pub runs: usize,
+    pub run_memory_mb: i64,
+    pub browser_memory_mb: i64,
+    /// Workshops open at the same time.
+    pub workshops: usize,
+    pub workshop_memory_mb: i64,
+    pub workshop_cpus: f64,
+    /// What each person's workshop may hold.
+    pub workshop_disk_mb: u64,
+}
+
+impl From<bragnan_sandbox::fit::Capacity> for Capacity {
+    fn from(c: bragnan_sandbox::fit::Capacity) -> Self {
+        Self {
+            runs: c.runs,
+            run_memory_mb: c.run_memory_mb,
+            browser_memory_mb: c.browser_memory_mb,
+            workshops: c.workshops,
+            workshop_memory_mb: c.workshop_memory_mb,
+            workshop_cpus: c.workshop_cpus,
+            workshop_disk_mb: c.workshop_disk_mb,
+        }
+    }
 }
 
 /// Where an image of the sandbox pulled on demand stands.
 #[derive(Serialize, ToSchema)]
 #[schema(as = SandboxBuildImage)]
 pub struct BuildImage {
-    /// `absent`, `downloading`, `ready` or `failed`.
+    /// `absent`, `downloading`, `ready`, `failed` or `no_room` (the server's disk is nearly full).
     pub state: String,
     /// Why the last download or removal failed, as the container engine said.
     pub error: Option<String>,
@@ -71,6 +113,7 @@ impl From<bragnan_sandbox::images::ImageStatus> for BuildImage {
                 ImageState::Downloading => "downloading",
                 ImageState::Ready => "ready",
                 ImageState::Failed => "failed",
+                ImageState::NoRoom => "no_room",
             }
             .into(),
             error: b.error,
@@ -129,6 +172,8 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         isolation: h.isolation,
         network: h.network,
         browser: h.browser,
+        browser_image: h.browser_image.map(BuildImage::from),
+        capacity: h.capacity.map(Capacity::from),
         builds: h.builds,
         build_image: h.build_image.map(BuildImage::from),
         workshop_image: h.workshop_image.map(BuildImage::from),
@@ -170,16 +215,99 @@ pub async fn set_features(
         workshop = req.workshop,
         "code sandbox features changed"
     );
-    // The sandbox downloads or removes its images now rather than at the next hour.
+    requests::settle(&state.db, Some(ctx.scope()), req, state.sandbox.is_some()).await?;
+    follow_images(&state, req).await?;
+    Ok(Json(view(&state, ctx.scope()).await?))
+}
+
+/// The sandbox downloads or removes its images now rather than at the next hour.
+async fn follow_images(state: &AppState, on: Features) -> Result<(), Error> {
     let second = time::OffsetDateTime::now_utc().unix_timestamp();
     let job = bragnan_queue::NewJob::new("default", features::BUILD_IMAGE_KIND, serde_json::json!({}))
         .idempotency_key(format!(
-            "sandbox.build_image:{}:{}:{second}",
-            req.app_builds, req.workshop
+            "sandbox.build_image:{}:{}:{}:{second}",
+            on.browser, on.app_builds, on.workshop
         ))
         .priority(5)
         .max_attempts(1);
     state.queue.enqueue(job).await?;
+    Ok(())
+}
+
+/// The requests for a feature that nobody answered yet: one's own, everyone's for an administrator.
+#[utoipa::path(get, operation_id = "listFeatureRequests", path = "/api/v1/feature-requests", tag = "agent",
+    responses((status = 200, body = Vec<Request>)))]
+pub async fn list_requests(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<Request>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = requests::pending(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+/// Asking the administrators for a feature that is off.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = NewFeatureRequest)]
+pub struct AskBody {
+    pub feature: Feature,
+    /// What it is for, at most 500 characters.
+    #[serde(default)]
+    pub note: String,
+}
+
+#[utoipa::path(post, operation_id = "requestFeature", path = "/api/v1/feature-requests", tag = "agent",
+    request_body = AskBody,
+    responses((status = 201, body = Vec<Request>), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn ask(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<AskBody>,
+) -> ApiResult<(StatusCode, Json<Vec<Request>>)> {
+    if req.note.chars().count() > requests::MAX_NOTE {
+        return Err(Error::field("note", "too_long").into());
+    }
+    let on = features_on(&state, ctx.scope()).await?;
+    if req.feature.is_on(on, state.sandbox.is_some()) {
+        return Err(Error::new(ErrorKind::Conflict, "This feature is already on.").into());
+    }
+    requests::ask(&state.db, ctx.scope(), req.feature, &req.note).await?;
+    let Json(all) = list_requests(State(state), Authed(ctx)).await?;
+    Ok((StatusCode::CREATED, Json(all)))
+}
+
+/// An administrator's answer to everyone who asked for a feature.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = FeatureAnswer)]
+pub struct AnswerBody {
+    /// Turn it on for everyone, or leave it off.
+    pub accept: bool,
+}
+
+#[utoipa::path(post, operation_id = "answerFeatureRequests", path = "/api/v1/admin/sandbox/requests/{feature}",
+    tag = "agent", params(("feature" = Feature, Path)), request_body = AnswerBody,
+    responses((status = 200, body = SandboxDto), (status = 403, body = Problem), (status = 409, body = Problem)))]
+pub async fn answer(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(feature): Path<Feature>,
+    Json(req): Json<AnswerBody>,
+) -> ApiResult<Json<SandboxDto>> {
+    admin_only(&ctx)?;
+    if !req.accept {
+        requests::decline(&state.db, ctx.scope(), feature).await?;
+        return Ok(Json(view(&state, ctx.scope()).await?));
+    }
+    let Some(sandbox) = state.sandbox.as_ref().filter(|_| feature != Feature::Code) else {
+        let why = "The code sandbox is installed in Administration, Server.";
+        return Err(Error::new(ErrorKind::Conflict, why).into());
+    };
+    if let Some(why) = feature.impossible(&sandbox.health().await?) {
+        return Err(Error::new(ErrorKind::Conflict, why).into());
+    }
+    let initial = Features::from_config(&state.cfg);
+    requests::turn_on(&state.db, ctx.scope(), feature, initial, sandbox).await?;
     Ok(Json(view(&state, ctx.scope()).await?))
 }
 

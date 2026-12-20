@@ -23,6 +23,7 @@ pub mod calendar;
 pub mod code;
 pub mod credentials;
 pub mod drives;
+pub mod features;
 pub mod files;
 pub mod github;
 pub mod mail;
@@ -280,6 +281,8 @@ pub struct Registry {
     vectors: crate::toolset::VectorCache,
     /// The sandbox features on until an administrator chooses (ADR-0045).
     sandbox_initial: crate::sandbox_features::Features,
+    /// The code sandbox, when the instance has one.
+    sandbox: Option<bragnan_sandbox::client::SandboxClient>,
 }
 
 impl Registry {
@@ -331,6 +334,28 @@ impl Registry {
         let mut r = self.clone();
         r.tools.retain(|name, _| !names.contains(name));
         r
+    }
+
+    /// The features that are off for a request, when its assistant may ask for them (ADR-0091).
+    pub fn off_features(
+        &self,
+        on: crate::sandbox_features::Features,
+    ) -> Vec<crate::feature_requests::Feature> {
+        if self.tools.contains_key(features::REQUEST) {
+            crate::feature_requests::off(on, self.sandbox.is_some())
+        } else {
+            Vec::new()
+        }
+    }
+
+    /// A request's tools while the features `on` are on: those of the others are taken away
+    /// (ADR-0045), and nothing is asked for when nothing is off.
+    pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
+        let mut away = on.off_tools();
+        if self.off_features(on).is_empty() {
+            away.push(features::REQUEST);
+        }
+        self.without(&away)
     }
 
     /// The tools whose results are outside content (ADR-0039).
@@ -405,6 +430,7 @@ impl Registry {
         if let Some(c) = &client {
             self.sandbox_initial.internet = c.internet();
         }
+        self.sandbox = client.clone();
         let all = client.map(|c| {
             let mut tools = code::all(c.clone().with_internet(true));
             // Script automations run their programs in the same sandbox (ADR-0066).
@@ -460,6 +486,16 @@ impl Registry {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "app writing tool rejected");
             }
+        }
+        self
+    }
+
+    /// Adds the tool that asks for a feature of the sandbox that is off (ADR-0091): last, once the
+    /// registry knows the sandbox and what the environment turns on.
+    pub fn with_feature_requests(mut self) -> Self {
+        let tool = features::tool(self.sandbox.clone(), self.sandbox_initial);
+        if let Err(e) = self.register(tool) {
+            tracing::error!(error = %e, "feature tool rejected");
         }
         self
     }

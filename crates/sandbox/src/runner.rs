@@ -63,6 +63,8 @@ const BUILD_FILES: i64 = 4096;
 #[derive(Debug, Clone)]
 pub struct Browser {
     pub image: String,
+    /// Whether the image is on this host: it is pulled when the browser is turned on.
+    pub on_demand: std::sync::Arc<crate::images::OnDemandImage>,
     pub memory_bytes: i64,
 }
 
@@ -270,6 +272,9 @@ impl Settings {
             "MemorySwap": self.memory_bytes,
             "NanoCpus": self.nano_cpus,
             "PidsLimit": self.pids,
+            // Bragnan comes first when the processor or the memory runs short.
+            "CpuShares": crate::fit::CPU_SHARES,
+            "OomScoreAdj": crate::fit::OOM_SCORE,
             "Ulimits": [
                 { "Name": "nofile", "Soft": 256, "Hard": 256 },
                 { "Name": "core", "Soft": 0, "Hard": 0 }
@@ -683,6 +688,8 @@ mod tests {
         assert_eq!(h["Privileged"], false);
         assert_eq!(h["Runtime"], "runsc");
         assert_eq!(h["MemorySwap"], h["Memory"]);
+        assert!(h["CpuShares"].as_i64().unwrap_or(1024) < 1024);
+        assert!(h["OomScoreAdj"].as_i64().unwrap_or_default() > 0);
         assert!(h.get("Binds").is_none() && h.get("Mounts").is_none());
         assert_eq!(spec["User"], USER);
         assert_eq!(spec["NetworkDisabled"], true);
@@ -696,6 +703,10 @@ mod tests {
         let with_browser = Settings {
             browser: Some(Browser {
                 image: "browser:test".into(),
+                on_demand: std::sync::Arc::new(crate::images::OnDemandImage::with_state(
+                    "browser:test".into(),
+                    crate::images::ImageState::Ready,
+                )),
                 memory_bytes: 1536 << 20,
             }),
             ..plain

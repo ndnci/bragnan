@@ -10,7 +10,11 @@
 //!   containers, which share the host's kernel: an explicit choice) or `auto` (gVisor when the
 //!   engine has it; for development).
 //! - `BRAGNAN_SANDBOX_MEMORY_MB` (512), `BRAGNAN_SANDBOX_CPUS` (1), `BRAGNAN_SANDBOX_PIDS` (128),
-//!   `BRAGNAN_SANDBOX_WORK_MB` (256), `BRAGNAN_SANDBOX_MAX_RUNS` (2).
+//!   `BRAGNAN_SANDBOX_WORK_MB` (256), `BRAGNAN_SANDBOX_MAX_RUNS` (follows the server).
+//!
+//! A limit that "follows the server" is worked out from its memory and processors until it is set
+//! (`bragnan_sandbox::fit`); processors are never more than the server has.
+//!
 //! - `BRAGNAN_SANDBOX_EGRESS_ALLOW`: hosts runs may reach when they ask for network (ADR-0026),
 //!   comma-separated: `pypi.org`, `*.pythonhosted.org` (subdomains), or `*` (any public host);
 //!   ports 80 and 443. Empty (the default): runs never get network.
@@ -21,17 +25,20 @@
 //!   of the host, so runs can also reach the host's services listening on all addresses: firewall
 //!   them. In a container (Docker Compose), run networks have no gateway and this is not needed.
 //! - `BRAGNAN_SANDBOX_BROWSER_IMAGE`: the browser image (ADR-0028); browser sessions are offered
-//!   only when it is set. `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (1536).
+//!   only when it is set. Pulled when an administrator turns the browser on and removed when they
+//!   turn it off (ADR-0045). `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (follows the server, 1536 at most).
 //! - `BRAGNAN_SANDBOX_BUILD_IMAGE`: the app build image (ADR-0032); app builds are offered only
 //!   when it is set. It is pulled when an administrator turns apps in Rust on and removed when
-//!   they turn them off (`PUT /v1/images/build`, ADR-0045), not when the controller starts. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` (2048), `BRAGNAN_SANDBOX_BUILD_CPUS` (2),
-//!   `BRAGNAN_SANDBOX_BUILD_WORK_MB` (1024).
+//!   they turn them off (`PUT /v1/images/build`, ADR-0045), not when the controller starts. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` and
+//!   `BRAGNAN_SANDBOX_BUILD_CPUS` (follow the server, 2048 and 2 at most), `BRAGNAN_SANDBOX_BUILD_WORK_MB`
+//!   (1024).
 //! - `BRAGNAN_SANDBOX_WORKSHOP_IMAGE`: the workshop image (ADR-0090); workshops are offered only when
 //!   it is set, and only with gVisor. Pulled when an administrator turns the workshop on and removed
-//!   when they turn it off; the homes stay. `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB` (2048),
-//!   `BRAGNAN_SANDBOX_WORKSHOP_CPUS` (2), `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` (4096, for each person),
+//!   when they turn it off; the homes stay. `BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB`
+//!   and `BRAGNAN_SANDBOX_WORKSHOP_CPUS` (follow the server, 2048 and 4 at most),
+//!   `BRAGNAN_SANDBOX_WORKSHOP_DISK_MB` (4096, for each person),
 //!   `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` (5120: under this much free disk, workshops stop),
-//!   `BRAGNAN_SANDBOX_WORKSHOP_MAX` (2 open at a time), `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` (what
+//!   `BRAGNAN_SANDBOX_WORKSHOP_MAX` (open at a time; follows the server), `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` (what
 //!   installations may reach; PyPI, npm and conda-forge by default).
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
 //!
@@ -41,6 +48,8 @@
 use std::sync::Arc;
 
 use bragnan_sandbox::docker::{Docker, valid_image};
+use bragnan_sandbox::fit::{self, Machine};
+use bragnan_sandbox::images::OnDemandImage;
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
 use bragnan_sandbox::workshop::Workshop;
@@ -92,6 +101,26 @@ async fn own_container(docker: &Docker) -> Option<String> {
     (v["Id"].as_str() == Some(id.as_str())).then_some(id)
 }
 
+/// A limit on processors, in the engine's unit: what is set, never more than the server has (the
+/// engine would refuse every container).
+fn processors(name: &str, default: f64, min: f64, max: f64, machine: Machine) -> Result<i64, String> {
+    let wanted = number(name, default, min, max)?;
+    let given = fit::cpus(wanted, machine);
+    if given < wanted {
+        tracing::warn!(name, wanted, given, "this server has fewer processors");
+    }
+    Ok((given * 1e9) as i64)
+}
+
+/// An image pulled only when its feature is turned on (ADR-0045).
+async fn on_demand(docker: &Docker, image: &str) -> Result<Arc<OnDemandImage>, String> {
+    let it = OnDemandImage::new(docker, image.to_owned())
+        .await
+        .map_err(|e| e.to_string())?;
+    tracing::info!(%image, state = ?it.status().state, "image on demand");
+    Ok(Arc::new(it))
+}
+
 const NO_GVISOR: &str = "gVisor (runsc) is required and the container engine has no runsc runtime. \
                          Install it (`install.sh install --sandbox` does, or see \
                          docs/operations/sandbox.md), or set BRAGNAN_SANDBOX_RUNTIME=runc to accept \
@@ -106,10 +135,8 @@ async fn start() -> Result<(), String> {
     let bind = var("BRAGNAN_SANDBOX_BIND").unwrap_or_else(|| "127.0.0.1:8095".into());
     let socket = var("BRAGNAN_SANDBOX_DOCKER_SOCKET").unwrap_or_else(|| "/var/run/docker.sock".into());
     let memory_mb: i64 = number("BRAGNAN_SANDBOX_MEMORY_MB", 512, 64, 16384)?;
-    let cpus: f64 = number("BRAGNAN_SANDBOX_CPUS", 1.0, 0.1, 16.0)?;
     let pids: i64 = number("BRAGNAN_SANDBOX_PIDS", 128, 16, 4096)?;
     let work_mb: i64 = number("BRAGNAN_SANDBOX_WORK_MB", 256, 16, 4096)?;
-    let max_runs: usize = number("BRAGNAN_SANDBOX_MAX_RUNS", 2, 1, 64)?;
     let rules = bragnan_net::proxy::Rules::parse(
         &var("BRAGNAN_SANDBOX_EGRESS_ALLOW").unwrap_or_default(),
         &var("BRAGNAN_SANDBOX_EGRESS_PRIVATE").unwrap_or_default(),
@@ -121,6 +148,11 @@ async fn start() -> Result<(), String> {
         .ping()
         .await
         .map_err(|e| format!("container engine: {e}"))?;
+    let machine = docker.machine().await.map_err(|e| e.to_string())?;
+    let limits = fit::limits(machine);
+    tracing::info!(?machine, ?limits, "limits that follow the server");
+    let nano_cpus = processors("BRAGNAN_SANDBOX_CPUS", 1.0, 0.1, 16.0, machine)?;
+    let max_runs: usize = number("BRAGNAN_SANDBOX_MAX_RUNS", limits.runs, 1, 64)?;
     let has_gvisor = docker.has_runtime("runsc").await.map_err(|e| e.to_string())?;
     let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("runsc") {
         "runsc" if has_gvisor => Some("runsc".to_owned()),
@@ -148,16 +180,16 @@ async fn start() -> Result<(), String> {
             if !valid_image(&image) {
                 return Err("BRAGNAN_SANDBOX_BROWSER_IMAGE is not a valid image reference".into());
             }
-            if !docker.image_exists(&image).await.map_err(|e| e.to_string())? {
-                tracing::info!(%image, "pulling the sandbox browser image");
-                docker
-                    .pull(&image)
-                    .await
-                    .map_err(|e| format!("pulling {image}: {e}"))?;
-            }
-            let memory_mb: i64 = number("BRAGNAN_SANDBOX_BROWSER_MEMORY_MB", 1536, 512, 16384)?;
+            let on_demand = on_demand(&docker, &image).await?;
+            let memory_mb: i64 = number(
+                "BRAGNAN_SANDBOX_BROWSER_MEMORY_MB",
+                limits.browser_memory_mb,
+                512,
+                16384,
+            )?;
             Some(Browser {
                 image,
+                on_demand,
                 memory_bytes: memory_mb << 20,
             })
         }
@@ -170,18 +202,26 @@ async fn start() -> Result<(), String> {
             }
             // Large, and needed only for apps in Rust: pulled when an administrator turns them
             // on, not here (ADR-0045).
-            let on_demand = bragnan_sandbox::images::OnDemandImage::new(&docker, image.clone())
-                .await
-                .map_err(|e| e.to_string())?;
-            tracing::info!(%image, state = ?on_demand.status().state, "app build image");
-            let memory_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_MEMORY_MB", 2048, 768, 16384)?;
-            let cpus: f64 = number("BRAGNAN_SANDBOX_BUILD_CPUS", 2.0, 0.5, 16.0)?;
+            let on_demand = on_demand(&docker, &image).await?;
+            let memory_mb: i64 = number(
+                "BRAGNAN_SANDBOX_BUILD_MEMORY_MB",
+                limits.build_memory_mb,
+                768,
+                16384,
+            )?;
+            let nano_cpus = processors(
+                "BRAGNAN_SANDBOX_BUILD_CPUS",
+                limits.build_cpus,
+                0.5,
+                16.0,
+                machine,
+            )?;
             let work_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_WORK_MB", 1024, 512, 8192)?;
             Some(Builds {
                 image,
-                on_demand: Arc::new(on_demand),
+                on_demand,
                 memory_bytes: memory_mb << 20,
-                nano_cpus: (cpus * 1e9) as i64,
+                nano_cpus,
                 work_bytes: work_mb << 20,
             })
         }
@@ -192,7 +232,7 @@ async fn start() -> Result<(), String> {
         "",
     )
     .map_err(|e| format!("BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES: {e}"))?;
-    let max_workshops: usize = number("BRAGNAN_SANDBOX_WORKSHOP_MAX", 2, 1, 64)?;
+    let max_workshops: usize = number("BRAGNAN_SANDBOX_WORKSHOP_MAX", limits.workshops, 1, 64)?;
     let me = own_container(&docker).await;
     runner::clean_leftovers(&docker, me.as_deref()).await;
     if !rules.is_empty() && me.is_none() && var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() != Some("true") {
@@ -221,19 +261,27 @@ async fn start() -> Result<(), String> {
             if !valid_image(&image) {
                 return Err("BRAGNAN_SANDBOX_WORKSHOP_IMAGE is not a valid image reference".into());
             }
-            let on_demand = bragnan_sandbox::images::OnDemandImage::new(&docker, image.clone())
-                .await
-                .map_err(|e| e.to_string())?;
-            tracing::info!(%image, state = ?on_demand.status().state, "workshop image");
-            let memory_mb: i64 = number("BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB", 2048, 512, 65536)?;
-            let cpus: f64 = number("BRAGNAN_SANDBOX_WORKSHOP_CPUS", 2.0, 0.5, 64.0)?;
+            let on_demand = on_demand(&docker, &image).await?;
+            let memory_mb: i64 = number(
+                "BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB",
+                limits.workshop_memory_mb,
+                512,
+                65536,
+            )?;
+            let nano_cpus = processors(
+                "BRAGNAN_SANDBOX_WORKSHOP_CPUS",
+                limits.workshop_cpus,
+                0.5,
+                64.0,
+                machine,
+            )?;
             let disk_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_DISK_MB", 4096, 256, 1_048_576)?;
             let free_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB", 5120, 512, 1_048_576)?;
             Some(Workshop {
                 image,
-                on_demand: Arc::new(on_demand),
+                on_demand,
                 memory_bytes: memory_mb << 20,
-                nano_cpus: (cpus * 1e9) as i64,
+                nano_cpus,
                 home_bytes: disk_mb << 20,
                 keep_free_bytes: free_mb << 20,
                 registries: Egress {
@@ -264,7 +312,7 @@ async fn start() -> Result<(), String> {
         image,
         runtime,
         memory_bytes: memory_mb << 20,
-        nano_cpus: (cpus * 1e9) as i64,
+        nano_cpus,
         pids,
         work_bytes: work_mb << 20,
         egress,
