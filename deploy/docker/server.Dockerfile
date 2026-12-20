@@ -64,6 +64,8 @@ RUN cargo chef prepare --recipe-path /recipe.json
 
 FROM chef AS build
 ARG FEATURES="local-embeddings"
+# How many crates to compile at once; cargo's own choice (every processor) when it is not given.
+ARG CARGO_BUILD_JOBS
 COPY --from=recipe /recipe.json /recipe.json
 # The same three builds as below. The worker and the CLI share theirs: they have the same features,
 # so Bragnan's crates are compiled once for both. The API and the sandbox controller stay apart, to

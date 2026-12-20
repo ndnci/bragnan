@@ -312,6 +312,7 @@ nent
 networkidle
 newbot
 newerct
+nextest
 nistp
 NOARCH
 NOBYPASSRLS
@@ -343,6 +344,7 @@ onepassword
 oneshot
 onhold
 onmicrosoft
+oomd
 openclaw
 opendocument
 openrouter
@@ -446,6 +448,7 @@ setsid
 setuidgid
 setweight
 SHASUMS
+shmem
 sidechain
 Sigstore
 siwc
@@ -474,6 +477,7 @@ Syft
 syncer
 tabler
 targz
+taskset
 teamnotes
 thiserror
 threeds

@@ -1,15 +1,15 @@
-.PHONY: test test-unit test-integration test-e2e test-demo test-js test-install test-aio test-templates test-release measure
+.PHONY: test test-unit test-integration test-e2e test-demo test-js test-install test-aio test-templates test-release test-guard measure
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
 test-unit: ## Rust unit tests (the bragnan command's own tests use the dev database: `make up`)
-	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(CARGO) test --workspace --lib --bins --locked
+	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(GUARD) $(CARGO) test --workspace --lib --bins --locked
 
 test-integration: $(PYTHON_RUNTIME) ## Rust integration tests against PostgreSQL (needs `make up`)
-	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(CARGO) test --workspace --tests --locked
+	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(GUARD) $(CARGO) test --workspace --tests --locked
 
 test-js: ## JS/TS unit tests
-	@if [ -f pnpm-lock.yaml ]; then pnpm -r test; fi
+	@if [ -f pnpm-lock.yaml ]; then $(GUARD) pnpm -r test; fi
 
 test-e2e: ## Playwright end-to-end tests of the web app (starts API + web)
 	@scripts/e2e.sh
@@ -24,7 +24,11 @@ test-aio: ## The all-in-one image end to end: first admin, restart, backups, res
 	@scripts/test-aio.sh
 
 test-templates: ## Deploy the Coolify, Dokploy and OpenShip templates locally (needs `make docker-build`)
-	@scripts/test-platform-templates.py
+	@$(GUARD) scripts/test-platform-templates.py
+
+test-guard: ## The guard of heavy commands: its limits, its queue, and that nothing heavy goes around it
+	@scripts/test-guard.sh
+	@.claude/hooks/heavy-work-guarded.test.sh
 
 test-release: ## The release tooling: files, notes and version bumps in a throwaway clone (publishes nothing)
 	@scripts/test-release.sh

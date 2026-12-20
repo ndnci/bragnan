@@ -48,6 +48,9 @@ else
   if [ -x ".tools/lima/$LIMA_VERSION/bin/limactl" ]; then c_ok "Lima $LIMA_VERSION downloaded (make vm-status)"; else c_info "Lima is downloaded on the first make dev-vm or make try"; fi
 fi
 
+echo "Memory and processors (AGENTS.md, Memory and processors)"
+while read -r line; do c_info "$line"; done < <(scripts/guard.sh status)
+
 echo "Disk (AGENTS.md, Disk space)"
 df_free=$(df -Pk . | awk 'NR==2 {print int($4/1024/1024)}')
 if [ "${df_free:-0}" -ge 20 ]; then c_ok "disk: ${df_free} GiB free"

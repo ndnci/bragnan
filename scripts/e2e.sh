@@ -4,6 +4,7 @@
 # Everything created here is removed at exit (database dropped, processes stopped).
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 load_env
 PW_VERSION="$(node -p "require('./apps/web/package.json').devDependencies['@playwright/test']")"
@@ -232,7 +233,8 @@ if (cd apps/extension && WXT_BRAGNAN_ALLOW_HTTP=true WXT_BRAGNAN_HOSTS="http://l
   EXTENSION_DIR=/work/apps/extension/.output/e2e/chrome-mv3
 fi
 
-docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
+# shellcheck disable=SC2046 # several flags
+docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e RELAYNEST_PORT="$RELAYNEST_PORT" -e CALENDAR_PORT="$CALENDAR_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e RELAYNEST_PORT="$RELAYNEST_PORT" -e WEBDAV_PORT="$WEBDAV_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \

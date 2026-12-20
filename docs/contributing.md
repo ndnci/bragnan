@@ -59,6 +59,28 @@ The server itself enforces this ([ADR-0037](architecture/adr/0037-dev-vm-and-rea
 in development and demo modes outside the VM, real providers are listed but disabled with the
 reason, and `BRAGNAN_SANDBOX_URL` is refused at start. Production and test modes are not affected.
 
+### Your computer stays usable
+
+Compiling Bragnan, its tests and its images can take more memory than a computer has. Every heavy
+`make` target and script therefore goes through `scripts/guard.sh`:
+
+- **one at a time**, whatever the checkout or the terminal: the next one waits for its turn;
+- **within half of the computer**: at most half of the memory and half of the processors, with no
+  swap and a low priority. With systemd, Linux enforces it: what goes over the limit is stopped
+  alone, never your editor or your desktop. Elsewhere (macOS) the guard gives the jobs and the
+  priority, and cannot limit the memory;
+- **only when there is room**: a quarter of the memory (2 to 8 GiB) is left to everything else, and
+  a command is stopped, with exit status 75, if memory gets short while it runs.
+
+```sh
+make guard-status                                # what a command would get now, and what is running
+scripts/guard.sh run -- cargo test -p bragnan-db # the same limits for a command of your own
+BRAGNAN_GUARD_JOBS=2 make test                   # fewer jobs at once, so less memory
+```
+
+`BRAGNAN_GUARD_MEMORY_MB` and `BRAGNAN_GUARD_CPUS` choose other limits, and `BRAGNAN_GUARD=0` turns
+the guard off. It is off in GitHub Actions and in the dev VM, which have limits of their own.
+
 ## Before a pull request
 
 ```sh

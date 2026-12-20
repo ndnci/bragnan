@@ -13,6 +13,7 @@
 # SEED_MEMORIES (300). Write the report somewhere with REPORT=FILE.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 
 SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"

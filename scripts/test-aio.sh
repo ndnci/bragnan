@@ -8,6 +8,7 @@
 # At the end it removes its container and its volume.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 
 IMAGE="${IMAGE:-bragnan:dev}"

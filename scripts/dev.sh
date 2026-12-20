@@ -7,6 +7,8 @@
 # and, while the instance has no administrator, its one-time setup link. LOGS=1 shows every line.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+# It runs for hours: it has the same limits, but does not take the turn of a build.
+under_guard --alongside -- "$@"
 cd "$BRAGNAN_ROOT"
 load_env
 IN_VM=0

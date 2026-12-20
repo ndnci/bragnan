@@ -17,14 +17,14 @@ release-notes: ## Print the notes of VERSION (changelog section, commits, instal
 	@scripts/release-notes.sh "v$(VERSION)"
 
 sdk-generate: ## Regenerate the TypeScript SDK from the API's OpenAPI document
-	@$(CARGO) run -q -p bragnan-cli -- openapi > packages/sdk/openapi.json
+	@$(GUARD) $(CARGO) run -q -p bragnan-cli -- openapi > packages/sdk/openapi.json
 	@pnpm --filter @bragnan/sdk generate
 
 docs: ## Build the documentation site into docs/.vitepress/dist (fails on dead links)
-	@pnpm --filter @bragnan/docs build
+	@$(GUARD) pnpm --filter @bragnan/docs build
 
 docs-dev: ## Serve the documentation site with live reload
-	@pnpm --filter @bragnan/docs dev
+	@$(GUARD_SERVER) pnpm --filter @bragnan/docs dev
 
 screenshots: ## Capture the README and docs screenshots (light and dark) from a fresh demo instance
 	@scripts/screenshots.sh

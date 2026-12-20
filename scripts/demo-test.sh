@@ -5,6 +5,7 @@
 # Usage: scripts/demo-test.sh [path/to/demo-data.json] [-- playwright arguments]
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 PW_VERSION="$(node -p "require('./apps/web/package.json').devDependencies['@playwright/test']")"
 DATA=apps/web/public/demo-data.json
@@ -22,7 +23,8 @@ trap 'rm -f "$DATA"' EXIT
 
 (cd apps/web && BRAGNAN_DEMO_BUILD=1 BRAGNAN_DEMO_BASE_PATH=/demo NEXT_TELEMETRY_DISABLED=1 pnpm exec next build)
 
-docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e CI=1 \
+# shellcheck disable=SC2046 # several flags
+docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
   node node_modules/@playwright/test/cli.js test --config playwright.demo.config.ts "$@"
