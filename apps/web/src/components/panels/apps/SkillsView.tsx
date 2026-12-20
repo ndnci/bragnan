@@ -35,6 +35,7 @@ import { usePanelRoute, useUi } from "@/lib/store";
 import { confirmAction } from "@/lib/confirm";
 import { categoryOf, matches, useSkillText } from "@/lib/skills";
 import { MultiSelect } from "../../Select";
+import { LicenseBadge } from "../../LicenseSelect";
 import { PublicationBadge, PublishSkill } from "./PublishSkill";
 import { SkillCatalog } from "./SkillCatalog";
 
@@ -538,7 +539,9 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
                 origin[k] && (
                   <div key={k} className="contents">
                     <dt className="text-muted">{t(`origin.${k}`)}</dt>
-                    <dd className="m-0 break-all">{origin[k]}</dd>
+                    <dd className="m-0 break-all">
+                      {k === "license" ? <LicenseBadge id={origin[k]} /> : origin[k]}
+                    </dd>
                   </div>
                 ),
             )}

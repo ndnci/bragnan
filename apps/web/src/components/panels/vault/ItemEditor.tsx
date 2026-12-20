@@ -22,6 +22,7 @@ import { useCurrentWorkspace, useWorkspaceLabel } from "../../WorkspaceIcon";
 import { useNotify } from "../ui";
 import { vaultKinds } from "./kinds";
 import { Select } from "../../Select";
+import { CountrySelect } from "../../CountrySelect";
 
 function toDateInput(iso: string | null | undefined): string {
   return iso ? iso.slice(0, 10) : "";
@@ -283,21 +284,28 @@ export function ItemEditor({
             />
             {secret("cvc", t("fields.cvc"))}
           </div>
-          {(
-            ["holder", "address_line1", "address_line2", "city", "postal_code", "region", "country"] as const
-          ).map((k) => (
-            <TextInput
-              key={k}
-              size="xs"
-              label={t(`fields.${k}`)}
-              description={k === "country" ? t("editor.countryHelp") : keep}
-              value={fields[k] ?? ""}
-              onChange={(e) => set(k)(e.currentTarget.value)}
-              error={errors[`fields.${k}`]}
-              autoComplete="off"
-              maxLength={k === "country" ? 2 : undefined}
-            />
-          ))}
+          {(["holder", "address_line1", "address_line2", "city", "postal_code", "region"] as const).map(
+            (k) => (
+              <TextInput
+                key={k}
+                size="xs"
+                label={t(`fields.${k}`)}
+                description={keep}
+                value={fields[k] ?? ""}
+                onChange={(e) => set(k)(e.currentTarget.value)}
+                error={errors[`fields.${k}`]}
+                autoComplete="off"
+              />
+            ),
+          )}
+          <CountrySelect
+            size="xs"
+            label={t("fields.country")}
+            description={keep}
+            value={fields.country ?? ""}
+            onChange={set("country")}
+            error={errors["fields.country"]}
+          />
           <p className="m-0 text-xs text-muted sm:col-span-2">{t("editor.cardHelp")}</p>
         </div>
       )}

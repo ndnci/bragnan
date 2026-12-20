@@ -16,6 +16,7 @@ import { fieldErrors } from "@/lib/errors";
 import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { CurrencySelect } from "../../CurrencySelect";
 import { CardIssuersSection } from "./CardIssuers";
 import { CardLimitsSection } from "./CardLimits";
 
@@ -198,12 +199,11 @@ function RuleForm({ onDone }: { onDone: () => void }) {
             onChange={set("max_amount")}
             error={errors.max_amount}
           />
-          <TextInput
+          <CurrencySelect
             required
             label={t("currency")}
-            maxLength={3}
             value={form.currency}
-            onChange={set("currency")}
+            onChange={(currency) => setForm((f) => ({ ...f, currency }))}
             error={errors.currency}
           />
         </div>

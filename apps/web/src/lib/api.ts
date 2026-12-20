@@ -201,6 +201,17 @@ export function useDeleteProvider() {
   });
 }
 
+/** The voices a provider reads with; none when it has no list of them. */
+export function useProviderVoices(id: string | null) {
+  return useQuery({
+    queryKey: ["providers", id, "voices"],
+    enabled: id !== null,
+    retry: false,
+    staleTime: 10 * 60_000,
+    queryFn: () => unwrap(api.GET("/api/v1/providers/{id}/voices", { params: { path: { id: id! } } })),
+  });
+}
+
 export function useRefreshModels() {
   const qc = useQueryClient();
   return useMutation({
@@ -3496,11 +3507,11 @@ export function useDeclineAppRequests() {
 }
 
 export function usePublishAppDraft() {
-  return useStoreMutation((b: { id: string; notes: string }) =>
+  return useStoreMutation((b: { id: string; notes: string; license: string | null }) =>
     unwrap(
       api.POST("/api/v1/apps/drafts/{id}/publish", {
         params: { path: { id: b.id } },
-        body: { notes: b.notes, confirm: true },
+        body: { notes: b.notes, license: b.license, confirm: true },
       }),
     ),
   );
@@ -4902,6 +4913,17 @@ export function useGithubRepositories(enabled: boolean) {
     enabled,
     retry: false,
     queryFn: () => unwrap(api.GET("/api/v1/github/repositories")),
+  });
+}
+
+/** The branches of a repository, its default one first. */
+export function useGithubBranches(repository: string | null) {
+  return useQuery({
+    queryKey: [...githubKeys.repositories, repository, "branches"],
+    enabled: repository !== null,
+    retry: false,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/github/branches", { params: { query: { repository: repository! } } })),
   });
 }
 

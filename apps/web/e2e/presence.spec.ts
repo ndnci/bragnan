@@ -476,7 +476,8 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   const prices = page.getByRole("form", { name: "New price" });
   await prices.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await prices.getByRole("textbox", { name: "Model" }).fill("bragnan-offline-echo");
+  await prices.getByRole("combobox", { name: "Model" }).click();
+  await page.getByRole("option", { name: "bragnan-offline-echo", exact: true }).click();
   await prices.getByRole("textbox", { name: "Input (USD / M tokens)" }).fill("1");
   await prices.getByRole("textbox", { name: "Output (USD / M tokens)" }).fill("2");
   await prices.getByRole("button", { name: "Add price" }).click();
@@ -1693,7 +1694,9 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await settings.getByRole("button", { name: "Add S3 storage" }).click();
   await settings.getByRole("textbox", { name: "Name", exact: true }).fill("Office bucket");
   await settings.getByLabel("Endpoint URL").fill(bucket.endpoint);
-  await settings.getByLabel("Region").fill("test-1");
+  await settings.getByRole("combobox", { name: "Region" }).click();
+  await page.getByRole("textbox", { name: "Search this list" }).fill("test-1");
+  await page.getByRole("option", { name: "Use “test-1”" }).click();
   await settings.getByRole("textbox", { name: "Bucket", exact: true }).fill("bragnan");
   await settings.getByLabel("Access key ID").fill("e2e-access");
   await settings.getByLabel("Secret access key").fill("e2e-secret-value");
@@ -3407,6 +3410,8 @@ mod tests {
   await about.getByRole("button", { name: "Publish…" }).click();
   const publish = page.getByRole("dialog", { name: "Publish Quotes?" });
   const confirm = publish.getByRole("button", { name: "Publish…" });
+  // The license its manifest names, with what it allows; every other one is in the list.
+  await expect(publish.getByRole("combobox", { name: "License" })).toContainText("MIT License");
   await publish.getByLabel("Notes for the reviewers").fill("Written with my assistant.");
   await expect(confirm).toBeDisabled();
   await publish.getByRole("checkbox").check();
@@ -3525,6 +3530,15 @@ test("skills catalog: read one, install it, approve it, then publish one's own",
   await form.getByText("Choose categories").click();
   await page.getByRole("option", { name: "Productivity" }).click();
   await page.keyboard.press("Escape");
+  // The license is picked among all those that exist, found by name, identifier or what it allows.
+  const license = form.getByRole("combobox", { name: "License" });
+  await license.click();
+  await page.screenshot({ path: "e2e/.results/skills-license.png" });
+  await page.getByRole("textbox", { name: "Search this list" }).fill("whatever I say");
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await page.getByRole("textbox", { name: "Search this list" }).fill("CC-BY-SA-4.0");
+  await page.getByRole("option", { name: /Attribution Share Alike 4\.0 International/ }).click();
+  await expect(license).toContainText("Share Alike 4.0");
   await form.getByRole("checkbox").check();
   await page.screenshot({ path: "e2e/.results/skills-publish.png" });
   const results = await (await still()).include('[role="dialog"]').analyze();

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, TextInput } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import { IconBrandGithub, IconExternalLink, IconUpload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import { DisabledReason, InfoBadge } from "@/components/Explain";
 import {
   useDraftGithub,
   useGithub,
+  useGithubBranches,
   useGithubRepositories,
   useLinkDraftGithub,
   usePushDraftGithub,
@@ -75,6 +76,7 @@ function LinkForm({ draft: d }: { draft: AppDraftDetail }) {
   const linkDraft = useLinkDraftGithub(d.id);
   const [repository, setRepository] = useState<string | null>(null);
   const [branch, setBranch] = useState("");
+  const branches = useGithubBranches(repository);
   const writable = (repos.data ?? []).filter((r) => r.can_push);
   const chosen = writable.find((r) => r.full_name === repository);
   const blocked = d.secret_lines.length > 0 ? t("holdsSecrets") : !repository ? t("chooseFirst") : null;
@@ -87,18 +89,24 @@ function LinkForm({ draft: d }: { draft: AppDraftDetail }) {
           placeholder={t("repositoryPlaceholder")}
           data={writable.map((r) => ({ value: r.full_name, label: r.full_name }))}
           value={repository}
-          onChange={setRepository}
+          onChange={(r) => {
+            setRepository(r);
+            setBranch("");
+          }}
           nothingFoundMessage={t("noRepository")}
           description={repos.data && writable.length === 0 ? t("noRepository") : undefined}
         />
-        <TextInput
+        <Select
           size="xs"
           label={t("branch")}
           placeholder={chosen?.default_branch ?? "main"}
           description={t("branchHelp")}
-          value={branch}
-          maxLength={200}
-          onChange={(e) => setBranch(e.currentTarget.value)}
+          data={(branches.data ?? []).map((b) => ({ value: b, label: b }))}
+          creatable
+          clearable
+          nothingFoundMessage={repository ? undefined : t("chooseFirst")}
+          value={branch || null}
+          onChange={(b) => setBranch(b ?? "")}
         />
       </div>
       <p className="m-0 text-xs text-muted">{t("emptyRepository")}</p>

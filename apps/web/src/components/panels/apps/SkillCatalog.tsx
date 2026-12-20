@@ -18,6 +18,7 @@ import { usePanelRoute, useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, WordBadge } from "../../Explain";
 import { useHoldsEscape } from "../../FormModal";
 import { Select } from "../../Select";
+import { LicenseBadge } from "../../LicenseSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
 import { Versions } from "./AppModal";
 import { CatalogCard, StoreIcon } from "./StoreCard";
@@ -246,12 +247,17 @@ function Page({ page }: { page: CatalogSkillPage }) {
       <header className="flex flex-wrap items-start gap-4">
         <SkillIcon url={item.icon_url} size={64} />
         <div className="min-w-0 flex-[1_1_240px]">
-          <p className="m-0 text-sm text-muted">
+          <div className="text-sm text-muted">
             {item.author}
             {" · "}
             {ta("versionLine", { version: item.installed ?? item.version })}
-            {page.license ? ` · ${page.license}` : ""}
-          </p>
+            {page.license && (
+              <>
+                {" · "}
+                <LicenseBadge id={page.license} />
+              </>
+            )}
+          </div>
           <p className="m-0 mt-1 text-sm">{localized(item.description, locale)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1">
             {item.categories.map((c) => (

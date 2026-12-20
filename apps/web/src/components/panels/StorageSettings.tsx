@@ -16,11 +16,13 @@ import {
   type StorageBackend,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { regionOptions } from "@/lib/reference";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
 import { Card, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
+import { Select } from "../Select";
 
 /** My Bragnan → Storage: how much of your space you use (S-001). */
 export function StorageSettings() {
@@ -282,11 +284,15 @@ function NewBackend({ onAdded, onCancel }: { onAdded: (b: StorageBackend) => voi
           required
           error={errors.endpoint}
         />
-        <TextInput
+        <Select
           label={t("fields.region")}
+          description={tc("common.regionHelp")}
           placeholder="eu-west-3"
-          value={form.region}
-          onChange={set("region")}
+          data={regionOptions}
+          creatable
+          allowDeselect={false}
+          value={form.region || null}
+          onChange={(region) => setForm({ ...form, region: region ?? "" })}
           required
           error={errors.region}
         />

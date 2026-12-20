@@ -15,6 +15,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
+import { CurrencySelect } from "../../CurrencySelect";
 import { cardLabel, KindIcon, VIRTUAL_CARD_TAG } from "./kinds";
 
 const PERIODS = ["payment", "day", "week", "month", "total"] as const;
@@ -165,13 +166,11 @@ function LimitsForm({ card, limits, onDone }: { card: VaultItem; limits?: Limits
   return (
     <form onSubmit={submit} className="flex flex-col gap-3" aria-label={t("editTitle", { card: card.name })}>
       <p className="m-0 text-sm text-muted">{t("formHelp")}</p>
-      <TextInput
+      <CurrencySelect
         required
         label={t("currency")}
-        maxLength={3}
-        className="w-28"
         value={currency}
-        onChange={(e) => setCurrency(e.currentTarget.value)}
+        onChange={setCurrency}
         error={errors.currency}
       />
       <div className="grid gap-3 sm:grid-cols-2">

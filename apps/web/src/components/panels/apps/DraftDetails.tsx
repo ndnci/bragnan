@@ -16,7 +16,9 @@ import {
   type AppDraftDetail,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { fieldErrors } from "@/lib/errors";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
+import { LicenseSelect } from "../../LicenseSelect";
 import { DraftGithub } from "./DraftGithub";
 import { PermissionReview } from "./PermissionReview";
 
@@ -336,7 +338,9 @@ export function PublishModal({
   const notify = useNotify();
   const publish = usePublishAppDraft();
   const [notes, setNotes] = useState("");
+  const [license, setLicense] = useState(draft.license ?? "");
   const [reviewed, setReviewed] = useState(false);
+  const errs = fieldErrors(publish.error, useTranslations());
   return (
     <Modal
       opened
@@ -347,6 +351,13 @@ export function PublishModal({
     >
       <div className="flex flex-col gap-4">
         <p className="m-0 text-sm">{t("publishIntro")}</p>
+        <LicenseSelect
+          label={t("license")}
+          description={t("licenseHint")}
+          value={license}
+          error={errs.license}
+          onChange={setLicense}
+        />
         <Textarea
           label={t("notes")}
           description={t("notesHint")}
@@ -371,7 +382,7 @@ export function PublishModal({
               loading={publish.isPending}
               onClick={() =>
                 publish.mutate(
-                  { id: draft.id, notes },
+                  { id: draft.id, notes, license: license || null },
                   {
                     onSuccess: () => {
                       onClose();

@@ -46,6 +46,7 @@ import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 import { Select } from "../../Select";
+import { CountrySelect } from "../../CountrySelect";
 
 /** The billing details a checkout may ask for, kept on a connection (never a credential). */
 const BILLING = [
@@ -447,17 +448,24 @@ function BillingFields({
       <Collapse expanded={open}>
         <p className="m-0 mb-2 text-xs text-muted">{t("billingHelp")}</p>
         <div className="grid gap-3 sm:grid-cols-2">
-          {BILLING.map((k) => (
-            <TextInput
-              key={k}
-              label={t(`billing.${k}`)}
-              value={values[k] ?? ""}
-              error={errors[`billing.${k}`]}
-              autoComplete="off"
-              maxLength={k === "country" ? 2 : 120}
-              onChange={(e) => onChange(k, e.currentTarget.value)}
-            />
-          ))}
+          {BILLING.map((k) => {
+            const common = {
+              label: t(`billing.${k}`),
+              value: values[k] ?? "",
+              error: errors[`billing.${k}`],
+            };
+            return k === "country" ? (
+              <CountrySelect key={k} {...common} onChange={(v) => onChange(k, v)} />
+            ) : (
+              <TextInput
+                key={k}
+                {...common}
+                autoComplete="off"
+                maxLength={120}
+                onChange={(e) => onChange(k, e.currentTarget.value)}
+              />
+            );
+          })}
         </div>
       </Collapse>
     </div>
