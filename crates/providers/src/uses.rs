@@ -144,9 +144,8 @@ fn word(w: &str) -> Option<ModelUse> {
             ModelUse::Transcription
         }
         "tts" | "speech" | "text-to-speech" => ModelUse::Speech,
-        "image" | "images" | "text-to-image" | "image-to-image" | "image-generation" | "inpaint" => {
-            ModelUse::Image
-        }
+        "image" | "images" | "text-to-image" | "image-to-image" | "image-generation" | "image-gen"
+        | "inpaint" => ModelUse::Image,
         "video" | "videos" | "text-to-video" | "image-to-video" | "video-generation" => ModelUse::Video,
         "music" | "text-to-music" => ModelUse::Music,
         "sound" | "sfx" | "text-to-audio" | "sound-effects" => ModelUse::Sound,

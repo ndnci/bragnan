@@ -80,6 +80,7 @@
     "docs/fr/**",
     "apps/extension/public/_locales/!(en)/**",
     "crates/evals/src/corpus.rs",
+    "crates/providers/src/media/models.json",
     "crates/notify/messages/!(en).json",
     "crates/memory/src/lang.rs",
     "examples/apps/*/app/manifest.json",

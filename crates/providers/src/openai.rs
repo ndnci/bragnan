@@ -429,6 +429,17 @@ impl ChatProvider for OpenAiCompatible {
                     }
                 }
             }
+            let made = match self.kind {
+                ProviderKind::Venice => media::venice::models(&self.wire()?).await,
+                kind => Ok(media::shelf::models(kind)),
+            };
+            match made {
+                Ok(made) => {
+                    models.retain(|m| made.iter().all(|k| k.id != m.id));
+                    models.extend(made);
+                }
+                Err(e) => tracing::info!(error = e.kind.code(), "models that create not listed"),
+            }
             models.sort_by(|a, b| a.id.cmp(&b.id));
             Ok(models)
         })

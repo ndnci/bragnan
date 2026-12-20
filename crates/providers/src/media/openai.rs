@@ -2,10 +2,11 @@
 //! by several services.
 //! Docs: developers.openai.com/api/docs/guides/image-generation, /api/reference/resources/images.
 
+use bragnan_net::reqwest::multipart;
 use serde_json::{Map, Value, json};
 
 use super::{Created, Creation, Picture, Shape, Started, Wire, Wish, files};
-use crate::{CreateRequest, ProviderError, ProviderKind, Usage};
+use crate::{CreateRequest, ErrorKind, ProviderError, ProviderKind, Usage};
 
 /// A voice every OpenAI speech model has.
 const VOICE: &str = "alloy";
@@ -56,6 +57,36 @@ fn pictures(from: &[Picture]) -> Value {
         .collect()
 }
 
+/// A change sent as a form with the picture as a file, the only way DeepInfra takes one.
+async fn edit_as_form(
+    w: &Wire<'_>,
+    body: Map<String, Value>,
+    from: &[Picture],
+) -> Result<Started, ProviderError> {
+    let [one] = from else {
+        return Err(ProviderError::new(
+            ErrorKind::BadRequest,
+            "this service starts from 1 picture at most",
+        ));
+    };
+    let mut form = multipart::Form::new();
+    for (name, v) in body {
+        form = form.text(
+            name,
+            match v {
+                Value::String(s) => s,
+                v => v.to_string(),
+            },
+        );
+    }
+    let part = multipart::Part::bytes(one.bytes.clone())
+        .file_name(one.file_name())
+        .mime_str(&one.mime)
+        .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "unreadable picture"))?;
+    let v = w.post_form("images/edits", form.part("image", part)).await?;
+    Ok(Started::Done(files(images(&v)?, None)?))
+}
+
 pub(super) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started, ProviderError> {
     match &req.wish {
         Wish::Image {
@@ -77,6 +108,9 @@ pub(super) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started,
                 if *transparent {
                     body.insert("background".into(), json!("transparent"));
                 }
+            }
+            if w.kind == ProviderKind::Deepinfra && !from.is_empty() {
+                return edit_as_form(w, body, from).await;
             }
             let path = if from.is_empty() {
                 "images/generations"

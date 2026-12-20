@@ -8,10 +8,24 @@
 //! Each service has its own dialect, one file each, read from its official documentation. What is
 //! not documented is not offered.
 
+mod bfl;
+mod elevenlabs;
+mod fal;
+mod fit;
 mod gemini;
+mod ideogram;
+mod luma;
+mod minimax;
 mod openai;
 mod openrouter;
+mod recraft;
+mod replicate;
+mod runway;
+pub(crate) mod shelf;
+mod stability;
+pub(crate) mod venice;
 mod xai;
+mod zai;
 
 use std::time::Duration;
 
@@ -180,6 +194,14 @@ impl Wish {
         }
     }
 
+    /// How many files are wanted.
+    fn count(&self) -> u8 {
+        match self {
+            Wish::Image { count, .. } => *count,
+            _ => 1,
+        }
+    }
+
     fn seconds(&self) -> Option<u32> {
         match self {
             Wish::Video { seconds, .. } | Wish::Music { seconds, .. } | Wish::Sound { seconds, .. } => {
@@ -276,6 +298,13 @@ pub struct Creation {
 }
 
 impl Creation {
+    fn sent(mime: String, bytes: Vec<u8>) -> Self {
+        Self {
+            mime: Some(mime),
+            source: Source::Bytes(bytes),
+        }
+    }
+
     pub(crate) fn url(url: impl Into<String>) -> Self {
         Self {
             mime: None,
@@ -360,7 +389,94 @@ pub(crate) struct Wire<'a> {
     pub key: &'a Option<Zeroizing<String>>,
 }
 
-impl Wire<'_> {
+/// The domains of a service besides its address: where it sends to for the rest of a task, and the
+/// only ones its key may go to.
+fn domains(kind: ProviderKind) -> &'static [&'static str] {
+    match kind {
+        ProviderKind::Fal => &["fal.run", "fal.ai"],
+        ProviderKind::Bfl => &["bfl.ai"],
+        ProviderKind::Replicate => &["replicate.com", "replicate.delivery"],
+        _ => &[],
+    }
+}
+
+impl<'a> Wire<'a> {
+    /// The same wire, to add headers to.
+    pub(crate) fn again(&self) -> Wire<'a> {
+        Wire {
+            headers: self.headers.clone(),
+            ..*self
+        }
+    }
+
+    /// Whether the key may go to this address.
+    fn trusts(&self, url: &bragnan_net::Url) -> bool {
+        if url.origin() == self.endpoint.base.origin() {
+            return true;
+        }
+        let host = url.host_str().unwrap_or_default();
+        url.scheme() == "https"
+            && domains(self.kind)
+                .iter()
+                .any(|d| host == *d || host.strip_suffix(d).is_some_and(|h| h.ends_with('.')))
+    }
+
+    /// Asks an address the service gave.
+    pub(crate) async fn get_given(&self, url: &str) -> Result<Value, ProviderError> {
+        let url = bragnan_net::validate_url(url)?;
+        if !self.trusts(&url) {
+            return Err(ProviderError::new(
+                ErrorKind::Blocked,
+                "the service sent to an address that is not its own",
+            ));
+        }
+        self.get(url.as_str()).await
+    }
+
+    /// The status and the body, whatever they are.
+    pub(crate) async fn get_file(
+        &self,
+        path: &str,
+        accept: &'static str,
+    ) -> Result<(u16, Creation), ProviderError> {
+        let url = self.endpoint.join(path)?;
+        let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+        let req = client
+            .get(url)
+            .headers(self.headers.clone())
+            .header(header::ACCEPT, accept);
+        let (status, mime, bytes) = crate::http::send_for_bytes(req, self.key, MAX_ANSWER_BYTES).await?;
+        Ok((status, Creation::sent(mime, bytes)))
+    }
+
+    async fn form(
+        &self,
+        path: &str,
+        form: reqwest::multipart::Form,
+    ) -> Result<reqwest::RequestBuilder, ProviderError> {
+        let url = self.endpoint.join(path)?;
+        let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+        Ok(client.post(url).headers(self.headers.clone()).multipart(form))
+    }
+
+    pub(crate) async fn post_form(
+        &self,
+        path: &str,
+        form: reqwest::multipart::Form,
+    ) -> Result<Value, ProviderError> {
+        crate::http::send_json(self.form(path, form).await?, self.key).await
+    }
+
+    pub(crate) async fn post_form_for_file(
+        &self,
+        path: &str,
+        form: reqwest::multipart::Form,
+    ) -> Result<Creation, ProviderError> {
+        let req = self.form(path, form).await?.header(header::ACCEPT, "audio/*");
+        let (_, mime, bytes) = crate::http::send_for_bytes(req, self.key, MAX_ANSWER_BYTES).await?;
+        Ok(Creation::sent(mime, bytes))
+    }
+
     pub(crate) async fn get(&self, path: &str) -> Result<Value, ProviderError> {
         crate::http::get_json(self.endpoint, path, self.headers.clone(), self.key).await
     }
@@ -395,10 +511,7 @@ impl Wire<'_> {
             MAX_ANSWER_BYTES,
         )
         .await?;
-        Ok(Creation {
-            mime: Some(mime),
-            source: Source::Bytes(bytes),
-        })
+        Ok(Creation::sent(mime, bytes))
     }
 }
 
@@ -431,7 +544,11 @@ pub(crate) async fn several<F>(count: u8, make: impl Fn() -> F) -> Result<Create
 where
     F: Future<Output = Result<Created, ProviderError>>,
 {
-    let all = futures_util::future::join_all((0..count.max(1)).map(|_| make())).await;
+    together(futures_util::future::join_all((0..count.max(1)).map(|_| make())).await)
+}
+
+/// What several requests made, or why none did.
+fn together(all: Vec<Result<Created, ProviderError>>) -> Result<Created, ProviderError> {
     let mut out = Created::default();
     let mut failed = None;
     for one in all {
@@ -452,6 +569,75 @@ where
         Some(e) if out.files.is_empty() => Err(e),
         _ => Ok(out),
     }
+}
+
+/// The text at a place of an answer.
+pub(crate) fn text_at<'v>(v: &'v Value, at: &str) -> Option<&'v str> {
+    v.pointer(at)?.as_str()
+}
+
+/// The task of an answer that names it at `at`.
+pub(crate) fn started_task(req: &CreateRequest, v: &Value, at: &str) -> Result<Task, ProviderError> {
+    let id =
+        text_at(v, at).ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "no task in the answer"))?;
+    Ok(Task {
+        model: req.model.clone(),
+        id: id.to_owned(),
+        more: Value::Null,
+    })
+}
+
+/// Where several tasks for one request are kept in the first of them.
+const ALL: &str = "all";
+
+/// Starts as many tasks as files are wanted, for the models that make one per task. Those that
+/// started are kept when others are refused.
+pub(crate) async fn tasks<F>(model: &str, count: u8, start: impl Fn() -> F) -> Result<Started, ProviderError>
+where
+    F: Future<Output = Result<Task, ProviderError>>,
+{
+    let all = futures_util::future::join_all((0..count.max(1)).map(|_| start())).await;
+    let mut failed = None;
+    let mut started = Vec::new();
+    for one in all {
+        match one {
+            Ok(t) => started.push(t),
+            Err(e) => failed = Some(e),
+        }
+    }
+    match (started.len(), failed) {
+        (0, failed) => Err(failed.unwrap_or_else(|| nothing(None))),
+        (1, _) => Ok(Started::Working(started.remove(0))),
+        _ => Ok(Started::Working(Task {
+            model: model.to_owned(),
+            id: started[0].id.clone(),
+            more: serde_json::json!({ ALL: started }),
+        })),
+    }
+}
+
+/// The files of an answer, under the names services give them.
+pub(crate) fn found_in(v: &Value) -> Vec<Creation> {
+    const NAMES: [&str; 8] = [
+        "images",
+        "image",
+        "video",
+        "videos",
+        "audio",
+        "audio_file",
+        "image_result",
+        "video_result",
+    ];
+    let mut out = Vec::new();
+    for found in NAMES.iter().filter_map(|n| v.get(n)) {
+        let all = match found {
+            Value::Array(list) => list.iter().collect(),
+            one => vec![one],
+        };
+        let urls = all.into_iter().filter_map(|f| text_at(f, "/url").or(f.as_str()));
+        out.extend(urls.filter(|u| !u.is_empty()).map(Creation::url));
+    }
+    out
 }
 
 /// Percent done, from a number out of 100.
@@ -492,14 +678,23 @@ pub(crate) fn told(wish: &Wish) -> String {
 
 /// What a provider kind creates, as its official documentation describes it.
 pub fn makes(kind: ProviderKind) -> &'static [ModelUse] {
-    use ModelUse::{Image, Music, Speech, Video};
+    use ModelUse::{Image, Music, Sound, Speech, Video};
     match kind {
         ProviderKind::Openai | ProviderKind::OpenaiCompatible => &[Image, Speech],
         ProviderKind::Gemini => &[Image, Video, Music],
-        ProviderKind::Xai => &[Image, Video],
+        ProviderKind::Xai
+        | ProviderKind::Minimax
+        | ProviderKind::Zai
+        | ProviderKind::Bfl
+        | ProviderKind::Luma
+        | ProviderKind::Ideogram => &[Image, Video],
         ProviderKind::Openrouter => &[Image, Video, Music],
-        ProviderKind::Vercel => &[Image],
-        ProviderKind::Fake => &ModelUse::CREATING,
+        ProviderKind::Vercel | ProviderKind::Deepinfra | ProviderKind::Recraft => &[Image],
+        ProviderKind::Venice | ProviderKind::Fal | ProviderKind::Replicate | ProviderKind::Runway => {
+            &[Image, Video, Music, Sound]
+        }
+        ProviderKind::Stability => &[Music, Sound],
+        ProviderKind::Elevenlabs | ProviderKind::Fake => &ModelUse::CREATING,
         _ => &[],
     }
 }
@@ -509,12 +704,44 @@ pub(crate) async fn create(w: &Wire<'_>, req: &CreateRequest) -> Result<Started,
         ProviderKind::Gemini => gemini::create(w, req).await,
         ProviderKind::Xai => xai::create(w, req).await,
         ProviderKind::Openrouter => openrouter::create(w, req).await,
+        ProviderKind::Minimax => minimax::create(w, req).await,
+        ProviderKind::Zai => zai::create(w, req).await,
+        ProviderKind::Venice => venice::create(w, req).await,
+        ProviderKind::Fal => fal::create(w, req).await,
+        ProviderKind::Replicate => replicate::create(w, req).await,
+        ProviderKind::Bfl => bfl::create(w, req).await,
+        ProviderKind::Stability => stability::create(w, req).await,
+        ProviderKind::Elevenlabs => elevenlabs::create(w, req).await,
+        ProviderKind::Runway => runway::create(w, req).await,
+        ProviderKind::Luma => luma::create(w, req).await,
+        ProviderKind::Ideogram => ideogram::create(w, req).await,
+        ProviderKind::Recraft => recraft::create(w, req).await,
         _ => openai::create(w, req).await,
     }
 }
 
-/// Asks about a task. The kinds that answer at once never give one.
+/// Asks about a task, or about all of those one request started: done when each of them is, with
+/// what those that worked made.
 pub(crate) async fn follow(w: &Wire<'_>, task: &Task) -> Result<Progress, ProviderError> {
+    let Some(all) = task.more.get(ALL) else {
+        return follow_one(w, task).await;
+    };
+    let all: Vec<Task> = serde_json::from_value(all.clone())
+        .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unknown task"))?;
+    let mut made = Vec::new();
+    for one in futures_util::future::join_all(all.iter().map(|t| follow_one(w, t))).await {
+        match one {
+            Ok(Progress::Done(c)) => made.push(Ok(c)),
+            Ok(working) => return Ok(working),
+            // Out of reach for a moment: not an answer about the task.
+            Err(e) if e.kind.passing() => return Err(e),
+            Err(e) => made.push(Err(e)),
+        }
+    }
+    together(made).map(Progress::Done)
+}
+
+async fn follow_one(w: &Wire<'_>, task: &Task) -> Result<Progress, ProviderError> {
     if !valid_task(&task.id) {
         return Err(ProviderError::new(ErrorKind::Protocol, "unknown task"));
     }
@@ -522,7 +749,44 @@ pub(crate) async fn follow(w: &Wire<'_>, task: &Task) -> Result<Progress, Provid
         ProviderKind::Gemini => gemini::follow(w, task).await,
         ProviderKind::Xai => xai::follow(w, task).await,
         ProviderKind::Openrouter => openrouter::follow(w, task).await,
+        ProviderKind::Minimax => minimax::follow(w, task).await,
+        ProviderKind::Zai => zai::follow(w, task).await,
+        ProviderKind::Venice => venice::follow(w, task).await,
+        ProviderKind::Fal => fal::follow(w, task).await,
+        ProviderKind::Replicate => replicate::follow(w, task).await,
+        ProviderKind::Bfl => bfl::follow(w, task).await,
+        ProviderKind::Stability => stability::follow(w, task).await,
+        ProviderKind::Elevenlabs => elevenlabs::follow(w, task).await,
+        ProviderKind::Runway => runway::follow(w, task).await,
+        ProviderKind::Luma => luma::follow(w, task).await,
+        ProviderKind::Ideogram => ideogram::follow(w, task).await,
         kind => Err(ProviderError::unsupported(kind, "following a creation")),
+    }
+}
+
+/// The models of a service that only creates.
+pub(crate) async fn models(w: &Wire<'_>) -> Result<Vec<crate::ModelInfo>, ProviderError> {
+    match w.kind {
+        ProviderKind::Fal => fal::models(w).await,
+        ProviderKind::Replicate => replicate::models(w).await,
+        ProviderKind::Elevenlabs => elevenlabs::models(w).await,
+        kind => Ok(shelf::models(kind)),
+    }
+}
+
+/// Whether the key of a service that only creates works: a free request, refused to a wrong key.
+pub(crate) async fn check_key(w: &Wire<'_>) -> Result<(), ProviderError> {
+    match w.kind {
+        ProviderKind::Fal => fal::check_key(w).await,
+        ProviderKind::Replicate => replicate::check_key(w).await,
+        ProviderKind::Bfl => bfl::check_key(w).await,
+        ProviderKind::Stability => stability::check_key(w).await,
+        ProviderKind::Elevenlabs => elevenlabs::check_key(w).await,
+        ProviderKind::Runway => runway::check_key(w).await,
+        ProviderKind::Luma => luma::check_key(w).await,
+        ProviderKind::Ideogram => ideogram::check_key(w).await,
+        ProviderKind::Recraft => recraft::check_key(w).await,
+        kind => Err(ProviderError::unsupported(kind, "this key test")),
     }
 }
 
@@ -541,6 +805,7 @@ pub(crate) async fn open(
 ) -> Result<reqwest::Response, ProviderError> {
     let mut at = bragnan_net::validate_url(url)?;
     let own = |u: &bragnan_net::Url| u.origin() == wire.endpoint.base.origin();
+    let trusted = |u: &bragnan_net::Url| wire.trusts(u);
     // A server of one's own gives files from its own address; everyone else's are public.
     let policy = |u: &bragnan_net::Url| {
         if own(u) {
@@ -549,7 +814,7 @@ pub(crate) async fn open(
             bragnan_net::Policy::PublicOnly
         }
     };
-    if with_key && own(&at) {
+    if with_key && trusted(&at) {
         let res = bragnan_net::client_for(&at, policy(&at), timeout)
             .await?
             .get(at.clone())

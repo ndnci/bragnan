@@ -21,6 +21,7 @@ pub mod media;
 pub mod openai;
 mod prompt;
 mod sse;
+mod studio;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod uses;
@@ -519,6 +520,7 @@ pub fn build_in(
         ProviderKind::Anthropic => Box::new(anthropic::Anthropic::new(cfg)?),
         ProviderKind::Gemini => Box::new(gemini::Gemini::new(cfg)?),
         ProviderKind::Fake => Box::new(fake::Fake::new(mode)?),
+        kind if !kind.thinks() => Box::new(studio::Studio::new(cfg)?),
         _ => Box::new(openai::OpenAiCompatible::new(cfg)?),
     };
     Ok(Box::new(Guarded { inner }))
@@ -582,6 +584,7 @@ impl ChatProvider for Guarded {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
+            require(self.capabilities().chat, self.kind(), "conversations")?;
             check_chat(self.kind(), self.capabilities(), &req)?;
             self.inner.chat(req).await
         })
