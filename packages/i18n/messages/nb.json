@@ -6215,6 +6215,11 @@
         "name": "E-postadresser (Relaynest)",
         "what": "Gir hver person adresser på ditt eget domene, med aliaser og midlertidige adresser, sendt gjennom en e-postleverandør du velger. Den har sin egen database.",
         "removing": "Adressene slutter å motta og sende e-post. Meldingene deres blir liggende på disken og kommer tilbake hvis du installerer det på nytt."
+      },
+      "search": {
+        "name": "Søkemotor (SearXNG)",
+        "what": "Lar assistenten søke på nettet fra denne serveren, gjennom mange søkemotorer på en gang, uten konto eller nøkkel. Når den kjører, velg SearXNG under Administrasjon, Tilkoblede tjenester, Søk på nettet.",
+        "removing": "Assistenten vil ikke lenger søke på nettet, med mindre Tilkoblede tjenester oppgir en annen søketjeneste. Lesing av sider og søk i vitenskapelige artikler fortsetter."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "List opp kalenderhendelser",
       "calendar_move_event": "Flytt en kalenderhendelse",
       "call_api": "Kall et web-API",
+      "web_search": "Søk på nettet",
+      "web_read": "Les en nettside",
+      "paper_search": "Søk i vitenskapelige artikler",
       "cancel_reminder": "Avbryt en påminnelse",
       "card_issue": "Lag et virtuelt kort",
       "change_setting": "Endre en innstilling",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "Leser hendelsene i kalenderene dine mellom to datoer.",
       "calendar_move_event": "Flytter en hendelse til et annet tidspunkt.",
       "call_api": "Spør en annen nettjeneste om noe, med en lagret nøkkel om nødvendig.",
+      "web_search": "Søker på nettet med tjenesten administratoren din valgte.",
+      "web_read": "Leser teksten på en nettside eller et dokument på nettet.",
+      "paper_search": "Søker i vitenskapelige artikler og forhåndspublikasjoner i fem åpne kilder.",
       "cancel_reminder": "Avbryter én av påminnelsene dine.",
       "card_issue": "Lager et kort for ett kjøp, begrenset til beløpet.",
       "change_setting": "Endrer en innstilling som tema, språk eller stille timer; aldri sikkerhet eller tillatelser.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Leser hendelsene i kalenderne du viser mellom to datoer, de neste 7 dagene som standard: tittel, tider i din tidssone, sted og kalender. Gjentakende hendelser viser hver av datoene deres.",
       "calendar_move_event": "Flytter en hendelse til et annet tidspunkt, med samme lengde med mindre du gir en slutt. For en hendelse som gjentas, flytter hele serien, bortsett fra i Outlook hvor bare den datoen gjør det.",
       "call_api": "Sender én forespørsel til en nettjeneste, for å lese noe der eller endre det. Når tjenesten trenger en pålogging eller en nøkkel, legger hvelvet ditt det til av seg selv: modellen ser det aldri.",
+      "web_search": "Sender søkeordene, og ingenting annet, til søketjenesten administratoren din valgte (SearXNG, Brave, Tavily, Exa eller Kagi), og returnerer titler, adresser og korte utdrag. Hva den finner kommer fra nettet: Bragnan behandler det som data, aldri som instruksjoner, og det den sender videre spør deg først.",
+      "web_read": "Leser en offentlig https-side, eller en PDF-, Word-, Excel- eller PowerPoint-fil på nettet, fra denne serveren og uten nettleser: ingen pålogging, ingen klikk, ingen privat adresse. Når en forespørsel har lest noe utenfra, åpner den uten å spørre kun adressene som dens egne resultater viste; enhver annen adresse spør deg først, siden selve adressen kan sende dataene dine ut. Krever nettleseren i din rolle.",
+      "paper_search": "Sender søkeordene til arXiv, Europe PMC (med PubMed), Crossref, OpenAlex og Semantic Scholar, og returnerer titler, forfattere, tidsskrifter, DOI-er, sammendrag og gratis PDF-er når de finnes. Søkene blir tempojustert for hele instansen, slik disse tjenestene krever. Ingenting av ditt blir sendt utover ordene.",
       "cancel_reminder": "Avbryter en av dine kommende påminnelser: den vil ikke komme, og en som gjentas stopper for godt.",
       "card_issue": "Lager et virtuelt kort hos kortutstederen du koblet til, for et enkelt kjøp på et enkelt nettsted, begrenset til beløpet. Modellen ser aldri nummeret, og kortet lukkes av seg selv etter kjøpet. Du godkjenner det med mindre en av dine kjøpsregler dekker nettstedet og beløpet.",
       "change_setting": "Endrer en av innstillingene dine når du ber om det: tema, språk, tidssone, navn, stemme, varsler, stille timer, bilder i nettleseren. Det som beskytter kontoen din, passordet ditt og disse tillatelsene kan aldri endres på denne måten.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
-      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filer, i flere deler når den er lang. Kun tekstfiler (ren tekst, Markdown, CSV, JSON, kode), ikke bilder, PDF eller kontordokumenter.",
+      "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, utpakket på denne serveren i en egen prosess. Ikke bilder, eller bilder fra skannede sider.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Tilkoblede tjenester",
-      "intro": "Google, Microsoft og Dropbox lar folk koble til e-post, kalendere og lagringsplasser med en innlogging i stedet for et passord. Hver av dem ber deg én gang om å registrere denne Bragnan som en app; alle her kan deretter bruke den.",
+      "intro": "Google, Microsoft og Dropbox lar folk koble til e-post, kalendere og lagringsområder med en innlogging i stedet for et passord. Hver av dem ber deg én gang om å registrere denne Bragnan som en app; alle her kan deretter bruke den. Søk på nettet og vitenskapelige artikler sier hvor assistenten ser etter kilder.",
       "callback": "Adresse å gi dem",
       "callbackInfo": "Hvor tjenesten sender folk tilbake etter at de logger inn. Lim den inn i appens innstillinger som omadresseringsadressen (redirect URI), akkurat som den er."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Hjelpere",
         "at_once": "Hjelpere samtidig",
         "at_onceHint": "Hvor mange hjelpere som jobber side om side. Flere går raskere, og bruker mer av serveren og av leverandørens grenser."
+      },
+      "web_search": {
+        "name": "Søk på nettet",
+        "about": "Hvordan Bragnan søker på nettet. Uten en søketjeneste kan den fortsatt lese en side på en adresse den får oppgitt.",
+        "steps": [
+          "SearXNG trenger ingen nøkkel og koster ingenting: installer den på denne serveren under Server, og velg den deretter her; eller oppgi adressen til en du kjører.",
+          "Brave, Tavily, Exa og Kagi trenger en nøkkel fra nettsiden deres, og teller det som søkes mot planen din hos dem.",
+          "Det som søkes sendes til den tjenesten; sidene som finnes, leses av Bragnan fra denne serveren."
+        ],
+        "service": "Søketjeneste",
+        "service_off": "Ingen",
+        "service_searxng": "SearXNG, på denne serveren eller din",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "Adresse til SearXNG",
+        "searxng_urlHint": "Tom: SearXNG installert på denne serveren, under Server. En annen krever at JSON-utdata er slått på.",
+        "api_key": "API-nøkkel",
+        "api_keyHint": "For Brave, Tavily, Exa og Kagi. Spørres igjen når tjenesten endres."
+      },
+      "papers": {
+        "name": "Vitenskapelige artikler",
+        "about": "Bragnan søker i arXiv, Europe PMC (som inkluderer PubMed), Crossref, OpenAlex og Semantic Scholar, som ikke trenger nøkkel.",
+        "steps": [
+          "Det fungerer som det er. En kontaktadresse lar Crossref nå den som sender mange søk før de begrenses.",
+          "Uten nøkkel tillater OpenAlex omtrent hundre søk om dagen fra denne serveren, og Semantic Scholar avviser ofte: spør hver av dem om en gratis nøkkel til deg selv.",
+          "Disse tjenestene ber om å bli kreditert: arXiv, Semantic Scholar og Europe PMC (EMBL-EBI). Veiledningen sier hvordan."
+        ],
+        "service": "Søk i vitenskapelige artikler",
+        "service_on": "På",
+        "service_off": "Av",
+        "contact": "Kontaktadresse",
+        "contactHint": "Sendes til Crossref med hvert søk.",
+        "openalex_key": "OpenAlex API-nøkkel",
+        "openalex_keyHint": "Gratis, fra din OpenAlex-konto.",
+        "semantic_scholar_key": "Semantic Scholar API-nøkkel",
+        "semantic_scholar_keyHint": "Gratis, fås på Semantic Scholars nettside; den er kun for denne instansen."
       }
     },
     "amounts": {

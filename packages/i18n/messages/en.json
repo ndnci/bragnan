@@ -6215,6 +6215,11 @@
         "name": "Email addresses (Relaynest)",
         "what": "Gives each person addresses on your own domain, with aliases and temporary addresses, sent through a mail provider you choose. It has its own database.",
         "removing": "The addresses stop receiving and sending mail. Their messages stay on the disk and come back if you install it again."
+      },
+      "search": {
+        "name": "Search engine (SearXNG)",
+        "what": "Lets the assistant search the web from this server, through many search engines at once, without an account or a key. Once it runs, choose SearXNG in Administration, Connected services, Search on the web.",
+        "removing": "The assistant will no longer search the web, unless Connected services names another search service. Reading pages and searching scientific papers go on."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "List calendar events",
       "calendar_move_event": "Move a calendar event",
       "call_api": "Call a web API",
+      "web_search": "Search the web",
+      "web_read": "Read a web page",
+      "paper_search": "Search scientific papers",
       "cancel_reminder": "Cancel a reminder",
       "card_issue": "Make a virtual card",
       "change_setting": "Change a setting",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "Reads the events of your calendars between two dates.",
       "calendar_move_event": "Moves an event to another time.",
       "call_api": "Asks another online service for something, with a saved key if needed.",
+      "web_search": "Searches the web with the service your administrator chose.",
+      "web_read": "Reads the text of a web page or of a document on the web.",
+      "paper_search": "Searches scientific papers and preprints in five open sources.",
       "cancel_reminder": "Cancels one of your reminders.",
       "card_issue": "Makes a card for one purchase, limited to its amount.",
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Reads the events of the calendars you display between two dates, the next 7 days by default: title, times in your time zone, place and calendar. Repeating events show each of their dates.",
       "calendar_move_event": "Moves an event to another time, with the same length unless you give an end. For an event that repeats, the whole series moves, except in Outlook where only that date does.",
       "call_api": "Sends one request to an online service, to read something there or to change it. When the service needs a login or a key, your vault adds it by itself: the model never sees it.",
+      "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa or Kagi), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
+      "web_read": "Reads a public https page, or a PDF, Word, Excel or PowerPoint file on the web, from this server and without a browser: no sign-in, no clicks, no private address. Once a request has read something from outside, it opens without asking only the addresses its own results showed; any other one asks you first, since the address itself could send your data out. Needs the web browser in your role.",
+      "paper_search": "Sends the words of the search to arXiv, Europe PMC (with PubMed), Crossref, OpenAlex and Semantic Scholar, and gives back titles, authors, journals, DOIs, abstracts and free PDFs when there are some. The searches are paced for the whole instance, as these services ask. Nothing of yours is sent besides the words.",
       "cancel_reminder": "Cancels one of your coming reminders: it will not arrive, and one that repeats stops for good.",
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Reads one email of your mailbox: sender, recipients, date, subject, text and the names of its attachments. It stays unread for you.",
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
-      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long. Text files only (plain text, Markdown, CSV, JSON, code), not images, PDF or office documents.",
+      "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Not images, nor the pictures of scanned pages.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
       "run_code": "Runs a short program (Python, Node.js or Bash) to calculate, convert or analyse data. It is isolated: no internet, no access to your files except those handed to it, and nothing kept afterwards.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Connected services",
-      "intro": "Google, Microsoft and Dropbox let people connect their email, calendars and drives with a sign-in instead of a password. Each one asks you, once, to register this Bragnan as an app; everyone here can then use it.",
+      "intro": "Google, Microsoft and Dropbox let people connect their email, calendars and drives with a sign-in instead of a password. Each one asks you, once, to register this Bragnan as an app; everyone here can then use it. Search on the web and Scientific papers say where the assistant looks for sources.",
       "callback": "Address to give them",
       "callbackInfo": "Where the service sends people back after they sign in. Paste it in the app’s settings as the redirect address (redirect URI), exactly as it is."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Helpers",
         "at_once": "Helpers at once",
         "at_onceHint": "How many helpers work side by side. More is faster, and uses more of the server and of the provider’s limits."
+      },
+      "web_search": {
+        "name": "Search on the web",
+        "about": "How Bragnan searches the web. Without a search service, it can still read a page at an address it is given.",
+        "steps": [
+          "SearXNG needs no key and costs nothing: install it on this server in Server, then choose it here; or give the address of one you run.",
+          "Brave, Tavily, Exa and Kagi need a key from their website, and count what is searched against your plan with them.",
+          "What is searched goes to that service; the pages found are read by Bragnan from this server."
+        ],
+        "service": "Search service",
+        "service_off": "None",
+        "service_searxng": "SearXNG, on this server or yours",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "Address of SearXNG",
+        "searxng_urlHint": "Empty: the SearXNG installed on this server, in Server. Another one needs its JSON output turned on.",
+        "api_key": "API key",
+        "api_keyHint": "For Brave, Tavily, Exa and Kagi. Asked again when the service changes."
+      },
+      "papers": {
+        "name": "Scientific papers",
+        "about": "Bragnan searches arXiv, Europe PMC (which includes PubMed), Crossref, OpenAlex and Semantic Scholar, which need no key.",
+        "steps": [
+          "It works as it is. A contact address lets Crossref reach whoever sends many searches before limiting them.",
+          "Without a key, OpenAlex allows about a hundred searches a day from this server, and Semantic Scholar often refuses: ask each of them for a free key of your own.",
+          "These services ask to be credited: arXiv, Semantic Scholar and Europe PMC (EMBL-EBI). The guide says how."
+        ],
+        "service": "Search in scientific papers",
+        "service_on": "On",
+        "service_off": "Off",
+        "contact": "Contact address",
+        "contactHint": "Sent to Crossref with every search.",
+        "openalex_key": "OpenAlex API key",
+        "openalex_keyHint": "Free, from your OpenAlex account.",
+        "semantic_scholar_key": "Semantic Scholar API key",
+        "semantic_scholar_keyHint": "Free, asked for on the Semantic Scholar website; it is only for this instance."
       }
     },
     "amounts": {

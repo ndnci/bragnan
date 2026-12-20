@@ -84,6 +84,12 @@ pub async fn parts(
         let Some(bytes) = bytes else {
             if is_text(&d.mime) {
                 named.push_str(&not_included(&d, can_read));
+            } else if can_read && is_document(&d) {
+                named.push_str(&format!(
+                    "\nIts text is NOT included here. To read it, call {READ_FILE} with file_id {}: the \
+                     answer says how many parts there are.",
+                    d.file_id
+                ));
             }
             out.push(Part::Text { text: named });
             continue;
@@ -105,6 +111,12 @@ pub async fn parts(
         }
     }
     out
+}
+
+/// A PDF, office document or email, whose text `read_file` extracts (ADR-0099).
+fn is_document(d: &files::Download) -> bool {
+    bragnan_memory::extract::Kind::detect(&d.mime, Some(&d.name))
+        .is_some_and(crate::tools::documents::readable)
 }
 
 /// What the model is told of a text it was not given, so that it never answers as if it had read it.

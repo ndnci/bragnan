@@ -518,6 +518,7 @@ dependencies = [
  "getrandom 0.4.4",
  "jiff",
  "jsonschema",
+ "quick-xml",
  "reqwest",
  "rusqlite",
  "russh",

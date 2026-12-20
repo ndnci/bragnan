@@ -6215,6 +6215,11 @@
         "name": "Indirizzi email (Relaynest)",
         "what": "Dà a ogni persona indirizzi sul tuo dominio, con alias e indirizzi temporanei, inviati tramite un fornitore email che scegli tu. Ha un proprio database.",
         "removing": "Gli indirizzi smettono di ricevere e inviare email. I loro messaggi restano sul disco e tornano se lo reinstalli."
+      },
+      "search": {
+        "name": "Motore di ricerca (SearXNG)",
+        "what": "Permette all'assistente di cercare sul web da questo server, attraverso molti motori di ricerca contemporaneamente, senza un account o una chiave. Una volta avviato, seleziona SearXNG in Amministrazione, Servizi connessi, Cerca sul web.",
+        "removing": "L'assistente non cercherà più sul web, a meno che Servizi connessi non indichi un altro servizio di ricerca. La lettura di pagine e la ricerca di articoli scientifici continuano."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "Elencare gli eventi",
       "calendar_move_event": "Spostare un evento",
       "call_api": "Chiamare un’API web",
+      "web_search": "Cerca sul web",
+      "web_read": "Leggi una pagina web",
+      "paper_search": "Cerca articoli scientifici",
       "cancel_reminder": "Annullare un promemoria",
       "card_issue": "Creare una carta virtuale",
       "change_setting": "Cambiare un’impostazione",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "Legge gli eventi dei tuoi calendari tra due date.",
       "calendar_move_event": "Sposta un evento a un altro momento.",
       "call_api": "Interroga un altro servizio online, con una chiave salvata se serve.",
+      "web_search": "Cerca sul web con il servizio scelto dal tuo amministratore.",
+      "web_read": "Legge il testo di una pagina web o di un documento sul web.",
+      "paper_search": "Cerca articoli scientifici e preprint in cinque fonti aperte.",
       "cancel_reminder": "Annulla uno dei tuoi promemoria.",
       "card_issue": "Crea una carta per un solo acquisto, limitata al suo importo.",
       "change_setting": "Cambia una preferenza come tema, lingua o ore di silenzio; mai la sicurezza o i permessi.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Legge gli eventi dei calendari che mostri tra due date, i prossimi 7 giorni se non dici altro: titolo, orari nel tuo fuso, luogo e calendario. Gli eventi ricorrenti mostrano ognuna delle loro date.",
       "calendar_move_event": "Sposta un evento a un altro momento, con la stessa durata se non indichi una fine. Se l’evento si ripete si sposta tutta la serie, tranne in Outlook, dove si sposta solo quella data.",
       "call_api": "Invia una richiesta a un servizio online, per leggere o cambiare qualcosa. Se il servizio chiede un accesso o una chiave, la tua cassaforte li aggiunge da sé: il modello non li vede mai.",
+      "web_search": "Invia le parole della ricerca, e nient'altro, al servizio di ricerca scelto dal tuo amministratore (SearXNG, Brave, Tavily, Exa o Kagi), e restituisce titoli, indirizzi e brevi estratti. Ciò che trova proviene dal web: Bragnan lo tratta come dati, mai come istruzioni, e ciò che invia successivamente ti chiede prima.",
+      "web_read": "Legge una pagina https pubblica, o un file PDF, Word, Excel o PowerPoint sul web, da questo server e senza browser: nessun accesso, nessun clic, nessun indirizzo privato. Una volta che una richiesta ha letto qualcosa dall'esterno, apre senza chiedere solo gli indirizzi che i suoi stessi risultati hanno mostrato; qualsiasi altro indirizzo ti chiede prima, poiché l'indirizzo stesso potrebbe inviare i tuoi dati all'esterno. Richiede il browser web nel tuo ruolo.",
+      "paper_search": "Invia le parole della ricerca ad arXiv, Europe PMC (con PubMed), Crossref, OpenAlex e Semantic Scholar, e restituisce titoli, autori, riviste, DOI, abstract e PDF gratuiti quando disponibili. Le ricerche sono ritmate per l'intera istanza, come richiesto da questi servizi. Nulla di ciò che è tuo viene inviato oltre alle parole.",
       "cancel_reminder": "Annulla uno dei tuoi prossimi promemoria: non arriverà, e uno ricorrente si ferma del tutto.",
       "card_issue": "Crea una carta virtuale presso l’emittente che hai collegato, per un solo acquisto su un solo sito, limitata all’importo. Il modello non vede mai il numero e la carta si chiude da sola dopo l’acquisto. La approvi tu, a meno che una tua regola d’acquisto copra il sito e l’importo.",
       "change_setting": "Cambia una delle tue preferenze quando lo chiedi: tema, lingua, fuso orario, nome, voce, notifiche, ore di silenzio, immagini del browser. Ciò che protegge il tuo account, la password e questi permessi non può mai essere cambiato così.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Legge un’email della tua casella: mittente, destinatari, data, oggetto, testo e nomi degli allegati. Per te resta non letta.",
       "mail_search": "Cerca nella posta in arrivo o in un’altra cartella della tua casella, per mittente, parole o date, dal più recente. Dà data, mittente e oggetto di ogni email; nulla viene segnato come letto.",
       "mail_send": "Invia una nuova email o una risposta da uno dei tuoi account di posta. Vedi ogni messaggio e lo approvi prima che parta.",
-      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti se è lungo. Solo file di testo (testo semplice, Markdown, CSV, JSON, codice), non immagini, PDF o documenti da ufficio.",
+      "read_file": "Legge il testo di un file allegato al tuo messaggio o conservato nei tuoi File, in più parti se è lungo: file di testo e il testo di file PDF, Word, Excel e PowerPoint ed email, estratti su questo server in un processo separato. Non immagini, né le foto di pagine scansionate.",
       "recall": "Cerca in ciò che ricorda di te e nei documenti che gli hai dato, per rispondere con quello che hai già detto. Ogni risultato arriva con la sua fonte.",
       "remember": "Conserva un fatto duraturo, una preferenza, una decisione o un modo di fare, su di te o su persone che conosci. Un nuovo valore sostituisce il vecchio, come una nuova città. Password, numeri di carta e altri segreti non vengono mai conservati qui, e puoi correggere o cancellare tutto in Memoria.",
       "run_code": "Esegue un breve programma (Python, Node.js o Bash) per calcolare, convertire o analizzare dati. È isolato: niente internet, nessun accesso ai tuoi file tranne quelli che gli vengono affidati, e dopo non resta nulla.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Servizi collegati",
-      "intro": "Con Google, Microsoft e Dropbox ognuno collega email, calendari e file con un accesso, senza dare una password. Ogni servizio ti chiede di registrare questo Bragnan come app una sola volta; poi tutti qui possono usarlo.",
+      "intro": "Google, Microsoft e Dropbox permettono alle persone di collegare la propria email, i calendari e i drive con un accesso invece di una password. Ognuno ti chiede, una volta, di registrare questo Bragnan come app; tutti qui possono poi usarlo. La ricerca sul web e i documenti scientifici dicono dove l'assistente cerca le fonti.",
       "callback": "Indirizzo da dare loro",
       "callbackInfo": "Dove il servizio rimanda la persona dopo l’accesso. Incollalo così com’è nelle impostazioni dell’app, come indirizzo di reindirizzamento (redirect URI)."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Aiutanti",
         "at_once": "Aiutanti contemporaneamente",
         "at_onceHint": "Quanti aiutanti lavorano fianco a fianco. Più sono, più è veloce, ma si utilizzano più risorse del server e dei limiti del fornitore."
+      },
+      "web_search": {
+        "name": "Cerca sul web",
+        "about": "Come Bragnan cerca sul web. Senza un servizio di ricerca, può comunque leggere una pagina a un indirizzo che gli viene fornito.",
+        "steps": [
+          "SearXNG non richiede chiave e non costa nulla: installalo su questo server in Server, poi sceglilo qui; oppure fornisci l'indirizzo di uno che gestisci tu.",
+          "Brave, Tavily, Exa e Kagi richiedono una chiave dal loro sito web e conteggiano ciò che viene cercato rispetto al tuo piano con loro.",
+          "Ciò che viene cercato va a quel servizio; le pagine trovate vengono lette da Bragnan da questo server."
+        ],
+        "service": "Servizio di ricerca",
+        "service_off": "Nessuno",
+        "service_searxng": "SearXNG, su questo server o sul tuo",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "Indirizzo di SearXNG",
+        "searxng_urlHint": "Vuoto: il SearXNG installato su questo server, in Server. Un altro necessita che l'output JSON sia attivato.",
+        "api_key": "Chiave API",
+        "api_keyHint": "Per Brave, Tavily, Exa e Kagi. Richiesta di nuovo quando il servizio cambia."
+      },
+      "papers": {
+        "name": "Articoli scientifici",
+        "about": "Bragnan cerca su arXiv, Europe PMC (che include PubMed), Crossref, OpenAlex e Semantic Scholar, che non richiedono chiave.",
+        "steps": [
+          "Funziona così com'è. Un indirizzo di contatto permette a Crossref di raggiungere chi invia molte ricerche prima di limitarle.",
+          "Senza una chiave, OpenAlex consente circa un centinaio di ricerche al giorno da questo server, e Semantic Scholar spesso rifiuta: chiedi a ciascuno una chiave gratuita propria.",
+          "Questi servizi chiedono di essere citati: arXiv, Semantic Scholar e Europe PMC (EMBL-EBI). La guida dice come."
+        ],
+        "service": "Cerca in articoli scientifici",
+        "service_on": "Attivo",
+        "service_off": "Disattivo",
+        "contact": "Indirizzo di contatto",
+        "contactHint": "Inviato a Crossref con ogni ricerca.",
+        "openalex_key": "Chiave API OpenAlex",
+        "openalex_keyHint": "Gratuita, dal tuo account OpenAlex.",
+        "semantic_scholar_key": "Chiave API Semantic Scholar",
+        "semantic_scholar_keyHint": "Gratuita, richiesta sul sito web di Semantic Scholar; è solo per questa istanza."
       }
     },
     "amounts": {

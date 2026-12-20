@@ -14049,7 +14049,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest";
+        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];

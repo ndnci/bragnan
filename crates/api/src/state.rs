@@ -183,7 +183,11 @@ impl Configured {
                     bragnan_channels::Clients::default()
                 }),
             tools: Registry::builtin()
-                .with_files(files.clone())
+                .with_files(files.clone(), None)
+                .with_web(
+                    &cfg.research_sources,
+                    bragnan_agent::tools::documents::Documents::listed_only(),
+                )
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
                     cfg,
                     files.clone(),

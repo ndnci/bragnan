@@ -10,8 +10,8 @@
 #   ./install.sh update [--version V]  back up, then move to another release
 #   ./install.sh backup                back up the database, the files and (encrypted) the key
 #   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
-#   ./install.sh component add NAME    turn an optional part on: antivirus, voice, models, sandbox or
-#                                      relaynest
+#   ./install.sh component add NAME    turn an optional part on: antivirus, voice, models, sandbox,
+#                                      relaynest or search
 #   ./install.sh component remove NAME turn it off again; its data stays
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
@@ -208,7 +208,7 @@ while [ $# -gt 0 ]; do
       CMD=component
       COMPONENT_ACTION="${2:-}" COMPONENT="${3:-}"
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
-      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest" ;; esac
+      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search" ;; esac
       shift 2
       ;;
     main-domain)
@@ -360,7 +360,7 @@ env_put() { # key value: set it in .env, keeping every other line
   [ "$(env_get "$k")" = "$v" ] && grep -qE "^$k=" "$ENV_FILE" 2>/dev/null && return 0
   if [ "$DRY" = 1 ]; then
     case "$k" in
-      *PASSWORD*) printf '  %swould set:%s %s=<random>\n' "$D" "$N" "$k" ;;
+      *PASSWORD* | *_SECRET) printf '  %swould set:%s %s=<random>\n' "$D" "$N" "$k" ;;
       *) printf '  %swould set:%s %s=%s\n' "$D" "$N" "$k" "$v" ;;
     esac
     return 0
@@ -1177,6 +1177,15 @@ models() { # fresh: 1 on a first install, which may ask
 }
 
 # Relaynest (ADR-0074): addresses on the instance's own domain, driven by Bragnan through
+# SearXNG, for web search without a key (ADR-0099). Its secret signs nothing a person sees, but it
+# refuses to start without one. An administrator then chooses it in Administration → Connected
+# services → Search on the web.
+search_on() {
+  add_profile search
+  env_put BRAGNAN_SEARCH_URL http://search:8080
+  env_default BRAGNAN_SEARXNG_SECRET "$(random_hex)"
+}
+
 # Relaynest's API, without its web interface. Its secrets live in relaynest/, readable by its own
 # user (1000) only (the folder can be crossed, not listed, so this script sees that they exist);
 # Bragnan's copy of the API token is secrets/relaynest.token.
@@ -1230,6 +1239,7 @@ cmd_component() {
       models) env_put BRAGNAN_LOCAL_MODELS_URL "" ;;
       sandbox) env_put BRAGNAN_SANDBOX_URL "" ;;
       relaynest) env_put BRAGNAN_RELAYNEST_URL "" ;;
+      search) env_put BRAGNAN_SEARCH_URL "" ;;
     esac
     drop_profile "$COMPONENT"
     [ "$DRY" = 1 ] && return
@@ -1252,6 +1262,7 @@ cmd_component() {
       voice) voice_on ;;
       models) models_on ;;
       relaynest) relaynest_on ;;
+      search) search_on ;;
       sandbox)
         SANDBOX=1
         sandbox 0

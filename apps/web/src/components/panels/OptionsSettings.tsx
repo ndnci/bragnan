@@ -6,6 +6,7 @@ import {
   IconApps,
   IconArrowsExchange,
   IconBellRinging,
+  IconBooks,
   IconBrandDropbox,
   IconBrandGoogle,
   IconBrandTelegram,
@@ -29,6 +30,7 @@ import {
   IconServer,
   IconTrash,
   IconVault,
+  IconWorldSearch,
   IconTelescope,
   type Icon,
 } from "@tabler/icons-react";
@@ -74,6 +76,8 @@ const ICONS: Record<string, Icon> = {
   learning: IconSchool,
   request_limits: IconGauge,
   research: IconTelescope,
+  web_search: IconWorldSearch,
+  papers: IconBooks,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */

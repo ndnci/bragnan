@@ -6215,6 +6215,11 @@
         "name": "Sähköpostiosoitteet (Relaynest)",
         "what": "Antaa jokaiselle henkilölle osoitteita omalla verkkotunnuksellasi, aliaksilla ja väliaikaisilla osoitteilla, lähetettynä valitsemasi sähköpostipalvelun kautta. Sillä on oma tietokantansa.",
         "removing": "Osoitteet lakkaavat vastaanottamasta ja lähettämästä sähköpostia. Heidän viestinsä pysyvät levyllä ja palaavat, jos asennat sen uudelleen."
+      },
+      "search": {
+        "name": "Hakukone (SearXNG)",
+        "what": "Antaa avustajan hakea verkosta tältä palvelimelta, useiden hakukoneiden kautta kerralla, ilman tiliä tai avainta. Kun se on käynnissä, valitse SearXNG kohdasta Hallinta, Yhdistetyt palvelut, Verkkohaku.",
+        "removing": "Avustaja ei enää hae verkosta, ellei Yhdistetyt palvelut nimeä toista hakupalvelua. Sivujen lukeminen ja tieteellisten artikkelien haku jatkuvat."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "Listaa kalenteritapahtumat",
       "calendar_move_event": "Siirrä kalenteritapahtumaa",
       "call_api": "Kutsu verkkorajapintaa",
+      "web_search": "Hae verkosta",
+      "web_read": "Lue verkkosivu",
+      "paper_search": "Hae tieteellisiä artikkeleita",
       "cancel_reminder": "Peruuta muistutus",
       "card_issue": "Tee virtuaalikortti",
       "change_setting": "Muuta asetusta",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "Lukee kalentereidesi tapahtumat kahden päivämäärän välillä.",
       "calendar_move_event": "Siirtää tapahtuman toiseen aikaan.",
       "call_api": "Kysyy toiselta verkkopalvelulta jotain, tarvittaessa tallennetulla avaimella.",
+      "web_search": "Hakee verkosta palvelulla, jonka ylläpitäjäsi valitsi.",
+      "web_read": "Lukee verkkosivun tai verkossa olevan asiakirjan tekstin.",
+      "paper_search": "Etsii tieteellisiä artikkeleita ja esijulkaisuja viidestä avoimesta lähteestä.",
       "cancel_reminder": "Peruuttaa yhden muistutuksistasi.",
       "card_issue": "Luo kortin yhtä ostosta varten, rajoitettuna sen summaan.",
       "change_setting": "Muuttaa asetusta, kuten teemaa, kieltä tai hiljaisia tunteja; ei koskaan turvallisuutta tai käyttöoikeuksia.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Lukee näyttämiesi kalenterien tapahtumat kahden päivämäärän välillä, oletuksena seuraavat 7 päivää: otsikko, ajat aikavyöhykkeelläsi, paikka ja kalenteri. Toistuvat tapahtumat näyttävät jokaisen päivämääränsä.",
       "calendar_move_event": "Siirtää tapahtuman toiseen aikaan, samalla pituudella, ellet anna loppua. Toistuvasta tapahtumasta koko sarja siirtyy, paitsi Outlookissa, jossa vain kyseinen päivämäärä siirtyy.",
       "call_api": "Lähettää yhden pyynnön verkkopalveluun lukeakseen sieltä jotain tai muuttaakseen sitä. Kun palvelu vaatii kirjautumisen tai avaimen, holvisi lisää sen itse: malli ei koskaan näe sitä.",
+      "web_search": "Lähettää hakusanat, eikä mitään muuta, ylläpitäjäsi valitsemalle hakupalvelulle (SearXNG, Brave, Tavily, Exa tai Kagi), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydökset tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää eteenpäin, kysyy ensin lupaasi.",
+      "web_read": "Lukee julkisen https-sivun tai PDF-, Word-, Excel- tai PowerPoint-tiedoston verkossa tältä palvelimelta ja ilman selainta: ei kirjautumista, ei napsautuksia, ei yksityistä osoitetta. Kun pyyntö on lukenut jotain ulkopuolelta, se avaa kysymättä vain osoitteet, jotka sen omat tulokset näyttivät; mikä tahansa muu osoite kysyy sinulta ensin, koska osoite itse voisi lähettää tietosi ulos. Tarvitsee roolissasi olevaa verkkoselainta.",
+      "paper_search": "Lähettää hakusanat arXiviin, Europe PMC:hen (johon kuuluu PubMed), Crossrefiin, OpenAlexiin ja Semantic Scholariin, ja palauttaa otsikot, tekijät, lehdet, DOI-tunnukset, tiivistelmät ja ilmaiset PDF-tiedostot, kun niitä on. Hakuja hidastetaan koko instanssin osalta, kuten nämä palvelut pyytävät. Mitään sinun tietojasi ei lähetetä hakusanojen lisäksi.",
       "cancel_reminder": "Peruuttaa yhden tulevista muistutuksistasi: se ei saavu, ja toistuva muistutus lakkaa pysyvästi.",
       "card_issue": "Luo virtuaalikortin yhdistämässäsi kortinlaskuttajassa yhtä ostosta varten yhdellä sivustolla, rajoitettuna sen summaan. Malli ei koskaan näe numeroa, ja kortti sulkeutuu itsestään oston jälkeen. Hyväksyt sen, ellei joku ostosäännöistäsi kata sivustoa ja summaa.",
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Lukee yhden sähköpostin postilaatikostasi: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Se pysyy sinulle lukemattomana.",
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
-      "read_file": "Lukee viestiisi liitetyn tai Tiedostoissa olevan tiedoston tekstin, useassa osassa jos se on pitkä. Vain tekstitiedostot (plain text, Markdown, CSV, JSON, koodi), ei kuvia, PDF- tai toimisto-ohjelmien tiedostoja.",
+      "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, erotettuna tällä palvelimella omassa prosessissaan. Ei kuvia eikä skannattujen sivujen kuvia.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
       "remember": "Säilyttää pysyvän tosiasian, mieltymyksen, päätöksen tai toimintatavan sinusta tai tuntemistasi ihmisistä. Uusi arvo korvaa vanhan, kuten uusi kaupunki. Salasanoja, korttinumeroita ja muita salaisuuksia ei koskaan säilytetä täällä, ja voit korjata tai poistaa kaiken Muistista.",
       "run_code": "Suorittaa lyhyen ohjelman (Python, Node.js tai Bash) datan laskemiseksi, muuntamiseksi tai analysoimiseksi. Se on eristetty: ei internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka sille annetaan, eikä mitään säilytetä jälkeenpäin.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Yhdistetyt palvelut",
-      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja tallennustilansa kirjautumalla sisään salasanan sijaan. Jokainen pyytää sinua kerran rekisteröimään tämän Bragnanin sovellukseksi; sitten kaikki täällä voivat käyttää sitä.",
+      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja tallennustilansa kirjautumalla sisään ilman salasanaa. Kukin niistä pyytää sinua kerran rekisteröimään tämän Bragnanin sovelluksena; sitten kaikki täällä voivat käyttää sitä. Verkkohaku ja tieteelliset julkaisut kertovat, mistä avustaja etsii lähteitä.",
       "callback": "Annettava osoite",
       "callbackInfo": "Minne palvelu ohjaa ihmiset takaisin kirjautumisen jälkeen. Liitä se sovelluksen asetuksiin uudelleenohjausosoitteena (redirect URI) täsmälleen sellaisenaan."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Apuoliot",
         "at_once": "Apuoliot kerralla",
         "at_onceHint": "Kuinka monta apuoliota työskentelee rinnakkain. Enemmän on nopeampaa, mutta käyttää enemmän palvelimen ja palveluntarjoajan rajoja."
+      },
+      "web_search": {
+        "name": "Verkkohaku",
+        "about": "Kuinka Bragnan hakee tietoa verkosta. Ilman hakupalvelua se voi silti lukea sivun, kun sille annetaan osoite.",
+        "steps": [
+          "SearXNG ei tarvitse avainta eikä maksa mitään: asenna se tälle palvelimelle kohtaan Palvelin, valitse se sitten täältä; tai anna jonkin itse ylläpitämäsi SearXNG:n osoite.",
+          "Brave, Tavily, Exa ja Kagi tarvitsevat avaimen verkkosivustoltaan, ja ne laskevat hakusi suunnitelmasi mukaan.",
+          "Hakusanat menevät kyseiselle palvelulle; löydetyt sivut lukee Bragnan tältä palvelimelta."
+        ],
+        "service": "Hakupalvelu",
+        "service_off": "Ei mitään",
+        "service_searxng": "SearXNG, tällä tai omalla palvelimellasi",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "SearXNG:n osoite",
+        "searxng_urlHint": "Tyhjä: tälle palvelimelle asennettu SearXNG, kohdassa Palvelin. Toinen tarvitsee JSON-tulostuksen päälle.",
+        "api_key": "API-avain",
+        "api_keyHint": "Bravelle, Tavilylle, Exalle ja Kagille. Kysytään uudelleen, kun palvelu vaihtuu."
+      },
+      "papers": {
+        "name": "Tieteelliset artikkelit",
+        "about": "Bragnan hakee arXivista, Europe PMC:stä (johon kuuluu PubMed), Crossrefista, OpenAlexista ja Semantic Scholarista, jotka eivät tarvitse avainta.",
+        "steps": [
+          "Se toimii sellaisenaan. Yhteysosoitteen avulla Crossref tavoittaa ne, jotka lähettävät paljon hakuja ennen rajoitusten asettamista.",
+          "Ilman avainta OpenAlex sallii noin sata hakua päivässä tältä palvelimelta, ja Semantic Scholar kieltäytyy usein: pyydä kummaltakin omaa ilmaista avainta.",
+          "Nämä palvelut pyytävät mainitsemaan ne: arXiv, Semantic Scholar ja Europe PMC (EMBL-EBI). Oppaassa kerrotaan, miten."
+        ],
+        "service": "Hae tieteellisistä artikkeleista",
+        "service_on": "Päällä",
+        "service_off": "Pois",
+        "contact": "Yhteysosoite",
+        "contactHint": "Lähetetään Crossrefille jokaisen haun yhteydessä.",
+        "openalex_key": "OpenAlex API -avain",
+        "openalex_keyHint": "Ilmainen, OpenAlex-tililtäsi.",
+        "semantic_scholar_key": "Semantic Scholar API -avain",
+        "semantic_scholar_keyHint": "Ilmainen, pyydetään Semantic Scholar -verkkosivustolla; se on vain tälle instanssille."
       }
     },
     "amounts": {

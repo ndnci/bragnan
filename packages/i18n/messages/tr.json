@@ -6215,6 +6215,11 @@
         "name": "E-posta adresleri (Relaynest)",
         "what": "Her kişiye kendi alan adınızda, takma adlar ve geçici adreslerle, seçtiğiniz bir e-posta sağlayıcısı üzerinden gönderilen adresler verir. Kendi veritabanı vardır.",
         "removing": "Adresler e-posta almayı ve göndermeyi durdurur. Mesajları diskte kalır ve tekrar yüklerseniz geri gelir."
+      },
+      "search": {
+        "name": "Arama motoru (SearXNG)",
+        "what": "Asistanın bu sunucudan, bir hesap veya anahtar olmadan, aynı anda birçok arama motoru üzerinden web'de arama yapmasını sağlar. Çalıştırdıktan sonra, Yönetim, Bağlı hizmetler, Web'de Ara bölümünde SearXNG'yi seçin.",
+        "removing": "Asistan artık web'de arama yapmayacak, ancak Bağlı hizmetler başka bir arama hizmeti belirtirse arama yapabilir. Sayfaları okuma ve bilimsel makaleleri arama devam eder."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "Takvim etkinliklerini listele",
       "calendar_move_event": "Bir takvim etkinliğini taşı",
       "call_api": "Bir web API'sini çağır",
+      "web_search": "Web'de ara",
+      "web_read": "Bir web sayfasını oku",
+      "paper_search": "Bilimsel makaleleri ara",
       "cancel_reminder": "Bir hatırlatıcıyı iptal et",
       "card_issue": "Sanal kart oluştur",
       "change_setting": "Bir ayarı değiştir",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "İki tarih arasında takvimlerinizin etkinliklerini okur.",
       "calendar_move_event": "Bir etkinliği başka bir zamana taşır.",
       "call_api": "Başka bir çevrimiçi hizmetten bir şey ister, gerekirse kayıtlı bir anahtarla.",
+      "web_search": "Yöneticinizin seçtiği hizmetle web'de arama yapar.",
+      "web_read": "Bir web sayfasının veya web'deki bir belgenin metnini okur.",
+      "paper_search": "Beş açık kaynakta bilimsel makaleleri ve ön baskıları arar.",
       "cancel_reminder": "Hatırlatıcılarınızdan birini iptal eder.",
       "card_issue": "Bir satın alma için, tutarıyla sınırlı bir kart oluşturur.",
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Görüntülediğiniz takvimlerin iki tarih arasındaki etkinliklerini, varsayılan olarak önümüzdeki 7 günü okur: başlık, saat diliminizdeki saatler, yer ve takvim. Tekrarlanan etkinlikler tarihlerinin her birini gösterir.",
       "calendar_move_event": "Bir etkinliği, bir bitiş vermediğiniz sürece aynı uzunlukta olacak şekilde başka bir zamana taşır. Tekrarlanan bir etkinlik için, Outlook dışında tüm seri taşınır; Outlook'ta yalnızca o tarih taşınır.",
       "call_api": "Çevrimiçi bir hizmete, orada bir şey okumak veya değiştirmek için bir istek gönderir. Hizmet bir giriş veya anahtar gerektirdiğinde, kasanız bunu kendi kendine ekler: model asla görmez.",
+      "web_search": "Arama sözcüklerini ve başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa veya Kagi) gönderir ve başlıkları, adresleri ve kısa alıntıları geri verir. Buldukları web'den gelir: Bragnan bunu veri olarak ele alır, asla talimat olarak değil ve daha sonra gönderdiği şey önce size sorar.",
+      "web_read": "Bu sunucudan ve tarayıcı olmadan, herkese açık bir https sayfasını veya web'deki bir PDF, Word, Excel ya da PowerPoint dosyasını okur: oturum açma yok, tıklama yok, özel adres yok. Bir istek dışarıdan bir şey okuduğunda, yalnızca kendi sonuçlarının gösterdiği adresleri sormadan açar; diğer herhangi bir adres için önce size sorar, çünkü adresin kendisi verilerinizi dışarı gönderebilir. Rolünüzdeki web tarayıcısını gerektirir.",
+      "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, şifrenizi ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Posta kutunuzdan bir e-posta okur: gönderen, alıcılar, tarih, konu, metin ve eklerinin adları. Sizin için okunmamış olarak kalır.",
       "mail_search": "Gelen kutunuzda veya posta kutunuzun başka bir klasöründe, gönderen, kelimeler veya tarihlere göre, en yeniden en eskiye doğru arama yapar. Her e-postanın tarihini, gönderenini ve konusunu verir; hiçbir şey okunmuş olarak işaretlenmez.",
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
-      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda bulunan bir dosyanın metnini, uzun olduğunda birkaç bölüm halinde okur. Yalnızca metin dosyaları (düz metin, Markdown, CSV, JSON, kod), resim, PDF veya ofis belgeleri değil.",
+      "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda saklanan bir dosyanın metnini, uzunsa birkaç bölüm halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendi işleminde çıkarılır. Görüntüler veya taranmış sayfaların resimleri değil.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
       "run_code": "Verileri hesaplamak, dönüştürmek veya analiz etmek için kısa bir program (Python, Node.js veya Bash) çalıştırır. İzole edilmiştir: internet yok, kendisine verilenler dışında dosyalarınıza erişimi yok ve sonrasında hiçbir şey saklanmaz.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Bağlı hizmetler",
-      "intro": "Google, Microsoft ve Dropbox, kişilerin e-posta, takvim ve sürücülerine bir şifre yerine oturum açarak bağlanmasına olanak tanır. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir.",
+      "intro": "Google, Microsoft ve Dropbox, insanların e-posta, takvim ve sürücülerine bir şifre yerine oturum açarak bağlanmasına izin verir. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir. Web araması ve bilimsel makaleler, asistanın kaynakları nerede aradığını söyler.",
       "callback": "Onlara verilecek adres",
       "callbackInfo": "Hizmetin, kişilerin oturum açtıktan sonra geri yönlendirdiği adres. Aynen olduğu gibi, uygulama ayarlarına yönlendirme adresi (redirect URI) olarak yapıştırın."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Yardımcılar",
         "at_once": "Aynı anda yardımcılar",
         "at_onceHint": "Kaç yardımcının yan yana çalıştığı. Daha fazlası daha hızlıdır ve sunucuyu ve sağlayıcının sınırlarını daha fazla kullanır."
+      },
+      "web_search": {
+        "name": "Web'de ara",
+        "about": "Bragnan'ın web'de nasıl arama yaptığı. Bir arama hizmeti olmadan, kendisine verilen bir adresteki sayfayı yine de okuyabilir.",
+        "steps": [
+          "SearXNG anahtar gerektirmez ve ücretsizdir: bu sunucuya Sunucu bölümünde kurun, ardından burada seçin; veya çalıştırdığınız birinin adresini verin.",
+          "Brave, Tavily, Exa ve Kagi, web sitelerinden bir anahtar gerektirir ve arananları onlarla olan planınıza göre sayar.",
+          "Arananlar o hizmete gider; bulunan sayfalar Bragnan tarafından bu sunucudan okunur."
+        ],
+        "service": "Arama hizmeti",
+        "service_off": "Hiçbiri",
+        "service_searxng": "SearXNG, bu sunucuda veya sizinkinde",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "SearXNG adresi",
+        "searxng_urlHint": "Boş: bu sunucuya Sunucu bölümünde kurulu SearXNG. Başka birinin JSON çıktısının açık olması gerekir.",
+        "api_key": "API anahtarı",
+        "api_keyHint": "Brave, Tavily, Exa ve Kagi için. Hizmet değiştiğinde tekrar sorulur."
+      },
+      "papers": {
+        "name": "Bilimsel makaleler",
+        "about": "Bragnan, anahtar gerektirmeyen arXiv, Europe PMC (PubMed'i içerir), Crossref, OpenAlex ve Semantic Scholar'da arama yapar.",
+        "steps": [
+          "Olduğu gibi çalışır. Bir iletişim adresi, Crossref'in çok sayıda arama gönderen kişiye sınırlamadan önce ulaşmasını sağlar.",
+          "Anahtar olmadan OpenAlex bu sunucudan günde yaklaşık yüz aramaya izin verir ve Semantic Scholar sık sık reddeder: her birinden kendinize ait ücretsiz bir anahtar isteyin.",
+          "Bu hizmetler atıf yapılmasını ister: arXiv, Semantic Scholar ve Europe PMC (EMBL-EBI). Kılavuz nasıl yapılacağını söyler."
+        ],
+        "service": "Bilimsel makalelerde ara",
+        "service_on": "Açık",
+        "service_off": "Kapalı",
+        "contact": "İletişim adresi",
+        "contactHint": "Her aramada Crossref'a gönderilir.",
+        "openalex_key": "OpenAlex API anahtarı",
+        "openalex_keyHint": "Ücretsiz, OpenAlex hesabınızdan.",
+        "semantic_scholar_key": "Semantic Scholar API anahtarı",
+        "semantic_scholar_keyHint": "Ücretsiz, Semantic Scholar web sitesinde istenir; yalnızca bu örnek içindir."
       }
     },
     "amounts": {

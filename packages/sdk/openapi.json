@@ -44469,7 +44469,8 @@
           "voice",
           "models",
           "sandbox",
-          "relaynest"
+          "relaynest",
+          "search"
         ]
       },
       "ServerComponentStatus": {

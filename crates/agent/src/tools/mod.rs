@@ -22,6 +22,7 @@ pub mod builtin;
 pub mod calendar;
 pub mod code;
 pub mod credentials;
+pub mod documents;
 pub mod drives;
 pub mod features;
 pub mod files;
@@ -31,6 +32,7 @@ pub mod mcp;
 pub mod media;
 pub mod memory;
 pub mod needs;
+pub mod papers;
 pub mod reminders;
 pub mod research;
 pub mod settings;
@@ -41,6 +43,7 @@ pub mod skills;
 pub mod tasks;
 pub mod views;
 pub mod virtual_cards;
+pub mod web;
 pub mod workshop;
 
 use std::collections::BTreeMap;
@@ -537,11 +540,39 @@ impl Registry {
         self.learning.unwrap_or(Learning::Off)
     }
 
-    /// Adds the tools that read the content of files, which need the stores.
-    pub fn with_files(mut self, stores: Arc<bragnan_files::Stores>) -> Self {
-        for t in files::reading(stores) {
+    /// Adds the tools that read the content of files, which need the stores; with `documents`,
+    /// PDF and office documents are read too (ADR-0099).
+    pub fn with_files(
+        mut self,
+        stores: Arc<bragnan_files::Stores>,
+        documents: Option<Arc<documents::Documents>>,
+    ) -> Self {
+        for t in files::reading(stores, documents) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools that search the web and scientific papers and read pages (ADR-0099).
+    pub fn with_web(
+        mut self,
+        sources: &bragnan_core::config::ResearchSourcesConfig,
+        documents: Arc<documents::Documents>,
+    ) -> Self {
+        let seen = web::Seen::new();
+        let access = web::WebAccess {
+            search: sources.web.clone(),
+            documents,
+            seen: seen.clone(),
+        };
+        for t in web::all(access)
+            .into_iter()
+            .chain(papers::all(sources.clone(), seen))
+        {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "web tool rejected");
             }
         }
         self

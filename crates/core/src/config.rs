@@ -345,6 +345,8 @@ pub struct Config {
     pub mobile_push: Option<MobilePushConfig>,
     /// Where the services of subscriptions people already pay for are (ADR-0070).
     pub subscriptions: SubscriptionsConfig,
+    /// Search on the web and in scientific papers for the assistant (ADR-0099).
+    pub research_sources: ResearchSourcesConfig,
     pub github: GithubConfig,
     /// Every card issuer at one stand-in, `{url}/{issuer}` (`BRAGNAN_CARD_ISSUERS_URL`, ADR-0079):
     /// tests and local trials only, refused in production.
@@ -394,6 +396,73 @@ pub struct MobilePushConfig {
     pub url: String,
     /// `BRAGNAN_EXPO_ACCESS_TOKEN` or `_FILE`, when the Expo project requires one for sending.
     pub access_token: Option<Secret<String>>,
+}
+
+/// A service that searches the web (ADR-0099).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SearchService {
+    /// SearXNG, on this server (the `search` part) or elsewhere: no key, nothing to pay.
+    Searxng,
+    Brave,
+    Tavily,
+    Exa,
+    Kagi,
+}
+
+impl SearchService {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Searxng => "searxng",
+            Self::Brave => "brave",
+            Self::Tavily => "tavily",
+            Self::Exa => "exa",
+            Self::Kagi => "kagi",
+        }
+    }
+
+    /// Its address, from its documentation (checked 2026-12-20).
+    pub fn endpoint(self) -> &'static str {
+        match self {
+            Self::Searxng => "",
+            Self::Brave => "https://api.search.brave.com/res/v1/web/search",
+            Self::Tavily => "https://api.tavily.com/search",
+            Self::Exa => "https://api.exa.ai/search",
+            Self::Kagi => "https://kagi.com/api/v1/search",
+        }
+    }
+}
+
+/// Where the assistant searches (ADR-0099).
+#[derive(Debug, Clone, Default)]
+pub struct ResearchSourcesConfig {
+    /// `BRAGNAN_WEB_SEARCH`: off unless set, and only when what it needs is there.
+    pub web: Option<WebSearchConfig>,
+    /// `BRAGNAN_PAPERS=off` turns the search in scientific papers off; on by default, as it needs
+    /// no key.
+    pub papers: bool,
+    /// `BRAGNAN_PAPERS_CONTACT`: the address the scientific sources ask callers to give, to reach
+    /// them before blocking them (the "polite pool" of Crossref and OpenAlex).
+    pub papers_contact: Option<String>,
+    /// `BRAGNAN_OPENALEX_API_KEY` or `_FILE`: without it, OpenAlex allows about a hundred searches a
+    /// day for each address of the server.
+    pub openalex_key: Option<Secret<String>>,
+    /// `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY` or `_FILE`: without it, Semantic Scholar often refuses.
+    pub semantic_scholar_key: Option<Secret<String>>,
+    /// Every scientific source at one stand-in, `{url}/{source}` (`BRAGNAN_PAPERS_URL`): tests only,
+    /// refused in production.
+    pub papers_url: Option<String>,
+}
+
+#[derive(Debug, Clone)]
+pub struct WebSearchConfig {
+    pub service: SearchService,
+    /// Where it answers: for SearXNG, `BRAGNAN_SEARXNG_URL`, or else the search part of this server
+    /// (`BRAGNAN_SEARCH_URL`, written by the installer); a private address is allowed, an
+    /// administrator set it. The service's own address otherwise, which only tests move
+    /// (`BRAGNAN_WEB_SEARCH_URL`).
+    pub url: String,
+    /// `BRAGNAN_WEB_SEARCH_API_KEY` or `_FILE`, for the services that need one.
+    pub api_key: Option<Secret<String>>,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -928,6 +997,7 @@ impl Config {
             });
         }
         let mobile_push = mobile_push_from(&get, mode)?;
+        let research_sources = research_sources_from(&get, mode)?;
         let card_issuers_url = match get("BRAGNAN_CARD_ISSUERS_URL").filter(|v| !v.trim().is_empty()) {
             Some(_) => Some(subscription_url_from(&get, "BRAGNAN_CARD_ISSUERS_URL", "", mode)?),
             None => None,
@@ -1091,6 +1161,7 @@ impl Config {
             local_models,
             mobile_push,
             subscriptions,
+            research_sources,
             github,
             card_issuers_url,
         })
@@ -1598,6 +1669,113 @@ fn mobile_push_from(
     }))
 }
 
+fn research_sources_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<ResearchSourcesConfig, ConfigError> {
+    let service = match get("BRAGNAN_WEB_SEARCH").as_deref().map(str::trim) {
+        None | Some("") | Some("off") => None,
+        Some("searxng") => Some(SearchService::Searxng),
+        Some("brave") => Some(SearchService::Brave),
+        Some("tavily") => Some(SearchService::Tavily),
+        Some("exa") => Some(SearchService::Exa),
+        Some("kagi") => Some(SearchService::Kagi),
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_WEB_SEARCH",
+                reason: "must be off, searxng, brave, tavily, exa or kagi".into(),
+            });
+        }
+    };
+    let api_key = secret_from(
+        get,
+        "BRAGNAN_WEB_SEARCH_API_KEY",
+        "BRAGNAN_WEB_SEARCH_API_KEY_FILE",
+    )?
+    .map(|t| Secret::new(t.trim().to_owned()))
+    .filter(|t| !t.expose().is_empty());
+    let web = match service {
+        None => None,
+        Some(SearchService::Searxng) => {
+            // An address the administrator gave, or else the search part of this server.
+            let given = |k| {
+                get(k)
+                    .map(|v| v.trim().trim_end_matches('/').to_owned())
+                    .filter(|v| !v.is_empty())
+            };
+            match given("BRAGNAN_SEARXNG_URL").or_else(|| given("BRAGNAN_SEARCH_URL")) {
+                // Without an address, nothing to search with: the setting says so.
+                None => None,
+                Some(url) if is_base_url(&url) => Some(WebSearchConfig {
+                    service: SearchService::Searxng,
+                    url,
+                    api_key: None,
+                }),
+                Some(_) => {
+                    return Err(ConfigError::Invalid {
+                        key: "BRAGNAN_SEARXNG_URL",
+                        reason: "must be an http:// or https:// address, such as http://search:8080".into(),
+                    });
+                }
+            }
+        }
+        // A service with a key, and nothing without it.
+        Some(service) => match api_key {
+            None => None,
+            Some(api_key) => Some(WebSearchConfig {
+                service,
+                url: match get("BRAGNAN_WEB_SEARCH_URL").filter(|v| !v.trim().is_empty()) {
+                    Some(_) => subscription_url_from(get, "BRAGNAN_WEB_SEARCH_URL", "", mode)?,
+                    None => service.endpoint().to_owned(),
+                },
+                api_key: Some(api_key),
+            }),
+        },
+    };
+    let papers = match get("BRAGNAN_PAPERS").as_deref().map(str::trim) {
+        None | Some("") | Some("on") => true,
+        Some("off") => false,
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PAPERS",
+                reason: "must be on or off".into(),
+            });
+        }
+    };
+    let papers_contact = get("BRAGNAN_PAPERS_CONTACT")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty());
+    if papers_contact
+        .as_deref()
+        .is_some_and(|c| !c.contains('@') || c.len() > 200 || c.chars().any(char::is_whitespace))
+    {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_PAPERS_CONTACT",
+            reason: "must be an email address".into(),
+        });
+    }
+    let papers_url = match get("BRAGNAN_PAPERS_URL").filter(|v| !v.trim().is_empty()) {
+        Some(_) => Some(subscription_url_from(get, "BRAGNAN_PAPERS_URL", "", mode)?),
+        None => None,
+    };
+    let key = |var, file| -> Result<Option<Secret<String>>, ConfigError> {
+        Ok(secret_from(get, var, file)?
+            .map(|t| Secret::new(t.trim().to_owned()))
+            .filter(|t| !t.expose().is_empty()))
+    };
+    Ok(ResearchSourcesConfig {
+        web,
+        papers,
+        papers_contact,
+        openalex_key: key("BRAGNAN_OPENALEX_API_KEY", "BRAGNAN_OPENALEX_API_KEY_FILE")?,
+        semantic_scholar_key: key(
+            "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY",
+            "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE",
+        )?,
+        papers_url,
+    })
+}
+
 /// A service on the internal network, at its base URL with a shared token: the variables of both.
 struct InternalService {
     url: &'static str,
@@ -2098,6 +2276,78 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn research_sources_are_read_from_the_settings() {
+        let sources = |pairs: &[(&str, &str)]| {
+            let mut all = vec![
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ];
+            all.extend_from_slice(pairs);
+            cfg(&all).map(|c| c.research_sources)
+        };
+        // Nothing set: no web search, papers on.
+        let none = sources(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(none.web.is_none() && none.papers);
+
+        // SearXNG takes the address given, or else the one of this server.
+        let own = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080/"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let web = own.web.unwrap_or_else(|| panic!("no web search"));
+        assert_eq!(
+            (web.service, web.url.as_str()),
+            (SearchService::Searxng, "http://search:8080")
+        );
+        let given = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+            ("BRAGNAN_SEARXNG_URL", "https://searx.example.test"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            given.web.map(|w| w.url).as_deref(),
+            Some("https://searx.example.test")
+        );
+        // Without any address, it is not offered.
+        let nowhere = sources(&[("BRAGNAN_WEB_SEARCH", "searxng")]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(nowhere.web.is_none());
+
+        // A service with a key, at its own address, and nothing without the key.
+        let brave = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "brave"),
+            ("BRAGNAN_WEB_SEARCH_API_KEY", " k-1 "),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let web = brave.web.unwrap_or_else(|| panic!("no web search"));
+        assert_eq!(web.url, SearchService::Brave.endpoint());
+        assert_eq!(web.api_key.map(|k| k.expose().to_owned()).as_deref(), Some("k-1"));
+        let keyless = sources(&[("BRAGNAN_WEB_SEARCH", "kagi")]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(keyless.web.is_none());
+
+        // Papers off, a contact, and what is refused.
+        let papers = sources(&[
+            ("BRAGNAN_PAPERS", "off"),
+            ("BRAGNAN_PAPERS_CONTACT", "lab@example.test"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(!papers.papers);
+        assert_eq!(papers.papers_contact.as_deref(), Some("lab@example.test"));
+        for bad in [
+            [("BRAGNAN_WEB_SEARCH", "bing"), ("", "")],
+            [
+                ("BRAGNAN_WEB_SEARCH", "searxng"),
+                ("BRAGNAN_SEARXNG_URL", "search:8080"),
+            ],
+            [("BRAGNAN_PAPERS", "maybe"), ("", "")],
+            [("BRAGNAN_PAPERS_CONTACT", "not an address"), ("", "")],
+        ] {
+            assert!(sources(&bad).is_err(), "{bad:?}");
+        }
     }
 
     #[test]
