@@ -197,6 +197,7 @@ async fn search(State(s): State<Arc<Shared>>, Query(q): Query<BTreeMap<String, S
             )
             .to_lowercase();
             (text.is_empty() || words.contains(&text))
+                && q.get("kind").is_none_or(|k| m.kind.as_str() == k)
                 && q.get("category").is_none_or(|c| m.categories.contains(c))
                 && q.get("ids")
                     .is_none_or(|ids| ids.split(',').any(|i| i == id.as_str()))

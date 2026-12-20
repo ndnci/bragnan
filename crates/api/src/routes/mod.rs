@@ -44,6 +44,7 @@ pub mod runs;
 pub mod sandbox;
 pub mod server;
 pub mod setup;
+pub mod skill_catalog;
 pub mod skills;
 pub mod stats;
 pub mod subjects;

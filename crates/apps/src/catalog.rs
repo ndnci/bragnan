@@ -181,6 +181,9 @@ pub async fn add_package(
     source: Source<'_>,
 ) -> Result<PackageInfo, Error> {
     let pkg = package::read(bytes)?;
+    if pkg.manifest.kind != crate::manifest::Kind::App {
+        return Err(Error::field("app", "not_an_app"));
+    }
     let (source, registry) = match source {
         Source::Upload => ("upload", None),
         Source::Registry(url) => ("registry", Some(url)),

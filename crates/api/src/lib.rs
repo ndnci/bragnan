@@ -108,6 +108,19 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/call", post(routes::apps::call))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
+        .route("/skills/catalog", get(routes::skill_catalog::list))
+        .route("/skills/catalog/{id}", get(routes::skill_catalog::page))
+        .route(
+            "/skills/catalog/{id}/install",
+            post(routes::skill_catalog::install),
+        )
+        .route("/skills/publications", get(routes::skill_catalog::publications))
+        .route("/skills/shipped", get(routes::skill_catalog::missing))
+        .route(
+            "/skills/shipped/{name}/restore",
+            post(routes::skill_catalog::restore),
+        )
+        .route("/skills/{id}/publish", post(routes::skill_catalog::publish))
         .route("/skills/{id}/files", get(routes::skills::files))
         .route(
             "/skills/{id}",

@@ -16,6 +16,9 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "show_in_app",
     "use_skill",
     "save_skill",
+    "skill_catalog_search",
+    "skill_catalog_install",
+    "skill_publish",
   ],
   memory: ["remember", "recall", "forget_memory", "save_person", "search_conversations"],
   tasks: [

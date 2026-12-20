@@ -171,7 +171,7 @@ function Page({
             <Screenshots page={page} />
           </Tabs.Panel>
           <Tabs.Panel value="versions">
-            <Versions page={page} />
+            <Versions versions={page.versions} installed={page.item.installed} />
             {local && apps.data?.admin && (
               <div className="mt-4">
                 <AppVersions app={local} />
@@ -275,13 +275,27 @@ function Screenshots({ page }: { page: AppStorePage }) {
   );
 }
 
-function Versions({ page }: { page: AppStorePage }) {
+/** Each version in the catalog, newest first, with what changed. */
+export function Versions({
+  versions,
+  installed,
+}: {
+  versions: {
+    version: string;
+    published_at?: string | null;
+    compatible: boolean;
+    bragnan?: string | null;
+    changelog: string;
+  }[];
+  /** The one the person has. */
+  installed?: string | null;
+}) {
   const t = useTranslations("apps");
   const format = useFormatter();
-  if (page.versions.length === 0) return <Empty>{t("page.noVersions")}</Empty>;
+  if (versions.length === 0) return <Empty>{t("page.noVersions")}</Empty>;
   return (
     <ol className="m-0 flex list-none flex-col gap-3 p-0" aria-label={t("page.tabs.versions")}>
-      {page.versions.map((v) => (
+      {versions.map((v) => (
         <li key={v.version} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold">{v.version}</span>
@@ -290,7 +304,7 @@ function Versions({ page }: { page: AppStorePage }) {
                 {format.dateTime(new Date(v.published_at), { dateStyle: "medium" })}
               </span>
             )}
-            {page.item.installed === v.version && (
+            {installed === v.version && (
               <InfoBadge info={t("badgesInfo.yourVersion")} size="xs" variant="light" color="green">
                 {t("badges.yourVersion")}
               </InfoBadge>

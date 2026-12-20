@@ -58,7 +58,8 @@ export type PanelRoute =
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
   | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
-  | { panel: "skills"; skill?: string }
+  /** `view`: the catalog, where `entry` is the skill whose page is open. */
+  | { panel: "skills"; skill?: string; view?: "catalog"; entry?: string }
   | { panel: SectionsPanelId; section: string; view?: string };
 
 export type Route = HomeRoute | PanelRoute;
@@ -166,6 +167,8 @@ const ENTRIES: Entry[] = [
   { path: "/apps/{app}/open", read: ({ app }) => ({ panel: "apps", app, open: true }) },
 
   { path: "/skills", read: () => ({ panel: "skills" }) },
+  { path: "/skills/catalog", read: () => ({ panel: "skills", view: "catalog" }) },
+  { path: "/skills/catalog/{app}", read: ({ app }) => ({ panel: "skills", view: "catalog", entry: app }) },
   { path: "/skills/{id}", read: ({ id }) => ({ panel: "skills", skill: id }) },
   { path: "/health", read: () => ({ panel: "health" }) },
 
@@ -280,7 +283,7 @@ export function pathOf(route: Route): string {
       if (route.app) return join("apps", route.app, route.open && "open");
       return join("apps", route.filter === "all" ? undefined : route.filter);
     case "skills":
-      return join("skills", route.skill);
+      return route.view ? join("skills", route.view, route.entry) : join("skills", route.skill);
     case "account":
     case "admin":
       return join(route.panel, slugOf(route.section), route.view);

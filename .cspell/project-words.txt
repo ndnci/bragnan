@@ -570,3 +570,4 @@ IDAT
 IEND
 dall
 saphyr
+strpos

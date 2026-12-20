@@ -1303,14 +1303,14 @@
       "already_requested": "Je hebt deze app al aangevraagd.",
       "up_to_date": "Deze app is al up-to-date.",
       "not_publishable": "Dit concept kan nog niet worden gepubliceerd: het heeft een README, ten minste één categorie en de Bragnan-versies waarvoor het geschikt is nodig.",
-      "catalog_unreachable": "De app-catalogus kan niet worden bereikt. Probeer het over een moment opnieuw.",
-      "catalog_too_large": "De app-catalogus heeft meer verzonden dan deze instantie accepteert.",
-      "catalog_invalid_response": "De app-catalogus heeft een antwoord gestuurd dat deze instantie niet begrijpt.",
-      "catalog_not_found": "De app-catalogus heeft deze app of versie niet.",
-      "catalog_bad_signature": "De handtekening van de app-catalogus klopt niet: er is niets geïnstalleerd.",
+      "catalog_unreachable": "De catalogus is niet bereikbaar. Probeer het later opnieuw.",
+      "catalog_too_large": "De catalogus heeft meer verzonden dan deze instantie accepteert.",
+      "catalog_invalid_response": "De catalogus heeft een antwoord gestuurd dat deze instantie niet begrijpt.",
+      "catalog_not_found": "De catalogus heeft deze app, vaardigheid of versie niet.",
+      "catalog_bad_signature": "De handtekening van de catalogus klopt niet: er is niets geïnstalleerd.",
       "catalog_mismatch": "Het ontvangen pakket verschilt van wat de catalogus aankondigde: er is niets geïnstalleerd.",
-      "catalog_refused": "De app-catalogus heeft het geweigerd.",
-      "catalog_off": "Er is geen app-catalogus ingesteld op deze instantie.",
+      "catalog_refused": "De catalogus heeft het geweigerd.",
+      "catalog_off": "Er is geen catalogus ingesteld op deze instantie.",
       "ip_address": "Een IP-adres kan hier geen domein zijn.",
       "wildcard": "Voeg elke naam afzonderlijk toe: geen jokerteken.",
       "not_public": "Geef een volledig domein, zoals mydomain.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "De provider reageerde niet. Controleer het adres of probeer het later opnieuw.",
       "not_connected": "GitHub is niet verbonden. Verbind het in Mijn Bragnan, GitHub.",
       "diverged": "De branch is op GitHub gewijzigd sinds de laatste push.",
-      "publishing_off": "Het verzenden van apps naar de catalogus is uitgeschakeld op deze instantie.",
-      "publishing_admins_only": "Alleen beheerders verzenden hier apps naar de catalogus.",
-      "person_daily_limit": "Je hebt in de afgelopen 24 uur 3 apps naar de catalogus verzonden, het maximum per dag. Probeer het later opnieuw.",
-      "person_pending_limit": "3 van je apps wachten al op beoordeling. Stuur de volgende zodra ze zijn beoordeeld.",
-      "instance_daily_limit": "Deze instantie heeft in de afgelopen 24 uur 10 apps naar de catalogus verzonden, het maximum per dag. Probeer het later opnieuw.",
-      "instance_pending_limit": "10 apps van deze instantie wachten al op beoordeling. Probeer het opnieuw zodra er enkele zijn beoordeeld.",
+      "publishing_off": "Het verzenden van apps en vaardigheden naar de catalogus is uitgeschakeld op deze instantie.",
+      "publishing_admins_only": "Alleen beheerders verzenden hier apps en vaardigheden naar de catalogus.",
+      "person_daily_limit": "Je hebt in de afgelopen 24 uur 3 apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
+      "person_pending_limit": "3 van je apps of vaardigheden wachten al op beoordeling. Stuur de volgende zodra ze zijn beoordeeld.",
+      "instance_daily_limit": "Deze instantie heeft in de afgelopen 24 uur 10 apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
+      "instance_pending_limit": "10 apps of vaardigheden van deze instantie wachten al op beoordeling. Probeer het opnieuw zodra er enkele zijn beoordeeld.",
       "by_host": "De service die deze Bragnan host, zorgt voor deze instelling.",
       "disk_low": "Er is niet genoeg vrije ruimte op de schijf van deze server.",
       "memory_low": "Deze server heeft niet genoeg geheugen hiervoor.",
-      "gpu_needed": "Het heeft een grafische kaart nodig die deze server niet heeft."
+      "gpu_needed": "Het heeft een grafische kaart nodig die deze server niet heeft.",
+      "skill_not_yours": "Alleen de persoon die deze vaardigheid heeft geschreven, kan deze publiceren.",
+      "skill_to_review": "Lees en keur deze vaardigheid eerst goed.",
+      "skill_not_publishable": "Deze vaardigheid kan niet worden gepubliceerd zoals hij is: controleer de titel, de versie en de licentie.",
+      "skill_incompatible": "Deze versie van Bragnan kan deze vaardigheid niet gebruiken.",
+      "skill_blocked": "Je beheerders hebben deze vaardigheid geblokkeerd.",
+      "not_an_app": "Dit pakket is een vaardigheid, geen app. Vaardigheden worden geïnstalleerd via het scherm Vaardigheden."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -4262,40 +4268,42 @@
       "limitRange": "Voer een geheel getal in van 0 tot 1000."
     },
     "publishing": {
-      "title": "Wie stuurt apps naar de catalogus",
-      "intro": "Hier geschreven apps kunnen naar de openbare catalogus worden gestuurd, waar mensen elke app beoordelen voordat iemand hem kan installeren. Houd dit beperkt tot degenen die u vertrouwt, zodat deze instantie hen nooit overspoelt.",
+      "title": "Wie stuurt apps en vaardigheden naar de catalogus",
+      "intro": "Apps en vaardigheden die hier zijn geschreven, kunnen naar de openbare catalogus worden gestuurd, waar mensen elke app beoordelen voordat iemand deze kan installeren. Beperk het tot degenen die je vertrouwt, zodat deze instantie hen nooit overspoelt.",
       "admins": {
         "label": "Beheerders",
-        "hint": "De standaardinstelling. Leden houden hun apps voor zichzelf."
+        "hint": "De standaard. Leden houden hun apps en vaardigheden voor zichzelf."
       },
       "everyone": {
         "label": "Iedereen op deze instantie",
-        "hint": "Elk lid kan zijn eigen apps verzenden."
+        "hint": "Elk lid kan zijn eigen apps en vaardigheden verzenden."
       },
       "nobody": {
         "label": "Niemand",
-        "hint": "Hier geschreven apps blijven op deze instantie."
+        "hint": "Apps en vaardigheden die hier zijn geschreven, blijven op deze instantie."
       },
-      "quotas": "In ieder geval stuurt elke persoon maximaal 3 apps per dag, met 3 in afwachting van beoordeling, en de hele instantie 10 per dag, met 10 in afwachting."
+      "quotas": "In ieder geval stuurt elke persoon maximaal 3 apps of vaardigheden per dag, met 3 in afwachting van beoordeling, en de hele instantie 10 per dag, met 10 in afwachting."
     }
   },
   "skills": {
-    "title": "Uw vaardigheden",
-    "intro": "Procedures die Bragnan volgt wanneer ze van toepassing zijn: stappen, soms met referentiebestanden en scripts. Ze geven het nooit meer machtigingen, en scripts worden alleen in de sandbox uitgevoerd, nadat u elke uitvoering hebt goedgekeurd.",
-    "empty": "Nog geen vaardigheid. Schrijf er een, importeer een SKILL.md-bestand of een vaardigheidsmap (.zip), of vraag Bragnan om te onthouden hoe u iets doet.",
+    "title": "Je vaardigheden",
+    "intro": "Procedures die Bragnan volgt wanneer ze van toepassing zijn: stappen, soms met referentiebestanden en scripts. Ze geven het nooit meer machtigingen, en scripts worden alleen in de sandbox uitgevoerd, nadat je elke uitvoering hebt goedgekeurd.",
+    "empty": "Nog geen vaardigheid. Schrijf er een, importeer een SKILL.md-bestand of een vaardigheidsmap (.zip), of vraag Bragnan om te onthouden hoe je iets doet.",
     "new": "Nieuwe vaardigheid",
     "import": "Een bestand importeren",
     "imported": "{name} geïmporteerd: controleer het voordat Bragnan het kan gebruiken.",
-    "reviewTitle": "Wacht op uw beoordeling",
-    "reviewIntro": "Bragnan kan deze pas gebruiken nadat u ze hebt goedgekeurd.",
+    "reviewTitle": "Wacht op je beoordeling",
+    "reviewIntro": "Bragnan kan deze pas gebruiken nadat je ze hebt goedgekeurd.",
     "status": {
       "review": "Te beoordelen",
       "disabled": "Uit"
     },
     "source": {
-      "user": "Door u geschreven",
+      "user": "Door jou geschreven",
       "agent": "Voorgesteld door Bragnan",
-      "import": "Geïmporteerd"
+      "import": "Geïmporteerd",
+      "bragnan": "Wordt meegeleverd met Bragnan",
+      "catalog": "Uit de catalogus"
     },
     "back": "Alle vaardigheden",
     "reviewAlertTitle": "Beoordeel deze vaardigheid",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Je assistent heeft deze vaardigheid geschreven.",
-      "import": "Het komt uit een bestand dat je hebt geïmporteerd."
+      "import": "Het komt uit een bestand dat je hebt geïmporteerd.",
+      "bragnan": "Bragnan heeft deze vaardigheid meegebracht en houdt deze up-to-date.",
+      "catalog": "Iemand heeft het in de catalogus gepubliceerd en jij hebt het geïnstalleerd."
     },
     "fileKindInfo": {
       "reference": "Een tekst die Bragnan leest wanneer het deze vaardigheid volgt.",
       "script": "Een programma dat Bragnan in de sandbox kan uitvoeren, nadat je elke uitvoering hebt goedgekeurd."
     },
-    "needs": "Geef het een naam, zeg wanneer het te gebruiken en schrijf de stappen."
+    "needs": "Geef het een naam, zeg wanneer het te gebruiken en schrijf de stappen.",
+    "views": {
+      "label": "Welke vaardigheden tonen",
+      "mine": "Mijn vaardigheden",
+      "catalog": "Catalogus"
+    },
+    "search": "Zoek je vaardigheden",
+    "noMatch": "Geen vaardigheid komt overeen met deze zoekopdracht.",
+    "shippedTitle": "Vaardigheden die bij Bragnan worden geleverd",
+    "shippedIntro": "Klaar voor gebruik: Bragnan volgt degene die past bij wat je vraagt. Ze blijven vanzelf up-to-date, zolang je ze niet wijzigt. Hun stappen zijn in het Engels geschreven en Bragnan antwoordt in jouw taal.",
+    "shippedEmpty": "Je hebt ze allemaal verwijderd. Je kunt ze hieronder allemaal terugzetten.",
+    "removedTitle": "Vaardigheden die je hebt verwijderd",
+    "removedIntro": "Ze worden meegeleverd met Bragnan en blijven weg totdat je ze terugzet.",
+    "putBack": "Terugzetten",
+    "isBack": "{name} is terug tussen je vaardigheden.",
+    "reviewAlertCatalog": "Het komt uit de catalogus: iemand anders heeft het geschreven. Lees de stappen en bestanden voordat je het goedkeurt.",
+    "shippedState": {
+      "edited": "Door jou gewijzigd",
+      "editedInfo": "Je hebt deze vaardigheid gewijzigd, dus updates van Bragnan laten het zoals het is.",
+      "update": "Nieuwere versie",
+      "updateInfo": "Je hebt deze vaardigheid gewijzigd en Bragnan heeft nu een nieuwere. Open het om te kiezen.",
+      "retired": "Niet langer bijgewerkt",
+      "retiredInfo": "Bragnan brengt deze vaardigheid niet langer mee. De jouwe blijft werken.",
+      "intactBody": "Het wordt meegeleverd met Bragnan en volgt de updates. Zodra je het wijzigt, is het van jou: updates laten het zoals het is.",
+      "editedBody": "Je hebt deze vaardigheid gewijzigd die bij Bragnan werd geleverd, dus updates laten het zoals het is.",
+      "updateBody": "Bragnan heeft een nieuwere versie van deze vaardigheid. Je hebt de jouwe gewijzigd, dus deze is onveranderd gebleven.",
+      "retiredBody": "Bragnan biedt deze vaardigheid niet langer aan. De jouwe blijft werken, en je kunt deze wijzigen of verwijderen.",
+      "original": "Zet het origineel terug",
+      "useNew": "Gebruik de nieuwe versie",
+      "confirm": "Je wijzigingen aan deze vaardigheid gaan verloren. Doorgaan?"
+    },
+    "catalog": {
+      "intro": "Vaardigheden die andere mensen hebben geschreven en gedeeld. De beoordelaars van de catalogus lezen elke vaardigheid voordat deze hier verschijnt.",
+      "search": "Zoek in de vaardigheden van de catalogus",
+      "listLabel": "Vaardigheden van de catalogus",
+      "notConfigured": "Er is geen catalogus ingesteld op deze instantie.",
+      "down": "De catalogus is niet bereikbaar",
+      "downBody": "Je eigen vaardigheden werken nog steeds. Probeer het over een moment opnieuw.",
+      "empty": "Niemand heeft nog een vaardigheid gedeeld. Open een van de jouwe om deze te delen.",
+      "emptySearch": "Geen vaardigheid in de catalogus komt overeen met deze zoekopdracht.",
+      "pageTitle": "Vaardigheid",
+      "gone": "Deze vaardigheid staat niet meer in de catalogus.",
+      "install": "Installeren",
+      "update": "Bijwerken",
+      "open": "Bekijk de mijne",
+      "installedInfo": "Je hebt hem geïnstalleerd: hij staat bij je vaardigheden.",
+      "updateInfo": "Er bestaat een nieuwere versie. Eenmaal geïnstalleerd wacht hij op je goedkeuring voordat Bragnan hem gebruikt.",
+      "incompatibleInfo": "Deze versie van Bragnan kan hem niet gebruiken. Een update van Bragnan maakt hem beschikbaar.",
+      "toReview": "{name} is hier: lees hem en keur hem goed voordat Bragnan hem kan gebruiken.",
+      "reviewNote": "Een vaardigheid geeft Bragnan geen nieuwe toestemming. Eenmaal geïnstalleerd wacht hij tot je hem hebt gelezen en goedgekeurd.",
+      "steps": "Wat hij doet"
+    },
+    "publish": {
+      "title": "Delen met iedereen",
+      "intro": "Verzendt deze vaardigheid naar de openbare catalogus, waar mensen hem kunnen vinden en installeren zodra de beoordelaars hem hebben gelezen.",
+      "button": "Publiceren…",
+      "noCatalog": "Er is geen catalogus ingesteld op deze instantie.",
+      "notAllowed": "Je beheerders bepalen wie vaardigheden naar de catalogus stuurt, en het staat niet voor jou open.",
+      "reviewFirst": "Lees en keur deze vaardigheid eerst goed.",
+      "waiting": "De versie die je hebt verzonden wacht nog op beoordeling.",
+      "sentLabel": "Versies verzonden naar de catalogus",
+      "state": {
+        "pending": "In beoordeling",
+        "accepted": "Gepubliceerd",
+        "refused": "Niet geaccepteerd"
+      },
+      "stateInfo": {
+        "pending": "De beoordelaars van de catalogus hebben nog niet geantwoord. Je wordt op de hoogte gesteld van hun beslissing.",
+        "accepted": "De beoordelaars van de catalogus hebben hem geaccepteerd: iedereen kan hem vinden en installeren.",
+        "refused": "De beoordelaars van de catalogus hebben deze versie niet geaccepteerd. Open de vaardigheid om te lezen waarom."
+      },
+      "formTitle": "Publiceer {name}",
+      "formIntro": "Iedereen kan de beschrijving, de stappen en de bestanden lezen. Hij is ondertekend met een eigen sleutel, zodat niemand anders onder dezelfde naam kan publiceren.",
+      "fields": {
+        "title": "Titel",
+        "titleHint": "De naam die mensen lezen.",
+        "categories": "Categorieën",
+        "categoriesHint": "Eén tot drie.",
+        "categoriesPick": "Kies categorieën",
+        "author": "Auteur",
+        "authorHint": "Getoond aan iedereen. Het hoeft niet je echte naam te zijn.",
+        "version": "Versie",
+        "versionHint": "Drie getallen, zoals 1.0.0.",
+        "license": "Licentie",
+        "licenseHint": "Wat anderen ermee mogen doen.",
+        "notes": "Notities voor de beoordelaars",
+        "notesHint": "Optioneel: waarvoor het dient, hoe je het gebruikt."
+      },
+      "licenses": {
+        "by": "Iedereen mag het gebruiken en wijzigen, mits ze jou vermelden.",
+        "zero": "Iedereen mag er alles mee doen, zonder jou te vermelden.",
+        "mit": "Voor vaardigheden met scripts: kort en toestemmend, jouw naam blijft behouden.",
+        "apache": "Voor vaardigheden met scripts: toestemmend, met een patentclausule."
+      },
+      "read": "Ik heb de hele vaardigheid gelezen: hij bevat geen geheimen en niets privés, en ik wil hem publiceren.",
+      "needsFields": "Geef hem een titel, een auteur, een versie en ten minste één categorie.",
+      "needsRead": "Vink het vakje hierboven aan om aan te geven dat je hem eerst hebt gelezen.",
+      "send": "Verzenden naar de beoordelaars",
+      "sent": "{name} is verzonden naar de beoordelaars van de catalogus."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Een afspraak boeken",
+        "description": "Boekt online voor jou: een dokter, een kapper, een garage, een kantoor."
+      },
+      "automation-builder": {
+        "title": "Een automatisering maken",
+        "description": "Zet iets dat je steeds opnieuw doet om in een automatisering die vanzelf loopt."
+      },
+      "birthday-keeper": {
+        "title": "Verjaardagen onthouden",
+        "description": "Houdt de verjaardagen bij van de mensen die ertoe doen en waarschuwt je op tijd om actie te ondernemen."
+      },
+      "budget-review": {
+        "title": "Mijn budget bekijken",
+        "description": "Kijkt waar je geld naartoe ging en stelt een budget op dat je kunt volhouden."
+      },
+      "bug-report": {
+        "title": "Een fout melden",
+        "description": "Zet een vaag probleem om in een rapport waar iemand mee aan de slag kan."
+      },
+      "chart-maker": {
+        "title": "Een grafiek maken",
+        "description": "Tekent een duidelijke grafiek op basis van je cijfers, in de vorm die bij de boodschap past."
+      },
+      "clear-writing": {
+        "title": "Een tekst verduidelijken",
+        "description": "Herschrijft een tekst zodat deze bij de eerste lezing wordt begrepen."
+      },
+      "code-review": {
+        "title": "Code beoordelen",
+        "description": "Leest een pull-aanvraag of een stuk code: wat er mis is, waar, en hoe het te repareren."
+      },
+      "compare-products": {
+        "title": "Producten vergelijken",
+        "description": "Vergelijkt producten of diensten voor het gebruik dat jij hebt, en beveelt er een aan."
+      },
+      "contract-review": {
+        "title": "Een contract lezen",
+        "description": "Leest een contract of algemene voorwaarden en legt uit waartoe je je verbindt."
+      },
+      "convert-data": {
+        "title": "Gegevens converteren",
+        "description": "Converteert of schoont gegevens op: CSV, JSON, datums, eenheden, lijsten."
+      },
+      "day-planner": {
+        "title": "Mijn dag plannen",
+        "description": "Past je taken in de vrije tijd van je dag."
+      },
+      "decision-helper": {
+        "title": "Help me beslissen",
+        "description": "Helpt je kiezen tussen opties, met de criteria die voor jou belangrijk zijn."
+      },
+      "difficult-message": {
+        "title": "Een moeilijk te versturen bericht",
+        "description": "Helpt je schrijven wat moeilijk te zeggen is: een weigering, een klacht, een verontschuldiging, slecht nieuws."
+      },
+      "document-expiry": {
+        "title": "Documenten die bijna verlopen",
+        "description": "Houdt documenten en contracten bij die aflopen, en waarschuwt je op tijd."
+      },
+      "document-summary": {
+        "title": "Een document samenvatten",
+        "description": "Vat een lang document samen en beantwoordt je vragen, met de plaats van elk punt."
+      },
+      "email-reply": {
+        "title": "Reageren op een e-mail",
+        "description": "Schrijft het antwoord in jouw eigen stijl en laat het in je concepten staan."
+      },
+      "event-planner": {
+        "title": "Een feest plannen",
+        "description": "Organiseert een verjaardag, een diner, een feest of een kleine bijeenkomst."
+      },
+      "expense-report": {
+        "title": "Onkostenrapport",
+        "description": "Verzamelt de uitgaven van een reis of een maand in een tabel die klaar is om te verzenden."
+      },
+      "explain-code": {
+        "title": "Code uitleggen",
+        "description": "Legt een programma of foutmelding uit, van het geheel tot in detail."
+      },
+      "explain-simply": {
+        "title": "Eenvoudig uitleggen",
+        "description": "Legt een moeilijk onderwerp op jouw niveau uit, stap voor stap."
+      },
+      "fact-check": {
+        "title": "Feit controleren",
+        "description": "Controleert een bewering, cijfer of citaat voordat je het herhaalt."
+      },
+      "find-a-time": {
+        "title": "Tijd vinden",
+        "description": "Vindt momenten voor een afspraak en schrijft het bericht dat ze voorstelt."
+      },
+      "follow-up-tracker": {
+        "title": "Onbeantwoorde e-mails",
+        "description": "Vindt de e-mails die je hebt verzonden waarop niemand reageerde, en bereidt beleefde herinneringen voor."
+      },
+      "form-filler": {
+        "title": "Formulier invullen",
+        "description": "Vult een online formulier in met jouw gegevens en stopt voordat het wordt verzonden."
+      },
+      "formal-letter": {
+        "title": "Officiële brief",
+        "description": "Schrijft een brief om te annuleren, claimen, verzoeken of betwisten."
+      },
+      "gift-ideas": {
+        "title": "Cadeau-ideeën",
+        "description": "Vindt ideeën voor een persoon, op basis van wat je over hen weet."
+      },
+      "habit-plan": {
+        "title": "Gewoonte starten of stoppen",
+        "description": "Maakt een plan dat klein genoeg is om vol te houden, om een gewoonte te starten of te stoppen."
+      },
+      "inbox-triage": {
+        "title": "Postvak sorteren",
+        "description": "Sorteert recente e-mail in wat een antwoord nodig heeft, wat een actie nodig heeft en wat kan wachten."
+      },
+      "interview-prep": {
+        "title": "Sollicitatiegesprek voorbereiden",
+        "description": "Traint je met waarschijnlijke vragen en eerlijke feedback."
+      },
+      "job-application": {
+        "title": "Solliciteren",
+        "description": "Past je CV aan en schrijft een sollicitatiebrief voor één vacature."
+      },
+      "meal-planner": {
+        "title": "Maaltijden plannen",
+        "description": "Plant de maaltijden van je week en de bijbehorende boodschappenlijst."
+      },
+      "meeting-notes": {
+        "title": "Vergadernotities",
+        "description": "Zet ruwe notities of een transcript om in beslissingen, acties en een korte samenvatting."
+      },
+      "meeting-prep": {
+        "title": "Vergadering voorbereiden",
+        "description": "Vertelt je wie je ontmoet en waarom, wat er eerder is gezegd en wat je moet vragen."
+      },
+      "memory-tidy": {
+        "title": "Geheugen opruimen",
+        "description": "Doorloopt wat Bragnan zich herinnert met jou en corrigeert het."
+      },
+      "morning-brief": {
+        "title": "Mijn ochtendoverzicht",
+        "description": "Vertelt je hoe je dag eruitziet: afspraken, taken die moeten worden uitgevoerd en belangrijke e-mail."
+      },
+      "moving-home": {
+        "title": "Verhuizen",
+        "description": "Plant je verhuizing: wat te doen wanneer, wie te informeren, wat niet te vergeten."
+      },
+      "newsletter-cleanup": {
+        "title": "Nieuwsbrieven opruimen",
+        "description": "Lijst de nieuwsbrieven op die je ontvangt en schrijft je uit voor de nieuwsbrieven die je kiest."
+      },
+      "out-of-office": {
+        "title": "Afwezigheidsbericht",
+        "description": "Schrijft je afwezigheidsbericht en de lijst van wat je moet regelen voordat je vertrekt."
+      },
+      "packing-list": {
+        "title": "Koffer inpakken",
+        "description": "Maakt een lijst die past bij de plaats, het seizoen en het soort reis."
+      },
+      "picture-maker": {
+        "title": "Afbeelding maken",
+        "description": "Maakt een afbeelding die overeenkomt met wat je in gedachten hebt."
+      },
+      "price-watch": {
+        "title": "Prijs volgen",
+        "description": "Volgt een prijs of voorraad en vertelt je wanneer het de moeite waard is."
+      },
+      "project-plan": {
+        "title": "Project plannen",
+        "description": "Zet een idee om in een project met stappen, data en het eerste wat je moet doen."
+      },
+      "proofread": {
+        "title": "Tekst proeflezen",
+        "description": "Corrigeert een tekst zonder de stem te veranderen en legt uit wat belangrijk is."
+      },
+      "read-aloud": {
+        "title": "Naar een tekst luisteren",
+        "description": "Bereidt een tekst voor om naar te luisteren en maakt het audiobestand."
+      },
+      "release-notes": {
+        "title": "Release-opmerkingen",
+        "description": "Schrijft notities die gebruikers begrijpen, op basis van een lijst met wijzigingen."
+      },
+      "shopping-list": {
+        "title": "Boodschappenlijst",
+        "description": "Houdt één lijst bij, in volgorde en zonder duplicaten."
+      },
+      "skill-writer": {
+        "title": "Een vaardigheid schrijven",
+        "description": "Schrijft een nieuwe vaardigheid op basis van iets wat je goed kunt of vaak uitlegt."
+      },
+      "social-post": {
+        "title": "Bericht voor een sociaal netwerk",
+        "description": "Schrijft een bericht op basis van een idee, een link of een aankondiging."
+      },
+      "spreadsheet-analysis": {
+        "title": "Een spreadsheet analyseren",
+        "description": "Maakt een tabel schoon, beantwoordt je vraag ermee en toont het resultaat."
+      },
+      "study-coach": {
+        "title": "Een les leren",
+        "description": "Helpt je goed te leren: vragen, gespreide herhaling, zwakke punten."
+      },
+      "subscription-audit": {
+        "title": "Abonnementen uitzoeken",
+        "description": "Ontdekt wat je elke maand of elk jaar betaalt en wat je kunt opzeggen."
+      },
+      "topic-watch": {
+        "title": "Een onderwerp volgen",
+        "description": "Volgt een onderwerp in de tijd en vertelt je alleen wat er nieuw is."
+      },
+      "translate-text": {
+        "title": "Een tekst vertalen",
+        "description": "Vertaalt een tekst zodat deze leest alsof hij in de andere taal is geschreven."
+      },
+      "trip-planner": {
+        "title": "Een reis plannen",
+        "description": "Plant je reis dag voor dag, met tijden, te maken reserveringen en wat je moet controleren voor vertrek."
+      },
+      "troubleshoot": {
+        "title": "Een apparaat repareren",
+        "description": "Ontdekt waarom een apparaat of programma niet meer werkt, stap voor stap."
+      },
+      "web-research": {
+        "title": "Onderzoek op het web",
+        "description": "Beantwoordt een vraag uit meerdere bronnen en toont waar elk feit vandaan komt."
+      },
+      "weekly-review": {
+        "title": "Mijn wekelijkse evaluatie",
+        "description": "Sluit je week met je af en bereidt de volgende voor, in ongeveer tien minuten."
+      },
+      "workout-plan": {
+        "title": "Trainingsplan",
+        "description": "Bouwt een plan dat past bij jouw niveau, jouw apparatuur en jouw week."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "Een vaardigheid gebruiken",
       "create_image": "Afbeeldingen maken of wijzigen",
       "create_video": "Een video maken",
-      "create_audio": "Muziek, geluiden of spraak maken"
+      "create_audio": "Muziek, geluiden of spraak maken",
+      "skill_catalog_search": "Doorzoek de vaardighedencatalogus",
+      "skill_catalog_install": "Installeer een vaardigheid uit de catalogus",
+      "skill_publish": "Publiceer een vaardigheid naar de catalogus"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Leest een van je vaardigheden voordat je deze uitvoert.",
       "create_image": "Maakt afbeeldingen op basis van jouw woorden of past jouw afbeeldingen aan.",
       "create_video": "Maakt een korte video, op basis van jouw woorden of een afbeelding.",
-      "create_audio": "Maakt muziek, een geluidseffect of een voorgelezen tekst."
+      "create_audio": "Maakt muziek, een geluidseffect of een voorgelezen tekst.",
+      "skill_catalog_search": "Zoekt naar vaardigheden die andere mensen hebben gedeeld.",
+      "skill_catalog_install": "Haalt een vaardigheid uit de catalogus naar de jouwe, waar deze wacht op je goedkeuring.",
+      "skill_publish": "Stuurt een van je vaardigheden naar de openbare catalogus."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot 30 dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Leest een van de vaardigheden die u hebt goedgekeurd, met de bijbehorende referentiebestanden, voordat het deze volgt. De programma's worden afzonderlijk uitgevoerd, met uw goedkeuring.",
       "create_image": "Vraagt een service die jij of je beheerder heeft verbonden om één tot vier afbeeldingen te maken of om afbeeldingen uit jouw Bestanden aan te passen. Jouw woorden en de gekozen afbeeldingen worden naar die service gestuurd, die ze factureert. De afbeeldingen worden opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt, wat er wordt verzonden en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd.",
       "create_video": "Vraagt een service die jij of je beheerder heeft verbonden om een video van een paar seconden te maken, wat een paar minuten duurt. Jouw woorden en de afbeelding waar het van start gaat als je er een hebt gekozen, worden naar die service gestuurd, die het factureert: een video kost meer dan een afbeelding. Het wordt opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt, wat er wordt verzonden en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd.",
-      "create_audio": "Vraagt een service die jij of je beheerder heeft verbonden om een muziekstuk, een geluidseffect of een voorgelezen tekst te maken. Jouw woorden worden naar die service gestuurd, die het factureert. Het bestand wordt opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd."
+      "create_audio": "Vraagt een service die jij of je beheerder heeft verbonden om een muziekstuk, een geluidseffect of een voorgelezen tekst te maken. Jouw woorden worden naar die service gestuurd, die het factureert. Het bestand wordt opgeslagen in jouw Bestanden en getoond bij het antwoord. Voordat het je vraagt, geeft het aan welke service en model het gebruikt en de prijs als die bekend is. Jouw uitgavenlimieten worden eerst gecontroleerd.",
+      "skill_catalog_search": "Doorzoekt de openbare catalogus van vaardigheden op woorden en categorie, en leest hun namen en beschrijvingen. Je zoekwoorden worden naar de catalogus gestuurd; er wordt niets geïnstalleerd.",
+      "skill_catalog_install": "Downloadt een vaardigheid uit de catalogus, controleert de handtekening en voegt deze toe aan je vaardigheden, of werkt de bestaande bij. Het wacht daar: Bragnan gebruikt het pas nadat je het hebt gelezen en goedgekeurd, en de scripts worden alleen in de sandbox uitgevoerd.",
+      "skill_publish": "Stuurt een van je eigen vaardigheden naar de catalogus, met de stappen en bestanden, waar iedereen het kan lezen zodra het is geaccepteerd. Bragnan vraagt je altijd eerst. Het weigert een vaardigheid die eruitziet als een geheim, en een vaardigheid die iemand anders heeft geschreven."
     }
   },
   "notFound": {

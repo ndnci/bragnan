@@ -433,7 +433,10 @@ async fn settle_requests(db: &Db, scope: Scope, app_id: &str, status: &str) -> R
 #[derive(Debug, Clone, Serialize)]
 pub struct Publication {
     pub id: Uuid,
+    /// `app` or `skill`.
+    pub kind: String,
     pub draft_id: Option<Uuid>,
+    pub skill_id: Option<Uuid>,
     pub app_id: String,
     pub version: String,
     /// `pending`, `accepted` or `refused`.
@@ -447,6 +450,8 @@ pub struct Publication {
 
 type PublicationRow = (
     Uuid,
+    String,
+    Option<Uuid>,
     Option<Uuid>,
     String,
     String,
@@ -458,11 +463,14 @@ type PublicationRow = (
 );
 
 fn publication(r: PublicationRow) -> (Publication, String) {
-    let (id, draft_id, app_id, version, status, reason, created_at, checked_at, remote_id) = r;
+    let (id, kind, draft_id, skill_id, app_id, version, status, reason, created_at, checked_at, remote_id) =
+        r;
     (
         Publication {
             id,
+            kind,
             draft_id,
+            skill_id,
             app_id,
             version,
             status,
@@ -492,27 +500,56 @@ pub async fn publish(
         err.message = e.to_string();
         err
     })?;
+    send(db, scope, cat, signer, &pkg, &bytes, notes, From::Draft(d.id)).await
+}
+
+/// What a package was made from.
+#[derive(Debug, Clone, Copy)]
+pub enum From {
+    Draft(Uuid),
+    Skill(Uuid),
+}
+
+/// Sends a signed package to the catalog and keeps where it stands.
+#[allow(clippy::too_many_arguments)]
+pub async fn send(
+    db: &Db,
+    scope: Scope,
+    cat: Catalog<'_>,
+    signer: &InstanceSigner<'_>,
+    pkg: &package::Package,
+    bytes: &[u8],
+    notes: &str,
+    from: From,
+) -> Result<Publication, Error> {
+    let (draft, skill) = match from {
+        From::Draft(id) => (Some(id), None),
+        From::Skill(id) => (None, Some(id)),
+    };
     let notes: String = notes.trim().chars().take(4000).collect();
     // Who may publish and how often (ADR-0077), checked under a lock held until this one is
     // stored: two sent at once cannot both take the last place.
     let mut tx = db.scoped(scope).await?;
     limits::check_publication(&mut tx).await?;
-    let p = cat.publish(signer, &bytes, &notes).await.map_err(remote_error)?;
+    let p = cat.publish(signer, bytes, &notes).await.map_err(remote_error)?;
     let id = Uuid::now_v7();
     sqlx::query(
-        "INSERT INTO app_publications (id, tenant_id, user_id, draft_id, app_id, version, registry, remote_id, status, reason)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+        "INSERT INTO app_publications (id, tenant_id, user_id, draft_id, app_id, version, registry, remote_id, status, reason,
+                                       kind, skill_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
     )
     .bind(id)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
-    .bind(d.id)
+    .bind(draft)
     .bind(&pkg.manifest.id)
     .bind(&pkg.manifest.version)
     .bind(&cat.source.url)
     .bind(&p.id)
     .bind(&p.status)
     .bind(&p.reason)
+    .bind(pkg.manifest.kind.as_str())
+    .bind(skill)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -524,7 +561,7 @@ pub async fn publish(
             actor_id: Some(scope.user_id),
             target_type: Some("app_publication"),
             target_id: Some(id.to_string()),
-            metadata: json!({"draft": d.id, "app_id": pkg.manifest.id, "version": pkg.manifest.version,
+            metadata: json!({"draft": draft, "skill": skill, "app_id": pkg.manifest.id, "version": pkg.manifest.version,
                              "checksum": pkg.checksum, "registry": cat.source.url}),
             ..AuditEntry::new("app.published_to_catalog", "success")
         },
@@ -540,7 +577,7 @@ pub async fn publish(
 
 async fn load_publications(tx: &mut Tx) -> Result<Vec<(Publication, String)>, Error> {
     let rows: Vec<PublicationRow> = sqlx::query_as(
-        "SELECT id, draft_id, app_id, version, status, reason, created_at, checked_at, remote_id
+        "SELECT id, kind, draft_id, skill_id, app_id, version, status, reason, created_at, checked_at, remote_id
          FROM app_publications ORDER BY created_at DESC LIMIT 100",
     )
     .fetch_all(&mut **tx)

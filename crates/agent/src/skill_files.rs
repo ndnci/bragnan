@@ -3,7 +3,7 @@
 //! every time). They are imported and exported with the skill as a zip folder in the common
 //! agentskills.io layout; anything else in the folder is skipped and listed.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io::{Cursor, Read, Write};
 
 use bragnan_core::error::{Error, ErrorKind};
@@ -276,6 +276,20 @@ pub async fn index(tx: &mut Tx, skill_id: Uuid) -> Result<Vec<(String, i64)>, Er
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// The same for every skill of the person, by skill.
+pub async fn index_all(tx: &mut Tx) -> Result<HashMap<Uuid, Vec<(String, i64)>>, Error> {
+    let rows: Vec<(Uuid, String, i64)> =
+        sqlx::query_as("SELECT skill_id, path, octet_length(content)::bigint FROM skill_files ORDER BY path")
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let mut out: HashMap<Uuid, Vec<(String, i64)>> = HashMap::new();
+    for (id, path, size) in rows {
+        out.entry(id).or_default().push((path, size));
+    }
+    Ok(out)
 }
 
 /// One file of a skill.

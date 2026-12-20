@@ -778,7 +778,11 @@ pub async fn publisher(db: &Db, scope: Scope) -> Result<Option<String>, Error> {
 type KeyRow = (Uuid, String, i32, Vec<u8>, Vec<u8>);
 
 /// The caller's publisher key pair, made on first use: (private key, PKCS#8 base64; public key).
-async fn publisher_key(db: &Db, env: &Envelope, scope: Scope) -> Result<(Zeroizing<String>, String), Error> {
+pub async fn publisher_key(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+) -> Result<(Zeroizing<String>, String), Error> {
     let mut tx = db.scoped(scope).await?;
     let row: Option<KeyRow> =
         sqlx::query_as("SELECT id, public_key, key_version, wrapped_dek, ciphertext FROM app_publisher_keys")

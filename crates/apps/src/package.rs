@@ -16,7 +16,10 @@ use base64::{Engine as _, engine::general_purpose::STANDARD};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::{AppError, manifest::Manifest};
+use crate::{
+    AppError,
+    manifest::{Kind, Manifest, SKILL},
+};
 
 pub const EXTENSION: &str = "bragnan";
 pub const MAX_PACKAGE_BYTES: usize = 50 * 1024 * 1024;
@@ -33,6 +36,12 @@ const ALLOWED_EXTENSIONS: &[&str] = &[
     "txt", "woff2",
 ];
 const ALLOWED_NAMES: &[&str] = &["LICENSE", "NOTICE"];
+/// What a skill package may carry on top, under `references/` and `scripts/` only: text.
+const SKILL_EXTENSIONS: &[&str] = &["sh", "cjs", "csv", "tsv", "yaml", "yml", "toml", "xml"];
+/// A skill's own files, at most, and how large each may be (what `bragnan-agent` installs).
+const MAX_SKILL_FILES: usize = 16;
+const MAX_SKILL_FILE_BYTES: usize = 128 * 1024;
+const MAX_SKILL_MD_BYTES: usize = 64 * 1024;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FileEntry {
@@ -104,6 +113,57 @@ fn allowed_file(path: &str) -> bool {
             .is_some_and(|(_, ext)| ALLOWED_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
 }
 
+/// A file of a skill: under `references/` or `scripts/`.
+pub fn skill_path(path: &str) -> bool {
+    path.starts_with("references/") || path.starts_with("scripts/")
+}
+
+fn skill_file(path: &str) -> bool {
+    skill_path(path)
+        && path
+            .rsplit_once('.')
+            .is_some_and(|(_, ext)| SKILL_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()))
+}
+
+/// What only one kind of package may carry: an app has no shell script, and a skill is its
+/// `SKILL.md`, the text files beside it and the pictures of its page (ADR-0088).
+fn check_kind(manifest: &Manifest, files: &BTreeMap<String, Vec<u8>>) -> Result<(), AppError> {
+    if manifest.kind != Kind::Skill {
+        return match files.keys().find(|p| !allowed_file(p)) {
+            Some(p) => Err(bad(format!("\"{p}\" is not allowed in a package"))),
+            None => Ok(()),
+        };
+    }
+    let skill = files.get(SKILL).map(Vec::as_slice).unwrap_or_default();
+    if skill.len() > MAX_SKILL_MD_BYTES || std::str::from_utf8(skill).map_or(true, |t| t.trim().is_empty()) {
+        return Err(bad("SKILL.md must be UTF-8 text of at most 64 KB, and not empty"));
+    }
+    let named = manifest.referenced_files();
+    let mut own = 0;
+    for (path, data) in files {
+        if skill_path(path) {
+            own += 1;
+            if data.len() > MAX_SKILL_FILE_BYTES {
+                return Err(bad(format!("{path} is larger than 128 KB")));
+            }
+            if std::str::from_utf8(data).map_or(true, |t| t.contains('\0')) {
+                return Err(bad(format!("{path} must be text")));
+            }
+        } else if path != MANIFEST
+            && !named.contains(&path.as_str())
+            && !ALLOWED_NAMES.contains(&path.as_str())
+        {
+            return Err(bad(format!(
+                "\"{path}\" is not allowed in a skill: its files are in references/ and scripts/"
+            )));
+        }
+    }
+    if own > MAX_SKILL_FILES {
+        return Err(bad(format!("a skill carries at most {MAX_SKILL_FILES} files")));
+    }
+    Ok(())
+}
+
 /// The notes of one version in a changelog written as `## <version>` sections (an optional `[ ]`
 /// around the version and a date after it are allowed), without the heading.
 pub fn changelog_entry(changelog: &str, version: &str) -> String {
@@ -155,7 +215,7 @@ pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
         }
         let name = entry.name().map_err(|_| bad("unreadable file name"))?.to_string();
         let meta = name == INDEX || name == SIGNATURE;
-        if !meta && (!crate::manifest::valid_path(&name) || !allowed_file(&name)) {
+        if !meta && (!crate::manifest::valid_path(&name) || !(allowed_file(&name) || skill_file(&name))) {
             return Err(bad(format!("\"{name}\" is not allowed in a package")));
         }
         // Declared sizes are checked before inflating, then enforced while reading.
@@ -224,6 +284,7 @@ pub fn read(bytes: &[u8]) -> Result<Package, AppError> {
             return Err(bad("README.md is empty: say what the app does and how to use it"));
         }
     }
+    check_kind(&manifest, &raw)?;
     Ok(Package {
         manifest,
         checksum: sha256_hex(&index_bytes),
@@ -279,7 +340,11 @@ pub fn pack(
 ) -> Result<(Vec<u8>, Package), AppError> {
     if let Some(p) = files
         .iter()
-        .find(|(p, d)| !crate::manifest::valid_path(p) || !allowed_file(p) || d.len() as u64 > MAX_FILE_BYTES)
+        .find(|(p, d)| {
+            !crate::manifest::valid_path(p)
+                || !(allowed_file(p) || skill_file(p))
+                || d.len() as u64 > MAX_FILE_BYTES
+        })
         .map(|(p, _)| p)
     {
         return Err(bad(format!(
@@ -383,7 +448,7 @@ fn collect(root: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -> Resu
             .map_err(|err| bad(err.to_string()))?
             .to_string_lossy()
             .replace('\\', "/");
-        if !crate::manifest::valid_path(&rel) || !allowed_file(&rel) {
+        if !crate::manifest::valid_path(&rel) || !(allowed_file(&rel) || skill_file(&rel)) {
             return Err(bad(format!(
                 "{rel} cannot be packaged (unsupported file type or name)"
             )));

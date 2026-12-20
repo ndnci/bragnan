@@ -174,6 +174,12 @@ pub async fn run_checks(db: &Db, runtime: &Runtime, pkg: &Package, size: usize) 
         ),
     });
     out.push(match m.check_publishable() {
+        // The instances that read this registry install apps from it (ADR-0020).
+        Ok(()) if m.kind != manifest::Kind::App => check(
+            "publishable",
+            Fail,
+            "This registry lists apps. Publish a skill to the catalog, from Skills.",
+        ),
         Ok(()) => check(
             "publishable",
             Pass,

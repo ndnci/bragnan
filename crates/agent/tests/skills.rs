@@ -68,7 +68,8 @@ async fn proposed_skills_wait_for_review_and_stay_private() {
     skills::set_status(&mut tx, all[0].id, Status::Active)
         .await
         .unwrap();
-    assert_eq!(skills::index(&mut tx).await.unwrap().len(), 1);
+    let index = skills::index(&mut tx).await.unwrap();
+    assert_eq!((index.described.len(), index.named.len()), (1, 0));
     tx.commit().await.unwrap();
 
     let out = use_

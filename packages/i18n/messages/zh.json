@@ -1303,14 +1303,14 @@
       "already_requested": "您已请求过此应用。",
       "up_to_date": "此应用已是最新版本。",
       "not_publishable": "此草稿尚无法发布：它需要 README、至少一个类别以及适用的 Bragnan 版本。",
-      "catalog_unreachable": "无法访问应用目录。请稍后重试。",
-      "catalog_too_large": "应用目录发送的内容超出了此实例的接受范围。",
-      "catalog_invalid_response": "应用目录发送了此实例无法理解的响应。",
-      "catalog_not_found": "应用目录中没有此应用或版本。",
-      "catalog_bad_signature": "应用目录的签名验证失败：未安装任何内容。",
+      "catalog_unreachable": "无法访问目录。请稍后再试。",
+      "catalog_too_large": "目录发送的内容超出了此实例的接受范围。",
+      "catalog_invalid_response": "目录发送了此实例无法理解的应答。",
+      "catalog_not_found": "目录中没有此应用、技能或版本。",
+      "catalog_bad_signature": "目录的签名验证失败：未安装任何内容。",
       "catalog_mismatch": "收到的包与目录声明的不符：未安装任何内容。",
-      "catalog_refused": "应用目录拒绝了它。",
-      "catalog_off": "此实例上未设置应用目录。",
+      "catalog_refused": "目录拒绝了它。",
+      "catalog_off": "此实例上未设置目录。",
       "ip_address": "此处IP地址不能作为域名。",
       "wildcard": "每个名称单独添加：不支持通配符。",
       "not_public": "请提供完整域名，例如 mydomain.com。",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "提供商无响应。请检查地址，或稍后重试。",
       "not_connected": "GitHub 未连接。请在“我的 Bragnan”的“GitHub”中进行连接。",
       "diverged": "自上次推送以来，GitHub 上的分支已更改。",
-      "publishing_off": "此实例上已关闭向目录发送应用的功能。",
-      "publishing_admins_only": "此处仅管理员可向目录发送应用。",
-      "person_daily_limit": "您在最近24小时内已向目录发送了3个应用，已达到每日上限。请稍后再试。",
-      "person_pending_limit": "您的3个应用正在等待审核。请等待审核通过后再发送下一个。",
-      "instance_daily_limit": "此实例在最近24小时内已向目录发送了10个应用，已达到每日上限。请稍后再试。",
-      "instance_pending_limit": "此实例的10个应用正在等待审核。请等待部分审核通过后再试。",
+      "publishing_off": "此实例上已关闭向目录发送应用和技能的功能。",
+      "publishing_admins_only": "此处只有管理员才能向目录发送应用和技能。",
+      "person_daily_limit": "您在最近24小时内向目录发送了3个应用或技能，已达到每日上限。请稍后再试。",
+      "person_pending_limit": "您的3个应用或技能正在等待审核。请等待审核通过后再发送下一个。",
+      "instance_daily_limit": "此实例在最近24小时内向目录发送了10个应用或技能，已达到每日上限。请稍后再试。",
+      "instance_pending_limit": "此实例的10个应用或技能正在等待审核。请等待部分审核通过后再试。",
       "by_host": "托管此 Bragnan 的服务负责此设置。",
       "disk_low": "此服务器磁盘上没有足够的可用空间。",
       "memory_low": "此服务器没有足够的内存来运行它。",
-      "gpu_needed": "它需要此服务器没有的显卡。"
+      "gpu_needed": "它需要此服务器没有的显卡。",
+      "skill_not_yours": "只有编写此技能的人才能发布它。",
+      "skill_to_review": "请先阅读并批准此技能。",
+      "skill_not_publishable": "此技能目前无法发布：请检查其标题、版本和许可证。",
+      "skill_incompatible": "此版本的Bragnan无法使用此技能。",
+      "skill_blocked": "您的管理员已阻止此技能。",
+      "not_an_app": "此包是一个技能，而非应用。技能需从“技能”屏幕安装。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -4262,21 +4268,21 @@
       "limitRange": "请输入 0 到 1000 之间的整数。"
     },
     "publishing": {
-      "title": "谁可以向目录提交应用",
-      "intro": "在此处编写的应用可以发送到公共目录，在任何人安装之前，会有人逐一审核。请仅限您信任的人，以免本实例提交过多。",
+      "title": "谁可以向目录发送应用和技能",
+      "intro": "此处编写的应用和技能可以发送到公共目录，每个人在安装前都会对其进行审核。请仅限您信任的人操作，以免此实例淹没目录。",
       "admins": {
         "label": "管理员",
-        "hint": "默认设置。成员的应用仅供自己使用。"
+        "hint": "默认设置。成员保留自己的应用和技能。"
       },
       "everyone": {
         "label": "本实例上的所有人",
-        "hint": "每位成员都可以发送自己的应用。"
+        "hint": "每位成员都可以发送自己的应用和技能。"
       },
       "nobody": {
         "label": "无人",
-        "hint": "在此处编写的应用仅保留在本实例上。"
+        "hint": "此处编写的应用和技能仅保留在此实例上。"
       },
-      "quotas": "无论如何，每人每天最多提交 3 个应用，且最多 3 个待审核；整个实例每天最多 10 个，且最多 10 个待审核。"
+      "quotas": "无论如何，每人每天最多发送3个应用或技能，且最多3个等待审核；整个实例每天最多10个，且最多10个等待审核。"
     }
   },
   "skills": {
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "由您编写",
       "agent": "由 Bragnan 提议",
-      "import": "已导入"
+      "import": "已导入",
+      "bragnan": "随Bragnan提供",
+      "catalog": "来自目录"
     },
     "back": "所有技能",
     "reviewAlertTitle": "审核此技能",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "您的助手编写了此技能。",
-      "import": "此技能来自您导入的文件。"
+      "import": "此技能来自您导入的文件。",
+      "bragnan": "Bragnan带来了此技能并保持其更新。",
+      "catalog": "有人将其发布在目录中，您已安装。"
     },
     "fileKindInfo": {
       "reference": "Bragnan 在执行此技能时阅读的文本。",
       "script": "Bragnan 可以在沙箱中运行的程序，每次运行需经您批准。"
     },
-    "needs": "为其命名，说明使用时机，并编写步骤。"
+    "needs": "为其命名，说明使用时机，并编写步骤。",
+    "views": {
+      "label": "要显示的技能",
+      "mine": "我的技能",
+      "catalog": "目录"
+    },
+    "search": "搜索您的技能",
+    "noMatch": "没有技能匹配此搜索。",
+    "shippedTitle": "随Bragnan提供的技能",
+    "shippedIntro": "即开即用：Bragnan会根据您的需求选择最合适的技能。只要您不修改，它们会自动保持更新。其步骤以英文编写，Bragnan会用您的语言回答。",
+    "shippedEmpty": "您已全部移除。您可以在下方逐一恢复。",
+    "removedTitle": "您移除的技能",
+    "removedIntro": "它们随Bragnan提供，在您恢复之前保持禁用。",
+    "putBack": "恢复",
+    "isBack": "{name}已重新成为您的技能。",
+    "reviewAlertCatalog": "它来自目录：由他人编写。请在批准前阅读其步骤和文件。",
+    "shippedState": {
+      "edited": "已由您修改",
+      "editedInfo": "您已修改此技能，因此Bragnan的更新将保持其原样。",
+      "update": "新版本可用",
+      "updateInfo": "您已修改此技能，而Bragnan现在有更新的版本。请打开以选择。",
+      "retired": "不再更新",
+      "retiredInfo": "Bragnan不再提供此技能。您的版本仍可继续使用。",
+      "intactBody": "它随Bragnan提供并跟随其更新。一旦您修改，它便归您所有：更新将保持其原样。",
+      "editedBody": "您已修改此随Bragnan提供的技能，因此更新将保持其原样。",
+      "updateBody": "Bragnan 有该技能的更新版本。您已修改了您的版本，因此它保持原样。",
+      "retiredBody": "Bragnan 不再提供此技能。您的版本仍可继续使用，您可以修改或删除它。",
+      "original": "恢复原始版本",
+      "useNew": "使用新版本",
+      "confirm": "您对此技能的修改将丢失。是否继续？"
+    },
+    "catalog": {
+      "intro": "其他人编写并分享的技能。目录的审阅者会在每个技能出现在这里之前对其进行审阅。",
+      "search": "搜索目录中的技能",
+      "listLabel": "目录中的技能",
+      "notConfigured": "此实例上未设置目录。",
+      "down": "无法访问目录",
+      "downBody": "您自己的技能仍可正常工作。请稍后重试。",
+      "empty": "还没有人分享技能。打开您的某个技能进行分享。",
+      "emptySearch": "目录中没有与此次搜索匹配的技能。",
+      "pageTitle": "技能",
+      "gone": "此技能已不在目录中。",
+      "install": "安装",
+      "update": "更新",
+      "open": "查看我的",
+      "installedInfo": "您已安装：它已在您的技能列表中。",
+      "updateInfo": "存在更新的版本。安装后，它需要您批准后 Bragnan 才能使用。",
+      "incompatibleInfo": "此版本的 Bragnan 无法使用它。Bragnan 更新后将可用。",
+      "toReview": "{name} 已就绪：请阅读并批准，之后 Bragnan 才能使用它。",
+      "reviewNote": "技能不会赋予 Bragnan 新的权限。安装后，它需要您阅读并批准。",
+      "steps": "功能说明"
+    },
+    "publish": {
+      "title": "与所有人分享",
+      "intro": "将此技能发送到公共目录，审阅者审阅后，人们可以找到并安装它。",
+      "button": "发布…",
+      "noCatalog": "此实例上未设置目录。",
+      "notAllowed": "您的管理员决定谁可以向目录发送技能，而您没有此权限。",
+      "reviewFirst": "请先阅读并批准此技能。",
+      "waiting": "您发送的版本仍在等待审阅。",
+      "sentLabel": "已发送到目录的版本",
+      "state": {
+        "pending": "审阅中",
+        "accepted": "已发布",
+        "refused": "未通过"
+      },
+      "stateInfo": {
+        "pending": "目录的审阅者尚未回复。您会收到他们的决定通知。",
+        "accepted": "目录的审阅者已接受：所有人都可以找到并安装它。",
+        "refused": "目录的审阅者未接受此版本。打开技能以了解原因。"
+      },
+      "formTitle": "发布 {name}",
+      "formIntro": "所有人都能阅读其描述、步骤和文件。它使用您自己的密钥签名，因此其他人无法以该名称发布。",
+      "fields": {
+        "title": "标题",
+        "titleHint": "人们看到的名称。",
+        "categories": "分类",
+        "categoriesHint": "一到三个。",
+        "categoriesPick": "选择分类",
+        "author": "作者",
+        "authorHint": "向所有人显示。不必是您的真实姓名。",
+        "version": "版本",
+        "versionHint": "三个数字，例如 1.0.0。",
+        "license": "许可证",
+        "licenseHint": "他人可对其进行的操作。",
+        "notes": "给审阅者的备注",
+        "notesHint": "可选：它的用途，以及如何使用。"
+      },
+      "licenses": {
+        "by": "任何人可以自由使用和修改，但需注明原作者。",
+        "zero": "任何人可以随意使用，无需注明原作者。",
+        "mit": "适用于带脚本的技能：简短且宽松，保留您的署名。",
+        "apache": "适用于带脚本的技能：宽松，包含专利条款。"
+      },
+      "read": "我已阅读整个技能：它不包含任何秘密或隐私内容，并且我希望发布它。",
+      "needsFields": "请提供标题、作者、版本以及至少一个类别。",
+      "needsRead": "勾选上方复选框以确认您已阅读。",
+      "send": "发送给审阅者",
+      "sent": "{name} 已发送给目录审阅者。"
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "预约",
+        "description": "为您在线预约：医生、理发师、修车厂、办公室。"
+      },
+      "automation-builder": {
+        "title": "创建自动化",
+        "description": "将您反复执行的操作转化为自动运行的自动化流程。"
+      },
+      "birthday-keeper": {
+        "title": "记住生日",
+        "description": "记录重要人物的生日，并提前提醒您采取行动。"
+      },
+      "budget-review": {
+        "title": "审查我的预算",
+        "description": "分析您的资金去向，并制定一个可持续的预算。"
+      },
+      "bug-report": {
+        "title": "报告错误",
+        "description": "将模糊的问题转化为可供他人处理的报告。"
+      },
+      "chart-maker": {
+        "title": "制作图表",
+        "description": "根据您的数据绘制清晰的图表，形式贴合信息传达需求。"
+      },
+      "clear-writing": {
+        "title": "使文本清晰",
+        "description": "重写文本，使其一目了然。"
+      },
+      "code-review": {
+        "title": "审查代码",
+        "description": "阅读拉取请求或代码片段：指出问题所在、位置及修复方法。"
+      },
+      "compare-products": {
+        "title": "比较产品",
+        "description": "根据您的用途比较产品或服务，并推荐一个。"
+      },
+      "contract-review": {
+        "title": "阅读合同",
+        "description": "阅读合同或通用条款，并解释您需要承诺的内容。"
+      },
+      "convert-data": {
+        "title": "转换数据",
+        "description": "转换或清理数据：CSV、JSON、日期、单位、列表。"
+      },
+      "day-planner": {
+        "title": "规划我的一天",
+        "description": "将您的任务安排到一天的空闲时间中。"
+      },
+      "decision-helper": {
+        "title": "帮我做决定",
+        "description": "根据对您重要的标准，帮助您在选项之间做出选择。"
+      },
+      "difficult-message": {
+        "title": "难以启齿的消息",
+        "description": "帮助您撰写难以开口的内容：拒绝、投诉、道歉、坏消息。"
+      },
+      "document-expiry": {
+        "title": "即将过期的文件",
+        "description": "跟踪即将到期的文件和合同，并及时提醒您。"
+      },
+      "document-summary": {
+        "title": "总结文档",
+        "description": "总结长文档并回答您的问题，同时标注每个要点的位置。"
+      },
+      "email-reply": {
+        "title": "回复邮件",
+        "description": "以您自己的语气撰写回复，并保留在草稿箱中。"
+      },
+      "event-planner": {
+        "title": "计划聚会",
+        "description": "组织生日、晚餐、派对或小型聚会。"
+      },
+      "expense-report": {
+        "title": "费用报告",
+        "description": "将一次旅行或一个月的费用汇总成表格，随时可以发送。"
+      },
+      "explain-code": {
+        "title": "解释代码",
+        "description": "解释程序或错误信息，从整体到细节。"
+      },
+      "explain-simply": {
+        "title": "简单解释",
+        "description": "按照您的水平，一步一步解释一个困难的主题。"
+      },
+      "fact-check": {
+        "title": "核实事实",
+        "description": "在您重复之前，核实一个说法、数字或引用。"
+      },
+      "find-a-time": {
+        "title": "查找时间",
+        "description": "找到适合约会的时段，并撰写提议这些时段的留言。"
+      },
+      "follow-up-tracker": {
+        "title": "未回复的邮件",
+        "description": "找出您发送但无人回复的邮件，并准备礼貌的提醒。"
+      },
+      "form-filler": {
+        "title": "填写表格",
+        "description": "用您的信息填写在线表格，并在发送前停止。"
+      },
+      "formal-letter": {
+        "title": "正式信函",
+        "description": "撰写取消、索赔、请求或争议的信函。"
+      },
+      "gift-ideas": {
+        "title": "礼物创意",
+        "description": "根据您对一个人的了解，找到礼物创意。"
+      },
+      "habit-plan": {
+        "title": "开始或戒除习惯",
+        "description": "制定一个足够小的计划，以开始或戒除一个习惯。"
+      },
+      "inbox-triage": {
+        "title": "整理我的收件箱",
+        "description": "将最近的电子邮件分类为需要回复、需要操作和可以等待的。"
+      },
+      "interview-prep": {
+        "title": "准备面试",
+        "description": "通过可能的问题和诚实的反馈训练您。"
+      },
+      "job-application": {
+        "title": "申请工作",
+        "description": "根据一个职位调整您的简历并撰写求职信。"
+      },
+      "meal-planner": {
+        "title": "规划膳食",
+        "description": "规划您一周的膳食以及相应的购物清单。"
+      },
+      "meeting-notes": {
+        "title": "会议记录",
+        "description": "将原始笔记或转录内容转化为决策、行动和简短摘要。"
+      },
+      "meeting-prep": {
+        "title": "准备会议",
+        "description": "告诉您与谁会面及原因、之前说过什么以及要问什么。"
+      },
+      "memory-tidy": {
+        "title": "整理记忆",
+        "description": "与您一起回顾Bragnan的记忆内容，并加以纠正。"
+      },
+      "morning-brief": {
+        "title": "我的晨间简报",
+        "description": "告诉您今天的情况：约会、到期任务和重要邮件。"
+      },
+      "moving-home": {
+        "title": "搬家",
+        "description": "规划您的搬家：何时做什么、通知谁、不忘什么。"
+      },
+      "newsletter-cleanup": {
+        "title": "清理新闻通讯",
+        "description": "列出您收到的新闻通讯，并为您退订您选择的那些。"
+      },
+      "out-of-office": {
+        "title": "缺席消息",
+        "description": "撰写您的缺席消息以及离开前需处理事项的列表。"
+      },
+      "packing-list": {
+        "title": "打包行李箱",
+        "description": "制定一个适合地点、季节和旅行类型的清单。"
+      },
+      "picture-maker": {
+        "title": "创建图片",
+        "description": "创建与您想法匹配的图片。"
+      },
+      "price-watch": {
+        "title": "监控价格",
+        "description": "监控价格或库存，并在值得时告诉您。"
+      },
+      "project-plan": {
+        "title": "规划项目",
+        "description": "将一个想法转化为包含步骤、日期和首要任务的项目。"
+      },
+      "proofread": {
+        "title": "校对文本",
+        "description": "在不改变语气的情况下纠正文本，并解释重要内容。"
+      },
+      "read-aloud": {
+        "title": "听取文本",
+        "description": "准备一段文本以供听取，并生成音频文件。"
+      },
+      "release-notes": {
+        "title": "发布说明",
+        "description": "根据变更列表编写用户能理解的说明。"
+      },
+      "shopping-list": {
+        "title": "购物清单",
+        "description": "维护一个有序且无重复的清单。"
+      },
+      "skill-writer": {
+        "title": "编写技能",
+        "description": "根据您擅长或经常解释的事情编写新技能。"
+      },
+      "social-post": {
+        "title": "社交网络发帖",
+        "description": "根据想法、链接或公告撰写帖子。"
+      },
+      "spreadsheet-analysis": {
+        "title": "分析电子表格",
+        "description": "清理表格，根据表格回答您的问题并显示结果。"
+      },
+      "study-coach": {
+        "title": "学习课程",
+        "description": "帮助您有效学习：提问、间隔重复、薄弱环节。"
+      },
+      "subscription-audit": {
+        "title": "整理订阅",
+        "description": "找出您每月或每年支付的费用，以及可以取消的项目。"
+      },
+      "topic-watch": {
+        "title": "关注主题",
+        "description": "长期跟踪某个主题，只告诉您新的内容。"
+      },
+      "translate-text": {
+        "title": "翻译文本",
+        "description": "翻译文本，使其读起来像是用另一种语言写成的。"
+      },
+      "trip-planner": {
+        "title": "规划旅行",
+        "description": "逐日规划您的旅行，包括时间、需要预订的项目以及出发前需要检查的事项。"
+      },
+      "troubleshoot": {
+        "title": "修复设备",
+        "description": "逐步找出设备或程序停止工作的原因。"
+      },
+      "web-research": {
+        "title": "网络研究",
+        "description": "从多个来源回答问题，并显示每个事实的来源。"
+      },
+      "weekly-review": {
+        "title": "我的每周回顾",
+        "description": "与您一起结束本周并准备下周，大约十分钟。"
+      },
+      "workout-plan": {
+        "title": "训练计划",
+        "description": "制定适合您的水平、设备和每周时间的计划。"
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "使用技能",
       "create_image": "创建或修改图像",
       "create_video": "创建视频",
-      "create_audio": "创作音乐、声音或朗读"
+      "create_audio": "创作音乐、声音或朗读",
+      "skill_catalog_search": "搜索技能目录",
+      "skill_catalog_install": "从目录安装技能",
+      "skill_publish": "发布技能到目录"
     },
     "about": {
       "addresses_create": "创建一个别名或临时地址，邮件将投递给您。",
@@ -6595,7 +6945,10 @@
       "use_skill": "在遵循技能之前先读取其中一个技能。",
       "create_image": "根据您的文字创建图像，或修改您的图片。",
       "create_video": "根据您的文字或图片创建短视频。",
-      "create_audio": "创作音乐、音效，或朗读文本。"
+      "create_audio": "创作音乐、音效，或朗读文本。",
+      "skill_catalog_search": "查找其他人分享的技能。",
+      "skill_catalog_install": "将目录中的技能添加到您的技能中，等待您的批准。",
+      "skill_publish": "将您的其中一个技能发送到公共目录。"
     },
     "details": {
       "addresses_create": "在此服务器的域名上创建一个地址，邮件将投递到你的主地址：可以是自定义名称的别名，也可以是随机名称的临时地址（例如用于注册）。临时地址在指定时间后停止接收邮件，时间范围从一小时到30天。每个地址在创建前需经你批准。",
@@ -6677,7 +7030,10 @@
       "use_skill": "读取您已批准的技能及其参考文件，然后遵循执行。其程序在您批准后独立运行。",
       "create_image": "请求您或管理员连接的服务创建一到四张图像，或修改您“文件”中的图片。您的文字和所选图片将发送给该服务，该服务会对此计费。图像将保存在您的“文件”中，并随回答一起显示。在征求您的同意之前，它会说明使用的服务和模型、发送的内容以及已知的价格。首先会检查您的消费限额。",
       "create_video": "请求您或管理员连接的服务创建一个几秒钟的视频，这需要几分钟时间。您的文字以及您选择的起始图片（如果有）将发送给该服务，该服务会对此计费：视频比图像更贵。视频将保存在您的“文件”中，并随回答一起显示。在征求您的同意之前，它会说明使用的服务和模型、发送的内容以及已知的价格。首先会检查您的消费限额。",
-      "create_audio": "请求您或管理员连接的服务创作一段音乐、一个音效或朗读一段文本。您的文字将发送给该服务，该服务会对此计费。文件将保存在您的“文件”中，并随回答一起显示。在征求您的同意之前，它会说明使用的服务和模型以及已知的价格。首先会检查您的消费限额。"
+      "create_audio": "请求您或管理员连接的服务创作一段音乐、一个音效或朗读一段文本。您的文字将发送给该服务，该服务会对此计费。文件将保存在您的“文件”中，并随回答一起显示。在征求您的同意之前，它会说明使用的服务和模型以及已知的价格。首先会检查您的消费限额。",
+      "skill_catalog_search": "按关键词和类别搜索公共技能目录，并读取其名称和描述。您的搜索词会发送到目录；不会安装任何内容。",
+      "skill_catalog_install": "下载目录中的技能，检查其签名，并将其添加到您的技能中，或更新已有的技能。它会等待：只有您阅读并批准后，Bragnan 才会使用它，并且其脚本仅在沙箱中运行。",
+      "skill_publish": "将您自己的一个技能及其步骤和文件发送到目录，一旦被接受，所有人都可以阅读。Bragnan 总是先询问您。它会拒绝包含看似秘密内容的技能，以及由他人编写的技能。"
     }
   },
   "notFound": {

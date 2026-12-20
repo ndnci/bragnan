@@ -106,7 +106,7 @@
         "description": "Deine Termine und Fälligkeiten"
       },
       "skills": {
-        "label": "Fähigkeiten",
+        "label": "Skills",
         "description": "Arbeitsweisen, die du Bragnan beibringst"
       }
     },
@@ -1303,14 +1303,14 @@
       "already_requested": "Du hast diese App schon angefragt.",
       "up_to_date": "Diese App ist schon auf dem neuesten Stand.",
       "not_publishable": "Dieser Entwurf kann noch nicht veröffentlicht werden: Er braucht ein README, mindestens eine Kategorie und die passenden Bragnan-Versionen.",
-      "catalog_unreachable": "Der App-Katalog ist nicht erreichbar. Versuch es gleich noch einmal.",
-      "catalog_too_large": "Der App-Katalog hat mehr gesendet, als diese Instanz annimmt.",
-      "catalog_invalid_response": "Der App-Katalog hat eine Antwort gesendet, die diese Instanz nicht versteht.",
-      "catalog_not_found": "Der App-Katalog hat diese App oder Version nicht.",
-      "catalog_bad_signature": "Die Signatur des App-Katalogs stimmt nicht: Es wurde nichts installiert.",
+      "catalog_unreachable": "Der Katalog ist nicht erreichbar. Versuche es in einem Moment erneut.",
+      "catalog_too_large": "Der Katalog hat mehr gesendet, als diese Instanz akzeptiert.",
+      "catalog_invalid_response": "Der Katalog hat eine Antwort gesendet, die diese Instanz nicht versteht.",
+      "catalog_not_found": "Der Katalog besitzt diese App, diesen Skill oder diese Version nicht.",
+      "catalog_bad_signature": "Die Signatur des Katalogs ist nicht gültig: Es wurde nichts installiert.",
       "catalog_mismatch": "Das empfangene Paket weicht von dem ab, was der Katalog angekündigt hat: Es wurde nichts installiert.",
-      "catalog_refused": "Der App-Katalog hat sie abgelehnt.",
-      "catalog_off": "Auf dieser Instanz ist kein App-Katalog eingerichtet.",
+      "catalog_refused": "Der Katalog hat es abgelehnt.",
+      "catalog_off": "Auf dieser Instanz ist kein Katalog eingerichtet.",
       "ip_address": "Eine IP-Adresse kann hier keine Domain sein.",
       "wildcard": "Fügen Sie jeden Namen einzeln hinzu: kein Platzhalter.",
       "not_public": "Geben Sie eine vollständige Domain an, etwa meinedomain.de.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
       "not_connected": "GitHub ist nicht verbunden. Verbinde es unter Mein Bragnan, GitHub.",
       "diverged": "Der Branch wurde seit der letzten Übertragung auf GitHub geändert.",
-      "publishing_off": "Das Senden von Apps an den Katalog ist auf dieser Instanz ausgeschaltet.",
-      "publishing_admins_only": "Hier senden nur Administratoren Apps an den Katalog.",
-      "person_daily_limit": "Du hast in den letzten 24 Stunden 3 Apps an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
-      "person_pending_limit": "3 deiner Apps warten bereits auf ihre Prüfung. Sende die nächste, sobald sie geprüft sind.",
-      "instance_daily_limit": "Diese Instanz hat in den letzten 24 Stunden 10 Apps an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
-      "instance_pending_limit": "10 Apps dieser Instanz warten bereits auf ihre Prüfung. Versuche es erneut, sobald einige geprüft sind.",
+      "publishing_off": "Das Senden von Apps und Skills an den Katalog ist auf dieser Instanz deaktiviert.",
+      "publishing_admins_only": "Hier senden nur Administratoren Apps und Skills an den Katalog.",
+      "person_daily_limit": "Du hast in den letzten 24 Stunden 3 Apps oder Skills an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
+      "person_pending_limit": "3 deiner Apps oder Skills warten bereits auf eine Überprüfung. Sende den nächsten, sobald diese überprüft wurden.",
+      "instance_daily_limit": "Diese Instanz hat in den letzten 24 Stunden 10 Apps oder Skills an den Katalog gesendet, das Maximum pro Tag. Versuche es später erneut.",
+      "instance_pending_limit": "10 Apps oder Skills von dieser Instanz warten bereits auf Überprüfung. Versuche es erneut, sobald einige überprüft wurden.",
       "by_host": "Der Dienst, der dieses Bragnan hostet, kümmert sich um diese Einstellung.",
       "disk_low": "Auf der Festplatte dieses Servers ist nicht genügend freier Speicherplatz vorhanden.",
       "memory_low": "Dieser Server hat nicht genügend Arbeitsspeicher dafür.",
-      "gpu_needed": "Es wird eine Grafikkarte benötigt, die dieser Server nicht hat."
+      "gpu_needed": "Es wird eine Grafikkarte benötigt, die dieser Server nicht hat.",
+      "skill_not_yours": "Nur die Person, die diesen Skill geschrieben hat, kann ihn veröffentlichen.",
+      "skill_to_review": "Lies und gib diesen Skill zuerst frei.",
+      "skill_not_publishable": "Dieser Skill kann nicht so veröffentlicht werden: Überprüfe seinen Titel, seine Version und seine Lizenz.",
+      "skill_incompatible": "Diese Version von Bragnan kann diesen Skill nicht verwenden.",
+      "skill_blocked": "Deine Administratoren haben diesen Skill blockiert.",
+      "not_an_app": "Dieses Paket ist ein Skill, keine App. Skills werden über den Skills-Bildschirm installiert."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -4262,27 +4268,27 @@
       "limitRange": "Gib eine ganze Zahl von 0 bis 1000 ein."
     },
     "publishing": {
-      "title": "Wer Apps an den Katalog sendet",
-      "intro": "Hier geschriebene Apps können an den öffentlichen Katalog gesendet werden, wo Menschen jede prüfen, bevor jemand sie installieren kann. Beschränke das auf Leute, denen du vertraust, damit diese Instanz sie nie überflutet.",
+      "title": "Wer sendet Apps und Skills an den Katalog",
+      "intro": "Apps und Skills, die hier geschrieben werden, können an den öffentlichen Katalog gesendet werden, wo sie von Personen überprüft werden, bevor sie installiert werden können. Beschränke dies auf Personen, denen du vertraust, damit diese Instanz sie niemals überflutet.",
       "admins": {
         "label": "Administratoren",
-        "hint": "Die Voreinstellung. Mitglieder behalten ihre Apps für sich."
+        "hint": "Die Standardeinstellung. Mitglieder behalten ihre Apps und Skills für sich."
       },
       "everyone": {
         "label": "Alle auf dieser Instanz",
-        "hint": "Jedes Mitglied kann seine eigenen Apps senden."
+        "hint": "Jedes Mitglied kann seine eigenen Apps und Skills senden."
       },
       "nobody": {
         "label": "Niemand",
-        "hint": "Hier geschriebene Apps bleiben auf dieser Instanz."
+        "hint": "Apps und Skills, die hier geschrieben werden, bleiben auf dieser Instanz."
       },
-      "quotas": "In jedem Fall sendet jede Person höchstens 3 Apps am Tag, mit 3 in Prüfung, und die ganze Instanz 10 am Tag, mit 10 in Prüfung."
+      "quotas": "In jedem Fall sendet jede Person höchstens 3 Apps oder Skills pro Tag, wobei 3 auf Überprüfung warten, und die gesamte Instanz 10 pro Tag, wobei 10 warten."
     }
   },
   "skills": {
     "title": "Deine Skills",
-    "intro": "Abläufe, denen Bragnan folgt, wenn sie passen: Schritte, manchmal mit Referenzdateien und Skripten. Sie geben ihm nie mehr Berechtigungen, und Skripte laufen nur in der Sandbox, nachdem Sie jeden Lauf freigegeben haben.",
-    "empty": "Noch keine Fähigkeit. Schreiben Sie eine, importieren Sie eine SKILL.md-Datei oder einen Fähigkeitsordner (.zip), oder bitten Sie Bragnan, sich Ihre Vorgehensweise zu merken.",
+    "intro": "Abläufe, denen Bragnan folgt, wenn sie passen: Schritte, manchmal mit Referenzdateien und Skripten. Sie geben ihm nie mehr Berechtigungen, und Skripte laufen nur in der Sandbox, nachdem du jeden Lauf freigegeben hast.",
+    "empty": "Noch kein Skill. Schreib einen, importiere eine SKILL.md-Datei oder einen Skill-Ordner (.zip), oder bitte Bragnan, sich deine Vorgehensweise zu merken.",
     "new": "Neuer Skill",
     "import": "Datei importieren",
     "imported": "{name} importiert: prüfe ihn, bevor Bragnan ihn nutzen kann.",
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "Von dir geschrieben",
       "agent": "Von Bragnan vorgeschlagen",
-      "import": "Importiert"
+      "import": "Importiert",
+      "bragnan": "Wird mit Bragnan mitgeliefert",
+      "catalog": "Aus dem Katalog"
     },
     "back": "Alle Skills",
     "reviewAlertTitle": "Diesen Skill prüfen",
@@ -4336,7 +4344,7 @@
     },
     "originVersion": "Revision",
     "filesTitle": "Dateien",
-    "filesIntro": "Referenzen, die Bragnan lesen kann, und Skripte, die es in der Sandbox ohne Netzwerk ausführen kann, nachdem Sie jeden Lauf freigegeben haben. Lesen Sie die Skripte, bevor Sie die Fähigkeit freigeben.",
+    "filesIntro": "Referenzen, die Bragnan lesen kann, und Skripte, die es in der Sandbox ohne Netzwerk ausführen kann, nachdem du jeden Lauf freigegeben hast. Lies die Skripte, bevor du den Skill freigibst.",
     "fileKind": {
       "reference": "Referenz",
       "script": "Skript"
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Dein Assistent hat diesen Skill geschrieben.",
-      "import": "Er stammt aus einer Datei, die du importiert hast."
+      "import": "Er stammt aus einer Datei, die du importiert hast.",
+      "bragnan": "Bragnan hat diesen Skill mitgebracht und hält ihn auf dem neuesten Stand.",
+      "catalog": "Jemand hat ihn im Katalog veröffentlicht und du hast ihn installiert."
     },
     "fileKindInfo": {
       "reference": "Ein Text, den Bragnan liest, wenn es diesem Skill folgt.",
       "script": "Ein Programm, das Bragnan in der Sandbox ausführen kann, nachdem du jeden Lauf freigibst."
     },
-    "needs": "Gib einen Namen an, sage, wann er passt, und schreibe die Schritte."
+    "needs": "Gib einen Namen an, sage, wann er passt, und schreibe die Schritte.",
+    "views": {
+      "label": "Welche Skills anzeigen",
+      "mine": "Meine Skills",
+      "catalog": "Katalog"
+    },
+    "search": "Deine Skills durchsuchen",
+    "noMatch": "Kein Skill entspricht dieser Suche.",
+    "shippedTitle": "Skills, die mit Bragnan mitgeliefert werden",
+    "shippedIntro": "Einsatzbereit: Bragnan verwendet den Skill, der zu deiner Anfrage passt. Sie bleiben von selbst auf dem neuesten Stand, solange du sie nicht änderst. Die Schritte der Skills sind auf Englisch geschrieben, und Bragnan antwortet in deiner Sprache.",
+    "shippedEmpty": "Du hast alle entfernt. Du kannst jeden unten wieder hinzufügen.",
+    "removedTitle": "Von dir entfernte Skills",
+    "removedIntro": "Sie werden mit Bragnan mitgeliefert und bleiben fern, bis du sie wieder hinzufügst.",
+    "putBack": "Wieder hinzufügen",
+    "isBack": "{name} ist wieder unter deinen Skills.",
+    "reviewAlertCatalog": "Es stammt aus dem Katalog: Jemand anderes hat es geschrieben. Lies die Schritte und Dateien, bevor du es freigibst.",
+    "shippedState": {
+      "edited": "Von dir geändert",
+      "editedInfo": "Du hast diesen Skill geändert, daher lassen Updates von Bragnan ihn unverändert.",
+      "update": "Neuere Version",
+      "updateInfo": "Du hast diesen Skill geändert, und Bragnan hat jetzt eine neuere Version. Öffne sie, um zu wählen.",
+      "retired": "Nicht mehr aktualisiert",
+      "retiredInfo": "Bragnan bringt diesen Skill nicht mehr mit. Deiner funktioniert weiterhin.",
+      "intactBody": "Es wird mit Bragnan mitgeliefert und folgt dessen Updates. Sobald du es änderst, gehört es dir: Updates lassen es unverändert.",
+      "editedBody": "Du hast diesen Skill geändert, der mit Bragnan kam, daher lassen Updates ihn unverändert.",
+      "updateBody": "Bragnan hat eine neuere Version dieses Skills. Du hast deinen geändert, daher wurde er so belassen, wie er ist.",
+      "retiredBody": "Bragnan bringt diesen Skill nicht mehr mit. Deiner funktioniert weiterhin, und du kannst ihn ändern oder löschen.",
+      "original": "Original wiederherstellen",
+      "useNew": "Neue Version verwenden",
+      "confirm": "Deine Änderungen an diesem Skill gehen verloren. Fortfahren?"
+    },
+    "catalog": {
+      "intro": "Skills, die andere Personen geschrieben und geteilt haben. Die Prüfer des Katalogs lesen jeden, bevor er hier erscheint.",
+      "search": "Skills im Katalog durchsuchen",
+      "listLabel": "Skills des Katalogs",
+      "notConfigured": "Auf dieser Instanz ist kein Katalog eingerichtet.",
+      "down": "Der Katalog ist nicht erreichbar",
+      "downBody": "Deine eigenen Skills funktionieren weiterhin. Versuche es in einem Moment erneut.",
+      "empty": "Niemand hat bisher einen Skill geteilt. Öffne einen deiner Skills, um ihn zu teilen.",
+      "emptySearch": "Kein Skill im Katalog entspricht dieser Suche.",
+      "pageTitle": "Skill",
+      "gone": "Dieser Skill ist nicht mehr im Katalog.",
+      "install": "Installieren",
+      "update": "Aktualisieren",
+      "open": "Meine anzeigen",
+      "installedInfo": "Du hast ihn installiert: Er befindet sich unter deinen Skills.",
+      "updateInfo": "Eine neuere Version ist verfügbar. Nach der Installation wartet sie auf deine Freigabe, bevor Bragnan sie verwendet.",
+      "incompatibleInfo": "Diese Version von Bragnan kann ihn nicht verwenden. Ein Update von Bragnan wird ihn verfügbar machen.",
+      "toReview": "{name} ist hier: Lies ihn und gib ihn frei, bevor Bragnan ihn verwenden kann.",
+      "reviewNote": "Ein Skill gibt Bragnan keine neue Berechtigung. Nach der Installation wartet er, bis du ihn gelesen und freigegeben hast.",
+      "steps": "Was er tut"
+    },
+    "publish": {
+      "title": "Mit allen teilen",
+      "intro": "Sendet diesen Skill an den öffentlichen Katalog, wo Personen ihn finden und installieren können, sobald die Prüfer ihn gelesen haben.",
+      "button": "Veröffentlichen…",
+      "noCatalog": "Auf dieser Instanz ist kein Katalog eingerichtet.",
+      "notAllowed": "Deine Administratoren entscheiden, wer Skills an den Katalog sendet, und für dich ist dies nicht geöffnet.",
+      "reviewFirst": "Lies und gib diesen Skill zuerst frei.",
+      "waiting": "Die von dir gesendete Version wartet noch auf ihre Prüfung.",
+      "sentLabel": "An den Katalog gesendete Versionen",
+      "state": {
+        "pending": "In Prüfung",
+        "accepted": "Veröffentlicht",
+        "refused": "Nicht akzeptiert"
+      },
+      "stateInfo": {
+        "pending": "Die Prüfer des Katalogs haben noch nicht geantwortet. Du wirst über ihre Entscheidung benachrichtigt.",
+        "accepted": "Die Prüfer des Katalogs haben ihn akzeptiert: Jeder kann ihn finden und installieren.",
+        "refused": "Die Prüfer des Katalogs haben diese Version nicht akzeptiert. Öffne den Skill, um zu lesen, warum."
+      },
+      "formTitle": "{name} veröffentlichen",
+      "formIntro": "Jeder kann seine Beschreibung, seine Schritte und seine Dateien lesen. Er wird mit einem eigenen Schlüssel signiert, sodass niemand anderes unter seinem Namen veröffentlichen kann.",
+      "fields": {
+        "title": "Titel",
+        "titleHint": "Der Name, den die Leute lesen.",
+        "categories": "Kategorien",
+        "categoriesHint": "Ein bis drei.",
+        "categoriesPick": "Kategorien auswählen",
+        "author": "Autor",
+        "authorHint": "Wird allen angezeigt. Es muss nicht dein echter Name sein.",
+        "version": "Version",
+        "versionHint": "Drei Zahlen, z. B. 1.0.0.",
+        "license": "Lizenz",
+        "licenseHint": "Was andere damit machen dürfen.",
+        "notes": "Notizen für die Prüfer",
+        "notesHint": "Optional: wofür es ist, wie du es verwendest."
+      },
+      "licenses": {
+        "by": "Jeder darf es nutzen und ändern, wenn er dich nennt.",
+        "zero": "Jeder darf alles damit machen, ohne dich zu nennen.",
+        "mit": "Für Skills mit Skripten: kurz und freizügig, dein Name bleibt erhalten.",
+        "apache": "Für Skills mit Skripten: freizügig, mit einer Patentklausel."
+      },
+      "read": "Ich habe den gesamten Skill gelesen: Er enthält nichts Geheimes und nichts Privates, und ich möchte ihn veröffentlichen.",
+      "needsFields": "Gib ihm einen Titel, einen Autor, eine Version und mindestens eine Kategorie.",
+      "needsRead": "Aktiviere das obige Kästchen, um zu bestätigen, dass du ihn zuerst gelesen hast.",
+      "send": "An die Prüfer senden",
+      "sent": "{name} wurde an die Prüfer des Katalogs gesendet."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Einen Termin buchen",
+        "description": "Bucht online für dich: einen Arzt, einen Friseur, eine Werkstatt, ein Büro."
+      },
+      "automation-builder": {
+        "title": "Eine Automatisierung erstellen",
+        "description": "Verwandelt etwas, das du immer wieder tust, in eine Automatisierung, die von selbst läuft."
+      },
+      "birthday-keeper": {
+        "title": "Geburtstage merken",
+        "description": "Behält die Geburtstage der wichtigen Menschen im Auge und warnt dich früh genug, um zu handeln."
+      },
+      "budget-review": {
+        "title": "Mein Budget überprüfen",
+        "description": "Schaut, wohin dein Geld geflossen ist, und erstellt ein Budget, das du einhalten kannst."
+      },
+      "bug-report": {
+        "title": "Einen Fehler melden",
+        "description": "Verwandelt ein vages Problem in einen Bericht, mit dem jemand etwas anfangen kann."
+      },
+      "chart-maker": {
+        "title": "Ein Diagramm erstellen",
+        "description": "Zeichnet ein klares Diagramm aus deinen Zahlen, in der Form, die zur Botschaft passt."
+      },
+      "clear-writing": {
+        "title": "Einen Text klar machen",
+        "description": "Schreibt einen Text so um, dass er beim ersten Lesen verstanden wird."
+      },
+      "code-review": {
+        "title": "Code überprüfen",
+        "description": "Liest einen Pull-Request oder ein Code-Stück: was falsch ist, wo und wie es zu beheben ist."
+      },
+      "compare-products": {
+        "title": "Produkte vergleichen",
+        "description": "Vergleicht Produkte oder Dienstleistungen für deinen Verwendungszweck und empfiehlt eines."
+      },
+      "contract-review": {
+        "title": "Einen Vertrag lesen",
+        "description": "Liest einen Vertrag oder allgemeine Geschäftsbedingungen und erklärt, wozu du dich verpflichtest."
+      },
+      "convert-data": {
+        "title": "Daten konvertieren",
+        "description": "Konvertiert oder bereinigt Daten: CSV, JSON, Daten, Einheiten, Listen."
+      },
+      "day-planner": {
+        "title": "Meinen Tag planen",
+        "description": "Passt deine Aufgaben in die freie Zeit deines Tages ein."
+      },
+      "decision-helper": {
+        "title": "Hilf mir zu entscheiden",
+        "description": "Hilft dir, zwischen Optionen zu wählen, mit den Kriterien, die dir wichtig sind."
+      },
+      "difficult-message": {
+        "title": "Eine schwer zu sendende Nachricht",
+        "description": "Hilft dir, das zu schreiben, was schwer zu sagen ist: eine Ablehnung, eine Beschwerde, eine Entschuldigung, schlechte Nachrichten."
+      },
+      "document-expiry": {
+        "title": "Dokumente, die bald ablaufen",
+        "description": "Behält den Überblick über Dokumente und Verträge, die enden, und warnt dich rechtzeitig."
+      },
+      "document-summary": {
+        "title": "Ein Dokument zusammenfassen",
+        "description": "Fasst ein langes Dokument zusammen und beantwortet deine Fragen, mit der Stelle jedes Punktes."
+      },
+      "email-reply": {
+        "title": "Auf eine E-Mail antworten",
+        "description": "Schreibt die Antwort in deinem eigenen Ton und hinterlässt sie in deinen Entwürfen."
+      },
+      "event-planner": {
+        "title": "Eine Party planen",
+        "description": "Organisiert einen Geburtstag, ein Abendessen, eine Party oder eine kleine Zusammenkunft."
+      },
+      "expense-report": {
+        "title": "Spesenabrechnung",
+        "description": "Sammelt die Ausgaben einer Reise oder eines Monats in einer Tabelle, die versandbereit ist."
+      },
+      "explain-code": {
+        "title": "Code erklären",
+        "description": "Erklärt ein Programm oder eine Fehlermeldung, vom Ganzen bis ins Detail."
+      },
+      "explain-simply": {
+        "title": "Einfach erklären",
+        "description": "Erklärt ein schwieriges Thema auf deinem Niveau, Schritt für Schritt."
+      },
+      "fact-check": {
+        "title": "Fakten prüfen",
+        "description": "Überprüft eine Behauptung, eine Zahl oder ein Zitat, bevor du es wiederholst."
+      },
+      "find-a-time": {
+        "title": "Termin finden",
+        "description": "Findet Zeitfenster für einen Termin und schreibt die Nachricht, die sie vorschlägt."
+      },
+      "follow-up-tracker": {
+        "title": "Unbeantwortete E-Mails",
+        "description": "Findet die von dir gesendeten E-Mails, die niemand beantwortet hat, und bereitet höfliche Erinnerungen vor."
+      },
+      "form-filler": {
+        "title": "Formular ausfüllen",
+        "description": "Füllt ein Online-Formular mit deinen Daten aus und stoppt vor dem Absenden."
+      },
+      "formal-letter": {
+        "title": "Offizieller Brief",
+        "description": "Schreibt einen Brief zum Kündigen, Reklamieren, Beantragen oder Anfechten."
+      },
+      "gift-ideas": {
+        "title": "Geschenkideen",
+        "description": "Findet Ideen für eine Person, basierend auf dem, was du über sie weißt."
+      },
+      "habit-plan": {
+        "title": "Gewohnheit beginnen oder beenden",
+        "description": "Erstellt einen Plan, der klein genug ist, um eine Gewohnheit zu beginnen oder zu beenden."
+      },
+      "inbox-triage": {
+        "title": "Posteingang sortieren",
+        "description": "Sortiert aktuelle E-Mails danach, was eine Antwort, eine Aktion benötigt oder warten kann."
+      },
+      "interview-prep": {
+        "title": "Vorstellungsgespräch vorbereiten",
+        "description": "Trainiert dich mit wahrscheinlichen Fragen und ehrlichem Feedback."
+      },
+      "job-application": {
+        "title": "Bewerbung",
+        "description": "Passt deinen Lebenslauf an und schreibt ein Anschreiben für eine Stellenausschreibung."
+      },
+      "meal-planner": {
+        "title": "Mahlzeiten planen",
+        "description": "Plant die Mahlzeiten deiner Woche und die dazugehörige Einkaufsliste."
+      },
+      "meeting-notes": {
+        "title": "Besprechungsnotizen",
+        "description": "Verwandelt rohe Notizen oder ein Transkript in Entscheidungen, Aktionen und eine kurze Zusammenfassung."
+      },
+      "meeting-prep": {
+        "title": "Besprechung vorbereiten",
+        "description": "Sagt dir, wen du triffst und warum, was zuvor gesagt wurde und was du fragen solltest."
+      },
+      "memory-tidy": {
+        "title": "Gedächtnis aufräumen",
+        "description": "Geht mit dir durch, woran sich Bragnan erinnert, und korrigiert es."
+      },
+      "morning-brief": {
+        "title": "Mein Morgenbriefing",
+        "description": "Sagt dir, wie dein Tag aussieht: Termine, fällige Aufgaben und wichtige E-Mails."
+      },
+      "moving-home": {
+        "title": "Umzug",
+        "description": "Plant deinen Umzug: was wann zu tun ist, wen du informieren musst, was du nicht vergessen solltest."
+      },
+      "newsletter-cleanup": {
+        "title": "Newsletter aufräumen",
+        "description": "Listet die Newsletter auf, die du erhältst, und meldet dich von denen ab, die du auswählst."
+      },
+      "out-of-office": {
+        "title": "Abwesenheitsnachricht",
+        "description": "Schreibt deine Abwesenheitsnachricht und die Liste der Dinge, die vor deiner Abreise zu erledigen sind."
+      },
+      "packing-list": {
+        "title": "Koffer packen",
+        "description": "Erstellt eine Liste, die zum Ort, zur Jahreszeit und zur Art der Reise passt."
+      },
+      "picture-maker": {
+        "title": "Bild erstellen",
+        "description": "Erstellt ein Bild, das dem entspricht, was du im Kopf hast."
+      },
+      "price-watch": {
+        "title": "Preis beobachten",
+        "description": "Beobachtet einen Preis oder Lagerbestand und sagt dir, wann es sich lohnt."
+      },
+      "project-plan": {
+        "title": "Projekt planen",
+        "description": "Verwandelt eine Idee in ein Projekt mit Schritten, Terminen und der ersten zu erledigenden Aufgabe."
+      },
+      "proofread": {
+        "title": "Text korrekturlesen",
+        "description": "Korrigiert einen Text, ohne seinen Stil zu verändern, und erklärt, was wichtig ist."
+      },
+      "read-aloud": {
+        "title": "Text anhören",
+        "description": "Bereitet einen Text zum Anhören vor und erstellt die Audiodatei."
+      },
+      "release-notes": {
+        "title": "Versionshinweise",
+        "description": "Schreibt aus einer Liste von Änderungen Notizen, die Benutzer verstehen."
+      },
+      "shopping-list": {
+        "title": "Einkaufsliste",
+        "description": "Führt eine Liste, geordnet und ohne Duplikate."
+      },
+      "skill-writer": {
+        "title": "Skill schreiben",
+        "description": "Schreibt einen neuen Skill aus etwas, das du gut kannst oder oft erklärst."
+      },
+      "social-post": {
+        "title": "Beitrag für ein soziales Netzwerk",
+        "description": "Schreibt einen Beitrag aus einer Idee, einem Link oder einer Ankündigung."
+      },
+      "spreadsheet-analysis": {
+        "title": "Eine Tabelle analysieren",
+        "description": "Bereinigt eine Tabelle, beantwortet deine Frage damit und zeigt das Ergebnis."
+      },
+      "study-coach": {
+        "title": "Eine Lektion lernen",
+        "description": "Hilft dir, nachhaltig zu lernen: Fragen, verteiltes Wiederholen, Schwachstellen."
+      },
+      "subscription-audit": {
+        "title": "Abonnements sortieren",
+        "description": "Findet, was du monatlich oder jährlich bezahlst, und was du kündigen könntest."
+      },
+      "topic-watch": {
+        "title": "Ein Thema verfolgen",
+        "description": "Verfolgt ein Thema über die Zeit und teilt dir nur Neues mit."
+      },
+      "translate-text": {
+        "title": "Einen Text übersetzen",
+        "description": "Übersetzt einen Text, sodass er sich liest, als wäre er in der anderen Sprache geschrieben."
+      },
+      "trip-planner": {
+        "title": "Eine Reise planen",
+        "description": "Plant deine Reise Tag für Tag, mit Zeiten, Buchungen und was vor der Abreise zu prüfen ist."
+      },
+      "troubleshoot": {
+        "title": "Ein Gerät reparieren",
+        "description": "Findet Schritt für Schritt, warum ein Gerät oder Programm nicht mehr funktioniert."
+      },
+      "web-research": {
+        "title": "Im Internet recherchieren",
+        "description": "Beantwortet eine Frage aus mehreren Quellen und zeigt, woher jede Information stammt."
+      },
+      "weekly-review": {
+        "title": "Mein wöchentlicher Rückblick",
+        "description": "Schließt deine Woche mit dir ab und bereitet die nächste vor, in etwa zehn Minuten."
+      },
+      "workout-plan": {
+        "title": "Trainingsplan",
+        "description": "Erstellt einen Plan, der zu deinem Niveau, deiner Ausrüstung und deiner Woche passt."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -4952,7 +5299,7 @@
   },
   "agentImports": {
     "title": "Aus einem anderen Assistenten importieren",
-    "intro": "Übernimm deine Anweisungen, dein Gedächtnis, deine Fähigkeiten, Unterhaltungen und Schlüssel aus OpenClaw, Hermes Agent, Claude Code oder ChatGPT. Du siehst alles, bevor etwas importiert wird.",
+    "intro": "Übernimm deine Anweisungen, dein Gedächtnis, deine Skills, Unterhaltungen und Schlüssel aus OpenClaw, Hermes Agent, Claude Code oder ChatGPT. Du siehst alles, bevor etwas importiert wird.",
     "sources": "Lade ein zip oder tar.gz des Ordners des Assistenten hoch (~/.openclaw, ~/.hermes oder ~/.claude) oder den Datenexport, den ChatGPT dir schickt. Das Archiv wird nach dem Import gelöscht.",
     "choose": "Archiv wählen",
     "uploading": "Archiv wird hochgeladen",
@@ -5002,8 +5349,8 @@
       "intro": "Noch wird nichts importiert. Prüfe, was wohin kommt, hake die Geheimnisse an, die du behalten willst, und importiere dann.",
       "instructions": "Anweisungen, gelesen als die Art, wie du arbeiten willst",
       "memory": "Gedächtnis",
-      "skills": "Fähigkeiten, warten auf deine Prüfung",
-      "skillError": "Keine gültige Fähigkeit, ihre Dateien kommen in Dateien",
+      "skills": "Skills, warten auf deine Prüfung",
+      "skillError": "Kein gültiger Skill, seine Dateien kommen in Dateien",
       "conversations": "Unterhaltungen, nur lesbar",
       "secrets": "Geheimnisse",
       "secretsIntro": "Nur die angehakten Geheimnisse werden importiert, in deinen Tresor. Ihre Werte bleiben verborgen.",
@@ -5024,11 +5371,11 @@
       "failed": "Der Import wurde vor dem Ende abgebrochen. Lade das Archiv erneut hoch, um es noch einmal zu versuchen.",
       "instructions": "{count, plural, one {# Anweisungsdatei} other {# Anweisungsdateien}} in deinen Gedächtnisdokumenten",
       "memory": "{count, plural, one {# Gedächtnisdatei} other {# Gedächtnisdateien}} in deinen Gedächtnisdokumenten",
-      "skills": "{count, plural, one {# Fähigkeit wartet} other {# Fähigkeiten warten}} auf deine Prüfung",
+      "skills": "{count, plural, one {# Skill wartet} other {# Skills warten}} auf deine Prüfung",
       "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}} ({messages, plural, one {# Nachricht} other {# Nachrichten}})",
       "files": "{count, plural, one {# Datei} other {# Dateien}} nach Dateien, Imports, {platform} kopiert",
       "duplicates": "{count, plural, one {# war schon vorhanden} other {# waren schon vorhanden}}",
-      "skillErrors": "Nicht importierte Fähigkeiten",
+      "skillErrors": "Nicht importierte Skills",
       "documents": "{count, plural, one {# weiteres Dokument} other {# weitere Dokumente}}, die Bragnan zitieren kann"
     },
     "outcomes": {
@@ -5852,7 +6199,7 @@
       "registry_unpublished": "Hat die Veröffentlichung einer App im Verzeichnis zurückgezogen",
       "registry_withdrawn": "Hat eine App aus dem Verzeichnis zurückgezogen",
       "session_revoke": "Hat ein Gerät abgemeldet",
-      "skill_approved": "Hat eine Fähigkeit freigegeben",
+      "skill_approved": "Hat einen Skill freigegeben",
       "storage_activate": "Hat einen Speicherort aktiviert",
       "storage_create": "Hat einen Speicherort hinzugefügt",
       "storage_delete": "Hat einen Speicherort entfernt",
@@ -5908,7 +6255,7 @@
       "purchase_rule": "die Käufe",
       "registry": "das App-Verzeichnis",
       "session": "die Geräte",
-      "skill": "die Fähigkeiten",
+      "skill": "die Skills",
       "storage": "den Speicher",
       "task": "die Aufgaben",
       "vault": "den Tresor",
@@ -6513,7 +6860,10 @@
       "use_skill": "Einen Skill verwenden",
       "create_image": "Bilder erstellen oder ändern",
       "create_video": "Ein Video erstellen",
-      "create_audio": "Musik, Geräusche oder Vorgelesenes erstellen"
+      "create_audio": "Musik, Geräusche oder Vorgelesenes erstellen",
+      "skill_catalog_search": "Skillkatalog durchsuchen",
+      "skill_catalog_install": "Einen Skill aus dem Katalog installieren",
+      "skill_publish": "Einen Skill im Katalog veröffentlichen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -6583,19 +6933,22 @@
       "remember": "Merkt sich eine Tatsache, Vorliebe oder Entscheidung über dich oder Menschen, die du kennst.",
       "run_code": "Führt ein kurzes Programm zum Rechnen oder Umwandeln aus, isoliert und offline.",
       "run_code_online": "Führt ein kurzes Programm aus, das die vom Administrator erlaubten Websites erreicht.",
-      "run_skill_script": "Führt ein Programm einer Fähigkeit aus, isoliert und offline.",
+      "run_skill_script": "Führt ein Programm eines Skills aus, isoliert und offline.",
       "save_person": "Legt die Karte einer Person an oder aktualisiert sie: Beziehung, Geburtstag, Notizen.",
-      "save_skill": "Hält eine Vorgehensweise als Fähigkeit fest, die du prüfst.",
+      "save_skill": "Hält eine Vorgehensweise als Skill fest, den du prüfst.",
       "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, ohne jemanden zu benachrichtigen.",
       "update_automation_script": "Schreibt eine neue Version des Programms, die du erneut freigibst.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf und hakt sie nach und nach ab.",
       "update_task": "Ändert eine Aufgabe: Titel, Notizen, Datum, Priorität, oder erledigt sie.",
-      "use_skill": "Liest eine deiner Fähigkeiten, bevor sie angewendet wird.",
+      "use_skill": "Liest einen deiner Skills, bevor er angewendet wird.",
       "create_image": "Erstellt Bilder nach deinen Worten oder ändert deine Bilder.",
       "create_video": "Erstellt ein kurzes Video nach deinen Worten oder aus einem Bild.",
-      "create_audio": "Erstellt Musik, ein Geräusch oder einen vorgelesenen Text."
+      "create_audio": "Erstellt Musik, ein Geräusch oder einen vorgelesenen Text.",
+      "skill_catalog_search": "Sucht nach Skills, die andere geteilt haben.",
+      "skill_catalog_install": "Bringt einen Skill aus dem Katalog zu deinen, wo er auf deine Zustimmung wartet.",
+      "skill_publish": "Sendet einen deiner Skills in den öffentlichen Katalog."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu 30 Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -6665,19 +7018,22 @@
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
       "run_code": "Führt ein kurzes Programm aus (Python, Node.js oder Bash), um zu rechnen, umzuwandeln oder Daten auszuwerten. Es ist isoliert: kein Internet, kein Zugriff auf deine Dateien außer den übergebenen, und danach bleibt nichts erhalten.",
       "run_code_online": "Führt ein kurzes Programm aus, das auch ins Internet kann, aber nur zu den Websites, die die Administration erlaubt. Vom Rest ist es isoliert, und das Ergebnis nennt jede Website, die es erreichen wollte.",
-      "run_skill_script": "Führt ein Programm aus, das zu einer deiner Fähigkeiten gehört, isoliert und ohne Internet, nur mit den übergebenen Dateien. Du genehmigst jede Ausführung.",
+      "run_skill_script": "Führt ein Programm aus, das zu einem deiner Skills gehört, isoliert und ohne Internet, nur mit den übergebenen Dateien. Du genehmigst jede Ausführung.",
       "save_person": "Legt die Karte einer Person an, die du kennst, oder aktualisiert sie: Beziehung, Spitzname, Geburtstag, Notizen. Was du selbst bestätigt hast, wird nie überschrieben.",
-      "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, um ihr beim nächsten Mal zu folgen. Die Fähigkeit wartet unter Fähigkeiten und wird erst verwendet, wenn du sie geprüft hast.",
+      "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, um ihr beim nächsten Mal zu folgen. Der Skill wartet unter Skills und wird erst verwendet, wenn du ihn geprüft hast.",
       "search_conversations": "Findet ein Wort oder einen Satz in deinen früheren Nachrichten, mit Datum, die neuesten zuerst.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",
       "update_task": "Ändert eine deiner Aufgaben: Titel, Notizen, Status, Priorität, Datum, Fortschritt oder Liste. Eine Aufgabe, die auf andere wartet, kann nicht vor ihnen erledigt werden.",
-      "use_skill": "Liest eine deiner genehmigten Fähigkeiten samt ihren Referenzdateien, bevor es ihr folgt. Ihre Programme laufen getrennt, mit deiner Genehmigung.",
+      "use_skill": "Liest einen deiner freigegebenen Skills samt seinen Referenzdateien, bevor es ihm folgt. Seine Programme laufen getrennt, mit deiner Genehmigung.",
       "create_image": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein bis vier Bilder erstellen oder Bilder aus deinen Dateien ändern. Deine Worte und die gewählten Bilder gehen an diesen Dienst, der sie berechnet. Die Bilder werden in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird, was gesendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft.",
       "create_video": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein Video von einigen Sekunden erstellen, was einige Minuten dauert. Deine Worte und das Startbild, falls du eines gewählt hast, gehen an diesen Dienst, der es berechnet: Ein Video kostet mehr als ein Bild. Es wird in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird, was gesendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft.",
-      "create_audio": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein Musikstück, ein Geräusch oder einen vorgelesenen Text erstellen. Deine Worte gehen an diesen Dienst, der es berechnet. Die Datei wird in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft."
+      "create_audio": "Lässt einen Dienst, den du oder dein Administrator verbunden hat, ein Musikstück, ein Geräusch oder einen vorgelesenen Text erstellen. Deine Worte gehen an diesen Dienst, der es berechnet. Die Datei wird in deinen Dateien gespeichert und mit der Antwort gezeigt. Bevor du gefragt wirst, siehst du, welcher Dienst und welches Modell verwendet wird und den Preis, wenn er bekannt ist. Deine Ausgabenlimits werden zuerst geprüft.",
+      "skill_catalog_search": "Durchsucht den öffentlichen Skillkatalog nach Wörtern und Kategorien und liest deren Namen und Beschreibungen. Deine Suchbegriffe werden an den Katalog gesendet; es wird nichts installiert.",
+      "skill_catalog_install": "Lädt einen Skill aus dem Katalog herunter, prüft seine Signatur und fügt ihn deinen Skills hinzu oder aktualisiert den vorhandenen. Er wartet dort: Bragnan verwendet ihn erst, nachdem du ihn gelesen und freigegeben hast, und seine Skripte laufen nur in der Sandbox.",
+      "skill_publish": "Sendet einen deiner eigenen Skills mit seinen Schritten und Dateien an den Katalog, wo jeder ihn lesen kann, sobald er akzeptiert wurde. Bragnan fragt dich immer zuerst. Es lehnt einen Skill ab, der wie ein Geheimnis aussieht, und einen, den jemand anderes geschrieben hat."
     }
   },
   "notFound": {

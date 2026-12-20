@@ -1303,14 +1303,14 @@
       "already_requested": "Olet jo pyytänyt tätä sovellusta.",
       "up_to_date": "Tämä sovellus on jo ajan tasalla.",
       "not_publishable": "Tätä luonnosta ei voi vielä julkaista: se tarvitsee README-tiedoston, vähintään yhden luokan ja Bragnan-versiot, joihin se sopii.",
-      "catalog_unreachable": "Sovellusluetteloon ei saada yhteyttä. Yritä uudelleen hetken kuluttua.",
-      "catalog_too_large": "Sovellusluettelo lähetti enemmän kuin tämä instanssi hyväksyy.",
-      "catalog_invalid_response": "Sovellusluettelo lähetti vastauksen, jota tämä instanssi ei ymmärrä.",
-      "catalog_not_found": "Sovellusluettelossa ei ole tätä sovellusta tai versiota.",
-      "catalog_bad_signature": "Sovellusluettelon allekirjoitus ei täsmää: mitään ei asennettu.",
+      "catalog_unreachable": "Luetteloon ei saada yhteyttä. Yritä uudelleen hetken kuluttua.",
+      "catalog_too_large": "Luettelo lähetti enemmän kuin tämä instanssi hyväksyy.",
+      "catalog_invalid_response": "Luettelo lähetti vastauksen, jota tämä instanssi ei ymmärrä.",
+      "catalog_not_found": "Luettelossa ei ole tätä sovellusta, taitoa tai versiota.",
+      "catalog_bad_signature": "Luettelon allekirjoitus ei täsmää: mitään ei asennettu.",
       "catalog_mismatch": "Vastaanotettu paketti eroaa siitä, mitä luettelo ilmoitti: mitään ei asennettu.",
-      "catalog_refused": "Sovellusluettelo hylkäsi sen.",
-      "catalog_off": "Tähän instanssiin ei ole määritetty sovelluskatalogia.",
+      "catalog_refused": "Luettelo hylkäsi sen.",
+      "catalog_off": "Tässä instanssissa ei ole määritetty luetteloa.",
       "ip_address": "IP-osoite ei voi olla verkkotunnus tässä.",
       "wildcard": "Lisää jokainen nimi erikseen: ei jokerimerkkiä.",
       "not_public": "Anna täydellinen verkkotunnus, esimerkiksi mydomain.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "Tarjoaja ei vastannut. Tarkista osoite tai yritä hetken kuluttua uudelleen.",
       "not_connected": "GitHubia ei ole yhdistetty. Yhdistä se kohdassa Oma Bragnan, GitHub.",
       "diverged": "Haara on muuttunut GitHubissa viimeisen työnnytyksen jälkeen.",
-      "publishing_off": "Sovellusten lähettäminen katalogiin on poistettu käytöstä tässä instanssissa.",
-      "publishing_admins_only": "Vain ylläpitäjät lähettävät sovelluksia katalogiin täällä.",
-      "person_daily_limit": "Lähetit 3 sovellusta katalogiin viimeisen 24 tunnin aikana, mikä on päivän maksimi. Yritä myöhemmin uudelleen.",
-      "person_pending_limit": "3 sovellustasi odottaa jo tarkistusta. Lähetä seuraava, kun ne on tarkistettu.",
-      "instance_daily_limit": "Tämä instanssi lähetti 10 sovellusta katalogiin viimeisen 24 tunnin aikana, mikä on päivän maksimi. Yritä myöhemmin uudelleen.",
-      "instance_pending_limit": "10 tämän instanssin sovellusta odottaa jo tarkistusta. Yritä uudelleen, kun osa on tarkistettu.",
+      "publishing_off": "Sovellusten ja taitojen lähettäminen luetteloon on poistettu käytöstä tässä instanssissa.",
+      "publishing_admins_only": "Vain ylläpitäjät lähettävät sovelluksia ja taitoja luetteloon täällä.",
+      "person_daily_limit": "Lähetit 3 sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
+      "person_pending_limit": "3 sovellustasi tai taitoasi odottaa jo arviointia. Lähetä seuraava, kun ne on arvioitu.",
+      "instance_daily_limit": "Tämä instanssi lähetti 10 sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
+      "instance_pending_limit": "10 sovellusta tai taitoa tästä instanssista odottaa jo arviointia. Yritä uudelleen, kun osa on arvioitu.",
       "by_host": "Tätä Bragnania isännöivä palvelu hoitaa tämän asetuksen.",
       "disk_low": "Tämän palvelimen levyllä ei ole tarpeeksi vapaata tilaa.",
       "memory_low": "Tällä palvelimella ei ole tarpeeksi muistia sille.",
-      "gpu_needed": "Se tarvitsee näytönohjaimen, jota tällä palvelimella ei ole."
+      "gpu_needed": "Se tarvitsee näytönohjaimen, jota tällä palvelimella ei ole.",
+      "skill_not_yours": "Vain tämän taidon kirjoittaja voi julkaista sen.",
+      "skill_to_review": "Lue ja hyväksy tämä taito ensin.",
+      "skill_not_publishable": "Tätä taitoa ei voi julkaista sellaisenaan: tarkista sen otsikko, versio ja lisenssi.",
+      "skill_incompatible": "Tämä Bragnanin versio ei voi käyttää tätä taitoa.",
+      "skill_blocked": "Ylläpitäjäsi ovat estäneet tämän taidon.",
+      "not_an_app": "Tämä paketti on taito, ei sovellus. Taidot asennetaan Taitoja-näytöltä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -4262,21 +4268,21 @@
       "limitRange": "Syötä kokonaisluku väliltä 0–1000."
     },
     "publishing": {
-      "title": "Kuka lähettää sovelluksia luetteloon",
-      "intro": "Täällä kirjoitetut sovellukset voidaan lähettää julkiseen luetteloon, jossa ihmiset tarkistavat jokaisen ennen kuin kukaan voi asentaa sen. Pidä se niille, joihin luotat, jotta tämä instanssi ei koskaan tulvi heitä.",
+      "title": "Kuka lähettää sovelluksia ja taitoja luetteloon",
+      "intro": "Täällä kirjoitetut sovellukset ja taidot voidaan lähettää julkiseen luetteloon, jossa ihmiset arvioivat jokaisen ennen kuin kukaan voi asentaa sen. Pidä se niille, joihin luotat, jotta tämä instanssi ei koskaan tulvi heitä.",
       "admins": {
         "label": "Ylläpitäjät",
-        "hint": "Oletus. Jäsenet pitävät sovelluksensa itsellään."
+        "hint": "Oletus. Jäsenet pitävät sovelluksensa ja taitonsa itsellään."
       },
       "everyone": {
         "label": "Kaikki tällä instanssilla",
-        "hint": "Jokainen jäsen voi lähettää omia sovelluksiaan."
+        "hint": "Jokainen jäsen voi lähettää omat sovelluksensa ja taitonsa."
       },
       "nobody": {
         "label": "Ei kukaan",
-        "hint": "Täällä kirjoitetut sovellukset pysyvät tällä instanssilla."
+        "hint": "Täällä kirjoitetut sovellukset ja taidot pysyvät tässä instanssissa."
       },
-      "quotas": "Joka tapauksessa jokainen henkilö lähettää enintään 3 sovellusta päivässä, 3 odottaa tarkistusta, ja koko instanssi 10 päivässä, 10 odottaa."
+      "quotas": "Joka tapauksessa kukin henkilö lähettää enintään 3 sovellusta tai taitoa päivässä, 3 odottaa arviointia, ja koko instanssi 10 päivässä, 10 odottaa."
     }
   },
   "skills": {
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "Sinun kirjoittamasi",
       "agent": "Bragnanin ehdottama",
-      "import": "Tuotu"
+      "import": "Tuotu",
+      "bragnan": "Tulee Bragnanin mukana",
+      "catalog": "Luettelosta"
     },
     "back": "Kaikki taidot",
     "reviewAlertTitle": "Tarkista tämä taito",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Avustajasi kirjoitti tämän taidon.",
-      "import": "Se tulee tuodusta tiedostosta."
+      "import": "Se tulee tuodusta tiedostosta.",
+      "bragnan": "Bragnan toi tämän taidon ja pitää sen ajan tasalla.",
+      "catalog": "Joku julkaisi sen luettelossa, ja sinä asensit sen."
     },
     "fileKindInfo": {
       "reference": "Teksti, jonka Bragnan lukee noudattaessaan tätä taitoa.",
       "script": "Ohjelma, jonka Bragnan voi ajaa hiekkalaatikossa, kun hyväksyt jokaisen ajon."
     },
-    "needs": "Anna sille nimi, kerro milloin sitä käytetään ja kirjoita sen vaiheet."
+    "needs": "Anna sille nimi, kerro milloin sitä käytetään ja kirjoita sen vaiheet.",
+    "views": {
+      "label": "Mitkä taidot näytetään",
+      "mine": "Omat taitoni",
+      "catalog": "Luettelo"
+    },
+    "search": "Hae taitojasi",
+    "noMatch": "Mikään taito ei vastaa tätä hakua.",
+    "shippedTitle": "Bragnanin mukana tulevat taidot",
+    "shippedIntro": "Valmiita käytettäväksi: Bragnan seuraa sitä, joka sopii siihen, mitä pyydät. Ne pysyvät ajan tasalla itsestään, kunhan et muuta niitä. Niiden vaiheet on kirjoitettu englanniksi, ja Bragnan vastaa omalla kielelläsi.",
+    "shippedEmpty": "Poistit ne kaikki. Voit palauttaa jokaisen alla.",
+    "removedTitle": "Poistamasi taidot",
+    "removedIntro": "Ne tulevat Bragnanin mukana ja pysyvät poissa, kunnes palautat ne.",
+    "putBack": "Palauta",
+    "isBack": "{name} on taas taitojesi joukossa.",
+    "reviewAlertCatalog": "Se tulee luettelosta: joku muu kirjoitti sen. Lue sen vaiheet ja tiedostot ennen hyväksymistä.",
+    "shippedState": {
+      "edited": "Sinun muokkaamasi",
+      "editedInfo": "Muutit tätä taitoa, joten Bragnanin päivitykset jättävät sen ennalleen.",
+      "update": "Uudempi versio",
+      "updateInfo": "Muutit tätä taitoa, ja Bragnanilla on nyt uudempi. Avaa se valitaksesi.",
+      "retired": "Ei enää päivitetä",
+      "retiredInfo": "Bragnan ei enää tuo tätä taitoa. Sinun taitosi toimii edelleen.",
+      "intactBody": "Se tulee Bragnanin mukana ja seuraa sen päivityksiä. Kun muutat sitä, se on sinun: päivitykset jättävät sen ennalleen.",
+      "editedBody": "Muutit tätä Bragnanin mukana tullutta taitoa, joten päivitykset jättävät sen ennalleen.",
+      "updateBody": "Bragnanilla on uudempi versio tästä taidosta. Muutit omaasi, joten se jätettiin ennalleen.",
+      "retiredBody": "Bragnan ei enää tuo tätä taitoa. Sinun taitosi toimii edelleen, ja voit muuttaa tai poistaa sen.",
+      "original": "Palauta alkuperäinen",
+      "useNew": "Käytä uutta versiota",
+      "confirm": "Muutoksesi tähän taitoon menetetään. Jatketaanko?"
+    },
+    "catalog": {
+      "intro": "Taitoja, jotka muut ihmiset ovat kirjoittaneet ja jakaneet. Luettelon arvioijat lukevat jokaisen ennen kuin se ilmestyy tänne.",
+      "search": "Hae luettelon taitoja",
+      "listLabel": "Luettelon taidot",
+      "notConfigured": "Tälle instanssille ei ole määritetty luetteloa.",
+      "down": "Luetteloon ei saada yhteyttä",
+      "downBody": "Omat taitosi toimivat edelleen. Yritä uudelleen hetken kuluttua.",
+      "empty": "Kukaan ei ole vielä jakanut taitoa. Avaa oma taitosi jakaaksesi sen.",
+      "emptySearch": "Mikään luettelon taito ei vastaa tätä hakua.",
+      "pageTitle": "Taito",
+      "gone": "Tämä taito ei ole enää luettelossa.",
+      "install": "Asenna",
+      "update": "Päivitä",
+      "open": "Katso omaani",
+      "installedInfo": "Asensit sen: se on taitojesi joukossa.",
+      "updateInfo": "Uudempi versio on olemassa. Asennuksen jälkeen se odottaa hyväksyntääsi ennen kuin Bragnan käyttää sitä.",
+      "incompatibleInfo": "Tämä Bragnanin versio ei voi käyttää sitä. Bragnanin päivitys tekee sen saataville.",
+      "toReview": "{name} on täällä: lue se ja hyväksy se ennen kuin Bragnan voi käyttää sitä.",
+      "reviewNote": "Taito ei anna Bragnanille uusia oikeuksia. Asennuksen jälkeen se odottaa, että olet lukenut ja hyväksynyt sen.",
+      "steps": "Mitä se tekee"
+    },
+    "publish": {
+      "title": "Jaa kaikille",
+      "intro": "Lähettää tämän taidon julkiseen luetteloon, jossa ihmiset voivat löytää ja asentaa sen, kun sen arvioijat ovat lukeneet sen.",
+      "button": "Julkaise…",
+      "noCatalog": "Tälle instanssille ei ole määritetty luetteloa.",
+      "notAllowed": "Ylläpitäjäsi päättävät, kuka lähettää taitoja luetteloon, eikä se ole avoinna sinulle.",
+      "reviewFirst": "Lue ja hyväksy tämä taito ensin.",
+      "waiting": "Lähettämäsi versio odottaa edelleen arviointia.",
+      "sentLabel": "Luetteloon lähetetyt versiot",
+      "state": {
+        "pending": "Arvioitavana",
+        "accepted": "Julkaistu",
+        "refused": "Ei hyväksytty"
+      },
+      "stateInfo": {
+        "pending": "Luettelon arvioijat eivät ole vielä vastanneet. Sinulle ilmoitetaan heidän päätöksestään.",
+        "accepted": "Luettelon arvioijat hyväksyivät sen: kaikki voivat löytää ja asentaa sen.",
+        "refused": "Luettelon arvioijat eivät hyväksyneet tätä versiota. Avaa taito lukeaksesi miksi."
+      },
+      "formTitle": "Julkaise {name}",
+      "formIntro": "Kaikki voivat lukea sen kuvauksen, vaiheet ja tiedostot. Se on allekirjoitettu omalla avaimellasi, joten kukaan muu ei voi julkaista sen nimellä.",
+      "fields": {
+        "title": "Otsikko",
+        "titleHint": "Nimi, jonka ihmiset lukevat.",
+        "categories": "Luokat",
+        "categoriesHint": "Yhdestä kolmeen.",
+        "categoriesPick": "Valitse luokat",
+        "author": "Tekijä",
+        "authorHint": "Näytetään kaikille. Sen ei tarvitse olla oikea nimesi.",
+        "version": "Versio",
+        "versionHint": "Kolme numeroa, kuten 1.0.0.",
+        "license": "Lisenssi",
+        "licenseHint": "Mitä muut saavat tehdä sillä.",
+        "notes": "Muistiinpanot arvioijille",
+        "notesHint": "Valinnainen: mihin se on tarkoitettu, miten käytät sitä."
+      },
+      "licenses": {
+        "by": "Kuka tahansa voi käyttää ja muuttaa sitä, jos he mainitsevat sinut.",
+        "zero": "Kuka tahansa voi tehdä sillä mitä tahansa, mainitsematta sinua.",
+        "mit": "Taitoihin, joissa on skriptejä: lyhyt ja salliva, nimesi säilyy.",
+        "apache": "Taitoihin, joissa on skriptejä: salliva, patenttilausekkeella."
+      },
+      "read": "Olen lukenut koko taidon: se ei sisällä salaisuuksia eikä yksityisiä tietoja, ja haluan julkaista sen.",
+      "needsFields": "Anna sille otsikko, tekijä, versio ja vähintään yksi luokka.",
+      "needsRead": "Valitse yllä oleva ruutu sanoaksesi, että luit sen ensin.",
+      "send": "Lähetä arvioijille",
+      "sent": "{name} lähetettiin luettelon arvioijille."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Varaa aika",
+        "description": "Varaa puolestasi verkossa: lääkärin, kampaajan, autokorjaamon, toimiston."
+      },
+      "automation-builder": {
+        "title": "Luo automaatio",
+        "description": "Muuttaa jotain, mitä teet yhä uudelleen, automaatioksi, joka toimii itsestään."
+      },
+      "birthday-keeper": {
+        "title": "Muista syntymäpäivät",
+        "description": "Pitää kirjaa tärkeiden ihmisten syntymäpäivistä ja varoittaa ajoissa, jotta ehdit toimia."
+      },
+      "budget-review": {
+        "title": "Tarkista budjettini",
+        "description": "Tarkastelee, mihin rahasi menivät, ja rakentaa budjetin, jota voit noudattaa."
+      },
+      "bug-report": {
+        "title": "Ilmoita viasta",
+        "description": "Muuttaa epämääräisen ongelman raportiksi, johon joku voi tarttua."
+      },
+      "chart-maker": {
+        "title": "Tee kaavio",
+        "description": "Piirtää selkeän kaavion luvuistasi siinä muodossa, joka sopii viestiin."
+      },
+      "clear-writing": {
+        "title": "Tee tekstistä selkeä",
+        "description": "Kirjoittaa tekstin uudelleen niin, että se ymmärretään ensilukemalla."
+      },
+      "code-review": {
+        "title": "Arvioi koodia",
+        "description": "Lukee vetopyynnön tai koodinpätkän: mikä on vialla, missä ja miten se korjataan."
+      },
+      "compare-products": {
+        "title": "Vertaa tuotteita",
+        "description": "Vertaa tuotteita tai palveluita käyttötarkoitukseesi ja suosittelee yhtä."
+      },
+      "contract-review": {
+        "title": "Lue sopimus",
+        "description": "Lukee sopimuksen tai yleiset ehdot ja selittää, mihin sitoudut."
+      },
+      "convert-data": {
+        "title": "Muunna dataa",
+        "description": "Muuntaa tai puhdistaa dataa: CSV, JSON, päivämäärät, yksiköt, listat."
+      },
+      "day-planner": {
+        "title": "Suunnittele päiväni",
+        "description": "Sovittaa tehtäväsi päiväsi vapaa-aikaan."
+      },
+      "decision-helper": {
+        "title": "Auta minua päättämään",
+        "description": "Auttaa sinua valitsemaan vaihtoehtojen välillä sinulle tärkeiden kriteerien perusteella."
+      },
+      "difficult-message": {
+        "title": "Vaikea viesti lähetettäväksi",
+        "description": "Auttaa kirjoittamaan sen, mitä on vaikea sanoa: kieltäytyminen, valitus, anteeksipyyntö, huonot uutiset."
+      },
+      "document-expiry": {
+        "title": "Vanhenevat asiakirjat",
+        "description": "Pitää kirjaa päättyvistä asiakirjoista ja sopimuksista ja varoittaa ajoissa."
+      },
+      "document-summary": {
+        "title": "Tiivistä asiakirja",
+        "description": "Tiivistää pitkän asiakirjan ja vastaa kysymyksiisi kunkin kohdan sijainnin kanssa."
+      },
+      "email-reply": {
+        "title": "Vastaa sähköpostiin",
+        "description": "Kirjoittaa vastauksen omalla tyylilläsi ja jättää sen luonnoksiisi."
+      },
+      "event-planner": {
+        "title": "Suunnittele juhlat",
+        "description": "Järjestää syntymäpäivät, illallisen, juhlat tai pienen kokoontumisen."
+      },
+      "expense-report": {
+        "title": "Kuluraportti",
+        "description": "Kerää matkan tai kuukauden kulut taulukoksi, joka on valmis lähetettäväksi."
+      },
+      "explain-code": {
+        "title": "Selitä koodi",
+        "description": "Selittää ohjelman tai virheilmoituksen kokonaisuudesta yksityiskohtiin."
+      },
+      "explain-simply": {
+        "title": "Selitä yksinkertaisesti",
+        "description": "Selittää vaikean aiheen tasollesi, askel askeleelta."
+      },
+      "fact-check": {
+        "title": "Tarkista fakta",
+        "description": "Tarkistaa väitteen, luvun tai lainauksen ennen kuin toistat sen."
+      },
+      "find-a-time": {
+        "title": "Löydä aika",
+        "description": "Löytää aikoja tapaamiselle ja kirjoittaa viestin, joka ehdottaa niitä."
+      },
+      "follow-up-tracker": {
+        "title": "Vastattomat sähköpostit",
+        "description": "Löytää lähettämäsi sähköpostit, joihin kukaan ei vastannut, ja laatii kohteliaita muistutuksia."
+      },
+      "form-filler": {
+        "title": "Täytä lomake",
+        "description": "Täyttää verkkolomakkeen tiedoillasi ja pysähtyy ennen lähettämistä."
+      },
+      "formal-letter": {
+        "title": "Virallinen kirje",
+        "description": "Kirjoittaa kirjeen peruutusta, vaatimusta, pyyntöä tai oikaisua varten."
+      },
+      "gift-ideas": {
+        "title": "Lahjaideoita",
+        "description": "Löytää ideoita henkilölle sen perusteella, mitä tiedät hänestä."
+      },
+      "habit-plan": {
+        "title": "Aloita tai lopeta tapa",
+        "description": "Tekee suunnitelman, joka on niin pieni, että se on helppo pitää, tavan aloittamiseksi tai lopettamiseksi."
+      },
+      "inbox-triage": {
+        "title": "Järjestä sähköpostini",
+        "description": "Järjestää viimeaikaiset sähköpostit sen mukaan, mitkä tarvitsevat vastauksen, mitkä toimenpiteen ja mitkä voivat odottaa."
+      },
+      "interview-prep": {
+        "title": "Valmistaudu haastatteluun",
+        "description": "Harjoittaa sinua todennäköisillä kysymyksillä ja rehellisellä palautteella."
+      },
+      "job-application": {
+        "title": "Hae työpaikkaa",
+        "description": "Mukauttaa ansioluettelosi ja kirjoittaa saatekirjeen yhteen työpaikkailmoitukseen."
+      },
+      "meal-planner": {
+        "title": "Suunnittele ateriat",
+        "description": "Suunnittelee viikon ateriat ja niihin liittyvän ostoslistan."
+      },
+      "meeting-notes": {
+        "title": "Kokousmuistiinpanot",
+        "description": "Muuttaa raakamuistiinpanot tai puhtaaksikirjoituksen päätöksiksi, toimenpiteiksi ja lyhyeksi yhteenvedoksi."
+      },
+      "meeting-prep": {
+        "title": "Valmistaudu kokoukseen",
+        "description": "Kertoo, ketä tapaat ja miksi, mitä on sanottu aiemmin ja mitä kysyä."
+      },
+      "memory-tidy": {
+        "title": "Siivoa muisti",
+        "description": "Käy läpi, mitä Bragnan muistaa kanssasi, ja korjaa sen."
+      },
+      "morning-brief": {
+        "title": "Aamukatsaukseni",
+        "description": "Kertoo, miltä päiväsi näyttää: tapaamiset, määräajat ja tärkeät sähköpostit."
+      },
+      "moving-home": {
+        "title": "Muuta kotiin",
+        "description": "Suunnittelee muuttosi: mitä tehdä milloin, kenelle ilmoittaa, mitä ei saa unohtaa."
+      },
+      "newsletter-cleanup": {
+        "title": "Siivoa uutiskirjeet",
+        "description": "Listaa saamasi uutiskirjeet ja peruuttaa tilauksesi niistä, jotka valitset."
+      },
+      "out-of-office": {
+        "title": "Poissaoloviesti",
+        "description": "Kirjoittaa poissaoloviestisi ja listan asioista, jotka on hoidettava ennen lähtöä."
+      },
+      "packing-list": {
+        "title": "Pakkaa matkalaukku",
+        "description": "Tekee listan, joka sopii paikkaan, vuodenaikaan ja matkan tyyppiin."
+      },
+      "picture-maker": {
+        "title": "Luo kuva",
+        "description": "Luo kuvan, joka vastaa mielikuvaasi."
+      },
+      "price-watch": {
+        "title": "Seuraa hintaa",
+        "description": "Seuraa hintaa tai varastosaldoa ja kertoo, kun se on kannattava."
+      },
+      "project-plan": {
+        "title": "Suunnittele projekti",
+        "description": "Muuttaa idean projektiksi, jossa on vaiheet, päivämäärät ja ensimmäinen toimenpide."
+      },
+      "proofread": {
+        "title": "Oikolue teksti",
+        "description": "Korjaa tekstin muuttamatta sen tyyliä ja selittää, mikä on tärkeää."
+      },
+      "read-aloud": {
+        "title": "Kuuntele tekstiä",
+        "description": "Valmistelee tekstin kuunneltavaksi ja tuottaa äänitiedoston."
+      },
+      "release-notes": {
+        "title": "Julkaisutiedot",
+        "description": "Kirjoittaa muutoksista selkeitä tiedotteita käyttäjille."
+      },
+      "shopping-list": {
+        "title": "Ostoslista",
+        "description": "Pitää yhden listan järjestyksessä ja ilman kopioita."
+      },
+      "skill-writer": {
+        "title": "Kirjoita taito",
+        "description": "Kirjoittaa uuden taidon jostakin, mitä teet hyvin tai selität usein."
+      },
+      "social-post": {
+        "title": "Julkaisu sosiaaliseen mediaan",
+        "description": "Kirjoittaa julkaisun ideasta, linkistä tai ilmoituksesta."
+      },
+      "spreadsheet-analysis": {
+        "title": "Analysoi taulukko",
+        "description": "Siivoaa taulukon, vastaa kysymykseesi sen avulla ja näyttää tuloksen."
+      },
+      "study-coach": {
+        "title": "Opi oppitunti",
+        "description": "Auttaa oppimaan pysyvästi: kysymyksiä, kertausta, heikkoja kohtia."
+      },
+      "subscription-audit": {
+        "title": "Selvitä tilaukset",
+        "description": "Löytää mitä maksat kuukausittain tai vuosittain ja mitä voisit lopettaa."
+      },
+      "topic-watch": {
+        "title": "Seuraa aihetta",
+        "description": "Seuraa aihetta ajan mittaan ja kertoo vain uudet asiat."
+      },
+      "translate-text": {
+        "title": "Käännä teksti",
+        "description": "Kääntää tekstin niin, että se lukee kuin toisella kielellä kirjoitettu."
+      },
+      "trip-planner": {
+        "title": "Suunnittele matka",
+        "description": "Suunnittelee matkasi päiväkohtaisesti, aikataulut, varaukset ja ennen lähtöä tarkistettavat asiat."
+      },
+      "troubleshoot": {
+        "title": "Korjaa laite",
+        "description": "Selvittää asia kerrallaan, miksi laite tai ohjelma lakkasi toimimasta."
+      },
+      "web-research": {
+        "title": "Tutki verkossa",
+        "description": "Vastaa kysymykseen useista lähteistä ja näyttää mistä jokainen tieto on peräisin."
+      },
+      "weekly-review": {
+        "title": "Viikoittainen katsaukseni",
+        "description": "Päättää viikkosi kanssasi ja valmistelee seuraavan, noin kymmenessä minuutissa."
+      },
+      "workout-plan": {
+        "title": "Harjoitussuunnitelma",
+        "description": "Rakentaa suunnitelman, joka sopii tasollesi, varusteisiisi ja viikkoosi."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "Käytä taitoa",
       "create_image": "Luo tai muuta kuvia",
       "create_video": "Luo video",
-      "create_audio": "Luo musiikkia, ääniä tai ääneen luettua tekstiä"
+      "create_audio": "Luo musiikkia, ääniä tai ääneen luettua tekstiä",
+      "skill_catalog_search": "Hae taitokatalogista",
+      "skill_catalog_install": "Asenna taito katalogista",
+      "skill_publish": "Julkaise taito katalogiin"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Lukee yhden taidoistasi ennen sen noudattamista.",
       "create_image": "Luo kuvia sanojesi mukaan tai muuttaa kuviasi.",
       "create_video": "Luo lyhyen videon sanojesi mukaan tai kuvasta.",
-      "create_audio": "Luo musiikkia, äänitehosteen tai ääneen luetun tekstin."
+      "create_audio": "Luo musiikkia, äänitehosteen tai ääneen luetun tekstin.",
+      "skill_catalog_search": "Etsii taitoja, joita muut ovat jakaneet.",
+      "skill_catalog_install": "Hakee katalogista taidon omiesi joukkoon, jossa se odottaa hyväksyntääsi.",
+      "skill_publish": "Lähettää yhden taidoistasi julkiseen katalogiin."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista 30 päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Lukee yhden hyväksymistäsi taidoista viitetiedostoineen ennen sen noudattamista. Sen ohjelmat suoritetaan erikseen hyväksynnälläsi.",
       "create_image": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan yhdestä neljään kuvaa tai muuttamaan kuvia Tiedostoistasi. Sanasi ja valitsemasi kuvat lähetetään palvelulle, joka laskuttaa niistä. Kuvat tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, mitä lähetetään ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin.",
       "create_video": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan muutaman sekunnin videon, mikä kestää muutaman minuutin. Sanasi ja aloituskuva, jos valitsit sellaisen, lähetetään palvelulle, joka laskuttaa siitä: video maksaa enemmän kuin kuva. Se tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, mitä lähetetään ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin.",
-      "create_audio": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan musiikkikappaleen, äänitehosteen tai tekstin luettuna ääneen. Sanasi lähetetään palvelulle, joka laskuttaa siitä. Tiedosto tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin."
+      "create_audio": "Pyytää sinun tai ylläpitäjäsi yhdistämää palvelua luomaan musiikkikappaleen, äänitehosteen tai tekstin luettuna ääneen. Sanasi lähetetään palvelulle, joka laskuttaa siitä. Tiedosto tallennetaan Tiedostoihisi ja näytetään vastauksen yhteydessä. Ennen kuin se kysyy sinulta, se kertoo, mitä palvelua ja mallia se käyttää, ja hinnan, kun se on tiedossa. Kulutusrajasi tarkistetaan ensin.",
+      "skill_catalog_search": "Hakee julkista taitokatalogia sanoilla ja luokalla, ja lukee niiden nimet ja kuvaukset. Hakusanasi lähetetään katalogiin; mitään ei asenneta.",
+      "skill_catalog_install": "Lataa katalogista taidon, tarkistaa sen allekirjoituksen ja lisää sen taitoihisi tai päivittää olemassa olevan. Se odottaa siellä: Bragnan käyttää sitä vain kun olet lukenut ja hyväksynyt sen, ja sen skriptit suoritetaan vain eristysympäristössä.",
+      "skill_publish": "Lähettää yhden omista taidoistasi katalogiin vaiheiden ja tiedostojen kanssa, missä kuka tahansa voi lukea sen hyväksymisen jälkeen. Bragnan kysyy aina ensin lupaasi. Se kieltäytyy taidosta, joka sisältää salaisuuden näköistä, ja taidosta, jonka joku muu on kirjoittanut."
     }
   },
   "notFound": {

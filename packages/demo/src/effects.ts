@@ -544,6 +544,15 @@ export const EFFECTS: Record<string, Effect> = {
     source: "user",
     version: 1,
   })),
+  // One that came with Bragnan becomes the person's once they change it.
+  "PUT /api/v1/skills/{id}": (s, w) => {
+    const changed = s.change(w.params.id!, w.input).filter((i) => "instructions" in i);
+    for (const i of changed) if (isItem(i.shipped)) i.shipped = { ...i.shipped, edited: true };
+    return changed[0] ?? REFUSED;
+  },
+  // The recording has their changed words only, and the catalog is another server.
+  "POST /api/v1/skills/shipped/{name}/restore": () => REFUSED,
+  "POST /api/v1/skills/{id}/publish": () => REFUSED,
 
   // ── Vault ──────────────────────────────────────────────────────────────────
   "POST /api/v1/vault/items": creation("VaultItem", "/vault/items", ({ input }, s) => {

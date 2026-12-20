@@ -173,7 +173,7 @@ fn file_url(checksum: &str, path: &str) -> String {
     format!("/api/v1/apps/files/{checksum}/{}", path.join("/"))
 }
 
-fn media_url(path: &str) -> String {
+pub(crate) fn media_url(path: &str) -> String {
     let p: String = url::form_urlencoded::byte_serialize(path.as_bytes()).collect();
     format!("/api/v1/apps/store/media?path={p}")
 }
@@ -454,8 +454,8 @@ pub async fn list(
                 .search(&Search {
                     query: q.q.clone(),
                     category: category.map(str::to_owned),
-                    ids: Vec::new(),
                     page,
+                    ..Search::default()
                 })
                 .await
             {
@@ -1127,18 +1127,28 @@ pub async fn publications(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<Vec<PublicationDto>>> {
-    let cat = catalog_of(&state);
-    let list = match cat {
-        Some(cat) => {
-            let identity = bragnan_identity::pairing::identity(&state.db, &state.envelope).await?;
-            let sign = |m: &[u8]| identity.sign(m);
-            let signer = InstanceSigner {
-                public_key: identity.public_key(),
-                sign: &sign,
-            };
-            market::publications(&state.db, ctx.scope(), Some(cat), Some(&signer)).await?
-        }
-        None => market::publications(&state.db, ctx.scope(), None, None).await?,
+    let list = my_publications(&state, ctx.scope()).await?;
+    Ok(Json(
+        list.into_iter()
+            .filter(|p| p.kind == "app")
+            .map(publication_dto)
+            .collect(),
+    ))
+}
+
+/// What a person sent to the catalog, apps and skills, read again from it when it is configured.
+pub(crate) async fn my_publications(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+) -> Result<Vec<market::Publication>, Error> {
+    let Some(cat) = catalog_of(state) else {
+        return market::publications(&state.db, scope, None, None).await;
     };
-    Ok(Json(list.into_iter().map(publication_dto).collect()))
+    let identity = bragnan_identity::pairing::identity(&state.db, &state.envelope).await?;
+    let sign = |m: &[u8]| identity.sign(m);
+    let signer = InstanceSigner {
+        public_key: identity.public_key(),
+        sign: &sign,
+    };
+    market::publications(&state.db, scope, Some(cat), Some(&signer)).await
 }

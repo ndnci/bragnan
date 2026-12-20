@@ -1206,9 +1206,9 @@
       "needs_internet": "O navegador precisa de acesso à internet para programas.",
       "login_required": "Escolha um login salvo.",
       "not_the_login_site": "Use o próprio site do login (ou um subdomínio dele).",
-      "unsafe_archive": "Este arquivo não pode ser aberto com segurança (links, caminhos fora dele ou danificado).",
-      "not_an_archive": "Escolha um arquivo zip ou tar.gz.",
-      "not_from_an_agent": "Este arquivo não é do OpenClaw, Hermes Agent, Claude Code ou de uma exportação do ChatGPT.",
+      "unsafe_archive": "Este ficheiro não pode ser aberto com segurança (links, caminhos fora dele ou danificado).",
+      "not_an_archive": "Escolha um ficheiro zip ou tar.gz.",
+      "not_from_an_agent": "Este ficheiro não é do OpenClaw, Hermes Agent, Claude Code ou de uma exportação do ChatGPT.",
       "invalid_card_number": "Este não é um número de cartão válido.",
       "invalid_expiry": "Escreva a validade como MM/AA.",
       "invalid_cvc": "O código de segurança tem 3 ou 4 dígitos.",
@@ -1303,14 +1303,14 @@
       "already_requested": "Já solicitou esta aplicação.",
       "up_to_date": "Esta aplicação já está atualizada.",
       "not_publishable": "Este rascunho ainda não pode ser publicado: precisa de um README, pelo menos uma categoria e as versões do Bragnan para as quais serve.",
-      "catalog_unreachable": "O catálogo de aplicações não pode ser acedido. Tente novamente dentro de instantes.",
-      "catalog_too_large": "O catálogo de aplicações enviou mais do que esta instância aceita.",
-      "catalog_invalid_response": "O catálogo de aplicações enviou uma resposta que esta instância não compreende.",
-      "catalog_not_found": "O catálogo de aplicações não possui esta aplicação ou versão.",
-      "catalog_bad_signature": "A assinatura do catálogo de aplicações não é válida: nada foi instalado.",
+      "catalog_unreachable": "O catálogo não pode ser alcançado. Tente novamente num momento.",
+      "catalog_too_large": "O catálogo enviou mais do que esta instância aceita.",
+      "catalog_invalid_response": "O catálogo enviou uma resposta que esta instância não entende.",
+      "catalog_not_found": "O catálogo não possui esta aplicação, competência ou versão.",
+      "catalog_bad_signature": "A assinatura do catálogo não é válida: nada foi instalado.",
       "catalog_mismatch": "O pacote recebido difere do que o catálogo anunciou: nada foi instalado.",
-      "catalog_refused": "O catálogo de aplicações recusou.",
-      "catalog_off": "Nenhum catálogo de aplicações está configurado nesta instância.",
+      "catalog_refused": "O catálogo recusou.",
+      "catalog_off": "Nenhum catálogo está configurado nesta instância.",
       "ip_address": "Um endereço IP não pode ser um domínio aqui.",
       "wildcard": "Adicione cada nome separadamente: sem caracteres universais.",
       "not_public": "Forneça um domínio completo, como meudominio.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "O fornecedor não respondeu. Verifique o endereço ou tente novamente dentro de instantes.",
       "not_connected": "O GitHub não está ligado. Ligue-o em O meu Bragnan, GitHub.",
       "diverged": "O branch mudou no GitHub desde o último push.",
-      "publishing_off": "O envio de aplicações para o catálogo está desativado nesta instância.",
-      "publishing_admins_only": "Apenas administradores enviam aplicações para o catálogo aqui.",
-      "person_daily_limit": "Enviou 3 aplicações para o catálogo nas últimas 24 horas, o máximo por dia. Tente novamente mais tarde.",
-      "person_pending_limit": "3 das suas aplicações já estão à espera de revisão. Envie a próxima assim que forem revistas.",
-      "instance_daily_limit": "Esta instância enviou 10 aplicações para o catálogo nas últimas 24 horas, o máximo por dia. Tente novamente mais tarde.",
-      "instance_pending_limit": "10 aplicações desta instância já estão à espera de revisão. Tente novamente assim que algumas forem revistas.",
+      "publishing_off": "O envio de aplicações e competências para o catálogo está desativado nesta instância.",
+      "publishing_admins_only": "Apenas administradores enviam aplicações e competências para o catálogo aqui.",
+      "person_daily_limit": "Enviou 3 aplicações ou competências para o catálogo nas últimas 24 horas, o máximo por dia. Tente novamente mais tarde.",
+      "person_pending_limit": "3 das suas aplicações ou competências já estão a aguardar revisão. Envie a próxima quando forem revistas.",
+      "instance_daily_limit": "Esta instância enviou 10 aplicações ou competências para o catálogo nas últimas 24 horas, o máximo por dia. Tente novamente mais tarde.",
+      "instance_pending_limit": "10 aplicações ou competências desta instância já estão a aguardar revisão. Tente novamente quando algumas forem revistas.",
       "by_host": "O serviço que aloja este Bragnan trata desta definição.",
       "disk_low": "Não há espaço livre suficiente no disco deste servidor.",
       "memory_low": "Este servidor não tem memória suficiente para isso.",
-      "gpu_needed": "Precisa de uma placa gráfica que este servidor não tem."
+      "gpu_needed": "Precisa de uma placa gráfica que este servidor não tem.",
+      "skill_not_yours": "Apenas a pessoa que escreveu esta competência pode publicá-la.",
+      "skill_to_review": "Leia e aprove esta competência primeiro.",
+      "skill_not_publishable": "Esta competência não pode ser publicada como está: verifique o seu título, a sua versão e a sua licença.",
+      "skill_incompatible": "Esta versão do Bragnan não pode usar esta competência.",
+      "skill_blocked": "Os seus administradores bloquearam esta competência.",
+      "not_an_app": "Este pacote é uma competência, não uma aplicação. As competências são instaladas a partir do ecrã de Competências."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -4262,28 +4268,28 @@
       "limitRange": "Insira um número inteiro de 0 a 1000."
     },
     "publishing": {
-      "title": "Quem envia aplicações para o catálogo",
-      "intro": "Aplicações escritas aqui podem ser enviadas para o catálogo público, onde as pessoas revêem cada uma antes de alguém a poder instalar. Mantenha isso para aqueles em quem confia, para que esta instância nunca os sobrecarregue.",
+      "title": "Quem envia aplicações e competências para o catálogo",
+      "intro": "Aplicações e competências escritas aqui podem ser enviadas ao catálogo público, onde as pessoas revêem cada uma antes de alguém a instalar. Mantenha-o para aqueles em quem confia, para que esta instância nunca os sobrecarregue.",
       "admins": {
         "label": "Administradores",
-        "hint": "O padrão. Os membros mantêm as suas aplicações para si."
+        "hint": "O padrão. Os membros mantêm as suas aplicações e competências para si mesmos."
       },
       "everyone": {
         "label": "Todos nesta instância",
-        "hint": "Cada membro pode enviar as suas próprias aplicações."
+        "hint": "Cada membro pode enviar as suas próprias aplicações e competências."
       },
       "nobody": {
         "label": "Ninguém",
-        "hint": "Aplicações escritas aqui permanecem nesta instância."
+        "hint": "Aplicações e competências escritas aqui permanecem nesta instância."
       },
-      "quotas": "Em qualquer caso, cada pessoa envia no máximo 3 aplicações por dia, com 3 à espera de revisão, e toda a instância 10 por dia, com 10 à espera."
+      "quotas": "Em qualquer caso, cada pessoa envia no máximo 3 aplicações ou competências por dia, com 3 a aguardar revisão, e a instância inteira 10 por dia, com 10 a aguardar."
     }
   },
   "skills": {
     "title": "As suas competências",
     "intro": "Procedimentos que Bragnan segue quando se encaixam: etapas, às vezes com ficheiros de referência e scripts. Nunca lhe dão mais permissões, e os scripts são executados apenas na sandbox, após aprovar cada execução.",
     "empty": "Nenhuma competência ainda. Escreva uma, importe um ficheiro SKILL.md ou uma pasta de competência (.zip), ou peça a Bragnan para se lembrar de como faz algo.",
-    "new": "Nova habilidade",
+    "new": "Nova competência",
     "import": "Importar um ficheiro",
     "imported": "{name} importado: reveja-o antes que Bragnan possa usá-lo.",
     "reviewTitle": "A aguardar a sua revisão",
@@ -4295,18 +4301,20 @@
     "source": {
       "user": "Escrito por si",
       "agent": "Proposto por Bragnan",
-      "import": "Importado"
+      "import": "Importado",
+      "bragnan": "Vem com o Bragnan",
+      "catalog": "Do catálogo"
     },
-    "back": "Todas as habilidades",
-    "reviewAlertTitle": "Rever esta habilidade",
+    "back": "Todas as competências",
+    "reviewAlertTitle": "Rever esta competência",
     "reviewAlertAgent": "Bragnan a propôs. Leia as etapas, altere-as se necessário e aprove.",
     "reviewAlertImport": "Vem de um ficheiro. Verifique as etapas e de onde vem antes de aprovar.",
     "approve": "Aprovar",
     "approved": "Aprovado: Bragnan pode usá-la.",
-    "reject": "Excluir",
+    "reject": "Eliminar",
     "unknownTools": "Menciona ferramentas que esta instância não possui: {tools}. Essas etapas não funcionarão.",
-    "newTitle": "Nova habilidade",
-    "editorIntro": "Nomeie-a, diga quando se aplica e escreva as etapas. Nunca coloque palavras-passe ou chaves numa habilidade.",
+    "newTitle": "Nova competência",
+    "editorIntro": "Dê-lhe um nome, diga quando se aplica e escreva as etapas. Nunca coloque palavras-passe nem chaves numa competência.",
     "fields": {
       "name": "Nome",
       "nameHint": "minúsculas-com-hífenes, ex.: revisão-semanal",
@@ -4323,7 +4331,7 @@
     },
     "create": "Criar",
     "export": "Exportar",
-    "delete": "Excluir",
+    "delete": "Eliminar",
     "originTitle": "De onde vem",
     "originSource": "Origem",
     "origin": {
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "O seu assistente escreveu esta competência.",
-      "import": "Vem de um ficheiro que foi importado."
+      "import": "Vem de um ficheiro que foi importado.",
+      "bragnan": "O Bragnan trouxe esta competência e a mantém atualizada.",
+      "catalog": "Alguém a publicou no catálogo, e instalou-a."
     },
     "fileKindInfo": {
       "reference": "Um texto que Bragnan lê ao seguir esta competência.",
       "script": "Um programa que Bragnan pode executar na sandbox, após aprovar cada execução."
     },
-    "needs": "Dê um nome, diga quando usá-la e escreva suas etapas."
+    "needs": "Dê um nome, diga quando usá-la e escreva suas etapas.",
+    "views": {
+      "label": "Quais competências mostrar",
+      "mine": "As minhas competências",
+      "catalog": "Catálogo"
+    },
+    "search": "Pesquisar as suas competências",
+    "noMatch": "Nenhuma competência corresponde a esta pesquisa.",
+    "shippedTitle": "Competências que vêm com o Bragnan",
+    "shippedIntro": "Prontas a usar: o Bragnan segue a que corresponde ao seu pedido. Mantêm-se atualizadas sozinhas, desde que não as altere. Os passos estão escritos em inglês e o Bragnan responde no seu idioma.",
+    "shippedEmpty": "Removeu todas. Pode recolocar cada uma abaixo.",
+    "removedTitle": "Competências que removeu",
+    "removedIntro": "Vêm com o Bragnan e ficam de fora até que as volte a adicionar.",
+    "putBack": "Recolocar",
+    "isBack": "{name} está de volta entre as suas competências.",
+    "reviewAlertCatalog": "Vem do catálogo: outra pessoa a escreveu. Leia os seus passos e os seus ficheiros antes de aprová-la.",
+    "shippedState": {
+      "edited": "Modificada por si",
+      "editedInfo": "Alterou esta competência, então as atualizações do Bragnan a deixam como está.",
+      "update": "Versão mais recente",
+      "updateInfo": "Alterou esta competência, e o Bragnan agora tem uma mais recente. Abra-a para escolher.",
+      "retired": "Não é mais atualizada",
+      "retiredInfo": "O Bragnan já não traz esta competência. A sua continua a funcionar.",
+      "intactBody": "Vem com o Bragnan e segue as suas atualizações. Depois de a alterar, passa a ser sua: as atualizações deixam-na como está.",
+      "editedBody": "Alterou esta competência que veio com o Bragnan, então as atualizações a deixam como está.",
+      "updateBody": "Bragnan tem uma versão mais recente desta competência. Alterou a sua, por isso foi deixada como está.",
+      "retiredBody": "Bragnan já não traz esta competência. A sua continua a funcionar, e pode alterá-la ou eliminá-la.",
+      "original": "Restaurar original",
+      "useNew": "Usar nova versão",
+      "confirm": "As suas alterações nesta competência serão perdidas. Continuar?"
+    },
+    "catalog": {
+      "intro": "Competências que outras pessoas escreveram e partilharam. Os revisores do catálogo leem cada uma antes de aparecer aqui.",
+      "search": "Pesquisar competências do catálogo",
+      "listLabel": "Competências do catálogo",
+      "notConfigured": "Nenhum catálogo está configurado nesta instância.",
+      "down": "O catálogo não pode ser acedido",
+      "downBody": "As suas próprias competências ainda funcionam. Tente novamente daqui a um momento.",
+      "empty": "Ninguém partilhou uma competência ainda. Abra uma das suas para partilhá-la.",
+      "emptySearch": "Nenhuma competência do catálogo corresponde a esta pesquisa.",
+      "pageTitle": "Competência",
+      "gone": "Esta competência já não está no catálogo.",
+      "install": "Instalar",
+      "update": "Atualizar",
+      "open": "Ver as minhas",
+      "installedInfo": "Instalou-a: está entre as suas competências.",
+      "updateInfo": "Uma versão mais recente existe. Uma vez instalada, está a aguardar a sua aprovação antes de o Bragnan a usar.",
+      "incompatibleInfo": "Esta versão do Bragnan não pode usá-la. Uma atualização do Bragnan a tornará disponível.",
+      "toReview": "{name} está aqui: leia e aprove antes que o Bragnan possa usá-la.",
+      "reviewNote": "Uma competência não dá nova permissão ao Bragnan. Uma vez instalada, aguarda até que a leia e aprove.",
+      "steps": "O que faz"
+    },
+    "publish": {
+      "title": "Partilhar com todos",
+      "intro": "Envia esta competência para o catálogo público, onde as pessoas a podem encontrar e instalar assim que os revisores a tiverem lido.",
+      "button": "Publicar…",
+      "noCatalog": "Nenhum catálogo está configurado nesta instância.",
+      "notAllowed": "Os seus administradores decidem quem envia competências para o catálogo, e de momento não está incluído.",
+      "reviewFirst": "Leia e aprove primeiro esta competência.",
+      "waiting": "A versão que enviou ainda está a aguardar revisão.",
+      "sentLabel": "Versões enviadas para o catálogo",
+      "state": {
+        "pending": "Em revisão",
+        "accepted": "Publicado",
+        "refused": "Não aceite"
+      },
+      "stateInfo": {
+        "pending": "Os revisores do catálogo ainda não responderam. Será notificado da decisão deles.",
+        "accepted": "Os revisores do catálogo aceitaram: todos podem encontrá-la e instalá-la.",
+        "refused": "Os revisores do catálogo não aceitaram esta versão. Abra a competência para ler o porquê."
+      },
+      "formTitle": "Publicar {name}",
+      "formIntro": "Todos poderão ler a descrição, os passos e os ficheiros. É assinada com uma chave própria, para que mais ninguém possa publicar em seu nome.",
+      "fields": {
+        "title": "Título",
+        "titleHint": "O nome que as pessoas veem.",
+        "categories": "Categorias",
+        "categoriesHint": "De uma a três.",
+        "categoriesPick": "Escolher categorias",
+        "author": "Autor",
+        "authorHint": "Mostrado a todos. Não precisa ser o seu nome verdadeiro.",
+        "version": "Versão",
+        "versionHint": "Três números, como 1.0.0.",
+        "license": "Licença",
+        "licenseHint": "O que outros podem fazer com ela.",
+        "notes": "Notas para os revisores",
+        "notesHint": "Opcional: para que serve, como usá-la."
+      },
+      "licenses": {
+        "by": "Qualquer pessoa a pode usar e modificar, desde que mencione o seu nome.",
+        "zero": "Qualquer pessoa pode fazer o que quiser com ela, sem mencionar o seu nome.",
+        "mit": "Para competências com scripts: curta e permissiva, o seu nome é mantido.",
+        "apache": "Para skills com scripts: permissiva, com cláusula de patente."
+      },
+      "read": "Li toda a skill: ela não contém segredos nem nada privado, e quero publicá-la.",
+      "needsFields": "Dê a ela um título, um autor, uma versão e pelo menos uma categoria.",
+      "needsRead": "Marque a caixa acima para dizer que a leu primeiro.",
+      "send": "Enviar para os revisores",
+      "sent": "{name} foi enviado para os revisores do catálogo."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Agendar uma consulta",
+        "description": "Marca uma consulta ou um serviço online: um médico, um cabeleireiro, uma oficina, um escritório."
+      },
+      "automation-builder": {
+        "title": "Criar uma automação",
+        "description": "Transforma algo que faz repetidamente numa automatização que funciona sozinha."
+      },
+      "birthday-keeper": {
+        "title": "Lembrar aniversários",
+        "description": "Guarda os aniversários das pessoas importantes e avisa com antecedência suficiente para agir."
+      },
+      "budget-review": {
+        "title": "Revisar meu orçamento",
+        "description": "Analisa para onde foi o seu dinheiro e cria um orçamento que consegue cumprir."
+      },
+      "bug-report": {
+        "title": "Relatar um bug",
+        "description": "Transforma um problema vago em um relatório que alguém pode usar para agir."
+      },
+      "chart-maker": {
+        "title": "Criar um gráfico",
+        "description": "Desenha um gráfico claro a partir dos seus dados, na forma que se adequa à mensagem."
+      },
+      "clear-writing": {
+        "title": "Tornar um texto claro",
+        "description": "Reescreve um texto para que seja compreendido na primeira leitura."
+      },
+      "code-review": {
+        "title": "Revisar código",
+        "description": "Lê um pull request ou um trecho de código: o que está errado, onde e como corrigir."
+      },
+      "compare-products": {
+        "title": "Comparar produtos",
+        "description": "Compara produtos ou serviços para o seu uso e recomenda um."
+      },
+      "contract-review": {
+        "title": "Ler um contrato",
+        "description": "Lê um contrato ou condições gerais e explica o que está a assumir."
+      },
+      "convert-data": {
+        "title": "Converter dados",
+        "description": "Converte ou limpa dados: CSV, JSON, datas, unidades, listas."
+      },
+      "day-planner": {
+        "title": "Planear o meu dia",
+        "description": "Ajusta as suas tarefas no tempo livre do seu dia."
+      },
+      "decision-helper": {
+        "title": "Ajudar-me a decidir",
+        "description": "Ajuda-o a escolher entre opções, com os critérios que importam para si."
+      },
+      "difficult-message": {
+        "title": "Uma mensagem difícil de enviar",
+        "description": "Ajuda-o a escrever o que é difícil de dizer: uma recusa, uma reclamação, um pedido de desculpas, más notícias."
+      },
+      "document-expiry": {
+        "title": "Documentos prestes a expirar",
+        "description": "Acompanha documentos e contratos que vencem e avisa a tempo."
+      },
+      "document-summary": {
+        "title": "Resumir um documento",
+        "description": "Resume um documento longo e responde às suas perguntas, com a localização de cada ponto."
+      },
+      "email-reply": {
+        "title": "Responder a um e-mail",
+        "description": "Escreve a resposta no seu próprio tom e deixa-a nos rascunhos."
+      },
+      "event-planner": {
+        "title": "Planear uma festa",
+        "description": "Organiza um aniversário, um jantar, uma festa ou uma pequena reunião."
+      },
+      "expense-report": {
+        "title": "Relatório de despesas",
+        "description": "Reúne as despesas de uma viagem ou de um mês numa tabela pronta para enviar."
+      },
+      "explain-code": {
+        "title": "Explicar código",
+        "description": "Explica um programa ou uma mensagem de erro, do geral ao detalhe."
+      },
+      "explain-simply": {
+        "title": "Explicar de forma simples",
+        "description": "Explica um assunto difícil no seu nível, passo a passo."
+      },
+      "fact-check": {
+        "title": "Verificar um facto",
+        "description": "Verifica uma afirmação, um número ou uma citação antes de a repetir."
+      },
+      "find-a-time": {
+        "title": "Encontrar um horário",
+        "description": "Encontra momentos para um compromisso e escreve a mensagem que os propõe."
+      },
+      "follow-up-tracker": {
+        "title": "E-mails sem resposta",
+        "description": "Encontra os e-mails que enviou e a que ninguém respondeu, e prepara lembretes educados."
+      },
+      "form-filler": {
+        "title": "Preencher um formulário",
+        "description": "Preenche um formulário online com as suas informações e para antes de o enviar."
+      },
+      "formal-letter": {
+        "title": "Carta oficial",
+        "description": "Escreve uma carta para cancelar, reclamar, solicitar ou contestar."
+      },
+      "gift-ideas": {
+        "title": "Ideias de presentes",
+        "description": "Encontra ideias para uma pessoa, a partir do que sabe sobre ela."
+      },
+      "habit-plan": {
+        "title": "Iniciar ou parar um hábito",
+        "description": "Faz um plano suficientemente pequeno para manter, para iniciar um hábito ou parar um."
+      },
+      "inbox-triage": {
+        "title": "Organizar a minha caixa de entrada",
+        "description": "Organiza os e-mails recentes entre o que precisa de resposta, o que precisa de ação e o que pode esperar."
+      },
+      "interview-prep": {
+        "title": "Preparar uma entrevista",
+        "description": "Treina-o com perguntas prováveis e feedback honesto."
+      },
+      "job-application": {
+        "title": "Candidatar-se a um emprego",
+        "description": "Adapta o seu CV e escreve uma carta de apresentação para uma oferta de emprego."
+      },
+      "meal-planner": {
+        "title": "Planear as refeições",
+        "description": "Planifica as refeições da sua semana e a lista de compras que as acompanha."
+      },
+      "meeting-notes": {
+        "title": "Notas de reunião",
+        "description": "Transforma notas brutas ou uma transcrição em decisões, ações e um breve resumo."
+      },
+      "meeting-prep": {
+        "title": "Preparar uma reunião",
+        "description": "Diz-lhe com quem se encontra e porquê, o que foi dito antes e o que perguntar."
+      },
+      "memory-tidy": {
+        "title": "Organizar a memória",
+        "description": "Revê o que o Bragnan lembra consigo e corrige."
+      },
+      "morning-brief": {
+        "title": "O meu resumo matinal",
+        "description": "Diz-lhe como será o seu dia: compromissos, tarefas pendentes e e-mails importantes."
+      },
+      "moving-home": {
+        "title": "Mudar de casa",
+        "description": "Planifica a sua mudança: o que fazer quando, a quem dizer, o que não esquecer."
+      },
+      "newsletter-cleanup": {
+        "title": "Limpar newsletters",
+        "description": "Lista as newsletters que recebe e cancela a subscrição das que escolher."
+      },
+      "out-of-office": {
+        "title": "Mensagem de ausência",
+        "description": "Escreve a sua mensagem de ausência e a lista do que resolver antes de sair."
+      },
+      "packing-list": {
+        "title": "Fazer a mala",
+        "description": "Faz uma lista que se adequa ao local, à estação e ao tipo de viagem."
+      },
+      "picture-maker": {
+        "title": "Criar uma imagem",
+        "description": "Cria uma imagem que corresponde ao que tem em mente."
+      },
+      "price-watch": {
+        "title": "Vigiar um preço",
+        "description": "Vigia um preço ou um stock e informa quando vale a pena."
+      },
+      "project-plan": {
+        "title": "Planear um projeto",
+        "description": "Transforma uma ideia num projeto com etapas, datas e a primeira coisa a fazer."
+      },
+      "proofread": {
+        "title": "Rever um texto",
+        "description": "Corrige um texto sem alterar a sua voz e explica o que é importante."
+      },
+      "read-aloud": {
+        "title": "Ouvir um texto",
+        "description": "Prepara um texto para ser ouvido e gera o ficheiro de áudio."
+      },
+      "release-notes": {
+        "title": "Notas de versão",
+        "description": "Escreve notas que os utilizadores entendem, a partir de uma lista de alterações."
+      },
+      "shopping-list": {
+        "title": "Lista de compras",
+        "description": "Mantém uma lista, em ordem e sem duplicados."
+      },
+      "skill-writer": {
+        "title": "Escrever uma competência",
+        "description": "Escreve uma nova competência a partir de algo que faz bem ou explica com frequência."
+      },
+      "social-post": {
+        "title": "Publicação para rede social",
+        "description": "Escreve uma publicação a partir de uma ideia, um link ou um anúncio."
+      },
+      "spreadsheet-analysis": {
+        "title": "Analisar uma folha de cálculo",
+        "description": "Limpa uma tabela, responde à sua pergunta com ela e mostra o resultado."
+      },
+      "study-coach": {
+        "title": "Aprender uma lição",
+        "description": "Ajuda-o a aprender de verdade: perguntas, repetição espaçada, pontos fracos."
+      },
+      "subscription-audit": {
+        "title": "Organizar assinaturas",
+        "description": "Descobre o que paga todo mês ou todo ano, e o que poderia cancelar."
+      },
+      "topic-watch": {
+        "title": "Acompanhar um assunto",
+        "description": "Acompanha um assunto ao longo do tempo e informa apenas o que é novo."
+      },
+      "translate-text": {
+        "title": "Traduzir um texto",
+        "description": "Traduz um texto para que pareça ter sido escrito no outro idioma."
+      },
+      "trip-planner": {
+        "title": "Planejar uma viagem",
+        "description": "Planeia a sua viagem dia a dia, com horários, reservas a fazer e o que verificar antes de sair."
+      },
+      "troubleshoot": {
+        "title": "Reparar um dispositivo",
+        "description": "Descobre por que um dispositivo ou programa parou de funcionar, um passo de cada vez."
+      },
+      "web-research": {
+        "title": "Pesquisar na web",
+        "description": "Responde a uma pergunta a partir de várias fontes e mostra de onde vem cada facto."
+      },
+      "weekly-review": {
+        "title": "A minha revisão semanal",
+        "description": "Encerra a sua semana consigo e prepara a próxima, em cerca de dez minutos."
+      },
+      "workout-plan": {
+        "title": "Plano de treino",
+        "description": "Cria um plano que se adapta ao seu nível, ao seu equipamento e à sua semana."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -4952,11 +5299,11 @@
   },
   "agentImports": {
     "title": "Importar de outro assistente",
-    "intro": "Traga as suas instruções, memória, habilidades, conversas e chaves do OpenClaw, Hermes Agent, Claude Code ou ChatGPT. Vê tudo antes de qualquer importação.",
-    "sources": "Carregue um zip ou tar.gz da pasta do assistente (~/.openclaw, ~/.hermes ou ~/.claude), ou a exportação de dados que o ChatGPT lhe envia. O arquivo é eliminado assim que a importação termina.",
-    "choose": "Escolher um arquivo",
-    "uploading": "A carregar o arquivo",
-    "reading": "A ler o arquivo…",
+    "intro": "Traga as suas instruções, memória, competências, conversas e chaves do OpenClaw, Hermes Agent, Claude Code ou ChatGPT. Vê tudo antes de qualquer importação.",
+    "sources": "Carregue um zip ou tar.gz da pasta do assistente (~/.openclaw, ~/.hermes ou ~/.claude), ou a exportação de dados que o ChatGPT lhe envia. O ficheiro é eliminado assim que a importação termina.",
+    "choose": "Escolher um ficheiro",
+    "uploading": "A carregar o ficheiro",
+    "reading": "A ler o ficheiro…",
     "history": "As suas importações",
     "show": "Mostrar",
     "conversationsCount": "{count, plural, one {# conversa} other {# conversas}}, {messages, plural, one {# mensagem} other {# mensagens}}",
@@ -5002,7 +5349,7 @@
       "intro": "Nada foi importado ainda. Verifique o que vai para onde, marque os segredos a manter e depois importe.",
       "instructions": "Instruções, lidas como como trabalhar para si",
       "memory": "Memória",
-      "skills": "Habilidades, a aguardar a sua revisão",
+      "skills": "Competências, a aguardar a sua revisão",
       "skillError": "Não é uma skill válida, os seus ficheiros vão para Ficheiros",
       "conversations": "Conversas, apenas leitura",
       "secrets": "Segredos",
@@ -5024,7 +5371,7 @@
       "failed": "A importação parou antes do fim. Envie o ficheiro novamente para tentar de novo.",
       "instructions": "{count, plural, one {# ficheiro de instruções} other {# ficheiros de instruções}} nos seus documentos de memória",
       "memory": "{count, plural, one {# ficheiro de memória} other {# ficheiros de memória}} nos seus documentos de memória",
-      "skills": "{count, plural, one {# skill} other {# skills}} aguardando a sua revisão",
+      "skills": "{count, plural, one {# competência} other {# competências}} a aguardar a sua revisão",
       "conversations": "{count, plural, one {# conversa} other {# conversas}} ({messages, plural, one {# mensagem} other {# mensagens}})",
       "files": "{count, plural, one {# ficheiro} other {# ficheiros}} copiados para Ficheiros, Importações, {platform}",
       "duplicates": "{count, plural, one {# já estava aqui} other {# já estavam aqui}}",
@@ -5186,7 +5533,7 @@
       }
     },
     "statusInfo": {
-      "previewed": "O arquivo foi lido. Nada é importado até que escolha o que manter.",
+      "previewed": "O ficheiro foi lido. Nada é importado até que escolha o que manter.",
       "running": "O que escolheu está a ser copiado. Pode sair desta página.",
       "done": "Tudo o que escolheu está agora em Bragnan.",
       "failed": "Um erro interrompeu a importação antes do fim.",
@@ -6501,19 +6848,22 @@
       "remember": "Lembrar algo",
       "run_code": "Executar código",
       "run_code_online": "Executar código com acesso à Internet",
-      "run_skill_script": "Executar o script de uma habilidade",
+      "run_skill_script": "Executar o script de uma competência",
       "save_person": "Atualizar um cartão de contacto",
-      "save_skill": "Propor uma habilidade",
+      "save_skill": "Propor uma competência",
       "search_conversations": "Pesquisar conversas passadas",
       "show_in_app": "Mostrar na aplicação",
       "test_automation_script": "Testar um programa de automação",
       "update_automation_script": "Alterar um programa de automação",
       "update_plan": "Atualizar o plano",
       "update_task": "Atualizar uma tarefa",
-      "use_skill": "Usar uma habilidade",
+      "use_skill": "Usar uma competência",
       "create_image": "Criar ou alterar imagens",
       "create_video": "Criar um vídeo",
-      "create_audio": "Criar música, sons ou leituras em voz alta"
+      "create_audio": "Criar música, sons ou leituras em voz alta",
+      "skill_catalog_search": "Pesquisar no catálogo de competências",
+      "skill_catalog_install": "Instalar uma competência do catálogo",
+      "skill_publish": "Publicar uma competência no catálogo"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Lê uma das suas skills antes de a seguir.",
       "create_image": "Cria imagens a partir das suas palavras ou altera as suas.",
       "create_video": "Cria um vídeo curto, a partir das suas palavras ou de uma imagem.",
-      "create_audio": "Cria música, um efeito sonoro ou um texto lido em voz alta."
+      "create_audio": "Cria música, um efeito sonoro ou um texto lido em voz alta.",
+      "skill_catalog_search": "Procura por competências que outras pessoas partilharam.",
+      "skill_catalog_install": "Traz uma competência do catálogo para as suas, onde aguarda a sua aprovação.",
+      "skill_publish": "Envia uma das suas competências para o catálogo público."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a 30 dias. Aprova cada endereço antes de existir.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Lê uma das skills que aprovou, com os seus ficheiros de referência, antes de a seguir. Os seus programas são executados separadamente, com a sua aprovação.",
       "create_image": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie uma a quatro imagens, ou que altere imagens dos seus Ficheiros. As suas palavras e as imagens escolhidas são enviadas a esse serviço, que as cobra. As imagens são guardadas nos seus Ficheiros e mostradas com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa, o que é enviado e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro.",
       "create_video": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie um vídeo de alguns segundos, o que demora alguns minutos. As suas palavras, e a imagem de partida se escolheu uma, são enviadas a esse serviço, que o cobra: um vídeo custa mais do que uma imagem. É guardado nos seus Ficheiros e mostrado com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa, o que é enviado e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro.",
-      "create_audio": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie uma música, um efeito sonoro ou um texto lido em voz alta. As suas palavras são enviadas a esse serviço, que o cobra. O ficheiro é guardado nos seus Ficheiros e mostrado com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro."
+      "create_audio": "Pede a um serviço que ligou, ou que o seu administrador ligou, que crie uma música, um efeito sonoro ou um texto lido em voz alta. As suas palavras são enviadas a esse serviço, que o cobra. O ficheiro é guardado nos seus Ficheiros e mostrado com a resposta. Antes de lhe pedir autorização, diz que serviço e modelo usa e o preço, quando é conhecido. Os seus limites de despesa são verificados primeiro.",
+      "skill_catalog_search": "Pesquisa o catálogo público de competências por palavras e categoria, e lê os seus nomes e descrições. As suas palavras de pesquisa são enviadas ao catálogo; nada é instalado.",
+      "skill_catalog_install": "Transfere uma competência do catálogo, verifica a sua assinatura e adiciona-a às suas competências, ou atualiza a que tem. Fica a aguardar: o Bragnan só a usa depois de a ler e aprovar, e os seus scripts são executados apenas na sandbox.",
+      "skill_publish": "Envia uma das suas próprias competências para o catálogo, com os seus passos e ficheiros, onde todos a podem ler assim que for aceite. O Bragnan pede sempre a sua permissão primeiro. Recusa uma competência que contenha algo que pareça um segredo, ou que tenha sido escrita por outra pessoa."
     }
   },
   "notFound": {

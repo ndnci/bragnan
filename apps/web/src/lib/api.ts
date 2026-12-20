@@ -3613,6 +3613,69 @@ export function useUpdateSkill() {
   );
 }
 
+export type CatalogSkill = Schemas["CatalogSkill"];
+export type CatalogSkillPage = Schemas["CatalogSkillPage"];
+export type SkillPublication = Schemas["SkillPublication"];
+export type SkillPublishBody = Schemas["SkillPublishBody"];
+
+/** The skills that come with Bragnan and that the person removed. */
+export function useMissingSkills() {
+  return useQuery({
+    queryKey: [...skillsKey, "shipped"],
+    queryFn: () => unwrap(api.GET("/api/v1/skills/shipped")),
+  });
+}
+
+/** Puts a skill back as Bragnan ships it. */
+export function useRestoreSkill() {
+  return useSkillsMutation((name: string) =>
+    unwrap(api.POST("/api/v1/skills/shipped/{name}/restore", { params: { path: { name } } })),
+  );
+}
+
+/** The skills of the public catalog, page after page (ADR-0088). */
+export function useSkillCatalog(q: { q: string; category: string | null }) {
+  return useInfiniteQuery({
+    queryKey: [...skillsKey, "catalog", q],
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/skills/catalog", {
+          params: { query: { q: q.q || undefined, category: q.category ?? undefined, page: pageParam } },
+        }),
+      ),
+    initialPageParam: 1,
+    getNextPageParam: (last) => (last.more ? last.page + 1 : undefined),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useCatalogSkill(id: string) {
+  return useQuery({
+    queryKey: [...skillsKey, "catalog", "page", id],
+    queryFn: () => unwrap(api.GET("/api/v1/skills/catalog/{id}", { params: { path: { id } } })),
+  });
+}
+
+export function useInstallCatalogSkill() {
+  return useSkillsMutation((id: string) =>
+    unwrap(api.POST("/api/v1/skills/catalog/{id}/install", { params: { path: { id } } })),
+  );
+}
+
+/** The skills the person sent to the catalog, newest first. */
+export function useSkillPublications() {
+  return useQuery({
+    queryKey: [...skillsKey, "publications"],
+    queryFn: () => unwrap(api.GET("/api/v1/skills/publications")),
+  });
+}
+
+export function usePublishSkill() {
+  return useSkillsMutation((b: { id: string; body: SkillPublishBody }) =>
+    unwrap(api.POST("/api/v1/skills/{id}/publish", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
 export function useSetSkillStatus() {
   return useSkillsMutation((b: { id: string; status: "active" | "disabled" }) =>
     unwrap(
@@ -3627,7 +3690,6 @@ export function useDeleteSkill() {
   );
 }
 
-/** Imports a SKILL.md file; it waits for review. */
 /** Imports a SKILL.md, or a skill folder as a zip archive (ADR-0053). */
 export function useImportSkill() {
   return useSkillsMutation(async (file: File) => {
