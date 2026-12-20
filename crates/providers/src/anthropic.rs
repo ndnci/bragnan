@@ -304,6 +304,7 @@ impl ChatProvider for Anthropic {
                     a.iter()
                         .filter_map(|m| {
                             Some(ModelInfo {
+                                uses: vec![crate::ModelUse::Chat],
                                 id: m.get("id")?.as_str()?.to_string(),
                                 display_name: m
                                     .get("display_name")

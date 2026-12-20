@@ -3,6 +3,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::uses::ModelUse;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ProviderKind {
@@ -469,6 +471,34 @@ impl ProviderKind {
     /// What the vendor's official API offers through this adapter. For generic OpenAI-compatible
     /// servers every endpoint of that protocol is attempted; the server reports what it lacks.
     pub fn capabilities(self) -> Capabilities {
+        let makes = |u| crate::media::makes(self).contains(&u);
+        Capabilities {
+            image: makes(ModelUse::Image),
+            video: makes(ModelUse::Video),
+            music: makes(ModelUse::Music),
+            sound: makes(ModelUse::Sound),
+            ..self.understands()
+        }
+    }
+
+    /// The uses of a model this kind can be asked for through its adapter.
+    pub fn usable(self, uses: Vec<ModelUse>) -> Vec<ModelUse> {
+        let caps = self.capabilities();
+        uses.into_iter()
+            .filter(|u| match u {
+                ModelUse::Chat => caps.chat,
+                ModelUse::Embedding => true,
+                ModelUse::Transcription => caps.transcription,
+                ModelUse::Speech => caps.speech,
+                ModelUse::Image => caps.image,
+                ModelUse::Video => caps.video,
+                ModelUse::Music => caps.music,
+                ModelUse::Sound => caps.sound,
+            })
+            .collect()
+    }
+
+    fn understands(self) -> Capabilities {
         let chat = Capabilities {
             chat: true,
             streaming: true,
@@ -522,6 +552,11 @@ pub struct Capabilities {
     pub embeddings: bool,
     pub transcription: bool,
     pub speech: bool,
+    /// Creates images, videos, music, sound effects (ADR-0086).
+    pub image: bool,
+    pub video: bool,
+    pub music: bool,
+    pub sound: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]

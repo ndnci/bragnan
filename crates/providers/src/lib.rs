@@ -17,11 +17,13 @@ pub mod chatgpt;
 pub mod fake;
 pub mod gemini;
 mod http;
+pub mod media;
 pub mod openai;
 mod prompt;
 mod sse;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod uses;
 
 use std::pin::Pin;
 use std::time::Duration;
@@ -33,6 +35,8 @@ use serde_json::Value;
 use zeroize::Zeroizing;
 
 pub use catalog::{Capabilities, ProviderKind, catalog};
+pub use media::{CreateRequest, Progress, Started, Task};
+pub use uses::ModelUse;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -177,11 +181,25 @@ pub enum ChatEvent {
     },
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ModelInfo {
     pub id: String,
     pub display_name: Option<String>,
     pub context_window: Option<u64>,
+    /// What it is for. A list kept from before this was known has none: see [`uses::by_name`].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub uses: Vec<ModelUse>,
+}
+
+impl ModelInfo {
+    /// What it is for, from its name when nothing else says it.
+    pub fn uses(&self) -> Vec<ModelUse> {
+        if self.uses.is_empty() {
+            uses::by_name(&self.id)
+        } else {
+            self.uses.clone()
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -383,6 +401,29 @@ pub trait ChatProvider: Send + Sync {
     fn speak(&self, _req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
         let kind = self.kind();
         Box::pin(async move { Err(ProviderError::unsupported(kind, "speech synthesis")) })
+    }
+
+    /// Creates an image, a video, music, a sound effect or a spoken file (ADR-0086): at once, or
+    /// as a task to [`follow`](Self::follow).
+    fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, req.wish.model_use().as_str())) })
+    }
+
+    /// Where a task of [`create`](Self::create) is.
+    fn follow<'a>(&'a self, _task: &'a Task) -> BoxFuture<'a, Result<Progress, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, "following a creation")) })
+    }
+
+    /// Opens the address of a creation for reading ([`media::Source::Url`]).
+    fn open<'a>(
+        &'a self,
+        _url: &'a str,
+        _with_key: bool,
+    ) -> BoxFuture<'a, Result<bragnan_net::reqwest::Response, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, "creations at an address")) })
     }
 }
 
@@ -608,6 +649,31 @@ impl ChatProvider for Guarded {
             }
             self.inner.speak(req).await
         })
+    }
+
+    fn create(&self, req: CreateRequest) -> BoxFuture<'_, Result<Started, ProviderError>> {
+        Box::pin(async move {
+            let wanted = req.wish.model_use();
+            require(
+                media::makes(self.kind()).contains(&wanted),
+                self.kind(),
+                wanted.as_str(),
+            )?;
+            media::check(&req)?;
+            self.inner.create(req).await
+        })
+    }
+
+    fn follow<'a>(&'a self, task: &'a Task) -> BoxFuture<'a, Result<Progress, ProviderError>> {
+        self.inner.follow(task)
+    }
+
+    fn open<'a>(
+        &'a self,
+        url: &'a str,
+        with_key: bool,
+    ) -> BoxFuture<'a, Result<bragnan_net::reqwest::Response, ProviderError>> {
+        self.inner.open(url, with_key)
     }
 }
 
