@@ -1,7 +1,10 @@
-.PHONY: doctor backup restore clean prune-build
+.PHONY: doctor guard-status backup restore clean prune-build
 
 doctor: ## Diagnose the local environment (tools, ports, infra, config)
 	@scripts/doctor.sh
+
+guard-status: ## What a heavy command would get on this computer now, and the one that is running
+	@scripts/guard.sh status
 
 backup: ## Back up database + object storage (+ encryption if BACKUP_AGE_RECIPIENT is set)
 	@scripts/backup.sh

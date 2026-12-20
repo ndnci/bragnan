@@ -6,6 +6,7 @@
 # apps/web/screenshots/.results/demo-data.json. Everything else is removed at exit.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 load_env
 PW_VERSION="$(node -p "require('./apps/web/package.json').devDependencies['@playwright/test']")"
@@ -60,7 +61,8 @@ SETUP_TOKEN="$(grep -o 'token=bgb_[A-Za-z0-9_-]*' "$LOG_DIR/api.log" | head -1 |
 web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
-docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
+# shellcheck disable=SC2046 # several flags
+docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e CI=1 \
   -e DEMO_DATA=/work/apps/web/screenshots/.results/demo-data.json \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \

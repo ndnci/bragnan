@@ -306,6 +306,7 @@ ndnci
 nent
 networkidle
 newbot
+nextest
 nistp
 NOARCH
 NOBYPASSRLS
@@ -337,6 +338,7 @@ onepassword
 oneshot
 onhold
 onmicrosoft
+oomd
 openclaw
 opendocument
 openrouter
@@ -464,6 +466,7 @@ Syft
 syncer
 tabler
 targz
+taskset
 teamnotes
 thiserror
 threeds

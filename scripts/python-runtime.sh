@@ -13,6 +13,7 @@
 # runtime's sources, lockfile or image needs --update, reviewed with the change.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+case " $* " in *" --check "*) ;; *) under_guard -- "$@" ;; esac
 cd "$BRAGNAN_ROOT"
 
 # Rust 1.100.1 (rust-toolchain.toml), amd64: the bytes depend on the compiler, not the machine.
@@ -48,11 +49,12 @@ trap 'rm -rf "$work"' EXIT
 # RustPython's build script records the time of the last git commit, or of the build when git
 # does not answer: a `git` that answers 0 for that keeps it fixed (and fails for the rest, which
 # then gets RustPython's fixed defaults).
-docker run --rm --platform linux/amd64 \
+# shellcheck disable=SC2046 # several flags
+docker run --rm $(docker_limits) --platform linux/amd64 \
   -v "$BRAGNAN_ROOT/runtimes/python:/src:ro" \
   -v bragnan-python-runtime-registry:/usr/local/cargo/registry \
   -v "$work:/out" \
-  -e CARGO_INCREMENTAL=0 -e SOURCE_DATE_EPOCH=0 -e TZ=UTC \
+  -e CARGO_BUILD_JOBS -e CARGO_INCREMENTAL=0 -e SOURCE_DATE_EPOCH=0 -e TZ=UTC \
   -w /src "$IMAGE" bash -euc "
     printf '#!/bin/sh\ncase \"\$*\" in \"log -1 --format=%%ct\") echo 0 ;; *) exit 1 ;; esac\n' >/usr/local/bin/git
     chmod +x /usr/local/bin/git

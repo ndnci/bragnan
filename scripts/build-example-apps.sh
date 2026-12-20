@@ -11,6 +11,7 @@
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 
 modules_only=0
 case "${1:-}" in

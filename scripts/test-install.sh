@@ -9,6 +9,7 @@
 # At the end it removes what it created: its containers, its volumes and its directory.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 
 SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"

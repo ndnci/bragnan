@@ -23,6 +23,8 @@ FROM ${RUST_IMAGE} AS build
 ARG BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=""
 ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
 WORKDIR /src
+# How many crates to compile at once; cargo's own choice (every processor) when it is not given.
+ARG CARGO_BUILD_JOBS
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,target=/src/target,sharing=locked \

@@ -64,6 +64,8 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make test-demo` | the static demo's Playwright tests (pointer, section names in every language, sphere) |
 | `make db-migrate` / `make db-status` | apply / show migrations |
 | `make doctor` | environment diagnostics |
+| `make guard-status` | what a heavy command would get on this computer now, and the one that is running |
+| `make test-guard` | tests of the guard of heavy commands |
 | `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |
 
 Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (see `.nvmrc`, `packageManager`).
@@ -142,6 +144,30 @@ disk. These rules are not optional.
   databases). Under 20 GB free, run `make test-db-clean` and `make prune-build APPLY=1` first.
 - **Leave nothing behind.** At the end of a task, remove the worktrees, containers, volumes,
   images and databases you created, after checking each one is yours.
+
+## Memory and processors
+
+Builds and tests started side by side have already used up the memory of a development computer, and
+its whole desktop session went down with them. These rules are not optional either.
+
+- **Every heavy command goes through the guard**, `scripts/guard.sh`. The `make` targets and the
+  scripts do it by themselves; for anything else, put it in front:
+  `scripts/guard.sh run -- cargo test -p bragnan-agent`. Heavy means: compiling Rust, a test suite,
+  type checking, ESLint, a web build, a browser test, building or exporting an image.
+- **What the guard does**: one heavy command at a time on the computer, whatever the checkout; it
+  starts only when a quarter of the memory (2 to 8 GiB) stays free for the rest; it gets at most half
+  of the memory, half of the processors, no swap and a low priority, in a control group of its own,
+  so that Linux stops the command and never the editor or the desktop; it is stopped if memory gets
+  short all the same. Exit status 75 means that the guard refused or stopped it.
+- **Never work around it**: no heavy command in the background beside another one, no
+  `BRAGNAN_GUARD=0` to go faster, no higher limits without the maintainer's word. If it refuses or
+  stops something, run a smaller part, or wait. For AI agents, the hook
+  `.claude/hooks/heavy-work-guarded.sh` refuses a heavy command outside of it.
+- **Run the smallest thing that answers the question**: one crate, one test file, one E2E story; the
+  whole suite once, before the pull request.
+- `/tmp` is kept in memory on many computers: no large file there (an exported image, a build).
+- What runs in Docker is outside the guard's group: give it the same limits (`docker_limits` in
+  `scripts/lib.sh`). `make guard-status` shows what there is room for.
 
 ## Language and commit conventions
 

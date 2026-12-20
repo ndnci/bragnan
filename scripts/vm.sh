@@ -170,6 +170,7 @@ check_room() {
   if [ "$free" -lt 25 ]; then
     die "$free GiB free under $LIMA_HOME: the dev VM needs 25 GiB (its disk grows up to $VM_DSK GiB)"
   fi
+  "$BRAGNAN_ROOT/scripts/guard.sh" room $((VM_MEM * 1024)) || die "the dev VM was not created"
 }
 
 # ── The VM ───────────────────────────────────────────────────────────────────────────────────
@@ -189,6 +190,8 @@ vm_up() {
   case "$(vm_status)" in
     Running) ;;
     Stopped)
+      size_vm
+      "$BRAGNAN_ROOT/scripts/guard.sh" room $((VM_MEM * 1024)) || die "the dev VM was not started"
       step "Starting the dev VM"
       lima start --tty=false --timeout 30m "$NAME"
       ;;

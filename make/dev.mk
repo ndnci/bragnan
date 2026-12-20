@@ -27,13 +27,13 @@ dev-logs: ## Follow the logs of make dev (target/dev-logs/)
 	@tail -n 100 -F target/dev-logs/api.log target/dev-logs/worker.log target/dev-logs/web.log
 
 dev-api: ## Run only the API (uses .env)
-	@$(WITH_ENV) $(CARGO) run -p bragnan-api
+	@$(WITH_ENV) $(GUARD_SERVER) $(CARGO) run -p bragnan-api
 
 dev-worker: ## Run only the worker (uses .env)
-	@$(WITH_ENV) $(CARGO) run -p bragnan-worker
+	@$(WITH_ENV) $(GUARD_SERVER) $(CARGO) run -p bragnan-worker
 
 dev-web: ## Run only the web app (Next.js dev server on :3000)
-	@pnpm --filter @bragnan/web dev
+	@$(GUARD_SERVER) pnpm --filter @bragnan/web dev
 
 .PHONY: translate
 translate: ## Write the texts missing from the other languages (LOCALE=code for one; needs an OpenRouter key)

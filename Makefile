@@ -33,6 +33,11 @@ ifneq ($(NODE_BIN),)
   export PATH := $(NODE_BIN):$(PATH)
 endif
 
+# In front of every heavy command: one at a time, within half of this computer (scripts/guard.sh).
+GUARD := scripts/guard.sh run --
+# The same limits for a server that runs for hours: it does not take the turn of a build.
+GUARD_SERVER := scripts/guard.sh run --alongside --
+
 COMPOSE := docker compose --env-file $(ENV_FILE) -f $(COMPOSE_DEV)
 # Loads .env into the environment of a recipe line.
 WITH_ENV := set -a; [ -f $(ENV_FILE) ] && . ./$(ENV_FILE); set +a;
