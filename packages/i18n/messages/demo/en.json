@@ -90,7 +90,9 @@
   },
   "skills": {
     "project": "When I ask where a project stands",
+    "projectBefore": "1. Read what is remembered about the project.\n2. List its open tasks.\n3. Say what is done, what is next and what is blocked, in five lines at most.",
     "projectSteps": "1. Read what is remembered about the project.\n2. List its open tasks, the late ones first.\n3. Say what is done, what is next and what is blocked, in five lines at most.",
+    "projectReason": "The late tasks came last, and you asked for them twice.",
     "week": "When I ask what is due this week",
     "weekSteps": "1. List the tasks due in the next seven days.\n2. Group them by day, and put what is late on top.\n3. Propose one task to start with."
   }

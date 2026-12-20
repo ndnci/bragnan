@@ -90,7 +90,9 @@
   },
   "skills": {
     "project": "Wenn ich frage, wo ein Projekt steht",
+    "projectBefore": "1. Lies, was über das Projekt gespeichert ist.\n2. Liste seine offenen Aufgaben auf.\n3. Nenne in maximal fünf Zeilen, was erledigt ist, was als Nächstes ansteht und was blockiert ist.",
     "projectSteps": "1. Lies, was über das Projekt gespeichert ist.\n2. Liste seine offenen Aufgaben auf, die überfälligen zuerst.\n3. Nenne in maximal fünf Zeilen, was erledigt ist, was als Nächstes ansteht und was blockiert ist.",
+    "projectReason": "Die verspäteten Aufgaben kamen zuletzt, und du hast zweimal nach ihnen gefragt.",
     "week": "Wenn ich frage, was diese Woche fällig ist",
     "weekSteps": "1. Liste die Aufgaben auf, die in den nächsten sieben Tagen fällig sind.\n2. Gruppiere sie nach Tag und setze die überfälligen an den Anfang.\n3. Schlage eine Aufgabe vor, mit der begonnen werden soll."
   }

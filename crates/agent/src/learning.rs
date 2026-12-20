@@ -617,9 +617,12 @@ fn clip(text: &str) -> String {
     bragnan_core::redact::mask_secret_lines(&out).into_owned()
 }
 
+/// The end of a request, its topic and what was asked.
+type Head = (String, Option<String>, Option<Uuid>, Option<String>);
+
 /// The request as its look back reads it.
 async fn told(tx: &mut Tx, run_id: Uuid) -> Result<Option<(String, Option<Uuid>)>, Error> {
-    let head: Option<(String, Option<String>, Option<Uuid>, Option<String>)> = sqlx::query_as(
+    let head: Option<Head> = sqlx::query_as(
         "SELECT r.status::text, r.stop_reason, r.context_id, i.content
          FROM runs r LEFT JOIN messages i ON i.id = r.input_message_id WHERE r.id = $1",
     )

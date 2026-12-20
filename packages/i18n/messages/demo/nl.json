@@ -90,7 +90,9 @@
   },
   "skills": {
     "project": "Wanneer ik vraag hoe het met een project staat",
+    "projectBefore": "1. Lees wat er over het project is onthouden.\n2. Maak een lijst van de openstaande taken.\n3. Vertel in maximaal vijf regels wat er is gedaan, wat de volgende stap is en wat er vastloopt.",
     "projectSteps": "1. Lees wat er over het project is onthouden.\n2. Zet de openstaande taken op een rij, de late eerst.\n3. Vertel in maximaal vijf regels wat er is gedaan, wat de volgende stap is en wat er vastloopt.",
+    "projectReason": "De late taken kwamen als laatste, en je hebt er twee keer om gevraagd.",
     "week": "Wanneer ik vraag wat er deze week moet gebeuren",
     "weekSteps": "1. Zet de taken die in de komende zeven dagen moeten worden gedaan op een rij.\n2. Groepeer ze per dag en zet wat te laat is bovenaan.\n3. Stel één taak voor om mee te beginnen."
   }

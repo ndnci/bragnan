@@ -192,7 +192,13 @@ export function SkillHistory({ skill }: { skill: Skill }) {
   if (versions.data.length === 0) return null;
   const all = [{ ...skill, reason: skill.change_reason }, ...versions.data];
   const putBack = async (version: number) => {
-    if (!(await confirmAction({ message: t("putBackConfirm", { version }), confirmLabel: t("putBack") })))
+    if (
+      !(await confirmAction({
+        message: t("putBackConfirm", { version }),
+        confirmLabel: t("putBack"),
+        danger: false,
+      }))
+    )
       return;
     restore.mutate(
       { id: skill.id, version },

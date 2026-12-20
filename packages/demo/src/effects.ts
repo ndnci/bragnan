@@ -555,6 +555,37 @@ export const EFFECTS: Record<string, Effect> = {
     for (const i of changed) if (isItem(i.shipped)) i.shipped = { ...i.shipped, edited: true };
     return changed[0] ?? REFUSED;
   },
+  // An earlier text comes back as the latest one, and the one it replaces joins the history.
+  "POST /api/v1/skills/{id}/versions/{version}/restore": (s, w) => {
+    const path = `${V1}/skills/${w.params.id!}/versions`;
+    const history = items(s.entries.get(`GET ${path}`)?.body);
+    const wanted = history.find((v) => String(v.version) === w.params.version);
+    const skill = s.named(w.params.id!).find((i) => "instructions" in i);
+    if (!wanted || !skill) return REFUSED;
+    const { version, name, description, instructions, tools, changed_by, restored_from, changed_at } = skill;
+    const replaced = {
+      version,
+      name,
+      description,
+      instructions,
+      tools,
+      changed_by,
+      restored_from,
+      changed_at,
+    };
+    s.put(path, [{ ...replaced, reason: skill.change_reason ?? null }, ...history]);
+    return s.change(w.params.id!, {
+      description: wanted.description,
+      instructions: wanted.instructions,
+      tools: wanted.tools,
+      version: Number(version) + 1,
+      restored_from: wanted.version,
+      changed_by: "user",
+      change_reason: null,
+      learned: false,
+      changed_at: s.now(),
+    })[0];
+  },
   // The recording has their changed words only, and the catalog is another server.
   "POST /api/v1/skills/shipped/{name}/restore": () => REFUSED,
   "POST /api/v1/skills/{id}/publish": () => REFUSED,

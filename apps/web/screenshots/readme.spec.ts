@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
-import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
+import { ABOUT_ME, CARD, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
-import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
+import { listen, recordRuns, tour, visitEverything, withLearned, type ViewPath } from "./record";
 import { fixedDates, showFixed } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
@@ -58,12 +58,8 @@ function doneFor(request: string): string {
       plan(3),
       plan(4),
     ],
-    [REQUESTS[1]!]: [
-      call("recall", { query: "garden" }),
-      call("list_tasks", { query: "garden" }),
-      call("save_skill", LEARNED.project),
-    ],
-    [REQUESTS[2]!]: [call("list_tasks", {}), call("save_skill", LEARNED.week)],
+    [REQUESTS[1]!]: [call("recall", { query: "garden" }), call("list_tasks", { query: "garden" })],
+    [REQUESTS[2]!]: [call("list_tasks", {})],
   };
   return (calls[request] ?? []).join(" ");
 }
@@ -211,10 +207,6 @@ test("a fresh instance with fictional data", async () => {
 
   // A few requests, so that Activity and Statistics have something to show.
   for (const text of REQUESTS) await send(text);
-  // One of the two skills it kept is approved, the other one still waits.
-  const skills = (await api("GET", "/skills")) as { id: string; name: string }[];
-  const kept = skills.find((s) => s.name === LEARNED.project.name);
-  await api("PUT", `/skills/${kept!.id}/status`, { status: "active" });
 
   // The dates the pictures show, moved onto a fixed moment (see time.ts).
   const runs = (await api("GET", "/activity/runs?limit=40")) as { id: string }[];
@@ -339,7 +331,7 @@ test("the static demo's recording", async ({ browser }) => {
   const lived = await signedIn(browser, { email, password });
   const stopLived = listen(lived.page);
   await visitEverything(lived.page);
-  const livedAccount = await stopLived();
+  const livedAccount = withLearned(await stopLived(), recordedAt);
 
   // A person invited a moment ago: the first visit, with the setup assistant.
   const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };

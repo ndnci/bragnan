@@ -18,7 +18,7 @@ describe("the fictional account", () => {
       ...PEOPLE.map((p) => p.relationship).filter((r) => !known.has(r)),
       ...ABOUT_ME,
       CARD,
-      ...Object.values(LEARNED).flatMap((s) => [s.description, s.instructions]),
+      ...Object.values(LEARNED).flatMap(({ name: _, ...texts }) => Object.values(texts)),
       ...TOPICS.flatMap(({ title, note, memories }) => [
         title,
         ...(note ? [note.title, documentText(note)] : []),

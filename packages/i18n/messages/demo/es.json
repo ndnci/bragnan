@@ -90,7 +90,9 @@
   },
   "skills": {
     "project": "Cuando pregunto en qué estado se encuentra un proyecto",
+    "projectBefore": "1. Lee lo que se recuerda sobre el proyecto.\n2. Enumera sus tareas abiertas.\n3. Di qué está hecho, qué sigue y qué está bloqueado, en cinco líneas como máximo.",
     "projectSteps": "1. Lee lo que se recuerda sobre el proyecto.\n2. Enumera sus tareas pendientes, primero las atrasadas.\n3. Di qué está hecho, qué sigue y qué está bloqueado, en cinco líneas como máximo.",
+    "projectReason": "Las tareas tardías llegaron al final, y las pediste dos veces.",
     "week": "Cuando pregunto qué vence esta semana",
     "weekSteps": "1. Enumera las tareas que vencen en los próximos siete días.\n2. Agrúpalas por día y coloca lo que está atrasado en la parte superior.\n3. Propón una tarea con la que empezar."
   }

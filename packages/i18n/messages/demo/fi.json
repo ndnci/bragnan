@@ -90,7 +90,9 @@
   },
   "skills": {
     "project": "Kun kysyn projektin tilannetta",
+    "projectBefore": "1. Lue, mitä projektista on muistissa.\n2. Listaa sen avoimet tehtävät.\n3. Kerro, mikä on tehty, mikä on seuraavaksi ja mikä on estynyt, enintään viidellä rivillä.",
     "projectSteps": "1. Lue, mitä projektista on muistissa.\n2. Listaa avoimet tehtävät, myöhässä olevat ensin.\n3. Kerro, mikä on tehty, mikä on seuraavaksi ja mikä on estynyt, enintään viidellä rivillä.",
+    "projectReason": "Myöhässä olevat tehtävät tulivat viimeisenä, ja pyysit niitä kahdesti.",
     "week": "Kun kysyn, mitä on määrä tehdä tällä viikolla",
     "weekSteps": "1. Listaa tehtävät, jotka erääntyvät seuraavan seitsemän päivän aikana.\n2. Ryhmittele ne päivittäin ja aseta myöhässä olevat ylimmäksi.\n3. Ehdota yhtä tehtävää, josta aloittaa."
   }

@@ -18,17 +18,19 @@ export function LearningSettings() {
   if (!learning.data) return <PanelSkeleton rows={1} />;
   const instance = learning.data.instance as Mode;
   const off = instance === "off";
+  const said = (value: Choice) => (value === "instance" ? t(`mode.${instance}`) : t(`setting.hint_${value}`));
   return (
     <Card id="learning" title={t("setting.title")} intro={t("setting.about")}>
       <DisabledReason reason={off ? t("setting.offHere") : null} className="block max-w-md">
         <Select
           label={t("setting.label")}
+          description={off ? undefined : said(choice as Choice)}
           value={off ? "off" : choice}
           disabled={off}
           data={LEARNING.map((value) => ({
             value,
             label: t(`setting.value_${value}`),
-            hint: value === "instance" ? t(`mode.${instance}`) : t(`setting.hint_${value}`),
+            hint: said(value),
           }))}
           onChange={(v) => v && setChoice(v as Choice)}
           allowDeselect={false}

@@ -224,7 +224,7 @@ static SAVE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Keep a skill",
     description: "Keeps a reusable procedure: when the user asks you to remember how to do something step by \
                   step, or when you worked out how to do something that will come back. The result says whether \
-                  it can be used now or waits for the user's review in Apps → Skills. Never put passwords, \
+                  it can be used now or waits for the user's review in Skills. Never put passwords, \
                   keys or other secrets in a skill.",
     parameters: json!({
         "type": "object",
@@ -279,13 +279,13 @@ impl Tool for SaveSkill {
             Ok(ToolOutput {
                 content: if now {
                     format!(
-                        "Saved {}. It can be used from now on; the user sees it in Apps → Skills and can \
+                        "Saved {}. It can be used from now on; the user sees it in Skills and can \
                          change it or turn it off.",
                         saved.name
                     )
                 } else {
                     format!(
-                        "Saved {} for the user's review. It can be used once they approve it in Apps → Skills.",
+                        "Saved {} for the user's review. It can be used once they approve it in Skills.",
                         saved.name
                     )
                 },
@@ -410,7 +410,7 @@ impl Tool for ImproveSkill {
                 },
                 None => ToolOutput {
                     content: format!(
-                        "Proposed to the user, who decides in Apps → Skills. {name} stays as it is until then."
+                        "Proposed to the user, who decides in Skills. {name} stays as it is until then."
                     ),
                     summary: format!("Proposed a change to the skill {name}."),
                     subject: Subject::new("skill", skill.id),

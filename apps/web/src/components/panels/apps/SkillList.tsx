@@ -34,9 +34,9 @@ export function SkillList({
             <button
               type="button"
               onClick={() => onOpen(s.id)}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-start"
+              className="flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line bg-surface px-3 py-2 text-start"
             >
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-[1_1_220px]">
                 <span className="block text-sm">{title}</span>
                 <span className={`block text-xs text-muted ${learned ? "line-clamp-3" : "truncate"}`}>
                   {said}
@@ -47,7 +47,7 @@ export function SkillList({
                   </span>
                 )}
               </span>
-              <span className="flex flex-wrap items-center justify-end gap-1">
+              <span className="flex flex-wrap items-center gap-1">
                 {s.status === "review" && (
                   <InfoBadge info={t("statusInfo.review")} size="xs" variant="light" color="yellow">
                     {t("status.review")}
