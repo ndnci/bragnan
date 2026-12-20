@@ -11511,6 +11511,58 @@
         }
       }
     },
+    "/api/v1/github/branches": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "The branches of a repository the person reaches, the default one first.",
+        "operationId": "listGithubBranches",
+        "parameters": [
+          {
+            "name": "repository",
+            "in": "query",
+            "description": "`owner/name`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/github/callback": {
       "get": {
         "tags": [
@@ -18592,6 +18644,49 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/providers/{id}/voices": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "The voices a provider reads with (a free call); empty when it has no list of them.",
+        "operationId": "listProviderVoices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProviderVoice"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27286,6 +27381,13 @@
             "type": "string",
             "format": "uuid"
           },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The license its manifest names (SPDX), when it is valid."
+          },
           "manifest_problem": {
             "type": [
               "string",
@@ -27474,6 +27576,13 @@
           "confirm": {
             "type": "boolean",
             "description": "The person confirmed they reviewed the app and want it published."
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Another license than the manifest's (SPDX): the draft takes it before it is sent."
           },
           "notes": {
             "type": "string",
@@ -27729,6 +27838,13 @@
           "confirm": {
             "type": "boolean",
             "description": "The person read the draft's files and wants it public once reviewed."
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Another license than the manifest's (SPDX): the draft takes it before it is sent."
           },
           "notes": {
             "type": "string",
@@ -40571,6 +40687,29 @@
             "type": "integer",
             "format": "int64",
             "description": "Workspaces with other members whose models name it."
+          }
+        }
+      },
+      "ProviderVoice": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In the provider's own words."
+          },
+          "id": {
+            "type": "string",
+            "description": "What the voice settings keep."
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

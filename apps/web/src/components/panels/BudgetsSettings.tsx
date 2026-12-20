@@ -18,6 +18,7 @@ import {
   useUpdateBudget,
   useUsage,
 } from "@/lib/api";
+import type { Schemas } from "@bragnan/sdk";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, formatPrice, toMicros } from "@/lib/money";
 import { ProviderMark } from "../ProviderMark";
@@ -554,7 +555,7 @@ function NewPrice({
   onDone,
 }: {
   currency: string;
-  providers: { id: string; label: string; kind: string }[];
+  providers: Schemas["ProviderDto"][];
   onDone: () => void;
 }) {
   const t = useTranslations("settings.prices");
