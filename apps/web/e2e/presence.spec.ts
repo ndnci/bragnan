@@ -2890,6 +2890,112 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("local models: find one this server can run, download it, set it, use it, stop another and remove it", async () => {
+  // The models' service is apps/web/e2e/fake-localai.mjs: nothing is downloaded, nothing runs.
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog").first();
+  await dialog.getByRole("tab", { name: "Local models" }).click();
+  // No model yet: the screen opens on the catalog, with what the server has.
+  await expect(dialog.getByTestId("local-models-machine")).toContainText("8 GB");
+  await expect(dialog.getByRole("radio", { name: "Catalog" })).toBeChecked();
+  const search = dialog.getByRole("textbox", { name: "Search" });
+  await page.screenshot({ path: "e2e/.results/local-models-catalog.png" });
+
+  // What cannot run here is left out, and shown with the reason when it is asked for.
+  await search.fill("qwen3.5-397b");
+  await expect(dialog.getByText("Nothing matches.")).toBeVisible();
+  await dialog.locator("label").filter({ hasText: "Only what this server can run" }).click();
+  const tooBig = dialog.getByTestId(/^local-model-qwen3\.5-397b/).first();
+  await expect(tooBig.getByRole("button", { name: /^Download/ })).toBeDisabled();
+  await tooBig.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toContainText(/needs? about [\d.,]+ GB/i);
+  await page.screenshot({ path: "e2e/.results/local-models-refused.png" });
+  await dialog.locator("label").filter({ hasText: "Only what this server can run" }).click();
+
+  // One that runs well: downloaded with one click, followed where it was asked for.
+  await search.fill("lfm2.5-230m");
+  const small = dialog.getByTestId("local-model-lfm2.5-230m");
+  await expect(small.getByRole("img", { name: /^Runs well on this server/ })).toBeVisible();
+  await small.getByRole("button", { name: "Download lfm2.5-230m" }).click();
+  await expect(small.getByRole("progressbar", { name: "Downloading lfm2.5-230m" })).toBeVisible();
+
+  // A second one waits for its turn, then is stopped.
+  await search.fill("sd-1.5-ggml");
+  const draws = dialog.getByTestId("local-model-sd-1.5-ggml");
+  await draws.getByRole("button", { name: "Download sd-1.5-ggml" }).click();
+  await expect(draws.getByText("Waiting: models are downloaded one at a time.")).toBeVisible();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^On this server$/ })
+    .click();
+  const mine = dialog.getByTestId("local-installed-lfm2.5-230m");
+  await expect(mine).toBeVisible({ timeout: 30_000 });
+  const second = dialog.getByTestId("local-install-sd-1.5-ggml");
+  await expect(second.getByText(/^\d+%/)).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/local-models-installed.png" });
+  await second.getByRole("button", { name: "Cancel" }).click();
+  await expect(second).toHaveCount(0);
+  await expect(mine).toContainText("Default");
+
+  // Its settings are what the engine works out until somebody writes one, within its bounds.
+  await mine.getByRole("button", { name: "Settings" }).click();
+  const form = page.getByRole("dialog", { name: "Settings of lfm2.5-230m" });
+  await expect(form.getByLabel("Size of the context, in tokens")).toHaveValue("");
+  await form.getByLabel("Size of the context, in tokens").fill("16384");
+  await page.screenshot({ path: "e2e/.results/local-models-settings.png" });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await mine.getByRole("button", { name: "Settings" }).click();
+  await expect(form.getByLabel("Size of the context, in tokens")).toHaveValue("16384");
+  await form.getByRole("button", { name: "Use the recommended values" }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+
+  // How they share the memory.
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Memory$/ })
+    .click();
+  await dialog.getByLabel("Models in memory at once").fill("2");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("button", { name: "Save" })).toBeDisabled();
+  await expect(dialog.getByLabel("Models in memory at once")).toHaveValue("2");
+  await page.screenshot({ path: "e2e/.results/local-models-memory.png" });
+
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // Everyone finds it among their models, under "This server".
+  await dialog.getByRole("button", { name: "Close" }).first().click();
+  await openAccount("My Bragnan");
+  await page.getByRole("dialog").getByRole("tab", { name: "Models" }).click();
+  await expect(page.getByRole("dialog").getByText("This server", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("combobox").first()).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/local-models-provider.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Uninstalling the part says what happens to the models, and deletes them only when asked to.
+  await openAccount("Administration");
+  await dialog.getByRole("tab", { name: "Local models" }).click();
+  await dialog.getByRole("button", { name: "Uninstall" }).click();
+  const gone = page.getByRole("dialog", { name: /^Uninstall/ });
+  await expect(gone.getByRole("checkbox", { name: "Delete the downloaded models too" })).not.toBeChecked();
+  await page.screenshot({ path: "e2e/.results/local-models-uninstall.png" });
+  await page.keyboard.press("Escape");
+  await expect(gone).toHaveCount(0);
+
+  // Removed, it leaves the lists of models too.
+  await mine.getByRole("button", { name: "Remove" }).click();
+  const remove = page.getByRole("dialog", { name: "Remove lfm2.5-230m?" });
+  await remove.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(remove).toHaveCount(0);
+  await expect(mine).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("domains: add one with its DNS records, check it, use it for email, make it the main domain and remove it", async () => {
   // The stand-in resolver (fake-relaynest.mjs) publishes what an administrator would create at
   // their DNS host; the main domain (localhost here) has a public address there.

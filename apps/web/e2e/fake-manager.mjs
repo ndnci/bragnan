@@ -15,6 +15,7 @@ const parts = new Map([
   ["voice", { installed: false, running: false }],
   ["sandbox", { installed: true, running: true }],
   ["relaynest", { installed: false, running: false }],
+  ["models", { installed: true, running: true }],
 ]);
 let job = null;
 let log = [];
