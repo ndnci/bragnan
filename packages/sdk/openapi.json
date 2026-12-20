@@ -35082,6 +35082,7 @@
         "type": "object",
         "required": [
           "effective",
+          "workspace",
           "routes"
         ],
         "properties": {
@@ -35102,6 +35103,10 @@
               "$ref": "#/components/schemas/RouteDto"
             },
             "description": "The user's and their workspaces' ordered models per profile."
+          },
+          "workspace": {
+            "type": "string",
+            "description": "The workspace's profile, used by those who follow it."
           }
         }
       },

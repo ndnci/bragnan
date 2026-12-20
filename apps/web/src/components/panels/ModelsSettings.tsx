@@ -2,7 +2,14 @@
 
 import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconExternalLink, IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
+import {
+  IconExternalLink,
+  IconFeather,
+  IconKey,
+  IconPlugConnected,
+  IconPlus,
+  IconTrash,
+} from "@tabler/icons-react";
 import { ApiError, type Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
@@ -20,6 +27,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { providerKind } from "@/lib/providers";
 import { useUi } from "@/lib/store";
+import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -324,7 +332,12 @@ function ProviderCard({
               ).map(
                 ([key, label]) =>
                   p.profile_models?.[key] && (
-                    <div key={key} className="flex gap-1">
+                    <div key={key} className="flex items-center gap-1">
+                      {key === "light" ? (
+                        <IconFeather size={14} stroke={1.8} className="shrink-0" aria-hidden="true" />
+                      ) : (
+                        <ProfileIcon profile={key} size={14} />
+                      )}
                       <dt>{label}:</dt>
                       <dd className="m-0 break-all">{p.profile_models[key]}</dd>
                     </div>

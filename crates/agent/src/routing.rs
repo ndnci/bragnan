@@ -214,6 +214,11 @@ pub async fn effective_profile(tx: &mut Tx, scope: Scope, workspace_id: Uuid) ->
     if let Some(p) = user_profile(tx, scope).await? {
         return Ok(p);
     }
+    workspace_profile(tx, workspace_id).await
+}
+
+/// The profile of `workspace_id`, for those who follow it.
+pub async fn workspace_profile(tx: &mut Tx, workspace_id: Uuid) -> Result<Profile, Error> {
     let ws: Option<String> = sqlx::query_scalar("SELECT model_profile::text FROM workspaces WHERE id = $1")
         .bind(workspace_id)
         .fetch_optional(&mut **tx)
