@@ -244,6 +244,7 @@
       "models": "Modelos",
       "permissions": "Permissões",
       "budgets": "Uso e orçamentos",
+      "workshop": "Oficina",
       "memory": "Pesquisa de memória",
       "storage": "Armazenamento",
       "notifications": "Notificações",
@@ -843,6 +844,14 @@
         "downloading": "A baixar a imagem de compilação (cerca de 1,2 GB)…",
         "ready": "A imagem de compilação está no servidor.",
         "failed": "A imagem de compilação não pôde ser baixada: {error}. Desative e ative a opção para tentar novamente."
+      },
+      "workshop": {
+        "label": "Oficina",
+        "hint": "Cada pessoa tem um espaço onde o seu assistente instala software e o mantém: ferramentas, bibliotecas, projetos. A sandbox transfere a sua imagem (cerca de 300 MB); cada oficina comporta até 4 GB, a menos que o servidor diga o contrário. Desligada, a imagem é removida e o que as pessoas instalaram permanece, para quando for ligada novamente.",
+        "missing": "A sandbox não oferece oficina: precisa de gVisor e de BRAGNAN_SANDBOX_WORKSHOP_IMAGE no servidor.",
+        "downloading": "A transferir a imagem da oficina (cerca de 300 MB)…",
+        "ready": "A imagem da oficina está no servidor.",
+        "failed": "Não foi possível transferir a imagem da oficina: {error}. Desligue e ligue a opção novamente para tentar de novo."
       },
       "sites": {
         "title": "Sites que os programas podem aceder",
@@ -1461,7 +1470,8 @@
       "person": "Abrir o cartão",
       "file": "Abrir o ficheiro",
       "app": "Abrir a aplicação",
-      "api": "Abrir as APIs"
+      "api": "Abrir as APIs",
+      "workshop": "Abrir a oficina"
     },
     "created": {
       "title": "O que foi criado",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tickets, utilizadores e artigos."
     }
   },
+  "workshop": {
+    "title": "Oficina",
+    "intro": "Um espaço onde o seu assistente instala software e o mantém para a próxima vez: ferramentas, bibliotecas, projetos inteiros. Peça algo que precise de um programa, e ele instala-o aqui, com o seu acordo.",
+    "unused": "Nada aqui ainda. Por exemplo, peça: “Instale o ffmpeg e transforme este vídeo em MP3.”",
+    "apart": "A sua oficina é separada deste servidor, dos seus ficheiros e do seu cofre. O que está nela não faz parte dos backups do Bragnan: a lista do que está instalado sim, para que possa ser instalado novamente.",
+    "off": "A oficina está desligada aqui. Um administrador pode ligá-la.",
+    "offAdmin": "A oficina está desligada. Ligada, cada pessoa aqui tem a sua; nada é instalado neste servidor em si.",
+    "turnOn": "Abrir as configurações da sandbox de código",
+    "measuring": "A medir o espaço que ocupa…",
+    "space": "{used} usado de {limit}",
+    "failed": "A última ação não funcionou",
+    "working": {
+      "uninstall": "A desinstalar…",
+      "snapshot": "A salvar a oficina…",
+      "restore": "A restaurar a oficina como estava…",
+      "reinstall": "A instalar tudo novamente: isso pode levar vários minutos…",
+      "reset": "A esvaziar a oficina…"
+    },
+    "installed": "Instalado",
+    "installedIntro": "O que o seu assistente instalou a seu pedido, o mais recente primeiro.",
+    "nothing": "Nenhum software instalado.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (programas)"
+    },
+    "uninstall": "Desinstalar {name}",
+    "uninstallConfirm": "Desinstalar {name}? Outro software na oficina pode precisar dele.",
+    "lost": "O software não está mais lá",
+    "lostHow": "Esta lista vem do backup do Bragnan, mas a oficina em si está vazia: estava noutro servidor ou foi perdida.",
+    "reinstall": "Instalar tudo novamente",
+    "snapshots": "Cópias salvas",
+    "snapshotsIntro": "A oficina é guardada antes de cada instalação e quando pede. As três mais recentes são conservadas.",
+    "save": "Salvar agora",
+    "noSnapshot": "Nenhuma cópia salva ainda.",
+    "before": "Antes de instalar {names}",
+    "asked": "Salvo a pedido",
+    "packages": "{count, plural, =0 {nada instalado} one {# software} other {# software}}",
+    "restore": "Restaurar",
+    "restoreOf": "Restaurar a cópia de {when}",
+    "restoreConfirm": "Restaurar a oficina como estava em {when}? Tudo o que foi feito lá desde então será perdido.",
+    "reset": "Recomeçar",
+    "resetIntro": "Esvazia a oficina: o software, os ficheiros deixados lá e as cópias guardadas. Os seus Ficheiros no Bragnan não são tocados.",
+    "resetConfirm": "Esvaziar a oficina? Tudo nela será eliminado permanentemente, incluindo as cópias guardadas.",
+    "resetDo": "Esvaziar a oficina",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "Servidores MCP",
     "intro": "Conecte ferramentas de outras aplicações que falam o Model Context Protocol. O seu assistente pode usá-las como próprias, sob as mesmas permissões.",
@@ -7003,6 +7060,7 @@
       "vault": "Cofre e cartões",
       "github": "GitHub",
       "code": "Código",
+      "workshop": "Oficina",
       "apps": "Escrever aplicações",
       "general": "Geral",
       "installed": "Aplicações instaladas"
@@ -7097,7 +7155,12 @@
       "api_write": "Alterar algo através de uma API",
       "api_connect": "Propor uma API para conectar",
       "api_update": "Alterar uma API conectada",
-      "api_remove": "Remover uma API conectada"
+      "api_remove": "Remover uma API conectada",
+      "workshop_files": "Ficheiros da oficina",
+      "workshop_install": "Instalar software na oficina",
+      "workshop_manage": "Gerir a oficina",
+      "workshop_run": "Trabalhar na oficina",
+      "workshop_run_online": "Trabalhar na oficina com acesso à internet"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -7189,7 +7252,12 @@
       "api_write": "Cria, altera ou elimina algo num serviço que conectou.",
       "api_connect": "Prepara a conexão com um novo serviço, para aprovar.",
       "api_update": "Renomeia uma conexão, ativa ou desativa, ou propõe outro endereço para ela.",
-      "api_remove": "Esquece um serviço que conectou."
+      "api_remove": "Esquece um serviço que conectou.",
+      "workshop_files": "Copia ficheiros entre os seus Ficheiros e a sua oficina.",
+      "workshop_install": "Instala software na sua oficina, onde ele permanece.",
+      "workshop_manage": "Mostra o que está instalado na sua oficina, desinstala, salva ou restaura.",
+      "workshop_run": "Executa comandos na sua oficina, com o software instalado lá, offline.",
+      "workshop_run_online": "Executa comandos na sua oficina que também podem aceder à internet."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a 30 dias. Aprova cada endereço antes de existir.",
@@ -7281,7 +7349,12 @@
       "api_write": "Cria, altera ou elimina algo num serviço que conectou. É recusado até que ative \"Permitir alterar coisas\" para esse serviço. Ele pergunta primeiro, a menos que decida o contrário aqui; eliminar pergunta sempre. O que for eliminado lá pode desaparecer para sempre. O seu cofre adiciona a chave por conta própria: o assistente nunca a vê.",
       "api_connect": "Anota o endereço de um serviço e como fazer login nele, depois deixa a decisão com o utilizador no meu Bragnan, APIs. Nada é contactado e nenhuma chave é usada antes de o utilizador aprovar. O utilizador escolhe a chave pessoalmente; o assistente nunca a solicita na conversa.",
       "api_update": "Renomeia uma conexão, desativa ou reativa, ou anota o que o serviço pode fazer. Outro endereço, outra forma de login ou o direito de alterar coisas é apenas uma proposta: aguarda o utilizador no meu Bragnan, APIs.",
-      "api_remove": "Remove a conexão com um serviço, após perguntar ao utilizador. A chave permanece no seu cofre, e nada é eliminado no próprio serviço."
+      "api_remove": "Remove a conexão com um serviço, após perguntar ao utilizador. A chave permanece no seu cofre, e nada é eliminado no próprio serviço.",
+      "workshop_files": "Copia um dos seus ficheiros para a sua oficina para que o software lá possa trabalhar nele, salva um resultado da oficina nos seus Ficheiros ou lista o que está na oficina. Os seus Ficheiros nunca são abertos para a oficina como um todo: cada ficheiro é copiado pelo nome, até 512 MB. Ele não pergunta primeiro.",
+      "workshop_install": "Instala ferramentas e bibliotecas do PyPI (Python), npm (Node.js) ou conda-forge (programas como ffmpeg ou pandoc) na sua oficina, onde permanecem para a próxima vez. Ele pergunta primeiro, com os nomes exatos: qualquer um pode publicar um pacote nesses lugares. Nada é instalado no servidor em si, nada é executado como administrador, e a instalação atinge apenas esses lugares. A oficina é guardada antes, para que possa voltar.",
+      "workshop_manage": "Mostra o que está instalado na sua oficina e o espaço que ocupa, desinstala software e salva a oficina (os três mais recentes são mantidos) sem perguntar. Restaurá-la como era pergunta primeiro: o que foi feito desde então é perdido. Esvaziá-la pergunta toda vez: tudo nela é eliminado permanentemente, incluindo as suas cópias guardadas.",
+      "workshop_run": "Executa comandos na sua oficina: um espaço que permanece de uma solicitação para a próxima, com o software instalado lá. Não tem internet, nenhum acesso aos seus ficheiros, exceto os copiados, e nenhum ao servidor ou ao seu cofre. Nada continua em execução quando um comando termina. Ele não pergunta primeiro, já que nada do que faz pode sair da oficina.",
+      "workshop_run_online": "Executa comandos na sua oficina que também podem aceder à internet, mas apenas os sites que o administrador permite: para transferir um projeto ou um ficheiro, por exemplo. Ele pergunta primeiro, pois o que está na oficina poderia então sair dela."
     }
   },
   "notFound": {

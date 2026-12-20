@@ -244,6 +244,7 @@
       "models": "Mallit",
       "permissions": "Käyttöoikeudet",
       "budgets": "Käyttö ja budjetit",
+      "workshop": "Verstas",
       "memory": "Muistihaku",
       "storage": "Tallennustila",
       "notifications": "Ilmoitukset",
@@ -843,6 +844,14 @@
         "downloading": "Ladataan kokoamiskuvaa (noin 1,2 Gt)…",
         "ready": "Kokoamiskuva on palvelimella.",
         "failed": "Kokoamiskuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
+      },
+      "workshop": {
+        "label": "Verstas",
+        "hint": "Jokainen henkilö saa tilan, jossa hänen avustajansa asentaa ohjelmistoja ja pitää ne: työkalut, kirjastot, projektit. Hiekkalaatikko lataa kuvansa (noin 300 Mt); jokainen verstas mahtuu enintään 4 Gt, ellei palvelin toisin määrää. Pois päältä kuva poistetaan ja ihmisten asentamat jäävät, kun se on taas päällä.",
+        "missing": "Hiekkalaatikko ei tarjoa verstasta: se tarvitsee gVisorin ja BRAGNAN_SANDBOX_WORKSHOP_IMAGE -kuvan palvelimella.",
+        "downloading": "Ladataan verstaan kuvaa (noin 300 Mt)…",
+        "ready": "Verstaan kuva on palvelimella.",
+        "failed": "Verstaan kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
       "sites": {
         "title": "Sivustot, joihin ohjelmat voivat yhdistää",
@@ -1461,7 +1470,8 @@
       "person": "Avaa kortti",
       "file": "Avaa tiedosto",
       "app": "Avaa sovellus",
-      "api": "Avaa API:t"
+      "api": "Avaa API:t",
+      "workshop": "Avaa verstas"
     },
     "created": {
       "title": "Mitä luotiin",
@@ -5101,6 +5111,53 @@
       "zendesk": "Tiketit, käyttäjät ja artikkelit."
     }
   },
+  "workshop": {
+    "title": "Verstas",
+    "intro": "Tila, jossa avustajasi asentaa ohjelmistoja ja säilyttää ne seuraavaa kertaa varten: työkalut, kirjastot, kokonaiset projektit. Pyydä jotain, joka tarvitsee ohjelmaa, ja se asentaa sen tänne suostumuksellasi.",
+    "unused": "Täällä ei ole vielä mitään. Kysy esimerkiksi: “Asenna ffmpeg ja muunna tämä video MP3:ksi.”",
+    "apart": "Verstaasi on erillään tästä palvelimesta, tiedostoistasi ja holvistasi. Sen sisältö ei kuulu Bragnanin varmuuskopioihin: asennettujen ohjelmien luettelo kuuluu, jotta ne voidaan asentaa uudelleen.",
+    "off": "Verstas on kytketty pois päältä täällä. Ylläpitäjä voi kytkeä sen päälle.",
+    "offAdmin": "Verstas on kytketty pois päältä. Päälle kytkettynä jokainen henkilö saa oman verstaansa; mitään ei asenneta tälle palvelimelle itselleen.",
+    "turnOn": "Avaa koodihiekkalaatikon asetukset",
+    "measuring": "Mitataan sen viemää tilaa…",
+    "space": "{used} käytetty {limit}",
+    "failed": "Viimeisin toiminto ei onnistunut",
+    "working": {
+      "uninstall": "Poistetaan asennusta…",
+      "snapshot": "Tallennetaan verstasta…",
+      "restore": "Palautetaan verstas ennalleen…",
+      "reinstall": "Asennetaan kaikki uudelleen: tämä voi kestää useita minuutteja…",
+      "reset": "Tyhjennetään verstasta…"
+    },
+    "installed": "Asennettu",
+    "installedIntro": "Mitä avustajasi asensi pyynnöstäsi, uusin ensin.",
+    "nothing": "Ei asennettuja ohjelmistoja.",
+    "sources": {
+      "python": "PyPI (Python)",
+      "node": "npm (Node.js)",
+      "system": "conda-forge (ohjelmat)"
+    },
+    "uninstall": "Poista asennus {name}",
+    "uninstallConfirm": "Poistatko {name} asennuksen? Muut verstaan ohjelmistot saattavat tarvita sitä.",
+    "lost": "Ohjelmisto ei ole enää täällä",
+    "lostHow": "Tämä luettelo on Bragnanin varmuuskopiosta, mutta itse verstas on tyhjä: se oli toisella palvelimella tai se on kadonnut.",
+    "reinstall": "Asenna kaikki uudelleen",
+    "snapshots": "Tallennetut kopiot",
+    "snapshotsIntro": "Verstas tallennetaan ennen jokaista asennusta ja kun pyydät. Kolme viimeisintä säilytetään.",
+    "save": "Tallenna nyt",
+    "noSnapshot": "Ei vielä tallennettuja kopioita.",
+    "before": "Ennen asennusta {names}",
+    "asked": "Tallennettu pyynnöstä",
+    "packages": "{count, plural, =0 {ei asennettuja ohjelmistoja} one {# ohjelmisto} other {# ohjelmistoa}}",
+    "restore": "Palauta",
+    "restoreOf": "Palauta kopio {when}",
+    "restoreConfirm": "Palautatko verstaan ennalleen {when}? Kaikki sen jälkeen tehty katoaa.",
+    "reset": "Aloita alusta",
+    "resetIntro": "Tyhjentää verstaan: ohjelmistot, sinne jätetyt tiedostot ja tallennetut kopiot. Bragnanin tiedostosi eivät muutu.",
+    "resetConfirm": "Tyhjennätkö verstaan? Kaikki siinä oleva poistetaan pysyvästi, tallennetut kopiot mukaan lukien.",
+    "resetDo": "Tyhjennä verstas",
+    "from": "{source} · {when}"
+  },
   "mcp": {
     "title": "MCP-palvelimet",
     "intro": "Yhdistä työkaluja muista sovelluksista, jotka puhuvat Model Context Protocol -protokollaa. Avustajasi voi käyttää niitä kuin omiaan, samoilla käyttöoikeuksilla.",
@@ -7003,6 +7060,7 @@
       "vault": "Holvi ja kortit",
       "github": "GitHub",
       "code": "Koodi",
+      "workshop": "Verstas",
       "apps": "Sovellusten kirjoitus",
       "general": "Yleinen",
       "installed": "Asennetut sovellukset"
@@ -7097,7 +7155,12 @@
       "api_write": "Muuta jotain API:n kautta",
       "api_connect": "Ehdota yhdistettävää API:a",
       "api_update": "Muuta yhdistettyä API:a",
-      "api_remove": "Poista yhdistetty API"
+      "api_remove": "Poista yhdistetty API",
+      "workshop_files": "Verstaan tiedostot",
+      "workshop_install": "Asenna ohjelmisto verstaaseen",
+      "workshop_manage": "Hallinnoi verstasta",
+      "workshop_run": "Työskentele verstaassa",
+      "workshop_run_online": "Työskentele verstaassa internetyhteydellä"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -7189,7 +7252,12 @@
       "api_write": "Luo, muuttaa tai poistaa jotain yhdistämästäsi palvelusta.",
       "api_connect": "Valmistelee yhteyden uuteen palveluun, jotta voit hyväksyä sen.",
       "api_update": "Nimeää yhteyden uudelleen, kytkee sen päälle tai pois tai ehdottaa sille toista osoitetta.",
-      "api_remove": "Unohtaa yhdistämäsi palvelun."
+      "api_remove": "Unohtaa yhdistämäsi palvelun.",
+      "workshop_files": "Kopioi tiedostoja Tiedostot-osion ja verstaasi välillä.",
+      "workshop_install": "Asentaa ohjelmiston verstaaseesi, jossa se pysyy.",
+      "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu, poistaa asennuksia, tallentaa sen tai palauttaa sen ennalleen.",
+      "workshop_run": "Suorittaa komentoja verstaassasi, johon on asennettu ohjelmisto, offline-tilassa.",
+      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista 30 päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -7281,7 +7349,12 @@
       "api_write": "Luo, muuttaa tai poistaa jotain yhdistämästäsi palvelusta. Se evätään, kunnes otat käyttöön ”Anna sen muuttaa asioita” kyseiselle palvelulle. Se kysyy sinulta ensin, ellet päätä toisin täällä; poistaminen kysyy aina. Sieltä poistettu voi olla lopullisesti mennyttä. Holvisi lisää avaimen itse: avustaja ei koskaan näe sitä.",
       "api_connect": "Kirjaa ylös palvelun osoitteen ja kuinka kirjautua siihen, ja jättää päätöksen sinulle Oma Bragnan, API:t -kohdassa. Mitään ei oteta yhteyttä eikä avainta käytetä ennen kuin hyväksyt. Valitset avaimen itse; avustaja ei koskaan kysy sitä keskustelussa.",
       "api_update": "Nimeää yhteyden uudelleen, kytkee sen pois tai uudelleen päälle tai merkitsee muistiin, mitä palvelu osaa. Toinen osoite, toinen kirjautumistapa tai oikeus muuttaa asioita on vain ehdotus: se odottaa sinua Oma Bragnan, API:t -kohdassa.",
-      "api_remove": "Poistaa yhteyden palveluun, kysyttyään sinulta. Avain jää holviisi, eikä itse palvelusta poisteta mitään."
+      "api_remove": "Poistaa yhteyden palveluun, kysyttyään sinulta. Avain jää holviisi, eikä itse palvelusta poisteta mitään.",
+      "workshop_files": "Kopioi yhden tiedostosi verstaaseesi, jotta siellä oleva ohjelmisto voi käsitellä sitä, tallentaa tuloksen verstaasta Tiedostot-osiossasi tai listaa, mitä verstaassa on. Tiedostojasi ei koskaan avata verstaaseen kokonaisuudessaan: jokainen tiedosto kopioidaan nimellä, enintään 512 Mt. Se ei kysy sinulta ensin.",
+      "workshop_install": "Asentaa työkaluja ja kirjastoja PyPI:stä (Python), npm:stä (Node.js) tai conda-forgesta (ohjelmat kuten ffmpeg tai pandoc) verstaaseesi, jossa ne pysyvät seuraavaa kertaa varten. Se kysyy sinulta ensin tarkoilla nimillä: kuka tahansa voi julkaista paketin näissä paikoissa. Mitään ei asenneta itse palvelimelle, mikään ei toimi sen ylläpitäjänä, ja asennus tavoittaa vain nämä paikat. Verstas tallennetaan ennen asennusta, jotta voit palata takaisin.",
+      "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu ja kuinka paljon tilaa se vie, poistaa ohjelmistoja ja tallentaa verstaan (kolme viimeisintä säilytetään) kysymättä. Sen palauttaminen ennalleen kysyy sinulta ensin: mitä siellä on sen jälkeen tehty, menetetään. Tyhjentäminen kysyy joka kerta: kaikki siinä oleva poistetaan pysyvästi, mukaan lukien sen tallennetut kopiot.",
+      "workshop_run": "Suorittaa komentoja verstaassasi: tila, joka säilyy pyynnöstä toiseen, ja johon on asennettu ohjelmisto. Sillä ei ole internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sinne, eikä pääsyä palvelimelle tai holviisi. Mikään ei jatka toimintaansa komennon päätyttyä. Se ei kysy sinulta ensin, koska mikään, mitä se tekee, ei voi poistua verstaasta.",
+      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä."
     }
   },
   "notFound": {
