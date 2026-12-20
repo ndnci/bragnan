@@ -48,6 +48,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Calendars", link: "/guide/calendars" },
         { text: "GitHub", link: "/guide/github" },
         { text: "Connect an API", link: "/guide/apis" },
+        { text: "The workshop", link: "/guide/workshop" },
         { text: "Bragnan for a team", link: "/guide/team" },
       ],
     },
