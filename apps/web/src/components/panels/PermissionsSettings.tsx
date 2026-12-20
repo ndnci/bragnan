@@ -51,7 +51,7 @@ export function PermissionsSettings() {
 
       <section className="rounded-2xl border border-line bg-bg p-4">
         <h3 className="m-0 text-[15px] font-semibold">{t("toolsTitle")}</h3>
-        <p className="m-0 mt-1 text-xs text-muted">{t("toolsHelp")}</p>
+        <p className="m-0 mt-1 text-xs text-muted">{t(tools.data.free ? "toolsHelpFree" : "toolsHelp")}</p>
         <ul className="m-0 mt-3 list-none divide-y divide-line p-0">
           {tools.data.tools.map((tool) => {
             const value: Choice = (tool.rule as Choice | null) ?? "default";
@@ -60,7 +60,12 @@ export function PermissionsSettings() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium">{title(tool.name, tool.title)}</span>
                   <InfoBadge
-                    info={tr(`riskInfo.${tool.risk}`)}
+                    info={
+                      // Free here, it does not ask as its risk would have it.
+                      tools.data.free && tool.effective === "allow" && tool.risk !== "low" && !tool.rule
+                        ? t("freeNote")
+                        : tr(`riskInfo.${tool.risk}`)
+                    }
                     size="xs"
                     variant="light"
                     color={riskColor(tool.risk)}
@@ -96,7 +101,11 @@ export function PermissionsSettings() {
                     { value: "deny", label: t("rule.deny") },
                   ]}
                 />
-                {!tool.can_allow && <p className="m-0 mt-1 text-[11px] text-muted">{t("criticalNote")}</p>}
+                {!tool.can_allow && (
+                  <p className="m-0 mt-1 text-[11px] text-muted">
+                    {t(tool.effective === "allow" ? "freeNote" : "criticalNote")}
+                  </p>
+                )}
                 {tool.rule_origin === "approval" && (
                   <p className="m-0 mt-1 text-[11px] text-muted">
                     {tool.rule_expires_at

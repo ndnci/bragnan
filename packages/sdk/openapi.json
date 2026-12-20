@@ -980,6 +980,110 @@
         }
       }
     },
+    "/api/v1/admin/autonomy": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getAutonomy",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAutonomy"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Changes what the assistant may do without asking, for everyone here. It applies at once, to the\nrequests at work too.",
+        "operationId": "setAutonomy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutonomySettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAutonomy"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/autonomy/mode": {
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Sets everything a mode sets. Each part can be changed afterwards.",
+        "operationId": "setAutonomyMode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutonomyModeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAutonomy"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/currency": {
       "put": {
         "tags": [
@@ -30090,6 +30194,101 @@
           "manual"
         ]
       },
+      "AutonomyLevel": {
+        "type": "string",
+        "enum": [
+          "careful",
+          "free"
+        ]
+      },
+      "AutonomyMode": {
+        "type": "string",
+        "description": "Settings chosen at once, at installation or later.",
+        "enum": [
+          "careful",
+          "free_for_admins",
+          "free"
+        ]
+      },
+      "AutonomyModeRequest": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/AutonomyMode"
+          },
+          "open_features": {
+            "type": "boolean",
+            "description": "Also open the features of the code sandbox that the mode opens. They stay as they are\notherwise."
+          }
+        }
+      },
+      "AutonomyPreset": {
+        "type": "object",
+        "description": "What a mode sets.",
+        "required": [
+          "mode",
+          "settings",
+          "learning",
+          "opens_features"
+        ],
+        "properties": {
+          "learning": {
+            "type": "string",
+            "description": "What the assistant does with what it learns: `propose` or `apply`."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AutonomyMode"
+          },
+          "opens_features": {
+            "type": "boolean",
+            "description": "It opens internet access, the browser and the workshop, where there is a code sandbox."
+          },
+          "settings": {
+            "$ref": "#/components/schemas/AutonomySettings"
+          }
+        }
+      },
+      "AutonomySettings": {
+        "type": "object",
+        "description": "What the instance says.",
+        "required": [
+          "admins",
+          "others",
+          "ask_pay",
+          "ask_reveal",
+          "ask_erase",
+          "ask_outside"
+        ],
+        "properties": {
+          "admins": {
+            "$ref": "#/components/schemas/AutonomyLevel",
+            "description": "For those whose role opens a part of Administration."
+          },
+          "ask_erase": {
+            "type": "boolean",
+            "description": "… before deleting for good."
+          },
+          "ask_outside": {
+            "type": "boolean",
+            "description": "… before sending something out, or installing something, in a request that has read a web\npage, an email or a file from outside."
+          },
+          "ask_pay": {
+            "type": "boolean",
+            "description": "Where the assistant is free, it still asks before paying."
+          },
+          "ask_reveal": {
+            "type": "boolean",
+            "description": "… before using a password, a key or a card of the vault."
+          },
+          "others": {
+            "$ref": "#/components/schemas/AutonomyLevel",
+            "description": "For everyone else."
+          }
+        }
+      },
       "Avatar": {
         "type": "object",
         "description": "What shows a person: their picture, else a drawn avatar, else their initials (neither set).",
@@ -30268,6 +30467,17 @@
           },
           "locale": {
             "type": "string"
+          },
+          "mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutonomyMode",
+                "description": "How much the assistant does without asking (ADR-0097). Without it, what the installer was\ntold, `careful` when it was told nothing. Everything it sets can be changed afterwards."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "password": {
             "type": "string"
@@ -35684,6 +35894,56 @@
           }
         }
       },
+      "InstanceAutonomy": {
+        "type": "object",
+        "required": [
+          "settings",
+          "modes",
+          "learning",
+          "learning_changeable"
+        ],
+        "properties": {
+          "features": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxFeatures",
+                "description": "The features of the code sandbox on now; none without a code sandbox."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "learning": {
+            "type": "string",
+            "description": "What the assistant does with what it learns now: `off`, `propose` or `apply`."
+          },
+          "learning_changeable": {
+            "type": "boolean",
+            "description": "Choosing a mode changes it too: the role of the person covers it, and the server does not\nset it."
+          },
+          "mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutonomyMode",
+                "description": "The mode these settings are; none once one of them was changed by hand."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutonomyPreset"
+            }
+          },
+          "settings": {
+            "$ref": "#/components/schemas/AutonomySettings"
+          }
+        }
+      },
       "InstanceDiscovery": {
         "type": "object",
         "required": [
@@ -38930,7 +39190,8 @@
               "id",
               "name",
               "description",
-              "capabilities"
+              "capabilities",
+              "free"
             ],
             "properties": {
               "capabilities": {
@@ -38941,6 +39202,10 @@
               },
               "description": {
                 "type": "string"
+              },
+              "free": {
+                "type": "boolean",
+                "description": "Their assistant acts without asking, except for what always asks on this instance\n(ADR-0097)."
               },
               "id": {
                 "type": "string",
@@ -43007,6 +43272,13 @@
               "changeable"
             ],
             "properties": {
+              "autonomy": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "How much the assistant does without asking for those who have it (ADR-0097): `careful` or\n`free`; none follows the instance, as every provided role does."
+              },
               "capabilities": {
                 "type": "array",
                 "items": {
@@ -43059,6 +43331,13 @@
               "capabilities"
             ],
             "properties": {
+              "autonomy": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`careful` or `free`; none follows the instance. A role is never freer than the role of who\nwrites it, unless that one covers what Bragnan may do (`features`)."
+              },
               "capabilities": {
                 "type": "array",
                 "items": {
@@ -44361,6 +44640,17 @@
           "initialized": {
             "type": "boolean",
             "description": "`false` until the first administrator has been created."
+          },
+          "install_mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutonomyMode",
+                "description": "Until then, how much the assistant does without asking, as the installer was told: what the\nfirst visit shows as chosen."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -46293,9 +46583,14 @@
         "required": [
           "tools",
           "halted",
-          "instance_halted"
+          "instance_halted",
+          "free"
         ],
         "properties": {
+          "free": {
+            "type": "boolean",
+            "description": "The assistant of this person acts without asking, except for what stays on the list of the\ninstance and for their own rules (ADR-0097)."
+          },
           "halted": {
             "type": "boolean",
             "description": "The user's kill switch is on: the agent does nothing until it is turned off."

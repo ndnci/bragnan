@@ -56,6 +56,7 @@ import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
 import { WorkshopSettings } from "./WorkshopSettings";
+import { AutonomySettings } from "./AutonomySettings";
 import {
   ChatAppsSettings,
   NetworkSettings,
@@ -123,6 +124,7 @@ export const sections: Record<string, React.ComponentType> = {
   updates: UpdatesSettings,
   members: AccountsSettings,
   roles: RolesSettings,
+  autonomy: AutonomySettings,
   signOn: SignOnSettings,
   audit: AuditLog,
 };

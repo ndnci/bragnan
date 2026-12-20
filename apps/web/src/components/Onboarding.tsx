@@ -18,6 +18,7 @@ type Mode = "simple" | "advanced";
  */
 const STEPS: { id: string; advanced?: boolean }[] = [
   { id: "general" },
+  { id: "autonomy" },
   { id: "models" },
   { id: "voice", advanced: true },
   { id: "memory", advanced: true },

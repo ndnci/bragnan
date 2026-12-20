@@ -14,7 +14,8 @@ time. Every tool has a policy per person:
 
 Tools with an effect outside ask first by default. Once a request has read a web page, an
 email or another service's answer, its actions outside ask you first even if you allowed them,
-because that content could try to steer it; the approval says so. An administrator can stop every agent of the
+because that content could try to steer it; the approval says so. An administrator can also
+leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 

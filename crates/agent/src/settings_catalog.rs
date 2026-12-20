@@ -135,6 +135,7 @@ pub const CATALOG: &[Setting] = &[
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
     setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
+    setting("autonomy", "autonomy", "settings.tabs.autonomy", "Administrators: how much Bragnan does without asking, for whom, and what always asks.", SCREEN),
     setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
 
@@ -151,7 +152,7 @@ pub fn needs(section: &str) -> Option<Capability> {
         "audit" => Capability::Audit,
         "providers" | "localModels" | "voices" | "memory" => Capability::Models,
         "limits" => Capability::Limits,
-        "instance" => Capability::Features,
+        "instance" | "autonomy" => Capability::Features,
         "apps" => Capability::Apps,
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections

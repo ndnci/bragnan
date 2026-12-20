@@ -150,6 +150,13 @@ Buttons in Bragnan (updates, backups, antivirus…)
                         It controls Docker on this machine, which only administrators can ask it
                         to do (docs/operations/manager.md). --manager turns it on again
 
+How much the assistant does without asking (docs/guide/autonomy.md)
+  --mode MODE           careful: it asks before every sensitive action (the default)
+                        free-for-admins: it acts without asking for the people who run Bragnan
+                        free: it acts without asking for everyone
+                        with a terminal a first install asks; all of it can be changed later in
+                        Administration, Autonomy
+
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
   --admin-name N        asks; without one, these three create them, or a setup link is printed)
@@ -180,7 +187,7 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
-LOCAL_MODELS=0 DELETE_MODELS=0
+LOCAL_MODELS=0 DELETE_MODELS=0 INSTALL_MODE=""
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -237,6 +244,7 @@ while [ $# -gt 0 ]; do
     --local-models) LOCAL_MODELS=1 ;;
     --no-local-models) LOCAL_MODELS=-1 ;;
     --delete-models) DELETE_MODELS=1 ;;
+    --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
@@ -257,6 +265,7 @@ case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
 [ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || die "--no-gvisor goes with --sandbox"
 [ "$DELETE_MODELS" = 0 ] || [ "$COMPONENT_ACTION $COMPONENT" = "remove models" ] ||
   die "--delete-models goes with component remove models"
+case "$INSTALL_MODE" in "" | careful | free_for_admins | free) ;; *) die "--mode is careful, free-for-admins or free" ;; esac
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -1620,6 +1629,37 @@ wizard() {
   TLS=caddy
 }
 
+# How much the assistant does without asking (docs/guide/autonomy.md, ADR-0097). Only the first visit
+# reads it, where it can still be changed; afterwards it is in Administration, Autonomy.
+autonomy() { # fresh: 1 on a first install, which may ask
+  if [ -z "$INSTALL_MODE" ]; then
+    [ "$1" = 1 ] && can_ask || return 0
+    step "How much the assistant does without asking"
+    say "  1. Careful: it asks before every sensitive action, such as sending an email."
+    say "  2. Free for administrators: it acts without asking for the people who run Bragnan, and"
+    say "     stays careful for everyone else."
+    say "  3. Free: it acts without asking, for everyone. An assistant can be wrong, or be misled by"
+    say "     what it reads."
+    say "  Where it is free, it still asks before paying, using a secret of the vault, deleting for"
+    say "  good, and sending something out after reading a web page or an email. All of it can be"
+    say "  changed later in Administration, Autonomy."
+    while :; do
+      ask "  Your choice (1, 2 or 3)" 1
+      case "$REPLY" in
+        1) INSTALL_MODE=careful ;;
+        2) INSTALL_MODE=free_for_admins ;;
+        3) INSTALL_MODE=free ;;
+        *) continue ;;
+      esac
+      break
+    done
+  elif [ "$1" = 0 ]; then
+    warn "--mode is for a first install: change it in Administration, Autonomy"
+    return 0
+  fi
+  env_put BRAGNAN_INSTALL_MODE "$INSTALL_MODE"
+}
+
 # A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
 link() {
   if [ "$OUT_TTY" = 1 ] && [ "${TERM:-dumb}" != dumb ]; then
@@ -1781,6 +1821,7 @@ cmd_install() {
   manager
   sandbox "$fresh"
   models "$fresh"
+  autonomy "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
     say ""

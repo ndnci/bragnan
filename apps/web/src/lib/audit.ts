@@ -42,8 +42,9 @@ export function detailLines(
 ): string[] {
   const out: string[] = [];
   if (subject) out.push(t("details.person", { name: subject }));
-  const { revoked, role, count, version, gained, lost } = details;
+  const { revoked, role, count, version, gained, lost, mode } = details;
   if (typeof role === "string") out.push(t("details.role", { role: roleName(role) }));
+  if (typeof mode === "string") out.push(t("details.mode", { mode }));
   if (typeof revoked === "number" && revoked > 0) out.push(t("details.revoked", { count: revoked }));
   if (typeof count === "number") out.push(t("details.count", { count }));
   if (typeof gained === "number" && gained > 0) out.push(t("details.gained", { count: gained }));

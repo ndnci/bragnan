@@ -2,6 +2,7 @@
 
 use axum::{Json, extract::State, http::StatusCode};
 use axum_extra::extract::cookie::CookieJar;
+use bragnan_agent::autonomy::Mode;
 use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::bootstrap::{self, BootstrapInput};
@@ -11,7 +12,7 @@ use utoipa::ToSchema;
 use crate::{
     auth::{Authed, ClientMeta, limit_key, session_cookies},
     error::{ApiResult, Problem},
-    routes::me::MeDto,
+    routes::{autonomy, me::MeDto},
     state::AppState,
 };
 
@@ -19,12 +20,17 @@ use crate::{
 pub struct SetupStatus {
     /// `false` until the first administrator has been created.
     pub initialized: bool,
+    /// Until then, how much the assistant does without asking, as the installer was told: what the
+    /// first visit shows as chosen.
+    pub install_mode: Option<Mode>,
 }
 
 #[utoipa::path(get, path = "/api/v1/setup/status", tag = "setup", responses((status = 200, body = SetupStatus)))]
 pub async fn status(State(state): State<AppState>) -> ApiResult<Json<SetupStatus>> {
+    let initialized = bootstrap::is_initialized(&state.db).await?;
     Ok(Json(SetupStatus {
-        initialized: bootstrap::is_initialized(&state.db).await?,
+        initialized,
+        install_mode: (!initialized).then(|| autonomy::installer(&state)),
     }))
 }
 
@@ -39,6 +45,10 @@ pub struct BootstrapRequest {
     pub locale: String,
     #[serde(default = "default_tz")]
     pub timezone: String,
+    /// How much the assistant does without asking (ADR-0097). Without it, what the installer was
+    /// told, `careful` when it was told nothing. Everything it sets can be changed afterwards.
+    #[serde(default)]
+    pub mode: Option<Mode>,
 }
 
 fn default_locale() -> String {
@@ -96,6 +106,7 @@ pub async fn bootstrap(
     {
         tracing::error!(error = %e.message, "the managed model provider could not be set up");
     }
+    autonomy::at_setup(&state, out.session.token.expose(), req.mode).await;
     Ok((StatusCode::CREATED, jar, Json(me.into())))
 }
 

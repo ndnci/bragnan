@@ -216,7 +216,8 @@
     "notTheOwner": "Denne kontoen er ikke den instansen ble opprettet for. Logg inn med kontoen den ble opprettet for.",
     "noLinkTitle": "Åpne oppsettslenken din",
     "noLink": "Serveren skrev ut en engangslenke som slutter med /setup#token=… da den startet. Åpne den i denne fanen, eller lim inn tokenet nedenfor.",
-    "tokenMissing": "Oppsettstokenet mangler."
+    "tokenMissing": "Oppsettstokenet mangler.",
+    "mode": "Hvor mye Bragnan gjør av seg selv"
   },
   "login": {
     "title": "Logg inn",
@@ -276,6 +277,7 @@
       "drives": "Lagringsområder",
       "members": "Medlemmer",
       "roles": "Roller",
+      "autonomy": "Autonomi",
       "audit": "Revisjonslogg",
       "addresses": "Mine adresser",
       "domains": "Domener",
@@ -516,7 +518,9 @@
         "read": "Den slår bare opp ting og endrer ingenting.",
         "write": "Den endrer noe inne i Bragnan, for eksempel en oppgave eller en fil.",
         "external": "Den handler utenfor Bragnan: den sender, bestiller eller betaler, for eksempel."
-      }
+      },
+      "toolsHelpFree": "Her handler Bragnan på egen hånd, og spør bare om det en administrator har på listen over ting som alltid spør. En regel du velger nedenfor teller først, og Bragnan kan aldri endre den.",
+      "freeNote": "Den ville spurt først hvis Bragnan var forsiktig. Her kjører den på egen hånd: velg “Spør” for å bli spurt."
     },
     "profiles": {
       "title": "Modellprofil",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Opprettet en rolle",
       "admin_role_changed": "Endret en rolle",
       "admin_role_deleted": "Slettet en rolle",
-      "admin_user_role_changed": "Ga en konto en annen rolle"
+      "admin_user_role_changed": "Ga en konto en annen rolle",
+      "admin_autonomy_changed": "Endret hvor mye Bragnan gjør uten å spørre"
     },
     "areas": {
       "admin": "administrasjon",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# element} other {# elementer}}",
       "person": "Person: {name}",
       "gained": "{count, plural, one {# ting mer tillatt} other {# ting mer tillatt}}",
-      "lost": "{count, plural, one {# ting ikke lenger tillatt} other {# ting ikke lenger tillatt}}"
+      "lost": "{count, plural, one {# ting ikke lenger tillatt} other {# ting ikke lenger tillatt}}",
+      "mode": "{mode, select, careful {Modus: Forsiktig} free_for_admins {Modus: Fri for administratorer} free {Modus: Fri} other {Satt én etter én}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” er ikke en del av rollen din, {role}. Du kan se på det som er her, men ikke legge til. Spør noen som administrerer personer på denne instansen.",
       "admin": "Rollen din åpner ikke denne delen av Administrasjon."
     },
-    "refused": "Rollen din tillater ikke dette: {capability}. Spør noen som administrerer personer på denne instansen."
+    "refused": "Rollen din tillater ikke dette: {capability}. Spør noen som administrerer personer på denne instansen.",
+    "autonomy": {
+      "title": "Hvor mye Bragnan spør",
+      "help": "For de som har denne rollen.",
+      "follow": "Som instansen",
+      "followHelp": "Det Administrasjon, Autonomi sier.",
+      "careful": "Forsiktig",
+      "carefulHelp": "Bragnan spør før hver sensitiv handling.",
+      "free": "Fri",
+      "freeHelp": "Bragnan handler uten å spørre, bortsett fra det som alltid spør på denne instansen.",
+      "notYours": "Bragnan er forsiktig for din egen rolle, så du kan ikke gjøre den fri for en annen.",
+      "lineCareful": "Bragnan er forsiktig",
+      "lineFree": "Bragnan er fri"
+    }
+  },
+  "autonomy": {
+    "title": "Hvor mye Bragnan gjør av seg selv",
+    "intro": "Forsiktig: Bragnan spør før hver sensitiv handling. Fri: den handler, og spør bare om det som står på listen nedenfor. En endring gjelder umiddelbart, også for forespørsler som er i arbeid.",
+    "mode": "Modus",
+    "now": "Nå: {mode}",
+    "custom": "dine egne innstillinger",
+    "customInfo": "En innstilling ble endret siden en modus ble valgt. Velg en modus for å gå tilbake til en.",
+    "modes": {
+      "careful": {
+        "name": "Forsiktig",
+        "about": "Bragnan spør før hver sensitiv handling, som å sende en e-post, endre en kalender eller kjøre et skript. Det den lærer venter på din godkjenning."
+      },
+      "free_for_admins": {
+        "name": "Fri for administratorer",
+        "about": "For personene som kjører denne instansen, handler Bragnan uten å spørre. For alle andre forblir den forsiktig.",
+        "warning": "En assistent kan ta feil, eller bli villedet av det den leser, og administratorer kan nå mer enn de andre."
+      },
+      "free": {
+        "name": "Fri",
+        "about": "For alle her, handler Bragnan uten å spørre, og bruker det den lærer umiddelbart.",
+        "warning": "En assistent kan ta feil, eller bli villedet av det den leser. Velg denne modusen hvis alle her aksepterer at Bragnan handler før de har sett."
+      }
+    },
+    "keeps": "Den spør fortsatt før betaling, bruk av en hemmelighet fra safen, sletting for godt, og sending av noe ut etter å ha lest utenfra. En administrator kan endre den listen.",
+    "opens": "Den åpner også internettilgang, nettleseren og verkstedet til kodesandkassen, der serveren har en.",
+    "later": "Alt en modus setter kan endres senere i Administrasjon, Autonomi.",
+    "changes": {
+      "title": "Hva “{mode}” endrer",
+      "becomes": "blir",
+      "asksAgain": "Spør igjen: {what}",
+      "open": "Åpne også det som er lukket i kodesandkassen"
+    },
+    "apply": "Bruk denne modusen",
+    "applied": "Modusen “{mode}” er brukt.",
+    "never": "I hver modus spør Bragnan før den slår på en funksjon som er av eller endrer en innstilling for instansen. Programmer koblet til Bragnan og apper laget av andre følger alltid de forsiktige reglene.",
+    "who": {
+      "title": "Hvem Bragnan er fri for",
+      "intro": "En rolle i denne instansen kan si noe annet for de som har den.",
+      "admins": "Personene som kjører denne instansen",
+      "adminsHelp": "Alle hvis rolle åpner en del av Administrasjon.",
+      "others": "Alle andre",
+      "othersHelp": "Medlemmer, gjester og rollene i denne instansen som ikke åpner noe av Administrasjon."
+    },
+    "levels": {
+      "careful": "Forsiktig",
+      "free": "Fri"
+    },
+    "asks": {
+      "title": "Det som alltid spør",
+      "intro": "Der Bragnan er fri, spør den fortsatt før disse. Der den er forsiktig, spør den uansett. Reglene hver person setter i sine Tillatelser teller først.",
+      "stop": "Slutt å spørre",
+      "pay": {
+        "label": "Betaling",
+        "help": "Å kjøpe noe, eller lage et kort å kjøpe med.",
+        "risk": "Uten dette bruker Bragnan penger og ingen blir spurt først."
+      },
+      "reveal": {
+        "label": "Bruke en hemmelighet fra hvelvet",
+        "help": "Et passord, en API-nøkkel eller et kort som noen oppbevarer i hvelvet sitt. Modellen ser aldri verdien.",
+        "risk": "Uten dette logger Bragnan seg inn med folks passord og nøkler og ingen blir spurt først."
+      },
+      "erase": {
+        "label": "Slette for godt",
+        "help": "Det som ikke kan hentes tilbake, og det en app sier ikke kan angres.",
+        "risk": "Uten dette sletter Bragnan ting for godt og ingen blir spurt først. Ingenting bringer dem tilbake."
+      },
+      "outside": {
+        "label": "Sende noe ut etter å ha lest fra utsiden",
+        "help": "Når en forespørsel har lest en nettside, en e-post eller en fil fra noen andre, spør sending, publisering og installering først: slikt innhold kan prøve å styre Bragnan.",
+        "risk": "Uten dette kan en side eller en e-post som styrer Bragnan få den til å sende ut det den vet, og ingen blir spurt først."
+      }
+    }
   }
 }

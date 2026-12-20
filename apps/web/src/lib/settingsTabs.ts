@@ -26,6 +26,7 @@ import {
   IconMicrophone,
   IconPlugConnected,
   IconRefresh,
+  IconRobot,
   IconServer2,
   IconServerCog,
   IconShieldCheck,
@@ -197,6 +198,14 @@ export const settingsTabs: SettingsTab[] = [
     search: ["accounts"],
   },
   { id: "roles", panel: "admin", needs: "roles", group: "accounts", icon: IconUserShield, search: ["roles"] },
+  {
+    id: "autonomy",
+    panel: "admin",
+    needs: "features",
+    group: "accounts",
+    icon: IconRobot,
+    search: ["autonomy"],
+  },
   {
     id: "instance",
     panel: "admin",

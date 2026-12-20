@@ -684,6 +684,10 @@ async fn main() -> anyhow::Result<()> {
             let out = bootstrap::create_first_admin(&db, admin, cfg.bootstrap_ttl, cfg.session_ttl)
                 .await
                 .map_err(|e| anyhow::anyhow!(admin::explain(&e)))?;
+            // What the installer was told about how much the assistant does without asking (ADR-0097).
+            if cfg.install_mode != bragnan_core::config::INSTALL_MODES[0] {
+                admin::install_mode(&cfg, &db, out.session.token.expose()).await;
+            }
             // The session issued with the account is not needed here: sign in from the browser.
             let scope = bragnan_db::Scope {
                 tenant_id: out.tenant_id,

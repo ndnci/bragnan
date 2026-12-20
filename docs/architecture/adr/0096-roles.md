@@ -1,6 +1,6 @@
 # ADR-0096: Roles on the instance
 
-Status: Accepted · Date: 2026-12-20 · Amends [ADR-0073](0073-team-use.md), [ADR-0010](0010-model-profiles-usage-and-budgets.md)
+Status: Accepted, amended by [ADR-0097](0097-modes.md) · Date: 2026-12-20 · Amends [ADR-0073](0073-team-use.md), [ADR-0010](0010-model-profiles-usage-and-budgets.md)
 
 ## Context
 An account was an administrator or it was not: one column, `users.is_instance_admin`, which nothing in

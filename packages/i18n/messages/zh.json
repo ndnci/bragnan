@@ -216,7 +216,8 @@
     "notTheOwner": "此账户并非为此实例创建的账户。请使用创建时所用的账户登录。",
     "noLinkTitle": "打开您的设置链接",
     "noLink": "服务器启动时打印了一个以 /setup#token=… 结尾的一次性链接。请在此标签页中打开它，或在下方粘贴其令牌。",
-    "tokenMissing": "缺少设置令牌。"
+    "tokenMissing": "缺少设置令牌。",
+    "mode": "Bragnan 自行执行的程度"
   },
   "login": {
     "title": "登录",
@@ -276,6 +277,7 @@
       "drives": "网盘",
       "members": "成员",
       "roles": "角色",
+      "autonomy": "自主性",
       "audit": "审计日志",
       "addresses": "我的地址",
       "domains": "域名",
@@ -516,7 +518,9 @@
         "read": "它仅查找信息，不更改任何内容。",
         "write": "它会更改Bragnan内部的内容，例如任务或文件。",
         "external": "它在Bragnan外部执行操作：例如发送、预订或支付。"
-      }
+      },
+      "toolsHelpFree": "在此模式下，Bragnan 自主行动，仅对管理员保留在“始终询问”列表中的事项进行询问。您下方选择的规则优先，Bragnan 无法更改。",
+      "freeNote": "如果 Bragnan 处于谨慎模式，它会先询问。在此模式下，它自主运行：选择“询问”以被询问。"
     },
     "profiles": {
       "title": "模型配置文件",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "创建了一个角色",
       "admin_role_changed": "更改了一个角色",
       "admin_role_deleted": "删除了一个角色",
-      "admin_user_role_changed": "为账户赋予了另一个角色"
+      "admin_user_role_changed": "为账户赋予了另一个角色",
+      "admin_autonomy_changed": "更改了 Bragnan 无需询问即可执行的程度"
     },
     "areas": {
       "admin": "管理",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# 个项目} other {# 个项目}}",
       "person": "人员：{name}",
       "gained": "{count, plural, one {#项新增权限} other {#项新增权限}}",
-      "lost": "{count, plural, one {#项权限不再允许} other {#项权限不再允许}}"
+      "lost": "{count, plural, one {#项权限不再允许} other {#项权限不再允许}}",
+      "mode": "{mode, select, careful {模式：谨慎} free_for_admins {模式：管理员自由} free {模式：自由} other {逐一设置}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}”不属于您的角色 {role}。您可以查看此处内容，但无法添加。请咨询此实例的管理人员。",
       "admin": "您的角色无法打开管理功能的此部分。"
     },
-    "refused": "您的角色不允许此操作：{capability}。请咨询此实例的管理人员。"
+    "refused": "您的角色不允许此操作：{capability}。请咨询此实例的管理人员。",
+    "autonomy": {
+      "title": "Bragnan 询问的程度",
+      "help": "适用于拥有此角色的用户。",
+      "follow": "跟随实例设置",
+      "followHelp": "遵循“管理”中“自主性”的设置。",
+      "careful": "谨慎",
+      "carefulHelp": "Bragnan 在每次敏感操作前都会询问。",
+      "free": "自由",
+      "freeHelp": "Bragnan 无需询问即可行动，但实例中始终询问的事项除外。",
+      "notYours": "Bragnan 对您自己的角色保持谨慎，因此您无法为其他角色设置为自由。",
+      "lineCareful": "Bragnan 是谨慎的",
+      "lineFree": "Bragnan 是自由的"
+    }
+  },
+  "autonomy": {
+    "title": "Bragnan 自行执行的程度",
+    "intro": "在谨慎模式下，Bragnan 在每次敏感操作前都会询问。在自由模式下，它自主行动，仅对下方列表中的事项进行询问。更改立即生效，也适用于正在进行的请求。",
+    "mode": "模式",
+    "now": "当前：{mode}",
+    "custom": "您的自定义设置",
+    "customInfo": "自选择模式以来，某项设置已更改。请选择一个模式以恢复为统一设置。",
+    "modes": {
+      "careful": {
+        "name": "谨慎",
+        "about": "Bragnan 在每次敏感操作前都会询问，例如发送电子邮件、更改日历或运行脚本。它学习的内容需要您的批准。"
+      },
+      "free_for_admins": {
+        "name": "管理员自由",
+        "about": "对于管理此实例的人员，Bragnan 无需询问即可行动。对于其他所有人，它保持谨慎。",
+        "warning": "助手可能会出错，或受到所读内容的误导，而管理员可以访问比其他人更多的内容。"
+      },
+      "free": {
+        "name": "自由",
+        "about": "对于此处的所有人，Bragnan 无需询问即可行动，并立即使用它学到的内容。",
+        "warning": "助手可能会出错，或受到所读内容的误导。如果此处的所有人都接受 Bragnan 在他们查看之前行动，请选择此模式。"
+      }
+    },
+    "keeps": "它仍然会在支付、使用保险库机密、永久删除以及从外部读取后发送内容之前询问。管理员可以更改该列表。",
+    "opens": "它还会打开互联网访问、浏览器和代码沙箱的工坊（如果服务器有的话）。",
+    "later": "模式设置的所有内容稍后都可以在“管理”的“自主性”中更改。",
+    "changes": {
+      "title": "“{mode}”更改的内容",
+      "becomes": "变为",
+      "asksAgain": "再次询问：{what}",
+      "open": "同时打开代码沙箱中已关闭的内容"
+    },
+    "apply": "应用此模式",
+    "applied": "模式“{mode}”已应用。",
+    "never": "在所有模式下，Bragnan 在开启已关闭的功能或更改实例设置之前都会询问。连接到 Bragnan 的程序和他人制作的应用始终遵循谨慎规则。",
+    "who": {
+      "title": "Bragnan 对谁自由",
+      "intro": "此实例的角色可以为拥有该角色的用户另行设置。",
+      "admins": "管理此实例的人员",
+      "adminsHelp": "所有角色开启了管理部分的人员。",
+      "others": "其他所有人",
+      "othersHelp": "成员、访客以及此实例中未开启任何管理功能的角色。"
+    },
+    "levels": {
+      "careful": "谨慎",
+      "free": "自由"
+    },
+    "asks": {
+      "title": "始终询问的内容",
+      "intro": "在Bragnan自由的地方，它仍会在这些操作前询问。在它谨慎的地方，它无论如何都会询问。每个人在其权限中设定的规则优先。",
+      "stop": "停止询问",
+      "pay": {
+        "label": "支付",
+        "help": "购买某物，或制作一张用于支付的卡片。",
+        "risk": "没有此权限，Bragnan会花钱且无人事先被询问。"
+      },
+      "reveal": {
+        "label": "使用保险库的秘密",
+        "help": "密码、API密钥或某人保存在其保险库中的卡片。模型永远不会看到其值。",
+        "risk": "没有此权限，Bragnan会使用人们的密码和密钥登录，且无人事先被询问。"
+      },
+      "erase": {
+        "label": "永久删除",
+        "help": "无法恢复的内容，以及应用声称无法撤销的操作。",
+        "risk": "没有此权限，Bragnan会永久删除内容，且无人事先被询问。没有任何东西能恢复它们。"
+      },
+      "outside": {
+        "label": "从外部读取后发送内容",
+        "help": "一旦请求读取了网页、电子邮件或他人的文件，发送、发布和安装操作需先询问：此类内容可能试图操控Bragnan。",
+        "risk": "没有此权限，操控Bragnan的页面或电子邮件可能使其发送所知内容，且无人事先被询问。"
+      }
+    }
   }
 }

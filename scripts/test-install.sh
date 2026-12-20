@@ -94,9 +94,12 @@ check "and name the app build image, downloaded only when turned on" grep -q "wo
 check "and the browser image, the same way" grep -q "would set: BRAGNAN_SANDBOX_BROWSER_IMAGE=.*bragnan-sandbox-browser:$TAG" "$log"
 check "and leave the choice of sites to the app" grep -qF "would set: BRAGNAN_SANDBOX_EGRESS_ALLOW=*" "$log"
 check "and the workshop image, the same way" grep -q "would set: BRAGNAN_SANDBOX_WORKSHOP_IMAGE=.*bragnan-sandbox-workshop:$TAG" "$log"
+"$installer" install "${common[@]}" --url "$url" --dry-run --mode free >"$log" 2>&1
+check "with --mode it says how free the assistant is at first" grep -q "would set: BRAGNAN_INSTALL_MODE=free" "$log"
+check "an unknown mode is refused" bash -c "! '$installer' install --dir '$dir' --mode wild --dry-run --yes >/dev/null 2>&1"
 
 step "install"
-"$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" >"$log" 2>&1
+"$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" --mode free-for-admins >"$log" 2>&1
 check "a one-time setup link is printed" grep -q "$url/setup#token=" "$log"
 check "it ends on a summary with the address" bash -c "grep -q 'Bragnan is ready' '$log' && grep -q 'Open *$url' '$log'"
 check "no password is printed" bash -c "! grep -q -e \"$(grep '^POSTGRES_SUPERUSER_PASSWORD=' "$dir/.env" | cut -d= -f2)\" '$log'"
@@ -149,6 +152,8 @@ check "they can sign in" curl -fsS -o /dev/null -H 'Content-Type: application/js
 check "a new setup link is refused once set up" bash -c "'$dir/install.sh' setup-link 2>&1 | grep -q 'already set up'"
 in_objects 'echo original > /data/restore-marker && chown 10001:10001 /data/restore-marker'
 check "the user is in the database" test "$(psql "SELECT display_name FROM users")" = Ada
+check "the assistant is as free as the installer was told" \
+  test "$(psql "SELECT autonomy_admins || ' ' || autonomy_others FROM instance_settings")" = "free careful"
 
 step "a backup asked through the manager"
 check "without its token, the manager refuses" bash -c "! (cd '$dir' && docker compose exec -T manager curl -fsS -o /dev/null -X POST -d '{\"kind\":\"backup\"}' http://127.0.0.1:8097/v1/jobs)"

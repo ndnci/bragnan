@@ -1,6 +1,6 @@
 # ADR-0095: The assistant learns from its requests, within bounds
 
-Status: Accepted · Date: 2026-12-20 · Amends [ADR-0019](0019-skills.md)
+Status: Accepted, amended by [ADR-0097](0097-modes.md) · Date: 2026-12-20 · Amends [ADR-0019](0019-skills.md)
 
 ## Context
 A skill was written only when someone asked for one. The assistant could not correct a skill that led

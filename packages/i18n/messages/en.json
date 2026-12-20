@@ -216,7 +216,8 @@
     "notTheOwner": "This account is not the one this instance was created for. Sign in with the account it was created for.",
     "noLinkTitle": "Open your setup link",
     "noLink": "The server printed a one-time link ending with /setup#token=… when it started. Open it in this tab, or paste its token below.",
-    "tokenMissing": "The setup token is missing."
+    "tokenMissing": "The setup token is missing.",
+    "mode": "How much Bragnan does by itself"
   },
   "login": {
     "title": "Sign in",
@@ -276,6 +277,7 @@
       "drives": "Drives",
       "members": "Members",
       "roles": "Roles",
+      "autonomy": "Autonomy",
       "audit": "Audit log",
       "addresses": "My addresses",
       "domains": "Domains",
@@ -516,7 +518,9 @@
         "read": "It only looks things up and changes nothing.",
         "write": "It changes something inside Bragnan, such as a task or a file.",
         "external": "It acts outside Bragnan: it sends, books or pays, for example."
-      }
+      },
+      "toolsHelpFree": "Here Bragnan acts on its own, and asks only for what an administrator kept on the list of what always asks. A rule you choose below counts first, and Bragnan can never change it.",
+      "freeNote": "It would ask first if Bragnan were careful. Here it runs on its own: choose “Ask” to be asked."
     },
     "profiles": {
       "title": "Model profile",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Created a role",
       "admin_role_changed": "Changed a role",
       "admin_role_deleted": "Deleted a role",
-      "admin_user_role_changed": "Gave an account another role"
+      "admin_user_role_changed": "Gave an account another role",
+      "admin_autonomy_changed": "Changed how much Bragnan does without asking"
     },
     "areas": {
       "admin": "administration",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# item} other {# items}}",
       "person": "Person: {name}",
       "gained": "{count, plural, one {# thing more allowed} other {# things more allowed}}",
-      "lost": "{count, plural, one {# thing no longer allowed} other {# things no longer allowed}}"
+      "lost": "{count, plural, one {# thing no longer allowed} other {# things no longer allowed}}",
+      "mode": "{mode, select, careful {Mode: Careful} free_for_admins {Mode: Free for administrators} free {Mode: Free} other {Set one by one}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” is not part of your role, {role}. You can look at what is here, not add to it. Ask someone who manages people on this instance.",
       "admin": "Your role does not open this part of Administration."
     },
-    "refused": "Your role does not allow this: {capability}. Ask someone who manages people on this instance."
+    "refused": "Your role does not allow this: {capability}. Ask someone who manages people on this instance.",
+    "autonomy": {
+      "title": "How much Bragnan asks",
+      "help": "For those who have this role.",
+      "follow": "As the instance",
+      "followHelp": "What Administration, Autonomy says.",
+      "careful": "Careful",
+      "carefulHelp": "Bragnan asks before every sensitive action.",
+      "free": "Free",
+      "freeHelp": "Bragnan acts without asking, except for what always asks on this instance.",
+      "notYours": "Bragnan is careful for your own role, so you cannot make it free for another.",
+      "lineCareful": "Bragnan is careful",
+      "lineFree": "Bragnan is free"
+    }
+  },
+  "autonomy": {
+    "title": "How much Bragnan does by itself",
+    "intro": "Careful, Bragnan asks before every sensitive action. Free, it acts, and asks only for what is on the list below. A change applies at once, to the requests at work too.",
+    "mode": "Mode",
+    "now": "Now: {mode}",
+    "custom": "your own settings",
+    "customInfo": "A setting was changed since a mode was chosen. Choose a mode to go back to one.",
+    "modes": {
+      "careful": {
+        "name": "Careful",
+        "about": "Bragnan asks before every sensitive action, such as sending an email, changing a calendar or running a script. What it learns waits for your approval."
+      },
+      "free_for_admins": {
+        "name": "Free for administrators",
+        "about": "For the people who run this instance, Bragnan acts without asking. For everyone else, it stays careful.",
+        "warning": "An assistant can be wrong, or be misled by what it reads, and administrators can reach more than the others."
+      },
+      "free": {
+        "name": "Free",
+        "about": "For everyone here, Bragnan acts without asking, and uses what it learns at once.",
+        "warning": "An assistant can be wrong, or be misled by what it reads. Choose this mode if everyone here accepts that Bragnan acts before they have looked."
+      }
+    },
+    "keeps": "It still asks before paying, using a secret of the vault, deleting for good, and sending something out after reading from outside. An administrator can change that list.",
+    "opens": "It also opens internet access, the browser and the workshop of the code sandbox, where the server has one.",
+    "later": "Everything a mode sets can be changed later in Administration, Autonomy.",
+    "changes": {
+      "title": "What “{mode}” changes",
+      "becomes": "becomes",
+      "asksAgain": "Asks again: {what}",
+      "open": "Also open what is closed in the code sandbox"
+    },
+    "apply": "Apply this mode",
+    "applied": "The mode “{mode}” is applied.",
+    "never": "In every mode, Bragnan asks before turning on a feature that is off or changing a setting of the instance. Programs connected to Bragnan and apps made by others always follow the careful rules.",
+    "who": {
+      "title": "Who Bragnan is free for",
+      "intro": "A role of this instance can say otherwise for those who have it.",
+      "admins": "The people who run this instance",
+      "adminsHelp": "Everyone whose role opens a part of Administration.",
+      "others": "Everyone else",
+      "othersHelp": "Members, guests, and the roles of this instance that open nothing of Administration."
+    },
+    "levels": {
+      "careful": "Careful",
+      "free": "Free"
+    },
+    "asks": {
+      "title": "What always asks",
+      "intro": "Where Bragnan is free, it still asks before these. Where it is careful, it asks anyway. The rules each person sets in their Permissions count first.",
+      "stop": "Stop asking",
+      "pay": {
+        "label": "Paying",
+        "help": "Buying something, or making a card to buy with.",
+        "risk": "Without this, Bragnan spends money and nobody is asked first."
+      },
+      "reveal": {
+        "label": "Using a secret of the vault",
+        "help": "A password, an API key or a card that someone keeps in their vault. The model never sees its value.",
+        "risk": "Without this, Bragnan signs in with people’s passwords and keys and nobody is asked first."
+      },
+      "erase": {
+        "label": "Deleting for good",
+        "help": "What cannot be brought back, and what an app says cannot be undone.",
+        "risk": "Without this, Bragnan deletes things for good and nobody is asked first. Nothing brings them back."
+      },
+      "outside": {
+        "label": "Sending something out after reading from outside",
+        "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan.",
+        "risk": "Without this, a page or an email that steers Bragnan can make it send out what it knows, and nobody is asked first."
+      }
+    }
   }
 }

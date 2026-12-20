@@ -40,6 +40,9 @@ impl FromStr for Mode {
     }
 }
 
+/// How much the assistant does without asking on a new instance, from the most careful (ADR-0097).
+pub const INSTALL_MODES: [&str; 3] = ["careful", "free_for_admins", "free"];
+
 /// What the assistant does with what it learns from a request (`BRAGNAN_LEARNING`, ADR-0095), from the
 /// most careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
@@ -129,6 +132,9 @@ pub struct Config {
     /// Whether a request goes on with another provider's model once its own are exhausted
     /// (`BRAGNAN_MODEL_FAILOVER`, `on` or `off`; ADR-0085).
     pub model_failover: bool,
+    /// The mode the installer was told (`BRAGNAN_INSTALL_MODE`, one of [`INSTALL_MODES`]): already
+    /// chosen on the first visit, where it can still be changed (ADR-0097).
+    pub install_mode: &'static str,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `off`, `propose` or `apply`).
     pub learning: Learning,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -671,6 +677,18 @@ impl Config {
                 });
             }
         };
+        let install_mode = match get("BRAGNAN_INSTALL_MODE").as_deref().map(str::trim) {
+            None | Some("") => INSTALL_MODES[0],
+            Some(value) => {
+                INSTALL_MODES
+                    .into_iter()
+                    .find(|m| *m == value)
+                    .ok_or_else(|| ConfigError::Invalid {
+                        key: "BRAGNAN_INSTALL_MODE",
+                        reason: format!("must be one of {}", INSTALL_MODES.join(", ")),
+                    })?
+            }
+        };
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => Learning::Propose,
             Some(value) => Learning::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -924,6 +942,7 @@ impl Config {
             usage_detail_days,
             model_retries,
             model_failover,
+            install_mode,
             learning,
             updates,
             trust_proxy_headers,

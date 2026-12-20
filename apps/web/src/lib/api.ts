@@ -1095,6 +1095,47 @@ export function useSandboxSettings() {
   });
 }
 
+export const autonomyKey = ["admin", "autonomy"] as const;
+
+/** How much the assistant does without asking, for everyone here (ADR-0097). */
+export function useAutonomy() {
+  return useQuery({
+    queryKey: autonomyKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/autonomy")),
+  });
+}
+
+/** It may be one's own assistant that changed: what it asks for, one's role and the features follow. */
+function autonomyChanged(qc: ReturnType<typeof useQueryClient>, now: Schemas["InstanceAutonomy"]) {
+  qc.setQueryData(autonomyKey, now);
+  for (const queryKey of [
+    toolKeys.list,
+    keys.me,
+    sandboxKeys.settings,
+    instanceSettingsKey,
+    ["admin", "audit"],
+  ]) {
+    void qc.invalidateQueries({ queryKey });
+  }
+}
+
+export function useSetAutonomy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AutonomySettings"]) => unwrap(api.PUT("/api/v1/admin/autonomy", { body })),
+    onSuccess: (now) => autonomyChanged(qc, now),
+  });
+}
+
+export function useSetAutonomyMode() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AutonomyModeRequest"]) =>
+      unwrap(api.PUT("/api/v1/admin/autonomy/mode", { body })),
+    onSuccess: (now) => autonomyChanged(qc, now),
+  });
+}
+
 export function useSetSandboxFeatures() {
   const qc = useQueryClient();
   return useMutation({

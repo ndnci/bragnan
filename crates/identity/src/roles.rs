@@ -41,6 +41,9 @@ pub struct Role {
     #[sqlx(flatten)]
     #[serde(flatten)]
     pub limits: Limits,
+    /// How much the assistant does without asking for those who have it (ADR-0097): `careful` or
+    /// `free`; none follows the instance, as every provided role does.
+    pub autonomy: Option<String>,
     /// How many accounts have it.
     pub people: i64,
     /// The person asking may give it: it allows nothing more than their own.
@@ -51,7 +54,7 @@ pub struct Role {
 }
 
 const SELECT: &str = "SELECT r.id, r.key, r.name, r.description, r.capabilities, r.limit_micros,
-        r.limit_period::text AS limit_period, r.run_micros, r.runs_at_once,
+        r.limit_period::text AS limit_period, r.run_micros, r.runs_at_once, r.autonomy,
         coalesce(p.people, 0) AS people, app_holds(r) AS givable,
         (r.key IS NULL AND r.id <> app_role() AND app_can('roles') AND app_holds(r)) AS changeable
    FROM roles r LEFT JOIN admin_role_people() p ON p.role_id = r.id";
@@ -88,6 +91,9 @@ pub struct MyRole {
     #[sqlx(flatten)]
     #[serde(flatten)]
     pub limits: Limits,
+    /// Their assistant acts without asking, except for what always asks on this instance
+    /// (ADR-0097).
+    pub free: bool,
     /// What they spent and hold in the current period, when their role has a limit for it.
     pub spent_micros: Option<i64>,
 }
@@ -101,7 +107,7 @@ impl MyRole {
 pub async fn mine(tx: &mut Tx) -> Result<MyRole, Error> {
     sqlx::query_as(
         "SELECT id, key, name, description, capabilities, limit_micros, limit_period::text AS limit_period,
-                run_micros, runs_at_once, my_role_spent() AS spent_micros
+                run_micros, runs_at_once, role_is_free(roles) AS free, my_role_spent() AS spent_micros
            FROM roles WHERE id = app_role()",
     )
     .fetch_optional(&mut **tx)
@@ -120,6 +126,10 @@ pub struct RoleInput {
     pub capabilities: Vec<String>,
     #[serde(flatten)]
     pub limits: LimitsInput,
+    /// `careful` or `free`; none follows the instance. A role is never freer than the role of who
+    /// writes it, unless that one covers what Bragnan may do (`features`).
+    #[serde(default)]
+    pub autonomy: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize, utoipa::ToSchema)]
@@ -141,6 +151,7 @@ struct Checked {
     description: String,
     capabilities: Vec<&'static str>,
     limits: Limits,
+    autonomy: Option<String>,
 }
 
 fn check(input: &RoleInput) -> Result<Checked, Error> {
@@ -177,7 +188,12 @@ fn check(input: &RoleInput) -> Result<Checked, Error> {
     if !["day", "week", "month"].contains(&period) {
         return Err(Error::field("limit_period", "invalid"));
     }
+    let autonomy = input.autonomy.as_deref().filter(|a| !a.is_empty());
+    if autonomy.is_some_and(|a| !["careful", "free"].contains(&a)) {
+        return Err(Error::field("autonomy", "invalid"));
+    }
     Ok(Checked {
+        autonomy: autonomy.map(str::to_owned),
         name: name.to_owned(),
         description: description.to_owned(),
         capabilities: set.iter().map(Capability::as_str).collect(),
@@ -235,8 +251,8 @@ pub async fn create(tx: &mut Tx, scope: Scope, input: &RoleInput) -> Result<Role
     let id = bragnan_core::ids::new_id();
     sqlx::query(
         "INSERT INTO roles (id, tenant_id, name, description, capabilities, limit_micros, limit_period,
-                            run_micros, runs_at_once)
-         VALUES ($1, $2, $3, $4, $5, $6, $7::budget_period, $8, $9)",
+                            run_micros, runs_at_once, autonomy)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::budget_period, $8, $9, $10)",
     )
     .bind(id)
     .bind(scope.tenant_id)
@@ -247,6 +263,7 @@ pub async fn create(tx: &mut Tx, scope: Scope, input: &RoleInput) -> Result<Role
     .bind(&c.limits.limit_period)
     .bind(c.limits.run_micros)
     .bind(c.limits.runs_at_once)
+    .bind(&c.autonomy)
     .execute(&mut **tx)
     .await
     .map_err(written)?;
@@ -256,7 +273,7 @@ pub async fn create(tx: &mut Tx, scope: Scope, input: &RoleInput) -> Result<Role
             scope,
             "admin.role.created",
             id,
-            serde_json::json!({ "count": c.capabilities.len() }),
+            serde_json::json!({ "count": c.capabilities.len(), "autonomy": c.autonomy }),
         ),
     )
     .await?;
@@ -284,7 +301,8 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, input: &RoleInput) -> R
     let c = check(input)?;
     let n = sqlx::query(
         "UPDATE roles SET name = $2, description = $3, capabilities = $4, limit_micros = $5,
-                limit_period = $6::budget_period, run_micros = $7, runs_at_once = $8, updated_at = now()
+                limit_period = $6::budget_period, run_micros = $7, runs_at_once = $8, autonomy = $9,
+                updated_at = now()
           WHERE id = $1",
     )
     .bind(id)
@@ -295,6 +313,7 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, input: &RoleInput) -> R
     .bind(&c.limits.limit_period)
     .bind(c.limits.run_micros)
     .bind(c.limits.runs_at_once)
+    .bind(&c.autonomy)
     .execute(&mut **tx)
     .await
     .map_err(written)?
@@ -316,7 +335,7 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, input: &RoleInput) -> R
             scope,
             "admin.role.changed",
             id,
-            serde_json::json!({ "gained": gained, "lost": lost }),
+            serde_json::json!({ "gained": gained, "lost": lost, "autonomy": c.autonomy }),
         ),
     )
     .await?;

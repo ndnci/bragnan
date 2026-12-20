@@ -30,6 +30,14 @@ function settings(path: string, change: (body: Item, w: Write) => void): Effect 
   };
 }
 
+/** The mode whose settings are the ones in place, as the server works it out (ADR-0097). */
+function currentMode(autonomy: Item): unknown {
+  const { settings: now } = autonomy;
+  const same = ({ settings: wanted }: Item) =>
+    isItem(wanted) && isItem(now) && Object.keys(wanted).every((k) => wanted[k] === now[k]);
+  return items(autonomy.modes).find(same)?.mode ?? null;
+}
+
 /** Adds a new object to the lists of its collection, and answers it. */
 function creation(
   schema: string,
@@ -295,6 +303,24 @@ export const EFFECTS: Record<string, Effect> = {
   },
 
   // ── Administration ─────────────────────────────────────────────────────────
+  "PUT /api/v1/admin/autonomy": settings("/admin/autonomy", (b, { input }) => {
+    b.settings = input;
+    b.mode = currentMode(b);
+  }),
+  "PUT /api/v1/admin/autonomy/mode": (s, { input }) => {
+    const b = s.object(`${V1}/admin/autonomy`);
+    const chosen = items(b?.modes).find((m) => m.mode === input.mode);
+    if (!b || !chosen) return REFUSED;
+    b.settings = { ...(chosen.settings as Item) };
+    if (b.learning_changeable === true) b.learning = chosen.learning;
+    if (input.open_features === true && chosen.opens_features === true && isItem(b.features)) {
+      b.features = { ...b.features, internet: true, browser: true, workshop: true };
+      const sandbox = s.object(`${V1}/admin/sandbox`);
+      if (sandbox) Object.assign(sandbox, { features: b.features, chosen: true });
+    }
+    b.mode = currentMode(b);
+    return b;
+  },
   "PUT /api/v1/admin/sandbox": settings("/admin/sandbox", (b, { input }) => {
     b.features = input;
     b.chosen = true;

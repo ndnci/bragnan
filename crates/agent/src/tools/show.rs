@@ -90,6 +90,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.updates", "new versions"),
     ("section.members", "accounts of the instance: give one a role, deactivate or reactivate it"),
     ("section.roles", "roles: what each person may do and use, and how much they may spend"),
+    ("section.autonomy", "how much Bragnan does without asking, and what always asks"),
     ("section.audit", "the audit log: who did what and when"),
     ("section.apps", "who may install apps, Python apps"),
     ("section.githubApp", "the instance's GitHub App: create, test or remove it"),

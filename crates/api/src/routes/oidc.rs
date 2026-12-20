@@ -171,6 +171,7 @@ pub async fn callback(
                 {
                     tracing::error!(error = %e.message, "the managed model provider could not be set up");
                 }
+                super::autonomy::at_setup(&state, session.token.expose(), None).await;
             }
             let jar = session_cookies(jar, &session, state.cfg.secure_cookies());
             (jar, Redirect::to(&format!("{base}/"))).into_response()

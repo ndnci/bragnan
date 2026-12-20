@@ -216,7 +216,8 @@
     "notTheOwner": "Questo account non è quello per cui è stata creata questa istanza. Accedi con l’account per cui è stata creata.",
     "noLinkTitle": "Apri il tuo link di configurazione",
     "noLink": "All’avvio il server ha mostrato un link monouso che termina con /setup#token=… Aprilo in questa scheda, o incolla il suo token qui sotto.",
-    "tokenMissing": "Manca il token di configurazione."
+    "tokenMissing": "Manca il token di configurazione.",
+    "mode": "Quanto Bragnan fa da solo"
   },
   "login": {
     "title": "Accedi",
@@ -276,6 +277,7 @@
       "drives": "Archivi cloud",
       "members": "Membri",
       "roles": "Ruoli",
+      "autonomy": "Autonomia",
       "audit": "Registro di audit",
       "addresses": "I miei indirizzi",
       "domains": "Domini",
@@ -516,7 +518,9 @@
         "read": "Consulta soltanto, senza modificare nulla.",
         "write": "Modifica qualcosa dentro Bragnan, come un’attività o un file.",
         "external": "Agisce fuori da Bragnan: per esempio invia, prenota o paga."
-      }
+      },
+      "toolsHelpFree": "Qui Bragnan agisce da solo e chiede solo per ciò che un amministratore ha tenuto nell'elenco di ciò che chiede sempre. Una regola che scegli qui sotto conta per prima, e Bragnan non può mai cambiarla.",
+      "freeNote": "Chiederebbe prima se Bragnan fosse prudente. Qui funziona da solo: scegli “Chiedi” per essere interrogato."
     },
     "profiles": {
       "title": "Profilo dei modelli",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Ruolo creato",
       "admin_role_changed": "Ruolo modificato",
       "admin_role_deleted": "Ruolo eliminato",
-      "admin_user_role_changed": "Assegnato un altro ruolo a un account"
+      "admin_user_role_changed": "Assegnato un altro ruolo a un account",
+      "admin_autonomy_changed": "Modificato quanto Bragnan fa senza chiedere"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# elemento} other {# elementi}}",
       "person": "Persona: {name}",
       "gained": "{count, plural, one {# cosa in più consentita} other {# cose in più consentite}}",
-      "lost": "{count, plural, one {# cosa non più consentita} other {# cose non più consentite}}"
+      "lost": "{count, plural, one {# cosa non più consentita} other {# cose non più consentite}}",
+      "mode": "{mode, select, careful {Modalità: Prudente} free_for_admins {Modalità: Libero per gli amministratori} free {Modalità: Libero} other {Imposta uno per uno}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” non fa parte del tuo ruolo, {role}. Puoi guardare ciò che è qui, ma non aggiungere. Chiedi a qualcuno che gestisce le persone su questa istanza.",
       "admin": "Il tuo ruolo non apre questa parte dell'Amministrazione."
     },
-    "refused": "Il tuo ruolo non consente questo: {capability}. Chiedi a qualcuno che gestisce le persone su questa istanza."
+    "refused": "Il tuo ruolo non consente questo: {capability}. Chiedi a qualcuno che gestisce le persone su questa istanza.",
+    "autonomy": {
+      "title": "Quanto Bragnan chiede",
+      "help": "Per coloro che hanno questo ruolo.",
+      "follow": "Come l'istanza",
+      "followHelp": "Ciò che dice Amministrazione, Autonomia.",
+      "careful": "Prudente",
+      "carefulHelp": "Bragnan chiede prima di ogni azione sensibile.",
+      "free": "Libero",
+      "freeHelp": "Bragnan agisce senza chiedere, tranne per ciò che chiede sempre su questa istanza.",
+      "notYours": "Bragnan è prudente per il tuo stesso ruolo, quindi non puoi renderlo libero per un altro.",
+      "lineCareful": "Bragnan è prudente",
+      "lineFree": "Bragnan è libero"
+    }
+  },
+  "autonomy": {
+    "title": "Quanto Bragnan fa da solo",
+    "intro": "Prudente, Bragnan chiede prima di ogni azione sensibile. Libero, agisce e chiede solo per ciò che è nell'elenco sottostante. Una modifica si applica immediatamente, anche alle richieste in corso.",
+    "mode": "Modalità",
+    "now": "Ora: {mode}",
+    "custom": "le tue impostazioni personali",
+    "customInfo": "Un'impostazione è stata modificata da quando è stata scelta una modalità. Scegli una modalità per tornare a una.",
+    "modes": {
+      "careful": {
+        "name": "Prudente",
+        "about": "Bragnan chiede prima di ogni azione sensibile, come inviare un'email, modificare un calendario o eseguire uno script. Ciò che impara attende la tua approvazione."
+      },
+      "free_for_admins": {
+        "name": "Libero per gli amministratori",
+        "about": "Per le persone che gestiscono questa istanza, Bragnan agisce senza chiedere. Per tutti gli altri, rimane prudente.",
+        "warning": "Un assistente può sbagliare o essere fuorviato da ciò che legge, e gli amministratori possono raggiungere più degli altri."
+      },
+      "free": {
+        "name": "Libero",
+        "about": "Per tutti qui, Bragnan agisce senza chiedere e utilizza ciò che impara immediatamente.",
+        "warning": "Un assistente può sbagliare o essere fuorviato da ciò che legge. Scegli questa modalità se tutti qui accettano che Bragnan agisca prima che abbiano guardato."
+      }
+    },
+    "keeps": "Chiede comunque prima di pagare, utilizzare un segreto del caveau, eliminare definitivamente e inviare qualcosa dopo aver letto dall'esterno. Un amministratore può modificare quell'elenco.",
+    "opens": "Apre anche l'accesso a internet, il browser e l'officina della sandbox del codice, dove il server ne ha una.",
+    "later": "Tutto ciò che una modalità imposta può essere modificato in seguito in Amministrazione, Autonomia.",
+    "changes": {
+      "title": "Cosa cambia “{mode}”",
+      "becomes": "diventa",
+      "asksAgain": "Chiede di nuovo: {what}",
+      "open": "Apri anche ciò che è chiuso nella sandbox del codice"
+    },
+    "apply": "Applica questa modalità",
+    "applied": "La modalità “{mode}” è applicata.",
+    "never": "In ogni modalità, Bragnan chiede prima di attivare una funzione che è disattivata o di modificare un'impostazione dell'istanza. I programmi collegati a Bragnan e le app create da altri seguono sempre le regole prudenti.",
+    "who": {
+      "title": "Per chi Bragnan è libero",
+      "intro": "Un ruolo di questa istanza può dire diversamente per coloro che lo possiedono.",
+      "admins": "Le persone che gestiscono questa istanza",
+      "adminsHelp": "Tutti coloro il cui ruolo apre una parte dell'Amministrazione.",
+      "others": "Tutti gli altri",
+      "othersHelp": "Membri, ospiti e i ruoli di questa istanza che non aprono nulla dell'Amministrazione."
+    },
+    "levels": {
+      "careful": "Prudente",
+      "free": "Libero"
+    },
+    "asks": {
+      "title": "Cosa chiede sempre",
+      "intro": "Dove Bragnan è libero, chiede comunque prima di queste azioni. Dove è cauto, chiede comunque. Le regole che ogni persona stabilisce nei propri Permessi contano per prime.",
+      "stop": "Smetti di chiedere",
+      "pay": {
+        "label": "Pagamento",
+        "help": "Acquistare qualcosa o creare una carta per pagare.",
+        "risk": "Senza questo, Bragnan spende soldi e nessuno viene informato prima."
+      },
+      "reveal": {
+        "label": "Usare un segreto del caveau",
+        "help": "Una password, una chiave API o una carta che qualcuno conserva nel proprio caveau. Il modello non ne vede mai il valore.",
+        "risk": "Senza questo, Bragnan accede con le password e le chiavi delle persone e nessuno viene informato prima."
+      },
+      "erase": {
+        "label": "Eliminare definitivamente",
+        "help": "Ciò che non può essere recuperato e ciò che un'app dice non possa essere annullato.",
+        "risk": "Senza questo, Bragnan elimina cose definitivamente e nessuno viene informato prima. Niente le riporta indietro."
+      },
+      "outside": {
+        "label": "Inviare qualcosa dopo aver letto dall'esterno",
+        "help": "Una volta che una richiesta ha letto una pagina web, un'email o un file da qualcun altro, inviare, pubblicare e installare richiedono prima il permesso: tali contenuti possono cercare di influenzare Bragnan.",
+        "risk": "Senza questo, una pagina o un'email che influenza Bragnan può fargli inviare ciò che sa, e nessuno viene informato prima."
+      }
+    }
   }
 }

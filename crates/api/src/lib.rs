@@ -505,6 +505,11 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route(
+            "/admin/autonomy",
+            get(routes::autonomy::get_settings).put(routes::autonomy::set_settings),
+        )
+        .route("/admin/autonomy/mode", put(routes::autonomy::set_mode))
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
         .route("/admin/sandbox/requests/{feature}", post(routes::sandbox::answer))
         .route(

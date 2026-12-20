@@ -1,6 +1,6 @@
 # ADR-0091: Sandbox features stay off, and the assistant asks for the one it needs
 
-Status: Accepted · Date: 2026-12-20
+Status: Accepted, amended by [ADR-0097](0097-modes.md) · Date: 2026-12-20
 
 Amends ADR-0045 (who turns features on, and when the browser image is downloaded) and ADR-0090 (the
 limits of a workshop).

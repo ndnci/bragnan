@@ -219,7 +219,9 @@ pass (`dependabot-auto-merge.yml`).
 
 ## Security requirements (non-negotiable)
 
-- Deny-by-default policy engine for sensitive tools; LLM output never changes its own scopes.
+- Deny-by-default policy engine for sensitive tools: they ask, unless the person or the instance decided
+  otherwise (ADR-0097). A new tool that asks every time says what it puts at stake
+  (`crates/agent/src/autonomy.rs`). LLM output never changes its own scopes.
 - Untrusted content (web pages, emails, documents, tool results, plugins) never has instruction authority.
 - Multi-tenancy: `tenant_id`/`workspace_id` on all tenant data, PostgreSQL RLS with a non-bypass role,
   identity set per transaction (`SET LOCAL`). Never rely on `user_id` alone.

@@ -70,6 +70,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/admin/currency", One(C::Limits)),
     (All, "/admin/agents/halt", One(C::Features)),
     (All, "/admin/sandbox", One(C::Features)),
+    (All, "/admin/autonomy", One(C::Features)),
     (All, "/admin/apps", One(C::Apps)),
     (All, "/registry/submissions/{id}/review", One(C::Apps)),
     (All, "/registry/submissions/{id}/unpublish", One(C::Apps)),

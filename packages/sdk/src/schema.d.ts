@@ -318,6 +318,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/autonomy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAutonomy"];
+        /**
+         * Changes what the assistant may do without asking, for everyone here. It applies at once, to the
+         *     requests at work too.
+         */
+        put: operations["setAutonomy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/autonomy/mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets everything a mode sets. Each part can be changed afterwards. */
+        put: operations["setAutonomyMode"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/currency": {
         parameters: {
             query?: never;
@@ -9169,6 +9206,48 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        /** @enum {string} */
+        AutonomyLevel: "careful" | "free";
+        /**
+         * @description Settings chosen at once, at installation or later.
+         * @enum {string}
+         */
+        AutonomyMode: "careful" | "free_for_admins" | "free";
+        AutonomyModeRequest: {
+            mode: components["schemas"]["AutonomyMode"];
+            /**
+             * @description Also open the features of the code sandbox that the mode opens. They stay as they are
+             *     otherwise.
+             */
+            open_features?: boolean;
+        };
+        /** @description What a mode sets. */
+        AutonomyPreset: {
+            /** @description What the assistant does with what it learns: `propose` or `apply`. */
+            learning: string;
+            mode: components["schemas"]["AutonomyMode"];
+            /** @description It opens internet access, the browser and the workshop, where there is a code sandbox. */
+            opens_features: boolean;
+            settings: components["schemas"]["AutonomySettings"];
+        };
+        /** @description What the instance says. */
+        AutonomySettings: {
+            /** @description For those whose role opens a part of Administration. */
+            admins: components["schemas"]["AutonomyLevel"];
+            /** @description … before deleting for good. */
+            ask_erase: boolean;
+            /**
+             * @description … before sending something out, or installing something, in a request that has read a web
+             *     page, an email or a file from outside.
+             */
+            ask_outside: boolean;
+            /** @description Where the assistant is free, it still asks before paying. */
+            ask_pay: boolean;
+            /** @description … before using a password, a key or a card of the vault. */
+            ask_reveal: boolean;
+            /** @description For everyone else. */
+            others: components["schemas"]["AutonomyLevel"];
+        };
         /** @description What shows a person: their picture, else a drawn avatar, else their initials (neither set). */
         Avatar: {
             /** @description One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`. */
@@ -9236,6 +9315,7 @@ export interface components {
             display_name: string;
             email: string;
             locale?: string;
+            mode?: components["schemas"]["AutonomyMode"] | null;
             password: string;
             timezone?: string;
             /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
@@ -11045,6 +11125,19 @@ export interface components {
             size: number;
             uses: components["schemas"]["LocalModelUse"][];
         };
+        InstanceAutonomy: {
+            features?: components["schemas"]["SandboxFeatures"] | null;
+            /** @description What the assistant does with what it learns now: `off`, `propose` or `apply`. */
+            learning: string;
+            /**
+             * @description Choosing a mode changes it too: the role of the person covers it, and the server does not
+             *     set it.
+             */
+            learning_changeable: boolean;
+            mode?: components["schemas"]["AutonomyMode"] | null;
+            modes: components["schemas"]["AutonomyPreset"][];
+            settings: components["schemas"]["AutonomySettings"];
+        };
         InstanceDiscovery: {
             /**
              * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
@@ -12135,6 +12228,11 @@ export interface components {
         MyRole: components["schemas"]["RoleLimits"] & {
             capabilities: string[];
             description: string;
+            /**
+             * @description Their assistant acts without asking, except for what always asks on this instance
+             *     (ADR-0097).
+             */
+            free: boolean;
             /** Format: uuid */
             id: string;
             key?: string | null;
@@ -13482,6 +13580,11 @@ export interface components {
             keep_new: boolean;
         };
         Role: components["schemas"]["RoleLimits"] & {
+            /**
+             * @description How much the assistant does without asking for those who have it (ADR-0097): `careful` or
+             *     `free`; none follows the instance, as every provided role does.
+             */
+            autonomy?: string | null;
             capabilities: string[];
             /**
              * @description The person asking may change or delete it: a role of the instance, not their own, which
@@ -13508,6 +13611,11 @@ export interface components {
         };
         /** @description What a role of the instance is made of. */
         RoleInput: components["schemas"]["RoleLimitsInput"] & {
+            /**
+             * @description `careful` or `free`; none follows the instance. A role is never freer than the role of who
+             *     writes it, unless that one covers what Bragnan may do (`features`).
+             */
+            autonomy?: string | null;
             capabilities: string[];
             description?: string;
             name: string;
@@ -13981,6 +14089,7 @@ export interface components {
         SetupStatus: {
             /** @description `false` until the first administrator has been created. */
             initialized: boolean;
+            install_mode?: components["schemas"]["AutonomyMode"] | null;
         };
         ShareRequest: {
             shared: boolean;
@@ -14600,6 +14709,11 @@ export interface components {
             title: string;
         };
         ToolsDto: {
+            /**
+             * @description The assistant of this person acts without asking, except for what stays on the list of the
+             *     instance and for their own rules (ADR-0097).
+             */
+            free: boolean;
             /** @description The user's kill switch is on: the agent does nothing until it is turned off. */
             halted: boolean;
             /** @description An administrator paused every agent on this instance. */
@@ -16003,6 +16117,95 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAutonomy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceAutonomy"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutonomy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutonomySettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceAutonomy"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutonomyMode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutonomyModeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceAutonomy"];
                 };
             };
             403: {

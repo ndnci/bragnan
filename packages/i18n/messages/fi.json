@@ -216,7 +216,8 @@
     "notTheOwner": "Tämä tili ei ole se, jolle tämä instanssi luotiin. Kirjaudu sisään sillä tilillä, jolle se luotiin.",
     "noLinkTitle": "Avaa asennuslinkkisi",
     "noLink": "Palvelin tulosti kertakäyttöisen linkin, joka päättyy /setup#token=…, kun se käynnistyi. Avaa se tässä välilehdessä tai liitä sen tunnus alle.",
-    "tokenMissing": "Asennustunnus puuttuu."
+    "tokenMissing": "Asennustunnus puuttuu.",
+    "mode": "Kuinka paljon Bragnan tekee itsekseen"
   },
   "login": {
     "title": "Kirjaudu sisään",
@@ -276,6 +277,7 @@
       "drives": "Asemat",
       "members": "Jäsenet",
       "roles": "Roolit",
+      "autonomy": "Autonomia",
       "audit": "Tarkastusloki",
       "addresses": "Omat osoitteeni",
       "domains": "Verkkotunnukset",
@@ -516,7 +518,9 @@
         "read": "Se vain tarkastelee tietoja eikä muuta mitään.",
         "write": "Se muuttaa jotain Bragnanin sisällä, kuten tehtävää tai tiedostoa.",
         "external": "Se toimii Bragnanin ulkopuolella: esimerkiksi lähettää, varaa tai maksaa."
-      }
+      },
+      "toolsHelpFree": "Täällä Bragnan toimii omillaan ja kysyy vain niitä asioita, jotka ylläpitäjä on pitänyt aina kysyttävien listalla. Alla valitsemasi sääntö on ensisijainen, eikä Bragnan voi koskaan muuttaa sitä.",
+      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi."
     },
     "profiles": {
       "title": "Malliprofiili",
@@ -6797,7 +6801,8 @@
       "admin_role_created": "Loi roolin",
       "admin_role_changed": "Muutti roolia",
       "admin_role_deleted": "Poisti roolin",
-      "admin_user_role_changed": "Antoi tilille toisen roolin"
+      "admin_user_role_changed": "Antoi tilille toisen roolin",
+      "admin_autonomy_changed": "Muutti kuinka paljon Bragnan tekee kysymättä"
     },
     "areas": {
       "admin": "hallinto",
@@ -6838,7 +6843,8 @@
       "count": "{count, plural, one {# kohde} other {# kohdetta}}",
       "person": "Henkilö: {name}",
       "gained": "{count, plural, one {# asia sallittu lisää} other {# asiaa sallittu lisää}}",
-      "lost": "{count, plural, one {# asia ei enää sallittu} other {# asiaa ei enää sallittu}}"
+      "lost": "{count, plural, one {# asia ei enää sallittu} other {# asiaa ei enää sallittu}}",
+      "mode": "{mode, select, careful {Tila: Varovainen} free_for_admins {Tila: Vapaa ylläpitäjille} free {Tila: Vapaa} other {Asetettu yksi kerrallaan}}"
     }
   },
   "addresses": {
@@ -8177,6 +8183,92 @@
       "body": "“{capability}” ei kuulu rooliisi, {role}. Voit katsoa, mitä täällä on, mutta et voi lisätä siihen. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa.",
       "admin": "Roolisi ei avaa tätä hallinnon osaa."
     },
-    "refused": "Roolisi ei salli tätä: {capability}. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa."
+    "refused": "Roolisi ei salli tätä: {capability}. Kysy joltakulta, joka hallinnoi ihmisiä tässä instanssissa.",
+    "autonomy": {
+      "title": "Kuinka paljon Bragnan kysyy",
+      "help": "Niille, joilla on tämä rooli.",
+      "follow": "Kuten instanssi",
+      "followHelp": "Mitä Hallinto, Autonomia sanoo.",
+      "careful": "Varovainen",
+      "carefulHelp": "Bragnan kysyy ennen jokaista arkaluontoista toimenpidettä.",
+      "free": "Vapaa",
+      "freeHelp": "Bragnan toimii kysymättä, paitsi mitä tässä instanssissa aina kysytään.",
+      "notYours": "Bragnan on varovainen omalle roolillesi, joten et voi tehdä siitä vapaata toiselle.",
+      "lineCareful": "Bragnan on varovainen",
+      "lineFree": "Bragnan on vapaa"
+    }
+  },
+  "autonomy": {
+    "title": "Kuinka paljon Bragnan tekee itsekseen",
+    "intro": "Varovainen: Bragnan kysyy ennen jokaista arkaluontoista toimenpidettä. Vapaa: se toimii ja kysyy vain alla olevalla listalla olevia asioita. Muutos tulee voimaan heti, myös käynnissä oleviin pyyntöihin.",
+    "mode": "Tila",
+    "now": "Nyt: {mode}",
+    "custom": "omat asetuksesi",
+    "customInfo": "Asetusta on muutettu tilan valinnan jälkeen. Valitse tila palataksesi yhteen.",
+    "modes": {
+      "careful": {
+        "name": "Varovainen",
+        "about": "Bragnan kysyy ennen jokaista arkaluontoista toimenpidettä, kuten sähköpostin lähettämistä, kalenterin muuttamista tai skriptin suorittamista. Se, mitä se oppii, odottaa hyväksyntääsi."
+      },
+      "free_for_admins": {
+        "name": "Vapaa ylläpitäjille",
+        "about": "Tämän instanssin ylläpitäjille Bragnan toimii kysymättä. Kaikille muille se pysyy varovaisena.",
+        "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella, ja ylläpitäjät voivat ulottua pidemmälle kuin muut."
+      },
+      "free": {
+        "name": "Vapaa",
+        "about": "Kaikille täällä Bragnan toimii kysymättä ja käyttää oppimaansa heti.",
+        "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella. Valitse tämä tila, jos kaikki täällä hyväksyvät, että Bragnan toimii ennen kuin he ovat ehtineet tarkistaa."
+      }
+    },
+    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja jotain ulkopuolelta lukemisen jälkeen lähettämistä. Ylläpitäjä voi muuttaa tuota listaa.",
+    "opens": "Se avaa myös internet-yhteyden, selaimen ja koodihiekkalaatikon verstaan, jos palvelimella on sellainen.",
+    "later": "Kaikkea, mitä tila asettaa, voidaan myöhemmin muuttaa kohdassa Hallinto, Autonomia.",
+    "changes": {
+      "title": "Mitä “{mode}” muuttaa",
+      "becomes": "tulee",
+      "asksAgain": "Kysyy uudelleen: {what}",
+      "open": "Avaa myös se, mikä on suljettu koodihiekkalaatikossa"
+    },
+    "apply": "Käytä tätä tilaa",
+    "applied": "Tila “{mode}” on käytössä.",
+    "never": "Jokaisessa tilassa Bragnan kysyy ennen kuin se ottaa käyttöön ominaisuuden, joka on pois päältä, tai muuttaa instanssin asetusta. Bragnaniin yhdistetyt ohjelmat ja muiden tekemät sovellukset noudattavat aina varovaisia sääntöjä.",
+    "who": {
+      "title": "Kenelle Bragnan on vapaa",
+      "intro": "Tämän instanssin rooli voi sanoa toisin niille, joilla se on.",
+      "admins": "Tämän instanssin ylläpitäjät",
+      "adminsHelp": "Kaikki, joiden rooli avaa jonkin osan hallinnosta.",
+      "others": "Kaikki muut",
+      "othersHelp": "Jäsenet, vieraat ja tämän instanssin roolit, jotka eivät avaa mitään hallinnosta."
+    },
+    "levels": {
+      "careful": "Varovainen",
+      "free": "Vapaa"
+    },
+    "asks": {
+      "title": "Mitä aina kysytään",
+      "intro": "Missä Bragnan on vapaa, se kysyy silti ennen näitä. Missä se on varovainen, se kysyy kuitenkin. Säännöt, jotka kukin henkilö asettaa käyttöoikeuksissaan, lasketaan ensin.",
+      "stop": "Lopeta kysyminen",
+      "pay": {
+        "label": "Maksaminen",
+        "help": "Jonkin ostaminen tai kortin tekeminen, jolla ostaa.",
+        "risk": "Ilman tätä Bragnan käyttää rahaa eikä keneltäkään kysytä ensin."
+      },
+      "reveal": {
+        "label": "Holvin salaisuuden käyttäminen",
+        "help": "Salasana, API-avain tai kortti, jonka joku pitää holvissaan. Malli ei koskaan näe sen arvoa.",
+        "risk": "Ilman tätä Bragnan kirjautuu sisään ihmisten salasanoilla ja avaimilla eikä keneltäkään kysytä ensin."
+      },
+      "erase": {
+        "label": "Pysyvä poistaminen",
+        "help": "Se, mitä ei voida palauttaa ja mitä sovellus sanoo, ettei voi kumota.",
+        "risk": "Ilman tätä Bragnan poistaa asiat pysyvästi eikä keneltäkään kysytä ensin. Mikään ei tuo niitä takaisin."
+      },
+      "outside": {
+        "label": "Lähettäminen ulos luettuaan jotain ulkopuolelta",
+        "help": "Kun pyyntö on lukenut verkkosivun, sähköpostiviestin tai tiedoston toiselta henkilöltä, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania.",
+        "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen lähettämään tietonsa ulos, eikä keneltäkään kysytä ensin."
+      }
+    }
   }
 }
