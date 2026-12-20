@@ -238,7 +238,13 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
                     )}
                   </span>
                   <span className="run-step-title">{title}</span>
-                  {about && <span className="run-step-about">{about}</span>}
+                  {/* The space keeps the last word of one line and the first of the next apart when read. */}
+                  {about && (
+                    <>
+                      {" "}
+                      <span className="run-step-about">{about}</span>
+                    </>
+                  )}
                 </button>
               </Tooltip>
             </li>
