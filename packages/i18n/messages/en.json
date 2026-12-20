@@ -1303,14 +1303,14 @@
       "already_requested": "You already asked for this app.",
       "up_to_date": "This app is already up to date.",
       "not_publishable": "This draft cannot be published yet: it needs a README, at least one category and the Bragnan versions it fits.",
-      "catalog_unreachable": "The app catalog cannot be reached. Try again in a moment.",
-      "catalog_too_large": "The app catalog sent more than this instance accepts.",
-      "catalog_invalid_response": "The app catalog sent an answer this instance does not understand.",
-      "catalog_not_found": "The app catalog does not have this app or version.",
-      "catalog_bad_signature": "The app catalog's signature does not check out: nothing was installed.",
+      "catalog_unreachable": "The catalog cannot be reached. Try again in a moment.",
+      "catalog_too_large": "The catalog sent more than this instance accepts.",
+      "catalog_invalid_response": "The catalog sent an answer this instance does not understand.",
+      "catalog_not_found": "The catalog does not have this app, skill or version.",
+      "catalog_bad_signature": "The catalog's signature does not check out: nothing was installed.",
       "catalog_mismatch": "The package received differs from what the catalog announced: nothing was installed.",
-      "catalog_refused": "The app catalog refused it.",
-      "catalog_off": "No app catalog is set up on this instance.",
+      "catalog_refused": "The catalog refused it.",
+      "catalog_off": "No catalog is set up on this instance.",
       "ip_address": "An IP address cannot be a domain here.",
       "wildcard": "Add each name on its own: no wildcard.",
       "not_public": "Give a full domain, such as mydomain.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
       "not_connected": "GitHub is not connected. Connect it in My Bragnan, GitHub.",
       "diverged": "The branch changed on GitHub since the last push.",
-      "publishing_off": "Sending apps to the catalog is turned off on this instance.",
-      "publishing_admins_only": "Only administrators send apps to the catalog here.",
-      "person_daily_limit": "You sent 3 apps to the catalog in the last 24 hours, the most a day. Try again later.",
-      "person_pending_limit": "3 of your apps are already waiting for review. Send the next one once they are reviewed.",
-      "instance_daily_limit": "This instance sent 10 apps to the catalog in the last 24 hours, the most a day. Try again later.",
-      "instance_pending_limit": "10 apps from this instance are already waiting for review. Try again once some are reviewed.",
+      "publishing_off": "Sending apps and skills to the catalog is turned off on this instance.",
+      "publishing_admins_only": "Only administrators send apps and skills to the catalog here.",
+      "person_daily_limit": "You sent 3 apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
+      "person_pending_limit": "3 of your apps or skills are already waiting for review. Send the next one once they are reviewed.",
+      "instance_daily_limit": "This instance sent 10 apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
+      "instance_pending_limit": "10 apps or skills from this instance are already waiting for review. Try again once some are reviewed.",
       "by_host": "The service that hosts this Bragnan takes care of this setting.",
       "disk_low": "There is not enough free space on this server’s disk.",
       "memory_low": "This server does not have enough memory for it.",
-      "gpu_needed": "It needs a graphics card that this server does not have."
+      "gpu_needed": "It needs a graphics card that this server does not have.",
+      "skill_not_yours": "Only the person who wrote this skill can publish it.",
+      "skill_to_review": "Read and approve this skill first.",
+      "skill_not_publishable": "This skill cannot be published as it is: check its title, its version and its license.",
+      "skill_incompatible": "This version of Bragnan cannot use this skill.",
+      "skill_blocked": "Your administrators blocked this skill.",
+      "not_an_app": "This package is a skill, not an app. Skills are installed from the Skills screen."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -4262,21 +4268,21 @@
       "limitRange": "Enter a whole number from 0 to 1000."
     },
     "publishing": {
-      "title": "Who sends apps to the catalog",
-      "intro": "Apps written here can be sent to the public catalog, where people review each one before anyone can install it. Keep it to those you trust, so this instance never floods them.",
+      "title": "Who sends apps and skills to the catalog",
+      "intro": "Apps and skills written here can be sent to the public catalog, where people review each one before anyone can install it. Keep it to those you trust, so this instance never floods them.",
       "admins": {
         "label": "Administrators",
-        "hint": "The default. Members keep their apps for themselves."
+        "hint": "The default. Members keep their apps and skills for themselves."
       },
       "everyone": {
         "label": "Everyone on this instance",
-        "hint": "Every member can send their own apps."
+        "hint": "Every member can send their own apps and skills."
       },
       "nobody": {
         "label": "Nobody",
-        "hint": "Apps written here stay on this instance."
+        "hint": "Apps and skills written here stay on this instance."
       },
-      "quotas": "In any case, each person sends at most 3 apps a day, with 3 waiting for review, and the whole instance 10 a day, with 10 waiting."
+      "quotas": "In any case, each person sends at most 3 apps or skills a day, with 3 waiting for review, and the whole instance 10 a day, with 10 waiting."
     }
   },
   "skills": {
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "Written by you",
       "agent": "Proposed by Bragnan",
-      "import": "Imported"
+      "import": "Imported",
+      "bragnan": "Comes with Bragnan",
+      "catalog": "From the catalog"
     },
     "back": "All skills",
     "reviewAlertTitle": "Review this skill",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Your assistant wrote this skill.",
-      "import": "It comes from a file you imported."
+      "import": "It comes from a file you imported.",
+      "bragnan": "Bragnan brought this skill and keeps it up to date.",
+      "catalog": "Somebody published it in the catalog, and you installed it."
     },
     "fileKindInfo": {
       "reference": "A text Bragnan reads when it follows this skill.",
       "script": "A program Bragnan can run in the sandbox, after you approve each run."
     },
-    "needs": "Give it a name, say when to use it and write its steps."
+    "needs": "Give it a name, say when to use it and write its steps.",
+    "views": {
+      "label": "Which skills to show",
+      "mine": "My skills",
+      "catalog": "Catalog"
+    },
+    "search": "Search your skills",
+    "noMatch": "No skill matches this search.",
+    "shippedTitle": "Skills that come with Bragnan",
+    "shippedIntro": "Ready to use: Bragnan follows the one that fits what you ask. They stay up to date by themselves, as long as you do not change them. Their steps are written in English, and Bragnan answers in your language.",
+    "shippedEmpty": "You removed them all. You can put each one back below.",
+    "removedTitle": "Skills you removed",
+    "removedIntro": "They come with Bragnan and stay away until you put them back.",
+    "putBack": "Put back",
+    "isBack": "{name} is back among your skills.",
+    "reviewAlertCatalog": "It comes from the catalog: somebody else wrote it. Read its steps and its files before approving it.",
+    "shippedState": {
+      "edited": "Changed by you",
+      "editedInfo": "You changed this skill, so updates of Bragnan leave it as it is.",
+      "update": "Newer version",
+      "updateInfo": "You changed this skill, and Bragnan now has a newer one. Open it to choose.",
+      "retired": "No longer updated",
+      "retiredInfo": "Bragnan no longer brings this skill. Yours keeps working.",
+      "intactBody": "It comes with Bragnan and follows its updates. Once you change it, it is yours: updates leave it as it is.",
+      "editedBody": "You changed this skill that came with Bragnan, so updates leave it as it is.",
+      "updateBody": "Bragnan has a newer version of this skill. You changed yours, so it was left as it is.",
+      "retiredBody": "Bragnan no longer brings this skill. Yours keeps working, and you can change it or delete it.",
+      "original": "Put the original back",
+      "useNew": "Use the new version",
+      "confirm": "Your changes to this skill will be lost. Continue?"
+    },
+    "catalog": {
+      "intro": "Skills that other people wrote and shared. The catalog's reviewers read each one before it appears here.",
+      "search": "Search the skills of the catalog",
+      "listLabel": "Skills of the catalog",
+      "notConfigured": "No catalog is set up on this instance.",
+      "down": "The catalog cannot be reached",
+      "downBody": "Your own skills still work. Try again in a moment.",
+      "empty": "Nobody has shared a skill yet. Open one of yours to share it.",
+      "emptySearch": "No skill of the catalog matches this search.",
+      "pageTitle": "Skill",
+      "gone": "This skill is no longer in the catalog.",
+      "install": "Install",
+      "update": "Update",
+      "open": "See mine",
+      "installedInfo": "You installed it: it is among your skills.",
+      "updateInfo": "A newer version exists. Once installed, it waits for your approval before Bragnan uses it.",
+      "incompatibleInfo": "This version of Bragnan cannot use it. An update of Bragnan will make it available.",
+      "toReview": "{name} is here: read it and approve it before Bragnan can use it.",
+      "reviewNote": "A skill gives Bragnan no new permission. Once installed, it waits until you have read and approved it.",
+      "steps": "What it does"
+    },
+    "publish": {
+      "title": "Share with everyone",
+      "intro": "Sends this skill to the public catalog, where people can find and install it once its reviewers have read it.",
+      "button": "Publish…",
+      "noCatalog": "No catalog is set up on this instance.",
+      "notAllowed": "Your administrators decide who sends skills to the catalog, and it is not open to you.",
+      "reviewFirst": "Read and approve this skill first.",
+      "waiting": "The version you sent is still waiting for its review.",
+      "sentLabel": "Versions sent to the catalog",
+      "state": {
+        "pending": "In review",
+        "accepted": "Published",
+        "refused": "Not accepted"
+      },
+      "stateInfo": {
+        "pending": "The catalog's reviewers have not answered yet. You are notified of their decision.",
+        "accepted": "The catalog's reviewers accepted it: everyone can find and install it.",
+        "refused": "The catalog's reviewers did not accept this version. Open the skill to read why."
+      },
+      "formTitle": "Publish {name}",
+      "formIntro": "Everyone will be able to read its description, its steps and its files. It is signed with a key of your own, so that nobody else can publish under its name.",
+      "fields": {
+        "title": "Title",
+        "titleHint": "The name people read.",
+        "categories": "Categories",
+        "categoriesHint": "One to three.",
+        "categoriesPick": "Choose categories",
+        "author": "Author",
+        "authorHint": "Shown to everyone. It does not have to be your real name.",
+        "version": "Version",
+        "versionHint": "Three numbers, such as 1.0.0.",
+        "license": "License",
+        "licenseHint": "What others may do with it.",
+        "notes": "Notes for the reviewers",
+        "notesHint": "Optional: what it is for, how you use it."
+      },
+      "licenses": {
+        "by": "Anyone may use and change it, if they name you.",
+        "zero": "Anyone may do anything with it, without naming you.",
+        "mit": "For skills with scripts: short and permissive, your name is kept.",
+        "apache": "For skills with scripts: permissive, with a patent clause."
+      },
+      "read": "I have read the whole skill: it holds no secret and nothing private, and I want to publish it.",
+      "needsFields": "Give it a title, an author, a version and at least one category.",
+      "needsRead": "Tick the box above to say you read it first.",
+      "send": "Send to the reviewers",
+      "sent": "{name} was sent to the catalog's reviewers."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Book an appointment",
+        "description": "Books online for you: a doctor, a hairdresser, a garage, an office."
+      },
+      "automation-builder": {
+        "title": "Create an automation",
+        "description": "Turns something you do again and again into an automation that runs by itself."
+      },
+      "birthday-keeper": {
+        "title": "Remember birthdays",
+        "description": "Keeps the birthdays of the people who matter and warns you early enough to act."
+      },
+      "budget-review": {
+        "title": "Review my budget",
+        "description": "Looks at where your money went and builds a budget you can keep."
+      },
+      "bug-report": {
+        "title": "Report a bug",
+        "description": "Turns a vague problem into a report that somebody can act on."
+      },
+      "chart-maker": {
+        "title": "Make a chart",
+        "description": "Draws a clear chart from your figures, in the form that fits the message."
+      },
+      "clear-writing": {
+        "title": "Make a text clear",
+        "description": "Rewrites a text so that it is understood at the first reading."
+      },
+      "code-review": {
+        "title": "Review code",
+        "description": "Reads a pull request or a piece of code: what is wrong, where, and how to fix it."
+      },
+      "compare-products": {
+        "title": "Compare products",
+        "description": "Compares products or services for the use you have, and recommends one."
+      },
+      "contract-review": {
+        "title": "Read a contract",
+        "description": "Reads a contract or general conditions and explains what you commit to."
+      },
+      "convert-data": {
+        "title": "Convert data",
+        "description": "Converts or cleans data: CSV, JSON, dates, units, lists."
+      },
+      "day-planner": {
+        "title": "Plan my day",
+        "description": "Fits your tasks into the free time of your day."
+      },
+      "decision-helper": {
+        "title": "Help me decide",
+        "description": "Helps you choose between options, with the criteria that matter to you."
+      },
+      "difficult-message": {
+        "title": "A message hard to send",
+        "description": "Helps you write what is hard to say: a refusal, a complaint, an apology, bad news."
+      },
+      "document-expiry": {
+        "title": "Papers about to expire",
+        "description": "Keeps track of papers and contracts that end, and warns you in time."
+      },
+      "document-summary": {
+        "title": "Summarise a document",
+        "description": "Summarises a long document and answers your questions, with the place of each point."
+      },
+      "email-reply": {
+        "title": "Reply to an email",
+        "description": "Writes the reply in your own tone and leaves it in your drafts."
+      },
+      "event-planner": {
+        "title": "Plan a party",
+        "description": "Organises a birthday, a dinner, a party or a small gathering."
+      },
+      "expense-report": {
+        "title": "Expense report",
+        "description": "Gathers the expenses of a trip or a month into a table that is ready to send."
+      },
+      "explain-code": {
+        "title": "Explain code",
+        "description": "Explains a program or an error message, from the whole to the detail."
+      },
+      "explain-simply": {
+        "title": "Explain simply",
+        "description": "Explains a difficult subject at your level, one step at a time."
+      },
+      "fact-check": {
+        "title": "Check a fact",
+        "description": "Checks a claim, a figure or a quote before you repeat it."
+      },
+      "find-a-time": {
+        "title": "Find a time",
+        "description": "Finds moments for an appointment and writes the message that proposes them."
+      },
+      "follow-up-tracker": {
+        "title": "Emails left unanswered",
+        "description": "Finds the emails you sent that nobody answered, and prepares polite reminders."
+      },
+      "form-filler": {
+        "title": "Fill in a form",
+        "description": "Fills in an online form with your information and stops before sending it."
+      },
+      "formal-letter": {
+        "title": "Official letter",
+        "description": "Writes a letter to cancel, claim, request or contest."
+      },
+      "gift-ideas": {
+        "title": "Gift ideas",
+        "description": "Finds ideas for a person, from what you know about them."
+      },
+      "habit-plan": {
+        "title": "Start or stop a habit",
+        "description": "Makes a plan small enough to hold, to start a habit or to stop one."
+      },
+      "inbox-triage": {
+        "title": "Sort my inbox",
+        "description": "Sorts recent email into what needs an answer, what needs an action and what can wait."
+      },
+      "interview-prep": {
+        "title": "Prepare an interview",
+        "description": "Trains you with likely questions and honest feedback."
+      },
+      "job-application": {
+        "title": "Apply for a job",
+        "description": "Adapts your CV and writes a cover letter for one job offer."
+      },
+      "meal-planner": {
+        "title": "Plan the meals",
+        "description": "Plans the meals of your week and the shopping list that goes with them."
+      },
+      "meeting-notes": {
+        "title": "Meeting notes",
+        "description": "Turns raw notes or a transcript into decisions, actions and a short summary."
+      },
+      "meeting-prep": {
+        "title": "Prepare a meeting",
+        "description": "Tells you who you meet and why, what was said before, and what to ask."
+      },
+      "memory-tidy": {
+        "title": "Tidy the memory",
+        "description": "Goes through what Bragnan remembers with you, and corrects it."
+      },
+      "morning-brief": {
+        "title": "My morning brief",
+        "description": "Tells you what your day looks like: appointments, tasks due and mail that matters."
+      },
+      "moving-home": {
+        "title": "Move home",
+        "description": "Plans your move: what to do when, who to tell, what not to forget."
+      },
+      "newsletter-cleanup": {
+        "title": "Clean up newsletters",
+        "description": "Lists the newsletters you receive and unsubscribes you from those you choose."
+      },
+      "out-of-office": {
+        "title": "Absence message",
+        "description": "Writes your absence message and the list of what to settle before you leave."
+      },
+      "packing-list": {
+        "title": "Pack a suitcase",
+        "description": "Makes a list that fits the place, the season and the kind of trip."
+      },
+      "picture-maker": {
+        "title": "Create a picture",
+        "description": "Creates a picture that matches what you have in mind."
+      },
+      "price-watch": {
+        "title": "Watch a price",
+        "description": "Watches a price or a stock and tells you when it is worth it."
+      },
+      "project-plan": {
+        "title": "Plan a project",
+        "description": "Turns an idea into a project with steps, dates and the first thing to do."
+      },
+      "proofread": {
+        "title": "Proofread a text",
+        "description": "Corrects a text without changing its voice, and explains what matters."
+      },
+      "read-aloud": {
+        "title": "Listen to a text",
+        "description": "Prepares a text to be listened to, and makes the audio file."
+      },
+      "release-notes": {
+        "title": "Release notes",
+        "description": "Writes notes that users understand, from a list of changes."
+      },
+      "shopping-list": {
+        "title": "Shopping list",
+        "description": "Keeps one list, in order and without duplicates."
+      },
+      "skill-writer": {
+        "title": "Write a skill",
+        "description": "Writes a new skill from something you do well or explain often."
+      },
+      "social-post": {
+        "title": "Post for a social network",
+        "description": "Writes a post from an idea, a link or an announcement."
+      },
+      "spreadsheet-analysis": {
+        "title": "Analyse a spreadsheet",
+        "description": "Cleans a table, answers your question with it and shows the result."
+      },
+      "study-coach": {
+        "title": "Learn a lesson",
+        "description": "Helps you learn for good: questions, spaced repetition, weak points."
+      },
+      "subscription-audit": {
+        "title": "Sort out subscriptions",
+        "description": "Finds what you pay every month or every year, and what you could stop."
+      },
+      "topic-watch": {
+        "title": "Follow a subject",
+        "description": "Follows a subject over time and tells you only what is new."
+      },
+      "translate-text": {
+        "title": "Translate a text",
+        "description": "Translates a text so that it reads as if written in the other language."
+      },
+      "trip-planner": {
+        "title": "Plan a trip",
+        "description": "Plans your trip day by day, with times, bookings to make and what to check before leaving."
+      },
+      "troubleshoot": {
+        "title": "Fix a device",
+        "description": "Finds why a device or a program stopped working, one step at a time."
+      },
+      "web-research": {
+        "title": "Research on the web",
+        "description": "Answers a question from several sources and shows where each fact comes from."
+      },
+      "weekly-review": {
+        "title": "My weekly review",
+        "description": "Closes your week with you and prepares the next one, in about ten minutes."
+      },
+      "workout-plan": {
+        "title": "Training plan",
+        "description": "Builds a plan that fits your level, your equipment and your week."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "Use a skill",
       "create_image": "Create or change images",
       "create_video": "Create a video",
-      "create_audio": "Create music, sounds or speech"
+      "create_audio": "Create music, sounds or speech",
+      "skill_catalog_search": "Search the skill catalog",
+      "skill_catalog_install": "Install a skill from the catalog",
+      "skill_publish": "Publish a skill to the catalog"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Reads one of your skills before following it.",
       "create_image": "Creates images from your words, or changes your pictures.",
       "create_video": "Creates a short video, from your words or from a picture.",
-      "create_audio": "Creates music, a sound effect, or a text read aloud."
+      "create_audio": "Creates music, a sound effect, or a text read aloud.",
+      "skill_catalog_search": "Looks for skills that other people shared.",
+      "skill_catalog_install": "Brings a skill of the catalog among yours, where it waits for your approval.",
+      "skill_publish": "Sends one of your skills to the public catalog."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to 30 days. You approve each address before it exists.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Reads one of the skills you approved, with its reference files, before following it. Its programs run separately, with your approval.",
       "create_image": "Asks a service you or your administrator connected to create one to four images, or to change pictures from your Files. Your words and the pictures you chose are sent to that service, which bills them. The images are saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, what is sent, and the price when it is known. Your spending limits are checked first.",
       "create_video": "Asks a service you or your administrator connected to create a video of a few seconds, which takes a few minutes. Your words, and the picture it starts from if you chose one, are sent to that service, which bills it: a video costs more than an image. It is saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, what is sent, and the price when it is known. Your spending limits are checked first.",
-      "create_audio": "Asks a service you or your administrator connected to create a piece of music, a sound effect, or a text read aloud. Your words are sent to that service, which bills it. The file is saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, and the price when it is known. Your spending limits are checked first."
+      "create_audio": "Asks a service you or your administrator connected to create a piece of music, a sound effect, or a text read aloud. Your words are sent to that service, which bills it. The file is saved in your Files and shown with the answer. Before it asks you, it says which service and model it uses, and the price when it is known. Your spending limits are checked first.",
+      "skill_catalog_search": "Searches the public catalog of skills by words and category, and reads their names and descriptions. Your search words are sent to the catalog; nothing is installed.",
+      "skill_catalog_install": "Downloads a skill of the catalog, checks its signature and adds it to your skills, or updates the one you have. It waits there: Bragnan uses it only after you have read and approved it, and its scripts run only in the sandbox.",
+      "skill_publish": "Sends one of your own skills to the catalog, with its steps and its files, where everyone can read it once it is accepted. Bragnan always asks you first. It refuses a skill that holds what looks like a secret, and one that somebody else wrote."
     }
   },
   "notFound": {

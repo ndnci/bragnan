@@ -55,8 +55,18 @@ impl Tool for UseSkill {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let found = skills::active_by_name(&mut tx, &name).await?;
             let Some(s) = found else {
+                let near: Vec<String> = skills::search(&mut tx, &name)
+                    .await?
+                    .into_iter()
+                    .map(|(n, d)| format!("{n} ({d})"))
+                    .collect();
                 return Err(ToolError::Invalid(format!(
-                    "there is no active skill called {name}; use a name from your context"
+                    "there is no active skill called {name}; {}",
+                    if near.is_empty() {
+                        "use a name from your context".to_owned()
+                    } else {
+                        format!("these come close: {}", near.join("; "))
+                    }
                 )));
             };
             if let Some(path) = args["file"].as_str() {

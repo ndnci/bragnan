@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // make translate: writes the texts missing from the catalogs of the other languages, with translify
 // (https://github.com/ndnci/translify) and a model of OpenRouter. Only texts of the interface leave
-// this computer. A text already translated is kept: delete it to have it written again.
+// this computer. A text already translated is kept: delete it to have it written again. The new texts
+// are then read once more with the wording Bragnan uses in that language (packages/i18n/wording.json).
 //   node scripts/translate.mjs [locale…]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -18,13 +19,15 @@ const CATALOGS = {
   server: "crates/notify/messages",
 };
 const KEY = "OPENROUTER_TRANSLATION_API_KEY";
+const MODEL = "deepseek/deepseek-v4-flash";
+const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
 const CONFIG = `translations:
   default_language: en
   files:
     - messages/*.json
 ai:
   provider: openrouter
-  model: deepseek/deepseek-v4-flash
+  model: ${MODEL}
   api_key_env: ${KEY}
   verify: true
   temperature: 0
@@ -76,6 +79,74 @@ function missing(english, value) {
   return Object.entries(english).reduce((sum, [k, v]) => sum + missing(v, value?.[k]), 0);
 }
 
+/** The texts of a catalog, by path. */
+function texts(value, path = "", out = {}) {
+  for (const [k, v] of Object.entries(value ?? {})) {
+    if (typeof v === "string") out[`${path}${k}`] = v;
+    else if (v !== null && typeof v === "object") texts(v, `${path}${k}.`, out);
+  }
+  return out;
+}
+
+function put(value, path, text) {
+  const keys = path.split(".");
+  const last = keys.pop();
+  keys.reduce((o, k) => o[k], value)[last] = text;
+}
+
+/** The values a text fills in and its tags: a corrected text must keep exactly the same ones. */
+const marks = (text) => JSON.stringify((text.match(/\{\s*\w+|<\/?\w+>/g) ?? []).sort());
+
+/** Gives the new texts the register and the words the rest of the interface has. */
+async function reread(code, english, before, translated) {
+  const known = texts(before);
+  const source = texts(english);
+  const fresh = Object.entries(texts(translated)).filter(([k]) => k in source && !(k in known));
+  let changed = 0;
+  for (let i = 0; i < fresh.length; i += 40) {
+    const batch = Object.fromEntries(
+      fresh.slice(i, i + 40).map(([k, v]) => [k, { english: source[k], translation: v }]),
+    );
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env[KEY]}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          {
+            role: "system",
+            content:
+              `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ` +
+              "Correct a translation that breaks these rules, says something else than the English, or is not " +
+              "what a native speaker would write; adjust gender and agreement. Keep the others as they are. " +
+              "Never change what is between braces, the tags, or the name Bragnan. Answer with one JSON object: " +
+              "each key with its final translation as a string.",
+          },
+          { role: "user", content: JSON.stringify(batch) },
+        ],
+      }),
+    });
+    let answer = {};
+    try {
+      if (!res.ok) throw new Error(String(res.status));
+      answer = JSON.parse((await res.json()).choices[0].message.content);
+    } catch (e) {
+      // The translations are there all the same.
+      console.warn(`${code}: ${Object.keys(batch).length} new texts were not proofread (${e.message})`);
+    }
+    for (const [k, { translation }] of Object.entries(batch)) {
+      const text = answer[k];
+      if (typeof text !== "string" || !text.trim() || text === translation) continue;
+      if (marks(text) !== marks(translation)) continue;
+      put(translated, k, text);
+      changed += 1;
+    }
+  }
+  console.log(`${code}: ${changed} of ${fresh.length} new texts corrected`);
+}
+
 // One catalog at a time, each in a folder of its own: given several, translify writes the texts of
 // the largest into all of them.
 const work = mkdtempSync(join(tmpdir(), "bragnan-translate-"));
@@ -97,6 +168,7 @@ try {
       const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
       execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
       const translated = read(join(messages, `${code}.json`));
+      await reread(code, toObjects(english), before, translated);
       const done = join(ROOT, dir, `${code}.json`);
       write(done, likeEnglish(english, translated));
       execFileSync("pnpm", ["exec", "prettier", "--write", done], { cwd: ROOT, stdio: "ignore" });

@@ -5,7 +5,7 @@
 //! proposes or that come from a file wait for the person's review before the agent may use them.
 //!
 //! Files use the common `SKILL.md` shape: a front matter with `name` and `description` (plus
-//! optional `tools`, `author`, `url`, `license`, `version`), then the instructions in Markdown.
+//! optional `tools`, `author`, `category`, `url`, `license`, `version`), then the instructions in Markdown.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -20,8 +20,12 @@ pub const MAX_FILE_BYTES: usize = 64 * 1024;
 const MAX_INSTRUCTIONS: usize = 20_000;
 const MAX_DESCRIPTION: usize = 500;
 const MAX_TOOLS: usize = 20;
-/// Bound on the skills listed in the prompt (the agent loads one with `use_skill`).
+/// Bound on the skills described in the prompt (the agent loads one with `use_skill`).
 pub const PROMPT_LIMIT: usize = 40;
+/// Bound on the skills only named there: those that came with Bragnan, and what exceeds the first.
+pub const PROMPT_NAMES: usize = 200;
+/// What the front matter says about a skill besides its content, kept as its origin.
+pub const ORIGIN: [&str; 5] = ["author", "category", "url", "license", "version"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -56,7 +60,7 @@ pub struct Skill {
     pub description: String,
     pub instructions: String,
     pub tools: Vec<String>,
-    /// `user`, `agent` or `import`.
+    /// `user`, `agent`, `import`, `bragnan` (shipped) or `catalog`.
     pub source: String,
     pub origin: Value,
     pub status: Status,
@@ -220,7 +224,7 @@ pub fn parse(file: &str) -> Result<Parsed, Error> {
     }
     .checked()?;
     let mut origin = json!({ "sha256": hex(&Sha256::digest(file.as_bytes())) });
-    for k in ["author", "url", "license", "version"] {
+    for k in ORIGIN {
         if let Some(v) = one(k) {
             origin[k] = Value::String(v.chars().take(200).collect());
         }
@@ -244,7 +248,7 @@ pub fn export(skill: &Skill) -> String {
     if !skill.tools.is_empty() {
         out.push_str(&format!("tools: [{}]\n", skill.tools.join(", ")));
     }
-    for k in ["author", "url", "license", "version"] {
+    for k in ORIGIN {
         if let Some(v) = skill.origin.get(k).and_then(Value::as_str) {
             out.push_str(&format!("{k}: {}\n", yaml_string(v)));
         }
@@ -331,13 +335,61 @@ pub async fn active_by_name(tx: &mut Tx, name: &str) -> Result<Option<Skill>, Er
     Ok(row.map(skill))
 }
 
-/// Names and descriptions of the active skills, for the prompt.
-pub async fn index(tx: &mut Tx) -> Result<Vec<(String, String)>, Error> {
-    sqlx::query_as("SELECT name, description FROM skills WHERE status = 'active' ORDER BY name LIMIT $1")
-        .bind(PROMPT_LIMIT as i64)
-        .fetch_all(&mut **tx)
-        .await
-        .map_err(db_err)
+/// The active skills as the prompt lists them. Every one described would cost thousands of tokens
+/// per request: the person's own are, and those that came with Bragnan are only named.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Index {
+    pub described: Vec<(String, String)>,
+    pub named: Vec<String>,
+}
+
+impl Index {
+    pub fn is_empty(&self) -> bool {
+        self.described.is_empty() && self.named.is_empty()
+    }
+}
+
+pub async fn index(tx: &mut Tx) -> Result<Index, Error> {
+    let rows: Vec<(String, String, bool)> = sqlx::query_as(
+        "SELECT name, description, source = 'bragnan' FROM skills WHERE status = 'active'
+         ORDER BY 3, 1 LIMIT $1",
+    )
+    .bind((PROMPT_LIMIT + PROMPT_NAMES) as i64)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut out = Index::default();
+    for (name, description, shipped) in rows {
+        if !shipped && out.described.len() < PROMPT_LIMIT {
+            out.described.push((name, description));
+        } else if out.named.len() < PROMPT_NAMES {
+            out.named.push(name);
+        }
+    }
+    Ok(out)
+}
+
+/// The active skills whose name or description has words of `query`, best first.
+pub async fn search(tx: &mut Tx, query: &str) -> Result<Vec<(String, String)>, Error> {
+    let words: Vec<String> = query
+        .to_lowercase()
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.chars().count() > 2)
+        .take(12)
+        .map(str::to_owned)
+        .collect();
+    sqlx::query_as(
+        "SELECT name, description FROM (
+             SELECT name, description,
+                    (SELECT count(*) FROM unnest($1::text[]) w
+                     WHERE strpos(lower(name || ' ' || description), w) > 0) AS hits
+             FROM skills WHERE status = 'active') s
+         WHERE hits > 0 ORDER BY hits DESC, name LIMIT 8",
+    )
+    .bind(words)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Stores a skill. Written by the person, it is active at once; anything else waits for review.
@@ -379,6 +431,13 @@ pub async fn create(
 /// The person edits a skill: a new version, and their edit counts as a review.
 pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error> {
     let d = draft.checked()?;
+    let before = get(tx, id).await?;
+    if before.source == "bragnan"
+        && (&before.description, &before.instructions, &before.tools)
+            != (&d.description, &d.instructions, &d.tools)
+    {
+        crate::shipped_skills::edited(tx, id).await?;
+    }
     let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "UPDATE skills SET name = $2, description = $3, instructions = $4, tools = $5, version = version + 1,
                 updated_at = now()
@@ -392,6 +451,24 @@ pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error>
     .fetch_optional(&mut **tx)
     .await
     .map_err(taken)?;
+    row.map(skill).ok_or_else(Error::not_found)
+}
+
+/// Puts other content in place of a skill's, with its new origin: it waits for review again.
+pub async fn replace(tx: &mut Tx, id: Uuid, draft: &Draft, origin: &Value) -> Result<Skill, Error> {
+    let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE skills SET description = $2, instructions = $3, tools = $4, origin = $5, status = 'review',
+                version = version + 1, updated_at = now()
+         WHERE id = $1 RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(&draft.description)
+    .bind(&draft.instructions)
+    .bind(&draft.tools)
+    .bind(origin)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
     row.map(skill).ok_or_else(Error::not_found)
 }
 

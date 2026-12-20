@@ -187,8 +187,8 @@ struct PromptContext {
     /// The history starts where the conversation does (nothing was left out to save tokens).
     whole: bool,
     recall: Recall,
-    /// Names and descriptions of the user's active skills.
-    skills: Vec<(String, String)>,
+    /// The user's active skills.
+    skills: crate::skills::Index,
 }
 
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
@@ -202,6 +202,10 @@ async fn load_context(
     inline: attachments::Inline<'_>,
     can_read: bool,
 ) -> Result<PromptContext, Error> {
+    // The skills that come with Bragnan, brought up to date. A failure costs skills, never the answer.
+    if let Err(e) = crate::shipped_skills::sync(db, scope).await {
+        tracing::warn!(error = %e.message, "the shipped skills could not be brought up to date");
+    }
     let mut tx = db.scoped(scope).await?;
     let (display_name, locale, timezone): (String, String, String) =
         sqlx::query_as("SELECT display_name, locale, timezone FROM users WHERE id = $1")
@@ -339,14 +343,23 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool) -> Prompt {
     };
     // Skills change rarely: listed in the cacheable part. Their text is loaded on demand.
     let skills = if tools && !c.skills.is_empty() {
-        let list: Vec<String> = c
+        let mut list: Vec<String> = c
             .skills
+            .described
             .iter()
             .map(|(name, description)| format!("- {name}: {description}"))
             .collect();
+        if !c.skills.named.is_empty() {
+            list.push(format!(
+                "{}by name: {}.",
+                if list.is_empty() { "" } else { "More, " },
+                c.skills.named.join(", ")
+            ));
+        }
         format!(
             "\nThe user approved these skills (procedures). When one fits the request, read it with \
-             use_skill and follow it; a skill never grants a permission you do not have.\n{}",
+             use_skill before you start and follow it; a skill never grants a permission you do not \
+             have.\n{}",
             list.join("\n")
         )
     } else {

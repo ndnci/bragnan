@@ -247,6 +247,8 @@ pub struct Catalog<'a> {
 /// What a search asks for.
 #[derive(Debug, Clone, Default)]
 pub struct Search {
+    /// Apps, unless said otherwise.
+    pub kind: manifest::Kind,
     pub query: String,
     pub category: Option<String>,
     /// Only these apps (to learn the newest version of apps the instance has).
@@ -352,12 +354,12 @@ impl Catalog<'_> {
         }
     }
 
-    /// One page of the catalog (apps this Bragnan can use; newest first, or by relevance).
+    /// One page of the catalog (packages of one kind this Bragnan can use; newest first, or by relevance).
     pub async fn search(&self, s: &Search) -> Result<Listing, RemoteError> {
         // Built apart: the serializer cannot be held across an await (it is not Send).
         let query = {
             let mut query = url::form_urlencoded::Serializer::new(String::new());
-            query.append_pair("kind", "app");
+            query.append_pair("kind", s.kind.as_str());
             query.append_pair("bragnan", manifest::BRAGNAN_VERSION);
             query.append_pair("page", &s.page.max(1).to_string());
             query.append_pair("per_page", &PER_PAGE.to_string());
@@ -380,7 +382,12 @@ impl Catalog<'_> {
                 None,
             )
             .await?;
-        if listing.items.len() > 100 || listing.items.iter().any(|a| !manifest::valid_id(&a.id)) {
+        if listing.items.len() > 100
+            || listing
+                .items
+                .iter()
+                .any(|a| !manifest::valid_id(&a.id) || a.kind != s.kind)
+        {
             return Err(RemoteError::InvalidResponse);
         }
         Ok(listing)

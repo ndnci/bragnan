@@ -155,6 +155,12 @@ const FILE: &str = "---\nname: weekly-review\ndescription: Friday review of the 
                     tools: [list_tasks, launch_rockets]\nauthor: Ada\nlicense: CC-BY-4.0\n---\n\n\
                     1. List open tasks.\n2. Ask what to carry over.\n";
 
+/// How many of a list came from the person, not with Bragnan (ADR-0088).
+fn own(list: &str) -> usize {
+    let list: Vec<Value> = serde_json::from_str(list).unwrap();
+    list.iter().filter(|s| s["source"] != "bragnan").count()
+}
+
 #[tokio::test]
 async fn skills_are_reviewed_exported_and_private() {
     let i = instance().await;
@@ -231,7 +237,7 @@ async fn skills_are_reviewed_exported_and_private() {
 
     // Bob sees none of it.
     let (_, _, list) = call(&i.app, get("/api/v1/skills", &i.bob)).await;
-    assert_eq!(list, "[]");
+    assert_eq!(own(&list), 0, "{list}");
     assert_eq!(
         call(&i.app, get(&format!("/api/v1/skills/{id}/export"), &i.bob))
             .await
@@ -406,5 +412,5 @@ async fn unsafe_or_oversized_skill_folders_are_refused() {
         StatusCode::UNPROCESSABLE_ENTITY
     );
     let (_, _, list) = call(&i.app, get("/api/v1/skills", &i.ada)).await;
-    assert_eq!(list, "[]");
+    assert_eq!(own(&list), 0, "{list}");
 }

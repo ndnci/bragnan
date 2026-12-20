@@ -8,6 +8,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::IntoResponse,
 };
+use bragnan_agent::shipped_skills;
 use bragnan_agent::skill_files::{self, SkillFile};
 use bragnan_agent::skills::{self, Draft, Skill, Status};
 use bragnan_core::{Error, ErrorKind};
@@ -34,8 +35,10 @@ pub struct SkillDto {
     pub tools: Vec<String>,
     /// Tools named by the skill that this instance does not have (shown during review).
     pub unknown_tools: Vec<String>,
-    /// `user`, `agent` or `import`.
+    /// `user`, `agent`, `import`, `bragnan` (it came with Bragnan) or `catalog`.
     pub source: String,
+    /// Where a skill that came with Bragnan stands.
+    pub shipped: Option<ShippedState>,
     /// Provenance: file name, sha256, author, url, license, version (imports); run id (agent).
     #[schema(value_type = Object)]
     pub origin: Value,
@@ -47,6 +50,19 @@ pub struct SkillDto {
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub updated_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ShippedSkillState)]
+pub struct ShippedState {
+    /// The name it came with, which the interface has a translation for.
+    pub name: String,
+    /// The person changed it: updates of Bragnan leave it as it is.
+    pub edited: bool,
+    /// They changed it, and Bragnan now has a newer one.
+    pub update: bool,
+    /// Bragnan no longer ships it.
+    pub retired: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -79,14 +95,43 @@ fn entries(index: Vec<(String, i64)>) -> Vec<SkillFileEntry> {
 /// The skill with its files' index, read in the same transaction.
 async fn with_files(tx: &mut bragnan_db::Tx, s: Skill, known: &[String]) -> Result<SkillDto, Error> {
     let files = entries(skill_files::index(tx, s.id).await?);
+    let shipped = if s.source == "bragnan" {
+        shipped_skills::states(tx).await?.remove(&s.id)
+    } else {
+        None
+    };
     let mut d = dto(s, known);
     d.files = files;
+    d.shipped = shipped.map(shipped_state);
+    Ok(d)
+}
+
+fn shipped_state((name, s): (String, shipped_skills::State)) -> ShippedState {
+    ShippedState {
+        name,
+        edited: s.edited,
+        update: s.update,
+        retired: s.retired,
+    }
+}
+
+/// One skill as the API gives it.
+pub(super) async fn full(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    s: Skill,
+) -> Result<SkillDto, Error> {
+    let known = known_tools(state, ctx).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let d = with_files(&mut tx, s, &known).await?;
+    tx.commit().await.map_err(db_err)?;
     Ok(d)
 }
 
 fn dto(s: Skill, known: &[String]) -> SkillDto {
     SkillDto {
         files: Vec::new(),
+        shipped: None,
         unknown_tools: s.tools.iter().filter(|t| !known.contains(t)).cloned().collect(),
         id: s.id,
         name: s.name,
@@ -119,13 +164,22 @@ async fn known_tools(
 #[utoipa::path(get, operation_id = "listSkills", path = "/api/v1/skills", tag = "skills",
     responses((status = 200, body = [SkillDto]), (status = 401, body = Problem)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<SkillDto>>> {
+    shipped_skills::sync(&state.db, ctx.scope()).await?;
     let known = known_tools(&state, &ctx).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = skills::list(&mut tx).await?;
-    let mut out = Vec::with_capacity(all.len());
-    for sk in all {
-        out.push(with_files(&mut tx, sk, &known).await?);
-    }
+    let mut shipped = shipped_skills::states(&mut tx).await?;
+    let mut files = skill_files::index_all(&mut tx).await?;
+    let out = all
+        .into_iter()
+        .map(|s| {
+            let (files, state) = (files.remove(&s.id), shipped.remove(&s.id));
+            let mut d = dto(s, &known);
+            d.files = entries(files.unwrap_or_default());
+            d.shipped = state.map(shipped_state);
+            d
+        })
+        .collect();
     tx.commit().await.map_err(db_err)?;
     Ok(Json(out))
 }

@@ -19786,6 +19786,154 @@
         }
       }
     },
+    "/api/v1/skills/catalog": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "operationId": "listSkillCatalog",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillCatalog"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/catalog/{id}": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "operationId": "getCatalogSkill",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogSkillPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/catalog/{id}/install": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Installs a skill of the catalog, or brings the caller's copy up to date: it waits for their\nreview before the assistant may use it.",
+        "operationId": "installCatalogSkill",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/skills/import": {
       "post": {
         "tags": [
@@ -19838,6 +19986,97 @@
             }
           },
           "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/publications": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "The skills the caller sent to the catalog, and whether they may send more.",
+        "operationId": "listSkillPublications",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillPublications"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/shipped": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "The skills that come with Bragnan and that the caller does not have (they deleted them, or have\none of their own with the name).",
+        "operationId": "listMissingShippedSkills",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShippedSkill"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/shipped/{name}/restore": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "Puts a skill back as Bragnan ships it: one the caller deleted, or over their changes.",
+        "operationId": "restoreShippedSkill",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Skill"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -20013,6 +20252,64 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}/publish": {
+      "post": {
+        "tags": [
+          "skills"
+        ],
+        "operationId": "publishSkill",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillPublishBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillPublication"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29185,6 +29482,148 @@
               "null"
             ],
             "description": "Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means\ndevelopment on a workstation, where only the offline model runs (`make dev-vm`);\n`loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on."
+          }
+        }
+      },
+      "CatalogSkill": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "author",
+          "categories",
+          "version",
+          "compatible",
+          "update"
+        ],
+        "properties": {
+          "author": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compatible": {
+            "type": "boolean",
+            "description": "This Bragnan can use it."
+          },
+          "description": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "icon_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Its id in the catalog."
+          },
+          "installed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version the caller has, and which of their skills it is."
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "skill_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "update": {
+            "type": "boolean",
+            "description": "The catalog has a newer version than theirs."
+          },
+          "version": {
+            "type": "string",
+            "description": "The newest version of the catalog."
+          }
+        }
+      },
+      "CatalogSkillPage": {
+        "type": "object",
+        "required": [
+          "item",
+          "readme",
+          "license",
+          "versions"
+        ],
+        "properties": {
+          "homepage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "item": {
+            "$ref": "#/components/schemas/CatalogSkill"
+          },
+          "license": {
+            "type": "string"
+          },
+          "readme": {
+            "type": "string",
+            "description": "The whole procedure, in Markdown."
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogSkillVersion"
+            },
+            "description": "Newest first."
+          }
+        }
+      },
+      "CatalogSkillVersion": {
+        "type": "object",
+        "required": [
+          "version",
+          "published_at",
+          "compatible",
+          "changelog"
+        ],
+        "properties": {
+          "bragnan": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The versions of Bragnan it fits."
+          },
+          "changelog": {
+            "type": "string"
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
           }
         }
       },
@@ -41272,6 +41711,53 @@
           }
         }
       },
+      "ShippedSkill": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "In English; the interface translates the skills it knows."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ShippedSkillState": {
+        "type": "object",
+        "required": [
+          "name",
+          "edited",
+          "update",
+          "retired"
+        ],
+        "properties": {
+          "edited": {
+            "type": "boolean",
+            "description": "The person changed it: updates of Bragnan leave it as it is."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name it came with, which the interface has a translation for."
+          },
+          "retired": {
+            "type": "boolean",
+            "description": "Bragnan no longer ships it."
+          },
+          "update": {
+            "type": "boolean",
+            "description": "They changed it, and Bragnan now has a newer one."
+          }
+        }
+      },
       "SignInStart": {
         "type": "object",
         "required": [
@@ -41357,9 +41843,20 @@
             "type": "object",
             "description": "Provenance: file name, sha256, author, url, license, version (imports); run id (agent)."
           },
+          "shipped": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ShippedSkillState",
+                "description": "Where a skill that came with Bragnan stands."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "source": {
             "type": "string",
-            "description": "`user`, `agent` or `import`."
+            "description": "`user`, `agent`, `import`, `bragnan` (it came with Bragnan) or `catalog`."
           },
           "status": {
             "type": "string",
@@ -41385,6 +41882,42 @@
           "version": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "SkillCatalog": {
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "more",
+          "catalog",
+          "categories"
+        ],
+        "properties": {
+          "catalog": {
+            "$ref": "#/components/schemas/AppCatalogState"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The category codes, in display order."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogSkill"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
           }
         }
       },
@@ -41451,6 +41984,125 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "SkillPublication": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was refused."
+          },
+          "skill_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `accepted` or `refused`."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "SkillPublications": {
+        "type": "object",
+        "required": [
+          "items",
+          "catalog",
+          "may_publish",
+          "next_versions"
+        ],
+        "properties": {
+          "catalog": {
+            "type": "boolean",
+            "description": "The instance has a catalog."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillPublication"
+            },
+            "description": "The caller's, newest first, with where each one stands."
+          },
+          "may_publish": {
+            "type": "boolean",
+            "description": "The caller may send skills to it."
+          },
+          "next_versions": {
+            "type": "object",
+            "description": "By skill already sent: the version to propose next (1.0.0 for the others).",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "SkillPublishBody": {
+        "type": "object",
+        "required": [
+          "confirm",
+          "title",
+          "version",
+          "categories",
+          "license",
+          "author"
+        ],
+        "properties": {
+          "author": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One to three category codes."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "The person read the skill and wants it public once reviewed."
+          },
+          "license": {
+            "type": "string",
+            "description": "SPDX identifier."
+          },
+          "notes": {
+            "type": "string",
+            "description": "For the catalog's reviewers."
+          },
+          "title": {
+            "type": "string",
+            "description": "The name people read, such as \"Weekly review\"."
+          },
+          "version": {
+            "type": "string"
           }
         }
       },

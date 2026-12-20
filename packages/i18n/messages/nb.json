@@ -1303,14 +1303,14 @@
       "already_requested": "Du har allerede bedt om denne appen.",
       "up_to_date": "Denne appen er allerede oppdatert.",
       "not_publishable": "Dette utkastet kan ikke publiseres ennå: det trenger en README, minst én kategori og Bragnan-versjonene den passer for.",
-      "catalog_unreachable": "Appkatalogen kan ikke nås. Prøv igjen om et øyeblikk.",
-      "catalog_too_large": "Appkatalogen sendte mer enn denne instansen godtar.",
-      "catalog_invalid_response": "Appkatalogen sendte et svar denne instansen ikke forstår.",
-      "catalog_not_found": "Appkatalogen har ikke denne appen eller versjonen.",
-      "catalog_bad_signature": "Appkatalogens signatur stemmer ikke: ingenting ble installert.",
+      "catalog_unreachable": "Katalogen kan ikke nås. Prøv igjen om et øyeblikk.",
+      "catalog_too_large": "Katalogen sendte mer enn denne instansen aksepterer.",
+      "catalog_invalid_response": "Katalogen sendte et svar som denne instansen ikke forstår.",
+      "catalog_not_found": "Katalogen har ikke denne appen, ferdigheten eller versjonen.",
+      "catalog_bad_signature": "Katalogens signatur stemmer ikke: ingenting ble installert.",
       "catalog_mismatch": "Pakken som ble mottatt, er forskjellig fra det katalogen annonserte: ingenting ble installert.",
-      "catalog_refused": "Appkatalogen avviste den.",
-      "catalog_off": "Ingen appkatalog er satt opp på denne instansen.",
+      "catalog_refused": "Katalogen avviste den.",
+      "catalog_off": "Ingen katalog er satt opp på denne instansen.",
       "ip_address": "En IP-adresse kan ikke være et domene her.",
       "wildcard": "Legg til hvert navn for seg: ingen jokertegn.",
       "not_public": "Oppgi et fullt domene, for eksempel mydomain.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "Leverandøren svarte ikke. Sjekk adressen, eller prøv igjen om et øyeblikk.",
       "not_connected": "GitHub er ikke tilkoblet. Koble det til i Min Bragnan, GitHub.",
       "diverged": "Grenen endret seg på GitHub siden siste push.",
-      "publishing_off": "Sending av apper til katalogen er slått av på denne instansen.",
-      "publishing_admins_only": "Bare administratorer sender apper til katalogen her.",
-      "person_daily_limit": "Du sendte 3 apper til katalogen de siste 24 timene, det meste per dag. Prøv igjen senere.",
-      "person_pending_limit": "3 av appene dine venter allerede på gjennomgang. Send den neste når de er gjennomgått.",
-      "instance_daily_limit": "Denne instansen sendte 10 apper til katalogen de siste 24 timene, det meste per dag. Prøv igjen senere.",
-      "instance_pending_limit": "10 apper fra denne instansen venter allerede på gjennomgang. Prøv igjen når noen er gjennomgått.",
+      "publishing_off": "Sending av apper og ferdigheter til katalogen er slått av på denne instansen.",
+      "publishing_admins_only": "Bare administratorer sender apper og ferdigheter til katalogen her.",
+      "person_daily_limit": "Du sendte 3 apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
+      "person_pending_limit": "3 av appene eller ferdighetene dine venter allerede på gjennomgang. Send den neste når de er gjennomgått.",
+      "instance_daily_limit": "Denne instansen sendte 10 apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
+      "instance_pending_limit": "10 apper eller ferdigheter fra denne instansen venter allerede på gjennomgang. Prøv igjen når noen er gjennomgått.",
       "by_host": "Tjenesten som hoster denne Bragnan tar seg av denne innstillingen.",
       "disk_low": "Det er ikke nok ledig plass på denne serverens disk.",
       "memory_low": "Denne serveren har ikke nok minne til det.",
-      "gpu_needed": "Den trenger et skjermkort som denne serveren ikke har."
+      "gpu_needed": "Den trenger et skjermkort som denne serveren ikke har.",
+      "skill_not_yours": "Bare personen som skrev denne ferdigheten kan publisere den.",
+      "skill_to_review": "Les og godkjenn denne ferdigheten først.",
+      "skill_not_publishable": "Denne ferdigheten kan ikke publiseres som den er: sjekk tittelen, versjonen og lisensen.",
+      "skill_incompatible": "Denne versjonen av Bragnan kan ikke bruke denne ferdigheten.",
+      "skill_blocked": "Administratorene dine blokkerte denne ferdigheten.",
+      "not_an_app": "Denne pakken er en ferdighet, ikke en app. Ferdigheter installeres fra Ferdigheter-skjermen."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -4262,21 +4268,21 @@
       "limitRange": "Skriv inn et heltall fra 0 til 1000."
     },
     "publishing": {
-      "title": "Hvem sender apper til katalogen",
-      "intro": "Apper skrevet her kan sendes til den offentlige katalogen, hvor folk vurderer hver enkelt før noen kan installere den. Begrens det til de du stoler på, slik at denne instansen aldri oversvømmer dem.",
+      "title": "Hvem sender apper og ferdigheter til katalogen",
+      "intro": "Apper og ferdigheter skrevet her kan sendes til den offentlige katalogen, hvor folk gjennomgår hver enkelt før noen kan installere den. Begrens det til de du stoler på, slik at denne instansen aldri oversvømmer dem.",
       "admins": {
         "label": "Administratorer",
-        "hint": "Standard. Medlemmer beholder appene sine for seg selv."
+        "hint": "Standard. Medlemmer beholder appene og ferdighetene sine for seg selv."
       },
       "everyone": {
         "label": "Alle på denne instansen",
-        "hint": "Hvert medlem kan sende sine egne apper."
+        "hint": "Alle medlemmer kan sende sine egne apper og ferdigheter."
       },
       "nobody": {
         "label": "Ingen",
-        "hint": "Apper skrevet her forblir på denne instansen."
+        "hint": "Apper og ferdigheter skrevet her forblir på denne instansen."
       },
-      "quotas": "Uansett sender hver person maksimalt 3 apper om dagen, med 3 som venter på vurdering, og hele instansen 10 om dagen, med 10 som venter."
+      "quotas": "Uansett sender hver person maksimalt 3 apper eller ferdigheter per dag, med 3 som venter på gjennomgang, og hele instansen 10 per dag, med 10 som venter."
     }
   },
   "skills": {
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "Skrevet av deg",
       "agent": "Foreslått av Bragnan",
-      "import": "Importert"
+      "import": "Importert",
+      "bragnan": "Kommer med Bragnan",
+      "catalog": "Fra katalogen"
     },
     "back": "Alle ferdigheter",
     "reviewAlertTitle": "Gå gjennom denne ferdigheten",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Assistenten din skrev denne ferdigheten.",
-      "import": "Den kommer fra en fil du importerte."
+      "import": "Den kommer fra en fil du importerte.",
+      "bragnan": "Bragnan tok med denne ferdigheten og holder den oppdatert.",
+      "catalog": "Noen publiserte den i katalogen, og du installerte den."
     },
     "fileKindInfo": {
       "reference": "En tekst Bragnan leser når den følger denne ferdigheten.",
       "script": "Et program Bragnan kan kjøre i sandkassen, etter at du godkjenner hver kjøring."
     },
-    "needs": "Gi den et navn, si når den skal brukes og skriv trinnene."
+    "needs": "Gi den et navn, si når den skal brukes og skriv trinnene.",
+    "views": {
+      "label": "Hvilke ferdigheter som skal vises",
+      "mine": "Mine ferdigheter",
+      "catalog": "Katalog"
+    },
+    "search": "Søk i ferdighetene dine",
+    "noMatch": "Ingen ferdighet samsvarer med dette søket.",
+    "shippedTitle": "Ferdigheter som følger med Bragnan",
+    "shippedIntro": "Klar til bruk: Bragnan følger den som passer til det du spør om. De holder seg oppdaterte av seg selv, så lenge du ikke endrer dem. Trinnene deres er skrevet på engelsk, og Bragnan svarer på ditt språk.",
+    "shippedEmpty": "Du fjernet dem alle. Du kan sette hver enkelt tilbake nedenfor.",
+    "removedTitle": "Ferdigheter du fjernet",
+    "removedIntro": "De følger med Bragnan og holder seg borte til du setter dem tilbake.",
+    "putBack": "Sett tilbake",
+    "isBack": "{name} er tilbake blant ferdighetene dine.",
+    "reviewAlertCatalog": "Den kommer fra katalogen: noen andre skrev den. Les trinnene og filene før du godkjenner den.",
+    "shippedState": {
+      "edited": "Endret av deg",
+      "editedInfo": "Du endret denne ferdigheten, så oppdateringer av Bragnan lar den være som den er.",
+      "update": "Nyere versjon",
+      "updateInfo": "Du endret denne ferdigheten, og Bragnan har nå en nyere. Åpne den for å velge.",
+      "retired": "Oppdateres ikke lenger",
+      "retiredInfo": "Bragnan tar ikke lenger med denne ferdigheten. Din fortsetter å fungere.",
+      "intactBody": "Den følger med Bragnan og følger oppdateringene. Når du endrer den, er den din: oppdateringer lar den være som den er.",
+      "editedBody": "Du endret denne ferdigheten som fulgte med Bragnan, så oppdateringer lar den være som den er.",
+      "updateBody": "Bragnan har en nyere versjon av denne ferdigheten. Du endret din, så den ble beholdt som den er.",
+      "retiredBody": "Bragnan tilbyr ikke lenger denne ferdigheten. Din fungerer fortsatt, og du kan endre eller slette den.",
+      "original": "Sett originalen tilbake",
+      "useNew": "Bruk den nye versjonen",
+      "confirm": "Endringene dine i denne ferdigheten vil gå tapt. Fortsette?"
+    },
+    "catalog": {
+      "intro": "Ferdigheter som andre har skrevet og delt. Katalogens anmeldere leser hver enkelt før den vises her.",
+      "search": "Søk i katalogens ferdigheter",
+      "listLabel": "Katalogens ferdigheter",
+      "notConfigured": "Ingen katalog er satt opp på denne instansen.",
+      "down": "Katalogen kan ikke nås",
+      "downBody": "Dine egne ferdigheter fungerer fortsatt. Prøv igjen om et øyeblikk.",
+      "empty": "Ingen har delt en ferdighet ennå. Åpne en av dine for å dele den.",
+      "emptySearch": "Ingen ferdighet i katalogen samsvarer med dette søket.",
+      "pageTitle": "Ferdighet",
+      "gone": "Denne ferdigheten er ikke lenger i katalogen.",
+      "install": "Installer",
+      "update": "Oppdater",
+      "open": "Se mine",
+      "installedInfo": "Du installerte den: den er blant ferdighetene dine.",
+      "updateInfo": "En nyere versjon finnes. Når den er installert, venter den på godkjenningen din før Bragnan bruker den.",
+      "incompatibleInfo": "Denne versjonen av Bragnan kan ikke bruke den. En oppdatering av Bragnan vil gjøre den tilgjengelig.",
+      "toReview": "{name} er her: les den og godkjenn den før Bragnan kan bruke den.",
+      "reviewNote": "En ferdighet gir Bragnan ingen nye tillatelser. Når den er installert, venter den til du har lest og godkjent den.",
+      "steps": "Hva den gjør"
+    },
+    "publish": {
+      "title": "Del med alle",
+      "intro": "Sender denne ferdigheten til den offentlige katalogen, hvor folk kan finne og installere den når anmelderne har lest den.",
+      "button": "Publiser…",
+      "noCatalog": "Ingen katalog er satt opp på denne instansen.",
+      "notAllowed": "Administratorene dine bestemmer hvem som sender ferdigheter til katalogen, og det er ikke åpent for deg.",
+      "reviewFirst": "Les og godkjenn denne ferdigheten først.",
+      "waiting": "Versjonen du sendte venter fortsatt på gjennomgang.",
+      "sentLabel": "Versjoner sendt til katalogen",
+      "state": {
+        "pending": "Under gjennomgang",
+        "accepted": "Publisert",
+        "refused": "Ikke godtatt"
+      },
+      "stateInfo": {
+        "pending": "Katalogens anmeldere har ikke svart ennå. Du blir varslet om avgjørelsen deres.",
+        "accepted": "Katalogens anmeldere godtok den: alle kan finne og installere den.",
+        "refused": "Katalogens anmeldere godtok ikke denne versjonen. Åpne ferdigheten for å lese hvorfor."
+      },
+      "formTitle": "Publiser {name}",
+      "formIntro": "Alle vil kunne lese beskrivelsen, trinnene og filene. Den er signert med en nøkkel som tilhører deg, slik at ingen andre kan publisere under dens navn.",
+      "fields": {
+        "title": "Tittel",
+        "titleHint": "Navnet folk leser.",
+        "categories": "Kategorier",
+        "categoriesHint": "En til tre.",
+        "categoriesPick": "Velg kategorier",
+        "author": "Forfatter",
+        "authorHint": "Vises for alle. Det trenger ikke å være ditt virkelige navn.",
+        "version": "Versjon",
+        "versionHint": "Tre tall, for eksempel 1.0.0.",
+        "license": "Lisens",
+        "licenseHint": "Hva andre kan gjøre med den.",
+        "notes": "Notater for anmelderne",
+        "notesHint": "Valgfritt: hva den er til, hvordan du bruker den."
+      },
+      "licenses": {
+        "by": "Alle kan bruke og endre den, hvis de navngir deg.",
+        "zero": "Alle kan gjøre hva som helst med den, uten å navngi deg.",
+        "mit": "For ferdigheter med skript: kort og tillatende, navnet ditt beholdes.",
+        "apache": "For ferdigheter med skript: tillatende, med en patentklausul."
+      },
+      "read": "Jeg har lest hele ferdigheten: den inneholder ingen hemmeligheter og ingenting privat, og jeg ønsker å publisere den.",
+      "needsFields": "Gi den en tittel, en forfatter, en versjon og minst én kategori.",
+      "needsRead": "Merk av i boksen ovenfor for å si at du leste den først.",
+      "send": "Send til anmelderne",
+      "sent": "{name} ble sendt til katalogens anmeldere."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Bestill en time",
+        "description": "Bestiller online for deg: en lege, en frisør, et verksted, et kontor."
+      },
+      "automation-builder": {
+        "title": "Opprett en automatisering",
+        "description": "Gjør noe du gjør om og om igjen til en automatisering som kjører av seg selv."
+      },
+      "birthday-keeper": {
+        "title": "Husk bursdager",
+        "description": "Holder styr på bursdagene til de som betyr noe og varsler deg i god tid til å handle."
+      },
+      "budget-review": {
+        "title": "Gjennomgå budsjettet mitt",
+        "description": "Ser på hvor pengene dine gikk og bygger et budsjett du kan holde."
+      },
+      "bug-report": {
+        "title": "Rapporter en feil",
+        "description": "Gjør et vagt problem om til en rapport som noen kan handle på."
+      },
+      "chart-maker": {
+        "title": "Lag et diagram",
+        "description": "Tegner et tydelig diagram fra tallene dine, i den formen som passer budskapet."
+      },
+      "clear-writing": {
+        "title": "Gjør en tekst tydelig",
+        "description": "Omskriver en tekst slik at den forstås ved første lesning."
+      },
+      "code-review": {
+        "title": "Gjennomgå kode",
+        "description": "Leser en pull request eller et stykke kode: hva som er galt, hvor, og hvordan fikse det."
+      },
+      "compare-products": {
+        "title": "Sammenlign produkter",
+        "description": "Sammenligner produkter eller tjenester for bruken du har, og anbefaler ett."
+      },
+      "contract-review": {
+        "title": "Les en kontrakt",
+        "description": "Leser en kontrakt eller generelle vilkår og forklarer hva du forplikter deg til."
+      },
+      "convert-data": {
+        "title": "Konverter data",
+        "description": "Konverterer eller renser data: CSV, JSON, datoer, enheter, lister."
+      },
+      "day-planner": {
+        "title": "Planlegg dagen min",
+        "description": "Passer oppgavene dine inn i den ledige tiden i løpet av dagen."
+      },
+      "decision-helper": {
+        "title": "Hjelp meg å bestemme",
+        "description": "Hjelper deg å velge mellom alternativer, med kriteriene som betyr noe for deg."
+      },
+      "difficult-message": {
+        "title": "En melding som er vanskelig å sende",
+        "description": "Hjelper deg å skrive det som er vanskelig å si: et avslag, en klage, en unnskyldning, dårlige nyheter."
+      },
+      "document-expiry": {
+        "title": "Dokumenter som snart utløper",
+        "description": "Holder styr på dokumenter og kontrakter som utløper, og varsler deg i tide."
+      },
+      "document-summary": {
+        "title": "Oppsummer et dokument",
+        "description": "Oppsummerer et langt dokument og svarer på spørsmålene dine, med stedet for hvert punkt."
+      },
+      "email-reply": {
+        "title": "Svar på en e-post",
+        "description": "Skriver svaret i din egen tone og legger det i utkastene dine."
+      },
+      "event-planner": {
+        "title": "Planlegg en fest",
+        "description": "Organiserer en bursdag, en middag, en fest eller en liten sammenkomst."
+      },
+      "expense-report": {
+        "title": "Utgiftsrapport",
+        "description": "Samler utgiftene til en reise eller en måned i en tabell som er klar til å sendes."
+      },
+      "explain-code": {
+        "title": "Forklar kode",
+        "description": "Forklarer et program eller en feilmelding, fra helhet til detalj."
+      },
+      "explain-simply": {
+        "title": "Forklar enkelt",
+        "description": "Forklarer et vanskelig emne på ditt nivå, steg for steg."
+      },
+      "fact-check": {
+        "title": "Sjekk en påstand",
+        "description": "Sjekker en påstand, et tall eller et sitat før du gjentar det."
+      },
+      "find-a-time": {
+        "title": "Finn et tidspunkt",
+        "description": "Finner tidspunkter for en avtale og skriver meldingen som foreslår dem."
+      },
+      "follow-up-tracker": {
+        "title": "Ubesvarte e-poster",
+        "description": "Finner e-postene du sendte som ingen svarte på, og forbereder høflige påminnelser."
+      },
+      "form-filler": {
+        "title": "Fyll ut et skjema",
+        "description": "Fyller ut et nettskjema med din informasjon og stopper før det sendes."
+      },
+      "formal-letter": {
+        "title": "Offisielt brev",
+        "description": "Skriver et brev for å kansellere, klage, be om noe eller bestride."
+      },
+      "gift-ideas": {
+        "title": "Gaveideer",
+        "description": "Finner ideer til en person, basert på hva du vet om dem."
+      },
+      "habit-plan": {
+        "title": "Start eller stopp en vane",
+        "description": "Lager en plan som er liten nok til å holde, for å starte eller stoppe en vane."
+      },
+      "inbox-triage": {
+        "title": "Sorter innboksen min",
+        "description": "Sorterer nylige e-poster i det som trenger svar, det som trenger handling, og det som kan vente."
+      },
+      "interview-prep": {
+        "title": "Forbered et intervju",
+        "description": "Trener deg med sannsynlige spørsmål og ærlig tilbakemelding."
+      },
+      "job-application": {
+        "title": "Søk på en jobb",
+        "description": "Tilpasser CV-en din og skriver et følgebrev for én jobbannonse."
+      },
+      "meal-planner": {
+        "title": "Planlegg måltidene",
+        "description": "Planlegger ukens måltider og handlelisten som hører til."
+      },
+      "meeting-notes": {
+        "title": "Møtenotater",
+        "description": "Gjør rånotater eller et transkript om til beslutninger, handlinger og et kort sammendrag."
+      },
+      "meeting-prep": {
+        "title": "Forbered et møte",
+        "description": "Forteller deg hvem du møter og hvorfor, hva som ble sagt før, og hva du skal spørre om."
+      },
+      "memory-tidy": {
+        "title": "Rydd i minnet",
+        "description": "Går gjennom hva Bragnan husker sammen med deg, og retter det."
+      },
+      "morning-brief": {
+        "title": "Min morgenbrief",
+        "description": "Forteller deg hvordan dagen din ser ut: avtaler, oppgaver som forfaller, og viktige e-poster."
+      },
+      "moving-home": {
+        "title": "Flytt hjem",
+        "description": "Planlegger flyttingen: hva du skal gjøre når, hvem du skal fortelle, hva du ikke må glemme."
+      },
+      "newsletter-cleanup": {
+        "title": "Rydd opp i nyhetsbrev",
+        "description": "Lister opp nyhetsbrevene du mottar og melder deg av dem du velger."
+      },
+      "out-of-office": {
+        "title": "Fraværsmelding",
+        "description": "Skriver fraværsmeldingen din og listen over hva som må ordnes før du drar."
+      },
+      "packing-list": {
+        "title": "Pakk en koffert",
+        "description": "Lager en liste som passer til stedet, årstiden og typen reise."
+      },
+      "picture-maker": {
+        "title": "Lag et bilde",
+        "description": "Lager et bilde som matcher det du har i tankene."
+      },
+      "price-watch": {
+        "title": "Overvåk en pris",
+        "description": "Overvåker en pris eller lagerbeholdning og forteller deg når det er verdt det."
+      },
+      "project-plan": {
+        "title": "Planlegg et prosjekt",
+        "description": "Gjør en idé om til et prosjekt med trinn, datoer og den første tingen å gjøre."
+      },
+      "proofread": {
+        "title": "Korrekturles en tekst",
+        "description": "Retter en tekst uten å endre stemmen, og forklarer hva som betyr noe."
+      },
+      "read-aloud": {
+        "title": "Lytt til en tekst",
+        "description": "Forbereder en tekst for lytting, og lager lydfilen."
+      },
+      "release-notes": {
+        "title": "Versjonsnotater",
+        "description": "Skriver notater som brukere forstår, fra en liste over endringer."
+      },
+      "shopping-list": {
+        "title": "Handleliste",
+        "description": "Holder én liste, i orden og uten duplikater."
+      },
+      "skill-writer": {
+        "title": "Skriv en ferdighet",
+        "description": "Skriver en ny ferdighet basert på noe du gjør godt eller ofte forklarer."
+      },
+      "social-post": {
+        "title": "Innlegg for et sosialt nettverk",
+        "description": "Skriver et innlegg fra en idé, en lenke eller en kunngjøring."
+      },
+      "spreadsheet-analysis": {
+        "title": "Analyser et regneark",
+        "description": "Renser en tabell, svarer på spørsmålet ditt med den og viser resultatet."
+      },
+      "study-coach": {
+        "title": "Lær en lekse",
+        "description": "Hjelper deg å lære for godt: spørsmål, gjentakelse med mellomrom, svake punkter."
+      },
+      "subscription-audit": {
+        "title": "Rydd opp i abonnementer",
+        "description": "Finner hva du betaler hver måned eller hvert år, og hva du kan stoppe."
+      },
+      "topic-watch": {
+        "title": "Følg et emne",
+        "description": "Følger et emne over tid og forteller deg bare det som er nytt."
+      },
+      "translate-text": {
+        "title": "Oversett en tekst",
+        "description": "Oversetter en tekst slik at den leses som om den var skrevet på det andre språket."
+      },
+      "trip-planner": {
+        "title": "Planlegg en tur",
+        "description": "Planlegger turen din dag for dag, med tider, bestillinger som må gjøres og hva du bør sjekke før avreise."
+      },
+      "troubleshoot": {
+        "title": "Reparer en enhet",
+        "description": "Finner hvorfor en enhet eller et program sluttet å fungere, steg for steg."
+      },
+      "web-research": {
+        "title": "Undersøk på nettet",
+        "description": "Svarer på et spørsmål fra flere kilder og viser hvor hvert faktum kommer fra."
+      },
+      "weekly-review": {
+        "title": "Min ukentlige gjennomgang",
+        "description": "Avslutter uken din med deg og forbereder den neste, på omtrent ti minutter."
+      },
+      "workout-plan": {
+        "title": "Treningsplan",
+        "description": "Bygger en plan som passer ditt nivå, ditt utstyr og din uke."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "Bruke en ferdighet",
       "create_image": "Lag eller endre bilder",
       "create_video": "Lag en video",
-      "create_audio": "Lag musikk, lyder eller opplesing"
+      "create_audio": "Lag musikk, lyder eller opplesing",
+      "skill_catalog_search": "Søk i ferdighetskatalogen",
+      "skill_catalog_install": "Installer en ferdighet fra katalogen",
+      "skill_publish": "Publiser en ferdighet til katalogen"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Leser en av ferdighetene dine før den følger den.",
       "create_image": "Lager bilder ut fra ordene dine, eller endrer bildene dine.",
       "create_video": "Lager en kort video ut fra ordene dine eller et bilde.",
-      "create_audio": "Lager musikk, en lydeffekt eller en tekst lest høyt."
+      "create_audio": "Lager musikk, en lydeffekt eller en tekst lest høyt.",
+      "skill_catalog_search": "Ser etter ferdigheter som andre har delt.",
+      "skill_catalog_install": "Henter en ferdighet fra katalogen inn blant dine, hvor den venter på godkjenningen din.",
+      "skill_publish": "Sender en av ferdighetene dine til den offentlige katalogen."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til 30 dager. Du godkjenner hver adresse før den opprettes.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Leser en av ferdighetene du har godkjent, med referansefilene, før den følger den. Programmene kjører separat, med din godkjenning.",
       "create_image": "Ber en tjeneste du eller administratoren din har koblet til om å opprette ett til fire bilder, eller endre bilder fra Filer. Dine ord og bildene du valgte sendes til den tjenesten, som fakturerer dem. Bildene lagres i Filer og vises med svaret. Før den spør deg, sier den hvilken tjeneste og modell den bruker, hva som sendes, og prisen når den er kjent. Dine forbruksgrenser sjekkes først.",
       "create_video": "Ber en tjeneste du eller administratoren din har koblet til om å opprette en video på noen få sekunder, noe som tar noen minutter. Dine ord, og bildet den starter fra hvis du valgte ett, sendes til den tjenesten, som fakturerer det: en video koster mer enn et bilde. Den lagres i Filer og vises med svaret. Før den spør deg, sier den hvilken tjeneste og modell den bruker, hva som sendes, og prisen når den er kjent. Dine forbruksgrenser sjekkes først.",
-      "create_audio": "Ber en tjeneste du eller administratoren din har koblet til om å opprette et musikkstykke, en lydeffekt, eller en tekst lest høyt. Dine ord sendes til den tjenesten, som fakturerer det. Filen lagres i Filer og vises med svaret. Før den spør deg, sier den hvilken tjeneste og modell den bruker, og prisen når den er kjent. Dine forbruksgrenser sjekkes først."
+      "create_audio": "Ber en tjeneste du eller administratoren din har koblet til om å opprette et musikkstykke, en lydeffekt, eller en tekst lest høyt. Dine ord sendes til den tjenesten, som fakturerer det. Filen lagres i Filer og vises med svaret. Før den spør deg, sier den hvilken tjeneste og modell den bruker, og prisen når den er kjent. Dine forbruksgrenser sjekkes først.",
+      "skill_catalog_search": "Søker i den offentlige katalogen over ferdigheter etter ord og kategori, og leser navnene og beskrivelsene deres. Søkeordene dine sendes til katalogen; ingenting installeres.",
+      "skill_catalog_install": "Laster ned en ferdighet fra katalogen, sjekker signaturen og legger den til dine ferdigheter, eller oppdaterer den du har. Den venter der: Bragnan bruker den bare etter at du har lest og godkjent den, og skriptene kjører kun i sandkassen.",
+      "skill_publish": "Sender en av dine egne ferdigheter til katalogen, med trinnene og filene, hvor alle kan lese den når den er akseptert. Bragnan spør deg alltid først. Den avviser en ferdighet som inneholder noe som ser ut som en hemmelighet, og en som noen andre har skrevet."
     }
   },
   "notFound": {

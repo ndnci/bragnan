@@ -49,20 +49,21 @@ choose a catalog in the interface.
 
   A new code is added to this list, to `manifest::CATEGORIES` and to every interface language
   at the same time.
-- `kind` is `app`, `skill` or `extension` (more may come). This version of Bragnan installs
-  `app` only and asks for `kind=app`.
+- `kind` is `app`, `skill` or `extension` (more may come). This version of Bragnan installs apps
+  and skills ([ADR-0088](adr/0088-skills-catalog.md)), and asks for one kind at a time. An entry of
+  another kind than the one asked for is ignored.
 
 ## Browse
 
 ### `GET v1/apps`
 
-The catalog's apps, newest first, or by relevance when `q` is given.
+The catalog's apps or skills, newest first, or by relevance when `q` is given.
 
 | Query      | Meaning                                                                     |
 | ---------- | --------------------------------------------------------------------------- |
 | `q`        | Words to find in the name, description or id (optional).                    |
 | `category` | One category code (optional).                                               |
-| `kind`     | `app`.                                                                      |
+| `kind`     | `app` (the default) or `skill`.                                             |
 | `ids`      | Comma-separated app ids: only these (the instance learns the newest version of apps it has). |
 | `bragnan`  | The instance's Bragnan version, for example `0.2.0`. The catalog may use it to rank or hide apps that do not fit; the instance checks again. |
 | `page`     | From 1.                                                                     |
@@ -210,6 +211,19 @@ A request whose signature does not verify gets `401` with code `bad_signature`.
 The package must be schema 2 (README, categories, Bragnan range), signed by its publisher key,
 with at least one screenshot and a homepage or author link. Later versions of an app must be
 signed by the same publisher key as the first one.
+
+A **skill** (`"kind": "skill"`) follows these rules instead of those on screenshots and links:
+
+- `SKILL.md` at its root, UTF-8, at most 64 KB, not empty;
+- its other files only under `references/` and `scripts/`: at most 16, text, 128 KB each. There, and
+  only there, the extensions `sh`, `cjs`, `csv`, `tsv`, `yaml`, `yml`, `toml` and `xml` are accepted
+  too;
+- nothing the host would run or grant: no `module`, `script`, `ui`, `tools`, `migrations` or
+  `permissions` in the manifest;
+- no screenshot, homepage or author link is needed. Its `README.md` shows the whole procedure.
+
+Reviewers read `SKILL.md` and every file: a skill is instructions for an assistant, so what they say is
+what it does.
 
 - `202` `{"id": "<publication id>", "app_id": "...", "version": "...", "status": "pending"}`:
   the catalog's reviewers will look at it.

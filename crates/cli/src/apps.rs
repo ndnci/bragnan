@@ -135,6 +135,14 @@ fn runtime(python: Option<&Path>) -> anyhow::Result<Runtime> {
     Ok(rt)
 }
 
+/// Runs the app's code once in the sandbox. A skill, or an app that is only a page, has none.
+async fn check_code(pkg: &package::Package, python: Option<&Path>) -> anyhow::Result<()> {
+    if pkg.manifest.has_code() {
+        runtime(python)?.verify(pkg).await?;
+    }
+    Ok(())
+}
+
 fn load(path: &Path) -> anyhow::Result<package::Package> {
     if path.is_dir() {
         Ok(package::build(path, None)?.1)
@@ -167,7 +175,7 @@ pub async fn run(
             python_runtime,
         } => {
             let pkg = load(&path)?;
-            runtime(python_runtime.as_deref())?.verify(&pkg).await?;
+            check_code(&pkg, python_runtime.as_deref()).await?;
             if publish {
                 pkg.manifest.check_publishable()?;
             }
@@ -184,7 +192,7 @@ pub async fn run(
                 .map(|k| std::fs::read_to_string(&k).with_context(|| format!("cannot read {}", k.display())))
                 .transpose()?;
             let (bytes, pkg) = package::build(&dir, key.as_deref())?;
-            runtime(python_runtime.as_deref())?.verify(&pkg).await?;
+            check_code(&pkg, python_runtime.as_deref()).await?;
             std::fs::write(&out, &bytes).with_context(|| format!("cannot write {}", out.display()))?;
             describe(&pkg);
             println!("Written to {} ({} bytes)", out.display(), bytes.len());
@@ -426,4 +434,28 @@ fn registry_build(dir: &Path, key: &Path, name: &str, add: &[PathBuf]) -> anyhow
         entries.len()
     );
     Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    /// A skill has no code to run: it is packaged and read back as any other package.
+    #[tokio::test]
+    async fn a_skill_is_packaged() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps/web/e2e/skill");
+        let out = std::env::temp_dir().join(format!("bragnan-skill-{}.bragnan", uuid::Uuid::now_v7()));
+        let no_database = async || bail!("not needed");
+        let package = AppAction::Package {
+            dir,
+            out: out.clone(),
+            key: None,
+            python_runtime: None,
+        };
+        run(package, no_database).await.unwrap();
+        let pkg = load(&out).unwrap();
+        std::fs::remove_file(&out).unwrap();
+        assert!(pkg.manifest.compatible_skill().is_ok());
+    }
 }

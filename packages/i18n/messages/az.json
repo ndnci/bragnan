@@ -1303,14 +1303,14 @@
       "already_requested": "Siz artıq bu tətbiqi istəmisiniz.",
       "up_to_date": "Bu tətbiq artıq yenidir.",
       "not_publishable": "Bu qaralama hələ dərc edilə bilməz: README, ən azı bir kateqoriya və uyğun Bragnan versiyaları tələb olunur.",
-      "catalog_unreachable": "Tətbiq kataloquna çatmaq mümkün deyil. Bir az sonra yenidən cəhd edin.",
-      "catalog_too_large": "Tətbiq kataloqu bu nüsxənin qəbul etdiyindən daha çox məlumat göndərdi.",
-      "catalog_invalid_response": "Tətbiq kataloqu bu nüsxənin anlamadığı bir cavab göndərdi.",
-      "catalog_not_found": "Tətbiq kataloqunda bu tətbiq və ya versiya yoxdur.",
-      "catalog_bad_signature": "Tətbiq kataloqunun imzası uyğun gəlmir: heç nə quraşdırılmadı.",
+      "catalog_unreachable": "Kataloqa çatmaq mümkün deyil. Bir az sonra yenidən cəhd edin.",
+      "catalog_too_large": "Kataloq bu nümunənin qəbul etdiyindən daha çox məlumat göndərdi.",
+      "catalog_invalid_response": "Kataloq bu nümunənin anlamadığı bir cavab göndərdi.",
+      "catalog_not_found": "Kataloqda bu tətbiq, bacarıq və ya versiya yoxdur.",
+      "catalog_bad_signature": "Kataloqun imzası uyğun gəlmir: heç bir şey quraşdırılmadı.",
       "catalog_mismatch": "Alınan paket kataloqun elan etdiyindən fərqlidir: heç nə quraşdırılmadı.",
-      "catalog_refused": "Tətbiq kataloqu onu rədd etdi.",
-      "catalog_off": "Bu nüsxədə tətbiq kataloqu qurulmayıb.",
+      "catalog_refused": "Kataloq onu rədd etdi.",
+      "catalog_off": "Bu nümunədə heç bir kataloq qurulmayıb.",
       "ip_address": "Burada IP ünvanı domen ola bilməz.",
       "wildcard": "Hər adı ayrıca əlavə edin: wildcard yoxdur.",
       "not_public": "Tam domen verin, məsələn mydomain.com.",
@@ -1331,16 +1331,22 @@
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
       "not_connected": "GitHub qoşulmayıb. Onu Mənim Bragnan, GitHub-da qoşun.",
       "diverged": "Son göndərmədən sonra GitHub-da budaq dəyişdi.",
-      "publishing_off": "Bu nüsxədə tətbiqlərin kataloqa göndərilməsi söndürülüb.",
-      "publishing_admins_only": "Burada yalnız administratorlar tətbiqləri kataloqa göndərir.",
-      "person_daily_limit": "Son 24 saat ərzində kataloqa 3 tətbiq göndərdiniz, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
-      "person_pending_limit": "Tətbiqlərinizdən 3-ü artıq nəzərdən keçirilməyi gözləyir. Növbətini onlar nəzərdən keçirildikdən sonra göndərin.",
-      "instance_daily_limit": "Bu nüsxə son 24 saat ərzində kataloqa 10 tətbiq göndərdi, bu gündə maksimumdur. Daha sonra yenidən cəhd edin.",
-      "instance_pending_limit": "Bu nüsxədən 10 tətbiq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
+      "publishing_off": "Bu nümunədə tətbiq və bacarıqların kataloqa göndərilməsi söndürülüb.",
+      "publishing_admins_only": "Burada yalnız administratorlar tətbiq və bacarıqları kataloqa göndərə bilər.",
+      "person_daily_limit": "Son 24 saat ərzində kataloqa 3 tətbiq və ya bacarıq göndərdiniz, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
+      "person_pending_limit": "3 tətbiq və ya bacarığınız artıq nəzərdən keçirilməyi gözləyir. Növbətisini onlar nəzərdən keçirildikdən sonra göndərin.",
+      "instance_daily_limit": "Bu nümunə son 24 saat ərzində kataloqa 10 tətbiq və ya bacarıq göndərdi, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
+      "instance_pending_limit": "Bu nümunədən 10 tətbiq və ya bacarıq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
       "by_host": "Bu Bragnan-ı yerləşdirən xidmət bu parametrlə məşğul olur.",
       "disk_low": "Bu serverin diskində kifayət qədər boş yer yoxdur.",
       "memory_low": "Bu serverin bunun üçün kifayət qədər yaddaşı yoxdur.",
-      "gpu_needed": "Bu serverdə olmayan bir qrafik kartı tələb edir."
+      "gpu_needed": "Bu serverdə olmayan bir qrafik kartı tələb edir.",
+      "skill_not_yours": "Yalnız bu bacarığı yazan şəxs onu nəşr edə bilər.",
+      "skill_to_review": "Əvvəlcə bu bacarığı oxuyun və təsdiqləyin.",
+      "skill_not_publishable": "Bu bacarıq olduğu kimi nəşr edilə bilməz: başlığını, versiyasını və lisenziyasını yoxlayın.",
+      "skill_incompatible": "Bragnanın bu versiyası bu bacarıqdan istifadə edə bilməz.",
+      "skill_blocked": "Administratorlarınız bu bacarığı blokladı.",
+      "not_an_app": "Bu paket bir bacarıqdır, tətbiq deyil. Bacarıqlar Bacarıqlar ekranından quraşdırılır."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -4262,21 +4268,21 @@
       "limitRange": "0-dan 1000-ə qədər tam ədəd daxil edin."
     },
     "publishing": {
-      "title": "Tətbiqləri kataloqa kim göndərir",
-      "intro": "Burada yazılan tətbiqlər ictimai kataloqa göndərilə bilər, burada hər kəs quraşdırmadan əvvəl hər birini nəzərdən keçirir. Bunu etibar etdiyiniz şəxslərə məhdudlaşdırın ki, bu nüsxə onları heç vaxt basmasın.",
+      "title": "Kataloqa tətbiq və bacarıqları kim göndərir",
+      "intro": "Burada yazılan tətbiq və bacarıqlar ictimai kataloqa göndərilə bilər, burada hər kəs quraşdırmadan əvvəl hər birini nəzərdən keçirir. Bunu yalnız etibar etdiyiniz şəxslərə saxlayın ki, bu nümunə onları heç vaxt basmasın.",
       "admins": {
         "label": "Administratorlar",
-        "hint": "Varsayılan. Üzvlər tətbiqlərini özləri üçün saxlayır."
+        "hint": "Standartdır. Üzvlər tətbiq və bacarıqlarını özləri üçün saxlayırlar."
       },
       "everyone": {
         "label": "Bu nüsxədəki hər kəs",
-        "hint": "Hər üzv öz tətbiqlərini göndərə bilər."
+        "hint": "Hər bir üzv öz tətbiq və bacarıqlarını göndərə bilər."
       },
       "nobody": {
         "label": "Heç kim",
-        "hint": "Burada yazılan tətbiqlər bu nüsxədə qalır."
+        "hint": "Burada yazılan tətbiq və bacarıqlar bu nümunədə qalır."
       },
-      "quotas": "Hər halda, hər bir şəxs gündə ən çox 3 tətbiq göndərir, 3-ü nəzərdən keçirilməni gözləyir; bütün nüsxə gündə 10 tətbiq göndərir, 10-u nəzərdən keçirilməni gözləyir."
+      "quotas": "Hər halda, hər bir şəxs gündə ən çox 3 tətbiq və ya bacarıq göndərə bilər, 3-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə 10 göndərə bilər, 10-u nəzərdən keçirilməyi gözləyir."
     }
   },
   "skills": {
@@ -4295,7 +4301,9 @@
     "source": {
       "user": "Sizin tərəfindən yazılmışdır",
       "agent": "Bragnan tərəfindən təklif edilmişdir",
-      "import": "İdxal edilmişdir"
+      "import": "İdxal edilmişdir",
+      "bragnan": "Bragnan ilə gəlir",
+      "catalog": "Kataloqdan"
     },
     "back": "Bütün bacarıqlar",
     "reviewAlertTitle": "Bu bacarığı nəzərdən keçirin",
@@ -4347,13 +4355,352 @@
     },
     "sourceInfo": {
       "agent": "Köməkçiniz bu bacarığı yazdı.",
-      "import": "İdxal etdiyiniz fayldan gəlir."
+      "import": "İdxal etdiyiniz fayldan gəlir.",
+      "bragnan": "Bragnan bu bacarığı gətirdi və onu yeniləyir.",
+      "catalog": "Kimsə onu kataloqda nəşr etdi və siz quraşdırdınız."
     },
     "fileKindInfo": {
       "reference": "Bragnanın bu bacarığı izləyərkən oxuduğu mətn.",
       "script": "Bragnanın qum qutusunda, hər işlədilməni təsdiqlədikdən sonra işlədə biləcəyi proqram."
     },
-    "needs": "Ad verin, nə vaxt istifadə olunacağını deyin və addımlarını yazın."
+    "needs": "Ad verin, nə vaxt istifadə olunacağını deyin və addımlarını yazın.",
+    "views": {
+      "label": "Hansı bacarıqları göstərmək",
+      "mine": "Mənim bacarıqlarım",
+      "catalog": "Kataloq"
+    },
+    "search": "Bacarıqlarınızı axtarın",
+    "noMatch": "Heç bir bacarıq bu axtarışa uyğun gəlmir.",
+    "shippedTitle": "Bragnan ilə gələn bacarıqlar",
+    "shippedIntro": "İstifadəyə hazırdır: Bragnan sorğunuza uyğun olanı izləyir. Onları dəyişmədiyiniz müddətcə özləri yenilənir. Onların addımları ingilis dilində yazılıb və Bragnan sizin dilinizdə cavab verir.",
+    "shippedEmpty": "Hamısını silmisiniz. Hər birini aşağıda geri qoya bilərsiniz.",
+    "removedTitle": "Sildiyiniz bacarıqlar",
+    "removedIntro": "Onlar Bragnan ilə gəlir və siz onları geri qoyana qədər kənarda qalır.",
+    "putBack": "Geri qoyun",
+    "isBack": "{name} bacarıqlarınız arasında geri qayıtdı.",
+    "reviewAlertCatalog": "Kataloqdan gəlir: başqası yazıb. Təsdiqləmədən əvvəl onun addımlarını və fayllarını oxuyun.",
+    "shippedState": {
+      "edited": "Sizin tərəfinizdən dəyişdirilib",
+      "editedInfo": "Bu bacarığı dəyişdirdiniz, buna görə Bragnan yeniləmələri onu olduğu kimi buraxır.",
+      "update": "Daha yeni versiya",
+      "updateInfo": "Bu bacarığı dəyişdirdiniz və Bragnanın indi daha yeni versiyası var. Seçmək üçün onu açın.",
+      "retired": "Artıq yenilənmir",
+      "retiredInfo": "Bragnan artıq bu bacarığı gətirmir. Sizinki işləməyə davam edir.",
+      "intactBody": "Bragnan ilə gəlir və yeniləmələrini izləyir. Onu dəyişdirdikdən sonra sizin olur: yeniləmələr onu olduğu kimi buraxır.",
+      "editedBody": "Bragnan ilə gələn bu bacarığı dəyişdirdiniz, buna görə yeniləmələr onu olduğu kimi buraxır.",
+      "updateBody": "Bragnanın bu bacarıq üçün daha yeni versiyası var. Siz öz versiyanızı dəyişmisiniz, ona görə də olduğu kimi qaldı.",
+      "retiredBody": "Bragnan artıq bu bacarığı gətirmir. Sizin bacarığınız işləməyə davam edir və onu dəyişə və ya silə bilərsiniz.",
+      "original": "Orijinalı geri qaytarın",
+      "useNew": "Yeni versiyanı istifadə edin",
+      "confirm": "Bu bacarıqda etdiyiniz dəyişikliklər itiriləcək. Davam edirsiniz?"
+    },
+    "catalog": {
+      "intro": "Başqa insanların yazdığı və paylaşdığı bacarıqlar. Kataloqun rəyçiləri hər birini burada görünməzdən əvvəl oxuyur.",
+      "search": "Kataloqun bacarıqlarını axtarın",
+      "listLabel": "Kataloqun bacarıqları",
+      "notConfigured": "Bu nüsxədə heç bir kataloq qurulmayıb.",
+      "down": "Kataloqa çatmaq mümkün deyil",
+      "downBody": "Öz bacarıqlarınız hələ də işləyir. Bir az sonra yenidən cəhd edin.",
+      "empty": "Hələ heç kim bacarıq paylaşmamışdır. Paylaşmaq üçün öz bacarıqlarınızdan birini açın.",
+      "emptySearch": "Heç bir kataloq bacarığı bu axtarışa uyğun gəlmir.",
+      "pageTitle": "Bacarıq",
+      "gone": "Bu bacarıq artıq kataloqda yoxdur.",
+      "install": "Quraşdırın",
+      "update": "Yeniləyin",
+      "open": "Özümünkünü görün",
+      "installedInfo": "Siz onu quraşdırdınız: o, bacarıqlarınız arasındadır.",
+      "updateInfo": "Daha yeni versiya mövcuddur. Quraşdırıldıqdan sonra Bragnan istifadə etməzdən əvvəl sizin təsdiqinizi gözləyir.",
+      "incompatibleInfo": "Bragnanın bu versiyası onu istifadə edə bilməz. Bragnanın yenilənməsi onu əlçatan edəcək.",
+      "toReview": "{name} buradadır: Bragnan istifadə edə bilməzdən əvvəl onu oxuyun və təsdiqləyin.",
+      "reviewNote": "Bir bacarıq Bragnana yeni icazə vermir. Quraşdırıldıqdan sonra siz onu oxuyub təsdiqləyənə qədər gözləyir.",
+      "steps": "Nə edir"
+    },
+    "publish": {
+      "title": "Hamı ilə paylaş",
+      "intro": "Bu bacarığı ictimai kataloqa göndərir, burada insanlar onu rəyçilər oxuduqdan sonra tapa və quraşdıra bilər.",
+      "button": "Nəşr et…",
+      "noCatalog": "Bu nüsxədə heç bir kataloq qurulmayıb.",
+      "notAllowed": "İnzibatçılarınız kimin kataloqa bacarıq göndərəcəyinə qərar verir və bu sizin üçün açıq deyil.",
+      "reviewFirst": "Əvvəlcə bu bacarığı oxuyun və təsdiqləyin.",
+      "waiting": "Göndərdiyiniz versiya hələ də rəyini gözləyir.",
+      "sentLabel": "Kataloqa göndərilən versiyalar",
+      "state": {
+        "pending": "Rəydə",
+        "accepted": "Nəşr olundu",
+        "refused": "Qəbul edilmədi"
+      },
+      "stateInfo": {
+        "pending": "Kataloqun rəyçiləri hələ cavab verməmişdir. Onların qərarı barədə sizə məlumat veriləcək.",
+        "accepted": "Kataloqun rəyçiləri onu qəbul etdilər: hər kəs onu tapa və quraşdıra bilər.",
+        "refused": "Kataloqun rəyçiləri bu versiyanı qəbul etmədilər. Səbəbini oxumaq üçün bacarığı açın."
+      },
+      "formTitle": "{name} nəşr et",
+      "formIntro": "Hər kəs onun təsvirini, addımlarını və fayllarını oxuya biləcək. O, öz açarınızla imzalanmışdır ki, başqa kimsə onun adı altında nəşr edə bilməz.",
+      "fields": {
+        "title": "Başlıq",
+        "titleHint": "İnsanların oxuduğu ad.",
+        "categories": "Kateqoriyalar",
+        "categoriesHint": "Birdən üçə qədər.",
+        "categoriesPick": "Kateqoriyaları seçin",
+        "author": "Müəllif",
+        "authorHint": "Hər kəsə göstərilir. Həqiqi adınız olmalı deyil.",
+        "version": "Versiya",
+        "versionHint": "Üç rəqəm, məsələn 1.0.0.",
+        "license": "Lisenziya",
+        "licenseHint": "Başqalarının onunla nə edə biləcəyi.",
+        "notes": "Rəyçilər üçün qeydlər",
+        "notesHint": "İstəyə bağlı: nə üçün olduğu, necə istifadə etdiyiniz."
+      },
+      "licenses": {
+        "by": "Hər kəs ondan istifadə edə və dəyişdirə bilər, əgər sizi ad çəkirlərsə.",
+        "zero": "Hər kəs onunla hər şey edə bilər, sizi ad çəkmədən.",
+        "mit": "Skriptləri olan bacarıqlar üçün: qısa və icazəverici, adınız qalır.",
+        "apache": "Skriptləri olan bacarıqlar üçün: icazəverici, patent bəndi ilə."
+      },
+      "read": "Mən bütün bacarığı oxudum: onda heç bir sirr və şəxsi məlumat yoxdur və mən onu dərc etmək istəyirəm.",
+      "needsFields": "Ona başlıq, müəllif, versiya və ən azı bir kateqoriya verin.",
+      "needsRead": "Yuxarıdakı qutuyu işarələyin ki, əvvəlcə oxuduğunuzu deyəsiniz.",
+      "send": "Rəyçilərə göndər",
+      "sent": "{name} kataloqun rəyçilərinə göndərildi."
+    },
+    "shipped": {
+      "appointment-booking": {
+        "title": "Görüş təyin et",
+        "description": "Sizin üçün onlayn görüş təyin edir: həkim, bərbər, qaraj, ofis."
+      },
+      "automation-builder": {
+        "title": "Avtomatlaşdırma yaradın",
+        "description": "Təkrar-təkrar etdiyiniz bir şeyi öz-özünə işləyən avtomatlaşdırmaya çevirir."
+      },
+      "birthday-keeper": {
+        "title": "Ad günlərini xatırla",
+        "description": "Əhəmiyyətli insanların ad günlərini saxlayır və hərəkətə keçmək üçün sizi vaxtında xəbərdar edir."
+      },
+      "budget-review": {
+        "title": "Büdcəmi nəzərdən keçir",
+        "description": "Pulunuzun hara getdiyinə baxır və saxlaya biləcəyiniz bir büdcə qurur."
+      },
+      "bug-report": {
+        "title": "Xəta bildir",
+        "description": "Qeyri-müəyyən bir problemi kimsənin hərəkət edə biləcəyi bir hesabata çevirir."
+      },
+      "chart-maker": {
+        "title": "Diaqram hazırla",
+        "description": "Rəqəmlərinizdən aydın bir diaqram çəkir, mesaja uyğun formada."
+      },
+      "clear-writing": {
+        "title": "Mətni aydınlaşdır",
+        "description": "Mətni elə yenidən yazır ki, ilk oxunuşda başa düşülsün."
+      },
+      "code-review": {
+        "title": "Kodu nəzərdən keçir",
+        "description": "Pull request və ya kod parçasını oxuyur: nə səhvdir, harada və necə düzəltmək olar."
+      },
+      "compare-products": {
+        "title": "Məhsulları müqayisə et",
+        "description": "Məhsul və ya xidmətləri sizin istifadəniz üçün müqayisə edir və birini tövsiyə edir."
+      },
+      "contract-review": {
+        "title": "Müqaviləni oxu",
+        "description": "Müqavilə və ya ümumi şərtləri oxuyur və nəyə öhdəlik götürdüyünüzü izah edir."
+      },
+      "convert-data": {
+        "title": "Məlumatları çevir",
+        "description": "Məlumatları çevirir və ya təmizləyir: CSV, JSON, tarixlər, vahidlər, siyahılar."
+      },
+      "day-planner": {
+        "title": "Günümü planla",
+        "description": "Tapşırıqlarınızı günün boş vaxtına yerləşdirir."
+      },
+      "decision-helper": {
+        "title": "Qərar verməyə kömək et",
+        "description": "Sizin üçün vacib olan meyarlarla seçimlər arasında qərar verməyə kömək edir."
+      },
+      "difficult-message": {
+        "title": "Göndərmək çətin olan mesaj",
+        "description": "Söyləməsi çətin olanı yazmağa kömək edir: imtina, şikayət, üzr, pis xəbər."
+      },
+      "document-expiry": {
+        "title": "Müddəti bitmək üzrə olan sənədlər",
+        "description": "Bitən sənədləri və müqavilələri izləyir və sizi vaxtında xəbərdar edir."
+      },
+      "document-summary": {
+        "title": "Sənədi xülasə et",
+        "description": "Uzun bir sənədi xülasə edir və suallarınızı cavablandırır, hər bir nöqtənin yerini göstərir."
+      },
+      "email-reply": {
+        "title": "E-poçta cavab ver",
+        "description": "Cavabı öz üslubunuzda yazır və qaralamalarınızda saxlayır."
+      },
+      "event-planner": {
+        "title": "Partiya planla",
+        "description": "Ad günü, şam yeməyi, partiya və ya kiçik bir toplantı təşkil edir."
+      },
+      "expense-report": {
+        "title": "Xərc hesabatı",
+        "description": "Səfər və ya ayın xərclərini göndərməyə hazır bir cədvəldə toplayır."
+      },
+      "explain-code": {
+        "title": "Kodu izah et",
+        "description": "Bir proqramı və ya xəta mesajını bütövlükdən təfərrüata qədər izah edir."
+      },
+      "explain-simply": {
+        "title": "Sadə izah et",
+        "description": "Çətin bir mövzunu səviyyənizə uyğun, addım-addım izah edir."
+      },
+      "fact-check": {
+        "title": "Faktı yoxla",
+        "description": "Təkrar etməzdən əvvəl bir iddianı, rəqəmi və ya sitatı yoxlayır."
+      },
+      "find-a-time": {
+        "title": "Vaxt tap",
+        "description": "Görüş üçün uyğun vaxtları tapır və onları təklif edən mesajı yazır."
+      },
+      "follow-up-tracker": {
+        "title": "Cavabsız qalan e-poçtlar",
+        "description": "Heç kimin cavab vermədiyi göndərdiyiniz e-poçtları tapır və nəzakətli xatırlatmalar hazırlayır."
+      },
+      "form-filler": {
+        "title": "Formanı doldur",
+        "description": "Məlumatlarınızla onlayn formanı doldurur və göndərməzdən əvvəl dayanır."
+      },
+      "formal-letter": {
+        "title": "Rəsmi məktub",
+        "description": "Ləğv etmək, iddia etmək, tələb etmək və ya etiraz etmək üçün məktub yazır."
+      },
+      "gift-ideas": {
+        "title": "Hədiyyə ideyaları",
+        "description": "Bir şəxs haqqında bildiklərinizdən yola çıxaraq hədiyyə ideyaları tapır."
+      },
+      "habit-plan": {
+        "title": "Vərdişə başla və ya dayandır",
+        "description": "Bir vərdişə başlamaq və ya onu dayandırmaq üçün kifayət qədər kiçik bir plan hazırlayır."
+      },
+      "inbox-triage": {
+        "title": "Gələn qutusunu çeşidlə",
+        "description": "Son e-poçtları cavab tələb edən, hərəkət tələb edən və gözləyə bilənlərə ayırır."
+      },
+      "interview-prep": {
+        "title": "Müsahibəyə hazırlaş",
+        "description": "Sizi ehtimal olunan suallar və dürüst rəy ilə məşq etdirir."
+      },
+      "job-application": {
+        "title": "İşə müraciət et",
+        "description": "CV-nizi uyğunlaşdırır və bir iş təklifi üçün motivasiya məktubu yazır."
+      },
+      "meal-planner": {
+        "title": "Yeməkləri planla",
+        "description": "Həftənizin yeməklərini və onlarla birlikdə alış-veriş siyahısını planlaşdırır."
+      },
+      "meeting-notes": {
+        "title": "Görüş qeydləri",
+        "description": "Xam qeydləri və ya transkripti qərarlara, hərəkətlərə və qısa xülasəyə çevirir."
+      },
+      "meeting-prep": {
+        "title": "Görüşə hazırlaş",
+        "description": "Kiminlə və niyə görüşdüyünüzü, əvvəllər nə deyildiyini və nə soruşacağınızı söyləyir."
+      },
+      "memory-tidy": {
+        "title": "Yaddaşı təmizlə",
+        "description": "Bragnan'ın sizinlə xatırladıqlarını nəzərdən keçirir və düzəldir."
+      },
+      "morning-brief": {
+        "title": "Səhər brifinqim",
+        "description": "Gününüzün necə göründüyünü söyləyir: görüşlər, vaxtı çatan tapşırıqlar və vacib poçt."
+      },
+      "moving-home": {
+        "title": "Evə köç",
+        "description": "Köçünüzü planlaşdırır: nə vaxt nə etməli, kimə xəbər verməli, nəyi unutmamalı."
+      },
+      "newsletter-cleanup": {
+        "title": "Bülletenləri təmizlə",
+        "description": "Aldığınız bülletenləri siyahıya alır və seçdiklərinizdən abunəliyi ləğv edir."
+      },
+      "out-of-office": {
+        "title": "Yoxluq mesajı",
+        "description": "Yoxluq mesajınızı və getməzdən əvvəl həll edilməli olanların siyahısını yazır."
+      },
+      "packing-list": {
+        "title": "Çamadan yığ",
+        "description": "Yerə, mövsümə və səyahət növünə uyğun siyahı hazırlayır."
+      },
+      "picture-maker": {
+        "title": "Şəkil yarat",
+        "description": "Ağlınızdakına uyğun bir şəkil yaradır."
+      },
+      "price-watch": {
+        "title": "Qiyməti izlə",
+        "description": "Bir qiyməti və ya stoku izləyir və nə vaxt dəyərli olduğunu söyləyir."
+      },
+      "project-plan": {
+        "title": "Layihəni planla",
+        "description": "Bir fikri addımlar, tarixlər və ediləcək ilk şey ilə layihəyə çevirir."
+      },
+      "proofread": {
+        "title": "Mətni yoxla",
+        "description": "Mətni səsini dəyişmədən düzəldir və nəyin vacib olduğunu izah edir."
+      },
+      "read-aloud": {
+        "title": "Mətni dinlə",
+        "description": "Dinləniləcək mətni hazırlayır və səs faylı yaradır."
+      },
+      "release-notes": {
+        "title": "Buraxılış qeydləri",
+        "description": "Dəyişikliklər siyahısından istifadəçilərin başa düşəcəyi qeydlər yazır."
+      },
+      "shopping-list": {
+        "title": "Alış-veriş siyahısı",
+        "description": "Bir siyahını sıra ilə və təkrarlanmadan saxlayır."
+      },
+      "skill-writer": {
+        "title": "Bacarıq yaz",
+        "description": "Yaxşı bacardığınız və ya tez-tez izah etdiyiniz bir şeydən yeni bacarıq yazır."
+      },
+      "social-post": {
+        "title": "Sosial şəbəkə üçün paylaşım",
+        "description": "Bir fikir, link və ya elandan paylaşım yazır."
+      },
+      "spreadsheet-analysis": {
+        "title": "Cədvəli təhlil edin",
+        "description": "Cədvəli təmizləyir, sualınıza cavab verir və nəticəni göstərir."
+      },
+      "study-coach": {
+        "title": "Dərs öyrənin",
+        "description": "Sizə daimi öyrənməyə kömək edir: suallar, aralıqlı təkrarlama, zəif nöqtələr."
+      },
+      "subscription-audit": {
+        "title": "Abunəlikləri tənzimləyin",
+        "description": "Hər ay və ya hər il nə ödədiyinizi və nəyi dayandıra biləcəyinizi tapır."
+      },
+      "topic-watch": {
+        "title": "Mövzunu izləyin",
+        "description": "Zamanla bir mövzunu izləyir və yalnız yeni olanı söyləyir."
+      },
+      "translate-text": {
+        "title": "Mətni tərcümə edin",
+        "description": "Mətni elə tərcümə edir ki, digər dildə yazılmış kimi oxunsun."
+      },
+      "trip-planner": {
+        "title": "Səyahət planlayın",
+        "description": "Səyahətinizi günbəgün, vaxtlarla, ediləcək rezervasiyalar və yola çıxmazdan əvvəl yoxlanılacaq şeylərlə planlaşdırır."
+      },
+      "troubleshoot": {
+        "title": "Cihazı düzəldin",
+        "description": "Bir cihazın və ya proqramın niyə işləmədiyini addım-addım tapır."
+      },
+      "web-research": {
+        "title": "İnternetdə araşdırın",
+        "description": "Bir neçə mənbədən suala cavab verir və hər bir faktın haradan gəldiyini göstərir."
+      },
+      "weekly-review": {
+        "title": "Həftəlik icmalım",
+        "description": "Həftənizi sizinlə bağlayır və təxminən on dəqiqə ərzində növbəti həftəyə hazırlaşır."
+      },
+      "workout-plan": {
+        "title": "Məşq planı",
+        "description": "Səviyyənizə, avadanlıqlarınıza və həftənizə uyğun bir plan qurur."
+      }
+    }
   },
   "registry": {
     "checks": {
@@ -6513,7 +6860,10 @@
       "use_skill": "Bacarıqdan istifadə et",
       "create_image": "Şəkillər yarat və ya dəyiş",
       "create_video": "Video yarat",
-      "create_audio": "Musiqi, səs və ya səsləndirmə yarat"
+      "create_audio": "Musiqi, səs və ya səsləndirmə yarat",
+      "skill_catalog_search": "Bacarıq kataloqunu axtarın",
+      "skill_catalog_install": "Kataloqdan bacarıq quraşdırın",
+      "skill_publish": "Bacarığı kataloqa dərc edin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -6595,7 +6945,10 @@
       "use_skill": "Bacarıqlarınızdan birini izləməzdən əvvəl oxuyur.",
       "create_image": "Sözlərinizdən şəkillər yaradır və ya şəkillərinizi dəyişir.",
       "create_video": "Sözlərinizdən və ya şəkildən qısa video yaradır.",
-      "create_audio": "Musiqi, səs effekti və ya ucadan oxunan mətn yaradır."
+      "create_audio": "Musiqi, səs effekti və ya ucadan oxunan mətn yaradır.",
+      "skill_catalog_search": "Başqalarının paylaşdığı bacarıqları axtarır.",
+      "skill_catalog_install": "Kataloqdan bir bacarığı sizinkilər arasına gətirir, burada təsdiqinizi gözləyir.",
+      "skill_publish": "Bacarıqlarınızdan birini ictimai kataloqa göndərir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan 30 günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -6677,7 +7030,10 @@
       "use_skill": "Təsdiq etdiyiniz bacarıqlardan birini, istinad faylları ilə birlikdə, onu izləməzdən əvvəl oxuyur. Proqramları sizin təsdiqinizlə ayrıca işləyir.",
       "create_image": "Sizin və ya administratorunuzun qoşduğu xidmətdən bir-dörd şəkil yaratmağı və ya Fayllarınızdakı şəkilləri dəyişməyi xahiş edir. Sözləriniz və seçdiyiniz şəkillər həmin xidmətə göndərilir, o da onları hesablayır. Şəkillər Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini, nəyin göndərildiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır.",
       "create_video": "Sizin və ya administratorunuzun qoşduğu xidmətdən bir neçə saniyəlik video yaratmağı xahiş edir, bu bir neçə dəqiqə çəkir. Sözləriniz və əgər seçmisinizsə, başlanğıc şəkliniz həmin xidmətə göndərilir, o da onu hesablayır: video şəkildən daha bahadır. Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini, nəyin göndərildiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır.",
-      "create_audio": "Sizin və ya administratorunuzun qoşduğu xidmətdən musiqi parçası, səs effekti və ya mətnin səslə oxunmasını yaratmağı xahiş edir. Sözləriniz həmin xidmətə göndərilir, o da onu hesablayır. Fayl Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır."
+      "create_audio": "Sizin və ya administratorunuzun qoşduğu xidmətdən musiqi parçası, səs effekti və ya mətnin səslə oxunmasını yaratmağı xahiş edir. Sözləriniz həmin xidmətə göndərilir, o da onu hesablayır. Fayl Fayllarınızda saxlanılır və cavabla göstərilir. Sizdən icazə istəməzdən əvvəl hansı xidmət və modeldən istifadə etdiyini və məlum olduqda qiyməti bildirir. Xərcləmə limitləriniz əvvəlcə yoxlanılır.",
+      "skill_catalog_search": "Bacarıqların ictimai kataloqunu sözlər və kateqoriya üzrə axtarır, adlarını və təsvirlərini oxuyur. Axtarış sözləriniz kataloqa göndərilir; heç nə quraşdırılmır.",
+      "skill_catalog_install": "Kataloqdan bir bacarığı endirir, imzasını yoxlayır və bacarıqlarınıza əlavə edir və ya mövcud olanı yeniləyir. Orada gözləyir: Bragnan onu yalnız siz oxuyub təsdiq etdikdən sonra istifadə edir və skriptləri yalnız sandboxda işləyir.",
+      "skill_publish": "Öz bacarıqlarınızdan birini addımları və faylları ilə kataloqa göndərir, burada qəbul edildikdən sonra hər kəs oxuya bilər. Bragnan həmişə əvvəlcə sizdən soruşur. Sirr kimi görünən bir şeyi saxlayan və başqasının yazdığı bacarığı rədd edir."
     }
   },
   "notFound": {

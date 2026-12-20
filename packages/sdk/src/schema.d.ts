@@ -6046,6 +6046,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/skills/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSkillCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/catalog/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCatalogSkill"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/catalog/{id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Installs a skill of the catalog, or brings the caller's copy up to date: it waits for their
+         *     review before the assistant may use it.
+         */
+        post: operations["installCatalogSkill"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/skills/import": {
         parameters: {
             query?: never;
@@ -6060,6 +6112,60 @@ export interface paths {
          *     (ADR-0053). It waits for the person's review before the agent may use it.
          */
         post: operations["importSkill"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/publications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The skills the caller sent to the catalog, and whether they may send more. */
+        get: operations["listSkillPublications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/shipped": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The skills that come with Bragnan and that the caller does not have (they deleted them, or have
+         *     one of their own with the name).
+         */
+        get: operations["listMissingShippedSkills"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/shipped/{name}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts a skill back as Bragnan ships it: one the caller deleted, or over their changes. */
+        post: operations["restoreShippedSkill"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6109,6 +6215,22 @@ export interface paths {
         get: operations["listSkillFiles"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publishSkill"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8923,6 +9045,46 @@ export interface components {
              *     `loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on.
              */
             unavailable?: string | null;
+        };
+        CatalogSkill: {
+            author: string;
+            categories: string[];
+            /** @description This Bragnan can use it. */
+            compatible: boolean;
+            description: {
+                [key: string]: string;
+            };
+            icon_url?: string | null;
+            /** @description Its id in the catalog. */
+            id: string;
+            /** @description The version the caller has, and which of their skills it is. */
+            installed?: string | null;
+            name: {
+                [key: string]: string;
+            };
+            /** Format: uuid */
+            skill_id?: string | null;
+            /** @description The catalog has a newer version than theirs. */
+            update: boolean;
+            /** @description The newest version of the catalog. */
+            version: string;
+        };
+        CatalogSkillPage: {
+            homepage?: string | null;
+            item: components["schemas"]["CatalogSkill"];
+            license: string;
+            /** @description The whole procedure, in Markdown. */
+            readme: string;
+            /** @description Newest first. */
+            versions: components["schemas"]["CatalogSkillVersion"][];
+        };
+        CatalogSkillVersion: {
+            /** @description The versions of Bragnan it fits. */
+            bragnan?: string | null;
+            changelog: string;
+            compatible: boolean;
+            published_at: string;
+            version: string;
         };
         ChannelAvailability: {
             /** @description The instance has a Telegram bot or a WhatsApp number (the person may not have linked one). */
@@ -12938,6 +13100,22 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        ShippedSkill: {
+            category: string;
+            /** @description In English; the interface translates the skills it knows. */
+            description: string;
+            name: string;
+        };
+        ShippedSkillState: {
+            /** @description The person changed it: updates of Bragnan leave it as it is. */
+            edited: boolean;
+            /** @description The name it came with, which the interface has a translation for. */
+            name: string;
+            /** @description Bragnan no longer ships it. */
+            retired: boolean;
+            /** @description They changed it, and Bragnan now has a newer one. */
+            update: boolean;
+        };
         SignInStart: {
             /** @description Where to send the browser. */
             url: string;
@@ -12963,7 +13141,8 @@ export interface components {
             name: string;
             /** @description Provenance: file name, sha256, author, url, license, version (imports); run id (agent). */
             origin: Record<string, never>;
-            /** @description `user`, `agent` or `import`. */
+            shipped?: components["schemas"]["ShippedSkillState"] | null;
+            /** @description `user`, `agent`, `import`, `bragnan` (it came with Bragnan) or `catalog`. */
             source: string;
             /** @description `active`, `review` (waiting for the person) or `disabled`. */
             status: string;
@@ -12974,6 +13153,15 @@ export interface components {
             updated_at: string;
             /** Format: int32 */
             version: number;
+        };
+        SkillCatalog: {
+            catalog: components["schemas"]["AppCatalogState"];
+            /** @description The category codes, in display order. */
+            categories: string[];
+            items: components["schemas"]["CatalogSkill"][];
+            more: boolean;
+            /** Format: int32 */
+            page: number;
         };
         SkillFileDto: {
             content: string;
@@ -12993,6 +13181,45 @@ export interface components {
             instructions: string;
             name: string;
             tools?: string[];
+        };
+        SkillPublication: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description Why it was refused. */
+            reason?: string | null;
+            /** Format: uuid */
+            skill_id?: string | null;
+            /** @description `pending`, `accepted` or `refused`. */
+            status: string;
+            version: string;
+        };
+        SkillPublications: {
+            /** @description The instance has a catalog. */
+            catalog: boolean;
+            /** @description The caller's, newest first, with where each one stands. */
+            items: components["schemas"]["SkillPublication"][];
+            /** @description The caller may send skills to it. */
+            may_publish: boolean;
+            /** @description By skill already sent: the version to propose next (1.0.0 for the others). */
+            next_versions: {
+                [key: string]: string;
+            };
+        };
+        SkillPublishBody: {
+            author: string;
+            /** @description One to three category codes. */
+            categories: string[];
+            /** @description The person read the skill and wants it public once reviewed. */
+            confirm: boolean;
+            /** @description SPDX identifier. */
+            license: string;
+            /** @description For the catalog's reviewers. */
+            notes?: string;
+            /** @description The name people read, such as "Weekly review". */
+            title: string;
+            version: string;
         };
         SkillStatusBody: {
             /** @description `active` (approve, or turn back on) or `disabled`. */
@@ -29012,6 +29239,103 @@ export interface operations {
             };
         };
     };
+    listSkillCatalog: {
+        parameters: {
+            query?: {
+                q?: string;
+                category?: string | null;
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillCatalog"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCatalogSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogSkillPage"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installCatalogSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Skill"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     importSkill: {
         parameters: {
             query?: {
@@ -29046,6 +29370,81 @@ export interface operations {
                 };
             };
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSkillPublications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillPublications"];
+                };
+            };
+        };
+    };
+    listMissingShippedSkills: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShippedSkill"][];
+                };
+            };
+        };
+    };
+    restoreShippedSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Skill"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29181,6 +29580,47 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publishSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillPublishBody"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillPublication"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

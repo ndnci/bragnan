@@ -31,6 +31,7 @@ pub mod memory;
 pub mod reminders;
 pub mod settings;
 pub mod show;
+pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;

@@ -57,7 +57,8 @@ pub fn all(access: AppAuthoring) -> Vec<Arc<dyn Tool>> {
         Arc::new(Build(a.clone())),
         Arc::new(Install(a.clone())),
     ];
-    tools.extend(super::app_catalog::all(a));
+    tools.extend(super::app_catalog::all(a.clone()));
+    tools.extend(super::skill_catalog::all(a));
     tools
 }
 

@@ -116,8 +116,8 @@ impl Tool for SearchTool {
                 .search(&Search {
                     query: query.clone(),
                     category,
-                    ids: Vec::new(),
                     page: 1,
+                    ..Search::default()
                 })
                 .await
                 .map_err(|e| ToolError::Failed(format!("The app catalog could not be read: {e}")))?;

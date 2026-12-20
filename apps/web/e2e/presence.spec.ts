@@ -3422,22 +3422,50 @@ mod tests {
 test("skills: import a SKILL.md, review where it comes from, approve, edit and export it", async () => {
   await openMenuItem("Skills");
   const dialog = page.getByRole("dialog");
+  // The ones that come with Bragnan are there, by category, and found by their words.
+  await expect(dialog.getByRole("list", { name: "Writing" })).toContainText("Proofread a text");
   await expect(dialog.getByText("No skill yet.", { exact: false })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/skills-mine.png" });
+  const search = dialog.getByRole("textbox", { name: "Search your skills" });
+  await search.fill("shopping list");
+  await expect(dialog.getByRole("button", { name: /^Proofread a text/ })).toHaveCount(0);
+  await dialog.getByRole("button", { name: /^Plan the meals/ }).click();
+
+  // Changed, it is the person's: the original comes back on request, and a deleted one too.
+  await expect(
+    dialog.getByText("It comes with Bragnan and follows its updates.", { exact: false }),
+  ).toBeVisible();
+  const steps = dialog.getByRole("textbox", { name: "Steps" });
+  const original = await steps.inputValue();
+  await steps.fill("1. Pasta every day.");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await dialog.getByRole("button", { name: "Put the original back" }).click();
+  await page
+    .getByRole("dialog", { name: "Are you sure?" })
+    .getByRole("button", { name: "Put the original back" })
+    .click();
+  await expect(steps).toHaveValue(original);
+  await dialog.getByRole("button", { name: "Delete" }).click();
+  await expect(dialog.getByRole("list", { name: "Skills you removed" })).toContainText("Plan the meals");
+  await dialog.getByRole("button", { name: "Put back · Plan the meals" }).click();
+  await expect(dialog.getByRole("list", { name: "Skills you removed" })).toHaveCount(0);
+  await search.fill("");
+
   const chooser = page.waitForEvent("filechooser");
   await dialog.getByRole("button", { name: "Import a file" }).click();
   await (
     await chooser
   ).setFiles({
-    name: "weekly.md",
+    name: "friday.md",
     mimeType: "text/markdown",
     buffer: Buffer.from(
-      "---\nname: weekly-review\ndescription: Friday review of the week\ntools: [list_tasks, launch_rockets]\nauthor: Ada\n---\n\n1. List open tasks.\n",
+      "---\nname: friday-review\ndescription: Friday review of the week\ntools: [list_tasks, launch_rockets]\nauthor: Ada\n---\n\n1. List open tasks.\n",
     ),
   });
   // Opened for review: nothing is usable before approval.
   await expect(dialog.getByText("Review this skill")).toBeVisible();
   await expect(dialog.getByText(/does not have: launch_rockets/)).toBeVisible();
-  await expect(dialog.getByText("weekly.md")).toBeVisible();
+  await expect(dialog.getByText("friday.md")).toBeVisible();
   await dialog.getByRole("button", { name: "Approve" }).click();
   await expect(dialog.getByText("Review this skill")).toHaveCount(0);
   await expect(dialog.getByRole("switch", { name: "Active" })).toBeChecked();
@@ -3454,11 +3482,57 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   const download = page.waitForEvent("download");
   await dialog.getByRole("link", { name: "Export", exact: true }).click();
   const file = await readFile((await (await download).path())!, "utf8");
-  expect(file).toContain("name: weekly-review");
+  expect(file).toContain("name: friday-review");
   expect(file).toContain("2. Ask what to carry over.");
 
   await dialog.getByRole("button", { name: "All skills" }).click();
-  await expect(dialog.getByRole("list", { name: "Your skills" })).toContainText("weekly-review");
+  await expect(dialog.getByRole("list", { name: "Your skills" })).toContainText("friday-review");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("skills catalog: read one, install it, approve it, then publish one's own", async () => {
+  test.skip(!process.env.REGISTRY_PACKAGE, "example apps were not built (no wasm32 toolchain)");
+  await openMenuItem("Skills");
+  const dialog = page.getByRole("dialog").first();
+  await dialog.getByRole("radiogroup", { name: "Which skills to show" }).getByText("Catalog").click();
+  const cards = dialog.getByRole("list", { name: "Skills of the catalog" });
+  await expect(cards).toContainText("Water the plants");
+  await expect(cards).not.toContainText("Habits");
+  await page.screenshot({ path: "e2e/.results/skills-catalog.png" });
+  await cards.getByRole("button", { name: "About Water the plants" }).click();
+  const about = page.getByRole("dialog", { name: "Water the plants" });
+  await expect(about).toContainText("Say which plants need water today.");
+  await page.screenshot({ path: "e2e/.results/skills-page.png" });
+  await about.getByRole("button", { name: "Install · Water the plants" }).click();
+
+  // It opens among the person's own, waiting for them, with its file to read.
+  await expect(dialog.getByText("somebody else wrote it", { exact: false })).toBeVisible();
+  await expect(dialog.getByText("references/plants.md", { exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Approve" }).click();
+  await expect(dialog.getByRole("switch", { name: "Active" })).toBeChecked();
+  // Somebody else's work is not for them to publish.
+  await expect(dialog.getByRole("button", { name: "Publish…" })).toHaveCount(0);
+
+  await dialog.getByRole("button", { name: "All skills" }).click();
+  await dialog.getByRole("button", { name: /^friday-review/ }).click();
+  await dialog.getByRole("button", { name: "Publish…" }).click();
+  const form = page.getByRole("dialog", { name: "Publish friday-review" });
+  await expect(form.getByRole("textbox", { name: "Title" })).toHaveValue("Friday review");
+  const send = form.getByRole("button", { name: "Send to the reviewers" });
+  await expect(send).toBeDisabled();
+  // The frame of the list takes the click, as for a person: its field is hidden until it opens.
+  await form.getByText("Choose categories").click();
+  await page.getByRole("option", { name: "Productivity" }).click();
+  await page.keyboard.press("Escape");
+  await form.getByRole("checkbox").check();
+  await page.screenshot({ path: "e2e/.results/skills-publish.png" });
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await send.click();
+  await expect(page.getByText("Friday review was sent to the catalog's reviewers.")).toBeVisible();
+  await expect(dialog.getByRole("list", { name: "Versions sent to the catalog" })).toContainText("In review");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

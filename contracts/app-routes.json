@@ -50,6 +50,8 @@
     "/apps/{app}",
     "/apps/{app}/open",
     "/skills",
+    "/skills/catalog",
+    "/skills/catalog/{app}",
     "/skills/{id}",
     "/health",
     "/account",

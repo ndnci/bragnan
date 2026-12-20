@@ -30,6 +30,8 @@ pub const MAX_SCREENSHOTS: usize = 10;
 pub const MAX_CATEGORIES: usize = 3;
 /// The description every schema 2 package carries at its root, shown on its catalog page.
 pub const README: &str = "README.md";
+/// What a skill package holds: the procedure, as a `SKILL.md` file.
+pub const SKILL: &str = "SKILL.md";
 /// The version of Bragnan this host is, checked against a package's `bragnan` range.
 pub const BRAGNAN_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -51,8 +53,8 @@ pub const CATEGORIES: &[&str] = &[
     "utilities",
 ];
 
-/// What a package adds. Only apps install today; the other kinds are reserved so that catalogs and
-/// packages can carry them without a new schema.
+/// What a package adds: an app, or a skill (ADR-0088). The last kind is reserved so that catalogs and
+/// packages can carry it without a new schema.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
@@ -406,6 +408,9 @@ impl Manifest {
         if self.schema >= 2 {
             files.push(README);
         }
+        if self.kind == Kind::Skill {
+            files.push(SKILL);
+        }
         files
     }
 
@@ -419,10 +424,22 @@ impl Manifest {
     pub fn compatible_with(&self, bragnan: &semver::Version) -> Result<(), AppError> {
         if self.kind != Kind::App {
             return Err(AppError::Incompatible(format!(
-                "this version of Bragnan cannot install {} packages yet",
+                "{} packages are not installed as apps",
                 self.kind.as_str()
             )));
         }
+        self.made_for(bragnan)
+    }
+
+    /// Whether this Bragnan may install the package as a skill (ADR-0088).
+    pub fn compatible_skill(&self) -> Result<(), AppError> {
+        if self.kind != Kind::Skill {
+            return Err(AppError::Incompatible("this package is not a skill".into()));
+        }
+        self.made_for(&bragnan_version())
+    }
+
+    fn made_for(&self, bragnan: &semver::Version) -> Result<(), AppError> {
         if let Some(range) = &self.bragnan {
             let req = semver::VersionReq::parse(range)
                 .map_err(|_| bad(format!("\"bragnan\" {range} is not a version requirement")))?;
@@ -431,7 +448,8 @@ impl Manifest {
             v.pre = semver::Prerelease::EMPTY;
             if !req.matches(&v) {
                 return Err(AppError::Incompatible(format!(
-                    "the app works with Bragnan {range}, this instance runs {bragnan}"
+                    "the {} works with Bragnan {range}, this instance runs {bragnan}",
+                    self.kind.as_str()
                 )));
             }
         }
@@ -515,9 +533,29 @@ impl Manifest {
         if !self.migrations.is_empty() && self.permissions.storage.is_none() {
             return Err(bad("migrations need the \"storage\" permission"));
         }
+        if self.kind == Kind::Skill {
+            self.check_skill()?;
+        }
         self.check_permissions()?;
         self.check_limits()?;
         self.check_tools()
+    }
+
+    /// A skill is text and scripts for the sandbox: it has no code the host runs, no tool, no data
+    /// and no permission of its own.
+    fn check_skill(&self) -> Result<(), AppError> {
+        let set = [
+            ("module", self.module.is_some()),
+            ("script", self.script.is_some()),
+            ("ui", self.ui.is_some()),
+            ("tools", !self.tools.is_empty()),
+            ("migrations", !self.migrations.is_empty()),
+            ("permissions", !self.permission_list().is_empty()),
+        ];
+        match set.iter().find(|(_, set)| *set) {
+            Some((field, _)) => Err(bad(format!("a skill has no \"{field}\""))),
+            None => Ok(()),
+        }
     }
 
     /// The schema 2 fields: absent from schema 1, required or bounded in schema 2.
@@ -669,8 +707,12 @@ impl Manifest {
         Ok(())
     }
 
-    /// Extra rules for publishing to a registry: screenshots and a homepage or author link.
+    /// Extra rules for publishing to a registry: screenshots and a homepage or author link. A skill
+    /// has nothing to take a picture of, and its whole text is on its page.
     pub fn check_publishable(&self) -> Result<(), AppError> {
+        if self.kind == Kind::Skill {
+            return Ok(());
+        }
         if self.screenshots.is_empty() {
             return Err(bad("publishing needs at least one screenshot of the app at work"));
         }
@@ -997,8 +1039,17 @@ pub(crate) mod tests {
         assert!(matches!(err, AppError::Incompatible(_)), "{err}");
         assert!(err.to_string().contains("0.3.0"));
         let mut v = sample_v2();
+        assert!(parse(v.clone()).unwrap().compatible_skill().is_err());
+        // A skill has nothing the host runs, and is installed as a skill only.
         v["kind"] = json!("skill");
-        let err = parse(v).unwrap().compatible().unwrap_err().to_string();
+        let err = parse(v.clone()).unwrap_err().to_string();
+        assert!(err.contains("a skill has no \"module\""), "{err}");
+        for field in ["module", "tools", "migrations", "permissions"] {
+            v.as_object_mut().unwrap().remove(field);
+        }
+        let skill = parse(v).unwrap();
+        assert!(skill.compatible_skill().is_ok());
+        let err = skill.compatible().unwrap_err().to_string();
         assert!(err.contains("skill packages"), "{err}");
     }
 }

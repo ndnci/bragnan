@@ -4,6 +4,7 @@ import { Button } from "@mantine/core";
 import { IconPuzzle } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppStoreItem } from "@/lib/api";
+import type { ReactNode } from "react";
 import { DisabledReason, InfoBadge, WordBadge } from "../../Explain";
 import { localized } from "./text";
 
@@ -125,6 +126,64 @@ export function StoreActions({
   );
 }
 
+/** One card of a catalog, of apps or of skills: what it is, its badges and what you can do. */
+export function CatalogCard({
+  name,
+  line,
+  icon,
+  description,
+  categories,
+  badges,
+  actions,
+  onOpen,
+}: {
+  name: string;
+  /** Who made it and its version. */
+  line: string;
+  icon: ReactNode;
+  description: string;
+  categories: string[];
+  badges: ReactNode;
+  actions: ReactNode;
+  onOpen: () => void;
+}) {
+  const t = useTranslations("apps");
+  return (
+    <li className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-bg p-4 transition-colors hover:border-accent/50">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={t("openPage", { name })}
+        className="flex min-w-0 cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-start text-inherit"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          {icon}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15px] font-semibold">{name}</span>
+            <span className="block truncate text-xs text-muted">{line}</span>
+          </span>
+        </span>
+        <span className="line-clamp-2 min-h-[2.5em] text-sm text-muted">{description}</span>
+      </button>
+      {categories.length > 0 && (
+        <ul className="m-0 flex list-none flex-wrap gap-1 p-0" aria-label={t("categoriesLabel")}>
+          {categories.slice(0, 3).map((c) => (
+            <li key={c}>
+              <WordBadge size="xs" variant="outline" color="gray">
+                {t(`categories.${c}`)}
+              </WordBadge>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+        <span className="flex flex-wrap items-center gap-1">{badges}</span>
+        <span className="flex flex-wrap items-center gap-2">{actions}</span>
+      </div>
+    </li>
+  );
+}
+
 /** One app of the Apps screen: what it is, where it stands for you, and what you can do. */
 export function StoreCard({
   item,
@@ -137,47 +196,16 @@ export function StoreCard({
 }) {
   const t = useTranslations("apps");
   const locale = useLocale();
-  const name = localized(item.name, locale);
   return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-bg p-4 transition-colors hover:border-accent/50">
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={t("openPage", { name })}
-        className="flex min-w-0 cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-start text-inherit"
-      >
-        <span className="flex min-w-0 items-center gap-3">
-          <StoreIcon url={item.icon_url} />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15px] font-semibold">{name}</span>
-            <span className="block truncate text-xs text-muted">
-              {t("byLine", { author: item.author, version: item.installed ?? item.version })}
-            </span>
-          </span>
-        </span>
-        <span className="line-clamp-2 min-h-[2.5em] text-sm text-muted">
-          {localized(item.description, locale)}
-        </span>
-      </button>
-      {item.categories.length > 0 && (
-        <ul className="m-0 flex list-none flex-wrap gap-1 p-0" aria-label={t("categoriesLabel")}>
-          {item.categories.slice(0, 3).map((c) => (
-            <li key={c}>
-              <WordBadge size="xs" variant="outline" color="gray">
-                {t(`categories.${c}`)}
-              </WordBadge>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
-        <span className="flex flex-wrap items-center gap-1">
-          <StoreBadges item={item} />
-        </span>
-        <span className="flex flex-wrap items-center gap-2">
-          <StoreActions item={item} onAction={onAction} />
-        </span>
-      </div>
-    </li>
+    <CatalogCard
+      name={localized(item.name, locale)}
+      line={t("byLine", { author: item.author, version: item.installed ?? item.version })}
+      icon={<StoreIcon url={item.icon_url} />}
+      description={localized(item.description, locale)}
+      categories={item.categories}
+      badges={<StoreBadges item={item} />}
+      actions={<StoreActions item={item} onAction={onAction} />}
+      onOpen={onOpen}
+    />
   );
 }

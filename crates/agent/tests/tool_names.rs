@@ -95,3 +95,22 @@ async fn the_english_catalog_names_every_tool_as_its_title_does() {
         serde_json::to_string_pretty(&titles).unwrap()
     );
 }
+
+#[test]
+fn the_shipped_skills_name_tools_that_exist_and_have_their_texts() {
+    let catalog: serde_json::Value =
+        serde_json::from_str(include_str!("../../../packages/i18n/messages/en.json")).unwrap();
+    let texts = catalog["skills"]["shipped"].as_object().unwrap();
+    let registry = every_tool();
+    let tools: Vec<&str> = registry.defs().map(|d| d.name).collect();
+    let shipped = bragnan_agent::shipped_skills::all();
+    for (name, s) in shipped {
+        for t in &s.draft.tools {
+            assert!(tools.contains(&t.as_str()), "{name} names {t}, which no tool has");
+        }
+        for k in ["title", "description"] {
+            assert!(texts[name][k].is_string(), "skills.shipped.{name}.{k} is missing");
+        }
+    }
+    assert_eq!(texts.len(), shipped.len(), "texts of skills that are not shipped");
+}
