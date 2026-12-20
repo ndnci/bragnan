@@ -3923,7 +3923,7 @@ async function fakeApi(key: string): Promise<{ origin: string; calls: string[]; 
 
 test("apis: connect one with a key of the vault, let it change things, and decide on one Bragnan proposes", async () => {
   test.setTimeout(90_000);
-  const key = "garden-key-1a2b3c4d";
+  const key = "garden-key-0123456789";
   const api = await fakeApi(key);
   buckets.push(api);
   // On this computer: an administrator allows it first.
