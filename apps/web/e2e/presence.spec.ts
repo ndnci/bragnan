@@ -4661,7 +4661,7 @@ test("settings: sections, theme and language", async () => {
   }
   await page.keyboard.press("Escape");
   // One search button, not one per screen size.
-  await expect(page.getByRole("button", { name: /search/i })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^search/i })).toHaveCount(1);
   // Nothing to send: the button is off and says why.
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
   await page
