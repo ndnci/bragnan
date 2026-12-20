@@ -186,13 +186,18 @@
       "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin.",
       "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin."
     },
-    "more": "Yeni konu, model…",
+    "more": "Yeni konu, model, derin araştırma, bütçe…",
     "model": "Bir model seçin",
     "modelOffInstance": "Bir yönetici model seçimini kapattı.",
     "modelOffHere": "Bu alanın sahipleri burada çalışmak için model seçimini kapattı.",
     "modelLoading": "Seçebileceğiniz modeller yükleniyor…",
     "connect": "Bir model bağlayın",
-    "roleOff": "Rolünüz, Bragnan'dan iş istemenize izin vermiyor. Bu örnekteki kişileri yöneten birine sorun."
+    "roleOff": "Rolünüz, Bragnan'dan iş istemenize izin vermiyor. Bu örnekteki kişileri yöneten birine sorun.",
+    "research": "Derin araştırma",
+    "researchHint": "Çok daha fazla alan: daha fazla adım, daha fazla kaynak, yardımcılar yan yana.",
+    "researchOff": "Rolünüz derin araştırma içermiyor.",
+    "budget": "Bu isteğin bütçesi…",
+    "budgetTitle": "Bu isteğin bütçesi"
   },
   "panel": {
     "unavailableTitle": "Bu yapıda henüz mevcut değil",
@@ -1566,7 +1571,8 @@
       "answering": "Cevabı yazıyorum.",
       "done": "{count, plural, one {Bir eylemde tamamlandı.} other {# eylemde tamamlandı.}}",
       "more": "{count, plural, one {Bunu başka bir soru takip ediyor.} other {Bunu # diğer soru takip ediyor.}}",
-      "all": "Her şeyi gör"
+      "all": "Her şeyi gör",
+      "concluding": "Bulduklarımı yazıyorum."
     },
     "details": {
       "title": "Bu istek"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Bir istek için işlem sınırında durdum.",
       "budget_exceeded": "Bir istek için token sınırında durdum.",
       "loop_detected": "Aynı yerde dönüp duruyordum, bu yüzden durdum.",
-      "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum."
+      "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum.",
+      "time_limit": "Bu isteğin verildiği sürede durdum.",
+      "request_budget": "Bu isteğin verildiği bütçede durdum."
     },
     "goOn": "Devam",
-    "goOnLabel": "Devam etme yolları"
+    "goOnLabel": "Devam etme yolları",
+    "atLimit": {
+      "paused": "Bir sınıra ulaştığımda, şu ana kadar bulduklarımla durakladım.",
+      "label": "Bir sınıra ulaşıldı",
+      "why": {
+        "max_steps": "Bir isteğin adım sınırında, şu ana kadar bulduklarımla durakladım.",
+        "max_tool_calls": "Bir isteğin eylem sınırında, şu ana kadar bulduklarımla durakladım.",
+        "budget_exceeded": "Bir isteğin token sınırında, şu ana kadar bulduklarımla durakladım.",
+        "time_limit": "Bu isteğin çalışabileceği sürede, şu ana kadar bulduklarımla durakladım.",
+        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım."
+      },
+      "more": "Daha fazla ver",
+      "change": "Bütçeyi veya süreyi değiştir",
+      "conclude": "Sahip olduklarını ver",
+      "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan."
+    },
+    "reports": {
+      "title": "Yolda paylaştıkları"
+    },
+    "limits": {
+      "title": "Bu isteğin sınırları",
+      "spent": "Harcanan {spent}",
+      "spentOf": "Harcanan {spent} / {budget}",
+      "spentUnknown": "Ne harcadığı henüz bilinmiyor.",
+      "worked": "Çalışılan {worked}",
+      "workedOf": "Çalışılan {worked} / {limit}",
+      "research": {
+        "person": "İstediğiniz derin araştırma",
+        "agent": "Bragnan tarafından açılan derin araştırma: {reason}",
+        "never": "Sizin tarafınızdan kapatılan derin araştırma: Bragnan tekrar açmaz",
+        "none": "Sıradan bir istek"
+      },
+      "rounds": "{count, plural, one {Bir kez daha verildi} other {# kez daha verildi}}",
+      "change": "Bütçeyi veya süreyi değiştir",
+      "researchOn": "Derin araştırmayı aç",
+      "researchOff": "Derin araştırmayı kapat",
+      "over": "Bu istek bitti.",
+      "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
+    }
   },
   "cards": {
     "title": "İstekler",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Atölyeye yazılım yükle",
       "workshop_manage": "Atölyeyi yönet",
       "workshop_run": "Atölyede çalış",
-      "workshop_run_online": "İnternet erişimiyle atölyede çalış"
+      "workshop_run_online": "İnternet erişimiyle atölyede çalış",
+      "research_mode": "Derin araştırma",
+      "share_progress": "İlerlemeyi paylaş"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Atölyenize yazılım yükler ve orada kalır.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu gösterir, kaldırır, kaydeder veya geri yükler.",
       "workshop_run": "Atölyenizde, yüklü yazılımla, çevrimdışı olarak komutları çalıştırır.",
-      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır."
+      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır.",
+      "research_mode": "İstek için derin araştırmayı nedeniyle birlikte açar veya kapatır.",
+      "share_progress": "Uzun bir isteğin nasıl gittiğini, çalışırken size bildirir."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten 30 güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Atölyenize PyPI (Python), npm (Node.js) veya conda-forge'den (ffmpeg veya pandoc gibi programlar) araçlar ve kütüphaneler yükler; bir sonraki sefere kadar orada kalır. Önce tam adlarıyla sorar: bu yerlerde herkes bir paket yayınlayabilir. Sunucunun kendisine hiçbir şey yüklenmez, hiçbir şey yönetici olarak çalışmaz ve yükleme yalnızca bu yerlere ulaşır. Atölye önceden kaydedilir, böylece geri dönebilirsiniz.",
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu ve kapladığı alanı gösterir, yazılımı kaldırır ve atölyeyi (son üçü saklanır) sormadan kaydeder. Eski haline döndürmek önce sizi sorar: o zamandan beri yapılanlar kaybolur. Boşaltmak her seferinde sorar: içindeki her şey kalıcı olarak silinir, kaydedilmiş kopyaları da dahil.",
       "workshop_run": "Atölyenizde komutları çalıştırır: bir istekten diğerine kalan, yüklü yazılımın bulunduğu bir alan. İnterneti yoktur, kopyalananlar dışında dosyalarınıza erişimi yoktur ve sunucuya veya kasanıza erişimi yoktur. Bir komut sona erdiğinde hiçbir şey çalışmaya devam etmez. Önceden sormaz, çünkü yaptığı hiçbir şey atölyeden çıkamaz.",
-      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır, ancak yalnızca yöneticinin izin verdiği sitelere: örneğin bir proje veya dosya indirmek için. Önce sizi sorar, çünkü atölyedekiler daha sonra dışarı çıkabilir."
+      "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır, ancak yalnızca yöneticinin izin verdiği sitelere: örneğin bir proje veya dosya indirmek için. Önce sizi sorar, çünkü atölyedekiler daha sonra dışarı çıkabilir.",
+      "research_mode": "Çalışan isteğe, göründüğünden daha büyük olduğunda derin araştırma sınırlarını verir ve nedenini söyler: neden isteğin ayrıntılarındadır. Yalnızca sizin başlattığınız bir istek için, rolünüz derin araştırma içeriyorsa ve sistem Bragnan'ın başlatmasına izin veriyorsa. Bir kez kapattığınızda, Bragnan tekrar açamaz. Başka hiçbir şey üzerinde etkili olmaz.",
+      "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Kapalı: hiçbir şey öğrenilmez",
         "value_propose": "Önerin",
         "value_apply": "Hemen uygulayın"
+      },
+      "request_limits": {
+        "name": "Bir isteğin ne kadar ileri gittiği",
+        "about": "Sıradan bir isteğin yapabileceği en fazla şey: model dönüşleri, eylemler, tokenlar ve yardımcılar. Uygulamada birinin beklediği bir istek, bulduklarıyla bir sınırda duraklar ve ona daha fazla verebilirler; bir otomasyondan veya sohbet uygulamasından gelen bir istek bir özetle biter.",
+        "turns": "Model dönüşleri",
+        "turnsHint": "Her dönüş, modelin istediği eylemlerle birlikte bir yanıtıdır.",
+        "actions": "Eylemler",
+        "ktokens": "Binlerce token",
+        "ktokensHint": "Model tarafından tüm istek boyunca okunur ve yazılır.",
+        "helpers": "Yardımcılar",
+        "helpersHint": "İşin bir kısmını devredebileceği diğer asistanlar. 0: hiçbiri."
+      },
+      "research": {
+        "name": "Derin araştırma",
+        "about": "Derin araştırmadaki bir isteğin sınırları. Bir kişi, besteleyicinin + menüsünden veya Bragnan'ın kendisi, bir istek göründüğünden daha büyük olduğunda bunu açar; roller kimin yapabileceğini belirler.",
+        "by_agent": "Bragnan tarafından başlatıldı",
+        "by_agent_on": "Açık: Bragnan kendi kendine açabilir ve nedenini söyler",
+        "by_agent_off": "Kapalı: yalnızca kişiler açar",
+        "turns": "Model dönüşleri",
+        "actions": "Eylemler",
+        "ktokens": "Binlerce token",
+        "minutes": "Dakika cinsinden çalışma süresi",
+        "minutesHint": "Yalnızca çalıştığı süre sayılır, birini beklediği süre sayılmaz.",
+        "helpers": "Yardımcılar",
+        "at_once": "Aynı anda yardımcılar",
+        "at_onceHint": "Kaç yardımcının yan yana çalıştığı. Daha fazlası daha hızlıdır ve sunucuyu ve sağlayıcının sınırlarını daha fazla kullanır."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Otomasyonlar",
         "help": "Otomasyonlar oluşturun ve işin kendi kendine çalışmasına izin verin."
       },
+      "deep_research": {
+        "name": "Derin araştırma",
+        "help": "Derin araştırma isteyin ve bir istek gerektirdiğinde Bragnan'ın bunu açmasına izin verin: çok daha uzun çalışma, daha fazla kaynak, yan yana yardımcılar."
+      },
       "code": {
         "name": "Kod çalıştırın",
         "help": "Bragnan'ın programlar yazmasına ve bunları sanal alanda, internetten kopuk olarak çalıştırmasına izin verin."
@@ -8269,6 +8352,29 @@
         "help": "Bir istek bir web sayfasını, e-postayı veya başka birinin dosyasını okuduğunda, gönderme, yayınlama ve yükleme önce sorar: bu tür içerik Bragnan'ı yönlendirmeye çalışabilir.",
         "risk": "Bu olmadan, Bragnan'ı yönlendiren bir sayfa veya e-posta, bildiklerini göndermesine neden olabilir ve kimseye önceden sorulmaz."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Bu isteğin bütçesi",
+    "help": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Bulduklarıyla birlikte her iki sınırda da durur ve siz daha fazlasını verebilirsiniz. Rolünüzün ve örneğin sınırlarının asla ötesine geçmez.",
+    "amount": "Harcayabileceği en fazla miktar",
+    "amountIn": "Harcayabileceği en fazla miktar ({currency})",
+    "amountHelp": "Yardımcılarıyla birlikte sayılır. Kendi bütçesi yoksa boş bırakın.",
+    "noBudget": "Kendi bütçesi yok",
+    "invalidAmount": "2.50 gibi sıfırın üzerinde bir miktar girin.",
+    "time": "Ne kadar süre çalışabileceği",
+    "timeHelp": "Yalnızca çalıştığı süre sayılır, sizi beklediği süre sayılmaz.",
+    "noTime": "Örneğin izin verdiği sürece",
+    "save": "Kaydet",
+    "chip": {
+      "research": "Derin araştırma",
+      "researchAbout": "Bu istek derin araştırma ile başlar: yan yana yardımcılarla çok daha uzun süre çalışabilir.",
+      "researchRemove": "Derin araştırma olmadan",
+      "amount": "{amount}'a kadar",
+      "time": "{time} boyunca",
+      "both": "{amount}'a kadar, {time} boyunca",
+      "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
+      "budgetRemove": "Kendi bütçesi olmadan"
     }
   }
 }

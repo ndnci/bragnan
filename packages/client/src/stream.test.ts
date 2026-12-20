@@ -98,4 +98,16 @@ describe("run view", () => {
     expect(isTerminal(v.phase)).toBe(true);
     expect(applyEvent(v, "run.status", "not json")).toBe(v);
   });
+
+  it("knows the limit a request waits at, until it goes on", () => {
+    const ev = (payload: unknown) => JSON.stringify({ payload });
+    let v = applyEvent(emptyRun, "run.choices", ev({ reason: "max_steps", choices: ["Go on"] }));
+    // Choices at the end of an answer are no limit.
+    expect(v.limit).toBeNull();
+    v = applyEvent(v, "run.choices", ev({ reason: "request_budget", choices: [], limit: true }));
+    v = applyEvent(v, "run.status", ev({ status: "paused" }));
+    expect(v).toMatchObject({ phase: "paused", limit: "request_budget" });
+    v = applyEvent(v, "run.status", ev({ status: "queued" }));
+    expect(v.limit).toBeNull();
+  });
 });

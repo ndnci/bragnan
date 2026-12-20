@@ -80,6 +80,10 @@ pub struct Texts {
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,
+    /// A request reached one of its limits and waits for the person to give it more (ADR-0098).
+    pub limit_title: &'static str,
+    /// `{request}`: the start of what was asked.
+    pub limit_body: &'static str,
     /// The words of the views of an answer, where it is written as text (ADR-0093).
     pub views: bragnan_views::Words,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.

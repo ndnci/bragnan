@@ -11,6 +11,7 @@ use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use bragnan_core::config::RequestLimits;
 use bragnan_providers::{ChatMessage, ErrorKind, Part, ProviderError, Role};
 use serde_json::Value;
 use uuid::Uuid;
@@ -24,7 +25,8 @@ const REST: Duration = Duration::from_secs(60);
 /// A call that took longer to fail is not made again.
 const TOO_LONG: Duration = Duration::from_secs(60);
 
-/// What the administrator chose (Administration → Shared models).
+/// What the administrator chose (Administration → Shared models), and what one request may use
+/// (ADR-0098).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Reliability {
     /// How many times a call is made again after a passing failure.
@@ -33,6 +35,8 @@ pub struct Reliability {
     pub failover: bool,
     /// What the first wait is: [`FIRST_WAIT`], or next to nothing in tests.
     pub first_wait: Duration,
+    /// What a request may use before it stops or waits for the person.
+    pub limits: RequestLimits,
 }
 
 impl Reliability {
@@ -41,11 +45,15 @@ impl Reliability {
             retries,
             failover,
             first_wait: FIRST_WAIT,
+            limits: RequestLimits::DEFAULT,
         }
     }
 
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Self {
-        Self::new(cfg.model_retries, cfg.model_failover)
+        Self {
+            limits: cfg.requests,
+            ..Self::new(cfg.model_retries, cfg.model_failover)
+        }
     }
 
     /// One call, and only the models the profile lists.
@@ -53,6 +61,7 @@ impl Reliability {
         retries: 0,
         failover: false,
         first_wait: FIRST_WAIT,
+        limits: RequestLimits::DEFAULT,
     };
 
     /// How long to wait before making the call again after `error`, when it is worth it. `made`

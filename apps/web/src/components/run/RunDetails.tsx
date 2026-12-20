@@ -26,6 +26,7 @@ import { RunDetail } from "../panels/activity/RunDetail";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
 import { Attached } from "./Attached";
+import { LimitsSection } from "./RequestLimits";
 
 /**
  * Everything about the request on screen, as Activity tells it but for this one alone: what was
@@ -74,6 +75,7 @@ export function RunDetails({
         >
           {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
           <Notices view={view} />
+          <LimitsSection runId={runId} view={view} />
           {browsed && (
             <Button
               size="compact-sm"

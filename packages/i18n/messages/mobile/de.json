@@ -58,7 +58,11 @@
     "transcribing": "Deine Stimme wird in Text umgewandelt…",
     "dictate": "Nutze das Mikrofon deiner Tastatur zum Diktieren.",
     "micDenied": "Erlaube das Mikrofon, um mit deinem Assistenten zu sprechen.",
-    "codeOmitted": "(Code auf dem Bildschirm angezeigt)"
+    "codeOmitted": "(Code auf dem Bildschirm angezeigt)",
+    "atLimit": "An einer Grenze angehalten, mit allem, was es bisher gefunden hat.",
+    "atLimitOwn": "Angehalten am Budget oder der vorgegebenen Zeit, mit allem, was es bisher gefunden hat. Erhöh diese in Bragnan im Web oder frag, was es hat.",
+    "more": "Gib ihm mehr",
+    "conclude": "Gib mir, was du hast"
   },
   "cards": {
     "title": "Anfragen",

@@ -65,12 +65,44 @@ export const STOP_REASONS = [
   "budget_exceeded",
   "loop_detected",
   "no_progress",
+  "time_limit",
+  "request_budget",
+] as const;
+
+/** The limits a request the person waits for pauses at, with what it found (ADR-0098). */
+export const LIMIT_REASONS = [
+  "max_steps",
+  "max_tool_calls",
+  "budget_exceeded",
+  "time_limit",
+  "request_budget",
 ] as const;
 
 /** A request that stopped before its end, and the answers to choose from to go on (or none). */
 export interface RunStopped {
   reason: (typeof STOP_REASONS)[number] | null;
   choices: string[];
+  /** It waits at a limit with what it found, for more or for its conclusion (ADR-0098). */
+  limit: boolean;
+}
+
+/** What a request was given beyond the instance's limits, and who turned deep research on. */
+export interface RunLimits {
+  /** Its own budget, in micro-units of the instance's currency. */
+  budgetMicros: number | null;
+  /** The minutes it may work. */
+  minutes: number | null;
+  /** `person`, `agent` (with `reason`) or `never` (turned off by the person). */
+  research: "person" | "agent" | "never" | null;
+  reason: string | null;
+  /** How many times the instance's limits were given again. */
+  rounds: number;
+}
+
+/** What a request in deep research said of its progress (`share_progress`). */
+export interface RunReport {
+  text: string;
+  at: string;
 }
 
 export interface BudgetNotice {
@@ -158,6 +190,11 @@ export interface RunView {
   trouble: ModelTrouble | null;
   /** Set when it stopped before its end. */
   stopped: RunStopped | null;
+  /** Null until the request was given something of its own (`run.limits`). */
+  limits: RunLimits | null;
+  reports: RunReport[];
+  /** The person asked for what it found so far: it writes its conclusion. */
+  concluding: boolean;
   budgets: BudgetNotice[];
   context: RoutedContext | null;
   memory: UsedMemory[];
@@ -193,6 +230,9 @@ export function useRunStream(runId: string): RunView {
     fallbacks: [],
     trouble: null,
     stopped: null,
+    limits: null,
+    reports: [],
+    concluding: false,
     budgets: [],
     context: null,
     memory: [],
@@ -397,10 +437,42 @@ export function useRunStream(runId: string): RunView {
       setView((v) => ({ ...v, trouble }));
     });
     source.addEventListener("run.choices", (e) => {
-      const p = (parse(e as MessageEvent<string>).payload ?? {}) as { reason?: string; choices?: unknown };
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        reason?: string;
+        choices?: unknown;
+        limit?: boolean;
+      };
       const choices = Array.isArray(p.choices) ? p.choices.filter((c) => typeof c === "string") : [];
       const reason = STOP_REASONS.find((r) => r === p.reason) ?? null;
-      setView((v) => ({ ...v, stopped: { reason, choices } }));
+      setView((v) => ({ ...v, stopped: { reason, choices, limit: p.limit === true } }));
+    });
+    source.addEventListener("run.limits", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        budget_micros?: number | null;
+        time_limit_min?: number | null;
+        research?: string | null;
+        research_reason?: string | null;
+        rounds?: number;
+      };
+      const research = (["person", "agent", "never"] as const).find((r) => r === p.research) ?? null;
+      setView((v) => ({
+        ...v,
+        limits: {
+          budgetMicros: p.budget_micros ?? null,
+          minutes: p.time_limit_min ?? null,
+          research,
+          reason: p.research_reason ?? null,
+          rounds: p.rounds ?? 0,
+        },
+      }));
+      void qc.invalidateQueries({ queryKey: ["runs", "limits", runId] });
+    });
+    source.addEventListener("run.report", (e) => {
+      const event = parse(e as MessageEvent<string>);
+      const text = ((event.payload ?? {}) as { text?: string }).text;
+      if (!text) return;
+      const at = typeof event.created_at === "string" ? event.created_at : new Date().toISOString();
+      setView((v) => ({ ...v, reports: [...v.reports, { text, at }] }));
     });
     source.addEventListener("budget.alert", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -482,12 +554,16 @@ export function useRunStream(runId: string): RunView {
         error?: { code: string; message: string };
         pause_requested?: boolean;
         cancel_requested?: boolean;
+        conclude?: boolean;
       };
       const phase = p.status;
       if (!phase) return;
       setView((v) => ({
         ...v,
         phase,
+        // Going on again: what stopped it is over.
+        stopped: phase === "queued" || phase === "running" ? null : v.stopped,
+        concluding: p.conclude ?? (phase === "queued" || phase === "running" ? v.concluding : false),
         trouble: phase === "running" ? v.trouble : null,
         error: p.error ?? v.error,
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,

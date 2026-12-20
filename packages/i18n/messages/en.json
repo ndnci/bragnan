@@ -186,13 +186,18 @@
       "nothing": "Nothing was heard. Check the microphone and try again.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
     },
-    "more": "New topic, model…",
+    "more": "New topic, model, deep research, budget…",
     "model": "Choose a model",
     "modelOffInstance": "An administrator turned off choosing a model.",
     "modelOffHere": "The owners of this space turned off choosing a model for work here.",
     "modelLoading": "Loading the models you can choose…",
     "connect": "Connect a model",
-    "roleOff": "Your role does not let you ask Bragnan for work. Ask someone who manages people on this instance."
+    "roleOff": "Your role does not let you ask Bragnan for work. Ask someone who manages people on this instance.",
+    "research": "Deep research",
+    "researchHint": "Much more room: more steps, more sources, helpers side by side.",
+    "researchOff": "Your role does not include deep research.",
+    "budget": "Budget of this request…",
+    "budgetTitle": "Budget of this request"
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -1566,7 +1571,8 @@
       "answering": "I’m writing the answer.",
       "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
       "more": "{count, plural, one {Another question follows this one.} other {# other questions follow this one.}}",
-      "all": "See everything"
+      "all": "See everything",
+      "concluding": "I’m writing what I found."
     },
     "details": {
       "title": "This request"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "I stopped at the limit of actions for one request.",
       "budget_exceeded": "I stopped at the limit of tokens for one request.",
       "loop_detected": "I was going round in circles, so I stopped.",
-      "no_progress": "Several actions in a row failed, so I stopped."
+      "no_progress": "Several actions in a row failed, so I stopped.",
+      "time_limit": "I stopped at the time this request was given.",
+      "request_budget": "I stopped at the budget this request was given."
     },
     "goOn": "Continue",
-    "goOnLabel": "Ways to go on"
+    "goOnLabel": "Ways to go on",
+    "atLimit": {
+      "paused": "I paused at a limit, with everything I found so far.",
+      "label": "A limit was reached",
+      "why": {
+        "max_steps": "I paused at the limit of steps of one request, with everything I found so far.",
+        "max_tool_calls": "I paused at the limit of actions of one request, with everything I found so far.",
+        "budget_exceeded": "I paused at the limit of tokens of one request, with everything I found so far.",
+        "time_limit": "I paused at the time this request may work, with everything I found so far.",
+        "request_budget": "I paused at the budget of this request, with everything I found so far."
+      },
+      "more": "Give it more",
+      "change": "Change the budget or the time",
+      "conclude": "Give me what you have",
+      "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+    },
+    "reports": {
+      "title": "What it shared on the way"
+    },
+    "limits": {
+      "title": "Limits of this request",
+      "spent": "Spent {spent}",
+      "spentOf": "Spent {spent} of {budget}",
+      "spentUnknown": "What it spent is not known yet.",
+      "worked": "Worked {worked}",
+      "workedOf": "Worked {worked} of {limit}",
+      "research": {
+        "person": "Deep research, which you asked for",
+        "agent": "Deep research, turned on by Bragnan: {reason}",
+        "never": "Deep research turned off by you: Bragnan does not turn it on again",
+        "none": "An ordinary request"
+      },
+      "rounds": "{count, plural, one {Given more once} other {Given more # times}}",
+      "change": "Change the budget or the time",
+      "researchOn": "Turn deep research on",
+      "researchOff": "Turn deep research off",
+      "over": "This request is over.",
+      "researchNotAllowed": "Your role does not include deep research."
+    }
   },
   "cards": {
     "title": "Requests",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Install software in the workshop",
       "workshop_manage": "Manage the workshop",
       "workshop_run": "Work in the workshop",
-      "workshop_run_online": "Work in the workshop with internet access"
+      "workshop_run_online": "Work in the workshop with internet access",
+      "research_mode": "Deep research",
+      "share_progress": "Share progress"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installs software in your workshop, where it stays.",
       "workshop_manage": "Shows what is installed in your workshop, uninstalls, saves it or puts it back.",
       "workshop_run": "Runs commands in your workshop, with the software installed there, offline.",
-      "workshop_run_online": "Runs commands in your workshop that can also reach the internet."
+      "workshop_run_online": "Runs commands in your workshop that can also reach the internet.",
+      "research_mode": "Turns deep research on or off for the request, with its reason.",
+      "share_progress": "Tells you how a long request is going, while it works."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to 30 days. You approve each address before it exists.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installs tools and libraries from PyPI (Python), npm (Node.js) or conda-forge (programs such as ffmpeg or pandoc) in your workshop, where they stay for next time. It asks you first, with the exact names: anyone can publish a package in these places. Nothing is installed on the server itself, nothing runs as its administrator, and the installation reaches those places only. The workshop is saved before, so you can go back.",
       "workshop_manage": "Shows what is installed in your workshop and the space it takes, uninstalls software and saves the workshop (the latest three are kept) without asking. Putting it back as it was asks you first: what was done there since is lost. Emptying it asks you every time: everything in it is deleted for good, its saved copies included.",
       "workshop_run": "Runs commands in your workshop: a space that stays from one request to the next, with the software installed there. It has no internet, no access to your files except those copied in, and none to the server or your vault. Nothing keeps running once a command ends. It does not ask you first, since nothing it does can leave the workshop.",
-      "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it."
+      "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it.",
+      "research_mode": "Gives the request at work the limits of deep research, when it turns out bigger than it looked, and says why: the reason is in the request's details. Only for a request you started, if your role includes deep research and the instance lets Bragnan start it. Once you turn it off, Bragnan cannot turn it back on. It acts on nothing else.",
+      "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Off: nothing is learned",
         "value_propose": "Propose: each person approves what is learned",
         "value_apply": "Apply at once: only what came from outside content, and changes to a skill the person wrote, are proposed"
+      },
+      "request_limits": {
+        "name": "How far a request goes",
+        "about": "The most an ordinary request may do: model turns, actions, tokens and helpers. A request someone waits for in the app pauses at a limit with what it found, and they can give it more; one from an automation or a chat app ends with a summary.",
+        "turns": "Model turns",
+        "turnsHint": "Each turn is one answer of the model, with the actions it asks for.",
+        "actions": "Actions",
+        "ktokens": "Thousands of tokens",
+        "ktokensHint": "Read and written by the model, over the whole request.",
+        "helpers": "Helpers",
+        "helpersHint": "Other assistants it can hand part of the work to. 0: none."
+      },
+      "research": {
+        "name": "Deep research",
+        "about": "The limits of a request in deep research. A person turns it on in the + menu of the composer, or Bragnan itself when a request turns out bigger than it looked; roles decide who may.",
+        "by_agent": "Started by Bragnan",
+        "by_agent_on": "On: Bragnan may turn it on by itself, and says why",
+        "by_agent_off": "Off: only people turn it on",
+        "turns": "Model turns",
+        "actions": "Actions",
+        "ktokens": "Thousands of tokens",
+        "minutes": "Minutes of work",
+        "minutesHint": "Only the time it works counts, not the time it waits for someone.",
+        "helpers": "Helpers",
+        "at_once": "Helpers at once",
+        "at_onceHint": "How many helpers work side by side. More is faster, and uses more of the server and of the provider’s limits."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automations",
         "help": "Create automations and let work run by itself."
       },
+      "deep_research": {
+        "name": "Deep research",
+        "help": "Ask for deep research, and let Bragnan turn it on when a request needs it: much longer work, more sources, helpers side by side."
+      },
       "code": {
         "name": "Run code",
         "help": "Let Bragnan write programs and run them in the sandbox, cut off from the internet."
@@ -8269,6 +8352,29 @@
         "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan.",
         "risk": "Without this, a page or an email that steers Bragnan can make it send out what it knows, and nobody is asked first."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget of this request",
+    "help": "What this request may spend, and how long it may work. It pauses at either limit with what it found, and you can give it more. It never goes beyond the limits of your role and of the instance.",
+    "amount": "Most it may spend",
+    "amountIn": "Most it may spend ({currency})",
+    "amountHelp": "Counted with its helpers. Leave empty for no budget of its own.",
+    "noBudget": "No budget of its own",
+    "invalidAmount": "Enter an amount above zero, such as 2.50.",
+    "time": "How long it may work",
+    "timeHelp": "Only the time it works counts, not the time it waits for you.",
+    "noTime": "As long as the instance allows",
+    "save": "Save",
+    "chip": {
+      "research": "Deep research",
+      "researchAbout": "This request starts in deep research: it may work much longer, with helpers side by side.",
+      "researchRemove": "Without deep research",
+      "amount": "Up to {amount}",
+      "time": "For {time}",
+      "both": "Up to {amount}, for {time}",
+      "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
+      "budgetRemove": "Without a budget of its own"
     }
   }
 }

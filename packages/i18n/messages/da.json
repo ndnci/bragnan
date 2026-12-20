@@ -186,13 +186,18 @@
       "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen.",
       "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger."
     },
-    "more": "Nyt emne, model…",
+    "more": "Nyt emne, model, dybdegående research, budget…",
     "model": "Vælg en model",
     "modelOffInstance": "En administrator har slået valg af model fra.",
     "modelOffHere": "Ejerne af dette rum har slået valg af model fra for arbejde her.",
     "modelLoading": "Indlæser de modeller, du kan vælge…",
     "connect": "Tilslut en model",
-    "roleOff": "Din rolle tillader dig ikke at bede Bragnan om arbejde. Spørg en, der administrerer personer på denne instans."
+    "roleOff": "Din rolle tillader dig ikke at bede Bragnan om arbejde. Spørg en, der administrerer personer på denne instans.",
+    "research": "Dybdegående research",
+    "researchHint": "Meget mere plads: flere trin, flere kilder, hjælpere side om side.",
+    "researchOff": "Din rolle inkluderer ikke dybdegående research.",
+    "budget": "Budget for denne anmodning…",
+    "budgetTitle": "Budget for denne anmodning"
   },
   "panel": {
     "unavailableTitle": "Ikke tilgængelig i denne version endnu",
@@ -1566,7 +1571,8 @@
       "answering": "Jeg skriver svaret.",
       "done": "{count, plural, one {Udført i én handling.} other {Udført i # handlinger.}}",
       "more": "{count, plural, one {Et andet spørgsmål følger efter dette.} other {# andre spørgsmål følger efter dette.}}",
-      "all": "Se alt"
+      "all": "Se alt",
+      "concluding": "Jeg skriver, hvad jeg fandt."
     },
     "details": {
       "title": "Denne anmodning"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Jeg stoppede ved grænsen for handlinger i én anmodning.",
       "budget_exceeded": "Jeg stoppede ved grænsen for tokens i én anmodning.",
       "loop_detected": "Jeg kørte i ring, så jeg stoppede.",
-      "no_progress": "Flere handlinger i træk mislykkedes, så jeg stoppede."
+      "no_progress": "Flere handlinger i træk mislykkedes, så jeg stoppede.",
+      "time_limit": "Jeg stoppede på det tidspunkt, denne anmodning blev givet.",
+      "request_budget": "Jeg stoppede på budgettet, denne anmodning blev givet."
     },
     "goOn": "Fortsæt",
-    "goOnLabel": "Måder at fortsætte på"
+    "goOnLabel": "Måder at fortsætte på",
+    "atLimit": {
+      "paused": "Jeg paused ved en grænse, med alt hvad jeg har fundet indtil videre.",
+      "label": "En grænse blev nået",
+      "why": {
+        "max_steps": "Jeg paused ved grænsen for trin i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "max_tool_calls": "Jeg paused ved grænsen for handlinger i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "budget_exceeded": "Jeg paused ved grænsen for tokens i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "time_limit": "Jeg paused på det tidspunkt, denne anmodning må arbejde, med alt hvad jeg har fundet indtil videre.",
+        "request_budget": "Jeg paused på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre."
+      },
+      "more": "Giv den mere",
+      "change": "Ændr budgettet eller tiden",
+      "conclude": "Giv mig hvad du har",
+      "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
+    },
+    "reports": {
+      "title": "Hvad den delte undervejs"
+    },
+    "limits": {
+      "title": "Grænser for denne anmodning",
+      "spent": "Brugt {spent}",
+      "spentOf": "Brugt {spent} af {budget}",
+      "spentUnknown": "Hvad den har brugt er ikke kendt endnu.",
+      "worked": "Arbejdede {worked}",
+      "workedOf": "Arbejdede {worked} af {limit}",
+      "research": {
+        "person": "Dybdegående research, som du bad om",
+        "agent": "Dybdegående research, slået til af Bragnan: {reason}",
+        "never": "Dybdegående research slået fra af dig: Bragnan slår den ikke til igen",
+        "none": "En almindelig anmodning"
+      },
+      "rounds": "{count, plural, one {Givet mere én gang} other {Givet mere # gange}}",
+      "change": "Ændr budgettet eller tiden",
+      "researchOn": "Slå dybdegående research til",
+      "researchOff": "Slå dybdegående research fra",
+      "over": "Denne anmodning er slut.",
+      "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
+    }
   },
   "cards": {
     "title": "Anmodninger",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Installer software i værkstedet",
       "workshop_manage": "Administrer værkstedet",
       "workshop_run": "Arbejd i værkstedet",
-      "workshop_run_online": "Arbejd i værkstedet med internetadgang"
+      "workshop_run_online": "Arbejd i værkstedet med internetadgang",
+      "research_mode": "Dybdegående research",
+      "share_progress": "Del fremskridt"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installerer software i dit værksted, hvor det bliver.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted, afinstallerer, gemmer det eller sætter det tilbage.",
       "workshop_run": "Kører kommandoer i dit værksted med den installerede software, offline.",
-      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet."
+      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet.",
+      "research_mode": "Slår dybdegående research til eller fra for anmodningen, med dens begrundelse.",
+      "share_progress": "Fortæller dig, hvordan en lang anmodning går, mens den arbejder."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til 30 dage. Du godkender hver adresse, før den oprettes.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installerer værktøjer og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i dit værksted, hvor de bliver til næste gang. Den spørger dig først med de præcise navne: alle kan udgive en pakke på disse steder. Intet installeres på serveren selv, intet kører som dens administrator, og installationen når kun disse steder. Værkstedet gemmes før, så du kan gå tilbage.",
       "workshop_manage": "Viser, hvad der er installeret i dit værksted og den plads, det tager, afinstallerer software og gemmer værkstedet (de seneste tre bevares) uden at spørge. At sætte det tilbage, som det var, spørger dig først: hvad der er gjort der siden, går tabt. At tømme det spørger dig hver gang: alt i det slettes for altid, inklusive dets gemte kopier.",
       "workshop_run": "Kører kommandoer i dit værksted: et rum, der bliver fra en anmodning til den næste, med den installerede software. Det har intet internet, ingen adgang til dine filer undtagen dem, der er kopieret ind, og ingen til serveren eller din boks. Intet fortsætter med at køre, når en kommando slutter. Den spørger dig ikke først, da intet, den gør, kan forlade værkstedet.",
-      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet, men kun de websteder, administratoren tillader: for eksempel for at downloade et projekt eller en fil. Den spørger dig først, da det, der er i værkstedet, derefter kunne forlade det."
+      "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet, men kun de websteder, administratoren tillader: for eksempel for at downloade et projekt eller en fil. Den spørger dig først, da det, der er i værkstedet, derefter kunne forlade det.",
+      "research_mode": "Giver den arbejdende anmodning grænserne for dybdegående research, når den viser sig at være større end den så ud, og siger hvorfor: begrundelsen er i anmodningens detaljer. Kun for en anmodning, du startede, hvis din rolle inkluderer dybdegående research og instansen lader Bragnan starte den. Når du slår den fra, kan Bragnan ikke slå den til igen. Den påvirker intet andet.",
+      "share_progress": "Under dybdegående research sender den dig en kort note om hvad den har fundet indtil videre: i appen og i chat-appen, som anmodningen kom fra. Højst én i minuttet. Den påvirker intet andet."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Fra: intet læres",
         "value_propose": "Foreslå: hver person godkender, hvad der læres",
         "value_apply": "Anvend med det samme: kun det, der kom fra eksternt indhold, og ændringer af en færdighed, personen skrev, foreslås"
+      },
+      "request_limits": {
+        "name": "Hvor langt en anmodning går",
+        "about": "Det maksimale en almindelig anmodning kan gøre: modeltrin, handlinger, tokens og hjælpere. En anmodning, som nogen venter på i appen, pauser ved en grænse med hvad den fandt, og de kan give den mere; en fra en automatisering eller en chat-app slutter med et resumé.",
+        "turns": "Modeltrin",
+        "turnsHint": "Hvert trin er ét svar fra modellen, med de handlinger den beder om.",
+        "actions": "Handlinger",
+        "ktokens": "Tusindvis af tokens",
+        "ktokensHint": "Læst og skrevet af modellen, over hele forespørgslen.",
+        "helpers": "Hjælpere",
+        "helpersHint": "Andre assistenter, den kan give en del af arbejdet til. 0: ingen."
+      },
+      "research": {
+        "name": "Dyb research",
+        "about": "Grænserne for en forespørgsel i dyb research. En person aktiverer det i +-menuen i komponisten, eller Bragnan selv, når en forespørgsel viser sig at være større end den så ud; roller bestemmer, hvem der må.",
+        "by_agent": "Startet af Bragnan",
+        "by_agent_on": "Til: Bragnan må selv aktivere det og forklarer hvorfor",
+        "by_agent_off": "Fra: kun personer aktiverer det",
+        "turns": "Modelomgange",
+        "actions": "Handlinger",
+        "ktokens": "Tusindvis af tokens",
+        "minutes": "Arbejdsminutter",
+        "minutesHint": "Kun den tid, den arbejder, tæller, ikke den tid, den venter på nogen.",
+        "helpers": "Hjælpere",
+        "at_once": "Hjælpere på én gang",
+        "at_onceHint": "Hvor mange hjælpere, der arbejder side om side. Flere er hurtigere og bruger mere af serveren og udbyderens grænser."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automatiseringer",
         "help": "Opret automatiseringer og lad arbejde køre af sig selv."
       },
+      "deep_research": {
+        "name": "Dyb research",
+        "help": "Bed om dyb research, og lad Bragnan aktivere det, når en forespørgsel har brug for det: meget længere arbejde, flere kilder, hjælpere side om side."
+      },
       "code": {
         "name": "Kør kode",
         "help": "Lad Bragnan skrive programmer og køre dem i sandkassen, afskåret fra internettet."
@@ -8269,6 +8352,29 @@
         "help": "Når en anmodning har læst en webside, en e-mail eller en fil fra en anden, kræver afsendelse, offentliggørelse og installation først at spørge: sådant indhold kan forsøge at styre Bragnan.",
         "risk": "Uden dette kan en side eller en e-mail, der styrer Bragnan, få den til at sende ud, hvad den ved, og ingen bliver spurgt først."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget for denne forespørgsel",
+    "help": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Den pauserer ved begge grænser med det, den har fundet, og du kan give den mere. Den går aldrig ud over grænserne for din rolle og instansen.",
+    "amount": "Maksimalt forbrug",
+    "amountIn": "Maksimalt forbrug ({currency})",
+    "amountHelp": "Tælles med dens hjælpere. Lad være tomt for intet eget budget.",
+    "noBudget": "Intet eget budget",
+    "invalidAmount": "Indtast et beløb over nul, f.eks. 2,50.",
+    "time": "Hvor længe den må arbejde",
+    "timeHelp": "Kun den tid, den arbejder, tæller, ikke den tid, den venter på dig.",
+    "noTime": "Så længe instansen tillader",
+    "save": "Gem",
+    "chip": {
+      "research": "Dyb research",
+      "researchAbout": "Denne forespørgsel starter i dyb research: den må arbejde meget længere med hjælpere side om side.",
+      "researchRemove": "Uden dyb research",
+      "amount": "Op til {amount}",
+      "time": "I {time}",
+      "both": "Op til {amount}, i {time}",
+      "budgetAbout": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
+      "budgetRemove": "Uden eget budget"
     }
   }
 }

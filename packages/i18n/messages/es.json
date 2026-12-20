@@ -186,13 +186,18 @@
       "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
       "failed": "El reconocimiento de voz del navegador no ha respondido. Inténtalo de nuevo o elige otra voz en Ajustes."
     },
-    "more": "Tema nuevo, modelo…",
+    "more": "Nuevo tema, modelo, investigación profunda, presupuesto…",
     "model": "Elegir un modelo",
     "modelOffInstance": "Un administrador desactivó la elección del modelo.",
     "modelOffHere": "Los propietarios de este espacio desactivaron la elección del modelo para el trabajo aquí.",
     "modelLoading": "Cargando los modelos que puedes elegir…",
     "connect": "Conectar un modelo",
-    "roleOff": "Tu rol no te permite pedirle trabajo a Bragnan. Pídele a alguien que gestione personas en esta instancia."
+    "roleOff": "Tu rol no te permite pedirle trabajo a Bragnan. Pídele a alguien que gestione personas en esta instancia.",
+    "research": "Investigación profunda",
+    "researchHint": "Mucho más espacio: más pasos, más fuentes, ayudantes lado a lado.",
+    "researchOff": "Tu rol no incluye investigación profunda.",
+    "budget": "Presupuesto de esta solicitud…",
+    "budgetTitle": "Presupuesto de esta solicitud"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -1566,7 +1571,8 @@
       "answering": "Estoy escribiendo la respuesta.",
       "done": "{count, plural, one {Hecho en una acción.} other {Hecho en # acciones.}}",
       "more": "{count, plural, one {Después de esta hay otra pregunta.} other {Después de esta hay # preguntas más.}}",
-      "all": "Ver todo"
+      "all": "Ver todo",
+      "concluding": "Estoy escribiendo lo que encontré."
     },
     "details": {
       "title": "Esta petición"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Me detuve en el límite de acciones de una petición.",
       "budget_exceeded": "Me detuve en el límite de tokens de una petición.",
       "loop_detected": "Daba vueltas en círculos, así que me detuve.",
-      "no_progress": "Fallaron varias acciones seguidas, así que me detuve."
+      "no_progress": "Fallaron varias acciones seguidas, así que me detuve.",
+      "time_limit": "Me detuve en el momento en que se dio esta solicitud.",
+      "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud."
     },
     "goOn": "Continuar",
-    "goOnLabel": "Formas de continuar"
+    "goOnLabel": "Formas de continuar",
+    "atLimit": {
+      "paused": "Pausé en un límite, con todo lo que encontré hasta ahora.",
+      "label": "Se alcanzó un límite",
+      "why": {
+        "max_steps": "Pausé en el límite de pasos de una solicitud, con todo lo que encontré hasta ahora.",
+        "max_tool_calls": "Pausé en el límite de acciones de una solicitud, con todo lo que encontré hasta ahora.",
+        "budget_exceeded": "Pausé en el límite de tokens de una solicitud, con todo lo que encontré hasta ahora.",
+        "time_limit": "Pausé en el tiempo que esta solicitud puede trabajar, con todo lo que encontré hasta ahora.",
+        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora."
+      },
+      "more": "Dale más",
+      "change": "Cambia el presupuesto o el tiempo",
+      "conclude": "Dame lo que tienes",
+      "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
+    },
+    "reports": {
+      "title": "Lo que compartió en el camino"
+    },
+    "limits": {
+      "title": "Límites de esta solicitud",
+      "spent": "Gastado {spent}",
+      "spentOf": "Gastado {spent} de {budget}",
+      "spentUnknown": "Lo que gastó aún no se sabe.",
+      "worked": "Trabajó {worked}",
+      "workedOf": "Trabajó {worked} de {limit}",
+      "research": {
+        "person": "Investigación profunda, que solicitaste",
+        "agent": "Investigación profunda, activada por Bragnan: {reason}",
+        "never": "Investigación profunda desactivada por ti: Bragnan no la vuelve a activar",
+        "none": "Una solicitud ordinaria"
+      },
+      "rounds": "{count, plural, one {Dado más una vez} other {Dado más # veces}}",
+      "change": "Cambia el presupuesto o el tiempo",
+      "researchOn": "Activa investigación profunda",
+      "researchOff": "Desactiva investigación profunda",
+      "over": "Esta solicitud ha terminado.",
+      "researchNotAllowed": "Tu rol no incluye investigación profunda."
+    }
   },
   "cards": {
     "title": "Solicitudes",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Instalar software en el taller",
       "workshop_manage": "Gestionar el taller",
       "workshop_run": "Trabajar en el taller",
-      "workshop_run_online": "Trabajar en el taller con acceso a internet"
+      "workshop_run_online": "Trabajar en el taller con acceso a internet",
+      "research_mode": "Investigación profunda",
+      "share_progress": "Compartir progreso"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Instala software en tu taller, donde permanece.",
       "workshop_manage": "Muestra lo que está instalado en tu taller, desinstala, lo guarda o lo restaura.",
       "workshop_run": "Ejecuta comandos en tu taller, con el software instalado allí, sin conexión.",
-      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet."
+      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet.",
+      "research_mode": "Activa o desactiva la investigación profunda para la solicitud, con su motivo.",
+      "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a 30 días. Apruebas cada dirección antes de que exista.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Instala herramientas y bibliotecas de PyPI (Python), npm (Node.js) o conda-forge (programas como ffmpeg o pandoc) en tu taller, donde permanecen para la próxima vez. Te pregunta primero, con los nombres exactos: cualquiera puede publicar un paquete en estos lugares. No se instala nada en el servidor mismo, nada se ejecuta como administrador, y la instalación solo llega a esos lugares. El taller se guarda antes, para que puedas volver atrás.",
       "workshop_manage": "Muestra lo que está instalado en tu taller y el espacio que ocupa, desinstala software y guarda el taller (se conservan los tres más recientes) sin preguntar. Restaurarlo a como estaba te pregunta primero: lo que se hizo allí desde entonces se pierde. Vaciarlo te pregunta cada vez: todo lo que contiene se elimina para siempre, incluidas sus copias guardadas.",
       "workshop_run": "Ejecuta comandos en tu taller: un espacio que permanece de una solicitud a la siguiente, con el software instalado allí. No tiene internet, ni acceso a tus archivos excepto los copiados, ni al servidor ni a tu bóveda. Nada sigue ejecutándose una vez que un comando termina. No te pregunta primero, ya que nada de lo que hace puede salir del taller.",
-      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él."
+      "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él.",
+      "research_mode": "Le da a la solicitud en curso los límites de investigación profunda, cuando resulta ser más grande de lo que parecía, y dice por qué: el motivo está en los detalles de la solicitud. Solo para una solicitud que iniciaste, si tu rol incluye investigación profunda y la instancia permite que Bragnan la inicie. Una vez que la desactivas, Bragnan no puede volver a activarla. No actúa sobre nada más.",
+      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Desactivado: no se aprende nada",
         "value_propose": "Proponer: cada persona aprueba lo que se aprende",
         "value_apply": "Aplicar de inmediato: solo se proponen los cambios provenientes de contenido externo y las modificaciones a una skill que la persona escribió"
+      },
+      "request_limits": {
+        "name": "Hasta dónde llega una solicitud",
+        "about": "Lo máximo que puede hacer una solicitud ordinaria: turnos del modelo, acciones, tokens y ayudantes. Una solicitud que alguien espera en la aplicación se pausa en un límite con lo que encontró, y pueden darle más; una de una automatización o una aplicación de chat termina con un resumen.",
+        "turns": "Turnos del modelo",
+        "turnsHint": "Cada turno es una respuesta del modelo, con las acciones que solicita.",
+        "actions": "Acciones",
+        "ktokens": "Miles de tokens",
+        "ktokensHint": "Leído y escrito por el modelo, durante toda la solicitud.",
+        "helpers": "Ayudantes",
+        "helpersHint": "Otros asistentes a los que puede delegar parte del trabajo. 0: ninguno."
+      },
+      "research": {
+        "name": "Investigación profunda",
+        "about": "Los límites de una solicitud en investigación profunda. Una persona lo activa en el menú + del compositor, o el propio Bragnan cuando una solicitud resulta ser más grande de lo que parecía; los roles deciden quién puede.",
+        "by_agent": "Iniciado por Bragnan",
+        "by_agent_on": "Activado: Bragnan puede activarlo por sí mismo y explica por qué",
+        "by_agent_off": "Desactivado: solo las personas lo activan",
+        "turns": "Turnos del modelo",
+        "actions": "Acciones",
+        "ktokens": "Miles de tokens",
+        "minutes": "Minutos de trabajo",
+        "minutesHint": "Solo cuenta el tiempo que trabaja, no el tiempo que espera a alguien.",
+        "helpers": "Ayudantes",
+        "at_once": "Ayudantes a la vez",
+        "at_onceHint": "Cuántos ayudantes trabajan en paralelo. Más es más rápido y consume más del servidor y de los límites del proveedor."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automatizaciones",
         "help": "Crear automatizaciones y dejar que el trabajo se ejecute por sí solo."
       },
+      "deep_research": {
+        "name": "Investigación profunda",
+        "help": "Solicitar investigación profunda y permitir que Bragnan la active cuando una solicitud lo necesite: trabajo mucho más largo, más fuentes, ayudantes en paralelo."
+      },
       "code": {
         "name": "Ejecutar código",
         "help": "Dejar que Bragnan escriba programas y los ejecute en el sandbox, desconectado de internet."
@@ -8269,6 +8352,29 @@
         "help": "Una vez que una solicitud ha leído una página web, un correo electrónico o un archivo de otra persona, enviar, publicar e instalar preguntan primero: dicho contenido puede intentar manipular a Bragnan.",
         "risk": "Sin esto, una página o un correo electrónico que manipula a Bragnan puede hacer que envíe lo que sabe, y no se le pregunta a nadie primero."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Presupuesto de esta solicitud",
+    "help": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Se detiene en cualquiera de los límites con lo que encontró, y puedes darle más. Nunca supera los límites de tu rol y de la instancia.",
+    "amount": "Máximo que puede gastar",
+    "amountIn": "Máximo que puede gastar ({currency})",
+    "amountHelp": "Contado con sus ayudantes. Déjalo vacío si no tiene presupuesto propio.",
+    "noBudget": "Sin presupuesto propio",
+    "invalidAmount": "Ingresa un monto superior a cero, por ejemplo 2,50.",
+    "time": "Cuánto tiempo puede trabajar",
+    "timeHelp": "Solo cuenta el tiempo que trabaja, no el tiempo que te espera.",
+    "noTime": "Mientras la instancia lo permita",
+    "save": "Guardar",
+    "chip": {
+      "research": "Investigación profunda",
+      "researchAbout": "Esta solicitud comienza en investigación profunda: puede trabajar mucho más tiempo, con ayudantes en paralelo.",
+      "researchRemove": "Sin investigación profunda",
+      "amount": "Hasta {amount}",
+      "time": "Durante {time}",
+      "both": "Hasta {amount}, durante {time}",
+      "budgetAbout": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Presiona para cambiarlo.",
+      "budgetRemove": "Sin presupuesto propio"
     }
   }
 }

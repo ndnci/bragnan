@@ -4,7 +4,8 @@
 use bragnan_core::access::{Capabilities, Capability};
 
 use Capability::{
-    Automations, Browser, Cards, Code, CodeOnline, Connect, Media, Payments, Publish, Workshop, Write,
+    Automations, Browser, Cards, Code, CodeOnline, Connect, DeepResearch, Media, Payments, Publish, Workshop,
+    Write,
 };
 
 /// Every capability `tool` needs; none for one that only reads what is theirs.
@@ -30,6 +31,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "app_draft_write" | "app_draft_build" | "app_draft_install" => &[Write, Code],
         "app_draft_publish" | "skill_publish" => &[Publish],
         "create_automation" => &[Automations],
+        "research_mode" => &[DeepResearch],
         "create_automation_script" | "update_automation_script" | "test_automation_script" => {
             &[Automations, Code]
         }

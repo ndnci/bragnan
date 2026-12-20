@@ -276,6 +276,7 @@ pub async fn create(
                 shows_guides: false,
                 model: None,
                 workspace_id: None,
+                ..StartRun::default()
             },
         )
         .await?;

@@ -58,7 +58,11 @@
     "transcribing": "Transcription de votre voix…",
     "dictate": "Utilisez le micro de votre clavier pour dicter.",
     "micDenied": "Autorisez le micro pour parler à votre assistant.",
-    "codeOmitted": "(code affiché à l’écran)"
+    "codeOmitted": "(code affiché à l’écran)",
+    "atLimit": "En pause à une limite, avec tout ce qu’elle a trouvé jusqu’ici.",
+    "atLimitOwn": "En pause au budget ou au temps qu’on lui a donné, avec tout ce qu’elle a trouvé jusqu’ici. Augmentez-les dans Bragnan sur le web, ou demandez ce qu’elle a trouvé.",
+    "more": "Lui donner plus",
+    "conclude": "Voir ce qui a été trouvé"
   },
   "cards": {
     "title": "Demandes",

@@ -19,6 +19,14 @@ its Conventional Commits.
 - **Skills have a history**: the last fifty texts with what changed, who changed it and why, each one a press
   away from coming back. Each skill says how many requests followed it and how many finished well.
 - **Past conversations are found by meaning too**, not only by the exact words.
+- **Deep research**: turn it on for a request in the **+** of the composer, or let the assistant turn it on
+  when a request turns out bigger than it looked; it says why. The request may then work much longer, sends its
+  helpers side by side, tells you how it is going, and takes notes of its older work.
+- **A budget and a time for one request**, in the **+** of the composer, changed at any time in the request's
+  details, which show what it spent.
+- **At a limit, a request you wait for pauses** with everything it found, instead of ending with a summary:
+  give it more, change its budget or its time, or ask for what it has. The limits of a request are now
+  settings, in Administration → Shared models.
 
 ### How free it is
 - **Three modes**: careful (it asks before every sensitive action, as before), free for administrators, or free
@@ -33,7 +41,7 @@ its Conventional Commits.
 ### People
 - **Roles**: each person has one, which says what they may do, what they may use and how much they may spend.
   Six come with Bragnan (owner, administrator, manager, member, restricted member, guest) and never change;
-  duplicate one to write your own, with 25 switches and limits over a period, for a request and at once.
+  duplicate one to write your own, with 26 switches and limits over a period, for a request and at once.
   Give it in Administration → Members or in an invitation, never more than your own role allows.
 - The assistant, automations, API tokens, share links and other programs follow the role, at once.
 - Whoever set the instance up is now its owner; other administrators stay administrators, everyone else is a

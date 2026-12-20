@@ -48,6 +48,8 @@
   "skill_retire_title": "Artıq istifadə olunmayan bacarıq: {skill}",
   "approval_title": "Təsdiqiniz lazımdır",
   "approval_body": "{action}: Bragnan cavabınızı gözləyir.",
+  "limit_title": "Sorğu limitinə çatdı",
+  "limit_body": "“{request}” tapdığı hər şeylə dayandırıldı. Daha çox verin və ya indiyə qədər əldə etdiyini soruşun.",
   "script_title": "{name}: bir proqram təsdiqinizi gözləyir",
   "script_body": "Onu Avtomatlaşdırmalar bölməsində, çata biləcəyi saytlarla birlikdə oxuyun, sonra təsdiqləyin və ya rədd edin.",
   "views": {

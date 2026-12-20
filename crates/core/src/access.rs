@@ -55,6 +55,8 @@ capabilities! {
     Write = "write", false;
     /// Work that runs by itself.
     Automations = "automations", false;
+    /// Long requests, with the larger limits of deep research (ADR-0098).
+    DeepResearch = "deep_research", false;
     /// Run code in the sandbox.
     Code = "code", false;
     /// Run code that reaches the internet.

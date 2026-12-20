@@ -286,6 +286,12 @@ export function useStartRun() {
       model?: { provider_id: string; model: string };
       /** The space open in the app, whose setting says whether a model may be chosen. */
       workspace_id?: string;
+      /** Deep research from the start (ADR-0098). */
+      research?: boolean;
+      /** What this request may spend, in micro-units of the instance's currency. */
+      budget_micros?: number;
+      /** The minutes it may work. */
+      time_limit_min?: number;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
@@ -345,6 +351,42 @@ export function usePauseRun() {
 export function useResumeRun() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/resume", { params: { path: { id } } })),
+  });
+}
+
+/** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
+export function useRunLimits(id: string, live: boolean) {
+  return useQuery({
+    queryKey: ["runs", "limits", id],
+    staleTime: 0,
+    refetchInterval: live ? 15_000 : false,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } })),
+  });
+}
+
+export type LimitsChange = {
+  /** Null takes the request's own budget away. */
+  budget_micros?: number | null;
+  time_limit_min?: number | null;
+  research?: boolean;
+  /** The instance's limits once again, for a request that waits at one. */
+  more?: boolean;
+};
+
+/** Changes what a request may spend, how long it may work, or its deep research. */
+export function useSetRunLimits() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, change }: { id: string; change: LimitsChange }) =>
+      unwrap(api.PATCH("/api/v1/runs/{id}/limits", { params: { path: { id } }, body: change })),
+    onSuccess: (_, { id }) => qc.invalidateQueries({ queryKey: ["runs", "limits", id] }),
+  });
+}
+
+/** The person asks for what the request found so far: it writes its conclusion. */
+export function useConcludeRun() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/conclude", { params: { path: { id } } })),
   });
 }
 

@@ -529,7 +529,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
 
 test("model choice: a model for the next message, for every message, and the administrator's setting", async () => {
   const composer = page.getByRole("textbox", { name: "Message Bragnan" });
-  const more = page.getByRole("button", { name: "New topic, model…" });
+  const more = page.getByRole("button", { name: "New topic, model, deep research, budget…" });
   const chip = page.getByTestId("model-chip");
   const picker = page.getByRole("dialog", { name: "Choose a model" });
   // For the next message only: the chip says so, the answer names the chosen model, then it goes.
@@ -638,6 +638,56 @@ test("model choice: a model for the next message, for every message, and the adm
   await expect(admin.getByRole("button", { name: "Save" })).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("deep research: asked in the composer with a budget, then turned on by the assistant with its reason", async () => {
+  const more = page.getByRole("button", { name: "New topic, model, deep research, budget…" });
+  const research = page.getByTestId("research-chip");
+  const budget = page.getByTestId("budget-chip");
+  await more.click();
+  await page.getByRole("menuitem", { name: /^Deep research/ }).click();
+  await expect(research).toContainText("Deep research");
+  await more.click();
+  await page.getByRole("menuitem", { name: "Budget of this request…" }).click();
+  const form = page.getByRole("dialog", { name: "Budget of this request" });
+  const amount = form.getByRole("textbox", { name: /Most it may spend/ });
+  await amount.fill("0");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form.getByText("Enter an amount above zero, such as 2.50.")).toBeVisible();
+  await amount.fill("2.50");
+  await form.getByRole("combobox", { name: "How long it may work" }).click();
+  await page.getByRole("option", { name: "1 hour", exact: true }).click();
+  await page.screenshot({ path: "e2e/.results/request-budget.png" });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(budget).toContainText(/Up to .*2\.50, for 1 hour/);
+  await send("Compare three sources on the price of rail travel.");
+  // They went with the request, and the next one starts without them.
+  await expect(budget).toHaveCount(0);
+  await expect(research).toHaveCount(0);
+  await inDetails(async (details) => {
+    const limits = details.getByTestId("run-limits");
+    await expect(limits).toContainText(/Spent .* of .*2\.50/, { timeout: 30_000 });
+    await expect(limits).toContainText("of 1 hour");
+    await expect(limits).toContainText("Deep research, which you asked for");
+    await page.screenshot({ path: "e2e/.results/request-limits.png" });
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // The assistant turns it on by itself, and says why.
+  await send(
+    'Find what changed. [[tool:research_mode {"on":true,"reason":"It needs several sources and a comparison"}]]',
+  );
+  await inDetails(async (details) => {
+    const limits = details.getByTestId("run-limits");
+    await expect(limits).toContainText(
+      "Deep research, turned on by Bragnan: It needs several sources and a comparison",
+      { timeout: 30_000 },
+    );
+    // Over, it can no longer be changed, and says so.
+    await expect(limits.getByRole("button", { name: "Change the budget or the time" })).toBeDisabled();
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 });
 
 test("creating: the model that draws, an image after approval, and a video to play", async () => {

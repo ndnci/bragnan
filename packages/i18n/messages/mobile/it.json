@@ -58,7 +58,11 @@
     "transcribing": "Trasformo la tua voce in testo…",
     "dictate": "Usa il microfono della tastiera per dettare.",
     "micDenied": "Consenti il microfono per parlare con il tuo assistente.",
-    "codeOmitted": "(codice mostrato a schermo)"
+    "codeOmitted": "(codice mostrato a schermo)",
+    "atLimit": "In pausa a un limite, con tutto ciò che ha trovato finora.",
+    "atLimitOwn": "In pausa per il budget o il tempo assegnato, con tutto ciò che ha trovato finora. Aumentali su Bragnan sul web, o chiedi cosa ha.",
+    "more": "Dagli di più",
+    "conclude": "Dammi quello che hai"
   },
   "cards": {
     "title": "Richieste",

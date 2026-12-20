@@ -490,6 +490,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/conclude", post(routes::runs::conclude))
+        .route(
+            "/runs/{id}/limits",
+            axum::routing::patch(routes::runs::set_limits),
+        )
         .route("/runs/{id}/steer", post(routes::runs::steer))
         .route("/tools", get(routes::agent::list_tools))
         .route(

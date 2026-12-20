@@ -19,6 +19,7 @@ import { useNotify } from "./panels/ui";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
+import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { AnswerCard } from "./answer/AnswerCard";
@@ -190,6 +191,8 @@ export function RunResult({
             <RunSteps stages={stages} onOpen={() => showDetails(true)} />
           </div>
         )}
+        <AtLimit runId={runId} view={view} />
+        <Reports view={view} />
         {answered && (
           <AnswerCard
             stages={stages}

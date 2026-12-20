@@ -58,7 +58,11 @@
     "transcribing": "Sesiniz metne dönüştürülüyor…",
     "dictate": "Dikte etmek için klavyenizin mikrofonunu kullanın.",
     "micDenied": "Asistanınızla konuşmak için mikrofona izin verin.",
-    "codeOmitted": "(ekranda gösterilen kod)"
+    "codeOmitted": "(ekranda gösterilen kod)",
+    "atLimit": "Bir sınıra ulaşıldı, şu ana kadar bulduklarıyla duraklatıldı.",
+    "atLimitOwn": "Bütçe veya verilen süre sınırına ulaşıldı, şu ana kadar bulduklarıyla duraklatıldı. Web'de Bragnan'da bunları artırın veya sahip olduklarını isteyin.",
+    "more": "Daha fazla verin",
+    "conclude": "Sahip olduklarınızı bana verin"
   },
   "cards": {
     "title": "İstekler",

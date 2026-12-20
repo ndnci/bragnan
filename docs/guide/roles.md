@@ -21,7 +21,7 @@ These roles never change, so what you read here stays true on every instance. To
 In **Administration → Roles**, press **Duplicate** on the closest role, or **New role**. Then choose:
 
 - **what it allows**, one switch at a time. One group is about using Bragnan (asking, adding and changing
-  things, automations, code, the internet for code, the workshop, the browser, images and sounds, connected
+  things, automations, deep research, code, the internet for code, the workshop, the browser, images and sounds, connected
   accounts, their own models, publishing, API tokens, share links, cards, payments). The other runs the
   instance, one switch for each part of Administration: people, roles, the audit log, models, spending, what
   Bragnan may do, apps, connected services, the server;

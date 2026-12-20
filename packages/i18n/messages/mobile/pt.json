@@ -58,7 +58,11 @@
     "transcribing": "A transformar a sua voz em texto…",
     "dictate": "Use o microfone do seu teclado para ditar.",
     "micDenied": "Permita o acesso ao microfone para falar com o seu assistente.",
-    "codeOmitted": "(código mostrado no ecrã)"
+    "codeOmitted": "(código mostrado no ecrã)",
+    "atLimit": "Pausado num limite, com tudo o que encontrou até agora.",
+    "atLimitOwn": "Pausado no orçamento ou no tempo que lhe foi dado, com tudo o que encontrou até agora. Aumente-os no Bragnan na web, ou peça o que tem.",
+    "more": "Dê-lhe mais",
+    "conclude": "Dê-me o que tem"
   },
   "cards": {
     "title": "Solicitações",

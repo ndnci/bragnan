@@ -152,8 +152,13 @@ async fn every_tool_that_acts_needs_a_capability() {
 }
 
 /// Their own settings (those of the instance are checked one by one), asking for a feature, and the
-/// steps of the request itself.
-const NEEDS_NOTHING: &[&str] = &["change_setting", "request_feature", "update_plan"];
+/// steps and progress of the request itself.
+const NEEDS_NOTHING: &[&str] = &[
+    "change_setting",
+    "request_feature",
+    "share_progress",
+    "update_plan",
+];
 
 /// Every tool that asks each time says what it puts at stake (ADR-0097), or is listed as one a free
 /// assistant uses by itself. A new one counts as deleting for good until somebody decides.

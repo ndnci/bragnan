@@ -3,8 +3,8 @@
 //! [`handle`] takes one thing a person did in a chat: a link code, `/stop`, a message (which
 //! starts a run like one typed in the app, with the same permissions) or an approval button.
 //! [`relay`] runs every few seconds in the worker: it sends the answer of finished runs back to
-//! their chat, and the approval requests of waiting runs, with Allow / Deny buttons when the
-//! person allowed approvals from that chat.
+//! their chat, what long ones found on the way, and the approval requests of waiting runs, with
+//! Allow / Deny buttons when the person allowed approvals from that chat.
 //!
 //! Every update is handled once (`chat_updates`). An unlinked chat only ever gets instructions.
 
@@ -310,6 +310,7 @@ async fn answer_approval(
 }
 
 type Finished = (Uuid, Uuid, String, Option<String>, Option<String>, String);
+type Report = (Uuid, Uuid, String);
 type Waiting = (Uuid, Uuid, String);
 
 /// Sends answers of finished runs and approval requests of waiting ones (system path).
@@ -362,6 +363,41 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
             Ok(_) => sent += 1,
             Err(e) => {
                 tracing::info!(channel = link.channel.as_str(), error = %e.message, "chat answer not sent")
+            }
+        }
+    }
+
+    // What long requests found on the way (ADR-0098), in the chat they came from.
+    let reports: Vec<Report> = sqlx::query_as(
+        "SELECT p.id, c.link_id, p.content
+         FROM run_reports p JOIN chat_runs c ON c.run_id = p.run_id
+         WHERE p.sent_at IS NULL AND c.replied_at IS NULL AND p.created_at > now() - interval '1 day'
+         ORDER BY p.created_at LIMIT 50",
+    )
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    for (report_id, link_id, content) in reports {
+        // Marked first: a report is never sent twice, even if sending fails.
+        let claimed = sqlx::query("UPDATE run_reports SET sent_at = now() WHERE id = $1 AND sent_at IS NULL")
+            .bind(report_id)
+            .execute(db.system())
+            .await
+            .map_err(db_err)?
+            .rows_affected();
+        let Some(link) = links::by_id(db, link_id).await? else {
+            continue;
+        };
+        if claimed == 0 {
+            continue;
+        }
+        match clients
+            .send(&link, &Outgoing::markdown(format!("⏳ {content}")))
+            .await
+        {
+            Ok(_) => sent += 1,
+            Err(e) => {
+                tracing::info!(channel = link.channel.as_str(), error = %e.message, "progress report not sent")
             }
         }
     }

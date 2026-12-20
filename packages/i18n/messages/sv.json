@@ -186,13 +186,18 @@
       "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen.",
       "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
     },
-    "more": "Nytt ämne, modell…",
+    "more": "Nytt ämne, modell, djup forskning, budget…",
     "model": "Välj en modell",
     "modelOffInstance": "En administratör har stängt av möjligheten att välja modell.",
     "modelOffHere": "Ägarna av denna plats har stängt av möjligheten att välja modell för arbete här.",
     "modelLoading": "Laddar modellerna du kan välja…",
     "connect": "Anslut en modell",
-    "roleOff": "Din roll tillåter dig inte att be Bragnan om arbete. Fråga någon som hanterar personer på denna instans."
+    "roleOff": "Din roll tillåter dig inte att be Bragnan om arbete. Fråga någon som hanterar personer på denna instans.",
+    "research": "Djup forskning",
+    "researchHint": "Mycket mer utrymme: fler steg, fler källor, hjälpare sida vid sida.",
+    "researchOff": "Din roll inkluderar inte djup forskning.",
+    "budget": "Budget för denna förfrågan…",
+    "budgetTitle": "Budget för denna förfrågan"
   },
   "panel": {
     "unavailableTitle": "Inte tillgänglig i denna version än",
@@ -1566,7 +1571,8 @@
       "answering": "Jag skriver svaret.",
       "done": "{count, plural, one {Klar på en åtgärd.} other {Klar på # åtgärder.}}",
       "more": "{count, plural, one {En annan fråga följer denna.} other {# andra frågor följer denna.}}",
-      "all": "Se allt"
+      "all": "Se allt",
+      "concluding": "Jag skriver vad jag hittade."
     },
     "details": {
       "title": "Denna begäran"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Jag stannade vid gränsen för åtgärder i en förfrågan.",
       "budget_exceeded": "Jag stannade vid gränsen för tokens i en förfrågan.",
       "loop_detected": "Jag gick runt i cirklar, så jag stannade.",
-      "no_progress": "Flera åtgärder i rad misslyckades, så jag stannade."
+      "no_progress": "Flera åtgärder i rad misslyckades, så jag stannade.",
+      "time_limit": "Jag stannade vid den tid som denna förfrågan gavs.",
+      "request_budget": "Jag stannade vid budgeten som denna förfrågan gavs."
     },
     "goOn": "Fortsätt",
-    "goOnLabel": "Sätt att fortsätta"
+    "goOnLabel": "Sätt att fortsätta",
+    "atLimit": {
+      "paused": "Jag pausade vid en gräns, med allt jag hittat hittills.",
+      "label": "En gräns nåddes",
+      "why": {
+        "max_steps": "Jag pausade vid gränsen för steg i en förfrågan, med allt jag hittat hittills.",
+        "max_tool_calls": "Jag pausade vid gränsen för åtgärder i en förfrågan, med allt jag hittat hittills.",
+        "budget_exceeded": "Jag pausade vid gränsen för tokens i en förfrågan, med allt jag hittat hittills.",
+        "time_limit": "Jag pausade vid den tid som denna förfrågan får arbeta, med allt jag hittat hittills.",
+        "request_budget": "Jag pausade vid budgeten för denna förfrågan, med allt jag hittat hittills."
+      },
+      "more": "Ge den mer",
+      "change": "Ändra budgeten eller tiden",
+      "conclude": "Ge mig vad du har",
+      "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
+    },
+    "reports": {
+      "title": "Vad den delade på vägen"
+    },
+    "limits": {
+      "title": "Gränser för denna förfrågan",
+      "spent": "Använde {spent}",
+      "spentOf": "Använde {spent} av {budget}",
+      "spentUnknown": "Vad den använde är inte känt än.",
+      "worked": "Arbetade {worked}",
+      "workedOf": "Arbetade {worked} av {limit}",
+      "research": {
+        "person": "Djup forskning, som du bad om",
+        "agent": "Djup forskning, påslagen av Bragnan: {reason}",
+        "never": "Djup forskning avstängd av dig: Bragnan slår inte på den igen",
+        "none": "En vanlig förfrågan"
+      },
+      "rounds": "{count, plural, one {Fick mer en gång} other {Fick mer # gånger}}",
+      "change": "Ändra budgeten eller tiden",
+      "researchOn": "Slå på djup forskning",
+      "researchOff": "Stäng av djup forskning",
+      "over": "Denna förfrågan är över.",
+      "researchNotAllowed": "Din roll inkluderar inte djup forskning."
+    }
   },
   "cards": {
     "title": "Ärenden",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Installera programvara i verkstaden",
       "workshop_manage": "Hantera verkstaden",
       "workshop_run": "Arbeta i verkstaden",
-      "workshop_run_online": "Arbeta i verkstaden med internetåtkomst"
+      "workshop_run_online": "Arbeta i verkstaden med internetåtkomst",
+      "research_mode": "Djup forskning",
+      "share_progress": "Dela framsteg"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installerar programvara i din verkstad, där den stannar kvar.",
       "workshop_manage": "Visar vad som är installerat i din verkstad, avinstallerar, sparar den eller återställer den.",
       "workshop_run": "Kör kommandon i din verkstad, med den installerade programvaran, offline.",
-      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet."
+      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet.",
+      "research_mode": "Slår på eller stänger av djupforskning för förfrågan, med dess anledning.",
+      "share_progress": "Berättar hur en lång förfrågan går, medan den arbetar."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till 30 dagar. Du godkänner varje adress innan den skapas.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installerar verktyg och bibliotek från PyPI (Python), npm (Node.js) eller conda-forge (program som ffmpeg eller pandoc) i din verkstad, där de stannar kvar till nästa gång. Den frågar dig först, med exakta namn: vem som helst kan publicera ett paket på dessa platser. Ingenting installeras på själva servern, ingenting körs som dess administratör, och installationen når endast dessa platser. Verkstaden sparas innan, så att du kan gå tillbaka.",
       "workshop_manage": "Visar vad som är installerat i din verkstad och hur mycket utrymme det tar, avinstallerar programvara och sparar verkstaden (de tre senaste behålls) utan att fråga. Att återställa den som den var frågar dig först: det som gjorts där sedan dess går förlorat. Att tömma den frågar dig varje gång: allt i den raderas för gott, inklusive dess sparade kopior.",
       "workshop_run": "Kör kommandon i din verkstad: ett utrymme som består från en begäran till nästa, med den installerade programvaran. Den har ingen internetåtkomst, ingen åtkomst till dina filer förutom de som kopierats in, och ingen åtkomst till servern eller ditt valv. Ingenting fortsätter att köras när ett kommando avslutas. Den frågar dig inte först, eftersom inget den gör kan lämna verkstaden.",
-      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet, men endast de webbplatser som administratören tillåter: för att till exempel ladda ner ett projekt eller en fil. Den frågar dig först, eftersom det som finns i verkstaden då skulle kunna lämna den."
+      "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet, men endast de webbplatser som administratören tillåter: för att till exempel ladda ner ett projekt eller en fil. Den frågar dig först, eftersom det som finns i verkstaden då skulle kunna lämna den.",
+      "research_mode": "Ger den arbetande förfrågan gränserna för djupforskning, när den visar sig vara större än den såg ut, och säger varför: anledningen finns i förfrågans detaljer. Endast för en förfrågan du startade, om din roll inkluderar djupforskning och instansen låter Bragnan starta den. När du väl stänger av den kan Bragnan inte slå på den igen. Den påverkar inget annat.",
+      "share_progress": "Under djupforskning skickar den en kort anteckning om vad den hittat hittills: i appen och i chattappen som förfrågan kom från. Högst en per minut. Den påverkar inget annat."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Av: inget lärs in",
         "value_propose": "Föreslå: varje person godkänner vad som lärs in",
         "value_apply": "Applicera direkt: endast vad som kom från externt innehåll, och ändringar av en färdighet som personen skrev, föreslås"
+      },
+      "request_limits": {
+        "name": "Hur långt en förfrågan går",
+        "about": "Det mesta en vanlig förfrågan får göra: modellvarv, åtgärder, tokens och hjälpare. En förfrågan som någon väntar på i appen pausar vid en gräns med vad den hittade, och de kan ge den mer; en från en automation eller en chattapp avslutas med en sammanfattning.",
+        "turns": "Modellvarv",
+        "turnsHint": "Varje varv är ett svar från modellen, med de åtgärder den ber om.",
+        "actions": "Åtgärder",
+        "ktokens": "Tusentals tokens",
+        "ktokensHint": "Läses och skrivs av modellen, över hela begäran.",
+        "helpers": "Hjälpare",
+        "helpersHint": "Andra assistenter som den kan lämna över delar av arbetet till. 0: ingen."
+      },
+      "research": {
+        "name": "Djupforskning",
+        "about": "Gränserna för en begäran i djupforskning. En person slår på det i +-menyn i kompositören, eller Bragnan själv när en begäran visar sig vara större än den såg ut; roller bestämmer vem som får.",
+        "by_agent": "Startad av Bragnan",
+        "by_agent_on": "På: Bragnan kan slå på det själv, och säger varför",
+        "by_agent_off": "Av: endast människor slår på det",
+        "turns": "Modellomgångar",
+        "actions": "Åtgärder",
+        "ktokens": "Tusentals tokens",
+        "minutes": "Arbetsminuter",
+        "minutesHint": "Endast tiden den arbetar räknas, inte tiden den väntar på någon.",
+        "helpers": "Hjälpare",
+        "at_once": "Hjälpare samtidigt",
+        "at_onceHint": "Hur många hjälpare som arbetar sida vid sida. Fler går snabbare och använder mer av servern och leverantörens gränser."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automatiseringar",
         "help": "Skapa automatiseringar och låt arbete köras av sig själv."
       },
+      "deep_research": {
+        "name": "Djupforskning",
+        "help": "Be om djupforskning och låt Bragnan slå på det när en begäran behöver det: mycket längre arbete, fler källor, hjälpare sida vid sida."
+      },
       "code": {
         "name": "Köra kod",
         "help": "Låt Bragnan skriva program och köra dem i sandlådan, avskuren från internet."
@@ -8269,6 +8352,29 @@
         "help": "När en begäran har läst en webbsida, ett e-postmeddelande eller en fil från någon annan, frågar sändning, publicering och installation först: sådant innehåll kan försöka styra Bragnan.",
         "risk": "Utan detta kan en sida eller ett e-postmeddelande som styr Bragnan få den att skicka ut vad den vet, och ingen tillfrågas först."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget för denna begäran",
+    "help": "Vad denna begäran får spendera och hur länge den får arbeta. Den pausar vid endera gränsen med vad den hittat, och du kan ge den mer. Den går aldrig utöver gränserna för din roll och instansen.",
+    "amount": "Mest den får spendera",
+    "amountIn": "Mest den får spendera ({currency})",
+    "amountHelp": "Räknat med dess hjälpare. Lämna tomt för ingen egen budget.",
+    "noBudget": "Ingen egen budget",
+    "invalidAmount": "Ange ett belopp över noll, till exempel 2,50.",
+    "time": "Hur länge den får arbeta",
+    "timeHelp": "Endast tiden den arbetar räknas, inte tiden den väntar på dig.",
+    "noTime": "Så länge instansen tillåter",
+    "save": "Spara",
+    "chip": {
+      "research": "Djupforskning",
+      "researchAbout": "Denna begäran startar i djupforskning: den får arbeta mycket längre, med hjälpare sida vid sida.",
+      "researchRemove": "Utan djupforskning",
+      "amount": "Upp till {amount}",
+      "time": "I {time}",
+      "both": "Upp till {amount}, i {time}",
+      "budgetAbout": "Vad denna begäran får spendera och hur länge den får arbeta. Tryck för att ändra det.",
+      "budgetRemove": "Utan en egen budget"
     }
   }
 }

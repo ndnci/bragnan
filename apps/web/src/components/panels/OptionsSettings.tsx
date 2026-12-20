@@ -29,6 +29,7 @@ import {
   IconServer,
   IconTrash,
   IconVault,
+  IconTelescope,
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -71,6 +72,8 @@ const ICONS: Record<string, Icon> = {
   model_retries: IconRepeat,
   model_failover: IconArrowsExchange,
   learning: IconSchool,
+  request_limits: IconGauge,
+  research: IconTelescope,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
@@ -234,6 +237,19 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
         {isOn(s) ? t("on") : t("off")}
       </small>
     );
+  // Several values (the limits of a request): each one with its name.
+  if (s.fields.length > 1) {
+    const said = s.fields
+      .map((f) => {
+        const value = f.value ?? f.default ?? "";
+        const shown = f.kind === "choice" ? t(`units.${s.id}.${f.name}_${value}`) : value;
+        return t.has(`units.${s.id}.${f.name}`) && shown ? `${t(`units.${s.id}.${f.name}`)}: ${shown}` : null;
+      })
+      .filter(Boolean);
+    return said.length > 0 ? (
+      <small className="mt-1 block text-xs text-ink [overflow-wrap:anywhere]">{said.join(" · ")}</small>
+    ) : null;
+  }
   const field = s.fields[0];
   if (!field) return null;
   const value = field.value ?? "";

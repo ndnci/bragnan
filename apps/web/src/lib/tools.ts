@@ -10,6 +10,8 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "get_current_time",
     "update_plan",
     "delegate",
+    "research_mode",
+    "share_progress",
     "find_tools",
     "find_settings",
     "change_setting",

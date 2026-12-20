@@ -58,7 +58,11 @@
     "transcribing": "Muunnetaan ääntäsi tekstiksi…",
     "dictate": "Käytä näppäimistön mikrofonia saneluun.",
     "micDenied": "Salli mikrofoni puhuaksesi avustajallesi.",
-    "codeOmitted": "(koodi näytöllä)"
+    "codeOmitted": "(koodi näytöllä)",
+    "atLimit": "Keskeytetty rajan saavuttamisen vuoksi, kaikella mitä se on tähän mennessä löytänyt.",
+    "atLimitOwn": "Keskeytetty sille annetun budjetin tai ajan vuoksi, kaikella mitä se on tähän mennessä löytänyt. Nosta niitä Bragnanissa verkossa tai pyydä mitä sillä on.",
+    "more": "Anna sille lisää",
+    "conclude": "Anna minulle mitä sinulla on"
   },
   "cards": {
     "title": "Pyynnöt",

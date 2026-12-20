@@ -1,0 +1,62 @@
+# Deep research, and what a request may spend
+
+An ordinary question takes a few steps. Some work takes far more: reading thirty sources, comparing them,
+checking a figure again. Bragnan gives such a request more room, and lets you say how much it may spend.
+
+## Deep research
+
+Turn it on for one request in the composer: **+** → **Deep research**, then send. The assistant can also turn
+it on by itself when a request turns out bigger than it looked; it says why, and the reason is in the
+request's details.
+
+While it is on, the request:
+
+- may work much longer: more turns, more actions, more tokens and more helpers (the limits below);
+- sends its helpers side by side, a few at once, instead of one after the other;
+- tells you how it is going now and then, in the app and in the chat app the request came from;
+- takes notes of its older work when it grows long, so that the model keeps what it found and your
+  instructions stay word for word.
+
+You can turn it off in the request's details at any time. Once you have turned it off, the assistant cannot
+turn it back on for that request.
+
+Deep research needs the **Deep research** capability of your [role](roles.md). An administrator can also keep
+the assistant from turning it on by itself.
+
+## A budget and a time for one request
+
+**+** → **Budget of this request** sets how much the request may spend, in the currency of the instance, and,
+if you want, how long it may work. Only the time it works counts, not the time it waits for you. Both can be
+changed after sending, in the request's details. The details show what it has spent so far.
+
+The budget counts what the request and its helpers spent. It comes on top of the limits of your role and of
+the instance: it can lower what a request may spend, never raise it above them.
+
+## When a request reaches a limit
+
+A request you started in the app does not stop at a limit: it pauses, with everything it found, and tells
+you which limit it reached. A notification and the inbox say so too. You then choose:
+
+- **Give it more**: the limits of the instance once again, as much as it already had;
+- **Change the budget or the time**, when the limit was yours;
+- **Give me what you have**: it writes its conclusion from what it found, without starting anything new.
+
+A request started by an automation or from a chat app ends at a limit with a summary of what it did, as
+nobody is there to answer. The limits of your role and the budgets of the instance always end a request:
+nobody can raise them from the request.
+
+## The limits of the instance
+
+In **Administration → Options → Models**:
+
+| Setting | Ordinary request | Deep research |
+|---|---|---|
+| Model turns | 12 | 60 |
+| Actions | 40 | 300 |
+| Thousands of tokens | 400 | 4,000 |
+| Helpers | 3 | 20 |
+| Helpers at once | 3 | 4 |
+| Minutes of work | none | 120 |
+
+and whether the assistant may turn deep research on by itself (on by default). See
+[Settings](../operations/settings.md).

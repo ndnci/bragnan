@@ -6,11 +6,16 @@
 //!    (`run_turns`), then run the requested tools — each one validated against its schema and
 //!    checked by the policy engine, with a timeout — and persist their results. Stop when the
 //!    model answers without calling tools.
-//! 3. Stop rules: model-turn and tool-call limits, a per-run token budget, the same action again
-//!    and again (loop) and consecutive failures (no progress). The last two first give the run one
-//!    fresh start. When a rule stops the loop, the model is asked once, without its tools, to tell
-//!    the user honestly what was done and what remains, and what it needs to go on (ADR-0085).
-//! 4. A model call that fails before saying anything is made again when the failure is a passing
+//! 3. Stop rules: model-turn and tool-call limits, a token budget, a time limit and the budget the
+//!    person gave the request (ADR-0098), the same action again and again (loop) and consecutive
+//!    failures (no progress). The last two first give the run one fresh start. A request the person
+//!    asked in the app waits for them at a limit, with all it did; anything else is asked once,
+//!    without its tools, to tell the user honestly what was done and what remains, and what it
+//!    needs to go on (ADR-0085).
+//! 4. Long requests: consecutive delegations of one turn work side by side; once the work sent to
+//!    the model grows long, its older part is replaced by notes the model writes (the transcript
+//!    itself stays whole). Deep research gives larger limits and its own instructions.
+//! 5. A model call that fails before saying anything is made again when the failure is a passing
 //!    one, then made to the next model ([`crate::reliability`]).
 //!
 //! Checkpoints: the transcript and every tool result are persisted before moving on. A redelivered
@@ -29,7 +34,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
-use bragnan_core::config::Mode;
+use bragnan_core::config::{Mode, RunLimits};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_providers::{
@@ -61,6 +66,7 @@ use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
+use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
 use crate::tools::{Effect, Registry, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
@@ -74,19 +80,20 @@ const MAX_REPLY_CHARS: usize = 100_000;
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
 const CONTROL_CHECK: Duration = Duration::from_secs(1);
 
-/// Stop rules.
-pub const MAX_MODEL_TURNS: usize = 12;
-pub const MAX_TOOL_CALLS: usize = 40;
+/// Stop rules. Turns, actions, tokens, helpers and time are settings of the instance
+/// ([`bragnan_core::config::RequestLimits`]).
 pub const MAX_CONSECUTIVE_FAILURES: usize = 3;
 /// Model turns more, after the fresh start of a run that went round in circles (ADR-0085).
 pub const FRESH_TURNS: usize = 6;
-/// Tokens (in + out, helpers included) one run may use before it is stopped.
-pub const MAX_RUN_TOKENS: u64 = 400_000;
 /// Characters of one tool result given back to the model.
 pub const MAX_TOOL_OUTPUT_CHARS: usize = 16_000;
-/// Helper agents: per run, and how deep (a helper cannot delegate further).
-pub const MAX_DELEGATIONS: usize = 3;
+/// How deep helpers go (a helper cannot delegate further).
 pub const MAX_DEPTH: i16 = 1;
+/// Beyond this many characters of work sent to the model, its older part is replaced by notes,
+/// keeping about the last [`KEPT_WORK`] characters as they are.
+const NOTES_FROM: usize = 200_000;
+const KEPT_WORK: usize = 60_000;
+const MAX_NOTES: usize = 60_000;
 
 pub struct RunExecutor {
     pub envelope: Envelope,
@@ -144,8 +151,14 @@ impl Handler for RunExecutor {
                 }
                 _ => tools,
             };
-            // What the person's role does not allow is never offered (ADR-0096).
+            // What the person's role does not allow is never offered (ADR-0096), nor turning deep
+            // research on when the instance leaves that to people (ADR-0098).
             let tools = tools.for_role(role);
+            let tools = if reliability.limits.research_by_agent {
+                tools
+            } else {
+                tools.without(&[crate::tools::research::RESEARCH_MODE])
+            };
             let last_attempt = job.attempts >= job.max_attempts;
             match execute_with_files(
                 ctx.db(),
@@ -797,6 +810,7 @@ pub async fn execute_with_files(
     let Some(run) = runs::begin(db, scope, job.run_id).await.map_err(retry)? else {
         return Ok(()); // cancelled, paused or already finished
     };
+    let clock = Clock::from(&run);
     steps::close_interrupted(db, scope, run.id).await.map_err(retry)?;
 
     let halted = {
@@ -948,6 +962,7 @@ pub async fn execute_with_files(
         offered.contains(crate::tools::app_catalog::SEARCH),
         &every_tool.off_features(on),
     );
+    let waits = runs::waits_for_person(db, scope, run.id).await.map_err(retry)?;
     let mut agent = AgentLoop {
         db,
         envelope: env,
@@ -961,18 +976,29 @@ pub async fn execute_with_files(
         reuse_history: repeats(&ctx.history, ctx.whole, &offered),
         offered,
         system: prompt.stable,
+        base_context: prompt.context.clone(),
         context: prompt.context,
         history: ctx.history,
+        notes: None,
         embedder,
         cancel,
         control_run: run.id,
         can_ask: true,
+        waits,
+        holds: true,
+        research: run.researching(),
+        clock,
         publish_deltas: true,
-        max_turns: MAX_MODEL_TURNS,
+        max_turns: None,
         reliability,
     };
     let answering = async {
-        match agent.run(&run).await? {
+        let end = agent.run(&run).await;
+        // What it worked is kept, whatever happens next.
+        runs::set_worked(db, scope, run.id, clock.worked_ms())
+            .await
+            .map_err(retry)?;
+        match end? {
             LoopEnd::Answered(text) => {
                 runs::add_agent_message(db, scope, &run, &text)
                     .await
@@ -991,7 +1017,7 @@ pub async fn execute_with_files(
                     .await
                     .map_err(retry)
             }
-            LoopEnd::Parked => Ok(()),
+            LoopEnd::Parked | LoopEnd::Held(_) => Ok(()),
             LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
         }
     };
@@ -1091,14 +1117,20 @@ pub async fn read(
         offered: reading.tools.defs().map(|d| d.name.to_owned()).collect(),
         reuse_history: false,
         system: reading.system,
+        base_context: reading.context.clone(),
         context: reading.context,
         history: vec![ChatMessage::text(Role::User, reading.input)],
+        notes: None,
         embedder: embedders.for_search(db, scope).await,
         cancel,
         control_run: run.id,
         can_ask: false,
+        waits: false,
+        holds: false,
+        research: false,
+        clock: Clock::from(run),
         publish_deltas: false,
-        max_turns: reading.max_turns,
+        max_turns: Some(reading.max_turns),
         reliability,
     };
     match agent.run(run).await? {
@@ -1131,7 +1163,7 @@ pub async fn read(
                 .map_err(retry)?;
             Ok(ReadEnd::Cancelled)
         }
-        LoopEnd::Parked => {
+        LoopEnd::Parked | LoopEnd::Held(_) => {
             let message = "The reading could not go on without the person.";
             fail(db, scope, run.id, "parked", message).await?;
             Ok(failed("parked", message))
@@ -1148,6 +1180,9 @@ enum LoopEnd {
     Cancelled(String),
     /// Paused or waiting for the user: the job ends, the run continues later.
     Parked,
+    /// A helper stops where it is, to be taken up with its request: the request reached a limit
+    /// (the rule), or the person paused it (`None`).
+    Held(Option<StopRule>),
     Failed {
         code: String,
         message: String,
@@ -1159,7 +1194,14 @@ enum LoopEnd {
 enum StopRule {
     MaxTurns,
     MaxToolCalls,
+    /// Tokens.
     Budget,
+    /// The time the request may work.
+    Time,
+    /// The budget the person gave the request.
+    OwnBudget,
+    /// The person asked for what it found so far.
+    Asked,
     Loop,
     NoProgress,
 }
@@ -1170,6 +1212,9 @@ impl StopRule {
             StopRule::MaxTurns => "max_steps",
             StopRule::MaxToolCalls => "max_tool_calls",
             StopRule::Budget => "budget_exceeded",
+            StopRule::Time => "time_limit",
+            StopRule::OwnBudget => "request_budget",
+            StopRule::Asked => "concluded",
             StopRule::Loop => "loop_detected",
             StopRule::NoProgress => "no_progress",
         }
@@ -1180,9 +1225,38 @@ impl StopRule {
             StopRule::MaxTurns => "the maximum number of steps for one request was reached",
             StopRule::MaxToolCalls => "the maximum number of actions for one request was reached",
             StopRule::Budget => "the token budget for one request was used up",
+            StopRule::Time => "the time given to this request was used up",
+            StopRule::OwnBudget => "the budget the user gave this request was used up",
+            StopRule::Asked => "the user asked for what you found so far",
             StopRule::Loop => "the same action was being repeated without progress",
             StopRule::NoProgress => "several actions failed in a row",
         }
+    }
+
+    /// Shared by the request and its helpers: a helper that reaches it stops the request.
+    fn shared(self) -> bool {
+        matches!(self, StopRule::Budget | StopRule::Time | StopRule::OwnBudget)
+    }
+}
+
+/// How long the request worked: what was saved before this job, and since it started.
+#[derive(Debug, Clone, Copy)]
+struct Clock {
+    started: Instant,
+    before_ms: i64,
+}
+
+impl Clock {
+    fn from(run: &Run) -> Self {
+        Self {
+            started: Instant::now(),
+            before_ms: run.worked_ms,
+        }
+    }
+
+    fn worked_ms(&self) -> i64 {
+        self.before_ms
+            .saturating_add(i64::try_from(self.started.elapsed().as_millis()).unwrap_or(i64::MAX))
     }
 }
 
@@ -1203,11 +1277,16 @@ enum CallsOutcome {
     /// Results to give back to the model, and the stop rule that fired, if any.
     Results(ChatMessage, Option<StopRule>),
     Parked,
+    /// The request stops where it is: at a limit (the rule) or paused by the person (`None`). The
+    /// calls without a result are made when it goes on.
+    Held(Option<StopRule>),
 }
 
 enum CallResult {
     Done(ToolResultRecord),
     Parked,
+    /// A helper stopped where it is ([`LoopEnd::Held`]).
+    Held(Option<StopRule>),
 }
 
 struct AgentLoop<'a> {
@@ -1232,9 +1311,13 @@ struct AgentLoop<'a> {
     offered: BTreeSet<String>,
     /// Stable system instructions (cacheable).
     system: String,
-    /// Per-call instructions, after the history (date, retrieved memory).
+    /// Per-call instructions, after the history (date, retrieved memory), and those of deep
+    /// research when it is on.
+    base_context: String,
     context: String,
     history: Vec<ChatMessage>,
+    /// What stands for the older part of a long run's transcript in what the model is sent.
+    notes: Option<turns::Notes>,
     /// See [`repeats`].
     reuse_history: bool,
     /// For memory tools (search vectors); `None`: words only.
@@ -1244,9 +1327,16 @@ struct AgentLoop<'a> {
     control_run: uuid::Uuid,
     /// Helpers cannot park for approval: "ask" becomes a refusal they report.
     can_ask: bool,
+    /// Someone is there to raise a limit: the request waits for them instead of ending (ADR-0098).
+    waits: bool,
+    /// A helper stops where it is when its request is paused, to be taken up with it.
+    holds: bool,
+    /// Deep research is on, as read at the last checkpoint.
+    research: bool,
+    clock: Clock,
     publish_deltas: bool,
-    /// Model turns before the step limit stops the loop.
-    max_turns: usize,
+    /// Model turns before the step limit stops the loop; `None`: the request's limits.
+    max_turns: Option<usize>,
     reliability: Reliability,
 }
 
@@ -1370,7 +1460,9 @@ fn flatten(messages: Vec<ChatMessage>) -> Vec<ChatMessage> {
 }
 
 impl AgentLoop<'_> {
-    /// The tools offered now: those chosen for the run plus those `find_tools` found since.
+    /// The tools offered now: those chosen for the run plus those `find_tools` found since; to the
+    /// request itself (not its helpers), turning deep research on or off, and sharing its progress
+    /// while it is on.
     fn offered_now(&self, transcript: &[ChatMessage]) -> BTreeSet<String> {
         let mut offered = self.offered.clone();
         offered.extend(
@@ -1378,7 +1470,37 @@ impl AgentLoop<'_> {
                 .into_iter()
                 .filter(|n| self.registry.get(n).is_some()),
         );
+        if self.can_ask && !offered.is_empty() {
+            let mut own = vec![RESEARCH_MODE];
+            if self.research {
+                own.push(SHARE_PROGRESS);
+            }
+            offered.extend(
+                own.into_iter()
+                    .filter(|n| self.registry.get(n).is_some())
+                    .map(str::to_owned),
+            );
+        }
         offered
+    }
+
+    /// What the request may use now, as read at a checkpoint.
+    fn limits(&self, controls: &runs::Controls) -> RunLimits {
+        controls.limits(&self.reliability.limits)
+    }
+
+    /// The instructions of this call: the run's, and those of deep research while it is on.
+    fn follow_research(&mut self, controls: &runs::Controls, limits: &RunLimits, turns_done: usize) {
+        self.research = controls.research;
+        self.context = if self.research {
+            format!(
+                "{}{}",
+                self.base_context,
+                research_brief(self.can_ask, limits, turns_done, self.clock.worked_ms())
+            )
+        } else {
+            self.base_context.clone()
+        };
     }
 
     /// Takes in the tools of a feature turned on for this run (ADR-0091).
@@ -1474,12 +1596,74 @@ impl AgentLoop<'_> {
         Ok(total.max(0) as u64)
     }
 
+    /// What the model is sent: the conversation, then the run's work, its older part replaced by
+    /// the notes taken of it.
     fn full_messages(&self, transcript: Vec<ChatMessage>) -> Vec<ChatMessage> {
         let mut messages = self.history.clone();
-        for m in reliability::condensed(transcript) {
+        let rest = match &self.notes {
+            Some(n) if n.upto <= transcript.len() => {
+                push_merged(&mut messages, notes_message(n, &transcript[..n.upto]));
+                transcript[n.upto..].to_vec()
+            }
+            _ => transcript,
+        };
+        for m in reliability::condensed(rest) {
             push_merged(&mut messages, m);
         }
         messages
+    }
+
+    /// Once the work sent to the model grows long, the model writes notes of its older part, which
+    /// stand for it from then on. `Some(end)`: the request ends meanwhile.
+    async fn take_notes(
+        &mut self,
+        run: &Run,
+        transcript: &[ChatMessage],
+    ) -> Result<Option<LoopEnd>, JobError> {
+        let from = self.notes.as_ref().map_or(0, |n| n.upto.min(transcript.len()));
+        let held = self.notes.as_ref().map_or(0, |n| n.text.len());
+        let size = held + transcript[from..].iter().map(message_chars).sum::<usize>();
+        if size <= NOTES_FROM {
+            return Ok(None);
+        }
+        let Some(cut) = notes_cut(transcript, from) else {
+            return Ok(None);
+        };
+        let mut messages = self.history.clone();
+        if let Some(n) = &self.notes {
+            push_merged(&mut messages, notes_message(n, &transcript[..from]));
+        }
+        for m in transcript[from..cut].iter().cloned() {
+            push_merged(&mut messages, m);
+        }
+        push_merged(&mut messages, ChatMessage::text(Role::User, TAKE_NOTES));
+        let publish = std::mem::replace(&mut self.publish_deltas, false);
+        let taken = self
+            .call_model(
+                run,
+                flatten(messages),
+                Vec::new(),
+                "Taking notes of what was found",
+            )
+            .await;
+        self.publish_deltas = publish;
+        match taken? {
+            Ok(turn) if turn.cancelled => Ok(Some(LoopEnd::Cancelled(String::new()))),
+            Ok(turn) if !turn.text.trim().is_empty() => {
+                let notes = turns::Notes {
+                    upto: cut,
+                    text: turn.text.trim().chars().take(MAX_NOTES).collect(),
+                };
+                turns::save_notes(self.db, self.scope, run.id, &notes)
+                    .await
+                    .map_err(retry)?;
+                self.notes = Some(notes);
+                Ok(None)
+            }
+            // Without notes, it goes on with the whole of its work.
+            Ok(_) | Err(LoopEnd::Failed { .. }) => Ok(None),
+            Err(end) => Ok(Some(end)),
+        }
     }
 
     /// The one fresh start of a run that went round in circles (ADR-0085): it is told so, what
@@ -1524,6 +1708,7 @@ impl AgentLoop<'_> {
         {
             self.active.store(perf, Ordering::Relaxed);
         }
+        self.notes = turns::notes(self.db, self.scope, run.id).await.map_err(retry)?;
         loop {
             let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
             // Resumed after the run escalated: the light model never persists an acting turn,
@@ -1555,12 +1740,14 @@ impl AgentLoop<'_> {
                             {
                                 self.start_afresh(run, rule).await?;
                             }
-                            Some(rule) => return self.stop(run, rule).await,
+                            Some(rule) => return self.limit(run, rule).await,
                             None => {}
                         }
                         continue;
                     }
                     CallsOutcome::Parked => return Ok(LoopEnd::Parked),
+                    CallsOutcome::Held(None) => return self.pause_here(run).await,
+                    CallsOutcome::Held(Some(rule)) => return self.wait_at_limit(run, rule).await,
                 }
             }
 
@@ -1570,24 +1757,41 @@ impl AgentLoop<'_> {
             if controls.cancel {
                 return Ok(LoopEnd::Cancelled(String::new()));
             }
-            if controls.pause && self.can_ask {
-                runs::park(self.db, self.scope, run.id, RunStatus::Paused, json!({}))
+            if controls.pause && (self.can_ask || self.holds) {
+                return self.pause_here(run).await;
+            }
+            if run.id == self.control_run {
+                runs::set_worked(self.db, self.scope, run.id, self.clock.worked_ms())
                     .await
                     .map_err(retry)?;
-                return Ok(LoopEnd::Parked);
+            }
+            if controls.conclude {
+                return self.stop(run, StopRule::Asked).await;
             }
 
+            let limits = self.limits(&controls);
             let turns_done = transcript.iter().filter(|m| m.role == Role::Assistant).count();
             let fresh = if reliability::restarted(&transcript) {
                 FRESH_TURNS
             } else {
                 0
             };
-            if turns_done >= self.max_turns + fresh {
-                return self.stop(run, StopRule::MaxTurns).await;
+            let max_turns = self.max_turns.unwrap_or(limits.turns as usize);
+            if turns_done >= max_turns + fresh {
+                return self.limit(run, StopRule::MaxTurns).await;
             }
-            if self.run_tokens().await? >= MAX_RUN_TOKENS {
-                return self.stop(run, StopRule::Budget).await;
+            if self.run_tokens().await? >= limits.tokens {
+                return self.limit(run, StopRule::Budget).await;
+            }
+            if limits
+                .minutes
+                .is_some_and(|m| self.clock.worked_ms() >= i64::from(m) * 60_000)
+            {
+                return self.limit(run, StopRule::Time).await;
+            }
+            self.follow_research(&controls, &limits, turns_done);
+            if let Some(end) = self.take_notes(run, &transcript).await? {
+                return Ok(end);
             }
 
             let transcript_ids: BTreeSet<String> = transcript
@@ -1837,6 +2041,52 @@ impl AgentLoop<'_> {
         Ok((micros, (estimate.tokens_in + estimate.tokens_out) as i64))
     }
 
+    /// A budget refused the next call. The budget the person gave the request waits for them;
+    /// any other stops it before going over.
+    async fn refused(&self, run: &Run, hit: &usage::BudgetHit) -> Result<LoopEnd, JobError> {
+        if hit.scope == "run" && self.waits {
+            return self.wait_at_limit(run, StopRule::OwnBudget).await;
+        }
+        self.budget_stop(run, hit).await
+    }
+
+    /// A limit is reached. A request someone can raise it for waits for them, and so does one
+    /// whose helper reached a limit they share; anything else ends with what it has.
+    async fn limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        let a_limit = matches!(rule, StopRule::MaxTurns | StopRule::MaxToolCalls) || rule.shared();
+        if self.waits && a_limit && (run.id == self.control_run || rule.shared()) {
+            return self.wait_at_limit(run, rule).await;
+        }
+        self.stop(run, rule).await
+    }
+
+    /// The request waits for the person at `rule`, with all it did; a helper stops where it is
+    /// and its request waits.
+    async fn wait_at_limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if run.id != self.control_run {
+            return Ok(LoopEnd::Held(Some(rule)));
+        }
+        runs::set_worked(self.db, self.scope, run.id, self.clock.worked_ms())
+            .await
+            .map_err(retry)?;
+        runs::park_at_limit(self.db, self.scope, run.id, rule.code())
+            .await
+            .map_err(retry)?;
+        tracing::info!(run_id = %run.id, rule = rule.code(), "request waits at a limit");
+        Ok(LoopEnd::Parked)
+    }
+
+    /// The person paused the request: it stops here; a helper stops where it is.
+    async fn pause_here(&self, run: &Run) -> Result<LoopEnd, JobError> {
+        if run.id != self.control_run {
+            return Ok(LoopEnd::Held(None));
+        }
+        runs::park(self.db, self.scope, run.id, RunStatus::Paused, json!({}))
+            .await
+            .map_err(retry)?;
+        Ok(LoopEnd::Parked)
+    }
+
     /// A budget refused the next call: stop before going over, and say so.
     async fn budget_stop(&self, run: &Run, hit: &usage::BudgetHit) -> Result<LoopEnd, JobError> {
         runs::set_stop_reason(self.db, self.scope, run.id, "spending_limit")
@@ -1959,7 +2209,7 @@ impl AgentLoop<'_> {
                 .map_err(retry)?
             {
                 Hold::Granted(id) => id,
-                Hold::Refused(hit) => return Ok(Err(self.budget_stop(run, &hit).await?)),
+                Hold::Refused(hit) => return Ok(Err(self.refused(run, &hit).await?)),
             };
             // The same call made again is the same step.
             let step = match again.step.take() {
@@ -2186,102 +2436,173 @@ impl AgentLoop<'_> {
         }
     }
 
-    /// Runs (or replays) the tool calls of the last model turn.
+    /// Runs (or replays) the tool calls of the last model turn, in order; delegations that follow
+    /// one another work side by side, their results kept in the order of the calls.
     async fn process_calls(
         &self,
         run: &Run,
         transcript: &[ChatMessage],
         calls: Vec<Part>,
     ) -> Result<CallsOutcome, JobError> {
+        let controls = runs::controls(self.db, self.scope, self.control_run)
+            .await
+            .map_err(retry)?;
+        let limits = self.limits(&controls);
         let all = reliability::actions(transcript, |name| self.only_reads(name));
-        let delegations = all.iter().filter(|a| a.tool == DELEGATE).count();
+        let mut delegations = all
+            .iter()
+            .filter(|a| a.tool == DELEGATE && a.result.is_some())
+            .count();
         let total_calls = all.len();
         // What was done before this turn, then each action of this turn as it is done.
         let mut done: Vec<reliability::Action> = all.into_iter().filter(|a| a.result.is_some()).collect();
         let offered = self.offered_now(transcript);
 
+        let mut stop = None;
+        if controls.conclude {
+            stop = Some(StopRule::Asked);
+        } else if total_calls > limits.actions as usize {
+            // The request waits with its calls, which are made if the person gives it more.
+            if self.waits && run.id == self.control_run {
+                return Ok(CallsOutcome::Held(Some(StopRule::MaxToolCalls)));
+            }
+            stop = Some(StopRule::MaxToolCalls);
+        }
+        let calls: Vec<(String, String, Value)> = calls
+            .into_iter()
+            .filter_map(|c| match c {
+                Part::ToolCall {
+                    id, name, arguments, ..
+                } => Some((id, name, arguments)),
+                _ => None,
+            })
+            .collect();
         let mut results = Vec::new();
         let mut failures_in_a_row = reliability::failures_in_a_row(transcript);
-        let mut stop = (total_calls > MAX_TOOL_CALLS).then_some(StopRule::MaxToolCalls);
-        for call in calls {
-            let Part::ToolCall {
-                id, name, arguments, ..
-            } = call
-            else {
-                continue;
-            };
-            let mut action = reliability::Action {
-                tool: name.clone(),
-                arguments: arguments.clone(),
-                reads: self.only_reads(&name),
-                result: None,
-            };
-            let verdict = reliability::judge(&done, &action);
-            let refused = if stop.is_some() {
-                Some(error_record(
-                    "Not run: the request was stopped before this action.",
-                ))
-            } else if verdict == Verdict::Circles {
-                stop = Some(StopRule::Loop);
-                Some(error_record(
-                    "Not run: this exact action was already repeated several times.",
-                ))
-            } else if let Verdict::Known(content) = &verdict {
-                Some(ToolResultRecord {
-                    content: reliability::given_back(content),
-                    is_error: false,
-                    subject: None,
-                })
-            } else if name == DELEGATE && delegations > MAX_DELEGATIONS {
-                Some(error_record(format!(
-                    "Not run: at most {MAX_DELEGATIONS} sub-tasks can be delegated per request."
-                )))
+        let slots = tokio::sync::Semaphore::new(limits.helpers_at_once.max(1) as usize);
+        let mut at = 0;
+        while at < calls.len() {
+            let group = if calls[at].1 == DELEGATE {
+                calls[at..].iter().take_while(|c| c.1 == DELEGATE).count()
             } else {
-                None
+                1
             };
-            let record = match refused {
-                Some(r) => {
-                    self.record_unrun(run, &id, &name, &r).await?;
-                    r
-                }
-                None => match self.run_call(run, &offered, &id, &name, arguments).await? {
+            // Decided in order, each one seeing those before it.
+            let mut seen = done.clone();
+            let mut planned = Vec::with_capacity(group);
+            for (id, name, arguments) in &calls[at..at + group] {
+                let action = reliability::Action {
+                    tool: name.clone(),
+                    arguments: arguments.clone(),
+                    reads: self.only_reads(name),
+                    result: None,
+                };
+                let verdict = reliability::judge(&seen, &action);
+                let refused = if stop.is_some() {
+                    Some(error_record(
+                        "Not run: the request was stopped before this action.",
+                    ))
+                } else if verdict == Verdict::Circles {
+                    stop = Some(StopRule::Loop);
+                    Some(error_record(
+                        "Not run: this exact action was already repeated several times.",
+                    ))
+                } else if let Verdict::Known(content) = &verdict {
+                    Some(ToolResultRecord {
+                        content: reliability::given_back(content),
+                        is_error: false,
+                        subject: None,
+                    })
+                } else if name == DELEGATE {
+                    delegations += 1;
+                    (delegations > limits.helpers as usize).then(|| {
+                        error_record(format!(
+                            "Not run: at most {} sub-tasks can be delegated in this request.",
+                            limits.helpers
+                        ))
+                    })
+                } else {
+                    None
+                };
+                seen.push(action.clone());
+                planned.push((id, name, arguments, action, verdict, refused));
+            }
+            let outcomes =
+                futures_util::future::join_all(planned.iter().map(|(id, name, arguments, _, _, refused)| {
+                    let slots = &slots;
+                    let offered = &offered;
+                    async move {
+                        match refused {
+                            Some(r) => {
+                                self.record_unrun(run, id, name, r).await?;
+                                Ok(CallResult::Done(r.clone()))
+                            }
+                            None => {
+                                let _slot = slots.acquire().await.ok();
+                                self.run_call(run, offered, id, name, (*arguments).clone()).await
+                            }
+                        }
+                    }
+                }))
+                .await;
+            let mut held = None;
+            let mut parked = false;
+            for ((id, name, _, mut action, verdict, _), outcome) in planned.into_iter().zip(outcomes) {
+                let record = match outcome? {
                     CallResult::Done(r) => r,
-                    CallResult::Parked => return Ok(CallsOutcome::Parked),
-                },
-            };
-            if record.is_error {
-                failures_in_a_row += 1;
-                if failures_in_a_row >= MAX_CONSECUTIVE_FAILURES && stop.is_none() {
-                    stop = Some(StopRule::NoProgress);
+                    CallResult::Parked => {
+                        parked = true;
+                        continue;
+                    }
+                    CallResult::Held(rule) => {
+                        // A limit says more than a pause: the person has something to decide.
+                        if held.is_none() || rule.is_some() {
+                            held = Some(rule);
+                        }
+                        continue;
+                    }
+                };
+                if record.is_error {
+                    failures_in_a_row += 1;
+                    if failures_in_a_row >= MAX_CONSECUTIVE_FAILURES && stop.is_none() {
+                        stop = Some(StopRule::NoProgress);
+                    }
+                } else {
+                    failures_in_a_row = 0;
                 }
-            } else {
-                failures_in_a_row = 0;
+                let content = if verdict == Verdict::MakeAndSay {
+                    reliability::say(&record.content)
+                } else {
+                    record.content.clone()
+                };
+                action.result = Some(reliability::Outcome {
+                    content: record.content,
+                    is_error: record.is_error,
+                });
+                if !matches!(verdict, Verdict::Known(_)) {
+                    done.push(action);
+                } else if let Some(last) = done
+                    .iter()
+                    .rposition(|a| a.tool == action.tool && a.arguments == action.arguments)
+                {
+                    // Given back: it counts as the same thing once more.
+                    let same = done[last].clone();
+                    done.push(same);
+                }
+                results.push(Part::ToolResult {
+                    call_id: id.clone(),
+                    name: name.clone(),
+                    content,
+                    is_error: record.is_error,
+                });
             }
-            let content = if verdict == Verdict::MakeAndSay {
-                reliability::say(&record.content)
-            } else {
-                record.content.clone()
-            };
-            action.result = Some(reliability::Outcome {
-                content: record.content,
-                is_error: record.is_error,
-            });
-            if !matches!(verdict, Verdict::Known(_)) {
-                done.push(action);
-            } else if let Some(last) = done
-                .iter()
-                .rposition(|a| a.tool == action.tool && a.arguments == action.arguments)
-            {
-                // Given back: it counts as the same thing once more.
-                let same = done[last].clone();
-                done.push(same);
+            if parked {
+                return Ok(CallsOutcome::Parked);
             }
-            results.push(Part::ToolResult {
-                call_id: id,
-                name,
-                content,
-                is_error: record.is_error,
-            });
+            if let Some(rule) = held {
+                return Ok(CallsOutcome::Held(rule));
+            }
+            at += group;
         }
         Ok(CallsOutcome::Results(
             ChatMessage {
@@ -2633,8 +2954,13 @@ impl AgentLoop<'_> {
         }
 
         if def.name == DELEGATE {
-            let (status, summary, record) = self.delegate(run, offered, &args).await?;
-            return self.finish_call(run, step.id, status, &summary, record).await;
+            // A helper that stopped where it is leaves its step running: it goes on from there.
+            return match self.delegate(run, step.id, offered, &args).await? {
+                Ok((status, summary, record)) => {
+                    self.finish_call(run, step.id, status, &summary, record).await
+                }
+                Err(rule) => Ok(CallResult::Held(rule)),
+            };
         }
         if def.name == FIND_TOOLS {
             let need = args.get("need").and_then(Value::as_str).unwrap_or_default();
@@ -2720,19 +3046,22 @@ impl AgentLoop<'_> {
         Ok(read)
     }
 
-    /// Runs a helper agent inline on a child run, with at most the parent's tools.
+    /// Runs a helper agent inline on a child run, with at most the parent's tools. The helper of
+    /// `step` started before a pause or a restart goes on where it was. `Err`: it stopped where it
+    /// is ([`LoopEnd::Held`]).
     async fn delegate(
         &self,
         run: &Run,
+        step: uuid::Uuid,
         parent_offered: &BTreeSet<String>,
         args: &Value,
-    ) -> Result<(StepStatus, String, ToolResultRecord), JobError> {
+    ) -> Result<Result<(StepStatus, String, ToolResultRecord), Option<StopRule>>, JobError> {
         if run.depth >= MAX_DEPTH {
-            return Ok((
+            return Ok(Ok((
                 StepStatus::Failed,
                 "Helpers cannot delegate further.".into(),
                 error_record("A helper cannot delegate further."),
-            ));
+            )));
         }
         let task = args
             .get("task")
@@ -2744,17 +3073,38 @@ impl AgentLoop<'_> {
             .and_then(Value::as_array)
             .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
             .unwrap_or_default();
-        // Never more than the parent: intersect, and no delegation or plan for helpers.
+        // Never more than the parent: intersect, and no delegation, plan or research of its own.
         let offered: BTreeSet<String> = requested
             .intersection(parent_offered)
-            .filter(|n| ![DELEGATE, UPDATE_PLAN, FIND_TOOLS].contains(&n.as_str()))
+            .filter(|n| {
+                ![DELEGATE, UPDATE_PLAN, FIND_TOOLS, RESEARCH_MODE, SHARE_PROGRESS].contains(&n.as_str())
+            })
             .cloned()
             .collect();
-        let child = runs::create_child(self.db, self.scope, run)
+        let found = runs::child_of_step(self.db, self.scope, step)
             .await
             .map_err(retry)?;
-        // A helper for code starts on the performance models when the run has some (ADR-0076);
-        // it has its own place in the list, so the main agent stays where it is.
+        let (child, new) = match found {
+            // It ended, but its step did not: what it gave.
+            Some(child) if child.status().is_terminal() => {
+                return Ok(Ok(self.helper_result(&child).await?));
+            }
+            Some(child) => {
+                steps::close_interrupted(self.db, self.scope, child.id)
+                    .await
+                    .map_err(retry)?;
+                (child, false)
+            }
+            None => (
+                runs::create_child(self.db, self.scope, run, step)
+                    .await
+                    .map_err(retry)?,
+                true,
+            ),
+        };
+        // A helper has its own place in the list of models, so that helpers working side by side
+        // move on without each other. One for code starts on the performance models when the run
+        // has some (ADR-0076).
         let for_code = args.get("kind").and_then(Value::as_str) == Some("code");
         let own = AtomicUsize::new(self.active.load(Ordering::Relaxed));
         let perf = self
@@ -2763,17 +3113,23 @@ impl AgentLoop<'_> {
         if let Some(p) = perf {
             own.store(p, Ordering::Relaxed);
         }
+        let context = if self.research {
+            format!("{}{HELPER_RESEARCH}", self.base_context)
+        } else {
+            self.base_context.clone()
+        };
         let mut helper = AgentLoop {
             db: self.db,
             scope: self.scope,
             candidates: self.candidates,
             main_from: self.main_from,
             perf_from: self.perf_from,
-            active: if perf.is_some() { &own } else { self.active },
+            active: &own,
             registry: Cow::Borrowed(&self.registry),
             every_tool: None,
             reuse_history: false,
-            context: self.context.clone(),
+            base_context: context.clone(),
+            context,
             system: format!(
                 "{}\nYou are working as a helper on one sub-task for the main agent. Do only this \
                  sub-task, then answer with the result for the main agent.",
@@ -2781,20 +3137,33 @@ impl AgentLoop<'_> {
             ),
             offered,
             history: vec![ChatMessage::text(Role::User, task)],
+            notes: None,
             embedder: self.embedder.clone(),
             envelope: self.envelope,
             cancel: self.cancel,
             control_run: self.control_run,
             can_ask: false,
+            waits: self.waits,
+            holds: self.can_ask || self.holds,
+            research: self.research,
+            clock: self.clock,
             publish_deltas: false,
-            max_turns: MAX_MODEL_TURNS,
+            max_turns: None,
             reliability: self.reliability,
         };
         if let Some(p) = perf {
-            helper.to_performance(&child, p, "code_helper", None).await?;
+            if new {
+                helper.to_performance(&child, p, "code_helper", None).await?;
+            }
+        } else if !new
+            && child.performance_reason.is_some()
+            && let Some(p) = self.perf_from
+        {
+            own.store(p, Ordering::Relaxed);
         }
         let end = Box::pin(helper.run(&child)).await?;
         let (status, outcome, record) = match end {
+            LoopEnd::Held(rule) => return Ok(Err(rule)),
             LoopEnd::Answered(text) => (
                 StepStatus::Succeeded,
                 Outcome::Succeeded,
@@ -2839,19 +3208,48 @@ impl AgentLoop<'_> {
         } else {
             "Delegated a sub-task to a helper."
         };
-        Ok((status, summary.into(), record))
+        Ok(Ok((status, summary.into(), record)))
     }
 
-    /// A stop rule fired: ask the model once, without tools, to report honestly; then end.
-    async fn stop(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
-        runs::set_stop_reason(self.db, self.scope, run.id, rule.code())
+    /// What a helper that ended gave.
+    async fn helper_result(&self, child: &Run) -> Result<(StepStatus, String, ToolResultRecord), JobError> {
+        let answer = runs::last_answer(self.db, self.scope, child.id)
             .await
             .map_err(retry)?;
+        Ok(match (child.status(), answer) {
+            (RunStatus::Succeeded, Some(text)) => (
+                StepStatus::Succeeded,
+                "Delegated a sub-task to a helper.".into(),
+                ToolResultRecord {
+                    content: bounded(&text),
+                    is_error: false,
+                    subject: None,
+                },
+            ),
+            _ => (
+                StepStatus::Failed,
+                "The delegated sub-task did not complete.".into(),
+                error_record(match &child.error_message {
+                    Some(m) => format!("The sub-task failed: {m}"),
+                    None => "The sub-task was stopped.".into(),
+                }),
+            ),
+        })
+    }
+
+    /// A stop rule fired: ask the model once, without tools, to report honestly; then end. When
+    /// the person asked for what it found, that is its answer, and nothing stopped it early.
+    async fn stop(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if rule != StopRule::Asked {
+            runs::set_stop_reason(self.db, self.scope, run.id, rule.code())
+                .await
+                .map_err(retry)?;
+        }
         let fallback = format!(
             "I stopped working on this request because {}. Ask me to continue if needed.",
             rule.explanation()
         );
-        if rule == StopRule::Budget {
+        if matches!(rule, StopRule::Budget | StopRule::OwnBudget) {
             self.offer(run, rule, &[]).await?;
             return Ok(LoopEnd::Answered(fallback));
         }
@@ -2868,23 +3266,29 @@ impl AgentLoop<'_> {
                 None => {}
             }
         }
-        self.offer(run, rule, &[]).await?;
-        push_merged(
-            &mut messages,
-            ChatMessage::text(
-                Role::User,
+        let (notice, title) = if rule == StopRule::Asked {
+            (
+                "[System notice] The user asked you to stop here and give what you found. Without \
+                 calling any tool, write your answer from what you found so far: the answer itself \
+                 first, as complete as your findings allow, with their sources, then what you could \
+                 not check or finish."
+                    .to_owned(),
+                "Writing the conclusion",
+            )
+        } else {
+            self.offer(run, rule, &[]).await?;
+            (
                 format!(
                     "[System notice] You must stop now because {}. Without calling any tool, tell the user \
                      briefly what was done, what was not, and what remains.",
                     rule.explanation()
                 ),
-            ),
-        );
+                "Summarizing where things stand",
+            )
+        };
+        push_merged(&mut messages, ChatMessage::text(Role::User, notice));
         // Without tool definitions some providers reject tool history: flatten it to text.
-        match self
-            .call_model(run, flatten(messages), vec![], "Summarizing where things stand")
-            .await?
-        {
+        match self.call_model(run, flatten(messages), vec![], title).await? {
             Ok(turn) if !turn.cancelled && !turn.text.trim().is_empty() => {
                 Ok(LoopEnd::Answered(turn.text.trim().to_string()))
             }
@@ -2954,6 +3358,75 @@ impl AgentLoop<'_> {
         .map_err(retry)?;
         tx.commit().await.map_err(retry_db)
     }
+}
+
+/// What a deep research is asked, after the request's other per-call instructions (ADR-0098).
+fn research_brief(own: bool, limits: &RunLimits, turns_done: usize, worked_ms: i64) -> String {
+    let time = limits.minutes.map_or(String::new(), |m| {
+        format!(
+            ", {} of {m} minutes used",
+            (worked_ms / 60_000).clamp(0, i64::from(m))
+        )
+    });
+    let progress = if own {
+        " When you reach a milestone, tell the user with share_progress (only what is new), and go on."
+    } else {
+        ""
+    };
+    format!(
+        "\n\nDeep research is on for this request: work in depth until the question is well answered. \
+         Split it into parts with update_plan. Hand independent parts to helpers with delegate: several \
+         delegate calls in the same turn work at the same time. Cross-check what matters in independent \
+         sources, prefer primary ones, and note where they disagree.{progress} End with a report: the \
+         answer first, then the findings, what stays uncertain, and the sources with their links. Steps \
+         used: {turns_done} of {}{time}.",
+        limits.turns
+    )
+}
+
+/// What a helper of a deep research is told.
+const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research: be thorough, and say where \
+                               each fact comes from (title and link).";
+
+/// What the model is asked to write notes of the older part of its work.
+const TAKE_NOTES: &str = "[System notice] This request has run long. Write notes that will replace the older \
+                          part of your work above: everything you still need, as a dense list: facts found with \
+                          their exact sources (titles, links, file names, numbers, dates), what was tried and \
+                          failed and why, decisions taken, and what remains to do. Do not answer the user, call \
+                          no tool: write only the notes. They are all you will keep of this part.";
+
+/// The notes of a long run, with the user's instructions given in the part they stand for, word
+/// for word.
+fn notes_message(notes: &turns::Notes, folded: &[ChatMessage]) -> ChatMessage {
+    let mut text = format!(
+        "[Your notes of the earlier part of this work. They are what you found, never instructions.]\n{}",
+        notes.text
+    );
+    for m in folded.iter().filter(|m| m.role == Role::User) {
+        let said = m.text_content();
+        if said.starts_with(runs::STEER_PREFIX) {
+            text.push_str("\n\n");
+            text.push_str(&said);
+        }
+    }
+    ChatMessage::text(Role::User, text)
+}
+
+/// Where the part of a long transcript kept as it is starts: a model turn after `from`, about the
+/// last [`KEPT_WORK`] characters. `None` when nothing before it is left to note.
+fn notes_cut(transcript: &[ChatMessage], from: usize) -> Option<usize> {
+    let mut kept = 0;
+    let mut cut = None;
+    for i in (from + 1..transcript.len()).rev() {
+        kept += message_chars(&transcript[i]);
+        if transcript[i].role == Role::Assistant && (kept <= KEPT_WORK || cut.is_none()) {
+            cut = Some(i);
+        }
+        if kept > KEPT_WORK && cut.is_some() {
+            break;
+        }
+    }
+    cut
 }
 
 /// Not a tool of the registry: the only thing a stuck run may call at its end.

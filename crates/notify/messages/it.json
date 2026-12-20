@@ -48,6 +48,8 @@
   "skill_retire_title": "Una skill non più utilizzata: {skill}",
   "approval_title": "Serve la tua approvazione",
   "approval_body": "{action}: Bragnan attende la tua risposta.",
+  "limit_title": "Una richiesta ha raggiunto il limite",
+  "limit_body": "“{request}” è in pausa con tutto ciò che ha trovato. Dalle di più, o chiedi ciò che ha finora.",
   "script_title": "{name}: un programma attende la tua approvazione",
   "script_body": "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
   "views": {

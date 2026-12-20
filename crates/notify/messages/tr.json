@@ -48,6 +48,8 @@
   "skill_retire_title": "Artık kullanılmayan bir beceri: {skill}",
   "approval_title": "Onayınız gerekiyor",
   "approval_body": "{action}: Bragnan cevabınızı bekliyor.",
+  "limit_title": "Bir istek sınırına ulaştı",
+  "limit_body": "“{request}” bulduğu her şeyle duraklatıldı. Daha fazlasını verin veya şu ana kadar sahip olduklarını isteyin.",
   "script_title": "{name}: bir program onayınızı bekliyor",
   "script_body": "Otomasyonlar bölümünde, ulaşabileceği sitelerle birlikte okuyun, ardından onaylayın veya reddedin.",
   "views": {

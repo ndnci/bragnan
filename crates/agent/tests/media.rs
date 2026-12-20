@@ -219,6 +219,7 @@ impl World {
                 retries: 1,
                 failover,
                 first_wait: Duration::from_millis(1),
+                ..Reliability::NONE
             },
             first_look: Duration::from_millis(5),
         })

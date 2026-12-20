@@ -4,12 +4,14 @@ import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/
 import {
   IconArrowUp,
   IconCheck,
+  IconCoins,
   IconCpu,
   IconMessagePlus,
   IconMicrophone,
   IconPaperclip,
   IconPlayerStopFilled,
   IconPlus,
+  IconTelescope,
   IconVolumeOff,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -23,6 +25,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
+import { useCan } from "@/lib/access";
 import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
 import { activeChoice, stillChoosable } from "@/lib/modelChoice";
 import {
@@ -40,17 +43,21 @@ import {
   type Draft,
   type DraftItem,
 } from "@/lib/draft";
+import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
+import { RequestChips } from "./composer/RequestChips";
 import { TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
+import { FormModal } from "./FormModal";
+import { RequestLimitsForm } from "./run/RequestLimits";
 import { RecentRequests } from "./RecentRequests";
 
 /** A file ready to be uploaded: the name it gets in Files, and the one the message shows. */
@@ -70,7 +77,12 @@ export interface ComposerProps {
   /** Progress (0..1) of the attachments being uploaded before the message is sent. */
   uploading?: number | null;
   /** Resolves to false when the message did not leave: what was written comes back. */
-  onSend?: (text: string, files: OutgoingFile[], newTopic: boolean) => Promise<boolean>;
+  onSend?: (
+    text: string,
+    files: OutgoingFile[],
+    newTopic: boolean,
+    options: RequestOptions,
+  ) => Promise<boolean>;
   onStop?: () => void;
   /** While busy, sending adds an instruction to the request in progress. */
   onSteer?: (text: string) => void;
@@ -109,6 +121,10 @@ export function Composer({
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
   const [newTopic, setNewTopic] = useState(false);
+  // What the next request is given beyond the instance's limits (ADR-0098).
+  const [options, setOptions] = useState<RequestOptions>(NO_OPTIONS);
+  const [limitsOpen, setLimitsOpen] = useState(false);
+  const mayResearch = useCan("deep_research");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const listenRequest = useUi((s) => s.listenRequest);
@@ -148,9 +164,9 @@ export function Composer({
   }, [text]);
   const speaking = useSpeaking();
   // The latest values, for callbacks that outlive a render (voice, a message that comes back).
-  const latest = useRef({ text, draft, newTopic, busy, canSend, conversation });
+  const latest = useRef({ text, draft, newTopic, options, busy, canSend, conversation });
   useEffect(() => {
-    latest.current = { text, draft, newTopic, busy, canSend, conversation };
+    latest.current = { text, draft, newTopic, options, busy, canSend, conversation };
   });
 
   // A request prepared elsewhere replaces the text, for the person to read, change and send.
@@ -268,12 +284,14 @@ export function Composer({
       setText("");
       setDraft(emptyDraft);
       setNewTopic(false);
-      void onSend(withReferences(text, items, see), files, l.newTopic).then((sent) => {
+      setOptions(NO_OPTIONS);
+      void onSend(withReferences(text, items, see), files, l.newTopic, l.options).then((sent) => {
         if (sent) return;
         // It did not leave: everything comes back, before what was written since.
         const since = latest.current;
         setText([text, since.text].filter(Boolean).join("\n\n"));
         setNewTopic(l.newTopic);
+        setOptions(l.options);
         setDraft({
           keys: l.draft.keys + since.draft.keys,
           texts: l.draft.texts + since.draft.texts,
@@ -321,6 +339,7 @@ export function Composer({
   };
 
   const empty = !text.trim() && draft.items.length === 0;
+  const given = options.research || options.budgetMicros !== null || options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
   const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   const problem =
@@ -407,10 +426,11 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
-        {(chosen || (topic && !busy)) && (
+        {(chosen || (topic && !busy) || given) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
             {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
             {chosen && <ModelChip active={chosen} />}
+            <RequestChips options={options} onChange={setOptions} onEdit={() => setLimitsOpen(true)} />
           </div>
         )}
         {draft.items.length > 0 && (
@@ -540,13 +560,37 @@ export function Composer({
             </Tooltip>
             <Menu.Dropdown>
               <Menu.Item
-                role="menuitemcheckbox"
-                aria-checked={newTopic}
                 leftSection={<IconMessagePlus size={16} aria-hidden="true" />}
                 rightSection={newTopic ? <IconCheck size={14} aria-hidden="true" /> : null}
                 onClick={() => setNewTopic((v) => !v)}
               >
                 {t("newTopic")}
+              </Menu.Item>
+              <Menu.Item
+                leftSection={<IconTelescope size={16} aria-hidden="true" />}
+                rightSection={options.research ? <IconCheck size={14} aria-hidden="true" /> : null}
+                disabled={!mayResearch}
+                // What it does, or why it is off, is written in the item, under its name.
+                data-reason-shown
+                onClick={() => setOptions((o) => ({ ...o, research: !o.research }))}
+              >
+                <span className="flex flex-col">
+                  <span>{t("research")}</span>
+                  <span className="max-w-[240px] text-[11px] text-muted">
+                    {mayResearch ? t("researchHint") : t("researchOff")}
+                  </span>
+                </span>
+              </Menu.Item>
+              <Menu.Item
+                leftSection={<IconCoins size={16} aria-hidden="true" />}
+                rightSection={
+                  options.budgetMicros !== null || options.minutes !== null ? (
+                    <IconCheck size={14} aria-hidden="true" />
+                  ) : null
+                }
+                onClick={() => setLimitsOpen(true)}
+              >
+                {t("budget")}
               </Menu.Item>
               <Menu.Item
                 leftSection={<IconCpu size={16} aria-hidden="true" />}
@@ -616,6 +660,18 @@ export function Composer({
           </p>
         )}
       </form>
+      {/* Out of the composer's form: its submit would reach the composer and send. */}
+      <FormModal opened={limitsOpen} onClose={() => setLimitsOpen(false)} title={t("budgetTitle")} size="md">
+        <RequestLimitsForm
+          initial={options}
+          onCancel={() => setLimitsOpen(false)}
+          onSubmit={(l) => {
+            setOptions((o) => ({ ...o, ...l }));
+            setLimitsOpen(false);
+            input.current?.focus();
+          }}
+        />
+      </FormModal>
       <ModelPicker place={place} />
     </div>
   );

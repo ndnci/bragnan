@@ -106,6 +106,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/subjects/{id}/read", Nothing),
     (All, "/runs/{id}/cancel", Nothing),
     (All, "/runs/{id}/pause", Nothing),
+    (All, "/runs/{id}/conclude", Nothing),
+    (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
     (All, "/runs/board/{card}", Nothing),
     // ── Reading, whatever the method ──

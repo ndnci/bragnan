@@ -48,6 +48,8 @@
   "skill_retire_title": "Uma competência não mais usada: {skill}",
   "approval_title": "A sua aprovação é necessária",
   "approval_body": "{action}: Bragnan aguarda a sua resposta.",
+  "limit_title": "Um pedido atingiu o seu limite",
+  "limit_body": "“{request}” está pausada com tudo o que encontrou. Dê-lhe mais, ou peça o que tem até agora.",
   "script_title": "{name}: um programa aguarda a sua aprovação",
   "script_body": "Leia-o em Automações, com os sites que pode aceder, e então aprove ou não.",
   "views": {
