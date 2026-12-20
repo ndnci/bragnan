@@ -234,8 +234,8 @@ pub(crate) async fn edited(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
 async fn insert(tx: &mut Tx, scope: Scope, s: &Shipped) -> Result<Option<Uuid>, Error> {
     let id: Option<Uuid> = sqlx::query_scalar(
         "INSERT INTO skills (id, tenant_id, user_id, name, description, instructions, tools, source, origin, status,
-                             reviewed_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, 'bragnan', $8, 'active', now())
+                             reviewed_at, changed_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'bragnan', $8, 'active', now(), 'bragnan')
          ON CONFLICT (tenant_id, user_id, name) DO NOTHING RETURNING id",
     )
     .bind(new_id())
@@ -261,7 +261,8 @@ async fn insert(tx: &mut Tx, scope: Scope, s: &Shipped) -> Result<Option<Uuid>, 
 async fn write(tx: &mut Tx, scope: Scope, id: Uuid, s: &Shipped) -> Result<(), Error> {
     sqlx::query(
         "UPDATE skills SET description = $2, instructions = $3, tools = $4, origin = $5, version = version + 1,
-                updated_at = now()
+                updated_at = now(), changed_by = 'bragnan', change_reason = NULL, change_run_id = NULL,
+                restored_from = NULL
          WHERE id = $1",
     )
     .bind(id)

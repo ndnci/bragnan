@@ -3761,6 +3761,40 @@ export function useImportSkill() {
   });
 }
 
+export type SkillChange = Schemas["SkillChange"];
+export type SkillVersion = Schemas["SkillVersion"];
+
+/** What happens with what Bragnan learns (ADR-0095): for the instance, and for this person. */
+export function useSkillLearning() {
+  return useQuery({
+    queryKey: [...skillsKey, "learning"],
+    queryFn: () => unwrap(api.GET("/api/v1/skills/learning")),
+  });
+}
+
+/** A skill's earlier texts, the latest first. */
+export function useSkillVersions(id: string) {
+  return useQuery({
+    queryKey: [...skillsKey, id, "versions"],
+    queryFn: () => unwrap(api.GET("/api/v1/skills/{id}/versions", { params: { path: { id } } })),
+  });
+}
+
+export function useRestoreSkillVersion() {
+  return useSkillsMutation((b: { id: string; version: number }) =>
+    unwrap(api.POST("/api/v1/skills/{id}/versions/{version}/restore", { params: { path: b } })),
+  );
+}
+
+/** Accepts or refuses a change that Bragnan proposes. */
+export function useDecideSkillChange() {
+  return useSkillsMutation((b: { id: string; accept: boolean }) =>
+    unwrap(
+      api.POST("/api/v1/skills/changes/{id}", { params: { path: { id: b.id } }, body: { accept: b.accept } }),
+    ),
+  );
+}
+
 export type SkillFile = Schemas["SkillFileDto"];
 
 /** A skill's files with their content, for the review (ADR-0053). */

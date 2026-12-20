@@ -87,5 +87,11 @@
   },
   "vault": {
     "card": "Ostoskortti"
+  },
+  "skills": {
+    "project": "Kun kysyn projektin tilannetta",
+    "projectSteps": "1. Lue, mitä projektista on muistissa.\n2. Listaa avoimet tehtävät, myöhässä olevat ensin.\n3. Kerro, mikä on tehty, mikä on seuraavaksi ja mikä on estynyt, enintään viidellä rivillä.",
+    "week": "Kun kysyn, mitä on määrä tehdä tällä viikolla",
+    "weekSteps": "1. Listaa tehtävät, jotka erääntyvät seuraavan seitsemän päivän aikana.\n2. Ryhmittele ne päivittäin ja aseta myöhässä olevat ylimmäksi.\n3. Ehdota yhtä tehtävää, josta aloittaa."
   }
 }

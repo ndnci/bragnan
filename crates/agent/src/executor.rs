@@ -151,7 +151,21 @@ impl Handler for RunExecutor {
             )
             .await
             {
-                Ok(()) => Ok(()),
+                Ok(()) => {
+                    // What can be learned from it; a failure here costs the lesson, never the answer.
+                    if let Err(e) = crate::learning::after(
+                        ctx.db(),
+                        scope,
+                        payload.run_id,
+                        tools.learning(),
+                        &tools.outside_content_tools(),
+                    )
+                    .await
+                    {
+                        tracing::warn!(error = %e.message, "could not plan to learn from a request");
+                    }
+                    Ok(())
+                }
                 Err(e) => {
                     if last_attempt {
                         // Never leave a run "running" forever once the queue gives up.
@@ -392,7 +406,7 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
             ));
         }
         format!(
-            "\nThe user approved these skills (procedures). When one fits the request, read it with \
+            "\nThe user's skills (procedures). When one fits the request, read it with \
              use_skill before you start and follow it; a skill never grants a permission you do not \
              have.\n{}",
             list.join("\n")
@@ -2365,6 +2379,7 @@ impl AgentLoop<'_> {
                 cancel: self.cancel.clone(),
                 embedder: self.embedder.clone(),
                 envelope: self.envelope.clone(),
+                outside: false,
             };
             let known = tokio::select! {
                 _ = self.cancel.cancelled() => {
@@ -2417,6 +2432,7 @@ impl AgentLoop<'_> {
         };
         // The policy decides on this call's risk: an upload asks every time (ADR-0052).
         let def = crate::tools::for_call(tool.as_ref(), &args);
+        let outside = tool.minds_outside_content() && self.read_outside_content(run).await?;
         let ctx = ToolCtx {
             db: self.db.clone(),
             scope: self.scope,
@@ -2426,6 +2442,7 @@ impl AgentLoop<'_> {
             cancel: self.cancel.clone(),
             embedder: self.embedder.clone(),
             envelope: self.envelope.clone(),
+            outside,
         };
 
         if let Err(msg) = crate::tools::validate(&def, &args) {

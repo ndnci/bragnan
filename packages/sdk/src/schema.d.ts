@@ -6356,6 +6356,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/skills/changes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accepts or refuses a change the assistant proposes. Returns the skill it is about. */
+        post: operations["decideSkillChange"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/skills/import": {
         parameters: {
             query?: never;
@@ -6370,6 +6387,22 @@ export interface paths {
          *     (ADR-0053). It waits for the person's review before the agent may use it.
          */
         post: operations["importSkill"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/learning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["skillLearning"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6505,6 +6538,40 @@ export interface paths {
         get?: never;
         put: operations["setSkillStatus"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A skill's earlier texts, the latest first. */
+        get: operations["listSkillVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{id}/versions/{version}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts an earlier text back. It becomes the latest version: the one it replaces is kept too. */
+        post: operations["restoreSkillVersion"];
         delete?: never;
         options?: never;
         head?: never;
@@ -12720,6 +12787,11 @@ export interface components {
             cards_hours: number;
             /** @description The cards of the requests are unfolded beside the sphere. */
             cards_open: boolean;
+            /**
+             * @description What the assistant does with what it learns from their requests: `instance` (as the instance
+             *     does), `propose` or `off`.
+             */
+            learning: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
         };
@@ -13776,15 +13848,29 @@ export interface components {
             version?: number | null;
         };
         Skill: {
+            /** @description What the assistant changed, and why. */
+            change_reason?: string | null;
+            /** Format: date-time */
+            changed_at: string;
+            /** @description Who wrote the text it has now: `user`, `agent`, `import`, `bragnan` or `catalog`. */
+            changed_by: string;
             description: string;
             /** @description The skill's files (ADR-0053): `references/…` and `scripts/…`, without their content. */
             files: components["schemas"]["SkillFileEntry"][];
             /** Format: uuid */
             id: string;
             instructions: string;
+            /** @description The assistant wrote it by itself and nobody changed it since (ADR-0095). */
+            learned: boolean;
             name: string;
             /** @description Provenance: file name, sha256, author, url, license, version (imports); run id (agent). */
             origin: Record<string, never>;
+            proposal?: components["schemas"]["SkillChange"] | null;
+            /**
+             * Format: int32
+             * @description The earlier version this text was put back from.
+             */
+            restored_from?: number | null;
             shipped?: components["schemas"]["ShippedSkillState"] | null;
             /** @description `user`, `agent`, `import`, `bragnan` (it came with Bragnan) or `catalog`. */
             source: string;
@@ -13795,6 +13881,7 @@ export interface components {
             unknown_tools: string[];
             /** Format: date-time */
             updated_at: string;
+            uses: components["schemas"]["SkillUses"];
             /** Format: int32 */
             version: number;
         };
@@ -13807,6 +13894,29 @@ export interface components {
             /** Format: int32 */
             page: number;
         };
+        /** @description A change the assistant proposes. */
+        SkillChange: {
+            /** Format: date-time */
+            created_at: string;
+            description?: string | null;
+            /** Format: uuid */
+            id: string;
+            instructions?: string | null;
+            /**
+             * @description `improve` (another text), `merge` (one text for two skills, the other one turned off) or
+             *     `retire` (turned off).
+             */
+            kind: components["schemas"]["SkillChangeKind"];
+            reason?: string | null;
+            /** @description The skill that would be turned off (merge). */
+            replaces?: string | null;
+            tools?: string[] | null;
+        };
+        SkillChangeDecision: {
+            accept: boolean;
+        };
+        /** @enum {string} */
+        SkillChangeKind: "improve" | "merge" | "retire";
         SkillFileDto: {
             content: string;
             /** @description `reference` or `script`. */
@@ -13825,6 +13935,13 @@ export interface components {
             instructions: string;
             name: string;
             tools?: string[];
+        };
+        /** @description How the assistant learns here, for this person. */
+        SkillLearning: {
+            /** @description What the instance does with what is learned: `off`, `propose` or `apply`. */
+            instance: string;
+            /** @description What happens for this person, who may want it more careful. */
+            mode: string;
         };
         SkillPublication: {
             /** Format: date-time */
@@ -13868,6 +13985,36 @@ export interface components {
         SkillStatusBody: {
             /** @description `active` (approve, or turn back on) or `disabled`. */
             status: string;
+        };
+        /** @description The requests that followed a skill. */
+        SkillUses: {
+            /** Format: int64 */
+            count: number;
+            /** Format: int64 */
+            failed: number;
+            /** Format: date-time */
+            last_at?: string | null;
+            /**
+             * Format: int64
+             * @description Those that got where they were going.
+             */
+            worked: number;
+        };
+        /** @description An earlier text of a skill. */
+        SkillVersion: {
+            /** Format: date-time */
+            changed_at: string;
+            /** @description `user`, `agent`, `import`, `bragnan` or `catalog`. */
+            changed_by: string;
+            description: string;
+            instructions: string;
+            name: string;
+            reason?: string | null;
+            /** Format: int32 */
+            restored_from?: number | null;
+            tools: string[];
+            /** Format: int32 */
+            version: number;
         };
         Source: {
             /** Format: int64 */
@@ -14396,6 +14543,8 @@ export interface components {
              */
             cards_hours?: number | null;
             cards_open?: boolean | null;
+            /** @description `instance`, `propose` or `off`. */
+            learning?: string | null;
             steps_open?: boolean | null;
         };
         UpdateProviderRequest: {
@@ -30712,6 +30861,39 @@ export interface operations {
             };
         };
     };
+    decideSkillChange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillChangeDecision"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Skill"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     importSkill: {
         parameters: {
             query?: {
@@ -30754,6 +30936,33 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    skillLearning: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillLearning"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31038,6 +31247,65 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSkillVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillVersion"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreSkillVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Skill"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

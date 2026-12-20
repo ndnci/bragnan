@@ -87,5 +87,11 @@
   },
   "vault": {
     "card": "Alış-veriş kartı"
+  },
+  "skills": {
+    "project": "Bir layihənin harada olduğunu soruşanda",
+    "projectSteps": "1. Layihə haqqında yadda qalanları oxuyun.\n2. Onun açıq tapşırıqlarını siyahıya alın, gecikənləri əvvələ qoyun.\n3. Nə edildiyini, növbəti nə olduğunu və nəyin bloklandığını ən çox beş sətirdə deyin.",
+    "week": "Bu həftə nəyin vaxtı çatdığını soruşanda",
+    "weekSteps": "1. Növbəti yeddi gün ərzində vaxtı çatan tapşırıqları siyahıya alın.\n2. Onları günlərə görə qruplaşdırın və gecikənləri yuxarıya qoyun.\n3. Başlamaq üçün bir tapşırıq təklif edin."
   }
 }

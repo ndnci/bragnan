@@ -50,3 +50,7 @@ export const useCardsOpen = () => usePreference("cards_open", true);
 /** How long the card of a request that ended stays once read, in hours: what the server takes. */
 export const CARD_HOURS = [1, 6, 24, 72, 168] as const;
 export const useCardHours = () => usePreference("cards_hours", 24);
+
+/** What Bragnan does with what it learns: as the instance decides, or more careful. */
+export const LEARNING = ["instance", "propose", "off"] as const;
+export const useLearning = () => usePreference("learning", "instance");

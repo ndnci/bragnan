@@ -53,6 +53,9 @@ pub struct PreferencesDto {
     /// How many hours the card of a request that ended stays once its answer was read: 1, 6, 24,
     /// 72 or 168.
     pub cards_hours: i32,
+    /// What the assistant does with what it learns from their requests: `instance` (as the instance
+    /// does), `propose` or `off`.
+    pub learning: String,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -127,6 +130,7 @@ impl From<Me> for MeDto {
                     steps_open: m.user.preferences.steps_open,
                     cards_open: m.user.preferences.cards_open,
                     cards_hours: m.user.preferences.cards_hours,
+                    learning: m.user.preferences.learning,
                 },
                 avatar,
             },
@@ -197,6 +201,8 @@ pub struct UpdatePreferencesRequest {
     pub cards_open: Option<bool>,
     /// 1, 6, 24, 72 or 168.
     pub cards_hours: Option<i32>,
+    /// `instance`, `propose` or `off`.
+    pub learning: Option<String>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -219,6 +225,7 @@ pub async fn update_me(
                 steps_open: p.steps_open,
                 cards_open: p.cards_open,
                 cards_hours: p.cards_hours,
+                learning: p.learning,
             }),
         },
     )

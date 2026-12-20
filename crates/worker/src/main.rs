@@ -252,6 +252,14 @@ impl Process {
             catalog: cfg.apps.catalog.clone(),
             production: cfg.mode == bragnan_core::config::Mode::Production,
         });
+        // What is learned from requests (ADR-0095).
+        let learner = bragnan_agent::learning::Learner {
+            envelope: envelope.clone(),
+            mode: cfg.mode,
+            embedders: embedders.clone(),
+            reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
+            learning: cfg.learning,
+        };
         let worker = Worker::new(
             self.queue.clone(),
             WorkerConfig {
@@ -345,6 +353,9 @@ impl Process {
             embedders: embedders.clone(),
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
         })
+        .register(bragnan_agent::learning::Reflect(learner.clone()))
+        .register(bragnan_agent::learning::Review)
+        .register(bragnan_agent::learning::ReviewOne(learner))
         .register(bragnan_agent::executor::RunExecutor {
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             envelope: envelope.clone(),
@@ -371,6 +382,7 @@ impl Process {
                     stores.clone(),
                 ))
                 .with_app_authoring(app_authoring)
+                .with_learning(cfg.learning)
                 .with_feature_requests(),
             embedders: embedders.clone(),
             files: Some(stores.clone()),

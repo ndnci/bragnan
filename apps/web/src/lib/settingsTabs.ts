@@ -93,7 +93,7 @@ export const settingsTabs: SettingsTab[] = [
     panel: "account",
     group: "assistant",
     icon: IconSparkles,
-    search: ["settings.replayGuide", "onboarding.open"],
+    search: ["settings.replayGuide", "onboarding.open", "skills.learning.setting"],
   },
   {
     id: "models",
@@ -165,6 +165,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.models",
       "options.units.model_retries",
       "options.units.model_failover",
+      "options.units.learning",
     ],
   },
   {

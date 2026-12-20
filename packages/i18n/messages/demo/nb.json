@@ -87,5 +87,11 @@
   },
   "vault": {
     "card": "Handlekort"
+  },
+  "skills": {
+    "project": "Når jeg spør hvor et prosjekt står",
+    "projectSteps": "1. Les hva som er husket om prosjektet.\n2. List opp åpne oppgaver, de forsinkede først.\n3. Si hva som er gjort, hva som er neste og hva som er blokkert, på maksimalt fem linjer.",
+    "week": "Når jeg spør hva som forfaller denne uken",
+    "weekSteps": "1. List opp oppgavene som forfaller i løpet av de neste syv dagene.\n2. Grupper dem etter dag, og plasser det som er forsinket øverst.\n3. Foreslå én oppgave å starte med."
   }
 }

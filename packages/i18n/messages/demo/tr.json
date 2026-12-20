@@ -87,5 +87,11 @@
   },
   "vault": {
     "card": "Alışveriş kartı"
+  },
+  "skills": {
+    "project": "Bir projenin durumunu sorduğumda",
+    "projectSteps": "1. Proje hakkında hatırlananları okuyun.\n2. Açık görevlerini listeleyin, gecikenleri önce sıralayın.\n3. Ne yapıldığını, sıradakinin ne olduğunu ve neyin engellendiğini en fazla beş satırda söyleyin.",
+    "week": "Bu hafta neyin teslim edilmesi gerektiğini sorduğumda",
+    "weekSteps": "1. Önümüzdeki yedi gün içinde teslim edilmesi gereken görevleri listeleyin.\n2. Bunları güne göre gruplandırın ve gecikenleri en üste koyun.\n3. Başlamak için bir görev önerin."
   }
 }

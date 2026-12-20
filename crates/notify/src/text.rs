@@ -66,6 +66,13 @@ pub struct Texts {
     pub feature_note_admin: &'static str,
     /// The same, to someone who is not an administrator.
     pub feature_note_member: &'static str,
+    /// `{skill}`: what the assistant learned from a request (ADR-0095), in use already or not.
+    pub skill_learned_title: &'static str,
+    pub skill_improved_title: &'static str,
+    pub skill_review_title: &'static str,
+    pub skill_change_title: &'static str,
+    pub skill_merge_title: &'static str,
+    pub skill_retire_title: &'static str,
     /// A tool call of the assistant waits for the person's approval.
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.

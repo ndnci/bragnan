@@ -87,5 +87,11 @@
   },
   "vault": {
     "card": "Cartão de compras"
+  },
+  "skills": {
+    "project": "Quando pergunto como está um projeto",
+    "projectSteps": "1. Leia o que é lembrado sobre o projeto.\n2. Liste as suas tarefas abertas, as atrasadas primeiro.\n3. Diga o que está feito, o que vem a seguir e o que está bloqueado, em no máximo cinco linhas.",
+    "week": "Quando pergunto o que está previsto para esta semana",
+    "weekSteps": "1. Liste as tarefas previstas para os próximos sete dias.\n2. Agrupe-as por dia e coloque o que está atrasado no topo.\n3. Proponha uma tarefa para começar."
   }
 }

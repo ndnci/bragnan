@@ -40,6 +40,38 @@ impl FromStr for Mode {
     }
 }
 
+/// What the assistant does with what it learns from a request (`BRAGNAN_LEARNING`, ADR-0095), from the
+/// most careful to the freest.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Learning {
+    /// It looks back at no request; what it is asked to keep waits for the person.
+    Off,
+    /// It looks back at the hard ones, and proposes.
+    Propose,
+    /// What it learned by itself is used at once.
+    Apply,
+}
+
+impl Learning {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "off" => Some(Self::Off),
+            "propose" => Some(Self::Propose),
+            "apply" => Some(Self::Apply),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Propose => "propose",
+            Self::Apply => "apply",
+        }
+    }
+}
+
 impl fmt::Display for Mode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
@@ -97,6 +129,8 @@ pub struct Config {
     /// Whether a request goes on with another provider's model once its own are exhausted
     /// (`BRAGNAN_MODEL_FAILOVER`, `on` or `off`; ADR-0085).
     pub model_failover: bool,
+    /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `off`, `propose` or `apply`).
+    pub learning: Learning,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
     /// checks are off. Nothing is ever installed automatically.
     pub updates: Option<UpdateConfig>,
@@ -637,6 +671,13 @@ impl Config {
                 });
             }
         };
+        let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
+            None | Some("") => Learning::Propose,
+            Some(value) => Learning::parse(value).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_LEARNING",
+                reason: "must be off, propose or apply".into(),
+            })?,
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -883,6 +924,7 @@ impl Config {
             usage_detail_days,
             model_retries,
             model_failover,
+            learning,
             updates,
             trust_proxy_headers,
             api_rate_limit,

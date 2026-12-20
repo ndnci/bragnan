@@ -25,6 +25,7 @@ import {
   IconPlugConnected,
   IconRefresh,
   IconRepeat,
+  IconSchool,
   IconServer,
   IconTrash,
   IconVault,
@@ -68,6 +69,7 @@ const ICONS: Record<string, Icon> = {
   update_channel: IconRefresh,
   model_retries: IconRepeat,
   model_failover: IconArrowsExchange,
+  learning: IconSchool,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */

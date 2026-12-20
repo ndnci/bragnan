@@ -45,6 +45,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
+use bragnan_core::config::Learning;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
 use bragnan_providers::{BoxFuture, ToolSpec};
@@ -129,6 +130,9 @@ pub struct ToolCtx {
     pub embedder: Option<bragnan_memory::embed::SharedEmbedder>,
     /// Opens vault items for the secret broker (never given to the model).
     pub envelope: bragnan_vault::Envelope,
+    /// Whether the request has read outside content. Only looked up for the tools that say they mind
+    /// it ([`Tool::minds_outside_content`]).
+    pub outside: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
@@ -202,6 +206,12 @@ pub trait Tool: Send + Sync {
     /// email, another service's answer). Once a request has read such content, its outgoing
     /// actions ask the person first, whatever their rules say (ADR-0039). Default: no.
     fn outside_content(&self) -> bool {
+        false
+    }
+
+    /// Whether the tool acts differently once the request has read outside content: what it keeps then
+    /// waits for the person (ADR-0095). Default: no.
+    fn minds_outside_content(&self) -> bool {
         false
     }
 
@@ -284,6 +294,8 @@ pub struct Registry {
     sandbox_initial: crate::sandbox_features::Features,
     /// The code sandbox, when the instance has one.
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    /// What the instance does with what is learned (ADR-0095).
+    learning: Option<Learning>,
 }
 
 impl Registry {
@@ -501,6 +513,20 @@ impl Registry {
         self
     }
 
+    /// What the instance does with what its assistants learn (ADR-0095).
+    pub fn with_learning(mut self, mode: Learning) -> Self {
+        self.learning = Some(mode);
+        for t in skills::all(mode) {
+            self.tools.insert(t.def().name, t);
+        }
+        self
+    }
+
+    /// What the instance does with what is learned; `Off` for a registry never told.
+    pub fn learning(&self) -> Learning {
+        self.learning.unwrap_or(Learning::Off)
+    }
+
     /// Adds the tools that read the content of files, which need the stores.
     pub fn with_files(mut self, stores: Arc<bragnan_files::Stores>) -> Self {
         for t in files::reading(stores) {
@@ -548,7 +574,7 @@ impl Registry {
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
-            .chain(skills::all())
+            .chain(skills::all(Learning::Propose))
             .chain(settings::all())
             .chain(show::all())
             .chain(views::all())
@@ -626,7 +652,7 @@ mod tests {
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()
-                + skills::all().len()
+                + skills::all(Learning::Propose).len()
                 + settings::all().len()
                 + show::all().len()
                 + views::all().len()

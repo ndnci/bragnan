@@ -68,6 +68,12 @@ pub struct Skill {
     pub created_at: OffsetDateTime,
     pub updated_at: OffsetDateTime,
     pub reviewed_at: Option<OffsetDateTime>,
+    /// Who wrote the text it has now: `user`, `agent`, `import`, `bragnan` or `catalog` (ADR-0095).
+    pub changed_by: String,
+    pub change_reason: Option<String>,
+    /// The earlier version this text was put back from.
+    pub restored_from: Option<i32>,
+    pub changed_at: OffsetDateTime,
 }
 
 /// What a skill says, before it is stored.
@@ -259,38 +265,48 @@ pub fn export(skill: &Skill) -> String {
     out
 }
 
-type Row = (
-    Uuid,
-    String,
-    String,
-    String,
-    Vec<String>,
-    String,
-    Value,
-    String,
-    i32,
-    OffsetDateTime,
-    OffsetDateTime,
-    Option<OffsetDateTime>,
-);
+/// A skill as the database gives it.
+#[derive(sqlx::FromRow)]
+struct Row {
+    id: Uuid,
+    name: String,
+    description: String,
+    instructions: String,
+    tools: Vec<String>,
+    source: String,
+    origin: Value,
+    status: String,
+    version: i32,
+    created_at: OffsetDateTime,
+    updated_at: OffsetDateTime,
+    reviewed_at: Option<OffsetDateTime>,
+    changed_by: String,
+    change_reason: Option<String>,
+    restored_from: Option<i32>,
+    changed_at: OffsetDateTime,
+}
 
 const COLUMNS: &str = "id, name, description, instructions, tools, source, origin, status, version, \
-                       created_at, updated_at, reviewed_at";
+                       created_at, updated_at, reviewed_at, changed_by, change_reason, restored_from, changed_at";
 
 fn skill(r: Row) -> Skill {
     Skill {
-        id: r.0,
-        name: r.1,
-        description: r.2,
-        instructions: r.3,
-        tools: r.4,
-        source: r.5,
-        origin: r.6,
-        status: Status::parse(&r.7),
-        version: r.8,
-        created_at: r.9,
-        updated_at: r.10,
-        reviewed_at: r.11,
+        id: r.id,
+        name: r.name,
+        description: r.description,
+        instructions: r.instructions,
+        tools: r.tools,
+        source: r.source,
+        origin: r.origin,
+        status: Status::parse(&r.status),
+        version: r.version,
+        created_at: r.created_at,
+        updated_at: r.updated_at,
+        reviewed_at: r.reviewed_at,
+        changed_by: r.changed_by,
+        change_reason: r.change_reason,
+        restored_from: r.restored_from,
+        changed_at: r.changed_at,
     }
 }
 
@@ -408,8 +424,8 @@ pub async fn create(
     };
     let row: Row = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO skills (id, tenant_id, user_id, name, description, instructions, tools, source, origin, status,
-                             reviewed_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CASE WHEN $10 = 'active' THEN now() END)
+                             reviewed_at, changed_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CASE WHEN $10 = 'active' THEN now() END, $8)
          RETURNING {COLUMNS}"
     )))
     .bind(new_id())
@@ -428,8 +444,64 @@ pub async fn create(
     Ok(skill(row))
 }
 
+/// Who gives a skill another text, and why.
+struct By<'a> {
+    who: &'static str,
+    reason: Option<&'a str>,
+    run_id: Option<Uuid>,
+    restored_from: Option<i32>,
+}
+
 /// The person edits a skill: a new version, and their edit counts as a review.
 pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error> {
+    let by = By {
+        who: "user",
+        reason: None,
+        run_id: None,
+        restored_from: None,
+    };
+    write(tx, id, draft, by).await
+}
+
+/// The person puts an earlier text back (ADR-0095).
+pub(crate) async fn put_back(tx: &mut Tx, id: Uuid, draft: Draft, from: i32) -> Result<Skill, Error> {
+    let by = By {
+        who: "user",
+        reason: None,
+        run_id: None,
+        restored_from: Some(from),
+    };
+    write(tx, id, draft, by).await
+}
+
+/// The agent's better text takes the place of the one a skill had (ADR-0095).
+pub(crate) async fn revise(
+    tx: &mut Tx,
+    s: &Skill,
+    draft: Draft,
+    reason: Option<&str>,
+    run_id: Option<Uuid>,
+) -> Result<Skill, Error> {
+    let by = By {
+        who: "agent",
+        reason,
+        run_id,
+        restored_from: None,
+    };
+    write(tx, s.id, draft, by).await
+}
+
+/// A skill the agent learned is used at once, without a review (ADR-0095).
+pub(crate) async fn activate(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    sqlx::query("UPDATE skills SET status = 'active' WHERE id = $1 AND status = 'review'")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+async fn write(tx: &mut Tx, id: Uuid, draft: Draft, by: By<'_>) -> Result<Skill, Error> {
     let d = draft.checked()?;
     let before = get(tx, id).await?;
     if before.source == "bragnan"
@@ -440,7 +512,7 @@ pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error>
     }
     let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "UPDATE skills SET name = $2, description = $3, instructions = $4, tools = $5, version = version + 1,
-                updated_at = now()
+                updated_at = now(), changed_by = $6, change_reason = $7, change_run_id = $8, restored_from = $9
          WHERE id = $1 RETURNING {COLUMNS}"
     )))
     .bind(id)
@@ -448,6 +520,10 @@ pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error>
     .bind(&d.description)
     .bind(&d.instructions)
     .bind(&d.tools)
+    .bind(by.who)
+    .bind(by.reason.map(|r| r.trim().chars().take(300).collect::<String>()))
+    .bind(by.run_id)
+    .bind(by.restored_from)
     .fetch_optional(&mut **tx)
     .await
     .map_err(taken)?;
@@ -458,7 +534,8 @@ pub async fn update(tx: &mut Tx, id: Uuid, draft: Draft) -> Result<Skill, Error>
 pub async fn replace(tx: &mut Tx, id: Uuid, draft: &Draft, origin: &Value) -> Result<Skill, Error> {
     let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "UPDATE skills SET description = $2, instructions = $3, tools = $4, origin = $5, status = 'review',
-                version = version + 1, updated_at = now()
+                version = version + 1, updated_at = now(), changed_by = 'catalog', change_reason = NULL,
+                change_run_id = NULL, restored_from = NULL
          WHERE id = $1 RETURNING {COLUMNS}"
     )))
     .bind(id)
@@ -562,6 +639,10 @@ mod tests {
             created_at: OffsetDateTime::UNIX_EPOCH,
             updated_at: OffsetDateTime::UNIX_EPOCH,
             reviewed_at: None,
+            changed_by: "import".into(),
+            change_reason: None,
+            restored_from: None,
+            changed_at: OffsetDateTime::UNIX_EPOCH,
         };
         let again = parse(&export(&s)).unwrap();
         assert_eq!(again.draft, p.draft);

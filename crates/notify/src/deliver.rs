@@ -437,6 +437,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
         Some("automation") => uuid.map(app_links::automation),
         Some("file") => uuid.map(app_links::file),
         Some("person") => uuid.map(app_links::person),
+        Some("skill") => uuid.map(app_links::skill),
         Some("app_draft") => uuid.map(app_links::app_draft),
         Some("inbox_subject") => uuid.map(app_links::inbox_subject),
         Some("app") => app_links::app(id),
@@ -1747,6 +1748,13 @@ mod tests {
                 &json!({"kind": "person", "id": id.to_string()})
             ),
             format!("https://b.example/memory/people/{id}")
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "skill", "id": id.to_string()})
+            ),
+            format!("https://b.example/skills/{id}")
         );
         assert_eq!(
             link("https://b.example", &json!({"kind": "settings", "id": "updates"})),

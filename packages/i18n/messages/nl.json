@@ -3104,7 +3104,9 @@
       "automation": "Automatisering",
       "system": "Systeem",
       "channel": "Chat-app",
-      "mcp": "Andere app (MCP)"
+      "mcp": "Andere app (MCP)",
+      "import": "Importeren",
+      "learning": "Leren van een verzoek"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -4475,14 +4477,14 @@
     "import": "Een bestand importeren",
     "imported": "{name} geïmporteerd: controleer het voordat Bragnan het kan gebruiken.",
     "reviewTitle": "Wacht op je beoordeling",
-    "reviewIntro": "Bragnan kan deze pas gebruiken nadat je ze hebt goedgekeurd.",
+    "reviewIntro": "Bragnan kan een nieuwe vaardigheid gebruiken, of een bestaande wijzigen, pas nadat je het hebt goedgekeurd.",
     "status": {
       "review": "Te beoordelen",
       "disabled": "Uit"
     },
     "source": {
       "user": "Door jou geschreven",
-      "agent": "Voorgesteld door Bragnan",
+      "agent": "Geschreven door Bragnan",
       "import": "Geïmporteerd",
       "bragnan": "Wordt meegeleverd met Bragnan",
       "catalog": "Uit de catalogus"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Welke vaardigheden tonen",
       "mine": "Mijn vaardigheden",
+      "learned": "Geleerd",
       "catalog": "Catalogus"
     },
     "search": "Zoek je vaardigheden",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Trainingsplan",
         "description": "Bouwt een plan dat past bij jouw niveau, jouw apparatuur en jouw week."
+      }
+    },
+    "learning": {
+      "title": "Wat Bragnan leert",
+      "intro": "Na een moeilijk verzoek kijkt Bragnan terug naar wat werkte en bewaart dat als een vaardigheid, zodat de volgende sneller gaat. Wanneer een vaardigheid hem op het verkeerde pad bracht, corrigeert hij die vaardigheid.",
+      "change": "Wijzigen",
+      "mode": {
+        "off": "Bragnan houdt zelf niets bij. Je kunt hem nog steeds vragen een vaardigheid te schrijven.",
+        "propose": "Bragnan stelt voor wat hij heeft geleerd, en er verandert niets totdat je het goedkeurt.",
+        "apply": "Bragnan gebruikt wat hij heeft geleerd meteen en vertelt het je in de inbox. Wat hij leerde na het lezen van externe inhoud, en wijzigingen aan vaardigheden die jij schreef, wachten nog steeds op jou."
+      },
+      "empty": "Nog niets geleerd. Vaardigheden verschijnen hier na verzoeken die veel stappen duurden of die je hebt gecorrigeerd.",
+      "decideTitle": "Te beslissen",
+      "decideIntro": "Open elke om te lezen, en accepteer of weiger het.",
+      "weekTitle": "Deze week geleerd",
+      "weekIntro": "Al in gebruik. Open een om te zien wat er veranderde en waarom, of om de eerdere tekst terug te zetten.",
+      "earlierTitle": "Eerder geleerd",
+      "earlierIntro": "Vaardigheden die Bragnan voor deze week schreef of verbeterde.",
+      "line": "{count, plural, =0 {Nog niet gebruikt} one {Een keer gebruikt} other {# keer gebruikt}} · gewijzigd {when}",
+      "proposed": "Wijziging voorgesteld",
+      "proposedInfo": "Bragnan zou deze vaardigheid wijzigen. Open hem om te beslissen.",
+      "proposal": {
+        "improve": "Bragnan stelt een betere tekst voor",
+        "improveBody": "Hier is wat er zou veranderen. Totdat je accepteert, blijft Bragnan de tekst volgen die je hebt.",
+        "improveAccept": "Gebruik de nieuwe tekst",
+        "merge": "Bragnan stelt voor om twee vaardigheden samen te voegen",
+        "mergeBody": "Deze vaardigheid zou ook “{other}” omvatten, en “{other}” wordt uitgeschakeld. Je kunt het later weer inschakelen.",
+        "mergeAccept": "Voeg ze samen",
+        "retire": "Bragnan stelt voor om deze vaardigheid uit te schakelen",
+        "retireBody": "Het is al lange tijd niet gebruikt. Het blijft in je lijst en je kunt het weer inschakelen.",
+        "retireAccept": "Schakel het uit"
+      },
+      "why": "Waarom: {reason}",
+      "diff": "Wat er verandert",
+      "refuse": "Houd het zoals het is",
+      "accepted": "Klaar.",
+      "refused": "De vaardigheid blijft zoals hij is.",
+      "usesTitle": "Hoe het gaat",
+      "usesIntro": "De verzoeken die deze vaardigheid hebben gebruikt. Verzoeken in de privémodus worden niet meegeteld.",
+      "notUsed": "Nog geen verzoek heeft het gebruikt.",
+      "followed": "Gebruikt",
+      "worked": "Verzoeken die goed gingen",
+      "failed": "Verzoeken die mislukten",
+      "last": "Laatste keer",
+      "times": "{count, plural, =0 {Nooit} one {Een keer} other {# keer}}",
+      "historyTitle": "Geschiedenis",
+      "historyIntro": "De laatste 50 teksten van deze vaardigheid. Open een om te zien wat er veranderde. Het terugzetten van een behoudt alle anderen.",
+      "revision": "Revisie {version}",
+      "revisionNow": "Revisie {version}, degene die in gebruik is",
+      "by": {
+        "user": "Geschreven door jou",
+        "agent": "Geschreven door Bragnan",
+        "import": "Geïmporteerd",
+        "bragnan": "Kwam met een update van Bragnan",
+        "catalog": "Afkomstig uit de catalogus"
+      },
+      "restored": "Teruggezet vanuit revisie {version}.",
+      "putBack": "Zet deze tekst terug",
+      "putBackConfirm": "Revisie {version} terugzetten? De huidige tekst blijft in de geschiedenis.",
+      "isBack": "Revisie {version} is terug.",
+      "setting": {
+        "title": "Leren van jouw verzoeken",
+        "about": "Na een moeilijk verzoek kan Bragnan bewaren wat werkte als een vaardigheid, en een vaardigheid corrigeren die niet werkte. Je ziet dit allemaal in Vaardigheden, waar je elke wijziging ongedaan kunt maken.",
+        "label": "Wat Bragnan doet met wat het leert",
+        "offHere": "Jouw beheerders hebben het leren op deze instantie uitgeschakeld.",
+        "value_instance": "Wat jouw beheerders hebben gekozen",
+        "value_propose": "Vraag mij altijd eerst",
+        "hint_propose": "Bragnan stelt voor wat het heeft geleerd, en er verandert niets totdat je het goedkeurt.",
+        "value_off": "Niet leren",
+        "hint_off": "Bragnan bewaart niets zelf. Je kunt het nog steeds vragen om een vaardigheid te schrijven."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Een app uit het register teruggetrokken",
       "session_revoke": "Een apparaat afgemeld",
       "skill_approved": "Een vaardigheid goedgekeurd",
+      "skill_change_accepted": "Een wijziging aan een vaardigheid geaccepteerd",
       "storage_activate": "Een opslaglocatie als actief ingesteld",
       "storage_create": "Een opslaglocatie toegevoegd",
       "storage_delete": "Een opslaglocatie verwijderd",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Code uitvoeren met internettoegang",
       "run_skill_script": "Een vaardigheidsscript uitvoeren",
       "save_person": "Een contactkaart bijwerken",
-      "save_skill": "Een vaardigheid voorstellen",
+      "save_skill": "Een vaardigheid bewaren",
+      "improve_skill": "Een vaardigheid verbeteren",
       "search_conversations": "Eerdere gesprekken doorzoeken",
       "show_in_app": "In de app tonen",
       "view_help": "Zoek op hoe je iets kunt weergeven",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Voert een kort programma uit dat de sites kan bereiken die de beheerder toestaat.",
       "run_skill_script": "Voert een programma uit dat bij een vaardigheid hoort, geïsoleerd en offline.",
       "save_person": "Voegt een kaart van iemand toe of werkt deze bij: relatie, verjaardag, notities.",
-      "save_skill": "Schrijft een manier om iets te doen als een vaardigheid, ter beoordeling door jou.",
-      "search_conversations": "Zoekt een woord of zin in je eerdere berichten.",
+      "save_skill": "Schrijft een manier van iets doen als een vaardigheid, om het later opnieuw te doen.",
+      "improve_skill": "Corrigeert de stappen van een van jouw vaardigheden die niet goed werkte.",
+      "search_conversations": "Vindt wat er is gezegd in jouw eerdere gesprekken, op woorden of op betekenis.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
       "view_help": "Zoekt op hoe je een grafiek, een kaart, een formulier en meer in een antwoord tekent.",
       "request_feature": "Vraagt om een functie die is uitgeschakeld wanneer jouw verzoek deze nodig heeft, altijd met jouw goedkeuring.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Voert een kort programma uit dat ook internet kan bereiken, maar alleen de sites die de beheerder toestaat. Het is geïsoleerd van de rest, en elke site die het probeerde te bereiken, wordt vermeld in het resultaat.",
       "run_skill_script": "Voert een programma uit dat bij een van uw vaardigheden hoort, geïsoleerd en zonder internet, met alleen de bestanden die eraan worden gegeven. U keurt elke uitvoering goed.",
       "save_person": "Voegt de kaart van iemand die u kent toe of werkt deze bij: relatie, bijnaam, verjaardag, notities. Wat u zelf hebt bevestigd, wordt nooit overschreven.",
-      "save_skill": "Schrijft een manier van iets doen op, stap voor stap, zodat het dit de volgende keer kan volgen. De vaardigheid wacht in Vaardigheden en wordt niet gebruikt totdat u deze hebt beoordeeld.",
-      "search_conversations": "Vindt een woord of een zin in de berichten die u eerder hebt verzonden, met hun datum, de meest recente eerst.",
+      "save_skill": "Schrijft een manier van iets doen stap voor stap op, zodat het deze de volgende keer kan volgen. De vaardigheid wacht in Vaardigheden totdat je deze hebt beoordeeld, tenzij het leren is ingesteld om direct toe te passen. Wat het schreef na het lezen van externe inhoud wacht altijd op je. Je kunt elke vaardigheid wijzigen of ongedaan maken.",
+      "improve_skill": "Schrijft een betere tekst voor een vaardigheid die het zojuist heeft gevolgd, wanneer een stap fout of ontbrekend was, met de reden. Een vaardigheid die je hebt geschreven of geïnstalleerd wordt nooit zonder jou gewijzigd: de wijziging wordt voorgesteld in Vaardigheden. Elke eerdere tekst wordt bewaard en je kunt deze terugzetten.",
+      "search_conversations": "Doorzoekt jouw eerdere gesprekken, wat je schreef en wat het antwoordde, op woorden en op betekenis. Het leest korte fragmenten met hun datum, alleen uit jouw eigen gesprekken.",
       "show_in_app": "Laat u zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor u.",
       "view_help": "Leest, in Bragnan zelf, hoe een grafiek, een tabel, een diagram, een kaart, een formulier of een andere tekening wordt geschreven voordat het in een antwoord wordt geplaatst. Het leest niets van jou, stuurt niets en verandert niets.",
       "request_feature": "Wanneer jouw verzoek een functie nodig heeft die hier is uitgeschakeld (code uitvoeren, internettoegang voor programma's, de browser, apps in Rust, de werkplaats), vraagt het erom in plaats van op te geven. Je keurt elke keer goed. Als je een beheerder bent, schakelt goedkeuren de functie in voor iedereen op deze Bragnan. Als je dat niet bent, ontvangen jouw beheerders het verzoek met de getoonde reden en beslissen ze. Het kan nooit zelf iets inschakelen.",
@@ -7816,6 +7893,13 @@
         "about": "Als alle modellen die iemand heeft ingesteld zijn mislukt, nemen de andere providers die diegene kan gebruiken het over, ook als die persoon het model zelf koos. In de privémodus alleen modellen van je eigen netwerk.",
         "value_on": "Aan",
         "value_off": "Uit: alleen de modellen die elke persoon heeft ingesteld"
+      },
+      "learning": {
+        "name": "Leren van verzoeken",
+        "about": "Na een moeilijk verzoek kan Bragnan schrijven wat werkte als een vaardigheid van die persoon, en een vaardigheid corrigeren die niet werkte. Elke persoon kan kiezen om eerst gevraagd te worden, of helemaal niet te leren.",
+        "value_off": "Uit: er wordt niets geleerd",
+        "value_propose": "Voorstellen: elke persoon keurt goed wat er wordt geleerd",
+        "value_apply": "Direct toepassen: alleen wat afkomstig is van externe inhoud, en wijzigingen aan een vaardigheid die de persoon schreef, worden voorgesteld"
       }
     },
     "amounts": {

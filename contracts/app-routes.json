@@ -51,6 +51,7 @@
     "/apps/{app}",
     "/apps/{app}/open",
     "/skills",
+    "/skills/learned",
     "/skills/catalog",
     "/skills/catalog/{app}",
     "/skills/{id}",

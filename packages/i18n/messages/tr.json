@@ -3104,7 +3104,9 @@
       "automation": "Otomasyon",
       "system": "Sistem",
       "channel": "Sohbet uygulaması",
-      "mcp": "Başka bir uygulama (MCP)"
+      "mcp": "Başka bir uygulama (MCP)",
+      "import": "İçe Aktar",
+      "learning": "Bir istekten öğrenme"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -4475,14 +4477,14 @@
     "import": "Dosya içe aktar",
     "imported": "{name} içe aktarıldı: Bragnan kullanmadan önce inceleyin.",
     "reviewTitle": "İncelemenizi bekliyor",
-    "reviewIntro": "Bragnan bunları ancak onayladıktan sonra kullanabilir.",
+    "reviewIntro": "Bragnan, yalnızca siz onayladıktan sonra yeni bir beceri kullanabilir veya mevcut bir beceriyi değiştirebilir.",
     "status": {
       "review": "İncelenecek",
       "disabled": "Kapalı"
     },
     "source": {
       "user": "Sizin tarafınızdan yazıldı",
-      "agent": "Bragnan tarafından önerildi",
+      "agent": "Bragnan tarafından yazıldı",
       "import": "İçe aktarıldı",
       "bragnan": "Bragnan ile birlikte gelir",
       "catalog": "Katalogdan"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Hangi beceriler gösterilsin",
       "mine": "Becerilerim",
+      "learned": "Öğrenildi",
       "catalog": "Katalog"
     },
     "search": "Becerilerinizde ara",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Antrenman planı",
         "description": "Seviyenize, ekipmanınıza ve haftanıza uygun bir plan oluşturur."
+      }
+    },
+    "learning": {
+      "title": "Bragnan'ın öğrendikleri",
+      "intro": "Zorlu bir istekten sonra Bragnan, neyin işe yaradığını değerlendirir ve bunu bir beceri olarak saklar, böylece bir sonraki istek daha hızlı ilerler. Bir beceri onu yanlış yönlendirdiğinde, o beceriyi düzeltir.",
+      "change": "Değiştir",
+      "mode": {
+        "off": "Bragnan kendi başına hiçbir şey saklamaz. Yine de ondan bir beceri yazmasını isteyebilirsiniz.",
+        "propose": "Bragnan öğrendiklerini önerir ve siz onaylayana kadar hiçbir şey değişmez.",
+        "apply": "Bragnan öğrendiklerini hemen kullanır ve size gelen kutusunda bildirir. Dışarıdaki içeriği okuduktan sonra öğrendikleri ve sizin yazdığınız becerilerde yaptığı değişiklikler yine de sizi bekler."
+      },
+      "empty": "Henüz hiçbir şey öğrenilmedi. Beceriler, birçok adım gerektiren veya düzelttiğiniz isteklerden sonra burada görünür.",
+      "decideTitle": "Karar verilecek",
+      "decideIntro": "Her birini okuyup kabul edin veya reddedin.",
+      "weekTitle": "Bu hafta öğrenildi",
+      "weekIntro": "Zaten kullanımda. Neyin değiştiğini ve nedenini görmek veya önceki metnini geri getirmek için birini açın.",
+      "earlierTitle": "Daha önce öğrenildi",
+      "earlierIntro": "Bragnan'ın bu haftadan önce yazdığı veya geliştirdiği beceriler.",
+      "line": "{count, plural, =0 {Henüz kullanılmadı} one {Bir kez kullanıldı} other {# kez kullanıldı}} · değiştirildi {when}",
+      "proposed": "Değişiklik önerildi",
+      "proposedInfo": "Bragnan bu beceriyi değiştirecek. Karar vermek için açın.",
+      "proposal": {
+        "improve": "Bragnan daha iyi bir metin öneriyor",
+        "improveBody": "Değişecek olan şey budur. Kabul edene kadar Bragnan mevcut metninizi kullanmaya devam eder.",
+        "improveAccept": "Yeni metni kullan",
+        "merge": "Bragnan iki beceriyi birleştirmeyi öneriyor",
+        "mergeBody": "Bu beceri “{other}” kapsamını da içerecek ve “{other}” devre dışı bırakılacak. Daha sonra tekrar etkinleştirebilirsiniz.",
+        "mergeAccept": "Birleştir",
+        "retire": "Bragnan bu beceriyi devre dışı bırakmayı öneriyor",
+        "retireBody": "Uzun süredir kullanılmadı. Listenizde kalır ve tekrar açabilirsiniz.",
+        "retireAccept": "Devre dışı bırak"
+      },
+      "why": "Nedeni: {reason}",
+      "diff": "Değişenler",
+      "refuse": "Olduğu gibi bırak",
+      "accepted": "Tamam.",
+      "refused": "Beceri olduğu gibi kalır.",
+      "usesTitle": "Nasıl gidiyor",
+      "usesIntro": "Bu beceriyi kullanan istekler. Gizli modda yapılan istekler sayılmaz.",
+      "notUsed": "Henüz hiçbir istek kullanmadı.",
+      "followed": "Kullanıldı",
+      "worked": "Başarılı istekler",
+      "failed": "Başarısız istekler",
+      "last": "Son kez",
+      "times": "{count, plural, =0 {Hiç} one {1 kez} other {# kez}}",
+      "historyTitle": "Geçmiş",
+      "historyIntro": "Bu becerinin son 50 metni. Neyi değiştirdiğini görmek için birini açın. Birini geri getirmek diğerlerini korur.",
+      "revision": "Revizyon {version}",
+      "revisionNow": "Revizyon {version}, kullanımdaki",
+      "by": {
+        "user": "Sizin tarafınızdan yazıldı",
+        "agent": "Bragnan tarafından yazıldı",
+        "import": "İçe aktarıldı",
+        "bragnan": "Bragnan'ın bir güncellemesiyle geldi",
+        "catalog": "Katalogdan geldi"
+      },
+      "restored": "{version} revizyonundan geri getirildi.",
+      "putBack": "Bu metni geri getirin",
+      "putBackConfirm": "{version} revizyonu geri getirilsin mi? Şu anki metniniz geçmişte kalır.",
+      "isBack": "{version} revizyonu geri döndü.",
+      "setting": {
+        "title": "İsteklerinizden öğrenme",
+        "about": "Zor bir istekten sonra, Bragnan işe yarayanı bir beceri olarak saklayabilir ve işe yaramayan bir beceriyi düzeltebilir. Tüm bunları Beceriler'de görürsünüz, burada her değişikliği geri alabilirsiniz.",
+        "label": "Bragnan'ın öğrendikleriyle ne yaptığı",
+        "offHere": "Yöneticileriniz bu örnekte öğrenmeyi kapattı.",
+        "value_instance": "Yöneticilerinizin seçtiği",
+        "value_propose": "Önce bana sorun",
+        "hint_propose": "Bragnan öğrendiklerini önerir ve siz onaylayana kadar hiçbir şey değişmez.",
+        "value_off": "Öğrenmeyin",
+        "hint_off": "Bragnan kendi başına hiçbir şey saklamaz. Yine de ondan bir beceri yazmasını isteyebilirsiniz."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Bir uygulamayı kayıttan çekti",
       "session_revoke": "Bir cihazın oturumunu kapattı",
       "skill_approved": "Bir beceriyi onayladı",
+      "skill_change_accepted": "Bir becerideki değişiklik kabul edildi",
       "storage_activate": "Bir depolama konumunu aktif hale getirdi",
       "storage_create": "Bir depolama konumu ekledi",
       "storage_delete": "Bir depolama konumunu kaldırdı",
@@ -7323,7 +7397,8 @@
       "run_code_online": "İnternet erişimiyle kodu çalıştır",
       "run_skill_script": "Bir beceri betiğini çalıştır",
       "save_person": "Kişi kartını güncelle",
-      "save_skill": "Beceri öner",
+      "save_skill": "Bir beceriyi saklayın",
+      "improve_skill": "Bir beceriyi geliştirin",
       "search_conversations": "Geçmiş konuşmaları ara",
       "show_in_app": "Uygulamada göster",
       "view_help": "Bir şeyin nasıl gösterileceğine bakın",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Yöneticinin izin verdiği sitelere erişebilen kısa bir program çalıştırır.",
       "run_skill_script": "Bir beceriyle gelen bir programı çalıştırır, izole ve çevrimdışı.",
       "save_person": "Bir kişinin kartını ekler veya günceller: ilişki, doğum günü, notlar.",
-      "save_skill": "Bir şeyi yapmanın bir yolunu beceri olarak yazar, incelemeniz için.",
-      "search_conversations": "Geçmiş mesajlarınızda bir kelime veya ifade arar.",
+      "save_skill": "Bir şeyi yapmanın bir yolunu, daha sonra tekrar yapmak üzere bir beceri olarak yazar.",
+      "improve_skill": "İyi çalışmayan becerilerinizden birinin adımlarını düzeltir.",
+      "search_conversations": "Geçmiş konuşmalarınızda söylenenleri, kelimelere veya anlama göre bulur.",
       "show_in_app": "Doğru ekranı açar ve bir düğmeye veya ayara işaret eder, tıklamadan.",
       "view_help": "Bir cevapta grafik, harita, form ve daha fazlasının nasıl çizileceğini araştırır.",
       "request_feature": "Talebiniz gerektirdiğinde kapalı bir özellik ister, her zaman onayınızla.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "İnternete de erişebilen ancak yalnızca yöneticinin izin verdiği sitelere erişen kısa bir program çalıştırır. Geri kalanından izole edilmiştir ve erişmeye çalıştığı her site sonuçta listelenir.",
       "run_skill_script": "Yeteneklerinizden biriyle birlikte gelen, izole edilmiş ve internetsiz, yalnızca kendisine verilen dosyalarla çalışan bir program çalıştırır. Her çalıştırmayı onaylarsınız.",
       "save_person": "Tanıdığınız birinin kartını ekler veya günceller: ilişki, takma ad, doğum günü, notlar. Kendiniz onayladığınız şey asla üzerine yazılmaz.",
-      "save_skill": "Bir şeyi yapmanın bir yolunu adım adım yazar, böylece bir dahaki sefere onu takip edebilir. Yetenek, Yetenekler'de bekler ve siz inceleyene kadar kullanılmaz.",
-      "search_conversations": "Daha önce gönderdiğiniz mesajlarda bir kelime veya ifadeyi, tarihleriyle birlikte, en yeniden en eskiye doğru bulur.",
+      "save_skill": "Bir şeyi yapmanın bir yolunu adım adım yazar, böylece bir dahaki sefere onu takip edebilir. Beceri, öğrenme hemen uygulanacak şekilde ayarlanmadıysa, siz inceleyene kadar Beceriler'de bekler. Dış içerik okuduktan sonra yazdıkları her zaman sizi bekler. Her birini değiştirebilir veya geri alabilirsiniz.",
+      "improve_skill": "Az önce takip ettiği bir beceri için, bir adım yanlış veya eksik olduğunda, nedeniyle birlikte daha iyi bir metin yazar. Sizin yazdığınız veya yüklediğiniz bir beceri siz olmadan asla değiştirilmez: değişiklik Beceriler'de önerilir. Önceki her metin saklanır ve onu geri getirebilirsiniz.",
+      "search_conversations": "Geçmiş konuşmalarınızı, sizin yazdıklarınızı ve onun yanıtlarını, kelimelere ve anlama göre arar. Yalnızca kendi konuşmalarınızdan, tarihleriyle birlikte kısa alıntılar okur.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
       "request_feature": "Talebiniz burada kapalı bir özellik gerektirdiğinde (kod çalıştırma, programlar için internet erişimi, tarayıcı, Rust uygulamaları, atölye), pes etmek yerine onu ister. Her seferinde onaylarsınız. Yöneticiyseniz, onaylamak bu Bragnan'daki herkes için özelliği açar. Yönetici değilseniz, yöneticileriniz talebi gösterilen nedenle alır ve karar verir. Kendi kendine hiçbir şeyi açamaz.",
@@ -7816,6 +7893,13 @@
         "about": "Bir kişinin ayarladığı tüm modeller başarısız olduğunda, modeli kendisi seçmiş olsa bile kullanabildiği diğer sağlayıcılar devralır. Özel modda yalnızca kendi ağınızdaki modeller.",
         "value_on": "Açık",
         "value_off": "Kapalı: yalnızca her kişinin ayarladığı modeller"
+      },
+      "learning": {
+        "name": "İsteklerden öğrenme",
+        "about": "Zor bir istekten sonra, Bragnan işe yarayanı o kişinin bir becerisi olarak yazabilir ve işe yaramayan bir beceriyi düzeltebilir. Her kişi önce sorulmasını veya hiç öğrenmemeyi seçebilir.",
+        "value_off": "Kapalı: hiçbir şey öğrenilmez",
+        "value_propose": "Önerin",
+        "value_apply": "Hemen uygulayın"
       }
     },
     "amounts": {

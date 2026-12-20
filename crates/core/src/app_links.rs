@@ -20,6 +20,11 @@ pub fn file(id: Uuid) -> String {
     format!("/files/{id}")
 }
 
+/// A skill.
+pub fn skill(id: Uuid) -> String {
+    format!("/skills/{id}")
+}
+
 /// A person in Memory.
 pub fn person(id: Uuid) -> String {
     format!("/memory/people/{id}")

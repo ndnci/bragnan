@@ -47,6 +47,7 @@ import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
+import { LearningSettings } from "./LearningSettings";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
@@ -341,6 +342,7 @@ function Agent() {
   return (
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
+      <LearningSettings />
       <BrowserSettings />
     </div>
   );

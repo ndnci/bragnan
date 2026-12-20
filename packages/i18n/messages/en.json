@@ -3104,7 +3104,9 @@
       "automation": "Automation",
       "system": "System",
       "channel": "Chat app",
-      "mcp": "Another app (MCP)"
+      "mcp": "Another app (MCP)",
+      "import": "Import",
+      "learning": "Learning from a request"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -4475,14 +4477,14 @@
     "import": "Import a file",
     "imported": "{name} imported: review it before Bragnan can use it.",
     "reviewTitle": "Waiting for your review",
-    "reviewIntro": "Bragnan can use these only after you approve them.",
+    "reviewIntro": "Bragnan can use a new skill, or change one you have, only after you approve it.",
     "status": {
       "review": "To review",
       "disabled": "Off"
     },
     "source": {
       "user": "Written by you",
-      "agent": "Proposed by Bragnan",
+      "agent": "Written by Bragnan",
       "import": "Imported",
       "bragnan": "Comes with Bragnan",
       "catalog": "From the catalog"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Which skills to show",
       "mine": "My skills",
+      "learned": "Learned",
       "catalog": "Catalog"
     },
     "search": "Search your skills",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Training plan",
         "description": "Builds a plan that fits your level, your equipment and your week."
+      }
+    },
+    "learning": {
+      "title": "What Bragnan learns",
+      "intro": "After a difficult request, Bragnan looks back at what worked and keeps it as a skill, so that the next one goes faster. When a skill led it wrong, it corrects that skill.",
+      "change": "Change",
+      "mode": {
+        "off": "Bragnan keeps nothing by itself. You can still ask it to write a skill.",
+        "propose": "Bragnan proposes what it learned, and nothing changes until you approve it.",
+        "apply": "Bragnan uses what it learned at once and tells you in the inbox. What it learned after reading outside content, and changes to skills you wrote, still wait for you."
+      },
+      "empty": "Nothing learned yet. Skills appear here after requests that took many steps or that you corrected.",
+      "decideTitle": "To decide",
+      "decideIntro": "Open each one to read it, then accept or refuse it.",
+      "weekTitle": "Learned this week",
+      "weekIntro": "Already in use. Open one to see what changed and why, or to put its earlier text back.",
+      "earlierTitle": "Learned earlier",
+      "earlierIntro": "Skills that Bragnan wrote or improved before this week.",
+      "line": "{count, plural, =0 {Not used yet} one {Used once} other {Used # times}} · changed {when}",
+      "proposed": "Change proposed",
+      "proposedInfo": "Bragnan would change this skill. Open it to decide.",
+      "proposal": {
+        "improve": "Bragnan proposes a better text",
+        "improveBody": "Here is what would change. Until you accept, Bragnan keeps following the text you have.",
+        "improveAccept": "Use the new text",
+        "merge": "Bragnan proposes to merge two skills",
+        "mergeBody": "This skill would cover “{other}” too, and “{other}” would be turned off. You can turn it back on later.",
+        "mergeAccept": "Merge them",
+        "retire": "Bragnan proposes to turn this skill off",
+        "retireBody": "It has not been used for a long time. It stays in your list, and you can turn it back on.",
+        "retireAccept": "Turn it off"
+      },
+      "why": "Why: {reason}",
+      "diff": "What changes",
+      "refuse": "Keep it as it is",
+      "accepted": "Done.",
+      "refused": "The skill stays as it is.",
+      "usesTitle": "How it goes",
+      "usesIntro": "The requests that used this skill. Requests made in private mode are not counted.",
+      "notUsed": "No request used it yet.",
+      "followed": "Used",
+      "worked": "Requests that went well",
+      "failed": "Requests that failed",
+      "last": "Last time",
+      "times": "{count, plural, =0 {Not once} one {One time} other {# times}}",
+      "historyTitle": "History",
+      "historyIntro": "The last 50 texts of this skill. Open one to see what it changed. Putting one back keeps all the others.",
+      "revision": "Revision {version}",
+      "revisionNow": "Revision {version}, the one in use",
+      "by": {
+        "user": "Written by you",
+        "agent": "Written by Bragnan",
+        "import": "Imported",
+        "bragnan": "Came with an update of Bragnan",
+        "catalog": "Came from the catalog"
+      },
+      "restored": "Put back from revision {version}.",
+      "putBack": "Put this text back",
+      "putBackConfirm": "Put revision {version} back? The text you have now stays in the history.",
+      "isBack": "Revision {version} is back.",
+      "setting": {
+        "title": "Learning from your requests",
+        "about": "After a difficult request, Bragnan can keep what worked as a skill, and correct a skill that did not work. You see all of it in Skills, where you can undo each change.",
+        "label": "What Bragnan does with what it learns",
+        "offHere": "Your administrators turned learning off on this instance.",
+        "value_instance": "What your administrators chose",
+        "value_propose": "Always ask me first",
+        "hint_propose": "Bragnan proposes what it learned, and nothing changes until you approve it.",
+        "value_off": "Do not learn",
+        "hint_off": "Bragnan keeps nothing by itself. You can still ask it to write a skill."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Withdrew an app from the registry",
       "session_revoke": "Signed out a device",
       "skill_approved": "Approved a skill",
+      "skill_change_accepted": "Accepted a change to a skill",
       "storage_activate": "Made a storage location the active one",
       "storage_create": "Added a storage location",
       "storage_delete": "Removed a storage location",
@@ -7323,7 +7397,8 @@
       "run_code_online": "Run code with internet access",
       "run_skill_script": "Run a skill's script",
       "save_person": "Update a contact card",
-      "save_skill": "Propose a skill",
+      "save_skill": "Keep a skill",
+      "improve_skill": "Improve a skill",
       "search_conversations": "Search past conversations",
       "show_in_app": "Show in the app",
       "view_help": "Look up how to show something",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Runs a short program that can reach the sites the administrator allows.",
       "run_skill_script": "Runs a program that comes with a skill, isolated and offline.",
       "save_person": "Adds or updates someone’s card: relationship, birthday, notes.",
-      "save_skill": "Writes a way of doing something as a skill, for you to review.",
-      "search_conversations": "Finds a word or a phrase in your past messages.",
+      "save_skill": "Writes a way of doing something as a skill, to do it again later.",
+      "improve_skill": "Corrects the steps of one of your skills that did not work well.",
+      "search_conversations": "Finds what was said in your past conversations, by words or by meaning.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
       "request_feature": "Asks for a feature that is off when your request needs it, always with your approval.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "Runs a short program that can also reach the internet, but only the sites the administrator allows. It is isolated from the rest, and every site it tried to reach is listed in the result.",
       "run_skill_script": "Runs a program that comes with one of your skills, isolated and without internet, with only the files handed to it. You approve each run.",
       "save_person": "Adds or updates the card of someone you know: relationship, nickname, birthday, notes. What you confirmed yourself is never overwritten.",
-      "save_skill": "Writes down a way of doing something, step by step, so that it can follow it next time. The skill waits in Skills and is not used until you have reviewed it.",
-      "search_conversations": "Finds a word or a phrase in the messages you sent before, with their date, the most recent first.",
+      "save_skill": "Writes down a way of doing something, step by step, so that it can follow it next time. The skill waits in Skills until you have reviewed it, unless learning is set to apply at once. What it wrote after reading outside content always waits for you. You can change or undo each one.",
+      "improve_skill": "Writes a better text for a skill it has just followed, when a step was wrong or missing, with the reason. A skill you wrote or installed is never changed without you: the change is proposed in Skills. Every earlier text is kept, and you can put it back.",
+      "search_conversations": "Searches your past conversations, what you wrote and what it answered, by words and by meaning. It reads short extracts with their date, only from your own conversations.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
       "request_feature": "When your request needs a feature that is off here (running code, internet access for programs, the browser, apps in Rust, the workshop), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns the feature on for everyone on this Bragnan. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
@@ -7816,6 +7893,13 @@
         "about": "When every model someone set has failed, the other providers they can use take over, even if they picked the model themselves. In private mode, only models of your own network do.",
         "value_on": "On",
         "value_off": "Off: only the models each person set"
+      },
+      "learning": {
+        "name": "Learning from requests",
+        "about": "After a difficult request, Bragnan can write what worked as a skill of that person, and correct a skill that did not work. Each person can choose to be asked first, or not to learn at all.",
+        "value_off": "Off: nothing is learned",
+        "value_propose": "Propose: each person approves what is learned",
+        "value_apply": "Apply at once: only what came from outside content, and changes to a skill the person wrote, are proposed"
       }
     },
     "amounts": {

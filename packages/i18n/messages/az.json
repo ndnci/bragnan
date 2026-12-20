@@ -3104,7 +3104,9 @@
       "automation": "Avtomatlaşdırma",
       "system": "Sistem",
       "channel": "Söhbət tətbiqi",
-      "mcp": "Başqa tətbiq (MCP)"
+      "mcp": "Başqa tətbiq (MCP)",
+      "import": "İdxal",
+      "learning": "Sorğudan öyrənmə"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -4475,14 +4477,14 @@
     "import": "Fayl idxal et",
     "imported": "{name} idxal edildi: Bragnan istifadə edə bilməzdən əvvəl onu nəzərdən keçirin.",
     "reviewTitle": "Nəzərdən keçirməniz gözlənilir",
-    "reviewIntro": "Bragnan bunları yalnız siz təsdiq etdikdən sonra istifadə edə bilər.",
+    "reviewIntro": "Bragnan yeni bir bacarıqdan istifadə edə bilər və ya mövcud olanı dəyişə bilər, ancaq siz təsdiq etdikdən sonra.",
     "status": {
       "review": "Nəzərdən keçiriləcək",
       "disabled": "Söndürülmüş"
     },
     "source": {
       "user": "Sizin tərəfindən yazılmışdır",
-      "agent": "Bragnan tərəfindən təklif edilmişdir",
+      "agent": "Bragnan tərəfindən yazılıb",
       "import": "İdxal edilmişdir",
       "bragnan": "Bragnan ilə gəlir",
       "catalog": "Kataloqdan"
@@ -4549,6 +4551,7 @@
     "views": {
       "label": "Hansı bacarıqları göstərmək",
       "mine": "Mənim bacarıqlarım",
+      "learned": "Öyrənildi",
       "catalog": "Kataloq"
     },
     "search": "Bacarıqlarınızı axtarın",
@@ -4875,6 +4878,76 @@
       "workout-plan": {
         "title": "Məşq planı",
         "description": "Səviyyənizə, avadanlıqlarınıza və həftənizə uyğun bir plan qurur."
+      }
+    },
+    "learning": {
+      "title": "Bragnanın öyrəndikləri",
+      "intro": "Çətin bir sorğudan sonra Bragnan nəyin işə yaradığına baxır və onu bacarıq kimi saxlayır ki, növbəti sorğu daha sürətli getsin. Bir bacarıq onu səhv yönləndirdikdə, həmin bacarığı düzəldir.",
+      "change": "Dəyiş",
+      "mode": {
+        "off": "Bragnan özbaşına heç nə saxlamır. Siz hələ də ondan bacarıq yazmasını istəyə bilərsiniz.",
+        "propose": "Bragnan öyrəndiklərini təklif edir və siz təsdiq edənə qədər heç nə dəyişmir.",
+        "apply": "Bragnan öyrəndiklərini dərhal tətbiq edir və sizə gələn qutusunda bildirir. Xarici məzmunu oxuduqdan sonra öyrəndikləri və sizin yazdığınız bacarıqlara edilən dəyişikliklər hələ də sizi gözləyir."
+      },
+      "empty": "Hələ heç nə öyrənilməyib. Bacarıqlar burada çox addım tələb edən və ya sizin düzəltdiyiniz sorğulardan sonra görünür.",
+      "decideTitle": "Qərar vermək",
+      "decideIntro": "Hər birini oxumaq üçün açın, sonra qəbul edin və ya rədd edin.",
+      "weekTitle": "Bu həftə öyrənildi",
+      "weekIntro": "Artıq istifadə olunur. Nəyin dəyişdiyini və niyə dəyişdiyini görmək və ya əvvəlki mətnini geri qaytarmaq üçün birini açın.",
+      "earlierTitle": "Daha əvvəl öyrənildi",
+      "earlierIntro": "Bragnanın bu həftədən əvvəl yazdığı və ya təkmilləşdirdiyi bacarıqlar.",
+      "line": "{count, plural, =0 {Hələ istifadə olunmayıb} one {Bir dəfə istifadə olunub} other {# dəfə istifadə olunub}} · {when} dəyişdirildi",
+      "proposed": "Dəyişiklik təklif edildi",
+      "proposedInfo": "Bragnan bu bacarığı dəyişəcək. Qərar vermək üçün açın.",
+      "proposal": {
+        "improve": "Bragnan daha yaxşı mətn təklif edir",
+        "improveBody": "Dəyişəcək şey budur. Siz qəbul edənə qədər Bragnan mövcud mətnə əməl etməyə davam edir.",
+        "improveAccept": "Yeni mətndən istifadə et",
+        "merge": "Bragnan iki bacarığı birləşdirməyi təklif edir",
+        "mergeBody": "Bu bacarıq “{other}” bacarığını da əhatə edəcək və “{other}” söndürüləcək. Daha sonra onu yenidən aktivləşdirə bilərsiniz.",
+        "mergeAccept": "Onları birləşdir",
+        "retire": "Bragnan bu bacarığı söndürməyi təklif edir",
+        "retireBody": "Uzun müddətdir istifadə olunmayıb. Siyahınızda qalır və onu yenidən aktivləşdirə bilərsiniz.",
+        "retireAccept": "Onu söndür"
+      },
+      "why": "Niyə: {reason}",
+      "diff": "Nə dəyişir",
+      "refuse": "Olduğu kimi saxla",
+      "accepted": "Tamamlandı.",
+      "refused": "Bacarıq olduğu kimi qalır.",
+      "usesTitle": "Necə gedir",
+      "usesIntro": "Bu bacarıqdan istifadə edən sorğular. Şəxsi rejimdə edilən sorğular sayılmır.",
+      "notUsed": "Hələ heç bir sorğu ondan istifadə etməyib.",
+      "followed": "İstifadə olunub",
+      "worked": "Uğurlu sorğular",
+      "failed": "Uğursuz sorğular",
+      "last": "Son dəfə",
+      "times": "{count, plural, =0 {Heç vaxt} one {Bir dəfə} other {# dəfə}}",
+      "historyTitle": "Tarixçə",
+      "historyIntro": "Bu bacarığın son 50 mətni. Nəyi dəyişdirdiyini görmək üçün birini açın. Birini geri qaytarmaq digərlərini saxlayır.",
+      "revision": "Versiya {version}",
+      "revisionNow": "Versiya {version}, istifadə olunan",
+      "by": {
+        "user": "Sizin tərəfinizdən yazılıb",
+        "agent": "Bragnan tərəfindən yazılıb",
+        "import": "İdxal edildi",
+        "bragnan": "Bragnan yeniləməsi ilə gəldi",
+        "catalog": "Kataloqdan gəldi"
+      },
+      "restored": "{version} versiyasından geri qaytarıldı.",
+      "putBack": "Bu mətni geri qoyun",
+      "putBackConfirm": "{version} versiyasını geri qoyaq? İndi sahib olduğunuz mətn tarixçədə qalır.",
+      "isBack": "{version} versiyası geri qayıtdı.",
+      "setting": {
+        "title": "Sorğularınızdan öyrənmə",
+        "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı saxlaya və işləməyən bacarığı düzəldə bilər. Bunların hamısını Bacarıqlar bölməsində görəcəksiniz, burada hər dəyişikliyi geri ala bilərsiniz.",
+        "label": "Bragnanın öyrəndikləri ilə nə etdiyi",
+        "offHere": "Administratorlarınız bu instansiyada öyrənməni söndürüblər.",
+        "value_instance": "Administratorlarınızın seçdiyi",
+        "value_propose": "Həmişə əvvəlcə məndən soruş",
+        "hint_propose": "Bragnan öyrəndiklərini təklif edir və siz təsdiqləməyincə heç nə dəyişmir.",
+        "value_off": "Öyrənmə",
+        "hint_off": "Bragnan özbaşına heç nə saxlamır. Yenə də ondan bacarıq yazmasını istəyə bilərsiniz."
       }
     }
   },
@@ -6665,6 +6738,7 @@
       "registry_withdrawn": "Proqramı reyestrdən çıxardı",
       "session_revoke": "Cihazdan çıxış etdi",
       "skill_approved": "Bacarığı təsdiqlədi",
+      "skill_change_accepted": "Bacarıqda dəyişiklik qəbul edildi",
       "storage_activate": "Saxlama yerini aktiv etdi",
       "storage_create": "Saxlama yeri əlavə etdi",
       "storage_delete": "Saxlama yerini sildi",
@@ -7323,7 +7397,8 @@
       "run_code_online": "İnternetə çıxışla kodu işə sal",
       "run_skill_script": "Bacarıq skriptini işə sal",
       "save_person": "Əlaqə kartını yenilə",
-      "save_skill": "Bacarıq təklif et",
+      "save_skill": "Bacarıq saxlayın",
+      "improve_skill": "Bacarıq təkmilləşdirin",
       "search_conversations": "Keçmiş söhbətləri axtar",
       "show_in_app": "Tətbiqdə göstər",
       "view_help": "Bir şeyi necə göstərəcəyinizi öyrənin",
@@ -7422,8 +7497,9 @@
       "run_code_online": "Administratorun icazə verdiyi saytlara çata bilən qısa proqram işlədir.",
       "run_skill_script": "Bir bacarıqla gələn proqramı işlədir, təcrid olunmuş və oflayn.",
       "save_person": "Bir şəxsin kartını əlavə edir və ya yeniləyir: əlaqə, ad günü, qeydlər.",
-      "save_skill": "Bir şeyi etmə üsulunu bacarıq kimi yazır, nəzərdən keçirməyiniz üçün.",
-      "search_conversations": "Keçmiş mesajlarınızda bir söz və ya ifadəni tapır.",
+      "save_skill": "Bir işi görmə üsulunu bacarıq kimi yazır ki, sonra yenidən edə biləsiniz.",
+      "improve_skill": "İşləməyən bacarıqlarınızdan birinin addımlarını düzəldir.",
+      "search_conversations": "Keçmiş söhbətlərinizdə deyilənləri sözlərə və ya mənaya görə tapır.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
       "view_help": "Cavabda diaqram, xəritə, forma və daha çox şeyin necə çəkiləcəyini öyrənir.",
       "request_feature": "Sorğunuz tələb etdikdə söndürülmüş bir funksiya istəyir, həmişə sizin razılığınızla.",
@@ -7521,8 +7597,9 @@
       "run_code_online": "İnternetə də çata bilən, ancaq administratorun icazə verdiyi saytlara daxil ola bilən qısa bir proqram işlədir. Qalan hissədən təcrid olunub və çatmağa çalışdığı hər sayt nəticədə sadalanır.",
       "run_skill_script": "Bacarıqlarınızdan biri ilə gələn, təcrid olunmuş və internetsiz, yalnız ona verilən fayllarla işləyən bir proqramı işlədir. Hər işləməni təsdiq edirsiniz.",
       "save_person": "Tanıdığınız birinin kartını əlavə edir və ya yeniləyir: əlaqə, ləqəb, ad günü, qeydlər. Özünüz təsdiq etdiyiniz heç vaxt üzərinə yazılmır.",
-      "save_skill": "Bir işi addım-addım yerinə yetirmə üsulunu yazır ki, növbəti dəfə onu izləyə bilsin. Bacarıq Bacarıqlar bölməsində gözləyir və siz onu nəzərdən keçirməyincə istifadə olunmur.",
-      "search_conversations": "Əvvəllər göndərdiyiniz mesajlarda bir söz və ya ifadəni, tarixləri ilə birlikdə, ən yenisi ilk olmaqla tapır.",
+      "save_skill": "Bir işi görmə üsulunu addım-addım yazır ki, növbəti dəfə onu izləyə bilsin. Bacarıq, öyrənmə dərhal tətbiq olunmağa təyin edilməyibsə, siz nəzərdən keçirənə qədər Bacarıqlar bölməsində gözləyir. Xarici məzmunu oxuduqdan sonra yazdıqları həmişə sizi gözləyir. Hər birini dəyişə və ya geri ala bilərsiniz.",
+      "improve_skill": "Bir addım səhv və ya çatışmaz olduqda, səbəbi ilə birlikdə izlədiyi bacarıq üçün daha yaxşı mətn yazır. Sizin yazdığınız və ya quraşdırdığınız bacarıq sizsiz heç vaxt dəyişdirilmir: dəyişiklik Bacarıqlar bölməsində təklif olunur. Hər əvvəlki mətn saxlanılır və siz onu geri qoya bilərsiniz.",
+      "search_conversations": "Keçmiş söhbətlərinizi, sizin yazdıqlarınızı və onun cavablarını sözlərə və mənaya görə axtarır. Yalnız öz söhbətlərinizdən, tarixləri ilə birlikdə qısa çıxarışları oxuyur.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
       "request_feature": "Sorğunuz burada söndürülmüş bir funksiya tələb etdikdə (kod işlətmə, proqramlar üçün internetə giriş, brauzer, Rust proqramları, emalatxana), o, təslim olmaq əvəzinə onu istəyir. Hər dəfə siz təsdiq edirsiniz. Əgər siz idarəçisinizsə, təsdiq funksiyanı bu Bragnandakı hamı üçün yandırır. Əgər siz idarəçi deyilsinizsə, idarəçiləriniz səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə bir şeyi yandıra bilməz.",
@@ -7816,6 +7893,13 @@
         "about": "Şəxsin təyin etdiyi bütün modellər uğursuz olduqda, istifadə edə bildiyi digər provayderlər işi davam etdirir, modeli özü seçmiş olsa belə. Şəxsi rejimdə yalnız öz şəbəkənizin modelləri.",
         "value_on": "Açıq",
         "value_off": "Qapalı: yalnız hər kəsin təyin etdiyi modellər"
+      },
+      "learning": {
+        "name": "Sorğulardan öyrənmə",
+        "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı həmin şəxsin bacarığı kimi yaza və işləməyən bacarığı düzəldə bilər. Hər bir şəxs əvvəlcə soruşulmağı və ya ümumiyyətlə öyrənməməyi seçə bilər.",
+        "value_off": "Söndürülmüş: heç nə öyrənilmir",
+        "value_propose": "Təklif: hər bir şəxs öyrəniləni təsdiqləyir",
+        "value_apply": "Dərhal tətbiq: yalnız xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər təklif olunur"
       }
     },
     "amounts": {

@@ -331,29 +331,6 @@
   overflow-wrap: anywhere;
 }
 
-/* What changed */
-.view-diff {
-  overflow-x: auto;
-  direction: ltr;
-  padding-block: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-family: var(--mantine-font-family-monospace);
-  font-size: 13px;
-  white-space: pre-wrap;
-}
-.view-diff > div {
-  display: flex;
-  gap: 10px;
-  padding-inline: 12px;
-}
-.view-diff [data-kind="added"] {
-  background: color-mix(in srgb, var(--ok) 15%, transparent);
-}
-.view-diff [data-kind="removed"] {
-  background: color-mix(in srgb, var(--danger) 15%, transparent);
-}
-
 /* Drawings */
 .view-diagram {
   display: block;

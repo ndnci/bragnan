@@ -20,6 +20,7 @@ use bragnan_providers::{ChatMessage, Part};
 
 use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::features::REQUEST;
+use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::{Registry, ToolDef};
 
 /// At most this many tools are offered at once (discovered ones come on top).
@@ -194,6 +195,12 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == FIND_TOOLS || name == REQUEST => content.lines().next()?.strip_prefix(FOUND_PREFIX),
+            // Following a skill may show what to correct in it (ADR-0095).
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == USE_SKILL => Some(IMPROVE_SKILL),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))

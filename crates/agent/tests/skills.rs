@@ -37,6 +37,7 @@ async fn proposed_skills_wait_for_review_and_stay_private() {
         cancel: CancellationToken::new(),
         embedder: None,
         envelope: common::env(),
+        outside: false,
     };
     let registry = Registry::builtin();
     let save = registry.get("save_skill").expect("registered");
@@ -76,7 +77,7 @@ async fn proposed_skills_wait_for_review_and_stay_private() {
         .call(ctx(me), json!({"name": "weekly-review"}))
         .await
         .unwrap();
-    assert!(out.content.contains("approved by the user"));
+    assert!(out.content.contains("you wrote it from experience"));
     assert!(out.content.contains("2. Ask what to carry over."));
 
     // Bob neither sees nor uses it.
@@ -146,6 +147,7 @@ async fn a_skills_references_are_read_and_its_scripts_run_in_the_sandbox() {
         cancel: CancellationToken::new(),
         embedder: None,
         envelope: common::env(),
+        outside: false,
     };
     let files = vec![
         SkillFile {

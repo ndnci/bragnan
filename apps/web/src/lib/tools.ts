@@ -18,6 +18,7 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "request_feature",
     "use_skill",
     "save_skill",
+    "improve_skill",
     "skill_catalog_search",
     "skill_catalog_install",
     "skill_publish",
