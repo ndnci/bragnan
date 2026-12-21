@@ -182,7 +182,8 @@ impl Tool for RequestFeature {
         })
     }
 
-    fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+    /// Why, in the assistant's words, then what approving does.
+    fn approval_words<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
         Box::pin(async move {
             let asked = self.look(ctx, args).await.ok()?;
             let t = text::texts(&asked.locale);
@@ -191,9 +192,11 @@ impl Tool for RequestFeature {
             } else {
                 t.feature_note_member
             };
-            Some(text::fill(
-                note,
-                &[("feature", asked.feature.name(&asked.locale))],
+            let what = text::fill(note, &[("feature", asked.feature.name(&asked.locale))]);
+            let reason = args["reason"].as_str()?.trim();
+            Some(format!(
+                "{}\n\n{what}",
+                text::fill(t.assistant_reason, &[("reason", reason)])
             ))
         })
     }
