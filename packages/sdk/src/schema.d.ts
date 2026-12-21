@@ -1116,6 +1116,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/settings/signal/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts linking the Signal service to a phone, as one of its devices (ADR-0104). */
+        post: operations["startSignalLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings/signal/link/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Waits, a minute and a half at most, for the phone to scan the code; then the service speaks as
+         *     that phone's account. Written in the audit log.
+         */
+        post: operations["finishSignalLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/settings/{unit}": {
         parameters: {
             query?: never;
@@ -14207,7 +14244,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search";
+        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search" | "signal";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -14382,6 +14419,19 @@ export interface components {
         SignInStart: {
             /** @description Where to send the browser. */
             url: string;
+        };
+        SignalLinkFinishInput: {
+            uri: string;
+        };
+        SignalLinkStart: {
+            /** @description `sgnl://linkdevice?…`, shown as a QR code for Signal on the phone to scan. */
+            uri: string;
+        };
+        SignalLinked: {
+            /** @description Whether it is the number set as the assistant's account. */
+            matches: boolean;
+            /** @description The number of the phone the service is now linked to. */
+            number: string;
         };
         SignedUrl: {
             /** Format: date-time */
@@ -18653,6 +18703,112 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startSignalLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignalLinkStart"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    finishSignalLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignalLinkFinishInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignalLinked"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

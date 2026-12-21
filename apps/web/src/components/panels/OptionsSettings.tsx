@@ -17,6 +17,9 @@ import {
   IconBrandTeams,
   IconBrandTelegram,
   IconBrandViber,
+  IconBrandSignal,
+  IconHash,
+  IconAt,
   IconBrandWhatsapp,
   IconBrandZulip,
   IconBrandWindows,
@@ -55,6 +58,7 @@ import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
+import { SignalLink } from "./options/SignalLink";
 import { Card, PanelSkeleton } from "./ui";
 
 const ICONS: Record<string, Icon> = {
@@ -76,6 +80,9 @@ const ICONS: Record<string, Icon> = {
   line: IconBrandLine,
   viber: IconBrandViber,
   sms: IconDeviceMobileMessage,
+  signal: IconBrandSignal,
+  irc: IconHash,
+  xmpp: IconAt,
   mobile_push: IconDeviceMobile,
   max_upload: IconFileUpload,
   storage_quota: IconDatabase,
@@ -198,6 +205,7 @@ function OptionRow({
   const name = t(`units.${s.id}.name`);
   const service = isService(s);
   const fixed = locked || s.source === "environment";
+  const [linking, setLinking] = useState(false);
   return (
     <li
       className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
@@ -226,6 +234,14 @@ function OptionRow({
           <small className="block text-[11px] text-muted">{t("changed", { when: ago(s.updated_at) })}</small>
         )}
       </div>
+      {s.id === "signal" && isOn(s) && !locked && (
+        <>
+          <Button size="xs" variant="default" onClick={() => setLinking(true)}>
+            {t("signalLink.open")}
+          </Button>
+          <SignalLink setting={s} opened={linking} onClose={() => setLinking(false)} />
+        </>
+      )}
       {!fixed && (
         <div className="flex flex-wrap gap-2">
           <Button

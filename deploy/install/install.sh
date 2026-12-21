@@ -11,7 +11,7 @@
 #   ./install.sh backup                back up the database, the files and (encrypted) the key
 #   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
 #   ./install.sh component add NAME    turn an optional part on: antivirus, voice, models, sandbox,
-#                                      relaynest or search
+#                                      relaynest, search or signal
 #   ./install.sh component remove NAME turn it off again; its data stays
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
@@ -216,7 +216,7 @@ while [ $# -gt 0 ]; do
       CMD=component
       COMPONENT_ACTION="${2:-}" COMPONENT="${3:-}"
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
-      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search" ;; esac
+      case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search | signal) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search, signal" ;; esac
       shift 2
       ;;
     main-domain)
@@ -1202,6 +1202,14 @@ search_on() {
   env_default BRAGNAN_SEARXNG_SECRET "$(random_hex)"
 }
 
+# signal-cli, the Signal account the assistant speaks as (ADR-0104). Its API has no password and
+# stays on the internal network. An administrator then sets Signal up in Administration →
+# Connected services, and links it to a phone there.
+signal_on() {
+  add_profile signal
+  env_put BRAGNAN_SIGNAL_URL http://signal:8080
+}
+
 # Relaynest's API, without its web interface. Its secrets live in relaynest/, readable by its own
 # user (1000) only (the folder can be crossed, not listed, so this script sees that they exist);
 # Bragnan's copy of the API token is secrets/relaynest.token.
@@ -1256,6 +1264,7 @@ cmd_component() {
       sandbox) env_put BRAGNAN_SANDBOX_URL "" ;;
       relaynest) env_put BRAGNAN_RELAYNEST_URL "" ;;
       search) env_put BRAGNAN_SEARCH_URL "" ;;
+      signal) env_put BRAGNAN_SIGNAL_URL "" ;;
     esac
     drop_profile "$COMPONENT"
     [ "$DRY" = 1 ] && return
@@ -1279,6 +1288,7 @@ cmd_component() {
       models) models_on ;;
       relaynest) relaynest_on ;;
       search) search_on ;;
+      signal) signal_on ;;
       sandbox)
         SANDBOX=1
         sandbox 0

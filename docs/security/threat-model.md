@@ -464,6 +464,16 @@ chat webhooks directly.
   production.
 - A forged Teams call cannot make the bot send its token elsewhere: answers only go to HTTPS
   addresses of Microsoft's hosts, named by a call whose token was checked.
+- Signal, IRC and XMPP call nothing (ADR-0104). The Signal service (signal-cli) has no
+  authentication: whoever reaches it speaks as the linked account, so it is only on the internal
+  network, never published; linking it to a phone is an administrator's act, written in the audit
+  log. On IRC a nickname proves nothing: a chat is the services account the server tags each
+  message with (`account-tag`, required), and answers go to a nickname that wrote from that account
+  in the last ten minutes or that WHOIS shows signed in to it, otherwise nowhere. On XMPP the server
+  stamps the sender; a chat is the sender's bare address, so it is as trustworthy as that address's
+  server. IRC and XMPP are reached through the egress guard with TLS verified (XMPP for the
+  account's domain), and the XMPP password only after encryption, with SCRAM where offered; XML
+  DTDs end the stream and stanzas are bounded.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.

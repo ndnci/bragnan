@@ -733,6 +733,14 @@ pub fn router(state: AppState) -> Router {
             put(routes::instance_settings::put_unit).delete(routes::instance_settings::delete_unit),
         )
         .route(
+            "/admin/settings/signal/link",
+            post(routes::instance_settings::start_signal_link),
+        )
+        .route(
+            "/admin/settings/signal/link/finish",
+            post(routes::instance_settings::finish_signal_link),
+        )
+        .route(
             "/admin/outgoing-email/test",
             post(routes::outgoing::test_outgoing),
         )

@@ -6341,6 +6341,11 @@
         "name": "Axtarış mühərriki (SearXNG)",
         "what": "Köməkçiyə bu serverdən vebi axtarmağa imkan verir, bir çox axtarış mühərriki vasitəsilə eyni anda, hesab və ya açar olmadan. İşə düşdükdən sonra, İdarəetmə, Qoşulmuş xidmətlər, Vebdə axtarış bölməsində SearXNG seçin.",
         "removing": "Köməkçi artıq vebi axtarmayacaq, əgər Qoşulmuş xidmətlər başqa bir axtarış xidməti göstərməyibsə. Səhifələri oxumaq və elmi məqalələri axtarmaq davam edir."
+      },
+      "signal": {
+        "name": "Signal xidməti (signal-cli)",
+        "what": "Köməkçiyə Signal-da yazmağa və cavab verməyə imkan verir, telefona bağlı Signal hesabı kimi. İşə düşdükdən sonra, İdarəetmə, Bağlı xidmətlər bölməsində Signal-ı qurun, sonra telefonu bağlayın.",
+        "removing": "Köməkçi Signal-da cavab verməyi dayandırır. Hesabın açarları diskdə qalır və yenidən quraşdırsanız geri qayıdır."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Brauzer yazısını dəyişdi",
       "browser_recordings_deleted": "Brauzer yazılarını sildi",
       "chat_linked": "Söhbət tətbiqini əlaqələndirdi",
+      "chat_app_signal_linked": "Signal xidməti telefona bağlandı",
       "chat_unlinked": "Söhbət tətbiqinin əlaqəsini kəsdi",
       "clip_receive": "Brauzer genişləndirməsindən bir şey göndərdi",
       "embeddings_configure": "Məna ilə axtarışın işləmə tərzini dəyişdi",
@@ -7907,6 +7913,17 @@
       "title": "Söhbət tətbiqləri və telefonlar",
       "intro": "İnsanlar Telegram və ya WhatsApp vasitəsilə Bragnanla danışa və onun bildirişlərini telefonlarında ala bilərlər. Siz hər xidməti bir dəfə birləşdirirsiniz; sonra hər bir şəxs öz hesabını Mənim Bragnan-da əlaqələndirir."
     },
+    "signalLink": {
+      "open": "Telefonu bağlayın",
+      "title": "Signal-ı telefona bağlayın",
+      "why": "Signal xidməti Signal hesabı kimi danışır. Onu tənzimləmədəki nömrəyə sahib olan telefona bağlayın: o, Signal Desktop kimi, həmin telefonun bağlı cihazlarından birinə çevrilir.",
+      "scan": "Həmin telefonda Signal-ı açın, sonra Parametrlər, Bağlı cihazlar, Yeni cihazı bağlayın seçin və bu kodu skan edin.",
+      "waiting": "Telefon gözlənilir. Kod təxminən bir yarım dəqiqə işləyir.",
+      "linked": "Bağlandı: köməkçi indi {number} kimi yazır.",
+      "otherNumber": "{number}-a bağlandı, lakin tənzimləmə {account} deyir: tənzimləmədə nömrəni dəyişdirin, əks halda köməkçi yaza bilməz.",
+      "again": "Yeni kod göstərin",
+      "qr": "Signal ilə skan ediləcək kod"
+    },
     "retention": {
       "title": "Limitlər və saxlama müddəti",
       "intro": "İnsanların nə qədər saxlaya biləcəyi, şeylərin nə qədər saxlanıldığı və daxil olmanın nə qədər davam etdiyi."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Bu həm də mesajların Twilio-dan gəldiyini sübut edir.",
         "from": "Nömrə",
         "fromHint": "Ölkə kodu ilə, məsələn +15550001111, və ya Mesajlaşma Xidməti (MG…). İnsanlar 'unlink' sözü ilə əlaqəni kəsir: Twilio özü STOP cavabını verir."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Bu serverin Signal xidməti (signal-cli) vasitəsilə öz Signal hesabı. Seçmək üçün cavablar nömrələnir.",
+        "open": "Signal",
+        "steps": [
+          "Bu serverin Signal xidmətini yandırın: quraşdırarkən və ya yeniləyərkən Signal-a bəli cavabı verin və ya İdarəetmə, Server bölməsində əlavə edin.",
+          "Köməkçinin danışacağı telefonu seçin: öz nömrəsi olanı ən yaxşısıdır, çünki köməkçinin yazdığı hər şey həmin nömrədən gəlir.",
+          "Həmin nömrəni burada verin və yadda saxlayın, sonra Telefonu bağla seçimindən istifadə edin və həmin telefonda Signal ilə kodu skan edin, Parametrlər, Bağlı cihazlar bölməsində."
+        ],
+        "url": "Signal xidmətinin ünvanı",
+        "urlHint": "Bu serverinki üçün http://signal:8080. Onun öz şifrəsi yoxdur: onu serverin daxili şəbəkəsində saxlayın, heç vaxt internetdə yox.",
+        "account": "Nömrə",
+        "accountHint": "Bağladığınız telefonun nömrəsi, ölkə kodu ilə, məsələn +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "IRC şəbəkəsində bir bot, orada öz hesabına daxil olub. İnsanlar ona şəxsi mesajlarla yazır, öz hesablarına daxil olaraq; o, heç vaxt kanala qoşulmur.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Hər hansı IRC tətbiqi ilə, botun ləqəbini şəbəkədə qeydiyyatdan keçirin (Libera.Chat-da: /msg NickServ REGISTER) və e-poçt ünvanını təsdiqləyin.",
+          "Şəbəkəni, ləqəbi və onun şifrəsini burada verin, sizə çatmaq üçün bir yolla: şəbəkələr hər botun onu kimin idarə etdiyini söyləməsini tələb edir.",
+          "Köməkçinin orada yazdığı hər şey [AI] ilə başlayır, şəbəkələrin AI modellərindən istifadə edən botlardan tələb etdiyi kimi."
+        ],
+        "server": "Server",
+        "serverHint": "Məsələn irc.libera.chat. Əlaqə həmişə şifrələnir.",
+        "port": "Port",
+        "nick": "Ləqəb",
+        "nickHint": "Botun qeydiyyatdan keçmiş ləqəbi.",
+        "account": "Hesab",
+        "accountHint": "Botun şəbəkədəki hesabı, ləqəbi olmadıqda.",
+        "password": "Hesab şifrəsi",
+        "contact": "Botu kim idarə edir",
+        "contactHint": "Adınız və ya ləqəbiniz və sizə necə çatmaq olar: bu, botun hər kəs tərəfindən görülən real adının bir hissəsidir."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "XMPP serverində (Jabber) bir hesab, sizin və ya ictimai, insanların istənilən XMPP tətbiqindən yazdığı. Seçmək üçün cavablar nömrələnir.",
+        "open": "XMPP provayderləri",
+        "steps": [
+          "Köməkçi üçün XMPP serverində hesab yaradın, XMPP tətbiqindən və ya serverin veb saytından.",
+          "Onun ünvanını və şifrəsini burada verin. Serveriniz ünvanın domenində deyilsə, onun adını da verin."
+        ],
+        "jid": "Ünvan",
+        "jidHint": "ad@domain, məsələn assistant@example.org.",
+        "password": "Şifrə",
+        "server": "Server",
+        "serverHint": "Yalnız ünvanın domenində olmadıqda: host və ya host:port.",
+        "direct_tls": "İlk baytdan şifrələnmiş",
+        "direct_tlsHint": "Bunu tələb edən serverlər üçün, adətən 5223 portunda. Əks halda, əlaqə açıldıqdan dərhal sonra şifrələnir (STARTTLS)."
       },
       "mobile_push": {
         "name": "Telefonlarda bildirişlər",

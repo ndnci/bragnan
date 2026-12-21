@@ -6341,6 +6341,11 @@
         "name": "Søgemaskine (SearXNG)",
         "what": "Lader assistenten søge på nettet fra denne server, gennem mange søgemaskiner på én gang, uden konto eller nøgle. Når den kører, vælg SearXNG under Administration, Tilsluttede tjenester, Søg på nettet.",
         "removing": "Assistenten vil ikke længere søge på nettet, medmindre Tilsluttede tjenester angiver en anden søgetjeneste. Læsning af sider og søgning i videnskabelige artikler fortsætter."
+      },
+      "signal": {
+        "name": "Signal-tjeneste (signal-cli)",
+        "what": "Lader assistenten skrive og svare på Signal, som en Signalkonto knyttet til en telefon. Når den kører, opsættes Signal i Administration, Tilsluttede tjenester, og derefter linkes telefonen.",
+        "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Ændrede en browseroptagelse",
       "browser_recordings_deleted": "Slettede browseroptagelser",
       "chat_linked": "Forbandt en chat-app",
+      "chat_app_signal_linked": "Linkede Signal-tjenesten til en telefon",
       "chat_unlinked": "Frakoblede en chat-app",
       "clip_receive": "Sendte noget fra browserudvidelsen",
       "embeddings_configure": "Ændrede hvordan søgning efter betydning fungerer",
@@ -7907,6 +7913,17 @@
       "title": "Chat-apps og telefoner",
       "intro": "Folk kan tale med Bragnan fra Telegram eller WhatsApp og få dets notifikationer på deres telefon. Du forbinder hver tjeneste én gang; derefter linker hver person deres egen konto i Min Bragnan."
     },
+    "signalLink": {
+      "open": "Link en telefon",
+      "title": "Link Signal til en telefon",
+      "why": "Signal-tjenesten taler som en Signalkonto. Link den til telefonen, der har nummeret fra indstillingen: den bliver en af telefonens linkede enheder, ligesom Signal Desktop.",
+      "scan": "Åbn Signal på den telefon, gå til Indstillinger, Linkede enheder, Link ny enhed, og scan denne kode.",
+      "waiting": "Venter på telefonen. Koden virker i cirka halvandet minut.",
+      "linked": "Linket: assistenten skriver nu som {number}.",
+      "otherNumber": "Linket til {number}, men indstillingen siger {account}: ændr nummeret i indstillingen, ellers kan assistenten ikke skrive.",
+      "again": "Vis en ny kode",
+      "qr": "Kode til scanning med Signal"
+    },
     "retention": {
       "title": "Grænser og opbevaring",
       "intro": "Hvor meget folk kan gemme, hvor længe ting opbevares, og hvor længe et login varer."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Det beviser også, at beskeder kommer fra Twilio.",
         "from": "Nummer",
         "fromHint": "Med landekode, f.eks. +15550001111, eller en Messaging Service (MG…). Folk afmelder med ordet unlink: Twilio svarer selv STOP."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "En Signalkonto for sig selv, via Signal-tjenesten på denne server (signal-cli). Svar at vælge imellem er nummererede.",
+        "open": "Signal",
+        "steps": [
+          "Slå Signal-tjenesten på denne server til: svar ja til Signal, når du installerer eller opdaterer, eller tilføj det i Administration, Server.",
+          "Vælg den telefon, assistenten skal tale som: en med sit eget nummer er bedst, da alt, assistenten skriver, kommer fra det nummer.",
+          "Angiv nummeret her og gem, brug derefter Link en telefon og scan koden med Signal på den telefon under Indstillinger, Linkede enheder."
+        ],
+        "url": "Adresse på Signal-tjenesten",
+        "urlHint": "http://signal:8080 for den på denne server. Den har ikke sin egen adgangskode: hold den på serverens interne netværk, aldrig på internettet.",
+        "account": "Nummer",
+        "accountHint": "Nummeret på den telefon, du linker, med landekode, f.eks. +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "En bot på et IRC-netværk, logget ind på sin konto der. Folk skriver til den i private beskeder, logget ind på deres egen konto; den deltager aldrig i en kanal.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Registrer bottens kaldenavn på netværket med en IRC-app (på Libera.Chat: /msg NickServ REGISTER) og bekræft dens e-mailadresse.",
+          "Angiv netværket, kaldenavnet og adgangskoden her, samt en måde at kontakte dig på: netværk kræver, at enhver bot oplyser, hvem der driver den.",
+          "Alt, assistenten skriver der, starter med [AI], som netværk kræver af bots, der bruger AI-modeller."
+        ],
+        "server": "Server",
+        "serverHint": "F.eks. irc.libera.chat. Forbindelsen er altid krypteret.",
+        "port": "Port",
+        "nick": "Kaldenavn",
+        "nickHint": "Bottens registrerede kaldenavn.",
+        "account": "Konto",
+        "accountHint": "Bottens konto på netværket, når det ikke er dens kaldenavn.",
+        "password": "Kontoadgangskode",
+        "contact": "Hvem driver boten",
+        "contactHint": "Dit navn eller kaldenavn, og hvordan man kontakter dig: det er en del af bottens rigtige navn, synligt for alle."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "En konto på en XMPP-server (Jabber), din egen eller en offentlig, som folk skriver til fra enhver XMPP-app. Svar at vælge imellem er nummererede.",
+        "open": "XMPP-udbydere",
+        "steps": [
+          "Opret en konto til assistenten på en XMPP-server, fra en XMPP-app eller på serverens hjemmeside.",
+          "Angiv dens adresse og adgangskode her. Hvis din server ikke er på adressens domæne, angiv også dens navn."
+        ],
+        "jid": "Adresse",
+        "jidHint": "navn@domæne, f.eks. assistant@example.org.",
+        "password": "Adgangskode",
+        "server": "Server",
+        "serverHint": "Kun når den ikke er på adressens domæne: vært, eller vært:port.",
+        "direct_tls": "Krypteret fra første byte",
+        "direct_tlsHint": "For servere, der beder om det, normalt på port 5223. Ellers bliver forbindelsen krypteret lige efter, at den åbnes (STARTTLS)."
       },
       "mobile_push": {
         "name": "Notifikationer på telefoner",

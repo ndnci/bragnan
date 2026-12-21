@@ -385,3 +385,82 @@ pub async fn delete_unit(
     }
     Ok(Json(change(&state, &ctx, unit, None).await?))
 }
+
+#[derive(Serialize, ToSchema)]
+pub struct SignalLinkStart {
+    /// `sgnl://linkdevice?…`, shown as a QR code for Signal on the phone to scan.
+    pub uri: String,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SignalLinkFinishInput {
+    pub uri: String,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct SignalLinked {
+    /// The number of the phone the service is now linked to.
+    pub number: String,
+    /// Whether it is the number set as the assistant's account.
+    pub matches: bool,
+}
+
+/// The Signal service of this server, for an administrator who may set chat apps.
+fn signal_service<'a>(
+    state: &'a AppState,
+    ctx: &AuthContext,
+) -> Result<&'a bragnan_core::config::SignalConfig, Error> {
+    let unit = bragnan_settings::catalog::unit("signal").ok_or_else(Error::not_found)?;
+    ctx.require(unit.capability())?;
+    state.cfg.signal.as_ref().ok_or_else(|| {
+        Error::new(
+            ErrorKind::Conflict,
+            "Signal is not set up on this server: save its setting first.",
+        )
+    })
+}
+
+/// Starts linking the Signal service to a phone, as one of its devices (ADR-0104).
+#[utoipa::path(post, operation_id = "startSignalLink", path = "/api/v1/admin/settings/signal/link", tag = "settings",
+    responses((status = 200, body = SignalLinkStart), (status = 403, body = Problem), (status = 409, body = Problem),
+              (status = 429, body = Problem), (status = 503, body = Problem)))]
+pub async fn start_signal_link(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<SignalLinkStart>> {
+    let cfg = signal_service(&state, &ctx)?;
+    limit(&state, &ctx)?;
+    let uri = bragnan_channels::signal::start_link(cfg).await?;
+    Ok(Json(SignalLinkStart { uri }))
+}
+
+/// Waits, a minute and a half at most, for the phone to scan the code; then the service speaks as
+/// that phone's account. Written in the audit log.
+#[utoipa::path(post, operation_id = "finishSignalLink", path = "/api/v1/admin/settings/signal/link/finish", tag = "settings",
+    request_body = SignalLinkFinishInput,
+    responses((status = 200, body = SignalLinked), (status = 403, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem), (status = 503, body = Problem)))]
+pub async fn finish_signal_link(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<SignalLinkFinishInput>,
+) -> ApiResult<Json<SignalLinked>> {
+    let cfg = signal_service(&state, &ctx)?;
+    let number = bragnan_channels::signal::finish_link(cfg, &body.uri).await?;
+    let matches = number == cfg.account;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    bragnan_db::audit(
+        &mut tx,
+        bragnan_db::AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            target_type: Some("chat_app"),
+            target_id: Some("signal".to_owned()),
+            ..bragnan_db::AuditEntry::new("chat_app.signal_linked", "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(SignalLinked { number, matches }))
+}

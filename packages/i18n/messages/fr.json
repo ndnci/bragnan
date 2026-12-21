@@ -6341,6 +6341,11 @@
         "name": "Moteur de recherche (SearXNG)",
         "what": "Permet à l’assistant de rechercher sur le web depuis ce serveur, via plusieurs moteurs de recherche à la fois, sans compte ni clé. Une fois en marche, choisissez SearXNG dans Administration, Services connectés, Recherche sur le web.",
         "removing": "L’assistant ne recherchera plus sur le web, sauf si Services connectés désignent un autre service de recherche. La lecture de pages et la recherche d’articles scientifiques continuent."
+      },
+      "signal": {
+        "name": "Service Signal (signal-cli)",
+        "what": "Permet à l’assistant d’écrire et de répondre sur Signal, en tant que compte Signal lié à un téléphone. Une fois lancé, configurez Signal dans Administration, Services connectés, puis liez le téléphone.",
+        "removing": "L’assistant cesse de répondre sur Signal. Les clés du compte restent sur le disque et réapparaissent si vous le réinstallez."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "A modifié un enregistrement du navigateur",
       "browser_recordings_deleted": "A supprimé des enregistrements du navigateur",
       "chat_linked": "A lié une messagerie",
+      "chat_app_signal_linked": "Service Signal lié à un téléphone",
       "chat_unlinked": "A délié une messagerie",
       "clip_receive": "A envoyé quelque chose depuis l’extension du navigateur",
       "embeddings_configure": "A modifié la recherche par le sens",
@@ -7907,6 +7913,17 @@
       "title": "Messageries et téléphones",
       "intro": "Chacun peut parler à Bragnan depuis Telegram ou WhatsApp, et recevoir ses notifications sur son téléphone. Vous connectez chaque service une fois ; ensuite, chacun relie son propre compte dans Mon Bragnan."
     },
+    "signalLink": {
+      "open": "Lier un téléphone",
+      "title": "Lier Signal à un téléphone",
+      "why": "Le service Signal parle en tant que compte Signal. Liez-le au téléphone qui a le numéro de ce réglage : il devient l’un des appareils liés de ce téléphone, comme Signal Desktop.",
+      "scan": "Sur ce téléphone, ouvrez Signal, puis Paramètres, Appareils liés, Lier un nouvel appareil, et scannez ce code.",
+      "waiting": "En attente du téléphone. Le code est valable environ une minute et demie.",
+      "linked": "Lié : l’assistant écrit désormais en tant que {number}.",
+      "otherNumber": "Lié à {number}, mais le réglage indique {account} : corrigez le numéro du réglage, sinon l’assistant ne peut pas écrire.",
+      "again": "Afficher un nouveau code",
+      "qr": "Code à scanner avec Signal"
+    },
     "retention": {
       "title": "Limites et conservation",
       "intro": "Combien chacun peut stocker, combien de temps les choses sont gardées, et combien de temps une connexion dure."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Il prouve également que les messages proviennent de Twilio.",
         "from": "Numéro",
         "fromHint": "Avec son indicatif pays, par exemple +15550001111, ou un Messaging Service (MG…). On délie sa conversation avec le mot unlink : Twilio traite STOP lui-même."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Un compte Signal propre, via le service Signal de ce serveur (signal-cli). Les réponses possibles sont numérotées.",
+        "open": "Signal",
+        "steps": [
+          "Activez le service Signal de ce serveur : répondez oui à Signal lors de l’installation ou de la mise à jour, ou ajoutez-le dans Administration, Serveur.",
+          "Choisissez le téléphone au nom duquel l’assistant parlera : mieux vaut un numéro qui lui soit propre, car tout ce que l’assistant écrit provient de ce numéro.",
+          "Donnez ce numéro ici et enregistrez, puis utilisez Lier un téléphone et scannez le code avec Signal sur ce téléphone, dans Paramètres, Appareils liés."
+        ],
+        "url": "Adresse du service Signal",
+        "urlHint": "http://signal:8080 pour celui de ce serveur. Il n’a pas de mot de passe propre : gardez-le sur le réseau interne du serveur, jamais sur Internet.",
+        "account": "Numéro",
+        "accountHint": "Le numéro du téléphone que vous liez, avec son indicatif pays, par exemple +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "Un bot sur un réseau IRC, connecté à son compte là-bas. On lui écrit en message privé, connecté à son propre compte ; il ne rejoint jamais de salon.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Avec une application IRC, enregistrez le pseudo du bot sur le réseau (sur Libera.Chat : /msg NickServ REGISTER) et confirmez son adresse e-mail.",
+          "Donnez le réseau, le pseudo et son mot de passe ici, avec un moyen de vous joindre : les réseaux demandent que chaque bot indique qui le gère.",
+          "Tout ce que l’assistant écrit là-bas commence par [AI], comme les réseaux l’exigent des bots utilisant des modèles d’IA."
+        ],
+        "server": "Serveur",
+        "serverHint": "Par exemple irc.libera.chat. La connexion est toujours chiffrée.",
+        "port": "Port",
+        "nick": "Pseudo",
+        "nickHint": "Le pseudo enregistré du bot.",
+        "account": "Compte",
+        "accountHint": "Le compte du bot sur le réseau, s’il est différent de son pseudo.",
+        "password": "Mot de passe du compte",
+        "contact": "Qui gère le bot",
+        "contactHint": "Votre nom ou pseudo, et comment vous joindre : cela fait partie du nom réel du bot, visible par tous."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "Un compte sur un serveur XMPP (Jabber), le vôtre ou un serveur public, auquel les gens écrivent depuis n’importe quelle application XMPP. Les réponses possibles sont numérotées.",
+        "open": "Fournisseurs XMPP",
+        "steps": [
+          "Créez un compte pour l’assistant sur un serveur XMPP, depuis une application XMPP ou sur le site web du serveur.",
+          "Donnez son adresse et son mot de passe ici. Si votre serveur n’est pas au domaine de l’adresse, donnez aussi son nom."
+        ],
+        "jid": "Adresse",
+        "jidHint": "nom@domaine, par exemple assistant@exemple.org.",
+        "password": "Mot de passe",
+        "server": "Serveur",
+        "serverHint": "Uniquement s’il n’est pas au domaine de l’adresse : hôte, ou hôte:port.",
+        "direct_tls": "Chiffré dès le premier octet",
+        "direct_tlsHint": "Pour les serveurs qui le demandent, généralement sur le port 5223. Sinon, la connexion est chiffrée immédiatement après son ouverture (STARTTLS)."
       },
       "mobile_push": {
         "name": "Notifications sur les téléphones",

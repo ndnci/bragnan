@@ -3719,6 +3719,128 @@
         }
       }
     },
+    "/api/v1/admin/settings/signal/link": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Starts linking the Signal service to a phone, as one of its devices (ADR-0104).",
+        "operationId": "startSignalLink",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalLinkStart"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings/signal/link/finish": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Waits, a minute and a half at most, for the phone to scan the code; then the service speaks as\nthat phone's account. Written in the audit log.",
+        "operationId": "finishSignalLink",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignalLinkFinishInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalLinked"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/settings/{unit}": {
       "put": {
         "tags": [
@@ -44855,7 +44977,8 @@
           "models",
           "sandbox",
           "relaynest",
-          "search"
+          "search",
+          "signal"
         ]
       },
       "ServerComponentStatus": {
@@ -45347,6 +45470,46 @@
           "url": {
             "type": "string",
             "description": "Where to send the browser."
+          }
+        }
+      },
+      "SignalLinkFinishInput": {
+        "type": "object",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string"
+          }
+        }
+      },
+      "SignalLinkStart": {
+        "type": "object",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "`sgnl://linkdevice?…`, shown as a QR code for Signal on the phone to scan."
+          }
+        }
+      },
+      "SignalLinked": {
+        "type": "object",
+        "required": [
+          "number",
+          "matches"
+        ],
+        "properties": {
+          "matches": {
+            "type": "boolean",
+            "description": "Whether it is the number set as the assistant's account."
+          },
+          "number": {
+            "type": "string",
+            "description": "The number of the phone the service is now linked to."
           }
         }
       },

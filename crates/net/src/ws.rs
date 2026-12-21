@@ -31,7 +31,8 @@ pub type WebSocket = tokio_tungstenite::WebSocketStream<Box<dyn Io>>;
 
 const STEP: Duration = Duration::from_secs(15);
 
-fn tls() -> Result<Arc<ClientConfig>, NetError> {
+/// TLS as reqwest does it: aws-lc-rs and the system's certificates (shared with [`crate::tcp`]).
+pub(crate) fn tls_config() -> Result<Arc<ClientConfig>, NetError> {
     static CONFIG: OnceLock<Option<Arc<ClientConfig>>> = OnceLock::new();
     CONFIG
         .get_or_init(|| {
@@ -85,7 +86,7 @@ pub async fn connect(
         let host = checked.host_str().ok_or(NetError::InvalidUrl)?;
         let host = host.trim_start_matches('[').trim_end_matches(']');
         let name = ServerName::try_from(host.to_owned()).map_err(|_| NetError::InvalidUrl)?;
-        let tls = tokio::time::timeout(STEP, TlsConnector::from(tls()?).connect(name, tcp))
+        let tls = tokio::time::timeout(STEP, TlsConnector::from(tls_config()?).connect(name, tcp))
             .await
             .map_err(|_| NetError::Client)?
             .map_err(|_| NetError::Client)?;

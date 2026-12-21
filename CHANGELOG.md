@@ -97,6 +97,11 @@ its Conventional Commits.
   (tokens signed by Microsoft and Google, signatures of Meta, LINE, Viber and Twilio), and
   Administration shows the address to give each service. By text message, people unlink with the
   word `unlink`. Not confirmed yet with real accounts.
+- **Signal, IRC and XMPP**: Signal through the optional Signal service of the server
+  (`install.sh component add signal`), linked to a phone in Administration with a QR code; IRC as a
+  bot signed in to its account, answering people signed in to theirs, its messages marked `[AI]`;
+  XMPP as an account of any server. None needs this instance to be reachable from the internet.
+  Not confirmed yet with real accounts.
 
 ## 0.4.0 — 2026-12-20
 

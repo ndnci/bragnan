@@ -70,6 +70,9 @@ impl Channel {
     pub const LINE: Channel = Channel(&crate::line::ABOUT);
     pub const VIBER: Channel = Channel(&crate::viber::ABOUT);
     pub const SMS: Channel = Channel(&crate::sms::ABOUT);
+    pub const SIGNAL: Channel = Channel(&crate::signal::ABOUT);
+    pub const IRC: Channel = Channel(&crate::irc::ABOUT);
+    pub const XMPP: Channel = Channel(&crate::xmpp::ABOUT);
 
     pub fn as_str(self) -> &'static str {
         self.0.id
@@ -130,6 +133,9 @@ pub const ALL: &[Channel] = &[
     Channel::LINE,
     Channel::VIBER,
     Channel::SMS,
+    Channel::SIGNAL,
+    Channel::IRC,
+    Channel::XMPP,
 ];
 
 /// A call a chat app made to this instance's webhook, as it arrived.
@@ -267,6 +273,18 @@ pub trait ChatChannel: Send + Sync + 'static {
     /// Waits a little for updates after `cursor`; returns them with the next cursor.
     fn poll<'a>(&'a self, cursor: &'a str) -> Fut<'a, Result<(Vec<Inbound>, String), Error>> {
         Box::pin(async move { Ok((Vec::new(), cursor.to_owned())) })
+    }
+
+    /// The app sends through the one connection the worker reading its chats holds (an IRC server
+    /// lets the bot's nickname in once): the other processes leave what they send in the outbox
+    /// ([`crate::outbox`]), which that worker empties.
+    fn held(&self) -> bool {
+        false
+    }
+
+    /// Whether this process holds that connection now.
+    fn holding(&self) -> bool {
+        true
     }
 
     /// Points the service at this instance's webhook, or away from it with `None` before polling.

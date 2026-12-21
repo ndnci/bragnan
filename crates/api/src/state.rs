@@ -98,7 +98,7 @@ impl AppState {
         Self {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
-            chats: set.chats,
+            chats: set.chats.with_db(db.clone()),
             tools: set.tools,
             outgoing: set.outgoing,
             oauth: set.oauth,
@@ -137,7 +137,7 @@ impl AppState {
         let set = Configured::new(&cfg, &self.envelope, &self.files);
         let same_rate = cfg.api_rate_limit == self.cfg.api_rate_limit;
         Self {
-            chats: set.chats,
+            chats: set.chats.with_db(self.queue.db().clone()),
             tools: set.tools,
             outgoing: set.outgoing,
             oauth: set.oauth,

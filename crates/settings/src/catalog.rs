@@ -481,6 +481,42 @@ pub const UNITS: &[Unit] = &[
         ],
     },
     Unit {
+        id: "signal",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("account"),
+        fields: &[
+            field("url", "BRAGNAN_SIGNAL_URL", Kind::Text).required(),
+            field("account", "BRAGNAN_SIGNAL_ACCOUNT", Kind::Text).required(),
+        ],
+    },
+    Unit {
+        id: "irc",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("nick"),
+        fields: &[
+            field("server", "BRAGNAN_IRC_SERVER", Kind::Text).required(),
+            field("port", "BRAGNAN_IRC_PORT", number(1, 65_535)).or("6697"),
+            field("nick", "BRAGNAN_IRC_NICK", Kind::Text).required(),
+            field("account", "BRAGNAN_IRC_ACCOUNT", Kind::Text),
+            secret("password", "BRAGNAN_IRC_PASSWORD", "BRAGNAN_IRC_PASSWORD_FILE").required(),
+            field("contact", "BRAGNAN_IRC_CONTACT", Kind::Text).required(),
+        ],
+    },
+    Unit {
+        id: "xmpp",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("jid"),
+        fields: &[
+            field("jid", "BRAGNAN_XMPP_JID", Kind::Text).required(),
+            secret("password", "BRAGNAN_XMPP_PASSWORD", "BRAGNAN_XMPP_PASSWORD_FILE").required(),
+            field("server", "BRAGNAN_XMPP_SERVER", Kind::Text),
+            field("direct_tls", "BRAGNAN_XMPP_DIRECT_TLS", Kind::Toggle).or("false"),
+        ],
+    },
+    Unit {
         id: "mobile_push",
         group: Group::Messaging,
         sensitive: false,

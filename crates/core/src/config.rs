@@ -320,6 +320,9 @@ pub struct Config {
     pub line: Option<LineConfig>,
     pub viber: Option<ViberConfig>,
     pub sms: Option<SmsConfig>,
+    pub signal: Option<SignalConfig>,
+    pub irc: Option<IrcConfig>,
+    pub xmpp: Option<XmppConfig>,
     /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
@@ -773,6 +776,53 @@ pub struct SmsConfig {
     pub api_url: String,
 }
 
+/// Signal through a signal-cli daemon beside the server (ADR-0104). The daemon has no
+/// authentication: it stays on the internal network.
+#[derive(Debug, Clone)]
+pub struct SignalConfig {
+    /// The daemon's address, `http://signal:8080` (`BRAGNAN_SIGNAL_URL`).
+    pub url: String,
+    /// The number of the account it speaks as, `+` and digits (`BRAGNAN_SIGNAL_ACCOUNT`).
+    pub account: String,
+}
+
+/// An IRC network (ADR-0104): the bot signs in to its services account (SASL); people are known by
+/// theirs.
+#[derive(Debug, Clone)]
+pub struct IrcConfig {
+    /// The server's name (`BRAGNAN_IRC_SERVER`, such as `irc.libera.chat`).
+    pub server: String,
+    /// `BRAGNAN_IRC_PORT`, 6697 by default.
+    pub port: u16,
+    /// TLS, always but with a local test server (`BRAGNAN_IRC_TLS=false`, outside production).
+    pub tls: bool,
+    /// The bot's nickname (`BRAGNAN_IRC_NICK`).
+    pub nick: String,
+    /// Its services account, the nickname when unset (`BRAGNAN_IRC_ACCOUNT`).
+    pub account: String,
+    /// `BRAGNAN_IRC_PASSWORD` or `_FILE`.
+    pub password: Secret<String>,
+    /// Who runs the bot, in its real name: networks ask for a way to reach a person
+    /// (`BRAGNAN_IRC_CONTACT`).
+    pub contact: String,
+}
+
+/// An XMPP account for the assistant (ADR-0104).
+#[derive(Debug, Clone)]
+pub struct XmppConfig {
+    /// `name@domain` (`BRAGNAN_XMPP_JID`).
+    pub jid: String,
+    /// `BRAGNAN_XMPP_PASSWORD` or `_FILE`.
+    pub password: Secret<String>,
+    /// The server to connect to, `host` or `host:port`, when it is not the JID's domain on port
+    /// 5222 (`BRAGNAN_XMPP_SERVER`).
+    pub server: Option<String>,
+    /// TLS from the first byte (port 5223 usually) rather than STARTTLS (`BRAGNAN_XMPP_DIRECT_TLS`).
+    pub direct_tls: bool,
+    /// TLS, always but with a local test server (`BRAGNAN_XMPP_TLS=false`, outside production).
+    pub tls: bool,
+}
+
 /// Apps (§14, ADR-0018).
 #[derive(Debug, Clone)]
 pub struct AppsConfig {
@@ -1156,6 +1206,9 @@ impl Config {
         let line = line_from(&get, mode)?;
         let viber = viber_from(&get, mode)?;
         let sms = sms_from(&get, mode)?;
+        let signal = signal_from(&get)?;
+        let irc = irc_from(&get, mode)?;
+        let xmpp = xmpp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
@@ -1356,6 +1409,9 @@ impl Config {
             line,
             viber,
             sms,
+            signal,
+            irc,
+            xmpp,
             sandbox,
             manager,
             relaynest,
@@ -2483,6 +2539,145 @@ fn sms_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<
     }))
 }
 
+/// A number with its country code: `+` and 7 to 15 digits.
+fn is_e164(v: &str) -> bool {
+    v.strip_prefix('+')
+        .is_some_and(|d| (7..=15).contains(&d.len()) && d.chars().all(|c| c.is_ascii_digit()))
+}
+
+fn signal_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SignalConfig>, ConfigError> {
+    let Some(url) = plain_from(get, "BRAGNAN_SIGNAL_URL").map(|u| u.trim_end_matches('/').to_owned()) else {
+        return Ok(None);
+    };
+    if !is_base_url(&url) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SIGNAL_URL",
+            reason: "must be an http:// or https:// address, such as http://signal:8080".into(),
+        });
+    }
+    let account =
+        plain_from(get, "BRAGNAN_SIGNAL_ACCOUNT").ok_or(ConfigError::Missing("BRAGNAN_SIGNAL_ACCOUNT"))?;
+    if !is_e164(&account) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SIGNAL_ACCOUNT",
+            reason: "a number with its country code, such as +15550001111".into(),
+        });
+    }
+    Ok(Some(SignalConfig { url, account }))
+}
+
+/// A host name or address, without a port or anything else.
+fn is_host(v: &str) -> bool {
+    !v.is_empty()
+        && v.len() <= 253
+        && v.chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':' | '[' | ']'))
+}
+
+/// TLS, unless a test server outside production says otherwise.
+fn tls_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    mode: Mode,
+) -> Result<bool, ConfigError> {
+    let tls = parse_or(get, key, true)?;
+    if !tls && mode == Mode::Production {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "only tests may turn TLS off".into(),
+        });
+    }
+    Ok(tls)
+}
+
+fn irc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<IrcConfig>, ConfigError> {
+    let Some(server) = plain_from(get, "BRAGNAN_IRC_SERVER") else {
+        return Ok(None);
+    };
+    if !is_host(&server) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_IRC_SERVER",
+            reason: "the server's name, such as irc.libera.chat".into(),
+        });
+    }
+    // RFC 2812's nickname characters; networks allow up to 30 or so.
+    let name = |v: &str| {
+        (1..=30).contains(&v.len())
+            && !v.starts_with(|c: char| c.is_ascii_digit() || c == '-')
+            && v.chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-[]\\`_^{|}".contains(c))
+    };
+    let nick = plain_from(get, "BRAGNAN_IRC_NICK").ok_or(ConfigError::Missing("BRAGNAN_IRC_NICK"))?;
+    if !name(&nick) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_IRC_NICK",
+            reason: "letters, digits and - [ ] \\ ` _ ^ { | }, not starting with a digit".into(),
+        });
+    }
+    let account = plain_from(get, "BRAGNAN_IRC_ACCOUNT").unwrap_or_else(|| nick.clone());
+    if !name(&account) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_IRC_ACCOUNT",
+            reason: "the services account's name".into(),
+        });
+    }
+    let contact =
+        plain_from(get, "BRAGNAN_IRC_CONTACT").ok_or(ConfigError::Missing("BRAGNAN_IRC_CONTACT"))?;
+    if contact.chars().count() > 80 || contact.chars().any(char::is_control) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_IRC_CONTACT",
+            reason: "at most 80 characters on one line".into(),
+        });
+    }
+    Ok(Some(IrcConfig {
+        server,
+        port: parse_or(get, "BRAGNAN_IRC_PORT", 6697u16)?,
+        tls: tls_from(get, "BRAGNAN_IRC_TLS", mode)?,
+        nick,
+        account,
+        password: token_needed(get, "BRAGNAN_IRC_PASSWORD", "BRAGNAN_IRC_PASSWORD_FILE")?,
+        contact,
+    }))
+}
+
+fn xmpp_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<XmppConfig>, ConfigError> {
+    let Some(jid) = plain_from(get, "BRAGNAN_XMPP_JID") else {
+        return Ok(None);
+    };
+    let bare = jid.split_once('@').is_some_and(|(local, domain)| {
+        (1..=1023).contains(&local.len())
+            && !local.contains(['"', '&', '\'', '/', ':', '<', '>', '@', ' '])
+            && is_host(domain)
+            && !domain.contains(':')
+    });
+    if !bare || jid.contains('/') {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_XMPP_JID",
+            reason: "the account's address, name@domain".into(),
+        });
+    }
+    let server = plain_from(get, "BRAGNAN_XMPP_SERVER");
+    if let Some(s) = &server {
+        let (host, port) = match s.rsplit_once(':') {
+            Some((h, p)) if !h.ends_with(':') && !p.contains(']') => (h, Some(p)),
+            _ => (s.as_str(), None),
+        };
+        if !is_host(host) || port.is_some_and(|p| p.parse::<u16>().is_err()) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_XMPP_SERVER",
+                reason: "a host name, with a port if needed (xmpp.example.org:5222)".into(),
+            });
+        }
+    }
+    Ok(Some(XmppConfig {
+        jid,
+        password: token_needed(get, "BRAGNAN_XMPP_PASSWORD", "BRAGNAN_XMPP_PASSWORD_FILE")?,
+        server,
+        direct_tls: parse_or(get, "BRAGNAN_XMPP_DIRECT_TLS", false)?,
+        tls: tls_from(get, "BRAGNAN_XMPP_TLS", mode)?,
+    }))
+}
+
 fn whatsapp_from(
     get: &impl Fn(&str) -> Option<String>,
     mode: Mode,
@@ -3300,6 +3495,75 @@ mod tests {
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn chat_apps_on_a_connection_need_their_whole_setup() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[
+            ("BRAGNAN_SIGNAL_URL", "http://signal:8080/"),
+            ("BRAGNAN_SIGNAL_ACCOUNT", "+15550001111"),
+            ("BRAGNAN_IRC_SERVER", "irc.libera.chat"),
+            ("BRAGNAN_IRC_NICK", "bragnan_bot"),
+            ("BRAGNAN_IRC_PASSWORD", "p"),
+            ("BRAGNAN_IRC_CONTACT", "Ada <ada@example.org>"),
+            ("BRAGNAN_XMPP_JID", "assistant@example.org"),
+            ("BRAGNAN_XMPP_PASSWORD", "p"),
+            ("BRAGNAN_XMPP_SERVER", "xmpp.example.org:5223"),
+            ("BRAGNAN_XMPP_DIRECT_TLS", "true"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let signal = c.signal.unwrap_or_else(|| panic!("Signal is set up"));
+        assert_eq!(signal.url, "http://signal:8080");
+        let irc = c.irc.unwrap_or_else(|| panic!("IRC is set up"));
+        assert_eq!(
+            (irc.port, irc.tls, irc.account.as_str()),
+            (6697, true, "bragnan_bot")
+        );
+        let xmpp = c.xmpp.unwrap_or_else(|| panic!("XMPP is set up"));
+        assert!(xmpp.direct_tls && xmpp.tls);
+        assert_eq!(xmpp.server.as_deref(), Some("xmpp.example.org:5223"));
+
+        let refused = |pairs: &[(&str, &str)]| cfg(pairs).err().map(|e| e.to_string()).unwrap_or_default();
+        assert!(refused(&[("BRAGNAN_SIGNAL_URL", "http://signal:8080")]).contains("BRAGNAN_SIGNAL_ACCOUNT"));
+        assert!(
+            refused(&[
+                ("BRAGNAN_SIGNAL_URL", "http://signal:8080"),
+                ("BRAGNAN_SIGNAL_ACCOUNT", "15550001111")
+            ])
+            .contains("BRAGNAN_SIGNAL_ACCOUNT")
+        );
+        let irc = [
+            ("BRAGNAN_IRC_SERVER", "irc.libera.chat"),
+            ("BRAGNAN_IRC_NICK", "bragnan_bot"),
+            ("BRAGNAN_IRC_PASSWORD", "p"),
+        ];
+        assert!(refused(&irc).contains("BRAGNAN_IRC_CONTACT"));
+        let mut plain = irc.to_vec();
+        plain.extend([("BRAGNAN_IRC_CONTACT", "Ada"), ("BRAGNAN_IRC_TLS", "false")]);
+        assert!(refused(&plain).contains("BRAGNAN_IRC_TLS"));
+        let mut bad_nick = irc.to_vec();
+        bad_nick[1] = ("BRAGNAN_IRC_NICK", "9 bot");
+        assert!(refused(&bad_nick).contains("BRAGNAN_IRC_NICK"));
+        assert!(
+            refused(&[
+                ("BRAGNAN_XMPP_JID", "assistant@example.org/home"),
+                ("BRAGNAN_XMPP_PASSWORD", "p")
+            ])
+            .contains("BRAGNAN_XMPP_JID")
+        );
+        assert!(refused(&[("BRAGNAN_XMPP_JID", "assistant@example.org")]).contains("BRAGNAN_XMPP_PASSWORD"));
     }
 
     #[test]

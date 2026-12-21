@@ -33,16 +33,19 @@ pub enum Component {
     Relaynest,
     /// SearXNG, the search engine of this server (ADR-0099).
     Search,
+    /// signal-cli, the Signal account the assistant speaks as (ADR-0104).
+    Signal,
 }
 
 impl Component {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 7] = [
         Self::Antivirus,
         Self::Voice,
         Self::Models,
         Self::Sandbox,
         Self::Relaynest,
         Self::Search,
+        Self::Signal,
     ];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
@@ -54,6 +57,7 @@ impl Component {
             Self::Sandbox => "sandbox",
             Self::Relaynest => "relaynest",
             Self::Search => "search",
+            Self::Signal => "signal",
         }
     }
 

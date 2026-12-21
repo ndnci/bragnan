@@ -106,15 +106,17 @@ function Parts({
         intro={server.manager ? t("manager.silent") : t("manager.none")}
       >
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search"] as const).map((part) => (
-            <li key={part} className="flex flex-col gap-1">
-              <b>{t(`parts.${part}.name`)}</b>
-              <span className="text-muted">{t(`parts.${part}.what`)}</span>
-              <span>
-                <Command>{`./install.sh component add ${part}`}</Command>
-              </span>
-            </li>
-          ))}
+          {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const).map(
+            (part) => (
+              <li key={part} className="flex flex-col gap-1">
+                <b>{t(`parts.${part}.name`)}</b>
+                <span className="text-muted">{t(`parts.${part}.what`)}</span>
+                <span>
+                  <Command>{`./install.sh component add ${part}`}</Command>
+                </span>
+              </li>
+            ),
+          )}
         </ul>
       </Card>
     );

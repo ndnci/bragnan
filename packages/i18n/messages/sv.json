@@ -6341,6 +6341,11 @@
         "name": "Sökmotor (SearXNG)",
         "what": "Låter assistenten söka på webben från denna server, genom många sökmotorer samtidigt, utan konto eller nyckel. När den är igång, välj SearXNG under Administration, Anslutna tjänster, Sök på webben.",
         "removing": "Assistenten kommer inte längre att söka på webben, om inte Anslutna tjänster anger en annan söktjänst. Läsning av sidor och sökning av vetenskapliga artiklar fortsätter."
+      },
+      "signal": {
+        "name": "Signal-tjänst (signal-cli)",
+        "what": "Låter assistenten skriva och svara på Signal, som ett Signal-konto kopplat till en telefon. När det körs, ställ in Signal i Administration, Anslutna tjänster, och koppla sedan telefonen.",
+        "removing": "Assistenten slutar svara på Signal. Kontots nycklar finns kvar på disken och kommer tillbaka om du installerar det igen."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Ändrade en webbläsarinspelning",
       "browser_recordings_deleted": "Tog bort webbläsarinspelningar",
       "chat_linked": "Länkade en chattapp",
+      "chat_app_signal_linked": "Kopplade Signal-tjänsten till en telefon",
       "chat_unlinked": "Avlänkade en chattapp",
       "clip_receive": "Skickade något från webbläsartillägget",
       "embeddings_configure": "Ändrade hur sökning efter betydelse fungerar",
@@ -7907,6 +7913,17 @@
       "title": "Chattappar och telefoner",
       "intro": "Personer kan prata med Bragnan från Telegram eller WhatsApp och få dess aviseringar på sin telefon. Du ansluter varje tjänst en gång; sedan länkar varje person sitt eget konto i Min Bragnan."
     },
+    "signalLink": {
+      "open": "Koppla en telefon",
+      "title": "Koppla Signal till en telefon",
+      "why": "Signal-tjänsten talar som ett Signal-konto. Koppla den till telefonen som har numret från inställningen: den blir en av telefonens kopplade enheter, precis som Signal Desktop.",
+      "scan": "På den telefonen, öppna Signal, sedan Inställningar, Kopplade enheter, Koppla ny enhet, och skanna denna kod.",
+      "waiting": "Väntar på telefonen. Koden fungerar i ungefär en och en halv minut.",
+      "linked": "Kopplad: assistenten skriver nu som {number}.",
+      "otherNumber": "Kopplad till {number}, men inställningen säger {account}: ändra numret i inställningen, annars kan assistenten inte skriva.",
+      "again": "Visa en ny kod",
+      "qr": "Kod att skanna med Signal"
+    },
     "retention": {
       "title": "Gränser och lagringstid",
       "intro": "Hur mycket personer kan lagra, hur länge saker sparas och hur länge en inloggning varar."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Det bevisar också att meddelanden kommer från Twilio.",
         "from": "Nummer",
         "fromHint": "Med landskod, till exempel +15550001111, eller en meddelandetjänst (MG…). Personer avlänkar med ordet unlink: Twilio svarar STOP själv."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Ett eget Signal-konto, via denna servers Signal-tjänst (signal-cli). Svar att välja mellan är numrerade.",
+        "open": "Signal",
+        "steps": [
+          "Slå på denna servers Signal-tjänst: svara ja till Signal när du installerar eller uppdaterar, eller lägg till det i Administration, Server.",
+          "Välj telefonen som assistenten ska tala som: en med ett eget nummer är bäst, eftersom allt assistenten skriver kommer från det numret.",
+          "Ange det numret här och spara, använd sedan Koppla en telefon och skanna koden med Signal på den telefonen, i Inställningar, Kopplade enheter."
+        ],
+        "url": "Adress till Signal-tjänsten",
+        "urlHint": "http://signal:8080 för den på denna server. Den har inget eget lösenord: håll den på serverns interna nätverk, aldrig på internet.",
+        "account": "Nummer",
+        "accountHint": "Numret på telefonen du kopplar, med landskod, till exempel +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "En bot på ett IRC-nätverk, inloggad på sitt konto där. Människor skriver till den i privata meddelanden, inloggade på sitt eget konto; den går aldrig med i en kanal.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Med valfri IRC-app, registrera botens smeknamn på nätverket (på Libera.Chat: /msg NickServ REGISTER) och bekräfta dess e-postadress.",
+          "Ange nätverket, smeknamnet och dess lösenord här, med ett sätt att nå dig: nätverk kräver att varje bot anger vem som driver den.",
+          "Allt assistenten skriver där börjar med [AI], som nätverk kräver av bots som använder AI-modeller."
+        ],
+        "server": "Server",
+        "serverHint": "Till exempel irc.libera.chat. Anslutningen är alltid krypterad.",
+        "port": "Port",
+        "nick": "Smeknamn",
+        "nickHint": "Botens registrerade smeknamn.",
+        "account": "Konto",
+        "accountHint": "Botens konto på nätverket, när det inte är dess smeknamn.",
+        "password": "Kontolösenord",
+        "contact": "Vem som driver boten",
+        "contactHint": "Ditt namn eller smeknamn, och hur man når dig: det är en del av botens riktiga namn, synligt för alla."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "Ett konto på en XMPP-server (Jabber), din egen eller en offentlig, som människor skriver till från valfri XMPP-app. Svar att välja mellan är numrerade.",
+        "open": "XMPP-leverantörer",
+        "steps": [
+          "Skapa ett konto för assistenten på en XMPP-server, från en XMPP-app eller på serverns webbplats.",
+          "Ange dess adress och lösenord här. Om din server inte finns på adressens domän, ange dess namn också."
+        ],
+        "jid": "Adress",
+        "jidHint": "namn@domän, till exempel assistant@example.org.",
+        "password": "Lösenord",
+        "server": "Server",
+        "serverHint": "Endast när den inte finns på adressens domän: värd, eller värd:port.",
+        "direct_tls": "Krypterat från första byten",
+        "direct_tlsHint": "För servrar som begär det, vanligtvis på port 5223. Annars krypteras anslutningen direkt efter att den öppnas (STARTTLS)."
       },
       "mobile_push": {
         "name": "Notiser på telefoner",

@@ -6341,6 +6341,11 @@
         "name": "Search engine (SearXNG)",
         "what": "Lets the assistant search the web from this server, through many search engines at once, without an account or a key. Once it runs, choose SearXNG in Administration, Connected services, Search on the web.",
         "removing": "The assistant will no longer search the web, unless Connected services names another search service. Reading pages and searching scientific papers go on."
+      },
+      "signal": {
+        "name": "Signal service (signal-cli)",
+        "what": "Lets the assistant write and answer on Signal, as a Signal account linked to a phone. Once it runs, set Signal up in Administration, Connected services, then link the phone.",
+        "removing": "The assistant stops answering on Signal. The account’s keys stay on the disk and come back if you install it again."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Changed a browser recording",
       "browser_recordings_deleted": "Deleted browser recordings",
       "chat_linked": "Linked a chat app",
+      "chat_app_signal_linked": "Linked the Signal service to a phone",
       "chat_unlinked": "Unlinked a chat app",
       "clip_receive": "Sent something from the browser extension",
       "embeddings_configure": "Changed how search by meaning works",
@@ -7907,6 +7913,17 @@
       "title": "Chat apps and phones",
       "intro": "People can talk to Bragnan from Telegram or WhatsApp, and get its notifications on their phone. You connect each service once; then each person links their own account in My Bragnan."
     },
+    "signalLink": {
+      "open": "Link a phone",
+      "title": "Link Signal to a phone",
+      "why": "The Signal service speaks as a Signal account. Link it to the phone that has the number of the setting: it becomes one of that phone’s linked devices, as Signal Desktop is.",
+      "scan": "On that phone, open Signal, then Settings, Linked devices, Link new device, and scan this code.",
+      "waiting": "Waiting for the phone. The code works for about a minute and a half.",
+      "linked": "Linked: the assistant now writes as {number}.",
+      "otherNumber": "Linked to {number}, but the setting says {account}: change the number in the setting, or the assistant cannot write.",
+      "again": "Show a new code",
+      "qr": "Code to scan with Signal"
+    },
     "retention": {
       "title": "Limits and retention",
       "intro": "How much people can store, how long things are kept, and how long a sign-in lasts."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "It also proves that messages come from Twilio.",
         "from": "Number",
         "fromHint": "With its country code, for example +15550001111, or a Messaging Service (MG…). People unlink with the word unlink: Twilio answers STOP itself."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "A Signal account of its own, through the Signal service of this server (signal-cli). Answers to choose from are numbered.",
+        "open": "Signal",
+        "steps": [
+          "Turn on the Signal service of this server: answer yes to Signal when you install or update, or add it in Administration, Server.",
+          "Choose the phone the assistant will speak as: one with a number of its own is best, as everything the assistant writes comes from that number.",
+          "Give that number here and save, then use Link a phone and scan the code with Signal on that phone, in Settings, Linked devices."
+        ],
+        "url": "Address of the Signal service",
+        "urlHint": "http://signal:8080 for the one of this server. It has no password of its own: keep it on the server’s internal network, never on the internet.",
+        "account": "Number",
+        "accountHint": "The number of the phone you link, with its country code, for example +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "A bot on an IRC network, signed in to its account there. People write to it in private messages, signed in to their own account; it never joins a channel.",
+        "open": "Libera.Chat",
+        "steps": [
+          "With any IRC app, register the bot’s nickname on the network (on Libera.Chat: /msg NickServ REGISTER) and confirm its email address.",
+          "Give the network, the nickname and its password here, with a way to reach you: networks ask that every bot says who runs it.",
+          "Everything the assistant writes there starts with [AI], as networks ask of bots that use AI models."
+        ],
+        "server": "Server",
+        "serverHint": "For example irc.libera.chat. The connection is always encrypted.",
+        "port": "Port",
+        "nick": "Nickname",
+        "nickHint": "The bot’s registered nickname.",
+        "account": "Account",
+        "accountHint": "The bot’s account on the network, when it is not its nickname.",
+        "password": "Account password",
+        "contact": "Who runs the bot",
+        "contactHint": "Your name or nickname, and how to reach you: it is part of the bot’s real name, seen by everyone."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "An account on an XMPP server (Jabber), yours or a public one, that people write to from any XMPP app. Answers to choose from are numbered.",
+        "open": "XMPP providers",
+        "steps": [
+          "Create an account for the assistant on an XMPP server, from an XMPP app or on the server’s website.",
+          "Give its address and password here. If your server is not at the address’s domain, give its name too."
+        ],
+        "jid": "Address",
+        "jidHint": "name@domain, for example assistant@example.org.",
+        "password": "Password",
+        "server": "Server",
+        "serverHint": "Only when it is not at the address’s domain: host, or host:port.",
+        "direct_tls": "Encrypted from the first byte",
+        "direct_tlsHint": "For servers that ask for it, usually on port 5223. Otherwise the connection is encrypted right after it opens (STARTTLS)."
       },
       "mobile_push": {
         "name": "Notifications on phones",
