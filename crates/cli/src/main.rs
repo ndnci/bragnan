@@ -10,6 +10,7 @@ use utoipa::OpenApi;
 
 mod admin;
 mod apps;
+mod init;
 mod release;
 
 #[derive(Parser)]
@@ -80,6 +81,9 @@ enum Command {
         #[command(subcommand)]
         action: apps::AppAction,
     },
+    /// Before the server starts: the vault master key and the database roles, created when
+    /// missing (the platform templates run it; safe to run again)
+    Init(init::Args),
     /// First start: apply migrations and print the one-time setup link (same as
     /// `admin bootstrap-token`)
     Setup,
@@ -575,6 +579,7 @@ async fn main() -> anyhow::Result<()> {
                 println!("Signature written to {}", std::path::Path::new(&out).display());
             }
         },
+        Command::Init(args) => init::run(args).await?,
         Command::App { action } => apps::run(action, connect).await?,
         Command::Openapi => {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);

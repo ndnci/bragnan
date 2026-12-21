@@ -747,3 +747,8 @@ errmsg
 apirequest
 gotify
 gtfya
+datdba
+nspowner
+rolbypassrls
+rolcanlogin
+userbyid
