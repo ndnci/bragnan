@@ -73,6 +73,11 @@ impl Channel {
     pub const SIGNAL: Channel = Channel(&crate::signal::ABOUT);
     pub const IRC: Channel = Channel(&crate::irc::ABOUT);
     pub const XMPP: Channel = Channel(&crate::xmpp::ABOUT);
+    pub const NEXTCLOUD_TALK: Channel = Channel(&crate::nextcloud_talk::ABOUT);
+    pub const ZALO: Channel = Channel(&crate::zalo::ABOUT);
+    pub const FEISHU: Channel = Channel(&crate::feishu::ABOUT);
+    pub const WECOM: Channel = Channel(&crate::wecom::ABOUT);
+    pub const DINGTALK: Channel = Channel(&crate::dingtalk::ABOUT);
 
     pub fn as_str(self) -> &'static str {
         self.0.id
@@ -136,6 +141,11 @@ pub const ALL: &[Channel] = &[
     Channel::SIGNAL,
     Channel::IRC,
     Channel::XMPP,
+    Channel::NEXTCLOUD_TALK,
+    Channel::ZALO,
+    Channel::FEISHU,
+    Channel::WECOM,
+    Channel::DINGTALK,
 ];
 
 /// A call a chat app made to this instance's webhook, as it arrived.
@@ -171,6 +181,8 @@ pub enum HookReply {
     Updates(Vec<Inbound>),
     /// Answer this text (a subscription challenge).
     Echo(String),
+    /// Answer this JSON (Feishu's check of the address, which wants its challenge back as JSON).
+    Json(serde_json::Value),
     /// Handle these, then answer `200 OK` with this body, which the service expects.
     Answer {
         updates: Vec<Inbound>,

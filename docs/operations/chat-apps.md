@@ -2,35 +2,38 @@
 
 People can talk to their assistant from Telegram, WhatsApp, Discord, Slack, Mattermost,
 Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messages
-(SMS, through Twilio), Signal, IRC or XMPP, answer its approval requests there and get
-notifications there. Each person links their own chat in My Bragnan → Chats with a one-time code.
+(SMS, through Twilio), Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu or Lark, WeCom or DingTalk,
+answer its approval requests there and get notifications there. Each person links their own chat in My Bragnan → Chats with a one-time code.
 Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each receives messages
 one of three ways: it calls this instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook`
-(WhatsApp, Microsoft Teams, Google Chat, Messenger, LINE, Viber, SMS, and Telegram with a webhook
-secret; ADR-0103), the worker asks it for new messages (Telegram otherwise, Zulip, Matrix, Signal),
-or the worker keeps a connection open to it (Discord, Slack, Mattermost, Rocket.Chat, IRC, XMPP;
-ADR-0102, ADR-0104). Only the first needs this instance to be reachable from the internet, over
+(WhatsApp, Microsoft Teams, Google Chat, Messenger, LINE, Viber, SMS, Nextcloud Talk, Zalo,
+Feishu / Lark, and Telegram with a webhook secret; ADR-0103, ADR-0105), the worker asks it for new
+messages (Telegram otherwise, Zulip, Matrix, Signal), or the worker keeps a connection open to it
+(Discord, Slack, Mattermost, Rocket.Chat, IRC, XMPP, WeCom, DingTalk; ADR-0102, ADR-0104,
+ADR-0105). Only the first needs this instance to be reachable from the internet, over
 HTTPS. Every call to the webhook is checked: a secret, a signature of its body, or a token signed
 by the service (Microsoft, Google).
 
-IRC and XMPP let an account in once, so only the worker that reads their chats writes to them; the
-other workers leave their messages in the database for it, and it sends them within seconds
-(ADR-0104).
+IRC, XMPP and WeCom let an account in once, so only the worker that reads their chats writes to
+them; the other workers leave their messages in the database for it, and it sends them within
+seconds (ADR-0104).
 
 Where an app has no buttons, or only buttons that would call this instance without signing their
-calls (Mattermost, Rocket.Chat, Zulip, Matrix, SMS, Signal, IRC, XMPP), the answers of a question are numbered under it
+calls (Mattermost, Rocket.Chat, Zulip, Matrix, SMS, Signal, IRC, XMPP, Nextcloud Talk, Zalo,
+Feishu / Lark, WeCom, DingTalk), the answers of a question are numbered under it
 and the person replies with the number. Only the last question of a chat can be answered so, within
 a day.
 
 What the assistant writes there by itself (a chat is not linked, it is linked now, the approval
 buttons, done, stopped) is in the person's language once the chat is linked; before that, in the
 language the chat app gives (Telegram, Teams, Google Chat, Viber and some XMPP apps do; WhatsApp,
-Messenger, LINE, text messages, Signal and IRC do not), otherwise in English.
+Messenger, LINE, text messages, Signal, IRC and the apps of ADR-0105 do not), otherwise in English.
 
 A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
 documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
 confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat,
-Messenger, LINE, Viber, SMS, Signal, IRC and XMPP are not yet.
+Messenger, LINE, Viber, SMS, Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom and
+DingTalk are not yet.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
@@ -338,6 +341,104 @@ so people are known by their address. Answers use XMPP's message styling (bold, 
 questions are numbered; *typing* is shown to apps that show it themselves. The assistant accepts
 being added as a contact, so that it shows as online. Some public servers refuse messages from
 accounts that are not contacts: add the assistant first.
+
+## Nextcloud Talk
+
+A bot of Talk (Nextcloud 27.1 and Talk 17.1 or later) that people turn on in a conversation of their
+own.
+
+1. Make a secret of 40 to 128 characters (`openssl rand -hex 32`).
+2. On the Nextcloud server, install the bot with the webhook address and the secret:
+
+   ```sh
+   occ talk:bot:install -f webhook -f response "Bragnan" "<secret>" \
+     "https://<your Bragnan>/api/v1/channels/nextcloud_talk/webhook" "Your assistant"
+   ```
+
+3. Under Nextcloud Talk, give the Nextcloud address and the secret, or set
+   `BRAGNAN_NEXTCLOUD_TALK_URL` and `BRAGNAN_NEXTCLOUD_TALK_SECRET_FILE`.
+4. Each person creates a conversation of their own (with nobody else in it), turns the bot on under
+   *Conversation settings → Bots*, and sends the link code there.
+
+Talk signs every call with the secret, and the bot signs what it sends the same way. A chat is a
+person in a conversation: the bot reads only the messages of the person who linked it there, and only
+users of the Nextcloud server, not guests or people of other servers. Answers are Markdown, up to
+32,000 characters; Talk has no buttons, so questions are numbered, and no pictures from a bot, so
+charts are sent as text. The Nextcloud server may be on your own network.
+
+## Zalo
+
+A bot of the [Zalo Bot Platform](https://bot.zapps.me/). Its terms follow Vietnamese law and are for
+people of 18 or over. The free plan has three bots, fifty people a bot and 3,000 messages a month;
+notifications are gathered so as to count less.
+
+1. In Zalo, open **Zalo Bot Creator** and create a bot.
+2. Copy its **token** (`digits:key`) under Zalo, or set `BRAGNAN_ZALO_BOT_TOKEN_FILE`.
+3. Nothing else: the worker tells Zalo the webhook address
+   (`BRAGNAN_PUBLIC_URL/api/v1/channels/zalo/webhook`) when it starts, with a secret derived from the
+   token, which Zalo sends back with every call.
+
+Only private chats are read, not groups. Answers are Markdown up to 2,000 characters; Zalo has no
+buttons, so questions are numbered. Charts are sent as pictures. Zalo's Official Accounts are not
+supported: they need a verified Vietnamese business and a paid plan.
+
+## Feishu / Lark
+
+A bot of an app of your organization, on [Feishu](https://open.feishu.cn/app) or, outside mainland
+China, on [Lark](https://open.larksuite.com/app).
+
+1. In the developer console, create an app of your organization (a custom app), add the **bot**
+   feature, and give it the permissions `im:message.p2p_msg:readonly` (read direct messages) and
+   `im:message:send_as_bot` (send messages as the bot).
+2. Under **Events and callbacks → Encryption strategy**, set an **Encrypt Key**: Bragnan refuses calls
+   that are not encrypted and signed with it.
+3. Under **Events and callbacks**, choose to send events to your server, at
+   `BRAGNAN_PUBLIC_URL/api/v1/channels/feishu/webhook`, and add the event **Message received**
+   (`im.message.receive_v1`). Enter the settings below first: the console checks the address at once.
+4. Under Feishu / Lark, give the site, the app's **App ID** and **App Secret**, the Encrypt Key and
+   the **Verification Token**, or set `BRAGNAN_FEISHU_SITE` (`feishu` or `lark`),
+   `BRAGNAN_FEISHU_APP_ID`, and the `_FILE` forms of `BRAGNAN_FEISHU_APP_SECRET`,
+   `BRAGNAN_FEISHU_ENCRYPT_KEY` and `BRAGNAN_FEISHU_VERIFICATION_TOKEN`.
+5. Publish a version of the app so that people of the organization can find the bot.
+
+Every call is decrypted with the Encrypt Key and its signature checked; the check of the address is
+answered only when it carries the Verification Token. Only direct messages are read. Answers are
+rich text in Markdown; buttons would need cards with a callback of their own, so questions are
+numbered. Charts are sent as pictures. Feishu's long connection is not used: it is only described
+for its own software kits.
+
+## WeCom
+
+An **intelligent robot** of WeCom in API mode, on its **long connection**: the worker connects to
+WeCom, so no address of this instance is needed.
+
+1. In the WeCom admin console, create an intelligent robot in API mode and choose the long
+   connection.
+2. Under WeCom, give its **BotID** and the long connection's **Secret**, or set
+   `BRAGNAN_WECOM_BOT_ID` and `BRAGNAN_WECOM_BOT_SECRET_FILE`.
+
+WeCom keeps one connection per robot: a robot used by another program stops receiving there. Only
+one-to-one chats are read. The robot may write to a person within 24 hours of their last message, 30
+messages a minute at most. When the robot was not created by a super administrator, WeCom gives each
+person an encrypted ID, which works the same here. Answers are Markdown; questions are numbered;
+charts are sent as text. WeCom's self-built apps are not supported: they need a fixed trusted IP
+address and a domain registered in mainland China.
+
+## DingTalk
+
+A robot of an app of your organization, in **Stream mode**: the worker connects to DingTalk, so no
+address of this instance is needed.
+
+1. In the [DingTalk developer console](https://open-dev.dingtalk.com/), create an app of your
+   organization, add a **robot** to it, and choose **Stream mode** to receive messages.
+2. Under DingTalk, give the app's **Client ID** (AppKey) and **Client Secret**, or set
+   `BRAGNAN_DINGTALK_CLIENT_ID` and `BRAGNAN_DINGTALK_CLIENT_SECRET_FILE`. The robot's code is the
+   Client ID unless its page shows another (`BRAGNAN_DINGTALK_ROBOT_CODE`).
+3. Publish the robot so that people of the organization can find it.
+
+Only one-to-one chats are read. Each message sent counts against the organization's monthly calls
+(10,000 on the free plan), so notifications are gathered. Answers are Markdown; buttons need card
+templates made in DingTalk's console, so questions are numbered; charts are sent as text.
 
 ## Checking
 

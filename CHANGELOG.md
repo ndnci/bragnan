@@ -102,6 +102,11 @@ its Conventional Commits.
   bot signed in to its account, answering people signed in to theirs, its messages marked `[AI]`;
   XMPP as an account of any server. None needs this instance to be reachable from the internet.
   Not confirmed yet with real accounts.
+- **Nextcloud Talk, Zalo, Feishu / Lark, WeCom and DingTalk**: a Talk bot people turn on in a
+  conversation of their own; a bot of the Zalo Bot Platform; a bot of an app of the organization on
+  Feishu or Lark, its calls encrypted and signed; WeCom's intelligent robot and DingTalk's robot,
+  connected from the server, so that they need no public address. Not confirmed yet with real
+  accounts.
 
 ## 0.4.0 — 2026-12-20
 

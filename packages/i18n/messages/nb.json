@@ -8247,6 +8247,77 @@
         "direct_tls": "Kryptert fra første byte",
         "direct_tlsHint": "For servere som ber om det, vanligvis på port 5223. Ellers blir tilkoblingen kryptert rett etter at den åpnes (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "En bot for din Nextclouds Talk, som folk slår på i en egen samtale. Den svarer bare den som har lenket den der. Svar å velge mellom er nummerert.",
+        "open": "Talk-boter",
+        "steps": [
+          "Lag en hemmelighet på 40 til 128 tegn, for eksempel med: openssl rand -hex 32",
+          "På Nextcloud-serveren, installer boten med occ talk:bot:install, funksjonene webhook og response, hemmeligheten og webhook-adressen som vises her.",
+          "Oppgi Nextcloud-adressen og hemmeligheten her. Deretter slår hver person boten på i en egen samtale, under Samtaleinnstillinger, Boter, og lenker den der."
+        ],
+        "url": "Nextcloud-adresse",
+        "urlHint": "For eksempel https://cloud.example.org.",
+        "secret": "Bot-hemmelighet",
+        "secretHint": "Hemmeligheten gitt til occ talk:bot:install. Den signerer hver melding begge veier."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "En bot fra Zalo Bot-plattformen som folk skriver til. Gratisplanen tillater noen få tusen meldinger i måneden, så varsler samles. Svar å velge mellom er nummerert.",
+        "open": "Zalo Bot-plattformen",
+        "steps": [
+          "I Zalo, åpne Zalo Bot Creator og lag en bot. Zalos vilkår gjelder: Vietnamesisk lov, personer 18 år eller eldre.",
+          "Kopier botens token her. Bragnan gir Zalo webhook-adressen selv, med en egen hemmelighet, når den starter."
+        ],
+        "token": "Bot-token",
+        "tokenHint": "Tokenet Zalo Bot Creator viser, sifre, kolon, deretter bokstaver."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "En bot fra en app i organisasjonen din på Feishu, eller på Lark utenfor Fastlands-Kina. Folk skriver direkte til den. Svar å velge mellom er nummerert.",
+        "open": "Utviklerkonsoll",
+        "steps": [
+          "I utviklerkonsollen til Feishu eller Lark, lag en app for organisasjonen din, legg til bot-funksjonen, og gi den tillatelser til å lese direktemeldinger og sende meldinger som boten.",
+          "Under Hendelser og tilbakeringinger, sett en krypteringsnøkkel, velg å sende hendelser til en server med webhook-adressen som vises her, og legg til hendelsen for mottatte meldinger.",
+          "Oppgi nettstedet, appens ID og hemmelighet, krypteringsnøkkelen og verifiseringstokenet her, og publiser deretter en versjon av appen."
+        ],
+        "site": "Nettsted",
+        "site_feishu": "Feishu (Fastlands-Kina)",
+        "site_lark": "Lark (andre steder)",
+        "app_id": "App-ID",
+        "app_idHint": "Under Legitimasjon og grunnleggende info, den starter med cli_.",
+        "app_secret": "App-hemmelighet",
+        "encrypt_key": "Krypteringsnøkkel",
+        "encrypt_keyHint": "Hver melding er kryptert og signert med den.",
+        "verification_token": "Verifiseringstoken",
+        "verification_tokenHint": "Under Hendelser og tilbakeringinger, Krypteringsstrategi, ved siden av Krypteringsnøkkelen."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "En intelligent robot fra WeCom, tilkoblet fra denne serveren: ingen adresse fra deg er nødvendig. Folk skriver direkte til den; den kan svare innen 24 timer etter deres siste melding. Svar å velge mellom er nummerert.",
+        "open": "WeCom-admin",
+        "steps": [
+          "I WeCom-administrasjonskonsollen, lag en intelligent robot i API-modus, med en lang tilkobling.",
+          "Oppgi dens BotID og den lange tilkoblingens hemmelighet her. En tilkobling per robot: en robot som brukes andre steder, slutter å motta der."
+        ],
+        "bot_id": "BotID",
+        "secret": "Hemmelighet",
+        "secretHint": "Hemmeligheten til den lange tilkoblingen, ikke en egenbygd app."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "En robot fra en app i organisasjonen din på DingTalk, tilkoblet fra denne serveren i strømmodus: ingen adresse fra deg er nødvendig. Hver melding som sendes, teller mot organisasjonens månedlige anrop, så varsler samles. Svar å velge mellom er nummerert.",
+        "open": "DingTalk-utviklere",
+        "steps": [
+          "I DingTalk-utviklerkonsollen, lag en app for organisasjonen din og legg til en robot i den, som mottar meldinger i strømmodus.",
+          "Oppgi appens klient-ID og klienthemmelighet her, og publiser deretter roboten slik at folk i organisasjonen kan finne den."
+        ],
+        "client_id": "Klient-ID",
+        "client_idHint": "Appens AppKey, under Legitimasjon og grunnleggende info.",
+        "client_secret": "Klienthemmelighet",
+        "robot_code": "Robotkode",
+        "robot_codeHint": "Vises på robotens side. La den stå tom når det er klient-ID, som for en robot i din egen app."
+      },
       "mobile_push": {
         "name": "Varsler på telefoner",
         "about": "For Bragnan mobilapp, via Expo, som overleverer dem til Apple og Google. De sier at noe venter, aldri hva.",

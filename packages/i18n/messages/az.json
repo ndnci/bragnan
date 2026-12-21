@@ -8247,6 +8247,77 @@
         "direct_tls": "İlk baytdan şifrələnmiş",
         "direct_tlsHint": "Bunu tələb edən serverlər üçün, adətən 5223 portunda. Əks halda, əlaqə açıldıqdan dərhal sonra şifrələnir (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Nextcloud Talk-ınızın botu, insanların öz söhbətlərində aktiv etdikləri. O, yalnız onu qoşan şəxsə cavab verir. Seçmək üçün cavablar nömrələnmişdir.",
+        "open": "Söhbət botları",
+        "steps": [
+          "40 ilə 128 simvol arasında bir sirr yaradın, məsələn: openssl rand -hex 32",
+          "Nextcloud serverində botu occ talk:bot:install ilə qurun, webhook və cavab xüsusiyyətlərini, sirri və burada göstərilən webhook ünvanını daxil edin.",
+          "Nextcloud ünvanını və sirri burada daxil edin. Sonra hər kəs öz söhbətində botu aktiv edir, Söhbət parametrləri, Botlar bölməsində və onu orada bağlayır."
+        ],
+        "url": "Nextcloud ünvanı",
+        "urlHint": "Məsələn https://cloud.example.org.",
+        "secret": "Bot sirri",
+        "secretHint": "occ talk:bot:install üçün verilən sirr. Hər mesajı hər iki tərəfdən imzalayır."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "İnsanların yazdıqları Zalo Bot Platformasının botu. Pulsuz plan ayda bir neçə min mesaja icazə verir, buna görə bildirişlər yığılır. Seçmək üçün cavablar nömrələnmişdir.",
+        "open": "Zalo Bot Platforması",
+        "steps": [
+          "Zalo-da Zalo Bot Creator-ı açın və bot yaradın. Zalo şərtləri tətbiq olunur: Vyetnam qanunları, 18 yaş və yuxarı şəxslər.",
+          "Botun tokenini buraya kopyalayın. Bragnan başlayanda Zalo-ya öz webhook ünvanını və öz sirrini verir."
+        ],
+        "token": "Bot tokeni",
+        "tokenHint": "Zalo Bot Creator-ın göstərdiyi token, rəqəmlər, iki nöqtə, sonra hərflər."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Təşkilatınızın Feishu-da və ya Çin materikindən kənarda Lark-da olan tətbiqinin botu. İnsanlar ona birbaşa yazırlar. Seçmək üçün cavablar nömrələnmişdir.",
+        "open": "Tərtibatçı konsolu",
+        "steps": [
+          "Feishu və ya Lark-ın tərtibatçı konsolunda təşkilatınız üçün tətbiq yaradın, bot xüsusiyyətini əlavə edin və ona birbaşa mesajları oxumaq və bot kimi mesaj göndərmək icazələrini verin.",
+          "Hadisələr və geri çağırışlar bölməsində Şifrələmə Açarı təyin edin, hadisələri burada göstərilən webhook ünvanı ilə serverə göndərməyi seçin və alınan mesajlar hadisəsini əlavə edin.",
+          "Saytı, tətbiqin ID-sini və sirrini, Şifrələmə Açarını və Doğrulama Tokenini burada daxil edin, sonra tətbiqin bir versiyasını nəşr edin."
+        ],
+        "site": "Sayt",
+        "site_feishu": "Feishu (Çin materiki)",
+        "site_lark": "Lark (digər yerlər)",
+        "app_id": "Tətbiq ID-si",
+        "app_idHint": "Etibarnamələr və əsas məlumat bölməsində, cli_ ilə başlayır.",
+        "app_secret": "Tətbiq sirri",
+        "encrypt_key": "Şifrələmə Açarı",
+        "encrypt_keyHint": "Hər mesaj onunla şifrələnir və imzalanır.",
+        "verification_token": "Doğrulama Tokeni",
+        "verification_tokenHint": "Hadisələr və geri çağırışlar, Şifrələmə strategiyası, Şifrələmə Açarının yanında."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "WeCom-un ağıllı robotu, bu serverdən qoşulur: sizin heç bir ünvanınız lazım deyil. İnsanlar ona birbaşa yazırlar; son mesajlarından 24 saat ərzində cavab verə bilər. Seçmək üçün cavablar nömrələnmişdir.",
+        "open": "WeCom admin",
+        "steps": [
+          "WeCom admin konsolunda API rejimində uzun əlaqə ilə ağıllı robot yaradın.",
+          "Onun BotID-sini və uzun əlaqənin Sirrini burada daxil edin. Hər robot üçün bir əlaqə: başqa yerdə istifadə olunan robot orada qəbul etməyi dayandırır."
+        ],
+        "bot_id": "BotID",
+        "secret": "Sirr",
+        "secretHint": "Uzun əlaqənin Sirri, öz qurulmuş tətbiqin deyil."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "Təşkilatınızın DingTalk-da olan tətbiqinin robotu, bu serverdən Stream rejimində qoşulur: sizin heç bir ünvanınız lazım deyil. Göndərilən hər mesaj təşkilatın aylıq zənglərinə hesablanır, buna görə bildirişlər yığılır. Seçmək üçün cavablar nömrələnmişdir.",
+        "open": "DingTalk tərtibatçıları",
+        "steps": [
+          "DingTalk tərtibatçı konsolunda təşkilatınız üçün tətbiq yaradın və ona robot əlavə edin, Stream rejimində mesaj qəbul edən.",
+          "Tətbiqin Müştəri ID-sini və Müştəri Sirrini burada daxil edin, sonra robotu nəşr edin ki, təşkilatın üzvləri onu tapa bilsin."
+        ],
+        "client_id": "Müştəri ID-si",
+        "client_idHint": "Tətbiqin AppKey-i, Etibarnamələr və əsas məlumat bölməsində.",
+        "client_secret": "Müştəri Sirri",
+        "robot_code": "Robot kodu",
+        "robot_codeHint": "Robotun səhifəsində göstərilir. Öz tətbiqinizin robotu üçün olduğu kimi, Müştəri ID-si olduqda onu boş buraxın."
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirişlər",
         "about": "Bragnan mobil tətbiqi üçün, onları Apple və Google-a çatdıran Expo vasitəsilə. Onlar bir şeyin gözlədiyini deyir, heç vaxt nə olduğunu.",

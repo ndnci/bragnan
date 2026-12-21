@@ -732,3 +732,16 @@ ENDOFWHOIS
 groupchat
 asamk
 ircdocs
+zalo
+feishu
+dingtalk
+wecom
+wechat
+aibot
+aibotid
+weixin
+openws
+chattype
+chatid
+errmsg
+apirequest

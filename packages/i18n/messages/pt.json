@@ -8247,6 +8247,77 @@
         "direct_tls": "Criptografado desde o primeiro byte",
         "direct_tlsHint": "Para servidores que o solicitam, geralmente na porta 5223. Caso contrário, a conexão é criptografada logo após ser aberta (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Um bot do Nextcloud Talk, que as pessoas ativam em uma conversa própria. Ele responde apenas a quem o vinculou lá. As respostas disponíveis são numeradas.",
+        "open": "Bots do Talk",
+        "steps": [
+          "Crie um segredo de 40 a 128 caracteres, por exemplo com: openssl rand -hex 32",
+          "No servidor Nextcloud, instale o bot com occ talk:bot:install, os recursos webhook e response, o segredo e o endereço do webhook mostrado aqui.",
+          "Forneça o endereço do Nextcloud e o segredo aqui. Então cada pessoa ativa o bot em uma conversa própria, em Configurações da conversa, Bots, e o vincula lá."
+        ],
+        "url": "Endereço do Nextcloud",
+        "urlHint": "Por exemplo https://cloud.example.org.",
+        "secret": "Segredo do bot",
+        "secretHint": "O segredo fornecido ao occ talk:bot:install. Ele assina cada mensagem, em ambos os sentidos."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Um bot da Plataforma de Bots Zalo para o qual as pessoas escrevem. O plano gratuito permite alguns milhares de mensagens por mês, então as notificações são agrupadas. As respostas disponíveis são numeradas.",
+        "open": "Plataforma de Bots Zalo",
+        "steps": [
+          "No Zalo, abra o Zalo Bot Creator e crie um bot. Aplicam-se os termos do Zalo: lei vietnamita, pessoas com 18 anos ou mais.",
+          "Copie o token do bot aqui. O Bragnan fornece o endereço do webhook ao Zalo, com um segredo próprio, quando inicia."
+        ],
+        "token": "Token do bot",
+        "tokenHint": "O token que o Zalo Bot Creator mostra, dígitos, dois pontos e depois letras."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Um bot de uma aplicação da sua organização no Feishu, ou no Lark fora da China continental. As pessoas escrevem diretamente para ele. As respostas disponíveis são numeradas.",
+        "open": "Console do desenvolvedor",
+        "steps": [
+          "No console do desenvolvedor do Feishu ou Lark, crie uma aplicação para sua organização, adicione o recurso de bot e conceda permissões para ler mensagens diretas e enviar mensagens como o bot.",
+          "Em Eventos e callbacks, defina uma Chave de Criptografia, escolha enviar eventos para um servidor com o endereço de webhook mostrado aqui e adicione o evento de mensagens recebidas.",
+          "Forneça o site, o ID e o segredo da aplicação, a Chave de Criptografia e o Token de Verificação aqui, depois publique uma versão da aplicação."
+        ],
+        "site": "Site",
+        "site_feishu": "Feishu (China continental)",
+        "site_lark": "Lark (outros lugares)",
+        "app_id": "ID da aplicação",
+        "app_idHint": "Em Credenciais e informações básicas, começa com cli_.",
+        "app_secret": "Segredo da aplicação",
+        "encrypt_key": "Chave de Criptografia",
+        "encrypt_keyHint": "Cada mensagem é criptografada e assinada com ela.",
+        "verification_token": "Token de Verificação",
+        "verification_tokenHint": "Em Eventos e callbacks, Estratégia de criptografia, ao lado da Chave de Criptografia."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "Um robô inteligente do WeCom, conectado a partir deste servidor: nenhum endereço seu é necessário. As pessoas escrevem diretamente para ele; pode responder dentro de 24 horas da última mensagem delas. As respostas disponíveis são numeradas.",
+        "open": "Admin do WeCom",
+        "steps": [
+          "No console de administração do WeCom, crie um robô inteligente no modo API, com uma conexão longa.",
+          "Forneça o BotID e o Segredo da conexão longa aqui. Uma conexão por robô: um robô usado em outro lugar para de receber lá."
+        ],
+        "bot_id": "BotID",
+        "secret": "Segredo",
+        "secretHint": "O Segredo da conexão longa, não de uma aplicação autoconstruída."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "Um robô de uma aplicação da sua organização no DingTalk, conectado a partir deste servidor em modo Stream: nenhum endereço seu é necessário. Cada mensagem enviada conta contra as chamadas mensais da organização, pelo que as notificações são agrupadas. As respostas disponíveis são numeradas.",
+        "open": "Desenvolvedores DingTalk",
+        "steps": [
+          "Na consola do desenvolvedor DingTalk, crie uma aplicação da sua organização e adicione um robô à mesma, recebendo mensagens em modo Stream.",
+          "Forneça o Client ID e o Client Secret da aplicação aqui, depois publique o robô para que as pessoas da organização o possam encontrar."
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "O AppKey da aplicação, em Credenciais e informações básicas.",
+        "client_secret": "Client Secret",
+        "robot_code": "Código do robô",
+        "robot_codeHint": "Exibido na página do robô. Deixe vazio quando for o ID do Cliente, como para um robô da sua própria aplicação."
+      },
       "mobile_push": {
         "name": "Notificações em telemóveis",
         "about": "Para a aplicação móvel Bragnan, através do Expo, que as entrega à Apple e ao Google. Eles dizem que algo está a esperar, nunca o quê.",

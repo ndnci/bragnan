@@ -37,3 +37,4 @@ testing = ["dep:axum"]
 
 [dev-dependencies]
 axum.workspace = true
+tokio-tungstenite.workspace = true

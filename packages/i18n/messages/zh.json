@@ -8247,6 +8247,77 @@
         "direct_tls": "从第一个字节开始加密",
         "direct_tlsHint": "对于要求此功能的服务器，通常使用端口5223。否则，连接在打开后立即加密（STARTTLS）。"
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "您Nextcloud Talk的机器人，用户可在自己的对话中启用。它只回复链接它的用户。可选答案带有编号。",
+        "open": "Talk 机器人",
+        "steps": [
+          "生成一个40到128字符的密钥，例如使用：openssl rand -hex 32",
+          "在Nextcloud服务器上，使用occ talk:bot:install安装机器人，包含功能webhook和response、密钥以及此处显示的webhook地址。",
+          "在此处填写Nextcloud地址和密钥。然后每个用户在对话设置中的“机器人”选项下启用机器人并链接。"
+        ],
+        "url": "Nextcloud 地址",
+        "urlHint": "例如 https://cloud.example.org。",
+        "secret": "机器人密钥",
+        "secretHint": "提供给occ talk:bot:install的密钥。它用于对每条消息进行双向签名。"
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Zalo Bot平台上的机器人，用户可向其发送消息。免费计划每月允许几千条消息，因此通知会被汇总。可选答案带有编号。",
+        "open": "Zalo Bot 平台",
+        "steps": [
+          "在Zalo中，打开Zalo Bot Creator并创建一个机器人。适用Zalo条款：越南法律，用户需年满18岁。",
+          "在此处复制机器人的令牌。Bragnan启动时会自动向Zalo提供webhook地址及其自有密钥。"
+        ],
+        "token": "机器人令牌",
+        "tokenHint": "Zalo Bot Creator显示的令牌，格式为数字、冒号、字母。"
+      },
+      "feishu": {
+        "name": "飞书 / Lark",
+        "about": "您组织在飞书（或中国大陆以外的Lark）上的应用机器人。用户可直接向其发送消息。可选答案带有编号。",
+        "open": "开发者控制台",
+        "steps": [
+          "在飞书或Lark的开发者控制台中，为您的组织创建一个应用，添加机器人功能，并授予读取私信和以机器人身份发送消息的权限。",
+          "在“事件与回调”中，设置加密密钥，选择将事件发送到此处显示的webhook地址的服务器，并添加接收消息的事件。",
+          "在此处填写站点、应用的App ID和Secret、加密密钥以及验证令牌，然后发布一个应用版本。"
+        ],
+        "site": "站点",
+        "site_feishu": "飞书（中国大陆）",
+        "site_lark": "Lark（其他地区）",
+        "app_id": "App ID",
+        "app_idHint": "在“凭证与基础信息”下，以cli_开头。",
+        "app_secret": "App Secret",
+        "encrypt_key": "加密密钥",
+        "encrypt_keyHint": "每条消息都使用它进行加密和签名。",
+        "verification_token": "验证令牌",
+        "verification_tokenHint": "在“事件与回调”的“加密策略”中，位于加密密钥旁边。"
+      },
+      "wecom": {
+        "name": "企业微信",
+        "about": "企业微信的智能机器人，从此服务器连接：无需您的地址。用户可直接向其发送消息；它可在用户最后一条消息的24小时内回复。可选答案带有编号。",
+        "open": "企业微信管理后台",
+        "steps": [
+          "在企业微信管理后台中，创建一个API模式的智能机器人，并启用长连接。",
+          "在此处填写其BotID和长连接的Secret。每个机器人只能有一个连接：在其他地方使用的机器人将停止接收消息。"
+        ],
+        "bot_id": "BotID",
+        "secret": "Secret",
+        "secretHint": "长连接的Secret，而非自建应用的Secret。"
+      },
+      "dingtalk": {
+        "name": "钉钉",
+        "about": "钉钉上您组织应用的机器人，以Stream模式从此服务器连接：无需您的地址。每条发送的消息都计入组织的月度调用次数，因此通知会被汇总。可选答案带有编号。",
+        "open": "钉钉开发者平台",
+        "steps": [
+          "在钉钉开发者控制台中，创建一个您组织的应用并添加机器人，以Stream模式接收消息。",
+          "在此处填写应用的Client ID和Client Secret，然后发布机器人，以便组织成员可以找到它。"
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "应用的AppKey，位于“凭证与基础信息”下。",
+        "client_secret": "Client Secret",
+        "robot_code": "机器人编码",
+        "robot_codeHint": "显示在机器人页面上。当它是客户端ID时，留空，适用于您自己的应用的机器人。"
+      },
       "mobile_push": {
         "name": "手机通知",
         "about": "用于 Bragnan 移动应用，通过 Expo 传递给 Apple 和 Google。它们仅提示有消息等待，从不显示内容。",

@@ -8247,6 +8247,77 @@
         "direct_tls": "Verschlüsselt ab dem ersten Byte",
         "direct_tlsHint": "Für Server, die danach fragen, normalerweise auf Port 5223. Andernfalls wird die Verbindung direkt nach dem Öffnen verschlüsselt (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Ein Bot deines Nextcloud Talk, den Personen in einem eigenen Gespräch einschalten. Er antwortet nur der Person, die ihn dort verlinkt hat. Antworten zur Auswahl sind nummeriert.",
+        "open": "Talk-Bots",
+        "steps": [
+          "Erstelle ein Geheimnis mit 40 bis 128 Zeichen, zum Beispiel mit: openssl rand -hex 32",
+          "Installiere auf dem Nextcloud-Server den Bot mit occ talk:bot:install, den Funktionen webhook und response, dem Geheimnis und der hier angezeigten Webhook-Adresse.",
+          "Gib hier die Nextcloud-Adresse und das Geheimnis an. Dann schaltet jede Person den Bot in einem eigenen Gespräch unter Gesprächseinstellungen, Bots ein und verlinkt ihn dort."
+        ],
+        "url": "Nextcloud-Adresse",
+        "urlHint": "Zum Beispiel https://cloud.example.org.",
+        "secret": "Bot-Geheimnis",
+        "secretHint": "Das Geheimnis, das occ talk:bot:install übergeben wurde. Es signiert jede Nachricht in beide Richtungen."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Ein Bot der Zalo Bot Platform, dem Personen schreiben. Der kostenlose Plan erlaubt ein paar tausend Nachrichten pro Monat, daher werden Benachrichtigungen gesammelt. Antworten zur Auswahl sind nummeriert.",
+        "open": "Zalo Bot Platform",
+        "steps": [
+          "Öffne in Zalo den Zalo Bot Creator und erstelle einen Bot. Es gelten Zalos Bedingungen: vietnamesisches Recht, Personen ab 18 Jahren.",
+          "Kopiere das Token des Bots hierher. Bragnan gibt Zalo die Webhook-Adresse selbst mit einem eigenen Geheimnis, wenn es startet."
+        ],
+        "token": "Bot-Token",
+        "tokenHint": "Das Token, das der Zalo Bot Creator anzeigt, Ziffern, ein Doppelpunkt, dann Buchstaben."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Ein Bot einer App deiner Organisation auf Feishu oder auf Lark außerhalb des chinesischen Festlands. Personen schreiben ihm direkt. Antworten zur Auswahl sind nummeriert.",
+        "open": "Entwicklerkonsole",
+        "steps": [
+          "Erstelle in der Entwicklerkonsole von Feishu oder Lark eine App für deine Organisation, füge die Bot-Funktion hinzu und gib ihr die Berechtigungen, Direktnachrichten zu lesen und als Bot Nachrichten zu senden.",
+          "Lege unter Ereignisse und Rückrufe einen Verschlüsselungsschlüssel fest, wähle, Ereignisse an einen Server mit der hier angezeigten Webhook-Adresse zu senden, und füge das Ereignis für empfangene Nachrichten hinzu.",
+          "Gib hier die Website, die App-ID und das App-Geheimnis, den Verschlüsselungsschlüssel und das Verifikationstoken an, und veröffentliche dann eine Version der App."
+        ],
+        "site": "Website",
+        "site_feishu": "Feishu (Festlandchina)",
+        "site_lark": "Lark (andere Regionen)",
+        "app_id": "App-ID",
+        "app_idHint": "Unter Anmeldeinformationen und Basisinformationen beginnt sie mit cli_.",
+        "app_secret": "App-Geheimnis",
+        "encrypt_key": "Verschlüsselungsschlüssel",
+        "encrypt_keyHint": "Jede Nachricht wird damit verschlüsselt und signiert.",
+        "verification_token": "Verifikationstoken",
+        "verification_tokenHint": "Unter Ereignisse und Rückrufe, Verschlüsselungsstrategie, neben dem Verschlüsselungsschlüssel."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "Ein intelligenter Roboter von WeCom, der von diesem Server aus verbunden wird: keine Adresse von dir ist erforderlich. Personen schreiben ihm direkt; er kann innerhalb von 24 Stunden nach ihrer letzten Nachricht antworten. Antworten zur Auswahl sind nummeriert.",
+        "open": "WeCom-Admin",
+        "steps": [
+          "Erstelle in der WeCom-Admin-Konsole einen intelligenten Roboter im API-Modus mit einer langen Verbindung.",
+          "Gib hier seine BotID und das Geheimnis der langen Verbindung an. Eine Verbindung pro Roboter: Ein anderweitig genutzter Roboter empfängt dort keine Nachrichten mehr."
+        ],
+        "bot_id": "BotID",
+        "secret": "Geheimnis",
+        "secretHint": "Das Geheimnis der langen Verbindung, nicht einer selbst erstellten App."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "Ein Roboter einer App deiner Organisation auf DingTalk, der von diesem Server im Stream-Modus verbunden wird: keine Adresse von dir ist erforderlich. Jede gesendete Nachricht zählt zu den monatlichen Aufrufen der Organisation, daher werden Benachrichtigungen gesammelt. Antworten zur Auswahl sind nummeriert.",
+        "open": "DingTalk-Entwickler",
+        "steps": [
+          "Erstelle in der DingTalk-Entwicklerkonsole eine App deiner Organisation und füge ihr einen Roboter hinzu, der Nachrichten im Stream-Modus empfängt.",
+          "Gib hier die Client-ID und das Client-Geheimnis der App an, und veröffentliche dann den Roboter, damit Personen der Organisation ihn finden können."
+        ],
+        "client_id": "Client-ID",
+        "client_idHint": "Der AppKey der App unter Anmeldeinformationen und Basisinformationen.",
+        "client_secret": "Client-Geheimnis",
+        "robot_code": "Robotercode",
+        "robot_codeHint": "Wird auf der Roboterseite angezeigt. Lass es leer, wenn es sich um die Client-ID handelt, wie bei einem Roboter deiner eigenen App."
+      },
       "mobile_push": {
         "name": "Benachrichtigungen auf Telefonen",
         "about": "Für die Bragnan-App, über Expo, das sie an Apple und Google weitergibt. Sie sagen, dass etwas wartet, nie was.",

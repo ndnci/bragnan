@@ -8247,6 +8247,77 @@
         "direct_tls": "Versleuteld vanaf de eerste byte",
         "direct_tlsHint": "Voor servers die erom vragen, meestal op poort 5223. Anders wordt de verbinding direct na het openen versleuteld (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Een bot van de Talk van jouw Nextcloud, die mensen inschakelen in een eigen gesprek. Het antwoordt alleen aan de persoon die het daar heeft gekoppeld. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "Talk-bots",
+        "steps": [
+          "Maak een geheim van 40 tot 128 tekens, bijvoorbeeld met: openssl rand -hex 32",
+          "Installeer op de Nextcloud-server de bot met occ talk:bot:install, de functies webhook en response, het geheim en het webhook-adres dat hier wordt getoond.",
+          "Geef hier het Nextcloud-adres en het geheim. Vervolgens schakelt elke persoon de bot in in een eigen gesprek, onder Gespreksinstellingen, Bots, en koppelt het daar."
+        ],
+        "url": "Nextcloud-adres",
+        "urlHint": "Bijvoorbeeld https://cloud.example.org.",
+        "secret": "Botgeheim",
+        "secretHint": "Het geheim dat aan occ talk:bot:install is gegeven. Het ondertekent elk bericht, beide kanten op."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Een bot van het Zalo Bot Platform waar mensen naar schrijven. Het gratis abonnement staat een paar duizend berichten per maand toe, dus meldingen worden verzameld. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "Zalo Bot Platform",
+        "steps": [
+          "Open in Zalo de Zalo Bot Creator en maak een bot. Zalo's voorwaarden zijn van toepassing: Vietnamese wetgeving, personen van 18 jaar of ouder.",
+          "Kopieer hier het token van de bot. Bragnan geeft Zalo zelf het webhook-adres, met een eigen geheim, wanneer het start."
+        ],
+        "token": "Bot-token",
+        "tokenHint": "Het token dat Zalo Bot Creator toont, cijfers, een dubbele punt, dan letters."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Een bot van een app van jouw organisatie op Feishu, of op Lark buiten China. Mensen schrijven er rechtstreeks naar. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "Ontwikkelaarsconsole",
+        "steps": [
+          "Maak in de ontwikkelaarsconsole van Feishu of Lark een app voor jouw organisatie, voeg de bot-functie toe en geef het de machtigingen om directe berichten te lezen en berichten te verzenden als de bot.",
+          "Stel onder Events en callbacks een Encrypt Key in, kies ervoor om gebeurtenissen naar een server te sturen met het hier getoonde webhook-adres, en voeg de gebeurtenis van ontvangen berichten toe.",
+          "Geef hier de site, de app-ID en het geheim, de Encrypt Key en het Verification Token, en publiceer vervolgens een versie van de app."
+        ],
+        "site": "Site",
+        "site_feishu": "Feishu (China)",
+        "site_lark": "Lark (elders)",
+        "app_id": "App-ID",
+        "app_idHint": "Onder Credentials en basisinformatie, het begint met cli_.",
+        "app_secret": "App-geheim",
+        "encrypt_key": "Encrypt Key",
+        "encrypt_keyHint": "Elk bericht wordt ermee versleuteld en ondertekend.",
+        "verification_token": "Verification Token",
+        "verification_tokenHint": "Onder Events en callbacks, Encryption strategy, naast de Encrypt Key."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "Een intelligente robot van WeCom, verbonden vanaf deze server: er is geen adres van jou nodig. Mensen schrijven er rechtstreeks naar; het kan antwoorden binnen 24 uur na hun laatste bericht. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "WeCom-beheer",
+        "steps": [
+          "Maak in de WeCom-beheerconsole een intelligente robot in API-modus, met een lange verbinding.",
+          "Geef hier de BotID en het geheim van de lange verbinding. Eén verbinding per robot: een robot die elders wordt gebruikt, stopt daar met ontvangen."
+        ],
+        "bot_id": "BotID",
+        "secret": "Geheim",
+        "secretHint": "Het geheim van de lange verbinding, niet van een zelfgebouwde app."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "Een robot van een app van jouw organisatie op DingTalk, verbonden vanaf deze server in Stream-modus: er is geen adres van jou nodig. Elk verzonden bericht telt mee voor de maandelijkse aanroepen van de organisatie, dus meldingen worden verzameld. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "DingTalk-ontwikkelaars",
+        "steps": [
+          "Maak in de DingTalk-ontwikkelaarsconsole een app van jouw organisatie en voeg er een robot aan toe, die berichten ontvangt in Stream-modus.",
+          "Geef hier de Client ID en Client Secret van de app, en publiceer vervolgens de robot zodat mensen van de organisatie deze kunnen vinden."
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "De AppKey van de app, onder Credentials en basisinformatie.",
+        "client_secret": "Client Secret",
+        "robot_code": "Robotcode",
+        "robot_codeHint": "Weergegeven op de pagina van de robot. Laat het leeg wanneer het de Client ID is, zoals voor een robot van jouw eigen app."
+      },
       "mobile_push": {
         "name": "Meldingen op telefoons",
         "about": "Voor de Bragnan mobiele app, via Expo, die ze doorgeeft aan Apple en Google. Ze zeggen dat er iets wacht, nooit wat.",

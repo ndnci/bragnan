@@ -11,6 +11,11 @@ import {
   IconBrandSignal,
   IconHash,
   IconAt,
+  IconBrandNextcloud,
+  IconBubbleText,
+  IconFeather,
+  IconBrandWechat,
+  IconBrandDingtalk,
   IconBrandWhatsapp,
   IconBrandZulip,
   IconDeviceMobileMessage,
@@ -41,6 +46,12 @@ export const CHAT_ICONS: Partial<Record<string, Icon>> = {
   signal: IconBrandSignal,
   irc: IconHash,
   xmpp: IconAt,
+  nextcloud_talk: IconBrandNextcloud,
+  // Zalo and Feishu have no logo in the icon set; WeCom is WeChat's app for organizations.
+  zalo: IconBubbleText,
+  feishu: IconFeather,
+  wecom: IconBrandWechat,
+  dingtalk: IconBrandDingtalk,
 };
 
 export const OTHER_CHAT_ICON: Icon = IconMessageCircle;

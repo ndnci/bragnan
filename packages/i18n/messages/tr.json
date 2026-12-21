@@ -8247,6 +8247,77 @@
         "direct_tls": "İlk bayttan itibaren şifreli",
         "direct_tlsHint": "Bunu isteyen sunucular için, genellikle 5223 portunda. Aksi takdirde bağlantı açıldıktan hemen sonra şifrelenir (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Nextcloud Talk'ınızın bir botu, insanların kendi sohbetlerinde etkinleştirdiği. Yalnızca onu oraya bağlayan kişiye yanıt verir. Seçilecek yanıtlar numaralandırılmıştır.",
+        "open": "Talk botları",
+        "steps": [
+          "40 ila 128 karakter uzunluğunda bir gizli anahtar oluşturun, örneğin: openssl rand -hex 32",
+          "Nextcloud sunucusunda, botu occ talk:bot:install ile kurun, webhook ve yanıt özelliklerini, gizli anahtarı ve burada gösterilen webhook adresini kullanın.",
+          "Nextcloud adresini ve gizli anahtarı buraya girin. Ardından her kişi, kendi sohbetinde, Sohbet ayarları, Botlar altında botu etkinleştirir ve oraya bağlar."
+        ],
+        "url": "Nextcloud adresi",
+        "urlHint": "Örneğin https://cloud.example.org.",
+        "secret": "Bot gizli anahtarı",
+        "secretHint": "occ talk:bot:install'a verilen gizli anahtar. Her mesajı her iki yönde de imzalar."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Zalo Bot Platformu'nun bir botu, insanların yazdığı. Ücretsiz plan ayda birkaç bin mesaja izin verir, bu nedenle bildirimler toplanır. Seçilecek yanıtlar numaralandırılmıştır.",
+        "open": "Zalo Bot Platformu",
+        "steps": [
+          "Zalo'da, Zalo Bot Creator'ı açın ve bir bot oluşturun. Zalo'nun şartları geçerlidir: Vietnam yasaları, 18 yaş ve üzeri kişiler.",
+          "Botun token'ını buraya kopyalayın. Bragnan, başladığında Zalo'ya kendi gizli anahtarıyla birlikte webhook adresini verir."
+        ],
+        "token": "Bot token'ı",
+        "tokenHint": "Zalo Bot Creator'ın gösterdiği token, rakamlar, iki nokta üst üste, ardından harfler."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Feishu'da veya Çin anakarası dışında Lark'ta kuruluşunuzun bir uygulamasının botu. İnsanlar doğrudan ona yazar. Seçilecek yanıtlar numaralandırılmıştır.",
+        "open": "Geliştirici konsolu",
+        "steps": [
+          "Feishu veya Lark geliştirici konsolunda, kuruluşunuz için bir uygulama oluşturun, bot özelliğini ekleyin ve doğrudan mesajları okuma ve bot olarak mesaj gönderme izinlerini verin.",
+          "Olaylar ve geri aramalar altında, bir Şifreleme Anahtarı ayarlayın, olayları burada gösterilen webhook adresine sahip bir sunucuya göndermeyi seçin ve alınan mesajlar olayını ekleyin.",
+          "Siteyi, uygulamanın kimliğini ve gizli anahtarını, Şifreleme Anahtarını ve Doğrulama Token'ını buraya girin, ardından uygulamanın bir sürümünü yayınlayın."
+        ],
+        "site": "Site",
+        "site_feishu": "Feishu (Çin anakarası)",
+        "site_lark": "Lark (diğer bölgeler)",
+        "app_id": "Uygulama Kimliği",
+        "app_idHint": "Kimlik bilgileri ve temel bilgiler altında, cli_ ile başlar.",
+        "app_secret": "Uygulama gizli anahtarı",
+        "encrypt_key": "Şifreleme Anahtarı",
+        "encrypt_keyHint": "Her mesaj onunla şifrelenir ve imzalanır.",
+        "verification_token": "Doğrulama Token'ı",
+        "verification_tokenHint": "Olaylar ve geri aramalar, Şifreleme stratejisi altında, Şifreleme Anahtarı'nın yanında."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "WeCom'un akıllı bir robotu, bu sunucudan bağlanır: sizin adresinize gerek yok. İnsanlar doğrudan ona yazar; son mesajlarından itibaren 24 saat içinde yanıt verebilir. Seçilecek yanıtlar numaralandırılmıştır.",
+        "open": "WeCom yöneticisi",
+        "steps": [
+          "WeCom yönetici konsolunda, API modunda, uzun bağlantılı bir akıllı robot oluşturun.",
+          "BotID'sini ve uzun bağlantının Gizli Anahtarını buraya girin. Robot başına bir bağlantı: başka bir yerde kullanılan bir robot orada almayı durdurur."
+        ],
+        "bot_id": "BotID",
+        "secret": "Gizli Anahtar",
+        "secretHint": "Uzun bağlantının Gizli Anahtarı, kendi oluşturduğunuz bir uygulamanın değil."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "DingTalk'ta kuruluşunuzun bir uygulamasının robotu, bu sunucudan Akış modunda bağlanır: sizin adresinize gerek yok. Gönderilen her mesaj, kuruluşun aylık aramalarına sayılır, bu nedenle bildirimler toplanır. Seçilecek yanıtlar numaralandırılmıştır.",
+        "open": "DingTalk geliştiricileri",
+        "steps": [
+          "DingTalk geliştirici konsolunda, kuruluşunuz için bir uygulama oluşturun ve ona bir robot ekleyin, mesajları Akış modunda alın.",
+          "Uygulamanın İstemci Kimliğini ve İstemci Gizli Anahtarını buraya girin, ardından robotu yayınlayın ki kuruluşun kişileri onu bulabilsin."
+        ],
+        "client_id": "İstemci Kimliği",
+        "client_idHint": "Uygulamanın AppKey'i, Kimlik bilgileri ve temel bilgiler altında.",
+        "client_secret": "İstemci Gizli Anahtarı",
+        "robot_code": "Robot kodu",
+        "robot_codeHint": "Robot sayfasında gösterilir. Kendi uygulamanıza ait bir robot için İstemci Kimliği olduğunda boş bırakın."
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirimler",
         "about": "Bragnan mobil uygulaması için, bunları Apple ve Google'a ileten Expo aracılığıyla. Bir şeyin beklediğini söyler, asla ne olduğunu.",

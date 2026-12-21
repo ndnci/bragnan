@@ -265,6 +265,7 @@ pub async fn webhook(
     };
     match app.receive(&hook).await? {
         HookReply::Echo(text) => Ok(text.into_response()),
+        HookReply::Json(v) => Ok(axum::Json(v).into_response()),
         HookReply::Updates(updates) => {
             handle_all(&state, channel, updates).await;
             Ok(StatusCode::OK.into_response())

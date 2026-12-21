@@ -11,7 +11,9 @@
 
 pub mod channel;
 pub mod choices;
+pub mod dingtalk;
 pub mod discord;
+pub mod feishu;
 pub mod format;
 pub mod google_chat;
 pub mod irc;
@@ -22,6 +24,7 @@ pub mod matrix;
 pub mod mattermost;
 pub mod messenger;
 mod meta;
+pub mod nextcloud_talk;
 pub mod outbox;
 pub mod rocket_chat;
 pub mod signal;
@@ -33,8 +36,10 @@ pub mod telegram;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod viber;
+pub mod wecom;
 pub mod whatsapp;
 pub mod xmpp;
+pub mod zalo;
 pub mod zulip;
 
 use std::sync::Arc;
