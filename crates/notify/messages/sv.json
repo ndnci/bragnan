@@ -34,7 +34,7 @@
   "feature_declined_body": "En administratör avslog din begäran.",
   "feature_note_admin": "{feature}: om du godkänner aktiveras den för alla på denna Bragnan. Du kan när som helst stänga av den i Administration, Instans.",
   "feature_note_member": "{feature}: endast en administratör kan aktivera den. Om du godkänner skickas din begäran med ovanstående anledning till dem, och du får besked om deras svar.",
-  "assistant_reason": "Din assistents anledning: \"{reason}\"",
+  "assistant_reason": "Din assistents anledning: ”{reason}”",
   "skill_learned_title": "Jag lärde mig en färdighet: {skill}",
   "skill_improved_title": "Jag förbättrade en färdighet: {skill}",
   "skill_review_title": "En färdighet att granska: {skill}",
