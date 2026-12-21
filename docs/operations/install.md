@@ -117,9 +117,13 @@ Bragnan works with Cloudflare's proxy (the orange cloud), with a few things to k
    the proxy on.
 2. In SSL/TLS, choose **Full (strict)**. With "Flexible", Cloudflare calls the server over HTTP and
    Caddy sends it back to HTTPS, without end.
-3. Cloudflare refuses uploads over 100 MB on its free and Pro plans, whatever Bragnan accepts.
-4. Bragnan sees Cloudflare's addresses instead of the visitors', in the list of sessions and for the
-   limits on sign-in attempts.
+3. Cloudflare refuses uploads over 100 MB on its free and Pro plans, whatever Bragnan accepts. Bragnan
+   then says that the file is larger than allowed.
+4. With the Caddy that Bragnan installs, there is nothing to set for the visitors' addresses (the list
+   of sessions, the limits on sign-in attempts): it takes the one Cloudflare gives, from
+   [Cloudflare's own servers](https://www.cloudflare.com/ips/) only. With a reverse proxy of your own,
+   set the same there: trust those networks, and send Bragnan the address of `CF-Connecting-IP` as
+   `X-Forwarded-For`. Without it, Bragnan sees Cloudflare's addresses.
 
 ## What it looks at first
 
