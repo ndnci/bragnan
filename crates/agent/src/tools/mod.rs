@@ -51,7 +51,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::access::Capabilities;
-use bragnan_core::config::Learning;
+use bragnan_core::config::{Learning, LearningRule};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
 use bragnan_providers::{BoxFuture, ToolSpec};
@@ -301,7 +301,7 @@ pub struct Registry {
     /// The code sandbox, when the instance has one.
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// What the instance does with what is learned (ADR-0095).
-    learning: Option<Learning>,
+    learning: Option<LearningRule>,
 }
 
 impl Registry {
@@ -527,7 +527,8 @@ impl Registry {
     }
 
     /// What the instance does with what its assistants learn (ADR-0095).
-    pub fn with_learning(mut self, mode: Learning) -> Self {
+    pub fn with_learning(mut self, mode: impl Into<LearningRule>) -> Self {
+        let mode = mode.into();
         self.learning = Some(mode);
         for t in skills::all(mode) {
             self.tools.insert(t.def().name, t);
@@ -536,8 +537,8 @@ impl Registry {
     }
 
     /// What the instance does with what is learned; `Off` for a registry never told.
-    pub fn learning(&self) -> Learning {
-        self.learning.unwrap_or(Learning::Off)
+    pub fn learning(&self) -> LearningRule {
+        self.learning.unwrap_or(Learning::Off.into())
     }
 
     /// Adds the tools that read the content of files, which need the stores; with `documents`,
@@ -615,7 +616,7 @@ impl Registry {
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
-            .chain(skills::all(Learning::Propose))
+            .chain(skills::all(Learning::Propose.into()))
             .chain(settings::all())
             .chain(show::all())
             .chain(views::all())
@@ -694,7 +695,7 @@ mod tests {
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()
-                + skills::all(Learning::Propose).len()
+                + skills::all(Learning::Propose.into()).len()
                 + settings::all().len()
                 + show::all().len()
                 + views::all().len()

@@ -5072,7 +5072,8 @@
       "mode": {
         "off": "Bragnan ne conserve rien par lui-même. Vous pouvez toujours lui demander d’écrire un skill.",
         "propose": "Bragnan propose ce qu’il a appris, et rien ne change tant que vous ne l’approuvez pas.",
-        "apply": "Bragnan utilise immédiatement ce qu’il a appris et vous en informe dans la boîte de réception. Ce qu’il a appris après avoir lu du contenu externe, ainsi que les modifications apportées aux skills que vous avez écrits, attendent toujours votre approbation."
+        "apply": "Bragnan utilise immédiatement ce qu’il a appris et vous en informe dans la boîte de réception. Ce qu’il a appris après avoir lu du contenu externe, ainsi que les modifications apportées aux skills que vous avez écrits, attendent toujours votre approbation.",
+        "all": "Bragnan utilise tout ce qu'il a appris d'un coup, sans demander, et vous le communique dans la boîte de réception. Cela inclut ce qu'il a appris après avoir lu du contenu externe et les modifications apportées aux skills que vous avez écrites. Vous pouvez annuler chaque modification ici."
       },
       "empty": "Rien n’a encore été appris. Les skills apparaissent ici après des demandes qui ont nécessité de nombreuses étapes ou que vous avez corrigées.",
       "decideTitle": "À décider",
@@ -8519,9 +8520,11 @@
       "learning": {
         "name": "Apprentissage à partir des demandes",
         "about": "Après une demande difficile, Bragnan peut garder ce qui a marché sous forme de skill de la personne, et corriger un skill qui n’a pas marché. Chaque personne peut choisir d’être consultée d’abord, ou que Bragnan n’apprenne rien.",
+        "value_mode": "Comme le mode l'indique : automatique là où Bragnan est prudent, tout là où il est libre",
         "value_off": "Désactivé : rien n’est appris",
         "value_propose": "Proposer : chaque personne approuve ce qui est appris",
-        "value_apply": "Appliquer immédiatement : seuls ce qui vient de contenu externe et les modifications d’un skill écrit par la personne sont proposés"
+        "value_apply": "Automatique : utilisé immédiatement, mais ce qui provient de contenu externe et les modifications apportées à un skill écrit par la personne attendent son accord",
+        "value_all": "Tout appliquer : rien n'est demandé. Une page piégée ou un e-mail pourrait alors apprendre à Bragnan une habitude qui oriente les demandes ultérieures"
       },
       "request_limits": {
         "name": "Jusqu’où va une demande",
@@ -8868,16 +8871,16 @@
     "modes": {
       "careful": {
         "name": "Prudent",
-        "about": "Bragnan demande avant chaque action sensible, comme envoyer un e-mail, modifier un calendrier ou exécuter un script. Ce qu'il apprend attend votre approbation."
+        "about": "Bragnan demande avant toute action sensible, comme envoyer un e-mail, modifier un calendrier ou exécuter un script. Ce qu'il apprend est utilisé immédiatement, sauf ce qui provient de contenu externe et les modifications apportées aux skills que vous avez écrites, qui attendent votre accord."
       },
       "free_for_admins": {
         "name": "Libre pour les administrateurs",
-        "about": "Pour les personnes qui gèrent cette instance, Bragnan agit sans demander. Pour tous les autres, il reste prudent.",
+        "about": "Pour les personnes qui gèrent cette instance, Bragnan agit sans demander et utilise tout ce qu'il apprend. Pour tous les autres, il reste prudent.",
         "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit, et les administrateurs ont accès à plus de choses que les autres."
       },
       "free": {
         "name": "Libre",
-        "about": "Pour tout le monde ici, Bragnan agit sans demander et utilise aussitôt ce qu'il apprend.",
+        "about": "Pour tout le monde ici, Bragnan agit sans demander, et utilise tout ce qu'il apprend sans demander.",
         "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit. Choisissez ce mode si tout le monde ici accepte que Bragnan agisse avant d'avoir pu vérifier."
       }
     },

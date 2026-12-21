@@ -4,12 +4,13 @@
 
 mod common;
 
+use bragnan_agent::autonomy;
 use bragnan_agent::learning::{self, ChangeKind, Improved, Learner, Origin};
 use bragnan_agent::memory::Embedders;
 use bragnan_agent::runs::{self, Outcome, StartRun};
 use bragnan_agent::skills::{self, Draft, Skill, Status};
 use bragnan_agent::tools::{Registry, ToolCtx};
-use bragnan_core::config::{Learning, Mode};
+use bragnan_core::config::{Learning, LearningRule, Mode};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_memory::embed::{HashEmbedder, embed_pending};
@@ -27,7 +28,7 @@ fn learner(mode: Learning) -> Learner {
             std::env::temp_dir().join("bragnan-none"),
         ),
         reliability: bragnan_agent::reliability::Reliability::NONE,
-        learning: mode,
+        learning: mode.into(),
     }
 }
 
@@ -131,6 +132,8 @@ async fn a_look_back_keeps_a_skill_in_use_or_for_review() {
         ("book-a-bus", Learning::Propose, false, Status::Review),
         // A page it read may have written the lesson.
         ("book-a-boat", Learning::Apply, true, Status::Review),
+        // Where everything is applied, that waits for nobody either.
+        ("book-a-taxi", Learning::All, true, Status::Active),
     ] {
         let args = json!({ "name": name, "description": "Booking", "instructions": "1. Compare.\n2. Book." });
         let run = ask(&db, me, &doing("save_skill", args)).await;
@@ -146,7 +149,7 @@ async fn a_look_back_keeps_a_skill_in_use_or_for_review() {
         assert!(learning::learned(&s));
     }
     let told = inbox(&db, me).await;
-    assert_eq!(told.len(), 3, "{told:?}");
+    assert_eq!(told.len(), 4, "{told:?}");
     assert!(told[0].0.contains("book-a-train") && told[0].1 == "apps");
     // It is written down in a conversation of its own, outside the person's.
     let mut tx = db.scoped(me).await.unwrap();
@@ -159,7 +162,7 @@ async fn a_look_back_keeps_a_skill_in_use_or_for_review() {
     .unwrap();
     assert_eq!((kept, archived), (1, true));
     let recent = runs::recent(&mut tx, None, 50).await.unwrap();
-    assert_eq!(recent.len(), 3, "the looks back are not among the requests");
+    assert_eq!(recent.len(), 4, "the looks back are not among the requests");
 }
 
 #[tokio::test]
@@ -329,6 +332,54 @@ async fn one_text_for_two_skills_is_always_the_persons_decision() {
     assert_eq!(
         skills::get(&mut tx, a.id).await.unwrap().instructions,
         "All of it"
+    );
+}
+
+/// Applying everything reaches the skills of the person, after outside content too; their text stays in
+/// the history. A person who asked for less gets less, and by default the mode decides (ADR-0108).
+#[tokio::test]
+async fn applying_everything_changes_the_skills_of_the_person_too() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mine = write(&db, me, "my-review", "user", "1. List tasks.").await;
+    let run = ask(&db, me, "Do my weekly review").await;
+    let origin = Origin {
+        run_id: Some(run),
+        outside: true,
+    };
+    let better = |steps: &str| Draft {
+        name: "my-review".into(),
+        description: "How to do my-review".into(),
+        instructions: steps.into(),
+        tools: vec![],
+    };
+    let mut tx = db.scoped(me).await.unwrap();
+    let out = learning::improve(&mut tx, me, Learning::All, origin, &mine, better("Two"), "Shorter")
+        .await
+        .unwrap();
+    assert!(matches!(&out, Improved::Applied(s) if s.changed_by == "agent" && s.instructions == "Two"));
+    let before = learning::versions(&mut tx, mine.id).await.unwrap();
+    assert_eq!(before[0].instructions, "1. List tasks.");
+
+    assert_eq!(
+        learning::mode(&mut tx, LearningRule::ByMode).await.unwrap(),
+        Learning::Apply,
+        "the assistant is careful"
+    );
+    autonomy::save(&mut tx, me, autonomy::Mode::Free.settings())
+        .await
+        .unwrap();
+    assert_eq!(
+        learning::mode(&mut tx, LearningRule::ByMode).await.unwrap(),
+        Learning::All
+    );
+    sqlx::query("UPDATE users SET preferences = '{\"learning\": \"propose\"}' WHERE id = app_user()")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(
+        learning::mode(&mut tx, LearningRule::ByMode).await.unwrap(),
+        Learning::Propose
     );
 }
 

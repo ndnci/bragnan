@@ -5072,7 +5072,8 @@
       "mode": {
         "off": "Bragnan kendi başına hiçbir şey saklamaz. Yine de ondan bir beceri yazmasını isteyebilirsiniz.",
         "propose": "Bragnan öğrendiklerini önerir ve siz onaylayana kadar hiçbir şey değişmez.",
-        "apply": "Bragnan öğrendiklerini hemen kullanır ve size gelen kutusunda bildirir. Dışarıdaki içeriği okuduktan sonra öğrendikleri ve sizin yazdığınız becerilerde yaptığı değişiklikler yine de sizi bekler."
+        "apply": "Bragnan öğrendiklerini hemen kullanır ve size gelen kutusunda bildirir. Dışarıdaki içeriği okuduktan sonra öğrendikleri ve sizin yazdığınız becerilerde yaptığı değişiklikler yine de sizi bekler.",
+        "all": "Bragnan öğrendiği her şeyi sormadan bir anda kullanır ve size gelen kutusunda bildirir. Bu, dış içerikleri okuduktan sonra öğrendiklerini ve yazdığınız becerilerde yapılan değişiklikleri içerir. Burada her değişikliği geri alabilirsiniz."
       },
       "empty": "Henüz hiçbir şey öğrenilmedi. Beceriler, birçok adım gerektiren veya düzelttiğiniz isteklerden sonra burada görünür.",
       "decideTitle": "Karar verilecek",
@@ -8519,9 +8520,11 @@
       "learning": {
         "name": "İsteklerden öğrenme",
         "about": "Zor bir istekten sonra, Bragnan işe yarayanı o kişinin bir becerisi olarak yazabilir ve işe yaramayan bir beceriyi düzeltebilir. Her kişi önce sorulmasını veya hiç öğrenmemeyi seçebilir.",
+        "value_mode": "Modun dediği gibi: Bragnan'ın dikkatli olduğu yerde otomatik, özgür olduğu yerde her şey.",
         "value_off": "Kapalı: hiçbir şey öğrenilmez",
         "value_propose": "Önerin",
-        "value_apply": "Hemen uygulayın"
+        "value_apply": "Otomatik: hemen kullanılır, ancak dış içerikten gelenler ve kişinin yazdığı bir becerideki değişiklikler onu bekler.",
+        "value_all": "Her şeyi uygula: hiçbir şey sorulmaz. Kapana kısılmış bir sayfa veya e-posta, Bragnan'a sonraki talepleri yönlendiren bir alışkanlık öğretebilir."
       },
       "request_limits": {
         "name": "Bir isteğin ne kadar ileri gittiği",
@@ -8868,16 +8871,16 @@
     "modes": {
       "careful": {
         "name": "Dikkatli",
-        "about": "Bragnan her hassas eylemden önce sorar, örneğin e-posta gönderme, takvim değiştirme veya betik çalıştırma. Öğrendiği şeyler onayınızı bekler."
+        "about": "Bragnan, e-posta gönderme, takvim değiştirme veya betik çalıştırma gibi her hassas eylemden önce sorar. Öğrendikleri, dış içerikten gelenler ve yazdığınız becerilerdeki değişiklikler sizi beklerken, hemen kullanılır."
       },
       "free_for_admins": {
         "name": "Yöneticiler için Serbest",
-        "about": "Bu örneği yöneten kişiler için Bragnan sormadan hareket eder. Diğer herkes için dikkatli kalır.",
+        "about": "Bu örneği yöneten kişiler için Bragnan sormadan hareket eder ve öğrendiği her şeyi kullanır. Diğer herkes için dikkatli olmayı sürdürür.",
         "warning": "Bir asistan yanlış yapabilir veya okuduklarıyla yanıltılabilir ve yöneticiler diğerlerinden daha fazlasına erişebilir."
       },
       "free": {
         "name": "Serbest",
-        "about": "Buradaki herkes için Bragnan sormadan hareket eder ve öğrendiklerini hemen kullanır.",
+        "about": "Buradaki herkes için Bragnan sormadan hareket eder ve öğrendiği her şeyi sormadan kullanır.",
         "warning": "Bir asistan yanlış yapabilir veya okuduklarıyla yanıltılabilir. Bu modu, buradaki herkes Bragnan'ın bakmadan önce hareket etmesini kabul ediyorsa seçin."
       }
     },

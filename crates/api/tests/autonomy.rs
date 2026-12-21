@@ -167,13 +167,13 @@ impl Instance {
 
 #[tokio::test]
 async fn the_first_visit_starts_from_what_the_installer_was_told() {
-    // Nothing said anywhere: the assistant asks, as it always did.
+    // Nothing said anywhere: the assistant asks, and what it learns follows the mode (ADR-0108).
     let i = instance(None, None).await;
     assert_eq!(i.status_before["install_mode"], "careful");
     let v = i.owner("GET", "/admin/autonomy", Value::Null).await;
     assert_eq!(
         (&v["mode"], &v["learning"]),
-        (&json!("careful"), &json!("propose"))
+        (&json!("careful"), &json!("mode"))
     );
     let (_, after) = ask(&i.app, None, "GET", "/setup/status", Value::Null).await;
     assert_eq!(after, json!({ "initialized": true, "install_mode": null }));
@@ -182,13 +182,13 @@ async fn the_first_visit_starts_from_what_the_installer_was_told() {
     let i = instance(Some("free"), None).await;
     assert_eq!(i.status_before["install_mode"], "free");
     let v = i.owner("GET", "/admin/autonomy", Value::Null).await;
-    assert_eq!((&v["mode"], &v["learning"]), (&json!("free"), &json!("apply")));
-    assert_eq!(i.learning(), "apply");
+    assert_eq!((&v["mode"], &v["learning"]), (&json!("free"), &json!("mode")));
+    assert_eq!(i.learning(), "mode");
     let i = instance(Some("free"), Some("free_for_admins")).await;
     let v = i.owner("GET", "/admin/autonomy", Value::Null).await;
     assert_eq!(
         (&v["mode"], &v["learning"]),
-        (&json!("free_for_admins"), &json!("propose"))
+        (&json!("free_for_admins"), &json!("mode"))
     );
 }
 
@@ -212,11 +212,16 @@ async fn a_mode_fills_in_settings_that_can_all_be_changed_afterwards() {
     assert_eq!(tools["free"], true);
     let (_, tools) = i.by(&bob_token, "GET", "/tools", Value::Null).await;
     assert_eq!(tools["free"], false);
+    // What it learns is applied without asking only where it is free.
+    let (_, learning) = i.by(&ada_token, "GET", "/skills/learning", Value::Null).await;
+    assert_eq!(learning, json!({ "instance": "all", "mode": "all" }));
+    let (_, learning) = i.by(&bob_token, "GET", "/skills/learning", Value::Null).await;
+    assert_eq!(learning, json!({ "instance": "apply", "mode": "apply" }));
 
     let v = i
         .owner("PUT", "/admin/autonomy/mode", json!({ "mode": "free" }))
         .await;
-    assert_eq!((&v["mode"], &v["learning"]), (&json!("free"), &json!("apply")));
+    assert_eq!((&v["mode"], &v["learning"]), (&json!("free"), &json!("mode")));
     assert!(i.free(bob).await);
 
     // One setting changed by hand: it is not a mode any more, and nothing else moved.
@@ -224,15 +229,15 @@ async fn a_mode_fills_in_settings_that_can_all_be_changed_afterwards() {
     settings["ask_erase"] = json!(false);
     let v = i.owner("PUT", "/admin/autonomy", settings.clone()).await;
     assert_eq!((&v["mode"], &v["settings"]), (&Value::Null, &settings));
-    assert_eq!(v["learning"], "apply");
+    assert_eq!(v["learning"], "mode");
 
-    // Back to careful: what the assistant learns waits for the person again.
+    // Back to careful.
     let v = i
         .owner("PUT", "/admin/autonomy/mode", json!({ "mode": "careful" }))
         .await;
     assert_eq!(
         (&v["mode"], &v["learning"]),
-        (&json!("careful"), &json!("propose"))
+        (&json!("careful"), &json!("mode"))
     );
     assert!(!i.free(ada).await);
 
