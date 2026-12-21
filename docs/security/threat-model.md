@@ -158,7 +158,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - `crates/net` validates every outbound URL and checks every resolved address before connecting.
   The checked addresses are pinned, so there is no second DNS lookup and no rebinding. Redirects
   are never followed automatically.
-- Cloud metadata addresses are always blocked. Loopback, private, link-local, CGNAT and ULA ranges
+- Cloud metadata addresses are always blocked, also when written as an IPv6 address that stands for
+  the IPv4 one (mapped, translated, NAT64, 6to4). Loopback, private, link-local, CGNAT and ULA ranges,
+  and every IPv6 address outside the global unicast space or in its special-use blocks (site-local,
+  Teredo, ORCHID, 6to4, segment routing),
   are blocked unless an administrator approves a specific local service (for example Ollama, or
   a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports and
   connected password managers, which are also rate limited per person). Public targets require HTTPS.
