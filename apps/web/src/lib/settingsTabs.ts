@@ -15,6 +15,7 @@ import {
   IconDatabase,
   IconDevices,
   IconFileImport,
+  IconFlask,
   IconGauge,
   IconId,
   IconLink,
@@ -279,6 +280,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconApps,
     search: ["apps.policy", "apps.python", "apps.admin"],
   },
+  { id: "kits", panel: "admin", needs: "features", group: "integrations", icon: IconFlask, search: ["kits"] },
   {
     id: "services",
     panel: "admin",

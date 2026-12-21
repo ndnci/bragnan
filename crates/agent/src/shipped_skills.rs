@@ -141,8 +141,15 @@ pub async fn missing(tx: &mut Tx) -> Result<Vec<&'static Shipped>, Error> {
 
 /// Brings the person's shipped skills up to date with the running version.
 pub async fn sync(db: &Db, scope: Scope) -> Result<(), Error> {
+    // The skills of a kit come with the kit (ADR-0100).
+    let kits: Vec<String> = crate::kits::installed(db)
+        .await?
+        .into_iter()
+        .map(|(k, _)| k.id.clone())
+        .collect();
+    let bundle = format!("{}:{}", *BUNDLE, kits.join(","));
     let mut tx = db.scoped(scope).await?;
-    if up_to_date(&mut tx).await? {
+    if up_to_date(&mut tx, &bundle).await? {
         return tx.commit().await.map_err(db_err);
     }
     // One at a time per person: a message and the Skills screen may both ask.
@@ -150,7 +157,7 @@ pub async fn sync(db: &Db, scope: Scope) -> Result<(), Error> {
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
-    if up_to_date(&mut tx).await? {
+    if up_to_date(&mut tx, &bundle).await? {
         return tx.commit().await.map_err(db_err);
     }
     let rows: Vec<(String, Option<Uuid>, String, bool)> =
@@ -163,7 +170,20 @@ pub async fn sync(db: &Db, scope: Scope) -> Result<(), Error> {
         .map(|(name, id, checksum, edited)| (name, (id, checksum, edited)))
         .collect();
     for (name, s) in ALL.iter() {
+        let kit = s.origin["kit"].as_str();
+        let without_kit = kit.is_some_and(|k| !kits.iter().any(|i| i == k));
         match known.get(name) {
+            None if without_kit => {}
+            // Its kit was uninstalled: the skill goes with it, and comes back with the kit, unless
+            // the person changed it, which makes it theirs.
+            Some((Some(id), _, false)) if without_kit => {
+                crate::skills::delete(&mut tx, *id).await?;
+                sqlx::query("DELETE FROM skill_shipped WHERE name = $1")
+                    .bind(name)
+                    .execute(&mut *tx)
+                    .await
+                    .map_err(db_err)?;
+            }
             None => {
                 let id = insert(&mut tx, scope, s).await?;
                 record(&mut tx, scope, name, id, &s.checksum).await?;
@@ -182,19 +202,19 @@ pub async fn sync(db: &Db, scope: Scope) -> Result<(), Error> {
     )
     .bind(scope.tenant_id)
     .bind(scope.user_id)
-    .bind(BUNDLE.as_str())
+    .bind(&bundle)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
     tx.commit().await.map_err(db_err)
 }
 
-async fn up_to_date(tx: &mut Tx) -> Result<bool, Error> {
+async fn up_to_date(tx: &mut Tx, bundle: &str) -> Result<bool, Error> {
     let at: Option<String> = sqlx::query_scalar("SELECT bundle FROM skill_sync")
         .fetch_optional(&mut **tx)
         .await
         .map_err(db_err)?;
-    Ok(at.as_deref() == Some(BUNDLE.as_str()))
+    Ok(at.as_deref() == Some(bundle))
 }
 
 /// Puts a shipped skill back as Bragnan ships it: after a deletion, or over the person's changes.

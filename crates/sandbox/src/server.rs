@@ -18,6 +18,7 @@ use tokio::sync::Semaphore;
 use zeroize::Zeroizing;
 
 use crate::docker::Docker;
+use crate::kits::{Kits, Recipe};
 use crate::runner::{self, Settings};
 use crate::session::{MessageRequest, SessionError, SessionRequest, Sessions};
 use crate::workshop::{OpenRequest, Workshops};
@@ -36,6 +37,7 @@ pub struct Controller {
     pub slots: Arc<Semaphore>,
     pub sessions: Sessions,
     pub workshops: Workshops,
+    pub kits: Kits,
     max_runs: usize,
     max_workshops: usize,
 }
@@ -56,6 +58,7 @@ impl Controller {
             slots: Arc::new(Semaphore::new(max_runs)),
             sessions: Sessions::default(),
             workshops: Workshops::new(max_workshops),
+            kits: Kits::default(),
             max_runs,
             max_workshops,
         }
@@ -97,6 +100,8 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/v1/workshops/{id}/open", post(open_workshop))
         .route("/v1/workshops/{id}/snapshots", post(snapshot_workshop))
         .route("/v1/workshops/{id}/restore", post(restore_workshop))
+        .route("/v1/kits", get(kits_state).post(install_kit))
+        .route("/v1/kits/{folder}", axum::routing::delete(remove_kit))
         .route("/v1/sessions", post(open_session))
         .route("/v1/sessions/{id}/messages", post(session_message))
         .route("/v1/sessions/{id}", axum::routing::delete(close_session))
@@ -278,6 +283,48 @@ async fn delete_workshop(
         return problem(StatusCode::UNAUTHORIZED, "unauthorized");
     }
     done(c.workshops.delete(&c.docker, &c.sessions, id).await)
+}
+
+async fn kits_state(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    match c.kits.state(&c.docker, &c.settings).await {
+        Ok(state) => Json(state).into_response(),
+        Err(e) => run_error(&e),
+    }
+}
+
+/// Starts installing a kit: answers at once, and the state says when it ends.
+async fn install_kit(
+    State(c): State<Arc<Controller>>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(recipe) = serde_json::from_slice::<Recipe>(&body) else {
+        return problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "The request is not a valid kit.",
+        );
+    };
+    match c.kits.install(&c.docker, &c.settings, recipe).await {
+        Ok(()) => StatusCode::NO_CONTENT.into_response(),
+        Err(e) => run_error(&e),
+    }
+}
+
+async fn remove_kit(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(folder): axum::extract::Path<String>,
+    headers: HeaderMap,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    done(c.kits.remove(&c.docker, &c.settings, &folder).await)
 }
 
 fn done(result: Result<(), RunError>) -> Response {

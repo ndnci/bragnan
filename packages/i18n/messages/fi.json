@@ -288,6 +288,7 @@
       "domains": "Verkkotunnukset",
       "addressDomain": "Sähköpostiverkkotunnus",
       "apps": "Sovellukset",
+      "kits": "Tiedesetit",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Yhdistetyt palvelut",
@@ -4709,6 +4710,14 @@
         "title": "Varaa aika",
         "description": "Varaa puolestasi verkossa: lääkärin, kampaajan, autokorjaamon, toimiston."
       },
+      "astro-data": {
+        "title": "Lue tähtitieteellistä dataa",
+        "description": "Lukee FITS-tiedostoja ja luetteloita, muuntaa koordinaatteja ja yksiköitä Astropyn avulla."
+      },
+      "audio-and-signals": {
+        "title": "Analysoi ääntä ja signaaleja",
+        "description": "Analysoi ääntä ja signaaleja: spektri, suodattimet, tempo ja sävelkorkeus SciPyn, librosan ja FFmpegin avulla."
+      },
       "automation-builder": {
         "title": "Luo automaatio",
         "description": "Muuttaa jotain, mitä teet yhä uudelleen, automaatioksi, joka toimii itsestään."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Muunna dataa",
         "description": "Muuntaa tai puhdistaa dataa: CSV, JSON, päivämäärät, yksiköt, listat."
+      },
+      "convert-documents": {
+        "title": "Muunna asiakirjoja",
+        "description": "Muuntaa asiakirjoja Markdownin, Wordin, HTML:n, LaTeXin ja PDF:n välillä Pandocin avulla säilyttäen viittaukset."
+      },
+      "coordinates": {
+        "title": "Muunna koordinaatteja",
+        "description": "Muuntaa koordinaatteja järjestelmien välillä ja laskee etäisyyksiä ja suuntia pyprojilla."
+      },
+      "data-analysis": {
+        "title": "Analysoi datataulukkoa",
+        "description": "Tutkii datataulukkoa ja vastaa kysymykseen kuvioilla, kaaviolla ja sillä, mitä ne voivat ja eivät voi kertoa."
       },
       "day-planner": {
         "title": "Suunnittele päiväni",
@@ -4817,6 +4838,10 @@
         "title": "Aloita tai lopeta tapa",
         "description": "Tekee suunnitelman, joka on niin pieni, että se on helppo pitää, tavan aloittamiseksi tai lopettamiseksi."
       },
+      "image-processing": {
+        "title": "Käsittele kuvia",
+        "description": "Mittaa, puhdistaa, segmentoi tai vertaa kuvia scikit-imagen ja OpenCV:n avulla."
+      },
       "inbox-triage": {
         "title": "Järjestä sähköpostini",
         "description": "Järjestää viimeaikaiset sähköpostit sen mukaan, mitkä tarvitsevat vastauksen, mitkä toimenpiteen ja mitkä voivat odottaa."
@@ -4829,9 +4854,29 @@
         "title": "Hae työpaikkaa",
         "description": "Mukauttaa ansioluettelosi ja kirjoittaa saatekirjeen yhteen työpaikkailmoitukseen."
       },
+      "latex-document": {
+        "title": "Kirjoita asiakirja LaTeXilla",
+        "description": "Kirjoittaa tieteellisen artikkelin tai raportin LaTeXilla ja kääntää sen PDF:ksi Tectonicin avulla."
+      },
+      "linear-programme": {
+        "title": "Ratkaise suunnitteluongelma",
+        "description": "Mallintaa suunnittelu-, allokointi- tai aikataulutusongelman ja ratkaisee sen tarkasti HiGHS:n, Pyomon tai OR-Toolsin avulla."
+      },
+      "map-and-layers": {
+        "title": "Tee kartta",
+        "description": "Lukee maantieteellisiä tasoja, yhdistää ne, mittaa ja piirtää kartan GeoPandasin avulla."
+      },
+      "materials-and-atoms": {
+        "title": "Tutki materiaaleja ja atomeja",
+        "description": "Rakentaa ja tutkii kiteitä, molekyylejä ja materiaaleja ASE:n ja pymatgenin avulla."
+      },
       "meal-planner": {
         "title": "Suunnittele ateriat",
         "description": "Suunnittelee viikon ateriat ja niihin liittyvän ostoslistan."
+      },
+      "medical-images": {
+        "title": "Lue lääketieteellisiä kuvia",
+        "description": "Lukee DICOM- ja NIfTI-kuvia, niiden metatietoja ja mittauksia tunnistamatta ketään."
       },
       "meeting-notes": {
         "title": "Kokousmuistiinpanot",
@@ -4845,6 +4890,14 @@
         "title": "Siivoa muisti",
         "description": "Käy läpi, mitä Bragnan muistaa kanssasi, ja korjaa sen."
       },
+      "mesh-a-geometry": {
+        "title": "Verkota geometria",
+        "description": "Muuntaa geometrian verkoksi Gmshilla simulointia varten ja tarkistaa sen laadun."
+      },
+      "molecule-properties": {
+        "title": "Tutki molekyylejä",
+        "description": "Lukee molekyylejä SMILES-merkkijonoista tai tiedostoista ja laskee niiden ominaisuuksia, samankaltaisuutta ja kuvia RDKitin avulla."
+      },
       "morning-brief": {
         "title": "Aamukatsaukseni",
         "description": "Kertoo, miltä päiväsi näyttää: tapaamiset, määräajat ja tärkeät sähköpostit."
@@ -4853,9 +4906,21 @@
         "title": "Muuta kotiin",
         "description": "Suunnittelee muuttosi: mitä tehdä milloin, kenelle ilmoittaa, mitä ei saa unohtaa."
       },
+      "neural-network": {
+        "title": "Kouluta neuroverkko",
+        "description": "Kouluttaa pienen neuroverkon PyTorchilla palvelimen prosessoreilla ja tietää, milloin ei kannata."
+      },
       "newsletter-cleanup": {
         "title": "Siivoa uutiskirjeet",
         "description": "Listaa saamasi uutiskirjeet ja peruuttaa tilauksesi niistä, jotka valitset."
+      },
+      "numerical-model": {
+        "title": "Ratkaise numeerinen malli",
+        "description": "Ratkaisee yhtälöitä, optimoi tai simuloi NumPyn ja SciPyn avulla tai GNU Octavella MATLAB-skriptejä varten."
+      },
+      "openfoam-case": {
+        "title": "Simuloi virtausta",
+        "description": "Asettaa, suorittaa ja lukee virtaussimuloinnin OpenFOAMilla, joko opetusohjelmatapauksesta tai verkosta."
       },
       "out-of-office": {
         "title": "Poissaoloviesti",
@@ -4865,9 +4930,21 @@
         "title": "Pakkaa matkalaukku",
         "description": "Tekee listan, joka sopii paikkaan, vuodenaikaan ja matkan tyyppiin."
       },
+      "parameter-sweep": {
+        "title": "Skannaa parametreja",
+        "description": "Suorittaa saman simulaation useilla parametreilla kerralla, ja kerää tulokset yhteen taulukkoon."
+      },
+      "parametric-part": {
+        "title": "Suunnittele 3D-osa",
+        "description": "Suunnittelee parametrisen 3D-osan CadQuerylla ja vie STEP- ja STL-tiedostoja tulostettavaksi tai työstettäväksi."
+      },
       "picture-maker": {
         "title": "Luo kuva",
         "description": "Luo kuvan, joka vastaa mielikuvaasi."
+      },
+      "price-instruments": {
+        "title": "Hinnoittele rahoitusinstrumentteja",
+        "description": "Hinnoittelee joukkovelkakirjoja ja optioita ja laskee niiden riskimittareita QuantLibin avulla."
       },
       "price-watch": {
         "title": "Seuraa hintaa",
@@ -4881,13 +4958,29 @@
         "title": "Oikolue teksti",
         "description": "Korjaa tekstin muuttamatta sen tyyliä ja selittää, mikä on tärkeää."
       },
+      "r-analysis": {
+        "title": "Analysoi dataa R:llä",
+        "description": "Analysoi dataa R:llä tidyversen avulla ja kirjoittaa lyhyen raportin R Markdownilla."
+      },
+      "r-mixed-models": {
+        "title": "Sovita sekamalli R:llä",
+        "description": "Sovittaa sekamallin R:llä lme4:n avulla toistetuille tai ryhmitellyille mittauksille ja selittää sen vaikutukset."
+      },
       "read-aloud": {
         "title": "Kuuntele tekstiä",
         "description": "Valmistelee tekstin kuunneltavaksi ja tuottaa äänitiedoston."
       },
+      "reads-and-variants": {
+        "title": "Etsi variantteja lukemista",
+        "description": "Kartoittaa sekvensointilukemat referenssiin ja tunnistaa variantit minimap2:n, samtoolsin ja bcftoolsin avulla."
+      },
       "release-notes": {
         "title": "Julkaisutiedot",
         "description": "Kirjoittaa muutoksista selkeitä tiedotteita käyttäjille."
+      },
+      "sequence-analysis": {
+        "title": "Analysoi sekvenssejä",
+        "description": "Lukee, kääntää, kohdistaa ja vertaa DNA-, RNA- tai proteiinisekvenssejä Biopythonin avulla."
       },
       "shopping-list": {
         "title": "Ostoslista",
@@ -4897,6 +4990,10 @@
         "title": "Kirjoita taito",
         "description": "Kirjoittaa uuden taidon jostakin, mitä teet hyvin tai selität usein."
       },
+      "sky-positions": {
+        "title": "Taivaan paikat",
+        "description": "Laskee, missä Aurinko, Kuu, planeetat ja satelliitit ovat, niiden nousu- ja laskuajat Skyfieldin avulla."
+      },
       "social-post": {
         "title": "Julkaisu sosiaaliseen mediaan",
         "description": "Kirjoittaa julkaisun ideasta, linkistä tai ilmoituksesta."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Analysoi taulukko",
         "description": "Siivoaa taulukon, vastaa kysymykseesi sen avulla ja näyttää tuloksen."
+      },
+      "statistical-test": {
+        "title": "Valitse tilastollinen testi",
+        "description": "Valitsee ja suorittaa oikean tilastollisen testin kysymykselle ja selittää tuloksen selkokielellä."
       },
       "study-coach": {
         "title": "Opi oppitunti",
@@ -4913,9 +5014,21 @@
         "title": "Selvitä tilaukset",
         "description": "Löytää mitä maksat kuukausittain tai vuosittain ja mitä voisit lopettaa."
       },
+      "survival-analysis": {
+        "title": "Elinajananalyysi",
+        "description": "Analysoi aikaa tapahtumaan tutkimuksessa Kaplan-Meier-käyrien ja Cox-mallien avulla, vain tutkimuskäyttöön."
+      },
+      "symbolic-maths": {
+        "title": "Tarkka matematiikka",
+        "description": "Ratkaisee, yksinkertaistaa, derivoi tai integroi tarkasti SymPyllä ja tarkistaa vastauksen numeerisesti."
+      },
       "topic-watch": {
         "title": "Seuraa aihetta",
         "description": "Seuraa aihetta ajan mittaan ja kertoo vain uudet asiat."
+      },
+      "train-a-model": {
+        "title": "Harjoita mallia",
+        "description": "Harjoittaa ja arvioi koneoppimismallin taulukosta, reilulla testillä ja olennaisilla ominaisuuksilla."
       },
       "translate-text": {
         "title": "Käännä teksti",
@@ -4929,6 +5042,10 @@
         "title": "Korjaa laite",
         "description": "Selvittää asia kerrallaan, miksi laite tai ohjelma lakkasi toimimasta."
       },
+      "volatility-model": {
+        "title": "Mallinna volatiliteetti",
+        "description": "Tutkii sarjan tuottoja, sovittaa GARCH-mallin arch-kirjastolla ja arvioi riskiarvon."
+      },
       "web-research": {
         "title": "Tutki verkossa",
         "description": "Vastaa kysymykseen useista lähteistä ja näyttää mistä jokainen tieto on peräisin."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Viikoittainen katsaukseni",
         "description": "Päättää viikkosi kanssasi ja valmistelee seuraavan, noin kymmenessä minuutissa."
+      },
+      "what-if": {
+        "title": "Vertaa suunnitelman skenaarioita",
+        "description": "Tutkii, miten paras suunnitelma muuttuu, kun kustannukset, kapasiteetit tai kysyntä muuttuvat."
       },
       "workout-plan": {
         "title": "Harjoitussuunnitelma",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Muutti roolia",
       "admin_role_deleted": "Poisti roolin",
       "admin_user_role_changed": "Antoi tilille toisen roolin",
-      "admin_autonomy_changed": "Muutti kuinka paljon Bragnan tekee kysymättä"
+      "admin_autonomy_changed": "Muutti kuinka paljon Bragnan tekee kysymättä",
+      "admin_kits_install": "Pyysi tietopaketin asennusta",
+      "admin_kits_remove": "Poisti tietopaketin"
     },
     "areas": {
       "admin": "hallinto",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Hallinnoi verstasta",
       "workshop_run": "Työskentele verstaassa",
       "workshop_run_online": "Työskentele verstaassa internetyhteydellä",
+      "workshop_batch": "Suorita sarja verstassa",
       "research_mode": "Syvätutkimus",
       "share_progress": "Jaa edistyminen"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu, poistaa asennuksia, tallentaa sen tai palauttaa sen ennalleen.",
       "workshop_run": "Suorittaa komentoja verstaassasi, johon on asennettu ohjelmisto, offline-tilassa.",
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin.",
+      "workshop_batch": "Suorittaa saman komennon monille arvoille kerralla verstassasi, offline-tilassa, ja kerää tulokset taulukkoon.",
       "research_mode": "Ottaa syvätutkimuksen käyttöön tai pois päältä pyynnölle, perusteluineen.",
       "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu ja kuinka paljon tilaa se vie, poistaa ohjelmistoja ja tallentaa verstaan (kolme viimeisintä säilytetään) kysymättä. Sen palauttaminen ennalleen kysyy sinulta ensin: mitä siellä on sen jälkeen tehty, menetetään. Tyhjentäminen kysyy joka kerta: kaikki siinä oleva poistetaan pysyvästi, mukaan lukien sen tallennetut kopiot.",
       "workshop_run": "Suorittaa komentoja verstaassasi: tila, joka säilyy pyynnöstä toiseen, ja johon on asennettu ohjelmisto. Sillä ei ole internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sinne, eikä pääsyä palvelimelle tai holviisi. Mikään ei jatka toimintaansa komennon päätyttyä. Se ei kysy sinulta ensin, koska mikään, mitä se tekee, ei voi poistua verstaasta.",
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä.",
+      "workshop_batch": "Suorittaa yhden komennon kerran jokaiselle arvojoukolle (parametrien pyyhkäisy, sama analyysi monille tiedostoille, simulaation variaatiot), useita kerralla palvelimen prosessoreilla, ja näyttää tulokset taulukossa. Kuten itse verstas, sillä ei ole internetyhteyttä eikä pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sisään, palvelimelle tai holviisi. Sarja pysähtyy enintään viiden minuutin kuluttua. Se ei kysy ensin lupaasi, koska mikään, mitä se tekee, ei voi poistua verstasta.",
       "research_mode": "Antaa työn alla olevalle pyynnölle syvätutkimuksen rajat, kun se osoittautuu suuremmaksi kuin miltä näytti, ja kertoo miksi: syy on pyynnön tiedoissa. Vain itse aloittamallesi pyynnölle, jos roolisi sisältää syvätutkimuksen ja instanssi antaa Bragnanin käynnistää sen. Kun otat sen pois päältä, Bragnan ei voi kytkeä sitä takaisin päälle. Se ei vaikuta mihinkään muuhun.",
       "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun."
     }
@@ -8427,6 +8553,107 @@
       "both": "Enintään {amount}, {time} ajaksi",
       "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
       "budgetRemove": "Ilman omaa budjettia"
+    }
+  },
+  "kits": {
+    "title": "Tietopaketit",
+    "intro": "Valmiita ohjelmistoja verstasta varten, asennettu kerran kaikille täällä: avustaja käyttää sitä heti sen sijaan, että asentaisi sen jokaiselle erikseen. Jokainen paketti sisältää taitoja, jotka kertovat, miten sitä käytetään. Yhtään ei ole asennettu ennen kuin valitset.",
+    "installed": "{count, plural, =0 {Ei vielä yhtään pakettia asennettuna.} one {# paketti asennettuna.} other {# pakettia asennettuna.}}",
+    "list": "Paketit",
+    "workshop": {
+      "unconfiguredTitle": "Koodihiekkalaatikkoa ei ole määritetty",
+      "unconfigured": "Paketit toimivat verstassa, joka on osa koodihiekkalaatikkoa. Se määritetään, kun Bragnan asennetaan hiekkalaatikkovaihtoehdolla.",
+      "offTitle": "Verstas on pois päältä",
+      "off": "Paketit menevät verstaaseen: kytke se päälle ensin koodihiekkalaatikon asetuksista.",
+      "open": "Avaa koodihiekkalaatikon asetukset",
+      "imageTitle": "Verstas valmistautuu",
+      "image": "Sen ohjelmisto ladataan tälle palvelimelle. Paketit voidaan asentaa, kun se on täällä."
+    },
+    "machine": {
+      "disk": "Vapaa tila paketeille",
+      "memory": "Yhden verstaan muisti",
+      "processor": "Suoritin",
+      "unknown": "Ei vielä tiedossa"
+    },
+    "fit": {
+      "good": "Sopii hyvin",
+      "tight": "Sopii rajoituksin",
+      "no": "Ei sovi"
+    },
+    "reasons": {
+      "processor": "Sitä ei ole olemassa tämän palvelimen suorittimelle.",
+      "disk": "Levyltä ei ole tarpeeksi vapaata tilaa sille.",
+      "disk_tight": "Se jättäisi levylle vähän vapaata tilaa.",
+      "memory": "Verstaalla on vähemmän muistia kuin tällä paketilla pitäisi olla: suuri työ saattaa pysähtyä."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Koodihiekkalaatikkoa ei ole määritetty tällä palvelimella.",
+        "off": "Verstas on pois päältä.",
+        "image": "Verstas on vielä valmistautumassa."
+      },
+      "busy": "Bragnan työskentelee jo tämän paketin parissa.",
+      "reasons": {
+        "processor": "Sitä ei ole olemassa tämän palvelimen suorittimelle.",
+        "disk": "Levyltä ei ole tarpeeksi vapaata tilaa sille."
+      }
+    },
+    "state": {
+      "waiting": "Odotetaan: paketit asennetaan yksi kerrallaan.",
+      "installing": "Asennetaan: tämä voi kestää useita minuutteja.",
+      "removing": "Poistetaan…",
+      "ready": "Asennettu, versio {version}",
+      "readyOld": "Asennettu, versio {version}; versio {latest} on saatavilla",
+      "failed": "Asennus ei onnistunut",
+      "failedKept": "Päivitys ei toiminut: verstaat pitävät version {version}"
+    },
+    "download": "Lataa",
+    "disk": "Levylle",
+    "memory": "Suositeltu muisti",
+    "licenses": "Lisenssit:",
+    "skills": "{count, plural, one {# taito} other {# taitoa}}",
+    "install": "Asenna",
+    "update": "Päivitä versioon {version}",
+    "retry": "Yritä uudelleen",
+    "remove": "Poista {name}",
+    "removeConfirm": "Poista {name}? Tästä eteenpäin avattavilla verstailla ei ole sitä, eikä sen taitoja enää tarjota. Ihmisten sillä tekemät asiat jäävät heidän verstaisiinsa.",
+    "medical": {
+      "title": "Ei lääkinnällinen laite",
+      "text": "Bragnan ja tämä paketti eivät ole lääkinnällisiä laitteita: niitä ei ole tarkoitettu diagnosoimaan, hoitamaan tai ehkäisemään sairautta, eivätkä niiden tulokset korvaa terveydenhuollon ammattilaisen arviota. Potilaita koskevat tiedot pysyvät niitä koskevien sääntöjen alaisina."
+    },
+    "names": {
+      "data": "Data ja tilastot",
+      "maths": "Matematiikka",
+      "r": "R",
+      "ml": "Koneoppiminen",
+      "cad": "3D ja CAD",
+      "cfd": "Virtaussimulaatio",
+      "chemistry": "Kemia ja materiaalit",
+      "biology": "Biologia",
+      "medicine": "Lääketiede ja tutkimukset",
+      "maps": "Kartat",
+      "finance": "Rahoitus",
+      "optimisation": "Optimointi",
+      "astronomy": "Tähtitiede",
+      "signal": "Kuva ja signaali",
+      "writing": "Kirjoittaminen"
+    },
+    "about": {
+      "data": "Taulukot, tilastot ja kaaviot: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn ja Excel-tiedostojen lukeminen.",
+      "maths": "Symbolinen ja numeerinen matematiikka ja graafit: NumPy, SciPy, SymPy, mpmath, NetworkX ja GNU Octave.",
+      "r": "R-kieli tidyverse-, data.table- ja R Markdown -pakettien, sekamallien (lme4) ja elinaika-analyysin kanssa.",
+      "ml": "Mallien koulutus ja arviointi: scikit-learn, XGBoost, LightGBM ja PyTorch prosessorilla.",
+      "cad": "Parametriset osat tallennettuna STEP- ja STL-muodossa CadQueryllä, ja verkot Gmsh:llä, trimesh:llä ja meshio:lla.",
+      "cfd": "Virtaussimulaatio OpenFOAM:lla, verkot Gmsh:llä, tulokset luetaan PyVistalla. Vain x86-prosessoreille.",
+      "chemistry": "Molekyylit ja materiaalit: RDKit, Open Babel, ASE ja pymatgen.",
+      "biology": "Sekvenssit, linjaukset ja variantit: Biopython, scikit-bio, pysam, samtools, bcftools ja minimap2.",
+      "medicine": "Lääketieteelliset kuvat (DICOM, NIfTI) ja tutkimusten tilastot, elinaika-analyysi mukaan lukien: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Kartat, tasot ja koordinaatit: GeoPandas, GDAL, Shapely, Rasterio ja pyproj.",
+      "finance": "Hinnoittelu, riski ja aikasarjat: QuantLib, arch, statsmodels ja pandas. Vain x86-prosessoreille.",
+      "optimisation": "Lineaariset, kokonaisluku-, konveksit ja aikataulutusongelmat: HiGHS, Pyomo, CVXPY ja OR-Tools.",
+      "astronomy": "Koordinaatit, luettelot ja sijainnit taivaalla: Astropy, astroquery ja Skyfield.",
+      "signal": "Kuvat, ääni ja signaalit: scikit-image, OpenCV, PyWavelets, librosa, SciPy ja FFmpeg.",
+      "writing": "Asiakirjat ja artikkelit LaTeXilla Tectonicin avulla, ja muunnokset formaattien välillä Pandocilla."
     }
   }
 }

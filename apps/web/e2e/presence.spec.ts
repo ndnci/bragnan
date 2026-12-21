@@ -4695,6 +4695,7 @@ test("settings: sections, theme and language", async () => {
     "Voice models",
     "Memory search",
     "Apps",
+    "Science kits",
     "Connected services",
     "Chat apps and phones",
     "GitHub",

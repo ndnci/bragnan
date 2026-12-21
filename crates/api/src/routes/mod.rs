@@ -26,6 +26,7 @@ pub mod health_center;
 pub mod imports;
 pub mod instance_settings;
 pub mod invitations;
+pub mod kits;
 pub mod local_models;
 pub mod mail;
 pub mod mcp;

@@ -81,6 +81,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("voices", "/admin/voices"),
     ("memory", "/admin/memory"),
     ("apps", "/admin/apps"),
+    ("kits", "/admin/kits"),
     ("services", "/admin/services"),
     ("chatApps", "/admin/chat-apps"),
     ("githubApp", "/admin/github-app"),

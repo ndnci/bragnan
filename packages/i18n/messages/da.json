@@ -288,6 +288,7 @@
       "domains": "Domæner",
       "addressDomain": "E-mail-domæne",
       "apps": "Apps",
+      "kits": "Videnskabssæt",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Tilsluttede tjenester",
@@ -4709,6 +4710,14 @@
         "title": "Book en tid",
         "description": "Booker online for dig: en læge, en frisør, et værksted, et kontor."
       },
+      "astro-data": {
+        "title": "Læs astronomidata",
+        "description": "Læser FITS-filer og kataloger, konverterer koordinater og enheder med Astropy."
+      },
+      "audio-and-signals": {
+        "title": "Analyser lyd og signaler",
+        "description": "Analyserer lyd og signaler: spektrum, filtre, tempo og tonehøjde med SciPy, librosa og FFmpeg."
+      },
       "automation-builder": {
         "title": "Opret en automatisering",
         "description": "Gør noget, du gør igen og igen, til en automatisering, der kører af sig selv."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Konverter data",
         "description": "Konverterer eller renser data: CSV, JSON, datoer, enheder, lister."
+      },
+      "convert-documents": {
+        "title": "Konverter dokumenter",
+        "description": "Konverterer dokumenter mellem Markdown, Word, HTML, LaTeX og PDF med Pandoc, og bevarer citater."
+      },
+      "coordinates": {
+        "title": "Konverter koordinater",
+        "description": "Konverterer koordinater mellem systemer og beregner afstande og retninger med pyproj."
+      },
+      "data-analysis": {
+        "title": "Analyser en datatabel",
+        "description": "Udforsker en datatabel og besvarer et spørgsmål med tal, et diagram og hvad de kan og ikke kan sige."
       },
       "day-planner": {
         "title": "Planlæg min dag",
@@ -4817,6 +4838,10 @@
         "title": "Start eller stop en vane",
         "description": "Laver en plan, der er lille nok til at holde, for at starte en vane eller stoppe en."
       },
+      "image-processing": {
+        "title": "Behandl billeder",
+        "description": "Måler, renser, segmenterer eller sammenligner billeder med scikit-image og OpenCV."
+      },
       "inbox-triage": {
         "title": "Sorter min indbakke",
         "description": "Sorterer nylige e-mails i, hvad der kræver svar, hvad der kræver handling, og hvad der kan vente."
@@ -4829,9 +4854,29 @@
         "title": "Søg et job",
         "description": "Tilpasser dit CV og skriver et følgebrev til ét jobtilbud."
       },
+      "latex-document": {
+        "title": "Skriv et dokument i LaTeX",
+        "description": "Skriver en videnskabelig artikel eller rapport i LaTeX og kompilerer den til PDF med Tectonic."
+      },
+      "linear-programme": {
+        "title": "Løs et planlægningsproblem",
+        "description": "Modellerer et planlægnings-, allokerings- eller tidsplanlægningsproblem og løser det præcist med HiGHS, Pyomo eller OR-Tools."
+      },
+      "map-and-layers": {
+        "title": "Lav et kort",
+        "description": "Læser geografiske lag, sammenkæder dem, måler og tegner et kort med GeoPandas."
+      },
+      "materials-and-atoms": {
+        "title": "Studer materialer og atomer",
+        "description": "Bygger og studerer krystaller, molekyler og materialer med ASE og pymatgen."
+      },
       "meal-planner": {
         "title": "Planlæg måltiderne",
         "description": "Planlægger ugens måltider og den indkøbsliste, der følger med."
+      },
+      "medical-images": {
+        "title": "Læs medicinske billeder",
+        "description": "Læser DICOM- og NIfTI-billeder, deres metadata og målinger, uden at identificere nogen."
       },
       "meeting-notes": {
         "title": "Mødenoter",
@@ -4845,6 +4890,14 @@
         "title": "Ryd op i hukommelsen",
         "description": "Gennemgår, hvad Bragnan husker med dig, og retter det."
       },
+      "mesh-a-geometry": {
+        "title": "Mesh en geometri",
+        "description": "Omdanner en geometri til et mesh med Gmsh til simulering og kontrollerer dets kvalitet."
+      },
+      "molecule-properties": {
+        "title": "Studer molekyler",
+        "description": "Læser molekyler fra SMILES eller filer og beregner deres egenskaber, lighed og billeder med RDKit."
+      },
       "morning-brief": {
         "title": "Min morgenbrief",
         "description": "Fortæller dig, hvordan din dag ser ud: aftaler, opgaver der skal udføres, og vigtig post."
@@ -4853,9 +4906,21 @@
         "title": "Flyt hjem",
         "description": "Planlægger din flytning: hvad du skal gøre hvornår, hvem du skal fortælle det til, hvad du ikke må glemme."
       },
+      "neural-network": {
+        "title": "Træn et neuralt netværk",
+        "description": "Træner et lille neuralt netværk med PyTorch på serverens processorer og ved, hvornår det ikke skal."
+      },
       "newsletter-cleanup": {
         "title": "Ryd op i nyhedsbreve",
         "description": "Lister de nyhedsbreve, du modtager, og afmelder dig fra dem, du vælger."
+      },
+      "numerical-model": {
+        "title": "Løs en numerisk model",
+        "description": "Løser ligninger, optimerer eller simulerer med NumPy og SciPy, eller GNU Octave til MATLAB-scripts."
+      },
+      "openfoam-case": {
+        "title": "Simuler en strømning",
+        "description": "Opsætter, kører og læser en strømningssimulering med OpenFOAM, fra et tutorial-case eller et mesh."
       },
       "out-of-office": {
         "title": "Fraværsbesked",
@@ -4865,9 +4930,21 @@
         "title": "Pak en kuffert",
         "description": "Laver en liste, der passer til stedet, årstiden og rejsetypen."
       },
+      "parameter-sweep": {
+        "title": "Sweep parametre",
+        "description": "Kører den samme simulering for en række parametre på én gang og samler resultaterne i én tabel."
+      },
+      "parametric-part": {
+        "title": "Design en 3D-del",
+        "description": "Designer en parametrisk 3D-del med CadQuery og eksporterer STEP- og STL-filer til udskrivning eller bearbejdning."
+      },
       "picture-maker": {
         "title": "Opret et billede",
         "description": "Opretter et billede, der matcher det, du har i tankerne."
+      },
+      "price-instruments": {
+        "title": "Prissæt finansielle instrumenter",
+        "description": "Prissætter obligationer og optioner og beregner deres risikomål med QuantLib."
       },
       "price-watch": {
         "title": "Overvåg en pris",
@@ -4881,13 +4958,29 @@
         "title": "Korrekturlæs en tekst",
         "description": "Retter en tekst uden at ændre dens stemme og forklarer, hvad der er vigtigt."
       },
+      "r-analysis": {
+        "title": "Analyser data i R",
+        "description": "Analyserer data i R med tidyverse og skriver en kort rapport med R Markdown."
+      },
+      "r-mixed-models": {
+        "title": "Tilpas en mixed model i R",
+        "description": "Tilpasser en mixed model i R med lme4 for gentagne eller grupperede målinger og forklarer dens effekter."
+      },
       "read-aloud": {
         "title": "Lyt til en tekst",
         "description": "Forbereder en tekst til at blive lyttet til og laver lydfilen."
       },
+      "reads-and-variants": {
+        "title": "Find varianter i reads",
+        "description": "Kortlægger sekventeringsreads til en reference og kalder varianter med minimap2, samtools og bcftools."
+      },
       "release-notes": {
         "title": "Udgivelsesnoter",
         "description": "Skriver noter, som brugerne forstår, ud fra en liste over ændringer."
+      },
+      "sequence-analysis": {
+        "title": "Analyser sekvenser",
+        "description": "Læser, oversætter, justerer og sammenligner DNA-, RNA- eller proteinsekvenser med Biopython."
       },
       "shopping-list": {
         "title": "Indkøbsliste",
@@ -4897,6 +4990,10 @@
         "title": "Skriv en færdighed",
         "description": "Skriver en ny færdighed ud fra noget, du gør godt eller ofte forklarer."
       },
+      "sky-positions": {
+        "title": "Positioner på himlen",
+        "description": "Beregner hvor Solen, Månen, planeter og satellitter befinder sig, deres op- og nedgangstider, med Skyfield."
+      },
       "social-post": {
         "title": "Skriv et opslag til et socialt netværk",
         "description": "Skriver et opslag ud fra en idé, et link eller en meddelelse."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Analyser et regneark",
         "description": "Renser en tabel, besvarer dit spørgsmål med den og viser resultatet."
+      },
+      "statistical-test": {
+        "title": "Vælg en statistisk test",
+        "description": "Vælger og kører den rigtige statistiske test for et spørgsmål og forklarer resultatet i almindelige ord."
       },
       "study-coach": {
         "title": "Lær en lektion",
@@ -4913,9 +5014,21 @@
         "title": "Sorter abonnementer",
         "description": "Finder, hvad du betaler hver måned eller hvert år, og hvad du kunne stoppe."
       },
+      "survival-analysis": {
+        "title": "Overlevelsesanalyse",
+        "description": "Analyserer tid til en hændelse i et studie med Kaplan-Meier-kurver og Cox-modeller, kun til forskning."
+      },
+      "symbolic-maths": {
+        "title": "Eksakt matematik",
+        "description": "Løser, forenkler, differentierer eller integrerer eksakt med SymPy og kontrollerer svaret numerisk."
+      },
       "topic-watch": {
         "title": "Følg et emne",
         "description": "Følger et emne over tid og fortæller dig kun, hvad der er nyt."
+      },
+      "train-a-model": {
+        "title": "Træn en model",
+        "description": "Træner og evaluerer en maskinlæringsmodel på en tabel med en fair test og de funktioner, der betyder noget."
       },
       "translate-text": {
         "title": "Oversæt en tekst",
@@ -4929,6 +5042,10 @@
         "title": "Reparer en enhed",
         "description": "Finder, hvorfor en enhed eller et program er holdt op med at virke, ét trin ad gangen."
       },
+      "volatility-model": {
+        "title": "Modellér volatilitet",
+        "description": "Studerer afkastene i en serie, tilpasser en GARCH-model med arch og estimerer value at risk."
+      },
       "web-research": {
         "title": "Undersøg på nettet",
         "description": "Besvarer et spørgsmål fra flere kilder og viser, hvor hver kendsgerning kommer fra."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Min ugentlige gennemgang",
         "description": "Afslutter din uge med dig og forbereder den næste på cirka ti minutter."
+      },
+      "what-if": {
+        "title": "Sammenlign scenarier for en plan",
+        "description": "Udforsker, hvordan den bedste plan ændrer sig, når omkostninger, kapaciteter eller efterspørgsler ændres."
       },
       "workout-plan": {
         "title": "Træningsplan",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Ændrede en rolle",
       "admin_role_deleted": "Slettede en rolle",
       "admin_user_role_changed": "Gav en konto en anden rolle",
-      "admin_autonomy_changed": "Ændrede hvor meget Bragnan gør uden at spørge"
+      "admin_autonomy_changed": "Ændrede hvor meget Bragnan gør uden at spørge",
+      "admin_kits_install": "Bad om at få installeret et videnskabssæt",
+      "admin_kits_remove": "Afinstallerede et videnskabssæt"
     },
     "areas": {
       "admin": "administration",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Administrer værkstedet",
       "workshop_run": "Arbejd i værkstedet",
       "workshop_run_online": "Arbejd i værkstedet med internetadgang",
+      "workshop_batch": "Kør en serie i værkstedet",
       "research_mode": "Dybdegående research",
       "share_progress": "Del fremskridt"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Viser, hvad der er installeret i dit værksted, afinstallerer, gemmer det eller sætter det tilbage.",
       "workshop_run": "Kører kommandoer i dit værksted med den installerede software, offline.",
       "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet.",
+      "workshop_batch": "Kører den samme kommando for mange værdier på én gang i dit værksted, offline, og samler resultaterne i en tabel.",
       "research_mode": "Slår dybdegående research til eller fra for anmodningen, med dens begrundelse.",
       "share_progress": "Fortæller dig, hvordan en lang anmodning går, mens den arbejder."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Viser, hvad der er installeret i dit værksted og den plads, det tager, afinstallerer software og gemmer værkstedet (de seneste tre bevares) uden at spørge. At sætte det tilbage, som det var, spørger dig først: hvad der er gjort der siden, går tabt. At tømme det spørger dig hver gang: alt i det slettes for altid, inklusive dets gemte kopier.",
       "workshop_run": "Kører kommandoer i dit værksted: et rum, der bliver fra en anmodning til den næste, med den installerede software. Det har intet internet, ingen adgang til dine filer undtagen dem, der er kopieret ind, og ingen til serveren eller din boks. Intet fortsætter med at køre, når en kommando slutter. Den spørger dig ikke først, da intet, den gør, kan forlade værkstedet.",
       "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet, men kun de websteder, administratoren tillader: for eksempel for at downloade et projekt eller en fil. Den spørger dig først, da det, der er i værkstedet, derefter kunne forlade det.",
+      "workshop_batch": "Kører én kommando én gang for hvert sæt værdier (en sweep af parametre, den samme analyse på mange filer, varianter af en simulering), flere ad gangen på serverens processorer, og viser derefter resultaterne i en tabel. Ligesom selve værkstedet har det ingen internetadgang og ingen adgang til dine filer undtagen dem, der kopieres ind, serveren eller dit vault. En serie stopper efter højst fem minutter. Den spørger dig ikke først, da intet, den gør, kan forlade værkstedet.",
       "research_mode": "Giver den arbejdende anmodning grænserne for dybdegående research, når den viser sig at være større end den så ud, og siger hvorfor: begrundelsen er i anmodningens detaljer. Kun for en anmodning, du startede, hvis din rolle inkluderer dybdegående research og instansen lader Bragnan starte den. Når du slår den fra, kan Bragnan ikke slå den til igen. Den påvirker intet andet.",
       "share_progress": "Under dybdegående research sender den dig en kort note om hvad den har fundet indtil videre: i appen og i chat-appen, som anmodningen kom fra. Højst én i minuttet. Den påvirker intet andet."
     }
@@ -8427,6 +8553,107 @@
       "both": "Op til {amount}, i {time}",
       "budgetAbout": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
       "budgetRemove": "Uden eget budget"
+    }
+  },
+  "kits": {
+    "title": "Videnskabssæt",
+    "intro": "Færdiglavet software til værkstedet, installeret én gang for alle her: assistenten bruger det med det samme i stedet for at installere det for hver person. Hvert sæt kommer med færdigheder, der fortæller, hvordan det bruges. Intet er installeret, før du vælger.",
+    "installed": "{count, plural, =0 {Intet sæt installeret endnu.} one {# sæt installeret.} other {# sæt installeret.}}",
+    "list": "Sæt",
+    "workshop": {
+      "unconfiguredTitle": "Kodesandkassen er ikke sat op",
+      "unconfigured": "Sæt kører i værkstedet, som er en del af kodesandkassen. Det sættes op, når Bragnan installeres, med sandkasseindstillingen i installationsprogrammet.",
+      "offTitle": "Værkstedet er slukket",
+      "off": "Sæt placeres i værkstedet: tænd det først i kodesandkassens indstillinger.",
+      "open": "Åbn kodesandkassens indstillinger",
+      "imageTitle": "Værkstedet gør sig klar",
+      "image": "Dets software downloades til denne server. Sæt kan installeres, når det er her."
+    },
+    "machine": {
+      "disk": "Fri plads til sæt",
+      "memory": "Hukommelse i ét værksted",
+      "processor": "Processor",
+      "unknown": "Ikke kendt endnu"
+    },
+    "fit": {
+      "good": "Passer godt",
+      "tight": "Passer, med begrænsninger",
+      "no": "Passer ikke"
+    },
+    "reasons": {
+      "processor": "Det findes ikke til denne servers processor.",
+      "disk": "Der er ikke nok ledig plads på disken til det.",
+      "disk_tight": "Det ville efterlade lidt ledig plads på disken.",
+      "memory": "Et værksted har mindre hukommelse, end dette sæt bør have: stort arbejde kan stoppe."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Kodesandkassen er ikke sat op på denne server.",
+        "off": "Værkstedet er slukket.",
+        "image": "Værkstedet er stadig ved at gøre sig klar."
+      },
+      "busy": "Bragnan arbejder allerede på dette sæt.",
+      "reasons": {
+        "processor": "Det findes ikke til denne servers processor.",
+        "disk": "Der er ikke nok ledig plads på disken til det."
+      }
+    },
+    "state": {
+      "waiting": "Venter: sæt installeres ét ad gangen.",
+      "installing": "Installerer: dette kan tage flere minutter.",
+      "removing": "Afinstallerer…",
+      "ready": "Installeret, version {version}",
+      "readyOld": "Installeret, version {version}; version {latest} er tilgængelig",
+      "failed": "Installationen virkede ikke",
+      "failedKept": "Opdateringen virkede ikke: værkstederne beholder version {version}"
+    },
+    "download": "Hent",
+    "disk": "På disken",
+    "memory": "Anbefalet hukommelse",
+    "licenses": "Licenser:",
+    "skills": "{count, plural, one {# færdighed} other {# færdigheder}}",
+    "install": "Installer",
+    "update": "Opdater til {version}",
+    "retry": "Prøv igen",
+    "remove": "Afinstaller {name}",
+    "removeConfirm": "Afinstaller {name}? Værksteder åbnet fremover har det ikke længere, og dets færdigheder tilbydes ikke længere. Hvad folk har lavet med det, forbliver i deres værksteder.",
+    "medical": {
+      "title": "Ikke et medicinsk udstyr",
+      "text": "Bragnan og dette kit er ikke medicinsk udstyr: de er ikke beregnet til at diagnosticere, behandle eller forebygge en sygdom, og deres resultater erstatter ikke en sundhedsprofessionels vurdering. Data om patienter forbliver under de regler, der gælder for det."
+    },
+    "names": {
+      "data": "Data og statistik",
+      "maths": "Matematik",
+      "r": "R",
+      "ml": "Maskinlæring",
+      "cad": "3D og CAD",
+      "cfd": "Væskesimulering",
+      "chemistry": "Kemi og materialer",
+      "biology": "Biologi",
+      "medicine": "Medicin og studier",
+      "maps": "Kort",
+      "finance": "Finans",
+      "optimisation": "Optimering",
+      "astronomy": "Astronomi",
+      "signal": "Billede og signal",
+      "writing": "Skrivning"
+    },
+    "about": {
+      "data": "Tabeller, statistik og diagrammer: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn og læsning af Excel-filer.",
+      "maths": "Symbolsk og numerisk matematik og grafer: NumPy, SciPy, SymPy, mpmath, NetworkX og GNU Octave.",
+      "r": "R-sproget med tidyverse, data.table, R Markdown, mixed models (lme4) og overlevelsesanalyse.",
+      "ml": "Træning og evaluering af modeller: scikit-learn, XGBoost, LightGBM og PyTorch, på processoren.",
+      "cad": "Parametriske dele gemt som STEP og STL med CadQuery, og masker med Gmsh, trimesh og meshio.",
+      "cfd": "Strømningssimulering med OpenFOAM, masker med Gmsh, resultater læst med PyVista. Kun til x86-processorer.",
+      "chemistry": "Molekyler og materialer: RDKit, Open Babel, ASE og pymatgen.",
+      "biology": "Sekvenser, justeringer og varianter: Biopython, scikit-bio, pysam, samtools, bcftools og minimap2.",
+      "medicine": "Medicinske billeder (DICOM, NIfTI) og statistik for studier, inklusive overlevelsesanalyse: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Kort, lag og koordinater: GeoPandas, GDAL, Shapely, Rasterio og pyproj.",
+      "finance": "Prisfastsættelse, risiko og tidsserier: QuantLib, arch, statsmodels og pandas. Kun til x86-processorer.",
+      "optimisation": "Lineære, heltals-, konvekse og planlægningsproblemer: HiGHS, Pyomo, CVXPY og OR-Tools.",
+      "astronomy": "Koordinater, kataloger og positioner på himlen: Astropy, astroquery og Skyfield.",
+      "signal": "Billeder, lyd og signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy og FFmpeg.",
+      "writing": "Dokumenter og artikler i LaTeX med Tectonic, og konverteringer mellem formater med Pandoc."
     }
   }
 }

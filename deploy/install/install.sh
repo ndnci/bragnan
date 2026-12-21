@@ -157,6 +157,12 @@ How much the assistant does without asking (docs/guide/autonomy.md)
                         with a terminal a first install asks; all of it can be changed later in
                         Administration, Autonomy
 
+Science kits for the workshop (docs/operations/kits.md), none by default
+  --kits LIST           install these for everyone once the workshop is on, such as data,maths,r.
+                        Kits: data, maths, r, ml, cad, cfd, chemistry, biology, medicine, maps,
+                        finance, optimisation, astronomy, signal, writing
+  --no-kits             do not ask
+
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
   --admin-name N        asks; without one, these three create them, or a setup link is printed)
@@ -186,8 +192,10 @@ INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
-LOCAL_MODELS=0 DELETE_MODELS=0 INSTALL_MODE=""
+SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
+LOCAL_MODELS=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
+# The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
+KITS="data maths r ml cad cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -245,6 +253,8 @@ while [ $# -gt 0 ]; do
     --no-local-models) LOCAL_MODELS=-1 ;;
     --delete-models) DELETE_MODELS=1 ;;
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
+    --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
+    --no-kits) INSTALL_KITS="" ;;
     --manager) MANAGER=1 ;;
     --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
@@ -266,6 +276,11 @@ case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
 [ "$DELETE_MODELS" = 0 ] || [ "$COMPONENT_ACTION $COMPONENT" = "remove models" ] ||
   die "--delete-models goes with component remove models"
 case "$INSTALL_MODE" in "" | careful | free_for_admins | free) ;; *) die "--mode is careful, free-for-admins or free" ;; esac
+if [ "$INSTALL_KITS" != - ]; then
+  for kit in $INSTALL_KITS; do
+    [[ " $KITS " == *" $kit "* ]] || die "--kits takes names among: ${KITS// /, }"
+  done
+fi
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -1003,6 +1018,7 @@ sandbox() { # fresh: 1 on a first install, which may ask
     fi
   fi
   [ "$on" = 1 ] || return 0
+  SANDBOX_ON=1
   step "The code sandbox"
   runtime="$(env_get BRAGNAN_SANDBOX_RUNTIME)"
   if [ "$NO_GVISOR" = 1 ]; then
@@ -1671,6 +1687,43 @@ autonomy() { # fresh: 1 on a first install, which may ask
   env_put BRAGNAN_INSTALL_MODE "$INSTALL_MODE"
 }
 
+# Science kits (docs/operations/kits.md, ADR-0100): only the first account reads the list, and the
+# worker installs them in the background; afterwards they are in Administration, Kits.
+kits() { # fresh: 1 on a first install, which may ask
+  local n kit chosen=""
+  if [ "$INSTALL_KITS" = - ]; then
+    [ "$1" = 1 ] && [ "$SANDBOX_ON" = 1 ] && can_ask || return 0
+    step "Science kits"
+    say "  Ready-made software for the workshop, installed once for everyone (each 0.4 to 3.5 GB of disk):"
+    n=1
+    for kit in $KITS; do
+      say "  $n. $kit"
+      n=$((n + 1))
+    done
+    say "  They can be added or removed at any time in Administration, Kits."
+    while :; do
+      ask "  Numbers separated by spaces, or Enter for none" ""
+      chosen=""
+      for n in $REPLY; do
+        [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le 15 ] || { chosen=bad; break; }
+        chosen="$chosen $(echo "$KITS" | cut -d' ' -f"$n")"
+      done
+      [ "$chosen" = bad ] || break
+    done
+    INSTALL_KITS="${chosen# }"
+  elif [ "$1" = 0 ] && [ -n "$INSTALL_KITS" ]; then
+    warn "--kits is for a first install: add kits in Administration, Kits"
+    return 0
+  fi
+  [ -n "$INSTALL_KITS" ] || return 0
+  if [ "$SANDBOX_ON" = 0 ]; then
+    warn "science kits run in the code sandbox, which is off: none is installed"
+    return 0
+  fi
+  env_put BRAGNAN_INSTALL_KITS "${INSTALL_KITS// /,}"
+  info "kits installed in the background after the first account: ${INSTALL_KITS// /, }"
+}
+
 # A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
 link() {
   if [ "$OUT_TTY" = 1 ] && [ "${TERM:-dumb}" != dumb ]; then
@@ -1833,6 +1886,7 @@ cmd_install() {
   sandbox "$fresh"
   models "$fresh"
   autonomy "$fresh"
+  kits "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
     say ""

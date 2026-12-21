@@ -29,10 +29,12 @@ const AT_ONCE: usize = 50;
 pub const OFFLINE: OpenRequest = OpenRequest {
     reach: Reach::Nothing,
     allow: None,
+    kits: Vec::new(),
 };
 const REGISTRIES: OpenRequest = OpenRequest {
     reach: Reach::Registries,
     allow: None,
+    kits: Vec::new(),
 };
 
 /// Where software comes from.
@@ -257,9 +259,14 @@ impl Bench<'_> {
     }
 
     /// One request to the driver of the workshop.
+    /// The instance's kits are always there, read-only (ADR-0100).
     pub async fn call(&self, open: &OpenRequest, method: &str, params: &Value) -> Result<Value, Error> {
         let w = self.workshop().await?;
-        self.client.workshop_call(w.id, open, method, params).await
+        let open = OpenRequest {
+            kits: crate::kits::folders(self.db).await?,
+            ..open.clone()
+        };
+        self.client.workshop_call(w.id, &open, method, params).await
     }
 
     /// Archives the home. `before`: what is about to be installed.

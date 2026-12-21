@@ -288,6 +288,7 @@
       "domains": "域名",
       "addressDomain": "电子邮件域名",
       "apps": "应用",
+      "kits": "科学套件",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "已连接的服务",
@@ -4709,6 +4710,14 @@
         "title": "预约",
         "description": "为您在线预约：医生、理发师、修车厂、办公室。"
       },
+      "astro-data": {
+        "title": "读取天文数据",
+        "description": "使用Astropy读取FITS文件和星表，转换坐标和单位。"
+      },
+      "audio-and-signals": {
+        "title": "分析声音和信号",
+        "description": "使用SciPy、librosa和FFmpeg分析声音和信号：频谱、滤波器、节奏和音高。"
+      },
       "automation-builder": {
         "title": "创建自动化",
         "description": "将您反复执行的操作转化为自动运行的自动化流程。"
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "转换数据",
         "description": "转换或清理数据：CSV、JSON、日期、单位、列表。"
+      },
+      "convert-documents": {
+        "title": "转换文档",
+        "description": "使用Pandoc在Markdown、Word、HTML、LaTeX和PDF之间转换文档，保留引用。"
+      },
+      "coordinates": {
+        "title": "转换坐标",
+        "description": "使用pyproj在不同坐标系之间转换坐标，并计算距离和方位角。"
+      },
+      "data-analysis": {
+        "title": "分析数据表",
+        "description": "探索数据表，通过图表和数字回答问题，并说明其能说明和不能说明的内容。"
       },
       "day-planner": {
         "title": "规划我的一天",
@@ -4817,6 +4838,10 @@
         "title": "开始或戒除习惯",
         "description": "制定一个足够小的计划，以开始或戒除一个习惯。"
       },
+      "image-processing": {
+        "title": "处理图像",
+        "description": "使用scikit-image和OpenCV测量、清理、分割或比较图像。"
+      },
       "inbox-triage": {
         "title": "整理我的收件箱",
         "description": "将最近的电子邮件分类为需要回复、需要操作和可以等待的。"
@@ -4829,9 +4854,29 @@
         "title": "申请工作",
         "description": "根据一个职位调整您的简历并撰写求职信。"
       },
+      "latex-document": {
+        "title": "用LaTeX编写文档",
+        "description": "用LaTeX撰写科学文章或报告，并使用Tectonic编译为PDF。"
+      },
+      "linear-programme": {
+        "title": "解决规划问题",
+        "description": "对规划、分配或调度问题进行建模，并使用HiGHS、Pyomo或OR-Tools精确求解。"
+      },
+      "map-and-layers": {
+        "title": "制作地图",
+        "description": "使用GeoPandas读取地理图层、合并、测量并绘制地图。"
+      },
+      "materials-and-atoms": {
+        "title": "研究材料和原子",
+        "description": "使用ASE和pymatgen构建和研究晶体、分子和材料。"
+      },
       "meal-planner": {
         "title": "规划膳食",
         "description": "规划您一周的膳食以及相应的购物清单。"
+      },
+      "medical-images": {
+        "title": "读取医学图像",
+        "description": "读取DICOM和NIfTI图像及其元数据和测量值，不识别任何个人身份。"
       },
       "meeting-notes": {
         "title": "会议记录",
@@ -4845,6 +4890,14 @@
         "title": "整理记忆",
         "description": "与您一起回顾Bragnan的记忆内容，并加以纠正。"
       },
+      "mesh-a-geometry": {
+        "title": "对几何体进行网格划分",
+        "description": "使用Gmsh将几何体转换为用于仿真的网格，并检查其质量。"
+      },
+      "molecule-properties": {
+        "title": "研究分子",
+        "description": "从SMILES或文件读取分子，并使用RDKit计算其性质、相似性和图像。"
+      },
       "morning-brief": {
         "title": "我的晨间简报",
         "description": "告诉您今天的情况：约会、到期任务和重要邮件。"
@@ -4853,9 +4906,21 @@
         "title": "搬家",
         "description": "规划您的搬家：何时做什么、通知谁、不忘什么。"
       },
+      "neural-network": {
+        "title": "训练神经网络",
+        "description": "使用PyTorch在服务器处理器上训练小型神经网络，并知道何时不适用。"
+      },
       "newsletter-cleanup": {
         "title": "清理新闻通讯",
         "description": "列出您收到的新闻通讯，并为您退订您选择的那些。"
+      },
+      "numerical-model": {
+        "title": "求解数值模型",
+        "description": "使用NumPy和SciPy求解方程、优化或仿真，或使用GNU Octave处理MATLAB脚本。"
+      },
+      "openfoam-case": {
+        "title": "模拟流体流动",
+        "description": "使用OpenFOAM从教程案例或网格设置、运行并读取流体流动仿真。"
       },
       "out-of-office": {
         "title": "缺席消息",
@@ -4865,9 +4930,21 @@
         "title": "打包行李箱",
         "description": "制定一个适合地点、季节和旅行类型的清单。"
       },
+      "parameter-sweep": {
+        "title": "参数扫描",
+        "description": "同时针对一系列参数运行同一仿真，并将结果汇总到一个表格中。"
+      },
+      "parametric-part": {
+        "title": "设计3D零件",
+        "description": "使用CadQuery设计参数化3D零件，并导出STEP和STL文件用于打印或加工。"
+      },
       "picture-maker": {
         "title": "创建图片",
         "description": "创建与您想法匹配的图片。"
+      },
+      "price-instruments": {
+        "title": "金融工具定价",
+        "description": "使用QuantLib对债券和期权进行定价，并计算其风险度量。"
       },
       "price-watch": {
         "title": "监控价格",
@@ -4881,13 +4958,29 @@
         "title": "校对文本",
         "description": "在不改变语气的情况下纠正文本，并解释重要内容。"
       },
+      "r-analysis": {
+        "title": "在R中分析数据",
+        "description": "使用tidyverse在R中分析数据，并使用R Markdown编写简短报告。"
+      },
+      "r-mixed-models": {
+        "title": "在R中拟合混合模型",
+        "description": "使用lme4在R中拟合重复测量或分组测量的混合模型，并解释其效应。"
+      },
       "read-aloud": {
         "title": "听取文本",
         "description": "准备一段文本以供听取，并生成音频文件。"
       },
+      "reads-and-variants": {
+        "title": "在测序读段中寻找变异",
+        "description": "使用minimap2、samtools和bcftools将测序读段比对到参考基因组并检测变异。"
+      },
       "release-notes": {
         "title": "发布说明",
         "description": "根据变更列表编写用户能理解的说明。"
+      },
+      "sequence-analysis": {
+        "title": "分析序列",
+        "description": "使用Biopython读取、翻译、比对和比较DNA、RNA或蛋白质序列。"
       },
       "shopping-list": {
         "title": "购物清单",
@@ -4897,6 +4990,10 @@
         "title": "编写技能",
         "description": "根据您擅长或经常解释的事情编写新技能。"
       },
+      "sky-positions": {
+        "title": "天空中的位置",
+        "description": "使用Skyfield计算太阳、月亮、行星和卫星的位置及其升起和落下时间。"
+      },
       "social-post": {
         "title": "社交网络发帖",
         "description": "根据想法、链接或公告撰写帖子。"
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "分析电子表格",
         "description": "清理表格，根据表格回答您的问题并显示结果。"
+      },
+      "statistical-test": {
+        "title": "选择统计检验",
+        "description": "选择并运行适合问题的统计检验，并用通俗语言解释结果。"
       },
       "study-coach": {
         "title": "学习课程",
@@ -4913,9 +5014,21 @@
         "title": "整理订阅",
         "description": "找出您每月或每年支付的费用，以及可以取消的项目。"
       },
+      "survival-analysis": {
+        "title": "生存分析",
+        "description": "使用Kaplan-Meier曲线和Cox模型分析研究中事件发生的时间，仅限研究用途。"
+      },
+      "symbolic-maths": {
+        "title": "精确数学",
+        "description": "使用SymPy精确求解、化简、微分或积分，并通过数值方法验证答案。"
+      },
       "topic-watch": {
         "title": "关注主题",
         "description": "长期跟踪某个主题，只告诉您新的内容。"
+      },
+      "train-a-model": {
+        "title": "训练模型",
+        "description": "在表格数据上训练和评估机器学习模型，包含公平测试和重要特征。"
       },
       "translate-text": {
         "title": "翻译文本",
@@ -4929,6 +5042,10 @@
         "title": "修复设备",
         "description": "逐步找出设备或程序停止工作的原因。"
       },
+      "volatility-model": {
+        "title": "波动率建模",
+        "description": "研究序列的收益率，使用arch拟合GARCH模型并估计风险价值。"
+      },
       "web-research": {
         "title": "网络研究",
         "description": "从多个来源回答问题，并显示每个事实的来源。"
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "我的每周回顾",
         "description": "与您一起结束本周并准备下周，大约十分钟。"
+      },
+      "what-if": {
+        "title": "比较计划方案",
+        "description": "探索当成本、产能或需求变化时，最优计划如何改变。"
       },
       "workout-plan": {
         "title": "训练计划",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "更改了一个角色",
       "admin_role_deleted": "删除了一个角色",
       "admin_user_role_changed": "为账户赋予了另一个角色",
-      "admin_autonomy_changed": "更改了 Bragnan 无需询问即可执行的程度"
+      "admin_autonomy_changed": "更改了 Bragnan 无需询问即可执行的程度",
+      "admin_kits_install": "请求安装科学工具包",
+      "admin_kits_remove": "卸载了科学工具包"
     },
     "areas": {
       "admin": "管理",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "管理工坊",
       "workshop_run": "在工坊中工作",
       "workshop_run_online": "在可访问互联网的工坊中工作",
+      "workshop_batch": "在工坊中运行系列任务",
       "research_mode": "深度研究",
       "share_progress": "分享进度"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "显示您的工坊中已安装的内容，卸载、保存或恢复。",
       "workshop_run": "在您的工坊中运行命令，使用已安装的软件，离线运行。",
       "workshop_run_online": "在您的工坊中运行可以访问互联网的命令。",
+      "workshop_batch": "在您的工坊中离线为多个值同时运行同一命令，并将结果汇总到表格中。",
       "research_mode": "为请求开启或关闭深度研究，并附上原因。",
       "share_progress": "在长时间请求进行时，告知您进展情况。"
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "显示您的工坊中已安装的内容及其占用的空间，卸载软件并保存工坊（保留最近三个）而不询问。恢复到之前的状态会事先询问您：之后所做的更改将丢失。清空工坊每次都会询问：其中的所有内容将被永久删除，包括其保存的副本。",
       "workshop_run": "在您的工坊中运行命令：这是一个从一个请求到下一个请求持续存在的空间，其中安装了软件。它没有互联网，除了复制进来的文件外无法访问您的文件，也无法访问服务器或您的保险库。命令结束后不会继续运行任何内容。它不会事先询问您，因为它所做的任何事情都不会离开工坊。",
       "workshop_run_online": "在您的工坊中运行可以访问互联网的命令，但仅限于管理员允许的站点：例如下载项目或文件。它会事先询问您，因为工坊中的内容可能会离开它。",
+      "workshop_batch": "为每组值（参数扫描、多个文件上的相同分析、模拟变体）运行一次命令，在服务器处理器上同时执行多个，然后以表格形式显示结果。与工坊本身一样，它没有互联网连接，也无法访问您的文件，除非已复制进来、服务器或您的保险库。系列任务最多持续五分钟。它不会事先询问您，因为其操作不会离开工坊。",
       "research_mode": "当请求比预期更大时，为其赋予深度研究的限制，并说明原因：原因在请求的详细信息中。仅适用于您发起的请求，且您的角色包含深度研究且实例允许 Bragnan 启动它。一旦您关闭它，Bragnan 无法再次开启。它不作用于其他任何内容。",
       "share_progress": "在深度研究期间，向您发送一条简短通知，说明到目前为止的发现：在应用内以及请求来源的聊天应用中。每分钟最多一次。它不作用于其他任何内容。"
     }
@@ -8427,6 +8553,107 @@
       "both": "最多{amount}，时长{time}",
       "budgetAbout": "此请求可以花费的金额和工作时长。点击更改。",
       "budgetRemove": "无自有预算"
+    }
+  },
+  "kits": {
+    "title": "科学工具包",
+    "intro": "为工坊预制的软件，一次安装供所有人使用：助手可直接使用，无需为每个人单独安装。每个工具包附带说明其使用方法的技能。在您选择之前，不会安装任何工具包。",
+    "installed": "{count, plural, =0 {尚未安装任何工具包。} one {已安装 # 个工具包。} other {已安装 # 个工具包。}}",
+    "list": "工具包",
+    "workshop": {
+      "unconfiguredTitle": "代码沙箱未设置",
+      "unconfigured": "工具包在工坊中运行，工坊是代码沙箱的一部分。在安装Bragnan时，通过安装程序的沙箱选项进行设置。",
+      "offTitle": "工坊已关闭",
+      "off": "工具包需放入工坊：请先在代码沙箱设置中开启工坊。",
+      "open": "打开代码沙箱设置",
+      "imageTitle": "工坊正在准备中",
+      "image": "其软件正在下载到此服务器。工具包可在下载完成后安装。"
+    },
+    "machine": {
+      "disk": "工具包可用空间",
+      "memory": "单个工坊内存",
+      "processor": "处理器",
+      "unknown": "尚不可知"
+    },
+    "fit": {
+      "good": "完全适配",
+      "tight": "适配但有局限",
+      "no": "不适配"
+    },
+    "reasons": {
+      "processor": "此服务器处理器不支持该工具包。",
+      "disk": "磁盘可用空间不足。",
+      "disk_tight": "安装后磁盘可用空间将所剩无几。",
+      "memory": "工坊内存低于此工具包所需：大型工作可能中断。"
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "此服务器上未设置代码沙箱。",
+        "off": "工坊已关闭。",
+        "image": "工坊仍在准备中。"
+      },
+      "busy": "Bragnan正在处理此工具包。",
+      "reasons": {
+        "processor": "此服务器处理器不支持该工具包。",
+        "disk": "磁盘可用空间不足。"
+      }
+    },
+    "state": {
+      "waiting": "等待中：工具包将逐个安装。",
+      "installing": "安装中：可能需要几分钟。",
+      "removing": "卸载中…",
+      "ready": "已安装，版本 {version}",
+      "readyOld": "已安装，版本 {version}；版本 {latest} 可用",
+      "failed": "安装失败",
+      "failedKept": "更新未生效：工坊保留版本 {version}"
+    },
+    "download": "下载",
+    "disk": "磁盘占用",
+    "memory": "推荐内存",
+    "licenses": "许可证：",
+    "skills": "{count, plural, one {# 项技能} other {# 项技能}}",
+    "install": "安装",
+    "update": "更新至 {version}",
+    "retry": "重试",
+    "remove": "卸载 {name}",
+    "removeConfirm": "卸载 {name}？此后打开的工作坊将不再包含它，其技能也不再提供。但用户使用它创作的内容仍会保留在工作坊中。",
+    "medical": {
+      "title": "非医疗设备",
+      "text": "Bragnan 及本工具包并非医疗设备：它们不用于诊断、治疗或预防疾病，其结果不能替代医疗专业人员的判断。患者数据仍受相关法规约束。"
+    },
+    "names": {
+      "data": "数据与统计",
+      "maths": "数学",
+      "r": "R",
+      "ml": "机器学习",
+      "cad": "3D 与 CAD",
+      "cfd": "流体仿真",
+      "chemistry": "化学与材料",
+      "biology": "生物学",
+      "medicine": "医学与研究",
+      "maps": "地图",
+      "finance": "金融",
+      "optimisation": "优化",
+      "astronomy": "天文学",
+      "signal": "图像与信号",
+      "writing": "写作"
+    },
+    "about": {
+      "data": "表格、统计与图表：pandas、Polars、DuckDB、SciPy、statsmodels、matplotlib、seaborn，以及读取 Excel 文件。",
+      "maths": "符号与数值数学及图形：NumPy、SciPy、SymPy、mpmath、NetworkX 和 GNU Octave。",
+      "r": "R 语言，包含 tidyverse、data.table、R Markdown、混合模型（lme4）和生存分析。",
+      "ml": "训练与评估模型：scikit-learn、XGBoost、LightGBM 和 PyTorch（基于处理器）。",
+      "cad": "使用 CadQuery 保存为 STEP 和 STL 格式的参数化零件，以及使用 Gmsh、trimesh 和 meshio 处理的网格。",
+      "cfd": "使用 OpenFOAM 进行流体仿真，Gmsh 生成网格，PyVista 读取结果。仅适用于 x86 处理器。",
+      "chemistry": "分子与材料：RDKit、Open Babel、ASE 和 pymatgen。",
+      "biology": "序列、比对与变异：Biopython、scikit-bio、pysam、samtools、bcftools 和 minimap2。",
+      "medicine": "医学图像（DICOM、NIfTI）与研究统计（含生存分析）：pydicom、NiBabel、lifelines、scikit-survival。",
+      "maps": "地图、图层与坐标：GeoPandas、GDAL、Shapely、Rasterio 和 pyproj。",
+      "finance": "定价、风险与时间序列：QuantLib、arch、statsmodels 和 pandas。仅适用于 x86 处理器。",
+      "optimisation": "线性、整数、凸优化与调度问题：HiGHS、Pyomo、CVXPY 和 OR-Tools。",
+      "astronomy": "坐标、星表与天体位置：Astropy、astroquery 和 Skyfield。",
+      "signal": "图像、声音与信号：scikit-image、OpenCV、PyWavelets、librosa、SciPy 和 FFmpeg。",
+      "writing": "使用 Tectonic 进行 LaTeX 文档与文章排版，以及使用 Pandoc 进行格式转换。"
     }
   }
 }

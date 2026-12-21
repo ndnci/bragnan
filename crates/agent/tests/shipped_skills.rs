@@ -17,6 +17,14 @@ const INTACT: State = State {
     retired: false,
 };
 
+/// The skills everyone has: those of a science kit come only with the kit (ADR-0100).
+fn everyday() -> usize {
+    shipped_skills::all()
+        .values()
+        .filter(|s| s.origin["kit"].is_null())
+        .count()
+}
+
 async fn mine(db: &Db, who: Scope) -> Vec<Skill> {
     let mut tx = db.scoped(who).await.unwrap();
     let all = skills::list(&mut tx).await.unwrap();
@@ -90,7 +98,7 @@ async fn everyone_has_them_and_an_update_respects_what_each_person_did() {
     shipped_skills::sync(&db, ada).await.unwrap();
     shipped_skills::sync(&db, bob).await.unwrap();
     let all = mine(&db, ada).await;
-    assert_eq!(all.len(), shipped_skills::all().len());
+    assert_eq!(all.len(), everyday());
     assert!(
         all.iter()
             .all(|s| s.status == Status::Active && s.source == "bragnan")
@@ -109,7 +117,7 @@ async fn everyone_has_them_and_an_update_respects_what_each_person_did() {
     let mut tx = db.scoped(bob).await.unwrap();
     let index = skills::index(&mut tx).await.unwrap();
     assert_eq!(index.described, [("weekly-review".into(), "Mine".into())]);
-    assert_eq!(index.named.len(), shipped_skills::all().len() - 1);
+    assert_eq!(index.named.len(), everyday() - 1);
     let close = skills::search(&mut tx, "plan the meals of the week")
         .await
         .unwrap();
@@ -204,5 +212,58 @@ async fn two_requests_at_once_install_them_once() {
     let ada = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let all = futures_util::future::join_all((0..4).map(|_| shipped_skills::sync(&db, ada))).await;
     assert!(all.into_iter().all(|r| r.is_ok()));
-    assert_eq!(mine(&db, ada).await.len(), shipped_skills::all().len());
+    assert_eq!(mine(&db, ada).await.len(), everyday());
+}
+
+#[tokio::test]
+async fn the_skills_of_a_kit_come_and_go_with_the_kit() {
+    let db = fresh_db().await;
+    let ada = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let kit = bragnan_agent::kits::find("data").unwrap();
+    let [first, second] = [&kit.skills[0], &kit.skills[1]];
+    shipped_skills::sync(&db, ada).await.unwrap();
+    assert!(named(&db, ada, first).await.is_none());
+    assert!(
+        missing(&db, ada).await.is_empty(),
+        "not offered to put back either"
+    );
+
+    let ready = |folder: String| {
+        let db = db.clone();
+        async move {
+            sqlx::query(
+                "INSERT INTO instance_kits (kit, version, folder, state) VALUES ('data', '1', $1, 'ready')
+                 ON CONFLICT (kit) DO UPDATE SET folder = $1, state = 'ready'",
+            )
+            .bind(folder)
+            .execute(db.system())
+            .await
+            .unwrap();
+        }
+    };
+    ready(kit.folder()).await;
+    shipped_skills::sync(&db, ada).await.unwrap();
+    let one = named(&db, ada, first).await.unwrap();
+    assert_eq!(one.source, "bragnan");
+    let two = named(&db, ada, second).await.unwrap();
+    edit(&db, ada, &two, "1. My own way.").await;
+    assert_eq!(mine(&db, ada).await.len(), everyday() + 2);
+
+    // Uninstalled: the untouched one goes, the one she changed is hers and stays.
+    sqlx::query("DELETE FROM instance_kits")
+        .execute(db.system())
+        .await
+        .unwrap();
+    shipped_skills::sync(&db, ada).await.unwrap();
+    assert!(named(&db, ada, first).await.is_none());
+    assert_eq!(
+        named(&db, ada, second).await.unwrap().instructions,
+        "1. My own way."
+    );
+    assert!(missing(&db, ada).await.is_empty());
+
+    // Installed again: it comes back.
+    ready(kit.folder()).await;
+    shipped_skills::sync(&db, ada).await.unwrap();
+    assert!(named(&db, ada, first).await.is_some());
 }

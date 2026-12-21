@@ -29,6 +29,7 @@ pub mod client;
 pub mod docker;
 pub mod fit;
 pub mod images;
+pub mod kits;
 pub mod runner;
 pub mod server;
 pub mod session;

@@ -288,6 +288,7 @@
       "domains": "Alan adları",
       "addressDomain": "E-posta alan adı",
       "apps": "Uygulamalar",
+      "kits": "Bilim setleri",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Bağlı hizmetler",
@@ -4709,6 +4710,14 @@
         "title": "Randevu al",
         "description": "Sizin için çevrimiçi randevu alır: doktor, kuaför, tamirci, ofis."
       },
+      "astro-data": {
+        "title": "Astronomi verilerini okuyun",
+        "description": "FITS dosyalarını ve kataloglarını okur, Astropy ile koordinatları ve birimleri dönüştürür."
+      },
+      "audio-and-signals": {
+        "title": "Ses ve sinyalleri analiz edin",
+        "description": "Ses ve sinyalleri analiz eder: spektrum, filtreler, tempo ve perde, SciPy, librosa ve FFmpeg ile."
+      },
       "automation-builder": {
         "title": "Otomasyon oluştur",
         "description": "Tekrar tekrar yaptığınız bir şeyi, kendi kendine çalışan bir otomasyona dönüştürür."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Veri dönüştürün",
         "description": "Verileri dönüştürür veya temizler: CSV, JSON, tarihler, birimler, listeler."
+      },
+      "convert-documents": {
+        "title": "Belgeleri dönüştürün",
+        "description": "Belgeleri Markdown, Word, HTML, LaTeX ve PDF arasında Pandoc ile dönüştürür, alıntıları korur."
+      },
+      "coordinates": {
+        "title": "Koordinatları dönüştürün",
+        "description": "Koordinatları sistemler arasında dönüştürür ve pyproj ile mesafeleri ve yönleri hesaplar."
+      },
+      "data-analysis": {
+        "title": "Bir veri tablosunu analiz edin",
+        "description": "Bir veri tablosunu keşfeder ve bir soruyu şekiller, bir grafik ve bunların ne söyleyip söyleyemeyeceği ile yanıtlar."
       },
       "day-planner": {
         "title": "Günümü planlayın",
@@ -4817,6 +4838,10 @@
         "title": "Bir alışkanlığa başlayın veya bırakın",
         "description": "Bir alışkanlığa başlamak veya birini bırakmak için sürdürülebilecek kadar küçük bir plan yapar."
       },
+      "image-processing": {
+        "title": "Görüntüleri işleyin",
+        "description": "Görüntüleri scikit-image ve OpenCV ile ölçer, temizler, bölütler veya karşılaştırır."
+      },
       "inbox-triage": {
         "title": "Gelen kutumu sıralayın",
         "description": "Son e-postaları, yanıt gerektiren, işlem gerektiren ve bekleyebilecek olanlar olarak sıralar."
@@ -4829,9 +4854,29 @@
         "title": "Bir İşe Başvur",
         "description": "Özgeçmişinizi uyarlar ve bir iş ilanı için ön yazı yazar."
       },
+      "latex-document": {
+        "title": "LaTeX'te bir belge yazın",
+        "description": "LaTeX'te bilimsel bir makale veya rapor yazar ve Tectonic ile PDF'ye derler."
+      },
+      "linear-programme": {
+        "title": "Bir planlama problemini çözün",
+        "description": "Bir planlama, tahsis veya çizelgeleme problemini modeller ve HiGHS, Pyomo veya OR-Tools ile tam olarak çözer."
+      },
+      "map-and-layers": {
+        "title": "Bir harita yapın",
+        "description": "Coğrafi katmanları okur, birleştirir, ölçer ve GeoPandas ile bir harita çizer."
+      },
+      "materials-and-atoms": {
+        "title": "Malzemeleri ve atomları inceleyin",
+        "description": "ASE ve pymatgen ile kristaller, moleküller ve malzemeler oluşturur ve inceler."
+      },
       "meal-planner": {
         "title": "Yemekleri Planla",
         "description": "Haftanın yemeklerini ve bunlara eşlik eden alışveriş listesini planlar."
+      },
+      "medical-images": {
+        "title": "Tıbbi görüntüleri okuyun",
+        "description": "DICOM ve NIfTI görüntülerini, meta verilerini ve ölçümlerini, kimseyi tanımlamadan okur."
       },
       "meeting-notes": {
         "title": "Toplantı Notları",
@@ -4845,6 +4890,14 @@
         "title": "Hafızayı Düzenle",
         "description": "Bragnan'ın sizinle ilgili hatırladıklarını gözden geçirir ve düzeltir."
       },
+      "mesh-a-geometry": {
+        "title": "Bir geometriyi ağlaştırın",
+        "description": "Bir geometriyi simülasyon için Gmsh ile ağa dönüştürür ve kalitesini kontrol eder."
+      },
+      "molecule-properties": {
+        "title": "Molekülleri inceleyin",
+        "description": "Molekülleri SMILES veya dosyalardan okur ve RDKit ile özelliklerini, benzerliklerini ve resimlerini hesaplar."
+      },
       "morning-brief": {
         "title": "Sabah Özetim",
         "description": "Gününüzün nasıl göründüğünü söyler: randevular, yapılması gereken görevler ve önemli e-postalar."
@@ -4853,9 +4906,21 @@
         "title": "Ev Taşı",
         "description": "Taşınmanızı planlar: ne zaman ne yapılacağı, kime söyleneceği, neyin unutulmaması gerektiği."
       },
+      "neural-network": {
+        "title": "Bir sinir ağı eğitin",
+        "description": "Sunucunun işlemcilerinde PyTorch ile küçük bir sinir ağı eğitir ve ne zaman eğitmemesi gerektiğini bilir."
+      },
       "newsletter-cleanup": {
         "title": "Bültenleri Temizle",
         "description": "Aldığınız bültenleri listeler ve seçtiklerinizden aboneliğinizi iptal eder."
+      },
+      "numerical-model": {
+        "title": "Bir sayısal modeli çözün",
+        "description": "Denklemleri çözer, optimize eder veya NumPy ve SciPy ile simüle eder, ya da MATLAB betikleri için GNU Octave kullanır."
+      },
+      "openfoam-case": {
+        "title": "Bir akışı simüle edin",
+        "description": "Bir eğitim vakasından veya bir ağdan OpenFOAM ile bir akış simülasyonu kurar, çalıştırır ve okur."
       },
       "out-of-office": {
         "title": "Yokluk Mesajı",
@@ -4865,9 +4930,21 @@
         "title": "Bavul Hazırla",
         "description": "Yere, mevsime ve seyahat türüne uygun bir liste yapar."
       },
+      "parameter-sweep": {
+        "title": "Parametre taraması yapın",
+        "description": "Aynı simülasyonu bir dizi parametre için aynı anda çalıştırır ve sonuçları tek bir tabloda toplar."
+      },
+      "parametric-part": {
+        "title": "Bir 3B parça tasarlayın",
+        "description": "CadQuery ile parametrik bir 3B parça tasarlar ve baskı veya işleme için STEP ve STL dosyalarını dışa aktarır."
+      },
       "picture-maker": {
         "title": "Bir Resim Oluştur",
         "description": "Aklınızdakine uygun bir resim oluşturur."
+      },
+      "price-instruments": {
+        "title": "Finansal araçları fiyatlayın",
+        "description": "Tahvilleri ve opsiyonları fiyatlar ve QuantLib ile risk ölçütlerini hesaplar."
       },
       "price-watch": {
         "title": "Bir Fiyatı Takip Et",
@@ -4881,13 +4958,29 @@
         "title": "Bir Metni Düzelt",
         "description": "Bir metni sesini değiştirmeden düzeltir ve önemli olanı açıklar."
       },
+      "r-analysis": {
+        "title": "R'de veri analizi yapın",
+        "description": "R'de tidyverse ile verileri analiz eder ve R Markdown ile kısa bir rapor yazar."
+      },
+      "r-mixed-models": {
+        "title": "R'de karma bir model uydurun",
+        "description": "R'de lme4 ile tekrarlanan veya gruplandırılmış ölçümler için karma bir model uydurur ve etkilerini açıklar."
+      },
       "read-aloud": {
         "title": "Bir Metni Dinle",
         "description": "Dinlenmek üzere bir metin hazırlar ve ses dosyasını oluşturur."
       },
+      "reads-and-variants": {
+        "title": "Okumalarda varyantları bulun",
+        "description": "Dizileme okumalarını bir referansa eşler ve minimap2, samtools ve bcftools ile varyantları çağırır."
+      },
       "release-notes": {
         "title": "Sürüm Notları",
         "description": "Değişiklik listesinden kullanıcıların anlayacağı notlar yazar."
+      },
+      "sequence-analysis": {
+        "title": "Dizileri analiz edin",
+        "description": "DNA, RNA veya protein dizilerini Biopython ile okur, çevirir, hizalar ve karşılaştırır."
       },
       "shopping-list": {
         "title": "Alışveriş Listesi",
@@ -4897,6 +4990,10 @@
         "title": "Bir Beceri Yaz",
         "description": "İyi yaptığınız veya sık sık anlattığınız bir şeyden yeni bir beceri yazar."
       },
+      "sky-positions": {
+        "title": "Gökyüzündeki konumlar",
+        "description": "Güneş, Ay, gezegenler ve uyduların nerede olduğunu, doğuş ve batış zamanlarını Skyfield ile hesaplar."
+      },
       "social-post": {
         "title": "Sosyal Ağ İçin Gönderi",
         "description": "Bir fikirden, bağlantıdan veya duyurudan bir gönderi yazar."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Bir e-tabloyu analiz et",
         "description": "Bir tabloyu temizler, sorunuzu onunla yanıtlar ve sonucu gösterir."
+      },
+      "statistical-test": {
+        "title": "Bir istatistiksel test seçin",
+        "description": "Bir soru için doğru istatistiksel testi seçer ve uygular, sonucu sade bir dille açıklar."
       },
       "study-coach": {
         "title": "Bir ders öğren",
@@ -4913,9 +5014,21 @@
         "title": "Abonelikleri düzenle",
         "description": "Her ay veya her yıl ne ödediğinizi ve neleri durdurabileceğinizi bulur."
       },
+      "survival-analysis": {
+        "title": "Sağkalım analizi",
+        "description": "Bir çalışmada bir olaya kadar geçen süreyi Kaplan-Meier eğrileri ve Cox modelleriyle analiz eder, yalnızca araştırma amaçlıdır."
+      },
+      "symbolic-maths": {
+        "title": "Tam matematik",
+        "description": "SymPy ile tam olarak çözer, sadeleştirir, türevini veya integralini alır ve sonucu sayısal olarak kontrol eder."
+      },
       "topic-watch": {
         "title": "Bir konuyu takip et",
         "description": "Bir konuyu zaman içinde takip eder ve size yalnızca yeni olanı söyler."
+      },
+      "train-a-model": {
+        "title": "Bir model eğitin",
+        "description": "Bir tablo üzerinde makine öğrenimi modelini adil bir testle ve önemli özelliklerle eğitir ve değerlendirir."
       },
       "translate-text": {
         "title": "Bir metni çevir",
@@ -4929,6 +5042,10 @@
         "title": "Bir cihazı onar",
         "description": "Bir cihazın veya programın neden çalışmayı durdurduğunu adım adım bulur."
       },
+      "volatility-model": {
+        "title": "Oynaklığı modelleyin",
+        "description": "Bir serinin getirilerini inceler, arch ile bir GARCH modeli uydurur ve riske maruz değeri tahmin eder."
+      },
       "web-research": {
         "title": "Web'de araştırma yap",
         "description": "Bir soruyu birden fazla kaynaktan yanıtlar ve her bilginin nereden geldiğini gösterir."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Haftalık değerlendirmem",
         "description": "Haftanızı sizinle kapatır ve bir sonrakini yaklaşık on dakika içinde hazırlar."
+      },
+      "what-if": {
+        "title": "Bir planın senaryolarını karşılaştırın",
+        "description": "Maliyetler, kapasiteler veya talepler değiştiğinde en iyi planın nasıl değiştiğini keşfeder."
       },
       "workout-plan": {
         "title": "Antrenman planı",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Bir rol değiştirildi",
       "admin_role_deleted": "Bir rol silindi",
       "admin_user_role_changed": "Bir hesaba başka bir rol verildi",
-      "admin_autonomy_changed": "Bragnan'ın sormadan ne kadar yaptığı değiştirildi"
+      "admin_autonomy_changed": "Bragnan'ın sormadan ne kadar yaptığı değiştirildi",
+      "admin_kits_install": "Bir bilim kitinin kurulmasını istedi",
+      "admin_kits_remove": "Bir bilim kitini kaldırdı"
     },
     "areas": {
       "admin": "yönetim",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Atölyeyi yönet",
       "workshop_run": "Atölyede çalış",
       "workshop_run_online": "İnternet erişimiyle atölyede çalış",
+      "workshop_batch": "Atölyede bir dizi çalıştırın",
       "research_mode": "Derin araştırma",
       "share_progress": "İlerlemeyi paylaş"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu gösterir, kaldırır, kaydeder veya geri yükler.",
       "workshop_run": "Atölyenizde, yüklü yazılımla, çevrimdışı olarak komutları çalıştırır.",
       "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır.",
+      "workshop_batch": "Atölyenizde aynı komutu birçok değer için aynı anda, çevrimdışı olarak çalıştırır ve sonuçları bir tabloda toplar.",
       "research_mode": "İstek için derin araştırmayı nedeniyle birlikte açar veya kapatır.",
       "share_progress": "Uzun bir isteğin nasıl gittiğini, çalışırken size bildirir."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Atölyenizde nelerin yüklü olduğunu ve kapladığı alanı gösterir, yazılımı kaldırır ve atölyeyi (son üçü saklanır) sormadan kaydeder. Eski haline döndürmek önce sizi sorar: o zamandan beri yapılanlar kaybolur. Boşaltmak her seferinde sorar: içindeki her şey kalıcı olarak silinir, kaydedilmiş kopyaları da dahil.",
       "workshop_run": "Atölyenizde komutları çalıştırır: bir istekten diğerine kalan, yüklü yazılımın bulunduğu bir alan. İnterneti yoktur, kopyalananlar dışında dosyalarınıza erişimi yoktur ve sunucuya veya kasanıza erişimi yoktur. Bir komut sona erdiğinde hiçbir şey çalışmaya devam etmez. Önceden sormaz, çünkü yaptığı hiçbir şey atölyeden çıkamaz.",
       "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır, ancak yalnızca yöneticinin izin verdiği sitelere: örneğin bir proje veya dosya indirmek için. Önce sizi sorar, çünkü atölyedekiler daha sonra dışarı çıkabilir.",
+      "workshop_batch": "Her bir değer kümesi için (parametre taraması, birçok dosyada aynı analiz, bir simülasyonun varyantları) bir komutu bir kez çalıştırır, sunucunun işlemcilerinde aynı anda birkaçını işler ve sonuçları bir tabloda gösterir. Atölyenin kendisi gibi, internet bağlantısı yoktur ve kopyalananlar, sunucu veya kasanız dışındaki dosyalarınıza erişimi yoktur. Bir dizi en fazla beş dakika sürer. Önceden sormaz, çünkü yaptığı hiçbir şey atölyeden çıkamaz.",
       "research_mode": "Çalışan isteğe, göründüğünden daha büyük olduğunda derin araştırma sınırlarını verir ve nedenini söyler: neden isteğin ayrıntılarındadır. Yalnızca sizin başlattığınız bir istek için, rolünüz derin araştırma içeriyorsa ve sistem Bragnan'ın başlatmasına izin veriyorsa. Bir kez kapattığınızda, Bragnan tekrar açamaz. Başka hiçbir şey üzerinde etkili olmaz.",
       "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz."
     }
@@ -8427,6 +8553,107 @@
       "both": "{amount}'a kadar, {time} boyunca",
       "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
       "budgetRemove": "Kendi bütçesi olmadan"
+    }
+  },
+  "kits": {
+    "title": "Bilim kitleri",
+    "intro": "Atölye için hazır yazılımlar, buradaki herkes için bir kez kurulur: asistan bunu her kişi için ayrı ayrı kurmak yerine hemen kullanır. Her kit, nasıl kullanılacağını anlatan becerilerle birlikte gelir. Siz seçene kadar hiçbiri kurulmaz.",
+    "installed": "{count, plural, =0 {Henüz hiçbir kit kurulmadı.} one {# kit kuruldu.} other {# kit kuruldu.}}",
+    "list": "Kitler",
+    "workshop": {
+      "unconfiguredTitle": "Kod kum havuzu ayarlanmamış",
+      "unconfigured": "Kitler, kod kum havuzunun bir parçası olan atölyede çalışır. Bragnan kurulurken, yükleyicinin kum havuzu seçeneğiyle ayarlanır.",
+      "offTitle": "Atölye kapalı",
+      "off": "Kitler atölyeye gider: önce kod kum havuzu ayarlarında atölyeyi açın.",
+      "open": "Kod kum havuzu ayarlarını açın",
+      "imageTitle": "Atölye hazırlanıyor",
+      "image": "Yazılımı bu sunucuya indiriliyor. Kitler, buraya geldiğinde kurulabilir."
+    },
+    "machine": {
+      "disk": "Kitler için boş alan",
+      "memory": "Bir atölyenin belleği",
+      "processor": "İşlemci",
+      "unknown": "Henüz bilinmiyor"
+    },
+    "fit": {
+      "good": "İyi uyuyor",
+      "tight": "Sınırlarla uyuyor",
+      "no": "Uymuyor"
+    },
+    "reasons": {
+      "processor": "Bu sunucunun işlemcisi için mevcut değil.",
+      "disk": "Diskte bunun için yeterli boş alan yok.",
+      "disk_tight": "Diskte çok az boş alan bırakır.",
+      "memory": "Bir atölye, bu kitin sahip olması gereken bellekten daha az belleğe sahip: büyük işler durabilir."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Kod kum havuzu bu sunucuda ayarlanmamış.",
+        "off": "Atölye kapalı.",
+        "image": "Atölye hâlâ hazırlanıyor."
+      },
+      "busy": "Bragnan zaten bu kit üzerinde çalışıyor.",
+      "reasons": {
+        "processor": "Bu sunucunun işlemcisi için mevcut değil.",
+        "disk": "Diskte bunun için yeterli boş alan yok."
+      }
+    },
+    "state": {
+      "waiting": "Bekliyor: kitler birer birer kuruluyor.",
+      "installing": "Kuruluyor: bu birkaç dakika sürebilir.",
+      "removing": "Kaldırılıyor…",
+      "ready": "Kuruldu, sürüm {version}",
+      "readyOld": "Kuruldu, sürüm {version}; sürüm {latest} mevcut",
+      "failed": "Kurulum başarısız oldu",
+      "failedKept": "Güncelleme çalışmadı: atölyeler {version} sürümünü koruyor"
+    },
+    "download": "İndir",
+    "disk": "Diskte",
+    "memory": "Önerilen bellek",
+    "licenses": "Lisanslar:",
+    "skills": "{count, plural, one {# beceri} other {# beceri}}",
+    "install": "Yükle",
+    "update": "{version} sürümüne güncelle",
+    "retry": "Tekrar dene",
+    "remove": "{name} kaldır",
+    "removeConfirm": "{name} kaldırılsın mı? Bundan sonra açılan atölyelerde artık bu olmayacak ve becerileri sunulmayacak. Onunla yapılanlar atölyelerde kalır.",
+    "medical": {
+      "title": "Tıbbi cihaz değildir",
+      "text": "Bragnan ve bu kit tıbbi cihaz değildir: bir hastalığı teşhis, tedavi veya önleme amacı taşımazlar ve sonuçları bir sağlık profesyonelinin kararının yerine geçmez. Hastalarla ilgili veriler, kendilerine uygulanan kurallara tabidir."
+    },
+    "names": {
+      "data": "Veri ve istatistikler",
+      "maths": "Matematik",
+      "r": "R",
+      "ml": "Makine öğrenmesi",
+      "cad": "3B ve CAD",
+      "cfd": "Akışkan simülasyonu",
+      "chemistry": "Kimya ve malzemeler",
+      "biology": "Biyoloji",
+      "medicine": "Tıp ve çalışmalar",
+      "maps": "Haritalar",
+      "finance": "Finans",
+      "optimisation": "Optimizasyon",
+      "astronomy": "Astronomi",
+      "signal": "Görüntü ve sinyal",
+      "writing": "Yazma"
+    },
+    "about": {
+      "data": "Tablolar, istatistikler ve grafikler: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn ve Excel dosyalarını okuma.",
+      "maths": "Sembolik ve sayısal matematik ve grafikler: NumPy, SciPy, SymPy, mpmath, NetworkX ve GNU Octave.",
+      "r": "R dili, tidyverse, data.table, R Markdown, karma modeller (lme4) ve sağkalım analizi ile birlikte.",
+      "ml": "Modelleri eğitme ve değerlendirme: scikit-learn, XGBoost, LightGBM ve PyTorch, işlemci üzerinde.",
+      "cad": "CadQuery ile STEP ve STL olarak kaydedilen parametrik parçalar ve Gmsh, trimesh ve meshio ile ağlar.",
+      "cfd": "OpenFOAM ile akış simülasyonu, Gmsh ile ağlar, PyVista ile sonuçların okunması. Yalnızca x86 işlemciler için.",
+      "chemistry": "Moleküller ve malzemeler: RDKit, Open Babel, ASE ve pymatgen.",
+      "biology": "Diziler, hizalamalar ve varyantlar: Biopython, scikit-bio, pysam, samtools, bcftools ve minimap2.",
+      "medicine": "Tıbbi görüntüler (DICOM, NIfTI) ve çalışmaların istatistikleri, sağkalım analizi dahil: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Haritalar, katmanlar ve koordinatlar: GeoPandas, GDAL, Shapely, Rasterio ve pyproj.",
+      "finance": "Fiyatlama, risk ve zaman serileri: QuantLib, arch, statsmodels ve pandas. Yalnızca x86 işlemciler için.",
+      "optimisation": "Doğrusal, tamsayılı, dışbükey ve çizelgeleme problemleri: HiGHS, Pyomo, CVXPY ve OR-Tools.",
+      "astronomy": "Gökyüzünde koordinatlar, kataloglar ve konumlar: Astropy, astroquery ve Skyfield.",
+      "signal": "Görüntüler, ses ve sinyaller: scikit-image, OpenCV, PyWavelets, librosa, SciPy ve FFmpeg.",
+      "writing": "Tectonic ile LaTeX'te belgeler ve makaleler ve Pandoc ile formatlar arası dönüşümler."
     }
   }
 }

@@ -241,6 +241,9 @@ pub struct Config {
     /// The mode the installer was told (`BRAGNAN_INSTALL_MODE`, one of [`INSTALL_MODES`]): already
     /// chosen on the first visit, where it can still be changed (ADR-0097).
     pub install_mode: &'static str,
+    /// The science kits the installer was told (`BRAGNAN_INSTALL_KITS`, comma separated; ADR-0100):
+    /// asked for once, when the first account is made. The agent knows which exist.
+    pub install_kits: Vec<String>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `off`, `propose` or `apply`).
     pub learning: Learning,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
@@ -866,6 +869,25 @@ impl Config {
                     })?
             }
         };
+        let mut install_kits = Vec::new();
+        for kit in get("BRAGNAN_INSTALL_KITS")
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+        {
+            if kit.is_empty() {
+                continue;
+            }
+            if kit.len() > 30 || !kit.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()) {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_INSTALL_KITS",
+                    reason: "must be names of kits separated by commas, such as data,maths".into(),
+                });
+            }
+            if !install_kits.iter().any(|k| k == kit) {
+                install_kits.push(kit.to_owned());
+            }
+        }
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => Learning::Propose,
             Some(value) => Learning::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -1121,6 +1143,7 @@ impl Config {
             model_retries,
             model_failover,
             install_mode,
+            install_kits,
             learning,
             requests: RequestLimits::from_env(&get)?,
             updates,
@@ -2276,6 +2299,25 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn the_kits_of_the_installer_are_a_list_of_names() {
+        let kits = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_KITS", value),
+            ])
+            .map(|c| c.install_kits)
+        };
+        assert_eq!(kits("").unwrap_or_else(|e| panic!("{e}")), Vec::<String>::new());
+        assert_eq!(
+            kits(" data, maths,,data ").unwrap_or_else(|e| panic!("{e}")),
+            ["data", "maths"]
+        );
+        assert!(kits("data;rm").is_err());
+        assert!(kits("Data").is_err());
     }
 
     #[test]

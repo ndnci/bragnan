@@ -97,6 +97,11 @@ check "and the workshop image, the same way" grep -q "would set: BRAGNAN_SANDBOX
 "$installer" install "${common[@]}" --url "$url" --dry-run --mode free >"$log" 2>&1
 check "with --mode it says how free the assistant is at first" grep -q "would set: BRAGNAN_INSTALL_MODE=free" "$log"
 check "an unknown mode is refused" bash -c "! '$installer' install --dir '$dir' --mode wild --dry-run --yes >/dev/null 2>&1"
+"$installer" install "${common[@]}" --url "$url" --dry-run --kits data,maths >"$log" 2>&1
+check "with --kits it says which science kits to install" grep -q "would set: BRAGNAN_INSTALL_KITS=data,maths" "$log"
+check "an unknown kit is refused" bash -c "! '$installer' install --dir '$dir' --kits data,everything --dry-run --yes >/dev/null 2>&1"
+"$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --kits data >"$log" 2>&1
+check "without the sandbox no kit is asked for" bash -c "! grep -q BRAGNAN_INSTALL_KITS '$log'"
 
 step "install"
 "$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" --mode free-for-admins >"$log" 2>&1

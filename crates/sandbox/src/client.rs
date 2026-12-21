@@ -357,6 +357,30 @@ impl SandboxClient {
         .await
     }
 
+    /// The kits on this server (ADR-0100), and the installation in progress.
+    pub async fn kits(&self) -> Result<crate::kits::KitsState, Error> {
+        self.send(reqwest::Method::GET, "v1/kits", None::<&Value>, KEEP_WAIT)
+            .await
+    }
+
+    /// Starts installing a kit; [`SandboxClient::kits`] says when it ends. Refused (rate limited)
+    /// while another one is being installed.
+    pub async fn install_kit(&self, recipe: &crate::kits::Recipe) -> Result<(), Error> {
+        self.send(reqwest::Method::POST, "v1/kits", Some(recipe), WORKSHOP_WAIT)
+            .await
+    }
+
+    /// Deletes the folder of a kit.
+    pub async fn remove_kit(&self, folder: &str) -> Result<(), Error> {
+        self.send(
+            reqwest::Method::DELETE,
+            &format!("v1/kits/{folder}"),
+            None::<&Value>,
+            KEEP_WAIT,
+        )
+        .await
+    }
+
     pub async fn health(&self) -> Result<Health, Error> {
         let url = self.endpoint("healthz")?;
         let client = bragnan_net::client_for(&url, Policy::AllowPrivate, Duration::from_secs(5))

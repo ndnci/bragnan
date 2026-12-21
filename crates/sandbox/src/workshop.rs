@@ -27,6 +27,7 @@ use uuid::Uuid;
 use crate::RunError;
 use crate::docker::{Demux, Docker, DockerError};
 use crate::images::OnDemandImage;
+use crate::kits;
 use crate::runner::{self, Egress, Settings};
 use crate::session::{IDLE_WORKSHOP, Launch, MAX_LIFE_WORKSHOP, Sessions};
 
@@ -82,6 +83,9 @@ pub struct OpenRequest {
     /// With [`Reach::Sites`], the sites the instance allows, as for a run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// The folders of the instance's kits to see, read-only (ADR-0100).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub kits: Vec<String>,
 }
 
 /// An archive of the home.
@@ -124,7 +128,13 @@ fn mount(volume: &str, target: &str, read_only: bool) -> Value {
 impl Settings {
     /// The container of an open workshop: locked down like a run, but for its home, a volume whose
     /// files can be executed, and the room software needs.
-    pub(crate) fn workshop_spec(&self, w: &Workshop, net: Option<&runner::RunNet>, id: Uuid) -> Value {
+    pub(crate) fn workshop_spec(
+        &self,
+        w: &Workshop,
+        net: Option<&runner::RunNet>,
+        id: Uuid,
+        kits: &[String],
+    ) -> Value {
         let mut spec = self.spec_for(net);
         spec["Image"] = json!(w.image);
         spec["Entrypoint"] = Value::Null;
@@ -134,6 +144,9 @@ impl Settings {
         if let Some(env) = spec["Env"].as_array_mut() {
             // Node.js of this image reads the proxy variables by itself.
             env.retain(|v| !v.as_str().unwrap_or_default().starts_with("NODE_OPTIONS="));
+            if !kits.is_empty() {
+                env.push(json!(format!("BRAGNAN_KITS={}", kits.join(":"))));
+            }
         }
         let host = &mut spec["HostConfig"];
         host["Memory"] = json!(w.memory_bytes);
@@ -145,7 +158,11 @@ impl Settings {
             { "Name": "core", "Soft": 0, "Hard": 0 }
         ]);
         host["Tmpfs"] = json!({ "/tmp": format!("rw,nosuid,nodev,exec,size={TMP},mode=1777") });
-        host["Mounts"] = json!([mount(&home(id), "/home/workshop", false)]);
+        let mut mounts = vec![mount(&home(id), "/home/workshop", false)];
+        if !kits.is_empty() {
+            mounts.push(mount(kits::VOLUME, kits::MOUNT, true));
+        }
+        host["Mounts"] = json!(mounts);
         spec
     }
 
@@ -171,6 +188,7 @@ struct Open {
     session: String,
     reach: Reach,
     allow: Option<Vec<String>>,
+    kits: Vec<String>,
     meter: Meter,
 }
 
@@ -227,11 +245,15 @@ impl Workshops {
         req: &OpenRequest,
     ) -> Result<String, RunError> {
         let w = ready(settings)?;
+        if req.kits.len() > 30 || !req.kits.iter().all(|k| kits::valid_folder(k)) {
+            return Err(RunError::Invalid("The kits asked for are not valid.".into()));
+        }
         let slot = self.slot(id);
         let mut slot = slot.lock().await;
         if let Some(o) = slot.as_ref()
             && o.reach == req.reach
             && o.allow == req.allow
+            && o.kits == req.kits
             && sessions.renew(&o.session)
         {
             return Ok(o.session.clone());
@@ -246,6 +268,12 @@ impl Workshops {
             .create_volume(&home(id), &json!({ "bragnan.sandbox": "workshop" }))
             .await
             .map_err(failed("home not created"))?;
+        if !req.kits.is_empty() {
+            docker
+                .create_volume(kits::VOLUME, &json!({ "bragnan.sandbox": "kits" }))
+                .await
+                .map_err(failed("kits volume not created"))?;
+        }
         let session = Uuid::new_v4().simple().to_string();
         let name = format!("bragnan-sbx-{session}");
         let net = match req.reach {
@@ -262,7 +290,7 @@ impl Workshops {
                 Some(runner::open_network(docker, egress, rules, &name).await?)
             }
         };
-        let spec = settings.workshop_spec(w, net.as_ref(), id);
+        let spec = settings.workshop_spec(w, net.as_ref(), id, &req.kits);
         let container = sessions
             .launch(
                 docker,
@@ -288,6 +316,7 @@ impl Workshops {
             session: session.clone(),
             reach: req.reach,
             allow: req.allow.clone(),
+            kits: req.kits.clone(),
             meter,
         });
         Ok(session)
@@ -551,7 +580,7 @@ impl Workshops {
 }
 
 /// The workshop's settings, once its image is on this host.
-fn ready(settings: &Settings) -> Result<&Workshop, RunError> {
+pub(crate) fn ready(settings: &Settings) -> Result<&Workshop, RunError> {
     let w = settings
         .workshop
         .as_ref()
@@ -574,7 +603,7 @@ fn checked(name: &str) -> Result<&str, RunError> {
     }
 }
 
-fn failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
+pub(crate) fn failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
     move |e| {
         tracing::error!(error = %e, "workshop: {what}");
         RunError::Failed
@@ -582,7 +611,11 @@ fn failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
 }
 
 /// Creates, attaches and starts a container; removes it when it does not start.
-async fn start(docker: &Docker, name: &str, spec: &Value) -> Result<(String, UnixStream), RunError> {
+pub(crate) async fn start(
+    docker: &Docker,
+    name: &str,
+    spec: &Value,
+) -> Result<(String, UnixStream), RunError> {
     let id = docker
         .create(name, spec)
         .await
@@ -721,7 +754,7 @@ mod tests {
         let s = settings();
         let w = ready(&s).unwrap_or_else(|e| panic!("{e}"));
         let id = Uuid::nil();
-        let spec = s.workshop_spec(w, None, id);
+        let spec = s.workshop_spec(w, None, id, &[]);
         let h = &spec["HostConfig"];
         assert_eq!(spec["Image"], "workshop:test");
         assert_eq!(spec["User"], "65534:65534");

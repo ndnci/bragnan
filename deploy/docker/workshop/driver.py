@@ -7,9 +7,12 @@ same unprivileged user as the commands, so it protects nothing by itself: the co
 """
 
 import base64
+import concurrent.futures
+import glob
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -28,6 +31,14 @@ TAIL = 48 * 1024
 MAX_SECONDS = 290
 MAX_CHUNK = 2 * 1024 * 1024
 MAX_LIST = 500
+# The science kits of the instance (ADR-0100): one folder each, read-only in a workshop.
+KITS = "/opt/kits"
+KIT_DIR = re.compile(r"[a-z][a-z0-9]{0,30}-[0-9][0-9a-z.]{0,30}")
+KIT_SECONDS = 3600
+MAX_ROWS = 200
+MAX_AT_ONCE = 16
+PLACE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]{0,40})\}")
+RESULT = re.compile(r"^RESULT ([A-Za-z][A-Za-z0-9_.-]{0,40})=(.{0,200})$")
 
 VERSION = r"(==|>=|<=|~=|!=|<|>)[A-Za-z0-9.*+!_-]+"
 NAMES = {
@@ -41,14 +52,85 @@ class Refused(Exception):
     """A request that cannot be done, with a message for the assistant."""
 
 
+def kits():
+    """The kits this workshop was opened with, as the controller named them: folder and settings."""
+    found = []
+    for folder in os.environ.get("BRAGNAN_KITS", "").split(":"):
+        if not KIT_DIR.fullmatch(folder):
+            continue
+        try:
+            with open(f"{KITS}/{folder}/kit.json", encoding="utf-8") as f:
+                kit = json.load(f)
+        except (OSError, ValueError):
+            continue
+        found.append((folder, kit))
+    return found
+
+
+# What activating a kit may not set: they belong to the workshop, or would change every program.
+KEPT = {"PATH", "HOME", "USER", "SHELL", "PWD", "TMPDIR", "VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME"}
+
+
+def kit_environment():
+    """What the kits add: their programs on the path, where each one is, and the variables that
+    activating their environment sets, all inside their own folder."""
+    paths, env = [], {}
+    for folder, kit in kits():
+        root = f"{KITS}/{folder}/"
+        prefix = f"{root}env"
+        mine = lambda value, root=root: all(  # noqa: E731
+            part.startswith(root) and ".." not in part for part in value.split(":") if part
+        )
+        paths += [p for p in (kit.get("paths") or [f"{prefix}/bin"]) if isinstance(p, str) and mine(p)]
+        env[f"KIT_{folder.split('-')[0].upper()}"] = prefix
+        for name, value in (kit.get("activated") or {}).items():
+            if (
+                isinstance(value, str)
+                and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,60}", name)
+                and name not in KEPT
+                and not name.startswith(("LD_", "CONDA", "MAMBA"))
+                and mine(value)
+            ):
+                env[name] = value
+    return paths, env
+
+
+def activated(prefix, env):
+    """What activating an environment changes: its own folders on the path, and variables."""
+
+    def variables(command):
+        # Read whole: the output of a command run for people is cut, and a variable with it.
+        try:
+            done = subprocess.run(command, cwd=KITS, env=env, capture_output=True, timeout=120, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            return {}
+        if done.returncode != 0:
+            return {}
+        items = done.stdout.decode("utf-8", "replace").split("\0")
+        return dict(item.split("=", 1) for item in items if "=" in item)
+
+    before = variables(["env", "-0"])
+    after = variables(["micromamba", "run", "--prefix", prefix, "env", "-0"])
+    paths = [p for p in after.get("PATH", "").split(":") if p.startswith(prefix + "/")]
+    changed = {
+        k: v for k, v in after.items() if before.get(k) != v and prefix in v and k != "PATH" and len(v) < 2000
+    }
+    return list(dict.fromkeys(paths or [f"{prefix}/bin"]))[:20], dict(list(changed.items())[:50])
+
+
 def environment():
+    kit_paths, kit_env = kit_environment()
     env = {
         "HOME": HOME,
         "USER": "workshop",
         "LANG": "C.UTF-8",
         "TERM": "dumb",
-        # The person's own tools first; those of conda-forge after the image's.
-        "PATH": f"{PYTHON}/bin:{NPM}/bin:{HOME}/bin:{HOME}/.local/bin:/usr/local/bin:/usr/bin:/bin:{CONDA}/bin",
+        # The person's own tools first, then the kits of the instance; those of conda-forge after
+        # the image's.
+        "PATH": ":".join(
+            [f"{PYTHON}/bin", f"{NPM}/bin", f"{HOME}/bin", f"{HOME}/.local/bin", *kit_paths]
+            + ["/usr/local/bin", "/usr/bin", "/bin", f"{CONDA}/bin"]
+        ),
         "VIRTUAL_ENV": PYTHON,
         "NPM_CONFIG_PREFIX": NPM,
         "NPM_CONFIG_CACHE": f"{CACHE}/npm",
@@ -61,6 +143,7 @@ def environment():
         "UV_LINK_MODE": "copy",
         "TMPDIR": f"{CACHE}/tmp",
     }
+    env.update(kit_env)
     # The way out, when the controller gave one.
     env.update({k: v for k, v in os.environ.items() if "proxy" in k.lower()})
     return env
@@ -78,16 +161,17 @@ def kept(stream):
     return f"{head}\n[… {size - HEAD - TAIL} bytes left out …]\n{tail}", True
 
 
-def execute(command, cwd, seconds):
+def execute(command, cwd, seconds, env=None, scratch=None):
     """Runs a command to its end or its time limit, then ends every process it left."""
-    os.makedirs(f"{CACHE}/tmp", exist_ok=True)
+    scratch = scratch or f"{CACHE}/tmp"
+    os.makedirs(scratch, exist_ok=True)
     started = time.monotonic()
-    with tempfile.TemporaryFile(dir=f"{CACHE}/tmp") as out, tempfile.TemporaryFile(dir=f"{CACHE}/tmp") as err:
+    with tempfile.TemporaryFile(dir=scratch) as out, tempfile.TemporaryFile(dir=scratch) as err:
         try:
             p = subprocess.Popen(
                 command,
                 cwd=cwd,
-                env=environment(),
+                env=env or environment(),
                 stdin=subprocess.DEVNULL,
                 stdout=out,
                 stderr=err,
@@ -232,8 +316,126 @@ def write(params):
         return {"size": f.tell()}
 
 
+def batch(params):
+    """The same command for each row of values, a few at a time: a sweep of parameters.
+
+    Each value is put in the command where its name is in braces, quoted for the shell. Lines that
+    a run prints as `RESULT name=value` become columns of its row.
+    """
+    command = params.get("command")
+    rows = params.get("rows")
+    if not isinstance(command, str) or not command.strip():
+        raise Refused("The command is empty.")
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_ROWS:
+        raise Refused(f"Give 1 to {MAX_ROWS} rows of values.")
+    commands = []
+    for row in rows:
+        if not isinstance(row, dict) or not row:
+            raise Refused("Each row is an object of values.")
+        for name, value in row.items():
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,40}", name) or isinstance(value, (dict, list)):
+                raise Refused(f"{str(name)[:40]!r} is not a name of a value.")
+        missing = set(PLACE.findall(command)) - set(row)
+        if missing:
+            raise Refused(f"A row has no value for {sorted(missing)[0]}.")
+        # Once, from the command: a value that holds braces is not read again.
+        commands.append(PLACE.sub(lambda m, row=row: shlex.quote(str(row[m.group(1)])), command))
+    cwd = inside(params.get("cwd") or ".")
+    if not os.path.isdir(cwd):
+        raise Refused("This folder does not exist in the workshop.")
+    at_once = max(1, min(int(params.get("at_once") or os.cpu_count() or 1), MAX_AT_ONCE, os.cpu_count() or 1))
+    deadline = time.monotonic() + limit(params)
+
+    def one(text):
+        left = int(deadline - time.monotonic())
+        if left < 1:
+            return {"exit_code": None, "timed_out": True, "skipped": True, "stdout": "", "stderr": "", "results": {}}
+        done = execute(["bash", "-c", text], cwd, left)
+        done["results"] = dict(
+            m.groups() for m in (RESULT.match(line) for line in done["stdout"].splitlines()) if m
+        )
+        # The end is what tells most: the whole output of every run would not fit.
+        for stream in ("stdout", "stderr"):
+            done[stream] = done[stream][-2000:]
+        return done
+
+    with concurrent.futures.ThreadPoolExecutor(at_once) as pool:
+        done = list(pool.map(one, commands))
+    return {"at_once": at_once, "runs": [{"values": row, **d} for row, d in zip(rows, done)]}
+
+
+def packages_of(prefix):
+    """What an environment holds, from its own records (one file per package in conda-meta): a
+    command's output would be cut, as every output is."""
+    found = []
+    for entry in sorted(glob.glob(f"{prefix}/conda-meta/*.json")):
+        try:
+            with open(entry, encoding="utf-8") as f:
+                meta = json.load(f)
+            found.append({"name": str(meta["name"]), "version": str(meta["version"])})
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return found
+
+
+def install_kit(folder, recipe):
+    """Installs a kit in its folder of the kits' volume, as the controller asked: for everyone.
+
+    Everything is written under the folder, and the record `kit.json` last: a folder without it is
+    an installation that did not end, which the controller deletes.
+    """
+    if not KIT_DIR.fullmatch(folder):
+        raise Refused("The folder of a kit is its name, a dash and its version.")
+    channels = recipe.get("channels")
+    names = recipe.get("packages")
+    if not isinstance(channels, list) or not all(c in ("conda-forge", "bioconda") for c in channels) or not channels:
+        raise Refused("A kit comes from conda-forge, and bioconda.")
+    if not isinstance(names, list) or not 1 <= len(names) <= 60:
+        raise Refused("A kit has 1 to 60 packages.")
+    for name in names:
+        if not isinstance(name, str) or len(name) > 120 or not NAMES["system"].fullmatch(name):
+            raise Refused(f"{str(name)[:80]!r} is not the name of a package.")
+    root = f"{KITS}/{folder}"
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root)
+    env = {
+        "HOME": "/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "MAMBA_ROOT_PREFIX": f"{KITS}/.mamba",
+        "TMPDIR": f"{KITS}/.tmp",
+    }
+    env.update({k: v for k, v in os.environ.items() if "proxy" in k.lower()})
+    command = ["micromamba", "create", "--yes", "--prefix", f"{root}/env", "--override-channels"]
+    for channel in channels:
+        command += ["--channel", channel]
+    try:
+        done = execute([*command, *names], KITS, KIT_SECONDS, env, f"{KITS}/.tmp")
+        if done["exit_code"] != 0:
+            shutil.rmtree(root, ignore_errors=True)
+            return {"installed": False, **done}
+        installed = packages_of(f"{root}/env")
+        paths, variables = activated(f"{root}/env", env)
+        record = {
+            "id": recipe.get("id"),
+            "version": recipe.get("version"),
+            "packages": installed,
+            "paths": paths,
+            "activated": variables,
+        }
+        with open(f"{root}/.kit.json", "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        os.rename(f"{root}/.kit.json", f"{root}/kit.json")
+        return {"installed": True, **done, "packages": len(installed)}
+    finally:
+        # Downloads are not kept: the next kit downloads what it needs.
+        for path in (f"{KITS}/.mamba", f"{KITS}/.tmp"):
+            shutil.rmtree(path, ignore_errors=True)
+
+
 METHODS = {
     "run": run,
+    "batch": batch,
     "install": install,
     "uninstall": uninstall,
     "list": entries,
@@ -261,6 +463,17 @@ def answer(line):
 
 
 def main():
+    # `kit-install FOLDER RECIPE`: the container the controller starts to install a kit, which
+    # prints one line, the result.
+    if len(sys.argv) == 4 and sys.argv[1] == "kit-install":
+        try:
+            result = install_kit(sys.argv[2], json.loads(sys.argv[3]))
+        except Refused as e:
+            result = {"installed": False, "error": str(e)}
+        except (OSError, ValueError) as e:
+            result = {"installed": False, "error": f"The kit could not be installed: {e}."}
+        print(json.dumps(result), flush=True)
+        return 0
     # Nothing a command starts gets these two: they are closed when it starts.
     requests = os.fdopen(os.dup(0), "r", encoding="utf-8")
     answers = os.fdopen(os.dup(1), "w", encoding="utf-8")

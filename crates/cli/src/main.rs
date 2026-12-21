@@ -688,6 +688,8 @@ async fn main() -> anyhow::Result<()> {
             if cfg.install_mode != bragnan_core::config::INSTALL_MODES[0] {
                 admin::install_mode(&cfg, &db, out.session.token.expose()).await;
             }
+            // The science kits the installer was told, installed in the background (ADR-0100).
+            admin::install_kits(&cfg, &db, out.user_id).await;
             // The session issued with the account is not needed here: sign in from the browser.
             let scope = bragnan_db::Scope {
                 tenant_id: out.tenant_id,

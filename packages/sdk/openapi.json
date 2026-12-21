@@ -1920,6 +1920,138 @@
         }
       }
     },
+    "/api/v1/admin/kits": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getScienceKits",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScienceKits"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/kits/{id}": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Installs a kit, or updates it to the catalog's version: the worker does it, one kit at a time.",
+        "operationId": "installScienceKit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScienceKits"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Uninstalls a kit: workshops opened from now on no longer have it, and its folder is deleted.",
+        "operationId": "removeScienceKit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/local-models": {
       "get": {
         "tags": [
@@ -36770,6 +36902,157 @@
           }
         }
       },
+      "KitFit": {
+        "type": "string",
+        "description": "How well a kit would fit on this server: green, orange or red on the screen.",
+        "enum": [
+          "good",
+          "tight",
+          "no"
+        ]
+      },
+      "KitFitReason": {
+        "type": "string",
+        "description": "Why a kit does not fit well.",
+        "enum": [
+          "processor",
+          "disk",
+          "disk_tight",
+          "memory"
+        ]
+      },
+      "KitRecipe": {
+        "type": "object",
+        "description": "A kit of the catalog.",
+        "required": [
+          "id",
+          "version",
+          "channels",
+          "packages",
+          "platforms",
+          "download_mb",
+          "disk_mb",
+          "memory_mb",
+          "commands",
+          "about",
+          "licenses",
+          "skills",
+          "medical"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "What it holds, for the assistant (people read the translated text of the app)."
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commands": {
+            "type": "string",
+            "description": "Its main commands, for the assistant."
+          },
+          "disk_mb": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "download_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What an installation downloads, and about what it takes on the disk, in megabytes.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string"
+          },
+          "licenses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The licenses of its main packages (SPDX)."
+          },
+          "medical": {
+            "type": "boolean",
+            "description": "It is about health: not a medical device."
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The memory a workshop should have to use it well.",
+            "minimum": 0
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "conda-forge packages at fixed versions (`pandas=3.1.2`)."
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The processors it exists for: `x86_64`, `aarch64`."
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The skills that come with it (`skills/<name>`)."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "KitState": {
+        "type": "string",
+        "description": "Where a kit stands on this instance.",
+        "enum": [
+          "waiting",
+          "installing",
+          "ready",
+          "failed",
+          "removing"
+        ]
+      },
+      "KitsWorkshop": {
+        "type": "object",
+        "description": "The workshop that kits need.",
+        "required": [
+          "configured",
+          "on",
+          "ready"
+        ],
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "description": "The code sandbox is set up."
+          },
+          "memory_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The memory of one workshop, in megabytes."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "The workshop feature is on (Administration → Code sandbox)."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Its image is on this server: kits can be installed."
+          }
+        }
+      },
       "KnowledgeBase": {
         "type": "object",
         "required": [
@@ -44267,6 +44550,103 @@
               "type": "string"
             },
             "description": "Host names, `*.domain`, `*`, or `host:port` for a service on the local network; at most\n100. `null`: everything the sandbox's controller allows."
+          }
+        }
+      },
+      "ScienceKit": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/KitRecipe"
+          },
+          {
+            "type": "object",
+            "required": [
+              "update",
+              "fit",
+              "reasons"
+            ],
+            "properties": {
+              "bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64",
+                "description": "What it takes on the disk, once installed."
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Why the last installation failed."
+              },
+              "fit": {
+                "$ref": "#/components/schemas/KitFit",
+                "description": "How well it fits on this server, and why."
+              },
+              "installed_version": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The version workshops have now."
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/KitFitReason"
+                }
+              },
+              "state": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/KitState",
+                    "description": "Absent when it is not installed."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "update": {
+                "type": "boolean",
+                "description": "The catalog has a newer version than the one installed."
+              }
+            }
+          }
+        ],
+        "description": "A kit of the catalog, and where it stands here."
+      },
+      "ScienceKits": {
+        "type": "object",
+        "required": [
+          "workshop",
+          "processor",
+          "kits"
+        ],
+        "properties": {
+          "free_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Free space on the disk that holds the kits, when the controller said.",
+            "minimum": 0
+          },
+          "kits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScienceKit"
+            }
+          },
+          "processor": {
+            "type": "string",
+            "description": "The processor of this server."
+          },
+          "workshop": {
+            "$ref": "#/components/schemas/KitsWorkshop"
           }
         }
       },

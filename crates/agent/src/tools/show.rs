@@ -93,6 +93,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.autonomy", "how much Bragnan does without asking, and what always asks"),
     ("section.audit", "the audit log: who did what and when"),
     ("section.apps", "who may install apps, Python apps"),
+    ("section.kits", "science kits for everyone's workshop: install, update, uninstall"),
     ("section.githubApp", "the instance's GitHub App: create, test or remove it"),
     ("section.services", "Google, Microsoft and Dropbox sign-in for everyone: register Bragnan there"),
     ("section.signOn", "single sign-on with an identity provider (OpenID Connect)"),

@@ -516,6 +516,11 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/admin/autonomy/mode", put(routes::autonomy::set_mode))
         .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
+        .route("/admin/kits", get(routes::kits::get_kits))
+        .route(
+            "/admin/kits/{id}",
+            post(routes::kits::install).delete(routes::kits::remove),
+        )
         .route("/admin/sandbox/requests/{feature}", post(routes::sandbox::answer))
         .route(
             "/feature-requests",

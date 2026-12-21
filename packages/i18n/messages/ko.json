@@ -288,6 +288,7 @@
       "domains": "도메인",
       "addressDomain": "이메일 도메인",
       "apps": "앱",
+      "kits": "과학 키트",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "연결된 서비스",
@@ -4709,6 +4710,14 @@
         "title": "약속 예약",
         "description": "의사, 미용사, 정비소, 사무실 등을 온라인으로 예약해 줍니다."
       },
+      "astro-data": {
+        "title": "천문 데이터 읽기",
+        "description": "FITS 파일과 카탈로그를 읽고, Astropy로 좌표와 단위를 변환합니다."
+      },
+      "audio-and-signals": {
+        "title": "소리와 신호 분석",
+        "description": "SciPy, librosa 및 FFmpeg를 사용하여 소리와 신호(스펙트럼, 필터, 템포, 피치)를 분석합니다."
+      },
       "automation-builder": {
         "title": "자동화 만들기",
         "description": "반복적으로 수행하는 작업을 자동으로 실행되는 자동화로 전환합니다."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "데이터 변환",
         "description": "CSV, JSON, 날짜, 단위, 목록 등의 데이터를 변환하거나 정리합니다."
+      },
+      "convert-documents": {
+        "title": "문서 변환",
+        "description": "Pandoc을 사용하여 Markdown, Word, HTML, LaTeX 및 PDF 간 문서를 변환하며, 인용을 유지합니다."
+      },
+      "coordinates": {
+        "title": "좌표 변환",
+        "description": "pyproj를 사용하여 좌표계 간 변환 및 거리와 방위각을 계산합니다."
+      },
+      "data-analysis": {
+        "title": "데이터 테이블 분석",
+        "description": "데이터 테이블을 탐색하고, 수치와 차트를 통해 질문에 답하며, 그 의미와 한계를 설명합니다."
       },
       "day-planner": {
         "title": "하루 계획하기",
@@ -4817,6 +4838,10 @@
         "title": "습관 시작 또는 중단",
         "description": "습관을 시작하거나 중단하기 위해 실천 가능한 작은 계획을 세웁니다."
       },
+      "image-processing": {
+        "title": "이미지 처리",
+        "description": "scikit-image와 OpenCV를 사용하여 이미지를 측정, 정리, 분할 또는 비교합니다."
+      },
       "inbox-triage": {
         "title": "받은 편지함 정리",
         "description": "최근 이메일을 답장 필요, 조치 필요, 대기 가능으로 분류합니다."
@@ -4829,9 +4854,29 @@
         "title": "입사 지원",
         "description": "이력서를 조정하고 특정 채용 공고에 맞는 자기소개서를 작성합니다."
       },
+      "latex-document": {
+        "title": "LaTeX 문서 작성",
+        "description": "LaTeX로 과학 논문이나 보고서를 작성하고 Tectonic으로 PDF로 컴파일합니다."
+      },
+      "linear-programme": {
+        "title": "계획 문제 해결",
+        "description": "계획, 할당 또는 일정 문제를 모델링하고 HiGHS, Pyomo 또는 OR-Tools로 정확히 해결합니다."
+      },
+      "map-and-layers": {
+        "title": "지도 만들기",
+        "description": "지리적 레이어를 읽고, 결합하고, 측정하고 GeoPandas로 지도를 그립니다."
+      },
+      "materials-and-atoms": {
+        "title": "재료와 원자 연구",
+        "description": "ASE와 pymatgen을 사용하여 결정, 분자 및 재료를 구축하고 연구합니다."
+      },
       "meal-planner": {
         "title": "식사 계획",
         "description": "일주일 식사와 그에 맞는 장보기 목록을 계획합니다."
+      },
+      "medical-images": {
+        "title": "의료 이미지 읽기",
+        "description": "개인 식별 없이 DICOM 및 NIfTI 이미지, 메타데이터 및 측정값을 읽습니다."
       },
       "meeting-notes": {
         "title": "회의록",
@@ -4845,6 +4890,14 @@
         "title": "기억 정리",
         "description": "Bragnan이 기억하는 내용을 함께 검토하고 수정합니다."
       },
+      "mesh-a-geometry": {
+        "title": "형상 메싱",
+        "description": "시뮬레이션을 위해 Gmsh로 형상을 메시로 변환하고 품질을 확인합니다."
+      },
+      "molecule-properties": {
+        "title": "분자 연구",
+        "description": "SMILES 또는 파일에서 분자를 읽고 RDKit으로 특성, 유사성 및 이미지를 계산합니다."
+      },
       "morning-brief": {
         "title": "아침 브리핑",
         "description": "오늘의 일정, 마감된 작업, 중요한 메일 등 하루를 알려줍니다."
@@ -4853,9 +4906,21 @@
         "title": "이사",
         "description": "이사 계획: 언제 무엇을 할지, 누구에게 알릴지, 잊지 말아야 할 것을 계획합니다."
       },
+      "neural-network": {
+        "title": "신경망 훈련",
+        "description": "서버 프로세서에서 PyTorch로 작은 신경망을 훈련하며, 훈련하지 말아야 할 때를 인지합니다."
+      },
       "newsletter-cleanup": {
         "title": "뉴스레터 정리",
         "description": "수신 중인 뉴스레터를 나열하고 선택한 뉴스레터의 구독을 취소합니다."
+      },
+      "numerical-model": {
+        "title": "수치 모델 해결",
+        "description": "NumPy와 SciPy로 방정식을 풀거나 최적화 또는 시뮬레이션하고, MATLAB 스크립트의 경우 GNU Octave를 사용합니다."
+      },
+      "openfoam-case": {
+        "title": "유동 시뮬레이션",
+        "description": "튜토리얼 케이스 또는 메시로부터 OpenFOAM을 사용하여 유동 시뮬레이션을 설정, 실행 및 읽습니다."
       },
       "out-of-office": {
         "title": "부재 중 메시지",
@@ -4865,9 +4930,21 @@
         "title": "짐 싸기",
         "description": "장소, 계절, 여행 유형에 맞는 짐 목록을 만듭니다."
       },
+      "parameter-sweep": {
+        "title": "매개변수 스위프",
+        "description": "동일한 시뮬레이션을 다양한 매개변수에 대해 한 번에 실행하고 결과를 하나의 테이블로 수집합니다."
+      },
+      "parametric-part": {
+        "title": "3D 부품 설계",
+        "description": "CadQuery로 파라메트릭 3D 부품을 설계하고 STEP 및 STL 파일을 내보내 인쇄하거나 가공합니다."
+      },
       "picture-maker": {
         "title": "그림 만들기",
         "description": "마음속에 있는 이미지와 일치하는 그림을 만듭니다."
+      },
+      "price-instruments": {
+        "title": "금융 상품 가격 산정",
+        "description": "QuantLib으로 채권과 옵션의 가격을 산정하고 위험 측정치를 계산합니다."
       },
       "price-watch": {
         "title": "가격 모니터링",
@@ -4881,13 +4958,29 @@
         "title": "텍스트 교정",
         "description": "어조를 바꾸지 않고 텍스트를 교정하며 중요한 점을 설명합니다."
       },
+      "r-analysis": {
+        "title": "R에서 데이터 분석",
+        "description": "tidyverse로 R에서 데이터를 분석하고 R Markdown으로 짧은 보고서를 작성합니다."
+      },
+      "r-mixed-models": {
+        "title": "R에서 혼합 모델 적합",
+        "description": "lme4로 R에서 반복 측정 또는 그룹화된 측정에 대한 혼합 모델을 적합시키고 그 효과를 설명합니다."
+      },
       "read-aloud": {
         "title": "텍스트 듣기",
         "description": "들을 텍스트를 준비하고 오디오 파일을 만듭니다."
       },
+      "reads-and-variants": {
+        "title": "리드에서 변이 찾기",
+        "description": "시퀀싱 리드를 참조에 매핑하고 minimap2, samtools 및 bcftools로 변이를 호출합니다."
+      },
       "release-notes": {
         "title": "릴리스 노트",
         "description": "변경 사항 목록에서 사용자가 이해할 수 있는 노트를 작성합니다."
+      },
+      "sequence-analysis": {
+        "title": "서열 분석",
+        "description": "Biopython으로 DNA, RNA 또는 단백질 서열을 읽고, 번역하고, 정렬하고 비교합니다."
       },
       "shopping-list": {
         "title": "쇼핑 목록",
@@ -4897,6 +4990,10 @@
         "title": "스킬 작성",
         "description": "잘 하거나 자주 설명하는 것에서 새로운 스킬을 작성합니다."
       },
+      "sky-positions": {
+        "title": "하늘에서의 위치",
+        "description": "Skyfield로 태양, 달, 행성 및 위성의 위치와 뜨고 지는 시간을 계산합니다."
+      },
       "social-post": {
         "title": "소셜 네트워크 게시물",
         "description": "아이디어, 링크 또는 공지사항에서 게시물을 작성합니다."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "스프레드시트 분석",
         "description": "표를 정리하고, 질문에 답변하며 결과를 보여줍니다."
+      },
+      "statistical-test": {
+        "title": "통계 검정 선택",
+        "description": "질문에 적합한 통계 검정을 선택 및 실행하고, 결과를 평이한 용어로 설명합니다."
       },
       "study-coach": {
         "title": "수업 학습",
@@ -4913,9 +5014,21 @@
         "title": "구독 정리",
         "description": "매월 또는 매년 지불하는 항목과 중단할 수 있는 항목을 찾습니다."
       },
+      "survival-analysis": {
+        "title": "생존 분석",
+        "description": "연구에서 Kaplan-Meier 곡선과 Cox 모델을 사용하여 사건 발생까지의 시간을 분석합니다(연구 목적으로만 사용)."
+      },
+      "symbolic-maths": {
+        "title": "정확한 수학",
+        "description": "SymPy를 사용하여 방정식을 정확하게 풀고, 단순화하며, 미분 또는 적분을 수행하고, 수치적으로 결과를 확인합니다."
+      },
       "topic-watch": {
         "title": "주제 팔로우",
         "description": "시간이 지남에 따라 주제를 추적하고 새로운 내용만 알려줍니다."
+      },
+      "train-a-model": {
+        "title": "모델 훈련",
+        "description": "테이블 데이터로 머신러닝 모델을 훈련 및 평가하며, 공정한 테스트와 중요한 특성을 사용합니다."
       },
       "translate-text": {
         "title": "텍스트 번역",
@@ -4929,6 +5042,10 @@
         "title": "기기 수리",
         "description": "기기나 프로그램이 작동을 멈춘 이유를 한 단계씩 찾습니다."
       },
+      "volatility-model": {
+        "title": "변동성 모델링",
+        "description": "시계열 수익률을 연구하고, arch를 사용하여 GARCH 모델을 적합시키며, 위험가치를 추정합니다."
+      },
       "web-research": {
         "title": "웹 검색",
         "description": "여러 출처에서 질문에 답변하고 각 사실의 출처를 보여줍니다."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "주간 리뷰",
         "description": "약 10분 만에 한 주를 마무리하고 다음 주를 준비합니다."
+      },
+      "what-if": {
+        "title": "계획 시나리오 비교",
+        "description": "비용, 용량 또는 수요가 변할 때 최적 계획이 어떻게 달라지는지 탐색합니다."
       },
       "workout-plan": {
         "title": "운동 계획",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "역할 변경됨",
       "admin_role_deleted": "역할 삭제됨",
       "admin_user_role_changed": "계정에 다른 역할 부여됨",
-      "admin_autonomy_changed": "Bragnan이 묻지 않고 수행하는 정도를 변경함"
+      "admin_autonomy_changed": "Bragnan이 묻지 않고 수행하는 정도를 변경함",
+      "admin_kits_install": "과학 키트 설치 요청",
+      "admin_kits_remove": "과학 키트 제거"
     },
     "areas": {
       "admin": "관리",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "워크숍 관리",
       "workshop_run": "워크숍에서 작업",
       "workshop_run_online": "인터넷 접속이 가능한 워크숍에서 작업",
+      "workshop_batch": "작업실에서 시리즈 실행",
       "research_mode": "심층 연구",
       "share_progress": "진행 상황 공유"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "워크숍에 설치된 항목을 표시하고, 제거하거나, 저장하거나, 원래대로 되돌립니다.",
       "workshop_run": "워크숍에서 설치된 소프트웨어를 사용하여 명령을 오프라인으로 실행합니다.",
       "workshop_run_online": "인터넷에 접속할 수 있는 워크숍에서 명령을 실행합니다.",
+      "workshop_batch": "작업실에서 동일한 명령을 여러 값에 대해 한 번에 오프라인으로 실행하고, 결과를 테이블로 수집합니다.",
       "research_mode": "요청에 대해 심층 조사를 켜거나 끄고 그 이유를 설명합니다.",
       "share_progress": "긴 요청이 진행되는 동안 진행 상황을 알려줍니다."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "워크숍에 설치된 항목과 차지하는 공간을 표시하고, 소프트웨어를 제거하며 워크숍을 저장합니다(최근 3개 유지). 묻지 않고 수행합니다. 원래대로 되돌리려면 먼저 묻습니다. 그 이후에 수행된 작업은 손실됩니다. 비우려면 매번 묻습니다. 워크숍의 모든 내용이 영구 삭제되며, 저장된 복사본도 포함됩니다.",
       "workshop_run": "워크숍에서 명령을 실행합니다. 워크숍은 요청 간에 유지되는 공간이며, 설치된 소프트웨어가 있습니다. 인터넷에 연결되지 않으며, 복사된 파일 외에는 파일에 접근할 수 없고, 서버나 보관함에도 접근할 수 없습니다. 명령이 종료되면 아무것도 계속 실행되지 않습니다. 워크숍에서 수행된 작업은 워크숍을 벗어날 수 없으므로 먼저 묻지 않습니다.",
       "workshop_run_online": "인터넷에 접속할 수 있는 워크숍에서 명령을 실행하지만, 관리자가 허용한 사이트에만 접속할 수 있습니다. 예를 들어 프로젝트나 파일을 다운로드할 수 있습니다. 워크숍의 내용이 외부로 나갈 수 있으므로 먼저 묻습니다.",
+      "workshop_batch": "각 값 집합(매개변수 스윕, 여러 파일에 대한 동일한 분석, 시뮬레이션 변형)에 대해 한 번씩 명령을 실행하며, 서버 프로세서에서 여러 개를 동시에 처리한 후 결과를 테이블로 표시합니다. 작업실 자체와 마찬가지로 인터넷에 연결되지 않으며, 복사된 파일, 서버 또는 사용자 보관소 외부의 파일에는 접근할 수 없습니다. 시리즈는 최대 5분 후에 중단됩니다. 작업실을 벗어날 수 있는 작업이 없으므로 사전에 묻지 않습니다.",
       "research_mode": "작업 중인 요청에 심층 조사의 한계를 부여하며, 예상보다 클 때 그 이유를 요청 세부 정보에 설명합니다. 사용자가 시작한 요청에만 해당하며, 역할에 심층 조사가 포함되고 인스턴스가 Bragnan이 시작하도록 허용하는 경우에만 가능합니다. 한 번 끄면 Bragnan이 다시 켤 수 없습니다. 다른 작업에는 영향을 미치지 않습니다.",
       "share_progress": "심층 조사 중 지금까지 찾은 내용에 대한 짧은 메모를 앱과 요청이 온 채팅 앱에 보냅니다. 최대 1분에 한 번. 다른 작업에는 영향을 미치지 않습니다."
     }
@@ -8427,6 +8553,107 @@
       "both": "최대 {amount}, {time} 동안",
       "budgetAbout": "이 요청이 사용할 수 있는 금액과 작업 시간입니다. 누르면 변경할 수 있습니다.",
       "budgetRemove": "자체 예산 없이"
+    }
+  },
+  "kits": {
+    "title": "과학 키트",
+    "intro": "작업실용 기성 소프트웨어로, 여기서 한 번 설치하면 모든 사용자가 사용할 수 있습니다. 어시스턴트는 각 사용자별로 설치하지 않고 즉시 사용합니다. 각 키트에는 사용 방법을 설명하는 스킬이 포함되어 있습니다. 선택하기 전까지는 설치되지 않습니다.",
+    "installed": "{count, plural, =0 {아직 설치된 키트가 없습니다.} one {#개의 키트가 설치되었습니다.} other {#개의 키트가 설치되었습니다.}}",
+    "list": "키트",
+    "workshop": {
+      "unconfiguredTitle": "코드 샌드박스가 설정되지 않았습니다.",
+      "unconfigured": "키트는 코드 샌드박스의 일부인 작업실에서 실행됩니다. Bragnan이 설치될 때 샌드박스 옵션과 함께 설정됩니다.",
+      "offTitle": "작업실이 꺼져 있습니다.",
+      "off": "키트는 작업실에 설치됩니다. 먼저 코드 샌드박스 설정에서 작업실을 켜십시오.",
+      "open": "코드 샌드박스 설정 열기",
+      "imageTitle": "작업실이 준비 중입니다.",
+      "image": "작업실 소프트웨어가 이 서버에 다운로드 중입니다. 다운로드가 완료되면 키트를 설치할 수 있습니다."
+    },
+    "machine": {
+      "disk": "키트용 여유 공간",
+      "memory": "작업실 하나의 메모리",
+      "processor": "프로세서",
+      "unknown": "아직 알 수 없습니다"
+    },
+    "fit": {
+      "good": "적합합니다",
+      "tight": "제한적으로 적합합니다",
+      "no": "적합하지 않습니다"
+    },
+    "reasons": {
+      "processor": "이 서버의 프로세서에 해당 키트가 존재하지 않습니다.",
+      "disk": "디스크에 여유 공간이 충분하지 않습니다.",
+      "disk_tight": "디스크 여유 공간이 거의 남지 않습니다.",
+      "memory": "작업실의 메모리가 이 키트에 필요한 메모리보다 적습니다. 대규모 작업이 중단될 수 있습니다."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "이 서버에 코드 샌드박스가 설정되지 않았습니다.",
+        "off": "작업실이 꺼져 있습니다.",
+        "image": "작업실이 아직 준비 중입니다."
+      },
+      "busy": "Bragnan이 이미 이 키트 작업 중입니다.",
+      "reasons": {
+        "processor": "이 서버의 프로세서에 해당 키트가 존재하지 않습니다.",
+        "disk": "디스크에 여유 공간이 충분하지 않습니다."
+      }
+    },
+    "state": {
+      "waiting": "대기 중입니다: 키트는 한 번에 하나씩 설치됩니다.",
+      "installing": "설치 중입니다: 몇 분 정도 소요될 수 있습니다.",
+      "removing": "제거 중입니다…",
+      "ready": "설치되었습니다, 버전 {version}",
+      "readyOld": "설치되었습니다, 버전 {version}; 버전 {latest} 사용 가능합니다",
+      "failed": "설치가 작동하지 않았습니다.",
+      "failedKept": "업데이트가 작동하지 않았습니다: 작업실은 버전 {version}을(를) 유지합니다"
+    },
+    "download": "다운로드하세요",
+    "disk": "디스크에",
+    "memory": "권장 메모리",
+    "licenses": "라이선스:",
+    "skills": "{count, plural, one {# 스킬} other {# 스킬}}",
+    "install": "설치하세요",
+    "update": "{version}(으)로 업데이트하세요",
+    "retry": "다시 시도하세요",
+    "remove": "{name} 제거하세요",
+    "removeConfirm": "{name}을(를) 제거하시겠습니까? 앞으로 열리는 작업실에는 더 이상 포함되지 않으며, 해당 스킬도 제공되지 않습니다. 사용자가 이 키트로 만든 것은 작업실에 그대로 남아 있습니다.",
+    "medical": {
+      "title": "의료 기기가 아닙니다",
+      "text": "Bragnan과 이 키트는 의료 기기가 아닙니다: 질병을 진단, 치료 또는 예방하기 위한 것이 아니며, 그 결과가 의료 전문가의 판단을 대체하지 않습니다. 환자 데이터는 해당 데이터에 적용되는 규칙에 따라 처리됩니다."
+    },
+    "names": {
+      "data": "데이터 및 통계",
+      "maths": "수학",
+      "r": "R",
+      "ml": "머신러닝",
+      "cad": "3D 및 CAD",
+      "cfd": "유체 시뮬레이션",
+      "chemistry": "화학 및 재료",
+      "biology": "생물학",
+      "medicine": "의학 및 연구",
+      "maps": "지도",
+      "finance": "금융",
+      "optimisation": "최적화",
+      "astronomy": "천문학",
+      "signal": "이미지 및 신호",
+      "writing": "작문"
+    },
+    "about": {
+      "data": "테이블, 통계 및 차트: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn, Excel 파일 읽기.",
+      "maths": "기호 및 수치 수학과 그래프: NumPy, SciPy, SymPy, mpmath, NetworkX, GNU Octave.",
+      "r": "R 언어와 tidyverse, data.table, R Markdown, 혼합 모델(lme4) 및 생존 분석.",
+      "ml": "모델 학습 및 평가: scikit-learn, XGBoost, LightGBM, PyTorch (프로세서에서 실행).",
+      "cad": "CadQuery로 STEP 및 STL로 저장된 파라메트릭 부품, Gmsh, trimesh 및 meshio로 메시.",
+      "cfd": "OpenFOAM을 사용한 유동 시뮬레이션, Gmsh로 메시, PyVista로 결과 읽기. x86 프로세서 전용.",
+      "chemistry": "분자 및 재료: RDKit, Open Babel, ASE, pymatgen.",
+      "biology": "서열, 정렬 및 변이: Biopython, scikit-bio, pysam, samtools, bcftools, minimap2.",
+      "medicine": "의료 이미지(DICOM, NIfTI) 및 연구 통계, 생존 분석 포함: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "지도, 레이어 및 좌표: GeoPandas, GDAL, Shapely, Rasterio, pyproj.",
+      "finance": "가격 책정, 위험 및 시계열: QuantLib, arch, statsmodels, pandas. x86 프로세서 전용.",
+      "optimisation": "선형, 정수, 볼록 및 스케줄링 문제: HiGHS, Pyomo, CVXPY, OR-Tools.",
+      "astronomy": "좌표, 카탈로그 및 하늘 위치: Astropy, astroquery, Skyfield.",
+      "signal": "이미지, 사운드 및 신호: scikit-image, OpenCV, PyWavelets, librosa, SciPy, FFmpeg.",
+      "writing": "Tectonic을 사용한 LaTeX 문서 및 기사, Pandoc을 사용한 형식 간 변환."
     }
   }
 }
