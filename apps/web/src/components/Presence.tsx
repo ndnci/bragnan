@@ -511,6 +511,7 @@ export function Presence({ opening }: { opening?: string }) {
       <CardNews cards={news} />
       <Composer
         above={!wide && <RequestPill current={card} />}
+        onTopic={run !== null}
         topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
         canSend={can(role, "ask") && (agent.ready || agent.loading)}
         onUnavailable={can(role, "ask") ? connectModel : undefined}

@@ -34,9 +34,10 @@ step it waits at blinks softly.
 
 The answer comes under the steps, in its card, laid out: headings, lists, tables, boxes that are
 ticked or not, code with a button to copy it, formulas, and pictures of your Files. Once the request
-is over, its steps move to the top of the card, put away. The button at its top right shows them, and
-your choice holds for every answer, on all your devices. The button beside it gives the answer the
-whole window. In a chat app, the same answer arrives with the app's own bold, lists and code. A picture from the web is shown as a link: loading it would tell its owner what you read.
+is over, its steps move to the top of the card, put away. The first button at its top right shows them, and
+your choice holds for every answer, on all your devices. The next one opens everything about the request, and
+the last one gives the answer the whole window. While an answer is written, its last words stay in view, until
+you point at it, select some of it or scroll away. The arrows at its corner go to its start and to its end. In a chat app, the same answer arrives with the app's own bold, lists and code. A picture from the web is shown as a link: loading it would tell its owner what you read.
 ([ADR-0092](../architecture/adr/0092-answer-card.md))
 
 An answer also shows what words say badly: charts, tables to sort, cards, steps, calendars, maps and
@@ -44,7 +45,10 @@ diagrams. It can be used, too: sliders that change its figures as you move them,
 answer it with a press. The phone app shows the same things; chat apps receive charts as pictures
 where they can show them, and choices as buttons or numbered. ([Answers you can see and use](answers.md))
 
-**See everything** opens the details of the request: each action and what it made, the topic and
+You can refresh the page, close the browser and come back: the request goes on by itself, and what is already
+written of the answer is there.
+
+**See everything about this request**, in the bar of the answer, opens its details: each action and what it made, the topic and
 the memories used, the model and the cost.
 ([ADR-0082](../architecture/adr/0082-steps-of-a-request.md))
 
@@ -52,7 +56,8 @@ You can ask for something else without waiting. Each topic has a card beside the
 first: a coloured point says where it is at (at work, waiting for you, blocked, answered and not read
 yet…), and its steps are at the bottom in miniature. The arrow brings the request back under the
 sphere, where you go from one question of the topic to the next. Your next message then goes on with
-that topic; the cross of the label above the message box lets Bragnan choose again. A question on the
+that topic; the cross of the label above the message box lets Bragnan choose again. With a request on screen,
+the arrow of the send button has **Send as a new topic**. A question on the
 same topic joins its card instead of making another one.
 
 A finished card leaves a day after you read its answer, or when you put it away. You choose how

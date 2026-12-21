@@ -159,7 +159,7 @@ one, then:
 - **Use my settings**: back to your profile and its models.
 
 A chip above the message box shows the chosen model; its tooltip says for which messages, and ×
-goes back to your settings. **See everything** says which model you chose, and Activity marks the
+goes back to your settings. **See everything about this request**, in the bar of the answer, says which model you chose, and Activity marks the
 run "chosen by you".
 
 A chosen model answers as it is, even in the local and private profile: no light model first, and
@@ -186,7 +186,7 @@ space is open; the chip says so.
 
 When a request runs code, writes an app or writes an automation's program, Bragnan moves to the
 models of your **performance** profile, if you have some (or your host names one), and stays there
-for the rest of the request. **See everything** says so. A helper the assistant starts for code works on
+for the rest of the request. The details of the request say so. A helper the assistant starts for code works on
 the performance models from the start, while the assistant itself stays where it was.
 
 This never happens for a model you chose, in the local and private profile, or when your profile

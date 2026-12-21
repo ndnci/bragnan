@@ -25,7 +25,7 @@ nothing of the request itself.
   waits at takes the warning colour and breathes (still when motion is reduced). Beside the sphere
   on a wide screen, in the page on a narrow one, where it covers nothing.
 - **The answer is in the page**, without a box.
-- **See everything** opens the details of this one request at `/requests/<id>/details`: the part of
+- **See everything**, in the bar of the answer (ADR-0092), and each step open the details of this one request at `/requests/<id>/details`: the part of
   Activity about a run, with the question, its files, the topic, the memories used, the model and
   the cost, and each action under the map. The timeline lists them already, so there the list goes.
 - **The agent dresses its plan**: `update_plan` takes for each step a short title in the person's

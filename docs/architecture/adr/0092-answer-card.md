@@ -10,13 +10,17 @@ of bars, code had no button to copy it, and Telegram received asterisks. The pho
 text, and nothing else could be done with an answer than read it in a narrow column.
 
 ## Decision
-- **A card.** The answer has the background of the theme's surfaces. At its top, two buttons: its
-  steps, and the whole window, at `/requests/<id>/answer`, with the same steps and the same answer.
+- **A card.** The answer has the background of the theme's surfaces. At its top, three buttons: its
+  steps, all of the request (its details, ADR-0082, which the sphere offered beside its words until
+  2026-12-22, with the mark of a whole window), and the whole window, at `/requests/<id>/answer`, with the same steps and the same answer.
 - **The steps move in once the request is over.** While it works they are above, as ADR-0082 says.
   Then they are at the top of the card, put away until somebody asks for them. The choice holds for
   every answer, past and future, so it belongs to the account and not to a browser:
   `users.preferences`, a small JSON document the server reads into a typed structure and changes
   key by key (`PATCH /api/v1/me`). What is unknown in it is never shown nor sent back.
+- **The end stays in view while it is written**, until the person points at the answer, selects some of
+  it or scrolls away; coming back to the end goes on (2026-12-22). At its corner, a way to its start and to
+  its end, each only when there is more on that side.
 - **One reader for every screen.** `packages/client` turns Markdown into a tree: headings, lists,
   boxes, tables, code, formulas, links, pictures. It knows nothing of a screen. The web app draws the
   tree with React elements, the phone with native views. There is no HTML in between, so nothing an

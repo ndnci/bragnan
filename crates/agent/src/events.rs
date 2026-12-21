@@ -80,20 +80,53 @@ pub async fn touch(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
-/// Publishes an ephemeral delta (streamed text) for live subscribers. Never persisted; payload
-/// must stay under PostgreSQL's 8000-byte NOTIFY limit, so long chunks are split by the caller.
-pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, payload: &Value) -> Result<(), Error> {
-    let body = serde_json::json!({ "run_id": run_id, "data": payload }).to_string();
-    if body.len() > 7900 {
+/// Publishes a piece of the answer being written, for those who follow the run now, and keeps it for
+/// those who come later, until the answer is a message ([`written`]). It says how many characters come
+/// before it (`at`). The payload must stay under PostgreSQL's 8000-byte NOTIFY limit, so long pieces are
+/// split by the caller.
+pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, text: &str) -> Result<(), Error> {
+    if text.len() > 1000 {
         return Err(Error::new(
             bragnan_core::error::ErrorKind::BadRequest,
             "delta too large",
         ));
     }
-    sqlx::query("SELECT pg_notify($1, $2)")
-        .bind(crate::protocol::DELTAS_CHANNEL)
-        .bind(body)
-        .execute(pool)
+    sqlx::query(
+        "WITH piece AS (
+             INSERT INTO run_writing (run_id, at, tenant_id, text)
+             SELECT r.id, coalesce((SELECT w.at + char_length(w.text) FROM run_writing w
+                                     WHERE w.run_id = r.id ORDER BY w.at DESC LIMIT 1), 0), r.tenant_id, $2::text
+               FROM runs r WHERE r.id = $1
+             RETURNING at)
+         SELECT pg_notify($3, json_build_object('run_id', $1::uuid, 'data',
+                                                json_build_object('text', $2::text, 'at', at))::text)
+           FROM piece",
+    )
+    .bind(run_id)
+    .bind(text)
+    .bind(crate::protocol::DELTAS_CHANNEL)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+/// What the run wrote of its answer so far; empty once it is a message.
+pub async fn written(tx: &mut Tx, run_id: Uuid) -> Result<String, Error> {
+    sqlx::query_scalar(
+        "SELECT coalesce(string_agg(text, '' ORDER BY at), '') FROM run_writing WHERE run_id = $1",
+    )
+    .bind(run_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Forgets the pieces: the answer is a message, or the run ended without one.
+pub(crate) async fn forget_written(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
+    sqlx::query("DELETE FROM run_writing WHERE run_id = $1")
+        .bind(run_id)
+        .execute(&mut **tx)
         .await
         .map_err(db_err)?;
     Ok(())

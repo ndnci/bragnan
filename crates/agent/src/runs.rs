@@ -1464,6 +1464,7 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
         crate::learning::settle(&mut tx, id, status).await?;
         stop_helpers(&mut tx, scope, id).await?;
+        events::forget_written(&mut tx, id).await?;
     }
     // Credential handles never outlive their run.
     bragnan_vault::broker::revoke_run(&mut tx, id).await?;
@@ -1538,6 +1539,7 @@ pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) 
         json!({ "message_id": message.id, "role": "agent", "content": content }),
     )
     .await?;
+    events::forget_written(&mut tx, run.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(message)
 }

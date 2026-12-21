@@ -209,7 +209,8 @@ impl EventType {
     }
 }
 
-/// Ephemeral events (not persisted, best effort): `message.delta` carries streamed text.
+/// The answer being written: `message.delta` carries a piece of it, or all of it so far with `whole`.
+/// Kept only until the answer is a message.
 pub const DELTA_EVENT: &str = "message.delta";
 /// NOTIFY channels.
 pub const EVENTS_CHANNEL: &str = "bragnan_run_events";
