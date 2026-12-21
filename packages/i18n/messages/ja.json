@@ -288,6 +288,7 @@
       "domains": "ドメイン",
       "addressDomain": "メールドメイン",
       "apps": "アプリ",
+      "kits": "科学キット",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "接続済みサービス",
@@ -4709,6 +4710,14 @@
         "title": "予約をする",
         "description": "あなたの代わりにオンラインで予約：医者、美容師、整備工場、オフィスなど。"
       },
+      "astro-data": {
+        "title": "天文データを読む",
+        "description": "FITSファイルやカタログを読み込み、Astropyを使って座標や単位を変換します。"
+      },
+      "audio-and-signals": {
+        "title": "音声と信号を分析する",
+        "description": "音声と信号を分析します：スペクトル、フィルター、テンポ、ピッチをSciPy、librosa、FFmpegで処理。"
+      },
       "automation-builder": {
         "title": "自動化を作成",
         "description": "繰り返し行う作業を、自動で実行される自動化に変換します。"
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "データを変換",
         "description": "データを変換またはクリーニングします：CSV、JSON、日付、単位、リストなど。"
+      },
+      "convert-documents": {
+        "title": "文書を変換する",
+        "description": "Markdown、Word、HTML、LaTeX、PDF間で文書を変換し、引用を保持します（Pandoc使用）。"
+      },
+      "coordinates": {
+        "title": "座標を変換する",
+        "description": "座標系間の変換、距離と方位の計算をpyprojで行います。"
+      },
+      "data-analysis": {
+        "title": "データテーブルを分析する",
+        "description": "データテーブルを探索し、図やグラフを用いて質問に答え、その結果の解釈可能性と限界を示します。"
       },
       "day-planner": {
         "title": "一日の計画を立てる",
@@ -4817,6 +4838,10 @@
         "title": "習慣を始めるかやめる",
         "description": "習慣を始めるかやめるための、続けられる小さな計画を立てます。"
       },
+      "image-processing": {
+        "title": "画像を処理する",
+        "description": "scikit-imageとOpenCVを用いて画像の測定、クリーニング、セグメンテーション、比較を行います。"
+      },
       "inbox-triage": {
         "title": "受信箱を整理",
         "description": "最近のメールを、返信が必要なもの、アクションが必要なもの、待てるものに分類します。"
@@ -4829,9 +4854,29 @@
         "title": "仕事に応募する",
         "description": "あなたの履歴書を調整し、1つの求人に対してカバーレターを作成します。"
       },
+      "latex-document": {
+        "title": "LaTeXで文書を作成する",
+        "description": "LaTeXで科学論文やレポートを作成し、TectonicでPDFにコンパイルします。"
+      },
+      "linear-programme": {
+        "title": "計画問題を解く",
+        "description": "計画、割り当て、スケジューリング問題をモデル化し、HiGHS、Pyomo、OR-Toolsで厳密に解きます。"
+      },
+      "map-and-layers": {
+        "title": "地図を作成する",
+        "description": "地理レイヤーを読み込み、結合し、測定し、GeoPandasで地図を描画します。"
+      },
+      "materials-and-atoms": {
+        "title": "材料と原子を研究する",
+        "description": "ASEとpymatgenを用いて結晶、分子、材料を構築・研究します。"
+      },
       "meal-planner": {
         "title": "食事の計画",
         "description": "1週間の食事とそれに伴う買い物リストを計画します。"
+      },
+      "medical-images": {
+        "title": "医用画像を読む",
+        "description": "DICOMおよびNIfTI画像、そのメタデータと測定値を読み取ります（個人識別は行いません）。"
       },
       "meeting-notes": {
         "title": "会議のメモ",
@@ -4845,6 +4890,14 @@
         "title": "記憶を整理",
         "description": "Bragnanが覚えていることをあなたと一緒に見直し、修正します。"
       },
+      "mesh-a-geometry": {
+        "title": "形状をメッシュ化する",
+        "description": "Gmshを用いて形状をシミュレーション用のメッシュに変換し、品質を確認します。"
+      },
+      "molecule-properties": {
+        "title": "分子を研究する",
+        "description": "SMILESやファイルから分子を読み込み、RDKitで特性、類似性、画像を計算します。"
+      },
       "morning-brief": {
         "title": "朝の概要",
         "description": "今日の予定を教えます：アポイントメント、期限のタスク、重要なメール。"
@@ -4853,9 +4906,21 @@
         "title": "引っ越し",
         "description": "引っ越しを計画します：いつ何をするか、誰に伝えるか、何を忘れてはいけないか。"
       },
+      "neural-network": {
+        "title": "ニューラルネットワークを訓練する",
+        "description": "サーバーのプロセッサ上でPyTorchを用いて小規模なニューラルネットワークを訓練し、適切でない場合を判断します。"
+      },
       "newsletter-cleanup": {
         "title": "ニュースレターを整理",
         "description": "受信しているニュースレターを一覧表示し、選択したものの購読を解除します。"
+      },
+      "numerical-model": {
+        "title": "数値モデルを解く",
+        "description": "NumPyとSciPy、またはMATLABスクリプト用のGNU Octaveを用いて方程式を解き、最適化やシミュレーションを行います。"
+      },
+      "openfoam-case": {
+        "title": "流れをシミュレーションする",
+        "description": "OpenFOAMを用いてチュートリアルケースやメッシュから流れシミュレーションを設定、実行、読み取りします。"
       },
       "out-of-office": {
         "title": "不在メッセージ",
@@ -4865,9 +4930,21 @@
         "title": "スーツケースに荷造り",
         "description": "場所、季節、旅行の種類に合ったリストを作成します。"
       },
+      "parameter-sweep": {
+        "title": "パラメータスイープを行う",
+        "description": "同じシミュレーションを複数のパラメータで一度に実行し、結果を1つのテーブルにまとめます。"
+      },
+      "parametric-part": {
+        "title": "3Dパーツを設計する",
+        "description": "CadQueryでパラメトリックな3Dパーツを設計し、印刷や加工用にSTEPおよびSTLファイルをエクスポートします。"
+      },
       "picture-maker": {
         "title": "画像を作成",
         "description": "あなたのイメージに合った画像を作成します。"
+      },
+      "price-instruments": {
+        "title": "金融商品を価格評価する",
+        "description": "QuantLibを用いて債券やオプションの価格を計算し、リスク指標を算出します。"
       },
       "price-watch": {
         "title": "価格を監視",
@@ -4881,13 +4958,29 @@
         "title": "テキストを校正",
         "description": "文体を変えずにテキストを修正し、重要な点を説明します。"
       },
+      "r-analysis": {
+        "title": "Rでデータを分析する",
+        "description": "tidyverseを用いてRでデータを分析し、R Markdownで短いレポートを作成します。"
+      },
+      "r-mixed-models": {
+        "title": "Rで混合モデルを適合します",
+        "description": "lme4を用いて反復測定やグループ化されたデータに対してRで混合モデルを適合し、その効果を説明します。"
+      },
       "read-aloud": {
         "title": "テキストを聞く",
         "description": "テキストを聞けるように準備し、音声ファイルを作成します。"
       },
+      "reads-and-variants": {
+        "title": "リードからバリアントを見つけます",
+        "description": "minimap2、samtools、bcftoolsを用いてシーケンシングリードをリファレンスにマッピングし、バリアントをコールします。"
+      },
       "release-notes": {
         "title": "リリースノート",
         "description": "変更点のリストから、ユーザーが理解できるノートを作成します。"
+      },
+      "sequence-analysis": {
+        "title": "配列を分析します",
+        "description": "Biopythonを用いてDNA、RNA、タンパク質配列の読み取り、翻訳、アライメント、比較を行います。"
       },
       "shopping-list": {
         "title": "買い物リスト",
@@ -4897,6 +4990,10 @@
         "title": "スキルを作成",
         "description": "あなたが得意なことやよく説明することから、新しいスキルを作成します。"
       },
+      "sky-positions": {
+        "title": "天体の位置",
+        "description": "Skyfieldを用いて太陽、月、惑星、衛星の位置、出没時刻を計算します。"
+      },
       "social-post": {
         "title": "ソーシャルネットワークへの投稿",
         "description": "アイデア、リンク、お知らせから投稿を作成します。"
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "スプレッドシートを分析",
         "description": "テーブルを整理し、それを使って質問に答え、結果を表示します。"
+      },
+      "statistical-test": {
+        "title": "統計検定を選択します",
+        "description": "質問に適した統計検定を選択して実行し、結果を平易な言葉で説明します。"
       },
       "study-coach": {
         "title": "レッスンを学ぶ",
@@ -4913,9 +5014,21 @@
         "title": "サブスクリプションを整理",
         "description": "毎月または毎年支払っているものと、停止できるものを見つけます。"
       },
+      "survival-analysis": {
+        "title": "生存分析",
+        "description": "Kaplan-Meier曲線とCoxモデルを用いて研究におけるイベント発生までの時間を分析します（研究目的のみ）。"
+      },
+      "symbolic-maths": {
+        "title": "厳密な数学",
+        "description": "SymPyを用いて厳密に解く、簡約化、微分、積分を行い、数値的に結果を検証します。"
+      },
       "topic-watch": {
         "title": "トピックをフォロー",
         "description": "時間をかけてトピックを追跡し、新しい情報だけをお知らせします。"
+      },
+      "train-a-model": {
+        "title": "モデルを訓練します",
+        "description": "テーブルデータに対して機械学習モデルを訓練・評価し、公平なテストと重要な特徴量を用います。"
       },
       "translate-text": {
         "title": "テキストを翻訳",
@@ -4929,6 +5042,10 @@
         "title": "デバイスを修理",
         "description": "デバイスやプログラムが動作しなくなった原因を、段階的に見つけます。"
       },
+      "volatility-model": {
+        "title": "ボラティリティをモデル化します",
+        "description": "系列のリターンを分析し、archを用いてGARCHモデルを適合させ、バリュー・アット・リスクを推定します。"
+      },
       "web-research": {
         "title": "ウェブで調査",
         "description": "複数の情報源から質問に答え、各事実の出典を示します。"
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "週次レビュー",
         "description": "あなたと一緒に今週を締めくくり、次の週を準備します。約10分で完了します。"
+      },
+      "what-if": {
+        "title": "計画のシナリオを比較します",
+        "description": "コスト、容量、需要が変化したときに最適な計画がどう変わるかを探ります。"
       },
       "workout-plan": {
         "title": "トレーニング計画",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "ロールを変更",
       "admin_role_deleted": "ロールを削除",
       "admin_user_role_changed": "アカウントに別のロールを付与",
-      "admin_autonomy_changed": "Bragnanが確認なしで行う量を変更しました"
+      "admin_autonomy_changed": "Bragnanが確認なしで行う量を変更しました",
+      "admin_kits_install": "サイエンスキットのインストールを依頼しました",
+      "admin_kits_remove": "サイエンスキットをアンインストールしました"
     },
     "areas": {
       "admin": "管理",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "工房を管理",
       "workshop_run": "工房で作業",
       "workshop_run_online": "インターネット接続で工房で作業",
+      "workshop_batch": "工房で一連の処理を実行します",
       "research_mode": "ディープリサーチ",
       "share_progress": "進捗を共有"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "工房にインストールされているものを表示し、アンインストール、保存、または元に戻します。",
       "workshop_run": "工房内で、インストールされたソフトウェアを使用して、オフラインでコマンドを実行します。",
       "workshop_run_online": "工房内で、インターネットにもアクセスできるコマンドを実行します。",
+      "workshop_batch": "工房内で、オフラインで同じコマンドを多数の値に対して一度に実行し、結果をテーブルにまとめます。",
       "research_mode": "リクエストのディープリサーチを理由とともに有効または無効にします。",
       "share_progress": "長時間のリクエストの進行状況を、作業中に知らせます。"
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "工房にインストールされているものとその容量を表示し、ソフトウェアをアンインストールして工房を保存します（最新の3つが保持されます）。確認は求められません。元の状態に戻す場合は事前に確認を求めます。それ以降に行われた作業は失われます。空にする場合は毎回確認を求めます。工房内のすべてが完全に削除され、保存されたコピーも含まれます。",
       "workshop_run": "工房内でコマンドを実行します。工房はリクエスト間で保持されるスペースで、インストールされたソフトウェアがあります。インターネットには接続されておらず、コピーされたファイル以外のファイルにはアクセスできず、サーバーやボールトにもアクセスできません。コマンドが終了すると、何も実行され続けません。工房内で行われることは工房から出ることができないため、事前に確認は求められません。",
       "workshop_run_online": "工房内で、インターネットにもアクセスできるコマンドを実行します。ただし、管理者が許可したサイトのみにアクセスできます。例えば、プロジェクトやファイルをダウンロードするためです。工房内のものが外部に出る可能性があるため、事前に確認を求めます。",
+      "workshop_batch": "値のセットごとに1回コマンドを実行し（パラメータスイープ、多数のファイルに対する同じ分析、シミュレーションのバリエーションなど）、サーバーのプロセッサで複数を同時に処理し、結果をテーブルで表示します。工房自体と同様に、インターネット接続はなく、コピーされたファイル、サーバー、またはボールト以外のファイルにはアクセスできません。一連の処理は最大5分で停止します。工房外に影響を与えることはないため、事前に確認は求めません。",
       "research_mode": "作業中のリクエストに、予想より大きい場合にディープリサーチの制限を与え、その理由をリクエストの詳細に記載します。あなたが開始したリクエストで、ロールにディープリサーチが含まれ、インスタンスがBragnanに開始を許可している場合のみ。一度無効にすると、Bragnanは再度有効にできません。他の操作は行いません。",
       "share_progress": "ディープリサーチ中、アプリ内およびリクエスト元のチャットアプリに、これまでに見つけた内容の短いメモを送信します。最大1分に1回。他の操作は行いません。"
     }
@@ -8427,6 +8553,107 @@
       "both": "最大{amount}、{time}の間",
       "budgetAbout": "このリクエストが使用できる金額と作業時間。押しますと変更できます。",
       "budgetRemove": "独自の予算なし"
+    }
+  },
+  "kits": {
+    "title": "サイエンスキット",
+    "intro": "工房用の既製ソフトウェアで、ここで一度インストールすれば全員が利用できます。アシスタントはすぐに使用でき、個別にインストールする必要はありません。各キットには使用方法を示すスキルが付属しています。選択するまでは何もインストールされません。",
+    "installed": "{count, plural, =0 {まだキットはインストールされていません。} one {# キットがインストールされています。} other {# キットがインストールされています。}}",
+    "list": "キット",
+    "workshop": {
+      "unconfiguredTitle": "コードサンドボックスが設定されていません",
+      "unconfigured": "キットはコードサンドボックスの一部である工房で実行されます。Bragnanのインストーラでサンドボックスオプションを選択してインストールすると設定されます。",
+      "offTitle": "工房がオフになっています",
+      "off": "キットは工房内で動作します。最初にコードサンドボックスの設定で工房をオンにしてください。",
+      "open": "コードサンドボックスの設定を開きます",
+      "imageTitle": "工房の準備中",
+      "image": "そのソフトウェアがこのサーバーにダウンロードされています。準備ができ次第、キットをインストールできます。"
+    },
+    "machine": {
+      "disk": "キット用の空き容量",
+      "memory": "1つの工房のメモリ",
+      "processor": "プロセッサ",
+      "unknown": "未確認です"
+    },
+    "fit": {
+      "good": "よく適合します",
+      "tight": "制限付きで適合します",
+      "no": "適合しません"
+    },
+    "reasons": {
+      "processor": "このサーバーのプロセッサに対応するものがありません。",
+      "disk": "ディスクに十分な空き容量がありません。",
+      "disk_tight": "ディスクの空き容量が少なくなります。",
+      "memory": "工房のメモリがこのキットに必要な容量より少ないため、大規模な作業が停止する可能性があります。"
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "このサーバーにコードサンドボックスが設定されていません。",
+        "off": "工房がオフになっています。",
+        "image": "工房の準備がまだ完了していません。"
+      },
+      "busy": "Bragnanがすでにこのキットを処理中です。",
+      "reasons": {
+        "processor": "このサーバーのプロセッサに対応するものがありません。",
+        "disk": "ディスクに十分な空き容量がありません。"
+      }
+    },
+    "state": {
+      "waiting": "待機中：キットは1つずつインストールされます。",
+      "installing": "インストール中：数分かかる場合があります。",
+      "removing": "アンインストール中…",
+      "ready": "インストール済み、バージョン {version}",
+      "readyOld": "インストール済み、バージョン {version}；バージョン {latest} が利用可能です",
+      "failed": "インストールに失敗しました",
+      "failedKept": "アップデートは機能しませんでした：工房はバージョン{version}を保持します"
+    },
+    "download": "ダウンロード",
+    "disk": "ディスク上",
+    "memory": "推奨メモリ",
+    "licenses": "ライセンス：",
+    "skills": "{count, plural, one {# スキル} other {# スキル}}",
+    "install": "インストール",
+    "update": "{version}にアップデート",
+    "retry": "再試行",
+    "remove": "{name}をアンインストール",
+    "removeConfirm": "{name}をアンインストールしますか？今後開かれる工房には含まれなくなり、そのスキルも提供されなくなります。これを使って作成されたものは工房に残ります。",
+    "medical": {
+      "title": "医療機器ではありません",
+      "text": "Bragnanとこのキットは医療機器ではありません。病気の診断、治療、予防を目的としておらず、その結果は医療専門家の判断に代わるものではありません。患者に関するデータは、それに適用されるルールに従います。"
+    },
+    "names": {
+      "data": "データと統計",
+      "maths": "数学",
+      "r": "R",
+      "ml": "機械学習",
+      "cad": "3DとCAD",
+      "cfd": "流体シミュレーション",
+      "chemistry": "化学と材料",
+      "biology": "生物学",
+      "medicine": "医学と研究",
+      "maps": "地図",
+      "finance": "金融",
+      "optimisation": "最適化",
+      "astronomy": "天文学",
+      "signal": "画像と信号",
+      "writing": "文書作成"
+    },
+    "about": {
+      "data": "テーブル、統計、チャート：pandas、Polars、DuckDB、SciPy、statsmodels、matplotlib、seaborn、Excelファイルの読み取り。",
+      "maths": "記号計算と数値計算、グラフ：NumPy、SciPy、SymPy、mpmath、NetworkX、GNU Octave。",
+      "r": "R言語とtidyverse、data.table、R Markdown、混合モデル（lme4）、生存分析。",
+      "ml": "モデルのトレーニングと評価：scikit-learn、XGBoost、LightGBM、PyTorch（プロセッサ上）。",
+      "cad": "CadQueryによるパラメトリック部品（STEP、STL形式）、Gmsh、trimesh、meshioによるメッシュ。",
+      "cfd": "OpenFOAMによる流れシミュレーション、Gmshによるメッシュ、PyVistaによる結果読み取り。x86プロセッサのみ。",
+      "chemistry": "分子と材料：RDKit、Open Babel、ASE、pymatgen。",
+      "biology": "配列、アラインメント、バリアント：Biopython、scikit-bio、pysam、samtools、bcftools、minimap2。",
+      "medicine": "医用画像（DICOM、NIfTI）と研究の統計、生存分析を含む：pydicom、NiBabel、lifelines、scikit-survival。",
+      "maps": "地図、レイヤー、座標：GeoPandas、GDAL、Shapely、Rasterio、pyproj。",
+      "finance": "価格設定、リスク、時系列：QuantLib、arch、statsmodels、pandas。x86プロセッサのみ。",
+      "optimisation": "線形、整数、凸、スケジューリング問題：HiGHS、Pyomo、CVXPY、OR-Tools。",
+      "astronomy": "座標、カタログ、空の位置：Astropy、astroquery、Skyfield。",
+      "signal": "画像、音声、信号：scikit-image、OpenCV、PyWavelets、librosa、SciPy、FFmpeg。",
+      "writing": "TectonicによるLaTeX文書と記事、Pandocによる形式変換。"
     }
   }
 }

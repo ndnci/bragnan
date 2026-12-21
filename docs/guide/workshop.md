@@ -48,6 +48,22 @@ a letter changed is an old trick.
 
 Python, Node.js, Git and a C compiler are there from the start.
 
+### Science kits
+
+Your administrator can also install [science kits](../operations/kits.md) for everyone: data and
+statistics, mathematics, R, machine learning, 3D and CAD, fluid simulation, chemistry, biology, medicine,
+maps, finance, optimisation, astronomy, image and signal, writing. A kit is in every workshop at once,
+read-only, and comes with skills that tell your assistant how to use it. Software you install yourself
+comes first: a newer pandas in your workshop wins over the kit's.
+
+## Run a series
+
+To try many values of a parameter, or run the same analysis on many files, your assistant runs the
+series at once, several runs side by side on the server's processors, and shows the results in a table:
+"Run the simulation for angles from 0 to 20 degrees, every 2 degrees, and compare the drag." Like the
+rest of the workshop, it has no internet and does not ask first. A series stops after five minutes at
+most; a longer one is split.
+
 ## See what is there
 
 **My Bragnan → Workshop** shows:

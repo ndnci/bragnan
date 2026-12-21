@@ -17,6 +17,7 @@ use uuid::Uuid;
 const OFFLINE: OpenRequest = OpenRequest {
     reach: Reach::Nothing,
     allow: None,
+    kits: Vec::new(),
 };
 
 async fn run(c: &SandboxClient, id: Uuid, command: &str) -> Value {
@@ -89,6 +90,7 @@ async fn a_workshop_keeps_its_home_and_nothing_else() {
     let registries = OpenRequest {
         reach: Reach::Registries,
         allow: None,
+        kits: Vec::new(),
     };
     let ps = json!({ "command": "tool; ps -eo comm | grep -c sleep" });
     let out = c.workshop_call(id, &registries, "run", &ps).await.unwrap();
@@ -231,4 +233,147 @@ fn free_bytes() -> u64 {
         .parse()
         .unwrap();
     free * 1024
+}
+
+/// Puts a kit made by hand in the kits' volume: a program, and a variable its activation sets.
+fn fake_kit(folder: &str) {
+    let script = format!(
+        "set -e; d=/opt/kits/{folder}; mkdir -p $d/env/bin $d/env/share; \
+         printf '#!/bin/sh\\necho kit says $KIT_DATA_HOME\\n' > $d/env/bin/kit-hello; chmod +x $d/env/bin/kit-hello; \
+         printf '{{\"id\":\"t\",\"version\":\"1\",\"activated\":{{\"KIT_DATA_HOME\":\"%s\",\"LD_PRELOAD\":\"%s\",\"OTHER\":\"/etc\"}}}}' \
+           $d/env/share $d/env/x.so > $d/kit.json"
+    );
+    let image = bragnan_sandbox::testing::workshop_image();
+    let status = std::process::Command::new("docker")
+        .args([
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            "--user",
+            "65534:65534",
+            "--memory",
+            "128m",
+        ])
+        .args([
+            "-v",
+            "bragnan-kits:/opt/kits",
+            "--entrypoint",
+            "sh",
+            &image,
+            "-c",
+            &script,
+        ])
+        .status()
+        .expect("docker run");
+    assert!(status.success());
+}
+
+#[tokio::test]
+async fn kits_are_read_only_and_series_run_side_by_side() {
+    let (c, _docker) = controller_with_workshops(256).await;
+    let folder = format!("t{}-1", &Uuid::new_v4().simple().to_string()[..12]);
+    // Listing the kits creates their volume.
+    c.kits().await.unwrap();
+    fake_kit(&folder);
+    let state = c.kits().await.unwrap();
+    let mine = state.folders.iter().find(|f| f.folder == folder).unwrap();
+    assert!(mine.ready && mine.bytes > 0);
+    assert!(state.free_bytes > 0);
+
+    // A workshop opened with it runs its programs, gets its variables (but none that would change
+    // every program, nor any outside its folder), and cannot write there.
+    let id = Uuid::new_v4();
+    let with = OpenRequest {
+        reach: Reach::Nothing,
+        allow: None,
+        kits: vec![folder.clone()],
+    };
+    let command =
+        "kit-hello; echo \"${LD_PRELOAD:-none} ${OTHER:-none}\"; touch /opt/kits/x 2>&1 | grep -c Read-only";
+    let out = c
+        .workshop_call(id, &with, "run", &json!({ "command": command }))
+        .await
+        .unwrap();
+    assert_eq!(
+        out["stdout"],
+        format!("kit says /opt/kits/{folder}/env/share\nnone none\n1\n"),
+        "{out}"
+    );
+    // Without it, the workshop is opened again and the program is not there.
+    let out = run(&c, id, "command -v kit-hello || echo absent").await;
+    assert_eq!(out["stdout"], "absent\n", "{out}");
+    // A name that is not a kit's folder is refused.
+    let bad = OpenRequest {
+        kits: vec!["../etc".into()],
+        ..with.clone()
+    };
+    assert!(
+        c.workshop_call(id, &bad, "run", &json!({ "command": "true" }))
+            .await
+            .is_err()
+    );
+
+    // A series: each value quoted in its place, results gathered, a failure kept with its row.
+    let series = json!({
+        "command": "echo RESULT square=$(( {n} * {n} )); echo {label}; [ {n} != 3 ]",
+        "rows": [
+            { "n": 1, "label": "one; rm -rf ~" },
+            { "n": 2, "label": "$(id)" },
+            { "n": 3, "label": "three" }
+        ]
+    });
+    let out = c.workshop_call(id, &OFFLINE, "batch", &series).await.unwrap();
+    let runs = out["runs"].as_array().unwrap();
+    assert_eq!(runs.len(), 3, "{out}");
+    let squares: Vec<&Value> = runs.iter().map(|r| &r["results"]["square"]).collect();
+    assert_eq!(squares, [&json!("1"), &json!("4"), &json!("9")]);
+    assert!(
+        runs[0]["stdout"].as_str().unwrap().contains("one; rm -rf ~"),
+        "{out}"
+    );
+    assert!(runs[1]["stdout"].as_str().unwrap().contains("$(id)"), "{out}");
+    let codes: Vec<&Value> = runs.iter().map(|r| &r["exit_code"]).collect();
+    assert_eq!(codes, [&json!(0), &json!(0), &json!(1)]);
+    let missing = json!({ "command": "echo {n} {m}", "rows": [{ "n": 1 }] });
+    assert!(c.workshop_call(id, &OFFLINE, "batch", &missing).await.is_err());
+
+    // Deleted, it is no longer listed.
+    c.remove_kit(&folder).await.unwrap();
+    let state = c.kits().await.unwrap();
+    assert!(!state.folders.iter().any(|f| f.folder == folder));
+    c.delete_workshop(id).await.unwrap();
+}
+
+#[tokio::test]
+async fn a_kit_that_cannot_be_downloaded_leaves_nothing_behind() {
+    let (c, _docker) = controller_with_workshops(256).await;
+    let id = format!("n{}", &Uuid::new_v4().simple().to_string()[..12]);
+    let recipe = bragnan_sandbox::kits::Recipe {
+        id: id.clone(),
+        version: "1".into(),
+        channels: vec!["conda-forge".into()],
+        packages: vec!["python=3.13".into()],
+    };
+    // These tests give the registries no way out: the download fails.
+    c.install_kit(&recipe).await.unwrap();
+    let folder = format!("{id}-1");
+    let mut failed = None;
+    for _ in 0..120 {
+        let state = c.kits().await.unwrap();
+        if state.installing.is_none() {
+            assert!(!state.folders.iter().any(|f| f.folder == folder), "{state:?}");
+            failed = state.failed.filter(|f| f.folder == folder);
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+    }
+    let failed = failed.expect("the installation failed and said so");
+    assert!(!failed.message.is_empty());
+    // Not a package name: refused before anything starts.
+    let bad = bragnan_sandbox::kits::Recipe {
+        packages: vec!["-c".into()],
+        ..recipe
+    };
+    assert!(c.install_kit(&bad).await.is_err());
 }

@@ -87,7 +87,14 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
   ],
   vault: ["find_credentials", "create_credential", "confirm_credential", "card_issue"],
   code: ["run_code", "run_code_online", "run_skill_script"],
-  workshop: ["workshop_run", "workshop_run_online", "workshop_install", "workshop_files", "workshop_manage"],
+  workshop: [
+    "workshop_run",
+    "workshop_run_online",
+    "workshop_batch",
+    "workshop_install",
+    "workshop_files",
+    "workshop_manage",
+  ],
   github: [
     "github_repos",
     "github_read",

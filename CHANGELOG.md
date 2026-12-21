@@ -27,6 +27,13 @@ its Conventional Commits.
 - **At a limit, a request you wait for pauses** with everything it found, instead of ending with a summary:
   give it more, change its budget or its time, or ask for what it has. The limits of a request are now
   settings, in Administration → Shared models.
+- **Science kits** for the workshop: data and statistics, mathematics, R, machine learning, 3D and CAD,
+  fluid simulation (OpenFOAM), chemistry, biology, medicine, maps, finance, optimisation, astronomy,
+  image and signal, and writing (LaTeX, Pandoc). An administrator installs one in **Administration →
+  Science kits**, which says how well each fits on the server; everyone's workshop has it at once, with
+  two skills to use it. None is installed by default; the installer asks.
+- **Series of runs**: the assistant runs one computation for many values at once in the workshop, side by
+  side on the server's processors, and shows the results in a table.
 - **It searches the web and scientific papers.** Web search goes through SearXNG, an optional part of
   your server (`./install.sh component add search`), or Brave Search, Tavily, Exa or Kagi with your key,
   chosen in Administration → Connected services. Papers come from arXiv, Europe PMC, Crossref, OpenAlex and

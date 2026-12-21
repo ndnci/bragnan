@@ -65,6 +65,12 @@ How much Bragnan does without asking is in **Administration → Autonomy** ([gui
 a variable. `BRAGNAN_INSTALL_MODE` (`careful`, `free_for_admins` or `free`), which the installer writes, only says
 what the first visit starts from.
 
+## Science kits
+
+Which [science kits](kits.md) the workshop has is in **Administration → Science kits**. `BRAGNAN_INSTALL_KITS`
+(names separated by commas, such as `data,maths`), which the installer writes, is only read when the first
+account is created.
+
 ## What stays on the server
 
 These are needed before Bragnan can read its database, or decide what is trusted to run on the

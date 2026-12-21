@@ -27,6 +27,7 @@ pub mod executor;
 pub mod feature_requests;
 pub mod hub;
 pub mod imports;
+pub mod kits;
 pub mod learning;
 pub mod local_models;
 pub mod mcp_server;

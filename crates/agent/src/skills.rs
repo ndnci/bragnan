@@ -25,7 +25,7 @@ pub const PROMPT_LIMIT: usize = 40;
 /// Bound on the skills only named there: those that came with Bragnan, and what exceeds the first.
 pub const PROMPT_NAMES: usize = 200;
 /// What the front matter says about a skill besides its content, kept as its origin.
-pub const ORIGIN: [&str; 5] = ["author", "category", "url", "license", "version"];
+pub const ORIGIN: [&str; 6] = ["author", "category", "url", "license", "version", "kit"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]

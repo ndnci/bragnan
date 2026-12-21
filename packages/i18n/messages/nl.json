@@ -288,6 +288,7 @@
       "domains": "Domeinen",
       "addressDomain": "E-maildomein",
       "apps": "Apps",
+      "kits": "Wetenschapskits",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Verbonden diensten",
@@ -4709,6 +4710,14 @@
         "title": "Een afspraak boeken",
         "description": "Boekt online voor jou: een dokter, een kapper, een garage, een kantoor."
       },
+      "astro-data": {
+        "title": "Astronomische gegevens lezen",
+        "description": "Leest FITS-bestanden en catalogi, converteert coördinaten en eenheden met Astropy."
+      },
+      "audio-and-signals": {
+        "title": "Geluid en signalen analyseren",
+        "description": "Analyseert geluid en signalen: spectrum, filters, tempo en toonhoogte met SciPy, librosa en FFmpeg."
+      },
       "automation-builder": {
         "title": "Een automatisering maken",
         "description": "Zet iets dat je steeds opnieuw doet om in een automatisering die vanzelf loopt."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Gegevens converteren",
         "description": "Converteert of schoont gegevens op: CSV, JSON, datums, eenheden, lijsten."
+      },
+      "convert-documents": {
+        "title": "Documenten converteren",
+        "description": "Converteert documenten tussen Markdown, Word, HTML, LaTeX en PDF met Pandoc, met behoud van citaties."
+      },
+      "coordinates": {
+        "title": "Coördinaten converteren",
+        "description": "Converteert coördinaten tussen systemen en berekent afstanden en richtingen met pyproj."
+      },
+      "data-analysis": {
+        "title": "Een gegevenstabel analyseren",
+        "description": "Onderzoekt een gegevenstabel en beantwoordt een vraag met cijfers, een grafiek en wat ze wel en niet kunnen zeggen."
       },
       "day-planner": {
         "title": "Mijn dag plannen",
@@ -4817,6 +4838,10 @@
         "title": "Gewoonte starten of stoppen",
         "description": "Maakt een plan dat klein genoeg is om vol te houden, om een gewoonte te starten of te stoppen."
       },
+      "image-processing": {
+        "title": "Afbeeldingen verwerken",
+        "description": "Meet, reinigt, segmenteert of vergelijkt afbeeldingen met scikit-image en OpenCV."
+      },
       "inbox-triage": {
         "title": "Postvak sorteren",
         "description": "Sorteert recente e-mail in wat een antwoord nodig heeft, wat een actie nodig heeft en wat kan wachten."
@@ -4829,9 +4854,29 @@
         "title": "Solliciteren",
         "description": "Past je CV aan en schrijft een sollicitatiebrief voor één vacature."
       },
+      "latex-document": {
+        "title": "Een document schrijven in LaTeX",
+        "description": "Schrijft een wetenschappelijk artikel of rapport in LaTeX en compileert het naar PDF met Tectonic."
+      },
+      "linear-programme": {
+        "title": "Een planningsprobleem oplossen",
+        "description": "Modelleert een plannings-, allocatie- of schedulingprobleem en lost het exact op met HiGHS, Pyomo of OR-Tools."
+      },
+      "map-and-layers": {
+        "title": "Een kaart maken",
+        "description": "Leest geografische lagen, voegt ze samen, meet en tekent een kaart met GeoPandas."
+      },
+      "materials-and-atoms": {
+        "title": "Materialen en atomen bestuderen",
+        "description": "Bouwt en bestudeert kristallen, moleculen en materialen met ASE en pymatgen."
+      },
       "meal-planner": {
         "title": "Maaltijden plannen",
         "description": "Plant de maaltijden van je week en de bijbehorende boodschappenlijst."
+      },
+      "medical-images": {
+        "title": "Medische beelden lezen",
+        "description": "Leest DICOM- en NIfTI-beelden, hun metadata en metingen, zonder iemand te identificeren."
       },
       "meeting-notes": {
         "title": "Vergadernotities",
@@ -4845,6 +4890,14 @@
         "title": "Geheugen opruimen",
         "description": "Doorloopt wat Bragnan zich herinnert met jou en corrigeert het."
       },
+      "mesh-a-geometry": {
+        "title": "Een geometrie in mazen verdelen",
+        "description": "Zet een geometrie om in een maasnet met Gmsh voor simulatie en controleert de kwaliteit."
+      },
+      "molecule-properties": {
+        "title": "Moleculen bestuderen",
+        "description": "Leest moleculen uit SMILES of bestanden en berekent hun eigenschappen, gelijkenis en afbeeldingen met RDKit."
+      },
       "morning-brief": {
         "title": "Mijn ochtendoverzicht",
         "description": "Vertelt je hoe je dag eruitziet: afspraken, taken die moeten worden uitgevoerd en belangrijke e-mail."
@@ -4853,9 +4906,21 @@
         "title": "Verhuizen",
         "description": "Plant je verhuizing: wat te doen wanneer, wie te informeren, wat niet te vergeten."
       },
+      "neural-network": {
+        "title": "Een neuraal netwerk trainen",
+        "description": "Traint een klein neuraal netwerk met PyTorch op de processoren van de server en weet wanneer het niet moet."
+      },
       "newsletter-cleanup": {
         "title": "Nieuwsbrieven opruimen",
         "description": "Lijst de nieuwsbrieven op die je ontvangt en schrijft je uit voor de nieuwsbrieven die je kiest."
+      },
+      "numerical-model": {
+        "title": "Een numeriek model oplossen",
+        "description": "Lost vergelijkingen op, optimaliseert of simuleert met NumPy en SciPy, of GNU Octave voor MATLAB-scripts."
+      },
+      "openfoam-case": {
+        "title": "Een stroming simuleren",
+        "description": "Stelt een stromingssimulatie op, voert deze uit en leest de resultaten met OpenFOAM, vanuit een tutorialcase of een maasnet."
       },
       "out-of-office": {
         "title": "Afwezigheidsbericht",
@@ -4865,9 +4930,21 @@
         "title": "Koffer inpakken",
         "description": "Maakt een lijst die past bij de plaats, het seizoen en het soort reis."
       },
+      "parameter-sweep": {
+        "title": "Parameters doorlopen",
+        "description": "Voert dezelfde simulatie uit voor een reeks parameters tegelijk en verzamelt de resultaten in één tabel."
+      },
+      "parametric-part": {
+        "title": "Een 3D-onderdeel ontwerpen",
+        "description": "Ontwerpt een parametrisch 3D-onderdeel met CadQuery en exporteert STEP- en STL-bestanden om te printen of te bewerken."
+      },
       "picture-maker": {
         "title": "Afbeelding maken",
         "description": "Maakt een afbeelding die overeenkomt met wat je in gedachten hebt."
+      },
+      "price-instruments": {
+        "title": "Financiële instrumenten prijzen",
+        "description": "Prijs obligaties en opties en berekent hun risicomaatstaven met QuantLib."
       },
       "price-watch": {
         "title": "Prijs volgen",
@@ -4881,13 +4958,29 @@
         "title": "Tekst proeflezen",
         "description": "Corrigeert een tekst zonder de stem te veranderen en legt uit wat belangrijk is."
       },
+      "r-analysis": {
+        "title": "Gegevens analyseren in R",
+        "description": "Analyseert gegevens in R met de tidyverse en schrijft een kort rapport met R Markdown."
+      },
+      "r-mixed-models": {
+        "title": "Een mixed model fitten in R",
+        "description": "Fitteert een mixed model in R met lme4 voor herhaalde of gegroepeerde metingen en verklaart de effecten."
+      },
       "read-aloud": {
         "title": "Naar een tekst luisteren",
         "description": "Bereidt een tekst voor om naar te luisteren en maakt het audiobestand."
       },
+      "reads-and-variants": {
+        "title": "Varianten vinden in reads",
+        "description": "Mapt sequencing reads tegen een referentie en roept varianten aan met minimap2, samtools en bcftools."
+      },
       "release-notes": {
         "title": "Release-opmerkingen",
         "description": "Schrijft notities die gebruikers begrijpen, op basis van een lijst met wijzigingen."
+      },
+      "sequence-analysis": {
+        "title": "Sequences analyseren",
+        "description": "Leest, vertaalt, aligneert en vergelijkt DNA-, RNA- of eiwitsequenties met Biopython."
       },
       "shopping-list": {
         "title": "Boodschappenlijst",
@@ -4897,6 +4990,10 @@
         "title": "Een vaardigheid schrijven",
         "description": "Schrijft een nieuwe vaardigheid op basis van iets wat je goed kunt of vaak uitlegt."
       },
+      "sky-positions": {
+        "title": "Posities aan de hemel",
+        "description": "Berekent waar de zon, maan, planeten en satellieten zijn, hun op- en ondergangstijden, met Skyfield."
+      },
       "social-post": {
         "title": "Bericht voor een sociaal netwerk",
         "description": "Schrijft een bericht op basis van een idee, een link of een aankondiging."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Een spreadsheet analyseren",
         "description": "Maakt een tabel schoon, beantwoordt je vraag ermee en toont het resultaat."
+      },
+      "statistical-test": {
+        "title": "Een statistische test kiezen",
+        "description": "Kiest en voert de juiste statistische test uit voor een vraag, en legt het resultaat in eenvoudige woorden uit."
       },
       "study-coach": {
         "title": "Een les leren",
@@ -4913,9 +5014,21 @@
         "title": "Abonnementen uitzoeken",
         "description": "Ontdekt wat je elke maand of elk jaar betaalt en wat je kunt opzeggen."
       },
+      "survival-analysis": {
+        "title": "Overlevingsanalyse",
+        "description": "Analyseert de tijd tot een gebeurtenis in een onderzoek met Kaplan-Meier-curven en Cox-modellen, alleen voor onderzoek."
+      },
+      "symbolic-maths": {
+        "title": "Exacte wiskunde",
+        "description": "Lost op, vereenvoudigt, differentieert of integreert exact met SymPy, en controleert het antwoord numeriek."
+      },
       "topic-watch": {
         "title": "Een onderwerp volgen",
         "description": "Volgt een onderwerp in de tijd en vertelt je alleen wat er nieuw is."
+      },
+      "train-a-model": {
+        "title": "Train een model",
+        "description": "Traint en evalueert een machine-learningmodel op een tabel, met een eerlijke test en de kenmerken die ertoe doen."
       },
       "translate-text": {
         "title": "Een tekst vertalen",
@@ -4929,6 +5042,10 @@
         "title": "Een apparaat repareren",
         "description": "Ontdekt waarom een apparaat of programma niet meer werkt, stap voor stap."
       },
+      "volatility-model": {
+        "title": "Modelleer volatiliteit",
+        "description": "Bestudeert de rendementen van een reeks, past een GARCH-model aan met arch en schat de value at risk."
+      },
       "web-research": {
         "title": "Onderzoek op het web",
         "description": "Beantwoordt een vraag uit meerdere bronnen en toont waar elk feit vandaan komt."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Mijn wekelijkse evaluatie",
         "description": "Sluit je week met je af en bereidt de volgende voor, in ongeveer tien minuten."
+      },
+      "what-if": {
+        "title": "Vergelijk scenario's van een plan",
+        "description": "Onderzoekt hoe het beste plan verandert wanneer kosten, capaciteiten of vraag veranderen."
       },
       "workout-plan": {
         "title": "Trainingsplan",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Rol gewijzigd",
       "admin_role_deleted": "Rol verwijderd",
       "admin_user_role_changed": "Account een andere rol gegeven",
-      "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd"
+      "admin_autonomy_changed": "Hoeveel Bragnan zonder te vragen doet, is gewijzigd",
+      "admin_kits_install": "Vroeg om een wetenschapskit te installeren",
+      "admin_kits_remove": "De-installeerde een wetenschapskit"
     },
     "areas": {
       "admin": "administratie",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "De workshop beheren",
       "workshop_run": "Werken in de workshop",
       "workshop_run_online": "Werken in de workshop met internettoegang",
+      "workshop_batch": "Voer een reeks uit in de werkplaats",
       "research_mode": "Diepgaand onderzoek",
       "share_progress": "Voortgang delen"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd, verwijdert, slaat het op of zet het terug.",
       "workshop_run": "Voert opdrachten uit in je workshop, met de daar geïnstalleerde software, offline.",
       "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken.",
+      "workshop_batch": "Voert hetzelfde commando uit voor meerdere waarden tegelijk in je werkplaats, offline, en verzamelt de resultaten in een tabel.",
       "research_mode": "Schakelt diepgaand onderzoek in of uit voor het verzoek, met de reden.",
       "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
       "workshop_run": "Voert opdrachten uit in je workshop: een ruimte die blijft bestaan van de ene aanvraag naar de volgende, met de daar geïnstalleerde software. Het heeft geen internet, geen toegang tot je bestanden behalve de gekopieerde, en geen toegang tot de server of je kluis. Er blijft niets draaien zodra een opdracht eindigt. Het vraagt niet eerst, omdat niets wat het doet de workshop kan verlaten.",
       "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken, maar alleen de sites die de beheerder toestaat: om bijvoorbeeld een project of bestand te downloaden. Het vraagt je eerst, omdat wat er in de workshop staat het dan kan verlaten.",
+      "workshop_batch": "Voert één commando één keer uit voor elke set waarden (een parameter sweep, dezelfde analyse op meerdere bestanden, varianten van een simulatie), meerdere tegelijk op de processors van de server, en toont vervolgens de resultaten in een tabel. Net als de werkplaats zelf heeft het geen internet en geen toegang tot je bestanden, behalve de bestanden die zijn gekopieerd naar de server of je kluis. Een reeks stopt na maximaal vijf minuten. Het vraagt je niet eerst, omdat niets wat het doet de werkplaats kan verlaten.",
       "research_mode": "Geeft het werkende verzoek de limieten van diepgaand onderzoek, wanneer het groter blijkt dan het leek, en zegt waarom: de reden staat in de details van het verzoek. Alleen voor een verzoek dat jij startte, als jouw rol diepgaand onderzoek omvat en de instantie Bragnan toestaat het te starten. Zodra je het uitschakelt, kan Bragnan het niet opnieuw inschakelen. Het heeft geen invloed op iets anders.",
       "share_progress": "Tijdens diepgaand onderzoek stuurt het je een korte notitie van wat het tot nu toe vond: in de app en in de chat-app waar het verzoek vandaan kwam. Maximaal één per minuut. Het heeft geen invloed op iets anders."
     }
@@ -8427,6 +8553,107 @@
       "both": "Tot {amount}, voor {time}",
       "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
       "budgetRemove": "Zonder eigen budget"
+    }
+  },
+  "kits": {
+    "title": "Wetenschapskits",
+    "intro": "Kant-en-klare software voor de werkplaats, eenmalig geïnstalleerd voor iedereen hier: de assistent gebruikt het meteen in plaats van het voor elke persoon te installeren. Elke kit wordt geleverd met vaardigheden die uitleggen hoe het te gebruiken. Er is er geen geïnstalleerd totdat je kiest.",
+    "installed": "{count, plural, =0 {Nog geen kit geïnstalleerd.} one {# kit geïnstalleerd.} other {# kits geïnstalleerd.}}",
+    "list": "Kits",
+    "workshop": {
+      "unconfiguredTitle": "De code sandbox is niet ingesteld",
+      "unconfigured": "Kits worden uitgevoerd in de werkplaats, die deel uitmaakt van de code sandbox. Het wordt ingesteld wanneer Bragnan wordt geïnstalleerd, met de sandbox-optie van de installatie.",
+      "offTitle": "De werkplaats is uitgeschakeld",
+      "off": "Kits gaan in de werkplaats: schakel het eerst in in de code sandbox-instellingen.",
+      "open": "Open de code sandbox-instellingen",
+      "imageTitle": "De werkplaats wordt voorbereid",
+      "image": "De software wordt naar deze server gedownload. Kits kunnen worden geïnstalleerd zodra het hier is."
+    },
+    "machine": {
+      "disk": "Vrije ruimte voor kits",
+      "memory": "Geheugen van één werkplaats",
+      "processor": "Processor",
+      "unknown": "Nog niet bekend"
+    },
+    "fit": {
+      "good": "Past goed",
+      "tight": "Past, met beperkingen",
+      "no": "Past niet"
+    },
+    "reasons": {
+      "processor": "Het bestaat niet voor de processor van deze server.",
+      "disk": "Er is niet genoeg vrije ruimte op de schijf ervoor.",
+      "disk_tight": "Het zou weinig vrije ruimte op de schijf overlaten.",
+      "memory": "Een werkplaats heeft minder geheugen dan deze kit zou moeten hebben: groot werk kan stoppen."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "De code sandbox is niet ingesteld op deze server.",
+        "off": "De werkplaats is uitgeschakeld.",
+        "image": "De werkplaats wordt nog voorbereid."
+      },
+      "busy": "Bragnan werkt al aan deze kit.",
+      "reasons": {
+        "processor": "Het bestaat niet voor de processor van deze server.",
+        "disk": "Er is niet genoeg vrije ruimte op de schijf ervoor."
+      }
+    },
+    "state": {
+      "waiting": "Wachten: kits worden één voor één geïnstalleerd.",
+      "installing": "Installeren: dit kan enkele minuten duren.",
+      "removing": "De-installeren…",
+      "ready": "Geïnstalleerd, versie {version}",
+      "readyOld": "Geïnstalleerd, versie {version}; versie {latest} is beschikbaar",
+      "failed": "De installatie is niet gelukt",
+      "failedKept": "De update is niet gelukt: werkplaatsen houden versie {version}"
+    },
+    "download": "Downloaden",
+    "disk": "Op de schijf",
+    "memory": "Aanbevolen geheugen",
+    "licenses": "Licenties:",
+    "skills": "{count, plural, one {# vaardigheid} other {# vaardigheden}}",
+    "install": "Installeren",
+    "update": "Bijwerken naar {version}",
+    "retry": "Opnieuw proberen",
+    "remove": "{name} verwijderen",
+    "removeConfirm": "{name} verwijderen? Workshops die vanaf nu worden geopend, hebben het niet meer en de vaardigheden worden niet meer aangeboden. Wat mensen ermee hebben gemaakt, blijft in hun workshops.",
+    "medical": {
+      "title": "Geen medisch hulpmiddel",
+      "text": "Bragnan en deze kit zijn geen medische hulpmiddelen: ze zijn niet bedoeld om een ziekte te diagnosticeren, behandelen of voorkomen, en de resultaten vervangen niet het oordeel van een zorgprofessional. Gegevens over patiënten blijven onder de regels die daarop van toepassing zijn."
+    },
+    "names": {
+      "data": "Gegevens en statistiek",
+      "maths": "Wiskunde",
+      "r": "R",
+      "ml": "Machine learning",
+      "cad": "3D en CAD",
+      "cfd": "Vloeistofsimulatie",
+      "chemistry": "Chemie en materialen",
+      "biology": "Biologie",
+      "medicine": "Geneeskunde en studies",
+      "maps": "Kaarten",
+      "finance": "Financiën",
+      "optimisation": "Optimalisatie",
+      "astronomy": "Astronomie",
+      "signal": "Beeld en signaal",
+      "writing": "Schrijven"
+    },
+    "about": {
+      "data": "Tabellen, statistiek en grafieken: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn en het lezen van Excel-bestanden.",
+      "maths": "Symbolische en numerieke wiskunde en grafieken: NumPy, SciPy, SymPy, mpmath, NetworkX en GNU Octave.",
+      "r": "De R-taal met tidyverse, data.table, R Markdown, mixed models (lme4) en survivalanalyse.",
+      "ml": "Modellen trainen en evalueren: scikit-learn, XGBoost, LightGBM en PyTorch, op de processor.",
+      "cad": "Parametrische onderdelen opgeslagen als STEP en STL met CadQuery, en meshes met Gmsh, trimesh en meshio.",
+      "cfd": "Stromingssimulatie met OpenFOAM, meshes met Gmsh, resultaten lezen met PyVista. Alleen voor x86-processors.",
+      "chemistry": "Moleculen en materialen: RDKit, Open Babel, ASE en pymatgen.",
+      "biology": "Sequences, alignments en varianten: Biopython, scikit-bio, pysam, samtools, bcftools en minimap2.",
+      "medicine": "Medische beelden (DICOM, NIfTI) en de statistiek van studies, inclusief survivalanalyse: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Kaarten, lagen en coördinaten: GeoPandas, GDAL, Shapely, Rasterio en pyproj.",
+      "finance": "Prijzen, risico en tijdreeksen: QuantLib, arch, statsmodels en pandas. Alleen voor x86-processors.",
+      "optimisation": "Lineaire, geheeltallige, convexe en planningsproblemen: HiGHS, Pyomo, CVXPY en OR-Tools.",
+      "astronomy": "Coördinaten, catalogi en posities aan de hemel: Astropy, astroquery en Skyfield.",
+      "signal": "Beelden, geluid en signalen: scikit-image, OpenCV, PyWavelets, librosa, SciPy en FFmpeg.",
+      "writing": "Documenten en artikelen in LaTeX met Tectonic, en conversies tussen formaten met Pandoc."
     }
   }
 }

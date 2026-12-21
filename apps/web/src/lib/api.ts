@@ -4322,6 +4322,41 @@ export function useWorkOnWorkshop() {
   });
 }
 
+// Science kits (ADR-0100)
+
+export type ScienceKits = Schemas["ScienceKits"];
+export type ScienceKit = Schemas["ScienceKit"];
+
+const kitsKey = ["admin", "kits"] as const;
+
+/** Read again while the worker installs or removes one. */
+export function useScienceKits() {
+  return useQuery({
+    queryKey: kitsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/kits")),
+    refetchInterval: (q) =>
+      q.state.data?.kits.some((k) => k.state && ["waiting", "installing", "removing"].includes(k.state))
+        ? 3000
+        : false,
+  });
+}
+
+export function useInstallScienceKit() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/admin/kits/{id}", { params: { path: { id } } })),
+    onSuccess: (data) => qc.setQueryData(kitsKey, data),
+  });
+}
+
+export function useRemoveScienceKit() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/admin/kits/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: kitsKey }),
+  });
+}
+
 // MCP servers (C-003)
 
 export type McpServers = Schemas["McpServers"];

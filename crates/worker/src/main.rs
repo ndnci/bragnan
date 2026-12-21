@@ -91,6 +91,12 @@ async fn serve() -> anyhow::Result<()> {
         bragnan_agent::local_models::LocalModels::from_config(&cfg, envelope.clone()),
         shutdown.clone(),
     ));
+    // The science kits administrators installed (ADR-0100).
+    let kits = tokio::spawn(bragnan_agent::kits::follow(
+        db.clone(),
+        bragnan_sandbox::client::SandboxClient::from_config(&cfg),
+        shutdown.clone(),
+    ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
     let signal = {
         let shutdown = shutdown.clone();
@@ -147,6 +153,7 @@ async fn serve() -> anyhow::Result<()> {
     let _ = questions.await;
     let _ = watching.await;
     let _ = local_models.await;
+    let _ = kits.await;
     signal.abort();
     Ok(())
 }

@@ -56,6 +56,7 @@ import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
 import { WorkshopSettings } from "./WorkshopSettings";
+import { KitsSettings } from "./KitsSettings";
 import { AutonomySettings } from "./AutonomySettings";
 import {
   ChatAppsSettings,
@@ -111,6 +112,7 @@ export const sections: Record<string, React.ComponentType> = {
   voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   apps: AppsSettings,
+  kits: KitsSettings,
   services: ServicesSettings,
   chatApps: ChatAppsSettings,
   githubApp: GithubAppSettings,

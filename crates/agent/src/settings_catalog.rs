@@ -136,6 +136,7 @@ pub const CATALOG: &[Setting] = &[
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
     setting("accounts", "members", "settings.tabs.members", "Administrators: the accounts of this instance; deactivate or reactivate one.", SCREEN),
     setting("autonomy", "autonomy", "settings.tabs.autonomy", "Administrators: how much Bragnan does without asking, for whom, and what always asks.", SCREEN),
+    setting("science_kits", "kits", "settings.tabs.kits", "Administrators: science kits for everyone's workshop (data, R, CAD, OpenFOAM, chemistry, biology, maps, LaTeX…): install, update, uninstall, and how well each fits on this server.", SCREEN),
     setting("audit_log", "audit", "settings.tabs.audit", "Administrators: the audit log, who did what and when.", SCREEN),
 ];
 
@@ -152,7 +153,7 @@ pub fn needs(section: &str) -> Option<Capability> {
         "audit" => Capability::Audit,
         "providers" | "localModels" | "voices" | "memory" => Capability::Models,
         "limits" => Capability::Limits,
-        "instance" | "autonomy" => Capability::Features,
+        "instance" | "autonomy" | "kits" => Capability::Features,
         "apps" => Capability::Apps,
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections

@@ -288,6 +288,7 @@
       "domains": "Domenlər",
       "addressDomain": "E-poçt domeni",
       "apps": "Tətbiqlər",
+      "kits": "Elmi dəstlər",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Qoşulmuş xidmətlər",
@@ -4709,6 +4710,14 @@
         "title": "Görüş təyin et",
         "description": "Sizin üçün onlayn görüş təyin edir: həkim, bərbər, qaraj, ofis."
       },
+      "astro-data": {
+        "title": "Astronomiya məlumatlarını oxuyun",
+        "description": "FITS fayllarını və kataloqlarını oxuyur, koordinatları və vahidləri Astropy ilə çevirir."
+      },
+      "audio-and-signals": {
+        "title": "Səs və siqnalları təhlil edin",
+        "description": "Səs və siqnalları təhlil edir: spektr, filtrlər, temp və ton SciPy, librosa və FFmpeg ilə."
+      },
       "automation-builder": {
         "title": "Avtomatlaşdırma yaradın",
         "description": "Təkrar-təkrar etdiyiniz bir şeyi öz-özünə işləyən avtomatlaşdırmaya çevirir."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Məlumatları çevir",
         "description": "Məlumatları çevirir və ya təmizləyir: CSV, JSON, tarixlər, vahidlər, siyahılar."
+      },
+      "convert-documents": {
+        "title": "Sənədləri çevirin",
+        "description": "Sənədləri Markdown, Word, HTML, LaTeX və PDF arasında Pandoc ilə çevirir, sitatları qoruyaraq."
+      },
+      "coordinates": {
+        "title": "Koordinatları çevirin",
+        "description": "Koordinatları sistemlər arasında çevirir və məsafələri və istiqamətləri pyproj ilə hesablayır."
+      },
+      "data-analysis": {
+        "title": "Məlumat cədvəlini təhlil edin",
+        "description": "Məlumat cədvəlini araşdırır və rəqəmlər, qrafik və onların nə deyə biləcəyi və deyə bilməyəcəyi ilə bir suala cavab verir."
       },
       "day-planner": {
         "title": "Günümü planla",
@@ -4817,6 +4838,10 @@
         "title": "Vərdişə başla və ya dayandır",
         "description": "Bir vərdişə başlamaq və ya onu dayandırmaq üçün kifayət qədər kiçik bir plan hazırlayır."
       },
+      "image-processing": {
+        "title": "Şəkilləri emal edin",
+        "description": "Şəkilləri scikit-image və OpenCV ilə ölçür, təmizləyir, seqmentləşdirir və ya müqayisə edir."
+      },
       "inbox-triage": {
         "title": "Gələn qutusunu çeşidlə",
         "description": "Son e-poçtları cavab tələb edən, hərəkət tələb edən və gözləyə bilənlərə ayırır."
@@ -4829,9 +4854,29 @@
         "title": "İşə müraciət et",
         "description": "CV-nizi uyğunlaşdırır və bir iş təklifi üçün motivasiya məktubu yazır."
       },
+      "latex-document": {
+        "title": "LaTeX-də sənəd yazın",
+        "description": "LaTeX-də elmi məqalə və ya hesabat yazır və Tectonic ilə PDF-ə çevirir."
+      },
+      "linear-programme": {
+        "title": "Planlaşdırma problemini həll edin",
+        "description": "Planlaşdırma, bölgü və ya cədvəl problemini modelləşdirir və HiGHS, Pyomo və ya OR-Tools ilə dəqiq həll edir."
+      },
+      "map-and-layers": {
+        "title": "Xəritə hazırlayın",
+        "description": "Coğrafi təbəqələri oxuyur, birləşdirir, ölçür və GeoPandas ilə xəritə çəkir."
+      },
+      "materials-and-atoms": {
+        "title": "Materialları və atomları öyrənin",
+        "description": "Kristallar, molekullar və materialları ASE və pymatgen ilə qurur və öyrənir."
+      },
       "meal-planner": {
         "title": "Yeməkləri planla",
         "description": "Həftənizin yeməklərini və onlarla birlikdə alış-veriş siyahısını planlaşdırır."
+      },
+      "medical-images": {
+        "title": "Tibbi şəkilləri oxuyun",
+        "description": "DICOM və NIfTI şəkillərini, onların metadata və ölçülərini oxuyur, heç kimi müəyyən etmədən."
       },
       "meeting-notes": {
         "title": "Görüş qeydləri",
@@ -4845,6 +4890,14 @@
         "title": "Yaddaşı təmizlə",
         "description": "Bragnan'ın sizinlə xatırladıqlarını nəzərdən keçirir və düzəldir."
       },
+      "mesh-a-geometry": {
+        "title": "Həndəsəni mesh edin",
+        "description": "Həndəsəni simulyasiya üçün Gmsh ilə mesh-ə çevirir və keyfiyyətini yoxlayır."
+      },
+      "molecule-properties": {
+        "title": "Molekulları öyrənin",
+        "description": "Molekulları SMILES və ya fayllardan oxuyur və xassələrini, oxşarlığını və şəkillərini RDKit ilə hesablayır."
+      },
       "morning-brief": {
         "title": "Səhər brifinqim",
         "description": "Gününüzün necə göründüyünü söyləyir: görüşlər, vaxtı çatan tapşırıqlar və vacib poçt."
@@ -4853,9 +4906,21 @@
         "title": "Evə köç",
         "description": "Köçünüzü planlaşdırır: nə vaxt nə etməli, kimə xəbər verməli, nəyi unutmamalı."
       },
+      "neural-network": {
+        "title": "Neyron şəbəkəni təlim edin",
+        "description": "Serverin prosessorlarında PyTorch ilə kiçik bir neyron şəbəkəni təlim edir və nə vaxt etməməli olduğunu bilir."
+      },
       "newsletter-cleanup": {
         "title": "Bülletenləri təmizlə",
         "description": "Aldığınız bülletenləri siyahıya alır və seçdiklərinizdən abunəliyi ləğv edir."
+      },
+      "numerical-model": {
+        "title": "Rəqəmsal modeli həll edin",
+        "description": "Tənlikləri həll edir, optimallaşdırır və ya NumPy və SciPy ilə simulyasiya edir, MATLAB skriptləri üçün GNU Octave ilə."
+      },
+      "openfoam-case": {
+        "title": "Axını simulyasiya edin",
+        "description": "OpenFOAM ilə axın simulyasiyasını qurur, işə salır və oxuyur, dərslik nümunəsindən və ya mesh-dən."
       },
       "out-of-office": {
         "title": "Yoxluq mesajı",
@@ -4865,9 +4930,21 @@
         "title": "Çamadan yığ",
         "description": "Yerə, mövsümə və səyahət növünə uyğun siyahı hazırlayır."
       },
+      "parameter-sweep": {
+        "title": "Parametrləri süpürün",
+        "description": "Eyni simulyasiyanı bir sıra parametrlər üçün eyni anda işə salır və nəticələri bir cədvəldə toplayır."
+      },
+      "parametric-part": {
+        "title": "3D hissəni dizayn edin",
+        "description": "CadQuery ilə parametrik 3D hissəni dizayn edir və çap və ya emal üçün STEP və STL fayllarını ixrac edir."
+      },
       "picture-maker": {
         "title": "Şəkil yarat",
         "description": "Ağlınızdakına uyğun bir şəkil yaradır."
+      },
+      "price-instruments": {
+        "title": "Maliyyə alətlərini qiymətləndirin",
+        "description": "İstiqrazları və opsionları qiymətləndirir və risk ölçülərini QuantLib ilə hesablayır."
       },
       "price-watch": {
         "title": "Qiyməti izlə",
@@ -4881,13 +4958,29 @@
         "title": "Mətni yoxla",
         "description": "Mətni səsini dəyişmədən düzəldir və nəyin vacib olduğunu izah edir."
       },
+      "r-analysis": {
+        "title": "R-də məlumatları təhlil edin",
+        "description": "R-də tidyverse ilə məlumatları təhlil edir və R Markdown ilə qısa hesabat yazır."
+      },
+      "r-mixed-models": {
+        "title": "R-də qarışıq modeli uyğunlaşdırın",
+        "description": "R-də lme4 ilə təkrarlanan və ya qruplaşdırılmış ölçülər üçün qarışıq modeli uyğunlaşdırır və təsirlərini izah edir."
+      },
       "read-aloud": {
         "title": "Mətni dinlə",
         "description": "Dinləniləcək mətni hazırlayır və səs faylı yaradır."
       },
+      "reads-and-variants": {
+        "title": "Oxumalarda variantları tapın",
+        "description": "Sekans oxumalarını istinad genomuna xəritələyir və minimap2, samtools və bcftools ilə variantları çağırır."
+      },
       "release-notes": {
         "title": "Buraxılış qeydləri",
         "description": "Dəyişikliklər siyahısından istifadəçilərin başa düşəcəyi qeydlər yazır."
+      },
+      "sequence-analysis": {
+        "title": "Sekansları təhlil edin",
+        "description": "DNT, RNT və ya protein sekanslarını Biopython ilə oxuyur, tərcümə edir, düzləşdirir və müqayisə edir."
       },
       "shopping-list": {
         "title": "Alış-veriş siyahısı",
@@ -4897,6 +4990,10 @@
         "title": "Bacarıq yaz",
         "description": "Yaxşı bacardığınız və ya tez-tez izah etdiyiniz bir şeydən yeni bacarıq yazır."
       },
+      "sky-positions": {
+        "title": "Göydəki mövqelər",
+        "description": "Günəş, Ay, planetlər və peyklərin harada olduğunu, onların doğuş və batış vaxtlarını Skyfield ilə hesablayır."
+      },
       "social-post": {
         "title": "Sosial şəbəkə üçün paylaşım",
         "description": "Bir fikir, link və ya elandan paylaşım yazır."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Cədvəli təhlil edin",
         "description": "Cədvəli təmizləyir, sualınıza cavab verir və nəticəni göstərir."
+      },
+      "statistical-test": {
+        "title": "Statistik test seçin",
+        "description": "Bir sual üçün düzgün statistik testi seçir və işlədir, nəticəni sadə sözlərlə izah edir."
       },
       "study-coach": {
         "title": "Dərs öyrənin",
@@ -4913,9 +5014,21 @@
         "title": "Abunəlikləri tənzimləyin",
         "description": "Hər ay və ya hər il nə ödədiyinizi və nəyi dayandıra biləcəyinizi tapır."
       },
+      "survival-analysis": {
+        "title": "Sağ qalma analizi",
+        "description": "Kaplan-Meier əyriləri və Cox modelləri ilə bir tədqiqatda hadisəyə qədər olan vaxtı təhlil edir, yalnız tədqiqat məqsədləri üçün."
+      },
+      "symbolic-maths": {
+        "title": "Dəqiq riyaziyyat",
+        "description": "SymPy ilə tənlikləri dəqiq həll edir, sadələşdirir, diferensiallayır və ya inteqral edir, cavabı ədədi olaraq yoxlayır."
+      },
       "topic-watch": {
         "title": "Mövzunu izləyin",
         "description": "Zamanla bir mövzunu izləyir və yalnız yeni olanı söyləyir."
+      },
+      "train-a-model": {
+        "title": "Model təlim edin",
+        "description": "Cədvəl üzərində maşın öyrənmə modelini təlim edir və qiymətləndirir, ədalətli test və əhəmiyyətli xüsusiyyətlərlə."
       },
       "translate-text": {
         "title": "Mətni tərcümə edin",
@@ -4929,6 +5042,10 @@
         "title": "Cihazı düzəldin",
         "description": "Bir cihazın və ya proqramın niyə işləmədiyini addım-addım tapır."
       },
+      "volatility-model": {
+        "title": "Dəyişkənliyi modelləşdirin",
+        "description": "Bir sıranın gəlirlərini öyrənir, arch ilə GARCH modelini uyğunlaşdırır və risk altındakı dəyəri təxmin edir."
+      },
       "web-research": {
         "title": "İnternetdə araşdırın",
         "description": "Bir neçə mənbədən suala cavab verir və hər bir faktın haradan gəldiyini göstərir."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Həftəlik icmalım",
         "description": "Həftənizi sizinlə bağlayır və təxminən on dəqiqə ərzində növbəti həftəyə hazırlaşır."
+      },
+      "what-if": {
+        "title": "Plan ssenarilərini müqayisə edin",
+        "description": "Xərclər, tutumlar və ya tələblər dəyişdikdə ən yaxşı planın necə dəyişdiyini araşdırır."
       },
       "workout-plan": {
         "title": "Məşq planı",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Rol dəyişdirildi",
       "admin_role_deleted": "Rol silindi",
       "admin_user_role_changed": "Hesaba başqa rol verildi",
-      "admin_autonomy_changed": "Bragnanın soruşmadan nə qədər iş gördüyü dəyişdirildi"
+      "admin_autonomy_changed": "Bragnanın soruşmadan nə qədər iş gördüyü dəyişdirildi",
+      "admin_kits_install": "Elmi dəstin quraşdırılmasını istədi",
+      "admin_kits_remove": "Elmi dəsti sildi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Emalatxananı idarə edin",
       "workshop_run": "Emalatxanada işləyin",
       "workshop_run_online": "Emalatxanada internetə çıxışla işləyin",
+      "workshop_batch": "Emalatxanada bir sıra işlədin",
       "research_mode": "Dərin araşdırma",
       "share_progress": "Tərəqqini paylaş"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını göstərir, proqramı silir, emalatxananı saxlayır və ya əvvəlki vəziyyətinə qaytarır.",
       "workshop_run": "Emalatxananızda quraşdırılmış proqramlarla oflayn əmrləri icra edir.",
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir.",
+      "workshop_batch": "Sizin emalatxananızda eyni əmri bir çox dəyər üçün bir dəfəyə, oflayn işlədir və nəticələri cədvəldə toplayır.",
       "research_mode": "Sorğu üçün dərin araşdırmanı səbəbi ilə birlikdə açır və ya bağlayır.",
       "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",
       "workshop_run": "Emalatxananızda əmrləri icra edir: bir sorğudan digərinə qalan, orada quraşdırılmış proqramlarla bir məkan. Onun interneti yoxdur, kopyalananlar istisna olmaqla fayllarınıza girişi yoxdur və serverə və ya anbarınıza girişi yoxdur. Bir əmr bitdikdən sonra heç nə işləməyə davam etmir. O, sizdən əvvəlcədən soruşmur, çünki onun etdiyi heç nə emalatxananı tərk edə bilməz.",
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər.",
+      "workshop_batch": "Hər bir dəyər dəsti üçün bir əmri bir dəfə işlədir (parametrlərin süpürülməsi, çoxsaylı fayllar üzərində eyni analiz, simulyasiyanın variantları), serverin prosessorlarında bir neçə dəfə eyni anda, sonra nəticələri cədvəldə göstərir. Emalatxananın özü kimi, internetə və sizin fayllarınıza girişi yoxdur, yalnız kopyalananlar, server və ya anbarınız istisna olmaqla. Bir sıra ən çox beş dəqiqə davam edir. Sizdən əvvəlcədən soruşmur, çünki etdiyi heç bir şey emalatxanadan çıxa bilməz.",
       "research_mode": "İşdəki sorğuya, göründüyündən daha böyük olduqda, dərin araşdırmanın limitlərini verir və səbəbini deyir: səbəb sorğunun təfərrüatlarındadır. Yalnız sizin başlatdığınız sorğu üçün, əgər rolunuz dərin araşdırmanı əhatə edirsə və instansiya Bragnanın onu başlatmasına icazə verirsə. Onu söndürdükdən sonra Bragnan onu bir daha aça bilməz. Başqa heç bir şeyə təsir etmir.",
       "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir."
     }
@@ -8427,6 +8553,107 @@
       "both": "{amount}-ə qədər, {time} müddətinə",
       "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
       "budgetRemove": "Öz büdcəsi olmadan"
+    }
+  },
+  "kits": {
+    "title": "Elmi dəstlər",
+    "intro": "Emalatxana üçün hazır proqram təminatı, burada hər kəs üçün bir dəfə quraşdırılır: köməkçi onu hər bir şəxs üçün quraşdırmaq əvəzinə dərhal istifadə edir. Hər bir dəst ondan necə istifadə ediləcəyini izah edən bacarıqlarla gəlir. Siz seçənə qədər heç biri quraşdırılmır.",
+    "installed": "{count, plural, =0 {Hələ heç bir dəst quraşdırılmayıb.} one {# dəst quraşdırılıb.} other {# dəst quraşdırılıb.}}",
+    "list": "Dəstlər",
+    "workshop": {
+      "unconfiguredTitle": "Kod qum qutusu qurulmayıb",
+      "unconfigured": "Dəstlər emalatxanada işləyir, bu da kod qum qutusunun bir hissəsidir. Bragnan quraşdırıldıqda, quraşdırıcının qum qutusu seçimi ilə qurulur.",
+      "offTitle": "Emalatxana söndürülüb",
+      "off": "Dəstlər emalatxanaya gedir: əvvəlcə kod qum qutusu parametrlərində onu yandırın.",
+      "open": "Kod qum qutusu parametrlərini açın",
+      "imageTitle": "Emalatxana hazırlaşır",
+      "image": "Onun proqram təminatı bu serverə endirilir. Dəstlər bura gəldikdən sonra quraşdırıla bilər."
+    },
+    "machine": {
+      "disk": "Dəstlər üçün boş yer",
+      "memory": "Bir emalatxananın yaddaşı",
+      "processor": "Prosessor",
+      "unknown": "Hələ məlum deyil"
+    },
+    "fit": {
+      "good": "Yaxşı uyğun gəlir",
+      "tight": "Uyğun gəlir, məhdudiyyətlərlə",
+      "no": "Uyğun gəlmir"
+    },
+    "reasons": {
+      "processor": "Bu serverin prosessoru üçün mövcud deyil.",
+      "disk": "Diskdə bunun üçün kifayət qədər boş yer yoxdur.",
+      "disk_tight": "Diskdə az boş yer qalacaq.",
+      "memory": "Bir emalatxana bu dəstin olması lazım olduğundan daha az yaddaşa malikdir: böyük iş dayana bilər."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Kod qum qutusu bu serverdə qurulmayıb.",
+        "off": "Emalatxana söndürülüb.",
+        "image": "Emalatxana hələ hazırlaşır."
+      },
+      "busy": "Bragnan artıq bu dəst üzərində işləyir.",
+      "reasons": {
+        "processor": "Bu serverin prosessoru üçün mövcud deyil.",
+        "disk": "Diskdə bunun üçün kifayət qədər boş yer yoxdur."
+      }
+    },
+    "state": {
+      "waiting": "Gözləyir: dəstlər bir-bir quraşdırılır.",
+      "installing": "Quraşdırılır: bu bir neçə dəqiqə çəkə bilər.",
+      "removing": "Silinir…",
+      "ready": "Quraşdırılıb, versiya {version}",
+      "readyOld": "Quraşdırılıb, versiya {version}; versiya {latest} mövcuddur",
+      "failed": "Quraşdırma işə yaramadı",
+      "failedKept": "Yeniləmə işləmədi: emalatxanalar {version} versiyasını saxlayır"
+    },
+    "download": "Yüklə",
+    "disk": "Diskdə",
+    "memory": "Tövsiyə edilən yaddaş",
+    "licenses": "Lisenziyalar:",
+    "skills": "{count, plural, one {# bacarıq} other {# bacarıq}}",
+    "install": "Quraşdır",
+    "update": "{version} versiyasına yenilə",
+    "retry": "Yenidən cəhd edin",
+    "remove": "{name} proqramını sil",
+    "removeConfirm": "{name} proqramını sil? Bundan sonra açılan emalatxanalarda artıq bu olmayacaq və onun bacarıqları təklif edilməyəcək. İnsanların onunla etdikləri öz emalatxanalarında qalır.",
+    "medical": {
+      "title": "Tibbi cihaz deyil",
+      "text": "Bragnan və bu dəst tibbi cihaz deyil: onlar xəstəliyi diaqnoz etmək, müalicə etmək və ya qarşısını almaq üçün nəzərdə tutulmayıb və nəticələri sağlamlıq mütəxəssisinin rəyini əvəz etmir. Xəstələr haqqında məlumatlar ona tətbiq olunan qaydalara uyğun qalır."
+    },
+    "names": {
+      "data": "Məlumat və statistika",
+      "maths": "Riyaziyyat",
+      "r": "R",
+      "ml": "Maşın öyrənməsi",
+      "cad": "3D və CAD",
+      "cfd": "Maye simulyasiyası",
+      "chemistry": "Kimya və materiallar",
+      "biology": "Biologiya",
+      "medicine": "Tibb və tədqiqatlar",
+      "maps": "Xəritələr",
+      "finance": "Maliyyə",
+      "optimisation": "Optimallaşdırma",
+      "astronomy": "Astronomiya",
+      "signal": "Şəkil və siqnal",
+      "writing": "Yazı"
+    },
+    "about": {
+      "data": "Cədvəllər, statistika və qrafiklər: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn və Excel fayllarının oxunması.",
+      "maths": "Simvolik və ədədi riyaziyyat və qrafiklər: NumPy, SciPy, SymPy, mpmath, NetworkX və GNU Octave.",
+      "r": "R dili tidyverse, data.table, R Markdown, qarışıq modellər (lme4) və sağ qalma analizi ilə.",
+      "ml": "Modellərin təlimi və qiymətləndirilməsi: scikit-learn, XGBoost, LightGBM və PyTorch, prosessorda.",
+      "cad": "Parametrik hissələr CadQuery ilə STEP və STL kimi saxlanılır, Gmsh, trimesh və meshio ilə meshlər.",
+      "cfd": "OpenFOAM ilə axın simulyasiyası, Gmsh ilə meshlər, nəticələr PyVista ilə oxunur. Yalnız x86 prosessorları üçün.",
+      "chemistry": "Molekullar və materiallar: RDKit, Open Babel, ASE və pymatgen.",
+      "biology": "Sekanslar, düzləndirmələr və variantlar: Biopython, scikit-bio, pysam, samtools, bcftools və minimap2.",
+      "medicine": "Tibbi şəkillər (DICOM, NIfTI) və tədqiqatların statistikası, sağ qalma analizi daxil olmaqla: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Xəritələr, təbəqələr və koordinatlar: GeoPandas, GDAL, Shapely, Rasterio və pyproj.",
+      "finance": "Qiymətləndirmə, risk və zaman sıraları: QuantLib, arch, statsmodels və pandas. Yalnız x86 prosessorları üçün.",
+      "optimisation": "Xətti, tam, qabarıq və cədvəl problemləri: HiGHS, Pyomo, CVXPY və OR-Tools.",
+      "astronomy": "Koordinatlar, kataloqlar və səmadakı mövqelər: Astropy, astroquery və Skyfield.",
+      "signal": "Şəkillər, səs və siqnallar: scikit-image, OpenCV, PyWavelets, librosa, SciPy və FFmpeg.",
+      "writing": "LaTeX-də Tectonic ilə sənədlər və məqalələr, Pandoc ilə formatlar arasında çevirmələr."
     }
   }
 }

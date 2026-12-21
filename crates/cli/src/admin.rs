@@ -329,6 +329,19 @@ pub async fn install_mode(cfg: &Config, db: &Db, session: &str) {
     }
 }
 
+/// Asks for the science kits the installer was told, as the owner who was just created: the worker
+/// installs them one at a time once the code sandbox runs.
+pub async fn install_kits(cfg: &Config, db: &Db, owner: Uuid) {
+    for kit in &cfg.install_kits {
+        if let Err(e) = bragnan_agent::kits::want(db, kit, owner).await {
+            eprintln!(
+                "The science kit {kit} is not installed ({}): add kits in Administration, Kits.",
+                e.message
+            );
+        }
+    }
+}
+
 /// Runs the health center's instance checks. False when one of them is critical.
 pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
     let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {

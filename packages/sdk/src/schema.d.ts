@@ -598,6 +598,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/kits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getScienceKits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/kits/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Installs a kit, or updates it to the catalog's version: the worker does it, one kit at a time. */
+        post: operations["installScienceKit"];
+        /** Uninstalls a kit: workshops opened from now on no longer have it, and its folder is deleted. */
+        delete: operations["removeScienceKit"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/local-models": {
         parameters: {
             query?: never;
@@ -11431,6 +11465,67 @@ export interface components {
              */
             refused_here_only: boolean;
         };
+        /**
+         * @description How well a kit would fit on this server: green, orange or red on the screen.
+         * @enum {string}
+         */
+        KitFit: "good" | "tight" | "no";
+        /**
+         * @description Why a kit does not fit well.
+         * @enum {string}
+         */
+        KitFitReason: "processor" | "disk" | "disk_tight" | "memory";
+        /** @description A kit of the catalog. */
+        KitRecipe: {
+            /** @description What it holds, for the assistant (people read the translated text of the app). */
+            about: string;
+            channels: string[];
+            /** @description Its main commands, for the assistant. */
+            commands: string;
+            /** Format: int64 */
+            disk_mb: number;
+            /**
+             * Format: int64
+             * @description What an installation downloads, and about what it takes on the disk, in megabytes.
+             */
+            download_mb: number;
+            id: string;
+            /** @description The licenses of its main packages (SPDX). */
+            licenses: string[];
+            /** @description It is about health: not a medical device. */
+            medical: boolean;
+            /**
+             * Format: int64
+             * @description The memory a workshop should have to use it well.
+             */
+            memory_mb: number;
+            /** @description conda-forge packages at fixed versions (`pandas=3.1.2`). */
+            packages: string[];
+            /** @description The processors it exists for: `x86_64`, `aarch64`. */
+            platforms: string[];
+            /** @description The skills that come with it (`skills/<name>`). */
+            skills: string[];
+            version: string;
+        };
+        /**
+         * @description Where a kit stands on this instance.
+         * @enum {string}
+         */
+        KitState: "waiting" | "installing" | "ready" | "failed" | "removing";
+        /** @description The workshop that kits need. */
+        KitsWorkshop: {
+            /** @description The code sandbox is set up. */
+            configured: boolean;
+            /**
+             * Format: int64
+             * @description The memory of one workshop, in megabytes.
+             */
+            memory_mb?: number | null;
+            /** @description The workshop feature is on (Administration → Code sandbox). */
+            on: boolean;
+            /** @description Its image is on this server: kits can be installed. */
+            ready: boolean;
+        };
         KnowledgeBase: {
             /** @description `manage` for the space's owners and administrators, `read` for its other members. */
             access: components["schemas"]["Access"];
@@ -13995,6 +14090,35 @@ export interface components {
              *     100. `null`: everything the sandbox's controller allows.
              */
             sites?: string[] | null;
+        };
+        /** @description A kit of the catalog, and where it stands here. */
+        ScienceKit: components["schemas"]["KitRecipe"] & {
+            /**
+             * Format: int64
+             * @description What it takes on the disk, once installed.
+             */
+            bytes?: number | null;
+            /** @description Why the last installation failed. */
+            error?: string | null;
+            /** @description How well it fits on this server, and why. */
+            fit: components["schemas"]["KitFit"];
+            /** @description The version workshops have now. */
+            installed_version?: string | null;
+            reasons: components["schemas"]["KitFitReason"][];
+            state?: components["schemas"]["KitState"] | null;
+            /** @description The catalog has a newer version than the one installed. */
+            update: boolean;
+        };
+        ScienceKits: {
+            /**
+             * Format: int64
+             * @description Free space on the disk that holds the kits, when the controller said.
+             */
+            free_bytes?: number | null;
+            kits: components["schemas"]["ScienceKit"][];
+            /** @description The processor of this server. */
+            processor: string;
+            workshop: components["schemas"]["KitsWorkshop"];
         };
         SearchRequest: {
             /** Format: uuid */
@@ -17012,6 +17136,121 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getScienceKits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScienceKits"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installScienceKit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScienceKits"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeScienceKit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

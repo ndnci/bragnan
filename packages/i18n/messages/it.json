@@ -288,6 +288,7 @@
       "domains": "Domini",
       "addressDomain": "Dominio email",
       "apps": "App",
+      "kits": "Kit scientifici",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Servizi collegati",
@@ -4709,6 +4710,14 @@
         "title": "Prenota un appuntamento",
         "description": "Prenota online per te: un medico, un parrucchiere, un'officina, un ufficio."
       },
+      "astro-data": {
+        "title": "Leggere dati astronomici",
+        "description": "Legge file FITS e cataloghi, converte coordinate e unità con Astropy."
+      },
+      "audio-and-signals": {
+        "title": "Analizzare suoni e segnali",
+        "description": "Analizza suoni e segnali: spettro, filtri, tempo e tonalità con SciPy, librosa e FFmpeg."
+      },
       "automation-builder": {
         "title": "Crea un'automazione",
         "description": "Trasforma qualcosa che fai ripetutamente in un'automazione che funziona da sola."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Converti dati",
         "description": "Converte o pulisce dati: CSV, JSON, date, unità, elenchi."
+      },
+      "convert-documents": {
+        "title": "Convertire documenti",
+        "description": "Converte documenti tra Markdown, Word, HTML, LaTeX e PDF con Pandoc, mantenendo le citazioni."
+      },
+      "coordinates": {
+        "title": "Convertire coordinate",
+        "description": "Converte coordinate tra sistemi e calcola distanze e rilevamenti con pyproj."
+      },
+      "data-analysis": {
+        "title": "Analizzare una tabella di dati",
+        "description": "Esplora una tabella di dati e risponde a una domanda con figure, un grafico e ciò che possono e non possono dire."
       },
       "day-planner": {
         "title": "Pianifica la mia giornata",
@@ -4817,6 +4838,10 @@
         "title": "Inizia o smetti un'abitudine",
         "description": "Crea un piano abbastanza piccolo da mantenere, per iniziare un'abitudine o smetterne una."
       },
+      "image-processing": {
+        "title": "Elaborare immagini",
+        "description": "Misura, pulisce, segmenta o confronta immagini con scikit-image e OpenCV."
+      },
       "inbox-triage": {
         "title": "Organizza la posta in arrivo",
         "description": "Ordina le email recenti in ciò che necessita di risposta, ciò che richiede un'azione e ciò che può attendere."
@@ -4829,9 +4854,29 @@
         "title": "Candidarsi per un lavoro",
         "description": "Adatta il tuo CV e scrive una lettera di presentazione per un'offerta di lavoro."
       },
+      "latex-document": {
+        "title": "Scrivere un documento in LaTeX",
+        "description": "Scrive un articolo scientifico o un report in LaTeX e lo compila in PDF con Tectonic."
+      },
+      "linear-programme": {
+        "title": "Risolvere un problema di pianificazione",
+        "description": "Modella un problema di pianificazione, allocazione o scheduling e lo risolve esattamente con HiGHS, Pyomo o OR-Tools."
+      },
+      "map-and-layers": {
+        "title": "Creare una mappa",
+        "description": "Legge strati geografici, li unisce, misura e disegna una mappa con GeoPandas."
+      },
+      "materials-and-atoms": {
+        "title": "Studiare materiali e atomi",
+        "description": "Costruisce e studia cristalli, molecole e materiali con ASE e pymatgen."
+      },
       "meal-planner": {
         "title": "Pianificare i pasti",
         "description": "Pianifica i pasti della tua settimana e la lista della spesa corrispondente."
+      },
+      "medical-images": {
+        "title": "Leggere immagini mediche",
+        "description": "Legge immagini DICOM e NIfTI, i loro metadati e misure, senza identificare nessuno."
       },
       "meeting-notes": {
         "title": "Note della riunione",
@@ -4845,6 +4890,14 @@
         "title": "Riordinare la memoria",
         "description": "Rivede con te ciò che Bragnan ricorda e lo corregge."
       },
+      "mesh-a-geometry": {
+        "title": "Meshare una geometria",
+        "description": "Trasforma una geometria in una mesh con Gmsh per la simulazione e ne verifica la qualità."
+      },
+      "molecule-properties": {
+        "title": "Studiare molecole",
+        "description": "Legge molecole da SMILES o file e calcola le loro proprietà, similarità e immagini con RDKit."
+      },
       "morning-brief": {
         "title": "Il mio briefing mattutino",
         "description": "Ti dice come sarà la tua giornata: appuntamenti, attività in scadenza e email importanti."
@@ -4853,9 +4906,21 @@
         "title": "Traslocare",
         "description": "Pianifica il tuo trasloco: cosa fare quando, chi avvisare, cosa non dimenticare."
       },
+      "neural-network": {
+        "title": "Addestrare una rete neurale",
+        "description": "Addestra una piccola rete neurale con PyTorch sui processori del server e sa quando non farlo."
+      },
       "newsletter-cleanup": {
         "title": "Pulire le newsletter",
         "description": "Elenca le newsletter che ricevi e ti disiscrive da quelle che scegli."
+      },
+      "numerical-model": {
+        "title": "Risolvere un modello numerico",
+        "description": "Risolve equazioni, ottimizza o simula con NumPy e SciPy, o GNU Octave per script MATLAB."
+      },
+      "openfoam-case": {
+        "title": "Simulare un flusso",
+        "description": "Imposta, esegue e legge una simulazione di flusso con OpenFOAM, da un caso tutorial o una mesh."
       },
       "out-of-office": {
         "title": "Messaggio di assenza",
@@ -4865,9 +4930,21 @@
         "title": "Preparare la valigia",
         "description": "Crea una lista adatta al luogo, alla stagione e al tipo di viaggio."
       },
+      "parameter-sweep": {
+        "title": "Scansionare i parametri",
+        "description": "Esegue la stessa simulazione per un intervallo di parametri contemporaneamente e raccoglie i risultati in una tabella."
+      },
+      "parametric-part": {
+        "title": "Progettare un pezzo 3D",
+        "description": "Progetta un pezzo 3D parametrico con CadQuery ed esporta file STEP e STL per la stampa o la lavorazione."
+      },
       "picture-maker": {
         "title": "Creare un'immagine",
         "description": "Crea un'immagine che corrisponde a ciò che hai in mente."
+      },
+      "price-instruments": {
+        "title": "Prezzare strumenti finanziari",
+        "description": "Prezza obbligazioni e opzioni e calcola le loro misure di rischio con QuantLib."
       },
       "price-watch": {
         "title": "Monitorare un prezzo",
@@ -4881,13 +4958,29 @@
         "title": "Correggere un testo",
         "description": "Corregge un testo senza cambiarne la voce e spiega ciò che conta."
       },
+      "r-analysis": {
+        "title": "Analizzare dati in R",
+        "description": "Analizza dati in R con il tidyverse e scrive un breve report con R Markdown."
+      },
+      "r-mixed-models": {
+        "title": "Adattare un modello misto in R",
+        "description": "Adatta un modello misto in R con lme4 per misure ripetute o raggruppate e ne spiega gli effetti."
+      },
       "read-aloud": {
         "title": "Ascoltare un testo",
         "description": "Prepara un testo per essere ascoltato e crea il file audio."
       },
+      "reads-and-variants": {
+        "title": "Trovare varianti nelle letture",
+        "description": "Mappa letture di sequenziamento a un riferimento e chiama varianti con minimap2, samtools e bcftools."
+      },
       "release-notes": {
         "title": "Note di rilascio",
         "description": "Scrive note comprensibili per gli utenti a partire da un elenco di modifiche."
+      },
+      "sequence-analysis": {
+        "title": "Analizzare sequenze",
+        "description": "Legge, traduce, allinea e confronta sequenze di DNA, RNA o proteine con Biopython."
       },
       "shopping-list": {
         "title": "Lista della spesa",
@@ -4897,6 +4990,10 @@
         "title": "Scrivere una skill",
         "description": "Scrive una nuova skill partendo da qualcosa che sai fare bene o che spieghi spesso."
       },
+      "sky-positions": {
+        "title": "Posizioni nel cielo",
+        "description": "Calcola dove si trovano Sole, Luna, pianeti e satelliti, i loro orari di alba e tramonto, con Skyfield."
+      },
       "social-post": {
         "title": "Post per un social network",
         "description": "Scrive un post partendo da un'idea, un link o un annuncio."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Analizza un foglio di calcolo",
         "description": "Pulisce una tabella, risponde alla tua domanda e mostra il risultato."
+      },
+      "statistical-test": {
+        "title": "Scegliere un test statistico",
+        "description": "Sceglie ed esegue il test statistico appropriato per una domanda e spiega il risultato in parole semplici."
       },
       "study-coach": {
         "title": "Impara una lezione",
@@ -4913,9 +5014,21 @@
         "title": "Gestisci gli abbonamenti",
         "description": "Trova cosa paghi ogni mese o ogni anno e cosa potresti interrompere."
       },
+      "survival-analysis": {
+        "title": "Analisi di sopravvivenza",
+        "description": "Analizza il tempo fino a un evento in uno studio con curve di Kaplan-Meier e modelli di Cox, solo per ricerca."
+      },
+      "symbolic-maths": {
+        "title": "Matematica esatta",
+        "description": "Risolve, semplifica, differenzia o integra esattamente con SymPy e verifica numericamente la risposta."
+      },
       "topic-watch": {
         "title": "Segui un argomento",
         "description": "Segue un argomento nel tempo e ti dice solo cosa c'è di nuovo."
+      },
+      "train-a-model": {
+        "title": "Addestra un modello",
+        "description": "Addestra e valuta un modello di machine learning su una tabella, con un test equo e le caratteristiche che contano."
       },
       "translate-text": {
         "title": "Traduci un testo",
@@ -4929,6 +5042,10 @@
         "title": "Ripara un dispositivo",
         "description": "Trova perché un dispositivo o un programma ha smesso di funzionare, un passo alla volta."
       },
+      "volatility-model": {
+        "title": "Modella la volatilità",
+        "description": "Studia i rendimenti di una serie, adatta un modello GARCH con arch e stima il valore a rischio."
+      },
       "web-research": {
         "title": "Ricerca sul web",
         "description": "Risponde a una domanda da più fonti e mostra da dove proviene ogni informazione."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "La mia revisione settimanale",
         "description": "Chiude la tua settimana con te e prepara la successiva, in circa dieci minuti."
+      },
+      "what-if": {
+        "title": "Confronta scenari di un piano",
+        "description": "Esplora come cambia il piano migliore quando costi, capacità o domande cambiano."
       },
       "workout-plan": {
         "title": "Piano di allenamento",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Ruolo modificato",
       "admin_role_deleted": "Ruolo eliminato",
       "admin_user_role_changed": "Assegnato un altro ruolo a un account",
-      "admin_autonomy_changed": "Modificato quanto Bragnan fa senza chiedere"
+      "admin_autonomy_changed": "Modificato quanto Bragnan fa senza chiedere",
+      "admin_kits_install": "Richiesto di installare un kit scientifico",
+      "admin_kits_remove": "Disinstallato un kit scientifico"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Gestisci l'officina",
       "workshop_run": "Lavora nell'officina",
       "workshop_run_online": "Lavora nell'officina con accesso a Internet",
+      "workshop_batch": "Esegui una serie nell'officina",
       "research_mode": "Ricerca approfondita",
       "share_progress": "Condividi progressi"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Mostra cosa è installato nella tua officina, disinstalla, la salva o la ripristina.",
       "workshop_run": "Esegue comandi nella tua officina, con il software installato, offline.",
       "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet.",
+      "workshop_batch": "Esegue lo stesso comando per molti valori contemporaneamente nella tua officina, offline, e raccoglie i risultati in una tabella.",
       "research_mode": "Attiva o disattiva la ricerca approfondita per la richiesta, con la sua motivazione.",
       "share_progress": "Ti dice come sta procedendo una richiesta lunga, mentre lavora."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Mostra cosa è installato nella tua officina e lo spazio che occupa, disinstalla software e salva l'officina (gli ultimi tre vengono conservati) senza chiedere. Ripristinarla come era ti chiede prima: ciò che è stato fatto da allora viene perso. Svuotarla ti chiede ogni volta: tutto ciò che contiene viene cancellato definitivamente, incluse le sue copie salvate.",
       "workshop_run": "Esegue comandi nella tua officina: uno spazio che rimane da una richiesta all'altra, con il software installato. Non ha Internet, nessun accesso ai tuoi file tranne quelli copiati, e nessuno al server o al tuo vault. Niente continua a funzionare una volta che un comando termina. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
       "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet, ma solo i siti che l'amministratore consente: per scaricare un progetto o un file, per esempio. Ti chiede prima, poiché ciò che è nell'officina potrebbe poi uscire.",
+      "workshop_batch": "Esegue un comando una volta per ogni insieme di valori (una scansione di parametri, la stessa analisi su molti file, varianti di una simulazione), più alla volta sui processori del server, poi mostra i risultati in una tabella. Come l'officina stessa, non ha internet né accesso ai tuoi file tranne quelli copiati, il server o il tuo vault. Una serie si ferma dopo al massimo cinque minuti. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
       "research_mode": "Dà alla richiesta in corso i limiti della ricerca approfondita, quando risulta più grande di quanto sembrava, e spiega perché: la motivazione è nei dettagli della richiesta. Solo per una richiesta che hai avviato, se il tuo ruolo include la ricerca approfondita e l'istanza consente a Bragnan di avviarla. Una volta disattivata, Bragnan non può riattivarla. Non agisce su nient'altro.",
       "share_progress": "Durante la ricerca approfondita, ti invia una breve nota di ciò che ha trovato finora: nell'app e nell'app di chat da cui proviene la richiesta. Al massimo una al minuto. Non agisce su nient'altro."
     }
@@ -8427,6 +8553,107 @@
       "both": "Fino a {amount}, per {time}",
       "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
       "budgetRemove": "Senza un budget proprio"
+    }
+  },
+  "kits": {
+    "title": "Kit scientifici",
+    "intro": "Software già pronto per l'officina, installato una volta per tutti qui: l'assistente lo usa subito invece di installarlo per ogni persona. Ogni kit include competenze che spiegano come usarlo. Nessuno è installato finché non scegli.",
+    "installed": "{count, plural, =0 {Nessun kit installato ancora.} one {# kit installato.} other {# kit installati.}}",
+    "list": "Kit",
+    "workshop": {
+      "unconfiguredTitle": "Il sandbox del codice non è configurato",
+      "unconfigured": "I kit funzionano nell'officina, che fa parte del sandbox del codice. Viene configurato quando Bragnan viene installato, con l'opzione sandbox dell'installer.",
+      "offTitle": "L'officina è spenta",
+      "off": "I kit vanno nell'officina: accendila prima nelle impostazioni del sandbox del codice.",
+      "open": "Apri le impostazioni del sandbox del codice",
+      "imageTitle": "L'officina si sta preparando",
+      "image": "Il suo software sta venendo scaricato su questo server. I kit possono essere installati una volta che è qui."
+    },
+    "machine": {
+      "disk": "Spazio libero per i kit",
+      "memory": "Memoria di un'officina",
+      "processor": "Processore",
+      "unknown": "Non ancora noto"
+    },
+    "fit": {
+      "good": "Si adatta bene",
+      "tight": "Si adatta, con limiti",
+      "no": "Non si adatta"
+    },
+    "reasons": {
+      "processor": "Non esiste per il processore di questo server.",
+      "disk": "Non c'è abbastanza spazio libero sul disco per esso.",
+      "disk_tight": "Lascierebbe poco spazio libero sul disco.",
+      "memory": "Un'officina ha meno memoria di quanto questo kit dovrebbe avere: un lavoro grande potrebbe fermarsi."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Il sandbox del codice non è configurato su questo server.",
+        "off": "L'officina è spenta.",
+        "image": "L'officina si sta ancora preparando."
+      },
+      "busy": "Bragnan sta già lavorando su questo kit.",
+      "reasons": {
+        "processor": "Non esiste per il processore di questo server.",
+        "disk": "Non c'è abbastanza spazio libero sul disco per esso."
+      }
+    },
+    "state": {
+      "waiting": "In attesa: i kit vengono installati uno alla volta.",
+      "installing": "Installazione in corso: potrebbe richiedere diversi minuti.",
+      "removing": "Disinstallazione in corso…",
+      "ready": "Installato, versione {version}",
+      "readyOld": "Installato, versione {version}; versione {latest} disponibile",
+      "failed": "L'installazione non ha funzionato",
+      "failedKept": "L'aggiornamento non ha funzionato: le officine mantengono la versione {version}"
+    },
+    "download": "Scarica",
+    "disk": "Sul disco",
+    "memory": "Memoria consigliata",
+    "licenses": "Licenze:",
+    "skills": "{count, plural, one {# skill} other {# skill}}",
+    "install": "Installa",
+    "update": "Aggiorna a {version}",
+    "retry": "Riprova",
+    "remove": "Disinstalla {name}",
+    "removeConfirm": "Disinstallare {name}? Le officine aperte d'ora in poi non lo avranno più e le sue skill non saranno più offerte. Ciò che le persone hanno creato con esso rimane nelle loro officine.",
+    "medical": {
+      "title": "Non è un dispositivo medico",
+      "text": "Bragnan e questo kit non sono dispositivi medici: non sono destinati a diagnosticare, curare o prevenire una malattia e i loro risultati non sostituiscono il giudizio di un professionista sanitario. I dati sui pazienti rimangono soggetti alle regole che si applicano ad essi."
+    },
+    "names": {
+      "data": "Dati e statistiche",
+      "maths": "Matematica",
+      "r": "R",
+      "ml": "Apprendimento automatico",
+      "cad": "3D e CAD",
+      "cfd": "Simulazione fluidi",
+      "chemistry": "Chimica e materiali",
+      "biology": "Biologia",
+      "medicine": "Medicina e studi",
+      "maps": "Mappe",
+      "finance": "Finanza",
+      "optimisation": "Ottimizzazione",
+      "astronomy": "Astronomia",
+      "signal": "Immagine e segnale",
+      "writing": "Scrittura"
+    },
+    "about": {
+      "data": "Tabelle, statistiche e grafici: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn e lettura di file Excel.",
+      "maths": "Matematica simbolica e numerica e grafici: NumPy, SciPy, SymPy, mpmath, NetworkX e GNU Octave.",
+      "r": "Il linguaggio R con tidyverse, data.table, R Markdown, modelli misti (lme4) e analisi di sopravvivenza.",
+      "ml": "Addestramento e valutazione di modelli: scikit-learn, XGBoost, LightGBM e PyTorch, sul processore.",
+      "cad": "Parti parametriche salvate come STEP e STL con CadQuery e mesh con Gmsh, trimesh e meshio.",
+      "cfd": "Simulazione di flusso con OpenFOAM, mesh con Gmsh, risultati letti con PyVista. Solo per processori x86.",
+      "chemistry": "Molecole e materiali: RDKit, Open Babel, ASE e pymatgen.",
+      "biology": "Sequenze, allineamenti e varianti: Biopython, scikit-bio, pysam, samtools, bcftools e minimap2.",
+      "medicine": "Immagini mediche (DICOM, NIfTI) e statistica degli studi, analisi di sopravvivenza inclusa: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Mappe, layer e coordinate: GeoPandas, GDAL, Shapely, Rasterio e pyproj.",
+      "finance": "Prezzi, rischio e serie temporali: QuantLib, arch, statsmodels e pandas. Solo per processori x86.",
+      "optimisation": "Problemi lineari, interi, convessi e di scheduling: HiGHS, Pyomo, CVXPY e OR-Tools.",
+      "astronomy": "Coordinate, cataloghi e posizioni nel cielo: Astropy, astroquery e Skyfield.",
+      "signal": "Immagini, suono e segnali: scikit-image, OpenCV, PyWavelets, librosa, SciPy e FFmpeg.",
+      "writing": "Documenti e articoli in LaTeX con Tectonic e conversioni tra formati con Pandoc."
     }
   }
 }

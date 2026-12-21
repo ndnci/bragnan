@@ -545,6 +545,24 @@ not from one container to the next, no network, paths outside the home, names th
 limit and what can still be written past it, saved copies and putting them back, two people apart, removal
 with the account.
 
+### Science kits shared by every workshop
+
+Science kits (ADR-0100) are installed once and read by every workshop: a poisoned package in a kit would
+reach everyone, and a person who could write to a kit could change what the others run.
+
+- Only someone with the capability `features` asks for a kit, and only kits of the catalog built into
+  Bragnan, at fixed versions: no name, channel or version comes from the request or the model.
+- The installation runs in a container of the workshop image like the workshops themselves (`nobody`,
+  gVisor, no capability), reaching the package registries only. The folder and the packages are checked
+  again by the controller and by the program that installs.
+- Workshops mount the kits volume **read-only**; only the installation container and the keeper that
+  deletes folders write to it. A folder is used once its record, written last, is there.
+- A person's own software comes first in their search path, so a kit cannot replace it, and what they
+  install cannot change a kit.
+
+**Residual:** the packages of a kit are as trustworthy as conda-forge and Bioconda at the time of the
+release; a package compromised there before the release would be in the kit for everyone who installs it.
+
 ### Stolen platform token
 
 On Coolify, Dokploy or OpenShip, an administrator can give Bragnan a token of the platform, so that

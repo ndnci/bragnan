@@ -288,6 +288,7 @@
       "domains": "Domäner",
       "addressDomain": "E-postdomän",
       "apps": "Appar",
+      "kits": "Vetenskapssatser",
       "github": "GitHub",
       "githubApp": "GitHub",
       "services": "Anslutna tjänster",
@@ -4709,6 +4710,14 @@
         "title": "Boka en tid",
         "description": "Bokar online åt dig: en läkare, en frisör, en verkstad, ett kontor."
       },
+      "astro-data": {
+        "title": "Läs astronomidata",
+        "description": "Läser FITS-filer och kataloger, konverterar koordinater och enheter med Astropy."
+      },
+      "audio-and-signals": {
+        "title": "Analysera ljud och signaler",
+        "description": "Analyserar ljud och signaler: spektrum, filter, tempo och tonhöjd med SciPy, librosa och FFmpeg."
+      },
       "automation-builder": {
         "title": "Skapa en automatisering",
         "description": "Omvandlar något du gör om och om igen till en automatisering som körs av sig själv."
@@ -4748,6 +4757,18 @@
       "convert-data": {
         "title": "Konvertera data",
         "description": "Konverterar eller rensar data: CSV, JSON, datum, enheter, listor."
+      },
+      "convert-documents": {
+        "title": "Konvertera dokument",
+        "description": "Konverterar dokument mellan Markdown, Word, HTML, LaTeX och PDF med Pandoc, med bibehållna citat."
+      },
+      "coordinates": {
+        "title": "Konvertera koordinater",
+        "description": "Konverterar koordinater mellan system och beräknar avstånd och bäringar med pyproj."
+      },
+      "data-analysis": {
+        "title": "Analysera en datatabell",
+        "description": "Utforskar en datatabell och besvarar en fråga med figurer, ett diagram och vad de kan och inte kan säga."
       },
       "day-planner": {
         "title": "Planera min dag",
@@ -4817,6 +4838,10 @@
         "title": "Starta eller sluta med en vana",
         "description": "Gör en plan som är tillräckligt liten för att hålla, för att starta eller sluta med en vana."
       },
+      "image-processing": {
+        "title": "Bearbeta bilder",
+        "description": "Mäter, rengör, segmenterar eller jämför bilder med scikit-image och OpenCV."
+      },
       "inbox-triage": {
         "title": "Sortera min inkorg",
         "description": "Sorterar senaste e-postmeddelanden i vad som behöver svar, vad som behöver en åtgärd och vad som kan vänta."
@@ -4829,9 +4854,29 @@
         "title": "Sök ett jobb",
         "description": "Anpassar ditt CV och skriver ett personligt brev för en jobbannons."
       },
+      "latex-document": {
+        "title": "Skriv ett dokument i LaTeX",
+        "description": "Skriver en vetenskaplig artikel eller rapport i LaTeX och kompilerar den till PDF med Tectonic."
+      },
+      "linear-programme": {
+        "title": "Lös ett planeringsproblem",
+        "description": "Modellerar ett planerings-, allokerings- eller schemaläggningsproblem och löser det exakt med HiGHS, Pyomo eller OR-Tools."
+      },
+      "map-and-layers": {
+        "title": "Skapa en karta",
+        "description": "Läser geografiska lager, sammanfogar dem, mäter och ritar en karta med GeoPandas."
+      },
+      "materials-and-atoms": {
+        "title": "Studera material och atomer",
+        "description": "Bygger och studerar kristaller, molekyler och material med ASE och pymatgen."
+      },
       "meal-planner": {
         "title": "Planera måltiderna",
         "description": "Planerar veckans måltider och inköpslistan som hör till."
+      },
+      "medical-images": {
+        "title": "Läs medicinska bilder",
+        "description": "Läser DICOM- och NIfTI-bilder, deras metadata och mått, utan att identifiera någon."
       },
       "meeting-notes": {
         "title": "Mötesanteckningar",
@@ -4845,6 +4890,14 @@
         "title": "Städa minnet",
         "description": "Går igenom vad Bragnan kommer ihåg med dig och rättar det."
       },
+      "mesh-a-geometry": {
+        "title": "Näta en geometri",
+        "description": "Omvandlar en geometri till ett nät med Gmsh för simulering och kontrollerar dess kvalitet."
+      },
+      "molecule-properties": {
+        "title": "Studera molekyler",
+        "description": "Läser molekyler från SMILES eller filer och beräknar deras egenskaper, likhet och bilder med RDKit."
+      },
       "morning-brief": {
         "title": "Min morgonbriefing",
         "description": "Berättar hur din dag ser ut: möten, uppgifter som ska göras och viktig e-post."
@@ -4853,9 +4906,21 @@
         "title": "Flytta hem",
         "description": "Planerar din flytt: vad som ska göras när, vem som ska meddelas, vad du inte får glömma."
       },
+      "neural-network": {
+        "title": "Träna ett neuralt nätverk",
+        "description": "Tränar ett litet neuralt nätverk med PyTorch på serverns processorer och vet när det inte ska göras."
+      },
       "newsletter-cleanup": {
         "title": "Rensa nyhetsbrev",
         "description": "Listar de nyhetsbrev du får och avslutar prenumerationen på dem du väljer."
+      },
+      "numerical-model": {
+        "title": "Lös en numerisk modell",
+        "description": "Löser ekvationer, optimerar eller simulerar med NumPy och SciPy, eller GNU Octave för MATLAB-skript."
+      },
+      "openfoam-case": {
+        "title": "Simulera ett flöde",
+        "description": "Sätter upp, kör och läser en flödessimulering med OpenFOAM, från en handledningsfall eller ett nät."
       },
       "out-of-office": {
         "title": "Frånvaromeddelande",
@@ -4865,9 +4930,21 @@
         "title": "Packa en resväska",
         "description": "Gör en lista som passar platsen, säsongen och typen av resa."
       },
+      "parameter-sweep": {
+        "title": "Svep parametrar",
+        "description": "Kör samma simulering för en rad parametrar samtidigt och samlar resultaten i en tabell."
+      },
+      "parametric-part": {
+        "title": "Designa en 3D-del",
+        "description": "Designar en parametrisk 3D-del med CadQuery och exporterar STEP- och STL-filer för utskrift eller bearbetning."
+      },
       "picture-maker": {
         "title": "Skapa en bild",
         "description": "Skapar en bild som matchar vad du har i åtanke."
+      },
+      "price-instruments": {
+        "title": "Prissätta finansiella instrument",
+        "description": "Prissätter obligationer och optioner och beräknar deras riskmått med QuantLib."
       },
       "price-watch": {
         "title": "Bevaka ett pris",
@@ -4881,13 +4958,29 @@
         "title": "Korrekturläs en text",
         "description": "Rättar en text utan att ändra dess röst och förklarar vad som är viktigt."
       },
+      "r-analysis": {
+        "title": "Analysera data i R",
+        "description": "Analyserar data i R med tidyverse och skriver en kort rapport med R Markdown."
+      },
+      "r-mixed-models": {
+        "title": "Anpassa en blandad modell i R",
+        "description": "Anpassar en blandad modell i R med lme4 för upprepade eller grupperade mätningar och förklarar dess effekter."
+      },
       "read-aloud": {
         "title": "Lyssna på en text",
         "description": "Förbereder en text för att lyssnas på och skapar ljudfilen."
       },
+      "reads-and-variants": {
+        "title": "Hitta varianter i avläsningar",
+        "description": "Kartlägger sekvenseringsavläsningar mot en referens och anropar varianter med minimap2, samtools och bcftools."
+      },
       "release-notes": {
         "title": "Versionsanteckningar",
         "description": "Skriver anteckningar som användare förstår, från en lista med ändringar."
+      },
+      "sequence-analysis": {
+        "title": "Analysera sekvenser",
+        "description": "Läser, översätter, justerar och jämför DNA-, RNA- eller proteinsekvenser med Biopython."
       },
       "shopping-list": {
         "title": "Inköpslista",
@@ -4897,6 +4990,10 @@
         "title": "Skriv en färdighet",
         "description": "Skriver en ny färdighet från något du gör bra eller ofta förklarar."
       },
+      "sky-positions": {
+        "title": "Positioner på himlen",
+        "description": "Beräknar var solen, månen, planeterna och satelliterna befinner sig, deras upp- och nedgångstider, med Skyfield."
+      },
       "social-post": {
         "title": "Inlägg för ett socialt nätverk",
         "description": "Skriver ett inlägg från en idé, en länk eller ett meddelande."
@@ -4904,6 +5001,10 @@
       "spreadsheet-analysis": {
         "title": "Analysera ett kalkylblad",
         "description": "Rensar en tabell, svarar på din fråga med den och visar resultatet."
+      },
+      "statistical-test": {
+        "title": "Välj ett statistiskt test",
+        "description": "Väljer och kör rätt statistiskt test för en fråga och förklarar resultatet i klartext."
       },
       "study-coach": {
         "title": "Lär dig en lektion",
@@ -4913,9 +5014,21 @@
         "title": "Sortera prenumerationer",
         "description": "Hittar vad du betalar varje månad eller varje år, och vad du kan stoppa."
       },
+      "survival-analysis": {
+        "title": "Överlevnadsanalys",
+        "description": "Analyserar tid till en händelse i en studie med Kaplan-Meier-kurvor och Cox-modeller, endast för forskning."
+      },
+      "symbolic-maths": {
+        "title": "Exakt matematik",
+        "description": "Löser, förenklar, deriverar eller integrerar exakt med SymPy och kontrollerar svaret numeriskt."
+      },
       "topic-watch": {
         "title": "Följ ett ämne",
         "description": "Följer ett ämne över tid och berättar för dig bara vad som är nytt."
+      },
+      "train-a-model": {
+        "title": "Träna en modell",
+        "description": "Tränar och utvärderar en maskininlärningsmodell på en tabell, med ett rättvist test och de funktioner som spelar roll."
       },
       "translate-text": {
         "title": "Översätt en text",
@@ -4929,6 +5042,10 @@
         "title": "Fixa en enhet",
         "description": "Hittar varför en enhet eller ett program slutade fungera, steg för steg."
       },
+      "volatility-model": {
+        "title": "Modellera volatilitet",
+        "description": "Studerar avkastningen i en serie, anpassar en GARCH-modell med arch och uppskattar value at risk."
+      },
       "web-research": {
         "title": "Forska på webben",
         "description": "Svarar på en fråga från flera källor och visar var varje faktum kommer ifrån."
@@ -4936,6 +5053,10 @@
       "weekly-review": {
         "title": "Min veckogranskning",
         "description": "Avslutar din vecka med dig och förbereder nästa, på ungefär tio minuter."
+      },
+      "what-if": {
+        "title": "Jämför scenarier för en plan",
+        "description": "Utforskar hur den bästa planen förändras när kostnader, kapaciteter eller efterfrågan ändras."
       },
       "workout-plan": {
         "title": "Träningsplan",
@@ -6854,7 +6975,9 @@
       "admin_role_changed": "Ändrade en roll",
       "admin_role_deleted": "Tog bort en roll",
       "admin_user_role_changed": "Gav ett konto en annan roll",
-      "admin_autonomy_changed": "Ändrade hur mycket Bragnan gör utan att fråga"
+      "admin_autonomy_changed": "Ändrade hur mycket Bragnan gör utan att fråga",
+      "admin_kits_install": "Begärde att ett vetenskapskit skulle installeras",
+      "admin_kits_remove": "Avinstallerade ett vetenskapskit"
     },
     "areas": {
       "admin": "administration",
@@ -7511,6 +7634,7 @@
       "workshop_manage": "Hantera verkstaden",
       "workshop_run": "Arbeta i verkstaden",
       "workshop_run_online": "Arbeta i verkstaden med internetåtkomst",
+      "workshop_batch": "Kör en serie i verkstaden",
       "research_mode": "Djup forskning",
       "share_progress": "Dela framsteg"
     },
@@ -7616,6 +7740,7 @@
       "workshop_manage": "Visar vad som är installerat i din verkstad, avinstallerar, sparar den eller återställer den.",
       "workshop_run": "Kör kommandon i din verkstad, med den installerade programvaran, offline.",
       "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet.",
+      "workshop_batch": "Kör samma kommando för många värden samtidigt i din verkstad, offline, och samlar resultaten i en tabell.",
       "research_mode": "Slår på eller stänger av djupforskning för förfrågan, med dess anledning.",
       "share_progress": "Berättar hur en lång förfrågan går, medan den arbetar."
     },
@@ -7721,6 +7846,7 @@
       "workshop_manage": "Visar vad som är installerat i din verkstad och hur mycket utrymme det tar, avinstallerar programvara och sparar verkstaden (de tre senaste behålls) utan att fråga. Att återställa den som den var frågar dig först: det som gjorts där sedan dess går förlorat. Att tömma den frågar dig varje gång: allt i den raderas för gott, inklusive dess sparade kopior.",
       "workshop_run": "Kör kommandon i din verkstad: ett utrymme som består från en begäran till nästa, med den installerade programvaran. Den har ingen internetåtkomst, ingen åtkomst till dina filer förutom de som kopierats in, och ingen åtkomst till servern eller ditt valv. Ingenting fortsätter att köras när ett kommando avslutas. Den frågar dig inte först, eftersom inget den gör kan lämna verkstaden.",
       "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet, men endast de webbplatser som administratören tillåter: för att till exempel ladda ner ett projekt eller en fil. Den frågar dig först, eftersom det som finns i verkstaden då skulle kunna lämna den.",
+      "workshop_batch": "Kör ett kommando en gång för varje uppsättning värden (en svepning av parametrar, samma analys på många filer, varianter av en simulering), flera åt gången på serverns processorer, och visar sedan resultaten i en tabell. Precis som verkstaden själv har den ingen internetåtkomst och ingen åtkomst till dina filer förutom de som kopierats in, servern eller ditt valv. En serie stoppas efter högst fem minuter. Den frågar inte dig först, eftersom inget den gör kan lämna verkstaden.",
       "research_mode": "Ger den arbetande förfrågan gränserna för djupforskning, när den visar sig vara större än den såg ut, och säger varför: anledningen finns i förfrågans detaljer. Endast för en förfrågan du startade, om din roll inkluderar djupforskning och instansen låter Bragnan starta den. När du väl stänger av den kan Bragnan inte slå på den igen. Den påverkar inget annat.",
       "share_progress": "Under djupforskning skickar den en kort anteckning om vad den hittat hittills: i appen och i chattappen som förfrågan kom från. Högst en per minut. Den påverkar inget annat."
     }
@@ -8427,6 +8553,107 @@
       "both": "Upp till {amount}, i {time}",
       "budgetAbout": "Vad denna begäran får spendera och hur länge den får arbeta. Tryck för att ändra det.",
       "budgetRemove": "Utan en egen budget"
+    }
+  },
+  "kits": {
+    "title": "Vetenskapskit",
+    "intro": "Färdig programvara för verkstaden, installerad en gång för alla här: assistenten använder den direkt istället för att installera den för varje person. Varje kit kommer med färdigheter som beskriver hur man använder det. Inget är installerat förrän du väljer.",
+    "installed": "{count, plural, =0 {Inget kit installerat än.} one {# kit installerat.} other {# kit installerade.}}",
+    "list": "Kit",
+    "workshop": {
+      "unconfiguredTitle": "Kodsandlådan är inte konfigurerad",
+      "unconfigured": "Kit körs i verkstaden, som är en del av kodsandlådan. Den konfigureras när Bragnan installeras, med sandlådealternativet i installationsprogrammet.",
+      "offTitle": "Verkstaden är avstängd",
+      "off": "Kit placeras i verkstaden: slå på den i kodsandlådans inställningar först.",
+      "open": "Öppna kodsandlådans inställningar",
+      "imageTitle": "Verkstaden förbereds",
+      "image": "Dess programvara laddas ner till denna server. Kit kan installeras när den är här."
+    },
+    "machine": {
+      "disk": "Ledigt utrymme för kit",
+      "memory": "Minne för en verkstad",
+      "processor": "Processor",
+      "unknown": "Ännu inte känd"
+    },
+    "fit": {
+      "good": "Passar bra",
+      "tight": "Passar, med begränsningar",
+      "no": "Passar inte"
+    },
+    "reasons": {
+      "processor": "Det finns inte för processorn på denna server.",
+      "disk": "Det finns inte tillräckligt med ledigt utrymme på disken för det.",
+      "disk_tight": "Det skulle lämna lite ledigt utrymme på disken.",
+      "memory": "En verkstad har mindre minne än detta kit bör ha: stort arbete kan stoppas."
+    },
+    "why": {
+      "workshop": {
+        "unconfigured": "Kodsandlådan är inte konfigurerad på denna server.",
+        "off": "Verkstaden är avstängd.",
+        "image": "Verkstaden förbereds fortfarande."
+      },
+      "busy": "Bragnan arbetar redan med detta kit.",
+      "reasons": {
+        "processor": "Det finns inte för processorn på denna server.",
+        "disk": "Det finns inte tillräckligt med ledigt utrymme på disken för det."
+      }
+    },
+    "state": {
+      "waiting": "Väntar: kit installeras ett i taget.",
+      "installing": "Installerar: detta kan ta flera minuter.",
+      "removing": "Avinstallerar…",
+      "ready": "Installerat, version {version}",
+      "readyOld": "Installerat, version {version}; version {latest} är tillgänglig",
+      "failed": "Installationen fungerade inte",
+      "failedKept": "Uppdateringen fungerade inte: verkstäder behåller version {version}"
+    },
+    "download": "Ladda ner",
+    "disk": "På disken",
+    "memory": "Rekommenderat minne",
+    "licenses": "Licenser:",
+    "skills": "{count, plural, one {# färdighet} other {# färdigheter}}",
+    "install": "Installera",
+    "update": "Uppdatera till {version}",
+    "retry": "Försök igen",
+    "remove": "Avinstallera {name}",
+    "removeConfirm": "Avinstallera {name}? Verkstäder som öppnas från och med nu har det inte längre, och dess färdigheter erbjuds inte längre. Det som folk gjort med det finns kvar i deras verkstäder.",
+    "medical": {
+      "title": "Inte en medicinteknisk produkt",
+      "text": "Bragnan och detta kit är inte medicintekniska produkter: de är inte avsedda att diagnostisera, behandla eller förebygga en sjukdom, och deras resultat ersätter inte en vårdprofessionals bedömning. Data om patienter omfattas av de regler som gäller för det."
+    },
+    "names": {
+      "data": "Data och statistik",
+      "maths": "Matematik",
+      "r": "R",
+      "ml": "Maskininlärning",
+      "cad": "3D och CAD",
+      "cfd": "Flödessimulering",
+      "chemistry": "Kemi och material",
+      "biology": "Biologi",
+      "medicine": "Medicin och studier",
+      "maps": "Kartor",
+      "finance": "Finans",
+      "optimisation": "Optimering",
+      "astronomy": "Astronomi",
+      "signal": "Bild och signal",
+      "writing": "Skrivande"
+    },
+    "about": {
+      "data": "Tabeller, statistik och diagram: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn och läsning av Excel-filer.",
+      "maths": "Symbolisk och numerisk matematik och grafer: NumPy, SciPy, SymPy, mpmath, NetworkX och GNU Octave.",
+      "r": "R-språket med tidyverse, data.table, R Markdown, blandade modeller (lme4) och överlevnadsanalys.",
+      "ml": "Träning och utvärdering av modeller: scikit-learn, XGBoost, LightGBM och PyTorch, på processorn.",
+      "cad": "Parametriska delar sparade som STEP och STL med CadQuery, och maskor med Gmsh, trimesh och meshio.",
+      "cfd": "Flödessimulering med OpenFOAM, maskor med Gmsh, resultat lästa med PyVista. Endast för x86-processorer.",
+      "chemistry": "Molekyler och material: RDKit, Open Babel, ASE och pymatgen.",
+      "biology": "Sekvenser, anpassningar och varianter: Biopython, scikit-bio, pysam, samtools, bcftools och minimap2.",
+      "medicine": "Medicinska bilder (DICOM, NIfTI) och statistik över studier, inklusive överlevnadsanalys: pydicom, NiBabel, lifelines, scikit-survival.",
+      "maps": "Kartor, lager och koordinater: GeoPandas, GDAL, Shapely, Rasterio och pyproj.",
+      "finance": "Prissättning, risk och tidsserier: QuantLib, arch, statsmodels och pandas. Endast för x86-processorer.",
+      "optimisation": "Linjära, heltals-, konvexa och schemaläggningsproblem: HiGHS, Pyomo, CVXPY och OR-Tools.",
+      "astronomy": "Koordinater, kataloger och positioner på himlen: Astropy, astroquery och Skyfield.",
+      "signal": "Bilder, ljud och signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy och FFmpeg.",
+      "writing": "Dokument och artiklar i LaTeX med Tectonic, och konverteringar mellan format med Pandoc."
     }
   }
 }
