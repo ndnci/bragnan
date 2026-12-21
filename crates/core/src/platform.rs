@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 pub const CLAMAV_ADDR: &str = "clamav:3310";
 pub const VOICE_URL: &str = "http://voice:8096";
 pub const LOCAL_MODELS_URL: &str = "http://models:8080";
+pub const SANDBOX_URL: &str = "http://sandbox:8095";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -46,10 +47,18 @@ pub enum Service {
     Voice,
     /// Models that run on this server (ADR-0087).
     Models,
+    /// The code sandbox (ADR-0107). Turned on by the platform's variable once gVisor is on the
+    /// server, never from Bragnan: a change of the others keeps it as it is.
+    Sandbox,
 }
 
 impl Service {
-    pub const ALL: [Service; 3] = [Service::Antivirus, Service::Voice, Service::Models];
+    pub const ALL: [Service; 4] = [
+        Service::Antivirus,
+        Service::Voice,
+        Service::Models,
+        Service::Sandbox,
+    ];
 
     /// The Compose profile.
     pub fn profile(self) -> &'static str {
@@ -57,6 +66,7 @@ impl Service {
             Self::Antivirus => "antivirus",
             Self::Voice => "voice",
             Self::Models => "models",
+            Self::Sandbox => "sandbox",
         }
     }
 
@@ -240,6 +250,22 @@ mod tests {
         assert!(i.has(Service::Voice));
         assert!(i.can_update());
         assert!(!i.can_change_services());
+    }
+
+    #[test]
+    fn the_sandbox_is_a_service_of_the_template() {
+        let i = env(&[
+            ("BRAGNAN_PLATFORM", "coolify"),
+            ("BRAGNAN_VERSION", "0.6.0"),
+            ("BRAGNAN_PLATFORM_SERVICES", "voice,sandbox"),
+        ])
+        .unwrap();
+        assert!(i.has(Service::Sandbox));
+        assert!(
+            i.can_change_services(),
+            "turning it on does not lock the other services"
+        );
+        assert_eq!(i.services(), vec![Service::Voice, Service::Sandbox]);
     }
 
     #[test]

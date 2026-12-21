@@ -4,8 +4,111 @@
 # tags: ai,assistant,agent,llm,memory,self-hosted,privacy
 # logo: svgs/bragnan.png
 # port: 3000
+#
+# Bragnan for Coolify (docs/operations/platforms.md). Coolify generates the passwords, the tokens
+# and the vault key (SERVICE_*). COMPOSE_PROFILES turns on the optional services: antivirus, voice,
+# models, sandbox, with commas between them. Written by scripts/platform-templates.py: change it there.
 
 services:
+  # PostgreSQL with pgvector.
+  postgres:
+    image: "pgvector/pgvector:0.8.1-pg17"
+    init: true
+    shm_size: 256m
+    environment:
+      - "POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}"
+    volumes:
+      - "bragnan-pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, postgres]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Runs once before the server, then stops: the vault master key (the platform's on the first
+  # start, kept afterwards) and the database's roles and extensions. Safe to run again.
+  init:
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
+    command: [bragnan, init]
+    environment:
+      - "POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}"
+      - "BRAGNAN_DB_OWNER_PASSWORD=${SERVICE_PASSWORD_DBOWNER}"
+      - "BRAGNAN_MASTER_KEY=${SERVICE_REALBASE64_32_MASTERKEY}"
+    volumes:
+      - "bragnan-secrets:/run/secrets/bragnan"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    healthcheck:
+      disable: true
+    exclude_from_hc: true
+
+  # The server. It applies the database migrations when it starts.
+  api:
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
+    environment:
+      - "BRAGNAN_MODE=production"
+      - "BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}"
+      - "BRAGNAN_PLATFORM=coolify"
+      - "BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}"
+      - "DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan"
+      - "BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key"
+      - "BRAGNAN_VOICE_TOKEN=${SERVICE_PASSWORD_64_VOICE}"
+      - "BRAGNAN_LOCAL_MODELS_TOKEN=${SERVICE_PASSWORD_64_MODELS}"
+      - "BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}"
+      - "BRAGNAN_SANDBOX_TOKEN=${SERVICE_PASSWORD_64_SANDBOX}"
+      - "BRAGNAN_TRUST_PROXY_HEADERS=true"
+    volumes:
+      - "bragnan-objects:/var/lib/bragnan"
+      - "bragnan-secrets:/run/secrets/bragnan:ro"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    pids_limit: 512
+
+  # Background work: memory, tasks, automations, mail, indexing.
+  worker:
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
+    command: [bragnan-worker]
+    environment:
+      - "BRAGNAN_MODE=production"
+      - "BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}"
+      - "BRAGNAN_PLATFORM=coolify"
+      - "BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}"
+      - "DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan"
+      - "BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key"
+      - "BRAGNAN_VOICE_TOKEN=${SERVICE_PASSWORD_64_VOICE}"
+      - "BRAGNAN_LOCAL_MODELS_TOKEN=${SERVICE_PASSWORD_64_MODELS}"
+      - "BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}"
+      - "BRAGNAN_SANDBOX_TOKEN=${SERVICE_PASSWORD_64_SANDBOX}"
+    volumes:
+      - "bragnan-objects:/var/lib/bragnan"
+      - "bragnan-secrets:/run/secrets/bragnan:ro"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    mem_limit: 2g
+    pids_limit: 512
+    healthcheck:
+      disable: true
+
+  # The web app: the platform's proxy sends your domain here.
   web:
     image: "@IMAGE_PREFIX@/bragnan-web:${BRAGNAN_VERSION:-@VERSION@}"
     environment:
@@ -16,286 +119,116 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
+    tmpfs: [/tmp, /app/apps/web/.next/cache]
     mem_limit: 512m
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
-        ]
-      interval: 15s
-      timeout: 3s
-      start_period: 20s
-      retries: 5
-
-  api:
-    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
-    environment:
-      - BRAGNAN_MODE=production
-      - BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}
-      # Which platform this is, the version and the optional services it runs: Administration,
-      # Updates reads them (docs/operations/platforms.md).
-      - BRAGNAN_PLATFORM=coolify
-      - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
-      - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
-      - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
-      - BRAGNAN_LOCAL_MODELS_TOKEN_FILE=/run/secrets/bragnan-models/token
-      - BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}
-      # Update checks: the signed release list (docs/operations/updates.md).
-      - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
-      - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
-      - BRAGNAN_UPDATE_CHANNEL=${BRAGNAN_UPDATE_CHANNEL:-}
-      - DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan
-      - BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key
-      - BRAGNAN_STORAGE_DIR=/var/lib/bragnan
-      - BRAGNAN_BIND_ADDR=0.0.0.0:8080
-      - BRAGNAN_LOG_FORMAT=json
-      - BRAGNAN_TRUST_PROXY_HEADERS=true
-      - BRAGNAN_MAX_UPLOAD_MB=${BRAGNAN_MAX_UPLOAD_MB:-}
-      - BRAGNAN_STORAGE_QUOTA_MB=${BRAGNAN_STORAGE_QUOTA_MB:-}
-      - BRAGNAN_SMTP_HOST=${BRAGNAN_SMTP_HOST:-}
-      - BRAGNAN_SMTP_PORT=${BRAGNAN_SMTP_PORT:-}
-      - BRAGNAN_SMTP_SECURITY=${BRAGNAN_SMTP_SECURITY:-starttls}
-      - BRAGNAN_SMTP_USERNAME=${BRAGNAN_SMTP_USERNAME:-}
-      - BRAGNAN_SMTP_PASSWORD=${BRAGNAN_SMTP_PASSWORD:-}
-      - BRAGNAN_SMTP_FROM=${BRAGNAN_SMTP_FROM:-}
-      - BRAGNAN_OIDC_ISSUER=${BRAGNAN_OIDC_ISSUER:-}
-      - BRAGNAN_OIDC_CLIENT_ID=${BRAGNAN_OIDC_CLIENT_ID:-}
-      - BRAGNAN_OIDC_CLIENT_SECRET=${BRAGNAN_OIDC_CLIENT_SECRET:-}
-      - BRAGNAN_OIDC_NAME=${BRAGNAN_OIDC_NAME:-}
-      - RUST_LOG=${RUST_LOG:-info}
-    volumes:
-      - bragnan-objects:/var/lib/bragnan
-      - bragnan-secrets:/run/secrets/bragnan:ro
-      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
-      - bragnan-models-token:/run/secrets/bragnan-models:ro
-    depends_on:
-      postgres:
-        condition: service_healthy
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    tmpfs: ["/tmp"]
-    mem_limit: 1g
-    pids_limit: 512
-    healthcheck:
-      test: ["CMD", "bragnan", "status", "--url", "http://127.0.0.1:8080"]
-      interval: 15s
-      timeout: 3s
-      start_period: 30s
-      retries: 5
-
-  worker:
-    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
-    command: ["bragnan-worker"]
-    environment:
-      - BRAGNAN_MODE=production
-      - BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}
-      # As for the api service.
-      - BRAGNAN_PLATFORM=coolify
-      - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
-      - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
-      - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
-      - BRAGNAN_LOCAL_MODELS_TOKEN_FILE=/run/secrets/bragnan-models/token
-      - BRAGNAN_LOCAL_MODELS_MEMORY=${BRAGNAN_LOCAL_MODELS_MEMORY:-}
-      - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
-      - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
-      - BRAGNAN_UPDATE_CHANNEL=${BRAGNAN_UPDATE_CHANNEL:-}
-      - DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan
-      - BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key
-      - BRAGNAN_STORAGE_DIR=/var/lib/bragnan
-      - BRAGNAN_LOG_FORMAT=json
-      - BRAGNAN_SMTP_HOST=${BRAGNAN_SMTP_HOST:-}
-      - BRAGNAN_SMTP_PORT=${BRAGNAN_SMTP_PORT:-}
-      - BRAGNAN_SMTP_SECURITY=${BRAGNAN_SMTP_SECURITY:-starttls}
-      - BRAGNAN_SMTP_USERNAME=${BRAGNAN_SMTP_USERNAME:-}
-      - BRAGNAN_SMTP_PASSWORD=${BRAGNAN_SMTP_PASSWORD:-}
-      - BRAGNAN_SMTP_FROM=${BRAGNAN_SMTP_FROM:-}
-      - RUST_LOG=${RUST_LOG:-info}
-    volumes:
-      - bragnan-objects:/var/lib/bragnan
-      - bragnan-secrets:/run/secrets/bragnan:ro
-      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
-      - bragnan-models-token:/run/secrets/bragnan-models:ro
-    depends_on:
-      api:
-        condition: service_healthy
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    tmpfs: ["/tmp"]
-    mem_limit: 2g
-    pids_limit: 512
-    healthcheck:
-      disable: true
-
-  # PostgreSQL with pgvector. Before the server starts it creates the vault master key in the
-  # bragnan-secrets volume (from BRAGNAN_MASTER_KEY on the first start, kept afterwards), the
-  # tokens the server shares with the voice service and with the local models and, on the first
-  # start only, the Bragnan roles and
-  # extensions.
-  postgres:
-    image: pgvector/pgvector:0.8.1-pg17
-    # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
-    # timed out for one of its own that crashed, and restarts every connection (seen under load).
-    init: true
-    shm_size: 256m
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}
-      - POSTGRES_DB=postgres
-      - BRAGNAN_DB_OWNER_PASSWORD=${SERVICE_PASSWORD_DBOWNER}
-      - BRAGNAN_MASTER_KEY=${SERVICE_REALBASE64_32_MASTERKEY}
-    volumes:
-      - bragnan-pgdata:/var/lib/postgresql/data
-      - bragnan-secrets:/secrets
-      - bragnan-voice-token:/voice-secret
-      - bragnan-models-token:/models-secret
-    entrypoint:
-      - sh
-      - -c
-      - |
-        set -e
-        umask 077
-        if [ ! -s /secrets/master.key ]; then
-          printenv BRAGNAN_MASTER_KEY | grep . > /secrets/master.key || head -c 32 /dev/urandom | base64 > /secrets/master.key
-        fi
-        chown 10001:10001 /secrets/master.key
-        chmod 600 /secrets/master.key
-        if [ ! -s /voice-secret/token ]; then
-          head -c 48 /dev/urandom | base64 -w 0 > /voice-secret/token
-        fi
-        chown 10001:10001 /voice-secret/token
-        chmod 600 /voice-secret/token
-        if [ ! -s /models-secret/token ]; then
-          head -c 48 /dev/urandom | base64 -w 0 > /models-secret/token
-        fi
-        chown 10001:10001 /models-secret/token
-        chmod 600 /models-secret/token
-        umask 022
-        cat > /docker-entrypoint-initdb.d/01-bragnan.sql <<'SQL'
-        \set ON_ERROR_STOP on
-        \getenv owner_pw BRAGNAN_DB_OWNER_PASSWORD
-        CREATE ROLE bragnan_owner LOGIN CREATEDB PASSWORD :'owner_pw';
-        CREATE ROLE bragnan_app NOLOGIN NOBYPASSRLS;
-        GRANT bragnan_app TO bragnan_owner;
-        \connect template1
-        CREATE EXTENSION IF NOT EXISTS vector;
-        CREATE EXTENSION IF NOT EXISTS pgcrypto;
-        CREATE EXTENSION IF NOT EXISTS citext;
-        \connect postgres
-        CREATE DATABASE bragnan OWNER bragnan_owner;
-        \connect bragnan
-        CREATE EXTENSION IF NOT EXISTS vector;
-        CREATE EXTENSION IF NOT EXISTS pgcrypto;
-        CREATE EXTENSION IF NOT EXISTS citext;
-        ALTER SCHEMA public OWNER TO bragnan_owner;
-        SQL
-        exec docker-entrypoint.sh postgres
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d bragnan"]
-      interval: 5s
-      timeout: 3s
-      retries: 30
-
-  # Optional services, off unless COMPOSE_PROFILES names them: antivirus, voice, models, or several with
-  # commas between them. The server uses the ones that are on.
-  # Coolify leaves them out of the service's state (exclude_from_hc), or it would say it is down
-  # while they are off.
 
   # ClamAV checks every file added. It needs about 1.5 GB of memory, twice that while it reads new
   # signatures, and downloads them on its first start.
   clamav:
     profiles: [antivirus]
-    image: clamav/clamav:1.5.5
-    exclude_from_hc: true
+    image: "clamav/clamav:1.5.5"
     volumes:
-      - bragnan-clamav:/var/lib/clamav
+      - "bragnan-clamav:/var/lib/clamav"
     security_opt: ["no-new-privileges:true"]
     mem_limit: 4g
     pids_limit: 128
+    exclude_from_hc: true
 
   # Speech to text and text to speech on this server (docs/operations/voice.md).
   voice:
     profiles: [voice]
     image: "@IMAGE_PREFIX@/bragnan-voice:${BRAGNAN_VERSION:-@VERSION@}"
-    exclude_from_hc: true
     environment:
-      - VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+      - "VOICE_TOKEN=${SERVICE_PASSWORD_64_VOICE}"
     volumes:
-      - bragnan-voice-models:/var/lib/bragnan-voice
-      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
-    depends_on:
-      postgres:
-        condition: service_healthy
+      - "bragnan-voice-models:/var/lib/bragnan-voice"
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    tmpfs: ["/tmp"]
+    tmpfs: [/tmp]
     mem_limit: 2g
     cpus: 2
     pids_limit: 128
+    exclude_from_hc: true
 
-  # Models that run on this server, with LocalAI (docs/operations/local-models.md). An administrator
-  # chooses which ones to download, in Bragnan. Give it a limit with BRAGNAN_LOCAL_MODELS_MEMORY
-  # (12g for example): without one it may use all the memory of the machine.
+  # Models that run on this server, with LocalAI (docs/operations/local-models.md); an administrator
+  # chooses them in Bragnan. Give it a limit with BRAGNAN_LOCAL_MODELS_MEMORY (12g for example):
+  # without one it may use all the memory of the machine.
   models:
     profiles: [models]
-    image: localai/localai:v5.3.0@sha256:251caca25f7544de6d276c6d0786aa5330a86cac471645899784218af3ffd862
-    exclude_from_hc: true
-    # It starts as root to take its folders over, then runs as an unprivileged user.
+    image: "localai/localai:v5.3.0@sha256:251caca25f7544de6d276c6d0786aa5330a86cac471645899784218af3ffd862"
     cap_drop: [ALL]
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     security_opt: ["no-new-privileges:true"]
-    entrypoint:
-      - /bin/bash
-      - -c
-      - LOCALAI_API_KEY="$$(cat /run/secrets/bragnan-models/token)" exec /entrypoint.sh "$$@"
-      - models
     environment:
-      - LOCALAI_ADDRESS=:8080
-      - 'LOCALAI_GALLERIES=[{"name":"localai","url":"github:mudler/LocalAI/gallery/index.yaml@v5.3.0"}]'
-      # Administration changes these five.
-      - LOCALAI_MAX_ACTIVE_BACKENDS=1
-      - LOCALAI_WATCHDOG_IDLE=true
-      - LOCALAI_WATCHDOG_IDLE_TIMEOUT=15m
-      - LOCALAI_MEMORY_RECLAIMER=true
-      - LOCALAI_MEMORY_RECLAIMER_THRESHOLD=0.9
-      # What its models create is in the Files of whoever asked: its own copy goes after an hour.
-      - LOCALAI_GENERATED_CONTENT_PATH=/tmp/generated
-      - LOCALAI_RECLAIM_OUTPUTS_ENABLED=true
-      - LOCALAI_RECLAIM_OUTPUTS_TTL=1h
-      - LOCALAI_ADDONS_ENABLED=false
-      - LOCALAI_CHATS_HOST_EXEC=off
-      - LOCALAI_DISABLE_CHATS=true
-      - LOCALAI_DISABLE_COLLECTIONS=true
-      - LOCALAI_DISABLE_MCP=true
-      - LOCALAI_DISABLE_METRICS_ENDPOINT=true
-      - LOCALAI_P2P_MODE=off
+      - "LOCALAI_API_KEY=${SERVICE_PASSWORD_64_MODELS}"
+      - "LOCALAI_ADDRESS=:8080"
+      - "LOCALAI_GALLERIES=[{\"name\":\"localai\",\"url\":\"github:mudler/LocalAI/gallery/index.yaml@v5.3.0\"}]"
+      - "LOCALAI_MAX_ACTIVE_BACKENDS=1"
+      - "LOCALAI_WATCHDOG_IDLE=true"
+      - "LOCALAI_WATCHDOG_IDLE_TIMEOUT=15m"
+      - "LOCALAI_MEMORY_RECLAIMER=true"
+      - "LOCALAI_MEMORY_RECLAIMER_THRESHOLD=0.9"
+      - "LOCALAI_GENERATED_CONTENT_PATH=/tmp/generated"
+      - "LOCALAI_RECLAIM_OUTPUTS_ENABLED=true"
+      - "LOCALAI_RECLAIM_OUTPUTS_TTL=1h"
+      - "LOCALAI_ADDONS_ENABLED=false"
+      - "LOCALAI_CHATS_HOST_EXEC=off"
+      - "LOCALAI_DISABLE_CHATS=true"
+      - "LOCALAI_DISABLE_COLLECTIONS=true"
+      - "LOCALAI_DISABLE_MCP=true"
+      - "LOCALAI_DISABLE_METRICS_ENDPOINT=true"
+      - "LOCALAI_P2P_MODE=off"
     volumes:
-      - bragnan-local-models:/models
-      - bragnan-local-models-engines:/backends
-      - bragnan-local-models-settings:/configuration
-      - bragnan-local-models-data:/data
-      - bragnan-models-token:/run/secrets/bragnan-models:ro
-    depends_on:
-      postgres:
-        condition: service_healthy
-    mem_limit: ${BRAGNAN_LOCAL_MODELS_MEMORY:-0}
+      - "bragnan-local-models:/models"
+      - "bragnan-local-models-engines:/backends"
+      - "bragnan-local-models-settings:/configuration"
+      - "bragnan-local-models-data:/data"
+    mem_limit: "${BRAGNAN_LOCAL_MODELS_MEMORY:-0}"
     pids_limit: 4096
+    exclude_from_hc: true
+
+  # The code sandbox (docs/operations/sandbox.md): each program runs in a container of its own,
+  # without network, under gVisor, which must be installed on the server first (install.sh host
+  # --sandbox). The only service that reaches the container engine; BRAGNAN_DOCKER_GID is the group
+  # of its socket, which that command prints.
+  sandbox:
+    profiles: [sandbox]
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
+    command: [bragnan-sandbox]
+    environment:
+      - "BRAGNAN_SANDBOX_TOKEN=${SERVICE_PASSWORD_64_SANDBOX}"
+      - "BRAGNAN_SANDBOX_BIND=0.0.0.0:8095"
+      - "BRAGNAN_SANDBOX_RUNTIME=${BRAGNAN_SANDBOX_RUNTIME:-runsc}"
+      - "BRAGNAN_SANDBOX_IMAGE=@IMAGE_PREFIX@/bragnan-sandbox-runtime:${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_SANDBOX_BROWSER_IMAGE=@IMAGE_PREFIX@/bragnan-sandbox-browser:${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_SANDBOX_BUILD_IMAGE=@IMAGE_PREFIX@/bragnan-sandbox-build:${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_SANDBOX_WORKSHOP_IMAGE=@IMAGE_PREFIX@/bragnan-sandbox-workshop:${BRAGNAN_VERSION:-@VERSION@}"
+      - "BRAGNAN_SANDBOX_EGRESS_ALLOW=*"
+    group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    pids_limit: 128
+    healthcheck:
+      test: [CMD, bragnan-sandbox, check]
+      interval: 15s
+      timeout: 5s
+      start_period: 120s
+      retries: 5
+    exclude_from_hc: true
 
 volumes:
   bragnan-pgdata:
-  bragnan-objects:
   bragnan-secrets:
-  bragnan-voice-token:
+  bragnan-objects:
+  bragnan-clamav:
   bragnan-voice-models:
-  bragnan-models-token:
   bragnan-local-models:
   bragnan-local-models-engines:
   bragnan-local-models-settings:
   bragnan-local-models-data:
-  bragnan-clamav:

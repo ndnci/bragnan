@@ -126,6 +126,24 @@ const NO_GVISOR: &str = "gVisor (runsc) is required and the container engine has
                          docs/operations/sandbox.md), or set BRAGNAN_SANDBOX_RUNTIME=runc to accept \
                          standard containers, which share the host's kernel.";
 
+/// The group of the engine's socket, when this process is not in it: what `BRAGNAN_DOCKER_GID`
+/// must be (it varies from one server to another).
+fn socket_group(socket: &str) -> Option<u32> {
+    use std::os::unix::fs::MetadataExt as _;
+    let gid = std::fs::metadata(socket).ok()?.gid();
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    (!in_group(gid, &status)).then_some(gid)
+}
+
+/// Whether `/proc/self/status` names `gid` among the process's groups (`Gid:` and `Groups:`).
+fn in_group(gid: u32, status: &str) -> bool {
+    status
+        .lines()
+        .filter_map(|l| l.strip_prefix("Gid:").or_else(|| l.strip_prefix("Groups:")))
+        .flat_map(str::split_whitespace)
+        .any(|g| g.parse() == Ok(gid))
+}
+
 async fn start() -> Result<(), String> {
     let token = token()?;
     let image = var("BRAGNAN_SANDBOX_IMAGE").ok_or("BRAGNAN_SANDBOX_IMAGE is required")?;
@@ -143,11 +161,16 @@ async fn start() -> Result<(), String> {
     )
     .map_err(|e| format!("BRAGNAN_SANDBOX_EGRESS_*: {e}"))?;
 
-    let docker = Docker::new(socket);
-    docker
-        .ping()
-        .await
-        .map_err(|e| format!("container engine: {e}"))?;
+    let docker = Docker::new(&socket);
+    if let Err(e) = docker.ping().await {
+        return Err(match socket_group(&socket) {
+            Some(gid) => format!(
+                "container engine: {e}. Its socket belongs to group {gid}, which this service is not in: \
+                 set BRAGNAN_DOCKER_GID={gid}"
+            ),
+            None => format!("container engine: {e}"),
+        });
+    }
     let machine = docker.machine().await.map_err(|e| e.to_string())?;
     let limits = fit::limits(machine);
     tracing::info!(?machine, ?limits, "limits that follow the server");
@@ -400,5 +423,22 @@ async fn main() {
     if let Err(e) = start().await {
         tracing::error!(error = %e, "the sandbox controller cannot start");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::in_group;
+
+    #[test]
+    fn the_group_of_the_socket_is_found_among_the_process_groups() {
+        let status = "Name:\tbragnan-sandbox\nUid:\t10001\t10001\t10001\t10001\nGid:\t10001\t10001\t10001\t10001\nGroups:\t988 \n";
+        assert!(in_group(988, status));
+        assert!(in_group(10001, status));
+        assert!(
+            !in_group(999, status),
+            "BRAGNAN_DOCKER_GID=999 on a server whose socket is 988"
+        );
+        assert!(!in_group(98, status));
     }
 }

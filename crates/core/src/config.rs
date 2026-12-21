@@ -5,7 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
-use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, Service, VOICE_URL};
+use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, VOICE_URL};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -1338,7 +1338,12 @@ impl Config {
             .then(|| parse_or(&get, "BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE", false))
             .transpose()?
             .map(|private| WebhooksConfig { private });
-        let sandbox = sandbox_from(&get)?;
+        let sandbox = sandbox_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
+            None if key == "BRAGNAN_SANDBOX_URL" && platform_service(Service::Sandbox) => {
+                Some(SANDBOX_URL.to_owned())
+            }
+            value => value,
+        })?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
         let dns_json_url = api_url_from(&get, "BRAGNAN_DNS_JSON_URL", DNS_JSON_URL, mode)?;
@@ -4105,6 +4110,7 @@ mod tests {
             ("DATABASE_URL", "postgres://localhost/x"),
             ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
             ("BRAGNAN_LOCAL_MODELS_TOKEN", "0123456789abcdef0123456789abcdef"),
+            ("BRAGNAN_SANDBOX_TOKEN", "0123456789abcdef0123456789abcdef"),
         ];
         let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
         let on = |services: &'static str| {
@@ -4122,6 +4128,9 @@ mod tests {
         let both = on("antivirus,voice");
         assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
         assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));
+        assert!(both.sandbox.is_none());
+        let sandbox = on("sandbox").sandbox;
+        assert_eq!(sandbox.map(|s| s.url).as_deref(), Some("http://sandbox:8095"));
         // Without a platform these variables do nothing, and an unknown platform is a mistake.
         assert!(
             with(&[("BRAGNAN_PLATFORM_SERVICES", "voice")])

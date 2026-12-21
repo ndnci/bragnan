@@ -106,12 +106,16 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 FROM ${RUNTIME_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built.
 # The date is part of the layer, so that a build cache never keeps yesterday's packages.
+# /run/secrets/bragnan is where the platforms mount the secrets volume: a new volume takes its
+# owner, so `bragnan init` writes the vault key there without root (ADR-0107). A folder mounted
+# from the host, as the installer does, hides it.
 ARG UPDATES_OF=""
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates tini \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan --create-home bragnan
+    && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan --create-home bragnan \
+    && install -d -o 10001 -g 10001 -m 700 /run/secrets/bragnan
 COPY --from=build /out/ /usr/local/bin/
 COPY --from=onnxruntime /out/lib/ /usr/local/lib/onnxruntime/
 COPY --from=onnxruntime /out/doc/ /usr/share/doc/onnxruntime/

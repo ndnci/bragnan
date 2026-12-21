@@ -281,10 +281,21 @@ mod tests {
             ("COMPOSE_PROFILES", "antivirus,voice")
         );
         assert_eq!(Variable::parse("COMPOSE_PROFILES", "").unwrap().value(), "");
+        // The sandbox is a profile, so that changing the others keeps it (ADR-0107); the API
+        // never turns it on itself.
         assert_eq!(
-            Variable::parse("COMPOSE_PROFILES", "sandbox"),
-            Err(Error::Refused)
+            Variable::parse("COMPOSE_PROFILES", "voice,sandbox")
+                .unwrap()
+                .value(),
+            "voice,sandbox"
         );
+        for bad in ["shell", "voice,shell", "voice;sandbox"] {
+            assert_eq!(
+                Variable::parse("COMPOSE_PROFILES", bad),
+                Err(Error::Refused),
+                "{bad}"
+            );
+        }
     }
 
     #[test]
