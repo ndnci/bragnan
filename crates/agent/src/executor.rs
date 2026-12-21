@@ -849,15 +849,8 @@ pub async fn execute_with_files(
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
     // The light model, when the run has one, settles a topic the router's scores leave open.
-    let light = (models.main_from == 1).then(|| &models.candidates[0]);
-    let arbiter = light.map(|c| crate::arbiter::LightArbiter {
-        db,
-        scope,
-        run: &run,
-        provider: c.provider.as_ref(),
-        model: &c.model,
-        provider_id: c.provider_id,
-    });
+    let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
+    let arbiter = (models.main_from == 1).then(|| aside(&models.candidates[0]));
     let recall = memory::recall(
         db,
         embedders,
@@ -1021,11 +1014,12 @@ pub async fn execute_with_files(
             LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
         }
     };
-    // A new topic gets its title from the light model meanwhile; the request ends without waiting
-    // for it.
+    // A new topic gets its title meanwhile, from the light model when the run has one.
     let naming = async {
-        if let (Some(light), Some((topic, title))) = (&arbiter, &opened) {
-            light.name_topic(*topic, title, &request).await;
+        if let Some((topic, title)) = &opened {
+            let main = || aside(&models.candidates[models.main_from]);
+            let model = arbiter.unwrap_or_else(main);
+            model.name_topic(*topic, title, &request).await;
         }
     };
     let (ended, ()) = tokio::join!(answering, naming);

@@ -7,7 +7,9 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_memory::contexts;
 use bragnan_memory::forget;
 use bragnan_memory::graph::EntityRef;
 use bragnan_memory::people::{self, PersonFields};
@@ -24,6 +26,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
         Arc::new(Remember { reading: false }),
         Arc::new(Recall),
         Arc::new(ForgetMemory),
+        Arc::new(RenameTopic),
         Arc::new(SavePerson { reading: false }),
     ]
 }
@@ -549,6 +552,72 @@ impl Tool for ForgetMemory {
                         .join("\n")
                 ),
                 summary: format!("Forgot {} memory item(s).", forgotten.len()),
+                subject: None,
+            })
+        })
+    }
+}
+
+// ── rename_topic ────────────────────────────────────────────────────────────
+
+struct RenameTopic;
+
+static RENAME_TOPIC: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "rename_topic",
+    title: "Rename this topic",
+    description: "Gives the current conversation topic another title, shown on its card and in the \
+                  history: when the user asks for a title, or for a better one. Two to five words, in \
+                  the user's language.",
+    parameters: json!({
+        "type": "object",
+        "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 80 } },
+        "required": ["title"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    // Asked in any language, in a word or two: it is always at hand.
+    core: true,
+});
+
+impl Tool for RenameTopic {
+    fn def(&self) -> &ToolDef {
+        &RENAME_TOPIC
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let title = str_arg(&args, "title").unwrap_or_default().to_string();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let topic: Option<Uuid> = sqlx::query_scalar("SELECT context_id FROM runs WHERE id = $1")
+                .bind(ctx.run_id)
+                .fetch_optional(&mut *tx)
+                .await
+                .map_err(db_err)?
+                .flatten();
+            let Some(topic) = topic else {
+                return Err(ToolError::Failed(
+                    "This conversation is not filed under a topic, so it has no title to change.".into(),
+                ));
+            };
+            let patch = contexts::ContextPatch {
+                title: Some(title),
+                ..Default::default()
+            };
+            let topic = contexts::update(&mut tx, ctx.scope, topic, patch, "agent")
+                .await
+                .map_err(|e| match e.kind {
+                    ErrorKind::Validation => ToolError::Invalid("The title is empty or too long.".into()),
+                    _ => e.into(),
+                })?;
+            crate::events::touch_topic(&mut tx, topic.id).await?;
+            crate::memory::request_embedding(&mut tx, ctx.scope).await?;
+            tx.commit().await.map_err(db_err)?;
+            Ok(ToolOutput {
+                content: format!("The topic is now called “{}”.", topic.title),
+                summary: format!("Renamed the topic to “{}”.", topic.title),
                 subject: None,
             })
         })

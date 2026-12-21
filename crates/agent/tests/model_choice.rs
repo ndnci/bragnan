@@ -49,7 +49,8 @@ fn tool_call(name: &str, args: &str) -> Response<Body> {
 
 /// `/main`, `/light`, `/picked`, `/perf` answer in words; `/down` always fails; `/coder` asks to
 /// run code until it has a tool result, then answers; `/delegating` hands a code sub-task to a
-/// helper until it has its result, then answers.
+/// helper until it has its result, then answers; `/naming` names topics, renames one when asked for a
+/// better title, and answers the rest.
 async fn servers() -> String {
     let answered = |body: &str| body.contains("tool_call_id");
     let app = Router::new()
@@ -95,6 +96,18 @@ async fn servers() -> String {
                     text("Done.")
                 } else {
                     tool_call("delegate", r#"{"task":"Write the parser","kind":"code"}"#)
+                }
+            }),
+        )
+        .route(
+            "/naming/v1/chat/completions",
+            post(move |body: String| async move {
+                if body.contains("You name the subject") {
+                    text("Packing for Lisbon")
+                } else if body.contains("better title") && !answered(&body) {
+                    tool_call("rename_topic", r#"{"title":"Suitcase"}"#)
+                } else {
+                    text("Take a raincoat.")
                 }
             }),
         );
@@ -423,4 +436,77 @@ async fn a_helper_for_code_works_on_the_performance_models() {
             .unwrap();
     assert_eq!(reason.as_deref(), Some("code_helper"));
     assert_eq!(called(&db, child).await, [perf]);
+}
+
+async fn title_of(db: &Db, who: Scope, run: &runs::Run) -> String {
+    let mut tx = db.scoped(who).await.unwrap();
+    let topic = runs::get(&mut tx, run.id).await.unwrap().context_id.unwrap();
+    bragnan_memory::contexts::get(&mut tx, topic).await.unwrap().title
+}
+
+#[tokio::test]
+async fn without_a_light_model_the_one_that_answers_names_the_topic_and_the_assistant_can_rename_it() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let base = servers().await;
+    let naming = provider(&db, ada, &base, "naming").await;
+    let words = "I would like to know what to pack for Lisbon in the spring with two children";
+
+    routes(&db, ada, Profile::Balanced, &[naming], None).await;
+    let run = run(&db, ada, words, None).await;
+    assert_eq!(answer(&db, ada, &run).await, "Take a raincoat.");
+    assert_eq!(title_of(&db, ada, &run).await, "Packing for Lisbon");
+
+    // Asked for in the topic, the title changes, and its history says who did it.
+    let (again, _) = runs::start(
+        &db,
+        ada,
+        StartRun {
+            text: "Give this conversation a better title".into(),
+            context_id: runs::get(&mut db.scoped(ada).await.unwrap(), run.id)
+                .await
+                .unwrap()
+                .context_id,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let job = RunJob {
+        run_id: again.id,
+        tenant_id: ada.tenant_id,
+        user_id: ada.user_id,
+    };
+    let again = execute_job(&db, &job).await;
+    assert_eq!(again.status, "succeeded");
+    assert_eq!(title_of(&db, ada, &run).await, "Suitcase");
+    let by: Vec<String> = sqlx::query_scalar(
+        "SELECT actor FROM context_events WHERE kind = 'renamed' AND context_id = $1 ORDER BY created_at",
+    )
+    .bind(again.context_id)
+    .fetch_all(db.system())
+    .await
+    .unwrap();
+    assert_eq!(by, ["system", "agent"]);
+}
+
+#[tokio::test]
+async fn a_model_chosen_for_a_message_names_its_topic_too() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let base = servers().await;
+    let (main, light) = (
+        provider(&db, ada, &base, "main").await,
+        provider(&db, ada, &base, "light").await,
+    );
+    let naming = provider(&db, ada, &base, "naming").await;
+    routes(&db, ada, Profile::Balanced, &[main], Some(light)).await;
+    let run = run(
+        &db,
+        ada,
+        "What should we pack for two weeks in Lisbon",
+        Some(naming),
+    )
+    .await;
+    assert_eq!(title_of(&db, ada, &run).await, "Packing for Lisbon");
 }

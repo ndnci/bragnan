@@ -175,7 +175,14 @@ pub struct ContextPatch {
     pub summary: Option<Option<String>>,
 }
 
-pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, p: ContextPatch) -> Result<Context, Error> {
+/// Changes a context, asked by its owner on screen (`user`) or through their assistant (`agent`).
+pub async fn update(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    p: ContextPatch,
+    actor: &str,
+) -> Result<Context, Error> {
     let cur = get(tx, id).await?;
     if cur.merged_into.is_some() {
         return Err(Error::new(
@@ -219,7 +226,7 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, p: ContextPatch) -> Res
             scope,
             id,
             "renamed",
-            "user",
+            actor,
             json!({ "from": cur.title, "to": t }),
         )
         .await?;
@@ -232,7 +239,7 @@ pub async fn update(tx: &mut Tx, scope: Scope, id: Uuid, p: ContextPatch) -> Res
             scope,
             id,
             if a { "archived" } else { "restored" },
-            "user",
+            actor,
             json!({}),
         )
         .await?;
