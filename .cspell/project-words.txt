@@ -710,3 +710,9 @@ Tanimoto
 tidyr
 tidyverse
 ntfy
+homeserver
+msgtype
+nosub
+rocketchat
+tungstenite
+xapp

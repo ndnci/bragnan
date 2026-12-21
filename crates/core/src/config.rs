@@ -306,6 +306,13 @@ pub struct Config {
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
     pub whatsapp: Option<WhatsAppConfig>,
+    /// Chat apps of ADR-0102, each off until its token is set.
+    pub discord: Option<DiscordConfig>,
+    pub slack: Option<SlackConfig>,
+    pub mattermost: Option<MattermostConfig>,
+    pub rocket_chat: Option<RocketChatConfig>,
+    pub zulip: Option<ZulipConfig>,
+    pub matrix: Option<MatrixConfig>,
     /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
@@ -612,6 +619,66 @@ pub struct WhatsAppConfig {
     pub template: Option<(String, String)>,
     /// Graph API base URL (`BRAGNAN_WHATSAPP_API_URL`, default `https://graph.facebook.com/v23.0`).
     pub api_url: String,
+}
+
+/// A Discord bot (ADR-0102): what people write to it arrives over Discord's Gateway.
+#[derive(Debug, Clone)]
+pub struct DiscordConfig {
+    /// The bot's token, from the Developer Portal (`BRAGNAN_DISCORD_BOT_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+    /// API base URL (`BRAGNAN_DISCORD_API_URL`, default `https://discord.com/api/v10`).
+    pub api_url: String,
+}
+
+/// A Slack app in Socket Mode (ADR-0102): events arrive over a connection the worker opens.
+#[derive(Debug, Clone)]
+pub struct SlackConfig {
+    /// `xoxb-…` (`BRAGNAN_SLACK_BOT_TOKEN` or `_FILE`).
+    pub bot_token: Secret<String>,
+    /// `xapp-…`, with `connections:write` (`BRAGNAN_SLACK_APP_TOKEN` or `_FILE`).
+    pub app_token: Secret<String>,
+    /// Web API base URL (`BRAGNAN_SLACK_API_URL`, default `https://slack.com/api`).
+    pub api_url: String,
+}
+
+/// A Mattermost bot account (ADR-0102).
+#[derive(Debug, Clone)]
+pub struct MattermostConfig {
+    /// The server (`BRAGNAN_MATTERMOST_URL`).
+    pub server_url: String,
+    /// The bot's access token (`BRAGNAN_MATTERMOST_BOT_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+}
+
+/// A Rocket.Chat user with the bot role (ADR-0102).
+#[derive(Debug, Clone)]
+pub struct RocketChatConfig {
+    /// The server (`BRAGNAN_ROCKETCHAT_URL`).
+    pub server_url: String,
+    /// The bot user's id (`BRAGNAN_ROCKETCHAT_USER_ID`).
+    pub user_id: String,
+    /// Its personal access token (`BRAGNAN_ROCKETCHAT_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+}
+
+/// A Zulip bot (ADR-0102).
+#[derive(Debug, Clone)]
+pub struct ZulipConfig {
+    /// The organization's address (`BRAGNAN_ZULIP_URL`).
+    pub server_url: String,
+    /// The bot's email address (`BRAGNAN_ZULIP_BOT_EMAIL`).
+    pub email: String,
+    /// Its API key (`BRAGNAN_ZULIP_API_KEY` or `_FILE`).
+    pub api_key: Secret<String>,
+}
+
+/// A Matrix account for the assistant (ADR-0102): unencrypted direct messages only.
+#[derive(Debug, Clone)]
+pub struct MatrixConfig {
+    /// The homeserver's client API (`BRAGNAN_MATRIX_HOMESERVER_URL`).
+    pub homeserver_url: String,
+    /// The account's access token (`BRAGNAN_MATRIX_ACCESS_TOKEN` or `_FILE`).
+    pub access_token: Secret<String>,
 }
 
 /// Apps (§14, ADR-0018).
@@ -985,6 +1052,12 @@ impl Config {
         )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
+        let discord = discord_from(&get, mode)?;
+        let slack = slack_from(&get, mode)?;
+        let mattermost = mattermost_from(&get, mode)?;
+        let rocket_chat = rocket_chat_from(&get, mode)?;
+        let zulip = zulip_from(&get, mode)?;
+        let matrix = matrix_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
@@ -1173,6 +1246,12 @@ impl Config {
             drive_apis,
             telegram,
             whatsapp,
+            discord,
+            slack,
+            mattermost,
+            rocket_chat,
+            zulip,
+            matrix,
             sandbox,
             manager,
             relaynest,
@@ -1939,6 +2018,170 @@ fn telegram_from(
     }))
 }
 
+/// A token sent in a header: printable ASCII without spaces.
+fn token_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    file_key: &'static str,
+) -> Result<Option<Secret<String>>, ConfigError> {
+    let Some(token) = secret_from(get, key, file_key)? else {
+        return Ok(None);
+    };
+    let token = token.trim().to_owned();
+    if token.is_empty() {
+        return Ok(None);
+    }
+    if token.len() > 1024 || !token.bytes().all(|b| b.is_ascii_graphic()) {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "not a token".into(),
+        });
+    }
+    Ok(Some(Secret::new(token)))
+}
+
+/// A token without which a configured chat app cannot work.
+fn token_needed(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    file_key: &'static str,
+) -> Result<Secret<String>, ConfigError> {
+    token_from(get, key, file_key)?.ok_or(ConfigError::Missing(key))
+}
+
+/// The address of a server the administrator runs: HTTPS, or loopback outside production.
+fn server_url_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    mode: Mode,
+) -> Result<Option<String>, ConfigError> {
+    if get(key).is_none_or(|v| v.trim().is_empty()) {
+        return Ok(None);
+    }
+    api_url_from(get, key, "", mode).map(Some)
+}
+
+fn plain_from(get: &impl Fn(&str) -> Option<String>, key: &'static str) -> Option<String> {
+    get(key).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty())
+}
+
+fn discord_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<DiscordConfig>, ConfigError> {
+    let Some(token) = token_from(get, "BRAGNAN_DISCORD_BOT_TOKEN", "BRAGNAN_DISCORD_BOT_TOKEN_FILE")? else {
+        return Ok(None);
+    };
+    Ok(Some(DiscordConfig {
+        token,
+        api_url: api_url_from(
+            get,
+            "BRAGNAN_DISCORD_API_URL",
+            "https://discord.com/api/v10",
+            mode,
+        )?,
+    }))
+}
+
+fn slack_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<SlackConfig>, ConfigError> {
+    let Some(bot_token) = token_from(get, "BRAGNAN_SLACK_BOT_TOKEN", "BRAGNAN_SLACK_BOT_TOKEN_FILE")? else {
+        return Ok(None);
+    };
+    let app_token = token_needed(get, "BRAGNAN_SLACK_APP_TOKEN", "BRAGNAN_SLACK_APP_TOKEN_FILE")?;
+    if !bot_token.expose().starts_with("xoxb-") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SLACK_BOT_TOKEN",
+            reason: "a bot token starts with xoxb-".into(),
+        });
+    }
+    if !app_token.expose().starts_with("xapp-") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SLACK_APP_TOKEN",
+            reason: "an app-level token starts with xapp-".into(),
+        });
+    }
+    Ok(Some(SlackConfig {
+        bot_token,
+        app_token,
+        api_url: api_url_from(get, "BRAGNAN_SLACK_API_URL", "https://slack.com/api", mode)?,
+    }))
+}
+
+fn mattermost_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<MattermostConfig>, ConfigError> {
+    let Some(server_url) = server_url_from(get, "BRAGNAN_MATTERMOST_URL", mode)? else {
+        return Ok(None);
+    };
+    Ok(Some(MattermostConfig {
+        server_url,
+        token: token_needed(
+            get,
+            "BRAGNAN_MATTERMOST_BOT_TOKEN",
+            "BRAGNAN_MATTERMOST_BOT_TOKEN_FILE",
+        )?,
+    }))
+}
+
+fn rocket_chat_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<RocketChatConfig>, ConfigError> {
+    let Some(server_url) = server_url_from(get, "BRAGNAN_ROCKETCHAT_URL", mode)? else {
+        return Ok(None);
+    };
+    let user_id = plain_from(get, "BRAGNAN_ROCKETCHAT_USER_ID")
+        .ok_or(ConfigError::Missing("BRAGNAN_ROCKETCHAT_USER_ID"))?;
+    if user_id.len() > 64 || !user_id.chars().all(|c| c.is_ascii_alphanumeric()) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_ROCKETCHAT_USER_ID",
+            reason: "letters and digits".into(),
+        });
+    }
+    Ok(Some(RocketChatConfig {
+        server_url,
+        user_id,
+        token: token_needed(get, "BRAGNAN_ROCKETCHAT_TOKEN", "BRAGNAN_ROCKETCHAT_TOKEN_FILE")?,
+    }))
+}
+
+fn zulip_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<ZulipConfig>, ConfigError> {
+    let Some(server_url) = server_url_from(get, "BRAGNAN_ZULIP_URL", mode)? else {
+        return Ok(None);
+    };
+    let email =
+        plain_from(get, "BRAGNAN_ZULIP_BOT_EMAIL").ok_or(ConfigError::Missing("BRAGNAN_ZULIP_BOT_EMAIL"))?;
+    if email.len() > 254 || !email.contains('@') || email.contains([':', ' ']) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_ZULIP_BOT_EMAIL",
+            reason: "the bot's email address".into(),
+        });
+    }
+    Ok(Some(ZulipConfig {
+        server_url,
+        email,
+        api_key: token_needed(get, "BRAGNAN_ZULIP_API_KEY", "BRAGNAN_ZULIP_API_KEY_FILE")?,
+    }))
+}
+
+fn matrix_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<MatrixConfig>, ConfigError> {
+    let Some(homeserver_url) = server_url_from(get, "BRAGNAN_MATRIX_HOMESERVER_URL", mode)? else {
+        return Ok(None);
+    };
+    Ok(Some(MatrixConfig {
+        homeserver_url,
+        access_token: token_needed(
+            get,
+            "BRAGNAN_MATRIX_ACCESS_TOKEN",
+            "BRAGNAN_MATRIX_ACCESS_TOKEN_FILE",
+        )?,
+    }))
+}
+
 fn whatsapp_from(
     get: &impl Fn(&str) -> Option<String>,
     mode: Mode,
@@ -2599,6 +2842,76 @@ mod tests {
         let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
         assert_eq!(w.number.as_deref(), Some("33612345678"));
         assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
+    }
+
+    #[test]
+    fn other_chat_apps_need_their_whole_setup() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[
+            ("BRAGNAN_DISCORD_BOT_TOKEN", "MTA.abc.def"),
+            ("BRAGNAN_SLACK_BOT_TOKEN", "xoxb-1-2"),
+            ("BRAGNAN_SLACK_APP_TOKEN", "xapp-1-2"),
+            ("BRAGNAN_MATTERMOST_URL", "https://chat.example.test/"),
+            ("BRAGNAN_MATTERMOST_BOT_TOKEN", "mm"),
+            ("BRAGNAN_ROCKETCHAT_URL", "https://rc.example.test"),
+            ("BRAGNAN_ROCKETCHAT_USER_ID", "aBc123"),
+            ("BRAGNAN_ROCKETCHAT_TOKEN", "rc"),
+            ("BRAGNAN_ZULIP_URL", "https://z.example.test"),
+            ("BRAGNAN_ZULIP_BOT_EMAIL", "nova-bot@z.example.test"),
+            ("BRAGNAN_ZULIP_API_KEY", "zk"),
+            ("BRAGNAN_MATRIX_HOMESERVER_URL", "https://m.example.test"),
+            ("BRAGNAN_MATRIX_ACCESS_TOKEN", "syt_x"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.discord.map(|d| d.api_url).as_deref(),
+            Some("https://discord.com/api/v10")
+        );
+        assert!(c.slack.is_some() && c.rocket_chat.is_some() && c.zulip.is_some() && c.matrix.is_some());
+        assert_eq!(
+            c.mattermost.map(|m| m.server_url).as_deref(),
+            Some("https://chat.example.test")
+        );
+        for bad in [
+            vec![("BRAGNAN_SLACK_BOT_TOKEN", "xoxb-1")],
+            vec![
+                ("BRAGNAN_SLACK_BOT_TOKEN", "xoxp-1"),
+                ("BRAGNAN_SLACK_APP_TOKEN", "xapp-1"),
+            ],
+            vec![("BRAGNAN_DISCORD_BOT_TOKEN", "two words")],
+            vec![("BRAGNAN_MATTERMOST_URL", "https://chat.example.test")],
+            vec![
+                ("BRAGNAN_MATTERMOST_URL", "http://chat.example.test"),
+                ("BRAGNAN_MATTERMOST_BOT_TOKEN", "t"),
+            ],
+            vec![
+                ("BRAGNAN_MATTERMOST_URL", "http://127.0.0.1:8065"),
+                ("BRAGNAN_MATTERMOST_BOT_TOKEN", "t"),
+            ],
+            vec![
+                ("BRAGNAN_ROCKETCHAT_URL", "https://rc.example.test"),
+                ("BRAGNAN_ROCKETCHAT_TOKEN", "t"),
+            ],
+            vec![
+                ("BRAGNAN_ZULIP_URL", "https://z.example.test"),
+                ("BRAGNAN_ZULIP_BOT_EMAIL", "no-at"),
+                ("BRAGNAN_ZULIP_API_KEY", "k"),
+            ],
+            vec![("BRAGNAN_MATRIX_HOMESERVER_URL", "https://m.example.test")],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
     }
 
     #[test]

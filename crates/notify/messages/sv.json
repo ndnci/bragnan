@@ -87,7 +87,9 @@
     "done": "Klart.",
     "stopped": "Stoppad.",
     "failed": "Jag kunde inte slutföra detta.",
-    "failed_because": "Jag kunde inte slutföra detta: {error}"
+    "failed_because": "Jag kunde inte slutföra detta: {error}",
+    "reply_number": "Svara med numret på ditt svar.",
+    "encrypted": "Jag kan inte läsa krypterade meddelanden. Starta en ny konversation med mig med krypteringen avstängd."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Du har en ny avisering.",

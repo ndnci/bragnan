@@ -93,7 +93,9 @@
     "done": "Valmis.",
     "stopped": "Pysäytetty.",
     "failed": "En voinut suorittaa tätä loppuun.",
-    "failed_because": "En voinut suorittaa tätä loppuun: {error}"
+    "failed_because": "En voinut suorittaa tätä loppuun: {error}",
+    "reply_number": "Vastaa vastauksesi numerolla.",
+    "encrypted": "En voi lukea salattuja viestejä. Aloita uusi keskustelu kanssani salaus pois päältä."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Sinulla on uusi ilmoitus.",

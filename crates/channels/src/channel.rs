@@ -41,6 +41,9 @@ pub struct About {
     pub window_hours: Option<i64>,
     /// Several notifications of a subject go as one message (each message counts there).
     pub batches: bool,
+    /// Messages can carry buttons. Otherwise their answers are numbered in the text and the person
+    /// replies with a number ([`crate::ask`]).
+    pub buttons: bool,
     /// The client of this app when the configuration has one.
     pub build: Build,
 }
@@ -52,6 +55,12 @@ pub struct Channel(&'static About);
 impl Channel {
     pub const TELEGRAM: Channel = Channel(&crate::telegram::ABOUT);
     pub const WHATSAPP: Channel = Channel(&crate::whatsapp::ABOUT);
+    pub const DISCORD: Channel = Channel(&crate::discord::ABOUT);
+    pub const SLACK: Channel = Channel(&crate::slack::ABOUT);
+    pub const MATTERMOST: Channel = Channel(&crate::mattermost::ABOUT);
+    pub const ROCKET_CHAT: Channel = Channel(&crate::rocket_chat::ABOUT);
+    pub const ZULIP: Channel = Channel(&crate::zulip::ABOUT);
+    pub const MATRIX: Channel = Channel(&crate::matrix::ABOUT);
 
     pub fn as_str(self) -> &'static str {
         self.0.id
@@ -97,7 +106,16 @@ impl Serialize for Channel {
 }
 
 /// Every chat app Bragnan knows, in the order they are shown.
-pub const ALL: &[Channel] = &[Channel::TELEGRAM, Channel::WHATSAPP];
+pub const ALL: &[Channel] = &[
+    Channel::TELEGRAM,
+    Channel::WHATSAPP,
+    Channel::DISCORD,
+    Channel::SLACK,
+    Channel::MATTERMOST,
+    Channel::ROCKET_CHAT,
+    Channel::ZULIP,
+    Channel::MATRIX,
+];
 
 /// A call a chat app made to this instance's webhook, as it arrived.
 pub struct Hook<'a> {

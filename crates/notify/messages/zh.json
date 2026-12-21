@@ -87,7 +87,9 @@
     "done": "完成。",
     "stopped": "已停止。",
     "failed": "无法完成此操作。",
-    "failed_because": "无法完成此操作：{error}"
+    "failed_because": "无法完成此操作：{error}",
+    "reply_number": "请用您的答案编号回复。",
+    "encrypted": "我无法读取加密消息。请关闭加密后与我开始新的对话。"
   },
   "mobile_title": "Bragnan",
   "mobile_body": "您有一条新通知。",

@@ -10,12 +10,20 @@
 //! headers, never logged.
 
 pub mod channel;
+pub mod choices;
+pub mod discord;
 pub mod format;
 pub mod links;
+pub mod matrix;
+pub mod mattermost;
+pub mod rocket_chat;
+pub mod slack;
+mod socket;
 pub mod telegram;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod whatsapp;
+pub mod zulip;
 
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -27,6 +35,7 @@ use bragnan_net::{Policy, Url};
 use tokio::sync::Mutex;
 
 pub use channel::{ALL, About, Channel, ChatChannel, Hook, HookReply};
+pub use choices::ask;
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).
 pub const MAX_TEXT: usize = 4000;
@@ -57,6 +66,8 @@ pub enum Kind {
     },
     /// Anything else (a photo, a sticker, a voice note…).
     Other,
+    /// An encrypted message the assistant cannot read (Matrix).
+    Encrypted,
 }
 
 impl Inbound {
@@ -125,6 +136,26 @@ impl Outgoing {
         }
     }
 
+    /// [`Outgoing::rich`] under the subject's name in bold, when it is not shown by a thread.
+    pub(crate) fn rich_headed(&self) -> format::Rich {
+        let mut rich = self.rich();
+        if let (Some(h), None) = (&self.heading, &self.thread) {
+            let before = h.len() + 1;
+            for s in &mut rich.spans {
+                s.start += before;
+                s.end += before;
+            }
+            rich.text = format!("{h}\n{}", rich.text);
+            let heading = format::Span {
+                style: format::Style::Bold,
+                start: 0,
+                end: h.len(),
+            };
+            rich.spans.insert(0, heading);
+        }
+        rich.bounded(MAX_TEXT)
+    }
+
     /// The same message under a subject's name.
     pub fn headed(mut self, heading: &str) -> Self {
         let h: String = heading
@@ -160,6 +191,27 @@ pub fn bounded(text: &str) -> String {
     t
 }
 
+/// `a=1&b=2`, for a query or a form (reqwest's own need features this workspace leaves off).
+pub(crate) fn encode(pairs: &[(&str, &str)]) -> String {
+    let mut s = url::form_urlencoded::Serializer::new(String::new());
+    for (k, v) in pairs {
+        s.append_pair(k, v);
+    }
+    s.finish()
+}
+
+/// A form as the body of a request.
+pub(crate) trait FormBody {
+    fn form_body(self, pairs: &[(&str, &str)]) -> Self;
+}
+
+impl FormBody for bragnan_net::reqwest::RequestBuilder {
+    fn form_body(self, pairs: &[(&str, &str)]) -> Self {
+        self.header("content-type", "application/x-www-form-urlencoded")
+            .body(encode(pairs))
+    }
+}
+
 pub(crate) fn unavailable(what: &str) -> Error {
     Error::new(
         ErrorKind::Unavailable,
@@ -191,6 +243,19 @@ impl Api {
             timeout,
             client: Mutex::new(None),
         })
+    }
+
+    /// A server the administrator runs (a Mattermost, a Matrix homeserver…): it may be on their
+    /// own network. Cloud metadata addresses stay refused.
+    pub(crate) fn private(base: &str, timeout: Duration) -> Result<Self, Error> {
+        Ok(Self {
+            policy: Policy::AllowPrivate,
+            ..Self::new(base, timeout)?
+        })
+    }
+
+    pub(crate) fn policy(&self) -> Policy {
+        self.policy
     }
 
     pub(crate) async fn client(&self) -> Result<bragnan_net::reqwest::Client, Error> {

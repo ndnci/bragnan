@@ -93,7 +93,9 @@
     "done": "Ferdig.",
     "stopped": "Stoppet.",
     "failed": "Jeg kunne ikke fullføre dette.",
-    "failed_because": "Jeg kunne ikke fullføre dette: {error}"
+    "failed_because": "Jeg kunne ikke fullføre dette: {error}",
+    "reply_number": "Svar med nummeret på svaret ditt.",
+    "encrypted": "Jeg kan ikke lese krypterte meldinger. Start en ny samtale med meg med kryptering slått av."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Du har et nytt varsel.",

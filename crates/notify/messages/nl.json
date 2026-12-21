@@ -93,7 +93,9 @@
     "done": "Klaar.",
     "stopped": "Gestopt.",
     "failed": "Ik kon dit niet voltooien.",
-    "failed_because": "Ik kon dit niet voltooien: {error}"
+    "failed_because": "Ik kon dit niet voltooien: {error}",
+    "reply_number": "Antwoord met het nummer van je antwoord.",
+    "encrypted": "Ik kan versleutelde berichten niet lezen. Start een nieuw gesprek met mij met versleuteling uitgeschakeld."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "U heeft een nieuwe melding.",

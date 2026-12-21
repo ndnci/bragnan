@@ -294,6 +294,95 @@ pub const UNITS: &[Unit] = &[
         ],
     },
     Unit {
+        id: "discord",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[secret(
+            "bot_token",
+            "BRAGNAN_DISCORD_BOT_TOKEN",
+            "BRAGNAN_DISCORD_BOT_TOKEN_FILE",
+        )
+        .required()],
+    },
+    Unit {
+        id: "slack",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            secret(
+                "bot_token",
+                "BRAGNAN_SLACK_BOT_TOKEN",
+                "BRAGNAN_SLACK_BOT_TOKEN_FILE",
+            )
+            .required(),
+            secret(
+                "app_token",
+                "BRAGNAN_SLACK_APP_TOKEN",
+                "BRAGNAN_SLACK_APP_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "mattermost",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("server_url"),
+        fields: &[
+            field("server_url", "BRAGNAN_MATTERMOST_URL", Kind::Text).required(),
+            secret(
+                "bot_token",
+                "BRAGNAN_MATTERMOST_BOT_TOKEN",
+                "BRAGNAN_MATTERMOST_BOT_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "rocket_chat",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("server_url"),
+        fields: &[
+            field("server_url", "BRAGNAN_ROCKETCHAT_URL", Kind::Text).required(),
+            field("user_id", "BRAGNAN_ROCKETCHAT_USER_ID", Kind::Text).required(),
+            secret(
+                "token",
+                "BRAGNAN_ROCKETCHAT_TOKEN",
+                "BRAGNAN_ROCKETCHAT_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "zulip",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("server_url"),
+        fields: &[
+            field("server_url", "BRAGNAN_ZULIP_URL", Kind::Text).required(),
+            field("email", "BRAGNAN_ZULIP_BOT_EMAIL", Kind::Text).required(),
+            secret("api_key", "BRAGNAN_ZULIP_API_KEY", "BRAGNAN_ZULIP_API_KEY_FILE").required(),
+        ],
+    },
+    Unit {
+        id: "matrix",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("homeserver_url"),
+        fields: &[
+            field("homeserver_url", "BRAGNAN_MATRIX_HOMESERVER_URL", Kind::Text).required(),
+            secret(
+                "access_token",
+                "BRAGNAN_MATRIX_ACCESS_TOKEN",
+                "BRAGNAN_MATRIX_ACCESS_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
         id: "mobile_push",
         group: Group::Messaging,
         sensitive: false,
@@ -527,9 +616,9 @@ mod tests {
     fn a_unit_with_secrets_says_whom_they_are_for_unless_the_secret_says_it() {
         for u in UNITS {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
-            // A Telegram token names its bot, Expo's only goes to Expo, a key of a scientific source
-            // only to that source.
-            if secrets > 0 && !matches!(u.id, "telegram" | "mobile_push" | "papers") {
+            // A Telegram or Discord token names its bot, Slack's tokens their app, Expo's only goes
+            // to Expo, a key of a scientific source only to that source.
+            if secrets > 0 && !matches!(u.id, "telegram" | "discord" | "slack" | "mobile_push" | "papers") {
                 assert!(u.anchor.is_some(), "{}", u.id);
             }
         }

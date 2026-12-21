@@ -297,6 +297,22 @@ impl Rich {
         self
     }
 
+    /// Written by `render` in at most `max` characters: marks and escapes take room too, so the
+    /// text is cut until it fits.
+    pub fn fit(self, max: usize, render: fn(&Rich) -> String) -> String {
+        let mut limit = max;
+        loop {
+            let out = render(&self.clone().bounded(limit));
+            if out.chars().count() <= max {
+                return out;
+            }
+            if limit < 40 {
+                return out.chars().take(max).collect();
+            }
+            limit = limit * 9 / 10;
+        }
+    }
+
     /// Telegram's entities: offsets and lengths count UTF-16 code units.
     pub fn telegram_entities(&self) -> Vec<Value> {
         let units =
@@ -325,43 +341,243 @@ impl Rich {
 
     /// The text with WhatsApp's marks; a link is followed by its address, which WhatsApp opens.
     pub fn whatsapp(&self) -> String {
+        self.marked(&WHATSAPP)
+    }
+
+    /// Markdown, for apps that read it (Discord, Mattermost, Zulip): what is not marked is escaped,
+    /// so that nothing in it is read as a mark.
+    pub fn markdown(&self) -> String {
+        self.marked(&MARKDOWN)
+    }
+
+    /// Slack's `mrkdwn`: `&`, `<` and `>` are escaped everywhere, as Slack asks.
+    pub fn slack(&self) -> String {
+        self.marked(&SLACK)
+    }
+
+    /// Rocket.Chat's marks: Slack's, with Markdown links.
+    pub fn rocket_chat(&self) -> String {
+        self.marked(&ROCKET_CHAT)
+    }
+
+    /// HTML as Matrix reads it (`org.matrix.custom.html`): everything is escaped, lines are kept.
+    pub fn html(&self) -> String {
+        self.marked(&HTML)
+    }
+
+    fn marked(&self, m: &Marks) -> String {
         // What to write at each place: ends first, the innermost one first; then starts.
         let mut marks: Vec<(usize, u8, usize, String)> = Vec::new();
         for (i, s) in self.spans.iter().enumerate() {
             let inner = self.spans.len() - i;
             let covered = self.text.get(s.start..s.end).unwrap_or_default();
             let (open, close) = match &s.style {
-                Style::Bold => ("*", "*".to_owned()),
-                Style::Italic => ("_", "_".to_owned()),
-                Style::Strike => ("~", "~".to_owned()),
-                Style::Code => ("`", "`".to_owned()),
-                Style::Pre(_) => ("```", "```".to_owned()),
-                Style::Link(url) if url == covered => continue,
-                Style::Link(url) => ("", format!(" ({url})")),
-                Style::Quote => {
-                    // Each line of it.
-                    marks.push((s.start, 1, i, "> ".to_owned()));
-                    for (at, _) in covered.match_indices('\n') {
-                        marks.push((s.start + at + 1, 1, i, "> ".to_owned()));
+                Style::Bold => (m.bold.0.to_owned(), m.bold.1.to_owned()),
+                Style::Italic => (m.italic.0.to_owned(), m.italic.1.to_owned()),
+                Style::Strike => (m.strike.0.to_owned(), m.strike.1.to_owned()),
+                Style::Code => (m.code.0.to_owned(), m.code.1.to_owned()),
+                Style::Pre(lang) => (m.pre)(lang),
+                Style::Link(url) if url == covered && !m.always_link => continue,
+                Style::Link(url) => (m.link)(url),
+                Style::Quote => match m.quote {
+                    Quote::Lines(mark) => {
+                        // Each line of it.
+                        marks.push((s.start, 1, i, mark.to_owned()));
+                        for (at, _) in covered.match_indices('\n') {
+                            marks.push((s.start + at + 1, 1, i, mark.to_owned()));
+                        }
+                        continue;
                     }
-                    continue;
-                }
+                    Quote::Around(open, close) => (open.to_owned(), close.to_owned()),
+                },
             };
-            marks.push((s.start, 1, i, open.to_owned()));
+            marks.push((s.start, 1, i, open));
             marks.push((s.end, 0, inner, close));
         }
         marks.sort();
+        let code: Vec<(usize, usize)> = self
+            .spans
+            .iter()
+            .filter(|s| matches!(s.style, Style::Code | Style::Pre(_)))
+            .map(|s| (s.start, s.end))
+            .collect();
         let mut out = String::with_capacity(self.text.len() + marks.len() * 4);
         let mut from = 0;
+        let write = |out: &mut String, from: usize, to: usize| {
+            let part = self.text.get(from..to).unwrap_or_default();
+            let in_code = code.iter().any(|&(s, e)| s <= from && to <= e && from < to);
+            (m.escape)(
+                out,
+                part,
+                in_code,
+                from == 0 || self.text.as_bytes().get(from - 1) == Some(&b'\n'),
+            );
+        };
         for (at, _, _, mark) in marks {
-            out.push_str(self.text.get(from..at).unwrap_or_default());
+            write(&mut out, from, at);
             out.push_str(&mark);
             from = at;
         }
-        out.push_str(self.text.get(from..).unwrap_or_default());
+        write(&mut out, from, self.text.len());
         out
     }
 }
+
+enum Quote {
+    /// Put before each line.
+    Lines(&'static str),
+    Around(&'static str, &'static str),
+}
+
+/// How an app marks each style, and escapes the rest.
+struct Marks {
+    bold: (&'static str, &'static str),
+    italic: (&'static str, &'static str),
+    strike: (&'static str, &'static str),
+    code: (&'static str, &'static str),
+    pre: fn(&str) -> (String, String),
+    link: fn(&str) -> (String, String),
+    /// A link that is its own address is marked too (otherwise the app finds it by itself).
+    always_link: bool,
+    quote: Quote,
+    /// Writes a part of the text: in code or not, at the start of a line or not.
+    escape: fn(&mut String, &str, bool, bool),
+}
+
+fn as_is(out: &mut String, text: &str, _: bool, _: bool) {
+    out.push_str(text);
+}
+
+fn fenced(_: &str) -> (String, String) {
+    ("```\n".to_owned(), "\n```".to_owned())
+}
+
+const WHATSAPP: Marks = Marks {
+    bold: ("*", "*"),
+    italic: ("_", "_"),
+    strike: ("~", "~"),
+    code: ("`", "`"),
+    pre: |_| ("```".to_owned(), "```".to_owned()),
+    link: |url| (String::new(), format!(" ({url})")),
+    always_link: false,
+    quote: Quote::Lines("> "),
+    escape: as_is,
+};
+
+const MARKDOWN: Marks = Marks {
+    bold: ("**", "**"),
+    italic: ("*", "*"),
+    strike: ("~~", "~~"),
+    code: ("`", "`"),
+    pre: |lang| (format!("```{lang}\n"), "\n```".to_owned()),
+    link: |url| {
+        (
+            "[".to_owned(),
+            format!("]({})", url.replace('(', "%28").replace(')', "%29")),
+        )
+    },
+    always_link: false,
+    quote: Quote::Lines("> "),
+    escape: |out, text, in_code, line_start| {
+        // Code cannot hold the mark that ends it: its backticks become a look-alike.
+        if in_code {
+            out.push_str(&text.replace('`', "ˋ"));
+            return;
+        }
+        let mut start = line_start;
+        for c in text.chars() {
+            let marking = matches!(
+                c,
+                '\\' | '*' | '_' | '~' | '`' | '|' | '[' | ']' | '<' | '>' | '@'
+            ) || (start && matches!(c, '#' | '-' | '+'));
+            if marking {
+                out.push('\\');
+            }
+            out.push(c);
+            start = c == '\n';
+        }
+    },
+};
+
+/// `&`, `<` and `>` are Slack's control characters, in code too.
+fn slack_escape(out: &mut String, text: &str, _: bool, _: bool) {
+    for c in text.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            c => out.push(c),
+        }
+    }
+}
+
+const SLACK: Marks = Marks {
+    bold: ("*", "*"),
+    italic: ("_", "_"),
+    strike: ("~", "~"),
+    code: ("`", "`"),
+    pre: fenced,
+    link: |url| {
+        (
+            format!("<{}|", url.replace('|', "%7C").replace('>', "%3E")),
+            ">".to_owned(),
+        )
+    },
+    always_link: false,
+    quote: Quote::Lines("> "),
+    escape: slack_escape,
+};
+
+const ROCKET_CHAT: Marks = Marks {
+    link: |url| {
+        (
+            "[".to_owned(),
+            format!("]({})", url.replace('(', "%28").replace(')', "%29")),
+        )
+    },
+    escape: as_is,
+    ..SLACK
+};
+
+fn html_escape(out: &mut String, text: &str, in_code: bool, _: bool) {
+    for c in text.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\n' if !in_code => out.push_str("<br>"),
+            c => out.push(c),
+        }
+    }
+}
+
+const HTML: Marks = Marks {
+    bold: ("<strong>", "</strong>"),
+    italic: ("<em>", "</em>"),
+    strike: ("<del>", "</del>"),
+    code: ("<code>", "</code>"),
+    pre: |lang| {
+        let lang: String = lang
+            .chars()
+            .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '+'))
+            .collect();
+        let class = if lang.is_empty() {
+            String::new()
+        } else {
+            format!(" class=\"language-{lang}\"")
+        };
+        (format!("<pre><code{class}>"), "</code></pre>".to_owned())
+    },
+    link: |url| {
+        let mut href = String::new();
+        html_escape(&mut href, url, true, false);
+        (format!("<a href=\"{href}\">"), "</a>".to_owned())
+    },
+    always_link: true,
+    quote: Quote::Around("<blockquote>", "</blockquote>"),
+    escape: html_escape,
+};
 
 #[cfg(test)]
 mod tests {
@@ -436,6 +652,49 @@ mod tests {
         assert_eq!(
             r.whatsapp(),
             "*Hi*\n\n*a _b_* ~c~ d (https://x.example) https://y.example\n\n> e\n> f"
+        );
+    }
+
+    #[test]
+    fn markdown_apps_get_marks_and_nothing_else_is_read_as_one() {
+        let r = rich(
+            "# Hi\n\n**a *b*** ~~c~~ [d](https://x.example/(1)) `x*y`\n\nnot \\*bold\\* @everyone\n\n```rs\nlet a = `b`;\n```",
+        );
+        assert_eq!(
+            r.markdown(),
+            "**Hi**\n\n**a *b*** ~~c~~ [d](https://x.example/%281%29) `x*y`\n\nnot \\*bold\\* \\@everyone\n\n```rs\nlet a = ˋbˋ;\n```"
+        );
+        assert_eq!(rich("- one\n- two").markdown(), "• one\n• two");
+        assert_eq!(
+            Rich {
+                text: "# not a title\n-1".into(),
+                spans: vec![]
+            }
+            .markdown(),
+            "\\# not a title\n\\-1"
+        );
+    }
+
+    #[test]
+    fn slack_and_rocket_chat_get_their_own_marks() {
+        let r = rich("**a** _b_ x < y > z & [d](https://x.example/?a=1|2)\n\n> e\n> f");
+        assert_eq!(
+            r.slack(),
+            "*a* _b_ x &lt; y &gt; z &amp; <https://x.example/?a=1%7C2|d>\n\n> e\n> f"
+        );
+        assert_eq!(
+            rich("**a** [d](https://x.example)").rocket_chat(),
+            "*a* [d](https://x.example)"
+        );
+    }
+
+    #[test]
+    fn matrix_gets_html_where_nothing_is_left_unescaped() {
+        let r =
+            rich("**a < b** \"q\" [d](https://x.example/?a=1&b=2)\nline\n\n```py\nif a < b:\n    pass\n```");
+        assert_eq!(
+            r.html(),
+            "<strong>a &lt; b</strong> &quot;q&quot; <a href=\"https://x.example/?a=1&amp;b=2\">d</a><br>line<br><br><pre><code class=\"language-py\">if a &lt; b:\n    pass</code></pre>"
         );
     }
 

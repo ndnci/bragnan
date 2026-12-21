@@ -149,6 +149,10 @@ pub struct ChatTexts {
     pub failed: &'static str,
     /// `{error}`
     pub failed_because: &'static str,
+    /// Under numbered answers, where a chat app has no buttons.
+    pub reply_number: &'static str,
+    /// The chat is encrypted and the assistant cannot read it (Matrix).
+    pub encrypted: &'static str,
 }
 
 /// One catalog per language of [`bragnan_core::locale::LOCALES`], in `messages/`. Their texts hold no

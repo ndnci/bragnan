@@ -13,8 +13,7 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::format::{Span, Style};
-use crate::{Api, Inbound, Kind, MAX_TEXT, Outgoing, bounded, unavailable};
+use crate::{Api, Inbound, Kind, Outgoing, bounded, unavailable};
 
 pub static ABOUT: About = About {
     id: "telegram",
@@ -27,6 +26,7 @@ pub static ABOUT: About = About {
     stop: "/stop",
     window_hours: None,
     batches: false,
+    buttons: true,
     build,
 };
 
@@ -254,22 +254,7 @@ impl Telegram {
 /// nothing in the text is interpreted), in a topic when one is given, otherwise under the subject's
 /// name in bold, and buttons: on one row when they are few and short, else one under the other.
 pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
-    let mut rich = out.rich();
-    if let (Some(h), None) = (&out.heading, &out.thread) {
-        let before = h.len() + 1;
-        for s in &mut rich.spans {
-            s.start += before;
-            s.end += before;
-        }
-        rich.text = format!("{h}\n{}", rich.text);
-        let heading = Span {
-            style: Style::Bold,
-            start: 0,
-            end: h.len(),
-        };
-        rich.spans.insert(0, heading);
-    }
-    let rich = rich.bounded(MAX_TEXT);
+    let rich = out.rich_headed();
     let mut body = json!({ "chat_id": chat_id, "text": rich.text,
                            "link_preview_options": { "is_disabled": true } });
     let entities = rich.telegram_entities();

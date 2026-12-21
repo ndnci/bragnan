@@ -86,6 +86,12 @@ its Conventional Commits.
   (`/api/v1/channels/<app>/webhook`, the same addresses as before for Telegram and WhatsApp) and a
   new `GET /api/v1/chats/channels`; `GET /api/v1/chats` returns the links only. This prepares many more
   chat apps.
+- **Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix**: people talk to their assistant
+  there too, answer its questions and get notifications. None of them needs this instance to be
+  reachable from the internet: the worker keeps a connection open or asks for new messages. Where
+  an app has no buttons, the answers of a question are numbered and the person replies with the
+  number. Matrix reads conversations without encryption only. Not confirmed yet with real
+  accounts.
 
 ## 0.4.0 — 2026-12-20
 

@@ -1,17 +1,18 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! One local stand-in for every chat app's API, for the tests of any crate (feature `testing`).
 //! It records each call, `(the last part of its path, its body)`, and answers like the real
-//! services: the Telegram Bot API and the WhatsApp Cloud API so far.
+//! services: the Telegram Bot API, the WhatsApp Cloud API, and Zulip's API under `/zulip` (its
+//! calls are recorded as `zulip:<last part>`, their forms as JSON objects).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use axum::{Json, Router, body::Bytes, extract::State, http::Uri};
-use bragnan_core::config::{TelegramConfig, WhatsAppConfig};
+use bragnan_core::config::{TelegramConfig, WhatsAppConfig, ZulipConfig};
 use bragnan_core::redact::Secret;
 use serde_json::{Value, json};
 
-use crate::{Clients, telegram::Telegram, whatsapp::WhatsApp};
+use crate::{Clients, telegram::Telegram, whatsapp::WhatsApp, zulip::Zulip};
 
 pub const TELEGRAM_TOKEN: &str = "4242:test-bot-token";
 pub const TELEGRAM_BOT: &str = "nova_test_bot";
@@ -19,6 +20,7 @@ pub const WHATSAPP_PHONE_ID: &str = "1055";
 pub const WHATSAPP_NUMBER: &str = "15550001111";
 pub const WHATSAPP_APP_SECRET: &str = "wa-app-secret";
 pub const WHATSAPP_TEMPLATE: &str = "bragnan_notice";
+pub const ZULIP_BOT: &str = "nova-bot@zulip.test";
 
 pub type Calls = Arc<Mutex<Vec<(String, Value)>>>;
 
@@ -36,16 +38,39 @@ pub struct FakeChats {
 }
 
 async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
-    // A picture is not JSON: what is kept is its text, where its fields can be read.
-    let body: Value = serde_json::from_slice(&body)
-        .unwrap_or_else(|_| json!({ "multipart": String::from_utf8_lossy(&body) }));
     let path = uri.path().to_owned();
-    let last = path.rsplit('/').next().unwrap_or_default().to_owned();
+    let zulip = path.starts_with("/zulip/");
+    // A picture is not JSON: what is kept is its text, where its fields can be read.
+    let body: Value = match serde_json::from_slice(&body) {
+        Ok(v) => v,
+        Err(_) if zulip && !body.is_empty() && !body.starts_with(b"--") => {
+            let form: serde_json::Map<String, Value> = url::form_urlencoded::parse(&body)
+                .map(|(k, v)| (k.into_owned(), Value::String(v.into_owned())))
+                .collect();
+            Value::Object(form)
+        }
+        Err(_) => json!({ "multipart": String::from_utf8_lossy(&body) }),
+    };
+    let mut last = path.rsplit('/').next().unwrap_or_default().to_owned();
+    if zulip {
+        last = format!("zulip:{last}");
+    }
     let n = {
         let mut c = s.calls.lock().unwrap();
         c.push((last.clone(), body));
         c.len()
     };
+    // Zulip.
+    if zulip {
+        return Json(match last.as_str() {
+            "zulip:me" => json!({ "result": "success", "user_id": 1, "email": ZULIP_BOT }),
+            "zulip:messages" => json!({ "result": "success", "id": 900 + n }),
+            "zulip:register" => json!({ "result": "success", "queue_id": "q1", "last_event_id": -1 }),
+            "zulip:events" => json!({ "result": "success", "events": [] }),
+            "zulip:user_uploads" => json!({ "result": "success", "url": "/user_uploads/1/chart.png" }),
+            _ => json!({ "result": "success" }),
+        });
+    }
     // WhatsApp Cloud API.
     match last.as_str() {
         "media" => return Json(json!({ "id": "media-1" })),
@@ -100,11 +125,21 @@ impl FakeChats {
         }
     }
 
-    /// Every chat app of the stand-in: Telegram by polling, WhatsApp with a template.
+    pub fn zulip_config(&self) -> ZulipConfig {
+        ZulipConfig {
+            server_url: format!("{}/zulip", self.base),
+            email: ZULIP_BOT.into(),
+            api_key: Secret::new("zulip-key".into()),
+        }
+    }
+
+    /// Every chat app of the stand-in: Telegram by polling, WhatsApp with a template, and Zulip,
+    /// which has no buttons.
     pub fn clients(&self) -> Clients {
         Clients::new(vec![
             Arc::new(Telegram::new(&self.telegram_config(None)).unwrap()),
             Arc::new(WhatsApp::new(&self.whatsapp_config()).unwrap()),
+            Arc::new(Zulip::new(&self.zulip_config()).unwrap()),
         ])
     }
 
@@ -125,7 +160,7 @@ impl FakeChats {
             .collect()
     }
 
-    /// The texts of every message sent, Telegram's then WhatsApp's.
+    /// The texts of every message sent: Telegram's, WhatsApp's, then Zulip's.
     pub fn texts(&self) -> Vec<String> {
         let mut out: Vec<String> = self
             .sent("sendMessage")
@@ -139,6 +174,11 @@ impl FakeChats {
                 .unwrap_or_default()
                 .to_owned()
         }));
+        out.extend(
+            self.sent("zulip:messages")
+                .into_iter()
+                .map(|b| b["content"].as_str().unwrap_or_default().to_owned()),
+        );
         out
     }
 

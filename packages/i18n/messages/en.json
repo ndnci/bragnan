@@ -8020,6 +8020,77 @@
         "template": "Message template",
         "templateHint": "WhatsApp only lets a business write first with an approved template. Name and language, for example bragnan_notice:en, with one text variable."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "A bot people write to in direct messages. They need to share a server with it.",
+        "open": "Developer Portal",
+        "steps": [
+          "In the Discord Developer Portal, create an application, open Bot and copy its token here.",
+          "Under Installation, add the bot to a server the people who will use it are in: Discord only lets them write to a bot they share a server with.",
+          "Bragnan keeps a connection to Discord open itself: nothing needs to reach this server from the internet."
+        ],
+        "bot_token": "Bot token"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "An app of your workspace that people write to in its Messages tab.",
+        "open": "Slack apps",
+        "steps": [
+          "Create an app at Slack and turn on Socket Mode: copy the app-level token it makes, with connections:write, here.",
+          "In OAuth & Permissions, add the bot scopes chat:write, im:history, files:write and users:read, install the app and copy its bot token here.",
+          "In App Home, turn on the Messages tab. In Event Subscriptions, subscribe the bot to message.im. Turn on Interactivity."
+        ],
+        "bot_token": "Bot token",
+        "bot_tokenHint": "Starts with xoxb-.",
+        "app_token": "App-level token",
+        "app_tokenHint": "Starts with xapp-. Bragnan opens its connection to Slack with it, so nothing needs to reach this server from the internet."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "A bot account of your Mattermost server that people write to in direct messages.",
+        "steps": [
+          "In the System Console, Integrations, Bot Accounts, turn on bot account creation.",
+          "In Integrations, Bot Accounts, add a bot and copy its access token here, with the address of your server."
+        ],
+        "server_url": "Server address",
+        "server_urlHint": "For example https://chat.example.org. It may be on your own network.",
+        "bot_token": "Bot access token"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "A user of your Rocket.Chat server with the bot role, that people write to in direct messages.",
+        "steps": [
+          "In Administration, Users, create a user with the bot role.",
+          "Signed in as that user, in Profile, Personal Access Tokens, create a token that ignores two-factor authentication. Copy it and the user ID shown with it here."
+        ],
+        "server_url": "Server address",
+        "server_urlHint": "For example https://chat.example.org. It may be on your own network.",
+        "user_id": "User ID",
+        "token": "Personal access token"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "A bot of your Zulip organization that people write to in direct messages.",
+        "steps": [
+          "In Zulip, Personal settings, Bots, add a generic bot.",
+          "Copy its email address and API key here, with the address of your organization."
+        ],
+        "server_url": "Organization address",
+        "server_urlHint": "For example https://example.zulipchat.com.",
+        "email": "Bot email",
+        "api_key": "API key"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "An account of your homeserver that people write to in a direct message. Only conversations without encryption can be read.",
+        "steps": [
+          "Create an account for the assistant on your homeserver, sign in with it once and copy its access token (in Element: Settings, Help & About).",
+          "Copy the token here with the address of your homeserver. People then start a direct message with that account, with encryption turned off."
+        ],
+        "homeserver_url": "Homeserver address",
+        "homeserver_urlHint": "For example https://matrix.example.org. It may be on your own network.",
+        "access_token": "Access token"
+      },
       "mobile_push": {
         "name": "Notifications on phones",
         "about": "For the Bragnan mobile app, through Expo, which hands them to Apple and Google. They say that something is waiting, never what.",

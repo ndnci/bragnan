@@ -8020,6 +8020,77 @@
         "template": "Meddelandemall",
         "templateHint": "WhatsApp låter endast ett företag skriva först med en godkänd mall. Namn och språk, till exempel bragnan_notice:en, med en textvariabel."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "En bot som folk skriver till i direktmeddelanden. De måste dela en server med den.",
+        "open": "Utvecklarportal",
+        "steps": [
+          "I Discord Developer Portal, skapa en applikation, öppna Bot och kopiera dess token hit.",
+          "Under Installation, lägg till boten på en server där de som ska använda den är med: Discord tillåter bara att de skriver till en bot de delar server med.",
+          "Bragnan håller en anslutning till Discord öppen själv: inget behöver nå denna server från internet."
+        ],
+        "bot_token": "Bot-token"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "En app i din arbetsyta som folk skriver till i dess flik Meddelanden.",
+        "open": "Slack-appar",
+        "steps": [
+          "Skapa en app på Slack och aktivera Socket Mode: kopiera appnivå-token som skapas, med connections:write, hit.",
+          "I OAuth & Permissions, lägg till bot-scopes chat:write, im:history, files:write och users:read, installera appen och kopiera dess bot-token hit.",
+          "I App Home, aktivera fliken Meddelanden. I Event Subscriptions, prenumerera boten på message.im. Aktivera Interactivity."
+        ],
+        "bot_token": "Bot-token",
+        "bot_tokenHint": "Börjar med xoxb-.",
+        "app_token": "Appnivå-token",
+        "app_tokenHint": "Börjar med xapp-. Bragnan öppnar sin anslutning till Slack med den, så inget behöver nå denna server från internet."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Ett botkonto på din Mattermost-server som folk skriver till i direktmeddelanden.",
+        "steps": [
+          "I System Console, Integrations, Bot Accounts, aktivera skapande av botkonton.",
+          "I Integrations, Bot Accounts, lägg till en bot och kopiera dess åtkomsttoken hit, tillsammans med adressen till din server."
+        ],
+        "server_url": "Serveradress",
+        "server_urlHint": "Till exempel https://chat.example.org. Den kan vara på ditt eget nätverk.",
+        "bot_token": "Bot-åtkomsttoken"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "En användare på din Rocket.Chat-server med bot-rollen, som folk skriver till i direktmeddelanden.",
+        "steps": [
+          "I Administration, Users, skapa en användare med bot-rollen.",
+          "Inloggad som den användaren, i Profile, Personal Access Tokens, skapa en token som ignorerar tvåfaktorsautentisering. Kopiera den och användar-ID som visas med den hit."
+        ],
+        "server_url": "Serveradress",
+        "server_urlHint": "Till exempel https://chat.example.org. Den kan vara på ditt eget nätverk.",
+        "user_id": "Användar-ID",
+        "token": "Personlig åtkomsttoken"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "En bot i din Zulip-organisation som folk skriver till i direktmeddelanden.",
+        "steps": [
+          "I Zulip, Personal settings, Bots, lägg till en generisk bot.",
+          "Kopiera dess e-postadress och API-nyckel hit, tillsammans med adressen till din organisation."
+        ],
+        "server_url": "Organisationsadress",
+        "server_urlHint": "Till exempel https://example.zulipchat.com.",
+        "email": "Bot-e-post",
+        "api_key": "API-nyckel"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Ett konto på din hemserver som folk skriver till i ett direktmeddelande. Endast konversationer utan kryptering kan läsas.",
+        "steps": [
+          "Skapa ett konto för assistenten på din hemserver, logga in med det en gång och kopiera dess åtkomsttoken (i Element: Inställningar, Hjälp & Om).",
+          "Kopiera token hit tillsammans med adressen till din hemserver. Folk startar sedan ett direktmeddelande med det kontot, med kryptering avstängd."
+        ],
+        "homeserver_url": "Hemserveradress",
+        "homeserver_urlHint": "Till exempel https://matrix.example.org. Den kan vara på ditt eget nätverk.",
+        "access_token": "Åtkomsttoken"
+      },
       "mobile_push": {
         "name": "Notiser på telefoner",
         "about": "För Bragnan-mobilappen, via Expo, som överlämnar dem till Apple och Google. De säger att något väntar, aldrig vad.",

@@ -8020,6 +8020,77 @@
         "template": "Plantilla de mensaje",
         "templateHint": "WhatsApp solo deja que una empresa escriba primero con una plantilla aprobada. Nombre e idioma, por ejemplo bragnan_notice:es, con una variable de texto."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "Un bot al que la gente escribe en mensajes directos. Necesita compartir un servidor con él.",
+        "open": "Portal para desarrolladores",
+        "steps": [
+          "En el Portal para desarrolladores de Discord, crea una aplicación, abre Bot y copia su token aquí.",
+          "En Instalación, agrega el bot a un servidor donde estén las personas que lo usarán: Discord solo les permite escribir a un bot con el que compartan un servidor.",
+          "Bragnan mantiene una conexión abierta con Discord por sí mismo: no es necesario que nada llegue a este servidor desde internet."
+        ],
+        "bot_token": "Token del bot"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "Una aplicación de tu espacio de trabajo a la que la gente escribe en su pestaña de Mensajes.",
+        "open": "Aplicaciones de Slack",
+        "steps": [
+          "Crea una aplicación en Slack y activa el Modo Socket: copia aquí el token a nivel de aplicación que genera, con connections:write.",
+          "En OAuth y Permisos, agrega los alcances del bot chat:write, im:history, files:write y users:read, instala la aplicación y copia aquí su token del bot.",
+          "En Inicio de la aplicación, activa la pestaña Mensajes. En Suscripciones a eventos, suscribe el bot a message.im. Activa la Interactividad."
+        ],
+        "bot_token": "Token del bot",
+        "bot_tokenHint": "Comienza con xoxb-.",
+        "app_token": "Token a nivel de aplicación",
+        "app_tokenHint": "Comienza con xapp-. Bragnan abre su conexión a Slack con él, por lo que no es necesario que nada llegue a este servidor desde internet."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Una cuenta de bot de tu servidor Mattermost a la que la gente escribe en mensajes directos.",
+        "steps": [
+          "En la Consola del sistema, Integraciones, Cuentas de bot, activa la creación de cuentas de bot.",
+          "En Integraciones, Cuentas de bot, agrega un bot y copia aquí su token de acceso, junto con la dirección de tu servidor."
+        ],
+        "server_url": "Dirección del servidor",
+        "server_urlHint": "Por ejemplo https://chat.example.org. Puede estar en tu propia red.",
+        "bot_token": "Token de acceso del bot"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Un usuario de tu servidor Rocket.Chat con el rol de bot, al que la gente escribe en mensajes directos.",
+        "steps": [
+          "En Administración, Usuarios, crea un usuario con el rol de bot.",
+          "Iniciando sesión como ese usuario, en Perfil, Tokens de acceso personal, crea un token que ignore la autenticación de dos factores. Cópialo junto con el ID de usuario mostrado aquí."
+        ],
+        "server_url": "Dirección del servidor",
+        "server_urlHint": "Por ejemplo https://chat.example.org. Puede estar en tu propia red.",
+        "user_id": "ID de usuario",
+        "token": "Token de acceso personal"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Un bot de tu organización Zulip al que la gente escribe en mensajes directos.",
+        "steps": [
+          "En Zulip, Configuración personal, Bots, agrega un bot genérico.",
+          "Copia aquí su dirección de correo electrónico y clave API, junto con la dirección de tu organización."
+        ],
+        "server_url": "Dirección de la organización",
+        "server_urlHint": "Por ejemplo https://example.zulipchat.com.",
+        "email": "Correo electrónico del bot",
+        "api_key": "Clave API"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Una cuenta de tu servidor doméstico (homeserver) a la que la gente escribe en un mensaje directo. Solo se pueden leer conversaciones sin cifrado.",
+        "steps": [
+          "Crea una cuenta para el asistente en tu servidor doméstico, inicia sesión con ella una vez y copia su token de acceso (en Element: Configuración, Ayuda y Acerca de).",
+          "Copia aquí el token junto con la dirección de tu servidor doméstico. Luego, la gente inicia un mensaje directo con esa cuenta, con el cifrado desactivado."
+        ],
+        "homeserver_url": "Dirección del servidor doméstico",
+        "homeserver_urlHint": "Por ejemplo https://matrix.example.org. Puede estar en tu propia red.",
+        "access_token": "Token de acceso"
+      },
       "mobile_push": {
         "name": "Avisos en los teléfonos",
         "about": "Para la aplicación móvil de Bragnan, mediante Expo, que los entrega a Apple y Google. Dicen que algo espera, nunca qué.",

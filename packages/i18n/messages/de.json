@@ -8020,6 +8020,77 @@
         "template": "Nachrichtenvorlage",
         "templateHint": "WhatsApp lässt ein Unternehmen nur mit einer genehmigten Vorlage zuerst schreiben. Name und Sprache, zum Beispiel bragnan_notice:de, mit einer Textvariablen."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "Ein Bot, dem Leute in Direktnachrichten schreiben. Sie müssen einen Server mit ihm teilen.",
+        "open": "Entwicklerportal",
+        "steps": [
+          "Erstelle im Discord-Entwicklerportal eine Anwendung, öffne Bot und kopiere dessen Token hierher.",
+          "Füge unter Installation den Bot zu einem Server hinzu, auf dem sich die Personen befinden, die ihn nutzen werden: Discord erlaubt ihnen nur, einem Bot zu schreiben, mit dem sie einen Server teilen.",
+          "Bragnan hält selbst eine Verbindung zu Discord offen: Es muss nichts aus dem Internet an diesen Server gelangen."
+        ],
+        "bot_token": "Bot-Token"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "Eine App deines Workspace, der Leute im Reiter „Messages“ schreiben.",
+        "open": "Slack-Apps",
+        "steps": [
+          "Erstelle eine App bei Slack und aktiviere den Socket-Modus: Kopiere das dadurch erstellte App-Level-Token mit connections:write hierher.",
+          "Füge unter OAuth & Permissions die Bot-Berechtigungen chat:write, im:history, files:write und users:read hinzu, installiere die App und kopiere deren Bot-Token hierher.",
+          "Aktiviere unter App Home den Reiter „Messages“. Abonniere unter Event Subscriptions den Bot für message.im. Aktiviere Interactivity."
+        ],
+        "bot_token": "Bot-Token",
+        "bot_tokenHint": "Beginnt mit xoxb-.",
+        "app_token": "App-Level-Token",
+        "app_tokenHint": "Beginnt mit xapp-. Bragnan öffnet damit seine Verbindung zu Slack, sodass nichts aus dem Internet an diesen Server gelangen muss."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Ein Bot-Konto deines Mattermost-Servers, dem Leute in Direktnachrichten schreiben.",
+        "steps": [
+          "Aktiviere in der Systemkonsole unter Integrationen, Bot-Konten die Erstellung von Bot-Konten.",
+          "Füge unter Integrationen, Bot-Konten einen Bot hinzu und kopiere dessen Zugriffstoken zusammen mit der Adresse deines Servers hierher."
+        ],
+        "server_url": "Serveradresse",
+        "server_urlHint": "Zum Beispiel https://chat.example.org. Es kann sich in deinem eigenen Netzwerk befinden.",
+        "bot_token": "Bot-Zugriffstoken"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Ein Benutzer deines Rocket.Chat-Servers mit der Bot-Rolle, dem Leute in Direktnachrichten schreiben.",
+        "steps": [
+          "Erstelle unter Administration, Benutzer einen Benutzer mit der Bot-Rolle.",
+          "Melde dich als dieser Benutzer an, erstelle unter Profil, Persönliche Zugriffstoken ein Token, das die Zwei-Faktor-Authentifizierung ignoriert. Kopiere es und die dabei angezeigte Benutzer-ID hierher."
+        ],
+        "server_url": "Serveradresse",
+        "server_urlHint": "Zum Beispiel https://chat.example.org. Es kann sich in deinem eigenen Netzwerk befinden.",
+        "user_id": "Benutzer-ID",
+        "token": "Persönliches Zugriffstoken"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Ein Bot deiner Zulip-Organisation, dem Leute in Direktnachrichten schreiben.",
+        "steps": [
+          "Füge in Zulip unter Persönliche Einstellungen, Bots einen generischen Bot hinzu.",
+          "Kopiere dessen E-Mail-Adresse und API-Schlüssel zusammen mit der Adresse deiner Organisation hierher."
+        ],
+        "server_url": "Organisationsadresse",
+        "server_urlHint": "Zum Beispiel https://example.zulipchat.com.",
+        "email": "Bot-E-Mail",
+        "api_key": "API-Schlüssel"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Ein Konto deines Homeservers, dem Leute in einer Direktnachricht schreiben. Es können nur Unterhaltungen ohne Verschlüsselung gelesen werden.",
+        "steps": [
+          "Erstelle ein Konto für den Assistenten auf deinem Homeserver, melde dich einmal damit an und kopiere dessen Zugriffstoken (in Element: Einstellungen, Hilfe & Info).",
+          "Kopiere das Token zusammen mit der Adresse deines Homeservers hierher. Die Leute beginnen dann eine Direktnachricht mit diesem Konto, wobei die Verschlüsselung deaktiviert ist."
+        ],
+        "homeserver_url": "Homeserver-Adresse",
+        "homeserver_urlHint": "Zum Beispiel https://matrix.example.org. Es kann sich in deinem eigenen Netzwerk befinden.",
+        "access_token": "Zugriffstoken"
+      },
       "mobile_push": {
         "name": "Benachrichtigungen auf Telefonen",
         "about": "Für die Bragnan-App, über Expo, das sie an Apple und Google weitergibt. Sie sagen, dass etwas wartet, nie was.",

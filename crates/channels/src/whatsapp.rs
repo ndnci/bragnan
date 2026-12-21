@@ -30,6 +30,7 @@ pub static ABOUT: About = About {
     // Meta's customer service window.
     window_hours: Some(24),
     batches: true,
+    buttons: true,
     build,
 };
 
