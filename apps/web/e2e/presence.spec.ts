@@ -535,12 +535,13 @@ test("model choice: a model for the next message, for every message, and the adm
   // For the next message only: the chip says so, the answer names the chosen model, then it goes.
   await more.click();
   await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
-  await expect(picker.getByRole("radio", { name: /bragnan-offline-echo/ })).toBeVisible();
-  await picker.getByRole("textbox", { name: "Search models" }).fill("nothing like this");
-  await expect(picker.getByText("No model matches this search.")).toBeVisible();
-  await picker.getByRole("textbox", { name: "Search models" }).fill("echo");
+  const models = picker.getByRole("combobox", { name: "Models you can choose" });
   await expect(picker.getByRole("button", { name: "For the next message only" })).toBeDisabled();
-  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  await models.click();
+  // One list, each model under the provider that offers it.
+  await expect(page.getByRole("listbox").getByText("Offline test model")).toBeVisible();
+  await page.getByRole("option", { name: "bragnan-offline-echo" }).click();
+  await expect(models).toContainText("bragnan-offline-echo");
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -564,7 +565,8 @@ test("model choice: a model for the next message, for every message, and the adm
   // For every message: kept on the server, still there after a reload, × goes back to the settings.
   await more.click();
   await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
-  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  await models.click();
+  await page.getByRole("option", { name: "bragnan-offline-echo" }).click();
   await picker.getByRole("button", { name: "For every message from now on" }).click();
   await expect(
     page.getByText("bragnan-offline-echo answers every message until you change it."),
@@ -1481,6 +1483,11 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await expect(page.getByText("2 files uploaded")).toBeVisible();
   await expect(list.getByRole("button", { name: /^q3-notes\.txt/ })).toBeVisible();
 
+  // Dropped on the list, a file goes into the folder, and not to the message box behind as well.
+  await drop(list, { file: "dropped-here.txt" });
+  await expect(list.getByRole("button", { name: /^dropped-here\.txt/ })).toBeVisible();
+  await expect(page.locator('ul[aria-label="Attachments"]')).toHaveCount(0);
+
   // Details: a text preview, a rename with tags, then a new version.
   await list.getByRole("button", { name: /^q3-notes\.txt/ }).click();
   await expect(dialog.getByRole("region", { name: "Preview" })).toContainText(
@@ -1653,6 +1660,34 @@ test("composer: pasted images become thumbnails, seen large and removed after a 
     await confirm.getByRole("button", { name: "Remove", exact: true }).click();
     await expect(confirm).toHaveCount(0);
   }
+  await expect(list).toHaveCount(0);
+});
+
+/** What the browser sends when something is dragged over an element and dropped there; whether the page took it. */
+async function drop(on: Locator, what: { file?: string; text?: string }) {
+  return on.evaluate((el, w) => {
+    const data = new DataTransfer();
+    if (w.text) data.setData("text/plain", w.text);
+    if (w.file) data.items.add(new File(["Dropped"], w.file, { type: "text/plain" }));
+    const send = (type: string) =>
+      !el.dispatchEvent(new DragEvent(type, { dataTransfer: data, bubbles: true, cancelable: true }));
+    send("dragenter");
+    send("dragover");
+    return send("drop");
+  }, what);
+}
+
+test("composer: a file dropped anywhere is attached, a dropped text is left to the browser", async () => {
+  const list = page.getByRole("list", { name: "Attachments" });
+  expect(await drop(page.locator("body"), { file: "dropped.txt" })).toBe(true);
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list).toContainText("dropped.txt");
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  expect(await drop(composer, { text: "A few words" })).toBe(false);
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await page.getByRole("button", { name: "Remove dropped.txt" }).click();
+  const confirm = page.getByRole("dialog", { name: "Remove this attachment?" });
+  await confirm.getByRole("button", { name: "Remove", exact: true }).click();
   await expect(list).toHaveCount(0);
 });
 

@@ -239,12 +239,17 @@ export function Composer({
       depth = Math.max(0, depth - 1);
       if (depth === 0) setDragging(false);
     };
-    const over = (e: DragEvent) => e.preventDefault();
+    // Files only: a text dragged to the message box is the browser's to insert.
+    const over = (e: DragEvent) => {
+      if (e.dataTransfer?.types.includes("Files")) e.preventDefault();
+    };
     const drop = (e: DragEvent) => {
-      e.preventDefault();
       depth = 0;
       setDragging(false);
-      if (e.dataTransfer?.files.length) addPicked(e.dataTransfer.files);
+      // Already taken by what they were dropped on, such as a folder of Files.
+      if (e.defaultPrevented || !e.dataTransfer?.types.includes("Files")) return;
+      e.preventDefault();
+      if (e.dataTransfer.files.length) addPicked(e.dataTransfer.files);
     };
     window.addEventListener("dragenter", enter);
     window.addEventListener("dragleave", leave);
