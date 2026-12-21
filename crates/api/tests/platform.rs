@@ -467,6 +467,34 @@ async fn optional_services_are_turned_on_through_the_platform() {
 }
 
 #[tokio::test]
+async fn the_sandbox_stays_as_the_platform_set_it() {
+    let token = ("BRAGNAN_SANDBOX_TOKEN", "0123456789abcdef0123456789abcdef");
+    let on = ("BRAGNAN_PLATFORM_SERVICES", "sandbox");
+    let i = instance(&[DOKPLOY, &[on, token]].concat()).await;
+    let fake = Fake::start(Platform::Dokploy).await;
+    i.connect(&fake).await;
+    let (s, v) = i
+        .send("PUT", "/services", json!({ "antivirus": true, "voice": false }))
+        .await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert!(fake.shared().env.contains("COMPOSE_PROFILES=antivirus,sandbox\n"));
+
+    // Off on the platform: changing the others from Bragnan never turns it on.
+    let i = instance(DOKPLOY).await;
+    let fake = Fake::start(Platform::Dokploy).await;
+    i.connect(&fake).await;
+    let (s, v) = i
+        .send(
+            "PUT",
+            "/services",
+            json!({ "antivirus": true, "voice": false, "sandbox": true }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert!(fake.shared().env.contains("COMPOSE_PROFILES=antivirus\n"));
+}
+
+#[tokio::test]
 async fn models_run_only_where_the_template_has_their_service() {
     let all = json!({ "antivirus": false, "voice": false, "models": true });
     let i = instance(DOKPLOY).await;
