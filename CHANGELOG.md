@@ -112,6 +112,9 @@ its Conventional Commits.
   topic, a Gotify application, a Pushover key, or an address called with a signed webhook (Standard
   Webhooks), whose secret is shown once. What they give is kept sealed, like a secret. ntfy, Gotify
   and Pushover are not confirmed yet with real accounts.
+- A guide page for people, **Chat apps**: linking, approving, the 24-hour windows, unlinking and
+  the apps that only receive notifications. The README and the feature overview list the chat apps,
+  visual answers, learning, roles and autonomy, deep research and science kits.
 
 ## 0.4.0 — 2026-12-20
 

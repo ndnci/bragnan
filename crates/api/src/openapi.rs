@@ -623,7 +623,7 @@ use crate::{error, routes};
         (name = "registry", description = "App registries: the signed index this instance serves, submissions and review, and the registries it reads"),
         (name = "skills", description = "Procedures the agent follows: written, proposed by the agent or imported, reviewed"),
         (name = "imports", description = "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, uploaded or fetched by the instance over SSH, previewed, then imported with the secrets ticked one by one"),
-        (name = "chats", description = "Chat apps (Telegram, WhatsApp…): the ones this instance has, linking chats, and the webhooks those services call"),
+        (name = "chats", description = "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"),
         (name = "apis", description = "The web APIs the assistant uses (REST, GraphQL), with keys from the vault"),
         (name = "mcp", description = "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"),
         (name = "github", description = "GitHub: the instance's GitHub App made from a manifest, each person's connection and repositories, app drafts stored on GitHub, and GitHub's deliveries (ADR-0078)"),

@@ -36,14 +36,13 @@ The answer comes under the steps, in its card, laid out: headings, lists, tables
 ticked or not, code with a button to copy it, formulas, and pictures of your Files. Once the request
 is over, its steps move to the top of the card, put away. The button at its top right shows them, and
 your choice holds for every answer, on all your devices. The button beside it gives the answer the
-whole window. On Telegram and WhatsApp, the same answer arrives with the app's own bold, lists and
-code. A picture from the web is shown as a link: loading it would tell its owner what you read.
+whole window. In a chat app, the same answer arrives with the app's own bold, lists and code. A picture from the web is shown as a link: loading it would tell its owner what you read.
 ([ADR-0092](../architecture/adr/0092-answer-card.md))
 
 An answer also shows what words say badly: charts, tables to sort, cards, steps, calendars, maps and
 diagrams. It can be used, too: sliders that change its figures as you move them, forms and choices that
-answer it with a press. The phone app shows the same things; Telegram and WhatsApp receive charts as
-pictures and choices as buttons. ([Answers you can see and use](answers.md))
+answer it with a press. The phone app shows the same things; chat apps receive charts as pictures
+where they can show them, and choices as buttons or numbered. ([Answers you can see and use](answers.md))
 
 **See everything** opens the details of the request: each action and what it made, the topic and
 the memories used, the model and the cost.
@@ -162,15 +161,31 @@ When the administrator has set it up, you also get addresses on your own domain 
 My addresses**: a main address, aliases and temporary addresses that stop receiving after a
 while. ([Addresses on your domain](../operations/own-addresses.md))
 
+## Deep research and budgets
+
+Some requests need far more than a few steps: reading thirty sources, comparing them, checking a
+figure again. Turn on **Deep research** in the **+** of the composer, or let the assistant turn it
+on when a request turns out bigger than it looked: it works longer, sends helpers side by side,
+tells you how it goes and ends with a report and its sources. It searches the web and scientific
+papers (arXiv, PubMed and Europe PMC, Crossref, OpenAlex, Semantic Scholar) and reads PDF and office documents.
+Give a request its own budget and time in the same **+**, and change them while it runs; at the
+limit it pauses and asks. ([Deep research and budgets](deep-research.md),
+[Web search and scientific papers](../operations/web-search.md))
+
 ## Chat apps
 
-Talk to Bragnan from Telegram or WhatsApp, after linking your account from the web app.
-([Chat apps](../operations/chat-apps.md))
+Talk to Bragnan from 22 chat apps: Telegram, WhatsApp, Discord, Slack, Mattermost, Rocket.Chat,
+Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messages, Signal, IRC,
+XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom and DingTalk, once an administrator has set them
+up. Link yours with a one-time code in **My Bragnan → Chats**, then ask, approve and get your
+notifications there, in your language. ntfy, Gotify, Pushover and a signed webhook of yours only
+receive notifications: you say where they go.
+([Chat apps](chat-apps.md), [setting them up](../operations/chat-apps.md))
 
 ## Notifications
 
-Reminders, approvals and results reach you in the web app, by email, as Web Push, or on your
-phone. Each automation and each theme is a subject of its own, with its unread count, and you
+Reminders, approvals and results reach you in the web app, by email, as Web Push, on your
+phone, in your [chat apps](chat-apps.md), or in ntfy, Gotify, Pushover or a signed webhook. Each automation and each theme is a subject of its own, with its unread count, and you
 choose per subject: at once, one daily digest, or silent. Set a reminder by asking ("remind me
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
 is waiting, never what.
@@ -226,7 +241,10 @@ it ran; **Make it an app** turns one you want to keep into an app.
 In the **workshop**, the assistant installs software and keeps it for next time: ffmpeg, pandoc, Python and
 Node.js packages, whole projects. Each person has their own, apart from the server, from their files and from
 their vault. It asks before it installs anything, what runs there has no internet, and the workshop can be put
-back as it was or emptied. ([The workshop](workshop.md))
+back as it was or emptied. ([The workshop](workshop.md)) An administrator can also install
+**science kits** for everyone, ready-made sets for a field: data and statistics, R, machine
+learning, CAD, fluids, chemistry, biology, medicine and studies, maps, finance, astronomy,
+writing… ([Science kits](../operations/kits.md))
 
 Internet access for programs, the browser, apps in Rust and the workshop are **off until someone needs
 them**. Your assistant then asks: an administrator approves and the request goes on, anyone else sends the

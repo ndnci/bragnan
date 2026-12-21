@@ -1,7 +1,8 @@
 # Notifications: email and Web Push
 
-The inbox always works. Email, Web Push, phones (see [mobile.md](mobile.md)) and linked chats
-(Telegram, WhatsApp: see [chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
+The inbox always works. Email, Web Push, phones (see [mobile.md](mobile.md)), linked chats and
+the apps that only receive notifications (ntfy, Gotify, Pushover, signed webhooks: see
+[chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
 My Bragnan → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
 ## Outgoing email

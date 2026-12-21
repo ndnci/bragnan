@@ -49515,7 +49515,7 @@
     },
     {
       "name": "chats",
-      "description": "Chat apps (Telegram, WhatsApp…): the ones this instance has, linking chats, and the webhooks those services call"
+      "description": "Chat apps (Telegram, WhatsApp, Signal, Slack…): the ones this instance has, linking chats, the destinations of the apps that only receive notifications (ntfy, Pushover…), and the webhooks those services call"
     },
     {
       "name": "apis",

@@ -1,0 +1,68 @@
+# Chat apps
+
+Your assistant can be in the chat apps you already use. You ask it something there, approve
+what it asks, and get your notifications, in your language. It has the same permissions there as
+in the web app, and never reads a group: only your own chat with it.
+
+Which apps you can use depends on your instance: an administrator sets each one up
+([Setting up chat apps](../operations/chat-apps.md)). Bragnan knows 22 of them: Telegram, WhatsApp,
+Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger,
+LINE, Viber, text messages, Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu or Lark, WeCom and
+DingTalk. Four more only receive notifications: ntfy, Gotify, Pushover and a signed webhook of
+yours ([below](#apps-that-only-receive-notifications)).
+
+## Linking your chat
+
+1. Open **My Bragnan → Chats** and press **Link** next to the app.
+2. Send what it shows to the assistant in that app: `/start` and the code on Telegram, `link` and
+   the code elsewhere. Some apps have a button that opens the chat with the code ready to send.
+3. A few seconds later, the chat shows as linked. Write to your assistant there.
+
+A code works once, for 15 minutes. A chat belongs to one account, and you have one chat per app:
+linking another one replaces it. An app marked **Not confirmed yet** was made from the service's
+documentation but not yet tried with a real account; tell your administrator if something does not
+work as described.
+
+## Asking and approving
+
+Write as you would in the web app. The answer comes with the app's own formatting; charts arrive as
+pictures where the app can show them, otherwise as text ([Answers you can see and
+use](answers.md)).
+
+When a request needs your approval, it can ask you there, with **Allow** and **Deny** buttons, or
+with numbered answers where the app has no buttons: reply with the number. Only the last question
+of the chat can be answered that way, within a day. Turn **Answer approval requests here** off in
+My Bragnan → Chats to approve only in the web app.
+
+WhatsApp, Messenger and WeCom let a business write to you only within 24 hours of your last message
+there. After that, your notifications stay in your inbox until you write again (WhatsApp may still
+send a short notice when your administrator set one up).
+
+## Notifications
+
+Choose in **My Bragnan → Notifications** whether they reach your chat apps, with your quiet hours
+and your daily digest ([Messages that never mix](inbox-subjects.md)). Where each message counts
+against an allowance (WhatsApp, Messenger, LINE, Viber, text messages, Zalo, DingTalk, Pushover),
+notifications of a subject are gathered into one message.
+
+## Unlinking
+
+Press **Unlink** in My Bragnan → Chats, or send `stop` in the chat (`/stop` on Telegram, `unlink` by
+text message). You can link it again later.
+
+## Apps that only receive notifications
+
+ntfy, Gotify, Pushover and signed webhooks have no chat with the assistant: instead of a code, you
+say where your notifications go, in **My Bragnan → Chats**.
+
+| App | What you give |
+| --- | --- |
+| ntfy | A topic of your instance's ntfy server. Choose one only you know, as hard to guess as a password, and subscribe to it in the ntfy app. |
+| Gotify | The token of an application you create under *Apps* in your own Gotify account. |
+| Pushover | Your user key, and the names of devices after a space if only some should ring. Pushover checks it. |
+| Signed webhook | An address of yours (a home automation server, a script, a workflow tool). Bragnan shows a signing secret once: keep it to check each call ([how](../operations/chat-apps.md#signed-webhooks)). |
+
+What you give is kept encrypted, like a secret, and used only to send. Your list shows just enough
+of it to recognize it. **Change** gives another one; **Stop** deletes it. Send a test from **My
+Bragnan → Notifications** to try it. Your assistant never reads anything there, and nothing asks for
+your approval there.

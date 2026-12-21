@@ -76,7 +76,8 @@ for it, with its own buttons.
 | --- | --- |
 | Web app | Everything |
 | Phone app | Everything, laid out for a small screen. A table is shared as a file with your other apps |
-| Telegram, WhatsApp | Charts as pictures, choices as buttons, the rest as text |
+| [Chat apps](chat-apps.md) | Charts as pictures where the app shows them (Telegram, WhatsApp, Discord, Slack, Teams, Signal and others), otherwise as text; choices as buttons where the app has them, otherwise numbered; the rest in the app's own formatting |
+| ntfy, Gotify, Pushover, webhooks | Notifications only, as text |
 | Emails and notifications | Text |
 | Read aloud | The words; of a chart or a map, only its title |
 

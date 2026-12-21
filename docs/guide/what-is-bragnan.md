@@ -21,8 +21,9 @@ tools, and answers. You see each step, never its private reasoning.
 - **Files.** It reads your documents, and the files you attach to a request.
 - **Tasks and automations.** It writes down what has to be done, reminds you, and runs requests on
   a schedule or when something happens.
-- **Mail and chat apps.** It reads and drafts mail in the accounts you connect, and answers in
-  Telegram or WhatsApp if you set them up.
+- **Mail and chat apps.** It reads and drafts mail in the accounts you connect, and answers in the
+  [chat apps](chat-apps.md) your instance has (Telegram, WhatsApp, Signal, Slack, Teams and many
+  more).
 - **Hands.** If an administrator enables them, a code sandbox runs code and a browser reads web
   pages. Apps from registries add more, each with only the permissions it declares.
 - **Voice.** You can talk to it and hear it, with your browser's speech, a voice service on your

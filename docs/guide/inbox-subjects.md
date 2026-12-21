@@ -30,6 +30,8 @@ digest due during quiet hours arrives when they end.
 
 ## On your phone and in your chats
 
+Linking a chat app, and what each one can do: [Chat apps](chat-apps.md).
+
 - **Phone app**: tapping a notification opens its subject. The notification itself only says that
   something is waiting; what it is stays on your instance.
 - **Telegram**: when the bot has topics turned on, each subject gets its own topic in your chat
