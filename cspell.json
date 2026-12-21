@@ -29,7 +29,16 @@
     "sql",
     "en-gb"
   ],
-  "ignoreRegExpList": ["Urls", "Email", "HexValues", "Base64", "UUID", "SHA", "\\b[0-9a-f]{7,40}\\b"],
+  "ignoreRegExpList": [
+    "GHSA(-[0-9a-z]{4}){3}",
+    "Urls",
+    "Email",
+    "HexValues",
+    "Base64",
+    "UUID",
+    "SHA",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
   "flagWords": [
     "afin",
     "ajout",
