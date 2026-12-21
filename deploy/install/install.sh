@@ -16,6 +16,8 @@
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
 #   ./install.sh uninstall             stop and remove the containers; the data stays
+#   ./install.sh host --sandbox        prepare this server for the code sandbox of a platform
+#                                      template (Coolify, Dokploy): gVisor, and the values to set
 #
 # What it never does: delete a database, a file or a backup, format or wipe anything, stop or
 # reconfigure a service that is not Bragnan's, or print a password. The only thing it ever deletes is
@@ -98,7 +100,11 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, backup, restore FILE, component add|remove NAME,
-main-domain NAME, status, setup-link, uninstall, help.
+main-domain NAME, status, setup-link, uninstall, host --sandbox, help.
+
+host --sandbox prepares this server for the code sandbox when Bragnan runs from a platform
+template (Coolify, Dokploy) instead of this installer: it installs gVisor and prints the values
+to set on the platform (docs/operations/platforms.md). It installs nothing else.
 
 main-domain NAME makes NAME the address of Bragnan (https://NAME, and Caddy's certificate when
 Caddy is in front). The previous domain keeps working: Bragnan redirects it to the new one once
@@ -200,7 +206,7 @@ KITS="data maths r ml cad cfd chemistry biology medicine maps finance optimisati
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
   case "$1" in
-    check | install | update | backup | status | setup-link | uninstall | help)
+    check | install | update | backup | status | setup-link | uninstall | host | help)
       [ -z "$CMD" ] || die "one command at a time"
       CMD="$1"
       ;;
@@ -273,6 +279,7 @@ CMD="${CMD:-install}"
 
 case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
 [ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || die "--no-gvisor goes with --sandbox"
+[ "$CMD" != host ] || [ "$SANDBOX" = 1 ] || die "host prepares this server for the code sandbox: install.sh host --sandbox"
 [ "$DELETE_MODELS" = 0 ] || [ "$COMPONENT_ACTION $COMPONENT" = "remove models" ] ||
   die "--delete-models goes with component remove models"
 case "$INSTALL_MODE" in "" | careful | free_for_admins | free) ;; *) die "--mode is careful, free-for-admins or free" ;; esac
@@ -2035,8 +2042,35 @@ cmd_uninstall() {
   say "    rm -rf $DIR"
 }
 
+# Bragnan runs from a platform's template (Coolify, Dokploy): what the template cannot do on the
+# server itself, for the code sandbox. Changes nothing of the platform or of Bragnan.
+cmd_host() {
+  [ "$(uname -s)" = Linux ] || die "the code sandbox needs Linux"
+  have docker || die "Docker is not installed here: install the platform first"
+  docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+  step "The code sandbox on this server"
+  if [ "$NO_GVISOR" = 1 ]; then
+    warn "without gVisor (--no-gvisor), programs share this server's kernel"
+  elif gvisor_ready; then
+    ok "gVisor (runsc) is installed and registered with Docker"
+  elif install_gvisor; then
+    ok "gVisor (runsc) installed and registered with Docker"
+  elif [ "$DRY" = 1 ]; then
+    :
+  else
+    die "gVisor could not be installed: run this again with --install-deps, see https://gvisor.dev/docs/user_guide/install/, or add --no-gvisor"
+  fi
+  say ""
+  say "  On the platform, in Bragnan's environment variables:"
+  say "    COMPOSE_PROFILES=sandbox      (added to the others, with commas between them)"
+  say "    BRAGNAN_DOCKER_GID=$(docker_gid)"
+  [ "$NO_GVISOR" = 0 ] || say "    BRAGNAN_SANDBOX_RUNTIME=runc"
+  say "  then deploy again. Bragnan shows the Code sandbox in Administration, Health."
+}
+
 case "$CMD" in
   check) cmd_check ;;
+  host) cmd_host ;;
   install) cmd_install ;;
   update) cmd_update ;;
   backup) do_backup "" ;;

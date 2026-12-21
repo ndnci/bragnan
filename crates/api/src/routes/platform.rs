@@ -458,6 +458,8 @@ pub async fn set_services(
         (Service::Antivirus, req.antivirus),
         (Service::Voice, req.voice),
         (Service::Models, req.models),
+        // Turned on by the platform's variable once the server is ready for it: kept as it is.
+        (Service::Sandbox, i.has(Service::Sandbox)),
     ]
     .into_iter()
     .filter_map(|(s, on)| on.then_some(s))
