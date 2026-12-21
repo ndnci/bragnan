@@ -4,6 +4,10 @@
 //! A link is made with a one-time code created in the app (8 characters, 15 minutes, used once,
 //! only its hash kept), sent from the chat. One chat per channel per person; a chat belongs to
 //! one person. Writing `/stop` (or `STOP`) in the chat removes the link.
+//!
+//! An app that only receives notifications (ntfy, Pushover…: [`crate::About::two_way`] false) has
+//! nothing to write a code in: the person gives their destination in the app instead
+//! ([`add_destination`]). It is sealed like a secret, by the caller, and opened only to send.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -218,6 +222,99 @@ pub async fn redeem(
     Ok(Some(link))
 }
 
+/// The AAD purpose of a sealed destination (`bragnan_vault::rewrap::ENCRYPTED_TABLES`).
+pub const DESTINATION_PURPOSE: &str = "chat.destination";
+
+/// A destination as stored: the key version, the wrapped key and the ciphertext of
+/// `bragnan_vault::Sealed`, which this crate does not depend on.
+pub struct SealedDestination {
+    pub key_version: i32,
+    pub wrapped_dek: Vec<u8>,
+    pub ciphertext: Vec<u8>,
+}
+
+/// The id of a new link, to seal its destination with before [`add_destination`].
+pub fn new_link_id() -> Uuid {
+    Uuid::now_v7()
+}
+
+/// Links the caller with a destination of a one-way app, replacing their previous one there.
+/// `id` comes from [`new_link_id`] and is the record the destination was sealed for. The chat's
+/// own id is `d:` and the link's id: two people may well send to the same place, and nobody can
+/// find out whether someone else uses a destination.
+pub async fn add_destination(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    channel: Channel,
+    label: &str,
+    sealed: SealedDestination,
+) -> Result<Link, Error> {
+    if channel.about().two_way {
+        return Err(Error::new(
+            ErrorKind::BadRequest,
+            "This chat app links with a code.",
+        ));
+    }
+    sqlx::query("DELETE FROM chat_links WHERE user_id = $1 AND channel = $2")
+        .bind(scope.user_id)
+        .bind(channel.as_str())
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let row: Row = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO chat_links (id, tenant_id, user_id, channel, external_id, display_name,
+                                 key_version, wrapped_dek, ciphertext)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(channel.as_str())
+    .bind(format!("d:{id}"))
+    .bind(label.chars().take(120).collect::<String>())
+    .bind(sealed.key_version)
+    .bind(sealed.wrapped_dek)
+    .bind(sealed.ciphertext)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let link = from_row(row).ok_or_else(|| Error::new(ErrorKind::Internal, "Unknown chat channel."))?;
+    audit(
+        tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "user",
+            actor_id: Some(scope.user_id),
+            target_type: Some("chat_link"),
+            target_id: Some(id.to_string()),
+            metadata: serde_json::json!({ "channel": channel.as_str(), "from": "destination" }),
+            ..AuditEntry::new("chat.linked", "success")
+        },
+    )
+    .await?;
+    Ok(link)
+}
+
+/// The sealed destination of a link (system path), when it has one.
+pub async fn sealed_destination(db: &Db, id: Uuid) -> Result<Option<SealedDestination>, Error> {
+    type Parts = (Option<i32>, Option<Vec<u8>>, Option<Vec<u8>>);
+    let row: Option<Parts> =
+        sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext FROM chat_links WHERE id = $1")
+            .bind(id)
+            .fetch_optional(db.system())
+            .await
+            .map_err(db_err)?;
+    Ok(match row {
+        Some((Some(key_version), Some(wrapped_dek), Some(ciphertext))) => Some(SealedDestination {
+            key_version,
+            wrapped_dek,
+            ciphertext,
+        }),
+        _ => None,
+    })
+}
+
 /// The link of a chat (system path), noting that the person just wrote. A deactivated account's
 /// chat is not linked to anything while it stays deactivated.
 pub async fn find(db: &Db, channel: Channel, external_id: &str) -> Result<Option<Link>, Error> {
@@ -299,12 +396,20 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Link>, Error> {
     Ok(rows.into_iter().filter_map(from_row).collect())
 }
 
+/// Whether the agent may ask for approvals in that chat. Never in a one-way app: nobody can answer.
 pub async fn set_approvals(tx: &mut Tx, id: Uuid, approvals: bool) -> Result<Link, Error> {
+    let one_way: Vec<&str> = crate::ALL
+        .iter()
+        .filter(|c| !c.about().two_way)
+        .map(|c| c.as_str())
+        .collect();
     let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "UPDATE chat_links SET approvals = $2 WHERE id = $1 RETURNING {COLUMNS}"
+        "UPDATE chat_links SET approvals = $2 WHERE id = $1 AND NOT ($2 AND channel = ANY($3))
+         RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(approvals)
+    .bind(&one_way)
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?;

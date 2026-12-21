@@ -328,6 +328,10 @@ pub struct Config {
     pub feishu: Option<FeishuConfig>,
     pub wecom: Option<WecomConfig>,
     pub dingtalk: Option<DingtalkConfig>,
+    pub ntfy: Option<NtfyConfig>,
+    pub gotify: Option<GotifyConfig>,
+    pub pushover: Option<PushoverConfig>,
+    pub notify_webhooks: Option<WebhooksConfig>,
     /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
@@ -899,6 +903,43 @@ pub struct DingtalkConfig {
     pub api_url: String,
 }
 
+/// An ntfy server people receive their notifications from (ADR-0106).
+#[derive(Debug, Clone)]
+pub struct NtfyConfig {
+    /// `https://ntfy.sh` or the instance's own (`BRAGNAN_NTFY_URL`).
+    pub url: String,
+    /// An access token of an account on that server, `tk_…`, which may write to people's topics
+    /// (`BRAGNAN_NTFY_TOKEN` or `_FILE`). Without one, Bragnan publishes as anyone may.
+    pub token: Option<Secret<String>>,
+}
+
+/// A Gotify server people receive their notifications from (ADR-0106).
+#[derive(Debug, Clone)]
+pub struct GotifyConfig {
+    /// `BRAGNAN_GOTIFY_URL`.
+    pub url: String,
+}
+
+/// An application of Pushover that sends people's notifications (ADR-0106).
+#[derive(Debug, Clone)]
+pub struct PushoverConfig {
+    /// The application's API token, 30 letters and digits (`BRAGNAN_PUSHOVER_APP_TOKEN` or
+    /// `_FILE`).
+    pub token: Secret<String>,
+    /// API base URL (`BRAGNAN_PUSHOVER_API_URL`, for tests only; default
+    /// `https://api.pushover.net`).
+    pub api_url: String,
+}
+
+/// People may have their notifications sent to an address of theirs, signed as Standard
+/// Webhooks says (ADR-0106; `BRAGNAN_NOTIFY_WEBHOOKS`).
+#[derive(Debug, Clone)]
+pub struct WebhooksConfig {
+    /// Addresses on private networks are allowed too, a home automation server for example
+    /// (`BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE`). Otherwise only public HTTPS addresses.
+    pub private: bool,
+}
+
 /// Apps (§14, ADR-0018).
 #[derive(Debug, Clone)]
 pub struct AppsConfig {
@@ -1290,6 +1331,13 @@ impl Config {
         let feishu = feishu_from(&get, mode)?;
         let wecom = wecom_from(&get, mode)?;
         let dingtalk = dingtalk_from(&get, mode)?;
+        let ntfy = ntfy_from(&get, mode)?;
+        let gotify = server_url_from(&get, "BRAGNAN_GOTIFY_URL", mode)?.map(|url| GotifyConfig { url });
+        let pushover = pushover_from(&get, mode)?;
+        let notify_webhooks = parse_or(&get, "BRAGNAN_NOTIFY_WEBHOOKS", false)?
+            .then(|| parse_or(&get, "BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE", false))
+            .transpose()?
+            .map(|private| WebhooksConfig { private });
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
@@ -1498,6 +1546,10 @@ impl Config {
             feishu,
             wecom,
             dingtalk,
+            ntfy,
+            gotify,
+            pushover,
+            notify_webhooks,
             sandbox,
             manager,
             relaynest,
@@ -2816,6 +2868,49 @@ fn zalo_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
     }))
 }
 
+fn ntfy_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<NtfyConfig>, ConfigError> {
+    let Some(url) = server_url_from(get, "BRAGNAN_NTFY_URL", mode)? else {
+        return Ok(None);
+    };
+    let token = token_from(get, "BRAGNAN_NTFY_TOKEN", "BRAGNAN_NTFY_TOKEN_FILE")?;
+    // An access token is `tk_` and 29 letters and digits.
+    if let Some(t) = &token {
+        let t = t.expose();
+        if !(t.len() == 32 && t.starts_with("tk_") && t[3..].bytes().all(|b| b.is_ascii_alphanumeric())) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_NTFY_TOKEN",
+                reason: "an access token of ntfy, tk_ and 29 letters and digits".into(),
+            });
+        }
+    }
+    Ok(Some(NtfyConfig { url, token }))
+}
+
+fn pushover_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<PushoverConfig>, ConfigError> {
+    let Some(token) = token_from(
+        get,
+        "BRAGNAN_PUSHOVER_APP_TOKEN",
+        "BRAGNAN_PUSHOVER_APP_TOKEN_FILE",
+    )?
+    else {
+        return Ok(None);
+    };
+    let t = token.expose();
+    if !(t.len() == 30 && t.bytes().all(|b| b.is_ascii_alphanumeric())) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_PUSHOVER_APP_TOKEN",
+            reason: "the application's API token, 30 letters and digits".into(),
+        });
+    }
+    Ok(Some(PushoverConfig {
+        token,
+        api_url: api_url_from(get, "BRAGNAN_PUSHOVER_API_URL", "https://api.pushover.net", mode)?,
+    }))
+}
+
 /// An identifier a service gives (an app ID, a client ID): letters, digits, `_`, `-` and `.`.
 fn identifier_from(get: &impl Fn(&str) -> Option<String>, key: &'static str) -> Result<String, ConfigError> {
     let v = plain_from(get, key).ok_or(ConfigError::Missing(key))?;
@@ -3747,6 +3842,58 @@ mod tests {
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn notification_apps_are_off_until_set_up_and_check_their_keys() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let none = cfg(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(none.ntfy.is_none() && none.gotify.is_none() && none.pushover.is_none());
+        assert!(none.notify_webhooks.is_none());
+        let app_token = "a".repeat(30);
+        let c = cfg(&[
+            ("BRAGNAN_NTFY_URL", "https://ntfy.sh/"),
+            ("BRAGNAN_NTFY_TOKEN", "tk_0123456789abcdefghijklmnopqrs"),
+            ("BRAGNAN_GOTIFY_URL", "https://push.example.org"),
+            ("BRAGNAN_PUSHOVER_APP_TOKEN", &app_token),
+            ("BRAGNAN_NOTIFY_WEBHOOKS", "true"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let ntfy = c.ntfy.unwrap_or_else(|| panic!("ntfy is set up"));
+        assert_eq!(ntfy.url, "https://ntfy.sh");
+        assert!(ntfy.token.is_some());
+        assert_eq!(
+            c.gotify.map(|g| g.url).as_deref(),
+            Some("https://push.example.org")
+        );
+        assert_eq!(
+            c.pushover.map(|p| p.api_url).as_deref(),
+            Some("https://api.pushover.net")
+        );
+        assert!(c.notify_webhooks.is_some_and(|w| !w.private));
+
+        let refused = |pairs: &[(&str, &str)]| cfg(pairs).err().map(|e| e.to_string()).unwrap_or_default();
+        assert!(
+            refused(&[
+                ("BRAGNAN_NTFY_URL", "https://ntfy.sh"),
+                ("BRAGNAN_NTFY_TOKEN", "secret")
+            ])
+            .contains("BRAGNAN_NTFY_TOKEN")
+        );
+        assert!(refused(&[("BRAGNAN_GOTIFY_URL", "http://push.example.org")]).contains("BRAGNAN_GOTIFY_URL"));
+        assert!(refused(&[("BRAGNAN_PUSHOVER_APP_TOKEN", "short")]).contains("BRAGNAN_PUSHOVER_APP_TOKEN"));
+        assert!(refused(&[("BRAGNAN_NOTIFY_WEBHOOKS", "maybe")]).contains("BRAGNAN_NOTIFY_WEBHOOKS"));
     }
 
     #[test]

@@ -1235,6 +1235,7 @@
       "cycle": "Die Aufgaben würden aufeinander warten.",
       "loop": "Eine Aufgabe kann nicht in sich selbst liegen.",
       "other_workspace": "Das gehört zu einem anderen Bereich.",
+      "other_server": "Dies befindet sich auf einem anderen Server als dem, den dieser Server verwendet.",
       "unknown": "Nicht gefunden oder nicht mit dir geteilt.",
       "past": "Dieser Zeitpunkt ist schon vorbei.",
       "too_far": "Das liegt zu weit in der Zukunft.",
@@ -1247,6 +1248,7 @@
       "managed": "Wird woanders verwaltet.",
       "forbidden": "Du kannst diesen Arbeitsbereich nicht nutzen.",
       "unreadable": "Diese Datei konnte nicht gelesen werden.",
+      "unresolvable": "Der Name dieser Adresse führt nirgendwohin.",
       "unknown_format": "Diese Datei ist kein Exportformat, das Bragnan kennt.",
       "encrypted_export": "Dieser Export ist verschlüsselt. Exportiere erneut ohne Passwort (eine einfache JSON- oder CSV-Datei).",
       "incorrect": "Dieses Passwort ist falsch.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Sende {text} an das Konto dieses Servers auf {channel}.",
     "thenWrite": "Der Chat wird hier innerhalb weniger Sekunden als verknüpft angezeigt. Schreib dann deinem Assistenten in {channel}.",
     "expires": "Der Code funktioniert einmal, bis {time}.",
-    "open": "{channel} öffnen"
+    "open": "{channel} öffnen",
+    "notifyOnly": "Nur Benachrichtigungen",
+    "notifyOnlyIntro": "Diese Apps erhalten nur deine Benachrichtigungen: Gib an, wohin jede sie sendet. Dein Assistent liest dort nichts.",
+    "notSet": "Nicht festgelegt",
+    "sendsTo": "Sendet an {name}, {date}",
+    "save": "Speichern",
+    "change": "Ändern",
+    "cancel": "Abbrechen",
+    "saved": "Gespeichert. Sende einen Test von Benachrichtigungen, um es auszuprobieren.",
+    "stopSending": "Stoppen",
+    "stopConfirm": "Benachrichtigungen an {channel} nicht mehr senden? Das von dir Angegebene wird gelöscht.",
+    "stopped": "Benachrichtigungen werden nicht mehr an {channel} gesendet.",
+    "secretTitle": "Signiergeheimnis",
+    "secretHint": "Kopiere es jetzt: Es wird nur dieses eine Mal angezeigt. Überprüfe den webhook-signature-Header jedes Aufrufs damit.",
+    "secretDone": "Fertig",
+    "destinationErrors": {
+      "other_server": "Dieses Thema befindet sich auf einem anderen ntfy-Server als {address}.",
+      "refused": "{channel} kennt diesen Schlüssel nicht oder hat kein aktives Gerät.",
+      "not_allowed": "Diese Adresse ist nicht erlaubt: Nur öffentliche HTTPS-Adressen, es sei denn, ein Administrator erlaubt private Netzwerke.",
+      "unresolvable": "Der Name dieser Adresse führt nirgendwo hin.",
+      "too_long": "Dies ist zu lang."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Thema",
+        "hint": "Wähle einen Themennamen, den nur du kennst, so schwer zu erraten wie ein Passwort, und abonniere ihn in der ntfy-App auf {address}. Gib dann hier seinen Namen oder seine Adresse an.",
+        "placeholder": "mein-schwer-zu-erratendes-thema",
+        "invalid": "Ein Thema hat 1 bis 64 Buchstaben, Ziffern, - und _."
+      },
+      "gotify": {
+        "label": "Anwendungs-Token",
+        "hint": "Erstelle in Gotify auf {address} eine Anwendung unter Apps und gib hier ihren Token an. Nur dein Gotify-Konto sieht ihre Nachrichten.",
+        "placeholder": "Der Token der Anwendung",
+        "invalid": "Ein Token enthält keine Leerzeichen."
+      },
+      "pushover": {
+        "label": "Benutzerschlüssel",
+        "hint": "Dein Benutzerschlüssel, der auf pushover.net nach der Anmeldung angezeigt wird. Um nur bestimmte Geräte zu benachrichtigen, füge nach einem Leerzeichen deren Namen, durch Kommas getrennt, hinzu.",
+        "placeholder": "Dein Benutzerschlüssel, dann Gerätenamen, falls gewünscht",
+        "invalid": "Ein Benutzerschlüssel hat 30 Buchstaben und Ziffern; Gerätenamen kommen nach einem Leerzeichen, durch Kommas getrennt."
+      },
+      "webhook": {
+        "label": "Adresse",
+        "hint": "Jede Benachrichtigung wird dorthin per POST als JSON gesendet, signiert wie von Standard Webhooks beschrieben. Bragnan erstellt das Signiergeheimnis und zeigt es einmal an.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Gib eine vollständige Adresse an, beginnend mit https://, ohne Benutzernamen oder Passwort."
+      },
+      "other": {
+        "label": "Ziel",
+        "hint": "Wohin {channel} deine Benachrichtigungen sendet.",
+        "placeholder": "Wie von {channel} angegeben",
+        "invalid": "{channel} akzeptiert dieses Ziel nicht."
+      }
+    }
   },
   "apis": {
     "title": "APIs",
@@ -8317,6 +8372,52 @@
         "client_secret": "Client-Geheimnis",
         "robot_code": "Robotercode",
         "robot_codeHint": "Wird auf der Roboterseite angezeigt. Lass es leer, wenn es sich um die Client-ID handelt, wie bei einem Roboter deiner eigenen App."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Nur Benachrichtigungen, über einen ntfy-Server: ntfy.sh oder deinen eigenen. Jede Person abonniert ein eigenes Thema in der ntfy-App und gibt es in Mein Bragnan an; ihr Assistent liest dort nichts.",
+        "steps": [
+          "Gib die Adresse des ntfy-Servers an, https://ntfy.sh oder deine eigene.",
+          "Wenn der Server zur Anmeldung auffordert, um zu veröffentlichen, gib ein Zugriffstoken eines Kontos an, das berechtigt ist, in die Themen anderer Personen zu schreiben. Auf ntfy.sh verschiebt ein Token auch die Grenzen von der Adresse dieses Servers auf dieses Konto.",
+          "Jede Person wählt dann ein Thema in Mein Bragnan, Chats aus."
+        ],
+        "url": "Serveradresse",
+        "urlHint": "Zum Beispiel https://ntfy.sh.",
+        "token": "Zugriffstoken",
+        "tokenHint": "Optional. Es beginnt mit tk_; es gewährt Zugriff auf das gesamte Konto, also erstell ein Konto für Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Nur Benachrichtigungen, über deinen Gotify-Server. Jede Person erstellt eine Anwendung in ihrem eigenen Gotify-Konto und gibt deren Token in Mein Bragnan an; nur sie sieht deren Nachrichten.",
+        "steps": [
+          "Gib die Adresse deines Gotify-Servers an.",
+          "Jede Person erstellt dann eine Anwendung unter Apps in Gotify und gibt deren Token in Mein Bragnan, Chats an."
+        ],
+        "url": "Serveradresse",
+        "urlHint": "Zum Beispiel https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Nur Benachrichtigungen von einer deiner Pushover-Anwendungen. Jede Person gibt ihren Benutzerschlüssel in Mein Bragnan an, und Pushover überprüft ihn. Jede Nachricht wird auf das monatliche Kontingent des Kontos angerechnet, das die Anwendung besitzt, daher werden Benachrichtigungen gesammelt.",
+        "open": "Eine Anwendung erstellen",
+        "steps": [
+          "Erstelle auf pushover.net eine Anwendung für Bragnan.",
+          "Gib hier das API-Token ein. Jede Person gibt dann ihren Benutzerschlüssel in Mein Bragnan, Chats an."
+        ],
+        "token": "API-Token",
+        "tokenHint": "30 Buchstaben und Ziffern auf der Seite der Anwendung."
+      },
+      "webhooks": {
+        "name": "Signierte Webhooks",
+        "about": "Nur Benachrichtigungen an eine Adresse, die jede Person angibt: einen Hausautomationsserver, ein Skript, ein Workflow-Tool. Jeder Aufruf wird wie von Standard Webhooks beschrieben signiert, mit einem Geheimnis, das Bragnan einmal anzeigt.",
+        "steps": [
+          "Aktiviere sie. Jede Person gibt dann ihre Adresse in Mein Bragnan, Chats an.",
+          "Es werden nur öffentliche HTTPS-Adressen aufgerufen. Erlaube private Netzwerke nur, wenn Personen die Maschinen des Netzwerks dieses Servers erreichen können, wie z. B. einen Hausautomationsserver."
+        ],
+        "enabled": "Signierte Webhooks",
+        "enabledHint": "Personen können ihre Benachrichtigungen an eine eigene Adresse senden lassen.",
+        "private": "Auch private Netzwerke",
+        "privateHint": "Adressen des eigenen Netzwerks dieses Servers und einfaches HTTP sind ebenfalls erlaubt. Cloud-Metadaten-Adressen bleiben verweigert."
       },
       "mobile_push": {
         "name": "Benachrichtigungen auf Telefonen",

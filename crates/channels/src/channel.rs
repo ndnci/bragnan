@@ -25,7 +25,8 @@ pub struct About {
     pub id: &'static str,
     /// Its own name, never translated (`Telegram`).
     pub title: &'static str,
-    /// People talk to their assistant there; otherwise it only receives notifications.
+    /// People talk to their assistant there; otherwise it only receives notifications, at a
+    /// destination each person gives ([`ChatChannel::destination`]) instead of a link code.
     pub two_way: bool,
     /// Tried against the real service. When not, the app says it is not confirmed yet.
     pub confirmed: bool,
@@ -33,9 +34,9 @@ pub struct About {
     pub setting: &'static str,
     /// The field of that setting a refusal of the service is about.
     pub secret_field: &'static str,
-    /// What a person sends to link their chat; `{code}` is the link code.
+    /// What a person sends to link their chat; `{code}` is the link code. Empty when one-way.
     pub link: &'static str,
-    /// What a person sends to unlink it.
+    /// What a person sends to unlink it. Empty when one-way.
     pub stop: &'static str,
     /// The service only lets a business answer within so many hours of the person's last message.
     pub window_hours: Option<i64>,
@@ -78,6 +79,10 @@ impl Channel {
     pub const FEISHU: Channel = Channel(&crate::feishu::ABOUT);
     pub const WECOM: Channel = Channel(&crate::wecom::ABOUT);
     pub const DINGTALK: Channel = Channel(&crate::dingtalk::ABOUT);
+    pub const NTFY: Channel = Channel(&crate::ntfy::ABOUT);
+    pub const GOTIFY: Channel = Channel(&crate::gotify::ABOUT);
+    pub const PUSHOVER: Channel = Channel(&crate::pushover::ABOUT);
+    pub const WEBHOOK: Channel = Channel(&crate::webhook::ABOUT);
 
     pub fn as_str(self) -> &'static str {
         self.0.id
@@ -146,6 +151,10 @@ pub const ALL: &[Channel] = &[
     Channel::FEISHU,
     Channel::WECOM,
     Channel::DINGTALK,
+    Channel::NTFY,
+    Channel::GOTIFY,
+    Channel::PUSHOVER,
+    Channel::WEBHOOK,
 ];
 
 /// A call a chat app made to this instance's webhook, as it arrived.
@@ -189,6 +198,26 @@ pub enum HookReply {
         content_type: &'static str,
         body: &'static str,
     },
+}
+
+/// Where a one-way app sends a person's notifications, once checked ([`ChatChannel::destination`]).
+pub struct Destination {
+    /// What [`ChatChannel::send`] receives as `to`. Sealed in the database, never shown again.
+    pub send_to: String,
+    /// What the person sees of it in their list, revealing nothing that lets someone else send
+    /// there (`ntfy.sh/…k3`).
+    pub label: String,
+    /// A secret Bragnan made for it, shown once to the person (the signing secret of a webhook).
+    pub secret: Option<String>,
+}
+
+impl std::fmt::Debug for Destination {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // What is sent to and the secret never go in a log.
+        f.debug_struct("Destination")
+            .field("label", &self.label)
+            .finish_non_exhaustive()
+    }
 }
 
 fn unsupported() -> Error {
@@ -303,6 +332,13 @@ pub trait ChatChannel: Send + Sync + 'static {
     fn set_webhook<'a>(&'a self, _url: Option<&'a str>) -> Fut<'a, Result<(), Error>> {
         Box::pin(async { Ok(()) })
     }
+
+    /// A one-way app ([`About::two_way`] false): checks what a person gave as their destination (a
+    /// topic, a key, an address), asking the service when it can tell, and returns what to keep.
+    /// A refusal is a field error on `destination`.
+    fn destination<'a>(&'a self, _given: &'a str) -> Fut<'a, Result<Destination, Error>> {
+        Box::pin(async { Err(unsupported()) })
+    }
 }
 
 #[cfg(test)]
@@ -322,8 +358,18 @@ mod tests {
                 "{}",
                 a.id
             );
-            assert!(a.link.contains("{code}"), "{}", a.id);
-            assert!(!a.stop.is_empty() && !a.title.is_empty() && !a.secret_field.is_empty());
+            if a.two_way {
+                assert!(a.link.contains("{code}"), "{}", a.id);
+                assert!(!a.stop.is_empty(), "{}", a.id);
+            } else {
+                // Nothing is written there: a person gives a destination instead of a code.
+                assert!(
+                    a.link.is_empty() && a.stop.is_empty() && !a.callback && !a.buttons,
+                    "{}",
+                    a.id
+                );
+            }
+            assert!(!a.title.is_empty() && !a.secret_field.is_empty());
             assert_eq!(Channel::parse(a.id), Some(*c));
             assert_eq!(Channel::of_setting(a.setting), Some(*c));
         }

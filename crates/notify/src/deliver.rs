@@ -882,6 +882,18 @@ async fn to_chat(
     }
 }
 
+/// A chat link as notifications read it: with the sealed destination of a one-way app.
+type ChatLinkRow = (
+    Uuid,
+    Uuid,
+    String,
+    String,
+    Option<OffsetDateTime>,
+    Option<i32>,
+    Option<Vec<u8>>,
+    Option<Vec<u8>>,
+);
+
 /// Sends messages of one subject to the person's linked chats: one message each (in the
 /// subject's thread where there are threads), or one message for all of them under the subject's
 /// name where each message counts ([`bragnan_channels::About::batches`], WhatsApp), and
@@ -902,8 +914,9 @@ async fn to_chats(
     if items.is_empty() {
         return Ok(Result_::Skipped("empty"));
     }
-    let links: Vec<(Uuid, Uuid, String, String, Option<OffsetDateTime>)> = sqlx::query_as(
-        "SELECT id, tenant_id, channel, external_id, last_inbound_at FROM chat_links WHERE user_id = $1",
+    let links: Vec<ChatLinkRow> = sqlx::query_as(
+        "SELECT id, tenant_id, channel, external_id, last_inbound_at, key_version, wrapped_dek, ciphertext
+         FROM chat_links WHERE user_id = $1",
     )
     .bind(user_id)
     .fetch_all(pool)
@@ -921,12 +934,39 @@ async fn to_chats(
         }
     };
     let (mut sent, mut retry) = (0, None);
-    for (id, tenant_id, channel, external_id, last_inbound_at) in links {
+    for (id, tenant_id, channel, external_id, last_inbound_at, key_version, wrapped_dek, ciphertext) in links
+    {
         let Some(channel) = bragnan_channels::Channel::parse(&channel) else {
             continue;
         };
         let Some(app) = ch.chats.get(channel) else {
             continue;
+        };
+        // A one-way app sends to the destination the person gave, sealed until now.
+        let external_id = match (key_version, wrapped_dek, ciphertext) {
+            (Some(v), Some(wrapped_dek), Some(ciphertext)) => {
+                let sealed = Sealed {
+                    key_version: u32::try_from(v).unwrap_or_default(),
+                    wrapped_dek,
+                    ciphertext,
+                };
+                let opened = ch
+                    .envelope
+                    .open(
+                        tenant_id,
+                        id,
+                        bragnan_channels::links::DESTINATION_PURPOSE,
+                        &sealed,
+                    )
+                    .ok()
+                    .and_then(|plain| String::from_utf8(plain.to_vec()).ok());
+                let Some(to) = opened else {
+                    tracing::warn!(channel = channel.as_str(), link = %id, "chat destination could not be opened");
+                    continue;
+                };
+                to
+            }
+            _ => external_id,
         };
         let link = bragnan_channels::links::Link {
             id,

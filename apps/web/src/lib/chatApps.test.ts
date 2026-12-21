@@ -28,12 +28,15 @@ describe("chat apps", () => {
   });
 
   it("are linkable when set up here, and others are the ones the server could add", () => {
-    const { linkable, others } = split([
+    const { linkable, others, notifying } = split([
       app("telegram", true),
       app("whatsapp", false),
       app("ntfy", true, false),
+      app("gotify", false, false),
     ]);
     expect(linkable.map((a) => a.id)).toEqual(["telegram"]);
     expect(others.map((a) => a.id)).toEqual(["whatsapp"]);
+    // Only receive notifications: a destination, never a code.
+    expect(notifying.map((a) => a.id)).toEqual(["ntfy"]);
   });
 });

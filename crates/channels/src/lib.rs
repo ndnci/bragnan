@@ -16,6 +16,7 @@ pub mod discord;
 pub mod feishu;
 pub mod format;
 pub mod google_chat;
+pub mod gotify;
 pub mod irc;
 mod jwt;
 pub mod line;
@@ -25,7 +26,9 @@ pub mod mattermost;
 pub mod messenger;
 mod meta;
 pub mod nextcloud_talk;
+pub mod ntfy;
 pub mod outbox;
+pub mod pushover;
 pub mod rocket_chat;
 pub mod signal;
 pub mod slack;
@@ -36,6 +39,7 @@ pub mod telegram;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod viber;
+pub mod webhook;
 pub mod wecom;
 pub mod whatsapp;
 pub mod xmpp;
@@ -51,7 +55,7 @@ use bragnan_db::{Db, db_err, sqlx};
 use bragnan_net::{Policy, Url};
 use tokio::sync::Mutex;
 
-pub use channel::{ALL, About, Channel, ChatChannel, Hook, HookReply};
+pub use channel::{ALL, About, Channel, ChatChannel, Destination, Hook, HookReply};
 pub use choices::ask;
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).
@@ -206,6 +210,28 @@ pub fn bounded(text: &str) -> String {
     let mut t: String = text.chars().take(MAX_TEXT - 1).collect();
     t.push('…');
     t
+}
+
+/// At most `max` characters, the end said by "…" when cut.
+pub(crate) fn clip_chars(text: &str, max: usize) -> String {
+    if text.chars().count() <= max {
+        return text.to_owned();
+    }
+    let mut t: String = text.chars().take(max.saturating_sub(1)).collect();
+    t.push('…');
+    t
+}
+
+/// At most `max` bytes of UTF-8, the end said by "…" when cut (services that count bytes).
+pub(crate) fn clip_bytes(text: &str, max: usize) -> String {
+    if text.len() <= max {
+        return text.to_owned();
+    }
+    let mut cut = max.saturating_sub('…'.len_utf8());
+    while !text.is_char_boundary(cut) {
+        cut -= 1;
+    }
+    format!("{}…", &text[..cut])
 }
 
 /// `a=1&b=2`, for a query or a form (reqwest's own need features this workspace leaves off).

@@ -1235,6 +1235,7 @@
       "cycle": "Se saisi tehtävät odottamaan toisiaan.",
       "loop": "Tehtävä ei voi olla itsensä sisällä.",
       "other_workspace": "Se kuuluu toiseen työtilaan.",
+      "other_server": "Tämä on toisella palvelimella kuin se, jota tämä palvelin käyttää.",
       "unknown": "Ei löydy tai ei ole jaettu kanssasi.",
       "past": "Tämä aika on jo mennyt.",
       "too_far": "Tämä on liian kaukana tulevaisuudessa.",
@@ -1247,6 +1248,7 @@
       "managed": "Hallinnoitu muualla.",
       "forbidden": "Et voi käyttää tätä työtilaa.",
       "unreadable": "Tätä tiedostoa ei voitu lukea.",
+      "unresolvable": "Tämän osoitteen nimi ei johda mihinkään.",
       "unknown_format": "Tämä tiedosto ei ole Bragnanin tuntema vientimuoto.",
       "encrypted_export": "Tämä vienti on salattu. Vie uudelleen ilman salasanaa (tavallinen JSON- tai CSV-tiedosto).",
       "incorrect": "Tämä salasana on väärä.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Lähetä {text} tämän palvelimen tilille kanavalla {channel}.",
     "thenWrite": "Keskustelu näkyy linkitettynä täällä muutamassa sekunnissa. Kirjoita sitten avustajallesi kanavalla {channel}.",
     "expires": "Koodi toimii kerran, {time} asti.",
-    "open": "Avaa {channel}"
+    "open": "Avaa {channel}",
+    "notifyOnly": "Vain ilmoitukset",
+    "notifyOnlyIntro": "Nämä sovellukset vastaanottavat vain ilmoituksesi: kerro mihin kukin niistä lähettää ne. Avustajasi ei lue sieltä mitään.",
+    "notSet": "Ei asetettu",
+    "sendsTo": "Lähettää kohteeseen {name}, {date}",
+    "save": "Tallenna",
+    "change": "Muuta",
+    "cancel": "Peruuta",
+    "saved": "Tallennettu. Lähetä testi Ilmoitukset-sovelluksesta kokeillaksesi.",
+    "stopSending": "Lopeta",
+    "stopConfirm": "Lopetetaanko ilmoitusten lähetys kanavaan {channel}? Antamasi tiedot poistetaan.",
+    "stopped": "Ilmoituksia ei enää lähetetä kanavaan {channel}.",
+    "secretTitle": "Allekirjoitussalaisuus",
+    "secretHint": "Kopioi se nyt: se näytetään vain tämän kerran. Tarkista jokaisen kutsun webhook-signature-otsikko sillä.",
+    "secretDone": "Valmis",
+    "destinationErrors": {
+      "other_server": "Tämä aihe on toisella ntfy-palvelimella kuin {address}.",
+      "refused": "{channel} ei tunne tätä avainta tai sillä ei ole aktiivista laitetta.",
+      "not_allowed": "Tätä osoitetta ei sallita: vain julkiset HTTPS-osoitteet, ellei ylläpitäjä salli yksityisiä verkkoja.",
+      "unresolvable": "Tämän osoitteen nimi ei johda mihinkään.",
+      "too_long": "Tämä on liian pitkä."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Aihe",
+        "hint": "Valitse aiheen nimi, jonka vain sinä tiedät, yhtä vaikea arvata kuin salasana, ja tilaa se ntfy-sovelluksessa osoitteessa {address}. Anna sitten sen nimi tai osoite tähän.",
+        "placeholder": "minun-vaikea-arvaamaton-aihe",
+        "invalid": "Aiheessa on 1–64 kirjainta, numeroa, - ja _."
+      },
+      "gotify": {
+        "label": "Sovellustunnus",
+        "hint": "Luo Gotifyssa osoitteessa {address} sovellus kohdassa Sovellukset ja anna sen tunnus tähän. Vain Gotify-tilisi näkee sen viestit.",
+        "placeholder": "Sovelluksen tunnus",
+        "invalid": "Tunnuksessa ei ole välilyöntejä."
+      },
+      "pushover": {
+        "label": "Käyttäjäavain",
+        "hint": "Käyttäjäavaimesi, joka näkyy pushover.netissä kirjautumisen jälkeen. Jos haluat soittaa vain tietyille laitteille, lisää niiden nimet välilyönnin jälkeen pilkuilla eroteltuina.",
+        "placeholder": "Käyttäjäavaimesi, sitten laitteiden nimet jos haluat",
+        "invalid": "Käyttäjäavaimessa on 30 kirjainta ja numeroa; laitteiden nimet tulevat välilyönnin jälkeen pilkuilla eroteltuina."
+      },
+      "webhook": {
+        "label": "Osoite",
+        "hint": "Jokainen ilmoitus menee sinne POST-pyyntönä JSON-muodossa, allekirjoitettuna Standard Webhooks -kuvauksen mukaisesti. Bragnan luo allekirjoitussalaisuuden ja näyttää sen kerran.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Anna koko osoite, joka alkaa https://, ilman käyttäjänimeä tai salasanaa."
+      },
+      "other": {
+        "label": "Kohde",
+        "hint": "Minne {channel} lähettää ilmoituksesi.",
+        "placeholder": "Kuten {channel} antaa sen",
+        "invalid": "{channel} ei hyväksy tätä kohdetta."
+      }
+    }
   },
   "apis": {
     "title": "API:t",
@@ -8317,6 +8372,52 @@
         "client_secret": "Client Secret",
         "robot_code": "Robot code",
         "robot_codeHint": "Näkyy robotin sivulla. Jätä tyhjäksi, kun se on asiakastunnus, kuten oman sovelluksesi robotille."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Vain ilmoituksia, ntfy-palvelimen kautta: ntfy.sh tai oma palvelimesi. Jokainen henkilö tilaa oman aiheensa ntfy-sovelluksessa ja antaa sen Oma Bragnan -osiossa; hänen avustajansa ei lue sieltä mitään.",
+        "steps": [
+          "Anna ntfy-palvelimen osoite, https://ntfy.sh tai oma osoitteesi.",
+          "Kun palvelin pyytää kirjautumaan sisään julkaisua varten, anna käyttöoikeustunnus tililtä, jolla on lupa kirjoittaa ihmisten aiheisiin. ntfy.sh:ssä tunnus myös siirtää rajoitukset tämän palvelimen osoitteesta tuolle tilille.",
+          "Jokainen henkilö valitsee sitten aiheen kohdasta Oma Bragnan, Keskustelut."
+        ],
+        "url": "Palvelimen osoite",
+        "urlHint": "Esimerkiksi https://ntfy.sh.",
+        "token": "Pääsytunnus",
+        "tokenHint": "Valinnainen. Se alkaa tk_; se antaa koko tilin, joten tee tili Bragnanille."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Vain ilmoituksia, oman Gotify-palvelimesi kautta. Jokainen henkilö luo sovelluksen omassa Gotify-tilissään ja antaa sen tunnuksen Oma Bragnan -osiossa; vain hän näkee sen viestit.",
+        "steps": [
+          "Anna Gotify-palvelimesi osoite.",
+          "Jokainen henkilö luo sitten sovelluksen Gotifyn Sovellukset-kohdassa ja antaa sen tunnuksen kohdassa Oma Bragnan, Keskustelut."
+        ],
+        "url": "Palvelimen osoite",
+        "urlHint": "Esimerkiksi https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Vain ilmoituksia, sinun Pushover-sovelluksestasi. Jokainen henkilö antaa käyttäjäavaimensa Oma Bragnan -osiossa, ja Pushover tarkistaa sen. Jokainen viesti vähentää sovelluksen omistavan tilin kuukausittaista kiintiötä, joten ilmoitukset kerätään.",
+        "open": "Luo sovellus",
+        "steps": [
+          "Luo pushover.netissä sovellus Bragnanille.",
+          "Anna sen API-tunnus tähän. Jokainen henkilö antaa sitten käyttäjäavaimensa kohdassa Oma Bragnan, Keskustelut."
+        ],
+        "token": "API-tunnus",
+        "tokenHint": "30 kirjainta ja numeroa, sovelluksen sivulla."
+      },
+      "webhooks": {
+        "name": "Allekirjoitetut webhookit",
+        "about": "Vain ilmoituksia, osoitteeseen, jonka jokainen henkilö antaa: kodin automaatiopalvelin, skripti, työnkulkutyökalu. Jokainen kutsu allekirjoitetaan Standard Webhooks -kuvauksen mukaisesti salaisuudella, jonka Bragnan näyttää kerran.",
+        "steps": [
+          "Ota ne käyttöön. Jokainen henkilö antaa sitten osoitteensa kohdassa Oma Bragnan, Keskustelut.",
+          "Vain julkisia HTTPS-osoitteita kutsutaan. Salli yksityiset verkot vain, jos ihmiset voivat tavoittaa tämän palvelimen verkon koneet, kuten kodin automaatiopalvelimen."
+        ],
+        "enabled": "Allekirjoitetut webhookit",
+        "enabledHint": "Ihmiset voivat saada ilmoituksensa lähetettyä omaan osoitteeseensa.",
+        "private": "Myös yksityiset verkot",
+        "privateHint": "Tämän palvelimen oman verkon osoitteet ja tavallinen HTTP ovat sallittuja. Pilvimetatietojen osoitteet pysyvät kiellettyinä."
       },
       "mobile_push": {
         "name": "Ilmoitukset puhelimissa",

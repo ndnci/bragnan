@@ -27,6 +27,10 @@ export const OPTION_CARDS = {
     "feishu",
     "wecom",
     "dingtalk",
+    "ntfy",
+    "gotify",
+    "pushover",
+    "webhooks",
     "mobile_push",
   ],
   retention: [
@@ -121,6 +125,10 @@ export const SERVICES: Record<string, { console?: string; guide: `docs/${string}
     guide: "docs/operations/chat-apps#wecom",
   },
   dingtalk: { console: "https://open-dev.dingtalk.com/", guide: "docs/operations/chat-apps#dingtalk" },
+  ntfy: { guide: "docs/operations/chat-apps#ntfy" },
+  gotify: { guide: "docs/operations/chat-apps#gotify" },
+  pushover: { console: "https://pushover.net/apps/build", guide: "docs/operations/chat-apps#pushover" },
+  webhooks: { guide: "docs/operations/chat-apps#signed-webhooks" },
   mobile_push: { guide: "docs/operations/mobile#notifications-on-phones" },
   web_search: { guide: "docs/operations/web-search" },
   papers: { guide: "docs/operations/web-search#scientific-papers" },
@@ -136,6 +144,9 @@ export const isService = (setting: InstanceSetting) => setting.id in SERVICES;
 export function isOn(setting: InstanceSetting): boolean {
   const service = setting.fields.find((f) => f.name === "service");
   if (service) return (service.value ?? service.default ?? "off") !== "off";
+  // A service turned on by a switch (signed webhooks) is off while it is off, saved or not.
+  const enabled = setting.fields.find((f) => f.name === "enabled");
+  if (enabled) return (enabled.value ?? enabled.default ?? "false") === "true";
   return setting.source !== "default";
 }
 

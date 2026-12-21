@@ -113,6 +113,10 @@ describe("settings of the server", () => {
       google({ id: "mobile_push", fields: [field("service", "choice", { value })] });
     expect(isOn(push("expo"))).toBe(true);
     expect(isOn(push("off"))).toBe(false);
+    const webhooks = (value: string) =>
+      google({ id: "webhooks", fields: [field("enabled", "toggle", { value })] });
+    expect(isOn(webhooks("true"))).toBe(true);
+    expect(isOn(webhooks("false"))).toBe(false);
     const papers = google({
       id: "papers",
       source: "default",

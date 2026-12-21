@@ -29,7 +29,8 @@ pub struct ChatLinkDto {
     pub id: Uuid,
     /// The chat app, one of `GET /chats/channels`.
     pub channel: String,
-    /// The name the chat app gave (Telegram user name, WhatsApp profile name).
+    /// The name the chat app gave (Telegram user name, WhatsApp profile name), or what can be
+    /// shown of a one-way app's destination.
     pub display_name: String,
     /// Approval requests of runs started there come with Allow / Deny buttons.
     pub approvals: bool,
@@ -81,9 +82,10 @@ pub struct ChatChannelDto {
     pub confirmed: bool,
     /// What people write to there, when known (`@bragnan_bot`, `+15550001111`).
     pub address: Option<String>,
-    /// What to send to link a chat; `{code}` is the link code.
+    /// What to send to link a chat; `{code}` is the link code. Empty when one-way: the person
+    /// gives a destination instead (`POST /chats/destinations`).
     pub link: String,
-    /// What to send to unlink it.
+    /// What to send to unlink it. Empty when one-way.
     pub stop: String,
     /// The service only lets the assistant answer within so many hours of the person's last
     /// message.
@@ -172,6 +174,78 @@ pub async fn create_code(
             code,
             expires_at,
             url,
+        }),
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct NewChatDestination {
+    /// A configured chat app of `GET /chats/channels` that is not two-way.
+    pub channel: String,
+    /// Where it sends the person's notifications: an ntfy topic, a Gotify application token, a
+    /// Pushover user key, a webhook address.
+    pub destination: String,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ChatDestination)]
+pub struct ChatDestinationDto {
+    pub link: ChatLinkDto,
+    /// A secret Bragnan made for this destination (the signing secret of a webhook). Shown this
+    /// once: only the sealed destination keeps it.
+    pub secret: Option<String>,
+}
+
+/// Links the caller with their destination on a one-way chat app (ADR-0106), replacing their
+/// previous one there. The service is asked whether it accepts the destination when it can tell.
+#[utoipa::path(post, operation_id = "createChatDestination", path = "/api/v1/chats/destinations",
+    tag = "chats", request_body = NewChatDestination,
+    responses((status = 201, body = ChatDestinationDto), (status = 422, body = Problem),
+        (status = 429, body = Problem)))]
+pub async fn create_destination(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<NewChatDestination>,
+) -> ApiResult<(StatusCode, Json<ChatDestinationDto>)> {
+    let channel = Channel::parse(&body.channel)
+        .filter(|c| !c.about().two_way)
+        .ok_or_else(|| Error::field("channel", "unsupported"))?;
+    let app = state
+        .chats
+        .get(channel)
+        .ok_or_else(|| Error::field("channel", "unsupported"))?;
+    if body.destination.len() > 2048 {
+        return Err(Error::field("destination", "too_long").into());
+    }
+    // Each try may call the service: as limited as link codes.
+    if !state.auth_limiter.check(&format!("chat-code|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many tries. Try again in a few minutes.",
+        )
+        .into());
+    }
+    let found = app.destination(body.destination.trim()).await?;
+    let id = links::new_link_id();
+    let sealed = state.envelope.seal(
+        ctx.tenant_id,
+        id,
+        links::DESTINATION_PURPOSE,
+        found.send_to.as_bytes(),
+    )?;
+    let sealed = links::SealedDestination {
+        key_version: i32::try_from(sealed.key_version).map_err(Error::internal)?,
+        wrapped_dek: sealed.wrapped_dek,
+        ciphertext: sealed.ciphertext,
+    };
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let link = links::add_destination(&mut tx, ctx.scope(), id, channel, &found.label, sealed).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((
+        StatusCode::CREATED,
+        Json(ChatDestinationDto {
+            link: dto(link),
+            secret: found.secret,
         }),
     ))
 }

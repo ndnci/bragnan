@@ -177,6 +177,7 @@ pub fn router(state: AppState) -> Router {
         .route("/chats", get(routes::chats::list))
         .route("/chats/channels", get(routes::chats::channels))
         .route("/chats/codes", post(routes::chats::create_code))
+        .route("/chats/destinations", post(routes::chats::create_destination))
         .route(
             "/chats/{id}",
             axum::routing::patch(routes::chats::update).delete(routes::chats::delete),

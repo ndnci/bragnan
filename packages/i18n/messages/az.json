@@ -1235,6 +1235,7 @@
       "cycle": "Bu, tapşırıqların bir-birini gözləməsinə səbəb olar.",
       "loop": "Tapşırıq öz içərisində ola bilməz.",
       "other_workspace": "Başqa bir iş məkanına aiddir.",
+      "other_server": "Bu, bu serverin istifadə etdiyi serverdən fərqli bir serverdə yerləşir.",
       "unknown": "Tapılmadı və ya sizinlə paylaşılmadı.",
       "past": "Bu vaxt artıq keçib.",
       "too_far": "Bu, gələcəkdə çox uzaqdır.",
@@ -1247,6 +1248,7 @@
       "managed": "Başqa yerdə idarə olunur.",
       "forbidden": "Bu iş məkanından istifadə edə bilməzsiniz.",
       "unreadable": "Bu fayl oxuna bilmədi.",
+      "unresolvable": "Bu ünvanın adı heç bir yerə aparmır.",
       "unknown_format": "Bu fayl Bragnan'ın bildiyi ixrac formatı deyil.",
       "encrypted_export": "Bu ixrac şifrələnib. Şifrəsiz (düz JSON və ya CSV faylı) yenidən ixrac edin.",
       "incorrect": "Bu şifrə səhvdir.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "{text} mətnini bu serverin {channel} üzərindəki hesabına göndərin.",
     "thenWrite": "Söhbət bir neçə saniyə ərzində burada əlaqələndirilmiş kimi göstərilir. Sonra {channel} üzərində köməkçinizə yazın.",
     "expires": "Kod bir dəfə işləyir, {time} vaxtına qədər.",
-    "open": "{channel} açın"
+    "open": "{channel} açın",
+    "notifyOnly": "Yalnız bildirişlər",
+    "notifyOnlyIntro": "Bu tətbiqlər yalnız bildirişlərinizi qəbul edir: hər birinin onları hara göndərdiyini deyin. Köməkçiniz orada heç nə oxumur.",
+    "notSet": "Təyin edilməyib",
+    "sendsTo": "Göndərir: {name}, {date}",
+    "save": "Yadda saxla",
+    "change": "Dəyiş",
+    "cancel": "Ləğv et",
+    "saved": "Yadda saxlanıldı. Sınamaq üçün Bildirişlərdən test göndərin.",
+    "stopSending": "Dayandır",
+    "stopConfirm": "{channel} kanalına bildiriş göndərməyi dayandırımmı? Verdiyiniz silinir.",
+    "stopped": "Bildirişlər artıq {channel} kanalına getmir.",
+    "secretTitle": "İmzalama sirri",
+    "secretHint": "İndi kopyalayın: yalnız bir dəfə göstərilir. Hər zəngin webhook-imza başlığını onunla yoxlayın.",
+    "secretDone": "Hazır",
+    "destinationErrors": {
+      "other_server": "Bu mövzu {address} ünvanından fərqli ntfy serverindədir.",
+      "refused": "{channel} bu açarı tanımır və ya onun aktiv cihazı yoxdur.",
+      "not_allowed": "Bu ünvana icazə verilmir: yalnız ictimai HTTPS ünvanları, administrator özəl şəbəkələrə icazə verməyibsə.",
+      "unresolvable": "Bu ünvanın adı heç yerə aparmır.",
+      "too_long": "Bu çox uzundur."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Mövzu",
+        "hint": "Yalnız sizin bildiyiniz, parol kimi çətin təxmin edilən bir mövzu adı seçin və {address} ünvanında ntfy tətbiqində ona abunə olun. Sonra adını və ya ünvanını burada verin.",
+        "placeholder": "çətin-təxmin-edilən-mövzu",
+        "invalid": "Mövzu 1-dən 64-ə qədər hərf, rəqəm, - və _ ola bilər."
+      },
+      "gotify": {
+        "label": "Tətbiq tokeni",
+        "hint": "{address} ünvanında Gotify-də Tətbiqlər altında bir tətbiq yaradın və tokenini burada verin. Yalnız sizin Gotify hesabınız onun mesajlarını görür.",
+        "placeholder": "Tətbiqin tokeni",
+        "invalid": "Tokendə boşluq ola bilməz."
+      },
+      "pushover": {
+        "label": "İstifadəçi açarı",
+        "hint": "İstifadəçi açarınız, pushover.net saytına daxil olduqdan sonra göstərilir. Yalnız bəzi cihazları səsləndirmək üçün onların adlarını boşluqdan sonra vergüllə ayıraraq əlavə edin.",
+        "placeholder": "İstifadəçi açarınız, sonra istəsəniz cihaz adları",
+        "invalid": "İstifadəçi açarı 30 hərf və rəqəmdən ibarətdir; cihaz adları boşluqdan sonra vergüllə ayrılaraq gəlir."
+      },
+      "webhook": {
+        "label": "Ünvan",
+        "hint": "Hər bildiriş ora POST olaraq, JSON formatında, Standard Webhooks təsvir etdiyi kimi imzalanmış şəkildə gedir. Bragnan imzalama sirrini yaradır və onu bir dəfə göstərir.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "https:// ilə başlayan, istifadəçi adı və ya şifrə olmadan tam ünvan verin."
+      },
+      "other": {
+        "label": "Hədəf",
+        "hint": "{channel} bildirişlərinizi hara göndərir.",
+        "placeholder": "{channel} verdiyi kimi",
+        "invalid": "{channel} bu hədəfi qəbul etmir."
+      }
+    }
   },
   "apis": {
     "title": "API-lər",
@@ -8317,6 +8372,52 @@
         "client_secret": "Müştəri Sirri",
         "robot_code": "Robot kodu",
         "robot_codeHint": "Robotun səhifəsində göstərilir. Öz tətbiqinizin robotu üçün olduğu kimi, Müştəri ID-si olduqda onu boş buraxın."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Yalnız bildirişlər, ntfy serveri vasitəsilə: ntfy.sh və ya öz serveriniz. Hər bir şəxs ntfy tətbiqində öz mövzusuna abunə olur və onu Mənim Bragnan-da verir; köməkçisi orada heç nə oxumur.",
+        "steps": [
+          "ntfy serverinin ünvanını verin, https://ntfy.sh və ya öz serveriniz.",
+          "Server nəşr etmək üçün daxil olmağı tələb etdikdə, insanların mövzularına yazmağa icazəsi olan hesabın giriş tokenini verin. ntfy.sh-də token həmçinin bu serverin ünvanından həmin hesaba olan limitləri köçürür.",
+          "Hər bir şəxs daha sonra Mənim Bragnan, Söhbətlər bölməsində bir mövzu seçir."
+        ],
+        "url": "Server ünvanı",
+        "urlHint": "Məsələn https://ntfy.sh.",
+        "token": "Giriş tokeni",
+        "tokenHint": "İstəyə bağlı. tk_ ilə başlayır; bütün hesabı verir, ona görə də Bragnan üçün bir hesab yaradın."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Yalnız bildirişlər, öz Gotify serveriniz vasitəsilə. Hər bir şəxs öz Gotify hesabında bir tətbiq yaradır və tokenini Mənim Bragnan-da verir; yalnız onlar onun mesajlarını görür.",
+        "steps": [
+          "Gotify serverinizin ünvanını verin.",
+          "Hər bir şəxs daha sonra Gotify-də Tətbiqlər altında bir tətbiq yaradır və onun tokenini Mənim Bragnan, Söhbətlər bölməsində verir."
+        ],
+        "url": "Server ünvanı",
+        "urlHint": "Məsələn https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Yalnız bildirişlər, sizin Pushover proqramınızdan. Hər bir şəxs öz istifadəçi açarını Mənim Bragnan-da verir və Pushover onu yoxlayır. Hər mesaj proqrama sahib olan hesabın aylıq limitinə daxildir, buna görə bildirişlər toplanır.",
+        "open": "Proqram yaradın",
+        "steps": [
+          "pushover.net saytında Bragnan üçün bir tətbiq yaradın.",
+          "Onun API tokenini burada verin. Hər bir şəxs daha sonra öz istifadəçi açarını Mənim Bragnan, Söhbətlər bölməsində verir."
+        ],
+        "token": "API tokeni",
+        "tokenHint": "30 hərf və rəqəm, proqramın səhifəsində."
+      },
+      "webhooks": {
+        "name": "İmzalı webhooklar",
+        "about": "Yalnız bildirişlər, hər bir şəxsin verdiyi ünvana: ev avtomatlaşdırma serveri, skript, iş axını aləti. Hər çağırış Standard Webhooks təsvir etdiyi kimi imzalanır, Bragnanın bir dəfə göstərdiyi gizli məlumatla.",
+        "steps": [
+          "Onları aktivləşdirin. Hər bir şəxs daha sonra öz ünvanını Mənim Bragnan, Söhbətlər bölməsində verir.",
+          "Yalnız ictimai HTTPS ünvanları çağırılır. Şəxsi şəbəkələrə yalnız insanlar bu serverin şəbəkəsinin maşınlarına, məsələn, ev avtomatlaşdırma serverinə çata bildikdə icazə verin."
+        ],
+        "enabled": "İmzalı webhooklar",
+        "enabledHint": "İnsanlar bildirişlərinin öz ünvanlarına göndərilməsini əldə edə bilər.",
+        "private": "Şəxsi şəbəkələr də",
+        "privateHint": "Bu serverin öz şəbəkəsinin ünvanları və sadə HTTP də icazəlidir. Bulud metadata ünvanları rədd edilir."
       },
       "mobile_push": {
         "name": "Telefonlarda bildirişlər",

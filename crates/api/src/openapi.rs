@@ -159,6 +159,7 @@ use crate::{error, routes};
         routes::chats::list,
         routes::chats::channels,
         routes::chats::create_code,
+        routes::chats::create_destination,
         routes::chats::update,
         routes::chats::delete,
         routes::chats::webhook,

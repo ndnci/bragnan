@@ -597,6 +597,47 @@ pub const UNITS: &[Unit] = &[
             field("robot_code", "BRAGNAN_DINGTALK_ROBOT_CODE", Kind::Text),
         ],
     },
+    // Apps that only receive notifications (ADR-0106): each person gives their own destination.
+    Unit {
+        id: "ntfy",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("url"),
+        fields: &[
+            field("url", "BRAGNAN_NTFY_URL", Kind::Text).required(),
+            secret("token", "BRAGNAN_NTFY_TOKEN", "BRAGNAN_NTFY_TOKEN_FILE"),
+        ],
+    },
+    Unit {
+        id: "gotify",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[field("url", "BRAGNAN_GOTIFY_URL", Kind::Text).required()],
+    },
+    Unit {
+        id: "pushover",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[secret(
+            "token",
+            "BRAGNAN_PUSHOVER_APP_TOKEN",
+            "BRAGNAN_PUSHOVER_APP_TOKEN_FILE",
+        )
+        .required()],
+    },
+    // What people's addresses may be: asks for the password again.
+    Unit {
+        id: "webhooks",
+        group: Group::Messaging,
+        sensitive: true,
+        anchor: None,
+        fields: &[
+            field("enabled", "BRAGNAN_NOTIFY_WEBHOOKS", Kind::Toggle).or("false"),
+            field("private", "BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE", Kind::Toggle).or("false"),
+        ],
+    },
     Unit {
         id: "mobile_push",
         group: Group::Messaging,
@@ -840,6 +881,7 @@ mod tests {
                 "slack",
                 "viber",
                 "zalo",
+                "pushover",
                 "line",
                 "google_chat",
                 "mobile_push",

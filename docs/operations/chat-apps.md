@@ -1,9 +1,14 @@
+<!-- A signature of the example below. cspell:ignore Qhnk -->
+
 # Chat apps
 
 People can talk to their assistant from Telegram, WhatsApp, Discord, Slack, Mattermost,
 Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messages
 (SMS, through Twilio), Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu or Lark, WeCom or DingTalk,
 answer its approval requests there and get notifications there. Each person links their own chat in My Bragnan → Chats with a one-time code.
+Notifications can also go to apps that only receive them: ntfy, Gotify, Pushover, or an address of
+the person's own called with a signed webhook (ADR-0106). There, each person gives their
+destination instead of a code; see [Notifications only](#notifications-only).
 Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each receives messages
 one of three ways: it calls this instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook`
 (WhatsApp, Microsoft Teams, Google Chat, Messenger, LINE, Viber, SMS, Nextcloud Talk, Zalo,
@@ -32,8 +37,9 @@ Messenger, LINE, text messages, Signal, IRC and the apps of ADR-0105 do not), ot
 A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
 documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
 confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat,
-Messenger, LINE, Viber, SMS, Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom and
-DingTalk are not yet.
+Messenger, LINE, Viber, SMS, Signal, IRC, XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom,
+DingTalk, ntfy, Gotify and Pushover are not yet. Signed webhooks follow a published specification
+whose reference test they pass.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
@@ -439,6 +445,93 @@ address of this instance is needed.
 Only one-to-one chats are read. Each message sent counts against the organization's monthly calls
 (10,000 on the free plan), so notifications are gathered. Answers are Markdown; buttons need card
 templates made in DingTalk's console, so questions are numbered; charts are sent as text.
+
+## Notifications only
+
+ntfy, Gotify, Pushover and signed webhooks only receive notifications: nobody talks to the assistant
+there, so nothing asks for an approval there either. An administrator turns each on below; each
+person then gives, in My Bragnan → Chats, where their notifications go. What they give is checked
+(by the service when it can tell), then sealed in the database like a secret, with the instance's
+key, and opened only to send; their list shows only enough of it to recognize it. Giving another
+destination replaces the previous one; *Stop* deletes it. *Send a test* in Notifications tries it.
+
+### ntfy
+
+[ntfy](https://docs.ntfy.sh/) sends notifications to the ntfy app on phones and in browsers.
+
+1. Under ntfy, give the server's address: `https://ntfy.sh`, or your own server (it may be on your
+   own network), or set `BRAGNAN_NTFY_URL`.
+2. When the server asks to sign in to publish, give an access token (`tk_…`) of an account allowed to
+   write to people's topics (`BRAGNAN_NTFY_TOKEN_FILE`). A token gives the whole account: make an
+   account for Bragnan.
+3. Each person subscribes to a topic in the ntfy app, and gives its name (or its address on that
+   server) in My Bragnan → Chats.
+
+On a public server, a topic is its only protection: whoever knows it can read it, so it should be as
+hard to guess as a password. Bragnan publishes as JSON, with the subject as title and the text cut at
+4,096 bytes. On ntfy.sh, publishing without a token counts against this instance's address: 60
+messages at once, then one every 5 seconds, and 250 a day, shared by everyone here. ntfy cannot say
+whether a topic may be written to without writing to it.
+
+### Gotify
+
+[Gotify](https://gotify.net/) is a server of your own that sends notifications to its apps.
+
+1. Under Gotify, give the server's address, or set `BRAGNAN_GOTIFY_URL`. It may be on your own
+   network.
+2. Each person creates an **application** under *Apps* in their own Gotify account and gives its
+   token in My Bragnan → Chats. Only that account sees its messages.
+
+An application token can only send messages, and Gotify has no way to check one without sending:
+*Send a test* in Notifications does. The check of the administrator reads the server's `/health`.
+
+### Pushover
+
+[Pushover](https://pushover.net/) sends notifications to its apps, from an application you register.
+
+1. On pushover.net, [create an application](https://pushover.net/apps/build) for Bragnan.
+2. Under Pushover, give its **API token**, or set `BRAGNAN_PUSHOVER_APP_TOKEN_FILE`.
+3. Each person gives their **user key** (or a group key), and the names of devices after a space
+   when only some should ring (`<user key> phone,tablet`). Pushover checks them before they are kept.
+
+Messages are plain text, up to 1,024 characters with a title of 250. Every message counts against the
+monthly allowance of the account that owns the application (10,000 on the free plan), so
+notifications are gathered; once it is used up, Pushover refuses messages until the next month. A
+refusal is never sent again as it was: Pushover blocks addresses that keep sending invalid requests.
+
+### Signed webhooks
+
+Each person can have their notifications sent to an address of theirs: a home automation server, a
+script, a workflow tool.
+
+1. Under Signed webhooks, turn them on (`BRAGNAN_NOTIFY_WEBHOOKS=true`).
+2. Only public HTTPS addresses are called. Turn on **Private networks too**
+   (`BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE=true`) only if the people of this instance may reach the machines
+   of its network: their addresses may then be private, and plain HTTP. Cloud metadata addresses stay
+   refused.
+3. Each person gives the address in My Bragnan → Chats. Bragnan makes a signing secret
+   (`whsec_…`, 32 random bytes) and shows it once.
+
+Each notification is a `POST` with a JSON body, signed as [Standard
+Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)
+describes, so its libraries can check it:
+
+```http
+POST /bragnan HTTP/1.1
+content-type: application/json
+webhook-id: msg_0193f6c2a1b27c3d9e4f5a6b7c8d9e0f
+webhook-timestamp: 1798185600
+webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=
+
+{"type":"bragnan.notification","timestamp":"2026-12-21T09:20:00Z",
+ "data":{"title":"Reminders","text":"Call mum\n\nDue today","markdown":false}}
+```
+
+The signature is `v1,` and the base64 of HMAC-SHA256, keyed with the secret after `whsec_` (base64
+decoded), of `webhook-id.webhook-timestamp.body`. Refuse a timestamp more than five minutes away. The
+address is checked against the egress guard when given and at each call, and redirects are not
+followed. A `2xx` answer is a delivery; `410 Gone` stops trying; `429` and `5xx` are tried again
+later; any other answer is a refusal.
 
 ## Checking
 

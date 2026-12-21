@@ -1235,6 +1235,7 @@
       "cycle": "Las tareas se esperarían entre sí.",
       "loop": "Una tarea no puede estar dentro de sí misma.",
       "other_workspace": "Pertenece a otro espacio.",
+      "other_server": "Esto está en otro servidor diferente al que utiliza este servidor.",
       "unknown": "No encontrado o no compartido contigo.",
       "past": "Esa hora ya pasó.",
       "too_far": "Está demasiado lejos en el futuro.",
@@ -1247,6 +1248,7 @@
       "managed": "Se gestiona en otro lugar.",
       "forbidden": "No puedes usar este espacio.",
       "unreadable": "No se pudo leer este archivo.",
+      "unresolvable": "El nombre de esta dirección no lleva a ninguna parte.",
       "unknown_format": "Este archivo no es un formato de exportación que Bragnan conozca.",
       "encrypted_export": "Esta exportación está cifrada. Exporta de nuevo sin contraseña (un archivo JSON o CSV sin cifrar).",
       "incorrect": "Esta contraseña es incorrecta.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Envía {text} a la cuenta de este servidor en {channel}.",
     "thenWrite": "El chat se muestra aquí como vinculado en unos segundos. Luego escribe a tu asistente en {channel}.",
     "expires": "El código funciona una vez, hasta las {time}.",
-    "open": "Abrir {channel}"
+    "open": "Abrir {channel}",
+    "notifyOnly": "Solo notificaciones",
+    "notifyOnlyIntro": "Estas aplicaciones solo reciben tus notificaciones: indica a dónde envía cada una. Tu asistente no lee nada allí.",
+    "notSet": "No configurado",
+    "sendsTo": "Envía a {name}, {date}",
+    "save": "Guardar",
+    "change": "Cambiar",
+    "cancel": "Cancelar",
+    "saved": "Guardado. Envía una prueba desde Notificaciones para probarlo.",
+    "stopSending": "Detener",
+    "stopConfirm": "¿Dejar de enviar notificaciones a {channel}? Lo que diste se elimina.",
+    "stopped": "Las notificaciones ya no van a {channel}.",
+    "secretTitle": "Secreto de firma",
+    "secretHint": "Cópialo ahora: solo se muestra esta vez. Verifica el encabezado webhook-signature de cada llamada con él.",
+    "secretDone": "Hecho",
+    "destinationErrors": {
+      "other_server": "Este tema está en otro servidor ntfy distinto de {address}.",
+      "refused": "{channel} no conoce esta clave, o no tiene ningún dispositivo activo.",
+      "not_allowed": "Esta dirección no está permitida: solo direcciones HTTPS públicas, a menos que un administrador permita redes privadas.",
+      "unresolvable": "El nombre de esta dirección no lleva a ninguna parte.",
+      "too_long": "Esto es demasiado largo."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Tema",
+        "hint": "Elige un nombre de tema que solo tú conozcas, tan difícil de adivinar como una contraseña, y suscríbete a él en la aplicación ntfy en {address}. Luego, da su nombre o su dirección aquí.",
+        "placeholder": "mi-tema-difícil-de-adivinar",
+        "invalid": "Un tema tiene de 1 a 64 letras, dígitos, - y _."
+      },
+      "gotify": {
+        "label": "Token de aplicación",
+        "hint": "En Gotify en {address}, crea una aplicación en Aplicaciones y da su token aquí. Solo tu cuenta de Gotify ve sus mensajes.",
+        "placeholder": "El token de la aplicación",
+        "invalid": "Un token no tiene espacios."
+      },
+      "pushover": {
+        "label": "Clave de usuario",
+        "hint": "Tu clave de usuario, que se muestra en pushover.net una vez que hayas iniciado sesión. Para que suene solo en algunos dispositivos, agrega sus nombres después de un espacio, separados por comas.",
+        "placeholder": "Tu clave de usuario, luego los nombres de los dispositivos si quieres",
+        "invalid": "Una clave de usuario tiene 30 letras y dígitos; los nombres de los dispositivos van después de un espacio, separados por comas."
+      },
+      "webhook": {
+        "label": "Dirección",
+        "hint": "Cada notificación va allí en un POST, como JSON, firmado según describe Standard Webhooks. Bragnan crea el secreto de firma y lo muestra una vez.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Da una dirección completa, que comience con https://, sin nombre de usuario ni contraseña."
+      },
+      "other": {
+        "label": "Destino",
+        "hint": "Dónde {channel} envía tus notificaciones.",
+        "placeholder": "Como lo da {channel}",
+        "invalid": "{channel} no acepta este destino."
+      }
+    }
   },
   "apis": {
     "title": "APIs",
@@ -8317,6 +8372,52 @@
         "client_secret": "Secreto de cliente",
         "robot_code": "Código del robot",
         "robot_codeHint": "Se muestra en la página del robot. Déjalo vacío cuando sea el ID de cliente, como para un robot de tu propia aplicación."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Solo notificaciones, a través de un servidor ntfy: ntfy.sh o el tuyo propio. Cada persona se suscribe a un tema propio en la aplicación ntfy y lo da en Mi Bragnan; tu asistente no lee nada allí.",
+        "steps": [
+          "Proporciona la dirección del servidor ntfy, https://ntfy.sh o tu propio servidor.",
+          "Cuando el servidor solicite iniciar sesión para publicar, proporciona un token de acceso de una cuenta autorizada para escribir en los temas de las personas. En ntfy.sh, un token también traslada los límites de la dirección de este servidor a esa cuenta.",
+          "Cada persona elige entonces un tema en Mi Bragnan, Chats."
+        ],
+        "url": "Dirección del servidor",
+        "urlHint": "Por ejemplo https://ntfy.sh.",
+        "token": "Token de acceso",
+        "tokenHint": "Opcional. Comienza con tk_; da acceso a toda la cuenta, así que crea una cuenta para Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Solo notificaciones, a través de tu servidor Gotify. Cada persona crea una aplicación en su propia cuenta de Gotify y da su token en Mi Bragnan; solo esa persona ve sus mensajes.",
+        "steps": [
+          "Proporciona la dirección de tu servidor Gotify.",
+          "Cada persona crea entonces una aplicación en Apps dentro de Gotify, y proporciona su token en Mi Bragnan, Chats."
+        ],
+        "url": "Dirección del servidor",
+        "urlHint": "Por ejemplo https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Solo notificaciones, desde una aplicación Pushover tuya. Cada persona proporciona su clave de usuario en Mi Bragnan, y Pushover la verifica. Cada mensaje cuenta contra el límite mensual de la cuenta propietaria de la aplicación, por lo que las notificaciones se agrupan.",
+        "open": "Crear una aplicación",
+        "steps": [
+          "En pushover.net, crea una aplicación para Bragnan.",
+          "Proporciona su token API aquí. Cada persona proporciona entonces su clave de usuario en Mi Bragnan, Chats."
+        ],
+        "token": "Token API",
+        "tokenHint": "30 letras y dígitos, en la página de la aplicación."
+      },
+      "webhooks": {
+        "name": "Webhooks firmados",
+        "about": "Solo notificaciones, a una dirección que cada persona proporciona: un servidor de domótica, un script, una herramienta de flujo de trabajo. Cada llamada se firma según lo describe Standard Webhooks, con un secreto que Bragnan muestra una vez.",
+        "steps": [
+          "Actívalos. Cada persona proporciona entonces su dirección en Mi Bragnan, Chats.",
+          "Solo se llaman direcciones HTTPS públicas. Permite redes privadas solo si las personas pueden acceder a las máquinas de la red de este servidor, como un servidor de domótica."
+        ],
+        "enabled": "Webhooks firmados",
+        "enabledHint": "Las personas pueden hacer que sus notificaciones se envíen a una dirección suya.",
+        "private": "Redes privadas también",
+        "privateHint": "También se permiten direcciones de la propia red de este servidor y HTTP simple. Las direcciones de metadatos en la nube se siguen rechazando."
       },
       "mobile_push": {
         "name": "Avisos en los teléfonos",

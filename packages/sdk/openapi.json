@@ -9442,6 +9442,54 @@
         }
       }
     },
+    "/api/v1/chats/destinations": {
+      "post": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Links the caller with their destination on a one-way chat app (ADR-0106), replacing their\nprevious one there. The service is asked whether it accepts the destination when it can tell.",
+        "operationId": "createChatDestination",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewChatDestination"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatDestination"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/chats/{id}": {
       "delete": {
         "tags": [
@@ -32323,7 +32371,7 @@
           },
           "link": {
             "type": "string",
-            "description": "What to send to link a chat; `{code}` is the link code."
+            "description": "What to send to link a chat; `{code}` is the link code. Empty when one-way: the person\ngives a destination instead (`POST /chats/destinations`)."
           },
           "setting": {
             "type": "string",
@@ -32331,7 +32379,7 @@
           },
           "stop": {
             "type": "string",
-            "description": "What to send to unlink it."
+            "description": "What to send to unlink it. Empty when one-way."
           },
           "title": {
             "type": "string",
@@ -32375,6 +32423,24 @@
           }
         }
       },
+      "ChatDestination": {
+        "type": "object",
+        "required": [
+          "link"
+        ],
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/ChatLink"
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A secret Bragnan made for this destination (the signing secret of a webhook). Shown this\nonce: only the sealed destination keeps it."
+          }
+        }
+      },
       "ChatLink": {
         "type": "object",
         "required": [
@@ -32399,7 +32465,7 @@
           },
           "display_name": {
             "type": "string",
-            "description": "The name the chat app gave (Telegram user name, WhatsApp profile name)."
+            "description": "The name the chat app gave (Telegram user name, WhatsApp profile name), or what can be\nshown of a one-way app's destination."
           },
           "id": {
             "type": "string",
@@ -39974,6 +40040,23 @@
           "channel": {
             "type": "string",
             "description": "The chat app, one of `GET /chats/channels` that is configured."
+          }
+        }
+      },
+      "NewChatDestination": {
+        "type": "object",
+        "required": [
+          "channel",
+          "destination"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "A configured chat app of `GET /chats/channels` that is not two-way."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Where it sends the person's notifications: an ntfy topic, a Gotify application token, a\nPushover user key, a webhook address."
           }
         }
       },

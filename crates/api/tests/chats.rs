@@ -70,6 +70,11 @@ fn req(method: &str, uri: &str, who: &Who, body: Value) -> Request<Body> {
 }
 
 async fn instance(with_chats: bool) -> (Router, Who, Calls) {
+    let (app, who, calls, _) = instance_with(with_chats, false).await;
+    (app, who, calls)
+}
+
+async fn instance_with(with_chats: bool, webhooks: bool) -> (Router, Who, Calls, bragnan_db::Db) {
     let fake = FakeChats::start().await;
     let (base, calls) = (fake.base.clone(), fake.recorded());
 
@@ -93,6 +98,7 @@ async fn instance(with_chats: bool) -> (Router, Who, Calls) {
         }
         "BRAGNAN_TWILIO_AUTH_TOKEN" if with_chats => Some(TWILIO_TOKEN.into()),
         "BRAGNAN_TWILIO_FROM" if with_chats => Some("+15550002222".into()),
+        "BRAGNAN_NOTIFY_WEBHOOKS" | "BRAGNAN_NOTIFY_WEBHOOKS_PRIVATE" if webhooks => Some("true".into()),
         _ => None,
     })
     .expect("config");
@@ -116,7 +122,7 @@ async fn instance(with_chats: bool) -> (Router, Who, Calls) {
             .unwrap(),
     )
     .await;
-    (app, cookies(&h), calls)
+    (app, cookies(&h), calls, db)
 }
 
 fn json_of(body: &[u8]) -> Value {
@@ -493,4 +499,96 @@ async fn without_chat_apps_there_is_nothing_to_link() {
     assert_eq!(st, StatusCode::NOT_FOUND);
     let (st, _, _) = call(&app, whatsapp(&whatsapp_text("w.1", "336", "hi"), APP_SECRET)).await;
     assert_eq!(st, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn a_one_way_app_keeps_the_destination_people_give_sealed() {
+    let (app, who, _, db) = instance_with(false, true).await;
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats/channels", &who, Value::Null)).await;
+    let channels = json_of(&body);
+    let webhook = channels
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "webhook")
+        .unwrap();
+    assert_eq!(
+        (&webhook["configured"], &webhook["two_way"], &webhook["link"]),
+        (&json!(true), &json!(false), &json!(""))
+    );
+    // No code: nothing is written there.
+    let (st, _, _) = call(
+        &app,
+        req(
+            "POST",
+            "/api/v1/chats/codes",
+            &who,
+            json!({ "channel": "webhook" }),
+        ),
+    )
+    .await;
+    assert_eq!(st, StatusCode::UNPROCESSABLE_ENTITY);
+    let add = |destination: &str| {
+        req(
+            "POST",
+            "/api/v1/chats/destinations",
+            &who,
+            json!({ "channel": "webhook", "destination": destination }),
+        )
+    };
+    let (st, _, body) = call(&app, add("ftp://hooks.example.test/x")).await;
+    assert_eq!(
+        st,
+        StatusCode::UNPROCESSABLE_ENTITY,
+        "{}",
+        String::from_utf8_lossy(&body)
+    );
+    let (st, _, body) = call(&app, add("http://127.0.0.1:9/first")).await;
+    assert_eq!(st, StatusCode::CREATED);
+    let first = json_of(&body);
+    let (st, _, body) = call(&app, add("http://127.0.0.1:9/hook")).await;
+    assert_eq!(st, StatusCode::CREATED);
+    let created = json_of(&body);
+    let secret = created["secret"].as_str().unwrap().to_owned();
+    assert!(secret.starts_with("whsec_"), "{created}");
+    assert_eq!(created["link"]["display_name"], "127.0.0.1");
+
+    // One destination per person and app: the second replaced the first.
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    let links = json_of(&body)["links"].clone();
+    assert_eq!(links.as_array().unwrap().len(), 1);
+    assert_eq!(links[0]["id"], created["link"]["id"]);
+    assert_ne!(links[0]["id"], first["link"]["id"]);
+    assert!(!links.to_string().contains("whsec_"));
+
+    // Sealed in the database: neither the address nor the secret is readable there.
+    let id: uuid::Uuid = created["link"]["id"].as_str().unwrap().parse().unwrap();
+    let (external_id, ciphertext): (String, Vec<u8>) =
+        bragnan_db::sqlx::query_as("SELECT external_id, ciphertext FROM chat_links WHERE id = $1")
+            .bind(id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(external_id, format!("d:{id}"));
+    let raw = String::from_utf8_lossy(&ciphertext);
+    assert!(!raw.contains("127.0.0.1") && !raw.contains(&secret[6..]));
+
+    // Nobody answers there: approvals stay off.
+    let (st, _, _) = call(
+        &app,
+        req(
+            "PATCH",
+            &format!("/api/v1/chats/{id}"),
+            &who,
+            json!({ "approvals": true }),
+        ),
+    )
+    .await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+    let (st, _, _) = call(
+        &app,
+        req("DELETE", &format!("/api/v1/chats/{id}"), &who, Value::Null),
+    )
+    .await;
+    assert_eq!(st, StatusCode::NO_CONTENT);
 }

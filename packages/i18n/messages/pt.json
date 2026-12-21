@@ -1235,6 +1235,7 @@
       "cycle": "Isso faria as tarefas esperarem umas pelas outras.",
       "loop": "Uma tarefa não pode estar dentro de si mesma.",
       "other_workspace": "Pertence a outro espaço de trabalho.",
+      "other_server": "Isto está em outro servidor diferente daquele que este servidor usa.",
       "unknown": "Não encontrado ou não partilhado consigo.",
       "past": "Este horário já passou.",
       "too_far": "Isso está muito longe no futuro.",
@@ -1247,6 +1248,7 @@
       "managed": "Gerido noutro local.",
       "forbidden": "Não pode utilizar este espaço de trabalho.",
       "unreadable": "Este ficheiro não pôde ser lido.",
+      "unresolvable": "O nome deste endereço não leva a lugar nenhum.",
       "unknown_format": "Este ficheiro não é um formato de exportação que o Bragnan conhece.",
       "encrypted_export": "Esta exportação está encriptada. Exporte novamente sem palavra-passe (um ficheiro JSON ou CSV simples).",
       "incorrect": "Esta palavra-passe está incorreta.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Envie {text} para a conta deste servidor no {channel}.",
     "thenWrite": "O chat aparece aqui como vinculado em alguns segundos. Em seguida, escreva para seu assistente no {channel}.",
     "expires": "O código funciona uma vez, até {time}.",
-    "open": "Abrir {channel}"
+    "open": "Abrir {channel}",
+    "notifyOnly": "Apenas notificações",
+    "notifyOnlyIntro": "Estas aplicações só recebem as suas notificações: diga para onde cada uma as envia. O seu assistente não lê nada lá.",
+    "notSet": "Não definido",
+    "sendsTo": "Envia para {name}, {date}",
+    "save": "Guardar",
+    "change": "Alterar",
+    "cancel": "Cancelar",
+    "saved": "Guardado. Envie um teste a partir de Notificações para experimentar.",
+    "stopSending": "Parar",
+    "stopConfirm": "Parar de enviar notificações para {channel}? O que deu é eliminado.",
+    "stopped": "As notificações já não vão para {channel}.",
+    "secretTitle": "Segredo de assinatura",
+    "secretHint": "Copie-o agora: só é mostrado desta vez. Verifique o cabeçalho webhook-signature de cada chamada com ele.",
+    "secretDone": "Concluído",
+    "destinationErrors": {
+      "other_server": "Este tópico está noutro servidor ntfy que não {address}.",
+      "refused": "{channel} não conhece esta chave, ou não tem nenhum dispositivo ativo.",
+      "not_allowed": "Este endereço não é permitido: apenas endereços HTTPS públicos, a menos que um administrador permita redes privadas.",
+      "unresolvable": "O nome deste endereço não leva a lado nenhum.",
+      "too_long": "Isto é demasiado longo."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Tópico",
+        "hint": "Escolha um nome de tópico que só você conheça, tão difícil de adivinhar como uma palavra-passe, e subscreva-o na aplicação ntfy em {address}. Depois dê o seu nome, ou o seu endereço, aqui.",
+        "placeholder": "o-meu-tópico-difícil-de-adivinhar",
+        "invalid": "Um tópico tem 1 a 64 letras, dígitos, - e _."
+      },
+      "gotify": {
+        "label": "Token da aplicação",
+        "hint": "No Gotify em {address}, crie uma aplicação em Apps e dê o seu token aqui. Só a sua conta Gotify vê as suas mensagens.",
+        "placeholder": "O token da aplicação",
+        "invalid": "Um token não tem espaços."
+      },
+      "pushover": {
+        "label": "Chave de utilizador",
+        "hint": "A sua chave de utilizador, mostrada em pushover.net depois de iniciar sessão. Para notificar apenas alguns dispositivos, adicione os seus nomes após um espaço, separados por vírgulas.",
+        "placeholder": "A sua chave de utilizador, depois nomes de dispositivos se quiser",
+        "invalid": "Uma chave de utilizador tem 30 letras e dígitos; os nomes dos dispositivos vêm após um espaço, separados por vírgulas."
+      },
+      "webhook": {
+        "label": "Endereço",
+        "hint": "Cada notificação vai para lá num POST, como JSON, assinado conforme descrito pelo Standard Webhooks. O Bragnan cria o segredo de assinatura e mostra-o uma vez.",
+        "placeholder": "https://hooks.exemplo.org/bragnan",
+        "invalid": "Dê um endereço completo, começando com https://, sem nome de utilizador ou palavra-passe."
+      },
+      "other": {
+        "label": "Destino",
+        "hint": "Para onde {channel} envia as suas notificações.",
+        "placeholder": "Como {channel} o dá",
+        "invalid": "{channel} não aceita este destino."
+      }
+    }
   },
   "apis": {
     "title": "APIs",
@@ -8317,6 +8372,52 @@
         "client_secret": "Client Secret",
         "robot_code": "Código do robô",
         "robot_codeHint": "Exibido na página do robô. Deixe vazio quando for o ID do Cliente, como para um robô da sua própria aplicação."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Apenas notificações, através de um servidor ntfy: ntfy.sh ou o seu próprio. Cada pessoa subscreve um tópico próprio na app ntfy e dá-o no Meu Bragnan; o seu assistente não lê nada lá.",
+        "steps": [
+          "Forneça o endereço do servidor ntfy, https://ntfy.sh ou o seu próprio.",
+          "Quando o servidor solicitar o início de sessão para publicar, forneça um token de acesso de uma conta autorizada a escrever nos tópicos das pessoas. No ntfy.sh, um token também transfere os limites do endereço deste servidor para essa conta.",
+          "Cada pessoa escolhe então um tópico em O Meu Bragnan, Conversas."
+        ],
+        "url": "Endereço do servidor",
+        "urlHint": "Por exemplo https://ntfy.sh.",
+        "token": "Token de acesso",
+        "tokenHint": "Opcional. Começa com tk_; dá acesso a toda a conta, por isso crie uma conta para o Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Apenas notificações, através do seu servidor Gotify. Cada pessoa cria uma aplicação na sua própria conta Gotify e dá o seu token no Meu Bragnan; só ele vê as suas mensagens.",
+        "steps": [
+          "Forneça o endereço do seu servidor Gotify.",
+          "Cada pessoa cria então uma aplicação em Aplicações no Gotify e fornece o seu token em O Meu Bragnan, Conversas."
+        ],
+        "url": "Endereço do servidor",
+        "urlHint": "Por exemplo https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Apenas notificações, de uma aplicação Pushover sua. Cada pessoa fornece a sua chave de utilizador em Meu Bragnan, e o Pushover verifica-a. Cada mensagem conta contra a quota mensal da conta que possui a aplicação, então as notificações são agrupadas.",
+        "open": "Criar uma aplicação",
+        "steps": [
+          "No pushover.net, crie uma aplicação para o Bragnan.",
+          "Forneça o token da API aqui. Cada pessoa fornece então a sua chave de utilizador em O Meu Bragnan, Conversas."
+        ],
+        "token": "Token da API",
+        "tokenHint": "30 letras e dígitos, na página da aplicação."
+      },
+      "webhooks": {
+        "name": "Webhooks assinados",
+        "about": "Apenas notificações, para um endereço que cada pessoa fornece: um servidor de automação residencial, um script, uma ferramenta de fluxo de trabalho. Cada chamada é assinada conforme descrito pelo Standard Webhooks, com um segredo que o Bragnan mostra uma vez.",
+        "steps": [
+          "Ative-os. Cada pessoa fornece então o seu endereço em O Meu Bragnan, Conversas.",
+          "Apenas endereços HTTPS públicos são chamados. Permita redes privadas apenas se as pessoas puderem aceder às máquinas da rede deste servidor, como um servidor de automação residencial."
+        ],
+        "enabled": "Webhooks assinados",
+        "enabledHint": "As pessoas podem ter as suas notificações enviadas para um endereço próprio.",
+        "private": "Redes privadas também",
+        "privateHint": "Endereços da própria rede deste servidor e HTTP simples também são permitidos. Endereços de metadados de nuvem permanecem recusados."
       },
       "mobile_push": {
         "name": "Notificações em telemóveis",
