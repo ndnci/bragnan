@@ -64,7 +64,7 @@ struct Gateway {
     beat: Duration,
     next_beat: Option<Instant>,
     /// The last heartbeat was answered; otherwise the connection is dead.
-    acked: bool,
+    answered: bool,
     seq: Option<i64>,
     /// To resume after a lost connection: the session and where to resume it.
     session: Option<(String, String)>,
@@ -199,7 +199,7 @@ impl Discord {
         }
         // The first heartbeat comes after a part of the interval, as Discord asks.
         g.next_beat = Some(Instant::now() + g.beat / 2);
-        g.acked = true;
+        g.answered = true;
         g.ws = Some(ws);
         Ok(())
     }
@@ -227,7 +227,7 @@ impl Discord {
             let v = match read {
                 Read::Quiet if Instant::now() >= beat_at => {
                     // No answer to the last heartbeat: the connection is dead, it is resumed.
-                    if !g.acked {
+                    if !g.answered {
                         g.ws = None;
                         return Ok(out);
                     }
@@ -280,7 +280,7 @@ impl Discord {
                     g.ws = None;
                     return Ok(out);
                 }
-                Some(11) => g.acked = true,
+                Some(11) => g.answered = true,
                 _ => {}
             }
         }
@@ -295,7 +295,7 @@ impl Discord {
             g.ws = None;
             return Err(e);
         }
-        g.acked = false;
+        g.answered = false;
         g.next_beat = Some(Instant::now() + g.beat);
         Ok(())
     }

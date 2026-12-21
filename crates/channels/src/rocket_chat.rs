@@ -353,7 +353,7 @@ mod tests {
         assert!(is_direct("BOTaaa", "aaa", "BOT"));
         assert!(!is_direct("aaaBOT", "BOT", "aaa"));
         assert!(is_direct("BOTzzz", "BOT", "zzz"));
-        assert!(!is_direct("BOTzzzx", "BOT", "zzz"));
+        assert!(!is_direct("BOTzzz1", "BOT", "zzz"));
         assert!(!is_direct("zzzBOT", "BOT", "zzz"));
     }
 }

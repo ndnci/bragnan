@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// cspell:ignore chiffr
 //! Talking to the assistant from Telegram, WhatsApp and Zulip (C-002), end to end against PostgreSQL,
 //! the real executor with the offline model, and the stand-in for the chat apps' APIs
 //! (`bragnan_channels::testing`) that records every call.
