@@ -383,6 +383,104 @@ pub const UNITS: &[Unit] = &[
         ],
     },
     Unit {
+        id: "teams",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("app_id"),
+        fields: &[
+            field("app_id", "BRAGNAN_TEAMS_APP_ID", Kind::Text).required(),
+            secret(
+                "app_password",
+                "BRAGNAN_TEAMS_APP_PASSWORD",
+                "BRAGNAN_TEAMS_APP_PASSWORD_FILE",
+            )
+            .required(),
+            field("tenant_id", "BRAGNAN_TEAMS_TENANT_ID", Kind::Text).required(),
+        ],
+    },
+    Unit {
+        id: "google_chat",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[secret(
+            "service_account",
+            "BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT",
+            "BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT_FILE",
+        )
+        .required()],
+    },
+    Unit {
+        id: "messenger",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("page_id"),
+        fields: &[
+            field("page_id", "BRAGNAN_MESSENGER_PAGE_ID", Kind::Text).required(),
+            secret(
+                "page_token",
+                "BRAGNAN_MESSENGER_PAGE_TOKEN",
+                "BRAGNAN_MESSENGER_PAGE_TOKEN_FILE",
+            )
+            .required(),
+            secret(
+                "app_secret",
+                "BRAGNAN_MESSENGER_APP_SECRET",
+                "BRAGNAN_MESSENGER_APP_SECRET_FILE",
+            )
+            .required(),
+            secret(
+                "verify_token",
+                "BRAGNAN_MESSENGER_VERIFY_TOKEN",
+                "BRAGNAN_MESSENGER_VERIFY_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "line",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            secret(
+                "channel_token",
+                "BRAGNAN_LINE_CHANNEL_TOKEN",
+                "BRAGNAN_LINE_CHANNEL_TOKEN_FILE",
+            )
+            .required(),
+            secret(
+                "channel_secret",
+                "BRAGNAN_LINE_CHANNEL_SECRET",
+                "BRAGNAN_LINE_CHANNEL_SECRET_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "viber",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[secret("token", "BRAGNAN_VIBER_TOKEN", "BRAGNAN_VIBER_TOKEN_FILE").required()],
+    },
+    Unit {
+        id: "sms",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("account_sid"),
+        fields: &[
+            field("account_sid", "BRAGNAN_TWILIO_ACCOUNT_SID", Kind::Text).required(),
+            secret(
+                "auth_token",
+                "BRAGNAN_TWILIO_AUTH_TOKEN",
+                "BRAGNAN_TWILIO_AUTH_TOKEN_FILE",
+            )
+            .required(),
+            field("from", "BRAGNAN_TWILIO_FROM", Kind::Text).required(),
+        ],
+    },
+    Unit {
         id: "mobile_push",
         group: Group::Messaging,
         sensitive: false,
@@ -616,9 +714,20 @@ mod tests {
     fn a_unit_with_secrets_says_whom_they_are_for_unless_the_secret_says_it() {
         for u in UNITS {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
-            // A Telegram or Discord token names its bot, Slack's tokens their app, Expo's only goes
-            // to Expo, a key of a scientific source only to that source.
-            if secrets > 0 && !matches!(u.id, "telegram" | "discord" | "slack" | "mobile_push" | "papers") {
+            // A Telegram, Discord or Viber token names its bot, Slack's tokens their app, LINE's
+            // their channel, a Google service account key its account, Expo's only goes to Expo,
+            // a key of a scientific source only to that source.
+            let named = [
+                "telegram",
+                "discord",
+                "slack",
+                "viber",
+                "line",
+                "google_chat",
+                "mobile_push",
+                "papers",
+            ];
+            if secrets > 0 && !named.contains(&u.id) {
                 assert!(u.anchor.is_some(), "{}", u.id);
             }
         }

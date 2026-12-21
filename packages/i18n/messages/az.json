@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "Məsələn https://matrix.example.org. Öz şəbəkənizdə ola bilər.",
         "access_token": "Giriş tokeni"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "Təşkilatınızın botu, insanların Teams-də söhbətdə yazdığı. Digər təşkilatlardan gələn mesajlar rədd edilir.",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "Teams Developer Portal-da, Tools, Bot management bölməsində bot yaradın. Onun app ID-sini buraya köçürün, sonra client secret əlavə edin və onu da buraya köçürün.",
+          "Təşkilatınızın tenant ID-sini buraya köçürün: Microsoft Entra admin center, Overview bölməsindədir.",
+          "Bota aşağıdakı mesajlaşma son nöqtəsini verin. Sonra Developer Portal-da bu botla şəxsi söhbətlər üçün bir app yaradın və onu təşkilatınıza dərc edin."
+        ],
+        "callback": "Microsoft-a veriləcək mesajlaşma son nöqtəsi",
+        "app_id": "App ID",
+        "app_idHint": "Həmçinin client ID adlanır: beş qrupda 32 hərf və rəqəm.",
+        "app_password": "Client secret",
+        "tenant_id": "Tenant ID",
+        "tenant_idHint": "Təşkilatınızın Microsoft Entra tenant-ı. Yalnız bu təşkilatın üzvləri bota yaza bilər."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Google Workspace istifadəçilərinin birbaşa mesajlarda yazdığı Chat tətbiqi.",
+        "open": "Google Cloud konsolu",
+        "steps": [
+          "Google Cloud konsolunda bir layihə yaradın, Google Chat API-ni aktivləşdirin və bir xidmət hesabı yaradın. Bunun üçün JSON açarı yaradın və bütün faylı buraya yapışdırın.",
+          "Chat API-nin Configuration bölməsində HTTP endpoint URL seçin və aşağıdakı ünvanı verin. Authentication audience altında HTTP endpoint URL seçin.",
+          "Tətbiqi istifadə edəcək insanlar üçün əlçatan edin. Onlar Google Chat-də New chat, sonra Find apps ilə tapırlar."
+        ],
+        "callback": "Google-a veriləcək HTTP endpoint URL",
+        "service_account": "Xidmət hesabı açarı",
+        "service_accountHint": "Google-un açar yaradıldıqda verdiyi JSON faylı, olduğu kimi yapışdırılıb."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Meta tətbiqi vasitəsilə Messenger-də mesaj yazan Facebook Səhifəsi. Yalnız şəxsin son mesajından 24 saat ərzində cavab verə bilər və Meta tətbiqi nəzərdən keçirənə qədər yalnız tətbiqdə və ya Səhifədə rolu olan şəxslər yaza bilər.",
+        "open": "Meta for Developers",
+        "steps": [
+          "Meta for Developers-də Messenger istifadə halı ilə bir tətbiq yaradın və Səhifənizi birləşdirin. Səhifə giriş tokeni yaradın və onu Səhifə ID-si ilə birlikdə buraya köçürün.",
+          "Tətbiqin əsas parametrlərindən tətbiq sirrini buraya köçürün və bir doğrulama sözü seçin.",
+          "Bunu doldurun və yadda saxlayın, sonra Meta-ya eyni doğrulama sözü ilə aşağıdakı geri çağırış ünvanını verin və Səhifəni mesajlara və messaging_postbacks-ə abunə edin."
+        ],
+        "callback": "Meta-ya veriləcək Geri Çağırış URL",
+        "page_id": "Səhifə ID",
+        "page_idHint": "Səhifənin nömrəsi, Haqqında bölməsində və ya tətbiqin Messenger parametrlərində.",
+        "page_token": "Səhifə giriş tokeni",
+        "app_secret": "Tətbiq sirri",
+        "app_secretHint": "Tətbiqin əsas parametrlərində. Mesajların Meta-dan gəldiyini təsdiqləyir.",
+        "verify_token": "Doğrulama sözü",
+        "verify_tokenHint": "Seçdiyiniz istənilən söz. Eynisini Meta-da yazın."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "İnsanların dost kimi əlavə edib yazdığı LINE Rəsmi Hesabı. Onlara göndərilən hər mesaj hesabın aylıq limitinə daxildir.",
+        "open": "LINE Developers",
+        "steps": [
+          "LINE Developers Console-da Rəsmi Hesabınız üçün Messaging API kanalı yaradın.",
+          "Basic settings bölməsində kanal sirrini buraya köçürün. Messaging API bölməsində kanal giriş tokeni (uzunmüddətli) yaradın və onu buraya köçürün.",
+          "LINE-a aşağıdakı webhook URL-ni verin, Use webhook-u aktivləşdirin və Rəsmi Hesabın avtomatik cavab mesajlarını söndürün."
+        ],
+        "callback": "LINE-a veriləcək Webhook URL",
+        "channel_token": "Kanal giriş tokeni",
+        "channel_secret": "Kanal sirri",
+        "channel_secretHint": "Mesajların LINE-dan gəldiyini təsdiqləyir."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "İnsanların yazdığı Viber botu. Viber yeni botları yalnız kommersiya müqaviləsi əsasında yaradır.",
+        "open": "Viber tərəfdaşları",
+        "steps": [
+          "Viber-dən bot istəyin: 2024-cü ildən etibarən yeni botlar Rakuten Viber və ya onun tərəfdaşlarından biri ilə kommersiya müqaviləsi əsasında yaradılır.",
+          "Botun tokenini məlumat səhifəsindən buraya köçürün. Bragnan işə düşəndə Viber-ə webhook ünvanını özü verir."
+        ],
+        "token": "Bot tokeni",
+        "tokenHint": "Bu həm də mesajların Viber-dən gəldiyini sübut edir."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Twilio-da öz telefon nömrənizə mətn mesajları. Seçim üçün cavablar nömrələnir, qrafiklər isə mətn kimi göndərilir.",
+        "open": "Twilio Konsolu",
+        "steps": [
+          "Twilio-da mətn mesajları göndərə və qəbul edə bilən telefon nömrəsi alın. ABŞ-dakı nömrələr üçün əvvəlcə Twilio-nun tələb etdiyi kimi qeydiyyatdan keçirin, əks halda mesajlar çatdırılmır.",
+          "Konsolun əsas səhifəsindən Hesab SID və auth tokeni buraya, nömrə ilə birlikdə kopyalayın.",
+          "Nömrənin parametrlərində, Mesajlaşma bölməsində, aşağıdakı vebhook ünvanını 'A message comes in' üçün HTTP POST ilə verin."
+        ],
+        "callback": "Twilio-ya veriləcək vebhook ünvanı",
+        "account_sid": "Hesab SID",
+        "account_sidHint": "AC-dən sonra 32 hərf və rəqəm.",
+        "auth_token": "Auth tokeni",
+        "auth_tokenHint": "Bu həm də mesajların Twilio-dan gəldiyini sübut edir.",
+        "from": "Nömrə",
+        "fromHint": "Ölkə kodu ilə, məsələn +15550001111, və ya Mesajlaşma Xidməti (MG…). İnsanlar 'unlink' sözü ilə əlaqəni kəsir: Twilio özü STOP cavabını verir."
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirişlər",
         "about": "Bragnan mobil tətbiqi üçün, onları Apple və Google-a çatdıran Expo vasitəsilə. Onlar bir şeyin gözlədiyini deyir, heç vaxt nə olduğunu.",

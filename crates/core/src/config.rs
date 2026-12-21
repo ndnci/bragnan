@@ -313,6 +313,13 @@ pub struct Config {
     pub rocket_chat: Option<RocketChatConfig>,
     pub zulip: Option<ZulipConfig>,
     pub matrix: Option<MatrixConfig>,
+    /// Chat apps of ADR-0103, which call this instance's webhook; each off until it is set up.
+    pub teams: Option<TeamsConfig>,
+    pub google_chat: Option<GoogleChatConfig>,
+    pub messenger: Option<MessengerConfig>,
+    pub line: Option<LineConfig>,
+    pub viber: Option<ViberConfig>,
+    pub sms: Option<SmsConfig>,
     /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
@@ -679,6 +686,91 @@ pub struct MatrixConfig {
     pub homeserver_url: String,
     /// The account's access token (`BRAGNAN_MATRIX_ACCESS_TOKEN` or `_FILE`).
     pub access_token: Secret<String>,
+}
+
+/// A Microsoft Teams bot (ADR-0103), registered in the organization's own Microsoft Entra
+/// tenant. Teams calls the webhook with a token signed by the Bot Framework.
+#[derive(Debug, Clone)]
+pub struct TeamsConfig {
+    /// The bot's Microsoft app id (`BRAGNAN_TEAMS_APP_ID`).
+    pub app_id: String,
+    /// The app's client secret (`BRAGNAN_TEAMS_APP_PASSWORD` or `_FILE`).
+    pub app_password: Secret<String>,
+    /// The organization's tenant id (`BRAGNAN_TEAMS_TENANT_ID`); messages from other
+    /// organizations are refused.
+    pub tenant_id: String,
+    /// Where tokens are asked for (`BRAGNAN_TEAMS_LOGIN_URL`, tests only; default
+    /// `https://login.microsoftonline.com`).
+    pub login_url: String,
+    /// The Bot Framework's OpenID configuration, which names its signing keys
+    /// (`BRAGNAN_TEAMS_OPENID_URL`, tests only).
+    pub openid_url: String,
+}
+
+/// A Google Chat app (ADR-0103), with an HTTP endpoint whose authentication audience is its URL.
+#[derive(Debug, Clone)]
+pub struct GoogleChatConfig {
+    /// The JSON key of the app's service account (`BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT` or
+    /// `_FILE`).
+    pub service_account: Secret<String>,
+    /// The account's address, read from the key.
+    pub client_email: String,
+    /// Chat API base URL (`BRAGNAN_GOOGLE_CHAT_API_URL`, tests only; default
+    /// `https://chat.googleapis.com`).
+    pub api_url: String,
+    /// Where the service account asks for tokens (`BRAGNAN_GOOGLE_CHAT_TOKEN_URL`, tests only).
+    pub token_url: String,
+    /// Google's signing keys (`BRAGNAN_GOOGLE_CHAT_CERTS_URL`, tests only).
+    pub certs_url: String,
+}
+
+/// A Facebook Page that people message on Messenger (ADR-0103), through a Meta app.
+#[derive(Debug, Clone)]
+pub struct MessengerConfig {
+    /// `BRAGNAN_MESSENGER_PAGE_ID`.
+    pub page_id: String,
+    /// A Page access token (`BRAGNAN_MESSENGER_PAGE_TOKEN` or `_FILE`).
+    pub page_token: Secret<String>,
+    /// Signs webhook calls (`BRAGNAN_MESSENGER_APP_SECRET` or `_FILE`).
+    pub app_secret: Secret<String>,
+    /// Answers Meta's webhook verification (`BRAGNAN_MESSENGER_VERIFY_TOKEN` or `_FILE`).
+    pub verify_token: Secret<String>,
+    /// Graph API base URL (`BRAGNAN_MESSENGER_API_URL`, default `https://graph.facebook.com/v23.0`).
+    pub api_url: String,
+}
+
+/// A LINE Official Account with the Messaging API (ADR-0103).
+#[derive(Debug, Clone)]
+pub struct LineConfig {
+    /// Signs webhook calls (`BRAGNAN_LINE_CHANNEL_SECRET` or `_FILE`).
+    pub channel_secret: Secret<String>,
+    /// A long-lived channel access token (`BRAGNAN_LINE_CHANNEL_TOKEN` or `_FILE`).
+    pub channel_token: Secret<String>,
+    /// API base URL (`BRAGNAN_LINE_API_URL`, default `https://api.line.me`).
+    pub api_url: String,
+}
+
+/// A Viber bot (ADR-0103).
+#[derive(Debug, Clone)]
+pub struct ViberConfig {
+    /// The bot's token, which also signs webhook calls (`BRAGNAN_VIBER_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+    /// API base URL (`BRAGNAN_VIBER_API_URL`, default `https://chatapi.viber.com/pa`).
+    pub api_url: String,
+}
+
+/// Text messages through Twilio (ADR-0103).
+#[derive(Debug, Clone)]
+pub struct SmsConfig {
+    /// `AC…` (`BRAGNAN_TWILIO_ACCOUNT_SID`).
+    pub account_sid: String,
+    /// Signs webhook calls and authenticates requests (`BRAGNAN_TWILIO_AUTH_TOKEN` or `_FILE`).
+    pub auth_token: Secret<String>,
+    /// The number messages come from, `+` and digits, or a Messaging Service (`MG…`)
+    /// (`BRAGNAN_TWILIO_FROM`).
+    pub from: String,
+    /// API base URL (`BRAGNAN_TWILIO_API_URL`, default `https://api.twilio.com`).
+    pub api_url: String,
 }
 
 /// Apps (§14, ADR-0018).
@@ -1058,6 +1150,12 @@ impl Config {
         let rocket_chat = rocket_chat_from(&get, mode)?;
         let zulip = zulip_from(&get, mode)?;
         let matrix = matrix_from(&get, mode)?;
+        let teams = teams_from(&get, mode)?;
+        let google_chat = google_chat_from(&get, mode)?;
+        let messenger = messenger_from(&get, mode)?;
+        let line = line_from(&get, mode)?;
+        let viber = viber_from(&get, mode)?;
+        let sms = sms_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
@@ -1252,6 +1350,12 @@ impl Config {
             rocket_chat,
             zulip,
             matrix,
+            teams,
+            google_chat,
+            messenger,
+            line,
+            viber,
+            sms,
             sandbox,
             manager,
             relaynest,
@@ -2182,6 +2286,203 @@ fn matrix_from(
     }))
 }
 
+/// A GUID, as Microsoft writes ids.
+fn guid_from(get: &impl Fn(&str) -> Option<String>, key: &'static str) -> Result<String, ConfigError> {
+    let v = plain_from(get, key)
+        .ok_or(ConfigError::Missing(key))?
+        .to_ascii_lowercase();
+    let groups: Vec<&str> = v.split('-').collect();
+    let ok = groups.iter().map(|g| g.len()).eq([8, 4, 4, 4, 12])
+        && groups.iter().all(|g| g.chars().all(|c| c.is_ascii_hexdigit()));
+    if !ok {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "an id like 00000000-0000-0000-0000-000000000000".into(),
+        });
+    }
+    Ok(v)
+}
+
+fn teams_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<TeamsConfig>, ConfigError> {
+    if plain_from(get, "BRAGNAN_TEAMS_APP_ID").is_none() {
+        return Ok(None);
+    }
+    Ok(Some(TeamsConfig {
+        app_id: guid_from(get, "BRAGNAN_TEAMS_APP_ID")?,
+        app_password: token_needed(
+            get,
+            "BRAGNAN_TEAMS_APP_PASSWORD",
+            "BRAGNAN_TEAMS_APP_PASSWORD_FILE",
+        )?,
+        tenant_id: guid_from(get, "BRAGNAN_TEAMS_TENANT_ID")?,
+        login_url: subscription_url_from(
+            get,
+            "BRAGNAN_TEAMS_LOGIN_URL",
+            "https://login.microsoftonline.com",
+            mode,
+        )?,
+        openid_url: subscription_url_from(
+            get,
+            "BRAGNAN_TEAMS_OPENID_URL",
+            "https://login.botframework.com/v1/.well-known/openidconfiguration",
+            mode,
+        )?,
+    }))
+}
+
+fn google_chat_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<GoogleChatConfig>, ConfigError> {
+    const KEY: &str = "BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT";
+    let Some(json) = secret_from(get, KEY, "BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT_FILE")? else {
+        return Ok(None);
+    };
+    if json.trim().is_empty() {
+        return Ok(None);
+    }
+    let invalid = |reason: &str| ConfigError::Invalid {
+        key: KEY,
+        reason: reason.into(),
+    };
+    let key: serde_json::Value =
+        serde_json::from_str(&json).map_err(|_| invalid("the JSON key of a service account"))?;
+    let email = key["client_email"].as_str().unwrap_or_default();
+    let ok = key["type"].as_str() == Some("service_account")
+        && key["private_key"]
+            .as_str()
+            .is_some_and(|k| k.contains("BEGIN PRIVATE KEY"))
+        && email.contains('@')
+        && email.len() <= 254
+        && !email.contains([' ', ':']);
+    if !ok {
+        return Err(invalid("the JSON key of a service account"));
+    }
+    Ok(Some(GoogleChatConfig {
+        client_email: email.to_owned(),
+        service_account: Secret::new(json),
+        api_url: subscription_url_from(
+            get,
+            "BRAGNAN_GOOGLE_CHAT_API_URL",
+            "https://chat.googleapis.com",
+            mode,
+        )?,
+        token_url: subscription_url_from(
+            get,
+            "BRAGNAN_GOOGLE_CHAT_TOKEN_URL",
+            "https://oauth2.googleapis.com/token",
+            mode,
+        )?,
+        certs_url: subscription_url_from(
+            get,
+            "BRAGNAN_GOOGLE_CHAT_CERTS_URL",
+            "https://www.googleapis.com/oauth2/v3/certs",
+            mode,
+        )?,
+    }))
+}
+
+fn messenger_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<MessengerConfig>, ConfigError> {
+    let Some(page_id) = plain_from(get, "BRAGNAN_MESSENGER_PAGE_ID") else {
+        return Ok(None);
+    };
+    if page_id.len() > 30 || !page_id.chars().all(|c| c.is_ascii_digit()) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MESSENGER_PAGE_ID",
+            reason: "digits only".into(),
+        });
+    }
+    Ok(Some(MessengerConfig {
+        page_id,
+        page_token: token_needed(
+            get,
+            "BRAGNAN_MESSENGER_PAGE_TOKEN",
+            "BRAGNAN_MESSENGER_PAGE_TOKEN_FILE",
+        )?,
+        app_secret: token_needed(
+            get,
+            "BRAGNAN_MESSENGER_APP_SECRET",
+            "BRAGNAN_MESSENGER_APP_SECRET_FILE",
+        )?,
+        verify_token: token_needed(
+            get,
+            "BRAGNAN_MESSENGER_VERIFY_TOKEN",
+            "BRAGNAN_MESSENGER_VERIFY_TOKEN_FILE",
+        )?,
+        api_url: api_url_from(
+            get,
+            "BRAGNAN_MESSENGER_API_URL",
+            "https://graph.facebook.com/v23.0",
+            mode,
+        )?,
+    }))
+}
+
+fn line_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<LineConfig>, ConfigError> {
+    let Some(channel_token) = token_from(
+        get,
+        "BRAGNAN_LINE_CHANNEL_TOKEN",
+        "BRAGNAN_LINE_CHANNEL_TOKEN_FILE",
+    )?
+    else {
+        return Ok(None);
+    };
+    Ok(Some(LineConfig {
+        channel_token,
+        channel_secret: token_needed(
+            get,
+            "BRAGNAN_LINE_CHANNEL_SECRET",
+            "BRAGNAN_LINE_CHANNEL_SECRET_FILE",
+        )?,
+        api_url: api_url_from(get, "BRAGNAN_LINE_API_URL", "https://api.line.me", mode)?,
+    }))
+}
+
+fn viber_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<ViberConfig>, ConfigError> {
+    let Some(token) = token_from(get, "BRAGNAN_VIBER_TOKEN", "BRAGNAN_VIBER_TOKEN_FILE")? else {
+        return Ok(None);
+    };
+    Ok(Some(ViberConfig {
+        token,
+        api_url: api_url_from(get, "BRAGNAN_VIBER_API_URL", "https://chatapi.viber.com/pa", mode)?,
+    }))
+}
+
+fn sms_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<SmsConfig>, ConfigError> {
+    let Some(account_sid) = plain_from(get, "BRAGNAN_TWILIO_ACCOUNT_SID") else {
+        return Ok(None);
+    };
+    let sid = |v: &str, prefix: &str| {
+        v.len() == 34 && v.starts_with(prefix) && v[2..].chars().all(|c| c.is_ascii_hexdigit())
+    };
+    if !sid(&account_sid, "AC") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_TWILIO_ACCOUNT_SID",
+            reason: "AC followed by 32 hexadecimal digits".into(),
+        });
+    }
+    let from = plain_from(get, "BRAGNAN_TWILIO_FROM").ok_or(ConfigError::Missing("BRAGNAN_TWILIO_FROM"))?;
+    let number = from.len() <= 16
+        && from.len() >= 8
+        && from.starts_with('+')
+        && from[1..].chars().all(|c| c.is_ascii_digit());
+    if !number && !sid(&from, "MG") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_TWILIO_FROM",
+            reason: "a number with its country code (+15550001111) or a Messaging Service (MG…)".into(),
+        });
+    }
+    Ok(Some(SmsConfig {
+        account_sid,
+        auth_token: token_needed(get, "BRAGNAN_TWILIO_AUTH_TOKEN", "BRAGNAN_TWILIO_AUTH_TOKEN_FILE")?,
+        from,
+        api_url: api_url_from(get, "BRAGNAN_TWILIO_API_URL", "https://api.twilio.com", mode)?,
+    }))
+}
+
 fn whatsapp_from(
     get: &impl Fn(&str) -> Option<String>,
     mode: Mode,
@@ -2909,6 +3210,93 @@ mod tests {
                 ("BRAGNAN_ZULIP_API_KEY", "k"),
             ],
             vec![("BRAGNAN_MATRIX_HOMESERVER_URL", "https://m.example.test")],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn chat_apps_with_a_webhook_need_their_whole_setup() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let key = r#"{"type":"service_account","client_email":"chat@p.iam.gserviceaccount.com",
+            "private_key":"-----BEGIN PRIVATE KEY-----\nAA==\n-----END PRIVATE KEY-----\n"}"#;
+        let guid = "1F2E3D4C-0000-4000-8000-00000000AB12";
+        // In parts: a whole Twilio-shaped identifier trips secret scanners.
+        let sid = concat!("AC", "0123456789abcdef", "0123456789abcdef");
+        let c = cfg(&[
+            ("BRAGNAN_TEAMS_APP_ID", guid),
+            ("BRAGNAN_TEAMS_APP_PASSWORD", "secret"),
+            ("BRAGNAN_TEAMS_TENANT_ID", "00000000-0000-0000-0000-000000000001"),
+            ("BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT", key),
+            ("BRAGNAN_MESSENGER_PAGE_ID", "1055"),
+            ("BRAGNAN_MESSENGER_PAGE_TOKEN", "EAA"),
+            ("BRAGNAN_MESSENGER_APP_SECRET", "s"),
+            ("BRAGNAN_MESSENGER_VERIFY_TOKEN", "v"),
+            ("BRAGNAN_LINE_CHANNEL_TOKEN", "lt"),
+            ("BRAGNAN_LINE_CHANNEL_SECRET", "ls"),
+            ("BRAGNAN_VIBER_TOKEN", "vt"),
+            ("BRAGNAN_TWILIO_ACCOUNT_SID", sid),
+            ("BRAGNAN_TWILIO_AUTH_TOKEN", "tt"),
+            ("BRAGNAN_TWILIO_FROM", "+15550001111"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let teams = c.teams.unwrap_or_else(|| panic!("Teams is set up"));
+        assert_eq!(teams.app_id, guid.to_ascii_lowercase());
+        assert_eq!(
+            teams.openid_url,
+            "https://login.botframework.com/v1/.well-known/openidconfiguration"
+        );
+        assert_eq!(
+            c.google_chat.map(|g| g.client_email).as_deref(),
+            Some("chat@p.iam.gserviceaccount.com")
+        );
+        assert!(c.messenger.is_some() && c.line.is_some() && c.viber.is_some());
+        assert_eq!(
+            c.sms.map(|s| s.api_url).as_deref(),
+            Some("https://api.twilio.com")
+        );
+        for bad in [
+            vec![("BRAGNAN_TEAMS_APP_ID", guid)],
+            vec![
+                ("BRAGNAN_TEAMS_APP_ID", "bot"),
+                ("BRAGNAN_TEAMS_APP_PASSWORD", "s"),
+                ("BRAGNAN_TEAMS_TENANT_ID", guid),
+            ],
+            // Only tests may move where Microsoft's signing keys are read.
+            vec![
+                ("BRAGNAN_TEAMS_APP_ID", guid),
+                ("BRAGNAN_TEAMS_APP_PASSWORD", "s"),
+                ("BRAGNAN_TEAMS_TENANT_ID", guid),
+                ("BRAGNAN_TEAMS_OPENID_URL", "https://keys.example.test"),
+            ],
+            vec![("BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT", r#"{"type":"user"}"#)],
+            vec![("BRAGNAN_MESSENGER_PAGE_ID", "my-page")],
+            vec![
+                ("BRAGNAN_MESSENGER_PAGE_ID", "1055"),
+                ("BRAGNAN_MESSENGER_PAGE_TOKEN", "EAA"),
+            ],
+            vec![("BRAGNAN_LINE_CHANNEL_TOKEN", "lt")],
+            vec![
+                ("BRAGNAN_TWILIO_ACCOUNT_SID", "AC12"),
+                ("BRAGNAN_TWILIO_AUTH_TOKEN", "t"),
+                ("BRAGNAN_TWILIO_FROM", "+15550001111"),
+            ],
+            vec![
+                ("BRAGNAN_TWILIO_ACCOUNT_SID", sid),
+                ("BRAGNAN_TWILIO_AUTH_TOKEN", "t"),
+                ("BRAGNAN_TWILIO_FROM", "0612345678"),
+            ],
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
         }

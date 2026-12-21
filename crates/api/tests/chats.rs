@@ -1,6 +1,7 @@
-//! Telegram and WhatsApp (C-002) through the API: link codes and their chat links, the links
-//! people manage, the chat apps of the instance, and the webhooks, which need Telegram's secret
-//! token or Meta's signature. The chat APIs are the shared stand-in that records what was sent.
+//! Telegram, WhatsApp and text messages (C-002) through the API: link codes and their chat links,
+//! the links people manage, the chat apps of the instance, and the webhooks, which need Telegram's
+//! secret token, Meta's signature or Twilio's. The chat APIs are the shared stand-in that records
+//! what was sent.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -21,6 +22,7 @@ use tower::ServiceExt;
 const PASSWORD: &str = "correct horse battery staple";
 const SECRET: &str = "telegram-webhook-secret-0123456789";
 const APP_SECRET: &str = "whatsapp-app-secret";
+const TWILIO_TOKEN: &str = "twilio-auth-token";
 
 type Who = (String, String);
 type Calls = bragnan_channels::testing::Calls;
@@ -84,6 +86,13 @@ async fn instance(with_chats: bool) -> (Router, Who, Calls) {
         "BRAGNAN_WHATSAPP_APP_SECRET" if with_chats => Some(APP_SECRET.into()),
         "BRAGNAN_WHATSAPP_VERIFY_TOKEN" if with_chats => Some("wa-verify".into()),
         "BRAGNAN_WHATSAPP_NUMBER" if with_chats => Some("15550001111".into()),
+        "BRAGNAN_TWILIO_API_URL" if with_chats => Some(format!("{base}/twilio")),
+        // In parts: a whole Twilio-shaped identifier trips secret scanners.
+        "BRAGNAN_TWILIO_ACCOUNT_SID" if with_chats => {
+            Some(concat!("AC", "0123456789abcdef", "0123456789abcdef").into())
+        }
+        "BRAGNAN_TWILIO_AUTH_TOKEN" if with_chats => Some(TWILIO_TOKEN.into()),
+        "BRAGNAN_TWILIO_FROM" if with_chats => Some("+15550002222".into()),
         _ => None,
     })
     .expect("config");
@@ -147,6 +156,33 @@ fn whatsapp_text(id: &str, from: &str, text: &str) -> Value {
         "value": { "messaging_product": "whatsapp", "metadata": { "phone_number_id": "1055" },
                    "contacts": [{ "wa_id": from, "profile": { "name": "Ada" } }],
                    "messages": [{ "id": id, "from": from, "type": "text", "text": { "body": text } }] } }] }] })
+}
+
+/// A text message as Twilio posts it, signed with `key` over the webhook's address.
+fn sms(fields: &[(&str, &str)], key: &str) -> Request<Body> {
+    use base64::Engine;
+    let body: String = url::form_urlencoded::Serializer::new(String::new())
+        .extend_pairs(fields)
+        .finish();
+    let mut sorted = fields.to_vec();
+    sorted.sort();
+    let mut data = "http://localhost:3000/api/v1/channels/sms/webhook".to_owned();
+    for (k, v) in sorted {
+        data.push_str(k);
+        data.push_str(v);
+    }
+    let tag = hmac::sign(
+        &hmac::Key::new(hmac::HMAC_SHA1_FOR_LEGACY_USE_ONLY, key.as_bytes()),
+        data.as_bytes(),
+    );
+    Request::post("/api/v1/channels/sms/webhook")
+        .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+        .header(
+            "x-twilio-signature",
+            base64::engine::general_purpose::STANDARD.encode(tag.as_ref()),
+        )
+        .body(Body::from(body))
+        .unwrap()
 }
 
 async fn code(app: &Router, who: &Who, channel: &str) -> Value {
@@ -324,6 +360,99 @@ async fn whatsapp_verification_and_signed_webhooks() {
     let (st, _, _) = call(&app, whatsapp(&payload, APP_SECRET)).await;
     assert_eq!(st, StatusCode::OK);
     assert_eq!(messages().len(), 1);
+}
+
+#[tokio::test]
+async fn text_messages_are_signed_by_twilio_and_answered_with_twiml() {
+    let (app, who, calls) = instance(true).await;
+    // Administration shows the address to give Twilio.
+    let (st, _, body) = call(&app, req("GET", "/api/v1/admin/settings", &who, Value::Null)).await;
+    assert_eq!(st, StatusCode::OK);
+    let hooks = json_of(&body)["chat_webhooks"].clone();
+    assert_eq!(
+        (
+            hooks["sms"].as_str(),
+            hooks["whatsapp"].as_str(),
+            hooks.get("telegram")
+        ),
+        (
+            Some("http://localhost:3000/api/v1/channels/sms/webhook"),
+            Some("http://localhost:3000/api/v1/channels/whatsapp/webhook"),
+            None
+        )
+    );
+
+    let c = code(&app, &who, "sms").await;
+    let code = c["code"].as_str().unwrap().to_owned();
+    assert_eq!(c["url"], format!("sms:+15550002222?body=link%20{code}"));
+    let text = format!("link {code}");
+    let link = [
+        ("MessageSid", "SM1"),
+        (
+            "AccountSid",
+            concat!("AC", "0123456789abcdef", "0123456789abcdef"),
+        ),
+        ("From", "+33612345678"),
+        ("To", "+15550002222"),
+        ("Body", text.as_str()),
+        ("NumMedia", "0"),
+    ];
+    // Signed with another token: refused, nothing linked.
+    let (st, _, _) = call(&app, sms(&link, "another-token")).await;
+    assert_eq!(st, StatusCode::UNAUTHORIZED);
+    assert!(calls.lock().unwrap().is_empty());
+
+    let (st, h, body) = call(&app, sms(&link, TWILIO_TOKEN)).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(h[header::CONTENT_TYPE], "text/xml");
+    assert!(String::from_utf8_lossy(&body).ends_with("<Response></Response>"));
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(json_of(&body)["links"][0]["channel"], "sms");
+    let sent = || -> Vec<Value> {
+        calls
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|(m, _)| m == "twilio:Messages.json")
+            .map(|(_, b)| b.clone())
+            .collect()
+    };
+    let linked = sent().pop().unwrap();
+    assert_eq!(
+        (linked["To"].as_str(), linked["From"].as_str()),
+        (Some("+33612345678"), Some("+15550002222"))
+    );
+    assert!(linked["Body"].as_str().unwrap().contains("now linked"));
+
+    // STOP is Twilio's: it answers it, and Bragnan leaves it alone.
+    let stop = [
+        ("MessageSid", "SM2"),
+        ("From", "+33612345678"),
+        ("Body", "STOP"),
+        ("OptOutType", "STOP"),
+    ];
+    let (st, _, _) = call(&app, sms(&stop, TWILIO_TOKEN)).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(sent().len(), 1);
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(json_of(&body)["links"].as_array().map(Vec::len), Some(1));
+
+    // The word that unlinks by text message is `unlink`.
+    let unlink = [
+        ("MessageSid", "SM3"),
+        ("From", "+33612345678"),
+        ("Body", "unlink"),
+    ];
+    let (st, _, _) = call(&app, sms(&unlink, TWILIO_TOKEN)).await;
+    assert_eq!(st, StatusCode::OK);
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(json_of(&body)["links"], json!([]));
+    assert!(
+        sent().pop().unwrap()["Body"]
+            .as_str()
+            .unwrap()
+            .contains("no longer linked")
+    );
 }
 
 #[tokio::test]

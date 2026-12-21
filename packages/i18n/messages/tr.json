@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "Örneğin https://matrix.example.org. Kendi ağınızda olabilir.",
         "access_token": "Erişim token'ı"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "Kuruluşunuzun, kişilerin Teams'teki bir sohbete yazdığı bir botu. Diğer kuruluşlardan gelen mesajlar reddedilir.",
+        "open": "Teams Geliştirici Portalı",
+        "steps": [
+          "Teams Geliştirici Portalı'nda, Araçlar, Bot yönetimi altında bir bot oluşturun. Uygulama kimliğini buraya kopyalayın, ardından bir istemci gizli anahtarı ekleyin ve onu da buraya kopyalayın.",
+          "Kuruluşunuzun kiracı kimliğini buraya kopyalayın: Microsoft Entra yönetici merkezinde, Genel Bakış bölümündedir.",
+          "Bota aşağıdaki mesajlaşma uç noktasını verin. Ardından Geliştirici Portalı'nda bu botla kişisel sohbetler için bir uygulama oluşturun ve kuruluşunuza yayınlayın."
+        ],
+        "callback": "Microsoft'a verilecek mesajlaşma uç noktası",
+        "app_id": "Uygulama Kimliği",
+        "app_idHint": "İstemci kimliği olarak da adlandırılır: beş grupta 32 harf ve rakam.",
+        "app_password": "İstemci gizli anahtarı",
+        "tenant_id": "Kiracı Kimliği",
+        "tenant_idHint": "Kuruluşunuzun Microsoft Entra kiracısı. Yalnızca bu kuruluşun üyeleri bota yazabilir."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Google Workspace'inizdeki kişilerin doğrudan mesajlarla yazdığı bir Sohbet uygulaması.",
+        "open": "Google Cloud konsolu",
+        "steps": [
+          "Google Cloud konsolunda bir proje oluşturun, Google Chat API'sini etkinleştirin ve bir hizmet hesabı oluşturun. Bunun için bir JSON anahtarı oluşturun ve tüm dosyayı buraya yapıştırın.",
+          "Chat API'sinin Yapılandırma bölümünde HTTP uç noktası URL'sini seçin ve aşağıdaki adresi verin. Kimlik Doğrulama hedef kitlesi altında HTTP uç noktası URL'sini seçin.",
+          "Uygulamayı kullanacak kişilerin kullanımına sunun. Uygulamayı Google Chat'te Yeni sohbet, ardından Uygulamaları bul seçeneğiyle bulurlar."
+        ],
+        "callback": "Google'a verilecek HTTP uç noktası URL'si",
+        "service_account": "Hizmet hesabı anahtarı",
+        "service_accountHint": "Anahtar oluşturulduğunda Google'ın verdiği, olduğu gibi yapıştırılan JSON dosyası."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Kişilerin bir Meta uygulaması aracılığıyla Messenger'da mesaj gönderdiği bir Facebook Sayfası. Yalnızca kişinin son mesajından sonraki 24 saat içinde yanıt verebilir ve Meta uygulamayı inceleyene kadar yalnızca uygulamada veya Sayfada rolü olan kişiler yazabilir.",
+        "open": "Meta for Developers",
+        "steps": [
+          "Meta for Developers'da Messenger kullanım durumuyla bir uygulama oluşturun ve Sayfanızı bağlayın. Bir Sayfa erişim belirteci oluşturun ve Sayfa kimliğiyle birlikte buraya kopyalayın.",
+          "Uygulama gizli anahtarını uygulamanın temel ayarlarından buraya kopyalayın ve bir doğrulama sözcüğü seçin.",
+          "Bunu doldurun ve kaydedin, ardından Meta'ya aynı doğrulama sözcüğüyle aşağıdaki geri arama adresini verin ve Sayfayı mesajlara ve messaging_postbacks'e abone yapın."
+        ],
+        "callback": "Meta'ya verilecek geri arama URL'si",
+        "page_id": "Sayfa Kimliği",
+        "page_idHint": "Sayfanın Hakkında bölümünde veya uygulamanın Messenger ayarlarında bulunan numarası.",
+        "page_token": "Sayfa erişim belirteci",
+        "app_secret": "Uygulama gizli anahtarı",
+        "app_secretHint": "Uygulamanın temel ayarlarında. Mesajların Meta'dan geldiğini kanıtlar.",
+        "verify_token": "Doğrulama sözcüğü",
+        "verify_tokenHint": "Seçtiğiniz herhangi bir sözcük. Meta'da da aynısını yazın."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "Kişilerin arkadaş olarak ekleyip yazdığı bir LINE Resmî Hesabı. Onlara gönderilen her mesaj, hesabın aylık kotasından düşer.",
+        "open": "LINE Developers",
+        "steps": [
+          "LINE Developers Konsolu'nda Resmî Hesabınız için bir Mesajlaşma API kanalı oluşturun.",
+          "Temel ayarlarda kanal gizli anahtarını buraya kopyalayın. Mesajlaşma API'sinde bir kanal erişim belirteci (uzun ömürlü) oluşturun ve buraya kopyalayın.",
+          "LINE'a aşağıdaki webhook URL'sini verin, Webhook'u kullan seçeneğini açın ve Resmî Hesabın otomatik yanıt mesajlarını kapatın."
+        ],
+        "callback": "LINE'a verilecek webhook URL'si",
+        "channel_token": "Kanal erişim belirteci",
+        "channel_secret": "Kanal gizli anahtarı",
+        "channel_secretHint": "Mesajların LINE'dan geldiğini kanıtlar."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "Kişilerin yazdığı bir Viber botu. Viber yeni botları yalnızca ticari bir anlaşma kapsamında oluşturur.",
+        "open": "Viber ortakları",
+        "steps": [
+          "Viber'dan bir bot isteyin: 2024'ten beri yeni botlar, Rakuten Viber veya ortaklarından biriyle yapılan ticari bir anlaşma kapsamında oluşturulur.",
+          "Botun belirtecini, bilgi sayfasından buraya kopyalayın. Bragnan, başladığında webhook adresini Viber'a kendisi verir."
+        ],
+        "token": "Bot tokeni",
+        "tokenHint": "Ayrıca mesajların Viber'dan geldiğini kanıtlar."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Twilio'daki telefon numaranıza gönderilen kısa mesajlar. Cevaplar numaralandırılır ve grafikler metin olarak gönderilir.",
+        "open": "Twilio Konsolu",
+        "steps": [
+          "Twilio'da, kısa mesaj gönderip alabilen bir telefon numarası satın alın. Amerika Birleşik Devletleri'ndeki numaralar için, Twilio'nun istediği gibi önce kaydettirin, aksi takdirde mesajlar iletilmez.",
+          "Konsolun ana sayfasından Hesap SID'nizi ve kimlik doğrulama tokeninizi numarayla birlikte buraya kopyalayın.",
+          "Numaranın ayarlarında, Mesajlaşma altında, aşağıdaki webhook adresini A message comes in için HTTP POST ile verin."
+        ],
+        "callback": "Twilio'ya verilecek webhook adresi",
+        "account_sid": "Hesap SID",
+        "account_sidHint": "AC ile başlayan 32 harf ve rakam.",
+        "auth_token": "Kimlik doğrulama tokeni",
+        "auth_tokenHint": "Ayrıca mesajların Twilio'dan geldiğini kanıtlar.",
+        "from": "Numara",
+        "fromHint": "Ülke koduyla birlikte, örneğin +15550001111 veya bir Mesajlaşma Hizmeti (MG…). Kişiler unlink kelimesiyle bağlantıyı keser: Twilio STOP yanıtını kendisi verir."
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirimler",
         "about": "Bragnan mobil uygulaması için, bunları Apple ve Google'a ileten Expo aracılığıyla. Bir şeyin beklediğini söyler, asla ne olduğunu.",

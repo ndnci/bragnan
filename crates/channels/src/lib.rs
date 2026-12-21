@@ -13,15 +13,23 @@ pub mod channel;
 pub mod choices;
 pub mod discord;
 pub mod format;
+pub mod google_chat;
+mod jwt;
+pub mod line;
 pub mod links;
 pub mod matrix;
 pub mod mattermost;
+pub mod messenger;
+mod meta;
 pub mod rocket_chat;
 pub mod slack;
+pub mod sms;
 mod socket;
+pub mod teams;
 pub mod telegram;
 #[cfg(feature = "testing")]
 pub mod testing;
+pub mod viber;
 pub mod whatsapp;
 pub mod zulip;
 
@@ -210,6 +218,45 @@ impl FormBody for bragnan_net::reqwest::RequestBuilder {
         self.header("content-type", "application/x-www-form-urlencoded")
             .body(encode(pairs))
     }
+}
+
+/// Where a chat app calls this instance, after `BRAGNAN_PUBLIC_URL`.
+pub fn webhook_path(channel: &str) -> String {
+    format!("/api/v1/channels/{channel}/webhook")
+}
+
+/// This instance's webhook address for a chat app.
+pub fn webhook_url(public_url: &str, channel: &str) -> String {
+    format!("{}{}", public_url.trim_end_matches('/'), webhook_path(channel))
+}
+
+pub(crate) fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// One segment of a path, percent-encoded.
+pub(crate) fn segment(s: &str) -> String {
+    url::form_urlencoded::byte_serialize(s.as_bytes())
+        .collect::<String>()
+        .replace('+', "%20")
+}
+
+/// A button label in at most `most` characters, cut with an ellipsis.
+pub(crate) fn short_label(label: &str, most: usize) -> String {
+    if label.chars().count() <= most {
+        return label.to_owned();
+    }
+    label.chars().take(most.saturating_sub(1)).chain(['…']).collect()
+}
+
+/// The text, with the labels too long for their buttons written in full under it.
+pub(crate) fn with_long_labels(text: &str, buttons: &[Button], most: usize) -> String {
+    let mut body = text.to_owned();
+    for b in buttons.iter().filter(|b| b.label.chars().count() > most) {
+        body.push_str("\n- ");
+        body.push_str(&b.label);
+    }
+    body
 }
 
 pub(crate) fn unavailable(what: &str) -> Error {

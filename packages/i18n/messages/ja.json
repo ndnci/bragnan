@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "例：https://matrix.example.org。自身のネットワーク上にある場合があります。",
         "access_token": "アクセストークン"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "組織内のユーザーがTeamsのチャットでメッセージを送信するボットです。他の組織からのメッセージは拒否されます。",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "Teams Developer Portalで、[ツール]、[ボット管理]の順に進み、ボットを作成します。そのアプリIDをここにコピーし、クライアントシークレットを追加して、こちらにもコピーします。",
+          "組織のテナントIDをここにコピーします。テナントIDはMicrosoft Entra管理センターの[概要]にあります。",
+          "以下のメッセージングエンドポイントをボットに指定します。次に、Developer Portalでこのボットを使用して個人チャット用のアプリを作成し、組織に公開します。"
+        ],
+        "callback": "Microsoftに提供するメッセージングエンドポイント",
+        "app_id": "アプリID",
+        "app_idHint": "クライアントIDとも呼ばれます。5つのグループに分かれた32文字の英数字です。",
+        "app_password": "クライアントシークレット",
+        "tenant_id": "テナントID",
+        "tenant_idHint": "組織のMicrosoft Entraテナントです。この組織のユーザーのみがボットにメッセージを送信できます。"
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Google Workspaceのユーザーがダイレクトメッセージでメッセージを送信するChatアプリです。",
+        "open": "Google Cloud コンソール",
+        "steps": [
+          "Google Cloud コンソールでプロジェクトを作成し、Google Chat APIを有効にして、サービスアカウントを作成します。そのJSONキーを作成し、ファイル全体をここに貼り付けます。",
+          "Chat APIの[構成]で、[HTTPエンドポイントURL]を選択し、以下のアドレスを指定します。[認証の対象]で、[HTTPエンドポイントURL]を選択します。",
+          "アプリを利用するユーザーがアクセスできるようにします。ユーザーはGoogle Chatで[新しいチャット]、[アプリを検索]の順に進むとアプリを見つけられます。"
+        ],
+        "callback": "Googleに提供するHTTPエンドポイントURL",
+        "service_account": "サービスアカウントキー",
+        "service_accountHint": "キー作成時にGoogleから提供されるJSONファイルを、そのまま貼り付けます。"
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Metaアプリを通じてMessengerでメッセージを送信できるFacebookページです。相手の最後のメッセージから24時間以内にのみ応答でき、Metaがアプリを審査するまでは、アプリまたはページにロールを持つユーザーのみがメッセージを送信できます。",
+        "open": "Meta for Developers",
+        "steps": [
+          "Meta for Developersで、Messengerユースケースのアプリを作成し、ページを接続します。ページアクセストークンを生成してここにコピーし、ページIDもコピーします。",
+          "アプリの基本設定からアプリシークレットをここにコピーし、確認ワードを選択します。",
+          "これを入力して保存し、同じ確認ワードを指定して以下のコールバックアドレスをMetaに提供し、ページをメッセージとmessaging_postbacksに購読します。"
+        ],
+        "callback": "Metaに提供するコールバックURL",
+        "page_id": "ページID",
+        "page_idHint": "ページの[概要]セクションまたはアプリのMessenger設定に記載されているページの番号です。",
+        "page_token": "ページアクセストークン",
+        "app_secret": "アプリシークレット",
+        "app_secretHint": "アプリの基本設定にあります。メッセージがMetaからのものであることを証明します。",
+        "verify_token": "確認ワード",
+        "verify_tokenHint": "任意のワードを選択します。Metaでも同じものを入力します。"
+      },
+      "line": {
+        "name": "LINE",
+        "about": "ユーザーが友だち追加してメッセージを送信できるLINE公式アカウントです。送信されたメッセージはすべて、アカウントの月間無料メッセージ数の上限にカウントされます。",
+        "open": "LINE Developers",
+        "steps": [
+          "LINE Developers Consoleで、公式アカウント用のMessaging APIチャネルを作成します。",
+          "[基本設定]でチャネルシークレットをここにコピーします。[Messaging API]でチャネルアクセストークン（長期）を発行し、ここにコピーします。",
+          "以下のWebhook URLをLINEに指定し、[Webhookの利用]をオンにし、公式アカウントの自動返信メッセージをオフにします。"
+        ],
+        "callback": "LINEに提供するWebhook URL",
+        "channel_token": "チャネルアクセストークン",
+        "channel_secret": "チャネルシークレット",
+        "channel_secretHint": "メッセージがLINEからのものであることを証明します。"
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "ユーザーがメッセージを送信できるViberボットです。Viberは商用契約に基づいてのみ新しいボットを作成します。",
+        "open": "Viberパートナー",
+        "steps": [
+          "Viberにボットをリクエストします。2024年以降、新しいボットはRakuten Viberまたはそのパートナーとの商用契約に基づいて作成されます。",
+          "ボットの情報ページからトークンをここにコピーします。Bragnanは起動時にViberにWebhookアドレスを自動的に提供します。"
+        ],
+        "token": "ボットトークン",
+        "tokenHint": "Viberからのメッセージであることを証明します。"
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Twilio上のあなたの電話番号にテキストメッセージを送信します。選択肢は番号で示され、グラフはテキストとして送信されます。",
+        "open": "Twilioコンソール",
+        "steps": [
+          "Twilioで、テキストメッセージの送受信が可能な電話番号を購入してください。米国の番号の場合は、Twilioの要求に従って最初に登録しないと、メッセージが配信されません。",
+          "コンソールのホームページから、アカウントSIDと認証トークンを番号とともにここにコピーしてください。",
+          "番号の設定で、メッセージングの下にある「メッセージが届いたとき」に以下のウェブフックアドレスを指定し、HTTP POSTを使用してください。"
+        ],
+        "callback": "Twilioに提供するウェブフックアドレス",
+        "account_sid": "アカウントSID",
+        "account_sidHint": "ACの後に32文字の英数字が続きます。",
+        "auth_token": "認証トークン",
+        "auth_tokenHint": "Twilioからのメッセージであることを証明します。",
+        "from": "番号",
+        "fromHint": "国コード付きで、例えば+15550001111、またはメッセージングサービス（MG…）を指定します。ユーザーが「unlink」という単語を送信するとリンクが解除されます。Twilioは自動的にSTOPと応答します。"
+      },
       "mobile_push": {
         "name": "スマートフォンへの通知",
         "about": "Bragnanモバイルアプリ向け。Expo経由でAppleとGoogleに配信されます。何かが待機していることのみを伝え、内容は通知しません。",

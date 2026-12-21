@@ -13,11 +13,6 @@ use bragnan_channels::{ChatChannel, Clients};
 use bragnan_db::{Db, sqlx};
 use tokio_util::sync::CancellationToken;
 
-/// Where a chat app calls this instance.
-pub fn webhook_path(channel: &str) -> String {
-    format!("/api/v1/channels/{channel}/webhook")
-}
-
 /// The advisory lock held by the worker that polls a chat app: "brag" then a hash of its name.
 fn poll_lock(channel: &str) -> i64 {
     // FNV-1a, 32 bits: the same on every worker and every version.
@@ -36,11 +31,7 @@ pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: Cancell
     for app in clients.all() {
         let app = app.clone();
         let (db, clients, shutdown) = (db.clone(), clients.clone(), shutdown.clone());
-        let url = format!(
-            "{}{}",
-            public_url.trim_end_matches('/'),
-            webhook_path(app.channel().as_str())
-        );
+        let url = bragnan_channels::webhook_url(&public_url, app.channel().as_str());
         receivers.push(tokio::spawn(async move {
             if app.polls() {
                 poll(&db, &clients, &app, &shutdown).await;
@@ -160,6 +151,9 @@ mod tests {
         unique.dedup();
         assert_eq!(unique.len(), locks.len());
         assert_eq!(poll_lock("telegram"), poll_lock("telegram"));
-        assert_eq!(webhook_path("telegram"), "/api/v1/channels/telegram/webhook");
+        assert_eq!(
+            bragnan_channels::webhook_path("telegram"),
+            "/api/v1/channels/telegram/webhook"
+        );
     }
 }

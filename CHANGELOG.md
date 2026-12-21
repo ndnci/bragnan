@@ -92,6 +92,11 @@ its Conventional Commits.
   an app has no buttons, the answers of a question are numbered and the person replies with the
   number. Matrix reads conversations without encryption only. Not confirmed yet with real
   accounts.
+- **Microsoft Teams, Google Chat, Messenger, LINE, Viber and text messages (SMS, through
+  Twilio)**: the same, for an instance reachable from the internet over HTTPS. Each call is checked
+  (tokens signed by Microsoft and Google, signatures of Meta, LINE, Viber and Twilio), and
+  Administration shows the address to give each service. By text message, people unlink with the
+  word `unlink`. Not confirmed yet with real accounts.
 
 ## 0.4.0 — 2026-12-20
 

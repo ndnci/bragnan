@@ -6,7 +6,7 @@ use axum::{
     Json,
     body::Bytes,
     extract::{Path, RawQuery, State},
-    http::{HeaderMap, Method, StatusCode},
+    http::{HeaderMap, Method, StatusCode, header},
     response::{IntoResponse, Response},
 };
 use bragnan_channels::{ALL, Channel, Hook, HookReply, Inbound, links};
@@ -263,11 +263,19 @@ pub async fn webhook(
         query: &query,
         body: &body,
     };
-    match app.webhook(&hook)? {
+    match app.receive(&hook).await? {
         HookReply::Echo(text) => Ok(text.into_response()),
         HookReply::Updates(updates) => {
             handle_all(&state, channel, updates).await;
             Ok(StatusCode::OK.into_response())
+        }
+        HookReply::Answer {
+            updates,
+            content_type,
+            body,
+        } => {
+            handle_all(&state, channel, updates).await;
+            Ok(([(header::CONTENT_TYPE, content_type)], body).into_response())
         }
     }
 }

@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "For example https://matrix.example.org. It may be on your own network.",
         "access_token": "Access token"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "A bot of your organization that people write to in a chat in Teams. Messages from other organizations are refused.",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "In the Teams Developer Portal, Tools, Bot management, create a bot. Copy its app ID here, then add a client secret and copy it here too.",
+          "Copy your organization’s tenant ID here: it is in the Microsoft Entra admin center, Overview.",
+          "Give the bot the messaging endpoint below. Then create an app in the Developer Portal with this bot, for personal chats, and publish it to your organization."
+        ],
+        "callback": "Messaging endpoint to give Microsoft",
+        "app_id": "App ID",
+        "app_idHint": "Also called the client ID: 32 letters and digits in five groups.",
+        "app_password": "Client secret",
+        "tenant_id": "Tenant ID",
+        "tenant_idHint": "Your organization’s Microsoft Entra tenant. Only people of this organization can write to the bot."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "A Chat app that people of your Google Workspace write to in direct messages.",
+        "open": "Google Cloud console",
+        "steps": [
+          "In the Google Cloud console, create a project, enable the Google Chat API and create a service account. Make a JSON key for it and paste the whole file here.",
+          "In the Chat API’s Configuration, choose HTTP endpoint URL and give the address below. Under Authentication audience, choose HTTP endpoint URL.",
+          "Make the app available to the people who will use it. They find it in Google Chat with New chat, then Find apps."
+        ],
+        "callback": "HTTP endpoint URL to give Google",
+        "service_account": "Service account key",
+        "service_accountHint": "The JSON file Google gives when the key is made, pasted as it is."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "A Facebook Page that people message on Messenger, through a Meta app. It may only answer within 24 hours of the person’s last message, and until Meta has reviewed the app, only people with a role on the app or the Page can write to it.",
+        "open": "Meta for Developers",
+        "steps": [
+          "In Meta for Developers, create an app with the Messenger use case and connect your Page. Generate a Page access token and copy it here, with the Page ID.",
+          "Copy the app secret here, from the app’s basic settings, and choose a verification word.",
+          "Fill this in and save, then give Meta the callback address below with the same verification word, and subscribe the Page to messages and messaging_postbacks."
+        ],
+        "callback": "Callback URL to give Meta",
+        "page_id": "Page ID",
+        "page_idHint": "The number of the Page, in its About section or in the app’s Messenger settings.",
+        "page_token": "Page access token",
+        "app_secret": "App secret",
+        "app_secretHint": "In the app’s basic settings. It proves that messages come from Meta.",
+        "verify_token": "Verification word",
+        "verify_tokenHint": "Any word you choose. Type the same one at Meta."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "A LINE Official Account that people add as a friend and write to. Every message sent to them counts against the account’s monthly allowance.",
+        "open": "LINE Developers",
+        "steps": [
+          "In the LINE Developers Console, create a Messaging API channel for your Official Account.",
+          "In Basic settings, copy the channel secret here. In Messaging API, issue a channel access token (long-lived) and copy it here.",
+          "Give LINE the webhook URL below, turn on Use webhook, and turn off the automatic reply messages of the Official Account."
+        ],
+        "callback": "Webhook URL to give LINE",
+        "channel_token": "Channel access token",
+        "channel_secret": "Channel secret",
+        "channel_secretHint": "It proves that messages come from LINE."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "A Viber bot that people write to. Viber creates new bots only under a commercial agreement.",
+        "open": "Viber partners",
+        "steps": [
+          "Ask Viber for a bot: since 2024, new bots are made under a commercial agreement with Rakuten Viber or one of its partners.",
+          "Copy the bot’s token here, from its information page. Bragnan gives Viber the webhook address itself, when it starts."
+        ],
+        "token": "Bot token",
+        "tokenHint": "It also proves that messages come from Viber."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Text messages to a phone number of yours at Twilio. Answers to choose from are numbered, and charts are sent as text.",
+        "open": "Twilio Console",
+        "steps": [
+          "At Twilio, buy a phone number that can send and receive text messages. For numbers in the United States, register them as Twilio asks first, or messages are not delivered.",
+          "Copy your Account SID and auth token here, from the Console’s home page, with the number.",
+          "In the number’s settings, under Messaging, give the webhook address below for A message comes in, with HTTP POST."
+        ],
+        "callback": "Webhook address to give Twilio",
+        "account_sid": "Account SID",
+        "account_sidHint": "AC followed by 32 letters and digits.",
+        "auth_token": "Auth token",
+        "auth_tokenHint": "It also proves that messages come from Twilio.",
+        "from": "Number",
+        "fromHint": "With its country code, for example +15550001111, or a Messaging Service (MG…). People unlink with the word unlink: Twilio answers STOP itself."
+      },
       "mobile_push": {
         "name": "Notifications on phones",
         "about": "For the Bragnan mobile app, through Expo, which hands them to Apple and Google. They say that something is waiting, never what.",
