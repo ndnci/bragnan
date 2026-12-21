@@ -6,7 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Install on Coolify, Dokploy and OpenShip
+- **Templates without scripts**: what was a shell script in the database service (the vault key, the
+  roles of the database) is now `bragnan init`, in the server image, run once before the server. A
+  template is only a list of containers, volumes and variables, and is shorter.
+- **The code sandbox on Coolify and Dokploy**: turn it on with `COMPOSE_PROFILES=sandbox`, once
+  `install.sh host --sandbox` has installed gVisor on the server; it prints the one value to set.
+- Updating from an older template keeps the data and the vault key. Mail, single sign-on and upload
+  limits set in the platform's variables are now set in Administration; on Dokploy, add the new
+  token lines of `template.toml` (docs/operations/platforms.md).
 
 ## 0.5.0 — 2026-12-21
 

@@ -1,8 +1,13 @@
 # Coolify, Dokploy and OpenShip
 
 Templates for three self-hosting platforms run the same four services as the
-[Compose file](docker-compose.md): PostgreSQL with pgvector, the API, the worker and the web app.
-The platform puts its proxy and certificate in front of the web app.
+[Compose file](docker-compose.md): PostgreSQL with pgvector, the API, the worker and the web app,
+plus `init`, which prepares the database and the vault key once before the server starts. The
+platform puts its proxy and certificate in front of the web app.
+
+A template is only a list of containers, volumes and variables: there is no script in it to read
+before you paste it. What a deployment needs before the server starts is `bragnan init`, a command
+of the server image (ADR-0107).
 
 Each release fills in its version, its images and its addresses, and attaches the result to the
 release, listed in its signed `SHA256SUMS`. The files on this page are those of **v<version>**,
@@ -41,35 +46,39 @@ log. The templates below run one container per service instead, closer to the
 
 The platforms do not run an install script and cannot place files on the server, so:
 
-- **The database and the vault key are prepared by the PostgreSQL service.** Before PostgreSQL
-  starts, its entrypoint writes the vault master key into the `secrets` volume (owned by the
-  server's user, mode 600). On first start only, it also creates the Bragnan roles and
-  extensions. The API and the worker mount that volume read-only.
+- **`init` prepares the database and the vault key.** Once PostgreSQL is healthy, the `init`
+  service runs `bragnan init` and stops: it writes the vault master key into the `secrets` volume
+  (owned by the server's user, mode 600) when it is not there yet, creates the Bragnan roles, the
+  database and its extensions when they are missing, and sets the database password of Bragnan to
+  the platform's value. Then the API starts. It runs again at each deployment and changes nothing
+  that is in place. The API and the worker mount that volume read-only.
 - **Where the vault key comes from.** Coolify and Dokploy generate it (32 random bytes, base64)
   and show it among the service's environment variables. That value is the copy you keep. It is
   used on the first start only; changing it later changes nothing, because the key in the volume
-  wins. OpenShip cannot generate a key in that format, so the key is generated in the volume on
-  first start; copy it from there (`cat /run/secrets/bragnan/master.key` in the API's terminal)
-  and keep it safe.
+  wins (`init` says so in its log). OpenShip cannot generate a key in that format, so `init`
+  generates it in the volume on first start; copy it from there
+  (`cat /run/secrets/bragnan/master.key` in the API's terminal) and keep it safe.
+- **Tokens.** The services that run beside the server (voice, models, sandbox) share a token with
+  it, which the platform generates like the passwords.
 - **One network.** The platforms give each deployment a network of its own and connect their
   proxy to it. The installer keeps the database on a network without a route out; here the
   database is reachable from the platform's proxy network, though never published.
-- **No sandbox.** It needs the container engine; use the [installer](install.md) for it. The
-  antivirus and the voice service are [optional services](#optional-services) on Coolify and
-  Dokploy.
-- **Settings.** Nearly everything is set in the app, in Administration ([Settings](settings.md)).
-  Single sign-on (`BRAGNAN_OIDC_*`) and mail (`BRAGNAN_SMTP_*`) can also be set in the platform's environment
-  editor. Other settings of [`.env.example`](../../.env.example) need a
-  line in the template's service environment.
+- **The code sandbox** is an [optional service](#the-code-sandbox) on Coolify and Dokploy, once
+  gVisor is installed on the server. OpenShip has none.
+- **Settings.** Everything an administrator chooses is set in the app, in Administration
+  ([Settings](settings.md)): mail, single sign-on, upload limits, updates. A setting of
+  [`.env.example`](../../.env.example) that has no screen needs a line in the environment of the
+  `api` and `worker` services.
 - **On OpenShip**, the read-only file systems, dropped capabilities and memory limits of the other
   templates cannot be expressed in the catalogue format, so the containers run without them.
 
 ## Coolify
 
 1. In a project, **New resource → Docker Compose Empty**, paste the file below, save.
-2. Coolify generates the passwords and the vault key (`SERVICE_PASSWORD_*`,
+2. Coolify generates the passwords, the tokens and the vault key (`SERVICE_PASSWORD_*`,
    `SERVICE_REALBASE64_32_MASTERKEY`). Copy the key somewhere safe.
-3. Set the domain of the **web** service (an https address) and deploy.
+3. Set the domain of the **web** service (an https address) and deploy. The **init** service runs
+   first and stops once done: Coolify does not count it in the service's state.
 4. Open the API's logs and find the line ending with `/setup#token=…`: that one-time link creates
    the first administrator. A new link: run `bragnan admin bootstrap-token` in the API's terminal.
 
@@ -83,7 +92,7 @@ The platforms do not run an install script and cannot place files on the server,
 1. Create a **Compose** service. Under **Advanced → Import**, paste the base64 below: it holds
    the Compose file and the template, as the Dokploy templates catalogue encodes them. Or paste
    `docker-compose.yml` as the Compose file and set the environment from `template.toml` by hand.
-2. Dokploy fills `${domain}`, `${password:32}` and `${base64:32}`. Copy `BRAGNAN_MASTER_KEY`
+2. Dokploy fills `${domain}`, `${password:N}` and `${base64:32}`. Copy `BRAGNAN_MASTER_KEY`
    somewhere safe.
 3. In **Domains**, give the web service your domain with HTTPS on (Let's Encrypt), and make
    `BRAGNAN_PUBLIC_URL` match it. Bragnan refuses a plain-http address in production, so the
@@ -109,7 +118,11 @@ The platforms do not run an install script and cannot place files on the server,
 
 As a custom app of your organization: upload the file below from the dashboard (or
 `POST /api/apps/custom`), install it, and choose the public route of the **web** endpoint. It
-needs OpenShip 0.9.2 or newer, for `entrypointArgv`. Then open the setup link from the API's logs.
+needs OpenShip 0.9.2 or newer. Then open the setup link from the API's logs.
+
+OpenShip starts services in order but cannot wait for one to finish, so here `init` stays up once
+its work is done (`bragnan init --stay`), and the API starts again until it is: a few restarts of
+the API on the first deployment are expected.
 
 <!-- release-file deploy/platforms/openship/bragnan.json bragnan-openship-<version>.json -->
 
@@ -138,6 +151,24 @@ through the platform's API. It only offers newer releases of the signed list, so
 [update checks](updates.md#turning-update-checks-on) must be on: set
 `BRAGNAN_UPDATE_MANIFEST_URL` and `BRAGNAN_UPDATE_PUBLIC_KEY` on the platform. Bragnan restarts
 during the update and is away for a minute or two. Going back to an older version is done by hand.
+
+### Deployed with a template that has a script in its database service
+
+Templates before 0.6.0 prepared the database in a script of the `postgres` service. Pasting the
+current file over such a template keeps everything (the volumes and the variables have the same
+names, and `init` keeps the key that is in place), with three things to know:
+
+1. Make a backup first.
+2. Mail, single sign-on, upload limits and the update list are no longer passed from the platform's
+   variables: if you had set them there, set them in **Administration** after the update (the
+   variables can stay; nothing reads them).
+3. **On Dokploy**, add the lines of the current `template.toml` that are missing from the
+   service's **Environment**: `BRAGNAN_VOICE_TOKEN`, `BRAGNAN_LOCAL_MODELS_TOKEN` and
+   `BRAGNAN_SANDBOX_TOKEN`, each 64 random letters and digits (`openssl rand -hex 32`). Coolify adds
+   them by itself.
+
+The volumes that held the voice and models tokens (`bragnan-voice-token`, `bragnan-models-token`)
+are no longer used and can be deleted.
 
 ### Deployed with an older template
 
@@ -200,14 +231,16 @@ id (`proj_…`).
 ## Optional services
 
 On Coolify and Dokploy, the variable `COMPOSE_PROFILES` chooses extra services: `antivirus`,
-`voice`, `models`, or several with commas between them. Change it like the version, by hand or from Bragnan. The server
-uses the ones that are on without another setting.
+`voice`, `models`, `sandbox`, or several with commas between them. Change it like the version, by
+hand or from Bragnan (the sandbox only by hand, see below). The server uses the ones that are on
+without another setting.
 
 | Service | What it does | What it needs |
 |---|---|---|
 | `antivirus` | [ClamAV](files.md) checks every file added | about 1.5 GB of memory, more while it reads new signatures, and a few minutes on the first start |
 | `voice` | [speech](voice.md) on your server, with the models an administrator installs | up to 2 GB of memory |
 | `models` | [models that run on your server](local-models.md), chosen and downloaded by an administrator | 4 GB of memory for the small ones, much more for the capable ones, and the disk they take. Give it a limit with `BRAGNAN_LOCAL_MODELS_MEMORY` (`12g`) |
+| `sandbox` | the [code sandbox](sandbox.md): the assistant runs the programs it writes, uses a browser, builds apps, gives each person a workshop | gVisor on the server and the group of the engine's socket, [below](#the-code-sandbox); about 1 GB of disk, more for the features turned on |
 
 - **Turning one off on Dokploy** leaves its container running, unused, until you **Stop** and
   **Deploy** the service. Coolify removes it.
@@ -216,6 +249,45 @@ uses the ones that are on without another setting.
 - With the installer, the voice service has no route to the internet. The platforms give a
   deployment one network, so here it has one.
 
+### The code sandbox
+
+Each program the assistant runs gets a container of its own, without network, under gVisor, which
+gives it a kernel of its own. A template cannot install gVisor, so it is done once on the server,
+as root, with the installer's `host` command (it installs gVisor and nothing else, and changes
+nothing of the platform):
+
+```sh
+curl -fsSL @REPOSITORY@/releases/latest/download/install.sh | sudo bash -s -- host --sandbox
+```
+
+To read it first, download it as the [installer page](install.md) shows, then run
+`sudo ./install.sh host --sandbox`.
+
+It ends with the values to set in Bragnan's environment variables on the platform, for example:
+
+```
+COMPOSE_PROFILES=sandbox        (added to the others, with commas between them)
+BRAGNAN_DOCKER_GID=988
+```
+
+`BRAGNAN_DOCKER_GID` is the group of the engine's socket (`stat -c %g /var/run/docker.sock`),
+which differs from one server to another; if it is wrong, the `sandbox` service says which one to
+set in its log. Deploy again, then **Administration → Health** shows **Code sandbox**, and
+**Administration → Instance → Code sandbox** its features (internet access for programs, the
+browser, apps in Rust, workshops), all off until an administrator turns them on.
+
+- The `sandbox` service is the only one that gets the engine's socket, which is root on the
+  server: it uses it only to start a locked-down container per run (ADR-0025).
+- Where gVisor cannot run, `--no-gvisor` installs nothing and adds `BRAGNAN_SANDBOX_RUNTIME=runc`
+  to the values: programs then share the server's kernel, and Health keeps a warning.
+- Bragnan does not turn the sandbox on or off itself; changing the other services from Bragnan keeps
+  it as it is.
+- **Workshops** keep each person's files in a volume, `bragnan-workshop-<id>`, unused while the
+  workshop is closed. Coolify and Dokploy can clean unused volumes: leave that option off, or the
+  workshops are lost.
+- The images of the sandbox follow `BRAGNAN_VERSION`; the browser, build and workshop images are
+  downloaded only when an administrator turns their feature on.
+
 ## Backups
 
 Back up three volumes: the database, the files and the secrets. Or back up the database with your
@@ -223,9 +295,17 @@ platform's PostgreSQL backups (database `bragnan`) and the files volume with its
 backup without the vault key cannot decrypt what people stored in the vault. What a backup does
 not hold is the same as with the [installer](install.md#backups).
 
+## How the templates are made
+
+The three files are written by [`scripts/platform-templates.py`](../../scripts/platform-templates.py)
+from one description of the services; each platform differs only in how it gives the address and
+the secrets, and in a few keys of its own. Change the description there and run the script; CI
+fails when a template differs from what it writes (`--check`).
+
 ## Testing
 
-[`scripts/test-platform-templates.py`](../../scripts/test-platform-templates.py) (`make test-templates`, in CI) deploys each template on the
+[`scripts/test-platform-templates.py`](../../scripts/test-platform-templates.py) (`make test-templates`, in CI) first checks the templates are the ones the
+script writes, then deploys each template on the
 local Docker with the images of `make docker-build`. It does what the platform documents it does:
 
 - for Coolify, it fills the magic variables;
@@ -233,11 +313,16 @@ local Docker with the images of `make docker-build`. It does what the platform d
   validator does;
 - for OpenShip, it validates the file against the published schema and turns it into services.
 
-For Coolify and Dokploy it also checks that every Bragnan image follows `BRAGNAN_VERSION` and that
-`COMPOSE_PROFILES` starts the optional services.
+For Coolify and Dokploy it also checks that every Bragnan image follows `BRAGNAN_VERSION`, that
+`COMPOSE_PROFILES` starts the optional services, and that the sandbox alone gets the engine's socket,
+in the group `BRAGNAN_DOCKER_GID` names, with the server's token. It refuses a template whose
+services run a script.
 
-Then it waits for the health checks, creates the first administrator through the setup link,
-restarts the database and the server, signs in again and checks the vault key did not change.
+Then it waits for the health checks and for `init` to finish, creates the first administrator
+through the setup link, restarts the database and the server, signs in again and checks the vault
+key did not change. Last, it deploys the Coolify template of the latest release, creates an
+administrator, puts the current template over it as an update does, and checks the vault key and
+the account are still there.
 
 ## External validation: not done
 
