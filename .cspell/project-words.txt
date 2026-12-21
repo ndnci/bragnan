@@ -752,3 +752,7 @@ nspowner
 rolbypassrls
 rolcanlogin
 userbyid
+checkip
+icanhazip
+sourcelist
+sourceparts
