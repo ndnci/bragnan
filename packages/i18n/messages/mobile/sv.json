@@ -176,6 +176,7 @@
   "approval": {
     "title": "Tillåt: {title}?",
     "allow": "Tillåt",
+    "site": "Tillåt {site} för denna begäran",
     "deny": "Neka",
     "always": "Tillåt alltid",
     "critical": "Kritiska åtgärder frågar varje gång.",

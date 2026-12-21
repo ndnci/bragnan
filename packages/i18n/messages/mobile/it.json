@@ -176,6 +176,7 @@
   "approval": {
     "title": "Consentire: {title}?",
     "allow": "Consenti",
+    "site": "Consenti {site} per questa richiesta",
     "deny": "Rifiuta",
     "always": "Consenti sempre",
     "critical": "Le azioni critiche chiedono ogni volta.",

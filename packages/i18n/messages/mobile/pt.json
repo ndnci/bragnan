@@ -176,6 +176,7 @@
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",
+    "site": "Permitir {site} para este pedido",
     "deny": "Negar",
     "always": "Permitir sempre",
     "critical": "Ações críticas perguntam sempre.",

@@ -176,6 +176,7 @@
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",
+    "site": "Allow {site} for this request",
     "deny": "Deny",
     "always": "Always allow",
     "critical": "Critical actions ask every time.",

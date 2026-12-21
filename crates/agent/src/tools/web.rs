@@ -6,7 +6,8 @@
 //! What they return comes from outside: once a request has read it, an address it was never given
 //! could carry data out (`https://example.com/?q=<secret>`). So `web_read` opens without asking only
 //! the addresses the request's own results showed (results, papers, links of the pages it read):
-//! a page cannot build a link holding what it does not know (ADR-0039).
+//! a page cannot build a link holding what it does not know (ADR-0039). Those the person wrote, and the
+//! sites they accepted for the request, open too (see [`crate::given`]).
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, LazyLock, Mutex};
@@ -464,6 +465,10 @@ impl Tool for WebRead {
 
     fn outside_content(&self) -> bool {
         true
+    }
+
+    fn opens<'a>(&self, args: &'a Value) -> Option<&'a str> {
+        args["url"].as_str()
     }
 
     fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {

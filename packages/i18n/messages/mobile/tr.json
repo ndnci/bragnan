@@ -176,6 +176,7 @@
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",
+    "site": "Bu istek için {site}'e izin ver",
     "deny": "Reddet",
     "always": "Her zaman izin ver",
     "critical": "Kritik işlemler her seferinde sorar.",

@@ -176,6 +176,7 @@
   "approval": {
     "title": "Toestaan: {title}?",
     "allow": "Toestaan",
+    "site": "Sta {site} toe voor dit verzoek",
     "deny": "Weigeren",
     "always": "Altijd toestaan",
     "critical": "Kritieke acties vragen elke keer.",

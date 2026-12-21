@@ -30,7 +30,11 @@ Even where Bragnan is free, it asks before:
 - **using a secret of the vault**: a password, an API key or a card;
 - **deleting for good**, and what an app says cannot be undone;
 - **sending something out after reading from outside**: once a request has read a web page, an email or a
-  file from someone else, sending, publishing and installing ask first.
+  file from someone else, sending, publishing and installing ask first;
+- **opening an address nobody gave it, after reading from outside**: an address can carry data out.
+
+An address you wrote in the topic, or one that a search or a page of the request showed, opens without
+asking. For the others, you can accept the whole site until the request ends.
 
 An administrator can take each one off the list. The screen says what it risks, and keeps saying it.
 

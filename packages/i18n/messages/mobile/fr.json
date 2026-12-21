@@ -176,6 +176,7 @@
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",
+    "site": "Autoriser {site} pour cette demande",
     "deny": "Refuser",
     "always": "Toujours autoriser",
     "critical": "Les actions critiques demandent à chaque fois.",

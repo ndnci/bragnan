@@ -176,6 +176,7 @@
   "approval": {
     "title": "Erlauben: {title}?",
     "allow": "Erlauben",
+    "site": "{site} für diese Anfrage freigeben",
     "deny": "Ablehnen",
     "always": "Immer erlauben",
     "critical": "Kritische Aktionen fragen jedes Mal.",

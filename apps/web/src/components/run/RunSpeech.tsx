@@ -345,7 +345,7 @@ function Approval({
   const notify = useNotify();
   const decide = useDecideApproval();
   const title = useToolTitle();
-  const [remember, setRemember] = useState<"once" | "day" | "always">("once");
+  const [remember, setRemember] = useState<"once" | "site" | "day" | "always">("once");
   const answer = (approve: boolean) =>
     decide.mutate(
       { id: approval.id, approve, remember: approve ? remember : "once" },
@@ -379,9 +379,9 @@ function Approval({
       >
         {approval.summary}
       </p>
-      {approval.reason === "outside_content" && (
+      {approval.reason && (
         <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
-          {t("outsideContent")}
+          {t(approval.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
         </p>
       )}
       {handover && (
@@ -392,20 +392,27 @@ function Approval({
           <p className="m-0 text-[11px] text-muted">{t("handover.hint")}</p>
         </div>
       )}
-      {approval.canRemember ? (
+      {approval.canRemember || approval.site ? (
         <SegmentedControl
           size="xs"
           value={remember}
           onChange={(v) => setRemember(v as typeof remember)}
           aria-label={t("remember")}
-          data={[
-            { value: "once", label: t("once") },
-            { value: "day", label: t("day") },
-            { value: "always", label: t("always") },
-          ]}
+          data={
+            approval.site
+              ? [
+                  { value: "once", label: t("once") },
+                  { value: "site", label: t("site", { site: approval.site }) },
+                ]
+              : [
+                  { value: "once", label: t("once") },
+                  { value: "day", label: t("day") },
+                  { value: "always", label: t("always") },
+                ]
+          }
         />
       ) : (
-        <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
+        approval.risk === "critical" && <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
       )}
       <div className="flex items-center gap-2">
         {children}

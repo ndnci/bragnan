@@ -72,6 +72,7 @@ pub struct Autonomy {
     pub ask_reveal: bool,
     pub ask_erase: bool,
     pub ask_outside: bool,
+    pub ask_open: bool,
 }
 
 impl Autonomy {
@@ -82,6 +83,7 @@ impl Autonomy {
         ask_reveal: true,
         ask_erase: true,
         ask_outside: true,
+        ask_open: true,
     };
 
     /// Whether `stake` asks where the assistant is free.
@@ -96,10 +98,13 @@ impl Autonomy {
 
     /// Whether a call that would run asks once the request has read outside content (ADR-0039):
     /// what leaves the instance, and, where the assistant is free, everything that would ask every
-    /// time elsewhere, such as installing an app.
-    pub fn asks_after_reading(&self, def: &ToolDef) -> bool {
+    /// time elsewhere, such as installing an app. A call that only `opens` an address has a setting of
+    /// its own (ADR-0109).
+    pub fn asks_after_reading(&self, def: &ToolDef, opens: bool) -> bool {
         use crate::tools::Effect;
-        if self.free {
+        if self.free && opens {
+            self.ask_open
+        } else if self.free {
             self.ask_outside && (def.effect == Effect::External || def.risk == Risk::Critical)
         } else {
             def.effect == Effect::External
@@ -161,6 +166,9 @@ pub struct Settings {
     /// … before sending something out, or installing something, in a request that has read a web
     /// page, an email or a file from outside.
     pub ask_outside: bool,
+    /// … before opening, in such a request, an address that nobody gave it: neither the person nor what
+    /// it read.
+    pub ask_open: bool,
 }
 
 /// Settings chosen at once, at installation or later.
@@ -207,6 +215,7 @@ impl Mode {
             ask_reveal: true,
             ask_erase: true,
             ask_outside: true,
+            ask_open: true,
         }
     }
 
@@ -233,8 +242,8 @@ impl Settings {
 }
 
 pub async fn read(tx: &mut Tx) -> Result<Settings, Error> {
-    let row: Option<(String, String, bool, bool, bool, bool)> = sqlx::query_as(
-        "SELECT autonomy_admins, autonomy_others, ask_pay, ask_reveal, ask_erase, ask_outside
+    let row: Option<(String, String, bool, bool, bool, bool, bool)> = sqlx::query_as(
+        "SELECT autonomy_admins, autonomy_others, ask_pay, ask_reveal, ask_erase, ask_outside, ask_open
            FROM instance_settings",
     )
     .fetch_optional(&mut **tx)
@@ -248,6 +257,7 @@ pub async fn read(tx: &mut Tx) -> Result<Settings, Error> {
         ask_reveal: r.3,
         ask_erase: r.4,
         ask_outside: r.5,
+        ask_open: r.6,
     }))
 }
 
@@ -258,13 +268,14 @@ pub async fn save(tx: &mut Tx, scope: Scope, to: Settings) -> Result<(), Error> 
     if before == to {
         return Ok(());
     }
-    sqlx::query("SELECT set_instance_autonomy($1, $2, $3, $4, $5, $6)")
+    sqlx::query("SELECT set_instance_autonomy($1, $2, $3, $4, $5, $6, $7)")
         .bind(to.admins.as_str())
         .bind(to.others.as_str())
         .bind(to.ask_pay)
         .bind(to.ask_reveal)
         .bind(to.ask_erase)
         .bind(to.ask_outside)
+        .bind(to.ask_open)
         .execute(&mut **tx)
         .await
         .map_err(
@@ -288,6 +299,7 @@ pub async fn save(tx: &mut Tx, scope: Scope, to: Settings) -> Result<(), Error> 
                 "ask_reveal": to.ask_reveal,
                 "ask_erase": to.ask_erase,
                 "ask_outside": to.ask_outside,
+                "ask_open": to.ask_open,
             }),
             ..AuditEntry::new("admin.autonomy.changed", "success")
         },
@@ -304,7 +316,8 @@ mod tests {
         for m in Mode::ALL {
             assert_eq!(m.settings().mode(), Some(m));
             assert_eq!(Mode::parse(m.as_str()), Some(m));
-            assert!(m.settings().ask_pay && m.settings().ask_erase && m.settings().ask_outside);
+            let s = m.settings();
+            assert!(s.ask_pay && s.ask_reveal && s.ask_erase && s.ask_outside && s.ask_open);
         }
         let mut changed = Mode::Free.settings();
         changed.ask_erase = false;

@@ -1063,6 +1063,8 @@ struct Probe {
     outside: bool,
     /// Its calls stay on a site the request opened.
     on_site: bool,
+    /// All it does is open the address it is given.
+    opens: bool,
 }
 
 impl Tool for Probe {
@@ -1087,6 +1089,10 @@ impl Tool for Probe {
     fn stays_on_site<'a>(&'a self, _: &'a ToolCtx, _: &'a serde_json::Value) -> BoxFuture<'a, bool> {
         Box::pin(async { self.on_site })
     }
+
+    fn opens<'a>(&self, args: &'a serde_json::Value) -> Option<&'a str> {
+        self.opens.then(|| args["url"].as_str())?
+    }
 }
 
 fn probe(name: &'static str, effect: Effect, risk: Risk, outside: bool) -> Arc<dyn Tool> {
@@ -1104,6 +1110,7 @@ fn probe(name: &'static str, effect: Effect, risk: Risk, outside: bool) -> Arc<d
         },
         outside,
         on_site: false,
+        opens: false,
     })
 }
 
@@ -1197,6 +1204,7 @@ async fn a_free_assistant_acts_and_asks_for_what_stays_on_the_list() {
                 def,
                 outside: false,
                 on_site: true,
+                opens: false,
             }))
             .unwrap();
     }
@@ -1256,6 +1264,7 @@ async fn a_free_assistant_acts_and_asks_for_what_stays_on_the_list() {
     set(Settings {
         ask_erase: false,
         ask_outside: false,
+        ask_open: false,
         ..free
     })
     .await;
@@ -1272,6 +1281,125 @@ async fn a_free_assistant_acts_and_asks_for_what_stays_on_the_list() {
         .unwrap();
     tx.commit().await.unwrap();
     assert_eq!(ends("[[tool:post {}]]").await, "waiting_user");
+}
+
+/// After outside content, an address opens without asking when the person wrote it or accepted its site
+/// for the request; the ones the model writes ask, unless an administrator took that off (ADR-0109).
+#[tokio::test]
+async fn an_address_nobody_gave_asks_and_its_site_can_be_accepted_for_the_request() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let mut tools = Registry::builtin();
+    tools
+        .register(probe("feed", Effect::Read, Risk::Low, true))
+        .unwrap();
+    let mut def = post_def("look");
+    def.risk = Risk::Low;
+    tools
+        .register(Arc::new(Probe {
+            def,
+            outside: true,
+            on_site: false,
+            opens: true,
+        }))
+        .unwrap();
+    // The slashes are escaped: these are the words of the model, not an address the person wrote.
+    let look = |url: &str| {
+        let url = url.replace('/', "\\/");
+        format!(r#"[[tool:look {{"url":"{url}"}}]]"#)
+    };
+    let start = async |text: String| {
+        let job = run_job(&db, ada, &text).await;
+        run_with(&db, &tools, &job).await;
+        let status = run_state(&db, ada, job.run_id).await.status;
+        (job, status)
+    };
+    let close = async |job: &RunJob| {
+        sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1 AND status = 'waiting_user'")
+            .bind(job.run_id)
+            .execute(db.system())
+            .await
+            .unwrap();
+        sqlx::query("DELETE FROM messages")
+            .execute(db.system())
+            .await
+            .unwrap();
+    };
+
+    // Written by the person, as people write them.
+    let text = format!(
+        "Look at rail.test/prices. [[tool:feed {{}}]] {}",
+        look("https://www.rail.test/prices")
+    );
+    let (job, status) = start(text).await;
+    assert_eq!(status, "succeeded");
+    close(&job).await;
+
+    // The same site with something more: it asks, says why and names the site.
+    let text = format!(
+        "Look at rail.test/prices. [[tool:feed {{}}]] {} {} {}",
+        look("https://rail.test/prices?q=secret"),
+        look("https://rail.test/other"),
+        look("https://bus.test/")
+    );
+    let (job, status) = start(text).await;
+    assert_eq!(status, "waiting_user");
+    let a = pending_approval(&db, ada).await;
+    assert_eq!(a.reason.as_deref(), Some(approvals::UNKNOWN_ADDRESS));
+    assert_eq!(a.site.as_deref(), Some("rail.test"));
+    assert!(!a.can_remember());
+    // The site, for the rest of this request: its other address opens, another site asks.
+    approvals::decide(&db, ada, a.id, true, Remember::Site, None)
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
+    let a = pending_approval(&db, ada).await;
+    assert_eq!(a.site.as_deref(), Some("bus.test"));
+    close(&job).await;
+
+    // Another request asks again; no lasting rule was made.
+    let again = format!("[[tool:feed {{}}]] {}", look("https://rail.test/other"));
+    let (job, status) = start(again.clone()).await;
+    assert_eq!(status, "waiting_user");
+    close(&job).await;
+
+    // Where the assistant is free, opening has a setting of its own.
+    let free = autonomy::Mode::Free.settings();
+    for (ask_outside, ask_open, ends) in [(false, true, "waiting_user"), (true, false, "succeeded")] {
+        let mut tx = db.scoped(ada).await.unwrap();
+        let to = Settings {
+            ask_outside,
+            ask_open,
+            ..free
+        };
+        autonomy::save(&mut tx, ada, to).await.unwrap();
+        tx.commit().await.unwrap();
+        let (job, status) = start(again.clone()).await;
+        assert_eq!(status, ends, "outside {ask_outside}, open {ask_open}");
+        close(&job).await;
+    }
+}
+
+/// Only an approval that names a site can accept it.
+#[tokio::test]
+async fn a_site_is_accepted_only_where_one_is_asked_about() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let tools = Registry::builtin();
+    let job = run_job(
+        &db,
+        ada,
+        r#"[[tool:delete_task {"id":"00000000-0000-7000-8000-000000000000"}]]"#,
+    )
+    .await;
+    run_with(&db, &tools, &job).await;
+    let a = pending_approval(&db, ada).await;
+    assert_eq!((a.site.as_deref(), a.reason.as_deref()), (None, None));
+    let e = approvals::decide(&db, ada, a.id, true, Remember::Site, None)
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, bragnan_core::error::ErrorKind::Validation);
 }
 
 // ── Calls riskier than their tool (ADR-0052) ─────────────────────────────────

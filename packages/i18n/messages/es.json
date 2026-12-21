@@ -1451,10 +1451,12 @@
       },
       "remember": "Recordar esta respuesta",
       "once": "Esta vez",
+      "site": "{site}, para esta solicitud",
       "day": "Durante 24 horas",
       "always": "Siempre",
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
+      "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
       "approve": "Permitir",
       "deny": "Rechazar",
       "handover": {
@@ -8881,7 +8883,7 @@
         "warning": "Un asistente puede equivocarse o ser engañado por lo que lee. Elige este modo si todos aquí aceptan que Bragnan actúe antes de que ellos hayan revisado."
       }
     },
-    "keeps": "Todavía pregunta antes de pagar, usar un secreto de la bóveda, eliminar permanentemente y enviar algo después de leer desde fuera. Un administrador puede cambiar esa lista.",
+    "keeps": "Todavía pregunta antes de pagar, usar un secreto de la bóveda, eliminar definitivamente y, después de leer desde fuera, antes de enviar algo o abrir una dirección que nadie le dio. Un administrador puede cambiar esa lista.",
     "opens": "También abre el acceso a internet, el navegador y el taller del sandbox de código, donde el servidor lo tenga.",
     "later": "Todo lo que establece un modo se puede cambiar más tarde en Administración, Autonomía.",
     "changes": {
@@ -8926,8 +8928,13 @@
       },
       "outside": {
         "label": "Enviando algo después de leer desde fuera",
-        "help": "Una vez que una solicitud ha leído una página web, un correo electrónico o un archivo de otra persona, enviar, publicar e instalar preguntan primero: dicho contenido puede intentar manipular a Bragnan.",
+        "help": "Una vez que una solicitud ha leído una página web, un correo electrónico o un archivo de otra persona, enviar, publicar e instalar preguntan primero: dicho contenido puede intentar dirigir a Bragnan. Abrir una dirección tiene su propia línea a continuación.",
         "risk": "Sin esto, una página o un correo electrónico que manipula a Bragnan puede hacer que envíe lo que sabe, y no se le pregunta a nadie primero."
+      },
+      "open": {
+        "label": "Abrir una dirección que nadie le dio, después de leer desde fuera",
+        "help": "Una vez que una solicitud ha leído algo externo, Bragnan abre sin preguntar las direcciones que tú escribiste y las que encontró en sus resultados. Pregunta por las que inventa, y puedes aceptar un sitio completo para la solicitud.",
+        "risk": "Sin esto, una página o un correo electrónico que dirija a Bragnan puede hacer que abra una dirección que lleve lo que sabe, y no se pregunta a nadie primero."
       }
     }
   },
