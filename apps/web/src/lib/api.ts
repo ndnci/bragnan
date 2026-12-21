@@ -2528,6 +2528,21 @@ export function useSaveInstanceSetting() {
   });
 }
 
+/** Starts linking the Signal service to a phone: the address of the code to scan (ADR-0104). */
+export function useStartSignalLink() {
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/settings/signal/link")),
+  });
+}
+
+/** Waits for the phone to scan the code; then the service speaks as its account. */
+export function useFinishSignalLink() {
+  return useMutation({
+    mutationFn: (uri: string) =>
+      unwrap(api.POST("/api/v1/admin/settings/signal/link/finish", { body: { uri } })),
+  });
+}
+
 export function useRemoveInstanceSetting() {
   const changed = useInstanceSettingsChanged();
   return useMutation({

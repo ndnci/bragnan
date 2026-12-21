@@ -14,6 +14,7 @@ pub mod choices;
 pub mod discord;
 pub mod format;
 pub mod google_chat;
+pub mod irc;
 mod jwt;
 pub mod line;
 pub mod links;
@@ -21,7 +22,9 @@ pub mod matrix;
 pub mod mattermost;
 pub mod messenger;
 mod meta;
+pub mod outbox;
 pub mod rocket_chat;
+pub mod signal;
 pub mod slack;
 pub mod sms;
 mod socket;
@@ -31,6 +34,7 @@ pub mod telegram;
 pub mod testing;
 pub mod viber;
 pub mod whatsapp;
+pub mod xmpp;
 pub mod zulip;
 
 use std::sync::Arc;
@@ -328,6 +332,8 @@ impl Api {
 #[derive(Clone, Default)]
 pub struct Clients {
     live: Vec<Arc<dyn ChatChannel>>,
+    /// Where messages for a connection another worker holds wait ([`outbox`]).
+    db: Option<Db>,
 }
 
 fn closed_window(channel: Channel) -> Error {
@@ -350,12 +356,19 @@ impl Clients {
                 live.push(client);
             }
         }
-        Ok(Self { live })
+        Ok(Self { live, db: None })
     }
 
     /// These clients (tests, or a configuration made in code).
     pub fn new(live: Vec<Arc<dyn ChatChannel>>) -> Self {
-        Self { live }
+        Self { live, db: None }
+    }
+
+    /// The same clients, able to leave a message for the worker that holds an app's connection.
+    #[must_use]
+    pub fn with_db(mut self, db: Db) -> Self {
+        self.db = Some(db);
+        self
     }
 
     pub fn any(&self) -> bool {
@@ -386,12 +399,23 @@ impl Clients {
         if !link.in_window() {
             return Err(closed_window(link.channel));
         }
-        c.send(&link.external_id, out).await
+        self.deliver(c.as_ref(), &link.external_id, out).await
     }
 
     /// Answers a chat that just wrote (linked or not): its window is open.
     pub async fn reply(&self, channel: Channel, to: &str, out: &Outgoing) -> Result<String, Error> {
-        self.of(channel)?.send(to, out).await
+        self.deliver(self.of(channel)?.as_ref(), to, out).await
+    }
+
+    /// Sends, or leaves the message for the worker that holds the app's connection (no reference
+    /// then: such apps change no message once sent).
+    async fn deliver(&self, c: &dyn ChatChannel, to: &str, out: &Outgoing) -> Result<String, Error> {
+        if c.held() && !c.holding() {
+            let db = self.db.as_ref().ok_or_else(|| unavailable(c.channel().title()))?;
+            outbox::put(db, c.channel(), to, out).await?;
+            return Ok(String::new());
+        }
+        c.send(to, out).await
     }
 
     /// Sends a picture (PNG) with a few words under it.

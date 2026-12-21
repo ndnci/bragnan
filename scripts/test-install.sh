@@ -123,6 +123,8 @@ check "adding Relaynest says what it would set" grep -q "BRAGNAN_RELAYNEST_URL=h
 "$dir/install.sh" component add search --dry-run --yes >"$log" 2>&1
 check "adding web search says what it would set" grep -q "BRAGNAN_SEARCH_URL=http://search:8080" "$log"
 check "with a secret of its own, never printed" grep -q "BRAGNAN_SEARXNG_SECRET=<random>" "$log"
+"$dir/install.sh" component add signal --dry-run --yes >"$log" 2>&1
+check "adding Signal says what it would set" grep -q "BRAGNAN_SIGNAL_URL=http://signal:8080" "$log"
 "$dir/install.sh" component add models --dry-run --yes >"$log" 2>&1
 check "adding the local models says what it would set" grep -q "BRAGNAN_LOCAL_MODELS_URL=http://models:8080" "$log"
 check "and leaves memory to the rest of the server" grep -qE "BRAGNAN_LOCAL_MODELS_MEMORY=[0-9]+m" "$log"

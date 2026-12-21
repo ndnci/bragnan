@@ -116,6 +116,12 @@ async fn poll(db: &Db, clients: &Clients, app: &Arc<dyn ChatChannel>, shutdown: 
                             tracing::warn!(channel = channel.as_str(), error = %e, "chat update not handled");
                         }
                     }
+                    // What other workers left for the connection this one holds.
+                    if app.held()
+                        && let Err(e) = bragnan_channels::outbox::drain(db, app.as_ref()).await
+                    {
+                        tracing::warn!(channel = channel.as_str(), error = %e, "chat messages not sent");
+                    }
                 }
                 Err(e) => {
                     failures = failures.saturating_add(1);

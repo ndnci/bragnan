@@ -365,6 +365,84 @@ impl Rich {
         self.marked(&HTML)
     }
 
+    /// IRC's formatting characters (<https://modern.ircdocs.horse/formatting>), one line per
+    /// message: a line ends every style, so what is still open is opened again on the next one.
+    /// Control characters of the text are dropped, so that nothing in it is read as a command.
+    pub fn irc_lines(&self) -> Vec<String> {
+        let marked = self.marked(&IRC);
+        let mut lines = Vec::new();
+        let mut open: Vec<char> = Vec::new();
+        for line in marked.split('\n') {
+            let mut out: String = open.iter().collect();
+            for c in line.chars() {
+                if IRC_TOGGLES.contains(&c) {
+                    if let Some(at) = open.iter().position(|o| *o == c) {
+                        open.remove(at);
+                    } else {
+                        open.push(c);
+                    }
+                }
+                out.push(c);
+            }
+            lines.push(out);
+        }
+        lines
+    }
+
+    /// XMPP's message styling (XEP-0393): WhatsApp's marks, with blocks of code on their own lines.
+    pub fn xmpp(&self) -> String {
+        self.marked(&XMPP)
+    }
+
+    /// Signal's text and styles (`start:length:STYLE`, counted in UTF-16 code units, as signal-cli
+    /// reads them); a link is followed by its address.
+    pub fn signal(&self) -> (String, Vec<String>) {
+        // Where each link's address goes, and how much it moves what follows.
+        let mut inserts: Vec<(usize, String)> = Vec::new();
+        for s in &self.spans {
+            if let Style::Link(url) = &s.style
+                && self.text.get(s.start..s.end) != Some(url.as_str())
+            {
+                inserts.push((s.end, format!(" ({url})")));
+            }
+        }
+        inserts.sort_by_key(|i| i.0);
+        let mut text = String::with_capacity(self.text.len());
+        let mut from = 0;
+        for (at, add) in &inserts {
+            text.push_str(self.text.get(from..*at).unwrap_or_default());
+            text.push_str(add);
+            from = *at;
+        }
+        text.push_str(self.text.get(from..).unwrap_or_default());
+        // An offset of the old text in the new one: inserts at the same place come after it.
+        let moved = |at: usize, end: bool| {
+            at + inserts
+                .iter()
+                .filter(|(i, _)| *i < at || (!end && *i == at))
+                .map(|(_, a)| a.len())
+                .sum::<usize>()
+        };
+        let units = |range: std::ops::Range<usize>| text.get(range).map_or(0, |t| t.encode_utf16().count());
+        let styles = self
+            .spans
+            .iter()
+            .filter_map(|s| {
+                let style = match s.style {
+                    Style::Bold => "BOLD",
+                    Style::Italic => "ITALIC",
+                    Style::Strike => "STRIKETHROUGH",
+                    Style::Code | Style::Pre(_) => "MONOSPACE",
+                    Style::Link(_) | Style::Quote => return None,
+                };
+                let (start, end) = (moved(s.start, false), moved(s.end, true));
+                let length = units(start..end);
+                (length > 0).then(|| format!("{}:{length}:{style}", units(0..start)))
+            })
+            .collect();
+        (text, styles)
+    }
+
     fn marked(&self, m: &Marks) -> String {
         // What to write at each place: ends first, the innermost one first; then starts.
         let mut marks: Vec<(usize, u8, usize, String)> = Vec::new();
@@ -579,9 +657,56 @@ const HTML: Marks = Marks {
     escape: html_escape,
 };
 
+/// Bold, italic, strikethrough and monospace: each one starts and ends a style.
+const IRC_TOGGLES: [char; 4] = ['\x02', '\x1d', '\x1e', '\x11'];
+
+fn irc_escape(out: &mut String, text: &str, _: bool, _: bool) {
+    out.extend(text.chars().filter(|c| *c == '\n' || !c.is_control()));
+}
+
+const IRC: Marks = Marks {
+    bold: ("\x02", "\x02"),
+    italic: ("\x1d", "\x1d"),
+    strike: ("\x1e", "\x1e"),
+    code: ("\x11", "\x11"),
+    pre: |_| ("\x11".to_owned(), "\x11".to_owned()),
+    link: |url| (String::new(), format!(" ({url})")),
+    always_link: false,
+    quote: Quote::Lines("> "),
+    escape: irc_escape,
+};
+
+const XMPP: Marks = Marks {
+    pre: |_| ("```\n".to_owned(), "\n```".to_owned()),
+    ..WHATSAPP
+};
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn irc_lines_open_again_what_a_line_left_open() {
+        let r = rich("**Two\nlines** and `x`\u{7}y");
+        assert_eq!(
+            r.irc_lines(),
+            vec!["\x02Two".to_owned(), "\x02lines\x02 and \x11x\x11y".to_owned()]
+        );
+    }
+
+    #[test]
+    fn signal_styles_count_utf16_and_follow_the_addresses_of_links() {
+        let r = rich("😀 **bold** [map](https://m.example) `c`");
+        let (text, styles) = r.signal();
+        assert_eq!(text, "😀 bold map (https://m.example) c");
+        // The emoji is two UTF-16 units.
+        assert_eq!(styles, vec!["3:4:BOLD".to_owned(), "32:1:MONOSPACE".to_owned()]);
+    }
+
+    #[test]
+    fn xmpp_blocks_of_code_are_on_their_own_lines() {
+        assert_eq!(rich("*a*\n\n```\nfn x\n```").xmpp(), "_a_\n\n```\nfn x\n```");
+    }
 
     fn part(r: &Rich, n: usize) -> (&Style, &str) {
         let s = &r.spans[n];

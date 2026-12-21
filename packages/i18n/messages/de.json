@@ -6341,6 +6341,11 @@
         "name": "Suchmaschine (SearXNG)",
         "what": "Ermöglicht dem Assistenten, von diesem Server aus das Web zu durchsuchen, über viele Suchmaschinen gleichzeitig, ohne Konto oder Schlüssel. Nach der Installation wähle SearXNG in der Administration unter Verbundene Dienste, Suche im Web.",
         "removing": "Der Assistent wird nicht mehr im Web suchen, es sei denn, Verbundene Dienste nennt einen anderen Suchdienst. Das Lesen von Seiten und die Suche nach wissenschaftlichen Artikeln laufen weiter."
+      },
+      "signal": {
+        "name": "Signal-Dienst (signal-cli)",
+        "what": "Ermöglicht dem Assistenten, über Signal zu schreiben und zu antworten, als ein mit einem Telefon verknüpftes Signal-Konto. Nach dem Start richtest du Signal in der Verwaltung unter „Verbundene Dienste“ ein und verknüpfst dann das Telefon.",
+        "removing": "Der Assistent antwortet nicht mehr über Signal. Die Schlüssel des Kontos bleiben auf der Festplatte und werden wiederhergestellt, wenn du den Dienst erneut installierst."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Hat eine Browser-Aufzeichnung geändert",
       "browser_recordings_deleted": "Hat Browser-Aufzeichnungen gelöscht",
       "chat_linked": "Hat eine Chat-App verknüpft",
+      "chat_app_signal_linked": "Signal-Dienst mit einem Telefon verknüpft",
       "chat_unlinked": "Hat eine Chat-App getrennt",
       "clip_receive": "Hat etwas aus der Browsererweiterung gesendet",
       "embeddings_configure": "Hat die Suche nach Bedeutung geändert",
@@ -7907,6 +7913,17 @@
       "title": "Chat-Apps und Telefone",
       "intro": "Alle können über Telegram oder WhatsApp mit Bragnan sprechen und Benachrichtigungen auf dem Telefon erhalten. Sie verbinden jeden Dienst einmal; danach verknüpft jede Person ihr eigenes Konto in Mein Bragnan."
     },
+    "signalLink": {
+      "open": "Telefon verknüpfen",
+      "title": "Signal mit einem Telefon verknüpfen",
+      "why": "Der Signal-Dienst spricht als Signal-Konto. Verknüpfe es mit dem Telefon, das die in der Einstellung angegebene Nummer besitzt: Es wird zu einem der verknüpften Geräte dieses Telefons, ähnlich wie Signal Desktop.",
+      "scan": "Öffne auf diesem Telefon Signal, dann Einstellungen, Verknüpfte Geräte, Neues Gerät verknüpfen, und scanne diesen Code.",
+      "waiting": "Warten auf das Telefon. Der Code ist etwa eineinhalb Minuten gültig.",
+      "linked": "Verknüpft: Der Assistent schreibt jetzt als {number}.",
+      "otherNumber": "Verknüpft mit {number}, aber die Einstellung sagt {account}: Ändere die Nummer in der Einstellung, sonst kann der Assistent nicht schreiben.",
+      "again": "Neuen Code anzeigen",
+      "qr": "Mit Signal zu scannender Code"
+    },
     "retention": {
       "title": "Grenzen und Aufbewahrung",
       "intro": "Wie viel jede Person speichern kann, wie lange etwas aufbewahrt wird und wie lange eine Anmeldung gilt."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Es beweist auch, dass Nachrichten von Twilio stammen.",
         "from": "Nummer",
         "fromHint": "Mit Ländervorwahl, z. B. +15550001111, oder einem Messaging-Dienst (MG…). Personen trennen die Verbindung mit dem Wort unlink: Twilio antwortet selbst mit STOP."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Ein eigenes Signal-Konto über den Signal-Dienst dieses Servers (signal-cli). Antworten zur Auswahl sind nummeriert.",
+        "open": "Signal",
+        "steps": [
+          "Aktiviere den Signal-Dienst dieses Servers: Antworte bei der Installation oder Aktualisierung mit „Ja“ zu Signal, oder füge ihn in der Verwaltung unter „Server“ hinzu.",
+          "Wähle das Telefon, als das der Assistent sprechen soll: Am besten eines mit einer eigenen Nummer, da alles, was der Assistent schreibt, von dieser Nummer stammt.",
+          "Gib diese Nummer hier ein und speichere sie. Verwende dann „Telefon verknüpfen“ und scanne den Code mit Signal auf diesem Telefon unter „Einstellungen“, „Verknüpfte Geräte“."
+        ],
+        "url": "Adresse des Signal-Dienstes",
+        "urlHint": "http://signal:8080 für den Dienst dieses Servers. Er hat kein eigenes Passwort: Halte ihn im internen Netzwerk des Servers, niemals im Internet.",
+        "account": "Nummer",
+        "accountHint": "Die Nummer des Telefons, das du verknüpfst, mit Ländervorwahl, z. B. +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "Ein Bot in einem IRC-Netzwerk, der in seinem dortigen Konto angemeldet ist. Personen schreiben ihm in privaten Nachrichten, angemeldet in ihrem eigenen Konto; er tritt nie einem Kanal bei.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Registriere mit einer IRC-App den Spitznamen des Bots im Netzwerk (auf Libera.Chat: /msg NickServ REGISTER) und bestätige seine E-Mail-Adresse.",
+          "Gib hier das Netzwerk, den Spitznamen und sein Passwort an, zusammen mit einer Kontaktmöglichkeit: Netzwerke verlangen, dass jeder Bot angibt, wer ihn betreibt.",
+          "Alles, was der Assistent dort schreibt, beginnt mit [AI], wie Netzwerke es von Bots verlangen, die KI-Modelle verwenden."
+        ],
+        "server": "Server",
+        "serverHint": "Z. B. irc.libera.chat. Die Verbindung ist immer verschlüsselt.",
+        "port": "Port",
+        "nick": "Spitzname",
+        "nickHint": "Der registrierte Spitzname des Bots.",
+        "account": "Konto",
+        "accountHint": "Das Konto des Bots im Netzwerk, falls es nicht sein Spitzname ist.",
+        "password": "Kontopasswort",
+        "contact": "Bot-Betreiber",
+        "contactHint": "Dein Name oder Spitzname und eine Kontaktmöglichkeit: Dies ist Teil des echten Namens des Bots, der für alle sichtbar ist."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "Ein Konto auf einem XMPP-Server (Jabber), deinem eigenen oder einem öffentlichen, an das Personen von jeder XMPP-App schreiben können. Antworten zur Auswahl sind nummeriert.",
+        "open": "XMPP-Anbieter",
+        "steps": [
+          "Erstelle ein Konto für den Assistenten auf einem XMPP-Server, entweder über eine XMPP-App oder auf der Website des Servers.",
+          "Gib hier seine Adresse und sein Passwort ein. Wenn dein Server nicht zur Domain der Adresse gehört, gib auch seinen Namen an."
+        ],
+        "jid": "Adresse",
+        "jidHint": "name@domain, z. B. assistant@example.org.",
+        "password": "Passwort",
+        "server": "Server",
+        "serverHint": "Nur wenn er nicht zur Domain der Adresse gehört: Host oder Host:Port.",
+        "direct_tls": "Verschlüsselt ab dem ersten Byte",
+        "direct_tlsHint": "Für Server, die danach fragen, normalerweise auf Port 5223. Andernfalls wird die Verbindung direkt nach dem Öffnen verschlüsselt (STARTTLS)."
       },
       "mobile_push": {
         "name": "Benachrichtigungen auf Telefonen",

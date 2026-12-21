@@ -421,6 +421,8 @@ use crate::{error, routes};
         routes::instance_settings::get_all,
         routes::instance_settings::put_unit,
         routes::instance_settings::delete_unit,
+        routes::instance_settings::start_signal_link,
+        routes::instance_settings::finish_signal_link,
         routes::outgoing::get_outgoing,
         routes::outgoing::put_outgoing,
         routes::outgoing::delete_outgoing,

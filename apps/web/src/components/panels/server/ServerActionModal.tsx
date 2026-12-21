@@ -13,6 +13,7 @@ export const memoryOf: Record<Exclude<ServerComponent, "models">, number> = {
   sandbox: 1,
   relaynest: 1,
   search: 0.5,
+  signal: 0.75,
 };
 
 /** Asks for one action of the manager, with what it does said first, then follows it. */

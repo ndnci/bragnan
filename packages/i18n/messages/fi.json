@@ -6341,6 +6341,11 @@
         "name": "Hakukone (SearXNG)",
         "what": "Antaa avustajan hakea verkosta tältä palvelimelta, useiden hakukoneiden kautta kerralla, ilman tiliä tai avainta. Kun se on käynnissä, valitse SearXNG kohdasta Hallinta, Yhdistetyt palvelut, Verkkohaku.",
         "removing": "Avustaja ei enää hae verkosta, ellei Yhdistetyt palvelut nimeä toista hakupalvelua. Sivujen lukeminen ja tieteellisten artikkelien haku jatkuvat."
+      },
+      "signal": {
+        "name": "Signal-palvelu (signal-cli)",
+        "what": "Antaa avustajan kirjoittaa ja vastata Signalissa, puhelimeen linkitettynä Signal-tilinä. Kun se on käynnissä, määritä Signal hallinnassa, Yhdistetyt palvelut, ja linkitä puhelin.",
+        "removing": "Avustaja lopettaa Signalissa vastaamisen. Tilin avaimet jäävät levylle ja palaavat, jos asennat sen uudelleen."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Muutti selaintallennusta",
       "browser_recordings_deleted": "Poisti selaintallennuksia",
       "chat_linked": "Linkitti keskustelusovelluksen",
+      "chat_app_signal_linked": "Signal-palvelu linkitetty puhelimeen",
       "chat_unlinked": "Poisti keskustelusovelluksen linkityksen",
       "clip_receive": "Lähetti jotain selainlaajennuksesta",
       "embeddings_configure": "Muutti merkityshakua",
@@ -7907,6 +7913,17 @@
       "title": "Chat-sovellukset ja puhelimet",
       "intro": "Ihmiset voivat keskustella Bragnanin kanssa Telegramista tai WhatsAppista ja saada sen ilmoituksia puhelimeensa. Yhdistät kunkin palvelun kerran; sitten jokainen henkilö linkittää oman tilinsä Oma Bragnan -osiossa."
     },
+    "signalLink": {
+      "open": "Linkitä puhelin",
+      "title": "Linkitä Signal puhelimeen",
+      "why": "Signal-palvelu toimii Signal-tilinä. Linkitä se puhelimeen, jolla on asetuksen numero: siitä tulee yksi puhelimen linkitetyistä laitteista, kuten Signal Desktop.",
+      "scan": "Avaa Signal siinä puhelimessa, sitten Asetukset, Linkitetyt laitteet, Linkitä uusi laite, ja skannaa tämä koodi.",
+      "waiting": "Odotetaan puhelinta. Koodi toimii noin puolitoista minuuttia.",
+      "linked": "Linkitetty: avustaja kirjoittaa nyt numerona {number}.",
+      "otherNumber": "Linkitetty numeroon {number}, mutta asetuksessa lukee {account}: vaihda numero asetuksessa, tai avustaja ei voi kirjoittaa.",
+      "again": "Näytä uusi koodi",
+      "qr": "Signalilla skannattava koodi"
+    },
     "retention": {
       "title": "Rajoitukset ja säilytys",
       "intro": "Kuinka paljon ihmiset voivat tallentaa, kuinka kauan asioita säilytetään ja kuinka kauan kirjautuminen on voimassa."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Se myös todistaa, että viestit tulevat Twiliosta.",
         "from": "Numero",
         "fromHint": "Maakoodilla, esimerkiksi +15550001111, tai viestipalvelulla (MG…). Ihmiset poistavat linkityksen sanalla unlink: Twilio vastaa itse STOP."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Oma Signal-tili tämän palvelimen Signal-palvelun (signal-cli) kautta. Vastausvaihtoehdot on numeroitu.",
+        "open": "Signal",
+        "steps": [
+          "Ota tämän palvelimen Signal-palvelu käyttöön: vastaa kyllä Signaliin asennuksen tai päivityksen yhteydessä, tai lisää se hallinnassa, Palvelin.",
+          "Valitse puhelin, jona avustaja puhuu: parasta on oma numero, koska kaikki avustajan kirjoittama tulee siitä numerosta.",
+          "Anna numero tähän ja tallenna, käytä sitten Linkitä puhelin ja skannaa koodi Signalilla kyseisessä puhelimessa, kohdassa Asetukset, Linkitetyt laitteet."
+        ],
+        "url": "Signal-palvelun osoite",
+        "urlHint": "http://signal:8080 tämän palvelimen omalle. Sillä ei ole omaa salasanaa: pidä se palvelimen sisäverkossa, älä koskaan internetissä.",
+        "account": "Numero",
+        "accountHint": "Linkitettävän puhelimen numero maakoodilla, esimerkiksi +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "Botti IRC-verkossa, kirjautuneena omalle tililleen. Ihmiset kirjoittavat sille yksityisviesteinä omilla tileillään; se ei koskaan liity kanavalle.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Rekisteröi botin nimimerkki verkossa millä tahansa IRC-sovelluksella (Libera.Chatissa: /msg NickServ REGISTER) ja vahvista sen sähköpostiosoite.",
+          "Anna verkko, nimimerkki ja sen salasana tähän, sekä tapa tavoittaa sinut: verkot vaativat, että jokainen botti kertoo, kuka sitä ylläpitää.",
+          "Kaikki avustajan kirjoittama alkaa [AI]-tunnisteella, kuten verkot vaativat tekoälymalleja käyttäviltä boteilta."
+        ],
+        "server": "Palvelin",
+        "serverHint": "Esimerkiksi irc.libera.chat. Yhteys on aina salattu.",
+        "port": "Portti",
+        "nick": "Nimimerkki",
+        "nickHint": "Botin rekisteröity nimimerkki.",
+        "account": "Tili",
+        "accountHint": "Botin tili verkossa, jos se ei ole sen nimimerkki.",
+        "password": "Tilin salasana",
+        "contact": "Kuka ylläpitää bottia",
+        "contactHint": "Nimesi tai nimimerkkisi ja tapa tavoittaa sinut: se on osa botin oikeaa nimeä, jonka kaikki näkevät."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "Tili XMPP-palvelimella (Jabber), omallasi tai julkisella, johon ihmiset kirjoittavat mistä tahansa XMPP-sovelluksesta. Vastausvaihtoehdot on numeroitu.",
+        "open": "XMPP-palveluntarjoajat",
+        "steps": [
+          "Luo avustajalle tili XMPP-palvelimella XMPP-sovelluksesta tai palvelimen verkkosivustolta.",
+          "Anna sen osoite ja salasana tähän. Jos palvelimesi ei ole osoitteen verkkotunnuksessa, anna myös sen nimi."
+        ],
+        "jid": "Osoite",
+        "jidHint": "nimi@domain, esimerkiksi assistant@example.org.",
+        "password": "Salasana",
+        "server": "Palvelin",
+        "serverHint": "Vain jos se ei ole osoitteen verkkotunnuksessa: isäntä tai isäntä:portti.",
+        "direct_tls": "Salattu ensimmäisestä tavusta lähtien",
+        "direct_tlsHint": "Palvelimille, jotka pyytävät sitä, yleensä portissa 5223. Muuten yhteys salataan heti sen avaamisen jälkeen (STARTTLS)."
       },
       "mobile_push": {
         "name": "Ilmoitukset puhelimissa",

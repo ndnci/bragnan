@@ -217,7 +217,9 @@ impl Process {
         bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
         let outgoing =
             bragnan_notify::outgoing::Outgoing::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
-        let chats = bragnan_channels::Clients::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
+        let chats = bragnan_channels::Clients::from_config(cfg)
+            .map_err(|e| anyhow::anyhow!(e.message))?
+            .with_db(self.queue.db().clone());
         let channels = std::sync::Arc::new(
             bragnan_notify::deliver::Channels::new(
                 None,

@@ -721,3 +721,14 @@ botframework
 trafficmanager
 postbacks
 Rakuten
+sgnl
+linkdevice
+Libera
+PRIVMSG
+NickServ
+CTCP
+WHOISACCOUNT
+ENDOFWHOIS
+groupchat
+asamk
+ircdocs

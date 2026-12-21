@@ -1,31 +1,36 @@
 # Chat apps
 
 People can talk to their assistant from Telegram, WhatsApp, Discord, Slack, Mattermost,
-Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber or text messages
-(SMS, through Twilio), answer its approval requests there and get notifications there. Each person
-links their own chat in My Bragnan → Chats with a one-time code. Design: ADR-0022; every chat app is
-a module of one registry (ADR-0101), and each receives messages one of three ways: it calls this
-instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook` (WhatsApp, Microsoft Teams, Google
-Chat, Messenger, LINE, Viber, SMS, and Telegram with a webhook secret; ADR-0103), the worker asks it
-for new messages (Telegram otherwise, Zulip, Matrix), or the worker keeps a connection open to it
-(Discord, Slack, Mattermost, Rocket.Chat; ADR-0102). Only the first needs this instance to be
-reachable from the internet, over HTTPS. Every call to the webhook is checked: a secret, a signature
-of its body, or a token signed by the service (Microsoft, Google).
+Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messages
+(SMS, through Twilio), Signal, IRC or XMPP, answer its approval requests there and get
+notifications there. Each person links their own chat in My Bragnan → Chats with a one-time code.
+Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each receives messages
+one of three ways: it calls this instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook`
+(WhatsApp, Microsoft Teams, Google Chat, Messenger, LINE, Viber, SMS, and Telegram with a webhook
+secret; ADR-0103), the worker asks it for new messages (Telegram otherwise, Zulip, Matrix, Signal),
+or the worker keeps a connection open to it (Discord, Slack, Mattermost, Rocket.Chat, IRC, XMPP;
+ADR-0102, ADR-0104). Only the first needs this instance to be reachable from the internet, over
+HTTPS. Every call to the webhook is checked: a secret, a signature of its body, or a token signed
+by the service (Microsoft, Google).
+
+IRC and XMPP let an account in once, so only the worker that reads their chats writes to them; the
+other workers leave their messages in the database for it, and it sends them within seconds
+(ADR-0104).
 
 Where an app has no buttons, or only buttons that would call this instance without signing their
-calls (Mattermost, Rocket.Chat, Zulip, Matrix, SMS), the answers of a question are numbered under it
+calls (Mattermost, Rocket.Chat, Zulip, Matrix, SMS, Signal, IRC, XMPP), the answers of a question are numbered under it
 and the person replies with the number. Only the last question of a chat can be answered so, within
 a day.
 
 What the assistant writes there by itself (a chat is not linked, it is linked now, the approval
 buttons, done, stopped) is in the person's language once the chat is linked; before that, in the
-language the chat app gives (Telegram, Teams, Google Chat and Viber do; WhatsApp, Messenger, LINE
-and text messages do not), otherwise in English.
+language the chat app gives (Telegram, Teams, Google Chat, Viber and some XMPP apps do; WhatsApp,
+Messenger, LINE, text messages, Signal and IRC do not), otherwise in English.
 
 A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
 documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
 confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat,
-Messenger, LINE, Viber and SMS are not yet.
+Messenger, LINE, Viber, SMS, Signal, IRC and XMPP are not yet.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. For the apps that call
@@ -271,6 +276,68 @@ Twilio answers STOP, START and HELP itself and stops delivering to someone who s
 leaves those messages alone. Text messages have neither buttons nor pictures: questions are
 numbered, charts are sent as text, and an answer is cut at 1,600 characters. Each message is paid
 for: notifications of one subject due together go as one message.
+
+## Signal
+
+Signal has no API for bots: the assistant speaks as a Signal account through
+[signal-cli](https://github.com/AsamK/signal-cli), which runs beside the server.
+
+1. Turn the Signal service on: `./install.sh component add signal` (or Administration → Server).
+   It runs the project's own image (x86_64 only) on the internal network, and keeps the account's
+   keys in the volume `signal_data`: back it up with the rest. It has **no password of its own**:
+   never publish its port.
+2. Choose the phone the assistant will speak as. A phone with a number of its own is best: what the
+   assistant writes comes from that number, and Signal's terms forbid bulk and automated messaging,
+   which an assistant answering its own people is not meant to be.
+3. Under Signal, give the address of the service (`http://signal:8080`) and the phone's number with
+   its country code, or set `BRAGNAN_SIGNAL_URL` and `BRAGNAN_SIGNAL_ACCOUNT`, and save.
+4. Use **Link a phone**: on the phone, Signal → Settings → Linked devices → Link new device, and
+   scan the code. The service becomes one of the phone's linked devices, as Signal Desktop is, and
+   the link is written in the audit log.
+
+People are known by their Signal account, which stays when they change their number. Only
+one-to-one messages are read: groups, and what the phone itself sends, are left alone. Answers keep
+their bold, italics and code; questions are numbered. **Keep signal-cli recent**: Signal stops
+accepting releases a few months old, and each Bragnan release brings the current one.
+
+## IRC
+
+1. With any IRC app, register the bot's nickname with the network's services (on Libera.Chat,
+   `/msg NickServ REGISTER password email`) and confirm the email.
+2. Under IRC, give the server (`irc.libera.chat`), the nickname, its password and a way to reach
+   you, or set `BRAGNAN_IRC_SERVER`, `BRAGNAN_IRC_NICK`, `BRAGNAN_IRC_PASSWORD_FILE` and
+   `BRAGNAN_IRC_CONTACT` (`BRAGNAN_IRC_PORT`, 6697 by default, and `BRAGNAN_IRC_ACCOUNT` when the
+   account is not the nickname).
+
+The bot connects with TLS and signs in with SASL; the network must offer `sasl` and `account-tag`.
+People write to it in private messages **signed in to their own account**: the network then says
+which account each message comes from, and that is what a chat is linked to, never a nickname,
+which anyone may take. Someone not signed in is asked to sign in, once an hour at most. An answer
+goes to the nickname that last wrote from the account; after ten minutes, WHOIS checks first that
+it is still signed in to it.
+
+Networks ask bots that use AI models to say so: every message of the assistant starts with `[AI]`,
+its real name says it is an AI assistant and who runs it (`BRAGNAN_IRC_CONTACT`), it sets bot mode
+where the network has one, and it never joins a channel. Read the network's rules first
+([Libera.Chat's](https://libera.chat/policies)). Lines are cut to IRC's 512 bytes and sent at about
+one a second after the first few; an answer stops after 40 lines.
+
+## XMPP
+
+1. Create an account for the assistant on an XMPP server, yours or a
+   [public one](https://providers.xmpp.net/).
+2. Under XMPP, give its address (`assistant@example.org`) and password, or set `BRAGNAN_XMPP_JID`
+   and `BRAGNAN_XMPP_PASSWORD_FILE`. When the server is not at the address's domain, give it too
+   (`BRAGNAN_XMPP_SERVER`, `host` or `host:port`): Bragnan does not read SRV records. Servers that
+   want TLS from the first byte (port 5223) need *Encrypted from the first byte*
+   (`BRAGNAN_XMPP_DIRECT_TLS=true`).
+
+The connection is encrypted before the password is sent (STARTTLS otherwise), and the account signs
+in with SCRAM-SHA-256 or SCRAM-SHA-1; PLAIN only inside TLS. The server says who sends each message,
+so people are known by their address. Answers use XMPP's message styling (bold, italics, code);
+questions are numbered; *typing* is shown to apps that show it themselves. The assistant accepts
+being added as a contact, so that it shows as online. Some public servers refuse messages from
+accounts that are not contacts: add the assistant first.
 
 ## Checking
 

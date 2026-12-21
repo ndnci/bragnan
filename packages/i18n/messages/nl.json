@@ -6341,6 +6341,11 @@
         "name": "Zoekmachine (SearXNG)",
         "what": "Laat de assistent het web doorzoeken vanaf deze server, via meerdere zoekmachines tegelijk, zonder account of sleutel. Zodra het draait, kies je SearXNG in Beheer, Verbonden diensten, Zoeken op het web.",
         "removing": "De assistent zal niet langer het web doorzoeken, tenzij Verbonden diensten een andere zoekdienst noemt. Het lezen van pagina's en het zoeken naar wetenschappelijke artikelen gaat door."
+      },
+      "signal": {
+        "name": "Signal-service (signal-cli)",
+        "what": "Laat de assistent schrijven en antwoorden op Signal, als een Signal-account dat aan een telefoon is gekoppeld. Zodra het draait, stel je Signal in bij Beheer, Verbonden diensten, en koppel dan de telefoon.",
+        "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "Browseropname gewijzigd",
       "browser_recordings_deleted": "Browseropnamen verwijderd",
       "chat_linked": "Chat-app gekoppeld",
+      "chat_app_signal_linked": "Signal-service aan een telefoon gekoppeld",
       "chat_unlinked": "Chat-app ontkoppeld",
       "clip_receive": "Iets verzonden via de browserextensie",
       "embeddings_configure": "Zoeken op betekenis gewijzigd",
@@ -7907,6 +7913,17 @@
       "title": "Chat-apps en telefoons",
       "intro": "Mensen kunnen met Bragnan praten via Telegram of WhatsApp, en meldingen ontvangen op hun telefoon. U verbindt elke service eenmalig; daarna koppelt elke persoon zijn eigen account in Mijn Bragnan."
     },
+    "signalLink": {
+      "open": "Koppel een telefoon",
+      "title": "Koppel Signal aan een telefoon",
+      "why": "De Signal-service spreekt als een Signal-account. Koppel het aan de telefoon die het nummer uit de instelling heeft: het wordt een van de gekoppelde apparaten van die telefoon, zoals Signal Desktop.",
+      "scan": "Open op die telefoon Signal, ga naar Instellingen, Gekoppelde apparaten, Nieuw apparaat koppelen, en scan deze code.",
+      "waiting": "Wachten op de telefoon. De code is ongeveer anderhalve minuut geldig.",
+      "linked": "Gekoppeld: de assistent schrijft nu als {number}.",
+      "otherNumber": "Gekoppeld aan {number}, maar de instelling zegt {account}: wijzig het nummer in de instelling, anders kan de assistent niet schrijven.",
+      "again": "Toon een nieuwe code",
+      "qr": "Code om met Signal te scannen"
+    },
     "retention": {
       "title": "Limieten en bewaartermijn",
       "intro": "Hoeveel mensen kunnen opslaan, hoe lang dingen worden bewaard en hoe lang een inlogsessie duurt."
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "Het bewijst ook dat berichten van Twilio komen.",
         "from": "Nummer",
         "fromHint": "Met de landcode, bijvoorbeeld +15550001111, of een Messaging Service (MG…). Mensen ontkoppelen met het woord 'unlink': Twilio antwoordt zelf STOP."
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "Een eigen Signal-account, via de Signal-service van deze server (signal-cli). Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "Signal",
+        "steps": [
+          "Schakel de Signal-service van deze server in: antwoord ja op Signal bij installatie of update, of voeg het toe bij Beheer, Server.",
+          "Kies de telefoon waar de assistent als zal spreken: een met een eigen nummer is het beste, want alles wat de assistent schrijft komt van dat nummer.",
+          "Geef dat nummer hier en sla op, gebruik dan Koppel een telefoon en scan de code met Signal op die telefoon, in Instellingen, Gekoppelde apparaten."
+        ],
+        "url": "Adres van de Signal-service",
+        "urlHint": "http://signal:8080 voor die van deze server. Het heeft geen eigen wachtwoord: houd het op het interne netwerk van de server, nooit op internet.",
+        "account": "Nummer",
+        "accountHint": "Het nummer van de telefoon die je koppelt, met landcode, bijvoorbeeld +15550001111."
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "Een bot op een IRC-netwerk, ingelogd op zijn account daar. Mensen schrijven er privéberichten naar, ingelogd op hun eigen account; het wordt nooit lid van een kanaal.",
+        "open": "Libera.Chat",
+        "steps": [
+          "Registreer met een IRC-app de bijnaam van de bot op het netwerk (op Libera.Chat: /msg NickServ REGISTER) en bevestig het e-mailadres.",
+          "Geef hier het netwerk, de bijnaam en het wachtwoord, met een manier om jou te bereiken: netwerken vragen dat elke bot zegt wie hem beheert.",
+          "Alles wat de assistent daar schrijft begint met [AI], zoals netwerken vragen van bots die AI-modellen gebruiken."
+        ],
+        "server": "Server",
+        "serverHint": "Bijvoorbeeld irc.libera.chat. De verbinding is altijd versleuteld.",
+        "port": "Poort",
+        "nick": "Bijnaam",
+        "nickHint": "De geregistreerde bijnaam van de bot.",
+        "account": "Account",
+        "accountHint": "Het account van de bot op het netwerk, wanneer het niet de bijnaam is.",
+        "password": "Accountwachtwoord",
+        "contact": "Wie beheert de bot",
+        "contactHint": "Jouw naam of bijnaam, en hoe je te bereiken: het is onderdeel van de echte naam van de bot, zichtbaar voor iedereen."
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "Een account op een XMPP-server (Jabber), de jouwe of een openbare, waar mensen naar schrijven vanuit elke XMPP-app. Antwoorden om uit te kiezen zijn genummerd.",
+        "open": "XMPP-providers",
+        "steps": [
+          "Maak een account voor de assistent aan op een XMPP-server, via een XMPP-app of op de website van de server.",
+          "Geef hier het adres en wachtwoord. Als jouw server niet op het domein van het adres staat, geef dan ook de naam."
+        ],
+        "jid": "Adres",
+        "jidHint": "naam@domein, bijvoorbeeld assistent@voorbeeld.org.",
+        "password": "Wachtwoord",
+        "server": "Server",
+        "serverHint": "Alleen als het niet op het domein van het adres staat: host, of host:poort.",
+        "direct_tls": "Versleuteld vanaf de eerste byte",
+        "direct_tlsHint": "Voor servers die erom vragen, meestal op poort 5223. Anders wordt de verbinding direct na het openen versleuteld (STARTTLS)."
       },
       "mobile_push": {
         "name": "Meldingen op telefoons",

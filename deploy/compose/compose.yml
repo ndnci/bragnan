@@ -137,6 +137,20 @@ x-server-env: &server-env
   BRAGNAN_TWILIO_ACCOUNT_SID: ${BRAGNAN_TWILIO_ACCOUNT_SID:-}
   BRAGNAN_TWILIO_AUTH_TOKEN_FILE: ${BRAGNAN_TWILIO_AUTH_TOKEN_FILE:-}
   BRAGNAN_TWILIO_FROM: ${BRAGNAN_TWILIO_FROM:-}
+  # Chat apps on a connection of their own (ADR-0104); set in the app, Administration → Connected
+  # services. BRAGNAN_SIGNAL_URL is written by the installer when the Signal service is on.
+  BRAGNAN_SIGNAL_URL: ${BRAGNAN_SIGNAL_URL:-}
+  BRAGNAN_SIGNAL_ACCOUNT: ${BRAGNAN_SIGNAL_ACCOUNT:-}
+  BRAGNAN_IRC_SERVER: ${BRAGNAN_IRC_SERVER:-}
+  BRAGNAN_IRC_PORT: ${BRAGNAN_IRC_PORT:-}
+  BRAGNAN_IRC_NICK: ${BRAGNAN_IRC_NICK:-}
+  BRAGNAN_IRC_ACCOUNT: ${BRAGNAN_IRC_ACCOUNT:-}
+  BRAGNAN_IRC_PASSWORD_FILE: ${BRAGNAN_IRC_PASSWORD_FILE:-}
+  BRAGNAN_IRC_CONTACT: ${BRAGNAN_IRC_CONTACT:-}
+  BRAGNAN_XMPP_JID: ${BRAGNAN_XMPP_JID:-}
+  BRAGNAN_XMPP_PASSWORD_FILE: ${BRAGNAN_XMPP_PASSWORD_FILE:-}
+  BRAGNAN_XMPP_SERVER: ${BRAGNAN_XMPP_SERVER:-}
+  BRAGNAN_XMPP_DIRECT_TLS: ${BRAGNAN_XMPP_DIRECT_TLS:-}
   BRAGNAN_OIDC_ISSUER: ${BRAGNAN_OIDC_ISSUER:-}
   BRAGNAN_OIDC_CLIENT_ID: ${BRAGNAN_OIDC_CLIENT_ID:-}
   BRAGNAN_OIDC_CLIENT_SECRET_FILE: ${BRAGNAN_OIDC_CLIENT_SECRET_FILE:-}
@@ -536,6 +550,25 @@ services:
     mem_limit: ${BRAGNAN_SEARCH_MEMORY:-512m}
     pids_limit: 128
 
+  # Signal (ADR-0104): signal-cli, the Signal account the assistant speaks as, linked to a phone in
+  # the app (Administration → Connected services → Signal → Link a phone). Its HTTP API has no
+  # password: it is on the internal network for the worker and the server, never published, with
+  # a way out to Signal. Its volume holds the account's keys: back it up with the rest. Signal
+  # refuses signal-cli releases a few months old, so this image is updated with Bragnan. The
+  # project publishes it for x86_64 only. About 300 MB.
+  signal:
+    profiles: [signal]
+    image: ghcr.io/asamk/signal-cli:0.14.11@sha256:5b5aee2ff2a7b94e7aad36465f16ebc621e76a98fafc7c35728e12a67acbc658
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    command: ["daemon", "--http", "0.0.0.0:8080"]
+    volumes:
+      - signal_data:/var/lib/signal-cli
+    networks: [internal, egress]
+    mem_limit: ${BRAGNAN_SIGNAL_MEMORY:-768m}
+    pids_limit: 256
+
   # Relaynest (ADR-0074): addresses on the instance's own domain, sent through a mail provider an
   # administrator chooses. Only its API and its worker, without its web interface; Bragnan drives
   # it through the API with the token in secrets/relaynest.token. Its database and Redis are its
@@ -672,5 +705,6 @@ volumes:
   relaynest_pgdata:
   relaynest_redis:
   relaynest_storage:
+  signal_data:
   caddy_data:
   caddy_config:

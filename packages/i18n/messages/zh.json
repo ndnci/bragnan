@@ -6341,6 +6341,11 @@
         "name": "搜索引擎 (SearXNG)",
         "what": "让助手通过此服务器，一次性使用多个搜索引擎搜索网络，无需账户或密钥。运行后，在管理、连接服务、网络搜索中选择SearXNG。",
         "removing": "助手将不再搜索网络，除非连接服务指定了其他搜索服务。阅读网页和搜索科学论文将继续进行。"
+      },
+      "signal": {
+        "name": "Signal 服务 (signal-cli)",
+        "what": "让助手通过链接到手机的 Signal 账号进行写作和回复。运行后，在“管理”->“已连接服务”中设置 Signal，然后链接手机。",
+        "removing": "助手停止在 Signal 上回复。账号密钥保留在磁盘上，如果重新安装，密钥会恢复。"
       }
     },
     "backups": {
@@ -6894,6 +6899,7 @@
       "browser_recording_updated": "已更改浏览器录制",
       "browser_recordings_deleted": "已删除浏览器录制",
       "chat_linked": "已关联聊天应用",
+      "chat_app_signal_linked": "已将 Signal 服务链接到手机",
       "chat_unlinked": "已取消关联聊天应用",
       "clip_receive": "已从浏览器扩展发送内容",
       "embeddings_configure": "已更改语义搜索工作方式",
@@ -7907,6 +7913,17 @@
       "title": "聊天应用和手机",
       "intro": "用户可以通过Telegram或WhatsApp与Bragnan交流，并在手机上接收其通知。您只需连接每个服务一次；然后每个人在“我的 Bragnan”中链接自己的账户。"
     },
+    "signalLink": {
+      "open": "链接手机",
+      "title": "将 Signal 链接到手机",
+      "why": "Signal 服务以 Signal 账号身份发言。将其链接到拥有设置中号码的手机：它将成为该手机的链接设备之一，就像 Signal Desktop 一样。",
+      "scan": "在该手机上，打开 Signal，然后进入“设置”->“已链接设备”->“链接新设备”，并扫描此代码。",
+      "waiting": "正在等待手机。该代码大约有效一分半钟。",
+      "linked": "已链接：助手现在以 {number} 身份写作。",
+      "otherNumber": "已链接到 {number}，但设置显示 {account}：请更改设置中的号码，否则助手无法写作。",
+      "again": "显示新代码",
+      "qr": "使用 Signal 扫描的代码"
+    },
     "retention": {
       "title": "限制和保留",
       "intro": "用户可以存储多少内容、内容保留多久以及登录持续多久。"
@@ -8179,6 +8196,56 @@
         "auth_tokenHint": "它也证明消息来自 Twilio。",
         "from": "号码",
         "fromHint": "附带国家代码，例如 +15550001111，或消息服务（MG…）。用户可以通过发送 'unlink' 来解除关联：Twilio 会自动回复 STOP。"
+      },
+      "signal": {
+        "name": "Signal",
+        "about": "通过此服务器的 Signal 服务 (signal-cli) 拥有自己的 Signal 账号。可供选择的答案已编号。",
+        "open": "Signal",
+        "steps": [
+          "开启此服务器的 Signal 服务：在安装或更新时对 Signal 回答“是”，或在“管理”->“服务器”中添加。",
+          "选择助手将以其身份发言的手机：最好使用拥有自己号码的手机，因为助手写的所有内容都来自该号码。",
+          "在此处输入该号码并保存，然后使用“链接手机”功能，并在该手机的 Signal 应用中，通过“设置”->“已链接设备”扫描代码。"
+        ],
+        "url": "Signal 服务地址",
+        "urlHint": "此服务器的地址为 http://signal:8080。它没有自己的密码：请将其保留在服务器的内部网络中，切勿暴露在互联网上。",
+        "account": "号码",
+        "accountHint": "您要链接的手机号码，包含国家代码，例如 +15550001111。"
+      },
+      "irc": {
+        "name": "IRC",
+        "about": "IRC 网络上的一个机器人，使用其账号登录。人们通过私信与其交流，并使用自己的账号登录；它从不加入频道。",
+        "open": "Libera.Chat",
+        "steps": [
+          "使用任何 IRC 应用，在网络中注册机器人的昵称（在 Libera.Chat 上：/msg NickServ REGISTER），并确认其电子邮件地址。",
+          "在此处提供网络、昵称和密码，以及联系您的方式：网络要求每个机器人说明其运营者。",
+          "助手在那里写的所有内容都以 [AI] 开头，这是网络对使用 AI 模型的机器人的要求。"
+        ],
+        "server": "服务器",
+        "serverHint": "例如 irc.libera.chat。连接始终加密。",
+        "port": "端口",
+        "nick": "昵称",
+        "nickHint": "机器人已注册的昵称。",
+        "account": "账号",
+        "accountHint": "机器人在网络上的账号（如果与其昵称不同）。",
+        "password": "账号密码",
+        "contact": "机器人运营者",
+        "contactHint": "您的姓名或昵称，以及联系方式：它将作为机器人真实姓名的一部分，对所有人可见。"
+      },
+      "xmpp": {
+        "name": "XMPP",
+        "about": "XMPP 服务器（Jabber）上的一个账号，可以是您自己的或公共的，人们可以通过任何 XMPP 应用向其发送消息。可供选择的答案已编号。",
+        "open": "XMPP 提供商",
+        "steps": [
+          "通过 XMPP 应用或服务器网站，在 XMPP 服务器上为助手创建一个账号。",
+          "在此处提供其地址和密码。如果您的服务器不在地址的域名下，请同时提供服务器名称。"
+        ],
+        "jid": "地址",
+        "jidHint": "name@domain，例如 assistant@example.org。",
+        "password": "密码",
+        "server": "服务器",
+        "serverHint": "仅当服务器不在地址的域名下时填写：主机名，或 主机名:端口。",
+        "direct_tls": "从第一个字节开始加密",
+        "direct_tlsHint": "对于要求此功能的服务器，通常使用端口5223。否则，连接在打开后立即加密（STARTTLS）。"
       },
       "mobile_push": {
         "name": "手机通知",

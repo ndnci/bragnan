@@ -8,6 +8,9 @@ import {
   IconBrandTeams,
   IconBrandTelegram,
   IconBrandViber,
+  IconBrandSignal,
+  IconHash,
+  IconAt,
   IconBrandWhatsapp,
   IconBrandZulip,
   IconDeviceMobileMessage,
@@ -35,6 +38,9 @@ export const CHAT_ICONS: Partial<Record<string, Icon>> = {
   line: IconBrandLine,
   viber: IconBrandViber,
   sms: IconDeviceMobileMessage,
+  signal: IconBrandSignal,
+  irc: IconHash,
+  xmpp: IconAt,
 };
 
 export const OTHER_CHAT_ICON: Icon = IconMessageCircle;
