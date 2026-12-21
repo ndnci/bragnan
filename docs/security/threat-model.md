@@ -437,7 +437,7 @@ Message-ID are all refused.
 
 ### Forged chat messages
 
-Someone writes to the instance's bot or WhatsApp number pretending to be a person, or calls the
+Someone writes to the instance's bot or business number pretending to be a person, or calls the
 chat webhooks directly.
 
 - A chat acts for a person only after that person sent, from the chat, a one-time code made in the
@@ -454,6 +454,16 @@ chat webhooks directly.
   server (Mattermost, Rocket.Chat, Zulip, Matrix) may be on a private network, as the administrator
   set it; cloud metadata addresses stay refused. Only direct conversations of the bot and one
   person are read.
+- Microsoft Teams, Google Chat, Messenger, LINE, Viber and Twilio call the webhook (ADR-0103), each
+  checked before anything is read: Teams and Google Chat with a token signed (RS256) by keys read
+  from Microsoft's and Google's published key sets, for this bot or this webhook's address, by the
+  expected issuer and signer; Teams also with the key's endorsement for Teams, the service address
+  the token names, and the organization's tenant. Messenger, LINE, Viber and Twilio with an HMAC of
+  the body (or of the address and the sorted fields, for Twilio) under their secret, compared in
+  constant time. The addresses of the keys and of the token services cannot be moved in
+  production.
+- A forged Teams call cannot make the bot send its token elsewhere: answers only go to HTTPS
+  addresses of Microsoft's hosts, named by a call whose token was checked.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.

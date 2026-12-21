@@ -716,3 +716,8 @@ nosub
 rocketchat
 tungstenite
 xapp
+twiml
+botframework
+trafficmanager
+postbacks
+Rakuten

@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "例如 https://matrix.example.org。可能位于您自己的网络中。",
         "access_token": "访问令牌"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "您组织的一个机器人，人们在 Teams 聊天中向其发送消息。来自其他组织的消息将被拒绝。",
+        "open": "Teams 开发人员门户",
+        "steps": [
+          "在 Teams 开发人员门户中，转到工具、机器人管理，创建一个机器人。将其应用 ID 复制到此处，然后添加客户端密码并也复制到此处。",
+          "将您组织的租户 ID 复制到此处：它位于 Microsoft Entra 管理中心概述中。",
+          "为机器人提供以下消息传递终结点。然后在开发人员门户中使用此机器人创建一个应用，用于个人聊天，并将其发布到您的组织。"
+        ],
+        "callback": "提供给 Microsoft 的消息传递终结点",
+        "app_id": "应用 ID",
+        "app_idHint": "也称为客户端 ID：32 个字母和数字，分为五组。",
+        "app_password": "客户端密码",
+        "tenant_id": "租户 ID",
+        "tenant_idHint": "您组织的 Microsoft Entra 租户。只有该组织的人员才能向机器人发送消息。"
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "一个 Chat 应用，您的 Google Workspace 用户可以通过直接消息向其发送消息。",
+        "open": "Google Cloud 控制台",
+        "steps": [
+          "在 Google Cloud 控制台中，创建一个项目，启用 Google Chat API 并创建一个服务账号。为其创建一个 JSON 密钥，并将整个文件粘贴到此处。",
+          "在 Chat API 的配置中，选择 HTTP 端点 URL 并提供以下地址。在身份验证受众下，选择 HTTP 端点 URL。",
+          "让应用可供将使用它的人员使用。他们可以在 Google Chat 中通过“新建聊天”然后“查找应用”来找到它。"
+        ],
+        "callback": "提供给 Google 的 HTTP 端点 URL",
+        "service_account": "服务账号密钥",
+        "service_accountHint": "Google 在创建密钥时提供的 JSON 文件，原样粘贴。"
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "一个 Facebook 主页，人们通过 Meta 应用在 Messenger 上向其发送消息。它只能在用户最后一条消息的 24 小时内回复，并且在 Meta 审核应用之前，只有对应用或主页具有角色的人员才能向其发送消息。",
+        "open": "Meta for Developers",
+        "steps": [
+          "在 Meta for Developers 中，创建一个具有 Messenger 用例的应用并连接您的主页。生成主页访问令牌并将其与主页 ID 一起复制到此处。",
+          "从应用的基本设置中复制应用密钥到此处，并选择一个验证词。",
+          "填写此内容并保存，然后向 Meta 提供以下回调地址和相同的验证词，并将主页订阅到消息和 messaging_postbacks。"
+        ],
+        "callback": "提供给 Meta 的回调 URL",
+        "page_id": "主页 ID",
+        "page_idHint": "主页的编号，位于其关于部分或应用的 Messenger 设置中。",
+        "page_token": "主页访问令牌",
+        "app_secret": "应用密钥",
+        "app_secretHint": "在应用的基本设置中。它证明消息来自 Meta。",
+        "verify_token": "验证词",
+        "verify_tokenHint": "您选择的任意词。在 Meta 处输入相同的词。"
+      },
+      "line": {
+        "name": "LINE",
+        "about": "一个 LINE 官方账号，人们将其添加为好友并发送消息。发送给他们的每条消息都会计入该账号的每月配额。",
+        "open": "LINE Developers",
+        "steps": [
+          "在 LINE Developers 控制台中，为您的官方账号创建一个 Messaging API 频道。",
+          "在基本设置中，将频道密钥复制到此处。在 Messaging API 中，颁发一个频道访问令牌（长期有效）并复制到此处。",
+          "向 LINE 提供以下 Webhook URL，打开使用 Webhook，并关闭官方账号的自动回复消息。"
+        ],
+        "callback": "提供给 LINE 的 Webhook URL",
+        "channel_token": "频道访问令牌",
+        "channel_secret": "频道密钥",
+        "channel_secretHint": "它证明消息来自 LINE。"
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "一个 Viber 机器人，人们可以向其发送消息。Viber 仅在商业协议下创建新机器人。",
+        "open": "Viber 合作伙伴",
+        "steps": [
+          "向 Viber 申请机器人：自 2024 年起，新机器人是在与 Rakuten Viber 或其合作伙伴的商业协议下创建的。",
+          "从机器人的信息页面将其令牌复制到此处。Bragnan 在启动时会自行向 Viber 提供 Webhook 地址。"
+        ],
+        "token": "机器人令牌",
+        "tokenHint": "它也证明消息来自 Viber。"
+      },
+      "sms": {
+        "name": "短信",
+        "about": "发送到您在 Twilio 的电话号码的短信。可选择的答案会编号，图表会以文本形式发送。",
+        "open": "Twilio 控制台",
+        "steps": [
+          "在 Twilio 上购买一个可以发送和接收短信的电话号码。对于美国号码，请先按 Twilio 的要求注册，否则消息将无法送达。",
+          "从控制台主页复制您的账户 SID 和身份验证令牌，以及该号码。",
+          "在号码的设置中，在“消息”下，将下面的 webhook 地址用于“收到消息”事件，使用 HTTP POST。"
+        ],
+        "callback": "提供给 Twilio 的 Webhook 地址",
+        "account_sid": "账户 SID",
+        "account_sidHint": "AC 后跟 32 个字母和数字。",
+        "auth_token": "身份验证令牌",
+        "auth_tokenHint": "它也证明消息来自 Twilio。",
+        "from": "号码",
+        "fromHint": "附带国家代码，例如 +15550001111，或消息服务（MG…）。用户可以通过发送 'unlink' 来解除关联：Twilio 会自动回复 STOP。"
+      },
       "mobile_push": {
         "name": "手机通知",
         "about": "用于 Bragnan 移动应用，通过 Expo 传递给 Apple 和 Google。它们仅提示有消息等待，从不显示内容。",

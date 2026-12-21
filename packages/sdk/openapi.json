@@ -36580,11 +36580,21 @@
           "groups",
           "oauth_callback",
           "oidc_callback",
-          "whatsapp_webhook",
+          "chat_webhooks",
           "needs_password",
           "has_password"
         ],
         "properties": {
+          "chat_webhooks": {
+            "type": "object",
+            "description": "Where each chat app that is given an address calls this instance, by the setting that\nconfigures it (`whatsapp`, `teams`…).",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "groups": {
             "type": "array",
             "items": {
@@ -36605,10 +36615,6 @@
           "oidc_callback": {
             "type": "string",
             "description": "The same, for the single sign-on provider."
-          },
-          "whatsapp_webhook": {
-            "type": "string",
-            "description": "Where Meta sends WhatsApp messages."
           }
         }
       },

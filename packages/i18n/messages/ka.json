@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "მაგალითად https://matrix.example.org. ის შეიძლება იყოს თქვენს საკუთარ ქსელში.",
         "access_token": "წვდომის ტოკენი"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "თქვენი ორგანიზაციის ბოტი, რომელსაც ადამიანები Teams-ში ჩატში წერენ. სხვა ორგანიზაციების შეტყობინებები უარყოფილია.",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "Teams Developer Portal-ში, Tools, Bot management, შექმენით ბოტი. დააკოპირეთ მისი app ID აქ, შემდეგ დაამატეთ client secret და დააკოპირეთ ისიც აქ.",
+          "დააკოპირეთ თქვენი ორგანიზაციის tenant ID აქ: ის არის Microsoft Entra admin center-ში, Overview-ში.",
+          "მიეცით ბოტს ქვემოთ მოცემული messaging endpoint. შემდეგ შექმენით აპლიკაცია Developer Portal-ში ამ ბოტით, პირადი ჩატებისთვის, და გამოაქვეყნეთ იგი თქვენს ორგანიზაციაში."
+        ],
+        "callback": "Messaging endpoint Microsoft-ისთვის",
+        "app_id": "App ID",
+        "app_idHint": "ასევე ცნობილია როგორც client ID: 32 ასო და ციფრი ხუთ ჯგუფში.",
+        "app_password": "Client secret",
+        "tenant_id": "Tenant ID",
+        "tenant_idHint": "თქვენი ორგანიზაციის Microsoft Entra tenant. მხოლოდ ამ ორგანიზაციის ადამიანებს შეუძლიათ ბოტისთვის წერა."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Chat აპი, რომელსაც თქვენი Google Workspace-ის ადამიანები წერენ პირდაპირ შეტყობინებებში.",
+        "open": "Google Cloud console",
+        "steps": [
+          "Google Cloud console-ში შექმენით პროექტი, ჩართეთ Google Chat API და შექმენით service account. გააკეთეთ მისთვის JSON გასაღები და ჩასვით მთელი ფაილი აქ.",
+          "Chat API-ის Configuration-ში აირჩიეთ HTTP endpoint URL და მიუთითეთ ქვემოთ მოცემული მისამართი. Authentication audience-ში აირჩიეთ HTTP endpoint URL.",
+          "გახადეთ აპი ხელმისაწვდომი იმ ადამიანებისთვის, ვინც გამოიყენებს მას. ისინი იპოვიან მას Google Chat-ში New chat, შემდეგ Find apps-ით."
+        ],
+        "callback": "HTTP endpoint URL Google-ისთვის",
+        "service_account": "Service account key",
+        "service_accountHint": "JSON ფაილი, რომელსაც Google გასცემს გასაღების შექმნისას, ჩასმული ისე, როგორც არის."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Facebook გვერდი, რომელსაც ადამიანები Messenger-ზე წერენ Meta აპის მეშვეობით. მას შეუძლია უპასუხოს მხოლოდ პირის ბოლო შეტყობინებიდან 24 საათის განმავლობაში, და სანამ Meta არ განიხილავს აპს, მხოლოდ აპზე ან გვერდზე როლის მქონე ადამიანებს შეუძლიათ მისთვის წერა.",
+        "open": "Meta for Developers",
+        "steps": [
+          "Meta for Developers-ში შექმენით აპი Messenger-ის გამოყენების შემთხვევისთვის და დააკავშირეთ თქვენი გვერდი. გენერირება გაუკეთეთ Page access token-ს და დააკოპირეთ იგი აქ, Page ID-სთან ერთად.",
+          "დააკოპირეთ app secret აქ, აპის ძირითადი პარამეტრებიდან, და აირჩიეთ verification word.",
+          "შეავსეთ ეს და შეინახეთ, შემდეგ მიეცით Meta-ს ქვემოთ მოცემული callback address იგივე verification word-ით, და გამოიწერეთ გვერდი messages და messaging_postbacks-ზე."
+        ],
+        "callback": "Callback URL Meta-სთვის",
+        "page_id": "Page ID",
+        "page_idHint": "გვერდის ნომერი, მის About განყოფილებაში ან აპის Messenger პარამეტრებში.",
+        "page_token": "Page access token",
+        "app_secret": "App secret",
+        "app_secretHint": "აპის ძირითად პარამეტრებში. ის ადასტურებს, რომ შეტყობინებები Meta-დან მოდის.",
+        "verify_token": "Verification word",
+        "verify_tokenHint": "ნებისმიერი სიტყვა, რომელსაც აირჩევთ. ჩაწერეთ იგივე Meta-ზე."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "LINE Official Account, რომელსაც ადამიანები ამატებენ მეგობრად და წერენ. ყოველი მათთვის გაგზავნილი შეტყობინება ითვლება ანგარიშის ყოველთვიურ ლიმიტში.",
+        "open": "LINE Developers",
+        "steps": [
+          "LINE Developers Console-ში შექმენით Messaging API არხი თქვენი Official Account-ისთვის.",
+          "Basic settings-ში დააკოპირეთ channel secret აქ. Messaging API-ში გამოუშვით channel access token (long-lived) და დააკოპირეთ იგი აქ.",
+          "მიეცით LINE-ს ქვემოთ მოცემული webhook URL, ჩართეთ Use webhook, და გამორთეთ Official Account-ის ავტომატური პასუხის შეტყობინებები."
+        ],
+        "callback": "Webhook URL LINE-ისთვის",
+        "channel_token": "Channel access token",
+        "channel_secret": "Channel secret",
+        "channel_secretHint": "ის ადასტურებს, რომ შეტყობინებები LINE-დან მოდის."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "Viber ბოტი, რომელსაც ადამიანები წერენ. Viber ქმნის ახალ ბოტებს მხოლოდ კომერციული შეთანხმების საფუძველზე.",
+        "open": "Viber partners",
+        "steps": [
+          "სთხოვეთ Viber-ს ბოტი: 2024 წლიდან, ახალი ბოტები იქმნება კომერციული შეთანხმების საფუძველზე Rakuten Viber-თან ან მის ერთ-ერთ პარტნიორთან.",
+          "დააკოპირეთ ბოტის token აქ, მისი ინფორმაციის გვერდიდან. Bragnan თავად აძლევს Viber-ს webhook მისამართს, როდესაც ის იწყებს მუშაობას."
+        ],
+        "token": "Bot ტოკენი",
+        "tokenHint": "ის ასევე ადასტურებს, რომ შეტყობინებები Viber-დან მოდის."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "ტექსტური შეტყობინებები თქვენს ტელეფონის ნომერზე Twilio-ში. პასუხები დანომრილია, ხოლო დიაგრამები იგზავნება ტექსტის სახით.",
+        "open": "Twilio კონსოლი",
+        "steps": [
+          "Twilio-ში შეიძინეთ ტელეფონის ნომერი, რომელსაც შეუძლია ტექსტური შეტყობინებების გაგზავნა და მიღება. შეერთებული შტატების ნომრებისთვის, ჯერ Twilio-ს მოთხოვნისამებრ დაარეგისტრირეთ ისინი, წინააღმდეგ შემთხვევაში შეტყობინებები არ მიეწოდება.",
+          "დააკოპირეთ თქვენი ანგარიშის SID და auth ტოკენი აქ, კონსოლის მთავარი გვერდიდან, ნომერთან ერთად.",
+          "ნომრის პარამეტრებში, Messaging-ის ქვეშ, მიუთითეთ ქვემოთ მოცემული webhook მისამართი A message comes in-ისთვის, HTTP POST-ით."
+        ],
+        "callback": "Webhook მისამართი Twilio-სთვის",
+        "account_sid": "ანგარიშის SID",
+        "account_sidHint": "AC, რასაც მოჰყვება 32 ასო და ციფრი.",
+        "auth_token": "Auth ტოკენი",
+        "auth_tokenHint": "ის ასევე ადასტურებს, რომ შეტყობინებები Twilio-დან მოდის.",
+        "from": "ნომერი",
+        "fromHint": "მისი ქვეყნის კოდით, მაგალითად +15550001111, ან Messaging Service (MG…). ხალხი გათიშავს სიტყვით unlink: Twilio თავად პასუხობს STOP-ს."
+      },
       "mobile_push": {
         "name": "შეტყობინებები ტელეფონებზე",
         "about": "Bragnan მობილური აპლიკაციისთვის, Expo-ს მეშვეობით, რომელიც გადასცემს მათ Apple-სა და Google-ს. ისინი ამბობენ, რომ რაღაც ელოდება, არასდროს რა.",

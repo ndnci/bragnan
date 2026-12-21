@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "For eksempel https://matrix.example.org. Den kan være på dit eget netværk.",
         "access_token": "Adgangstoken"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "En bot i din organisation, som folk skriver til i en chat i Teams. Beskeder fra andre organisationer afvises.",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "I Teams Developer Portal, under Tools, Bot management, skal du oprette en bot. Kopier dens app-id her, tilføj derefter en klienthemmelighed og kopier den også her.",
+          "Kopier din organisations lejer-id her: det findes i Microsoft Entra admin center under Overview.",
+          "Giv boten det nedenstående messaging-endpoint. Opret derefter en app i Developer Portal med denne bot til personlige chats, og publicer den til din organisation."
+        ],
+        "callback": "Messaging-endpoint til at give Microsoft",
+        "app_id": "App-id",
+        "app_idHint": "Også kaldet klient-id: 32 bogstaver og cifre i fem grupper.",
+        "app_password": "Klienthemmelighed",
+        "tenant_id": "Lejer-id",
+        "tenant_idHint": "Din organisations Microsoft Entra-lejer. Kun personer i denne organisation kan skrive til boten."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "En Chat-app, som folk i din Google Workspace skriver til i direkte beskeder.",
+        "open": "Google Cloud-konsol",
+        "steps": [
+          "I Google Cloud-konsollen skal du oprette et projekt, aktivere Google Chat API og oprette en servicekonto. Lav en JSON-nøgle til den og indsæt hele filen her.",
+          "I Chat API'ens konfiguration skal du vælge HTTP-endpoint-URL og angive adressen nedenfor. Under Authentication audience skal du vælge HTTP-endpoint-URL.",
+          "Gør appen tilgængelig for de personer, der skal bruge den. De finder den i Google Chat under New chat og derefter Find apps."
+        ],
+        "callback": "HTTP-endpoint-URL til at give Google",
+        "service_account": "Servicekontonøgle",
+        "service_accountHint": "JSON-filen, som Google giver, når nøglen oprettes, indsat som den er."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "En Facebook-side, som folk sender beskeder til på Messenger via en Meta-app. Den må kun svare inden for 24 timer efter personens sidste besked, og indtil Meta har gennemgået appen, kan kun personer med en rolle i appen eller på siden skrive til den.",
+        "open": "Meta for Developers",
+        "steps": [
+          "I Meta for Developers skal du oprette en app med Messenger-brugsscenariet og forbinde din side. Generer et sideadgangstoken og kopier det her sammen med side-id.",
+          "Kopier app-hemmeligheden her fra appens grundlæggende indstillinger, og vælg et bekræftelsesord.",
+          "Udfyld dette og gem, giv derefter Meta callback-adressen nedenfor med det samme bekræftelsesord, og abonner siden på beskeder og messaging_postbacks."
+        ],
+        "callback": "Callback-URL til at give Meta",
+        "page_id": "Side-id",
+        "page_idHint": "Sidens nummer, i dens Om-sektion eller i appens Messenger-indstillinger.",
+        "page_token": "Sideadgangstoken",
+        "app_secret": "App-hemmelighed",
+        "app_secretHint": "I appens grundlæggende indstillinger. Det beviser, at beskeder kommer fra Meta.",
+        "verify_token": "Bekræftelsesord",
+        "verify_tokenHint": "Ethvert ord du vælger. Skriv det samme hos Meta."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "En LINE Official Account, som folk tilføjer som ven og skriver til. Hver besked, der sendes til dem, tæller mod kontoens månedlige kvote.",
+        "open": "LINE Developers",
+        "steps": [
+          "I LINE Developers Console skal du oprette en Messaging API-kanal til din Official Account.",
+          "I Basic settings skal du kopiere kanalhemmeligheden her. I Messaging API skal du udstede et kanaladgangstoken (langlivet) og kopiere det her.",
+          "Giv LINE webhook-URL'en nedenfor, slå Use webhook til, og slå de automatiske svarbeskeder fra for Official Account."
+        ],
+        "callback": "Webhook-URL til LINE",
+        "channel_token": "Kanaladgangstoken",
+        "channel_secret": "Kanalhemmelighed",
+        "channel_secretHint": "Det beviser, at beskeder kommer fra LINE."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "En Viber-bot, som folk skriver til. Viber opretter kun nye bots under en kommerciel aftale.",
+        "open": "Viber-partnere",
+        "steps": [
+          "Spørg Viber om en bot: siden 2024 oprettes nye bots kun under en kommerciel aftale med Rakuten Viber eller en af dets partnere.",
+          "Kopier botens token her fra dens informationsside. Bragnan giver selv Viber webhook-adressen, når den starter."
+        ],
+        "token": "Bot-token",
+        "tokenHint": "Det beviser også, at beskeder kommer fra Viber."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Tekstbeskeder til et telefonnummer hos Twilio. Svar, som man kan vælge imellem, er nummereret, og diagrammer sendes som tekst.",
+        "open": "Twilio-konsol",
+        "steps": [
+          "Køb et telefonnummer hos Twilio, der kan sende og modtage tekstbeskeder. For numre i USA skal du registrere dem som Twilio beder om først, ellers leveres beskeder ikke.",
+          "Kopier din konto-SID og auth-token her fra konsollens startside sammen med nummeret.",
+          "I nummerets indstillinger under Messaging skal du angive webhook-adressen nedenfor for A message comes in med HTTP POST."
+        ],
+        "callback": "Webhook-adresse til Twilio",
+        "account_sid": "Konto-SID",
+        "account_sidHint": "AC efterfulgt af 32 bogstaver og cifre.",
+        "auth_token": "Auth-token",
+        "auth_tokenHint": "Det beviser også, at beskeder kommer fra Twilio.",
+        "from": "Nummer",
+        "fromHint": "Med landekode, f.eks. +15550001111, eller en Messaging Service (MG…). Folk afmelder med ordet unlink: Twilio svarer selv STOP."
+      },
       "mobile_push": {
         "name": "Notifikationer på telefoner",
         "about": "Til Bragnan-mobilappen via Expo, som overdrager dem til Apple og Google. De siger, at noget venter, aldrig hvad.",

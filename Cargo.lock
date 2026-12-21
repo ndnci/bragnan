@@ -747,6 +747,7 @@ version = "0.4.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -761,6 +762,7 @@ dependencies = [
  "tracing",
  "url",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]

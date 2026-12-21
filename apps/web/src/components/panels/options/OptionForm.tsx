@@ -211,7 +211,7 @@ function SignInAgain({ onClose }: { onClose: () => void }) {
 function callbackOf(id: string, s: InstanceSettings): string | null {
   if (id === "google" || id === "microsoft" || id === "dropbox") return s.oauth_callback;
   if (id === "oidc") return s.oidc_callback;
-  return id === "whatsapp" ? s.whatsapp_webhook : null;
+  return s.chat_webhooks[id] ?? null;
 }
 
 /** What to do at the service before filling the form in. */
@@ -241,7 +241,9 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
             <code className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere]">{callback}</code>
             <Copy value={callback} />
           </div>
-          {id !== "whatsapp" && <p className="m-0 text-xs text-muted">{t("services.callbackInfo")}</p>}
+          {!(settings && id in settings.chat_webhooks) && (
+            <p className="m-0 text-xs text-muted">{t("services.callbackInfo")}</p>
+          )}
         </div>
       )}
       <div className="flex flex-wrap gap-2">

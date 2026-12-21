@@ -1,8 +1,9 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! One local stand-in for every chat app's API, for the tests of any crate (feature `testing`).
 //! It records each call, `(the last part of its path, its body)`, and answers like the real
-//! services: the Telegram Bot API, the WhatsApp Cloud API, and Zulip's API under `/zulip` (its
-//! calls are recorded as `zulip:<last part>`, their forms as JSON objects).
+//! services: the Telegram Bot API, the WhatsApp Cloud API, Zulip's API under `/zulip` and Twilio's
+//! under `/twilio` (their calls are recorded as `zulip:<last part>` and `twilio:<last part>`, their
+//! forms as JSON objects).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -40,10 +41,11 @@ pub struct FakeChats {
 async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
     let path = uri.path().to_owned();
     let zulip = path.starts_with("/zulip/");
+    let twilio = path.starts_with("/twilio/");
     // A picture is not JSON: what is kept is its text, where its fields can be read.
     let body: Value = match serde_json::from_slice(&body) {
         Ok(v) => v,
-        Err(_) if zulip && !body.is_empty() && !body.starts_with(b"--") => {
+        Err(_) if (zulip || twilio) && !body.is_empty() && !body.starts_with(b"--") => {
             let form: serde_json::Map<String, Value> = url::form_urlencoded::parse(&body)
                 .map(|(k, v)| (k.into_owned(), Value::String(v.into_owned())))
                 .collect();
@@ -54,6 +56,9 @@ async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
     let mut last = path.rsplit('/').next().unwrap_or_default().to_owned();
     if zulip {
         last = format!("zulip:{last}");
+    }
+    if twilio {
+        last = format!("twilio:{last}");
     }
     let n = {
         let mut c = s.calls.lock().unwrap();
@@ -70,6 +75,10 @@ async fn answer(State(s): State<Shared>, uri: Uri, body: Bytes) -> Json<Value> {
             "zulip:user_uploads" => json!({ "result": "success", "url": "/user_uploads/1/chart.png" }),
             _ => json!({ "result": "success" }),
         });
+    }
+    // Twilio.
+    if twilio {
+        return Json(json!({ "sid": format!("SM{n:032}"), "status": "queued" }));
     }
     // WhatsApp Cloud API.
     match last.as_str() {

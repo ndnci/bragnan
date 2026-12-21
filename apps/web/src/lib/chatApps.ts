@@ -1,10 +1,16 @@
 import {
   IconBrandDiscord,
+  IconBrandGoogle,
+  IconBrandLine,
   IconBrandMatrix,
+  IconBrandMessenger,
   IconBrandSlack,
+  IconBrandTeams,
   IconBrandTelegram,
+  IconBrandViber,
   IconBrandWhatsapp,
   IconBrandZulip,
+  IconDeviceMobileMessage,
   IconMessageCircle,
   IconMessages,
   IconRocket,
@@ -23,6 +29,12 @@ export const CHAT_ICONS: Partial<Record<string, Icon>> = {
   rocket_chat: IconRocket,
   zulip: IconBrandZulip,
   matrix: IconBrandMatrix,
+  teams: IconBrandTeams,
+  google_chat: IconBrandGoogle,
+  messenger: IconBrandMessenger,
+  line: IconBrandLine,
+  viber: IconBrandViber,
+  sms: IconDeviceMobileMessage,
 };
 
 export const OTHER_CHAT_ICON: Icon = IconMessageCircle;

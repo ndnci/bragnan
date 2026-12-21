@@ -44,6 +44,9 @@ pub struct About {
     /// Messages can carry buttons. Otherwise their answers are numbered in the text and the person
     /// replies with a number ([`crate::ask`]).
     pub buttons: bool,
+    /// The administrator gives the service this instance's webhook address
+    /// ([`crate::webhook_path`]); Administration shows it.
+    pub callback: bool,
     /// The client of this app when the configuration has one.
     pub build: Build,
 }
@@ -61,6 +64,12 @@ impl Channel {
     pub const ROCKET_CHAT: Channel = Channel(&crate::rocket_chat::ABOUT);
     pub const ZULIP: Channel = Channel(&crate::zulip::ABOUT);
     pub const MATRIX: Channel = Channel(&crate::matrix::ABOUT);
+    pub const TEAMS: Channel = Channel(&crate::teams::ABOUT);
+    pub const GOOGLE_CHAT: Channel = Channel(&crate::google_chat::ABOUT);
+    pub const MESSENGER: Channel = Channel(&crate::messenger::ABOUT);
+    pub const LINE: Channel = Channel(&crate::line::ABOUT);
+    pub const VIBER: Channel = Channel(&crate::viber::ABOUT);
+    pub const SMS: Channel = Channel(&crate::sms::ABOUT);
 
     pub fn as_str(self) -> &'static str {
         self.0.id
@@ -115,6 +124,12 @@ pub const ALL: &[Channel] = &[
     Channel::ROCKET_CHAT,
     Channel::ZULIP,
     Channel::MATRIX,
+    Channel::TEAMS,
+    Channel::GOOGLE_CHAT,
+    Channel::MESSENGER,
+    Channel::LINE,
+    Channel::VIBER,
+    Channel::SMS,
 ];
 
 /// A call a chat app made to this instance's webhook, as it arrived.
@@ -150,6 +165,12 @@ pub enum HookReply {
     Updates(Vec<Inbound>),
     /// Answer this text (a subscription challenge).
     Echo(String),
+    /// Handle these, then answer `200 OK` with this body, which the service expects.
+    Answer {
+        updates: Vec<Inbound>,
+        content_type: &'static str,
+        body: &'static str,
+    },
 }
 
 fn unsupported() -> Error {
@@ -165,7 +186,15 @@ pub trait ChatChannel: Send + Sync + 'static {
 
     /// Checks a webhook call (its secret or signature) and reads what it carries. A chat app that
     /// does not receive webhooks answers "not found".
-    fn webhook(&self, hook: &Hook<'_>) -> Result<HookReply, Error>;
+    fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
+        Err(Error::not_found())
+    }
+
+    /// [`ChatChannel::webhook`] for an app whose check needs the network (the signing keys of
+    /// Microsoft or Google). The API calls this one.
+    fn receive<'a>(&'a self, hook: &'a Hook<'a>) -> Fut<'a, Result<HookReply, Error>> {
+        Box::pin(async move { self.webhook(hook) })
+    }
 
     /// Asks the service whether the configuration works (the token, the number).
     fn check(&self) -> Fut<'_, Result<(), Error>>;
@@ -268,6 +297,6 @@ mod tests {
             assert_eq!(Channel::parse(a.id), Some(*c));
             assert_eq!(Channel::of_setting(a.setting), Some(*c));
         }
-        assert_eq!(Channel::parse("sms"), None);
+        assert_eq!(Channel::parse("fax"), None);
     }
 }

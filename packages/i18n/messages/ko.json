@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "예: https://matrix.example.org. 자체 네트워크에 있을 수 있습니다.",
         "access_token": "액세스 토큰"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "사용자들이 Teams 채팅에서 메시지를 보내는 조직의 봇입니다. 다른 조직의 메시지는 거부됩니다.",
+        "open": "Teams 개발자 포털",
+        "steps": [
+          "Teams 개발자 포털에서 도구, 봇 관리로 이동하여 봇을 만듭니다. 앱 ID를 여기에 복사하고, 클라이언트 비밀을 추가하여 여기에도 복사합니다.",
+          "조직의 테넌트 ID를 여기에 복사하세요. Microsoft Entra 관리 센터의 개요에서 확인할 수 있습니다.",
+          "봇에 아래의 메시징 엔드포인트를 제공합니다. 그런 다음 개발자 포털에서 이 봇을 사용하여 개인 채팅용 앱을 만들고 조직에 게시합니다."
+        ],
+        "callback": "Microsoft에 제공할 메시징 엔드포인트",
+        "app_id": "앱 ID",
+        "app_idHint": "클라이언트 ID라고도 하며, 5개 그룹으로 구성된 32자의 문자와 숫자입니다.",
+        "app_password": "클라이언트 비밀",
+        "tenant_id": "테넌트 ID",
+        "tenant_idHint": "조직의 Microsoft Entra 테넌트입니다. 이 조직의 사람만 봇에 메시지를 보낼 수 있습니다."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Google Workspace 사용자가 직접 메시지로 대화하는 채팅 앱입니다.",
+        "open": "Google Cloud 콘솔",
+        "steps": [
+          "Google Cloud 콘솔에서 프로젝트를 만들고, Google Chat API를 활성화한 후 서비스 계정을 만듭니다. JSON 키를 생성하여 전체 파일을 여기에 붙여넣습니다.",
+          "Chat API의 구성에서 HTTP 엔드포인트 URL을 선택하고 아래 주소를 입력합니다. 인증 대상에서 HTTP 엔드포인트 URL을 선택합니다.",
+          "앱을 사용할 사람들이 이용할 수 있도록 설정합니다. 사용자는 Google Chat에서 새 채팅, 앱 찾기를 통해 앱을 찾을 수 있습니다."
+        ],
+        "callback": "Google에 제공할 HTTP 엔드포인트 URL",
+        "service_account": "서비스 계정 키",
+        "service_accountHint": "키 생성 시 Google이 제공하는 JSON 파일을 그대로 붙여넣습니다."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "사용자가 Meta 앱을 통해 Messenger에서 메시지를 보내는 Facebook 페이지입니다. 마지막 메시지로부터 24시간 이내에만 응답할 수 있으며, Meta가 앱을 검토하기 전까지는 앱 또는 페이지에 역할이 있는 사람만 메시지를 보낼 수 있습니다.",
+        "open": "Meta for Developers",
+        "steps": [
+          "Meta for Developers에서 Messenger 사용 사례의 앱을 만들고 페이지를 연결합니다. 페이지 액세스 토큰을 생성하여 페이지 ID와 함께 여기에 복사합니다.",
+          "앱의 기본 설정에서 앱 시크릿을 여기에 복사하고, 확인 단어를 선택합니다.",
+          "이 내용을 입력하고 저장한 후, 동일한 확인 단어와 함께 아래의 콜백 주소를 Meta에 제공하고, 페이지를 메시지 및 messaging_postbacks에 구독합니다."
+        ],
+        "callback": "Meta에 제공할 콜백 URL",
+        "page_id": "페이지 ID",
+        "page_idHint": "페이지의 번호입니다. 페이지의 소개 섹션 또는 앱의 Messenger 설정에서 확인할 수 있습니다.",
+        "page_token": "페이지 액세스 토큰",
+        "app_secret": "앱 시크릿",
+        "app_secretHint": "앱의 기본 설정에서 확인할 수 있습니다. 메시지가 Meta에서 왔음을 증명합니다.",
+        "verify_token": "확인 단어",
+        "verify_tokenHint": "선택한 단어입니다. Meta에서 동일한 단어를 입력합니다."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "사용자가 친구로 추가하여 메시지를 보내는 LINE 공식 계정입니다. 전송된 모든 메시지는 계정의 월별 할당량에 포함됩니다.",
+        "open": "LINE Developers",
+        "steps": [
+          "LINE Developers Console에서 공식 계정의 Messaging API 채널을 만듭니다.",
+          "기본 설정에서 채널 시크릿을 여기에 복사합니다. Messaging API에서 채널 액세스 토큰(장기)을 발급하여 여기에 복사합니다.",
+          "LINE에 아래의 웹훅 URL을 제공하고, 웹훅 사용을 켜고, 공식 계정의 자동 응답 메시지를 끕니다."
+        ],
+        "callback": "LINE에 제공할 웹훅 URL",
+        "channel_token": "채널 액세스 토큰",
+        "channel_secret": "채널 시크릿",
+        "channel_secretHint": "메시지가 LINE에서 왔음을 증명합니다."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "사용자가 메시지를 보내는 Viber 봇입니다. Viber는 상업적 계약 하에서만 새 봇을 만듭니다.",
+        "open": "Viber 파트너",
+        "steps": [
+          "Viber에 봇을 요청하세요: 2024년부터 새 봇은 Rakuten Viber 또는 그 파트너와의 상업적 계약 하에 만들어집니다.",
+          "봇의 정보 페이지에서 봇 토큰을 여기에 복사합니다. Bragnan은 시작할 때 Viber에 웹훅 주소를 직접 제공합니다."
+        ],
+        "token": "봇 토큰",
+        "tokenHint": "메시지가 Viber에서 왔음을 증명합니다."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Twilio에 있는 내 전화번호로 문자 메시지를 보냅니다. 선택할 답변에는 번호가 매겨지며, 차트는 텍스트로 전송됩니다.",
+        "open": "Twilio 콘솔",
+        "steps": [
+          "Twilio에서 문자 메시지를 보내고 받을 수 있는 전화번호를 구입하세요. 미국 번호의 경우, 먼저 Twilio가 요청하는 대로 등록하지 않으면 메시지가 전송되지 않습니다.",
+          "콘솔 홈 페이지에서 계정 SID와 인증 토큰을 번호와 함께 여기에 복사하세요.",
+          "번호 설정의 Messaging 아래에서, HTTP POST로 메시지 수신 시 사용할 아래의 웹후크 주소를 입력하세요."
+        ],
+        "callback": "Twilio에 제공할 웹후크 주소",
+        "account_sid": "계정 SID",
+        "account_sidHint": "AC 뒤에 32개의 문자와 숫자가 옵니다.",
+        "auth_token": "인증 토큰",
+        "auth_tokenHint": "메시지가 Twilio에서 왔음을 증명합니다.",
+        "from": "번호",
+        "fromHint": "국가 코드 포함, 예: +15550001111, 또는 Messaging Service (MG…). 사용자는 'unlink' 단어로 연결을 해제합니다. Twilio는 STOP에 자체 응답합니다."
+      },
       "mobile_push": {
         "name": "휴대폰 알림",
         "about": "Bragnan 모바일 앱용으로, Expo를 통해 Apple과 Google에 전달됩니다. 무언가가 기다리고 있다고 알리지만, 내용은 알리지 않습니다.",

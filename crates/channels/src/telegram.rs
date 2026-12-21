@@ -27,6 +27,7 @@ pub static ABOUT: About = About {
     window_hours: None,
     batches: false,
     buttons: true,
+    callback: false,
     build,
 };
 

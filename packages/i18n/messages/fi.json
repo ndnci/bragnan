@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "Esimerkiksi https://matrix.example.org. Se voi olla omassa verkossasi.",
         "access_token": "Käyttötunnus"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "Organisaatiosi botti, jolle ihmiset kirjoittavat Teams-chatissa. Muiden organisaatioiden viestit hylätään.",
+        "open": "Teams-kehittäjäportaali",
+        "steps": [
+          "Teams-kehittäjäportaalissa, Työkalut, Bottien hallinta, luo botti. Kopioi sen sovellustunnus tähän, lisää sitten asiakassalaisuus ja kopioi se myös tähän.",
+          "Kopioi organisaatiosi vuokraajatunnus tähän: se on Microsoft Entra -hallintakeskuksessa, Yleiskatsaus-sivulla.",
+          "Anna botille alla oleva viestintäpäätepiste. Luo sitten kehittäjäportaalissa sovellus tällä botilla henkilökohtaisia keskusteluja varten ja julkaise se organisaatiollesi."
+        ],
+        "callback": "Viestintäpäätepiste, joka annetaan Microsoftille",
+        "app_id": "Sovellustunnus",
+        "app_idHint": "Tunnetaan myös asiakastunnuksena: 32 kirjainta ja numeroa viidessä ryhmässä.",
+        "app_password": "Asiakassalaisuus",
+        "tenant_id": "Vuokraajatunnus",
+        "tenant_idHint": "Organisaatiosi Microsoft Entra -vuokraaja. Vain tämän organisaation henkilöt voivat kirjoittaa botille."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Chat-sovellus, jolle Google Workspace -organisaatiosi henkilöt kirjoittavat suorissa viesteissä.",
+        "open": "Google Cloud -konsoli",
+        "steps": [
+          "Luo Google Cloud -konsolissa projekti, ota Google Chat API käyttöön ja luo palvelutili. Tee sille JSON-avain ja liitä koko tiedosto tähän.",
+          "Valitse Chat API:n määrityksissä HTTP-päätepisteen URL-osoite ja anna alla oleva osoite. Valitse Todennusyleisö-kohdassa HTTP-päätepisteen URL-osoite.",
+          "Tee sovellus saataville sitä käyttäville henkilöille. He löytävät sen Google Chatista kohdasta Uusi keskustelu ja sitten Etsi sovelluksia."
+        ],
+        "callback": "HTTP-päätepisteen URL-osoite, joka annetaan Googlelle",
+        "service_account": "Palvelutilin avain",
+        "service_accountHint": "JSON-tiedosto, jonka Google antaa avaimen luonnin yhteydessä, liitettynä sellaisenaan."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Facebook-sivu, jolle ihmiset lähettävät viestejä Messengerissä Meta-sovelluksen kautta. Se voi vastata vain 24 tunnin kuluessa henkilön viimeisestä viestistä, ja kunnes Meta on tarkistanut sovelluksen, vain sovelluksen tai sivun roolissa olevat henkilöt voivat kirjoittaa sille.",
+        "open": "Meta for Developers",
+        "steps": [
+          "Luo Meta for Developersissa sovellus Messenger-käyttötapauksella ja yhdistä sivusi. Luo sivun käyttöoikeustunnus ja kopioi se tähän sivun tunnuksen kanssa.",
+          "Kopioi sovelluksen salaisuus tähän sovelluksen perusasetuksista ja valitse vahvistussana.",
+          "Täytä tämä ja tallenna, anna sitten Metalle alla oleva takaisinkutsuosoite samalla vahvistussanalla ja tilaa sivu viesteille ja messaging_postbackeille."
+        ],
+        "callback": "Takaisinkutsu-URL, joka annetaan Metalle",
+        "page_id": "Sivun tunnus",
+        "page_idHint": "Sivun numero, sen Tietoja-osiossa tai sovelluksen Messenger-asetuksissa.",
+        "page_token": "Sivun käyttöoikeustunnus",
+        "app_secret": "Sovelluksen salaisuus",
+        "app_secretHint": "Sovelluksen perusasetuksissa. Se todistaa, että viestit tulevat Metalta.",
+        "verify_token": "Vahvistussana",
+        "verify_tokenHint": "Mikä tahansa valitsemasi sana. Kirjoita sama sana Metalla."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "LINE-tili, jonka ihmiset lisäävät ystäväkseen ja kirjoittavat sille. Jokainen heille lähetetty viesti vähentää tilin kuukausittaista viestikiintiötä.",
+        "open": "LINE Developers",
+        "steps": [
+          "Luo LINE Developers -konsolissa viestintä-API-kanava viralliselle tilillesi.",
+          "Kopioi perusasetuksista kanavan salaisuus tähän. Viestintä-API:ssa myönnä kanavan käyttöoikeustunnus (pitkäikäinen) ja kopioi se tähän.",
+          "Anna LINE:lle alla oleva webhook-URL, ota Käytä webhookia käyttöön ja poista virallisen tilin automaattiset vastausviestit käytöstä."
+        ],
+        "callback": "Webhook-URL, jonka annat LINE:lle",
+        "channel_token": "Kanavan käyttöoikeustunnus",
+        "channel_secret": "Kanavan salaisuus",
+        "channel_secretHint": "Se todistaa, että viestit tulevat LINE:lta."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "Viber-botti, jolle ihmiset kirjoittavat. Viber luo uusia botteja vain kaupallisen sopimuksen perusteella.",
+        "open": "Viber-kumppanit",
+        "steps": [
+          "Pyydä Viberiltä bottia: vuodesta 2024 lähtien uudet botit tehdään kaupallisella sopimuksella Rakuten Viberin tai sen kumppanin kanssa.",
+          "Kopioi botin tunnus tähän sen tietosivulta. Bragnan antaa Viberille webhook-osoitteen itse, kun se käynnistyy."
+        ],
+        "token": "Bottunnus",
+        "tokenHint": "Se myös todistaa, että viestit tulevat Viberistä."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Tekstiviestejä Twilion puhelinnumeroosi. Vastausvaihtoehdot on numeroitu, ja kaaviot lähetetään tekstinä.",
+        "open": "Twilio-konsoli",
+        "steps": [
+          "Osta Twiliosta puhelinnumero, joka voi lähettää ja vastaanottaa tekstiviestejä. Yhdysvaltojen numeroille rekisteröi ne ensin Twilion pyytämällä tavalla, muuten viestejä ei toimiteta.",
+          "Kopioi tilisi SID ja todennustunnus tähän konsolin etusivulta numeron kanssa.",
+          "Aseta numeron asetuksissa Viestit-osiossa alla oleva webhook-osoite kohtaan A message comes in, HTTP POST -menetelmällä."
+        ],
+        "callback": "Webhook-osoite, jonka annat Twilolle",
+        "account_sid": "Tilin SID",
+        "account_sidHint": "AC, jota seuraa 32 kirjainta ja numeroa.",
+        "auth_token": "Todennustunnus",
+        "auth_tokenHint": "Se myös todistaa, että viestit tulevat Twiliosta.",
+        "from": "Numero",
+        "fromHint": "Maakoodilla, esimerkiksi +15550001111, tai viestipalvelulla (MG…). Ihmiset poistavat linkityksen sanalla unlink: Twilio vastaa itse STOP."
+      },
       "mobile_push": {
         "name": "Ilmoitukset puhelimissa",
         "about": "Bragnan-mobiilisovellukselle Expo:n kautta, joka toimittaa ne Applelle ja Googlelle. Ne kertovat, että jotain odottaa, eivät koskaan mitä.",

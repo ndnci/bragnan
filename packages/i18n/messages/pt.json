@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "Por exemplo https://matrix.example.org. Pode estar na sua própria rede.",
         "access_token": "Token de acesso"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "Um bot da sua organização com o qual as pessoas conversam no chat do Teams. Mensagens de outras organizações são recusadas.",
+        "open": "Portal do Desenvolvedor do Teams",
+        "steps": [
+          "No Portal do Desenvolvedor do Teams, em Ferramentas, Gestão de bots, crie um bot. Copie o ID da aplicação aqui, adicione um segredo do cliente e copie-o também aqui.",
+          "Copie o ID do locatário da sua organização aqui: ele está no centro de administração do Microsoft Entra, em Visão geral.",
+          "Forneça ao bot o endpoint de mensagens abaixo. Em seguida, crie uma aplicação no Portal do Desenvolvedor com este bot, para conversas pessoais, e publique-a na sua organização."
+        ],
+        "callback": "Endpoint de mensagens para fornecer à Microsoft",
+        "app_id": "ID da aplicação",
+        "app_idHint": "Também chamado de ID do cliente: 32 letras e dígitos em cinco grupos.",
+        "app_password": "Segredo do cliente",
+        "tenant_id": "ID do locatário",
+        "tenant_idHint": "Locatário do Microsoft Entra da sua organização. Apenas pessoas desta organização podem escrever para o bot."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Uma aplicação de Chat com a qual as pessoas do seu Google Workspace conversam em mensagens diretas.",
+        "open": "Console do Google Cloud",
+        "steps": [
+          "No Console do Google Cloud, crie um projeto, ative a API do Google Chat e crie uma conta de serviço. Crie uma chave JSON para ela e cole o ficheiro inteiro aqui.",
+          "Na Configuração da API do Chat, escolha URL do endpoint HTTP e forneça o endereço abaixo. Em Público de autenticação, escolha URL do endpoint HTTP.",
+          "Disponibilize a aplicação para as pessoas que a usarão. Elas a encontram no Google Chat com Novo chat e depois Pesquisar aplicações."
+        ],
+        "callback": "URL do endpoint HTTP para fornecer ao Google",
+        "service_account": "Chave da conta de serviço",
+        "service_accountHint": "O ficheiro JSON que o Google fornece quando a chave é criada, colado como está."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Uma Página do Facebook com a qual as pessoas conversam no Messenger, por meio de uma aplicação Meta. Ela só pode responder dentro de 24 horas após a última mensagem da pessoa e, até que o Meta revise a aplicação, apenas pessoas com uma função na aplicação ou na Página podem escrever para ela.",
+        "open": "Meta for Developers",
+        "steps": [
+          "No Meta for Developers, crie uma aplicação com o caso de uso do Messenger e conecte a sua Página. Gere um token de acesso da Página e copie-o aqui, com o ID da Página.",
+          "Copie o segredo da aplicação aqui, nas configurações básicas da aplicação, e escolha uma palavra de verificação.",
+          "Preencha isso e salve, depois forneça ao Meta o endereço de callback abaixo com a mesma palavra de verificação e inscreva a Página para mensagens e messaging_postbacks."
+        ],
+        "callback": "URL de callback para fornecer ao Meta",
+        "page_id": "ID da Página",
+        "page_idHint": "O número da Página, na secção Sobre ou nas configurações do Messenger da aplicação.",
+        "page_token": "Token de acesso da Página",
+        "app_secret": "Segredo da aplicação",
+        "app_secretHint": "Nas configurações básicas da aplicação. Ele prova que as mensagens vêm do Meta.",
+        "verify_token": "Palavra de verificação",
+        "verify_tokenHint": "Qualquer palavra que escolher. Digite a mesma no Meta."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "Uma Conta Oficial do LINE que as pessoas adicionam como amiga e com a qual conversam. Cada mensagem enviada a elas conta contra a cota mensal da conta.",
+        "open": "LINE Developers",
+        "steps": [
+          "No Console do LINE Developers, crie um canal de API de Mensagens para a sua Conta Oficial.",
+          "Em Configurações básicas, copie o segredo do canal aqui. Em API de Mensagens, emita um token de acesso do canal (de longa duração) e copie-o aqui.",
+          "Forneça ao LINE o URL do webhook abaixo, ative Usar webhook e desative as mensagens de resposta automática da Conta Oficial."
+        ],
+        "callback": "URL do webhook para fornecer ao LINE",
+        "channel_token": "Token de acesso do canal",
+        "channel_secret": "Segredo do canal",
+        "channel_secretHint": "Prova que as mensagens vêm do LINE."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "Um bot do Viber com o qual as pessoas conversam. O Viber cria novos bots apenas sob um acordo comercial.",
+        "open": "Parceiros Viber",
+        "steps": [
+          "Peça um bot ao Viber: desde 2024, novos bots são criados sob um acordo comercial com a Rakuten Viber ou um de seus parceiros.",
+          "Copie o token do bot aqui, na página de informações dele. O Bragnan fornece o endereço do webhook ao Viber automaticamente quando é iniciado."
+        ],
+        "token": "Token do bot",
+        "tokenHint": "Também prova que as mensagens vêm do Viber."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Mensagens de texto para um número de telefone seu no Twilio. As respostas para escolher são numeradas e os gráficos são enviados como texto.",
+        "open": "Console do Twilio",
+        "steps": [
+          "No Twilio, compre um número de telefone que possa enviar e receber mensagens de texto. Para números nos Estados Unidos, registe-os conforme o Twilio solicita primeiro, ou as mensagens não serão entregues.",
+          "Copie o seu Account SID e auth token aqui, da página inicial do Console, com o número.",
+          "Nas configurações do número, em Mensagens, forneça o endereço de webhook abaixo para Quando chegar uma mensagem, com HTTP POST."
+        ],
+        "callback": "Endereço de webhook para fornecer ao Twilio",
+        "account_sid": "Account SID",
+        "account_sidHint": "AC seguido por 32 letras e dígitos.",
+        "auth_token": "Token de autenticação",
+        "auth_tokenHint": "Também prova que as mensagens vêm do Twilio.",
+        "from": "Número",
+        "fromHint": "Com o seu código de país, por exemplo +15550001111, ou um Serviço de Mensagens (MG…). As pessoas desvinculam com a palavra unlink: o Twilio responde STOP automaticamente."
+      },
       "mobile_push": {
         "name": "Notificações em telemóveis",
         "about": "Para a aplicação móvel Bragnan, através do Expo, que as entrega à Apple e ao Google. Eles dizem que algo está a esperar, nunca o quê.",

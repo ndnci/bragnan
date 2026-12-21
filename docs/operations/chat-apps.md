@@ -1,31 +1,36 @@
 # Chat apps
 
 People can talk to their assistant from Telegram, WhatsApp, Discord, Slack, Mattermost,
-Rocket.Chat, Zulip or Matrix, answer its approval requests there
-and get notifications there. Each person links their own chat in My Bragnan → Chats with a
-one-time code. Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each
-receives messages one of three ways: it calls this instance at
-`BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook` (WhatsApp, Telegram with a webhook secret), the
-worker asks it for new messages (Telegram otherwise, Zulip, Matrix), or the worker keeps a
-connection open to it (Discord, Slack, Mattermost, Rocket.Chat; ADR-0102). Only the first needs this
-instance to be reachable from the internet.
+Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber or text messages
+(SMS, through Twilio), answer its approval requests there and get notifications there. Each person
+links their own chat in My Bragnan → Chats with a one-time code. Design: ADR-0022; every chat app is
+a module of one registry (ADR-0101), and each receives messages one of three ways: it calls this
+instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook` (WhatsApp, Microsoft Teams, Google
+Chat, Messenger, LINE, Viber, SMS, and Telegram with a webhook secret; ADR-0103), the worker asks it
+for new messages (Telegram otherwise, Zulip, Matrix), or the worker keeps a connection open to it
+(Discord, Slack, Mattermost, Rocket.Chat; ADR-0102). Only the first needs this instance to be
+reachable from the internet, over HTTPS. Every call to the webhook is checked: a secret, a signature
+of its body, or a token signed by the service (Microsoft, Google).
 
 Where an app has no buttons, or only buttons that would call this instance without signing their
-calls (Mattermost, Rocket.Chat, Zulip, Matrix), the answers of a question are numbered under it and
-the person replies with the number. Only the last question of a chat can be answered so, within a
-day.
+calls (Mattermost, Rocket.Chat, Zulip, Matrix, SMS), the answers of a question are numbered under it
+and the person replies with the number. Only the last question of a chat can be answered so, within
+a day.
 
 What the assistant writes there by itself (a chat is not linked, it is linked now, the approval
 buttons, done, stopped) is in the person's language once the chat is linked; before that, in the
-language the chat app gives (Telegram does, WhatsApp does not), otherwise in English.
+language the chat app gives (Telegram, Teams, Google Chat and Viber do; WhatsApp, Messenger, LINE
+and text messages do not), otherwise in English.
 
 A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
 documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
-confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix are not yet.
+confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip, Matrix, Microsoft Teams, Google Chat,
+Messenger, LINE, Viber and SMS are not yet.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
-below: what is entered is checked with the service, sealed, and used at once. The same settings can
-be variables in the environment of **both the API and the worker**, which win over the app
+below: what is entered is checked with the service, sealed, and used at once. For the apps that call
+this instance, the card shows the webhook address to give the service. The same settings can be
+variables in the environment of **both the API and the worker**, which win over the app
 ([Settings](settings.md)); restart both after a change there, and prefer the `_FILE` form for secrets
 (a file mounted under `secrets/`).
 
@@ -162,6 +167,110 @@ The assistant has no encryption keys: in an encrypted room it answers that it ca
 homeserver that encrypts every new room (`encryption_enabled_by_default_for_room_type` in Synapse)
 cannot be used. Rooms of more than two people are ignored. Matrix has no buttons: questions are
 numbered, and the question is edited to show what was chosen.
+
+## Microsoft Teams
+
+1. In the [Teams Developer Portal](https://dev.teams.microsoft.com/tools), **Tools → Bot
+   management**, create a bot (no Azure subscription is needed). Copy its **app ID** and add a
+   **client secret**. The bot must belong to your organization's Microsoft Entra tenant: copy the
+   **tenant ID** too (Microsoft Entra admin center → Overview).
+2. Enter them under Microsoft Teams, or set `BRAGNAN_TEAMS_APP_ID`, `BRAGNAN_TEAMS_APP_PASSWORD_FILE`
+   and `BRAGNAN_TEAMS_TENANT_ID`.
+3. Give the bot the messaging endpoint `BRAGNAN_PUBLIC_URL/api/v1/channels/teams/webhook`.
+4. In the Developer Portal, create an app with this bot for the **personal** scope, and publish it to
+   your organization (Teams admin center → Manage apps). People add it, then write to it.
+
+Every call carries a token signed by the Bot Framework: its keys are read from Microsoft's OpenID
+configuration and must be endorsed for Teams; the token must be issued for the bot's app ID, and the
+service address it names must be the call's. Only personal chats of your own tenant are read: a
+message from another organization is refused even if the app was shared there. Answers go to the
+service address of the conversation's last message, which must be Microsoft's (`*.trafficmanager.net`,
+`*.botframework.com`, `*.teams.microsoft.com`…). Questions are an Adaptive Card whose buttons come
+back as a message; the card is replaced once one is pressed. Charts are sent as pictures of up to
+1 MB. Teams' socket mode, which needs no public address, is still a preview: it is not used.
+
+## Google Chat
+
+Google Chat apps are for Google Workspace accounts (Business, Enterprise, Education).
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project, enable the
+   **Google Chat API** and create a **service account**. Make a JSON key for it.
+2. Enter the whole key under Google Chat, or set `BRAGNAN_GOOGLE_CHAT_SERVICE_ACCOUNT_FILE`.
+3. In the Chat API's **Configuration**: name and avatar, **HTTP endpoint URL**
+   `BRAGNAN_PUBLIC_URL/api/v1/channels/google_chat/webhook`, and under **Authentication audience**,
+   **HTTP endpoint URL**. Make the app visible to the people who will use it.
+
+Every call carries an ID token that Google signed for `chat@system.gserviceaccount.com`, with this
+webhook's address as its audience; anything else is refused. Answers use the Chat API as the service
+account, with the `chat.bot` scope, which needs no approval by a Workspace administrator. Only
+direct messages are read. Questions are card buttons; the message is changed once one is pressed.
+Google Chat takes pictures only from a public address: charts are sent as text.
+
+## Messenger
+
+1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app with the
+   **Messenger** use case and connect your Facebook Page. Generate a **Page access token**, and copy
+   the **app secret** (App settings → Basic). Choose a **verify token**, any random string.
+2. Enter them with the **Page ID** under Messenger, or set `BRAGNAN_MESSENGER_PAGE_ID`,
+   `BRAGNAN_MESSENGER_PAGE_TOKEN_FILE`, `BRAGNAN_MESSENGER_APP_SECRET_FILE` and
+   `BRAGNAN_MESSENGER_VERIFY_TOKEN_FILE`.
+3. Set the webhook callback URL to `BRAGNAN_PUBLIC_URL/api/v1/channels/messenger/webhook` with your
+   verify token, and subscribe the Page to `messages` and `messaging_postbacks`.
+
+Until Meta has reviewed the app (and verified the business), only people with a role on the app or
+the Page can write to it; App Review is not needed for that. Like WhatsApp, a Page may answer only
+within **24 hours** of the person's last message: answers and approval requests are sent within it,
+notifications outside it are skipped. Questions are quick replies, which disappear once one is
+tapped. Charts are uploaded as pictures, their words in a second message.
+
+## LINE
+
+1. In the [LINE Developers Console](https://developers.line.biz/console/), create a **Messaging API**
+   channel for your LINE Official Account.
+2. Copy the **channel secret** (Basic settings) and issue a long-lived **channel access token**
+   (Messaging API). Enter both under LINE, or set `BRAGNAN_LINE_CHANNEL_SECRET_FILE` and
+   `BRAGNAN_LINE_CHANNEL_TOKEN_FILE`.
+3. Set the webhook URL to `BRAGNAN_PUBLIC_URL/api/v1/channels/line/webhook`, turn on **Use
+   webhook**, and turn off the Official Account's automatic replies.
+
+Every call is signed with the channel secret. Answers are pushed (LINE's free replies must come
+within a minute), and **every pushed message counts against the account's monthly allowance**,
+which depends on its plan and country: notifications of one subject due together go as one message.
+Once the allowance is used up, LINE refuses messages until the next month. Questions are quick
+replies. LINE takes pictures only from a public address: charts are sent as text.
+
+## Viber
+
+Since February 2024, Viber creates new bots only under a commercial agreement with Rakuten Viber or
+one of its partners ([partners.viber.com](https://partners.viber.com/)).
+
+1. Copy the bot's **token** from its information page, and enter it under Viber, or set
+   `BRAGNAN_VIBER_TOKEN_FILE`.
+2. Nothing else: the worker tells Viber the webhook address
+   (`BRAGNAN_PUBLIC_URL/api/v1/channels/viber/webhook`) when it starts, and Viber checks it at once,
+   so the API must be running.
+
+Every call is signed with the token. Questions are a keyboard whose buttons send their answer back.
+Viber takes pictures only from a public address: charts are sent as text. Viber says in which
+language the person's phone is set, and the first answers use it.
+
+## SMS (Twilio)
+
+1. At [Twilio](https://console.twilio.com/), buy a phone number that can send and receive text
+   messages. For numbers of the **United States**, register them first as Twilio asks (A2P 10DLC for
+   local numbers, toll-free verification for toll-free ones), or messages are not delivered.
+2. Enter the **Account SID**, the **auth token** and the number (with its country code, `+…`) under
+   SMS, or set `BRAGNAN_TWILIO_ACCOUNT_SID`, `BRAGNAN_TWILIO_AUTH_TOKEN_FILE` and
+   `BRAGNAN_TWILIO_FROM`. A Messaging Service (`MG…`) can stand for the number.
+3. In the number's settings, under **Messaging**, set *A message comes in* to **Webhook**,
+   `BRAGNAN_PUBLIC_URL/api/v1/channels/sms/webhook`, **HTTP POST**.
+
+Every call is signed by Twilio with the auth token, over the exact address above: if
+`BRAGNAN_PUBLIC_URL` changes, change it at Twilio too. **People unlink with the word `unlink`**:
+Twilio answers STOP, START and HELP itself and stops delivering to someone who sent STOP, so Bragnan
+leaves those messages alone. Text messages have neither buttons nor pictures: questions are
+numbered, charts are sent as text, and an answer is cut at 1,600 characters. Each message is paid
+for: notifications of one subject due together go as one message.
 
 ## Checking
 

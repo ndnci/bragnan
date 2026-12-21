@@ -4,7 +4,7 @@
 //! Secrets are sealed and never returned. What the environment sets is shown, and cannot be
 //! changed. A change applies at once, without a restart.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use axum::{
     Json,
@@ -75,8 +75,9 @@ pub struct InstanceSettings {
     pub oauth_callback: String,
     /// The same, for the single sign-on provider.
     pub oidc_callback: String,
-    /// Where Meta sends WhatsApp messages.
-    pub whatsapp_webhook: String,
+    /// Where each chat app that is given an address calls this instance, by the setting that
+    /// configures it (`whatsapp`, `teams`…).
+    pub chat_webhooks: BTreeMap<String, String>,
     /// The session is not recent: sensitive settings ask for the password.
     pub needs_password: bool,
     pub has_password: bool,
@@ -179,7 +180,12 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<InstanceSettings, E
             .collect(),
         oauth_callback: state.oauth.redirect_uri.clone(),
         oidc_callback: format!("{base}/api/v1/auth/oidc/callback"),
-        whatsapp_webhook: format!("{base}/api/v1/channels/whatsapp/webhook"),
+        chat_webhooks: bragnan_channels::ALL
+            .iter()
+            .map(|c| c.about())
+            .filter(|a| a.callback)
+            .map(|a| (a.setting.to_owned(), bragnan_channels::webhook_url(base, a.id)))
+            .collect(),
         needs_password: !recent,
         has_password,
     })

@@ -8,7 +8,6 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use aws_lc_rs::hmac;
 use bragnan_core::config::{Config, WhatsAppConfig};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_net::reqwest::RequestBuilder;
@@ -16,7 +15,7 @@ use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
 use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
-use crate::{Api, Inbound, Kind, Outgoing, bounded, unavailable};
+use crate::{Api, Inbound, Kind, Outgoing, bounded, short_label, unavailable, with_long_labels};
 
 pub static ABOUT: About = About {
     id: "whatsapp",
@@ -31,6 +30,7 @@ pub static ABOUT: About = About {
     window_hours: Some(24),
     batches: true,
     buttons: true,
+    callback: true,
     build,
 };
 
@@ -66,10 +66,6 @@ impl std::fmt::Debug for WhatsApp {
     }
 }
 
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
 impl WhatsApp {
     pub fn new(cfg: &WhatsAppConfig) -> Result<Self, Error> {
         Ok(Self {
@@ -90,26 +86,12 @@ impl WhatsApp {
         token: Option<&str>,
         challenge: Option<&'a str>,
     ) -> Option<&'a str> {
-        let ok = mode == Some("subscribe")
-            && token.is_some_and(|t| {
-                aws_lc_rs::constant_time::verify_slices_are_equal(t.as_bytes(), self.verify_token.as_bytes())
-                    .is_ok()
-            });
-        if ok { challenge } else { None }
+        crate::meta::verify(&self.verify_token, mode, token, challenge)
     }
 
     /// Checks `X-Hub-Signature-256` (`sha256=<hex HMAC-SHA256 of the raw body>`).
     pub fn signed(&self, body: &[u8], header: Option<&str>) -> bool {
-        let Some(given) = header.and_then(|h| h.strip_prefix("sha256=")) else {
-            return false;
-        };
-        let key = hmac::Key::new(hmac::HMAC_SHA256, self.app_secret.as_bytes());
-        let expected = hex(hmac::sign(&key, body).as_ref());
-        aws_lc_rs::constant_time::verify_slices_are_equal(
-            expected.as_bytes(),
-            given.to_ascii_lowercase().as_bytes(),
-        )
-        .is_ok()
+        crate::meta::signed(&self.app_secret, body, header)
     }
 
     /// The messages in a webhook call addressed to this number (statuses and others are skipped).
@@ -302,22 +284,8 @@ impl ChatChannel for WhatsApp {
     /// Meta checks the subscription with a `GET` and the verify token, then signs every `POST`
     /// with the app secret.
     fn webhook(&self, hook: &Hook<'_>) -> Result<HookReply, Error> {
-        if hook.get {
-            return self
-                .verify(
-                    hook.param("hub.mode"),
-                    hook.param("hub.verify_token"),
-                    hook.param("hub.challenge"),
-                )
-                .filter(|c| c.len() <= 200)
-                .map(|c| HookReply::Echo(c.to_owned()))
-                .ok_or_else(|| Error::new(ErrorKind::Forbidden, "Verification failed."));
-        }
-        if !self.signed(hook.body, hook.header("x-hub-signature-256")) {
-            return Err(Error::new(
-                ErrorKind::Unauthenticated,
-                "Invalid or missing signature.",
-            ));
+        if let Some(reply) = crate::meta::check(hook, &self.verify_token, &self.app_secret)? {
+            return Ok(reply);
         }
         let payload: Value =
             serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
@@ -358,18 +326,11 @@ impl ChatChannel for WhatsApp {
 fn interactive(text: &str, out: &Outgoing) -> Value {
     let listed = out.buttons.len() > MAX_BUTTONS;
     let most = if listed { MAX_ROW_TITLE } else { MAX_TITLE };
-    let short = |label: &str| -> String {
-        if label.chars().count() <= most {
-            return label.to_owned();
-        }
-        label.chars().take(most - 1).chain(['…']).collect()
-    };
-    let mut body = text.to_owned();
-    for b in out.buttons.iter().filter(|b| b.label.chars().count() > most) {
-        body.push_str("\n- ");
-        body.push_str(&b.label);
-    }
-    let body: String = body.chars().take(MAX_BODY).collect();
+    let short = |label: &str| short_label(label, most);
+    let body: String = with_long_labels(text, &out.buttons, most)
+        .chars()
+        .take(MAX_BODY)
+        .collect();
     if listed {
         let rows: Vec<Value> = out
             .buttons
@@ -402,7 +363,10 @@ pub fn with_heading(out: &Outgoing) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use aws_lc_rs::hmac;
     use bragnan_core::redact::Secret;
+
+    use crate::hex;
 
     fn wa() -> WhatsApp {
         WhatsApp::new(&WhatsAppConfig {

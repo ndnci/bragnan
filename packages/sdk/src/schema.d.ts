@@ -11379,6 +11379,13 @@ export interface components {
          */
         InstanceSettingSource: "environment" | "app" | "default";
         InstanceSettings: {
+            /**
+             * @description Where each chat app that is given an address calls this instance, by the setting that
+             *     configures it (`whatsapp`, `teams`…).
+             */
+            chat_webhooks: {
+                [key: string]: string;
+            };
             groups: components["schemas"]["InstanceSettingsGroup"][];
             has_password: boolean;
             /** @description The session is not recent: sensitive settings ask for the password. */
@@ -11387,8 +11394,6 @@ export interface components {
             oauth_callback: string;
             /** @description The same, for the single sign-on provider. */
             oidc_callback: string;
-            /** @description Where Meta sends WhatsApp messages. */
-            whatsapp_webhook: string;
         };
         InstanceSettingsGroup: {
             /** @description These settings belong to the hosting service that runs this instance. */

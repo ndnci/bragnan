@@ -8091,6 +8091,95 @@
         "homeserver_urlHint": "Bijvoorbeeld https://matrix.example.org. Het kan op je eigen netwerk zijn.",
         "access_token": "Access token"
       },
+      "teams": {
+        "name": "Microsoft Teams",
+        "about": "Een bot van jouw organisatie waarmee mensen in een chat in Teams schrijven. Berichten van andere organisaties worden geweigerd.",
+        "open": "Teams Developer Portal",
+        "steps": [
+          "Maak in de Teams Developer Portal, onder Tools, Bot management, een bot aan. Kopieer de app-ID hier, voeg vervolgens een clientgeheim toe en kopieer dat ook hier.",
+          "Kopieer de tenant-ID van jouw organisatie hier: deze staat in het Microsoft Entra-beheercentrum, onder Overzicht.",
+          "Geef de bot het onderstaande berichteneindpunt. Maak vervolgens een app in de Developer Portal met deze bot, voor persoonlijke chats, en publiceer deze naar jouw organisatie."
+        ],
+        "callback": "Berichteneindpunt om aan Microsoft te geven",
+        "app_id": "App-ID",
+        "app_idHint": "Ook wel de client-ID genoemd: 32 letters en cijfers in vijf groepen.",
+        "app_password": "Clientgeheim",
+        "tenant_id": "Tenant-ID",
+        "tenant_idHint": "De Microsoft Entra-tenant van jouw organisatie. Alleen mensen van deze organisatie kunnen naar de bot schrijven."
+      },
+      "google_chat": {
+        "name": "Google Chat",
+        "about": "Een Chat-app waarmee mensen van jouw Google Workspace in directe berichten schrijven.",
+        "open": "Google Cloud-console",
+        "steps": [
+          "Maak in de Google Cloud-console een project aan, schakel de Google Chat API in en maak een serviceaccount aan. Maak er een JSON-sleutel voor en plak het hele bestand hier.",
+          "Kies in de configuratie van de Chat API voor HTTP-eindpunt-URL en geef het onderstaande adres op. Kies onder Authenticatiepubliek voor HTTP-eindpunt-URL.",
+          "Maak de app beschikbaar voor de mensen die deze gaan gebruiken. Zij vinden deze in Google Chat via Nieuw chatgesprek en vervolgens Apps zoeken."
+        ],
+        "callback": "HTTP-eindpunt-URL om aan Google te geven",
+        "service_account": "Serviceaccountsleutel",
+        "service_accountHint": "Het JSON-bestand dat Google geeft wanneer de sleutel wordt aangemaakt, ongewijzigd geplakt."
+      },
+      "messenger": {
+        "name": "Messenger",
+        "about": "Een Facebook-pagina waar mensen via een Meta-app berichten naartoe sturen op Messenger. Het mag alleen antwoorden binnen 24 uur na het laatste bericht van de persoon, en totdat Meta de app heeft beoordeeld, kunnen alleen mensen met een rol in de app of op de pagina ernaartoe schrijven.",
+        "open": "Meta voor ontwikkelaars",
+        "steps": [
+          "Maak in Meta voor ontwikkelaars een app aan met de Messenger-use case en koppel jouw pagina. Genereer een paginatoegangstoken en kopieer dit hier, samen met de pagina-ID.",
+          "Kopieer het app-geheim hier, uit de basisinstellingen van de app, en kies een verificatiewachtwoord.",
+          "Vul dit in en sla het op, geef Meta vervolgens het onderstaande callback-adres met hetzelfde verificatiewachtwoord en abonneer de pagina op berichten en messaging_postbacks."
+        ],
+        "callback": "Callback-URL om aan Meta te geven",
+        "page_id": "Pagina-ID",
+        "page_idHint": "Het nummer van de pagina, in het gedeelte Over of in de Messenger-instellingen van de app.",
+        "page_token": "Pagina-toegangstoken",
+        "app_secret": "App-geheim",
+        "app_secretHint": "In de basisinstellingen van de app. Het bewijst dat berichten van Meta afkomstig zijn.",
+        "verify_token": "Verificatiewachtwoord",
+        "verify_tokenHint": "Elk wachtwoord dat je kiest. Typ hetzelfde bij Meta."
+      },
+      "line": {
+        "name": "LINE",
+        "about": "Een LINE-officieel account dat mensen als vriend toevoegen en waarnaar ze schrijven. Elk verzonden bericht telt mee voor de maandelijkse limiet van het account.",
+        "open": "LINE-ontwikkelaars",
+        "steps": [
+          "Maak in de LINE Developers Console een Messaging API-kanaal aan voor jouw officiële account.",
+          "Kopieer in Basisinstellingen het kanaalgeheim hier. Geef in Messaging API een kanaaltoegangstoken (langdurig) uit en kopieer dit hier.",
+          "Geef LINE de onderstaande webhook-URL, schakel Webhook gebruiken in en schakel de automatische antwoordberichten van het officiële account uit."
+        ],
+        "callback": "Webhook-URL om aan LINE te geven",
+        "channel_token": "Kanaaltoegangstoken",
+        "channel_secret": "Kanaalgeheim",
+        "channel_secretHint": "Het bewijst dat berichten van LINE afkomstig zijn."
+      },
+      "viber": {
+        "name": "Viber",
+        "about": "Een Viber-bot waarnaar mensen schrijven. Viber maakt alleen nieuwe bots aan onder een commerciële overeenkomst.",
+        "open": "Viber-partners",
+        "steps": [
+          "Vraag Viber om een bot: sinds 2024 worden nieuwe bots alleen aangemaakt onder een commerciële overeenkomst met Rakuten Viber of een van haar partners.",
+          "Kopieer het token van de bot hier, van de informatiepagina. Bragnan geeft zelf het webhook-adres aan Viber door wanneer het start."
+        ],
+        "token": "Bot-token",
+        "tokenHint": "Het bewijst ook dat berichten van Viber komen."
+      },
+      "sms": {
+        "name": "SMS",
+        "about": "Tekstberichten naar een telefoonnummer van jou bij Twilio. Antwoorden om uit te kiezen zijn genummerd en grafieken worden als tekst verzonden.",
+        "open": "Twilio Console",
+        "steps": [
+          "Koop bij Twilio een telefoonnummer dat tekstberichten kan verzenden en ontvangen. Voor nummers in de Verenigde Staten moet je ze eerst registreren zoals Twilio vraagt, anders worden berichten niet bezorgd.",
+          "Kopieer hier je Account SID en auth token van de startpagina van de Console, samen met het nummer.",
+          "Geef in de instellingen van het nummer, onder Messaging, het onderstaande webhook-adres op voor 'A message comes in', met HTTP POST."
+        ],
+        "callback": "Webhook-adres om aan Twilio te geven",
+        "account_sid": "Account SID",
+        "account_sidHint": "AC gevolgd door 32 letters en cijfers.",
+        "auth_token": "Auth token",
+        "auth_tokenHint": "Het bewijst ook dat berichten van Twilio komen.",
+        "from": "Nummer",
+        "fromHint": "Met de landcode, bijvoorbeeld +15550001111, of een Messaging Service (MG…). Mensen ontkoppelen met het woord 'unlink': Twilio antwoordt zelf STOP."
+      },
       "mobile_push": {
         "name": "Meldingen op telefoons",
         "about": "Voor de Bragnan mobiele app, via Expo, die ze doorgeeft aan Apple en Google. Ze zeggen dat er iets wacht, nooit wat.",
