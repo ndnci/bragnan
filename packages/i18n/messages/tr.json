@@ -1235,6 +1235,7 @@
       "cycle": "Bu, görevlerin birbirini beklemesine neden olur.",
       "loop": "Bir görev kendi içinde olamaz.",
       "other_workspace": "Başka bir çalışma alanına ait.",
+      "other_server": "Bu, bu sunucunun kullandığı sunucudan farklı bir sunucuda.",
       "unknown": "Bulunamadı veya sizinle paylaşılmadı.",
       "past": "Bu zaman zaten geçti.",
       "too_far": "Bu gelecekte çok uzak.",
@@ -1247,6 +1248,7 @@
       "managed": "Başka bir yerde yönetiliyor.",
       "forbidden": "Bu çalışma alanını kullanamazsınız.",
       "unreadable": "Bu dosya okunamadı.",
+      "unresolvable": "Bu adresin adı hiçbir yere çıkmıyor.",
       "unknown_format": "Bu dosya, Bragnan'ın bildiği bir dışa aktarma biçimi değil.",
       "encrypted_export": "Bu dışa aktarma şifrelenmiş. Parola olmadan (düz bir JSON veya CSV dosyası) yeniden dışa aktarın.",
       "incorrect": "Bu parola yanlış.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "{text} metnini {channel} üzerinde bu sunucunun hesabına gönderin.",
     "thenWrite": "Sohbet birkaç saniye içinde burada bağlı olarak görünür. Ardından {channel} üzerinde asistanınıza yazın.",
     "expires": "Kod bir kez kullanılabilir, {time} tarihine kadar geçerlidir.",
-    "open": "{channel} aç"
+    "open": "{channel} aç",
+    "notifyOnly": "Yalnızca bildirimler",
+    "notifyOnlyIntro": "Bu uygulamalar yalnızca bildirimlerinizi alır: her birinin nereye gönderdiğini söyleyin. Asistanınız orada hiçbir şey okumaz.",
+    "notSet": "Ayarlanmamış",
+    "sendsTo": "{name}, {date} tarihine gönderir",
+    "save": "Kaydet",
+    "change": "Değiştir",
+    "cancel": "İptal",
+    "saved": "Kaydedildi. Denemek için Bildirimler'den bir test gönderin.",
+    "stopSending": "Durdur",
+    "stopConfirm": "{channel} kanalına bildirim gönderme durdurulsun mu? Verdiğiniz bilgiler silinecek.",
+    "stopped": "Bildirimler artık {channel} kanalına gitmiyor.",
+    "secretTitle": "İmzalama sırrı",
+    "secretHint": "Şimdi kopyalayın: yalnızca bir kez gösterilir. Her çağrının webhook-imza başlığını bununla kontrol edin.",
+    "secretDone": "Tamam",
+    "destinationErrors": {
+      "other_server": "Bu konu, {address} adresinden farklı bir ntfy sunucusunda.",
+      "refused": "{channel} bu anahtarı tanımıyor veya etkin bir cihazı yok.",
+      "not_allowed": "Bu adrese izin verilmiyor: yalnızca genel HTTPS adresleri, bir yönetici özel ağlara izin vermedikçe.",
+      "unresolvable": "Bu adresin adı hiçbir yere çıkmıyor.",
+      "too_long": "Bu çok uzun."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Konu",
+        "hint": "Yalnızca sizin bildiğiniz, bir şifre kadar zor tahmin edilen bir konu adı seçin ve {address} adresindeki ntfy uygulamasında buna abone olun. Ardından adını veya adresini buraya verin.",
+        "placeholder": "zor-tahmin-edilen-konum",
+        "invalid": "Bir konu 1 ila 64 harf, rakam, - ve _ içerebilir."
+      },
+      "gotify": {
+        "label": "Uygulama belirteci",
+        "hint": "{address} adresindeki Gotify'da, Uygulamalar altında bir uygulama oluşturun ve belirtecini buraya verin. Yalnızca Gotify hesabınız mesajlarını görür.",
+        "placeholder": "Uygulamanın belirteci",
+        "invalid": "Bir belirteç boşluk içeremez."
+      },
+      "pushover": {
+        "label": "Kullanıcı anahtarı",
+        "hint": "pushover.net'te oturum açtığınızda gösterilen kullanıcı anahtarınız. Yalnızca belirli cihazları çalmak için, adlarını bir boşluktan sonra virgülle ayırarak ekleyin.",
+        "placeholder": "Kullanıcı anahtarınız, ardından isterseniz cihaz adları",
+        "invalid": "Bir kullanıcı anahtarı 30 harf ve rakamdan oluşur; cihaz adları bir boşluktan sonra virgülle ayrılarak gelir."
+      },
+      "webhook": {
+        "label": "Adres",
+        "hint": "Her bildirim, JSON olarak, Standard Webhooks'un tanımladığı şekilde imzalanmış bir POST ile oraya gider. Bragnan imzalama sırrını oluşturur ve bir kez gösterir.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "https:// ile başlayan, kullanıcı adı veya şifre içermeyen tam bir adres verin."
+      },
+      "other": {
+        "label": "Hedef",
+        "hint": "{channel} bildirimlerinizi nereye gönderir.",
+        "placeholder": "{channel} nasıl veriyorsa",
+        "invalid": "{channel} bu hedefi kabul etmiyor."
+      }
+    }
   },
   "apis": {
     "title": "API'ler",
@@ -8317,6 +8372,52 @@
         "client_secret": "İstemci Gizli Anahtarı",
         "robot_code": "Robot kodu",
         "robot_codeHint": "Robot sayfasında gösterilir. Kendi uygulamanıza ait bir robot için İstemci Kimliği olduğunda boş bırakın."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Yalnızca bildirimler, bir ntfy sunucusu aracılığıyla: ntfy.sh veya kendi sunucunuz. Her kişi ntfy uygulamasında kendine ait bir konuya abone olur ve bunu My Bragnan'da verir; asistanları orada hiçbir şey okumaz.",
+        "steps": [
+          "ntfy sunucusunun adresini verin, https://ntfy.sh veya kendi adresiniz.",
+          "Sunucu yayın yapmak için oturum açmanızı istediğinde, insanların konularına yazma izni olan bir hesabın erişim belirtecini verin. ntfy.sh'de, bir belirteç ayrıca bu sunucunun adresindeki limitleri o hesaba taşır.",
+          "Her kişi daha sonra My Bragnan, Sohbetler'de bir konu seçer."
+        ],
+        "url": "Sunucu adresi",
+        "urlHint": "Örneğin https://ntfy.sh.",
+        "token": "Erişim belirteci",
+        "tokenHint": "İsteğe bağlı. tk_ ile başlar; tüm hesabı verir, bu nedenle Bragnan için bir hesap oluşturun."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Yalnızca bildirimler, kendi Gotify sunucunuz aracılığıyla. Her kişi kendi Gotify hesabında bir uygulama oluşturur ve belirtecini My Bragnan'da verir; yalnızca onlar mesajlarını görür.",
+        "steps": [
+          "Gotify sunucunuzun adresini verin.",
+          "Her kişi daha sonra Gotify'de Uygulamalar altında bir uygulama oluşturur ve belirtecini My Bragnan, Sohbetler'de verir."
+        ],
+        "url": "Sunucu adresi",
+        "urlHint": "Örneğin https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Yalnızca bildirimler, sizin bir Pushover uygulamanızdan. Her kişi kullanıcı anahtarını My Bragnan bölümünde verir ve Pushover bunu kontrol eder. Her mesaj, uygulamaya sahip hesabın aylık kotasından düşülür, bu nedenle bildirimler biriktirilir.",
+        "open": "Bir uygulama oluşturun",
+        "steps": [
+          "pushover.net'te Bragnan için bir uygulama oluşturun.",
+          "API belirtecini buraya verin. Her kişi daha sonra kullanıcı anahtarını My Bragnan, Sohbetler'de verir."
+        ],
+        "token": "API belirteci",
+        "tokenHint": "Uygulamanın sayfasında 30 harf ve rakam."
+      },
+      "webhooks": {
+        "name": "İmzalı web kancaları",
+        "about": "Yalnızca bildirimler, her kişinin verdiği bir adrese: bir ev otomasyon sunucusu, bir betik, bir iş akışı aracı. Her çağrı, Standard Webhooks'un tanımladığı şekilde, Bragnan'ın bir kez gösterdiği bir sır ile imzalanır.",
+        "steps": [
+          "Bunları açın. Her kişi daha sonra adresini My Bragnan, Sohbetler'de verir.",
+          "Yalnızca genel HTTPS adresleri çağrılır. Özel ağlara yalnızca kişiler bu sunucunun ağındaki makinelere (örneğin bir ev otomasyon sunucusu) erişebiliyorsa izin verin."
+        ],
+        "enabled": "İmzalı web kancaları",
+        "enabledHint": "Kişiler bildirimlerini kendi adreslerine gönderebilir.",
+        "private": "Özel ağlar da",
+        "privateHint": "Bu sunucunun kendi ağının adreslerine ve düz HTTP'ye de izin verilir. Bulut meta veri adresleri reddedilmeye devam eder."
       },
       "mobile_push": {
         "name": "Telefonlarda bildirimler",

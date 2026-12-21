@@ -745,3 +745,5 @@ chattype
 chatid
 errmsg
 apirequest
+gotify
+gtfya

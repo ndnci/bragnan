@@ -4213,6 +4213,16 @@ export function useCreateChatCode() {
   );
 }
 
+export type ChatDestination = Schemas["ChatDestination"];
+
+/** Links a one-way app (ntfy, Pushover…) to where the person receives it; a webhook's signing
+ * secret comes back this once. */
+export function useCreateChatDestination() {
+  return useChatsMutation((b: { channel: string; destination: string }) =>
+    unwrap(api.POST("/api/v1/chats/destinations", { body: b })),
+  );
+}
+
 export function useUpdateChatLink() {
   return useChatsMutation((b: { id: string; approvals: boolean }) =>
     unwrap(

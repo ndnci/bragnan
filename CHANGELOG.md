@@ -107,6 +107,11 @@ its Conventional Commits.
   Feishu or Lark, its calls encrypted and signed; WeCom's intelligent robot and DingTalk's robot,
   connected from the server, so that they need no public address. Not confirmed yet with real
   accounts.
+- **Notifications in ntfy, Gotify, Pushover, or at an address of yours**: once an administrator
+  turns them on, each person says in My Bragnan → Chats where their notifications go: an ntfy
+  topic, a Gotify application, a Pushover key, or an address called with a signed webhook (Standard
+  Webhooks), whose secret is shown once. What they give is kept sealed, like a secret. ntfy, Gotify
+  and Pushover are not confirmed yet with real accounts.
 
 ## 0.4.0 — 2026-12-20
 

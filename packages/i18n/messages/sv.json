@@ -1235,6 +1235,7 @@
       "cycle": "Det skulle få uppgifterna att vänta på varandra.",
       "loop": "En uppgift kan inte vara inuti sig själv.",
       "other_workspace": "Den tillhör en annan arbetsyta.",
+      "other_server": "Detta är på en annan server än den som denna server använder.",
       "unknown": "Hittades inte, eller delas inte med dig.",
       "past": "Den här tiden har redan passerat.",
       "too_far": "Detta är för långt fram i tiden.",
@@ -1247,6 +1248,7 @@
       "managed": "Hanteras på annan plats.",
       "forbidden": "Du kan inte använda den här arbetsytan.",
       "unreadable": "Den här filen kunde inte läsas.",
+      "unresolvable": "Namnet på denna adress leder inte någonstans.",
       "unknown_format": "Den här filen är inte ett exportformat som Bragnan känner till.",
       "encrypted_export": "Den här exporten är krypterad. Exportera igen utan lösenord (en vanlig JSON- eller CSV-fil).",
       "incorrect": "Det här lösenordet är felaktigt.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Skicka {text} till denna servers konto på {channel}.",
     "thenWrite": "Chatten visas här som länkad inom några sekunder. Skriv sedan till din assistent i {channel}.",
     "expires": "Koden fungerar en gång, fram till {time}.",
-    "open": "Öppna {channel}"
+    "open": "Öppna {channel}",
+    "notifyOnly": "Endast aviseringar",
+    "notifyOnlyIntro": "Dessa appar tar bara emot dina aviseringar: ange vart var och en skickar dem. Din assistent läser inget där.",
+    "notSet": "Inte inställt",
+    "sendsTo": "Skickar till {name}, {date}",
+    "save": "Spara",
+    "change": "Ändra",
+    "cancel": "Avbryt",
+    "saved": "Sparat. Skicka ett test från Aviseringar för att prova.",
+    "stopSending": "Stoppa",
+    "stopConfirm": "Stoppa utskick av aviseringar till {channel}? Det du angav raderas.",
+    "stopped": "Aviseringar skickas inte längre till {channel}.",
+    "secretTitle": "Signeringshemlighet",
+    "secretHint": "Kopiera den nu: den visas bara denna gång. Kontrollera webhook-signature-huvudet i varje anrop med den.",
+    "secretDone": "Klar",
+    "destinationErrors": {
+      "other_server": "Detta ämne finns på en annan ntfy-server än {address}.",
+      "refused": "{channel} känner inte till denna nyckel, eller så har den ingen aktiv enhet.",
+      "not_allowed": "Denna adress är inte tillåten: endast publika HTTPS-adresser, om inte en administratör tillåter privata nätverk.",
+      "unresolvable": "Denna adress namn leder ingenstans.",
+      "too_long": "Detta är för långt."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Ämne",
+        "hint": "Välj ett ämnesnamn som bara du känner till, lika svårt att gissa som ett lösenord, och prenumerera på det i ntfy-appen på {address}. Ange sedan dess namn eller adress här.",
+        "placeholder": "mitt-svåra-att-gissa-ämne",
+        "invalid": "Ett ämne har 1 till 64 bokstäver, siffror, - och _."
+      },
+      "gotify": {
+        "label": "Applikationstoken",
+        "hint": "I Gotify på {address}, skapa en applikation under Appar och ange dess token här. Endast ditt Gotify-konto ser dess meddelanden.",
+        "placeholder": "Applikationens token",
+        "invalid": "En token har inga mellanslag."
+      },
+      "pushover": {
+        "label": "Användarnyckel",
+        "hint": "Din användarnyckel, som visas på pushover.net när du är inloggad. För att endast ringa vissa enheter, lägg till deras namn efter ett mellanslag, separerade med kommatecken.",
+        "placeholder": "Din användarnyckel, sedan enhetsnamn om du vill",
+        "invalid": "En användarnyckel har 30 bokstäver och siffror; enhetsnamn kommer efter ett mellanslag, separerade med kommatecken."
+      },
+      "webhook": {
+        "label": "Adress",
+        "hint": "Varje avisering skickas dit i en POST, som JSON, signerad enligt Standard Webhooks. Bragnan skapar signeringshemligheten och visar den en gång.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Ange en hel adress som börjar med https://, utan användarnamn eller lösenord."
+      },
+      "other": {
+        "label": "Destination",
+        "hint": "Vart {channel} skickar dina aviseringar.",
+        "placeholder": "Som {channel} anger det",
+        "invalid": "{channel} accepterar inte denna destination."
+      }
+    }
   },
   "apis": {
     "title": "API:er",
@@ -8317,6 +8372,52 @@
         "client_secret": "Klienthemlighet",
         "robot_code": "Robotkod",
         "robot_codeHint": "Visas på robotsidan. Lämna tomt när det är klient-ID, som för en robot i din egen app."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Endast aviseringar, via en ntfy-server: ntfy.sh eller din egen. Varje person prenumererar på ett eget ämne i ntfy-appen och anger det i Min Bragnan; deras assistent läser inget där.",
+        "steps": [
+          "Ange adressen till ntfy-servern, https://ntfy.sh eller din egen.",
+          "När servern ber dig logga in för att publicera, ange en åtkomsttoken för ett konto som har tillåtelse att skriva till personers ämnen. På ntfy.sh flyttar en token också gränserna från denna servers adress till det kontot.",
+          "Varje person väljer sedan ett ämne i Mitt Bragnan, Chattar."
+        ],
+        "url": "Serveradress",
+        "urlHint": "Till exempel https://ntfy.sh.",
+        "token": "Åtkomsttoken",
+        "tokenHint": "Valfritt. Den börjar med tk_; den ger tillgång till hela kontot, så skapa ett konto för Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Endast aviseringar, via din Gotify-server. Varje person skapar en applikation i sitt eget Gotify-konto och anger dess token i Min Bragnan; endast de ser dess meddelanden.",
+        "steps": [
+          "Ange adressen till din Gotify-server.",
+          "Varje person skapar sedan en applikation under Appar i Gotify och anger dess token i Mitt Bragnan, Chattar."
+        ],
+        "url": "Serveradress",
+        "urlHint": "Till exempel https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Endast notiser, från en Pushover-applikation som du äger. Varje person anger sin användarnyckel i Min Bragnan, och Pushover kontrollerar den. Varje meddelande räknas mot den månatliga tilldelningen för kontot som äger applikationen, så notiser samlas ihop.",
+        "open": "Skapa en applikation",
+        "steps": [
+          "På pushover.net, skapa en applikation för Bragnan.",
+          "Ange dess API-token här. Varje person anger sedan sin användarnyckel i Mitt Bragnan, Chattar."
+        ],
+        "token": "API-token",
+        "tokenHint": "30 bokstäver och siffror, på applikationens sida."
+      },
+      "webhooks": {
+        "name": "Signerade webhooks",
+        "about": "Endast notiser, till en adress som varje person anger: en hemautomationsserver, ett skript, ett arbetsflödesverktyg. Varje anrop signeras enligt Standard Webhooks beskrivning, med en hemlighet som Bragnan visar en gång.",
+        "steps": [
+          "Aktivera dem. Varje person anger sedan sin adress i Mitt Bragnan, Chattar.",
+          "Endast offentliga HTTPS-adresser anropas. Tillåt privata nätverk endast om personer kan nå maskinerna i denna servers nätverk, till exempel en hemautomationsserver."
+        ],
+        "enabled": "Signerade webhooks",
+        "enabledHint": "Personer kan få sina notiser skickade till en egen adress.",
+        "private": "Även privata nätverk",
+        "privateHint": "Adresser i denna servers eget nätverk, samt vanlig HTTP, tillåts också. Molnmetadataadresser förblir nekade."
       },
       "mobile_push": {
         "name": "Notiser på telefoner",

@@ -1,16 +1,18 @@
 "use client";
 
-import { Button, CopyButton, Switch } from "@mantine/core";
+import { Button, CopyButton, PasswordInput, Switch, TextInput } from "@mantine/core";
 import { IconExternalLink, IconLink, IconTrash } from "@tabler/icons-react";
+import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
-import { InfoBadge } from "@/components/Explain";
+import { InfoBadge, SubmitButton } from "@/components/Explain";
 import { opens } from "@/lib/access";
 import {
   useChatApps,
   useChats,
   useCreateChatCode,
+  useCreateChatDestination,
   useDeleteChatLink,
   useMe,
   useUpdateChatLink,
@@ -18,7 +20,14 @@ import {
   type ChatCode,
   type ChatLink,
 } from "@/lib/api";
-import { CHAT_ICONS, linkText, OTHER_CHAT_ICON, split } from "@/lib/chatApps";
+import {
+  CHAT_ICONS,
+  DESTINATION_APPS,
+  linkText,
+  OTHER_CHAT_ICON,
+  SECRET_DESTINATIONS,
+  split,
+} from "@/lib/chatApps";
 import { useRelativeTime } from "@/lib/time";
 import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -30,7 +39,7 @@ export function ChatsSettings() {
   const role = useMe().data?.role;
   const apps = useChatApps();
   const chats = useChats();
-  const { linkable, others } = split(apps.data ?? []);
+  const { linkable, others, notifying } = split(apps.data ?? []);
   const names = (list: ChatApp[], type: "conjunction" | "disjunction") =>
     format.list(
       list.map((a) => a.title),
@@ -41,18 +50,41 @@ export function ChatsSettings() {
     <Card id="chats" title={t("title")} intro={t("intro")}>
       {!apps.data || !chats.data ? (
         <ListSkeleton rows={2} />
-      ) : linkable.length === 0 ? (
+      ) : linkable.length === 0 && notifying.length === 0 ? (
         <>
           <Empty>{t("none", { apps: names(others, "disjunction") })}</Empty>
           <OpenOption section="chatApps" />
         </>
       ) : (
         <>
-          <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {linkable.map((app) => (
-              <ChannelRow key={app.id} app={app} link={chats.data.links.find((l) => l.channel === app.id)} />
-            ))}
-          </ul>
+          {linkable.length > 0 && (
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {linkable.map((app) => (
+                <ChannelRow
+                  key={app.id}
+                  app={app}
+                  link={chats.data.links.find((l) => l.channel === app.id)}
+                />
+              ))}
+            </ul>
+          )}
+          {notifying.length > 0 && (
+            <section className="flex flex-col gap-2" aria-labelledby="chats-notify-only">
+              <h3 id="chats-notify-only" className="m-0 text-[13px] font-semibold">
+                {t("notifyOnly")}
+              </h3>
+              <p className="m-0 text-xs text-muted">{t("notifyOnlyIntro")}</p>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                {notifying.map((app) => (
+                  <DestinationRow
+                    key={app.id}
+                    app={app}
+                    link={chats.data.links.find((l) => l.channel === app.id)}
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
           {others.length > 0 && opens(role, "chatApps") && (
             <div className="flex flex-col gap-2">
               <p className="m-0 text-xs text-muted">{t("others", { apps: names(others, "conjunction") })}</p>
@@ -208,6 +240,179 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
               </Button>
             </div>
           )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** The code of a refusal of the destination, when the server named it. */
+function destinationCode(err: unknown): string | null {
+  if (!(err instanceof ApiError)) return null;
+  return err.fields.find((f) => f.field === "destination")?.code ?? null;
+}
+
+/** An app that only receives notifications (ADR-0106): the person says where it sends them. */
+function DestinationRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
+  const t = useTranslations("chats");
+  const ago = useRelativeTime();
+  const notify = useNotify();
+  const create = useCreateChatDestination();
+  const remove = useDeleteChatLink();
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState("");
+  const [secret, setSecret] = useState<string | null>(null);
+  const Icon = CHAT_ICONS[app.id] ?? OTHER_CHAT_ICON;
+  const name = app.title;
+  const own = (DESTINATION_APPS as readonly string[]).includes(app.id) ? app.id : "other";
+  const words = (key: string) =>
+    t(`destinations.${own}.${key}`, { address: app.address ?? name, channel: name });
+  const code = destinationCode(create.error);
+  const error = !code
+    ? undefined
+    : code === "invalid"
+      ? words("invalid")
+      : t.has(`destinationErrors.${code}`)
+        ? t(`destinationErrors.${code}`, { address: app.address ?? name, channel: name })
+        : words("invalid");
+  const Input = SECRET_DESTINATIONS.includes(app.id) ? PasswordInput : TextInput;
+  const open = !link || editing;
+
+  const save = () =>
+    create.mutate(
+      { channel: app.id, destination: value.trim() },
+      {
+        onSuccess: (r) => {
+          setSecret(r.secret ?? null);
+          setEditing(false);
+          setValue("");
+          notify.saved(t("saved"));
+        },
+        onError: (e) => {
+          if (!destinationCode(e)) notify.error(e);
+        },
+      },
+    );
+
+  return (
+    <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Icon size={20} className="text-accent" aria-hidden="true" />
+        <div className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <b className="text-[13px] font-medium">{name}</b>
+            {!app.confirmed && (
+              <InfoBadge
+                info={t("notConfirmedHint", { channel: name })}
+                size="xs"
+                variant="light"
+                color="yellow"
+              >
+                {t("notConfirmed")}
+              </InfoBadge>
+            )}
+          </span>
+          <small className="block text-[11px] text-muted">
+            {link
+              ? t("sendsTo", { name: link.display_name || name, date: ago(link.created_at) })
+              : t("notSet")}
+          </small>
+        </div>
+        {link && !editing && (
+          <>
+            <Button size="compact-sm" variant="default" onClick={() => setEditing(true)}>
+              {t("change")}
+            </Button>
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              color="red"
+              leftSection={<IconTrash size={14} aria-hidden="true" />}
+              loading={remove.isPending}
+              onClick={async () => {
+                if (
+                  !(await confirmAction({
+                    message: t("stopConfirm", { channel: name }),
+                    confirmLabel: t("stopSending"),
+                  }))
+                )
+                  return;
+                remove.mutate(link.id, {
+                  onSuccess: () => {
+                    setSecret(null);
+                    notify.saved(t("stopped", { channel: name }));
+                  },
+                  onError: notify.error,
+                });
+              }}
+            >
+              {t("stopSending")}
+            </Button>
+          </>
+        )}
+      </div>
+
+      {open && (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (value.trim()) save();
+          }}
+        >
+          <Input
+            label={words("label")}
+            description={words("hint")}
+            placeholder={words("placeholder")}
+            value={value}
+            onChange={(e) => setValue(e.currentTarget.value)}
+            error={error}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          <div className="flex flex-wrap gap-2">
+            <SubmitButton size="compact-sm" loading={create.isPending} disabled={!value.trim()}>
+              {t("save")}
+            </SubmitButton>
+            {editing && (
+              <Button
+                size="compact-sm"
+                variant="subtle"
+                onClick={() => {
+                  setEditing(false);
+                  setValue("");
+                  create.reset();
+                }}
+              >
+                {t("cancel")}
+              </Button>
+            )}
+          </div>
+        </form>
+      )}
+
+      {secret && (
+        <div
+          className="flex flex-col gap-2 rounded-lg border border-dashed border-line p-3"
+          aria-live="polite"
+        >
+          <b className="text-xs">{t("secretTitle")}</b>
+          <div className="flex flex-wrap items-center gap-3">
+            <code className="break-all text-xs">{secret}</code>
+            <CopyButton value={secret}>
+              {({ copied, copy }) => (
+                <Button size="compact-xs" variant="default" onClick={copy}>
+                  {copied ? t("copied") : t("copy")}
+                </Button>
+              )}
+            </CopyButton>
+          </div>
+          <p className="m-0 text-xs text-muted">{t("secretHint")}</p>
+          <div>
+            <Button size="compact-xs" variant="subtle" onClick={() => setSecret(null)}>
+              {t("secretDone")}
+            </Button>
+          </div>
         </div>
       )}
     </li>

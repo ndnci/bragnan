@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-// Sample text in other languages, on purpose. cspell:ignore plantes Appeler Arroser avez Fuite loyer maman nouvelle Ouvrir poubelles Rappeler Réserver Sortir Vous
+// Sample text in other languages, on purpose. cspell:ignore Iyuabi plantes Appeler Arroser avez Fuite loyer maman nouvelle Ouvrir poubelles Rappeler Réserver Sortir Vous
 //! Notification channels against a real database: settings, dispatch, email (recorded), Web Push
 //! to a local push service, read and grouped skips, retries, gone devices and the daily digest.
 
@@ -538,6 +538,69 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
     assert_eq!(
         calls.lock().unwrap().iter().filter(|(m, _)| m != "getMe").count(),
         2
+    );
+}
+
+type Published = Arc<Mutex<Vec<serde_json::Value>>>;
+
+async fn publish(State(seen): State<Published>, body: String) -> axum::Json<serde_json::Value> {
+    seen.lock().unwrap().push(serde_json::from_str(&body).unwrap());
+    axum::Json(json!({ "id": "xE73Iyuabi", "event": "message" }))
+}
+
+#[tokio::test]
+async fn a_one_way_app_sends_to_the_sealed_destination_of_each_person() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let seen: Published = Arc::default();
+    let server = Router::new().route("/", post(publish)).with_state(seen.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, server).await.unwrap() });
+    let ntfy =
+        bragnan_channels::ntfy::Ntfy::new(&bragnan_core::config::NtfyConfig { url, token: None }).unwrap();
+    let ch = channels(Arc::new(Recorder::default()), "mailto:ops@example.test")
+        .with_chats(bragnan_channels::Clients::new(vec![Arc::new(ntfy)]));
+    let a = user(&db, "en").await;
+    let id = Uuid::now_v7();
+    let sealed = ch
+        .envelope
+        .seal(
+            a.tenant_id,
+            id,
+            bragnan_channels::links::DESTINATION_PURPOSE,
+            b"ada-alerts",
+        )
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO chat_links (id, tenant_id, user_id, channel, external_id, display_name,
+                                 key_version, wrapped_dek, ciphertext)
+         VALUES ($1, $2, $3, 'ntfy', $4, 'ntfy.sh/ad…', $5, $6, $7)",
+    )
+    .bind(id)
+    .bind(a.tenant_id)
+    .bind(a.user_id)
+    .bind(format!("d:{id}"))
+    .bind(sealed.key_version as i32)
+    .bind(&sealed.wrapped_dek)
+    .bind(&sealed.ciphertext)
+    .execute(pool)
+    .await
+    .unwrap();
+
+    let noon = datetime!(2027-07-01 10:00 UTC);
+    let n = note_at(&db, a, "Call mum", Priority::Normal, None, noon).await;
+    deliver::dispatch(pool, &ch, noon).await.unwrap();
+    assert_eq!(deliver::send_due(pool, &ch, noon).await.unwrap().sent, 1);
+    assert_eq!(statuses(&db, n).await, vec![("chat".into(), "sent".into(), None)]);
+    let sent = seen.lock().unwrap()[0].clone();
+    assert_eq!(
+        (sent["topic"].as_str(), sent["title"].as_str()),
+        (Some("ada-alerts"), Some("Reminders"))
+    );
+    assert!(
+        sent["message"].as_str().unwrap().starts_with("Call mum"),
+        "{sent}"
     );
 }
 

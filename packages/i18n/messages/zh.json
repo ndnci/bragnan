@@ -1235,6 +1235,7 @@
       "cycle": "这将导致任务相互等待。",
       "loop": "任务不能包含自身。",
       "other_workspace": "它属于另一个工作区。",
+      "other_server": "这位于另一台服务器上，而非本服务器所使用的服务器。",
       "unknown": "未找到或未与您共享。",
       "past": "此时间已过。",
       "too_far": "此时间过于遥远。",
@@ -1247,6 +1248,7 @@
       "managed": "在其他位置管理。",
       "forbidden": "您无法使用此工作区。",
       "unreadable": "无法读取此文件。",
+      "unresolvable": "此地址的名称无法解析到任何位置。",
       "unknown_format": "此文件不是 Bragnan 支持的导出格式。",
       "encrypted_export": "此导出已加密。请重新导出，无需密码（纯 JSON 或 CSV 文件）。",
       "incorrect": "密码不正确。",
@@ -5311,7 +5313,60 @@
     "sendToServer": "在{channel}上向此服务器的账户发送{text}。",
     "thenWrite": "聊天会在几秒钟内显示为已链接。然后在{channel}中向您的助手发送消息。",
     "expires": "该代码一次性有效，有效期至 {time}。",
-    "open": "打开 {channel}"
+    "open": "打开 {channel}",
+    "notifyOnly": "仅通知",
+    "notifyOnlyIntro": "这些应用仅接收您的通知：说明每个应用将通知发送到哪里。您的助手不会读取其中的内容。",
+    "notSet": "未设置",
+    "sendsTo": "发送至 {name}，{date}",
+    "save": "保存",
+    "change": "更改",
+    "cancel": "取消",
+    "saved": "已保存。从“通知”发送测试以尝试。",
+    "stopSending": "停止",
+    "stopConfirm": "停止向 {channel} 发送通知？您提供的内容将被删除。",
+    "stopped": "通知将不再发送至 {channel}。",
+    "secretTitle": "签名密钥",
+    "secretHint": "立即复制：仅显示一次。使用它检查每次调用的 webhook-signature 标头。",
+    "secretDone": "完成",
+    "destinationErrors": {
+      "other_server": "此主题位于与 {address} 不同的 ntfy 服务器上。",
+      "refused": "{channel} 不认识此密钥，或者没有活动的设备。",
+      "not_allowed": "不允许此地址：仅允许公共 HTTPS 地址，除非管理员允许私有网络。",
+      "unresolvable": "此地址的名称无法解析。",
+      "too_long": "内容过长。"
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "主题",
+        "hint": "选择一个只有您知道的主题名称，像密码一样难以猜测，并在 {address} 上的 ntfy 应用中订阅它。然后在此处输入其名称或地址。",
+        "placeholder": "my-hard-to-guess-topic",
+        "invalid": "主题名称长度为 1 到 64 个字符，只能包含字母、数字、- 和 _。"
+      },
+      "gotify": {
+        "label": "应用令牌",
+        "hint": "在 {address} 上的 Gotify 中，在“应用”下创建一个应用，并将其令牌提供在此处。只有您的 Gotify 帐户能看到其消息。",
+        "placeholder": "应用的令牌",
+        "invalid": "令牌不能包含空格。"
+      },
+      "pushover": {
+        "label": "用户密钥",
+        "hint": "您的用户密钥，登录 pushover.net 后显示。要仅向某些设备发送通知，请在空格后添加设备名称，用逗号分隔。",
+        "placeholder": "您的用户密钥，如果需要，后跟设备名称",
+        "invalid": "用户密钥由 30 个字母和数字组成；设备名称在空格后，用逗号分隔。"
+      },
+      "webhook": {
+        "label": "地址",
+        "hint": "每次通知都会以 POST 方式发送到该地址，格式为 JSON，并按照 Standard Webhooks 描述的方式签名。Bragnan 会生成签名密钥并显示一次。",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "请提供完整的地址，以 https:// 开头，不包含用户名或密码。"
+      },
+      "other": {
+        "label": "目标",
+        "hint": "{channel} 发送您的通知的位置。",
+        "placeholder": "按 {channel} 提供的方式",
+        "invalid": "{channel} 不接受此目标。"
+      }
+    }
   },
   "apis": {
     "title": "API",
@@ -8317,6 +8372,52 @@
         "client_secret": "Client Secret",
         "robot_code": "机器人编码",
         "robot_codeHint": "显示在机器人页面上。当它是客户端ID时，留空，适用于您自己的应用的机器人。"
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "仅通知，通过 ntfy 服务器：ntfy.sh 或您自己的服务器。每个人在 ntfy 应用中订阅自己的主题，并在“我的 Bragnan”中提供该主题；他们的助手不会读取其中的内容。",
+        "steps": [
+          "请您提供 ntfy 服务器的地址，例如 https://ntfy.sh 或您自己的服务器。",
+          "当服务器要求登录以发布消息时，请您提供允许写入用户主题的账户的访问令牌。在 ntfy.sh 上，令牌还会将限制从该服务器地址转移到该账户。",
+          "然后，每个人在“我的 Bragnan”的“聊天”中选择一个主题。"
+        ],
+        "url": "服务器地址",
+        "urlHint": "例如 https://ntfy.sh。",
+        "token": "访问令牌",
+        "tokenHint": "可选。以 tk_ 开头；它授予整个帐户的权限，因此请为 Bragnan 创建一个帐户。"
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "仅通知，通过您的 Gotify 服务器。每个人在自己的 Gotify 帐户中创建一个应用，并在“我的 Bragnan”中提供其令牌；只有他们能看到其消息。",
+        "steps": [
+          "请您提供您的 Gotify 服务器地址。",
+          "然后，每个人在 Gotify 的“应用”下创建一个应用程序，并在“我的 Bragnan”的“聊天”中提供其令牌。"
+        ],
+        "url": "服务器地址",
+        "urlHint": "例如 https://push.example.org。"
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "仅通知，来自您的一个 Pushover 应用。每个人在“我的 Bragnan”中提供其用户密钥，Pushover 会进行验证。每条消息都会计入拥有该应用的账户的月度配额，因此通知会被汇总。",
+        "open": "创建应用",
+        "steps": [
+          "请您在 pushover.net 上为 Bragnan 创建一个应用程序。",
+          "请您在此处提供其 API 令牌。然后，每个人在“我的 Bragnan”的“聊天”中提供他们的用户密钥。"
+        ],
+        "token": "API 令牌",
+        "tokenHint": "30 个字母和数字，位于应用页面上。"
+      },
+      "webhooks": {
+        "name": "签名 Webhook",
+        "about": "仅通知，发送到每个人提供的地址：家庭自动化服务器、脚本、工作流工具。每次调用都按照 Standard Webhooks 的描述进行签名，使用 Bragnan 一次性显示的密钥。",
+        "steps": [
+          "请您启用它们。然后，每个人在“我的 Bragnan”的“聊天”中提供他们的地址。",
+          "仅调用公共 HTTPS 地址。仅当用户可能访问此服务器网络中的机器（例如家庭自动化服务器）时，才允许私有网络。"
+        ],
+        "enabled": "签名 Webhook",
+        "enabledHint": "人们可以将通知发送到他们自己的地址。",
+        "private": "也允许私有网络",
+        "privateHint": "此服务器自身网络的地址和纯 HTTP 也被允许。云元数据地址仍被拒绝。"
       },
       "mobile_push": {
         "name": "手机通知",

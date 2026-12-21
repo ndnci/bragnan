@@ -37,6 +37,10 @@ async fn locale_of(db: &Db, user_id: Uuid) -> Result<String, Error> {
 
 /// Tells a chat it is no longer linked, in its owner's language (unlinked from the app).
 pub async fn say_unlinked(db: &Db, clients: &Clients, link: &Link) {
+    // A one-way app's destination is no longer kept: there is nowhere to say it.
+    if !link.channel.about().two_way {
+        return;
+    }
     let locale = locale_of(db, link.user_id).await.unwrap_or_else(|_| "en".into());
     let _ = clients.send(link, &Outgoing::text(words(&locale).unlinked)).await;
 }

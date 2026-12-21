@@ -481,6 +481,14 @@ chat webhooks directly.
   are never read; its answers are seen by everyone in the conversation, so the guide asks for a
   conversation of one's own. WeCom and DingTalk are reached through the egress guard;
   DingTalk's stream only at DingTalk's hosts. Only one-to-one chats are read on all five.
+- ntfy, Gotify, Pushover and signed webhooks only receive notifications (ADR-0106). What each person
+  gives (a topic, a token, a key, an address with its signing secret) is sealed like a secret, with
+  the link's id, and opened only to send; their list shows a few characters of it, and the link's
+  id in the database says nothing about it. A webhook address is checked by the egress guard when
+  given and at each call (public HTTPS only unless the administrator allows private networks, cloud
+  metadata always refused, no redirects), so a person cannot make the instance call its own network
+  by default. Each call is signed with a secret unique to the address, shown once. Nobody answers
+  there: approvals are refused in these apps.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.

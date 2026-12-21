@@ -2862,6 +2862,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chats/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Links the caller with their destination on a one-way chat app (ADR-0106), replacing their
+         *     previous one there. The service is asked whether it accepts the destination when it can tell.
+         */
+        post: operations["createChatDestination"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/chats/{id}": {
         parameters: {
             query?: never;
@@ -9954,11 +9974,14 @@ export interface components {
             confirmed: boolean;
             /** @description Its name in addresses and links (`telegram`). */
             id: string;
-            /** @description What to send to link a chat; `{code}` is the link code. */
+            /**
+             * @description What to send to link a chat; `{code}` is the link code. Empty when one-way: the person
+             *     gives a destination instead (`POST /chats/destinations`).
+             */
             link: string;
             /** @description The setting of the instance that sets it up. */
             setting: string;
-            /** @description What to send to unlink it. */
+            /** @description What to send to unlink it. Empty when one-way. */
             stop: string;
             /** @description Its own name, never translated. */
             title: string;
@@ -9979,6 +10002,14 @@ export interface components {
             /** @description Opens the chat with the code ready to send, when the chat app has such an address. */
             url?: string | null;
         };
+        ChatDestination: {
+            link: components["schemas"]["ChatLink"];
+            /**
+             * @description A secret Bragnan made for this destination (the signing secret of a webhook). Shown this
+             *     once: only the sealed destination keeps it.
+             */
+            secret?: string | null;
+        };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
             approvals: boolean;
@@ -9986,7 +10017,10 @@ export interface components {
             channel: string;
             /** Format: date-time */
             created_at: string;
-            /** @description The name the chat app gave (Telegram user name, WhatsApp profile name). */
+            /**
+             * @description The name the chat app gave (Telegram user name, WhatsApp profile name), or what can be
+             *     shown of a one-way app's destination.
+             */
             display_name: string;
             /** Format: uuid */
             id: string;
@@ -12533,6 +12567,15 @@ export interface components {
         NewChatCode: {
             /** @description The chat app, one of `GET /chats/channels` that is configured. */
             channel: string;
+        };
+        NewChatDestination: {
+            /** @description A configured chat app of `GET /chats/channels` that is not two-way. */
+            channel: string;
+            /**
+             * @description Where it sends the person's notifications: an ntfy topic, a Gotify application token, a
+             *     Pushover user key, a webhook address.
+             */
+            destination: string;
         };
         NewDevicePairing: {
             /** @description One-time code (10 minutes), for typing by hand. */
@@ -23163,6 +23206,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatCode"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createChatDestination: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewChatDestination"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatDestination"];
                 };
             };
             422: {

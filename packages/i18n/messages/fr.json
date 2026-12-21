@@ -1235,6 +1235,7 @@
       "cycle": "Les tâches s’attendraient mutuellement.",
       "loop": "Une tâche ne peut pas être dans elle-même.",
       "other_workspace": "Elle appartient à un autre espace.",
+      "other_server": "C’est sur un autre serveur que celui de ce serveur-ci.",
       "unknown": "Introuvable, ou non partagé avec vous.",
       "past": "Ce moment est déjà passé.",
       "too_far": "C’est trop loin dans le futur.",
@@ -1247,6 +1248,7 @@
       "managed": "Géré ailleurs.",
       "forbidden": "Vous ne pouvez pas utiliser cet espace.",
       "unreadable": "Ce fichier n'a pas pu être lu.",
+      "unresolvable": "Le nom de cette adresse ne mène nulle part.",
       "unknown_format": "Ce fichier n'est pas un format d'export connu de Bragnan.",
       "encrypted_export": "Cet export est chiffré. Exportez à nouveau sans mot de passe (fichier JSON ou CSV en clair).",
       "incorrect": "Ce mot de passe est incorrect.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Envoyez {text} au compte de ce serveur sur {channel}.",
     "thenWrite": "La conversation apparaît ici comme liée en quelques secondes. Écrivez ensuite à votre assistant dans {channel}.",
     "expires": "Le code fonctionne une fois, jusqu'à {time}.",
-    "open": "Ouvrir {channel}"
+    "open": "Ouvrir {channel}",
+    "notifyOnly": "Notifications uniquement",
+    "notifyOnlyIntro": "Ces applications reçoivent seulement vos notifications : dites où chacune les envoie. Votre assistant n’y lit rien.",
+    "notSet": "Pas encore réglé",
+    "sendsTo": "Envoie à {name}, {date}",
+    "save": "Enregistrer",
+    "change": "Modifier",
+    "cancel": "Annuler",
+    "saved": "Enregistré. Envoyez un test depuis Notifications pour essayer.",
+    "stopSending": "Arrêter",
+    "stopConfirm": "Ne plus envoyer de notifications vers {channel} ? Ce que vous avez donné est supprimé.",
+    "stopped": "Les notifications ne vont plus vers {channel}.",
+    "secretTitle": "Secret de signature",
+    "secretHint": "Copiez-le maintenant : il n’est montré que cette fois. Vérifiez avec lui l’en-tête webhook-signature de chaque appel.",
+    "secretDone": "Terminé",
+    "destinationErrors": {
+      "other_server": "Ce sujet est sur un autre serveur ntfy que {address}.",
+      "refused": "{channel} ne connaît pas cette clé, ou elle n’a aucun appareil actif.",
+      "not_allowed": "Cette adresse n’est pas permise : seulement des adresses HTTPS publiques, sauf si un administrateur permet aussi les réseaux privés.",
+      "unresolvable": "Le nom de cette adresse ne mène nulle part.",
+      "too_long": "C’est trop long."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Sujet",
+        "hint": "Choisissez un nom de sujet connu de vous seulement, aussi difficile à deviner qu’un mot de passe, et abonnez-vous-y dans l’application ntfy sur {address}. Donnez ensuite ici son nom, ou son adresse.",
+        "placeholder": "mon-sujet-dur-a-deviner",
+        "invalid": "Un sujet contient de 1 à 64 lettres, chiffres, - et _."
+      },
+      "gotify": {
+        "label": "Jeton d’application",
+        "hint": "Dans Gotify sur {address}, créez une application sous Apps et donnez ici son jeton. Seul votre compte Gotify voit ses messages.",
+        "placeholder": "Le jeton de l’application",
+        "invalid": "Un jeton ne contient pas d’espace."
+      },
+      "pushover": {
+        "label": "Clé d’utilisateur",
+        "hint": "Votre clé d’utilisateur, affichée sur pushover.net une fois la connexion faite. Pour ne faire sonner que certains appareils, ajoutez leurs noms après une espace, séparés par des virgules.",
+        "placeholder": "Votre clé d’utilisateur, puis des noms d’appareils si vous voulez",
+        "invalid": "Une clé d’utilisateur a 30 lettres et chiffres ; les noms d’appareils viennent après une espace, séparés par des virgules."
+      },
+      "webhook": {
+        "label": "Adresse",
+        "hint": "Chaque notification y part en POST, en JSON, signée comme le décrit Standard Webhooks. Bragnan crée le secret de signature et le montre une seule fois.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Donnez une adresse entière, qui commence par https://, sans nom d’utilisateur ni mot de passe."
+      },
+      "other": {
+        "label": "Destination",
+        "hint": "Où {channel} envoie vos notifications.",
+        "placeholder": "Comme {channel} le donne",
+        "invalid": "{channel} n’accepte pas cette destination."
+      }
+    }
   },
   "apis": {
     "title": "API",
@@ -8317,6 +8372,52 @@
         "client_secret": "Secret client",
         "robot_code": "Code du robot",
         "robot_codeHint": "Affiché sur la page du robot. Laissez-le vide lorsqu’il s’agit de l’ID client, comme pour un robot de votre propre application."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Notifications seulement, par un serveur ntfy : ntfy.sh ou le vôtre. Chaque personne s’abonne à un sujet à elle dans l’application ntfy et le donne dans Mon Bragnan ; son assistant n’y lit rien.",
+        "steps": [
+          "Donnez l’adresse du serveur ntfy, https://ntfy.sh ou le vôtre.",
+          "Si le serveur demande de se connecter pour publier, donnez un jeton d’accès d’un compte autorisé à écrire dans les sujets des personnes. Sur ntfy.sh, un jeton fait aussi compter les limites pour ce compte plutôt que pour l’adresse de ce serveur.",
+          "Chaque personne choisit ensuite un sujet dans Mon Bragnan, Messageries."
+        ],
+        "url": "Adresse du serveur",
+        "urlHint": "Par exemple https://ntfy.sh.",
+        "token": "Jeton d’accès",
+        "tokenHint": "Facultatif. Il commence par tk_ ; il donne accès à tout le compte : créez un compte pour Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Notifications seulement, par votre serveur Gotify. Chaque personne crée une application dans son propre compte Gotify et donne son jeton dans Mon Bragnan ; elle seule voit ses messages.",
+        "steps": [
+          "Donnez l’adresse de votre serveur Gotify.",
+          "Chaque personne crée ensuite une application sous Apps dans Gotify, et donne son jeton dans Mon Bragnan, Messageries."
+        ],
+        "url": "Adresse du serveur",
+        "urlHint": "Par exemple https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Notifications seulement, depuis une application Pushover à vous. Chaque personne donne sa clé d’utilisateur dans Mon Bragnan, et Pushover la vérifie. Chaque message compte dans le quota mensuel du compte à qui appartient l’application : les notifications sont donc regroupées.",
+        "open": "Créer une application",
+        "steps": [
+          "Sur pushover.net, créez une application pour Bragnan.",
+          "Donnez son jeton d’API ici. Chaque personne donne ensuite sa clé d’utilisateur dans Mon Bragnan, Messageries."
+        ],
+        "token": "Jeton d’API",
+        "tokenHint": "30 lettres et chiffres, sur la page de l’application."
+      },
+      "webhooks": {
+        "name": "Webhooks signés",
+        "about": "Notifications seulement, vers une adresse que chaque personne donne : un serveur domotique, un script, un outil d’automatisation. Chaque appel est signé comme le décrit Standard Webhooks, avec un secret que Bragnan montre une seule fois.",
+        "steps": [
+          "Activez-les. Chaque personne donne ensuite son adresse dans Mon Bragnan, Messageries.",
+          "Seules les adresses HTTPS publiques sont appelées. N’autorisez les réseaux privés que si les personnes peuvent atteindre les machines du réseau de ce serveur, comme un serveur domotique."
+        ],
+        "enabled": "Webhooks signés",
+        "enabledHint": "Chacun peut faire envoyer ses notifications à une adresse à soi.",
+        "private": "Réseaux privés aussi",
+        "privateHint": "Les adresses du réseau de ce serveur, et le HTTP non chiffré, sont aussi permis. Les adresses de métadonnées du cloud restent refusées."
       },
       "mobile_push": {
         "name": "Notifications sur les téléphones",

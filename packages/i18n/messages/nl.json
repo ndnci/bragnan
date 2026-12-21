@@ -1235,6 +1235,7 @@
       "cycle": "Dat zou ervoor zorgen dat de taken op elkaar wachten.",
       "loop": "Een taak kan niet in zichzelf zitten.",
       "other_workspace": "Het behoort tot een andere werkruimte.",
+      "other_server": "Dit bevindt zich op een andere server dan de server die deze server gebruikt.",
       "unknown": "Niet gevonden, of niet met je gedeeld.",
       "past": "Deze tijd is al verstreken.",
       "too_far": "Dit is te ver in de toekomst.",
@@ -1247,6 +1248,7 @@
       "managed": "Wordt elders beheerd.",
       "forbidden": "Je kunt deze werkruimte niet gebruiken.",
       "unreadable": "Dit bestand kon niet worden gelezen.",
+      "unresolvable": "De naam van dit adres leidt nergens naartoe.",
       "unknown_format": "Dit bestand is geen exportformaat dat Bragnan kent.",
       "encrypted_export": "Deze export is versleuteld. Exporteer opnieuw zonder wachtwoord (een gewoon JSON- of CSV-bestand).",
       "incorrect": "Dit wachtwoord is onjuist.",
@@ -5311,7 +5313,60 @@
     "sendToServer": "Stuur {text} naar het account van deze server op {channel}.",
     "thenWrite": "De chat wordt hier binnen enkele seconden als gekoppeld weergegeven. Schrijf dan naar je assistent in {channel}.",
     "expires": "De code werkt eenmalig, tot {time}.",
-    "open": "Open {channel}"
+    "open": "Open {channel}",
+    "notifyOnly": "Alleen meldingen",
+    "notifyOnlyIntro": "Deze apps ontvangen alleen je meldingen: geef aan waar elke app ze naartoe stuurt. Je assistent leest daar niets.",
+    "notSet": "Niet ingesteld",
+    "sendsTo": "Verzendt naar {name}, {date}",
+    "save": "Opslaan",
+    "change": "Wijzigen",
+    "cancel": "Annuleren",
+    "saved": "Opgeslagen. Stuur een testmelding vanuit Meldingen om het te proberen.",
+    "stopSending": "Stoppen",
+    "stopConfirm": "Stoppen met het verzenden van meldingen naar {channel}? Wat je hebt opgegeven wordt verwijderd.",
+    "stopped": "Meldingen worden niet langer naar {channel} gestuurd.",
+    "secretTitle": "Ondertekeningsgeheim",
+    "secretHint": "Kopieer het nu: het wordt maar één keer getoond. Controleer de webhook-signature-header van elke aanroep hiermee.",
+    "secretDone": "Gereed",
+    "destinationErrors": {
+      "other_server": "Dit onderwerp bevindt zich op een andere ntfy-server dan {address}.",
+      "refused": "{channel} kent deze sleutel niet, of heeft geen actief apparaat.",
+      "not_allowed": "Dit adres is niet toegestaan: alleen openbare HTTPS-adressen, tenzij een beheerder privénetwerken toestaat.",
+      "unresolvable": "De naam van dit adres leidt nergens naartoe.",
+      "too_long": "Dit is te lang."
+    },
+    "destinations": {
+      "ntfy": {
+        "label": "Onderwerp",
+        "hint": "Kies een onderwerpnaam die alleen jij kent, zo moeilijk te raden als een wachtwoord, en abonneer je erop in de ntfy-app op {address}. Geef vervolgens de naam of het adres hier.",
+        "placeholder": "moeilijk-te-raden-onderwerp",
+        "invalid": "Een onderwerp heeft 1 tot 64 letters, cijfers, - en _."
+      },
+      "gotify": {
+        "label": "Applicatietoken",
+        "hint": "Maak in Gotify op {address} een applicatie aan onder Apps en geef het token hier. Alleen jouw Gotify-account ziet de berichten.",
+        "placeholder": "Het token van de applicatie",
+        "invalid": "Een token bevat geen spaties."
+      },
+      "pushover": {
+        "label": "Gebruikerssleutel",
+        "hint": "Je gebruikerssleutel, weergegeven op pushover.net na inloggen. Om alleen bepaalde apparaten te laten rinkelen, voeg je hun namen toe na een spatie, gescheiden door komma's.",
+        "placeholder": "Je gebruikerssleutel, gevolgd door apparaatnamen indien gewenst",
+        "invalid": "Een gebruikerssleutel heeft 30 letters en cijfers; apparaatnamen komen na een spatie, gescheiden door komma's."
+      },
+      "webhook": {
+        "label": "Adres",
+        "hint": "Elke melding wordt daar naartoe gestuurd in een POST, als JSON, ondertekend zoals beschreven door Standard Webhooks. Bragnan maakt het ondertekeningsgeheim en toont het eenmalig.",
+        "placeholder": "https://hooks.example.org/bragnan",
+        "invalid": "Geef een volledig adres, beginnend met https://, zonder gebruikersnaam of wachtwoord."
+      },
+      "other": {
+        "label": "Bestemming",
+        "hint": "Waar {channel} je meldingen naartoe stuurt.",
+        "placeholder": "Zoals {channel} het aangeeft",
+        "invalid": "{channel} accepteert deze bestemming niet."
+      }
+    }
   },
   "apis": {
     "title": "API's",
@@ -8317,6 +8372,52 @@
         "client_secret": "Client Secret",
         "robot_code": "Robotcode",
         "robot_codeHint": "Weergegeven op de pagina van de robot. Laat het leeg wanneer het de Client ID is, zoals voor een robot van jouw eigen app."
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "about": "Alleen meldingen, via een ntfy-server: ntfy.sh of je eigen server. Elke persoon abonneert zich op een eigen onderwerp in de ntfy-app en geeft dit op in Mijn Bragnan; hun assistent leest daar niets.",
+        "steps": [
+          "Geef het adres van de ntfy-server, https://ntfy.sh of je eigen.",
+          "Wanneer de server vraagt om in te loggen om te publiceren, geef dan een toegangstoken van een account dat gemachtigd is om naar de onderwerpen van mensen te schrijven. Op ntfy.sh verplaatst een token ook de limieten van het adres van deze server naar dat account.",
+          "Elke persoon kiest vervolgens een onderwerp in Mijn Bragnan, Chats."
+        ],
+        "url": "Serveradres",
+        "urlHint": "Bijvoorbeeld https://ntfy.sh.",
+        "token": "Toegangstoken",
+        "tokenHint": "Optioneel. Het begint met tk_; het geeft het hele account, dus maak een account aan voor Bragnan."
+      },
+      "gotify": {
+        "name": "Gotify",
+        "about": "Alleen meldingen, via je eigen Gotify-server. Elke persoon maakt een applicatie aan in zijn eigen Gotify-account en geeft het token op in Mijn Bragnan; alleen hij ziet de berichten.",
+        "steps": [
+          "Geef het adres van je Gotify-server.",
+          "Elke persoon maakt vervolgens een applicatie aan onder Apps in Gotify en geeft het token ervan op in Mijn Bragnan, Chats."
+        ],
+        "url": "Serveradres",
+        "urlHint": "Bijvoorbeeld https://push.example.org."
+      },
+      "pushover": {
+        "name": "Pushover",
+        "about": "Alleen meldingen, van een Pushover-applicatie van jou. Elke persoon geeft zijn gebruikerssleutel op in Mijn Bragnan, en Pushover controleert deze. Elk bericht telt mee voor het maandelijkse quotum van het account dat de applicatie bezit, dus meldingen worden gebundeld.",
+        "open": "Maak een applicatie aan",
+        "steps": [
+          "Maak op pushover.net een applicatie aan voor Bragnan.",
+          "Geef hier het API-token. Elke persoon geeft vervolgens hun gebruikerssleutel op in Mijn Bragnan, Chats."
+        ],
+        "token": "API-token",
+        "tokenHint": "30 letters en cijfers, op de pagina van de applicatie."
+      },
+      "webhooks": {
+        "name": "Ondertekende webhooks",
+        "about": "Alleen meldingen, naar een adres dat elke persoon opgeeft: een domoticaserver, een script, een workflowtool. Elke aanroep wordt ondertekend zoals Standard Webhooks beschrijft, met een geheim dat Bragnan eenmalig toont.",
+        "steps": [
+          "Zet ze aan. Elke persoon geeft vervolgens hun adres op in Mijn Bragnan, Chats.",
+          "Alleen openbare HTTPS-adressen worden aangeroepen. Sta privénetwerken alleen toe als mensen de machines van het netwerk van deze server kunnen bereiken, zoals een domoticaserver."
+        ],
+        "enabled": "Ondertekende webhooks",
+        "enabledHint": "Mensen kunnen hun meldingen naar een eigen adres laten sturen.",
+        "private": "Ook privénetwerken",
+        "privateHint": "Adressen van het eigen netwerk van deze server en gewone HTTP zijn ook toegestaan. Cloud-metadata-adressen blijven geweigerd."
       },
       "mobile_push": {
         "name": "Meldingen op telefoons",

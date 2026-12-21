@@ -16,6 +16,10 @@ import {
   IconFeather,
   IconBrandWechat,
   IconBrandDingtalk,
+  IconBell,
+  IconBellRinging,
+  IconSend,
+  IconWebhook,
   IconBrandWhatsapp,
   IconBrandZulip,
   IconDeviceMobileMessage,
@@ -52,6 +56,11 @@ export const CHAT_ICONS: Partial<Record<string, Icon>> = {
   feishu: IconFeather,
   wecom: IconBrandWechat,
   dingtalk: IconBrandDingtalk,
+  // Apps that only receive notifications (ADR-0106); none of them has a logo in the icon set.
+  ntfy: IconBell,
+  gotify: IconBellRinging,
+  pushover: IconSend,
+  webhook: IconWebhook,
 };
 
 export const OTHER_CHAT_ICON: Icon = IconMessageCircle;
@@ -61,11 +70,21 @@ export function linkText(app: Pick<ChatApp, "link">, code: string): string {
   return app.link.replace("{code}", code);
 }
 
-/** The chat apps people can link here, and the ones this server could still add. */
-export function split(apps: ChatApp[]): { linkable: ChatApp[]; others: ChatApp[] } {
+/**
+ * The chat apps people can link here, the ones this server could still add, and the apps of this
+ * server that only receive notifications, where people give a destination instead of a code.
+ */
+export function split(apps: ChatApp[]): { linkable: ChatApp[]; others: ChatApp[]; notifying: ChatApp[] } {
   const talking = apps.filter((a) => a.two_way);
   return {
     linkable: talking.filter((a) => a.configured),
     others: talking.filter((a) => !a.configured),
+    notifying: apps.filter((a) => !a.two_way && a.configured),
   };
 }
+
+/** The apps whose destination has its own words; another one (a newer server) gets general ones. */
+export const DESTINATION_APPS = ["ntfy", "gotify", "pushover", "webhook"] as const;
+
+/** Destinations that are secrets in themselves (a topic anyone could read, a token) are hidden as typed. */
+export const SECRET_DESTINATIONS: readonly string[] = ["ntfy", "gotify"];
