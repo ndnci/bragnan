@@ -1,8 +1,9 @@
-//! Chat links: which Telegram chat or WhatsApp number belongs to which person.
+//! Chat links: which chat of a chat app (a Telegram chat, a WhatsApp number…) belongs to which
+//! person.
 //!
 //! A link is made with a one-time code created in the app (8 characters, 15 minutes, used once,
 //! only its hash kept), sent from the chat. One chat per channel per person; a chat belongs to
-//! one person. Writing `/stop` (or `STOP` on WhatsApp) in the chat removes the link.
+//! one person. Writing `/stop` (or `STOP`) in the chat removes the link.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -17,8 +18,6 @@ use crate::Channel;
 const ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 pub const CODE_LEN: usize = 8;
 pub const CODE_TTL: Duration = Duration::minutes(15);
-/// WhatsApp's customer service window.
-pub const WINDOW: Duration = Duration::hours(24);
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Link {
@@ -70,13 +69,14 @@ impl Link {
         }
     }
 
-    /// Whether a free-form message may be sent now (always on Telegram).
+    /// Whether a free-form message may be sent now: always, unless the chat app only allows
+    /// answers for a while after the person's last message ([`crate::About::window_hours`]).
     pub fn in_window(&self) -> bool {
-        match self.channel {
-            Channel::Telegram => true,
-            Channel::Whatsapp => self
-                .last_inbound_at
-                .is_some_and(|t| OffsetDateTime::now_utc() - t < WINDOW - Duration::minutes(5)),
+        match self.channel.about().window_hours {
+            None => true,
+            Some(hours) => self.last_inbound_at.is_some_and(|t| {
+                OffsetDateTime::now_utc() - t < Duration::hours(hours) - Duration::minutes(5)
+            }),
         }
     }
 }

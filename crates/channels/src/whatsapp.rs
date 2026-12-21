@@ -5,16 +5,40 @@
 //! secret. Free-form replies are only allowed within 24 hours of the person's last message;
 //! outside that window only an approved template can be sent.
 
+use std::sync::Arc;
 use std::time::Duration;
 
 use aws_lc_rs::hmac;
-use bragnan_core::config::WhatsAppConfig;
+use bragnan_core::config::{Config, WhatsAppConfig};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_net::reqwest::RequestBuilder;
 use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 
-use crate::{Api, Inbound, Outgoing, bounded, unavailable};
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::{Api, Inbound, Kind, Outgoing, bounded, unavailable};
+
+pub static ABOUT: About = About {
+    id: "whatsapp",
+    title: "WhatsApp",
+    two_way: true,
+    confirmed: true,
+    setting: "whatsapp",
+    secret_field: "access_token",
+    link: "link {code}",
+    stop: "STOP",
+    // Meta's customer service window.
+    window_hours: Some(24),
+    batches: true,
+    build,
+};
+
+fn build(cfg: &Config) -> Result<Option<Arc<dyn ChatChannel>>, Error> {
+    Ok(match &cfg.whatsapp {
+        Some(w) => Some(Arc::new(WhatsApp::new(w)?)),
+        None => None,
+    })
+}
 
 /// Interactive messages allow at most 3 reply buttons, 20 characters per title, 1,024 characters
 /// of body and 256 characters of id.
@@ -129,24 +153,24 @@ impl WhatsApp {
                     Some("button") => m["button"]["payload"].as_str(),
                     _ => None,
                 };
-                out.push(match (m["type"].as_str(), button) {
-                    (_, Some(data)) => Inbound::Button {
-                        update_id,
-                        from: from_s,
+                let kind = match (m["type"].as_str(), button) {
+                    (_, Some(data)) => Kind::Button {
                         data: data.to_owned(),
                         callback_id: None,
                         message_ref: m["context"]["id"].as_str().map(str::to_owned),
                     },
-                    (Some("text"), None) => Inbound::Text {
-                        update_id,
+                    (Some("text"), None) => Kind::Text {
                         name: name_of(from),
-                        from: from_s,
                         text: m["text"]["body"].as_str().unwrap_or_default().to_owned(),
                     },
-                    _ => Inbound::Other {
-                        update_id,
-                        from: from_s,
-                    },
+                    _ => Kind::Other,
+                };
+                // WhatsApp does not say which language the person uses.
+                out.push(Inbound {
+                    update_id,
+                    from: from_s,
+                    lang: None,
+                    kind,
                 });
             }
         }
@@ -207,7 +231,7 @@ impl WhatsApp {
     }
 
     /// A picture with a few words under it: uploaded first, then sent by its id.
-    pub(crate) async fn send_picture(&self, to: &str, png: Vec<u8>, caption: String) -> Result<(), Error> {
+    pub async fn send_picture(&self, to: &str, png: Vec<u8>, caption: String) -> Result<(), Error> {
         let file = Part::bytes(png)
             .file_name("chart.png")
             .mime_str("image/png")
@@ -262,6 +286,69 @@ impl WhatsApp {
                           "template": { "name": name, "language": { "code": lang },
                           "components": [{ "type": "body", "parameters": [{ "type": "text", "text": text }] }] } }))
             .await
+    }
+}
+
+impl ChatChannel for WhatsApp {
+    fn channel(&self) -> Channel {
+        Channel::WHATSAPP
+    }
+
+    fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
+        Box::pin(WhatsApp::send(self, to, out))
+    }
+
+    /// Meta checks the subscription with a `GET` and the verify token, then signs every `POST`
+    /// with the app secret.
+    fn webhook(&self, hook: &Hook<'_>) -> Result<HookReply, Error> {
+        if hook.get {
+            return self
+                .verify(
+                    hook.param("hub.mode"),
+                    hook.param("hub.verify_token"),
+                    hook.param("hub.challenge"),
+                )
+                .filter(|c| c.len() <= 200)
+                .map(|c| HookReply::Echo(c.to_owned()))
+                .ok_or_else(|| Error::new(ErrorKind::Forbidden, "Verification failed."));
+        }
+        if !self.signed(hook.body, hook.header("x-hub-signature-256")) {
+            return Err(Error::new(
+                ErrorKind::Unauthenticated,
+                "Invalid or missing signature.",
+            ));
+        }
+        let payload: Value =
+            serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
+        Ok(HookReply::Updates(self.parse(&payload)))
+    }
+
+    fn check(&self) -> Fut<'_, Result<(), Error>> {
+        Box::pin(WhatsApp::check(self))
+    }
+
+    fn address(&self) -> Fut<'_, Option<String>> {
+        Box::pin(async { self.number.as_ref().map(|n| format!("+{n}")) })
+    }
+
+    fn link_url<'a>(&'a self, code: &'a str) -> Fut<'a, Option<String>> {
+        Box::pin(async move {
+            self.number
+                .as_ref()
+                .map(|n| format!("https://wa.me/{n}?text=link%20{code}"))
+        })
+    }
+
+    fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        Box::pin(WhatsApp::send_picture(self, to, png, caption))
+    }
+
+    fn can_send_late(&self) -> bool {
+        self.has_template()
+    }
+
+    fn send_late<'a>(&'a self, to: &'a str, text: &'a str) -> Fut<'a, Result<String, Error>> {
+        Box::pin(self.send_template(to, text))
     }
 }
 
@@ -383,6 +470,34 @@ mod tests {
             Some("42")
         );
         assert_eq!(w.verify(Some("subscribe"), Some("nope"), Some("42")), None);
+        let query = [
+            ("hub.mode".to_owned(), "subscribe".to_owned()),
+            ("hub.verify_token".to_owned(), "verify-me".to_owned()),
+            ("hub.challenge".to_owned(), "1158201444".to_owned()),
+        ];
+        let check = Hook {
+            get: true,
+            headers: &[],
+            query: &query,
+            body: b"",
+        };
+        assert_eq!(
+            ChatChannel::webhook(&w, &check).ok(),
+            Some(HookReply::Echo("1158201444".into()))
+        );
+        let headers = [("x-hub-signature-256".to_owned(), good.clone())];
+        let post = Hook {
+            get: false,
+            headers: &headers,
+            query: &[],
+            body,
+        };
+        assert_eq!(
+            ChatChannel::webhook(&w, &post).ok(),
+            Some(HookReply::Updates(Vec::new()))
+        );
+        let unsigned = Hook { headers: &[], ..post };
+        assert!(ChatChannel::webhook(&w, &unsigned).is_err());
     }
 
     #[test]
@@ -409,17 +524,20 @@ mod tests {
         assert_eq!(got.len(), 4, "{got:?}");
         assert_eq!(
             got[0],
-            Inbound::Text {
+            Inbound {
                 update_id: "wamid.1".into(),
                 from: "33612345678".into(),
-                name: "Ada".into(),
-                text: "link ABCD".into()
+                lang: None,
+                kind: Kind::Text {
+                    name: "Ada".into(),
+                    text: "link ABCD".into()
+                }
             }
         );
         assert!(
-            matches!(&got[1], Inbound::Button { data, message_ref: Some(r), .. } if data == "a:1:y" && r == "wamid.0")
+            matches!(&got[1].kind, Kind::Button { data, message_ref: Some(r), .. } if data == "a:1:y" && r == "wamid.0")
         );
-        assert!(matches!(&got[2], Inbound::Button { data, .. } if data == "c:1:4"));
-        assert!(matches!(&got[3], Inbound::Other { .. }));
+        assert!(matches!(&got[2].kind, Kind::Button { data, .. } if data == "c:1:4"));
+        assert!(matches!(&got[3].kind, Kind::Other));
     }
 }

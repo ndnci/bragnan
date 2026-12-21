@@ -9,6 +9,8 @@ its Conventional Commits.
 ### Languages
 - Counts read correctly in Arabic, Russian and Ukrainian everywhere: 22 texts used one plural where
   these languages have three to five.
+- **Your assistant speaks your language in chat apps** too: what it says by itself in Telegram and
+  WhatsApp (linking, approvals, done, stopped) was in English only.
 
 ### The assistant
 - **It learns from its requests**: after a hard one, it keeps what worked as a skill, corrects the skill
@@ -75,6 +77,15 @@ its Conventional Commits.
   message box.
 - New topics get a short title of their own instead of the first words of your question.
 - Answering no to a question with Escape closes the question alone, not the window behind it.
+- **My Bragnan → Chats** shows the steps to link a chat, how long a chat app lets your assistant answer
+  after your last message, and what to send there to unlink; those who set up chat apps see the ones
+  the server could add.
+
+### Chat apps
+- Every chat app is now a module of one registry, with one webhook address pattern
+  (`/api/v1/channels/<app>/webhook`, the same addresses as before for Telegram and WhatsApp) and a
+  new `GET /api/v1/chats/channels`; `GET /api/v1/chats` returns the links only. This prepares many more
+  chat apps.
 
 ## 0.4.0 — 2026-12-20
 

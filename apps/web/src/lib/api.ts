@@ -4160,11 +4160,21 @@ export function useMailCommands(id: string | null) {
   });
 }
 
-// Telegram and WhatsApp (C-002)
+// Chat apps (C-002, ADR-0101)
 
 export type Chats = Schemas["Chats"];
 export type ChatLink = Schemas["ChatLink"];
 export type ChatCode = Schemas["ChatCode"];
+export type ChatApp = Schemas["ChatChannel"];
+
+/** Every chat app Bragnan knows, and whether this server has it. */
+export function useChatApps() {
+  return useQuery({
+    queryKey: ["chats", "channels"],
+    queryFn: () => unwrap(api.GET("/api/v1/chats/channels")),
+    staleTime: 60_000,
+  });
+}
 
 const chatsKey = ["chats"] as const;
 
@@ -4183,7 +4193,7 @@ function useChatsMutation<T, R>(fn: (v: T) => Promise<R>) {
 }
 
 export function useCreateChatCode() {
-  return useChatsMutation((channel: "telegram" | "whatsapp") =>
+  return useChatsMutation((channel: string) =>
     unwrap(api.POST("/api/v1/chats/codes", { body: { channel } })),
   );
 }

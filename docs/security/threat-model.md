@@ -442,9 +442,12 @@ chat webhooks directly.
 
 - A chat acts for a person only after that person sent, from the chat, a one-time code made in the
   app (15 minutes, hashed, rate limited). An unlinked chat only receives instructions (ADR-0022).
-- The Telegram webhook requires the configured secret token; the WhatsApp webhook requires a valid
-  HMAC-SHA256 signature with the app secret. Both are compared in constant time. Without a secret,
-  Telegram updates are only fetched by the worker, and the webhook refuses every call.
+- Every chat app has the same webhook route, and each checks its own proof before reading anything
+  (ADR-0101): the Telegram webhook requires the configured secret token; the WhatsApp webhook
+  requires a valid HMAC-SHA256 signature with the app secret. Both are compared in constant time.
+  Without a secret, Telegram updates are only fetched by the worker, and the webhook refuses every
+  call. An app that is not set up, or that Bragnan does not know, is not found; the query string of
+  a call is limited to 2 KiB.
 - A message from a linked chat has the person's permissions only. An approval button is decided in
   the chat owner's scope, once; approvals from a chat can be turned off per chat. Replies are plain
   text, so nothing in an answer is interpreted by the chat app.

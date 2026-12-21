@@ -1,19 +1,16 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Talking to the assistant from Telegram and WhatsApp (C-002), end to end against PostgreSQL,
-//! the real executor with the offline model, and local stand-ins for the Telegram Bot API and the
-//! WhatsApp Cloud API that record every call.
+//! the real executor with the offline model, and the stand-in for the chat apps' APIs
+//! (`bragnan_channels::testing`) that records every call.
 
-use std::sync::{Arc, Mutex};
-
-use axum::{Json, Router, body::Bytes, extract::State, http::Uri};
 use bragnan_agent::chat;
 use bragnan_agent::executor::execute;
 use bragnan_agent::runs::{self, RunJob};
 use bragnan_agent::tools::Registry;
 use bragnan_channels::links;
-use bragnan_channels::{Channel, Clients, Inbound};
-use bragnan_core::config::{Mode, TelegramConfig, WhatsAppConfig};
-use bragnan_core::redact::Secret;
+use bragnan_channels::testing::FakeChats;
+use bragnan_channels::{Channel, Clients, Inbound, Kind};
+use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_tasks::{Actor, Fields, NewTask};
 use serde_json::{Value, json};
@@ -23,96 +20,23 @@ use uuid::Uuid;
 mod common;
 use common::{env, seed};
 
-const TOKEN: &str = "4242:test-bot-token";
-const PHONE_ID: &str = "1055";
-
-type Calls = Arc<Mutex<Vec<(String, Value)>>>;
-
-/// Records `(method or path, body)` and answers like the real APIs.
-async fn fake(State(calls): State<Calls>, uri: Uri, body: Bytes) -> Json<Value> {
-    // A picture is not JSON: what is kept is its text, where its fields can be read.
-    let body: Value = serde_json::from_slice(&body)
-        .unwrap_or_else(|_| json!({ "multipart": String::from_utf8_lossy(&body) }));
-    let path = uri.path().to_owned();
-    let n = {
-        let mut c = calls.lock().unwrap();
-        c.push((path.rsplit('/').next().unwrap_or_default().to_owned(), body));
-        c.len()
-    };
-    if path.ends_with("/media") {
-        return Json(json!({ "id": "media-1" }));
-    }
-    if path.ends_with("/messages") {
-        return Json(json!({ "messages": [{ "id": format!("wamid.{n}") }] }));
-    }
-    let result = match path.rsplit('/').next() {
-        Some("getMe") => json!({ "username": "nova_test_bot" }),
-        Some("sendMessage") => json!({ "message_id": 500 + n }),
-        _ => json!(true),
-    };
-    Json(json!({ "ok": true, "result": result }))
+fn sent(calls: &FakeChats, method: &str) -> Vec<Value> {
+    calls.sent(method)
 }
 
-async fn server() -> (String, Calls) {
-    let calls: Calls = Arc::default();
-    let app = Router::new().fallback(fake).with_state(calls.clone());
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let addr = listener.local_addr().unwrap();
-    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-    (format!("http://{addr}"), calls)
-}
-
-fn clients(base: &str) -> Clients {
-    Clients::from_config(
-        Some(&TelegramConfig {
-            token: Secret::new(TOKEN.into()),
-            webhook_secret: None,
-            api_url: base.into(),
-        }),
-        Some(&WhatsAppConfig {
-            phone_number_id: PHONE_ID.into(),
-            access_token: Secret::new("wa-token".into()),
-            app_secret: Secret::new("wa-app-secret".into()),
-            verify_token: Secret::new("wa-verify".into()),
-            number: Some("15550001111".into()),
-            template: Some(("bragnan_notice".into(), "en".into())),
-            api_url: base.into(),
-        }),
-    )
-    .unwrap()
-}
-
-fn sent(calls: &Calls, method: &str) -> Vec<Value> {
-    calls
-        .lock()
-        .unwrap()
-        .iter()
-        .filter(|(m, _)| m == method)
-        .map(|(_, b)| b.clone())
-        .collect()
-}
-
-fn texts(calls: &Calls) -> Vec<String> {
-    let mut out: Vec<String> = sent(calls, "sendMessage")
-        .into_iter()
-        .map(|b| b["text"].as_str().unwrap().to_owned())
-        .collect();
-    out.extend(sent(calls, "messages").into_iter().map(|b| {
-        b["text"]["body"]
-            .as_str()
-            .or(b["interactive"]["body"]["text"].as_str())
-            .unwrap_or_default()
-            .to_owned()
-    }));
-    out
+fn texts(calls: &FakeChats) -> Vec<String> {
+    calls.texts()
 }
 
 fn text(id: u32, from: &str, text: &str) -> Inbound {
-    Inbound::Text {
+    Inbound {
         update_id: id.to_string(),
         from: from.into(),
-        name: "Ada".into(),
-        text: text.into(),
+        lang: None,
+        kind: Kind::Text {
+            name: "Ada".into(),
+            text: text.into(),
+        },
     }
 }
 
@@ -187,13 +111,13 @@ async fn exists(db: &Db, task: Uuid) -> bool {
 #[tokio::test]
 async fn telegram_link_talk_and_approve_from_the_chat() {
     let db = fresh_db().await;
-    let (base, calls) = server().await;
-    let cl = clients(&base);
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
 
     // An unknown chat only gets instructions, and starts nothing.
-    chat::handle(&db, &cl, Channel::Telegram, text(1, "777", "hello"))
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(1, "777", "hello"))
         .await
         .unwrap();
     assert!(texts(&calls)[0].contains("not linked"));
@@ -204,15 +128,15 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert_eq!(runs, 0);
 
     // A wrong code, then the right one (as sent by the t.me link).
-    chat::handle(&db, &cl, Channel::Telegram, text(2, "777", "/start ZZZZ2345"))
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(2, "777", "/start ZZZZ2345"))
         .await
         .unwrap();
     assert!(texts(&calls)[1].contains("not valid"));
-    let c = code(&db, ada, Channel::Telegram).await;
+    let c = code(&db, ada, Channel::TELEGRAM).await;
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
+        Channel::TELEGRAM,
         text(3, "777", &format!("/start {c}")),
     )
     .await
@@ -233,7 +157,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
+        Channel::TELEGRAM,
         text(4, "778", &format!("/start {c}")),
     )
     .await
@@ -249,7 +173,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
+        Channel::TELEGRAM,
         text(
             5,
             "777",
@@ -261,7 +185,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert_eq!(sent(&calls, "sendChatAction").len(), 1);
     let run = chat_run(&db).await;
     // The same update again (a retried webhook) is ignored.
-    chat::handle(&db, &cl, Channel::Telegram, text(5, "777", "again"))
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(5, "777", "again"))
         .await
         .unwrap();
     let count: i64 = sqlx::query_scalar("SELECT count(*) FROM chat_runs")
@@ -289,11 +213,11 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
         .unwrap();
 
     // Someone else's chat pressing a forged button changes nothing.
-    let b = code(&db, bob, Channel::Telegram).await;
+    let b = code(&db, bob, Channel::TELEGRAM).await;
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
+        Channel::TELEGRAM,
         text(6, "888", &format!("/start {b}")),
     )
     .await
@@ -301,13 +225,16 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
-        Inbound::Button {
+        Channel::TELEGRAM,
+        Inbound {
             update_id: "7".into(),
             from: "888".into(),
-            data: allow.clone(),
-            callback_id: Some("cb-bob".into()),
-            message_ref: None,
+            lang: None,
+            kind: Kind::Button {
+                data: allow.clone(),
+                callback_id: Some("cb-bob".into()),
+                message_ref: None,
+            },
         },
     )
     .await
@@ -320,13 +247,16 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
-        Inbound::Button {
+        Channel::TELEGRAM,
+        Inbound {
             update_id: "8".into(),
             from: "777".into(),
-            data: allow,
-            callback_id: Some("cb-ada".into()),
-            message_ref: Some(message_ref.clone()),
+            lang: None,
+            kind: Kind::Button {
+                data: allow,
+                callback_id: Some("cb-ada".into()),
+                message_ref: Some(message_ref.clone()),
+            },
         },
     )
     .await
@@ -358,7 +288,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     chat::handle(
         &db,
         &cl,
-        Channel::Telegram,
+        Channel::TELEGRAM,
         text(
             9,
             "777",
@@ -375,11 +305,11 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert!(ask.get("reply_markup").is_none());
 
     // /stop unlinks; the chat is a stranger again.
-    chat::handle(&db, &cl, Channel::Telegram, text(10, "777", "/stop"))
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(10, "777", "/stop"))
         .await
         .unwrap();
     assert!(texts(&calls).last().unwrap().contains("no longer linked"));
-    chat::handle(&db, &cl, Channel::Telegram, text(11, "777", "hello?"))
+    chat::handle(&db, &cl, Channel::TELEGRAM, text(11, "777", "hello?"))
         .await
         .unwrap();
     assert!(texts(&calls).last().unwrap().contains("not linked"));
@@ -394,15 +324,15 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
 #[tokio::test]
 async fn whatsapp_link_answer_and_the_24_hour_window() {
     let db = fresh_db().await;
-    let (base, calls) = server().await;
-    let cl = clients(&base);
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
 
-    let c = code(&db, ada, Channel::Whatsapp).await;
+    let c = code(&db, ada, Channel::WHATSAPP).await;
     chat::handle(
         &db,
         &cl,
-        Channel::Whatsapp,
+        Channel::WHATSAPP,
         text(1, "33612345678", &format!("link {c}")),
     )
     .await
@@ -413,10 +343,12 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     chat::handle(
         &db,
         &cl,
-        Channel::Whatsapp,
-        Inbound::Other {
+        Channel::WHATSAPP,
+        Inbound {
             update_id: "wamid.photo".into(),
             from: "33612345678".into(),
+            lang: None,
+            kind: Kind::Other,
         },
     )
     .await
@@ -426,7 +358,7 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     chat::handle(
         &db,
         &cl,
-        Channel::Whatsapp,
+        Channel::WHATSAPP,
         text(2, "33612345678", "What can you do?"),
     )
     .await
@@ -447,7 +379,7 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     );
 
     // Outside the 24-hour window, no free-form message is sent (and none is retried).
-    chat::handle(&db, &cl, Channel::Whatsapp, text(3, "33612345678", "And now?"))
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(3, "33612345678", "And now?"))
         .await
         .unwrap();
     let run = chat_run(&db).await;
@@ -466,7 +398,7 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     assert_eq!(replied, 0);
 
     // A linked person's one-word message that looks like a code is a message, not a code.
-    chat::handle(&db, &cl, Channel::Whatsapp, text(5, "33612345678", "strength"))
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(5, "33612345678", "strength"))
         .await
         .unwrap();
     let words: Vec<String> =
@@ -477,11 +409,11 @@ async fn whatsapp_link_answer_and_the_24_hour_window() {
     assert_eq!(words.last().map(String::as_str), Some("strength"));
 
     // STOP from WhatsApp unlinks.
-    chat::handle(&db, &cl, Channel::Whatsapp, text(4, "33612345678", "STOP"))
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(4, "33612345678", "STOP"))
         .await
         .unwrap();
     assert!(
-        links::find(&db, Channel::Whatsapp, "33612345678")
+        links::find(&db, Channel::WHATSAPP, "33612345678")
             .await
             .unwrap()
             .is_none()
@@ -519,22 +451,22 @@ async fn answered(db: &Db, cl: &Clients, scope: Scope, channel: Channel, from: &
 #[tokio::test]
 async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
     let db = fresh_db().await;
-    let (base, calls) = server().await;
-    let cl = clients(&base);
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
     for (scope, from, id) in [(ada, "42", 1), (bob, "77", 2)] {
-        let c = code(&db, scope, Channel::Telegram).await;
+        let c = code(&db, scope, Channel::TELEGRAM).await;
         chat::handle(
             &db,
             &cl,
-            Channel::Telegram,
+            Channel::TELEGRAM,
             text(id, from, &format!("/start {c}")),
         )
         .await
         .unwrap();
     }
-    let run = answered(&db, &cl, ada, Channel::Telegram, "42", DRAWN).await;
+    let run = answered(&db, &cl, ada, Channel::TELEGRAM, "42", DRAWN).await;
 
     let photo = sent(&calls, "sendPhoto").pop().unwrap()["multipart"].to_string();
     assert!(photo.contains("PNG") && photo.contains("Savings"));
@@ -549,12 +481,15 @@ async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
     let data = buttons[1][0]["callback_data"].as_str().unwrap().to_owned();
     assert!(data.len() <= 64);
 
-    let press = |id: &str, from: &str, data: &str| Inbound::Button {
+    let press = |id: &str, from: &str, data: &str| Inbound {
         update_id: id.into(),
         from: from.into(),
-        data: data.into(),
-        callback_id: Some("cb".into()),
-        message_ref: Some("5".into()),
+        lang: None,
+        kind: Kind::Button {
+            data: data.into(),
+            callback_id: Some("cb".into()),
+            message_ref: Some("5".into()),
+        },
     };
     let runs = async || -> i64 {
         sqlx::query_scalar("SELECT count(*) FROM runs")
@@ -568,12 +503,12 @@ async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
         ("p2", "42", format!("c:{run}:9")),
         ("p3", "42", "c:x:y".to_owned()),
     ] {
-        chat::handle(&db, &cl, Channel::Telegram, press(id, from, &data))
+        chat::handle(&db, &cl, Channel::TELEGRAM, press(id, from, &data))
             .await
             .unwrap();
         assert_eq!(runs().await, 1);
     }
-    chat::handle(&db, &cl, Channel::Telegram, press("p4", "42", &data))
+    chat::handle(&db, &cl, Channel::TELEGRAM, press("p4", "42", &data))
         .await
         .unwrap();
     assert_eq!(runs().await, 2);
@@ -594,19 +529,19 @@ async fn charts_are_pictures_and_a_question_is_answered_with_a_press() {
 #[tokio::test]
 async fn whatsapp_gets_the_picture_by_its_id() {
     let db = fresh_db().await;
-    let (base, calls) = server().await;
-    let cl = clients(&base);
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
-    let c = code(&db, ada, Channel::Whatsapp).await;
+    let c = code(&db, ada, Channel::WHATSAPP).await;
     chat::handle(
         &db,
         &cl,
-        Channel::Whatsapp,
+        Channel::WHATSAPP,
         text(1, "33612345678", &format!("link {c}")),
     )
     .await
     .unwrap();
-    answered(&db, &cl, ada, Channel::Whatsapp, "33612345678", DRAWN).await;
+    answered(&db, &cl, ada, Channel::WHATSAPP, "33612345678", DRAWN).await;
     let messages = sent(&calls, "messages");
     let [.., picture, said, asked] = &messages[..] else {
         panic!("{messages:?}")
@@ -614,4 +549,44 @@ async fn whatsapp_gets_the_picture_by_its_id() {
     assert_eq!(picture["image"], json!({ "id": "media-1", "caption": "Savings" }));
     assert_eq!(said["text"]["body"], "Savings grow.");
     assert_eq!(asked["interactive"]["type"], "button");
+}
+
+#[tokio::test]
+async fn chats_are_answered_in_the_persons_language() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    sqlx::query("UPDATE users SET locale = 'de' WHERE id = $1")
+        .bind(ada.user_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+
+    // Not linked yet: the language the chat app gives.
+    let mut hello = text(1, "777", "bonjour");
+    hello.lang = Some("fr-FR".into());
+    chat::handle(&db, &cl, Channel::TELEGRAM, hello).await.unwrap();
+    let fr = bragnan_notify::text::texts("fr");
+    assert_eq!(texts(&calls)[0], fr.chat.not_linked);
+
+    // Linked: the language of the account, whatever the chat app says, with its own stop word.
+    let c = code(&db, ada, Channel::WHATSAPP).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::WHATSAPP,
+        text(2, "33612345678", &format!("link {c}")),
+    )
+    .await
+    .unwrap();
+    let de = bragnan_notify::text::texts("de");
+    assert_eq!(
+        texts(&calls)[1],
+        bragnan_notify::text::fill(de.chat.linked, &[("stop", "STOP")])
+    );
+    chat::handle(&db, &cl, Channel::WHATSAPP, text(3, "33612345678", "STOP"))
+        .await
+        .unwrap();
+    assert_eq!(texts(&calls)[2], de.chat.unlinked);
 }

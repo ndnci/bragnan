@@ -1,0 +1,255 @@
+//! The chat apps Bragnan knows (ADR-0101): what each one is, in [`About`], and what a configured
+//! one does, through [`ChatChannel`]. Everything else (links, the agent, notifications, the API and
+//! the worker) only goes through these two, so a new chat app is one module and one line of
+//! [`ALL`].
+
+use std::future::Future;
+use std::pin::Pin;
+use std::sync::Arc;
+
+use bragnan_core::config::Config;
+use bragnan_core::error::{Error, ErrorKind};
+use serde::{Serialize, Serializer};
+
+use crate::{Inbound, Outgoing};
+
+/// A future a chat app returns; boxed, so that clients of every app fit in one list.
+pub type Fut<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
+
+/// Makes the client of a chat app when the configuration has one.
+pub type Build = fn(&Config) -> Result<Option<Arc<dyn ChatChannel>>, Error>;
+
+/// What a chat app is, the same on every instance.
+pub struct About {
+    /// Its name in the database, the API and addresses (`telegram`).
+    pub id: &'static str,
+    /// Its own name, never translated (`Telegram`).
+    pub title: &'static str,
+    /// People talk to their assistant there; otherwise it only receives notifications.
+    pub two_way: bool,
+    /// Tried against the real service. When not, the app says it is not confirmed yet.
+    pub confirmed: bool,
+    /// The setting of the instance that configures it (`bragnan_settings::catalog`).
+    pub setting: &'static str,
+    /// The field of that setting a refusal of the service is about.
+    pub secret_field: &'static str,
+    /// What a person sends to link their chat; `{code}` is the link code.
+    pub link: &'static str,
+    /// What a person sends to unlink it.
+    pub stop: &'static str,
+    /// The service only lets a business answer within so many hours of the person's last message.
+    pub window_hours: Option<i64>,
+    /// Several notifications of a subject go as one message (each message counts there).
+    pub batches: bool,
+    /// The client of this app when the configuration has one.
+    pub build: Build,
+}
+
+/// One of the chat apps of [`ALL`].
+#[derive(Clone, Copy)]
+pub struct Channel(&'static About);
+
+impl Channel {
+    pub const TELEGRAM: Channel = Channel(&crate::telegram::ABOUT);
+    pub const WHATSAPP: Channel = Channel(&crate::whatsapp::ABOUT);
+
+    pub fn as_str(self) -> &'static str {
+        self.0.id
+    }
+
+    pub fn about(self) -> &'static About {
+        self.0
+    }
+
+    pub fn title(self) -> &'static str {
+        self.0.title
+    }
+
+    /// A chat app Bragnan knows, by its name.
+    pub fn parse(s: &str) -> Option<Self> {
+        ALL.iter().copied().find(|c| c.as_str() == s)
+    }
+
+    /// The chat app a setting of the instance configures.
+    pub fn of_setting(unit: &str) -> Option<Self> {
+        ALL.iter().copied().find(|c| c.0.setting == unit)
+    }
+}
+
+impl PartialEq for Channel {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.id == other.0.id
+    }
+}
+
+impl Eq for Channel {}
+
+impl std::fmt::Debug for Channel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.0.id)
+    }
+}
+
+impl Serialize for Channel {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(self.0.id)
+    }
+}
+
+/// Every chat app Bragnan knows, in the order they are shown.
+pub const ALL: &[Channel] = &[Channel::TELEGRAM, Channel::WHATSAPP];
+
+/// A call a chat app made to this instance's webhook, as it arrived.
+pub struct Hook<'a> {
+    /// `GET`: a subscription check; otherwise a `POST` with something that happened.
+    pub get: bool,
+    /// Header names in lower case.
+    pub headers: &'a [(String, String)],
+    pub query: &'a [(String, String)],
+    pub body: &'a [u8],
+}
+
+impl Hook<'_> {
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers
+            .iter()
+            .find(|(n, _)| n == name)
+            .map(|(_, v)| v.as_str())
+    }
+
+    pub fn param(&self, name: &str) -> Option<&str> {
+        self.query
+            .iter()
+            .find(|(n, _)| n == name)
+            .map(|(_, v)| v.as_str())
+    }
+}
+
+/// What to do with a webhook call that passed its check.
+#[derive(Debug, PartialEq, Eq)]
+pub enum HookReply {
+    /// Handle these, then answer `200 OK`.
+    Updates(Vec<Inbound>),
+    /// Answer this text (a subscription challenge).
+    Echo(String),
+}
+
+fn unsupported() -> Error {
+    Error::new(ErrorKind::Conflict, "This chat app cannot do that.")
+}
+
+/// A configured chat app. The methods with a default are what not every app has.
+pub trait ChatChannel: Send + Sync + 'static {
+    fn channel(&self) -> Channel;
+
+    /// Sends a message; returns a reference to it, to change it later (empty when there is none).
+    fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>>;
+
+    /// Checks a webhook call (its secret or signature) and reads what it carries. A chat app that
+    /// does not receive webhooks answers "not found".
+    fn webhook(&self, hook: &Hook<'_>) -> Result<HookReply, Error>;
+
+    /// Asks the service whether the configuration works (the token, the number).
+    fn check(&self) -> Fut<'_, Result<(), Error>>;
+
+    /// What people write to in the app, when known (`@bragnan_bot`, `+15550001111`).
+    fn address(&self) -> Fut<'_, Option<String>> {
+        Box::pin(async { None })
+    }
+
+    /// An address that opens the chat with the link code ready to send.
+    fn link_url<'a>(&'a self, _code: &'a str) -> Fut<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
+    /// A picture (PNG) with a few words under it.
+    fn send_picture<'a>(
+        &'a self,
+        _to: &'a str,
+        _png: Vec<u8>,
+        _caption: String,
+    ) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async { Err(unsupported()) })
+    }
+
+    /// Replaces a message once its buttons were answered.
+    fn settle<'a>(
+        &'a self,
+        _to: &'a str,
+        _message_ref: &'a str,
+        _text: &'a str,
+    ) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async { Ok(()) })
+    }
+
+    /// Tells the app a pressed button was seen, with a short notice; `false` when the app has no
+    /// such thing (the notice is then sent as a message).
+    fn acknowledge<'a>(&'a self, _callback_id: &'a str, _notice: Option<&'a str>) -> Fut<'a, bool> {
+        Box::pin(async { false })
+    }
+
+    /// Shows that the assistant is writing.
+    fn typing<'a>(&'a self, _to: &'a str) -> Fut<'a, ()> {
+        Box::pin(async {})
+    }
+
+    /// Sends outside the window of [`About::window_hours`] (an approved template).
+    fn can_send_late(&self) -> bool {
+        false
+    }
+
+    fn send_late<'a>(&'a self, _to: &'a str, _text: &'a str) -> Fut<'a, Result<String, Error>> {
+        Box::pin(async { Err(unsupported()) })
+    }
+
+    /// Whether a subject can have its own thread in the person's chat.
+    fn topics(&self) -> Fut<'_, bool> {
+        Box::pin(async { false })
+    }
+
+    /// A new thread for a subject; returns its id.
+    fn create_topic<'a>(&'a self, _to: &'a str, _name: &'a str) -> Fut<'a, Result<String, Error>> {
+        Box::pin(async { Err(unsupported()) })
+    }
+
+    /// Updates are fetched by the worker ([`ChatChannel::poll`]) rather than received by webhook.
+    fn polls(&self) -> bool {
+        false
+    }
+
+    /// Waits a little for updates after `cursor`; returns them with the next cursor.
+    fn poll<'a>(&'a self, cursor: &'a str) -> Fut<'a, Result<(Vec<Inbound>, String), Error>> {
+        Box::pin(async move { Ok((Vec::new(), cursor.to_owned())) })
+    }
+
+    /// Points the service at this instance's webhook, or away from it with `None` before polling.
+    fn set_webhook<'a>(&'a self, _url: Option<&'a str>) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async { Ok(()) })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_chat_app_has_its_own_name_and_setting() {
+        let mut ids: Vec<&str> = ALL.iter().map(|c| c.as_str()).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), ALL.len());
+        for c in ALL {
+            let a = c.about();
+            assert!(
+                a.id.len() <= 30 && a.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'_'),
+                "{}",
+                a.id
+            );
+            assert!(a.link.contains("{code}"), "{}", a.id);
+            assert!(!a.stop.is_empty() && !a.title.is_empty() && !a.secret_field.is_empty());
+            assert_eq!(Channel::parse(a.id), Some(*c));
+            assert_eq!(Channel::of_setting(a.setting), Some(*c));
+        }
+        assert_eq!(Channel::parse("sms"), None);
+    }
+}

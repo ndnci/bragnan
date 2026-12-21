@@ -34,7 +34,7 @@ pub struct KindChannels {
 pub struct Settings {
     pub email_enabled: bool,
     pub push_enabled: bool,
-    /// Linked chats (Telegram, WhatsApp), when the person has any.
+    /// Linked chats of chat apps, when the person has any.
     #[serde(default = "on")]
     pub chat_enabled: bool,
     #[serde(default)]

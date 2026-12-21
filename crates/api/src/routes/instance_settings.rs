@@ -225,10 +225,8 @@ fn checked(state: &AppState, next: &Stored, unit: &Unit) -> Result<Config, Error
 
 /// Settings whose service is asked before they are saved (`answers`).
 fn has_service(unit: &Unit) -> bool {
-    matches!(
-        unit.id,
-        "google" | "microsoft" | "dropbox" | "oidc" | "telegram" | "whatsapp"
-    )
+    matches!(unit.id, "google" | "microsoft" | "dropbox" | "oidc")
+        || bragnan_channels::Channel::of_setting(unit.id).is_some()
 }
 
 /// Each check sends a secret to another service: limited like sign-in attempts, apart from the
@@ -273,16 +271,13 @@ async fn answers(cfg: &Config, unit: &Unit) -> Result<(), Error> {
             }
             None => Ok(()),
         },
-        "telegram" | "whatsapp" => {
-            let clients =
-                bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())?;
-            match (unit.id, &clients.telegram, &clients.whatsapp) {
-                ("telegram", Some(bot), _) => chat(bot.username().await.map(|_| ()), "bot_token"),
-                ("whatsapp", _, Some(w)) => chat(w.check().await, "access_token"),
-                _ => Ok(()),
-            }
-        }
-        _ => Ok(()),
+        id => match bragnan_channels::Channel::of_setting(id) {
+            Some(channel) => match (channel.about().build)(cfg)? {
+                Some(app) => chat(app.check().await, channel.about().secret_field),
+                None => Ok(()),
+            },
+            None => Ok(()),
+        },
     }
 }
 

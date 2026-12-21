@@ -2,7 +2,16 @@
 
 People can talk to their assistant from Telegram or WhatsApp, answer its approval requests there
 and get notifications there. Each person links their own chat in My Bragnan → Chats with a
-one-time code. Design: ADR-0022.
+one-time code. Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each
+calls this instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook`.
+
+What the assistant writes there by itself (a chat is not linked, it is linked now, the approval
+buttons, done, stopped) is in the person's language once the chat is linked; before that, in the
+language the chat app gives (Telegram does, WhatsApp does not), otherwise in English.
+
+A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
+documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
+confirmed.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. The same settings can
@@ -72,8 +81,9 @@ title", or the number of new messages.
 
 ## Checking
 
-- My Bragnan → Chats shows the apps this instance has. *Link* makes a code and a link that opens
-  the chat with the code ready to send.
+- My Bragnan → Chats shows the apps this instance has, and to those who set them up the ones it
+  could add. *Link* makes a code and a link that opens the chat with the code ready to send.
+  `GET /api/v1/chats/channels` lists every chat app Bragnan knows and whether this instance has it.
 - The worker logs a line when an app refuses a message (`chat answer not sent`, `chat
   notification refused`: the bot was blocked, a template is missing). Tokens never appear in logs.
 - Notification outcomes for chats are in `notification_deliveries` with channel `chat`.

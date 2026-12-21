@@ -1,4 +1,4 @@
-//! Talking to the assistant from Telegram or WhatsApp (C-002, ADR-0022).
+//! Talking to the assistant from a chat app (C-002, ADR-0022, ADR-0101).
 //!
 //! [`handle`] takes one thing a person did in a chat: a link code, `/stop`, a message (which
 //! starts a run like one typed in the app, with the same permissions) or an approval button.
@@ -7,119 +7,136 @@
 //! Allow / Deny buttons when the person allowed approvals from that chat.
 //!
 //! Every update is handled once (`chat_updates`). An unlinked chat only ever gets instructions.
+//! What the assistant writes by itself is in the person's language, or in the one the chat app
+//! gives for a chat not linked yet.
 
 use bragnan_channels::links::{self, Link};
-use bragnan_channels::{Button, Channel, Clients, Inbound, Outgoing, first_time};
+use bragnan_channels::{Button, Channel, Clients, Inbound, Kind, Outgoing, first_time};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, db_err, sqlx};
+use bragnan_notify::text::{ChatTexts, fill, texts};
 use bragnan_views::Shows;
 use uuid::Uuid;
 
 use crate::approvals::{self, Remember};
 use crate::runs::{self, StartRun};
 
-const NOT_LINKED: &str = "This chat is not linked to a Bragnan account. In Bragnan, open My Bragnan → \
-                          Chats, make a link code and send it here.";
-const BAD_CODE: &str =
-    "This code is not valid or has expired. Make a new one in Bragnan: My Bragnan → Chats.";
-const LINKED: &str = "This chat is now linked to your Bragnan account. Write here to talk to your assistant. \
-                      Send /stop to unlink it.";
-const UNLINKED: &str = "This chat is no longer linked to Bragnan.";
-const TEXT_ONLY: &str = "Here I read text messages. Send photos, voice notes and files from the Bragnan app.";
+fn words(locale: &str) -> &'static ChatTexts {
+    &texts(locale).chat
+}
+
+/// The language of a linked person.
+async fn locale_of(db: &Db, user_id: Uuid) -> Result<String, Error> {
+    let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_optional(db.system())
+        .await
+        .map_err(db_err)?;
+    Ok(locale.unwrap_or_else(|| "en".into()))
+}
+
+/// Tells a chat it is no longer linked, in its owner's language (unlinked from the app).
+pub async fn say_unlinked(db: &Db, clients: &Clients, link: &Link) {
+    let locale = locale_of(db, link.user_id).await.unwrap_or_else(|_| "en".into());
+    let _ = clients.send(link, &Outgoing::text(words(&locale).unlinked)).await;
+}
 
 /// Prefix of approval button data: `a:<approval id>:y` or `a:<approval id>:n`.
 const APPROVAL: &str = "a:";
 /// Prefix of the data of an answer to press: `c:<run id>:<place in the list>`.
 const CHOICE: &str = "c:";
 
+/// Answers a chat that just wrote, linked or not: whatever window the app has is open.
 async fn reply(clients: &Clients, channel: Channel, to: &str, out: Outgoing) {
-    let sent = match channel {
-        Channel::Telegram => match &clients.telegram {
-            Some(t) => t.send(to, &out).await.map(|_| ()),
-            None => Ok(()),
-        },
-        // An unlinked WhatsApp number just wrote to us, so the 24-hour window is open.
-        Channel::Whatsapp => match &clients.whatsapp {
-            Some(w) => w.send(to, &out).await.map(|_| ()),
-            None => Ok(()),
-        },
-    };
-    if let Err(e) = sent {
+    if let Err(e) = clients.reply(channel, to, &out).await {
         tracing::info!(channel = channel.as_str(), error = %e.message, "chat reply not sent");
     }
 }
 
 /// Handles one update from a chat.
 pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbound) -> Result<(), Error> {
-    if !first_time(db, channel, inbound.update_id()).await? {
+    if !first_time(db, channel, &inbound.update_id).await? {
         return Ok(());
     }
-    let from = inbound.from().to_owned();
-    match inbound {
-        Inbound::Text { text, name, .. } => {
+    let from = inbound.from.clone();
+    // Until the chat is linked, the language the chat app gives.
+    let guess = inbound.locale();
+    let own = async |link: &Link| locale_of(db, link.user_id).await;
+    match inbound.kind {
+        Kind::Text { text, name } => {
             if let Some(code) = links::code_in(&text) {
                 let answer = match links::redeem(db, channel, &code, &from, &name).await {
-                    Ok(Some(_)) => LINKED.to_owned(),
+                    Ok(Some(link)) => {
+                        let w = words(&own(&link).await?);
+                        fill(w.linked, &[("stop", channel.about().stop)])
+                    }
                     // A linked person writing one word that looks like a code ("STRENGTH") is
                     // talking to the assistant, unless they said it was a code.
                     Ok(None) if !explicit_code(&text) => match links::find(db, channel, &from).await? {
                         Some(link) => return start(db, clients, &link, text, None).await,
-                        None => BAD_CODE.to_owned(),
+                        None => words(guess).bad_code.to_owned(),
                     },
-                    Ok(None) => BAD_CODE.to_owned(),
-                    Err(e) if e.kind == ErrorKind::Conflict => e.message,
+                    Ok(None) => words(guess).bad_code.to_owned(),
+                    Err(e) if e.kind == ErrorKind::Conflict => words(guess).taken.to_owned(),
                     Err(e) => return Err(e),
                 };
                 reply(clients, channel, &from, Outgoing::text(answer)).await;
                 return Ok(());
             }
             if links::is_stop(&text) {
+                let link = links::find(db, channel, &from).await?;
+                let w = match &link {
+                    Some(l) => words(&own(l).await?),
+                    None => words(guess),
+                };
                 let answer = if links::unlink_chat(db, channel, &from).await? {
-                    UNLINKED
+                    w.unlinked
                 } else {
-                    NOT_LINKED
+                    w.not_linked
                 };
                 reply(clients, channel, &from, Outgoing::text(answer)).await;
                 return Ok(());
             }
             let Some(link) = links::find(db, channel, &from).await? else {
-                reply(clients, channel, &from, Outgoing::text(NOT_LINKED)).await;
+                reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
                 return Ok(());
             };
             start(db, clients, &link, text, None).await
         }
-        Inbound::Button {
+        Kind::Button {
             data,
             callback_id,
             message_ref,
-            ..
         } => {
             let link = links::find(db, channel, &from).await?;
+            let app = clients.get(channel);
             if let (Some(link), Some(rest)) = (&link, data.strip_prefix(CHOICE)) {
-                if let (Some(t), Some(id)) = (&clients.telegram, callback_id.as_deref()) {
-                    t.answer_button(id, None).await;
+                if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
+                    app.acknowledge(id, None).await;
                 }
                 return choose(db, clients, link, rest, message_ref.as_deref()).await;
             }
             let notice = match (&link, data.strip_prefix(APPROVAL)) {
-                (None, _) => Some(NOT_LINKED.to_owned()),
+                (None, _) => Some(words(guess).not_linked.to_owned()),
                 (Some(link), Some(rest)) => {
-                    Some(answer_approval(db, clients, link, rest, message_ref.as_deref()).await?)
+                    let w = words(&own(link).await?);
+                    Some(answer_approval(db, clients, w, link, rest, message_ref.as_deref()).await?)
                 }
                 (Some(_), None) => None,
             };
-            if let (Some(t), Some(id)) = (&clients.telegram, callback_id.as_deref()) {
-                t.answer_button(id, notice.as_deref()).await;
-            } else if let Some(n) = notice {
+            let shown = match (app, callback_id.as_deref()) {
+                (Some(app), Some(id)) => app.acknowledge(id, notice.as_deref()).await,
+                _ => false,
+            };
+            if let (false, Some(n)) = (shown, notice) {
                 reply(clients, channel, &from, Outgoing::text(n)).await;
             }
             Ok(())
         }
-        Inbound::Other { .. } => {
-            let answer = if links::find(db, channel, &from).await?.is_some() {
-                TEXT_ONLY
-            } else {
-                NOT_LINKED
+        Kind::Other => {
+            let answer = match links::find(db, channel, &from).await? {
+                Some(link) => words(&own(&link).await?).text_only,
+                None => words(guess).not_linked,
             };
             reply(clients, channel, &from, Outgoing::text(answer)).await;
             Ok(())
@@ -174,8 +191,8 @@ async fn start(
         .await
         .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
-    if let (Channel::Telegram, Some(t)) = (link.channel, &clients.telegram) {
-        t.typing(&link.external_id).await;
+    if let Some(app) = clients.get(link.channel) {
+        app.typing(&link.external_id).await;
     }
     Ok(())
 }
@@ -219,8 +236,8 @@ async fn choose(
     let Some((conversation, context, locale, answer)) = found else {
         return Ok(());
     };
-    let words = &bragnan_notify::text::texts(&locale).views;
-    let Some(asked) = bragnan_views::plain(&answer, words, &locale, SHOWS).choices else {
+    let views = &texts(&locale).views;
+    let Some(asked) = bragnan_views::plain(&answer, views, &locale, SHOWS).choices else {
         return Ok(());
     };
     let Some(option) = asked.options.get(at) else {
@@ -242,7 +259,7 @@ async fn send_answer(
     run_id: Uuid,
     answer: &str,
 ) -> Result<(), Error> {
-    let t = bragnan_notify::text::texts(locale);
+    let t = texts(locale);
     let mut plain = bragnan_views::plain(answer, &t.views, locale, SHOWS);
     for picture in std::mem::take(&mut plain.pictures) {
         if let Err(e) = clients.send_picture(link, picture.png, &picture.title).await {
@@ -278,40 +295,38 @@ async fn send_answer(
 async fn answer_approval(
     db: &Db,
     clients: &Clients,
+    w: &ChatTexts,
     link: &Link,
     rest: &str,
     message_ref: Option<&str>,
 ) -> Result<String, Error> {
     let Some((id, choice)) = rest.split_once(':') else {
-        return Ok("This button is not valid.".into());
+        return Ok(w.bad_button.into());
     };
     let (Ok(id), approve) = (Uuid::parse_str(id), choice == "y") else {
-        return Ok("This button is not valid.".into());
+        return Ok(w.bad_button.into());
     };
     if !link.approvals {
-        return Ok("Approvals from this chat are turned off. Answer in the Bragnan app.".into());
+        return Ok(w.approvals_off.into());
     }
     // Scoped to the chat's owner: an approval of anyone else is not found.
     match approvals::decide(db, link.scope(), id, approve, Remember::Once, None).await {
         Ok(a) => {
-            let text = format!(
-                "{} {}",
-                if approve { "✅ Allowed:" } else { "⛔ Denied:" },
-                a.summary
-            );
+            let line = if approve { w.allowed_line } else { w.denied_line };
+            let text = fill(line, &[("summary", &a.summary)]);
             if let Some(m) = message_ref {
                 clients.settle(link, m, &text).await;
             }
-            Ok(if approve { "Allowed." } else { "Denied." }.into())
+            Ok(if approve { w.allowed } else { w.denied }.into())
         }
-        Err(e) if matches!(e.kind, ErrorKind::Conflict | ErrorKind::NotFound) => Ok(e.message),
+        Err(e) if matches!(e.kind, ErrorKind::Conflict | ErrorKind::NotFound) => Ok(w.answered.into()),
         Err(e) => Err(e),
     }
 }
 
 type Finished = (Uuid, Uuid, String, Option<String>, Option<String>, String);
 type Report = (Uuid, Uuid, String);
-type Waiting = (Uuid, Uuid, String);
+type Waiting = (Uuid, Uuid, String, String);
 
 /// Sends answers of finished runs and approval requests of waiting ones (system path).
 pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
@@ -342,6 +357,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         if claimed == 0 {
             continue;
         }
+        let w = words(&locale);
         let out = match (status.as_str(), answer) {
             ("succeeded", Some(a)) if !a.trim().is_empty() => {
                 match send_answer(clients, &link, &locale, run_id, &a).await {
@@ -352,12 +368,12 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
                 }
                 continue;
             }
-            ("succeeded", _) => Outgoing::text("Done."),
-            ("cancelled", _) => Outgoing::text("Stopped."),
-            (_, _) => Outgoing::text(format!(
-                "I could not finish this{}",
-                error.map(|e| format!(": {e}")).unwrap_or_else(|| ".".into())
-            )),
+            ("succeeded", _) => Outgoing::text(w.done),
+            ("cancelled", _) => Outgoing::text(w.stopped),
+            (_, _) => Outgoing::text(match error {
+                Some(e) => fill(w.failed_because, &[("error", &e)]),
+                None => w.failed.to_owned(),
+            }),
         };
         match clients.send(&link, &out).await {
             Ok(_) => sent += 1,
@@ -403,8 +419,8 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     }
 
     let waiting: Vec<Waiting> = sqlx::query_as(
-        "SELECT a.id, c.link_id, a.summary
-         FROM approvals a JOIN chat_runs c ON c.run_id = a.run_id
+        "SELECT a.id, c.link_id, a.summary, u.locale
+         FROM approvals a JOIN chat_runs c ON c.run_id = a.run_id JOIN users u ON u.id = c.user_id
          WHERE a.status = 'pending' AND a.expires_at > now()
            AND NOT EXISTS (SELECT 1 FROM chat_prompts p WHERE p.approval_id = a.id)
          ORDER BY a.created_at LIMIT 50",
@@ -412,7 +428,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
-    for (approval_id, link_id, summary) in waiting {
+    for (approval_id, link_id, summary, locale) in waiting {
         let Some(link) = links::by_id(db, link_id).await? else {
             continue;
         };
@@ -431,32 +447,31 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         if inserted == 0 {
             continue;
         }
+        let w = words(&locale);
         let out = if link.approvals {
             Outgoing {
-                text: format!("Your assistant asks: {summary}"),
+                text: fill(w.asks, &[("summary", &summary)]),
                 buttons: vec![
                     Button {
-                        label: "Allow".into(),
+                        label: w.allow.into(),
                         data: format!("{APPROVAL}{approval_id}:y"),
                     },
                     Button {
-                        label: "Deny".into(),
+                        label: w.deny.into(),
                         data: format!("{APPROVAL}{approval_id}:n"),
                     },
                 ],
                 ..Outgoing::default()
             }
         } else {
-            Outgoing::text(format!(
-                "Your assistant waits for your approval in the Bragnan app: {summary}"
-            ))
+            Outgoing::text(fill(w.waits, &[("summary", &summary)]))
         };
         match clients.send(&link, &out).await {
             Ok(r) => {
                 sent += 1;
                 sqlx::query("UPDATE chat_prompts SET message_ref = $2 WHERE approval_id = $1")
                     .bind(approval_id)
-                    .bind(r)
+                    .bind((!r.is_empty()).then_some(r))
                     .execute(db.system())
                     .await
                     .map_err(db_err)?;

@@ -292,7 +292,7 @@ async fn a_service_is_asked_before_it_is_saved_and_its_secret_never_comes_back()
     );
     let (status, all) = put(json!({ "bot_token": "42:good" })).await;
     assert_eq!(status, StatusCode::OK, "{all}");
-    assert!(live.state().chats.telegram.is_some());
+    assert!(live.state().chats.has(bragnan_channels::Channel::TELEGRAM));
 }
 
 #[tokio::test]

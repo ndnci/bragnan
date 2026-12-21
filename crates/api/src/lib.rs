@@ -175,18 +175,15 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::calendar::delete_event),
         )
         .route("/chats", get(routes::chats::list))
+        .route("/chats/channels", get(routes::chats::channels))
         .route("/chats/codes", post(routes::chats::create_code))
         .route(
             "/chats/{id}",
             axum::routing::patch(routes::chats::update).delete(routes::chats::delete),
         )
         .route(
-            "/channels/telegram/webhook",
-            post(routes::chats::telegram_webhook),
-        )
-        .route(
-            "/channels/whatsapp/webhook",
-            get(routes::chats::whatsapp_verify).post(routes::chats::whatsapp_webhook),
+            "/channels/{channel}/webhook",
+            get(routes::chats::verify).post(routes::chats::webhook),
         )
         .route("/oauth/providers", get(routes::oauth::providers))
         .route("/oauth/connections", get(routes::oauth::list))

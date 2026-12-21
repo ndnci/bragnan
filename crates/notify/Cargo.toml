@@ -34,4 +34,5 @@ time.workspace = true
 utoipa.workspace = true
 
 [dev-dependencies]
+bragnan-channels = { workspace = true, features = ["testing"] }
 axum.workspace = true
