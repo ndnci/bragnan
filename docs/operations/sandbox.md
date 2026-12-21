@@ -43,6 +43,13 @@ docker run --rm --runtime=runsc hello-world             # check
 standard containers, which share the host's kernel; the health center keeps showing the **Code
 sandbox** check as a warning.
 
+## Turn it on on Coolify or Dokploy
+
+Their templates have the sandbox as an optional service. Install gVisor on the server with
+`sudo ./install.sh host --sandbox`, which prints the two values to set on the platform
+(`COMPOSE_PROFILES=sandbox` and `BRAGNAN_DOCKER_GID`), then deploy again: see
+[Coolify, Dokploy and OpenShip](platforms.md#the-code-sandbox). OpenShip has no optional services.
+
 ## Turn it on with Docker Compose
 
 The installer does all of this with `--sandbox`. By hand:

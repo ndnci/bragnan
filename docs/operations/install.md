@@ -171,6 +171,7 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh setup-link` | a new one-time setup link |
 | `./install.sh main-domain NAME` | make `https://NAME` the address of Bragnan, and Caddy's domain ([Domains](domains.md)) |
 | `./install.sh uninstall` | remove the containers; the data stays |
+| `./install.sh host --sandbox` | when Bragnan runs from a [platform template](platforms.md#the-code-sandbox) instead: install gVisor on this server and print the values to set on the platform; nothing else |
 
 `--dry-run` shows what install, update, restore, main-domain or uninstall would change without changing it.
 Questions are asked on the terminal; without one, `--yes` is needed and answers yes, except to
