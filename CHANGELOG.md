@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Security
+- **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
+  site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
+  like the other addresses that are not on the public internet. IPv6 works by allowlist from now on.
+  Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
+  allowed. Reported by Rein.
+
 ### Installer
 - **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
   repository "not signed", so the code sandbox stayed off. Where Google refuses the server's IPv6 address

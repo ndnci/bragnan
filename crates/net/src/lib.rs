@@ -64,14 +64,36 @@ pub fn validate_url(raw: &str) -> Result<Url, NetError> {
     Ok(url)
 }
 
-fn is_metadata(ip: IpAddr) -> bool {
-    match ip {
-        IpAddr::V4(v4) => v4 == Ipv4Addr::new(169, 254, 169, 254) || v4 == Ipv4Addr::new(100, 100, 100, 200),
-        IpAddr::V6(v6) => v6 == Ipv6Addr::new(0xfd00, 0xec2, 0, 0, 0, 0, 0, 0x254),
+/// The IPv4 address an IPv6 one stands for, in every form that carries one: a socket or a
+/// translator on the way delivers to that IPv4 address.
+fn embedded_v4(v6: Ipv6Addr) -> Option<Ipv4Addr> {
+    let s = v6.segments();
+    let v4 = |high: u16, low: u16| {
+        let ([a, b], [c, d]) = (high.to_be_bytes(), low.to_be_bytes());
+        Some(Ipv4Addr::new(a, b, c, d))
+    };
+    match s {
+        [0, 0, 0, 0, 0, 0xffff, high, low] // IPv4-mapped ::ffff:0:0/96
+        | [0, 0, 0, 0, 0xffff, 0, high, low] // IPv4-translated ::ffff:0:0:0/96
+        | [0x0064, 0xff9b, 0, 0, 0, 0, high, low] // NAT64 64:ff9b::/96
+        | [0x2002, high, low, ..] => v4(high, low), // 6to4 2002::/16
+        [0, 0, 0, 0, 0, 0, high, low] if high != 0 => v4(high, low), // IPv4-compatible ::/96
+        _ => None,
     }
 }
 
-/// True for every address that is not public unicast internet.
+fn is_metadata(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => v4 == Ipv4Addr::new(169, 254, 169, 254) || v4 == Ipv4Addr::new(100, 100, 100, 200),
+        IpAddr::V6(v6) => {
+            v6 == Ipv6Addr::new(0xfd00, 0xec2, 0, 0, 0, 0, 0, 0x254)
+                || embedded_v4(v6).is_some_and(|v4| is_metadata(IpAddr::V4(v4)))
+        }
+    }
+}
+
+/// True for every address that is not public unicast internet. IPv6 is an allowlist: what IANA has
+/// not given out as global unicast is refused, so a new special range needs no change here.
 pub fn is_non_public(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => {
@@ -86,22 +108,21 @@ pub fn is_non_public(ip: IpAddr) -> bool {
                 || o[0] == 0
                 || (o[0] == 100 && (64..128).contains(&o[1])) // CGNAT 100.64/10
                 || (o[0] == 192 && o[1] == 0 && o[2] == 0) // IETF 192.0.0/24
+                || (o[0] == 192 && o[1] == 88 && o[2] == 99) // 6to4 relays 192.88.99/24, deprecated
                 || (o[0] == 198 && (18..20).contains(&o[1])) // benchmarking 198.18/15
                 || o[0] >= 240 // reserved
         }
         IpAddr::V6(v6) => {
+            // The same socket as the IPv4 address: judged as that one.
             if let Some(v4) = v6.to_ipv4_mapped() {
                 return is_non_public(IpAddr::V4(v4));
             }
             let s = v6.segments();
-            v6.is_loopback()
-                || v6.is_unspecified()
-                || v6.is_multicast()
-                || (s[0] & 0xfe00) == 0xfc00 // ULA fc00::/7
-                || (s[0] & 0xffc0) == 0xfe80 // link-local fe80::/10
-                || (s[0] == 0x2001 && s[1] == 0x0db8) // documentation
-                || (s[0] == 0x0064 && s[1] == 0xff9b) // NAT64 (embeds IPv4)
-                || (s[0] == 0x2002) // 6to4 (embeds IPv4)
+            (s[0] & 0xe000) != 0x2000 // global unicast is 2000::/3
+                || (s[0] == 0x2001 && s[1] < 0x0200) // IETF 2001::/23: Teredo, benchmarking, ORCHID
+                || (s[0] == 0x2001 && s[1] == 0x0db8) // documentation 2001:db8::/32
+                || s[0] == 0x2002 // 6to4 (embeds IPv4)
+                || (s[0] == 0x3fff && s[1] < 0x1000) // documentation 3fff::/20
         }
     }
 }
@@ -230,11 +251,43 @@ mod tests {
             "fc00::1",
             "fe80::1",
             "::ffff:127.0.0.1",
+            "::ffff:10.0.0.1",
             "64:ff9b::7f00:1",
+            "64:ff9b:1::a9fe:a9fe",
+            // Found missing by a security report (2026-12-21).
+            "192.88.99.1",
+            "fec0::1",
+            "::ffff:0:7f00:1",
+            "::ffff:0:a9fe:a9fe",
+            "::7f00:1",
+            "2001::7f00:1",
+            "2001:2::1",
+            "2001:20::1",
+            "5f00::1",
+            // The rest of what is not global unicast.
+            "::",
+            "100::1",
+            "2001:db8::1",
+            "2002:7f00:1::",
+            "3fff::1",
+            "4000::1",
+            "ff02::1",
         ] {
             assert!(is_non_public(ip(bad)), "{bad} must be non-public");
         }
-        for good in ["1.1.1.1", "8.8.8.8", "2606:4700:4700::1111", "93.184.216.34"] {
+        for good in [
+            "1.1.1.1",
+            "8.8.8.8",
+            "93.184.216.34",
+            "192.88.98.1",
+            "::ffff:1.1.1.1",
+            "2001:200::1",
+            "2001:4860:4860::8888",
+            "2606:4700:4700::1111",
+            "2a00:1450:4007:80e::200e",
+            "2c0f:fb50::1",
+            "3fff:1000::1",
+        ] {
             assert!(!is_non_public(ip(good)), "{good} must be public");
         }
     }
@@ -244,8 +297,20 @@ mod tests {
         for p in [Policy::PublicOnly, Policy::AllowPrivate] {
             assert_eq!(check_ip(ip("169.254.169.254"), p), Err(NetError::Forbidden));
             assert_eq!(check_ip(ip("fd00:ec2::254"), p), Err(NetError::Forbidden));
+            for written_in_ipv6 in [
+                "::ffff:169.254.169.254",
+                "::ffff:0:a9fe:a9fe",
+                "::a9fe:a9fe",
+                "64:ff9b::a9fe:a9fe",
+                "2002:a9fe:a9fe::1",
+                "::ffff:100.100.100.200",
+            ] {
+                assert_eq!(check_ip(ip(written_in_ipv6), p), Err(NetError::Forbidden));
+            }
         }
         assert!(check_ip(ip("127.0.0.1"), Policy::AllowPrivate).is_ok());
+        assert!(check_ip(ip("::1"), Policy::AllowPrivate).is_ok());
+        assert!(check_ip(ip("::ffff:10.0.0.1"), Policy::AllowPrivate).is_ok());
         assert_eq!(
             check_ip(ip("127.0.0.1"), Policy::PublicOnly),
             Err(NetError::Forbidden)
