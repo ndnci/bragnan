@@ -47,8 +47,9 @@ zero-knowledge.
    token; the controller is the only process that reaches the container engine, and programs run
    in locked-down containers without network (ADR-0025). Web pages are rendered by a Chromium
    in such a container too, reaching the network only through the egress proxy (ADR-0028).
-7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
-   number; a chat acts for a person only once linked with a one-time code (ADR-0022).
+7. **Chat apps → API and worker.** Chat apps deliver what anyone writes to the bot, account or
+   number; a chat acts for a person only once linked with a one-time code (ADR-0022, ADR-0101). Apps
+   that only receive notifications are given a destination by each person instead (ADR-0106).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
    code sandbox, with the credentials the person gave them (ADR-0027).
@@ -179,8 +180,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   one archiving command for a day, and deleted once the folder is fetched (ADR-0057). Attempts
   are rate limited per person.
 
-- Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
-  production (ADR-0022).
+- Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
+  except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on
+  their own network (ADR-0022, ADR-0101).
 - The address of the self-hosting platform (ADR-0064) is typed by an administrator and may be
   private, because the platform is usually on the same machine. Only the scheme, host and port are
   kept and the paths are fixed in the code; redirects are refused and the interface gets a code,

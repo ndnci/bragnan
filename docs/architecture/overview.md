@@ -114,7 +114,7 @@ limits.
 | `crates/storage`, `crates/files` | Object stores; folders, versions, trash, quotas, scans, share links, migrations, sorting rules |
 | `crates/apps` | App manifest, packages, WebAssembly runtime, catalogue, registries |
 | `crates/mail` | IMAP and SMTP accounts (password or XOAUTH2), message parsing, authenticated commands by email |
-| `crates/channels` | Telegram and WhatsApp APIs, chat links |
+| `crates/channels` | The registry of chat apps (22 two-way, 4 for notifications only), their APIs, chat links and sealed destinations |
 | `crates/mcp` | MCP client (Streamable HTTP, and stdio through code sandbox sessions), tool validation, connected servers |
 | `crates/apis` | Web APIs people connect (ADR-0089): ready-made services, OpenAPI documents and GraphQL schemas, calls signed with a key of the vault, proposals |
 | `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs, the browser and workshops) and the client the agent's `run_code` and browser tools use |

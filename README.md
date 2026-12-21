@@ -111,9 +111,23 @@ At rest the four services use about 150 MiB of memory together; see
   and you can take over from a live view to sign in.
 - **Apps and MCP.** Signed WebAssembly apps with reviewed permissions and registries, a Rust SDK,
   apps the assistant writes and tests for you, and MCP servers over HTTP or stdio.
+- **Answers you can see and use.** Laid out in a card, with charts, tables, maps and diagrams, and
+  sliders, forms and choices that answer with a press. Ask several things at once: each topic has
+  its card beside the sphere.
+- **It learns from its work.** After a hard request it keeps what worked as a skill and corrects
+  the skill that led it wrong; you approve each change, or let it apply them, and can put any
+  earlier text back.
+- **Deep research, within a budget.** It searches the web and scientific papers, reads PDF and
+  office documents, sends helpers side by side and reports on the way; each request can have its
+  own budget and time, changed while it runs. Science kits (data, R, CAD, chemistry, biology…)
+  give its workshop the tools of a field.
+- **Roles and autonomy.** Roles say what each person may do and spend; three modes, from careful
+  to free, set how much the assistant may do without asking, and everything stays adjustable.
 - **Everywhere you are.** The web app, a phone app and a browser extension, paired straight to
-  your instance; Telegram and WhatsApp; voice in the browser or on the server. In 22
-  languages, from English to Arabic, Chinese and Ukrainian.
+  your instance; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
+  XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
+  webhook of yours; voice in the browser or on the server. In 22 languages, from English to Arabic,
+  Chinese and Ukrainian.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
 

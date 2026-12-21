@@ -62,7 +62,8 @@ To try many values of a parameter, or run the same analysis on many files, your 
 series at once, several runs side by side on the server's processors, and shows the results in a table:
 "Run the simulation for angles from 0 to 20 degrees, every 2 degrees, and compare the drag." Like the
 rest of the workshop, it has no internet and does not ask first. A series stops after five minutes at
-most; a longer one is split.
+most; a longer one is split. When the work also means reading many sources, ask for
+[deep research](deep-research.md).
 
 ## See what is there
 

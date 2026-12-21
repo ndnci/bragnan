@@ -13,13 +13,14 @@ While it is on, the request:
 
 - may work much longer: more turns, more actions, more tokens and more helpers (the limits below);
 - sends its helpers side by side, a few at once, instead of one after the other;
-- tells you how it is going now and then, in the app and in the chat app the request came from;
+- tells you how it is going now and then, in the app and in the [chat app](chat-apps.md) the request came from;
 - takes notes of its older work when it grows long, so that the model keeps what it found and your
   instructions stay word for word.
 
 To find and read its sources, the assistant searches the web and scientific papers, and reads pages, PDF
 and office documents, yours and those it finds. An administrator chooses the search service:
-[Web search and scientific papers](../operations/web-search.md).
+[Web search and scientific papers](../operations/web-search.md). To compute, simulate or chart what it
+found, it uses the [workshop](workshop.md) and its science kits.
 
 You can turn it off in the request's details at any time. Once you have turned it off, the assistant cannot
 turn it back on for that request.

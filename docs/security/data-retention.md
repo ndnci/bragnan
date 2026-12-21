@@ -22,7 +22,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Notifications | 90 days after being read; 365 days if never read | Users can remove one at any time from the inbox. |
 | Notification deliveries (email/push status) | Deleted with their notification | Status and a short reason code, and for each device its name, whether it took the message and the status the service answered; no content. |
 | Skills: their last 50 texts, the changes proposed, and which requests followed them | Deleted with the skill | Nothing is counted in private mode, and such requests are never looked back at. |
-| Linked chats (Telegram, WhatsApp) | Until the person unlinks (in the app or with `/stop`) or is deleted | The chat ID, the name the app shows and the time of the last message; no message content. Linking and unlinking are audited. |
+| Linked chats (every chat app) | Until the person unlinks (in the app or with `/stop`) or is deleted | The chat ID, the name the app shows and the time of the last message; no message content. Linking and unlinking are audited. |
+| Notification destinations (ntfy, Gotify, Pushover, webhooks) | Until the person stops them or is deleted | The topic, token, key or address (with its signing secret) the person gave, sealed with the instance's key, and the few characters shown to them. |
 | Chat link codes | One day after they expire | Only a hash of the code. |
 | Chat updates already handled | 7 days | App and update ID only, to handle retries once. |
 | MCP servers | Until the person removes them or is deleted | Name, address or program and arguments, the accepted and pending tool definitions, the last check's status; the token or the program's variables are sealed (only the variables' names in clear). Adding, changes and removal are audited. A program's sandbox container is removed after each call. |
