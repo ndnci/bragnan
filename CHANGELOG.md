@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.6.0 — 2026-12-21
+
 ### Install on Coolify, Dokploy and OpenShip
 - **Templates without scripts**: what was a shell script in the database service (the vault key, the
   roles of the database) is now `bragnan init`, in the server image, run once before the server. A
