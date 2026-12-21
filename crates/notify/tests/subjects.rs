@@ -4,11 +4,8 @@
 //! message a day (once, after quiet hours), Telegram gets one topic per subject or the subject's
 //! name in bold, and WhatsApp gets one message for several of the same subject.
 
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
-use axum::{Router, extract::State};
-use bragnan_core::config::{TelegramConfig, WhatsAppConfig};
-use bragnan_core::redact::Secret;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_notify::deliver::{self, Channels};
@@ -115,60 +112,14 @@ async fn statuses(db: &Db, n: Uuid) -> Vec<(String, String, Option<String>)> {
     .unwrap()
 }
 
-type Calls = Arc<Mutex<Vec<(String, Value)>>>;
+type Calls = bragnan_channels::testing::Calls;
 
-#[derive(Clone)]
-struct ChatApi {
-    calls: Calls,
-    topics: bool,
-}
-
-/// Stands in for the Telegram Bot API and the WhatsApp Cloud API.
-async fn chat_api(
-    State(s): State<ChatApi>,
-    uri: axum::http::Uri,
-    axum::Json(body): axum::Json<Value>,
-) -> axum::Json<Value> {
-    let last = uri.path().rsplit('/').next().unwrap_or_default().to_owned();
-    s.calls.lock().unwrap().push((last.clone(), body));
-    axum::Json(match last.as_str() {
-        "messages" => json!({ "messages": [{ "id": "wamid.1" }] }),
-        "getMe" => json!({ "ok": true, "result": { "id": 1, "is_bot": true, "username": "b_bot",
-                                                    "has_topics_enabled": s.topics } }),
-        "createForumTopic" => {
-            json!({ "ok": true, "result": { "message_thread_id": 55, "name": "x", "icon_color": 7322096 } })
-        }
-        _ => json!({ "ok": true, "result": { "message_id": 7 } }),
-    })
-}
-
+/// The stand-in for the chat apps' APIs, its bot with topics or not.
 async fn chats(topics: bool) -> (bragnan_channels::Clients, Calls) {
-    let calls: Calls = Arc::default();
-    let app = Router::new().fallback(chat_api).with_state(ChatApi {
-        calls: calls.clone(),
-        topics,
-    });
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let base = format!("http://{}", listener.local_addr().unwrap());
-    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-    let clients = bragnan_channels::Clients::from_config(
-        Some(&TelegramConfig {
-            token: Secret::new("4242:test-bot-token".into()),
-            webhook_secret: None,
-            api_url: base.clone(),
-        }),
-        Some(&WhatsAppConfig {
-            phone_number_id: "1055".into(),
-            access_token: Secret::new("wa-token".into()),
-            app_secret: Secret::new("wa-app-secret".into()),
-            verify_token: Secret::new("wa-verify".into()),
-            number: None,
-            template: Some(("bragnan_notice".into(), "en".into())),
-            api_url: base,
-        }),
-    )
-    .unwrap();
-    (clients, calls)
+    let fake = bragnan_channels::testing::FakeChats::start()
+        .await
+        .with_topics(topics);
+    (fake.clients(), fake.recorded())
 }
 
 fn channels(chats: bragnan_channels::Clients) -> Channels {

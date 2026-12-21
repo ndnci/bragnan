@@ -44,7 +44,7 @@ pub struct AppState {
     pub metrics: Arc<crate::metrics::HttpMetrics>,
     /// The app sandbox, started on first use (checking packages administrators add).
     pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
-    /// Telegram and WhatsApp, when configured.
+    /// The chat apps this instance has set up.
     pub chats: bragnan_channels::Clients,
     /// The instance's outgoing email, from the environment or set by an administrator.
     pub outgoing: bragnan_notify::outgoing::Outgoing,
@@ -177,11 +177,10 @@ impl Configured {
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
         let calendar = bragnan_calendar::Settings::from_config(cfg);
         Self {
-            chats: bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
-                .unwrap_or_else(|e| {
-                    tracing::error!(error = %e, "chat apps unavailable");
-                    bragnan_channels::Clients::default()
-                }),
+            chats: bragnan_channels::Clients::from_config(cfg).unwrap_or_else(|e| {
+                tracing::error!(error = %e, "chat apps unavailable");
+                bragnan_channels::Clients::default()
+            }),
             tools: Registry::builtin()
                 .with_files(files.clone(), None)
                 .with_web(

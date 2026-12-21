@@ -138,7 +138,7 @@ async fn serve() -> anyhow::Result<()> {
                 .run_until_replaced(shutdown.clone(), replaced.clone()),
         );
         let next = next_settings(&process, &environment, &db, &changed, &shutdown).await;
-        // One loop at a time talks to the chat apps: Telegram refuses two.
+        // One loop at a time talks to the chat apps: Telegram refuses two pollers.
         chats_stop.cancel();
         let _ = chats.await;
         replaced.cancel();
@@ -217,8 +217,7 @@ impl Process {
         bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
         let outgoing =
             bragnan_notify::outgoing::Outgoing::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
-        let chats = bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
-            .map_err(|e| anyhow::anyhow!(e.message))?;
+        let chats = bragnan_channels::Clients::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
         let channels = std::sync::Arc::new(
             bragnan_notify::deliver::Channels::new(
                 None,

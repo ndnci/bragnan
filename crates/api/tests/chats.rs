@@ -1,14 +1,15 @@
 //! Telegram and WhatsApp (C-002) through the API: link codes and their chat links, the links
-//! people manage, and the webhooks, which need Telegram's secret token or Meta's signature. The
-//! chat APIs are local stand-ins that record what was sent.
+//! people manage, the chat apps of the instance, and the webhooks, which need Telegram's secret
+//! token or Meta's signature. The chat APIs are the shared stand-in that records what was sent.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use aws_lc_rs::hmac;
-use axum::{Router, body::Body, extract::State};
+use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
+use bragnan_channels::testing::FakeChats;
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
 use bragnan_identity::bootstrap::{self, BootstrapState};
@@ -22,7 +23,7 @@ const SECRET: &str = "telegram-webhook-secret-0123456789";
 const APP_SECRET: &str = "whatsapp-app-secret";
 
 type Who = (String, String);
-type Calls = Arc<Mutex<Vec<(String, Value)>>>;
+type Calls = bragnan_channels::testing::Calls;
 
 async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, Vec<u8>) {
     let res = app.clone().oneshot(req).await.expect("response");
@@ -66,26 +67,9 @@ fn req(method: &str, uri: &str, who: &Who, body: Value) -> Request<Body> {
         .unwrap()
 }
 
-async fn chat_api(
-    State(calls): State<Calls>,
-    uri: http::Uri,
-    axum::Json(body): axum::Json<Value>,
-) -> axum::Json<Value> {
-    let last = uri.path().rsplit('/').next().unwrap_or_default().to_owned();
-    calls.lock().unwrap().push((last.clone(), body));
-    axum::Json(match last.as_str() {
-        "messages" => json!({ "messages": [{ "id": "wamid.1" }] }),
-        "getMe" => json!({ "ok": true, "result": { "username": "nova_test_bot" } }),
-        _ => json!({ "ok": true, "result": { "message_id": 7 } }),
-    })
-}
-
 async fn instance(with_chats: bool) -> (Router, Who, Calls) {
-    let calls: Calls = Arc::default();
-    let app = Router::new().fallback(chat_api).with_state(calls.clone());
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let base = format!("http://{}", listener.local_addr().unwrap());
-    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let fake = FakeChats::start().await;
+    let (base, calls) = (fake.base.clone(), fake.recorded());
 
     let db = fresh_db().await;
     let cfg = Config::from_lookup(move |k| match k {
@@ -181,10 +165,24 @@ async fn telegram_codes_links_and_the_webhook_secret() {
 
     let (st, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
     assert_eq!(st, StatusCode::OK);
-    let v = json_of(&body);
-    assert_eq!(v["telegram"]["bot"], "nova_test_bot");
-    assert_eq!(v["whatsapp"]["number"], "15550001111");
-    assert_eq!(v["links"], json!([]));
+    assert_eq!(json_of(&body), json!({ "links": [] }));
+    let (st, _, body) = call(&app, req("GET", "/api/v1/chats/channels", &who, Value::Null)).await;
+    assert_eq!(st, StatusCode::OK);
+    let channels = json_of(&body);
+    assert_eq!(
+        channels[0],
+        json!({ "id": "telegram", "title": "Telegram", "configured": true, "two_way": true,
+                "confirmed": true, "address": "@nova_test_bot", "link": "/start {code}",
+                "stop": "/stop", "window_hours": null, "setting": "telegram" })
+    );
+    assert_eq!(
+        (
+            channels[1]["id"].as_str(),
+            channels[1]["address"].as_str(),
+            channels[1]["window_hours"].as_i64()
+        ),
+        (Some("whatsapp"), Some("+15550001111"), Some(24))
+    );
 
     let c = code(&app, &who, "telegram").await;
     let code = c["code"].as_str().unwrap().to_owned();
@@ -332,10 +330,25 @@ async fn whatsapp_verification_and_signed_webhooks() {
 async fn without_chat_apps_there_is_nothing_to_link() {
     let (app, who, _) = instance(false).await;
     let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
-    assert_eq!(
-        json_of(&body),
-        json!({ "telegram": null, "whatsapp": null, "links": [] })
+    assert_eq!(json_of(&body), json!({ "links": [] }));
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats/channels", &who, Value::Null)).await;
+    let channels = json_of(&body);
+    assert!(
+        channels
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|c| c["configured"] == false && c["address"].is_null()),
+        "{channels}"
     );
+    let (st, _, _) = call(
+        &app,
+        Request::post("/api/v1/channels/carrier-pigeon/webhook")
+            .body(Body::from("{}"))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
     let (st, _, _) = call(
         &app,
         req(

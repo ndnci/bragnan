@@ -1,20 +1,20 @@
-//! Chat apps (C-002, ADR-0022): linking Telegram and WhatsApp chats, and the webhooks those
-//! services call. Webhooks are public: Telegram's carries the configured secret token, WhatsApp's
-//! is signed with the app secret. Updates are handled once.
+//! Chat apps (C-002, ADR-0022, ADR-0101): the chat apps of this instance, linking chats, and the
+//! webhooks those services call. Webhooks are public: each chat app checks its own secret or
+//! signature ([`bragnan_channels::ChatChannel::webhook`]). Updates are handled once.
 
 use axum::{
     Json,
     body::Bytes,
-    extract::{Path, Query, State},
-    http::{HeaderMap, StatusCode},
+    extract::{Path, RawQuery, State},
+    http::{HeaderMap, Method, StatusCode},
+    response::{IntoResponse, Response},
 };
-use bragnan_channels::{Channel, Inbound, links};
+use bragnan_channels::{ALL, Channel, Hook, HookReply, Inbound, links};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::db_err;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use time::OffsetDateTime;
-use utoipa::{IntoParams, ToSchema};
+use utoipa::ToSchema;
 use uuid::Uuid;
 
 use crate::{
@@ -27,7 +27,7 @@ use crate::{
 #[schema(as = ChatLink)]
 pub struct ChatLinkDto {
     pub id: Uuid,
-    /// `telegram` or `whatsapp`.
+    /// The chat app, one of `GET /chats/channels`.
     pub channel: String,
     /// The name the chat app gave (Telegram user name, WhatsApp profile name).
     pub display_name: String,
@@ -49,24 +49,9 @@ fn dto(l: links::Link) -> ChatLinkDto {
 }
 
 #[derive(Serialize, ToSchema)]
-pub struct TelegramInfo {
-    /// The bot's user name, when Telegram answered.
-    pub bot: Option<String>,
-}
-
-#[derive(Serialize, ToSchema)]
-pub struct WhatsAppInfo {
-    /// The business number (digits), when the administrator gave it.
-    pub number: Option<String>,
-}
-
-#[derive(Serialize, ToSchema)]
 #[schema(as = Chats)]
 pub struct ChatsDto {
-    /// Present when this instance has a Telegram bot.
-    pub telegram: Option<TelegramInfo>,
-    /// Present when this instance has a WhatsApp number.
-    pub whatsapp: Option<WhatsAppInfo>,
+    /// The person's linked chats.
     pub links: Vec<ChatLinkDto>,
 }
 
@@ -76,36 +61,83 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let all = links::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
-    let telegram = match &state.chats.telegram {
-        Some(t) => Some(TelegramInfo {
-            bot: t.username().await.ok(),
-        }),
-        None => None,
-    };
     Ok(Json(ChatsDto {
-        telegram,
-        whatsapp: state.chats.whatsapp.as_ref().map(|w| WhatsAppInfo {
-            number: w.number.clone(),
-        }),
         links: all.into_iter().map(dto).collect(),
     }))
 }
 
+#[derive(Serialize, ToSchema)]
+#[schema(as = ChatChannel)]
+pub struct ChatChannelDto {
+    /// Its name in addresses and links (`telegram`).
+    pub id: String,
+    /// Its own name, never translated.
+    pub title: String,
+    /// This instance has it set up: people can link their chat.
+    pub configured: bool,
+    /// People talk to their assistant there; otherwise it only receives notifications.
+    pub two_way: bool,
+    /// Tried against the real service. When not, it may still need changes.
+    pub confirmed: bool,
+    /// What people write to there, when known (`@bragnan_bot`, `+15550001111`).
+    pub address: Option<String>,
+    /// What to send to link a chat; `{code}` is the link code.
+    pub link: String,
+    /// What to send to unlink it.
+    pub stop: String,
+    /// The service only lets the assistant answer within so many hours of the person's last
+    /// message.
+    pub window_hours: Option<i64>,
+    /// The setting of the instance that sets it up.
+    pub setting: String,
+}
+
+/// Every chat app Bragnan knows, and whether this instance has it.
+#[utoipa::path(get, operation_id = "listChatChannels", path = "/api/v1/chats/channels", tag = "chats",
+    responses((status = 200, body = Vec<ChatChannelDto>), (status = 401, body = Problem)))]
+pub async fn channels(
+    State(state): State<AppState>,
+    Authed(_ctx): Authed,
+) -> ApiResult<Json<Vec<ChatChannelDto>>> {
+    let mut out = Vec::with_capacity(ALL.len());
+    for c in ALL {
+        let a = c.about();
+        let live = state.chats.get(*c);
+        let address = match live {
+            Some(app) => app.address().await,
+            None => None,
+        };
+        out.push(ChatChannelDto {
+            id: a.id.into(),
+            title: a.title.into(),
+            configured: live.is_some(),
+            two_way: a.two_way,
+            confirmed: a.confirmed,
+            address,
+            link: a.link.into(),
+            stop: a.stop.into(),
+            window_hours: a.window_hours,
+            setting: a.setting.into(),
+        });
+    }
+    Ok(Json(out))
+}
+
 #[derive(Deserialize, ToSchema)]
 pub struct NewChatCode {
-    /// `telegram` or `whatsapp`.
+    /// The chat app, one of `GET /chats/channels` that is configured.
     pub channel: String,
 }
 
 #[derive(Serialize, ToSchema)]
 #[schema(as = ChatCode)]
 pub struct ChatCodeDto {
-    /// Send it from the chat (Telegram: `/start CODE`; WhatsApp: `link CODE`). Used once.
+    /// Send it from the chat, as the chat app's `link` says. Used once.
     pub code: String,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
     pub expires_at: OffsetDateTime,
-    /// Opens the chat with the code ready to send, when the bot name or number is known.
+    /// Opens the chat with the code ready to send, when the chat app has such an address.
     pub url: Option<String>,
 }
 
@@ -118,7 +150,7 @@ pub async fn create_code(
     Json(body): Json<NewChatCode>,
 ) -> ApiResult<(StatusCode, Json<ChatCodeDto>)> {
     let channel = Channel::parse(&body.channel)
-        .filter(|c| state.chats.has(*c))
+        .filter(|c| c.about().two_way && state.chats.has(*c))
         .ok_or_else(|| Error::field("channel", "unsupported"))?;
     if !state.auth_limiter.check(&format!("chat-code|{}", ctx.user_id)) {
         return Err(Error::new(
@@ -130,21 +162,9 @@ pub async fn create_code(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let (code, expires_at) = links::create_code(&mut tx, ctx.scope(), channel).await?;
     tx.commit().await.map_err(db_err)?;
-    let url = match channel {
-        Channel::Telegram => match &state.chats.telegram {
-            Some(t) => t
-                .username()
-                .await
-                .ok()
-                .map(|bot| format!("https://t.me/{bot}?start={code}")),
-            None => None,
-        },
-        Channel::Whatsapp => state
-            .chats
-            .whatsapp
-            .as_ref()
-            .and_then(|w| w.number.as_ref())
-            .map(|n| format!("https://wa.me/{n}?text=link%20{code}")),
+    let url = match state.chats.get(channel) {
+        Some(app) => app.link_url(&code).await,
+        None => None,
     };
     Ok((
         StatusCode::CREATED,
@@ -187,13 +207,7 @@ pub async fn delete(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let link = links::delete(&mut tx, ctx.scope(), id).await?;
     tx.commit().await.map_err(db_err)?;
-    let _ = state
-        .chats
-        .send(
-            &link,
-            &bragnan_channels::Outgoing::text("This chat is no longer linked to Bragnan."),
-        )
-        .await;
+    bragnan_agent::chat::say_unlinked(&state.db, &state.chats, &link).await;
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -205,80 +219,68 @@ async fn handle_all(state: &AppState, channel: Channel, updates: Vec<Inbound>) {
     }
 }
 
-/// Called by Telegram with one update; requires the configured secret token.
-#[utoipa::path(post, operation_id = "telegramWebhook", path = "/api/v1/channels/telegram/webhook", tag = "chats",
-    params(("X-Telegram-Bot-Api-Secret-Token" = String, Header)),
-    request_body(content = Object, description = "A Telegram Update"),
+/// Longest query string a webhook call may carry.
+const MAX_QUERY: usize = 2048;
+
+fn pairs(query: Option<&str>) -> Result<Vec<(String, String)>, Error> {
+    let query = query.unwrap_or_default();
+    if query.len() > MAX_QUERY {
+        return Err(Error::field("query", "too_long"));
+    }
+    Ok(url::form_urlencoded::parse(query.as_bytes())
+        .map(|(k, v)| (k.into_owned(), v.into_owned()))
+        .collect())
+}
+
+/// Where a chat app calls this instance: `GET` checks the subscription (Meta echoes a challenge),
+/// `POST` brings what happened. Each chat app checks its own secret or signature; an app that is
+/// not set up here is not found.
+#[utoipa::path(post, operation_id = "chatWebhook", path = "/api/v1/channels/{channel}/webhook", tag = "chats",
+    params(("channel" = String, Path, description = "The chat app (`telegram`, `whatsapp`…)")),
+    request_body(content = Object, description = "What the chat app sends, in its own format"),
     responses((status = 200), (status = 401, body = Problem), (status = 404, body = Problem)))]
-pub async fn telegram_webhook(
+pub async fn webhook(
     State(state): State<AppState>,
+    Path(channel): Path<String>,
+    method: Method,
+    RawQuery(query): RawQuery,
     headers: HeaderMap,
     body: Bytes,
-) -> ApiResult<StatusCode> {
-    let Some(t) = state.chats.telegram.clone() else {
+) -> ApiResult<Response> {
+    let Some((channel, app)) =
+        Channel::parse(&channel).and_then(|c| state.chats.get(c).cloned().map(|app| (c, app)))
+    else {
         return Err(Error::not_found().into());
     };
-    let secret = headers
-        .get("x-telegram-bot-api-secret-token")
-        .and_then(|v| v.to_str().ok());
-    if !t.webhook_allowed(secret) {
-        return Err(Error::new(ErrorKind::Unauthenticated, "Invalid or missing secret token.").into());
+    let headers: Vec<(String, String)> = headers
+        .iter()
+        .filter_map(|(k, v)| Some((k.as_str().to_owned(), v.to_str().ok()?.to_owned())))
+        .collect();
+    let query = pairs(query.as_deref())?;
+    let hook = Hook {
+        get: method == Method::GET,
+        headers: &headers,
+        query: &query,
+        body: &body,
+    };
+    match app.webhook(&hook)? {
+        HookReply::Echo(text) => Ok(text.into_response()),
+        HookReply::Updates(updates) => {
+            handle_all(&state, channel, updates).await;
+            Ok(StatusCode::OK.into_response())
+        }
     }
-    let update: Value = serde_json::from_slice(&body).map_err(|_| Error::field("body", "invalid"))?;
-    let parsed = bragnan_channels::telegram::parse_update(&update);
-    handle_all(&state, Channel::Telegram, parsed.into_iter().collect()).await;
-    Ok(StatusCode::OK)
 }
 
-#[derive(Deserialize, IntoParams)]
-pub struct VerifyQuery {
-    #[serde(rename = "hub.mode")]
-    pub mode: Option<String>,
-    #[serde(rename = "hub.verify_token")]
-    pub verify_token: Option<String>,
-    #[serde(rename = "hub.challenge")]
-    pub challenge: Option<String>,
-}
-
-/// Meta's webhook verification: echoes the challenge when the verify token matches.
-#[utoipa::path(get, operation_id = "verifyWhatsAppWebhook", path = "/api/v1/channels/whatsapp/webhook", tag = "chats",
-    params(VerifyQuery),
+/// The subscription check of a chat app (Meta's `hub.challenge`), answered with the challenge.
+#[utoipa::path(get, operation_id = "verifyChatWebhook", path = "/api/v1/channels/{channel}/webhook", tag = "chats",
+    params(("channel" = String, Path, description = "The chat app (`whatsapp`…)")),
     responses((status = 200, body = String), (status = 403, body = Problem), (status = 404, body = Problem)))]
-pub async fn whatsapp_verify(
-    State(state): State<AppState>,
-    Query(q): Query<VerifyQuery>,
-) -> ApiResult<String> {
-    let Some(w) = state.chats.whatsapp.clone() else {
-        return Err(Error::not_found().into());
-    };
-    w.verify(
-        q.mode.as_deref(),
-        q.verify_token.as_deref(),
-        q.challenge.as_deref(),
-    )
-    .filter(|c| c.len() <= 200)
-    .map(str::to_owned)
-    .ok_or_else(|| Error::new(ErrorKind::Forbidden, "Verification failed.").into())
-}
-
-/// Called by Meta with messages; the body must be signed with the app secret.
-#[utoipa::path(post, operation_id = "whatsAppWebhook", path = "/api/v1/channels/whatsapp/webhook", tag = "chats",
-    params(("X-Hub-Signature-256" = String, Header)),
-    request_body(content = Object, description = "A WhatsApp Business webhook notification"),
-    responses((status = 200), (status = 401, body = Problem), (status = 404, body = Problem)))]
-pub async fn whatsapp_webhook(
-    State(state): State<AppState>,
+pub async fn verify(
+    state: State<AppState>,
+    channel: Path<String>,
+    query: RawQuery,
     headers: HeaderMap,
-    body: Bytes,
-) -> ApiResult<StatusCode> {
-    let Some(w) = state.chats.whatsapp.clone() else {
-        return Err(Error::not_found().into());
-    };
-    let signature = headers.get("x-hub-signature-256").and_then(|v| v.to_str().ok());
-    if !w.signed(&body, signature) {
-        return Err(Error::new(ErrorKind::Unauthenticated, "Invalid or missing signature.").into());
-    }
-    let payload: Value = serde_json::from_slice(&body).map_err(|_| Error::field("body", "invalid"))?;
-    handle_all(&state, Channel::Whatsapp, w.parse(&payload)).await;
-    Ok(StatusCode::OK)
+) -> ApiResult<Response> {
+    webhook(state, channel, Method::GET, query, headers, Bytes::new()).await
 }

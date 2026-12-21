@@ -1,94 +1,74 @@
-//! Chat apps (C-002, ADR-0022): the instance's Telegram bot and WhatsApp Business number.
+//! Chat apps (C-002, ADR-0022, ADR-0101): the instance's bots and business numbers.
 //!
 //! A person links their chat with a one-time code made in the app ([`links`]); after that, what
 //! they write there reaches their assistant, approvals come with buttons and notifications can be
-//! delivered there. This crate talks to the two official APIs and keeps the links; starting runs
-//! and answering approvals is done by the agent (`bragnan_agent::chat`).
+//! delivered there. Each chat app is a module that implements [`ChatChannel`] and has a line in
+//! [`channel::ALL`]; this crate keeps the links; starting runs and answering approvals is done by
+//! the agent (`bragnan_agent::chat`).
 //!
 //! Every request goes through the egress guard. Tokens are only ever put in request paths or
 //! headers, never logged.
 
+pub mod channel;
 pub mod format;
 pub mod links;
 pub mod telegram;
+#[cfg(feature = "testing")]
+pub mod testing;
 pub mod whatsapp;
 
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use bragnan_core::config::{TelegramConfig, WhatsAppConfig};
+use bragnan_core::config::Config;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, db_err, sqlx};
 use bragnan_net::{Policy, Url};
-use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
+
+pub use channel::{ALL, About, Channel, ChatChannel, Hook, HookReply};
 
 /// Longest text sent in one chat message (both APIs allow 4,096 characters).
 pub const MAX_TEXT: usize = 4000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Channel {
-    Telegram,
-    Whatsapp,
-}
-
-impl Channel {
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Channel::Telegram => "telegram",
-            Channel::Whatsapp => "whatsapp",
-        }
-    }
-
-    pub fn parse(s: &str) -> Option<Self> {
-        match s {
-            "telegram" => Some(Channel::Telegram),
-            "whatsapp" => Some(Channel::Whatsapp),
-            _ => None,
-        }
-    }
-}
-
 /// Something a person did in a chat.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Inbound {
+pub struct Inbound {
+    /// Identifies the update for deduplication.
+    pub update_id: String,
+    /// Where to answer: a chat id, a number…
+    pub from: String,
+    /// The language the chat app says the person uses (`pt-br`), when it says one.
+    pub lang: Option<String>,
+    pub kind: Kind,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Kind {
     /// A text message.
-    Text {
-        /// Identifies the update for deduplication.
-        update_id: String,
-        /// Telegram chat id or WhatsApp number.
-        from: String,
-        name: String,
-        text: String,
-    },
+    Text { name: String, text: String },
     /// A button of an earlier message was pressed (`data` as sent).
     Button {
-        update_id: String,
-        from: String,
         data: String,
-        /// Telegram callback query to answer (stops the spinner).
+        /// What to acknowledge (a Telegram callback query, which stops the spinner).
         callback_id: Option<String>,
         /// The message carrying the button.
         message_ref: Option<String>,
     },
     /// Anything else (a photo, a sticker, a voice note…).
-    Other { update_id: String, from: String },
+    Other,
 }
 
 impl Inbound {
-    pub fn update_id(&self) -> &str {
-        match self {
-            Inbound::Text { update_id, .. }
-            | Inbound::Button { update_id, .. }
-            | Inbound::Other { update_id, .. } => update_id,
-        }
-    }
-
-    pub fn from(&self) -> &str {
-        match self {
-            Inbound::Text { from, .. } | Inbound::Button { from, .. } | Inbound::Other { from, .. } => from,
-        }
+    /// The language of [`bragnan_core::locale::LOCALES`] to answer in, English when unknown.
+    pub fn locale(&self) -> &'static str {
+        let primary = self
+            .lang
+            .as_deref()
+            .and_then(|l| l.split(['-', '_']).next())
+            .unwrap_or("en")
+            .to_ascii_lowercase();
+        bragnan_core::locale::supported(&primary)
     }
 }
 
@@ -108,10 +88,10 @@ pub struct Outgoing {
     /// What opens a list of buttons, in the person's language; at most 20 characters.
     pub choose: Option<&'static str>,
     /// A first line in bold: the subject the message belongs to (ADR-0068), when it is not
-    /// already shown by a Telegram topic.
+    /// already shown by its thread.
     pub heading: Option<String>,
-    /// The Telegram forum topic to post in (private chats with topics on, Bot API 9.3+).
-    pub thread: Option<i64>,
+    /// The subject's own thread to post in ([`ChatChannel::topics`]).
+    pub thread: Option<String>,
     /// The text is Markdown, as the assistant writes: each app shows it its own way. Otherwise it
     /// is sent as it is.
     pub markdown: bool,
@@ -157,8 +137,8 @@ impl Outgoing {
         self
     }
 
-    /// The same message in a Telegram topic.
-    pub fn in_thread(mut self, thread: Option<i64>) -> Self {
+    /// The same message in a subject's thread.
+    pub fn in_thread(mut self, thread: Option<String>) -> Self {
         self.thread = thread;
         self
     }
@@ -232,83 +212,90 @@ impl Api {
     }
 }
 
-/// The chat apps this instance has.
+/// The chat apps this instance has configured.
 #[derive(Clone, Default)]
 pub struct Clients {
-    pub telegram: Option<Arc<telegram::Telegram>>,
-    pub whatsapp: Option<Arc<whatsapp::WhatsApp>>,
+    live: Vec<Arc<dyn ChatChannel>>,
+}
+
+fn closed_window(channel: Channel) -> Error {
+    Error::new(
+        ErrorKind::Conflict,
+        format!(
+            "{} only allows a reply within {} hours of the person's last message.",
+            channel.title(),
+            channel.about().window_hours.unwrap_or_default()
+        ),
+    )
 }
 
 impl Clients {
-    pub fn from_config(
-        telegram: Option<&TelegramConfig>,
-        whatsapp: Option<&WhatsAppConfig>,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            telegram: telegram.map(telegram::Telegram::new).transpose()?.map(Arc::new),
-            whatsapp: whatsapp.map(whatsapp::WhatsApp::new).transpose()?.map(Arc::new),
-        })
+    /// The chat apps the configuration sets up.
+    pub fn from_config(cfg: &Config) -> Result<Self, Error> {
+        let mut live = Vec::new();
+        for c in ALL {
+            if let Some(client) = (c.about().build)(cfg)? {
+                live.push(client);
+            }
+        }
+        Ok(Self { live })
+    }
+
+    /// These clients (tests, or a configuration made in code).
+    pub fn new(live: Vec<Arc<dyn ChatChannel>>) -> Self {
+        Self { live }
     }
 
     pub fn any(&self) -> bool {
-        self.telegram.is_some() || self.whatsapp.is_some()
+        !self.live.is_empty()
     }
 
     pub fn has(&self, channel: Channel) -> bool {
-        match channel {
-            Channel::Telegram => self.telegram.is_some(),
-            Channel::Whatsapp => self.whatsapp.is_some(),
-        }
+        self.get(channel).is_some()
     }
 
-    /// Sends to a linked chat; returns a reference to the message sent (to edit it later).
+    pub fn get(&self, channel: Channel) -> Option<&Arc<dyn ChatChannel>> {
+        self.live.iter().find(|c| c.channel() == channel)
+    }
+
+    pub fn all(&self) -> impl Iterator<Item = &Arc<dyn ChatChannel>> {
+        self.live.iter()
+    }
+
+    fn of(&self, channel: Channel) -> Result<&Arc<dyn ChatChannel>, Error> {
+        self.get(channel).ok_or_else(|| unavailable(channel.title()))
+    }
+
+    /// Sends to a linked chat; returns a reference to the message sent (to change it later).
     ///
-    /// WhatsApp only takes free-form messages within 24 hours of the person's last message;
-    /// outside it `send` fails with `Conflict` (see [`whatsapp::WhatsApp::send_template`]).
-    pub async fn send(&self, link: &links::Link, out: &Outgoing) -> Result<Option<String>, Error> {
-        match link.channel {
-            Channel::Telegram => {
-                let t = self.telegram.as_ref().ok_or_else(|| unavailable("Telegram"))?;
-                t.send(&link.external_id, out).await.map(Some)
-            }
-            Channel::Whatsapp => {
-                let w = self.whatsapp.as_ref().ok_or_else(|| unavailable("WhatsApp"))?;
-                if !link.in_window() {
-                    return Err(Error::new(
-                        ErrorKind::Conflict,
-                        "WhatsApp only allows a reply within 24 hours of the person's last message.",
-                    ));
-                }
-                w.send(&link.external_id, out).await.map(Some)
-            }
+    /// Outside the window of [`About::window_hours`] it fails with `Conflict`.
+    pub async fn send(&self, link: &links::Link, out: &Outgoing) -> Result<String, Error> {
+        let c = self.of(link.channel)?;
+        if !link.in_window() {
+            return Err(closed_window(link.channel));
         }
+        c.send(&link.external_id, out).await
+    }
+
+    /// Answers a chat that just wrote (linked or not): its window is open.
+    pub async fn reply(&self, channel: Channel, to: &str, out: &Outgoing) -> Result<String, Error> {
+        self.of(channel)?.send(to, out).await
     }
 
     /// Sends a picture (PNG) with a few words under it.
     pub async fn send_picture(&self, link: &links::Link, png: Vec<u8>, caption: &str) -> Result<(), Error> {
-        let caption: String = caption.chars().take(CAPTION_MAX).collect();
-        match link.channel {
-            Channel::Telegram => {
-                let t = self.telegram.as_ref().ok_or_else(|| unavailable("Telegram"))?;
-                t.send_picture(&link.external_id, png, caption).await
-            }
-            Channel::Whatsapp => {
-                let w = self.whatsapp.as_ref().ok_or_else(|| unavailable("WhatsApp"))?;
-                if !link.in_window() {
-                    return Err(Error::new(
-                        ErrorKind::Conflict,
-                        "WhatsApp only allows a reply within 24 hours of the person's last message.",
-                    ));
-                }
-                w.send_picture(&link.external_id, png, caption).await
-            }
+        let c = self.of(link.channel)?;
+        if !link.in_window() {
+            return Err(closed_window(link.channel));
         }
+        let caption: String = caption.chars().take(CAPTION_MAX).collect();
+        c.send_picture(&link.external_id, png, caption).await
     }
 
     /// Takes the buttons away from a message once answered, saying what was decided.
     pub async fn settle(&self, link: &links::Link, message_ref: &str, text: &str) {
-        if let (Channel::Telegram, Some(t)) = (link.channel, &self.telegram)
-            && let Err(e) = t.settle(&link.external_id, message_ref, text).await
+        if let Some(c) = self.get(link.channel)
+            && let Err(e) = c.settle(&link.external_id, message_ref, text).await
         {
             tracing::debug!(error = %e, "could not update the chat message");
         }
@@ -358,10 +345,19 @@ mod tests {
     }
 
     #[test]
-    fn channels_round_trip() {
-        for c in [Channel::Telegram, Channel::Whatsapp] {
-            assert_eq!(Channel::parse(c.as_str()), Some(c));
-        }
-        assert_eq!(Channel::parse("sms"), None);
+    fn answers_go_in_the_language_the_chat_app_gives() {
+        let with = |lang: Option<&str>| {
+            Inbound {
+                update_id: "1".into(),
+                from: "2".into(),
+                lang: lang.map(str::to_owned),
+                kind: Kind::Other,
+            }
+            .locale()
+        };
+        assert_eq!(with(Some("pt-br")), "pt");
+        assert_eq!(with(Some("FR")), "fr");
+        assert_eq!(with(Some("tlh")), "en");
+        assert_eq!(with(None), "en");
     }
 }

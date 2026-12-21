@@ -571,7 +571,7 @@ async fn a_deactivated_account_cannot_sign_in_and_keeps_its_data() {
     .execute(t.db.system())
     .await
     .unwrap();
-    let telegram = bragnan_channels::Channel::Telegram;
+    let telegram = bragnan_channels::Channel::TELEGRAM;
 
     // Only administrators manage accounts.
     let bob_id = t.bob.scope.user_id;

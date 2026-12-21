@@ -2,17 +2,40 @@
 //! webhook, plain-text messages (no Markdown or HTML, so nothing in a reply is interpreted) and
 //! inline buttons. Only private chats are handled; groups are ignored.
 
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use bragnan_core::config::TelegramConfig;
+use bragnan_core::config::{Config, TelegramConfig};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_net::reqwest::RequestBuilder;
 use bragnan_net::reqwest::multipart::{Form, Part};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, OnceCell};
 
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
 use crate::format::{Span, Style};
-use crate::{Api, Inbound, MAX_TEXT, Outgoing, bounded, unavailable};
+use crate::{Api, Inbound, Kind, MAX_TEXT, Outgoing, bounded, unavailable};
+
+pub static ABOUT: About = About {
+    id: "telegram",
+    title: "Telegram",
+    two_way: true,
+    confirmed: true,
+    setting: "telegram",
+    secret_field: "bot_token",
+    link: "/start {code}",
+    stop: "/stop",
+    window_hours: None,
+    batches: false,
+    build,
+};
+
+fn build(cfg: &Config) -> Result<Option<Arc<dyn ChatChannel>>, Error> {
+    Ok(match &cfg.telegram {
+        Some(t) => Some(Arc::new(Telegram::new(t)?)),
+        None => None,
+    })
+}
 
 /// How long one `getUpdates` call waits for news.
 pub const POLL_SECONDS: u64 = 25;
@@ -153,12 +176,7 @@ impl Telegram {
     }
 
     /// A picture with a few words under it (`sendPhoto`).
-    pub(crate) async fn send_picture(
-        &self,
-        chat_id: &str,
-        png: Vec<u8>,
-        caption: String,
-    ) -> Result<(), Error> {
+    pub async fn send_picture(&self, chat_id: &str, png: Vec<u8>, caption: String) -> Result<(), Error> {
         let photo = Part::bytes(png)
             .file_name("chart.png")
             .mime_str("image/png")
@@ -237,7 +255,7 @@ impl Telegram {
 /// name in bold, and buttons: on one row when they are few and short, else one under the other.
 pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
     let mut rich = out.rich();
-    if let (Some(h), None) = (&out.heading, out.thread) {
+    if let (Some(h), None) = (&out.heading, &out.thread) {
         let before = h.len() + 1;
         for s in &mut rich.spans {
             s.start += before;
@@ -258,7 +276,7 @@ pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
     if !entities.is_empty() {
         body["entities"] = json!(entities);
     }
-    if let Some(thread) = out.thread {
+    if let Some(thread) = out.thread.as_deref().and_then(|t| t.parse::<i64>().ok()) {
         body["message_thread_id"] = json!(thread);
     }
     if !out.buttons.is_empty() {
@@ -278,17 +296,25 @@ pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
 /// One update from `getUpdates` or the webhook; `None` for what is not handled (groups, edits…).
 pub fn parse_update(u: &Value) -> Option<Inbound> {
     let update_id = u["update_id"].as_i64()?.to_string();
+    let lang = |from: &Value| {
+        from["language_code"]
+            .as_str()
+            .map(|l| l.chars().take(16).collect())
+    };
     if let Some(q) = u.get("callback_query") {
         let chat = &q["message"]["chat"];
         if chat["type"].as_str() != Some("private") {
             return None;
         }
-        return Some(Inbound::Button {
+        return Some(Inbound {
             update_id,
             from: chat["id"].as_i64()?.to_string(),
-            data: q["data"].as_str().unwrap_or_default().to_owned(),
-            callback_id: q["id"].as_str().map(str::to_owned),
-            message_ref: q["message"]["message_id"].as_i64().map(|i| i.to_string()),
+            lang: lang(&q["from"]),
+            kind: Kind::Button {
+                data: q["data"].as_str().unwrap_or_default().to_owned(),
+                callback_id: q["id"].as_str().map(str::to_owned),
+                message_ref: q["message"]["message_id"].as_i64().map(|i| i.to_string()),
+            },
         });
     }
     let m = u.get("message")?;
@@ -296,19 +322,110 @@ pub fn parse_update(u: &Value) -> Option<Inbound> {
         return None;
     }
     let from = m["chat"]["id"].as_i64()?.to_string();
-    match m["text"].as_str() {
+    let kind = match m["text"].as_str() {
         Some(text) => {
             let first = m["from"]["first_name"].as_str().unwrap_or_default();
             let user = m["from"]["username"].as_str().map(|u| format!("@{u}"));
             let name = user.unwrap_or_else(|| first.to_owned());
-            Some(Inbound::Text {
-                update_id,
-                from,
+            Kind::Text {
                 name: name.chars().take(120).collect(),
                 text: text.to_owned(),
-            })
+            }
         }
-        None => Some(Inbound::Other { update_id, from }),
+        None => Kind::Other,
+    };
+    Some(Inbound {
+        update_id,
+        from,
+        lang: lang(&m["from"]),
+        kind,
+    })
+}
+
+impl ChatChannel for Telegram {
+    fn channel(&self) -> Channel {
+        Channel::TELEGRAM
+    }
+
+    fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
+        Box::pin(Telegram::send(self, to, out))
+    }
+
+    /// Telegram sends one update with its secret token; it does not check subscriptions.
+    fn webhook(&self, hook: &Hook<'_>) -> Result<HookReply, Error> {
+        if hook.get {
+            return Err(Error::not_found());
+        }
+        if !self.webhook_allowed(hook.header("x-telegram-bot-api-secret-token")) {
+            return Err(Error::new(
+                ErrorKind::Unauthenticated,
+                "Invalid or missing secret token.",
+            ));
+        }
+        let update: Value = serde_json::from_slice(hook.body).map_err(|_| Error::field("body", "invalid"))?;
+        Ok(HookReply::Updates(parse_update(&update).into_iter().collect()))
+    }
+
+    fn check(&self) -> Fut<'_, Result<(), Error>> {
+        Box::pin(async { self.username().await.map(|_| ()) })
+    }
+
+    fn address(&self) -> Fut<'_, Option<String>> {
+        Box::pin(async { self.username().await.ok().map(|u| format!("@{u}")) })
+    }
+
+    fn link_url<'a>(&'a self, code: &'a str) -> Fut<'a, Option<String>> {
+        Box::pin(async move {
+            let bot = self.username().await.ok()?;
+            Some(format!("https://t.me/{bot}?start={code}"))
+        })
+    }
+
+    fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        Box::pin(Telegram::send_picture(self, to, png, caption))
+    }
+
+    fn settle<'a>(&'a self, to: &'a str, message_ref: &'a str, text: &'a str) -> Fut<'a, Result<(), Error>> {
+        Box::pin(Telegram::settle(self, to, message_ref, text))
+    }
+
+    fn acknowledge<'a>(&'a self, callback_id: &'a str, notice: Option<&'a str>) -> Fut<'a, bool> {
+        Box::pin(async move {
+            self.answer_button(callback_id, notice).await;
+            true
+        })
+    }
+
+    fn typing<'a>(&'a self, to: &'a str) -> Fut<'a, ()> {
+        Box::pin(Telegram::typing(self, to))
+    }
+
+    fn topics(&self) -> Fut<'_, bool> {
+        Box::pin(self.topics_enabled())
+    }
+
+    fn create_topic<'a>(&'a self, to: &'a str, name: &'a str) -> Fut<'a, Result<String, Error>> {
+        Box::pin(async move {
+            Telegram::create_topic(self, to, name)
+                .await
+                .map(|t| t.to_string())
+        })
+    }
+
+    fn polls(&self) -> bool {
+        !self.uses_webhook()
+    }
+
+    fn poll<'a>(&'a self, cursor: &'a str) -> Fut<'a, Result<(Vec<Inbound>, String), Error>> {
+        Box::pin(async move {
+            let offset = cursor.parse().unwrap_or(0);
+            let (updates, after) = self.updates(offset).await?;
+            Ok((updates, after.to_string()))
+        })
+    }
+
+    fn set_webhook<'a>(&'a self, url: Option<&'a str>) -> Fut<'a, Result<(), Error>> {
+        Box::pin(Telegram::set_webhook(self, url))
     }
 }
 
@@ -322,23 +439,30 @@ mod tests {
             "chat": { "id": 42, "type": "private" }, "from": { "id": 42, "first_name": "Ada", "username": "ada" } } });
         assert_eq!(
             parse_update(&text),
-            Some(Inbound::Text {
+            Some(Inbound {
                 update_id: "7".into(),
                 from: "42".into(),
-                name: "@ada".into(),
-                text: "/start ABCD".into()
+                lang: None,
+                kind: Kind::Text {
+                    name: "@ada".into(),
+                    text: "/start ABCD".into()
+                }
             })
         );
         let button = json!({ "update_id": 8, "callback_query": { "id": "cb1", "data": "a:x:y",
+            "from": { "id": 42, "language_code": "fr" },
             "message": { "message_id": 5, "chat": { "id": 42, "type": "private" } } } });
         assert_eq!(
             parse_update(&button),
-            Some(Inbound::Button {
+            Some(Inbound {
                 update_id: "8".into(),
                 from: "42".into(),
-                data: "a:x:y".into(),
-                callback_id: Some("cb1".into()),
-                message_ref: Some("5".into())
+                lang: Some("fr".into()),
+                kind: Kind::Button {
+                    data: "a:x:y".into(),
+                    callback_id: Some("cb1".into()),
+                    message_ref: Some("5".into())
+                }
             })
         );
         let group =
@@ -348,9 +472,11 @@ mod tests {
             json!({ "update_id": 10, "message": { "photo": [], "chat": { "id": 42, "type": "private" } } });
         assert_eq!(
             parse_update(&photo),
-            Some(Inbound::Other {
+            Some(Inbound {
                 update_id: "10".into(),
-                from: "42".into()
+                from: "42".into(),
+                lang: None,
+                kind: Kind::Other
             })
         );
     }
@@ -404,7 +530,7 @@ mod tests {
         assert_eq!(b.get("message_thread_id"), None);
         let two = message_body("42", &Outgoing::text("x").headed("🎮"));
         assert_eq!(two["entities"][0]["length"], 2);
-        let topic = message_body("42", &out.clone().in_thread(Some(9)));
+        let topic = message_body("42", &out.clone().in_thread(Some("9".into())));
         assert_eq!(topic["text"], "In stock at 499 €");
         assert_eq!(topic["message_thread_id"], 9);
         assert_eq!(topic.get("entities"), None);
@@ -424,7 +550,22 @@ mod tests {
         assert!(!t.webhook_allowed(Some("s3cret-value-0124")));
         assert!(!t.webhook_allowed(None));
         let polling = Telegram::new(&cfg(None)).unwrap_or_else(|e| panic!("{e}"));
-        assert!(!polling.uses_webhook());
+        assert!(!polling.uses_webhook() && polling.polls());
         assert!(!polling.webhook_allowed(Some("anything")));
+        let hook = |secret: &str| {
+            let headers = [("x-telegram-bot-api-secret-token".to_owned(), secret.to_owned())];
+            let body = br#"{"update_id":3,"message":{"text":"hi","chat":{"id":7,"type":"private"}}}"#;
+            ChatChannel::webhook(
+                &t,
+                &Hook {
+                    get: false,
+                    headers: &headers,
+                    query: &[],
+                    body,
+                },
+            )
+        };
+        assert!(matches!(hook("s3cret-value-0123"), Ok(HookReply::Updates(u)) if u.len() == 1));
+        assert!(hook("wrong").is_err());
     }
 }

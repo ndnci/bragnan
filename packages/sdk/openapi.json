@@ -9114,96 +9114,21 @@
         }
       }
     },
-    "/api/v1/channels/telegram/webhook": {
-      "post": {
-        "tags": [
-          "chats"
-        ],
-        "summary": "Called by Telegram with one update; requires the configured secret token.",
-        "operationId": "telegramWebhook",
-        "parameters": [
-          {
-            "name": "X-Telegram-Bot-Api-Secret-Token",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "A Telegram Update",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/channels/whatsapp/webhook": {
+    "/api/v1/channels/{channel}/webhook": {
       "get": {
         "tags": [
           "chats"
         ],
-        "summary": "Meta's webhook verification: echoes the challenge when the verify token matches.",
-        "operationId": "verifyWhatsAppWebhook",
+        "summary": "The subscription check of a chat app (Meta's `hub.challenge`), answered with the challenge.",
+        "operationId": "verifyChatWebhook",
         "parameters": [
           {
-            "name": "hub.mode",
-            "in": "query",
-            "required": false,
+            "name": "channel",
+            "in": "path",
+            "description": "The chat app (`whatsapp`…)",
+            "required": true,
             "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          {
-            "name": "hub.verify_token",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          {
-            "name": "hub.challenge",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
+              "type": "string"
             }
           }
         ],
@@ -9241,12 +9166,13 @@
         "tags": [
           "chats"
         ],
-        "summary": "Called by Meta with messages; the body must be signed with the app secret.",
-        "operationId": "whatsAppWebhook",
+        "summary": "Where a chat app calls this instance: `GET` checks the subscription (Meta echoes a challenge),\n`POST` brings what happened. Each chat app checks its own secret or signature; an app that is\nnot set up here is not found.",
+        "operationId": "chatWebhook",
         "parameters": [
           {
-            "name": "X-Hub-Signature-256",
-            "in": "header",
+            "name": "channel",
+            "in": "path",
+            "description": "The chat app (`telegram`, `whatsapp`…)",
             "required": true,
             "schema": {
               "type": "string"
@@ -9254,7 +9180,7 @@
           }
         ],
         "requestBody": {
-          "description": "A WhatsApp Business webhook notification",
+          "description": "What the chat app sends, in its own format",
           "content": {
             "application/json": {
               "schema": {
@@ -9299,6 +9225,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Chats"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats/channels": {
+      "get": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Every chat app Bragnan knows, and whether this instance has it.",
+        "operationId": "listChatChannels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChatChannel"
+                  }
                 }
               }
             }
@@ -32209,6 +32167,68 @@
           }
         }
       },
+      "ChatChannel": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "configured",
+          "two_way",
+          "confirmed",
+          "link",
+          "stop",
+          "setting"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What people write to there, when known (`@bragnan_bot`, `+15550001111`)."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "This instance has it set up: people can link their chat."
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "Tried against the real service. When not, it may still need changes."
+          },
+          "id": {
+            "type": "string",
+            "description": "Its name in addresses and links (`telegram`)."
+          },
+          "link": {
+            "type": "string",
+            "description": "What to send to link a chat; `{code}` is the link code."
+          },
+          "setting": {
+            "type": "string",
+            "description": "The setting of the instance that sets it up."
+          },
+          "stop": {
+            "type": "string",
+            "description": "What to send to unlink it."
+          },
+          "title": {
+            "type": "string",
+            "description": "Its own name, never translated."
+          },
+          "two_way": {
+            "type": "boolean",
+            "description": "People talk to their assistant there; otherwise it only receives notifications."
+          },
+          "window_hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The service only lets the assistant answer within so many hours of the person's last\nmessage."
+          }
+        }
+      },
       "ChatCode": {
         "type": "object",
         "required": [
@@ -32218,7 +32238,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "Send it from the chat (Telegram: `/start CODE`; WhatsApp: `link CODE`). Used once."
+            "description": "Send it from the chat, as the chat app's `link` says. Used once."
           },
           "expires_at": {
             "type": "string",
@@ -32229,7 +32249,7 @@
               "string",
               "null"
             ],
-            "description": "Opens the chat with the code ready to send, when the bot name or number is known."
+            "description": "Opens the chat with the code ready to send, when the chat app has such an address."
           }
         }
       },
@@ -32249,7 +32269,7 @@
           },
           "channel": {
             "type": "string",
-            "description": "`telegram` or `whatsapp`."
+            "description": "The chat app, one of `GET /chats/channels`."
           },
           "created_at": {
             "type": "string",
@@ -32356,29 +32376,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChatLink"
-            }
-          },
-          "telegram": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TelegramInfo",
-                "description": "Present when this instance has a Telegram bot."
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "whatsapp": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/WhatsAppInfo",
-                "description": "Present when this instance has a WhatsApp number."
-              },
-              {
-                "type": "null"
-              }
-            ]
+            },
+            "description": "The person's linked chats."
           }
         }
       },
@@ -39846,7 +39845,7 @@
         "properties": {
           "channel": {
             "type": "string",
-            "description": "`telegram` or `whatsapp`."
+            "description": "The chat app, one of `GET /chats/channels` that is configured."
           }
         }
       },
@@ -40481,7 +40480,7 @@
         "properties": {
           "chat_enabled": {
             "type": "boolean",
-            "description": "Linked chats (Telegram, WhatsApp), when the person has any."
+            "description": "Linked chats of chat apps, when the person has any."
           },
           "digest_enabled": {
             "type": "boolean",
@@ -47099,18 +47098,6 @@
           }
         }
       },
-      "TelegramInfo": {
-        "type": "object",
-        "properties": {
-          "bot": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The bot's user name, when Telegram answered."
-          }
-        }
-      },
       "TestSent": {
         "type": "object",
         "required": [
@@ -48809,18 +48796,6 @@
           }
         }
       },
-      "WhatsAppInfo": {
-        "type": "object",
-        "properties": {
-          "number": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The business number (digits), when the administrator gave it."
-          }
-        }
-      },
       "Workshop": {
         "type": "object",
         "description": "The person's workshop, as Bragnan knows it.",
@@ -49288,7 +49263,7 @@
     },
     {
       "name": "chats",
-      "description": "Telegram and WhatsApp: linking chats, and the webhooks those services call"
+      "description": "Chat apps (Telegram, WhatsApp…): the ones this instance has, linking chats, and the webhooks those services call"
     },
     {
       "name": "apis",

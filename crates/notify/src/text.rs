@@ -86,6 +86,8 @@ pub struct Texts {
     pub limit_body: &'static str,
     /// The words of the views of an answer, where it is written as text (ADR-0093).
     pub views: bragnan_views::Words,
+    /// What the assistant says in chat apps (ADR-0101).
+    pub chat: ChatTexts,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
@@ -111,6 +113,42 @@ pub struct Texts {
     /// `{account}`: an installation was removed or suspended on GitHub.
     pub github_removed_title: &'static str,
     pub github_removed_body: &'static str,
+}
+
+/// What the assistant writes in a chat app by itself, besides its answers.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChatTexts {
+    pub not_linked: &'static str,
+    pub bad_code: &'static str,
+    /// The chat is linked to someone else.
+    pub taken: &'static str,
+    /// `{stop}`: what to send to unlink.
+    pub linked: &'static str,
+    pub unlinked: &'static str,
+    pub text_only: &'static str,
+    pub bad_button: &'static str,
+    pub approvals_off: &'static str,
+    /// `{summary}`: what the assistant wants to do.
+    pub asks: &'static str,
+    /// `{summary}`
+    pub waits: &'static str,
+    /// Buttons: at most 20 characters (WhatsApp).
+    pub allow: &'static str,
+    pub deny: &'static str,
+    pub allowed: &'static str,
+    pub denied: &'static str,
+    /// `{summary}`
+    pub allowed_line: &'static str,
+    /// `{summary}`
+    pub denied_line: &'static str,
+    /// The approval was answered elsewhere or expired.
+    pub answered: &'static str,
+    pub done: &'static str,
+    pub stopped: &'static str,
+    pub failed: &'static str,
+    /// `{error}`
+    pub failed_because: &'static str,
 }
 
 /// One catalog per language of [`bragnan_core::locale::LOCALES`], in `messages/`. Their texts hold no
@@ -189,7 +227,7 @@ mod tests {
         let english = source("en");
         for locale in known {
             let texts = source(locale);
-            let parts = |v: &'_ Value| [v.clone(), v["views"].clone()];
+            let parts = |v: &'_ Value| [v.clone(), v["views"].clone(), v["chat"].clone()];
             for (en, here) in parts(&english).iter().zip(parts(&texts)) {
                 for (key, en) in en.as_object().unwrap() {
                     let Some(en) = en.as_str() else {
@@ -203,6 +241,11 @@ mod tests {
             // WhatsApp cuts what opens a list after 20 characters.
             let choose = texts["views"]["choose"].as_str().unwrap();
             assert!(choose.chars().count() <= 20, "{locale}: {choose}");
+            // And reply buttons after 20 too.
+            for button in ["allow", "deny"] {
+                let label = texts["chat"][button].as_str().unwrap();
+                assert!(label.chars().count() <= 20, "{locale}: {label}");
+            }
         }
     }
 

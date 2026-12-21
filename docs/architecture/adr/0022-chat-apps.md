@@ -2,6 +2,9 @@
 
 Status: Accepted · Date: 2026-12-09
 
+Completed by [ADR-0101](0101-chat-app-registry.md): every chat app is a module of a registry, with one
+webhook route, its own words and the assistant's texts in 22 languages.
+
 ## Context
 People want to talk to their assistant from the messaging app they already use, answer its
 approval requests there, and receive notifications there. The specification asks for a Telegram

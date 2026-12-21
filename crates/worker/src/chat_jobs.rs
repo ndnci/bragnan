@@ -1,38 +1,54 @@
-//! Chat apps (C-002): background loops of the worker.
+//! Chat apps (C-002, ADR-0101): background loops of the worker.
 //!
-//! - Telegram updates: with a webhook secret the API receives them and the worker only registers
-//!   the webhook; otherwise one worker at a time (PostgreSQL advisory lock) long-polls Telegram.
+//! - Updates: a chat app that sends webhooks has its address registered (when it has a way to);
+//!   one that is polled (Telegram without a webhook secret) is polled by one worker at a time
+//!   (a PostgreSQL advisory lock per chat app).
 //! - Relay, every two seconds: answers of finished runs and approval requests go back to chats.
 
+use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_agent::chat;
-use bragnan_channels::{Channel, Clients};
+use bragnan_channels::{ChatChannel, Clients};
 use bragnan_db::{Db, sqlx};
 use tokio_util::sync::CancellationToken;
 
-/// Advisory lock key held by the worker that polls Telegram.
-const POLL_LOCK: i64 = 0x6272_6167_7467_6c31; // "bragtgl1"
-pub const WEBHOOK_PATH: &str = "/api/v1/channels/telegram/webhook";
+/// Where a chat app calls this instance.
+pub fn webhook_path(channel: &str) -> String {
+    format!("/api/v1/channels/{channel}/webhook")
+}
+
+/// The advisory lock held by the worker that polls a chat app: "brag" then a hash of its name.
+fn poll_lock(channel: &str) -> i64 {
+    // FNV-1a, 32 bits: the same on every worker and every version.
+    let hash = channel.bytes().fold(0x811c_9dc5_u32, |h, b| {
+        (h ^ u32::from(b)).wrapping_mul(0x0100_0193)
+    });
+    (0x6272_6167_i64 << 32) | i64::from(hash)
+}
 
 /// Runs until `shutdown`; does nothing without chat apps.
 pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: CancellationToken) {
     if !clients.any() {
         return;
     }
-    let poller = clients.telegram.clone().map(|t| {
+    let mut receivers = Vec::new();
+    for app in clients.all() {
+        let app = app.clone();
         let (db, clients, shutdown) = (db.clone(), clients.clone(), shutdown.clone());
-        tokio::spawn(async move {
-            if t.uses_webhook() {
-                let url = format!("{}{WEBHOOK_PATH}", public_url.trim_end_matches('/'));
-                if let Err(e) = t.set_webhook(Some(&url)).await {
-                    tracing::warn!(error = %e.message, "could not register the Telegram webhook");
-                }
-            } else {
-                poll_telegram(&db, &clients, &shutdown).await;
+        let url = format!(
+            "{}{}",
+            public_url.trim_end_matches('/'),
+            webhook_path(app.channel().as_str())
+        );
+        receivers.push(tokio::spawn(async move {
+            if app.polls() {
+                poll(&db, &clients, &app, &shutdown).await;
+            } else if let Err(e) = app.set_webhook(Some(&url)).await {
+                tracing::warn!(channel = app.channel().as_str(), error = %e.message, "could not register the webhook");
             }
-        })
-    });
+        }));
+    }
     let mut tick = tokio::time::interval(Duration::from_secs(2));
     let mut pruned = tokio::time::Instant::now();
     loop {
@@ -48,23 +64,22 @@ pub async fn run(db: Db, clients: Clients, public_url: String, shutdown: Cancell
             let _ = bragnan_channels::prune_updates(&db).await;
         }
     }
-    // It lets go of the lock by itself; one that does not answer in time is dropped with its
+    // Each lets go of its lock by itself; one that does not answer in time is dropped with its
     // connection, which lets go of it too.
-    if let Some(mut p) = poller
-        && tokio::time::timeout(Duration::from_secs(10), &mut p)
+    for mut r in receivers {
+        if tokio::time::timeout(Duration::from_secs(10), &mut r)
             .await
             .is_err()
-    {
-        p.abort();
+        {
+            r.abort();
+        }
     }
 }
 
-/// Long-polls Telegram while this worker holds the lock (one poller per instance: Telegram
-/// refuses two at once).
-async fn poll_telegram(db: &Db, clients: &Clients, shutdown: &CancellationToken) {
-    let Some(t) = clients.telegram.clone() else {
-        return;
-    };
+/// Polls a chat app while this worker holds its lock (one poller per instance: Telegram refuses
+/// two at once).
+async fn poll(db: &Db, clients: &Clients, app: &Arc<dyn ChatChannel>, shutdown: &CancellationToken) {
+    let channel = app.channel();
     loop {
         if shutdown.is_cancelled() {
             return;
@@ -77,7 +92,7 @@ async fn poll_telegram(db: &Db, clients: &Clients, shutdown: &CancellationToken)
             }
         };
         let locked: bool = sqlx::query_scalar("SELECT pg_try_advisory_lock($1)")
-            .bind(POLL_LOCK)
+            .bind(poll_lock(channel.as_str()))
             .fetch_one(&mut *conn)
             .await
             .unwrap_or(false);
@@ -91,29 +106,29 @@ async fn poll_telegram(db: &Db, clients: &Clients, shutdown: &CancellationToken)
         // The lock belongs to this connection: it never goes back to the pool still holding it.
         conn.close_on_drop();
         // Polling needs the webhook removed (it may be left from an earlier configuration).
-        if let Err(e) = t.set_webhook(None).await {
-            tracing::warn!(error = %e.message, "Telegram is unavailable");
+        if let Err(e) = app.set_webhook(None).await {
+            tracing::warn!(channel = channel.as_str(), error = %e.message, "chat app unavailable");
         }
-        let mut offset = 0;
+        let mut cursor = String::new();
         let mut failures = 0u32;
         loop {
             let got = tokio::select! {
                 _ = shutdown.cancelled() => break,
-                got = t.updates(offset) => got,
+                got = app.poll(&cursor) => got,
             };
             match got {
-                Ok((updates, next)) => {
+                Ok((updates, after)) => {
                     failures = 0;
-                    offset = next;
+                    cursor = after;
                     for u in updates {
-                        if let Err(e) = chat::handle(db, clients, Channel::Telegram, u).await {
-                            tracing::warn!(error = %e, "Telegram update not handled");
+                        if let Err(e) = chat::handle(db, clients, channel, u).await {
+                            tracing::warn!(channel = channel.as_str(), error = %e, "chat update not handled");
                         }
                     }
                 }
                 Err(e) => {
                     failures = failures.saturating_add(1);
-                    tracing::info!(error = %e.message, "Telegram updates unavailable");
+                    tracing::info!(channel = channel.as_str(), error = %e.message, "chat updates unavailable");
                     let wait = Duration::from_secs(u64::from(failures.min(6)) * 5);
                     tokio::select! {
                         _ = shutdown.cancelled() => break,
@@ -123,9 +138,28 @@ async fn poll_telegram(db: &Db, clients: &Clients, shutdown: &CancellationToken)
             }
         }
         let _ = sqlx::query("SELECT pg_advisory_unlock($1)")
-            .bind(POLL_LOCK)
+            .bind(poll_lock(channel.as_str()))
             .execute(&mut *conn)
             .await;
         return;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn each_chat_app_has_its_own_lock() {
+        let locks: Vec<i64> = bragnan_channels::ALL
+            .iter()
+            .map(|c| poll_lock(c.as_str()))
+            .collect();
+        let mut unique = locks.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), locks.len());
+        assert_eq!(poll_lock("telegram"), poll_lock("telegram"));
+        assert_eq!(webhook_path("telegram"), "/api/v1/channels/telegram/webhook");
     }
 }

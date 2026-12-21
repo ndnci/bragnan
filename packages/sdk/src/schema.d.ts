@@ -2754,35 +2754,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/channels/telegram/webhook": {
+    "/api/v1/channels/{channel}/webhook": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** The subscription check of a chat app (Meta's `hub.challenge`), answered with the challenge. */
+        get: operations["verifyChatWebhook"];
         put?: never;
-        /** Called by Telegram with one update; requires the configured secret token. */
-        post: operations["telegramWebhook"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/channels/whatsapp/webhook": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Meta's webhook verification: echoes the challenge when the verify token matches. */
-        get: operations["verifyWhatsAppWebhook"];
-        put?: never;
-        /** Called by Meta with messages; the body must be signed with the app secret. */
-        post: operations["whatsAppWebhook"];
+        /**
+         * Where a chat app calls this instance: `GET` checks the subscription (Meta echoes a challenge),
+         *     `POST` brings what happened. Each chat app checks its own secret or signature; an app that is
+         *     not set up here is not found.
+         */
+        post: operations["chatWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2797,6 +2784,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listChats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every chat app Bragnan knows, and whether this instance has it. */
+        get: operations["listChatChannels"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9904,18 +9908,44 @@ export interface components {
             /** @description Web Push can be used (always, given a browser that supports it). */
             push: boolean;
         };
+        ChatChannel: {
+            /** @description What people write to there, when known (`@bragnan_bot`, `+15550001111`). */
+            address?: string | null;
+            /** @description This instance has it set up: people can link their chat. */
+            configured: boolean;
+            /** @description Tried against the real service. When not, it may still need changes. */
+            confirmed: boolean;
+            /** @description Its name in addresses and links (`telegram`). */
+            id: string;
+            /** @description What to send to link a chat; `{code}` is the link code. */
+            link: string;
+            /** @description The setting of the instance that sets it up. */
+            setting: string;
+            /** @description What to send to unlink it. */
+            stop: string;
+            /** @description Its own name, never translated. */
+            title: string;
+            /** @description People talk to their assistant there; otherwise it only receives notifications. */
+            two_way: boolean;
+            /**
+             * Format: int64
+             * @description The service only lets the assistant answer within so many hours of the person's last
+             *     message.
+             */
+            window_hours?: number | null;
+        };
         ChatCode: {
-            /** @description Send it from the chat (Telegram: `/start CODE`; WhatsApp: `link CODE`). Used once. */
+            /** @description Send it from the chat, as the chat app's `link` says. Used once. */
             code: string;
             /** Format: date-time */
             expires_at: string;
-            /** @description Opens the chat with the code ready to send, when the bot name or number is known. */
+            /** @description Opens the chat with the code ready to send, when the chat app has such an address. */
             url?: string | null;
         };
         ChatLink: {
             /** @description Approval requests of runs started there come with Allow / Deny buttons. */
             approvals: boolean;
-            /** @description `telegram` or `whatsapp`. */
+            /** @description The chat app, one of `GET /chats/channels`. */
             channel: string;
             /** Format: date-time */
             created_at: string;
@@ -9957,9 +9987,8 @@ export interface components {
             account_id?: string | null;
         };
         Chats: {
+            /** @description The person's linked chats. */
             links: components["schemas"]["ChatLink"][];
-            telegram?: components["schemas"]["TelegramInfo"] | null;
-            whatsapp?: components["schemas"]["WhatsAppInfo"] | null;
         };
         ChoosableModelDto: {
             model: string;
@@ -12460,7 +12489,7 @@ export interface components {
             username?: string | null;
         };
         NewChatCode: {
-            /** @description `telegram` or `whatsapp`. */
+            /** @description The chat app, one of `GET /chats/channels` that is configured. */
             channel: string;
         };
         NewDevicePairing: {
@@ -12690,7 +12719,7 @@ export interface components {
          */
         NotificationReadiness: "ready" | "off" | "no_device" | "no_chat" | "not_configured";
         NotificationSettings: {
-            /** @description Linked chats (Telegram, WhatsApp), when the person has any. */
+            /** @description Linked chats of chat apps, when the person has any. */
             chat_enabled?: boolean;
             /** @description Normal notifications go to one email a day instead of one email each. */
             digest_enabled: boolean;
@@ -14908,10 +14937,6 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
-        TelegramInfo: {
-            /** @description The bot's user name, when Telegram answered. */
-            bot?: string | null;
-        };
         TestSent: {
             /** @description The channels it goes through, waiting for the worker. */
             deliveries: components["schemas"]["NotificationDelivery"][];
@@ -15485,10 +15510,6 @@ export interface components {
             secret: string;
             /** @description Where to POST, signed with the secret. */
             url: string;
-        };
-        WhatsAppInfo: {
-            /** @description The business number (digits), when the administrator gave it. */
-            number?: string | null;
         };
         /** @description The person's workshop, as Bragnan knows it. */
         Workshop: {
@@ -22829,55 +22850,14 @@ export interface operations {
             };
         };
     };
-    telegramWebhook: {
+    verifyChatWebhook: {
         parameters: {
             query?: never;
-            header: {
-                "X-Telegram-Bot-Api-Secret-Token": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        /** @description A Telegram Update */
-        requestBody: {
-            content: {
-                "application/json": Record<string, never>;
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    verifyWhatsAppWebhook: {
-        parameters: {
-            query?: {
-                "hub.mode"?: string | null;
-                "hub.verify_token"?: string | null;
-                "hub.challenge"?: string | null;
-            };
             header?: never;
-            path?: never;
+            path: {
+                /** @description The chat app (`whatsapp`…) */
+                channel: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -22908,16 +22888,17 @@ export interface operations {
             };
         };
     };
-    whatsAppWebhook: {
+    chatWebhook: {
         parameters: {
             query?: never;
-            header: {
-                "X-Hub-Signature-256": string;
+            header?: never;
+            path: {
+                /** @description The chat app (`telegram`, `whatsapp`…) */
+                channel: string;
             };
-            path?: never;
             cookie?: never;
         };
-        /** @description A WhatsApp Business webhook notification */
+        /** @description What the chat app sends, in its own format */
         requestBody: {
             content: {
                 "application/json": Record<string, never>;
@@ -22963,6 +22944,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Chats"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listChatChannels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatChannel"][];
                 };
             };
             401: {

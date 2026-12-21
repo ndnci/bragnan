@@ -65,7 +65,7 @@ pub struct Channels {
     pub push_contact: String,
     /// `PublicOnly` in production; tests send to a local server.
     pub push_policy: Policy,
-    /// Telegram and WhatsApp, when the instance has them.
+    /// The chat apps the instance has set up.
     pub chats: bragnan_channels::Clients,
     /// The mobile app through Expo's push service, when the instance has it (ADR-0033).
     pub mobile: Option<crate::expo::ExpoPush>,
@@ -804,16 +804,16 @@ fn count_text(locale: &str, n: usize) -> String {
     }
 }
 
-/// The Telegram topic of a subject in one linked chat, made on first use. `None` when Telegram
-/// refuses (the bot has no topics, or an older Bot API): the message then starts with the
+/// The thread of a subject in one linked chat (a Telegram topic), made on first use. `None` when
+/// the chat app refuses (a bot without topics, an older API): the message then starts with the
 /// subject's name in bold.
 async fn thread_for(
     pool: &PgPool,
-    t: &bragnan_channels::telegram::Telegram,
+    app: &dyn bragnan_channels::ChatChannel,
     link: &bragnan_channels::links::Link,
     subject: &SubjectInfo,
-) -> Result<Option<i64>, Error> {
-    let known: Option<i64> = sqlx::query_scalar(
+) -> Result<Option<String>, Error> {
+    let known: Option<String> = sqlx::query_scalar(
         "SELECT thread_id FROM chat_subject_threads WHERE link_id = $1 AND subject_id = $2",
     )
     .bind(link.id)
@@ -824,7 +824,7 @@ async fn thread_for(
     if known.is_some() {
         return Ok(known);
     }
-    let Ok(thread) = t.create_topic(&link.external_id, &subject.name).await else {
+    let Ok(thread) = app.create_topic(&link.external_id, &subject.name).await else {
         return Ok(None);
     };
     sqlx::query(
@@ -834,25 +834,25 @@ async fn thread_for(
     .bind(link.id)
     .bind(subject.id)
     .bind(link.tenant_id)
-    .bind(thread)
+    .bind(&thread)
     .execute(pool)
     .await
     .map_err(db_err)?;
     Ok(Some(thread))
 }
 
-/// Sends to Telegram, in the subject's topic when the bot has topics, otherwise under the
-/// subject's name in bold. A topic the person deleted is forgotten and the message goes to the
+/// Sends to one chat, in the subject's thread when the chat app has threads, otherwise under the
+/// subject's name in bold. A thread the person deleted is forgotten and the message goes to the
 /// chat itself.
-async fn to_telegram(
+async fn to_chat(
     pool: &PgPool,
-    t: &bragnan_channels::telegram::Telegram,
+    app: &dyn bragnan_channels::ChatChannel,
     link: &bragnan_channels::links::Link,
     subject: Option<&SubjectInfo>,
     text: String,
 ) -> Result<String, Error> {
     let thread = match subject {
-        Some(s) if t.topics_enabled().await => thread_for(pool, t, link, s).await?,
+        Some(s) if app.topics().await => thread_for(pool, app, link, s).await?,
         _ => None,
     };
     let headed = |text: String| {
@@ -863,10 +863,10 @@ async fn to_telegram(
         }
     };
     let Some(thread) = thread else {
-        return t.send(&link.external_id, &headed(text)).await;
+        return app.send(&link.external_id, &headed(text)).await;
     };
     let out = bragnan_channels::Outgoing::text(text.clone()).in_thread(Some(thread));
-    match t.send(&link.external_id, &out).await {
+    match app.send(&link.external_id, &out).await {
         Err(e) if e.kind == ErrorKind::BadRequest => {
             if let Some(s) = subject {
                 sqlx::query("DELETE FROM chat_subject_threads WHERE link_id = $1 AND subject_id = $2")
@@ -876,16 +876,17 @@ async fn to_telegram(
                     .await
                     .map_err(db_err)?;
             }
-            t.send(&link.external_id, &headed(text)).await
+            app.send(&link.external_id, &headed(text)).await
         }
         r => r,
     }
 }
 
-/// Sends messages of one subject to the person's linked chats. Telegram gets one message each
-/// (in the subject's topic), WhatsApp one message for all of them under the subject's name, and
-/// `together` (a digest) makes one message everywhere. WhatsApp outside its 24-hour window gets
-/// the approved template when one is set up, otherwise nothing (the messages stay in the inbox).
+/// Sends messages of one subject to the person's linked chats: one message each (in the
+/// subject's thread where there are threads), or one message for all of them under the subject's
+/// name where each message counts ([`bragnan_channels::About::batches`], WhatsApp), and
+/// `together` (a digest) makes one message everywhere. Outside a chat app's reply window, the
+/// approved template goes when one is set up, otherwise nothing (the messages stay in the inbox).
 /// What each chat answered goes into `outcomes`.
 #[allow(clippy::too_many_arguments)]
 async fn to_chats(
@@ -924,6 +925,9 @@ async fn to_chats(
         let Some(channel) = bragnan_channels::Channel::parse(&channel) else {
             continue;
         };
+        let Some(app) = ch.chats.get(channel) else {
+            continue;
+        };
         let link = bragnan_channels::links::Link {
             id,
             tenant_id,
@@ -935,44 +939,32 @@ async fn to_chats(
             last_inbound_at,
             created_at: OffsetDateTime::UNIX_EPOCH,
         };
-        let results: Vec<Result<String, Error>> = match (channel, &ch.chats.telegram, &ch.chats.whatsapp) {
-            (bragnan_channels::Channel::Whatsapp, _, Some(w)) if !link.in_window() => {
-                if !w.has_template() {
-                    outcomes.push(chat_outcome(&link, Some("window_closed")));
-                    continue;
-                }
-                let what = if items.len() == 1 {
-                    items[0].title.clone()
-                } else {
-                    count_text(locale, items.len())
-                };
-                let line = match subject {
-                    Some(s) => format!("{}: {what}", s.name),
-                    None => what,
-                };
-                vec![w.send_template(&link.external_id, &line).await]
+        let results: Vec<Result<String, Error>> = if !link.in_window() {
+            if !app.can_send_late() {
+                outcomes.push(chat_outcome(&link, Some("window_closed")));
+                continue;
             }
-            (bragnan_channels::Channel::Whatsapp, _, Some(w)) => {
-                let out = bragnan_channels::Outgoing::text(combined());
-                let out = match subject {
-                    Some(s) => out.headed(&s.name),
-                    None => out,
-                };
-                vec![w.send(&link.external_id, &out).await]
+            let what = if items.len() == 1 {
+                items[0].title.clone()
+            } else {
+                count_text(locale, items.len())
+            };
+            let line = match subject {
+                Some(s) => format!("{}: {what}", s.name),
+                None => what,
+            };
+            vec![app.send_late(&link.external_id, &line).await]
+        } else {
+            let texts: Vec<String> = if together || channel.about().batches {
+                vec![combined()]
+            } else {
+                items.iter().map(one_text).collect()
+            };
+            let mut out = Vec::with_capacity(texts.len());
+            for text in texts {
+                out.push(to_chat(pool, app.as_ref(), &link, subject, text).await);
             }
-            (bragnan_channels::Channel::Telegram, Some(t), _) => {
-                let texts: Vec<String> = if together {
-                    vec![combined()]
-                } else {
-                    items.iter().map(one_text).collect()
-                };
-                let mut out = Vec::with_capacity(texts.len());
-                for text in texts {
-                    out.push(to_telegram(pool, t, &link, subject, text).await);
-                }
-                out
-            }
-            _ => continue,
+            out
         };
         // One outcome per chat: delivered when any of its messages went.
         let mut reason = None;
@@ -1007,10 +999,7 @@ async fn to_chats(
 fn chat_outcome(link: &bragnan_channels::links::Link, reason: Option<&str>) -> DeviceOutcome {
     DeviceOutcome {
         id: Some(link.id),
-        name: Some(match link.channel {
-            bragnan_channels::Channel::Telegram => "Telegram".into(),
-            bragnan_channels::Channel::Whatsapp => "WhatsApp".into(),
-        }),
+        name: Some(link.channel.title().into()),
         delivered: reason.is_none(),
         reason: reason.map(str::to_owned),
         status: None,
