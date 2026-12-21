@@ -27,6 +27,13 @@ its Conventional Commits.
 - **At a limit, a request you wait for pauses** with everything it found, instead of ending with a summary:
   give it more, change its budget or its time, or ask for what it has. The limits of a request are now
   settings, in Administration → Shared models.
+- **It searches the web and scientific papers.** Web search goes through SearXNG, an optional part of
+  your server (`./install.sh component add search`), or Brave Search, Tavily, Exa or Kagi with your key,
+  chosen in Administration → Connected services. Papers come from arXiv, Europe PMC, Crossref, OpenAlex and
+  Semantic Scholar together, without any key.
+- **It reads pages and documents**: the text of a web page, a PDF, a Word, Excel or PowerPoint file, an email,
+  yours or one it found, in parts, instead of their raw bytes. After reading outside content, opening an
+  address that no search or page gave it asks you first.
 
 ### How free it is
 - **Three modes**: careful (it asks before every sensitive action, as before), free for administrators, or free

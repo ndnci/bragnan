@@ -40,6 +40,8 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "workshop_run_online" | "workshop_install" => &[Workshop, CodeOnline],
         "card_issue" => &[Cards, Payments],
         "call_api" => &[Connect],
+        // Reading a page without the browser is still reaching websites.
+        "web_read" => &[Browser],
         "create_image" | "create_video" | "create_audio" => &[Media],
         _ => match tool.split_once('_').map(|(family, _)| family) {
             Some("browser") => &[Browser],

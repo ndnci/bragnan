@@ -6215,6 +6215,11 @@
         "name": "E-mailadressen (Relaynest)",
         "what": "Geeft elke persoon adressen op uw eigen domein, met aliassen en tijdelijke adressen, verzonden via een door u gekozen e-mailprovider. Het heeft een eigen database.",
         "removing": "De adressen stoppen met het ontvangen en verzenden van e-mail. Hun berichten blijven op de schijf staan en komen terug als u het opnieuw installeert."
+      },
+      "search": {
+        "name": "Zoekmachine (SearXNG)",
+        "what": "Laat de assistent het web doorzoeken vanaf deze server, via meerdere zoekmachines tegelijk, zonder account of sleutel. Zodra het draait, kies je SearXNG in Beheer, Verbonden diensten, Zoeken op het web.",
+        "removing": "De assistent zal niet langer het web doorzoeken, tenzij Verbonden diensten een andere zoekdienst noemt. Het lezen van pagina's en het zoeken naar wetenschappelijke artikelen gaat door."
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "Lijst agenda-evenementen",
       "calendar_move_event": "Verplaats een agenda-evenement",
       "call_api": "Roep een web-API aan",
+      "web_search": "Zoeken op het web",
+      "web_read": "Een webpagina lezen",
+      "paper_search": "Wetenschappelijke artikelen zoeken",
       "cancel_reminder": "Annuleer een herinnering",
       "card_issue": "Maak een virtuele kaart",
       "change_setting": "Wijzig een instelling",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "Leest de gebeurtenissen van uw agenda's tussen twee datums.",
       "calendar_move_event": "Verplaatst een gebeurtenis naar een ander tijdstip.",
       "call_api": "Vraagt iets aan een andere online dienst, met een opgeslagen sleutel indien nodig.",
+      "web_search": "Doorzoekt het web met de dienst die je beheerder heeft gekozen.",
+      "web_read": "Leest de tekst van een webpagina of van een document op het web.",
+      "paper_search": "Zoekt wetenschappelijke artikelen en preprints in vijf open bronnen.",
       "cancel_reminder": "Annuleert een van uw herinneringen.",
       "card_issue": "Maakt een kaart voor één aankoop, beperkt tot het bedrag ervan.",
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "Leest de gebeurtenissen van de agenda's die je weergeeft tussen twee datums, standaard de komende 7 dagen: titel, tijden in jouw tijdzone, plaats en agenda. Herhalende gebeurtenissen tonen elk van hun datums.",
       "calendar_move_event": "Verplaatst een gebeurtenis naar een andere tijd, met dezelfde lengte tenzij je een eindtijd opgeeft. Bij een herhalende gebeurtenis verplaatst de hele reeks, behalve in Outlook waar alleen die datum verplaatst.",
       "call_api": "Verzendt één verzoek naar een online dienst om daar iets te lezen of te wijzigen. Wanneer de dienst een inlog of een sleutel nodig heeft, voegt jouw kluis deze automatisch toe: het model ziet het nooit.",
+      "web_search": "Stuurt de zoekwoorden, en niets anders, naar de zoekdienst die je beheerder heeft gekozen (SearXNG, Brave, Tavily, Exa of Kagi), en geeft titels, adressen en korte fragmenten terug. Wat het vindt, komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verzendt, vraagt eerst jouw toestemming.",
+      "web_read": "Leest een openbare https-pagina, of een PDF-, Word-, Excel- of PowerPoint-bestand op het web, vanaf deze server en zonder browser: geen inloggen, geen klikken, geen privéadres. Zodra een verzoek iets van buitenaf heeft gelezen, opent het zonder te vragen alleen de adressen die de eigen resultaten toonden; elk ander adres vraagt eerst aan je, omdat het adres zelf je gegevens naar buiten kan sturen. Vereist de webbrowser in je rol.",
+      "paper_search": "Stuurt de zoekwoorden naar arXiv, Europe PMC (met PubMed), Crossref, OpenAlex en Semantic Scholar, en geeft titels, auteurs, tijdschriften, DOI's, samenvattingen en gratis PDF's terug als die er zijn. De zoekopdrachten worden getemporiseerd voor de hele instantie, zoals deze diensten vragen. Er wordt niets van jou verzonden behalve de woorden.",
       "cancel_reminder": "Annuleert een van jouw toekomstige herinneringen: deze zal niet aankomen en een herhalende herinnering stopt definitief.",
       "card_issue": "Maakt een virtuele kaart aan bij de kaartuitgever die je hebt verbonden, voor een enkele aankoop op een enkele site, beperkt tot het bedrag ervan. Het model ziet het nummer nooit en de kaart sluit vanzelf na de aankoop. Jij keurt het goed tenzij een van jouw aankoopregels de site en het bedrag dekt.",
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
@@ -7671,7 +7685,7 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt uw inbox of een andere map van uw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van uw e-mailaccounts. U ziet elk bericht en keurt het goed voordat het wordt verzonden.",
-      "read_file": "Leest de tekst van een bestand dat aan uw bericht is bijgevoegd of in uw Bestanden staat, in meerdere delen als het lang is. Alleen tekstbestanden (platte tekst, Markdown, CSV, JSON, code), geen afbeeldingen, PDF of office-documenten.",
+      "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden is opgeslagen, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Geen afbeeldingen, noch de plaatjes van gescande pagina's.",
       "recall": "Doorzoekt wat het over u onthoudt en de documenten die u het hebt gegeven, om te antwoorden met wat u het al hebt verteld. Elk resultaat komt met zijn bron.",
       "remember": "Bewaart een blijvend feit, voorkeur, beslissing of manier van doen, over u of mensen die u kent. Een nieuwe waarde vervangt de oude, zoals een nieuwe stad. Wachtwoorden, kaartnummers en andere geheimen worden hier nooit bewaard, en u kunt alles in Herinnering corrigeren of wissen.",
       "run_code": "Voert een kort programma uit (Python, Node.js of Bash) om gegevens te berekenen, converteren of analyseren. Het is geïsoleerd: geen internet, geen toegang tot uw bestanden behalve die eraan worden gegeven, en er wordt niets bewaard.",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "Verbonden services",
-      "intro": "Google, Microsoft en Dropbox laten mensen hun e-mail, agenda's en schijven koppelen met een inlog zonder wachtwoord. Elk vraagt u eenmalig om deze Bragnan als app te registreren; iedereen hier kan het dan gebruiken.",
+      "intro": "Google, Microsoft en Dropbox laten mensen hun e-mail, agenda's en schijven verbinden met een inlog in plaats van een wachtwoord. Elk vraagt je eenmalig om deze Bragnan als app te registreren; iedereen hier kan het dan gebruiken. Zoek op het web en wetenschappelijke artikelen geven aan waar de assistent naar bronnen zoekt.",
       "callback": "Adres om aan hen te geven",
       "callbackInfo": "Waar de service mensen terugstuurt na inloggen. Plak het in de app-instellingen als het omleidingsadres (redirect URI), precies zoals het is."
     },
@@ -8009,6 +8023,44 @@
         "helpers": "Helpers",
         "at_once": "Helpers tegelijk",
         "at_onceHint": "Hoeveel helpers er naast elkaar werken. Meer is sneller en verbruikt meer van de server en van de limieten van de provider."
+      },
+      "web_search": {
+        "name": "Zoeken op het web",
+        "about": "Hoe Bragnan het web doorzoekt. Zonder een zoekdienst kan het nog steeds een pagina lezen op een adres dat het krijgt.",
+        "steps": [
+          "SearXNG heeft geen sleutel nodig en kost niets: installeer het op deze server in Server, kies het hier; of geef het adres van een exemplaar dat jij beheert.",
+          "Brave, Tavily, Exa en Kagi hebben een sleutel nodig van hun website, en tellen wat er wordt gezocht tegen je abonnement bij hen.",
+          "Wat er wordt gezocht, gaat naar die dienst; de gevonden pagina's worden door Bragnan vanaf deze server gelezen."
+        ],
+        "service": "Zoekdienst",
+        "service_off": "Geen",
+        "service_searxng": "SearXNG, op deze server of die van jou",
+        "service_brave": "Brave Search",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "Adres van SearXNG",
+        "searxng_urlHint": "Leeg: de SearXNG geïnstalleerd op deze server, in Server. Een andere heeft de JSON-uitvoer ingeschakeld nodig.",
+        "api_key": "API-sleutel",
+        "api_keyHint": "Voor Brave, Tavily, Exa en Kagi. Opnieuw gevraagd wanneer de dienst verandert."
+      },
+      "papers": {
+        "name": "Wetenschappelijke artikelen",
+        "about": "Bragnan doorzoekt arXiv, Europe PMC (inclusief PubMed), Crossref, OpenAlex en Semantic Scholar, die geen sleutel nodig hebben.",
+        "steps": [
+          "Het werkt zoals het is. Een contactadres stelt Crossref in staat om degenen die veel zoekopdrachten sturen te bereiken voordat Crossref ze beperkt.",
+          "Zonder sleutel staat OpenAlex ongeveer honderd zoekopdrachten per dag vanaf deze server toe, en Semantic Scholar weigert vaak: vraag elk van hen om een gratis eigen sleutel.",
+          "Deze diensten vragen om vermelding: arXiv, Semantic Scholar en Europe PMC (EMBL-EBI). De handleiding zegt hoe."
+        ],
+        "service": "Zoeken in wetenschappelijke artikelen",
+        "service_on": "Aan",
+        "service_off": "Uit",
+        "contact": "Contactadres",
+        "contactHint": "Wordt met elke zoekopdracht naar Crossref gestuurd.",
+        "openalex_key": "OpenAlex API-sleutel",
+        "openalex_keyHint": "Gratis, via je OpenAlex-account.",
+        "semantic_scholar_key": "Semantic Scholar API-sleutel",
+        "semantic_scholar_keyHint": "Gratis, aangevraagd op de Semantic Scholar-website; het is alleen voor deze instantie."
       }
     },
     "amounts": {

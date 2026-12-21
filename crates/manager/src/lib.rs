@@ -31,15 +31,18 @@ pub enum Component {
     Sandbox,
     /// Relaynest, which gives people addresses on the instance's own domain (ADR-0074).
     Relaynest,
+    /// SearXNG, the search engine of this server (ADR-0099).
+    Search,
 }
 
 impl Component {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 6] = [
         Self::Antivirus,
         Self::Voice,
         Self::Models,
         Self::Sandbox,
         Self::Relaynest,
+        Self::Search,
     ];
 
     /// Its name for `install.sh`, which is also its Compose service and profile.
@@ -50,6 +53,7 @@ impl Component {
             Self::Models => "models",
             Self::Sandbox => "sandbox",
             Self::Relaynest => "relaynest",
+            Self::Search => "search",
         }
     }
 
@@ -203,6 +207,20 @@ mod tests {
         assert_eq!(Component::Antivirus.service(), "antivirus");
         assert!(Component::ALL.contains(&Component::Relaynest));
         assert!(serde_json::from_str::<Action>(r#"{"kind":"install","component":"mailserver"}"#).is_err());
+    }
+
+    #[test]
+    fn the_search_engine_is_an_optional_part_like_the_others() {
+        let action: Action = serde_json::from_str(r#"{"kind":"install","component":"search"}"#).unwrap();
+        assert_eq!(
+            action,
+            Action::Install {
+                component: Component::Search
+            }
+        );
+        assert_eq!(Component::Search.name(), "search");
+        assert_eq!(Component::Search.service(), "search");
+        assert!(Component::ALL.contains(&Component::Search));
     }
 
     #[test]

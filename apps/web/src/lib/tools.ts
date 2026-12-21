@@ -63,6 +63,9 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "drive_delete",
   ],
   web: [
+    "web_search",
+    "paper_search",
+    "web_read",
     "browser_open",
     "browser_read",
     "browser_act",

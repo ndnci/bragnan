@@ -48,6 +48,15 @@ x-server-env: &server-env
   BRAGNAN_RESEARCH_MINUTES: ${BRAGNAN_RESEARCH_MINUTES:-}
   BRAGNAN_RESEARCH_HELPERS: ${BRAGNAN_RESEARCH_HELPERS:-}
   BRAGNAN_RESEARCH_HELPERS_AT_ONCE: ${BRAGNAN_RESEARCH_HELPERS_AT_ONCE:-}
+  # Where the assistant searches (ADR-0099); set in the app, Administration → Connected services.
+  BRAGNAN_WEB_SEARCH: ${BRAGNAN_WEB_SEARCH:-}
+  BRAGNAN_SEARXNG_URL: ${BRAGNAN_SEARXNG_URL:-}
+  BRAGNAN_SEARCH_URL: ${BRAGNAN_SEARCH_URL:-}
+  BRAGNAN_WEB_SEARCH_API_KEY_FILE: ${BRAGNAN_WEB_SEARCH_API_KEY_FILE:-}
+  BRAGNAN_PAPERS: ${BRAGNAN_PAPERS:-}
+  BRAGNAN_PAPERS_CONTACT: ${BRAGNAN_PAPERS_CONTACT:-}
+  BRAGNAN_OPENALEX_API_KEY_FILE: ${BRAGNAN_OPENALEX_API_KEY_FILE:-}
+  BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE: ${BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE:-}
   BRAGNAN_INSTALL_MODE: ${BRAGNAN_INSTALL_MODE:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
   # both values; `off` as the address turns the checks off for good.
@@ -461,6 +470,43 @@ services:
     networks: [internal, egress]
     mem_limit: ${BRAGNAN_ANTIVIRUS_MEMORY:-3g}
     pids_limit: 256
+
+  # SearXNG (ADR-0099): web search for the assistant, without a key or anything to pay. It asks the
+  # search engines the queries the worker sends it, and nothing else reaches it: on the internal
+  # network for the worker, with a way out to the engines. Its settings are written at each start
+  # into memory (JSON on, the limiter and the image proxy off: it serves this server alone); its
+  # secret is in .env (BRAGNAN_SEARXNG_SECRET, written by the installer). About 100 MB.
+  # Wikipedia, Wikidata and OpenStreetMap need a contact address: BRAGNAN_SEARCH_CONTACT.
+  search:
+    profiles: [search]
+    image: docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    user: "977:977"
+    tmpfs:
+      - /tmp
+      - /etc/searxng:uid=977,gid=977,mode=0700
+      - /var/cache/searxng:uid=977,gid=977,mode=0700
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' >/etc/searxng/settings.yml
+        exec /usr/local/searxng/entrypoint.sh
+    environment:
+      SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}
+      SEARXNG_CONTACT_URL: ${BRAGNAN_SEARCH_CONTACT:-}
+      FORCE_OWNERSHIP: "false"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    networks: [internal, egress]
+    mem_limit: ${BRAGNAN_SEARCH_MEMORY:-512m}
+    pids_limit: 128
 
   # Relaynest (ADR-0074): addresses on the instance's own domain, sent through a mail provider an
   # administrator chooses. Only its API and its worker, without its web interface; Bragnan drives

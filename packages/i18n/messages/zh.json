@@ -6215,6 +6215,11 @@
         "name": "电子邮件地址 (Relaynest)",
         "what": "为每个人提供您自己域名的地址，包括别名和临时地址，通过您选择的邮件提供商发送。它有自己的数据库。",
         "removing": "这些地址将停止接收和发送邮件。它们的邮件会保留在磁盘上，如果重新安装，这些邮件会恢复。"
+      },
+      "search": {
+        "name": "搜索引擎 (SearXNG)",
+        "what": "让助手通过此服务器，一次性使用多个搜索引擎搜索网络，无需账户或密钥。运行后，在管理、连接服务、网络搜索中选择SearXNG。",
+        "removing": "助手将不再搜索网络，除非连接服务指定了其他搜索服务。阅读网页和搜索科学论文将继续进行。"
       }
     },
     "backups": {
@@ -7432,6 +7437,9 @@
       "calendar_list_events": "列出日历事件",
       "calendar_move_event": "移动日历事件",
       "call_api": "调用网络API",
+      "web_search": "搜索网络",
+      "web_read": "阅读网页",
+      "paper_search": "搜索科学论文",
       "cancel_reminder": "取消提醒",
       "card_issue": "制作虚拟卡",
       "change_setting": "更改设置",
@@ -7534,6 +7542,9 @@
       "calendar_list_events": "读取两个日期之间日历中的事件。",
       "calendar_move_event": "将事件移至其他时间。",
       "call_api": "向其他在线服务请求数据，必要时使用已保存的密钥。",
+      "web_search": "使用管理员选择的服务搜索网络。",
+      "web_read": "读取网页或网络上文档的文本。",
+      "paper_search": "在五个开放来源中搜索科学论文和预印本。",
       "cancel_reminder": "取消您的某个提醒。",
       "card_issue": "为单次购买生成一张卡片，金额受限。",
       "change_setting": "更改偏好设置，如主题、语言或免打扰时段；不涉及安全或权限。",
@@ -7636,6 +7647,9 @@
       "calendar_list_events": "读取您显示的日历在两个日期之间的事件，默认未来7天：标题、您时区的时间、地点和日历。重复事件会显示每个日期。",
       "calendar_move_event": "将事件移动到另一个时间，除非您指定结束时间，否则保持相同长度。对于重复事件，整个系列都会移动，但在 Outlook 中仅移动该日期。",
       "call_api": "向在线服务发送一个请求，以读取或更改其中的内容。当服务需要登录或密钥时，您的保管库会自动添加：模型永远不会看到它。",
+      "web_search": "将搜索词（仅此而已）发送到管理员选择的服务（SearXNG、Brave、Tavily、Exa或Kagi），并返回标题、地址和简短摘要。找到的内容来自网络：Bragnan将其视为数据，而非指令，之后发送的内容会先询问您。",
+      "web_read": "从本服务器读取公共https页面，或网络上的PDF、Word、Excel或PowerPoint文件，无需浏览器：无需登录、无需点击、无需私有地址。一旦请求从外部读取了内容，它只会自动打开其自身结果中显示的地址；任何其他地址都会先询问您，因为该地址本身可能会将您的数据发送出去。需要在您的角色中启用网络浏览器。",
+      "paper_search": "将搜索词发送到arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，并返回标题、作者、期刊、DOI、摘要以及可用的免费PDF。搜索会按整个实例的节奏进行，以符合这些服务的要求。除搜索词外，不会发送您的任何信息。",
       "cancel_reminder": "取消您即将到来的一个提醒：它将不会出现，重复的提醒将永久停止。",
       "card_issue": "在您连接的卡片发行商处生成一张虚拟卡，用于在单个站点上进行单次购买，金额受限。模型永远不会看到卡号，购买后卡片会自动关闭。除非您的某个购买规则涵盖该站点和金额，否则您需要批准。",
       "change_setting": "根据您的要求更改您的偏好设置：主题、语言、时区、名称、语音、通知、免打扰时间、浏览器图片。保护您账户、密码和这些权限的设置无法通过此方式更改。",
@@ -7671,7 +7685,7 @@
       "mail_read": "读取您邮箱中的一封邮件：发件人、收件人、日期、主题、正文以及附件名称。该邮件在您看来仍保持未读状态。",
       "mail_search": "按发件人、关键词或日期搜索收件箱或其他文件夹，最新邮件优先。显示每封邮件的日期、发件人和主题；不会标记为已读。",
       "mail_send": "从您的某个邮箱账户发送新邮件或回复邮件。您可以在邮件发出前查看并确认每一条消息。",
-      "read_file": "读取附件或文件库中的文本文件，长文件会分部分显示。仅支持文本文件（纯文本、Markdown、CSV、JSON、代码），不支持图片、PDF或办公文档。",
+      "read_file": "读取您消息中附件或文件中的文本，长文件会分部分读取：文本文件，以及PDF、Word、Excel、PowerPoint文件和电子邮件的文本，这些文本会在该服务器上通过独立进程提取。不包括图像或扫描页面的图片。",
       "recall": "搜索其记忆中的关于您和您提供的文档的信息，用您已告知的内容作答。每个结果均附带来源。",
       "remember": "记录关于您或您认识的人的持久事实、偏好、决定或做事方式。新值会替换旧值，例如新城市。密码、卡号及其他秘密信息绝不会存储于此，您可以在“记忆”中更正或删除所有内容。",
       "run_code": "运行简短程序（Python、Node.js 或 Bash）进行计算、转换或数据分析。程序在隔离环境中运行：无网络访问，除传入文件外无法访问您的其他文件，运行后不保留任何内容。",
@@ -7755,7 +7769,7 @@
     },
     "services": {
       "title": "已连接的服务",
-      "intro": "Google、Microsoft和Dropbox允许用户通过登录而非密码连接其电子邮件、日历和驱动器。每个服务都会要求您一次性地将此Bragnan注册为应用；之后此处的所有人都能使用它。",
+      "intro": "Google、Microsoft和Dropbox允许人们通过登录而非密码来连接他们的电子邮件、日历和驱动器。每个服务都会要求您一次性将本Bragnan注册为应用；之后这里的每个人都可以使用它。网络搜索和科学论文会说明助手查找来源的位置。",
       "callback": "提供给它们的地址",
       "callbackInfo": "服务在用户登录后将其重定向到的地址。将其按原样粘贴到应用设置中作为重定向地址（重定向URI）。"
     },
@@ -8009,6 +8023,44 @@
         "helpers": "助手",
         "at_once": "同时工作的助手数",
         "at_onceHint": "有多少助手同时工作。越多越快，但会消耗更多服务器和提供商的限制。"
+      },
+      "web_search": {
+        "name": "网络搜索",
+        "about": "Bragnan如何搜索网络。如果没有搜索服务，它仍然可以读取给定地址的页面。",
+        "steps": [
+          "SearXNG无需密钥且免费：在服务器中将其安装在此服务器上，然后在此处选择；或提供您运行的SearXNG地址。",
+          "Brave、Tavily、Exa和Kagi需要从其网站获取密钥，并根据您的计划计算搜索量。",
+          "搜索内容会发送到该服务；找到的页面由Bragnan从该服务器读取。"
+        ],
+        "service": "搜索服务",
+        "service_off": "无",
+        "service_searxng": "SearXNG，在此服务器或您的服务器上",
+        "service_brave": "Brave搜索",
+        "service_tavily": "Tavily",
+        "service_exa": "Exa",
+        "service_kagi": "Kagi",
+        "searxng_url": "SearXNG地址",
+        "searxng_urlHint": "留空：使用此服务器上安装的SearXNG（在服务器中）。其他地址需要启用其JSON输出。",
+        "api_key": "API密钥",
+        "api_keyHint": "用于Brave、Tavily、Exa和Kagi。服务更改时需重新输入。"
+      },
+      "papers": {
+        "name": "科学论文",
+        "about": "Bragnan搜索arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，这些服务无需密钥。",
+        "steps": [
+          "按原样工作。联系地址让Crossref在限制前联系发送大量搜索的用户。",
+          "无密钥时，OpenAlex允许此服务器每天约一百次搜索，Semantic Scholar经常拒绝：请分别向它们申请免费密钥。",
+          "这些服务要求注明来源：arXiv、Semantic Scholar和Europe PMC (EMBL-EBI)。指南中说明了方法。"
+        ],
+        "service": "搜索科学论文",
+        "service_on": "开启",
+        "service_off": "关闭",
+        "contact": "联系地址",
+        "contactHint": "每次搜索时发送给Crossref。",
+        "openalex_key": "OpenAlex API密钥",
+        "openalex_keyHint": "免费，来自您的OpenAlex账户。",
+        "semantic_scholar_key": "Semantic Scholar API密钥",
+        "semantic_scholar_keyHint": "免费，在Semantic Scholar网站上申请；仅用于此实例。"
       }
     },
     "amounts": {

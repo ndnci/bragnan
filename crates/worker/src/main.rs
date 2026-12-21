@@ -233,6 +233,11 @@ impl Process {
             })),
         );
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
+        // Documents and web pages are read by the extractor in a process of its own (ADR-0099).
+        let documents =
+            bragnan_agent::tools::documents::Documents::new(std::sync::Arc::new(|kind, bytes| {
+                Box::pin(async move { memory_jobs::extract_isolated(kind, &bytes).await })
+            }));
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
@@ -361,7 +366,8 @@ impl Process {
             envelope: envelope.clone(),
             mode: cfg.mode,
             tools: bragnan_agent::tools::Registry::builtin()
-                .with_files(stores.clone())
+                .with_files(stores.clone(), Some(documents.clone()))
+                .with_web(&cfg.research_sources, documents.clone())
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
                     cfg,
                     stores.clone(),

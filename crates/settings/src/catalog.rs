@@ -402,6 +402,51 @@ pub const UNITS: &[Unit] = &[
             field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 16)).or("4"),
         ],
     ),
+    // Where the assistant searches (ADR-0099). The key is asked again when the service changes,
+    // so that it never goes to another one.
+    Unit {
+        id: "web_search",
+        group: Group::Services,
+        sensitive: false,
+        anchor: Some("service"),
+        fields: &[
+            field(
+                "service",
+                "BRAGNAN_WEB_SEARCH",
+                Kind::Choice(&["off", "searxng", "brave", "tavily", "exa", "kagi"]),
+            )
+            .or("off")
+            .required(),
+            field("searxng_url", "BRAGNAN_SEARXNG_URL", Kind::Text),
+            secret(
+                "api_key",
+                "BRAGNAN_WEB_SEARCH_API_KEY",
+                "BRAGNAN_WEB_SEARCH_API_KEY_FILE",
+            ),
+        ],
+    },
+    // Scientific papers (ADR-0099): on without anything, better with the keys an administrator asks
+    // each service for. Each key only ever goes to its own service.
+    Unit {
+        id: "papers",
+        group: Group::Services,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            field("service", "BRAGNAN_PAPERS", Kind::Choice(&["on", "off"])).or("on"),
+            field("contact", "BRAGNAN_PAPERS_CONTACT", Kind::Text),
+            secret(
+                "openalex_key",
+                "BRAGNAN_OPENALEX_API_KEY",
+                "BRAGNAN_OPENALEX_API_KEY_FILE",
+            ),
+            secret(
+                "semantic_scholar_key",
+                "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY",
+                "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE",
+            ),
+        ],
+    },
     alone(
         "private_mail",
         Group::Network,
@@ -482,8 +527,9 @@ mod tests {
     fn a_unit_with_secrets_says_whom_they_are_for_unless_the_secret_says_it() {
         for u in UNITS {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
-            // A Telegram token names its bot, Expo's only goes to Expo.
-            if secrets > 0 && !matches!(u.id, "telegram" | "mobile_push") {
+            // A Telegram token names its bot, Expo's only goes to Expo, a key of a scientific source
+            // only to that source.
+            if secrets > 0 && !matches!(u.id, "telegram" | "mobile_push" | "papers") {
                 assert!(u.anchor.is_some(), "{}", u.id);
             }
         }

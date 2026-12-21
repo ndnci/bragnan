@@ -8,7 +8,7 @@ restarted. A few settings stay on the server, in its environment. Design:
 
 | Screen of Administration | What it sets |
 |---|---|
-| **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in |
+| **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in; [where the assistant searches the web and scientific papers](web-search.md) |
 | **Single sign-on** (`/admin/sign-on`) | The [identity provider](single-sign-on.md) people sign in to Bragnan with |
 | **Chat apps and phones** (`/admin/chat-apps`) | The [Telegram bot and the WhatsApp number](chat-apps.md), and [notifications on phones](mobile.md#notifications-on-phones) |
 | **Limits and retention** (`/admin/retention`) | The largest file, the space per person, the trash, how long a sign-in or a paired device lasts, the details of model calls, requests per minute, the contact given to push services |
@@ -52,6 +52,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | How far a request goes: model turns, actions, thousands of tokens, helpers | `BRAGNAN_REQUEST_TURNS`, `BRAGNAN_REQUEST_ACTIONS`, `BRAGNAN_REQUEST_KTOKENS`, `BRAGNAN_REQUEST_HELPERS` |
 | Deep research: started by the assistant (`on` or `off`), model turns, actions, thousands of tokens, minutes, helpers, helpers at once | `BRAGNAN_RESEARCH_BY_AGENT`, `BRAGNAN_RESEARCH_TURNS`, `BRAGNAN_RESEARCH_ACTIONS`, `BRAGNAN_RESEARCH_KTOKENS`, `BRAGNAN_RESEARCH_MINUTES`, `BRAGNAN_RESEARCH_HELPERS`, `BRAGNAN_RESEARCH_HELPERS_AT_ONCE` |
 | What the assistant does with what it learns (`off`, `propose` or `apply`) | `BRAGNAN_LEARNING` |
+| Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa` or `kagi`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
+| Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose

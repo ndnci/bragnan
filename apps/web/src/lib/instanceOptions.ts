@@ -2,7 +2,7 @@ import type { InstanceSetting, InstanceSettingField } from "./api";
 
 /** The units each card shows; a unit the server knows and the app does not is left out. */
 export const OPTION_CARDS = {
-  services: ["google", "microsoft", "dropbox"],
+  services: ["google", "microsoft", "dropbox", "web_search", "papers"],
   signOn: ["oidc"],
   chatApps: ["telegram", "whatsapp", "mobile_push"],
   retention: [
@@ -60,16 +60,21 @@ export const SERVICES: Record<string, { console?: string; guide: `docs/${string}
     guide: "docs/operations/chat-apps#whatsapp-cloud-api",
   },
   mobile_push: { guide: "docs/operations/mobile#notifications-on-phones" },
+  web_search: { guide: "docs/operations/web-search" },
+  papers: { guide: "docs/operations/web-search#scientific-papers" },
 };
 
 /** A service is set up or not; anything else has a value. */
 export const isService = (setting: InstanceSetting) => setting.id in SERVICES;
 
-/** Set up, and not only there to say that it is off. */
+/**
+ * Set up, and not only there to say that it is off. A service with a "service" field says it,
+ * even unsaved: scientific papers are searched from the start.
+ */
 export function isOn(setting: InstanceSetting): boolean {
-  return (
-    setting.source !== "default" && setting.fields.every((f) => f.name !== "service" || f.value !== "off")
-  );
+  const service = setting.fields.find((f) => f.name === "service");
+  if (service) return (service.value ?? service.default ?? "off") !== "off";
+  return setting.source !== "default";
 }
 
 /**
@@ -77,7 +82,7 @@ export function isOn(setting: InstanceSetting): boolean {
  * server does, so that a saved secret never goes to somebody else.
  */
 export function anchorOf(setting: InstanceSetting): InstanceSettingField | undefined {
-  return setting.fields.find((f) => f.kind === "text" && f.required);
+  return setting.fields.find((f) => (f.kind === "text" || f.kind === "choice") && f.required);
 }
 
 /** The entries of a list, as they are typed: one per line. */

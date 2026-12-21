@@ -216,7 +216,7 @@ async fn a_text_too_long_to_include_is_announced_and_read_in_full() {
     );
 
     // Every part fits a tool's answer, and together they are the file, nothing lost or repeated.
-    let registry = Registry::builtin().with_files(stores.clone());
+    let registry = Registry::builtin().with_files(stores.clone(), None);
     let read = registry.get(READ_FILE).unwrap().clone();
     assert!(read.outside_content());
     let run = common::run_job(&db, me, "Read it").await.run_id;

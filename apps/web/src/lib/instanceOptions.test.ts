@@ -73,6 +73,23 @@ describe("settings of the server", () => {
     expect(isMissing(s, { ...draft, client_id: " " })).toBe(true);
   });
 
+  it("asks again for the key of a search service when the service changes", () => {
+    const s: InstanceSetting = {
+      id: "web_search",
+      source: "app",
+      variables: [],
+      sensitive: false,
+      fields: [
+        field("service", "choice", { value: "brave", required: true, choices: ["off", "brave", "exa"] }),
+        field("api_key", "secret", { set: true }),
+      ],
+    };
+    const key = s.fields[1]!;
+    const draft = draftOf(s);
+    expect(keepsSecret(s, key, draft)).toBe(true);
+    expect(keepsSecret(s, key, { ...draft, service: "exa" })).toBe(false);
+  });
+
   it("sends a secret only when one was typed, or taken away", () => {
     const s = google();
     const draft = draftOf(s);
@@ -96,5 +113,17 @@ describe("settings of the server", () => {
       google({ id: "mobile_push", fields: [field("service", "choice", { value })] });
     expect(isOn(push("expo"))).toBe(true);
     expect(isOn(push("off"))).toBe(false);
+    const papers = google({
+      id: "papers",
+      source: "default",
+      fields: [field("service", "choice", { default: "on", choices: ["on", "off"] })],
+    });
+    expect(isOn(papers)).toBe(true);
+    const search = google({
+      id: "web_search",
+      source: "default",
+      fields: [field("service", "choice", { default: "off", choices: ["off", "brave"] })],
+    });
+    expect(isOn(search)).toBe(false);
   });
 });

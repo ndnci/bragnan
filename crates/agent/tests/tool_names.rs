@@ -28,7 +28,19 @@ fn every_tool() -> Registry {
         max_bytes: 1,
     });
     Registry::builtin()
-        .with_files(stores.clone())
+        .with_files(stores.clone(), None)
+        .with_web(
+            &bragnan_core::config::ResearchSourcesConfig {
+                web: Some(bragnan_core::config::WebSearchConfig {
+                    service: bragnan_core::config::SearchService::Searxng,
+                    url: "http://search:8080".into(),
+                    api_key: None,
+                }),
+                papers: true,
+                ..Default::default()
+            },
+            bragnan_agent::tools::documents::Documents::listed_only(),
+        )
         .with_media(bragnan_agent::tools::media::MediaAccess {
             stores: stores.clone(),
             limits: bragnan_files::Limits {

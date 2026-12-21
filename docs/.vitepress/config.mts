@@ -88,6 +88,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Chat apps", link: "/operations/chat-apps" },
         { text: "MCP servers", link: "/operations/mcp" },
         { text: "Code sandbox and browser", link: "/operations/sandbox" },
+        { text: "Web search and papers", link: "/operations/web-search" },
         { text: "Voice", link: "/operations/voice" },
         { text: "Models on your server", link: "/operations/local-models" },
         { text: "Addresses on your domain", link: "/operations/own-addresses" },

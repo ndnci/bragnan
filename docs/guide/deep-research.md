@@ -17,6 +17,10 @@ While it is on, the request:
 - takes notes of its older work when it grows long, so that the model keeps what it found and your
   instructions stay word for word.
 
+To find and read its sources, the assistant searches the web and scientific papers, and reads pages, PDF
+and office documents, yours and those it finds. An administrator chooses the search service:
+[Web search and scientific papers](../operations/web-search.md).
+
 You can turn it off in the request's details at any time. Once you have turned it off, the assistant cannot
 turn it back on for that request.
 
