@@ -2876,17 +2876,9 @@ impl AgentLoop<'_> {
                 match existing.as_ref().map(|a| a.status.as_str()) {
                     None => {
                         let reason = outside.then_some(approvals::OUTSIDE_CONTENT);
-                        let note = tool.approval_note(&ctx, &args).await;
+                        let said = approvals::Said::by(tool.as_ref(), &ctx, &args).await;
                         approvals::request(
-                            &mut tx,
-                            self.scope,
-                            run.id,
-                            step.id,
-                            &def,
-                            call_id,
-                            &args,
-                            reason,
-                            note.as_deref(),
+                            &mut tx, self.scope, run.id, step.id, &def, call_id, &args, reason, &said,
                         )
                         .await
                         .map_err(retry)?;

@@ -56,6 +56,7 @@ import {
   type Theme,
 } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
+import { useToolTitle } from "@/lib/tools";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { Select } from "./Select";
 
@@ -566,6 +567,7 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
 function Approvals({ enabled }: { enabled: boolean }) {
   const t = useTranslations("inbox");
   const tr = useTranslations("run.approval");
+  const title = useToolTitle();
   const approvals = usePendingApprovals(enabled);
   const decide = useDecideApproval();
   if (!approvals.data || approvals.data.length === 0) return null;
@@ -575,7 +577,9 @@ function Approvals({ enabled }: { enabled: boolean }) {
         <li key={a.id} className="flex flex-col gap-2 rounded-xl border border-accent/40 bg-bg px-3 py-2">
           <div className="flex items-center gap-2">
             <IconShieldQuestion size={16} className="shrink-0 text-accent" aria-hidden="true" />
-            <span className="min-w-0 flex-1 text-sm font-medium">{tr("title", { action: a.title })}</span>
+            <span className="min-w-0 flex-1 text-sm font-medium">
+              {tr("title", { action: title(a.tool, a.title) })}
+            </span>
             <InfoBadge
               info={tr(`riskInfo.${a.risk}`)}
               size="xs"

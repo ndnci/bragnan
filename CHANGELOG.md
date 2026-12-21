@@ -13,6 +13,11 @@ its Conventional Commits.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
 
+### Approvals
+- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
+  the card gives its reason and says what approving does, instead of showing the call as code. The
+  Inbox names the action in your language.
+
 ## 0.6.0 — 2026-12-21
 
 ### Install on Coolify, Dokploy and OpenShip

@@ -18,7 +18,7 @@ use uuid::Uuid;
 
 use crate::policy::{self, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
-use crate::tools::{Risk, ToolDef};
+use crate::tools::{Risk, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
@@ -93,15 +93,41 @@ pub async fn for_call(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Option
     .map_err(db_err)
 }
 
-/// Readable description of a call for the approval card (arguments are redacted and bounded),
-/// followed by the tool's note for the person when it has one (ADR-0052).
-pub fn describe(def: &ToolDef, args: &Value, note: Option<&str>) -> (String, Value) {
+/// What the tool says of a call to the person who answers.
+#[derive(Debug, Clone, Default)]
+pub struct Said {
+    /// The whole request in words, instead of the arguments.
+    pub words: Option<String>,
+    /// Written after the arguments (ADR-0052).
+    pub note: Option<String>,
+}
+
+impl Said {
+    pub async fn by(tool: &dyn Tool, ctx: &ToolCtx, args: &Value) -> Self {
+        let words = tool.approval_words(ctx, args).await;
+        let note = match words {
+            Some(_) => None,
+            None => tool.approval_note(ctx, args).await,
+        };
+        Self { words, note }
+    }
+}
+
+/// Readable description of a call for the approval card: the tool's own words when it has some,
+/// else its title, the arguments (redacted and bounded) and its note.
+pub fn describe(def: &ToolDef, args: &Value, said: &Said) -> (String, Value) {
     let redacted = bragnan_core::redact::redact_json(args);
+    if let Some(words) = &said.words {
+        return (
+            bragnan_core::redact::mask_secret_lines(words).into_owned(),
+            redacted,
+        );
+    }
     let mut shown = redacted.to_string();
     if shown.chars().count() > 600 {
         shown = shown.chars().take(600).collect::<String>() + "…";
     }
-    let note = note.map(|n| format!(" — {n}")).unwrap_or_default();
+    let note = said.note.as_ref().map(|n| format!(" — {n}")).unwrap_or_default();
     (format!("{}: {shown}{note}", def.title), redacted)
 }
 
@@ -116,9 +142,9 @@ pub async fn request(
     call_id: &str,
     args: &Value,
     reason: Option<&str>,
-    note: Option<&str>,
+    said: &Said,
 ) -> Result<Approval, Error> {
-    let (summary, arguments) = describe(def, args, note);
+    let (summary, arguments) = describe(def, args, said);
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason)
