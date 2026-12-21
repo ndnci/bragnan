@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.5.0 — 2026-12-21
+
 ### Languages
 - Counts read correctly in Arabic, Russian and Ukrainian everywhere: 22 texts used one plural where
   these languages have three to five.
