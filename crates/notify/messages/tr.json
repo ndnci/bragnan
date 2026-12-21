@@ -93,7 +93,9 @@
     "done": "Tamam.",
     "stopped": "Durduruldu.",
     "failed": "Bunu tamamlayamadım.",
-    "failed_because": "Bunu tamamlayamadım: {error}"
+    "failed_because": "Bunu tamamlayamadım: {error}",
+    "reply_number": "Cevabınızın numarasıyla yanıtlayın.",
+    "encrypted": "Şifrelenmiş mesajları okuyamıyorum. Şifreleme kapalıyken benimle yeni bir konuşma başlatın."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Yeni bir bildiriminiz var.",

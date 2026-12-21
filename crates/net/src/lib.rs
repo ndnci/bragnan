@@ -10,6 +10,7 @@
 
 pub mod download;
 pub mod proxy;
+pub mod ws;
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::time::Duration;

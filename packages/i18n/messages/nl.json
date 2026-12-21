@@ -8020,6 +8020,77 @@
         "template": "Berichtsjabloon",
         "templateHint": "WhatsApp staat een bedrijf alleen toe om eerst te schrijven met een goedgekeurd sjabloon. Naam en taal, bijvoorbeeld bragnan_notice:en, met één tekstvariabele."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "Een bot waar mensen naar schrijven in directe berichten. Ze moeten er een server mee delen.",
+        "open": "Ontwikkelaarsportaal",
+        "steps": [
+          "Maak in het Discord-ontwikkelaarsportaal een applicatie aan, open Bot en kopieer de token hier.",
+          "Voeg onder Installatie de bot toe aan een server waar de gebruikers in zitten: Discord laat hen alleen schrijven naar een bot waarmee ze een server delen.",
+          "Bragnan houdt zelf een verbinding met Discord open: er hoeft niets vanaf internet naar deze server te komen."
+        ],
+        "bot_token": "Bot-token"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "Een app van je werkruimte waar mensen naar schrijven in het tabblad Berichten.",
+        "open": "Slack-apps",
+        "steps": [
+          "Maak een app aan in Slack en schakel Socket-modus in: kopieer de app-level token die het maakt, met connections:write, hier.",
+          "Voeg onder OAuth & Permissions de bot-scopes chat:write, im:history, files:write en users:read toe, installeer de app en kopieer de bot-token hier.",
+          "Zet in App Home het tabblad Berichten aan. Abonneer onder Event Subscriptions de bot op message.im. Schakel Interactiviteit in."
+        ],
+        "bot_token": "Bot-token",
+        "bot_tokenHint": "Begint met xoxb-.",
+        "app_token": "App-niveau token",
+        "app_tokenHint": "Begint met xapp-. Bragnan opent hiermee de verbinding met Slack, dus er hoeft niets vanaf internet naar deze server te komen."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Een bot-account van je Mattermost-server waar mensen naar schrijven in directe berichten.",
+        "steps": [
+          "Zet in de Systeemconsole, Integraties, Bot-accounts, het aanmaken van bot-accounts aan.",
+          "Voeg onder Integraties, Bot-accounts een bot toe en kopieer de access token hier, samen met het adres van je server."
+        ],
+        "server_url": "Serveradres",
+        "server_urlHint": "Bijvoorbeeld https://chat.example.org. Het kan op je eigen netwerk zijn.",
+        "bot_token": "Bot-access token"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Een gebruiker van je Rocket.Chat-server met de bot-rol, waar mensen naar schrijven in directe berichten.",
+        "steps": [
+          "Maak onder Beheer, Gebruikers een gebruiker aan met de bot-rol.",
+          "Aangemeld als die gebruiker, maak onder Profiel, Persoonlijke toegangstokens een token aan dat tweefactorauthenticatie negeert. Kopieer deze en de bijbehorende gebruikers-ID hier."
+        ],
+        "server_url": "Serveradres",
+        "server_urlHint": "Bijvoorbeeld https://chat.example.org. Het kan op je eigen netwerk zijn.",
+        "user_id": "Gebruikers-ID",
+        "token": "Persoonlijke toegangstoken"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Een bot van je Zulip-organisatie waar mensen naar schrijven in directe berichten.",
+        "steps": [
+          "Voeg in Zulip, Persoonlijke instellingen, Bots een generieke bot toe.",
+          "Kopieer het e-mailadres en de API-sleutel hier, samen met het adres van je organisatie."
+        ],
+        "server_url": "Organisatieadres",
+        "server_urlHint": "Bijvoorbeeld https://example.zulipchat.com.",
+        "email": "Bot-e-mail",
+        "api_key": "API-sleutel"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Een account van je homeserver waar mensen naar schrijven in een direct bericht. Alleen gesprekken zonder versleuteling kunnen worden gelezen.",
+        "steps": [
+          "Maak een account aan voor de assistent op je homeserver, meld je er een keer mee aan en kopieer de access token (in Element: Instellingen, Help & Over).",
+          "Kopieer de token hier samen met het adres van je homeserver. Mensen starten dan een direct bericht met dat account, met versleuteling uitgeschakeld."
+        ],
+        "homeserver_url": "Homeserveradres",
+        "homeserver_urlHint": "Bijvoorbeeld https://matrix.example.org. Het kan op je eigen netwerk zijn.",
+        "access_token": "Access token"
+      },
       "mobile_push": {
         "name": "Meldingen op telefoons",
         "about": "Voor de Bragnan mobiele app, via Expo, die ze doorgeeft aan Apple en Google. Ze zeggen dat er iets wacht, nooit wat.",

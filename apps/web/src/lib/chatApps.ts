@@ -1,10 +1,28 @@
-import { IconBrandTelegram, IconBrandWhatsapp, IconMessageCircle, type Icon } from "@tabler/icons-react";
+import {
+  IconBrandDiscord,
+  IconBrandMatrix,
+  IconBrandSlack,
+  IconBrandTelegram,
+  IconBrandWhatsapp,
+  IconBrandZulip,
+  IconMessageCircle,
+  IconMessages,
+  IconRocket,
+  type Icon,
+} from "@tabler/icons-react";
 import type { ChatApp } from "./api";
 
 /** The logo of each chat app the server knows (`GET /chats/channels`); `OTHER_CHAT_ICON` otherwise. */
 export const CHAT_ICONS: Partial<Record<string, Icon>> = {
   telegram: IconBrandTelegram,
   whatsapp: IconBrandWhatsapp,
+  discord: IconBrandDiscord,
+  slack: IconBrandSlack,
+  // Mattermost and Rocket.Chat have no logo in the icon set.
+  mattermost: IconMessages,
+  rocket_chat: IconRocket,
+  zulip: IconBrandZulip,
+  matrix: IconBrandMatrix,
 };
 
 export const OTHER_CHAT_ICON: Icon = IconMessageCircle;

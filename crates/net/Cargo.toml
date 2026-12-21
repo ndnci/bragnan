@@ -15,3 +15,6 @@ reqwest.workspace = true
 url.workspace = true
 tokio.workspace = true
 thiserror.workspace = true
+tokio-tungstenite.workspace = true
+tokio-rustls.workspace = true
+rustls-platform-verifier.workspace = true

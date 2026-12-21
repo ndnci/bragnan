@@ -8020,6 +8020,77 @@
         "template": "消息模板",
         "templateHint": "WhatsApp 仅允许企业使用批准的模板首次发送消息。名称和语言，例如 bragnan_notice:en，带有一个文本变量。"
       },
+      "discord": {
+        "name": "Discord",
+        "about": "您通过私信与机器人交流。您需要与机器人共享一个服务器。",
+        "open": "开发者门户",
+        "steps": [
+          "在 Discord 开发者门户中，创建一个应用，打开 Bot 页面，然后将它的令牌复制到这里。",
+          "在“安装”部分，将机器人添加到用户所在的服务器：Discord 只允许用户与共享服务器的机器人私信。",
+          "Bragnan 自身保持与 Discord 的连接：无需从互联网访问此服务器。"
+        ],
+        "bot_token": "机器人令牌"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "工作区的一个应用，您在其“消息”选项卡中与它交流。",
+        "open": "Slack 应用",
+        "steps": [
+          "在 Slack 创建一个应用，并启用 Socket 模式：将生成的应用级令牌（具有 connections:write 权限）复制到这里。",
+          "在“OAuth 与权限”中，添加机器人作用域：chat:write、im:history、files:write 和 users:read，安装应用并将其机器人令牌复制到这里。",
+          "在“应用主页”中，启用“消息”选项卡。在“事件订阅”中，让机器人订阅 message.im 事件。启用“交互性”。"
+        ],
+        "bot_token": "机器人令牌",
+        "bot_tokenHint": "以 xoxb- 开头。",
+        "app_token": "应用级令牌",
+        "app_tokenHint": "以 xapp- 开头。Bragnan 使用它与 Slack 建立连接，因此无需从互联网访问此服务器。"
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Mattermost 服务器的一个机器人账号，您通过私信与它交流。",
+        "steps": [
+          "在系统控制台的“集成”->“机器人账号”中，启用机器人账号创建。",
+          "在“集成”->“机器人账号”中，添加一个机器人，并将其访问令牌和服务器地址复制到这里。"
+        ],
+        "server_url": "服务器地址",
+        "server_urlHint": "例如 https://chat.example.org。可能位于您自己的网络中。",
+        "bot_token": "机器人访问令牌"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Rocket.Chat 服务器的一个具有机器人角色的用户，您通过私信与它交流。",
+        "steps": [
+          "在“管理”->“用户”中，创建一个具有机器人角色的用户。",
+          "以该用户身份登录，在“个人资料”->“个人访问令牌”中，创建一个忽略双因素认证的令牌。将令牌和显示的用户 ID 复制到这里。"
+        ],
+        "server_url": "服务器地址",
+        "server_urlHint": "例如 https://chat.example.org。可能位于您自己的网络中。",
+        "user_id": "用户 ID",
+        "token": "个人访问令牌"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Zulip 组织的一个机器人，您通过私信与它交流。",
+        "steps": [
+          "在 Zulip 的“个人设置”->“机器人”中，添加一个通用机器人。",
+          "将其电子邮件地址和 API 密钥以及组织地址复制到这里。"
+        ],
+        "server_url": "组织地址",
+        "server_urlHint": "例如 https://example.zulipchat.com。",
+        "email": "机器人邮箱",
+        "api_key": "API 密钥"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "您的家庭服务器的一个账号，用户通过私信与它交流。只能读取未加密的对话。",
+        "steps": [
+          "在您的家庭服务器上为助手创建一个账号，登录一次，然后将其访问令牌复制下来（在 Element 中：设置 -> 帮助与关于）。",
+          "将令牌和您的家庭服务器地址复制到这里。然后用户与该账号开始私信，并关闭加密。"
+        ],
+        "homeserver_url": "家庭服务器地址",
+        "homeserver_urlHint": "例如 https://matrix.example.org。可能位于您自己的网络中。",
+        "access_token": "访问令牌"
+      },
       "mobile_push": {
         "name": "手机通知",
         "about": "用于 Bragnan 移动应用，通过 Expo 传递给 Apple 和 Google。它们仅提示有消息等待，从不显示内容。",

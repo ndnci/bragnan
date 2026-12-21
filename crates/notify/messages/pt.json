@@ -93,7 +93,9 @@
     "done": "Concluído.",
     "stopped": "Parado.",
     "failed": "Não foi possível concluir isso.",
-    "failed_because": "Não foi possível concluir isso: {error}"
+    "failed_because": "Não foi possível concluir isso: {error}",
+    "reply_number": "Responda com o número da sua resposta.",
+    "encrypted": "Não consigo ler mensagens criptografadas. Inicie uma nova conversa comigo com a criptografia desativada."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Tem uma nova notificação.",

@@ -448,16 +448,27 @@ chat webhooks directly.
   Without a secret, Telegram updates are only fetched by the worker, and the webhook refuses every
   call. An app that is not set up, or that Bragnan does not know, is not found; the query string of
   a call is limited to 2 KiB.
+- Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix send nothing to the webhook (ADR-0102):
+  the worker opens the connection itself, to an address checked by the egress guard, with TLS
+  verified against the system's certificates; nothing arrives from them unasked. A self-hosted
+  server (Mattermost, Rocket.Chat, Zulip, Matrix) may be on a private network, as the administrator
+  set it; cloud metadata addresses stay refused. Only direct conversations of the bot and one
+  person are read.
+- Mattermost would call this instance for its buttons without signing the call: buttons are not
+  used there; a question is numbered and answered by a number, read only from the linked chat that
+  got the question, within a day.
 - A message from a linked chat has the person's permissions only. An approval button is decided in
-  the chat owner's scope, once; approvals from a chat can be turned off per chat. Replies are plain
-  text, so nothing in an answer is interpreted by the chat app.
+  the chat owner's scope, once; approvals from a chat can be turned off per chat. What an answer
+  holds is escaped for each app (Markdown, Slack's marks, HTML for Matrix), so that a page the
+  assistant read cannot add links or mentions of its own; Discord mentions never ping anyone.
 
 **Residual:** whoever controls a linked chat (an unlocked phone, a hijacked Telegram account) can
 act as the person within their permissions, and approve from the chat unless turned off.
 
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
-missing or wrong signature, and a retried update.
+missing or wrong signature, a retried update, and a number answering a question of another chat;
+`crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
 ### Malicious MCP servers and callers
 

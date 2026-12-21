@@ -1,9 +1,19 @@
-# Chat apps: Telegram and WhatsApp
+# Chat apps
 
-People can talk to their assistant from Telegram or WhatsApp, answer its approval requests there
+People can talk to their assistant from Telegram, WhatsApp, Discord, Slack, Mattermost,
+Rocket.Chat, Zulip or Matrix, answer its approval requests there
 and get notifications there. Each person links their own chat in My Bragnan → Chats with a
 one-time code. Design: ADR-0022; every chat app is a module of one registry (ADR-0101), and each
-calls this instance at `BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook`.
+receives messages one of three ways: it calls this instance at
+`BRAGNAN_PUBLIC_URL/api/v1/channels/<app>/webhook` (WhatsApp, Telegram with a webhook secret), the
+worker asks it for new messages (Telegram otherwise, Zulip, Matrix), or the worker keeps a
+connection open to it (Discord, Slack, Mattermost, Rocket.Chat; ADR-0102). Only the first needs this
+instance to be reachable from the internet.
+
+Where an app has no buttons, or only buttons that would call this instance without signing their
+calls (Mattermost, Rocket.Chat, Zulip, Matrix), the answers of a question are numbered under it and
+the person replies with the number. Only the last question of a chat can be answered so, within a
+day.
 
 What the assistant writes there by itself (a chat is not linked, it is linked now, the approval
 buttons, done, stopped) is in the person's language once the chat is linked; before that, in the
@@ -11,7 +21,7 @@ language the chat app gives (Telegram does, WhatsApp does not), otherwise in Eng
 
 A chat app marked **Not confirmed yet** in My Bragnan → Chats was written from the service's official
 documentation but never tried with a real account: it may need changes. Telegram and WhatsApp are
-confirmed.
+confirmed; Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix are not yet.
 
 An administrator connects each app once, in **Administration → Chat apps and phones**, with the steps
 below: what is entered is checked with the service, sealed, and used at once. The same settings can
@@ -78,6 +88,80 @@ ends later stays visible in the app. Notifications outside it use the template w
 **Subjects.** WhatsApp has no threads: notifications of one subject that are due together go out as
 one message, the subject's name in bold first, then one line each. The template gets "Subject:
 title", or the number of new messages.
+
+## Discord
+
+1. In the [Discord Developer Portal](https://discord.com/developers/applications), create an
+   application, open **Bot** and copy its token. No privileged intent is needed: the text of direct
+   messages comes with the `DIRECT_MESSAGES` intent.
+2. Under **Installation**, add the bot to a server the people who will use it are in: Discord only
+   lets someone write to a bot they share a server with.
+3. Enter the token under Discord, in Administration, or set `BRAGNAN_DISCORD_BOT_TOKEN_FILE` (or
+   `BRAGNAN_DISCORD_BOT_TOKEN`).
+
+The worker connects to Discord's Gateway, keeps its heartbeat and resumes the session when the
+connection drops. Discord resets a token that identifies more than 1,000 times a day: the worker
+never identifies more than once a minute. Mentions in answers never ping anyone.
+
+## Slack
+
+1. Create an app at [api.slack.com/apps](https://api.slack.com/apps) and turn on **Socket Mode**; it
+   makes an app-level token (`xapp-…`) with `connections:write`.
+2. In **OAuth & Permissions**, add the bot scopes `chat:write`, `im:history`, `files:write` and
+   `users:read`, then install the app to the workspace: copy the bot token (`xoxb-…`).
+3. In **App Home**, turn on the Messages tab. In **Event Subscriptions**, subscribe the bot to
+   `message.im`. Turn on **Interactivity** (with Socket Mode, no request address is needed).
+4. Enter both tokens under Slack, or set `BRAGNAN_SLACK_BOT_TOKEN_FILE` and
+   `BRAGNAN_SLACK_APP_TOKEN_FILE`.
+
+The worker opens the Socket Mode connection and acknowledges each event at once; buttons work there
+too. Nothing needs to reach this instance from the internet.
+
+## Mattermost
+
+1. In the System Console, **Integrations → Bot Accounts**, turn on bot account creation.
+2. In **Integrations → Bot Accounts**, add a bot and copy its access token.
+3. Enter the server's address and the token under Mattermost, or set `BRAGNAN_MATTERMOST_URL` and
+   `BRAGNAN_MATTERMOST_BOT_TOKEN_FILE`. The server may be on your own network (cloud metadata
+   addresses stay refused); it must be `https://`.
+
+Mattermost's outgoing webhooks only work in public channels, so the worker reads direct messages
+over Mattermost's WebSocket. Mattermost does not sign the calls its buttons make: questions are
+numbered instead.
+
+## Rocket.Chat
+
+1. In **Administration → Users**, create a user with the `bot` role.
+2. Signed in as that user, in **Profile → Personal Access Tokens**, create a token (tick *Ignore
+   Two Factor Authentication* if it is on). Copy the token and the user ID shown with it.
+3. Enter the server's address, the user ID and the token under Rocket.Chat, or set
+   `BRAGNAN_ROCKETCHAT_URL`, `BRAGNAN_ROCKETCHAT_USER_ID` and `BRAGNAN_ROCKETCHAT_TOKEN_FILE`.
+
+The worker reads the bot's messages from Rocket.Chat's Realtime API, as Rocket.Chat advises, and
+answers in direct rooms of the bot and one person only. Buttons only reach an app installed in
+Rocket.Chat: questions are numbered.
+
+## Zulip
+
+1. In Zulip, **Personal settings → Bots**, add a *Generic bot*.
+2. Enter the organization's address, the bot's email address and its API key under Zulip, or set
+   `BRAGNAN_ZULIP_URL`, `BRAGNAN_ZULIP_BOT_EMAIL` and `BRAGNAN_ZULIP_API_KEY_FILE`.
+
+The worker registers a queue of the bot's direct messages and asks Zulip for new events. Zulip has
+no buttons: questions are numbered.
+
+## Matrix
+
+1. Create an account for the assistant on your homeserver and sign in with it once to get an access
+   token (in Element: Settings → Help & About).
+2. Enter the homeserver's address and the token under Matrix, or set
+   `BRAGNAN_MATRIX_HOMESERVER_URL` and `BRAGNAN_MATRIX_ACCESS_TOKEN_FILE`.
+3. People invite that account to a direct message **without encryption**; the assistant joins it.
+
+The assistant has no encryption keys: in an encrypted room it answers that it cannot read it. A
+homeserver that encrypts every new room (`encryption_enabled_by_default_for_room_type` in Synapse)
+cannot be used. Rooms of more than two people are ignored. Matrix has no buttons: questions are
+numbered, and the question is edited to show what was chosen.
 
 ## Checking
 

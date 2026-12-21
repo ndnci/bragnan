@@ -8020,6 +8020,77 @@
         "template": "메시지 템플릿",
         "templateHint": "WhatsApp은 승인된 템플릿으로만 비즈니스가 먼저 메시지를 보낼 수 있습니다. 이름과 언어(예: bragnan_notice:en)와 하나의 텍스트 변수가 필요합니다."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "사용자들이 다이렉트 메시지로 대화하는 봇입니다. 사용자들은 봇과 서버를 공유해야 합니다.",
+        "open": "개발자 포털",
+        "steps": [
+          "Discord 개발자 포털에서 애플리케이션을 만들고, Bot을 열어 토큰을 여기에 복사하세요.",
+          "설치(Installation)에서 봇을 사용할 사람들이 속한 서버에 봇을 추가하세요. Discord는 사용자들이 서버를 공유하는 봇에게만 메시지를 보낼 수 있습니다.",
+          "Bragnan은 Discord에 대한 연결을 자체적으로 유지합니다: 인터넷에서 이 서버로 접근할 필요가 없습니다."
+        ],
+        "bot_token": "봇 토큰"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "사용자들이 메시지 탭에서 대화하는 워크스페이스의 앱입니다.",
+        "open": "Slack 앱",
+        "steps": [
+          "Slack에서 앱을 만들고 소켓 모드를 켜세요: 생성된 앱 수준 토큰(connections:write 권한 포함)을 여기에 복사하세요.",
+          "OAuth 및 권한에서 봇 범위(chat:write, im:history, files:write, users:read)를 추가하고, 앱을 설치한 후 봇 토큰을 여기에 복사하세요.",
+          "앱 홈에서 메시지 탭을 켜세요. 이벤트 구독에서 봇을 message.im에 구독하세요. 상호 작용을 켜세요."
+        ],
+        "bot_token": "봇 토큰",
+        "bot_tokenHint": "xoxb-로 시작합니다.",
+        "app_token": "앱 수준 토큰",
+        "app_tokenHint": "xapp-로 시작합니다. Bragnan이 이 토큰으로 Slack에 연결을 열므로 인터넷에서 이 서버로 접근할 필요가 없습니다."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "사용자들이 다이렉트 메시지로 대화하는 Mattermost 서버의 봇 계정입니다.",
+        "steps": [
+          "시스템 콘솔의 통합 > 봇 계정에서 봇 계정 생성을 켜세요.",
+          "통합 > 봇 계정에서 봇을 추가하고 액세스 토큰을 서버 주소와 함께 여기에 복사하세요."
+        ],
+        "server_url": "서버 주소",
+        "server_urlHint": "예: https://chat.example.org. 자체 네트워크에 있을 수 있습니다.",
+        "bot_token": "봇 액세스 토큰"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "사용자들이 다이렉트 메시지로 대화하는, 봇 역할이 있는 Rocket.Chat 서버의 사용자입니다.",
+        "steps": [
+          "관리 > 사용자에서 봇 역할이 있는 사용자를 만드세요.",
+          "해당 사용자로 로그인한 후, 프로필 > 개인 액세스 토큰에서 2단계 인증을 무시하는 토큰을 만드세요. 토큰과 함께 표시된 사용자 ID를 여기에 복사하세요."
+        ],
+        "server_url": "서버 주소",
+        "server_urlHint": "예: https://chat.example.org. 자체 네트워크에 있을 수 있습니다.",
+        "user_id": "사용자 ID",
+        "token": "개인 액세스 토큰"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "사용자들이 다이렉트 메시지로 대화하는 Zulip 조직의 봇입니다.",
+        "steps": [
+          "Zulip의 개인 설정 > 봇에서 일반 봇을 추가하세요.",
+          "봇의 이메일 주소와 API 키를 조직 주소와 함께 여기에 복사하세요."
+        ],
+        "server_url": "조직 주소",
+        "server_urlHint": "예: https://example.zulipchat.com.",
+        "email": "봇 이메일",
+        "api_key": "API 키"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "사용자들이 다이렉트 메시지로 대화하는 홈서버의 계정입니다. 암호화되지 않은 대화만 읽을 수 있습니다.",
+        "steps": [
+          "홈서버에서 어시스턴트용 계정을 만들고, 한 번 로그인한 후 액세스 토큰을 복사하세요(Element: 설정 > 도움말 및 정보).",
+          "토큰을 홈서버 주소와 함께 여기에 복사하세요. 그러면 사용자들이 암호화를 끈 상태에서 해당 계정과 다이렉트 메시지를 시작합니다."
+        ],
+        "homeserver_url": "홈서버 주소",
+        "homeserver_urlHint": "예: https://matrix.example.org. 자체 네트워크에 있을 수 있습니다.",
+        "access_token": "액세스 토큰"
+      },
       "mobile_push": {
         "name": "휴대폰 알림",
         "about": "Bragnan 모바일 앱용으로, Expo를 통해 Apple과 Google에 전달됩니다. 무언가가 기다리고 있다고 알리지만, 내용은 알리지 않습니다.",

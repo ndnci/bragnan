@@ -8020,6 +8020,77 @@
         "template": "Mesaj şablonu",
         "templateHint": "WhatsApp bir işletmenin yalnızca onaylı bir şablonla ilk mesajı yazmasına izin verir. Ad ve dil, örneğin bragnan_notice:en, bir metin değişkeniyle."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "Kullanıcıların doğrudan mesaj yoluyla yazdığı bir bot. Botla aynı sunucuda olmaları gerekir.",
+        "open": "Geliştirici Portalı",
+        "steps": [
+          "Discord Geliştirici Portalı'nda bir uygulama oluşturun, Bot bölümünü açın ve token'ını buraya kopyalayın.",
+          "Kurulum altında, botu kullanacak kişilerin bulunduğu bir sunucuya ekleyin: Discord yalnızca aynı sunucuyu paylaştıkları botlara yazmalarına izin verir.",
+          "Bragnan, Discord'a kendi başına açık bir bağlantı tutar: bu sunucuya internetten erişilmesi gerekmez."
+        ],
+        "bot_token": "Bot token'ı"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "Çalışma alanınızın, kullanıcıların Mesajlar sekmesine yazdığı bir uygulaması.",
+        "open": "Slack uygulamaları",
+        "steps": [
+          "Slack'te bir uygulama oluşturun ve Soket Modu'nu etkinleştirin: oluşturulan uygulama düzeyindeki token'ı (connections:write izniyle) buraya kopyalayın.",
+          "OAuth ve İzinler'de chat:write, im:history, files:write ve users:read bot kapsamlarını ekleyin, uygulamayı yükleyin ve bot token'ını buraya kopyalayın.",
+          "Uygulama Ana Sayfası'nda Mesajlar sekmesini etkinleştirin. Olay Abonelikleri'nde botu message.im olayına abone yapın. Etkileşimliliği etkinleştirin."
+        ],
+        "bot_token": "Bot token'ı",
+        "bot_tokenHint": "xoxb- ile başlar.",
+        "app_token": "Uygulama düzeyinde token",
+        "app_tokenHint": "xapp- ile başlar. Bragnan, Slack'e olan bağlantısını bununla açar, bu nedenle bu sunucuya internetten erişilmesi gerekmez."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Mattermost sunucunuzun, kullanıcıların doğrudan mesajlarla yazdığı bir bot hesabı.",
+        "steps": [
+          "Sistem Konsolu, Entegrasyonlar, Bot Hesapları bölümünde bot hesabı oluşturmayı etkinleştirin.",
+          "Entegrasyonlar, Bot Hesapları'nda bir bot ekleyin ve erişim token'ını sunucu adresinizle birlikte buraya kopyalayın."
+        ],
+        "server_url": "Sunucu adresi",
+        "server_urlHint": "Örneğin https://chat.example.org. Kendi ağınızda olabilir.",
+        "bot_token": "Bot erişim token'ı"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Rocket.Chat sunucunuzda bot rolüne sahip, kullanıcıların doğrudan mesajlarla yazdığı bir kullanıcı.",
+        "steps": [
+          "Yönetim, Kullanıcılar bölümünde bot rolüne sahip bir kullanıcı oluşturun.",
+          "Bu kullanıcı olarak oturum açın, Profil, Kişisel Erişim Token'ları bölümünde iki faktörlü kimlik doğrulamayı yok sayan bir token oluşturun. Token'ı ve yanında gösterilen kullanıcı kimliğini buraya kopyalayın."
+        ],
+        "server_url": "Sunucu adresi",
+        "server_urlHint": "Örneğin https://chat.example.org. Kendi ağınızda olabilir.",
+        "user_id": "Kullanıcı kimliği",
+        "token": "Kişisel erişim token'ı"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Zulip organizasyonunuzun, kullanıcıların doğrudan mesajlarla yazdığı bir botu.",
+        "steps": [
+          "Zulip'te, Kişisel ayarlar, Botlar bölümünde genel bir bot ekleyin.",
+          "E-posta adresini ve API anahtarını, organizasyon adresinizle birlikte buraya kopyalayın."
+        ],
+        "server_url": "Organizasyon adresi",
+        "server_urlHint": "Örneğin https://example.zulipchat.com.",
+        "email": "Bot e-postası",
+        "api_key": "API anahtarı"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Ev sunucunuzdaki, kullanıcıların doğrudan mesajla yazdığı bir hesap. Yalnızca şifrelenmemiş konuşmalar okunabilir.",
+        "steps": [
+          "Asistan için ev sunucunuzda bir hesap oluşturun, bir kez oturum açın ve erişim token'ını kopyalayın (Element'te: Ayarlar, Yardım ve Hakkında).",
+          "Token'ı ev sunucunuzun adresiyle birlikte buraya kopyalayın. Kullanıcılar daha sonra bu hesapla, şifreleme kapalıyken bir doğrudan mesaj başlatır."
+        ],
+        "homeserver_url": "Ev sunucusu adresi",
+        "homeserver_urlHint": "Örneğin https://matrix.example.org. Kendi ağınızda olabilir.",
+        "access_token": "Erişim token'ı"
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirimler",
         "about": "Bragnan mobil uygulaması için, bunları Apple ve Google'a ileten Expo aracılığıyla. Bir şeyin beklediğini söyler, asla ne olduğunu.",

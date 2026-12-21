@@ -8020,6 +8020,77 @@
         "template": "Viestipohja",
         "templateHint": "WhatsApp antaa yrityksen kirjoittaa ensin vain hyväksytyllä pohjalla. Nimi ja kieli, esimerkiksi bragnan_notice:en, yhdellä tekstimuuttujalla."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "Botti, jolle ihmiset kirjoittavat suorissa viesteissä. Heidän täytyy jakaa palvelin sen kanssa.",
+        "open": "Kehittäjäportaali",
+        "steps": [
+          "Luo Discord-kehittäjäportaalissa sovellus, avaa Bot ja kopioi sen tunnus tähän.",
+          "Asenna botti Asennus-välilehdellä palvelimelle, jolla käyttäjät ovat: Discord sallii kirjoittamisen vain yhteisellä palvelimella olevalle botille.",
+          "Bragnan pitää yhteyden Discordiin auki itse: minkään ei tarvitse tavoittaa tätä palvelinta internetistä."
+        ],
+        "bot_token": "Bottitunnus"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "Työtilasi sovellus, jolle ihmiset kirjoittavat sen Viestit-välilehdellä.",
+        "open": "Slack-sovellukset",
+        "steps": [
+          "Luo sovellus Slackissa ja ota Socket Mode käyttöön: kopioi sen luoma sovellustason tunnus, jolla on connections:write-oikeus, tähän.",
+          "Lisää OAuth & Permissions -osiossa bottialueet chat:write, im:history, files:write ja users:read, asenna sovellus ja kopioi sen bottitunnus tähän.",
+          "Ota App Home -osiossa Viestit-välilehti käyttöön. Tilaa Event Subscriptions -osiossa botti tapahtumalle message.im. Ota Interactivity käyttöön."
+        ],
+        "bot_token": "Bottitunnus",
+        "bot_tokenHint": "Alkaa xoxb-.",
+        "app_token": "Sovellustason tunnus",
+        "app_tokenHint": "Alkaa xapp-. Bragnan avaa yhteytensä Slackiin sillä, joten minkään ei tarvitse tavoittaa tätä palvelinta internetistä."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "Mattermost-palvelimesi bottitili, jolle ihmiset kirjoittavat suorissa viesteissä.",
+        "steps": [
+          "Ota Järjestelmäkonsolissa, Integraatiot, Bottitilit, bottitilien luominen käyttöön.",
+          "Lisää Integraatiot, Bottitilit -osiossa botti ja kopioi sen käyttötunnus tähän palvelimesi osoitteen kanssa."
+        ],
+        "server_url": "Palvelimen osoite",
+        "server_urlHint": "Esimerkiksi https://chat.example.org. Se voi olla omassa verkossasi.",
+        "bot_token": "Botin käyttötunnus"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "Rocket.Chat-palvelimesi käyttäjä, jolla on bottirooli ja jolle ihmiset kirjoittavat suorissa viesteissä.",
+        "steps": [
+          "Luo Hallinta, Käyttäjät -osiossa käyttäjä, jolla on bottirooli.",
+          "Kirjaudu sisään kyseisenä käyttäjänä, luo Profiili, Henkilökohtaiset käyttötunnukset -osiossa tunnus, joka ohittaa kaksivaiheisen todennuksen. Kopioi se ja sen yhteydessä näkyvä käyttäjätunnus tähän."
+        ],
+        "server_url": "Palvelimen osoite",
+        "server_urlHint": "Esimerkiksi https://chat.example.org. Se voi olla omassa verkossasi.",
+        "user_id": "Käyttäjätunnus",
+        "token": "Henkilökohtainen käyttötunnus"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "Zulip-organisaatiosi botti, jolle ihmiset kirjoittavat suorissa viesteissä.",
+        "steps": [
+          "Lisää Zulipissa, Omat asetukset, Botit, yleinen botti.",
+          "Kopioi sen sähköpostiosoite ja API-avain tähän organisaatiosi osoitteen kanssa."
+        ],
+        "server_url": "Organisaation osoite",
+        "server_urlHint": "Esimerkiksi https://example.zulipchat.com.",
+        "email": "Botin sähköposti",
+        "api_key": "API-avain"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "Kotipalvelimesi tili, jolle ihmiset kirjoittavat suorassa viestissä. Vain salaamattomia keskusteluja voidaan lukea.",
+        "steps": [
+          "Luo avustajalle tili kotipalvelimellesi, kirjaudu sillä kerran sisään ja kopioi sen käyttötunnus (Elementissä: Asetukset, Ohje ja tietoja).",
+          "Kopioi tunnus tähän kotipalvelimesi osoitteen kanssa. Ihmiset aloittavat sitten suoran viestin kyseisen tilin kanssa salaus pois päältä."
+        ],
+        "homeserver_url": "Kotipalvelimen osoite",
+        "homeserver_urlHint": "Esimerkiksi https://matrix.example.org. Se voi olla omassa verkossasi.",
+        "access_token": "Käyttötunnus"
+      },
       "mobile_push": {
         "name": "Ilmoitukset puhelimissa",
         "about": "Bragnan-mobiilisovellukselle Expo:n kautta, joka toimittaa ne Applelle ja Googlelle. Ne kertovat, että jotain odottaa, eivät koskaan mitä.",

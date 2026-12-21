@@ -93,7 +93,9 @@
     "done": "Terminé.",
     "stopped": "Arrêté.",
     "failed": "Je n’ai pas pu terminer.",
-    "failed_because": "Je n’ai pas pu terminer : {error}"
+    "failed_because": "Je n’ai pas pu terminer : {error}",
+    "reply_number": "Répondez avec le numéro de votre réponse.",
+    "encrypted": "Je ne peux pas lire les messages chiffrés. Ouvrez avec moi une nouvelle conversation sans chiffrement."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Vous avez une nouvelle notification.",

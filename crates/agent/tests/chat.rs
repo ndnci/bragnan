@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-//! Talking to the assistant from Telegram and WhatsApp (C-002), end to end against PostgreSQL,
+//! Talking to the assistant from Telegram, WhatsApp and Zulip (C-002), end to end against PostgreSQL,
 //! the real executor with the offline model, and the stand-in for the chat apps' APIs
 //! (`bragnan_channels::testing`) that records every call.
 
@@ -589,4 +589,84 @@ async fn chats_are_answered_in_the_persons_language() {
         .await
         .unwrap();
     assert_eq!(texts(&calls)[2], de.chat.unlinked);
+}
+
+#[tokio::test]
+async fn without_buttons_a_question_is_numbered_and_answered_by_its_number() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+    for (scope, from, n) in [(ada, "9", 1), (bob, "10", 2)] {
+        let c = code(&db, scope, Channel::ZULIP).await;
+        chat::handle(&db, &cl, Channel::ZULIP, text(n, from, &format!("link {c}")))
+            .await
+            .unwrap();
+    }
+    let rent = task(&db, ada, "Pay the rent").await;
+    let ask = format!(r#"Delete it [[tool:delete_task {{"id":"{rent}"}}]]"#);
+    chat::handle(&db, &cl, Channel::ZULIP, text(3, "9", &ask))
+        .await
+        .unwrap();
+    let run = chat_run(&db).await;
+    run_once(&db, ada, run).await;
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    let asked = texts(&calls).pop().unwrap();
+    assert!(asked.contains("Delete a task"), "{asked}");
+    assert!(asked.contains("1. Allow\n2. Deny"), "{asked}");
+    assert!(
+        asked.ends_with("Reply with the number of your answer."),
+        "{asked}"
+    );
+    // Sent as it is: the numbers are not Markdown marks.
+    let sent_to = sent(&calls, "zulip:messages").pop().unwrap();
+    assert_eq!(sent_to["to"], "[9]");
+
+    // Bob's "1" answers nothing of Ada's: it goes to his own assistant.
+    chat::handle(&db, &cl, Channel::ZULIP, text(4, "10", "1"))
+        .await
+        .unwrap();
+    assert_eq!(status(&db, ada, run).await, "waiting_user");
+
+    // Ada's "1" allows; the question is edited to say so, and the number is used up.
+    let question: String = sqlx::query_scalar("SELECT message_ref FROM chat_choices")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    chat::handle(&db, &cl, Channel::ZULIP, text(5, "9", "1"))
+        .await
+        .unwrap();
+    assert_eq!(status(&db, ada, run).await, "queued");
+    let edit = sent(&calls, &format!("zulip:{question}")).pop();
+    assert!(
+        edit.as_ref()
+            .and_then(|e| e["content"].as_str())
+            .is_some_and(|c| c.starts_with("✅ Allowed:")),
+        "{edit:?}"
+    );
+    assert!(texts(&calls).iter().any(|t| t == "Allowed."));
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM chat_choices")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+    run_once(&db, ada, run).await;
+    assert!(!exists(&db, rent).await);
+}
+
+#[tokio::test]
+async fn an_encrypted_message_is_answered_with_what_to_do() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let encrypted = Inbound {
+        update_id: "e1".into(),
+        from: "9".into(),
+        lang: Some("fr".into()),
+        kind: Kind::Encrypted,
+    };
+    chat::handle(&db, &cl, Channel::ZULIP, encrypted).await.unwrap();
+    let said = texts(&calls).pop().unwrap();
+    assert!(said.contains("chiffr"), "{said}");
 }

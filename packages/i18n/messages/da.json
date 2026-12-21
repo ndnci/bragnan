@@ -8020,6 +8020,77 @@
         "template": "Besked-skabelon",
         "templateHint": "WhatsApp lader kun en virksomhed skrive først med en godkendt skabelon. Navn og sprog, f.eks. bragnan_notice:en, med én tekstvariabel."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "En bot, som folk skriver til i direkte beskeder. De skal dele en server med den.",
+        "open": "Udviklerportal",
+        "steps": [
+          "I Discord Udviklerportal, opret en applikation, åbn Bot og kopier dens token her.",
+          "Under Installation, tilføj botten til en server, som de personer, der vil bruge den, er i: Discord tillader kun, at de skriver til en bot, de deler en server med.",
+          "Bragnan holder selv en forbindelse til Discord åben: intet behøver at nå denne server fra internettet."
+        ],
+        "bot_token": "Bot-token"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "En app i dit arbejdsområde, som folk skriver til i dens faneblad Beskeder.",
+        "open": "Slack-apps",
+        "steps": [
+          "Opret en app i Slack og slå Socket Mode til: kopier det app-niveau token, den opretter, med connections:write, her.",
+          "I OAuth & Permissions, tilføj bot-scopes chat:write, im:history, files:write og users:read, installer appen og kopier dens bot-token her.",
+          "I App Home, slå fanebladet Beskeder til. I Event Subscriptions, abonner botten på message.im. Slå Interactivity til."
+        ],
+        "bot_token": "Bot-token",
+        "bot_tokenHint": "Begynder med xoxb-.",
+        "app_token": "App-niveau token",
+        "app_tokenHint": "Begynder med xapp-. Bragnan åbner sin forbindelse til Slack med det, så intet behøver at nå denne server fra internettet."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "En bot-konto på din Mattermost-server, som folk skriver til i direkte beskeder.",
+        "steps": [
+          "I Systemkonsollen, Integrationer, Bot-konti, slå oprettelse af bot-konti til.",
+          "I Integrationer, Bot-konti, tilføj en bot og kopier dens adgangstoken her, sammen med adressen på din server."
+        ],
+        "server_url": "Serveradresse",
+        "server_urlHint": "For eksempel https://chat.example.org. Den kan være på dit eget netværk.",
+        "bot_token": "Bot-adgangstoken"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "En bruger på din Rocket.Chat-server med bot-rollen, som folk skriver til i direkte beskeder.",
+        "steps": [
+          "I Administration, Brugere, opret en bruger med bot-rollen.",
+          "Logget ind som den bruger, i Profil, Personlige adgangstokens, opret et token, der ignorerer to-faktor-godkendelse. Kopier det og det bruger-ID, der vises sammen med det, her."
+        ],
+        "server_url": "Serveradresse",
+        "server_urlHint": "For eksempel https://chat.example.org. Den kan være på dit eget netværk.",
+        "user_id": "Bruger-ID",
+        "token": "Personligt adgangstoken"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "En bot i din Zulip-organisation, som folk skriver til i direkte beskeder.",
+        "steps": [
+          "I Zulip, Personlige indstillinger, Botter, tilføj en generisk bot.",
+          "Kopier dens e-mailadresse og API-nøgle her, sammen med adressen på din organisation."
+        ],
+        "server_url": "Organisationsadresse",
+        "server_urlHint": "For eksempel https://example.zulipchat.com.",
+        "email": "Bot-e-mail",
+        "api_key": "API-nøgle"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "En konto på din hjemmeserver, som folk skriver til i en direkte besked. Kun samtaler uden kryptering kan læses.",
+        "steps": [
+          "Opret en konto til assistenten på din hjemmeserver, log ind med den én gang og kopier dens adgangstoken (i Element: Indstillinger, Hjælp & Om).",
+          "Kopier tokenet her sammen med adressen på din hjemmeserver. Folk starter derefter en direkte besked med den konto, med kryptering slået fra."
+        ],
+        "homeserver_url": "Hjemmeserveradresse",
+        "homeserver_urlHint": "For eksempel https://matrix.example.org. Den kan være på dit eget netværk.",
+        "access_token": "Adgangstoken"
+      },
       "mobile_push": {
         "name": "Notifikationer på telefoner",
         "about": "Til Bragnan-mobilappen via Expo, som overdrager dem til Apple og Google. De siger, at noget venter, aldrig hvad.",

@@ -8020,6 +8020,77 @@
         "template": "Mesaj şablonu",
         "templateHint": "WhatsApp biznesə yalnız təsdiqlənmiş şablonla ilk mesajı yazmağa icazə verir. Ad və dil, məsələn bragnan_notice:en, bir mətn dəyişəni ilə."
       },
+      "discord": {
+        "name": "Discord",
+        "about": "İnsanların birbaşa mesajlarda yazdığı bir bot. Onunla bir serveri paylaşmalıdırlar.",
+        "open": "Tərtibatçı Portalı",
+        "steps": [
+          "Discord Tərtibatçı Portalında bir tətbiq yaradın, Bot-u açın və onun tokenini buraya kopyalayın.",
+          "Quraşdırma bölməsində, botu istifadə edəcək insanların olduğu serverə əlavə edin: Discord yalnız eyni serveri paylaşdıqları botlara yazmağa icazə verir.",
+          "Bragnan Discord-a özü açıq bir əlaqə saxlayır: bu serverə internetdən heç nə çatmalı deyil."
+        ],
+        "bot_token": "Bot tokeni"
+      },
+      "slack": {
+        "name": "Slack",
+        "about": "İnsanların Mesajlar sekmesinde yazdığı iş məkanınızın bir tətbiqi.",
+        "open": "Slack tətbiqləri",
+        "steps": [
+          "Slack-də bir tətbiq yaradın və Socket Mode-u aktivləşdirin: onun yaratdığı tətbiq səviyyəli tokeni, connections:write ilə birlikdə buraya kopyalayın.",
+          "OAuth və İcazələr bölməsində bot üçün chat:write, im:history, files:write və users:read icazələrini əlavə edin, tətbiqi quraşdırın və onun bot tokenini buraya kopyalayın.",
+          "Tətbiq Evində Mesajlar sekmesini aktivləşdirin. Hadisə Abunəliklərində botu message.im-ə abunə edin. İnteraktivliyi aktivləşdirin."
+        ],
+        "bot_token": "Bot tokeni",
+        "bot_tokenHint": "xoxb- ilə başlayır.",
+        "app_token": "Tətbiq səviyyəli token",
+        "app_tokenHint": "xapp- ilə başlayır. Bragnan onunla Slack-ə əlaqəsini açır, beləliklə bu serverə internetdən heç nə çatmalı deyil."
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "about": "İnsanların birbaşa mesajlarda yazdığı Mattermost serverinizin bir bot hesabı.",
+        "steps": [
+          "Sistem Konsolunda, İnteqrasiyalar, Bot Hesabları bölməsində bot hesabı yaradılmasını aktivləşdirin.",
+          "İnteqrasiyalar, Bot Hesabları bölməsində bir bot əlavə edin və onun giriş tokenini serverinizin ünvanı ilə birlikdə buraya kopyalayın."
+        ],
+        "server_url": "Server ünvanı",
+        "server_urlHint": "Məsələn https://chat.example.org. Öz şəbəkənizdə ola bilər.",
+        "bot_token": "Bot giriş tokeni"
+      },
+      "rocket_chat": {
+        "name": "Rocket.Chat",
+        "about": "İnsanların birbaşa mesajlarda yazdığı, bot rolu olan Rocket.Chat serverinizin bir istifadəçisi.",
+        "steps": [
+          "İdarəetmə, İstifadəçilər bölməsində bot rolu olan bir istifadəçi yaradın.",
+          "Həmin istifadəçi kimi daxil olaraq, Profil, Şəxsi Giriş Tokenləri bölməsində iki faktorlu autentifikasiyanı nəzərə almayan bir token yaradın. Onu və onunla birlikdə göstərilən istifadəçi ID-sini buraya kopyalayın."
+        ],
+        "server_url": "Server ünvanı",
+        "server_urlHint": "Məsələn https://chat.example.org. Öz şəbəkənizdə ola bilər.",
+        "user_id": "İstifadəçi ID-si",
+        "token": "Şəxsi giriş tokeni"
+      },
+      "zulip": {
+        "name": "Zulip",
+        "about": "İnsanların birbaşa mesajlarda yazdığı Zulip təşkilatınızın bir botu.",
+        "steps": [
+          "Zulip-də, Şəxsi parametrlər, Botlar bölməsində ümumi bir bot əlavə edin.",
+          "Onun e-poçt ünvanını və API açarını təşkilatınızın ünvanı ilə birlikdə buraya kopyalayın."
+        ],
+        "server_url": "Təşkilat ünvanı",
+        "server_urlHint": "Məsələn https://example.zulipchat.com.",
+        "email": "Bot e-poçtu",
+        "api_key": "API açarı"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "about": "İnsanların birbaşa mesajda yazdığı ev serverinizin bir hesabı. Yalnız şifrələnməmiş söhbətlər oxuna bilər.",
+        "steps": [
+          "Ev serverinizdə köməkçi üçün bir hesab yaradın, onunla bir dəfə daxil olun və onun giriş tokenini kopyalayın (Element-də: Parametrlər, Yardım və Haqqında).",
+          "Tokeni ev serverinizin ünvanı ilə birlikdə buraya kopyalayın. İnsanlar daha sonra şifrələmə söndürülmüş halda həmin hesabla birbaşa mesaj başladırlar."
+        ],
+        "homeserver_url": "Ev serveri ünvanı",
+        "homeserver_urlHint": "Məsələn https://matrix.example.org. Öz şəbəkənizdə ola bilər.",
+        "access_token": "Giriş tokeni"
+      },
       "mobile_push": {
         "name": "Telefonlarda bildirişlər",
         "about": "Bragnan mobil tətbiqi üçün, onları Apple və Google-a çatdıran Expo vasitəsilə. Onlar bir şeyin gözlədiyini deyir, heç vaxt nə olduğunu.",

@@ -93,7 +93,9 @@
     "done": "完了。",
     "stopped": "停止しました。",
     "failed": "これを完了できませんでした。",
-    "failed_because": "これを完了できませんでした：{error}"
+    "failed_because": "これを完了できませんでした：{error}",
+    "reply_number": "回答の番号で返信してください。",
+    "encrypted": "暗号化されたメッセージは読めません。暗号化をオフにして新しい会話を始めてください。"
   },
   "mobile_title": "Bragnan",
   "mobile_body": "新しい通知があります。",

@@ -87,7 +87,9 @@
     "done": "완료되었습니다.",
     "stopped": "중지되었습니다.",
     "failed": "이 작업을 완료할 수 없습니다.",
-    "failed_because": "이 작업을 완료할 수 없습니다: {error}"
+    "failed_because": "이 작업을 완료할 수 없습니다: {error}",
+    "reply_number": "답변 번호로 답장하세요.",
+    "encrypted": "암호화된 메시지를 읽을 수 없습니다. 암호화를 끄고 새 대화를 시작해 주세요."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "새 알림이 있습니다.",

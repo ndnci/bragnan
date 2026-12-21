@@ -101,6 +101,18 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
                 reply(clients, channel, &from, Outgoing::text(words(guess).not_linked)).await;
                 return Ok(());
             };
+            // Where there are no buttons, a number answers the last question.
+            if !channel.about().buttons
+                && let Some((data, message_ref)) = bragnan_channels::choices::take(db, &link, &text).await?
+            {
+                let w = words(&own(&link).await?);
+                let pressed = Pressed {
+                    data,
+                    callback_id: None,
+                    message_ref,
+                };
+                return press(db, clients, channel, &from, Some(link), w, pressed).await;
+            }
             start(db, clients, &link, text, None).await
         }
         Kind::Button {
@@ -109,39 +121,75 @@ pub async fn handle(db: &Db, clients: &Clients, channel: Channel, inbound: Inbou
             message_ref,
         } => {
             let link = links::find(db, channel, &from).await?;
-            let app = clients.get(channel);
-            if let (Some(link), Some(rest)) = (&link, data.strip_prefix(CHOICE)) {
-                if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
-                    app.acknowledge(id, None).await;
-                }
-                return choose(db, clients, link, rest, message_ref.as_deref()).await;
-            }
-            let notice = match (&link, data.strip_prefix(APPROVAL)) {
-                (None, _) => Some(words(guess).not_linked.to_owned()),
-                (Some(link), Some(rest)) => {
-                    let w = words(&own(link).await?);
-                    Some(answer_approval(db, clients, w, link, rest, message_ref.as_deref()).await?)
-                }
-                (Some(_), None) => None,
+            let w = match &link {
+                Some(l) => words(&own(l).await?),
+                None => words(guess),
             };
-            let shown = match (app, callback_id.as_deref()) {
-                (Some(app), Some(id)) => app.acknowledge(id, notice.as_deref()).await,
-                _ => false,
+            let pressed = Pressed {
+                data,
+                callback_id,
+                message_ref,
             };
-            if let (false, Some(n)) = (shown, notice) {
-                reply(clients, channel, &from, Outgoing::text(n)).await;
-            }
-            Ok(())
+            press(db, clients, channel, &from, link, w, pressed).await
         }
-        Kind::Other => {
+        Kind::Other | Kind::Encrypted => {
+            let encrypted = inbound.kind == Kind::Encrypted;
             let answer = match links::find(db, channel, &from).await? {
+                Some(link) if encrypted => words(&own(&link).await?).encrypted,
                 Some(link) => words(&own(&link).await?).text_only,
+                None if encrypted => words(guess).encrypted,
                 None => words(guess).not_linked,
             };
             reply(clients, channel, &from, Outgoing::text(answer)).await;
             Ok(())
         }
     }
+}
+
+/// A button pressed, or the number of one sent where there are no buttons.
+struct Pressed {
+    data: String,
+    callback_id: Option<String>,
+    message_ref: Option<String>,
+}
+
+/// Answers a press: a choice goes on as the person's next message, an approval is decided.
+async fn press(
+    db: &Db,
+    clients: &Clients,
+    channel: Channel,
+    from: &str,
+    link: Option<Link>,
+    w: &ChatTexts,
+    pressed: Pressed,
+) -> Result<(), Error> {
+    let Pressed {
+        data,
+        callback_id,
+        message_ref,
+    } = pressed;
+    let app = clients.get(channel);
+    if let (Some(link), Some(rest)) = (&link, data.strip_prefix(CHOICE)) {
+        if let (Some(app), Some(id)) = (app, callback_id.as_deref()) {
+            app.acknowledge(id, None).await;
+        }
+        return choose(db, clients, link, rest, message_ref.as_deref()).await;
+    }
+    let notice = match (&link, data.strip_prefix(APPROVAL)) {
+        (None, _) => Some(w.not_linked.to_owned()),
+        (Some(link), Some(rest)) => {
+            Some(answer_approval(db, clients, w, link, rest, message_ref.as_deref()).await?)
+        }
+        (Some(_), None) => None,
+    };
+    let shown = match (app, callback_id.as_deref()) {
+        (Some(app), Some(id)) => app.acknowledge(id, notice.as_deref()).await,
+        _ => false,
+    };
+    if let (false, Some(n)) = (shown, notice) {
+        reply(clients, channel, from, Outgoing::text(n)).await;
+    }
+    Ok(())
 }
 
 fn explicit_code(text: &str) -> bool {
@@ -253,6 +301,7 @@ async fn choose(
 
 /// Sends an answer: its charts as pictures, its text, then its last question with buttons.
 async fn send_answer(
+    db: &Db,
     clients: &Clients,
     link: &Link,
     locale: &str,
@@ -286,7 +335,7 @@ async fn send_answer(
             choose: Some(t.views.choose),
             ..Outgoing::text(asked.question)
         };
-        clients.send(link, &out).await?;
+        bragnan_channels::ask(db, clients, link, &out, t.chat.reply_number).await?;
     }
     Ok(())
 }
@@ -360,7 +409,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         let w = words(&locale);
         let out = match (status.as_str(), answer) {
             ("succeeded", Some(a)) if !a.trim().is_empty() => {
-                match send_answer(clients, &link, &locale, run_id, &a).await {
+                match send_answer(db, clients, &link, &locale, run_id, &a).await {
                     Ok(()) => sent += 1,
                     Err(e) => {
                         tracing::info!(channel = link.channel.as_str(), error = %e.message, "chat answer not sent")
@@ -466,7 +515,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
         } else {
             Outgoing::text(fill(w.waits, &[("summary", &summary)]))
         };
-        match clients.send(&link, &out).await {
+        match bragnan_channels::ask(db, clients, &link, &out, w.reply_number).await {
             Ok(r) => {
                 sent += 1;
                 sqlx::query("UPDATE chat_prompts SET message_ref = $2 WHERE approval_id = $1")

@@ -1,0 +1,310 @@
+//! Zulip (<https://zulip.com/api/>): a bot of the organization. Direct messages arrive through
+//! the real-time events API (a queue registered by the worker, then long polling), which works
+//! behind NAT. Zulip reads Markdown; it has no buttons, so answers are numbered ([`crate::ask`]).
+
+use std::sync::Arc;
+use std::time::Duration;
+
+use bragnan_core::config::{Config, ZulipConfig};
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_net::reqwest::multipart::{Form, Part};
+use bragnan_net::reqwest::{RequestBuilder, StatusCode};
+use serde_json::Value;
+#[cfg(test)]
+use serde_json::json;
+use tokio::sync::OnceCell;
+
+use crate::channel::{About, Channel, ChatChannel, Fut, Hook, HookReply};
+use crate::{Api, FormBody, Inbound, Kind, Outgoing, unavailable};
+
+pub static ABOUT: About = About {
+    id: "zulip",
+    title: "Zulip",
+    two_way: true,
+    confirmed: false,
+    setting: "zulip",
+    secret_field: "api_key",
+    link: "link {code}",
+    stop: "stop",
+    window_hours: None,
+    batches: false,
+    buttons: false,
+    build,
+};
+
+fn build(cfg: &Config) -> Result<Option<Arc<dyn ChatChannel>>, Error> {
+    Ok(match &cfg.zulip {
+        Some(z) => Some(Arc::new(Zulip::new(z)?)),
+        None => None,
+    })
+}
+
+/// Zulip holds an events request up to 90 seconds by default.
+const HOLD: Duration = Duration::from_secs(100);
+
+/// Longest message (Zulip's default `max_message_length` is 10,000).
+const MAX_TEXT: usize = 9000;
+
+pub struct Zulip {
+    api: Api,
+    email: String,
+    key: String,
+    /// The bot's own user id and name.
+    me: OnceCell<(i64, String)>,
+}
+
+impl Zulip {
+    pub fn new(cfg: &ZulipConfig) -> Result<Self, Error> {
+        Ok(Self {
+            api: Api::private(&cfg.server_url, HOLD)?,
+            email: cfg.email.clone(),
+            key: cfg.api_key.expose().clone(),
+            me: OnceCell::new(),
+        })
+    }
+
+    async fn call(
+        &self,
+        method: &str,
+        path: &str,
+        fill: impl FnOnce(RequestBuilder) -> RequestBuilder + Send,
+    ) -> Result<Value, Error> {
+        let client = self.api.client().await?;
+        let request = match method {
+            "GET" => client.get(self.api.url(path)),
+            "PATCH" => client.patch(self.api.url(path)),
+            _ => client.post(self.api.url(path)),
+        };
+        let res = fill(request.basic_auth(&self.email, Some(&self.key)))
+            .send()
+            .await
+            .map_err(|_| unavailable("Zulip"))?;
+        let status = res.status();
+        let v: Value = res.json().await.map_err(|_| unavailable("Zulip"))?;
+        if v["result"].as_str() == Some("success") {
+            return Ok(v);
+        }
+        let kind = match (status, v["code"].as_str()) {
+            (_, Some("BAD_EVENT_QUEUE_ID")) => ErrorKind::NotFound,
+            (StatusCode::UNAUTHORIZED, _) => ErrorKind::Unauthenticated,
+            (StatusCode::FORBIDDEN, _) => ErrorKind::Forbidden,
+            (StatusCode::TOO_MANY_REQUESTS, _) => ErrorKind::RateLimited,
+            (StatusCode::BAD_REQUEST, _) => ErrorKind::BadRequest,
+            _ => ErrorKind::Unavailable,
+        };
+        Err(Error::new(kind, format!("Zulip refused {path} ({status}).")))
+    }
+
+    async fn me(&self) -> Result<&(i64, String), Error> {
+        self.me
+            .get_or_try_init(|| async {
+                let me = self.call("GET", "/api/v1/users/me", |r| r).await?;
+                let id = me["user_id"].as_i64().ok_or_else(|| unavailable("Zulip"))?;
+                Ok((id, me["email"].as_str().unwrap_or(&self.email).to_owned()))
+            })
+            .await
+    }
+
+    /// A queue of the bot's direct messages: `queue_id:last_event_id`.
+    async fn register(&self) -> Result<String, Error> {
+        let form = [
+            ("event_types", r#"["message"]"#),
+            ("narrow", r#"[["is","dm"]]"#),
+            ("apply_markdown", "false"),
+        ];
+        let v = self
+            .call("POST", "/api/v1/register", |r| r.form_body(&form))
+            .await?;
+        let queue = v["queue_id"].as_str().ok_or_else(|| unavailable("Zulip"))?;
+        Ok(format!("{queue}:{}", v["last_event_id"].as_i64().unwrap_or(-1)))
+    }
+
+    async fn events(&self, cursor: &str) -> Result<(Vec<Inbound>, String), Error> {
+        let cursor = if cursor.contains(':') {
+            cursor.to_owned()
+        } else {
+            self.register().await?
+        };
+        let (queue, last) = cursor.rsplit_once(':').unwrap_or((&cursor, "-1"));
+        let path = format!(
+            "/api/v1/events?{}",
+            crate::encode(&[("queue_id", queue), ("last_event_id", last)])
+        );
+        let v = match self.call("GET", &path, |r| r).await {
+            Ok(v) => v,
+            // The queue expired (ten minutes without a request): a new one is registered.
+            Err(e) if e.kind == ErrorKind::NotFound => return Ok((Vec::new(), String::new())),
+            Err(e) => return Err(e),
+        };
+        let me = self.me().await?.0;
+        let mut next: i64 = last.parse().unwrap_or(-1);
+        let mut out = Vec::new();
+        for e in v["events"].as_array().into_iter().flatten() {
+            next = next.max(e["id"].as_i64().unwrap_or(next));
+            if let Some(i) = parse_event(e, me) {
+                out.push(i);
+            }
+        }
+        Ok((out, format!("{queue}:{next}")))
+    }
+
+    async fn post(&self, to: &str, content: &str) -> Result<String, Error> {
+        let form = [
+            ("type", "private"),
+            (
+                "to",
+                &format!(
+                    "[{}]",
+                    to.parse::<i64>().map_err(|_| Error::field("to", "invalid"))?
+                ),
+            ),
+            ("content", content),
+        ];
+        let v = self
+            .call("POST", "/api/v1/messages", |r| r.form_body(&form))
+            .await?;
+        Ok(v["id"].as_i64().map(|i| i.to_string()).unwrap_or_default())
+    }
+}
+
+/// The Markdown of a message: the subject's name first, then the answer.
+fn content(out: &Outgoing) -> String {
+    out.rich_headed().fit(MAX_TEXT, crate::format::Rich::markdown)
+}
+
+/// One event of the queue; `None` for what is not a message from one person to the bot.
+pub fn parse_event(e: &Value, me: i64) -> Option<Inbound> {
+    if e["type"].as_str() != Some("message") {
+        return None;
+    }
+    let m = &e["message"];
+    let sender = m["sender_id"].as_i64()?;
+    // Direct messages only, between the bot and one person; never its own.
+    let people = m["display_recipient"].as_array().map_or(0, Vec::len);
+    if sender == me || m["type"].as_str() != Some("private") || people > 2 {
+        return None;
+    }
+    let name = m["sender_full_name"].as_str().unwrap_or_default();
+    Some(Inbound {
+        update_id: m["id"].as_i64()?.to_string(),
+        from: sender.to_string(),
+        lang: None,
+        kind: Kind::Text {
+            name: name.chars().take(120).collect(),
+            text: m["content"].as_str().unwrap_or_default().to_owned(),
+        },
+    })
+}
+
+impl ChatChannel for Zulip {
+    fn channel(&self) -> Channel {
+        Channel::ZULIP
+    }
+
+    fn send<'a>(&'a self, to: &'a str, out: &'a Outgoing) -> Fut<'a, Result<String, Error>> {
+        Box::pin(async move { self.post(to, &content(out)).await })
+    }
+
+    fn webhook(&self, _hook: &Hook<'_>) -> Result<HookReply, Error> {
+        Err(Error::not_found())
+    }
+
+    fn check(&self) -> Fut<'_, Result<(), Error>> {
+        Box::pin(async { self.call("GET", "/api/v1/users/me", |r| r).await.map(|_| ()) })
+    }
+
+    fn address(&self) -> Fut<'_, Option<String>> {
+        Box::pin(async { self.me().await.ok().map(|m| m.1.clone()) })
+    }
+
+    fn send_picture<'a>(&'a self, to: &'a str, png: Vec<u8>, caption: String) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async move {
+            let file = Part::bytes(png)
+                .file_name("chart.png")
+                .mime_str("image/png")
+                .map_err(Error::internal)?;
+            let v = self
+                .call("POST", "/api/v1/user_uploads", |r| {
+                    r.multipart(Form::new().part("file", file))
+                })
+                .await?;
+            let url = v["url"]
+                .as_str()
+                .or(v["uri"].as_str())
+                .ok_or_else(|| unavailable("Zulip"))?;
+            let caption = crate::format::Rich {
+                text: caption,
+                spans: Vec::new(),
+            }
+            .markdown();
+            self.post(to, &format!("{caption}\n[chart.png]({url})"))
+                .await
+                .map(|_| ())
+        })
+    }
+
+    fn settle<'a>(&'a self, _to: &'a str, message_ref: &'a str, text: &'a str) -> Fut<'a, Result<(), Error>> {
+        Box::pin(async move {
+            let id: i64 = message_ref
+                .parse()
+                .map_err(|_| Error::field("message", "invalid"))?;
+            let text = content(&Outgoing::text(text));
+            self.call("PATCH", &format!("/api/v1/messages/{id}"), |r| {
+                r.form_body(&[("content", text.as_str())])
+            })
+            .await
+            .map(|_| ())
+        })
+    }
+
+    fn typing<'a>(&'a self, to: &'a str) -> Fut<'a, ()> {
+        Box::pin(async move {
+            let Ok(id) = to.parse::<i64>() else {
+                return;
+            };
+            let to = format!("[{id}]");
+            let form = [("op", "start"), ("to", to.as_str())];
+            let _ = self.call("POST", "/api/v1/typing", |r| r.form_body(&form)).await;
+        })
+    }
+
+    fn polls(&self) -> bool {
+        true
+    }
+
+    fn poll<'a>(&'a self, cursor: &'a str) -> Fut<'a, Result<(Vec<Inbound>, String), Error>> {
+        Box::pin(self.events(cursor))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn direct_messages_of_one_person_are_read_others_are_not() {
+        let dm = json!({ "id": 3, "type": "message", "message": { "id": 77, "sender_id": 9,
+            "sender_full_name": "Ada", "type": "private", "content": "link ABCD2345",
+            "display_recipient": [{ "id": 9 }, { "id": 1 }] } });
+        assert_eq!(
+            parse_event(&dm, 1),
+            Some(Inbound {
+                update_id: "77".into(),
+                from: "9".into(),
+                lang: None,
+                kind: Kind::Text {
+                    name: "Ada".into(),
+                    text: "link ABCD2345".into()
+                }
+            })
+        );
+        assert_eq!(parse_event(&dm, 9), None, "its own message");
+        let mut group = dm.clone();
+        group["message"]["display_recipient"] = json!([{ "id": 9 }, { "id": 1 }, { "id": 4 }]);
+        assert_eq!(parse_event(&group, 1), None);
+        let mut stream = dm.clone();
+        stream["message"]["type"] = json!("stream");
+        assert_eq!(parse_event(&stream, 1), None);
+        assert_eq!(parse_event(&json!({ "id": 4, "type": "heartbeat" }), 1), None);
+    }
+}

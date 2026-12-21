@@ -93,7 +93,9 @@
     "done": "Erledigt.",
     "stopped": "Gestoppt.",
     "failed": "Ich konnte dies nicht abschließen.",
-    "failed_because": "Ich konnte dies nicht abschließen: {error}"
+    "failed_because": "Ich konnte dies nicht abschließen: {error}",
+    "reply_number": "Antworte mit der Nummer deiner Antwort.",
+    "encrypted": "Ich kann verschlüsselte Nachrichten nicht lesen. Starte eine neue Unterhaltung mit mir, bei der die Verschlüsselung deaktiviert ist."
   },
   "mobile_title": "Bragnan",
   "mobile_body": "Du hast eine neue Benachrichtigung.",
