@@ -354,9 +354,17 @@ async fn applying_everything_changes_the_skills_of_the_person_too() {
         tools: vec![],
     };
     let mut tx = db.scoped(me).await.unwrap();
-    let out = learning::improve(&mut tx, me, Learning::All, origin, &mine, better("Two"), "Shorter")
-        .await
-        .unwrap();
+    let out = learning::improve(
+        &mut tx,
+        me,
+        Learning::All,
+        origin,
+        &mine,
+        better("Two"),
+        "Shorter",
+    )
+    .await
+    .unwrap();
     assert!(matches!(&out, Improved::Applied(s) if s.changed_by == "agent" && s.instructions == "Two"));
     let before = learning::versions(&mut tx, mine.id).await.unwrap();
     assert_eq!(before[0].instructions, "1. List tasks.");
