@@ -8247,6 +8247,77 @@
         "direct_tls": "最初のバイトから暗号化",
         "direct_tlsHint": "サーバーが要求する場合、通常はポート5223です。それ以外の場合は、接続が開かれた直後に暗号化されます（STARTTLS）。"
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "NextcloudのTalkのボットです。ユーザーが自分の会話内で有効にします。リンクした本人にのみ応答します。選択肢は番号で示されます。",
+        "open": "Talkボット",
+        "steps": [
+          "40～128文字の秘密鍵を作成します（例: openssl rand -hex 32）。",
+          "Nextcloudサーバーで、occ talk:bot:install コマンドを使用してボットをインストールします。機能はwebhookとresponse、秘密鍵、およびここに表示されるwebhookアドレスを指定します。",
+          "ここにNextcloudのアドレスと秘密鍵を入力します。その後、各ユーザーが自分の会話の「会話設定」、「ボット」でボットを有効にし、リンクします。"
+        ],
+        "url": "Nextcloudアドレス",
+        "urlHint": "例: https://cloud.example.org",
+        "secret": "ボット秘密鍵",
+        "secretHint": "occ talk:bot:install に指定した秘密鍵です。すべてのメッセージを双方向で署名します。"
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Zalo Bot Platformのボットで、ユーザーがメッセージを送信します。無料プランでは月に数千メッセージまでなので、通知はまとめられます。選択肢は番号で示されます。",
+        "open": "Zalo Bot Platform",
+        "steps": [
+          "ZaloでZalo Bot Creatorを開き、ボットを作成します。Zaloの利用規約（ベトナム法、18歳以上）が適用されます。",
+          "ボットのトークンをここにコピーします。Bragnanは起動時に独自の秘密鍵とともにwebhookアドレスをZaloに自動的に通知します。"
+        ],
+        "token": "ボットトークン",
+        "tokenHint": "Zalo Bot Creatorに表示されるトークン（数字、コロン、英字）。"
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Feishu（中国本土以外ではLark）の組織アプリのボットです。ユーザーが直接メッセージを送信します。選択肢は番号で示されます。",
+        "open": "開発者コンソール",
+        "steps": [
+          "FeishuまたはLarkの開発者コンソールで、組織用のアプリを作成し、ボット機能を追加します。ダイレクトメッセージの読み取りとボットとしてのメッセージ送信の権限を付与します。",
+          "「イベントとコールバック」で暗号鍵を設定し、ここに表示されるwebhookアドレスでサーバーにイベントを送信するよう選択し、メッセージ受信イベントを追加します。",
+          "ここにサイト、アプリのIDとシークレット、暗号鍵、検証トークンを入力し、アプリのバージョンを公開します。"
+        ],
+        "site": "サイト",
+        "site_feishu": "Feishu（中国本土）",
+        "site_lark": "Lark（中国本土以外）",
+        "app_id": "アプリID",
+        "app_idHint": "「認証情報と基本情報」にあり、cli_で始まります。",
+        "app_secret": "アプリシークレット",
+        "encrypt_key": "暗号鍵",
+        "encrypt_keyHint": "すべてのメッセージはこれで暗号化および署名されます。",
+        "verification_token": "検証トークン",
+        "verification_tokenHint": "「イベントとコールバック」、「暗号化戦略」で、暗号鍵の隣にあります。"
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "WeComのインテリジェントロボットで、このサーバーから接続します。あなたのアドレスは不要です。ユーザーが直接メッセージを送信し、最後のメッセージから24時間以内に応答可能です。選択肢は番号で示されます。",
+        "open": "WeCom管理コンソール",
+        "steps": [
+          "WeCom管理コンソールで、APIモードかつ長接続のインテリジェントロボットを作成します。",
+          "ここにBotIDと長接続のSecretを入力します。ロボットごとに1つの接続です。他の場所で使用されているロボットは、そちらでの受信を停止します。"
+        ],
+        "bot_id": "BotID",
+        "secret": "Secret",
+        "secretHint": "長接続のSecretであり、自社ビルドアプリのものではありません。"
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "DingTalkの組織アプリのロボットで、Streamモードでこのサーバーから接続します。あなたのアドレスは不要です。送信メッセージごとに組織の月間呼び出し回数が消費されるため、通知はまとめられます。選択肢は番号で示されます。",
+        "open": "DingTalk開発者コンソール",
+        "steps": [
+          "DingTalk開発者コンソールで、組織のアプリを作成し、ロボットを追加します。メッセージ受信はStreamモードにします。",
+          "ここにアプリのClient IDとClient Secretを入力し、ロボットを公開して組織のメンバーが利用できるようにします。"
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "アプリのAppKey。「認証情報と基本情報」にあります。",
+        "client_secret": "Client Secret",
+        "robot_code": "ロボットコード",
+        "robot_codeHint": "ロボットのページに表示されます。自分のアプリのロボットの場合、クライアントIDのときは空のままにしてください。"
+      },
       "mobile_push": {
         "name": "スマートフォンへの通知",
         "about": "Bragnanモバイルアプリ向け。Expo経由でAppleとGoogleに配信されます。何かが待機していることのみを伝え、内容は通知しません。",

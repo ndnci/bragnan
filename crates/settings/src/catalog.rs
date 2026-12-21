@@ -517,6 +517,87 @@ pub const UNITS: &[Unit] = &[
         ],
     },
     Unit {
+        id: "nextcloud_talk",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("url"),
+        fields: &[
+            field("url", "BRAGNAN_NEXTCLOUD_TALK_URL", Kind::Text).required(),
+            secret(
+                "secret",
+                "BRAGNAN_NEXTCLOUD_TALK_SECRET",
+                "BRAGNAN_NEXTCLOUD_TALK_SECRET_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "zalo",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: None,
+        fields: &[secret("token", "BRAGNAN_ZALO_BOT_TOKEN", "BRAGNAN_ZALO_BOT_TOKEN_FILE").required()],
+    },
+    Unit {
+        id: "feishu",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("app_id"),
+        fields: &[
+            field("site", "BRAGNAN_FEISHU_SITE", Kind::Choice(&["feishu", "lark"])).or("feishu"),
+            field("app_id", "BRAGNAN_FEISHU_APP_ID", Kind::Text).required(),
+            secret(
+                "app_secret",
+                "BRAGNAN_FEISHU_APP_SECRET",
+                "BRAGNAN_FEISHU_APP_SECRET_FILE",
+            )
+            .required(),
+            secret(
+                "encrypt_key",
+                "BRAGNAN_FEISHU_ENCRYPT_KEY",
+                "BRAGNAN_FEISHU_ENCRYPT_KEY_FILE",
+            )
+            .required(),
+            secret(
+                "verification_token",
+                "BRAGNAN_FEISHU_VERIFICATION_TOKEN",
+                "BRAGNAN_FEISHU_VERIFICATION_TOKEN_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "wecom",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("bot_id"),
+        fields: &[
+            field("bot_id", "BRAGNAN_WECOM_BOT_ID", Kind::Text).required(),
+            secret(
+                "secret",
+                "BRAGNAN_WECOM_BOT_SECRET",
+                "BRAGNAN_WECOM_BOT_SECRET_FILE",
+            )
+            .required(),
+        ],
+    },
+    Unit {
+        id: "dingtalk",
+        group: Group::Messaging,
+        sensitive: false,
+        anchor: Some("client_id"),
+        fields: &[
+            field("client_id", "BRAGNAN_DINGTALK_CLIENT_ID", Kind::Text).required(),
+            secret(
+                "client_secret",
+                "BRAGNAN_DINGTALK_CLIENT_SECRET",
+                "BRAGNAN_DINGTALK_CLIENT_SECRET_FILE",
+            )
+            .required(),
+            field("robot_code", "BRAGNAN_DINGTALK_ROBOT_CODE", Kind::Text),
+        ],
+    },
+    Unit {
         id: "mobile_push",
         group: Group::Messaging,
         sensitive: false,
@@ -750,7 +831,7 @@ mod tests {
     fn a_unit_with_secrets_says_whom_they_are_for_unless_the_secret_says_it() {
         for u in UNITS {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
-            // A Telegram, Discord or Viber token names its bot, Slack's tokens their app, LINE's
+            // A Telegram, Discord, Viber or Zalo token names its bot, Slack's tokens their app, LINE's
             // their channel, a Google service account key its account, Expo's only goes to Expo,
             // a key of a scientific source only to that source.
             let named = [
@@ -758,6 +839,7 @@ mod tests {
                 "discord",
                 "slack",
                 "viber",
+                "zalo",
                 "line",
                 "google_chat",
                 "mobile_push",

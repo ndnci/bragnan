@@ -8247,6 +8247,77 @@
         "direct_tls": "Salattu ensimmäisestä tavusta lähtien",
         "direct_tlsHint": "Palvelimille, jotka pyytävät sitä, yleensä portissa 5223. Muuten yhteys salataan heti sen avaamisen jälkeen (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "Botti Nextcloudin Talkille, jonka ihmiset kytkevät päälle omassa keskustelussaan. Se vastaa vain sille, joka linkitti sen sinne. Vastausvaihtoehdot on numeroitu.",
+        "open": "Talk-botit",
+        "steps": [
+          "Luo 40–128 merkin salaisuus, esimerkiksi: openssl rand -hex 32",
+          "Asenna botti Nextcloud-palvelimella komennolla occ talk:bot:install, käyttäen ominaisuuksia webhook ja response, salaisuutta ja tässä näkyvää webhook-osoitetta.",
+          "Anna tähän Nextcloud-osoite ja salaisuus. Sen jälkeen jokainen kytkee botin päälle omassa keskustelussaan kohdasta Keskusteluasetukset, Botit, ja linkittää sen sinne."
+        ],
+        "url": "Nextcloud-osoite",
+        "urlHint": "Esimerkiksi https://cloud.example.org.",
+        "secret": "Botin salaisuus",
+        "secretHint": "Salaisuus, joka annettiin komennolle occ talk:bot:install. Se allekirjoittaa jokaisen viestin molempiin suuntiin."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "Botti Zalo Bot -alustalle, jolle ihmiset kirjoittavat. Ilmainen suunnitelma sallii muutaman tuhannen viestin kuukaudessa, joten ilmoitukset kerätään. Vastausvaihtoehdot on numeroitu.",
+        "open": "Zalo Bot -alusta",
+        "steps": [
+          "Avaa Zalo Bot Creator Zalo-sovelluksessa ja luo botti. Zalon ehtoja sovelletaan: Vietnamin laki, 18 vuotta täyttäneet.",
+          "Kopioi botin tunnus tähän. Bragnan antaa Zalon webhook-osoitteen itse, omalla salaisuudellaan, kun se käynnistyy."
+        ],
+        "token": "Botin tunnus",
+        "tokenHint": "Tunnus, jonka Zalo Bot Creator näyttää, numeroita, kaksoispiste, sitten kirjaimia."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "Botti organisaatiosi sovellukselle Feishussa tai Larkissa Manner-Kiinan ulkopuolella. Ihmiset kirjoittavat sille suoraan. Vastausvaihtoehdot on numeroitu.",
+        "open": "Kehittäjäkonsoli",
+        "steps": [
+          "Luo Feishun tai Larkin kehittäjäkonsolissa sovellus organisaatiollesi, lisää bottiominaisuus ja anna sille oikeudet lukea suoraviestejä ja lähettää viestejä bottina.",
+          "Aseta Tapahtumat ja takaisinkutsut -kohdassa salausavain, valitse tapahtumien lähetys palvelimelle tässä näkyvään webhook-osoitteeseen ja lisää vastaanotettujen viestien tapahtuma.",
+          "Anna tähän sivusto, sovelluksen tunnus ja salaisuus, salausavain ja vahvistustunnus, ja julkaise sitten versio sovelluksesta."
+        ],
+        "site": "Sivusto",
+        "site_feishu": "Feishu (Manner-Kiina)",
+        "site_lark": "Lark (muualla)",
+        "app_id": "Sovelluksen tunnus",
+        "app_idHint": "Kohdassa Tunnistetiedot ja perustiedot, se alkaa cli_.",
+        "app_secret": "Sovelluksen salaisuus",
+        "encrypt_key": "Salausavain",
+        "encrypt_keyHint": "Jokainen viesti salataan ja allekirjoitetaan sillä.",
+        "verification_token": "Vahvistustunnus",
+        "verification_tokenHint": "Kohdassa Tapahtumat ja takaisinkutsut, Salausstrategia, salausavaimen vieressä."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "WeComin älykäs robotti, joka on yhdistetty tältä palvelimelta: sinun osoitettasi ei tarvita. Ihmiset kirjoittavat sille suoraan; se voi vastata 24 tunnin kuluessa heidän viimeisestä viestistään. Vastausvaihtoehdot on numeroitu.",
+        "open": "WeCom-hallinta",
+        "steps": [
+          "Luo WeCom-hallintakonsolissa älykäs robotti API-tilassa, pitkällä yhteydellä.",
+          "Anna tähän sen BotID ja pitkän yhteyden salaisuus. Yksi yhteys per robotti: muualla käytetty robotti lakkaa vastaanottamasta siellä."
+        ],
+        "bot_id": "BotID",
+        "secret": "Salaisuus",
+        "secretHint": "Pitkän yhteyden salaisuus, ei itse rakennetun sovelluksen."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "Robotti organisaatiosi sovellukselle DingTalkissa, yhdistetty tältä palvelimelta Stream-tilassa: sinun osoitettasi ei tarvita. Jokainen lähetetty viesti lasketaan organisaation kuukausittaisten kutsujen määrään, joten ilmoitukset kerätään. Vastausvaihtoehdot on numeroitu.",
+        "open": "DingTalk-kehittäjät",
+        "steps": [
+          "Luo DingTalk-kehittäjäkonsolissa sovellus organisaatiollesi ja lisää siihen robotti, joka vastaanottaa viestejä Stream-tilassa.",
+          "Anna tähän sovelluksen Client ID ja Client Secret, ja julkaise sitten robotti, jotta organisaation jäsenet löytävät sen."
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "Sovelluksen AppKey, kohdassa Tunnistetiedot ja perustiedot.",
+        "client_secret": "Client Secret",
+        "robot_code": "Robot code",
+        "robot_codeHint": "Näkyy robotin sivulla. Jätä tyhjäksi, kun se on asiakastunnus, kuten oman sovelluksesi robotille."
+      },
       "mobile_push": {
         "name": "Ilmoitukset puhelimissa",
         "about": "Bragnan-mobiilisovellukselle Expo:n kautta, joka toimittaa ne Applelle ja Googlelle. Ne kertovat, että jotain odottaa, eivät koskaan mitä.",

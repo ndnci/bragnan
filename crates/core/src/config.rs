@@ -323,6 +323,11 @@ pub struct Config {
     pub signal: Option<SignalConfig>,
     pub irc: Option<IrcConfig>,
     pub xmpp: Option<XmppConfig>,
+    pub nextcloud_talk: Option<NextcloudTalkConfig>,
+    pub zalo: Option<ZaloConfig>,
+    pub feishu: Option<FeishuConfig>,
+    pub wecom: Option<WecomConfig>,
+    pub dingtalk: Option<DingtalkConfig>,
     /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
@@ -823,6 +828,77 @@ pub struct XmppConfig {
     pub tls: bool,
 }
 
+/// A bot of Nextcloud Talk (ADR-0105).
+#[derive(Debug, Clone)]
+pub struct NextcloudTalkConfig {
+    /// The Nextcloud server, `https://cloud.example.org` (`BRAGNAN_NEXTCLOUD_TALK_URL`).
+    pub url: String,
+    /// The secret given to `occ talk:bot:install`, 40 to 128 characters, which signs every call
+    /// both ways (`BRAGNAN_NEXTCLOUD_TALK_SECRET` or `_FILE`).
+    pub secret: Secret<String>,
+}
+
+/// A bot of the Zalo Bot Platform (ADR-0105).
+#[derive(Debug, Clone)]
+pub struct ZaloConfig {
+    /// The bot's token from Zalo Bot Creator (`BRAGNAN_ZALO_BOT_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+    /// API base URL (`BRAGNAN_ZALO_API_URL`, default `https://bot-api.zaloplatforms.com`).
+    pub api_url: String,
+}
+
+/// Feishu, or Lark outside mainland China: the same platform on two sites.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FeishuSite {
+    Feishu,
+    Lark,
+}
+
+/// An app of Feishu or Lark with its bot (ADR-0105).
+#[derive(Debug, Clone)]
+pub struct FeishuConfig {
+    /// `feishu` or `lark` (`BRAGNAN_FEISHU_SITE`, default `feishu`).
+    pub site: FeishuSite,
+    /// `BRAGNAN_FEISHU_APP_ID`.
+    pub app_id: String,
+    /// `BRAGNAN_FEISHU_APP_SECRET` or `_FILE`.
+    pub app_secret: Secret<String>,
+    /// Encrypts and signs what the platform sends (`BRAGNAN_FEISHU_ENCRYPT_KEY` or `_FILE`).
+    pub encrypt_key: Secret<String>,
+    /// Inside each encrypted call (`BRAGNAN_FEISHU_VERIFICATION_TOKEN` or `_FILE`).
+    pub verification_token: Secret<String>,
+    /// API base URL, the site's own (`BRAGNAN_FEISHU_API_URL` moves it, for tests only).
+    pub api_url: String,
+    /// Where the app gets its token: Feishu's OAuth endpoint, `accounts.feishu.cn/oauth/v3/token`;
+    /// Lark's `tenant_access_token/internal`, the one its documentation gives.
+    pub token_url: String,
+}
+
+/// An intelligent robot of WeCom, on its long connection (ADR-0105).
+#[derive(Debug, Clone)]
+pub struct WecomConfig {
+    /// The robot's BotID (`BRAGNAN_WECOM_BOT_ID`).
+    pub bot_id: String,
+    /// The long connection's Secret (`BRAGNAN_WECOM_BOT_SECRET` or `_FILE`).
+    pub secret: Secret<String>,
+    /// `wss://openws.work.weixin.qq.com` (`BRAGNAN_WECOM_URL` moves it, for tests only).
+    pub url: String,
+}
+
+/// A robot of a DingTalk app of the organization, in Stream mode (ADR-0105).
+#[derive(Debug, Clone)]
+pub struct DingtalkConfig {
+    /// The app's Client ID, its AppKey (`BRAGNAN_DINGTALK_CLIENT_ID`).
+    pub client_id: String,
+    /// `BRAGNAN_DINGTALK_CLIENT_SECRET` or `_FILE`.
+    pub client_secret: Secret<String>,
+    /// The robot's code, the Client ID when unset (`BRAGNAN_DINGTALK_ROBOT_CODE`).
+    pub robot_code: String,
+    /// API base URL (`BRAGNAN_DINGTALK_API_URL`, for tests only; default
+    /// `https://api.dingtalk.com`).
+    pub api_url: String,
+}
+
 /// Apps (§14, ADR-0018).
 #[derive(Debug, Clone)]
 pub struct AppsConfig {
@@ -1209,6 +1285,11 @@ impl Config {
         let signal = signal_from(&get)?;
         let irc = irc_from(&get, mode)?;
         let xmpp = xmpp_from(&get, mode)?;
+        let nextcloud_talk = nextcloud_talk_from(&get, mode)?;
+        let zalo = zalo_from(&get, mode)?;
+        let feishu = feishu_from(&get, mode)?;
+        let wecom = wecom_from(&get, mode)?;
+        let dingtalk = dingtalk_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
@@ -1412,6 +1493,11 @@ impl Config {
             signal,
             irc,
             xmpp,
+            nextcloud_talk,
+            zalo,
+            feishu,
+            wecom,
+            dingtalk,
             sandbox,
             manager,
             relaynest,
@@ -2678,6 +2764,172 @@ fn xmpp_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
     }))
 }
 
+fn nextcloud_talk_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<NextcloudTalkConfig>, ConfigError> {
+    let Some(url) = server_url_from(get, "BRAGNAN_NEXTCLOUD_TALK_URL", mode)? else {
+        return Ok(None);
+    };
+    let secret = token_needed(
+        get,
+        "BRAGNAN_NEXTCLOUD_TALK_SECRET",
+        "BRAGNAN_NEXTCLOUD_TALK_SECRET_FILE",
+    )?;
+    // Talk takes a secret of 40 to 128 characters.
+    if !(40..=128).contains(&secret.expose().len()) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_NEXTCLOUD_TALK_SECRET",
+            reason: "40 to 128 characters".into(),
+        });
+    }
+    Ok(Some(NextcloudTalkConfig { url, secret }))
+}
+
+fn zalo_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<ZaloConfig>, ConfigError> {
+    let Some(token) = token_from(get, "BRAGNAN_ZALO_BOT_TOKEN", "BRAGNAN_ZALO_BOT_TOKEN_FILE")? else {
+        return Ok(None);
+    };
+    // The token is part of every address of the API: `<bot id>:<key>`.
+    let shape = token.expose().split_once(':').is_some_and(|(id, key)| {
+        !id.is_empty()
+            && id.bytes().all(|b| b.is_ascii_digit())
+            && !key.is_empty()
+            && key
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+    });
+    if !shape {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_ZALO_BOT_TOKEN",
+            reason: "the token Zalo Bot Creator gives, digits:key".into(),
+        });
+    }
+    Ok(Some(ZaloConfig {
+        token,
+        api_url: api_url_from(
+            get,
+            "BRAGNAN_ZALO_API_URL",
+            "https://bot-api.zaloplatforms.com",
+            mode,
+        )?,
+    }))
+}
+
+/// An identifier a service gives (an app ID, a client ID): letters, digits, `_`, `-` and `.`.
+fn identifier_from(get: &impl Fn(&str) -> Option<String>, key: &'static str) -> Result<String, ConfigError> {
+    let v = plain_from(get, key).ok_or(ConfigError::Missing(key))?;
+    if v.len() > 128
+        || !v
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-' || b == b'.')
+    {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "letters, digits, '_', '-' and '.'".into(),
+        });
+    }
+    Ok(v)
+}
+
+fn feishu_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<FeishuConfig>, ConfigError> {
+    if plain_from(get, "BRAGNAN_FEISHU_APP_ID").is_none() {
+        return Ok(None);
+    }
+    let site = match plain_from(get, "BRAGNAN_FEISHU_SITE").as_deref() {
+        None | Some("feishu") => FeishuSite::Feishu,
+        Some("lark") => FeishuSite::Lark,
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_FEISHU_SITE",
+                reason: "feishu or lark".into(),
+            });
+        }
+    };
+    let default = match site {
+        FeishuSite::Feishu => "https://open.feishu.cn",
+        FeishuSite::Lark => "https://open.larksuite.com",
+    };
+    let api_url = subscription_url_from(get, "BRAGNAN_FEISHU_API_URL", default, mode)?;
+    let moved = api_url != default;
+    let token_url = match site {
+        FeishuSite::Feishu if moved => format!("{api_url}/oauth/v3/token"),
+        FeishuSite::Feishu => "https://accounts.feishu.cn/oauth/v3/token".to_owned(),
+        FeishuSite::Lark => format!("{api_url}/open-apis/auth/v3/tenant_access_token/internal"),
+    };
+    Ok(Some(FeishuConfig {
+        site,
+        app_id: identifier_from(get, "BRAGNAN_FEISHU_APP_ID")?,
+        app_secret: token_needed(get, "BRAGNAN_FEISHU_APP_SECRET", "BRAGNAN_FEISHU_APP_SECRET_FILE")?,
+        encrypt_key: token_needed(
+            get,
+            "BRAGNAN_FEISHU_ENCRYPT_KEY",
+            "BRAGNAN_FEISHU_ENCRYPT_KEY_FILE",
+        )?,
+        verification_token: token_needed(
+            get,
+            "BRAGNAN_FEISHU_VERIFICATION_TOKEN",
+            "BRAGNAN_FEISHU_VERIFICATION_TOKEN_FILE",
+        )?,
+        api_url,
+        token_url,
+    }))
+}
+
+fn wecom_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<WecomConfig>, ConfigError> {
+    if plain_from(get, "BRAGNAN_WECOM_BOT_ID").is_none() {
+        return Ok(None);
+    }
+    let url = match plain_from(get, "BRAGNAN_WECOM_URL") {
+        None => "wss://openws.work.weixin.qq.com".to_owned(),
+        Some(_) if mode == Mode::Production => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_WECOM_URL",
+                reason: "only tests may move this service; leave it unset".into(),
+            });
+        }
+        Some(u) if u.starts_with("ws://") && is_loopback_url(&u.replacen("ws://", "http://", 1)) => u,
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_WECOM_URL",
+                reason: "a ws:// address on this computer".into(),
+            });
+        }
+    };
+    Ok(Some(WecomConfig {
+        bot_id: identifier_from(get, "BRAGNAN_WECOM_BOT_ID")?,
+        secret: token_needed(get, "BRAGNAN_WECOM_BOT_SECRET", "BRAGNAN_WECOM_BOT_SECRET_FILE")?,
+        url,
+    }))
+}
+
+fn dingtalk_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<DingtalkConfig>, ConfigError> {
+    if plain_from(get, "BRAGNAN_DINGTALK_CLIENT_ID").is_none() {
+        return Ok(None);
+    }
+    let client_id = identifier_from(get, "BRAGNAN_DINGTALK_CLIENT_ID")?;
+    let robot_code = match plain_from(get, "BRAGNAN_DINGTALK_ROBOT_CODE") {
+        Some(_) => identifier_from(get, "BRAGNAN_DINGTALK_ROBOT_CODE")?,
+        None => client_id.clone(),
+    };
+    Ok(Some(DingtalkConfig {
+        client_id,
+        client_secret: token_needed(
+            get,
+            "BRAGNAN_DINGTALK_CLIENT_SECRET",
+            "BRAGNAN_DINGTALK_CLIENT_SECRET_FILE",
+        )?,
+        robot_code,
+        api_url: subscription_url_from(get, "BRAGNAN_DINGTALK_API_URL", "https://api.dingtalk.com", mode)?,
+    }))
+}
+
 fn whatsapp_from(
     get: &impl Fn(&str) -> Option<String>,
     mode: Mode,
@@ -3495,6 +3747,109 @@ mod tests {
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn talk_zalo_feishu_wecom_and_dingtalk_need_their_whole_setup() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let secret = "s".repeat(40);
+        let c = cfg(&[
+            ("BRAGNAN_NEXTCLOUD_TALK_URL", "https://cloud.example.org/"),
+            ("BRAGNAN_NEXTCLOUD_TALK_SECRET", &secret),
+            ("BRAGNAN_ZALO_BOT_TOKEN", "1234567890:AbCd-ef_GH"),
+            ("BRAGNAN_FEISHU_SITE", "lark"),
+            ("BRAGNAN_FEISHU_APP_ID", "cli_a1b2c3"),
+            ("BRAGNAN_FEISHU_APP_SECRET", "as"),
+            ("BRAGNAN_FEISHU_ENCRYPT_KEY", "ek"),
+            ("BRAGNAN_FEISHU_VERIFICATION_TOKEN", "vt"),
+            ("BRAGNAN_WECOM_BOT_ID", "aib123"),
+            ("BRAGNAN_WECOM_BOT_SECRET", "ws"),
+            ("BRAGNAN_DINGTALK_CLIENT_ID", "client1"),
+            ("BRAGNAN_DINGTALK_CLIENT_SECRET", "ds"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let talk = c.nextcloud_talk.unwrap_or_else(|| panic!("Talk is set up"));
+        assert_eq!(talk.url, "https://cloud.example.org");
+        assert_eq!(
+            c.zalo.map(|z| z.api_url).as_deref(),
+            Some("https://bot-api.zaloplatforms.com")
+        );
+        let feishu = c.feishu.unwrap_or_else(|| panic!("Lark is set up"));
+        assert_eq!(
+            (feishu.site, feishu.api_url.as_str()),
+            (FeishuSite::Lark, "https://open.larksuite.com")
+        );
+        assert_eq!(
+            feishu.token_url,
+            "https://open.larksuite.com/open-apis/auth/v3/tenant_access_token/internal"
+        );
+        assert_eq!(
+            c.wecom.map(|w| w.url).as_deref(),
+            Some("wss://openws.work.weixin.qq.com")
+        );
+        let dingtalk = c.dingtalk.unwrap_or_else(|| panic!("DingTalk is set up"));
+        assert_eq!(dingtalk.robot_code, "client1");
+
+        let refused = |pairs: &[(&str, &str)]| cfg(pairs).err().map(|e| e.to_string()).unwrap_or_default();
+        assert!(
+            refused(&[
+                ("BRAGNAN_NEXTCLOUD_TALK_URL", "https://cloud.example.org"),
+                ("BRAGNAN_NEXTCLOUD_TALK_SECRET", "short")
+            ])
+            .contains("BRAGNAN_NEXTCLOUD_TALK_SECRET")
+        );
+        assert!(
+            refused(&[
+                ("BRAGNAN_NEXTCLOUD_TALK_URL", "http://cloud.example.org"),
+                ("BRAGNAN_NEXTCLOUD_TALK_SECRET", &secret)
+            ])
+            .contains("BRAGNAN_NEXTCLOUD_TALK_URL")
+        );
+        assert!(refused(&[("BRAGNAN_ZALO_BOT_TOKEN", "../x")]).contains("BRAGNAN_ZALO_BOT_TOKEN"));
+        assert!(refused(&[("BRAGNAN_FEISHU_APP_ID", "cli_a1")]).contains("BRAGNAN_FEISHU_APP_SECRET"));
+        assert!(
+            refused(&[
+                ("BRAGNAN_FEISHU_APP_ID", "cli_a1"),
+                ("BRAGNAN_FEISHU_APP_SECRET", "as"),
+                ("BRAGNAN_FEISHU_VERIFICATION_TOKEN", "vt")
+            ])
+            .contains("BRAGNAN_FEISHU_ENCRYPT_KEY")
+        );
+        assert!(
+            refused(&[
+                ("BRAGNAN_FEISHU_SITE", "elsewhere"),
+                ("BRAGNAN_FEISHU_APP_ID", "cli_a1")
+            ])
+            .contains("BRAGNAN_FEISHU_SITE")
+        );
+        assert!(refused(&[("BRAGNAN_FEISHU_APP_ID", "a/b")]).contains("BRAGNAN_FEISHU_APP_ID"));
+        assert!(
+            refused(&[
+                ("BRAGNAN_WECOM_BOT_ID", "aib"),
+                ("BRAGNAN_WECOM_BOT_SECRET", "ws"),
+                ("BRAGNAN_WECOM_URL", "ws://127.0.0.1:1")
+            ])
+            .contains("BRAGNAN_WECOM_URL")
+        );
+        assert!(
+            refused(&[
+                ("BRAGNAN_DINGTALK_CLIENT_ID", "ding"),
+                ("BRAGNAN_DINGTALK_CLIENT_SECRET", "ds"),
+                ("BRAGNAN_DINGTALK_API_URL", "https://elsewhere.example")
+            ])
+            .contains("BRAGNAN_DINGTALK_API_URL")
+        );
     }
 
     #[test]

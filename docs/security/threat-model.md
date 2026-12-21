@@ -474,6 +474,13 @@ chat webhooks directly.
   server. IRC and XMPP are reached through the egress guard with TLS verified (XMPP for the
   account's domain), and the XMPP password only after encryption, with SCRAM where offered; XML
   DTDs end the stream and stanzas are bounded.
+- Nextcloud Talk, Zalo and Feishu / Lark call the webhook (ADR-0105): Talk signed with the bot's
+  secret, Zalo with a secret derived from the token, Feishu encrypted with the Encrypt Key and
+  signed, its unsigned address check answered only with the Verification Token inside. A Talk bot
+  sees a whole conversation: a chat is one Nextcloud user in it, guests and people of other servers
+  are never read; its answers are seen by everyone in the conversation, so the guide asks for a
+  conversation of one's own. WeCom and DingTalk are reached through the egress guard;
+  DingTalk's stream only at DingTalk's hosts. Only one-to-one chats are read on all five.
 - Mattermost would call this instance for its buttons without signing the call: buttons are not
   used there; a question is numbered and answered by a number, read only from the linked chat that
   got the question, within a day.

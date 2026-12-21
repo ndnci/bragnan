@@ -8247,6 +8247,77 @@
         "direct_tls": "Encrypted from the first byte",
         "direct_tlsHint": "For servers that ask for it, usually on port 5223. Otherwise the connection is encrypted right after it opens (STARTTLS)."
       },
+      "nextcloud_talk": {
+        "name": "Nextcloud Talk",
+        "about": "A bot of your Nextcloud’s Talk, which people turn on in a conversation of their own. It answers only the person who linked it there. Answers to choose from are numbered.",
+        "open": "Talk bots",
+        "steps": [
+          "Make a secret of 40 to 128 characters, for example with: openssl rand -hex 32",
+          "On the Nextcloud server, install the bot with occ talk:bot:install, the features webhook and response, the secret and the webhook address shown here.",
+          "Give the Nextcloud address and the secret here. Then each person turns the bot on in a conversation of their own, under Conversation settings, Bots, and links it there."
+        ],
+        "url": "Nextcloud address",
+        "urlHint": "For example https://cloud.example.org.",
+        "secret": "Bot secret",
+        "secretHint": "The secret given to occ talk:bot:install. It signs every message, both ways."
+      },
+      "zalo": {
+        "name": "Zalo",
+        "about": "A bot of the Zalo Bot Platform that people write to. The free plan allows a few thousand messages a month, so notifications are gathered. Answers to choose from are numbered.",
+        "open": "Zalo Bot Platform",
+        "steps": [
+          "In Zalo, open Zalo Bot Creator and create a bot. Zalo’s terms apply: Vietnamese law, people of 18 or over.",
+          "Copy the bot’s token here. Bragnan gives Zalo the webhook address itself, with a secret of its own, when it starts."
+        ],
+        "token": "Bot token",
+        "tokenHint": "The token Zalo Bot Creator shows, digits, a colon, then letters."
+      },
+      "feishu": {
+        "name": "Feishu / Lark",
+        "about": "A bot of an app of your organization on Feishu, or on Lark outside mainland China. People write to it directly. Answers to choose from are numbered.",
+        "open": "Developer console",
+        "steps": [
+          "In the developer console of Feishu or Lark, create an app for your organization, add the bot feature, and give it the permissions to read direct messages and to send messages as the bot.",
+          "Under Events and callbacks, set an Encrypt Key, choose to send events to a server with the webhook address shown here, and add the event of messages received.",
+          "Give the site, the app’s ID and secret, the Encrypt Key and the Verification Token here, then publish a version of the app."
+        ],
+        "site": "Site",
+        "site_feishu": "Feishu (mainland China)",
+        "site_lark": "Lark (elsewhere)",
+        "app_id": "App ID",
+        "app_idHint": "Under Credentials and basic info, it starts with cli_.",
+        "app_secret": "App secret",
+        "encrypt_key": "Encrypt Key",
+        "encrypt_keyHint": "Every message is encrypted and signed with it.",
+        "verification_token": "Verification Token",
+        "verification_tokenHint": "Under Events and callbacks, Encryption strategy, next to the Encrypt Key."
+      },
+      "wecom": {
+        "name": "WeCom",
+        "about": "An intelligent robot of WeCom, connected from this server: no address of yours is needed. People write to it directly; it may answer within 24 hours of their last message. Answers to choose from are numbered.",
+        "open": "WeCom admin",
+        "steps": [
+          "In the WeCom admin console, create an intelligent robot in API mode, with a long connection.",
+          "Give its BotID and the long connection’s Secret here. One connection per robot: a robot used elsewhere stops receiving there."
+        ],
+        "bot_id": "BotID",
+        "secret": "Secret",
+        "secretHint": "The Secret of the long connection, not of a self-built app."
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "about": "A robot of an app of your organization on DingTalk, connected from this server in Stream mode: no address of yours is needed. Each message sent counts against the organization’s monthly calls, so notifications are gathered. Answers to choose from are numbered.",
+        "open": "DingTalk developers",
+        "steps": [
+          "In the DingTalk developer console, create an app of your organization and add a robot to it, receiving messages in Stream mode.",
+          "Give the app’s Client ID and Client Secret here, then publish the robot so that people of the organization can find it."
+        ],
+        "client_id": "Client ID",
+        "client_idHint": "The app’s AppKey, under Credentials and basic info.",
+        "client_secret": "Client Secret",
+        "robot_code": "Robot code",
+        "robot_codeHint": "Shown on the robot’s page. Leave it empty when it is the Client ID, as for a robot of your own app."
+      },
       "mobile_push": {
         "name": "Notifications on phones",
         "about": "For the Bragnan mobile app, through Expo, which hands them to Apple and Google. They say that something is waiting, never what.",
