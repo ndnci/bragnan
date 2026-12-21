@@ -186,13 +186,18 @@
       "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
       "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
     },
-    "more": "Neues Thema, Modell…",
+    "more": "Neues Thema, Modell, Deep Research, Budget…",
     "model": "Modell wählen",
     "modelOffInstance": "Ein Administrator hat die Modellwahl ausgeschaltet.",
     "modelOffHere": "Die Eigentümer dieses Bereichs haben die Modellwahl für die Arbeit hier ausgeschaltet.",
     "modelLoading": "Die wählbaren Modelle werden geladen…",
     "connect": "Modell verbinden",
-    "roleOff": "Deine Rolle erlaubt es dir nicht, Bragnan um Arbeit zu bitten. Bitte jemanden, der auf dieser Instanz Personen verwaltet."
+    "roleOff": "Deine Rolle erlaubt es dir nicht, Bragnan um Arbeit zu bitten. Bitte jemanden, der auf dieser Instanz Personen verwaltet.",
+    "research": "Deep Research",
+    "researchHint": "Viel mehr Spielraum: mehr Schritte, mehr Quellen, Helfer nebeneinander.",
+    "researchOff": "Deine Rolle beinhaltet kein Deep Research.",
+    "budget": "Budget dieser Anfrage…",
+    "budgetTitle": "Budget dieser Anfrage"
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -1566,7 +1571,8 @@
       "answering": "Ich schreibe die Antwort.",
       "done": "{count, plural, one {Fertig nach einer Aktion.} other {Fertig nach # Aktionen.}}",
       "more": "{count, plural, one {Danach folgt noch eine Frage.} other {Danach folgen noch # Fragen.}}",
-      "all": "Alles anzeigen"
+      "all": "Alles anzeigen",
+      "concluding": "Ich schreibe, was ich gefunden habe."
     },
     "details": {
       "title": "Diese Anfrage"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Ich habe am Limit der Aktionen für eine Anfrage aufgehört.",
       "budget_exceeded": "Ich habe am Limit der Tokens für eine Anfrage aufgehört.",
       "loop_detected": "Ich habe mich im Kreis gedreht und deshalb aufgehört.",
-      "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört."
+      "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört.",
+      "time_limit": "Ich habe zu dem Zeitpunkt gestoppt, zu dem diese Anfrage erteilt wurde.",
+      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt."
     },
     "goOn": "Weiter",
-    "goOnLabel": "Möglichkeiten, weiterzumachen"
+    "goOnLabel": "Möglichkeiten, weiterzumachen",
+    "atLimit": {
+      "paused": "Ich habe an einer Grenze pausiert, mit allem, was ich bisher gefunden habe.",
+      "label": "Eine Grenze wurde erreicht",
+      "why": {
+        "max_steps": "Ich habe an der Grenze der Schritte einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "max_tool_calls": "Ich habe an der Grenze der Aktionen einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "budget_exceeded": "Ich habe an der Grenze der Token einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "time_limit": "Ich habe zu dem Zeitpunkt pausiert, zu dem diese Anfrage arbeiten darf, mit allem, was ich bisher gefunden habe.",
+        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe."
+      },
+      "more": "Mehr geben",
+      "change": "Ändere das Budget oder die Zeit",
+      "conclude": "Gib mir, was du hast",
+      "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
+    },
+    "reports": {
+      "title": "Was es unterwegs geteilt hat"
+    },
+    "limits": {
+      "title": "Grenzen dieser Anfrage",
+      "spent": "Verbraucht {spent}",
+      "spentOf": "Verbraucht {spent} von {budget}",
+      "spentUnknown": "Was es verbraucht hat, ist noch nicht bekannt.",
+      "worked": "Gearbeitet {worked}",
+      "workedOf": "Gearbeitet {worked} von {limit}",
+      "research": {
+        "person": "Deep Research, das du angefordert hast",
+        "agent": "Deep Research, von Bragnan eingeschaltet: {reason}",
+        "never": "Deep Research von dir ausgeschaltet: Bragnan schaltet es nicht wieder ein",
+        "none": "Eine gewöhnliche Anfrage"
+      },
+      "rounds": "{count, plural, one {Einmal mehr gegeben} other {{count} Mal mehr gegeben}}",
+      "change": "Ändere das Budget oder die Zeit",
+      "researchOn": "Deep Research einschalten",
+      "researchOff": "Deep Research ausschalten",
+      "over": "Diese Anfrage ist beendet.",
+      "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
+    }
   },
   "cards": {
     "title": "Anfragen",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Software in der Werkstatt installieren",
       "workshop_manage": "Werkstatt verwalten",
       "workshop_run": "In der Werkstatt arbeiten",
-      "workshop_run_online": "In der Werkstatt mit Internetzugang arbeiten"
+      "workshop_run_online": "In der Werkstatt mit Internetzugang arbeiten",
+      "research_mode": "Deep Research",
+      "share_progress": "Fortschritt teilen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installiert Software in deiner Werkstatt, wo sie dauerhaft bleibt.",
       "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist, deinstalliert, speichert oder stellt es wieder her.",
       "workshop_run": "Führt Befehle in deiner Werkstatt aus, mit der dort installierten Software, offline.",
-      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können."
+      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können.",
+      "research_mode": "Schaltet Deep Research für die Anfrage ein oder aus, mit Angabe des Grundes.",
+      "share_progress": "Informiert dich über den Fortschritt einer langen Anfrage, während sie arbeitet."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu 30 Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installiert Werkzeuge und Bibliotheken von PyPI (Python), npm (Node.js) oder conda-forge (Programme wie ffmpeg oder pandoc) in deiner Werkstatt, wo sie für das nächste Mal bleiben. Es fragt dich vorher mit den genauen Namen: Jeder kann an diesen Orten ein Paket veröffentlichen. Nichts wird auf dem Server selbst installiert, nichts läuft als dessen Administrator, und die Installation erreicht nur diese Orte. Die Werkstatt wird vorher gespeichert, sodass du zurückgehen kannst.",
       "workshop_manage": "Zeigt an, was in deiner Werkstatt installiert ist und wie viel Platz es belegt, deinstalliert Software und speichert die Werkstatt (die letzten drei werden behalten) ohne Nachfrage. Das Wiederherstellen des ursprünglichen Zustands fragt vorher: Was seitdem dort gemacht wurde, geht verloren. Das Leeren fragt jedes Mal: Alles darin wird endgültig gelöscht, einschließlich der gespeicherten Kopien.",
       "workshop_run": "Führt Befehle in deiner Werkstatt aus: einem Bereich, der von einer Anfrage zur nächsten bestehen bleibt, mit der dort installierten Software. Er hat kein Internet, keinen Zugriff auf deine Dateien außer den hineinkopierten und keinen auf den Server oder deinen Tresor. Nichts läuft weiter, sobald ein Befehl endet. Es fragt nicht vorher, da nichts, was es tut, die Werkstatt verlassen kann.",
-      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können, aber nur die vom Administrator erlaubten Seiten: um beispielsweise ein Projekt oder eine Datei herunterzuladen. Es fragt vorher, da das, was in der Werkstatt ist, sie dann verlassen könnte."
+      "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können, aber nur die vom Administrator erlaubten Seiten: um beispielsweise ein Projekt oder eine Datei herunterzuladen. Es fragt vorher, da das, was in der Werkstatt ist, sie dann verlassen könnte.",
+      "research_mode": "Gibt der laufenden Anfrage die Grenzen von Deep Research, wenn sie sich als größer herausstellt als erwartet, und sagt warum: der Grund steht in den Details der Anfrage. Nur für eine von dir gestartete Anfrage, wenn deine Rolle Deep Research beinhaltet und die Instanz Bragnan erlaubt, es zu starten. Sobald du es ausschaltest, kann Bragnan es nicht wieder einschalten. Es wirkt sich auf nichts anderes aus.",
+      "share_progress": "Sendet dir während des Deep Research eine kurze Notiz über das, was es bisher gefunden hat: in der App und in der Chat-App, von der die Anfrage stammt. Höchstens eine pro Minute. Es wirkt sich auf nichts anderes aus."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Aus: Es wird nichts gelernt",
         "value_propose": "Vorschlagen: Jede Person genehmigt, was gelernt wird",
         "value_apply": "Sofort anwenden: Nur das, was aus externen Inhalten stammt, und Änderungen an einem von der Person geschriebenen Skill werden vorgeschlagen"
+      },
+      "request_limits": {
+        "name": "Wie weit eine Anfrage geht",
+        "about": "Das Maximum, das eine gewöhnliche Anfrage tun kann: Modellrunden, Aktionen, Token und Helfer. Eine Anfrage, auf die jemand in der App wartet, pausiert an einer Grenze mit dem, was sie gefunden hat, und du kannst ihr mehr geben; eine aus einer Automatisierung oder einer Chat-App endet mit einer Zusammenfassung.",
+        "turns": "Modellrunden",
+        "turnsHint": "Jede Runde ist eine Antwort des Modells, mit den Aktionen, die es anfordert.",
+        "actions": "Aktionen",
+        "ktokens": "Tausende von Token",
+        "ktokensHint": "Vom Modell gelesen und geschrieben, über die gesamte Anfrage.",
+        "helpers": "Helfer",
+        "helpersHint": "Andere Assistenten, denen es einen Teil der Arbeit übergeben kann. 0: keine."
+      },
+      "research": {
+        "name": "Tiefenrecherche",
+        "about": "Die Grenzen einer Anfrage in der Tiefenrecherche. Eine Person schaltet es im +-Menü des Composers ein, oder Bragnan selbst, wenn eine Anfrage größer ausfällt als erwartet; Rollen entscheiden, wer darf.",
+        "by_agent": "Von Bragnan gestartet",
+        "by_agent_on": "Ein: Bragnan kann es selbst einschalten und sagt warum",
+        "by_agent_off": "Aus: nur Personen schalten es ein",
+        "turns": "Modellrunden",
+        "actions": "Aktionen",
+        "ktokens": "Tausende von Tokens",
+        "minutes": "Arbeitsminuten",
+        "minutesHint": "Nur die Zeit, in der es arbeitet, zählt, nicht die Zeit, in der es auf jemanden wartet.",
+        "helpers": "Helfer",
+        "at_once": "Helfer gleichzeitig",
+        "at_onceHint": "Wie viele Helfer nebeneinander arbeiten. Mehr ist schneller und verbraucht mehr vom Server und von den Grenzen des Anbieters."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automatisierungen",
         "help": "Automatisierungen erstellen und Arbeiten selbstständig laufen lassen."
       },
+      "deep_research": {
+        "name": "Tiefenrecherche",
+        "help": "Tiefenrecherche anfordern und Bragnan einschalten lassen, wenn eine Anfrage es benötigt: viel längere Arbeit, mehr Quellen, Helfer nebeneinander."
+      },
       "code": {
         "name": "Code ausführen",
         "help": "Bragnan Programme schreiben und in der Sandbox ausführen lassen, getrennt vom Internet."
@@ -8269,6 +8352,29 @@
         "help": "Sobald eine Anfrage eine Webseite, eine E-Mail oder eine Datei von jemand anderem gelesen hat, fragen Senden, Veröffentlichen und Installieren zuerst: Solche Inhalte können versuchen, Bragnan zu lenken.",
         "risk": "Ohne dies kann eine Seite oder eine E-Mail, die Bragnan lenkt, dazu führen, dass es das, was es weiß, versendet, und niemand wird zuerst gefragt."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget dieser Anfrage",
+    "help": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Sie pausiert bei Erreichen einer Grenze mit dem, was sie gefunden hat, und du kannst ihr mehr geben. Sie überschreitet niemals die Grenzen deiner Rolle und der Instanz.",
+    "amount": "Höchstbetrag, den es ausgeben darf",
+    "amountIn": "Höchstbetrag, den es ausgeben darf ({currency})",
+    "amountHelp": "Zusammen mit seinen Helfern gezählt. Leer lassen für kein eigenes Budget.",
+    "noBudget": "Kein eigenes Budget",
+    "invalidAmount": "Gib einen Betrag über Null ein, z. B. 2,50.",
+    "time": "Wie lange es arbeiten darf",
+    "timeHelp": "Nur die Zeit, in der es arbeitet, zählt, nicht die Zeit, in der es auf dich wartet.",
+    "noTime": "So lange die Instanz es erlaubt",
+    "save": "Speichern",
+    "chip": {
+      "research": "Tiefenrecherche",
+      "researchAbout": "Diese Anfrage startet in der Tiefenrecherche: Sie kann viel länger arbeiten, mit Helfern nebeneinander.",
+      "researchRemove": "Ohne Tiefenrecherche",
+      "amount": "Bis zu {amount}",
+      "time": "Für {time}",
+      "both": "Bis zu {amount}, für {time}",
+      "budgetAbout": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Drücke, um es zu ändern.",
+      "budgetRemove": "Ohne ein eigenes Budget"
     }
   }
 }

@@ -42,6 +42,8 @@
   "skill_retire_title": "En färdighet som inte längre används: {skill}",
   "approval_title": "Ditt godkännande behövs",
   "approval_body": "{action}: Bragnan väntar på ditt svar.",
+  "limit_title": "En begäran har nått sin gräns",
+  "limit_body": "“{request}” är pausad med allt den hittade. Ge den mer, eller fråga efter vad den har hittills.",
   "script_title": "{name}: ett program väntar på ditt godkännande",
   "script_body": "Läs det i Automatiseringar, tillsammans med webbplatserna det kan nå, och godkänn det eller inte.",
   "views": {

@@ -42,6 +42,8 @@
   "skill_retire_title": "مهارة لم تعد مستخدمة: {skill}",
   "approval_title": "موافقتك مطلوبة",
   "approval_body": "{action}: ينتظر Bragnan إجابتك.",
+  "limit_title": "وصل الطلب إلى حده",
+  "limit_body": "“{request}” متوقف مع كل ما وجده. أعطه المزيد، أو اسأل عما لديه حتى الآن.",
   "script_title": "{name}: برنامج ينتظر موافقتك",
   "script_body": "اقرأه في الأتمتة، مع المواقع التي قد يصل إليها، ثم وافق عليه أو لا.",
   "views": {

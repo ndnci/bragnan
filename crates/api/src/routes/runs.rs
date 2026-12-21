@@ -57,6 +57,15 @@ pub struct CreateRunRequest {
     /// The space the person is working in (the one open in the app), whose setting says whether
     /// a model may be chosen. Defaults to their personal space.
     pub workspace_id: Option<Uuid>,
+    /// A deep research (ADR-0098): the larger limits the instance sets for one, and its way of
+    /// working. Needs the `deep_research` capability.
+    #[serde(default)]
+    pub research: bool,
+    /// The most it may cost, its helpers included, in millionths of the instance currency unit
+    /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
+    pub budget_micros: Option<i64>,
+    /// How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
+    pub time_limit_min: Option<i32>,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -78,8 +87,11 @@ pub struct RunDto {
     pub parent_run_id: Option<Uuid>,
     /// The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`.
     pub plan: Option<serde_json::Value>,
-    /// Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,
-    /// `spending_limit`, `loop_detected` or `no_progress`.
+    /// Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),
+    /// `time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,
+    /// `loop_detected` or `no_progress`. A request the person asked in the app waits for them
+    /// (`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for
+    /// what it has (`POST /runs/{id}/conclude`).
     pub stop_reason: Option<String>,
     /// The context (topic) the run works in.
     pub context_id: Option<Uuid>,
@@ -94,6 +106,22 @@ pub struct RunDto {
     pub tokens_out: i64,
     /// Cost in millionths of the instance currency unit.
     pub cost_micros: i64,
+    /// What the request cost so far, its helpers included.
+    pub spent_micros: i64,
+    /// The most it may cost, as the person set it.
+    pub budget_micros: Option<i64>,
+    /// How long it may work, in minutes, as the person set it.
+    pub time_limit_min: Option<i32>,
+    /// Minutes it worked so far, pauses and waits not counted.
+    pub worked_min: i64,
+    /// Who turned deep research on: `person` or `agent`; `never`: the person turned it off.
+    pub research: Option<String>,
+    /// Why the assistant turned it on, in the person's language.
+    pub research_reason: Option<String>,
+    /// How many times the person gave it the limits of the instance again.
+    pub rounds: i16,
+    /// The person asked for what it found so far: it writes its conclusion.
+    pub conclude: bool,
     pub error_code: Option<String>,
     pub error_message: Option<String>,
     /// Sequence number of the latest event (resume cursor).
@@ -135,6 +163,14 @@ impl From<Run> for RunDto {
             tokens_in: r.tokens_in,
             tokens_out: r.tokens_out,
             cost_micros: r.cost_micros,
+            spent_micros: r.spent_micros,
+            budget_micros: r.budget_micros,
+            time_limit_min: r.time_limit_min,
+            worked_min: r.worked_ms / 60_000,
+            research: r.research,
+            research_reason: r.research_reason,
+            rounds: r.rounds,
+            conclude: r.conclude,
             error_code: r.error_code,
             error_message: r.error_message,
             last_seq: r.last_seq,
@@ -257,6 +293,9 @@ pub async fn create(
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),
             workspace_id: req.workspace_id,
+            research: req.research,
+            budget_micros: req.budget_micros,
+            time_limit_min: req.time_limit_min,
         },
     )
     .await?;
@@ -334,6 +373,69 @@ pub async fn resume(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
     Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
+}
+
+/// What changes in what a request may use; what is left out stays.
+#[derive(Deserialize, ToSchema)]
+pub struct LimitsRequest {
+    /// The most it may cost, in millionths of the instance currency unit; `null`: no budget of
+    /// its own.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<i64>)]
+    pub budget_micros: Option<Option<i64>>,
+    /// How long it may work, in minutes; `null`: as long as the instance allows.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<i32>)]
+    pub time_limit_min: Option<Option<i32>>,
+    /// Deep research on, or off (the assistant then does not turn it on again).
+    pub research: Option<bool>,
+    /// The limits of the instance once more (steps, actions, tokens, helpers, time).
+    #[serde(default)]
+    pub more: bool,
+}
+
+/// A field sent as `null` is `Some(None)`; one left out is `None`.
+fn present<'de, D, T>(d: D) -> Result<Option<Option<T>>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    Option::<T>::deserialize(d).map(Some)
+}
+
+/// Changes what a request may use. One that waits at a limit goes on when the change is about
+/// that limit.
+#[utoipa::path(patch, operation_id = "setRunLimits", path = "/api/v1/runs/{id}/limits", tag = "runs",
+    params(("id" = Uuid, Path)), request_body = LimitsRequest,
+    responses((status = 200, body = RunDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_limits(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<LimitsRequest>,
+) -> ApiResult<Json<RunDto>> {
+    let change = runs::LimitsChange {
+        budget_micros: req.budget_micros,
+        time_limit_min: req.time_limit_min,
+        research: req.research,
+        more: req.more,
+    };
+    Ok(Json(
+        runs::set_limits(&state.db, ctx.scope(), id, change).await?.into(),
+    ))
+}
+
+/// Asks the request for what it found so far: it stops working and writes its conclusion.
+#[utoipa::path(post, operation_id = "concludeRun", path = "/api/v1/runs/{id}/conclude", tag = "runs",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn conclude(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RunDto>> {
+    Ok(Json(runs::conclude(&state.db, ctx.scope(), id).await?.into()))
 }
 
 #[derive(Deserialize, ToSchema)]

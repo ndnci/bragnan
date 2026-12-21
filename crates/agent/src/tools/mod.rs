@@ -32,6 +32,7 @@ pub mod media;
 pub mod memory;
 pub mod needs;
 pub mod reminders;
+pub mod research;
 pub mod settings;
 pub mod show;
 pub mod skill_catalog;
@@ -587,6 +588,7 @@ impl Registry {
             .chain(settings::all())
             .chain(show::all())
             .chain(views::all())
+            .chain(research::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -665,6 +667,7 @@ mod tests {
                 + settings::all().len()
                 + show::all().len()
                 + views::all().len()
+                + research::all().len()
         );
     }
 

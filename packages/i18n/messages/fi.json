@@ -186,13 +186,18 @@
       "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen.",
       "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista."
     },
-    "more": "Uusi aihe, malli…",
+    "more": "Uusi aihe, malli, syvätutkimus, budjetti…",
     "model": "Valitse malli",
     "modelOffInstance": "Ylläpitäjä on poistanut mallin valinnan käytöstä.",
     "modelOffHere": "Tämän tilan omistajat ovat poistaneet mallin valinnan käytöstä täällä työskentelyä varten.",
     "modelLoading": "Ladataan valittavissa olevia malleja…",
     "connect": "Yhdistä malli",
-    "roleOff": "Roolisi ei salli sinun pyytää Bragnanilta työtä. Pyydä jotakuta, joka hallinnoi ihmisiä tässä instanssissa."
+    "roleOff": "Roolisi ei salli sinun pyytää Bragnanilta työtä. Pyydä jotakuta, joka hallinnoi ihmisiä tässä instanssissa.",
+    "research": "Syvätutkimus",
+    "researchHint": "Paljon enemmän tilaa: enemmän vaiheita, enemmän lähteitä, avustajat rinnakkain.",
+    "researchOff": "Roolisi ei sisällä syvätutkimusta.",
+    "budget": "Tämän pyynnön budjetti…",
+    "budgetTitle": "Tämän pyynnön budjetti"
   },
   "panel": {
     "unavailableTitle": "Ei vielä saatavilla tässä versiossa",
@@ -1566,7 +1571,8 @@
       "answering": "Kirjoitan vastausta.",
       "done": "{count, plural, one {Tehty yhdellä toiminnolla.} other {Tehty # toiminnolla.}}",
       "more": "{count, plural, one {Toinen kysymys seuraa tätä.} other {# muuta kysymystä seuraa tätä.}}",
-      "all": "Näe kaikki"
+      "all": "Näe kaikki",
+      "concluding": "Kirjoitan, mitä löysin."
     },
     "details": {
       "title": "Tämä pyyntö"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan.",
       "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan.",
       "loop_detected": "Kiersin kehää, joten pysähdyin.",
-      "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin."
+      "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin.",
+      "time_limit": "Pysähdyin tälle pyynnölle annettuun aikaan.",
+      "request_budget": "Pysähdyin tälle pyynnölle annettuun budjettiin."
     },
     "goOn": "Jatka",
-    "goOnLabel": "Tapoja jatkaa"
+    "goOnLabel": "Tapoja jatkaa",
+    "atLimit": {
+      "paused": "Pysähdyin rajaan, kaiken tähän mennessä löytämäni kanssa.",
+      "label": "Raja saavutettiin",
+      "why": {
+        "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "time_limit": "Pysähdyin aikaan, jonka tämä pyyntö saa toimia, kaiken tähän mennessä löytämäni kanssa.",
+        "request_budget": "Pysähdyin tämän pyynnön budjettiin, kaiken tähän mennessä löytämäni kanssa."
+      },
+      "more": "Anna sille lisää",
+      "change": "Muuta budjettia tai aikaa",
+      "conclude": "Anna minulle, mitä sinulla on",
+      "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+    },
+    "reports": {
+      "title": "Mitä se jakoi matkan varrella"
+    },
+    "limits": {
+      "title": "Tämän pyynnön rajat",
+      "spent": "Käytetty {spent}",
+      "spentOf": "Käytetty {spent} / {budget}",
+      "spentUnknown": "Mitä se käytti, ei ole vielä tiedossa.",
+      "worked": "Työskenteli {worked}",
+      "workedOf": "Työskenteli {worked} / {limit}",
+      "research": {
+        "person": "Syvätutkimus, jota pyysit",
+        "agent": "Syvätutkimus, Bragnanin käynnistämä: {reason}",
+        "never": "Syvätutkimus pois päältä sinun toimestasi: Bragnan ei käynnistä sitä uudelleen",
+        "none": "Tavallinen pyyntö"
+      },
+      "rounds": "{count, plural, one {Annettu lisää kerran} other {Annettu lisää # kertaa}}",
+      "change": "Muuta budjettia tai aikaa",
+      "researchOn": "Ota syvätutkimus käyttöön",
+      "researchOff": "Poista syvätutkimus käytöstä",
+      "over": "Tämä pyyntö on päättynyt.",
+      "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
+    }
   },
   "cards": {
     "title": "Pyynnöt",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Asenna ohjelmisto verstaaseen",
       "workshop_manage": "Hallinnoi verstasta",
       "workshop_run": "Työskentele verstaassa",
-      "workshop_run_online": "Työskentele verstaassa internetyhteydellä"
+      "workshop_run_online": "Työskentele verstaassa internetyhteydellä",
+      "research_mode": "Syvätutkimus",
+      "share_progress": "Jaa edistyminen"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Asentaa ohjelmiston verstaaseesi, jossa se pysyy.",
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu, poistaa asennuksia, tallentaa sen tai palauttaa sen ennalleen.",
       "workshop_run": "Suorittaa komentoja verstaassasi, johon on asennettu ohjelmisto, offline-tilassa.",
-      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin."
+      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin.",
+      "research_mode": "Ottaa syvätutkimuksen käyttöön tai pois päältä pyynnölle, perusteluineen.",
+      "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista 30 päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Asentaa työkaluja ja kirjastoja PyPI:stä (Python), npm:stä (Node.js) tai conda-forgesta (ohjelmat kuten ffmpeg tai pandoc) verstaaseesi, jossa ne pysyvät seuraavaa kertaa varten. Se kysyy sinulta ensin tarkoilla nimillä: kuka tahansa voi julkaista paketin näissä paikoissa. Mitään ei asenneta itse palvelimelle, mikään ei toimi sen ylläpitäjänä, ja asennus tavoittaa vain nämä paikat. Verstas tallennetaan ennen asennusta, jotta voit palata takaisin.",
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu ja kuinka paljon tilaa se vie, poistaa ohjelmistoja ja tallentaa verstaan (kolme viimeisintä säilytetään) kysymättä. Sen palauttaminen ennalleen kysyy sinulta ensin: mitä siellä on sen jälkeen tehty, menetetään. Tyhjentäminen kysyy joka kerta: kaikki siinä oleva poistetaan pysyvästi, mukaan lukien sen tallennetut kopiot.",
       "workshop_run": "Suorittaa komentoja verstaassasi: tila, joka säilyy pyynnöstä toiseen, ja johon on asennettu ohjelmisto. Sillä ei ole internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sinne, eikä pääsyä palvelimelle tai holviisi. Mikään ei jatka toimintaansa komennon päätyttyä. Se ei kysy sinulta ensin, koska mikään, mitä se tekee, ei voi poistua verstaasta.",
-      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä."
+      "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä.",
+      "research_mode": "Antaa työn alla olevalle pyynnölle syvätutkimuksen rajat, kun se osoittautuu suuremmaksi kuin miltä näytti, ja kertoo miksi: syy on pyynnön tiedoissa. Vain itse aloittamallesi pyynnölle, jos roolisi sisältää syvätutkimuksen ja instanssi antaa Bragnanin käynnistää sen. Kun otat sen pois päältä, Bragnan ei voi kytkeä sitä takaisin päälle. Se ei vaikuta mihinkään muuhun.",
+      "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Pois: mitään ei opita",
         "value_propose": "Ehdota: jokainen hyväksyy, mitä opitaan",
         "value_apply": "Sovella heti: vain ulkopuolisesta sisällöstä tulleet ja henkilön kirjoittaman taidon muutokset ehdotetaan"
+      },
+      "request_limits": {
+        "name": "Kuinka pitkälle pyyntö ulottuu",
+        "about": "Enimmäismäärä, jonka tavallinen pyyntö voi tehdä: mallin kierrokset, toiminnot, tokenit ja avustajat. Pyyntö, jota joku odottaa sovelluksessa, pysähtyy rajaan löytämänsä kanssa, ja hän voi antaa sille lisää; automaatiosta tai chat-sovelluksesta tullut pyyntö päättyy yhteenvetoon.",
+        "turns": "Mallin kierrokset",
+        "turnsHint": "Jokainen kierros on yksi mallin vastaus, sen pyytämine toimintoineen.",
+        "actions": "Toiminnot",
+        "ktokens": "Tuhannet tokenit",
+        "ktokensHint": "Mallin lukema ja kirjoittama, koko pyynnön aikana.",
+        "helpers": "Apuoliot",
+        "helpersHint": "Muita avustajia, joille se voi antaa osan työstä. 0: ei yhtään."
+      },
+      "research": {
+        "name": "Syvätutkimus",
+        "about": "Syvätutkimuksen pyynnön rajat. Henkilö kytkee sen päälle composerin +-valikosta, tai Bragnan itse, kun pyyntö osoittautuu suuremmaksi kuin se näytti; roolit päättävät, kuka voi.",
+        "by_agent": "Bragnanin aloittama",
+        "by_agent_on": "Päällä: Bragnan voi kytkeä sen itse päälle ja kertoo miksi",
+        "by_agent_off": "Pois: vain ihmiset kytkevät sen päälle",
+        "turns": "Mallin kierrokset",
+        "actions": "Toiminnot",
+        "ktokens": "Tuhansia tokeneita",
+        "minutes": "Työminuutit",
+        "minutesHint": "Vain työskentelyaika lasketaan, ei odotusaikaa, jolloin se odottaa jotakuta.",
+        "helpers": "Apuoliot",
+        "at_once": "Apuoliot kerralla",
+        "at_onceHint": "Kuinka monta apuoliota työskentelee rinnakkain. Enemmän on nopeampaa, mutta käyttää enemmän palvelimen ja palveluntarjoajan rajoja."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automaatiot",
         "help": "Luo automaatioita ja anna työn käydä itsestään."
       },
+      "deep_research": {
+        "name": "Syvätutkimus",
+        "help": "Pyydä syvätutkimusta ja anna Bragnanin kytkeä se päälle, kun pyyntö sitä tarvitsee: paljon pidempi työ, enemmän lähteitä, apuoliot rinnakkain."
+      },
       "code": {
         "name": "Suorita koodia",
         "help": "Anna Bragnanin kirjoittaa ohjelmia ja suorittaa ne hiekkalaatikossa, eristettynä internetistä."
@@ -8269,6 +8352,29 @@
         "help": "Kun pyyntö on lukenut verkkosivun, sähköpostiviestin tai tiedoston toiselta henkilöltä, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania.",
         "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen lähettämään tietonsa ulos, eikä keneltäkään kysytä ensin."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Tämän pyynnön budjetti",
+    "help": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Se pysähtyy jompaankumpaan rajaan löytämällään, ja voit antaa sille lisää. Se ei koskaan ylitä roolisi ja instanssin rajoja.",
+    "amount": "Enintään se saa kuluttaa",
+    "amountIn": "Enintään se saa kuluttaa ({currency})",
+    "amountHelp": "Lasketaan apuolioiden kanssa. Jätä tyhjäksi, jos ei omaa budjettia.",
+    "noBudget": "Ei omaa budjettia",
+    "invalidAmount": "Anna summa, joka on suurempi kuin nolla, esim. 2.50.",
+    "time": "Kuinka kauan se saa työskennellä",
+    "timeHelp": "Vain työskentelyaika lasketaan, ei odotusaikaa sinua varten.",
+    "noTime": "Niin kauan kuin instanssi sallii",
+    "save": "Tallenna",
+    "chip": {
+      "research": "Syvätutkimus",
+      "researchAbout": "Tämä pyyntö alkaa syvätutkimuksena: se voi työskennellä paljon pidempään, apulaiset rinnakkain.",
+      "researchRemove": "Ilman syvätutkimusta",
+      "amount": "Enintään {amount}",
+      "time": "{time} ajaksi",
+      "both": "Enintään {amount}, {time} ajaksi",
+      "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
+      "budgetRemove": "Ilman omaa budjettia"
     }
   }
 }

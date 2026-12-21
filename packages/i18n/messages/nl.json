@@ -186,13 +186,18 @@
       "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw.",
       "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen."
     },
-    "more": "Nieuw onderwerp, model…",
+    "more": "Nieuw onderwerp, model, diepgaand onderzoek, budget…",
     "model": "Kies een model",
     "modelOffInstance": "Een beheerder heeft het kiezen van een model uitgeschakeld.",
     "modelOffHere": "De eigenaren van deze ruimte hebben het kiezen van een model voor werk hier uitgeschakeld.",
     "modelLoading": "De beschikbare modellen worden geladen…",
     "connect": "Een model verbinden",
-    "roleOff": "Je rol staat niet toe dat je Bragnan om werk vraagt. Vraag iemand die mensen beheert op deze instantie."
+    "roleOff": "Je rol staat niet toe dat je Bragnan om werk vraagt. Vraag iemand die mensen beheert op deze instantie.",
+    "research": "Diepgaand onderzoek",
+    "researchHint": "Veel meer ruimte: meer stappen, meer bronnen, helpers naast elkaar.",
+    "researchOff": "Jouw rol omvat geen diepgaand onderzoek.",
+    "budget": "Budget van dit verzoek…",
+    "budgetTitle": "Budget van dit verzoek"
   },
   "panel": {
     "unavailableTitle": "Nog niet beschikbaar in deze versie",
@@ -1566,7 +1571,8 @@
       "answering": "Ik schrijf het antwoord.",
       "done": "{count, plural, one {Gedaan in één actie.} other {Gedaan in # acties.}}",
       "more": "{count, plural, one {Nog één vraag volgt hierop.} other {Nog # vragen volgen hierop.}}",
-      "all": "Alles bekijken"
+      "all": "Alles bekijken",
+      "concluding": "Ik schrijf wat ik heb gevonden."
     },
     "details": {
       "title": "Dit verzoek"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Ik ben gestopt bij de limiet van acties voor één aanvraag.",
       "budget_exceeded": "Ik ben gestopt bij de limiet van tokens voor één aanvraag.",
       "loop_detected": "Ik draaide in een kringetje rond en ben daarom gestopt.",
-      "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt."
+      "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt.",
+      "time_limit": "Ik stopte op de tijd die dit verzoek kreeg.",
+      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg."
     },
     "goOn": "Doorgaan",
-    "goOnLabel": "Manieren om door te gaan"
+    "goOnLabel": "Manieren om door te gaan",
+    "atLimit": {
+      "paused": "Ik pauzeerde bij een limiet, met alles wat ik tot nu toe heb gevonden.",
+      "label": "Er is een limiet bereikt",
+      "why": {
+        "max_steps": "Ik pauzeerde bij de limiet van stappen van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "max_tool_calls": "Ik pauzeerde bij de limiet van acties van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "budget_exceeded": "Ik pauzeerde bij de limiet van tokens van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "time_limit": "Ik pauzeerde bij de tijd die dit verzoek mag werken, met alles wat ik tot nu toe heb gevonden.",
+        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden."
+      },
+      "more": "Geef het meer",
+      "change": "Wijzig het budget of de tijd",
+      "conclude": "Geef me wat je hebt",
+      "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
+    },
+    "reports": {
+      "title": "Wat het onderweg deelde"
+    },
+    "limits": {
+      "title": "Limieten van dit verzoek",
+      "spent": "Besteed {spent}",
+      "spentOf": "Besteed {spent} van {budget}",
+      "spentUnknown": "Wat het heeft besteed is nog niet bekend.",
+      "worked": "Gewerkt {worked}",
+      "workedOf": "Gewerkt {worked} van {limit}",
+      "research": {
+        "person": "Diepgaand onderzoek, waar je om vroeg",
+        "agent": "Diepgaand onderzoek, ingeschakeld door Bragnan: {reason}",
+        "never": "Diepgaand onderzoek uitgeschakeld door jou: Bragnan zet het niet opnieuw aan",
+        "none": "Een gewoon verzoek"
+      },
+      "rounds": "{count, plural, one {Een keer meer gegeven} other {# keer meer gegeven}}",
+      "change": "Wijzig het budget of de tijd",
+      "researchOn": "Zet diepgaand onderzoek aan",
+      "researchOff": "Zet diepgaand onderzoek uit",
+      "over": "Dit verzoek is afgelopen.",
+      "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
+    }
   },
   "cards": {
     "title": "Verzoeken",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Software installeren in de workshop",
       "workshop_manage": "De workshop beheren",
       "workshop_run": "Werken in de workshop",
-      "workshop_run_online": "Werken in de workshop met internettoegang"
+      "workshop_run_online": "Werken in de workshop met internettoegang",
+      "research_mode": "Diepgaand onderzoek",
+      "share_progress": "Voortgang delen"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installeert software in je workshop, waar het blijft.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd, verwijdert, slaat het op of zet het terug.",
       "workshop_run": "Voert opdrachten uit in je workshop, met de daar geïnstalleerde software, offline.",
-      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken."
+      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken.",
+      "research_mode": "Schakelt diepgaand onderzoek in of uit voor het verzoek, met de reden.",
+      "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot 30 dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installeert tools en bibliotheken van PyPI (Python), npm (Node.js) of conda-forge (programma's zoals ffmpeg of pandoc) in je workshop, waar ze blijven voor de volgende keer. Het vraagt je eerst, met de exacte namen: iedereen kan een pakket publiceren op deze plaatsen. Er wordt niets op de server zelf geïnstalleerd, niets wordt uitgevoerd als beheerder, en de installatie bereikt alleen die plaatsen. De workshop wordt van tevoren opgeslagen, zodat je terug kunt gaan.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
       "workshop_run": "Voert opdrachten uit in je workshop: een ruimte die blijft bestaan van de ene aanvraag naar de volgende, met de daar geïnstalleerde software. Het heeft geen internet, geen toegang tot je bestanden behalve de gekopieerde, en geen toegang tot de server of je kluis. Er blijft niets draaien zodra een opdracht eindigt. Het vraagt niet eerst, omdat niets wat het doet de workshop kan verlaten.",
-      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken, maar alleen de sites die de beheerder toestaat: om bijvoorbeeld een project of bestand te downloaden. Het vraagt je eerst, omdat wat er in de workshop staat het dan kan verlaten."
+      "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken, maar alleen de sites die de beheerder toestaat: om bijvoorbeeld een project of bestand te downloaden. Het vraagt je eerst, omdat wat er in de workshop staat het dan kan verlaten.",
+      "research_mode": "Geeft het werkende verzoek de limieten van diepgaand onderzoek, wanneer het groter blijkt dan het leek, en zegt waarom: de reden staat in de details van het verzoek. Alleen voor een verzoek dat jij startte, als jouw rol diepgaand onderzoek omvat en de instantie Bragnan toestaat het te starten. Zodra je het uitschakelt, kan Bragnan het niet opnieuw inschakelen. Het heeft geen invloed op iets anders.",
+      "share_progress": "Tijdens diepgaand onderzoek stuurt het je een korte notitie van wat het tot nu toe vond: in de app en in de chat-app waar het verzoek vandaan kwam. Maximaal één per minuut. Het heeft geen invloed op iets anders."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Uit: er wordt niets geleerd",
         "value_propose": "Voorstellen: elke persoon keurt goed wat er wordt geleerd",
         "value_apply": "Direct toepassen: alleen wat afkomstig is van externe inhoud, en wijzigingen aan een vaardigheid die de persoon schreef, worden voorgesteld"
+      },
+      "request_limits": {
+        "name": "Hoe ver een verzoek gaat",
+        "about": "Het maximum dat een gewoon verzoek mag doen: modelbeurten, acties, tokens en helpers. Een verzoek waar iemand in de app op wacht, pauzeert bij een limiet met wat het vond, en ze kunnen het meer geven; een verzoek van een automatisering of een chat-app eindigt met een samenvatting.",
+        "turns": "Modelbeurten",
+        "turnsHint": "Elke beurt is één antwoord van het model, met de acties die het vraagt.",
+        "actions": "Acties",
+        "ktokens": "Duizenden tokens",
+        "ktokensHint": "Gelezen en geschreven door het model, gedurende het hele verzoek.",
+        "helpers": "Helpers",
+        "helpersHint": "Andere assistenten waaraan het een deel van het werk kan overdragen. 0: geen."
+      },
+      "research": {
+        "name": "Diepgaand onderzoek",
+        "about": "De limieten van een verzoek bij diepgaand onderzoek. Een persoon schakelt het in via het +-menu van de composer, of Bragnan zelf wanneer een verzoek groter blijkt dan het leek; rollen bepalen wie het mag.",
+        "by_agent": "Gestart door Bragnan",
+        "by_agent_on": "Aan: Bragnan mag het zelf inschakelen en zegt waarom",
+        "by_agent_off": "Uit: alleen personen schakelen het in",
+        "turns": "Modelbeurten",
+        "actions": "Acties",
+        "ktokens": "Duizenden tokens",
+        "minutes": "Minuten werk",
+        "minutesHint": "Alleen de tijd dat het werkt telt, niet de tijd dat het wacht op iemand.",
+        "helpers": "Helpers",
+        "at_once": "Helpers tegelijk",
+        "at_onceHint": "Hoeveel helpers er naast elkaar werken. Meer is sneller en verbruikt meer van de server en van de limieten van de provider."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automatiseringen",
         "help": "Automatiseringen maken en werk vanzelf laten lopen."
       },
+      "deep_research": {
+        "name": "Diepgaand onderzoek",
+        "help": "Vraag om diepgaand onderzoek en laat Bragnan het inschakelen wanneer een verzoek het nodig heeft: veel langer werk, meer bronnen, helpers naast elkaar."
+      },
       "code": {
         "name": "Code uitvoeren",
         "help": "Laat Bragnan programma's schrijven en uitvoeren in de sandbox, afgesloten van het internet."
@@ -8269,6 +8352,29 @@
         "help": "Zodra een verzoek een webpagina, een e-mail of een bestand van iemand anders heeft gelezen, vragen verzenden, publiceren en installeren eerst om toestemming: dergelijke inhoud kan proberen Bragnan te sturen.",
         "risk": "Zonder dit kan een pagina of een e-mail die Bragnan stuurt, ervoor zorgen dat het verzendt wat het weet, en wordt er niemand eerst om toestemming gevraagd."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget van dit verzoek",
+    "help": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Het pauzeert bij een van beide limieten met wat het heeft gevonden, en je kunt het meer geven. Het gaat nooit verder dan de limieten van jouw rol en van de instantie.",
+    "amount": "Maximaal uit te geven",
+    "amountIn": "Maximaal uit te geven ({currency})",
+    "amountHelp": "Geteld met zijn helpers. Laat leeg voor geen eigen budget.",
+    "noBudget": "Geen eigen budget",
+    "invalidAmount": "Voer een bedrag in boven nul, zoals 2,50.",
+    "time": "Hoe lang het mag werken",
+    "timeHelp": "Alleen de tijd dat het werkt telt, niet de tijd dat het op je wacht.",
+    "noTime": "Zolang de instantie het toestaat",
+    "save": "Opslaan",
+    "chip": {
+      "research": "Diepgaand onderzoek",
+      "researchAbout": "Dit verzoek start in diepgaand onderzoek: het mag veel langer werken, met helpers naast elkaar.",
+      "researchRemove": "Zonder diepgaand onderzoek",
+      "amount": "Tot {amount}",
+      "time": "Voor {time}",
+      "both": "Tot {amount}, voor {time}",
+      "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
+      "budgetRemove": "Zonder eigen budget"
     }
   }
 }

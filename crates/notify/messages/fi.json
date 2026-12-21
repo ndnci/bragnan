@@ -48,6 +48,8 @@
   "skill_retire_title": "Taitoa ei enää käytetä: {skill}",
   "approval_title": "Hyväksyntäsi tarvitaan",
   "approval_body": "{action}: Bragnan odottaa vastaustasi.",
+  "limit_title": "Pyyntö saavutti rajansa",
+  "limit_body": "“{request}” on keskeytetty kaikkien löytyneiden tulosten kanssa. Anna sille lisää, tai kysy, mitä se on tähän mennessä löytänyt.",
   "script_title": "{name}: ohjelma odottaa hyväksyntääsi",
   "script_body": "Lue se kohdasta Automaatiot, yhdessä sivustojen kanssa, joihin se voi päästä, ja hyväksy tai hylkää se.",
   "views": {

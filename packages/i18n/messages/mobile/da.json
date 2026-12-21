@@ -58,7 +58,11 @@
     "transcribing": "Konverterer din stemme til tekst…",
     "dictate": "Brug dit tastaturs mikrofon til at diktere.",
     "micDenied": "Tillad mikrofonen for at tale med din assistent.",
-    "codeOmitted": "(kode vist på skærmen)"
+    "codeOmitted": "(kode vist på skærmen)",
+    "atLimit": "Pauseret ved en grænse, med alt hvad den har fundet indtil videre.",
+    "atLimitOwn": "Pauseret ved budgettet eller den tid, den fik, med alt hvad den har fundet indtil videre. Forhøj dem i Bragnan på nettet, eller spørg efter hvad den har.",
+    "more": "Giv den mere",
+    "conclude": "Giv mig hvad du har"
   },
   "cards": {
     "title": "Anmodninger",

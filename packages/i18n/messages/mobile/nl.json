@@ -58,7 +58,11 @@
     "transcribing": "Je stem wordt omgezet in tekst…",
     "dictate": "Gebruik de microfoon van je toetsenbord om te dicteren.",
     "micDenied": "Sta de microfoon toe om met je assistent te praten.",
-    "codeOmitted": "(code weergegeven op scherm)"
+    "codeOmitted": "(code weergegeven op scherm)",
+    "atLimit": "Gepauzeerd bij een limiet, met alles wat het tot nu toe heeft gevonden.",
+    "atLimitOwn": "Gepauzeerd bij het budget of de tijd die het kreeg, met alles wat het tot nu toe heeft gevonden. Verhoog ze in Bragnan op het web, of vraag wat het heeft.",
+    "more": "Geef het meer",
+    "conclude": "Geef me wat je hebt"
   },
   "cards": {
     "title": "Verzoeken",

@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-//! What a run does when models fail or when it goes round in circles (ADR-0085), end to end
-//! against PostgreSQL and local model servers that follow a script.
+//! What a run does when models fail or when it goes round in circles (ADR-0085), and what one
+//! request may use (ADR-0098), end to end against PostgreSQL and local model servers that follow a
+//! script.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -26,10 +27,12 @@ use common::{env, run_job, seed};
 enum Reply {
     Say(&'static str),
     Call(&'static str, Value),
+    /// Several calls in one turn.
+    Calls(Vec<(&'static str, Value)>),
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Fail, Say};
+use Reply::{Call, Calls, Fail, Say};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -70,6 +73,9 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
         Say(text) => json!({ "content": text }),
         Call(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] }),
+        Calls(calls) => json!({ "tool_calls": calls.into_iter().enumerate().map(|(i, (tool, args))| json!({
+            "index": i, "id": format!("call_{n}_{i}"),
+            "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
     };
     let chunk = json!({ "choices": [{ "delta": delta, "finish_reason": "stop" }] });
     let usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": 10 } });
@@ -108,6 +114,7 @@ const FIVE: Reliability = Reliability {
     retries: 5,
     failover: true,
     first_wait: Duration::from_millis(1),
+    ..Reliability::NONE
 };
 
 impl World {
@@ -146,8 +153,23 @@ impl World {
     async fn run(&self, text: &str, reliability: Reliability) -> runs::Run {
         let job = run_job(&self.db, self.me, text).await;
         self.execute(&job, reliability, &CancellationToken::new()).await;
+        self.get(job.run_id).await
+    }
+
+    async fn get(&self, id: Uuid) -> runs::Run {
         let mut tx = self.db.scoped(self.me).await.unwrap();
-        runs::get(&mut tx, job.run_id).await.unwrap()
+        runs::get(&mut tx, id).await.unwrap()
+    }
+
+    /// Runs the request again after the person changed something.
+    async fn again(&self, run: &runs::Run, reliability: Reliability) -> runs::Run {
+        let job = runs::RunJob {
+            run_id: run.id,
+            tenant_id: self.me.tenant_id,
+            user_id: self.me.user_id,
+        };
+        self.execute(&job, reliability, &CancellationToken::new()).await;
+        self.get(run.id).await
     }
 
     async fn execute(&self, job: &runs::RunJob, reliability: Reliability, cancel: &CancellationToken) {
@@ -475,13 +497,537 @@ async fn at_the_limit_of_steps_it_says_where_things_stand_and_can_be_continued()
     )])
     .await;
     w.provider("m").await;
-    let r = w.run("remember all of this", FIVE).await;
+    // Started by something else than the person in the app, nobody is there to give it more.
+    let job = run_job(&w.db, w.me, "remember all of this").await;
+    bragnan_db::sqlx::query("UPDATE runs SET trigger = 'automation' WHERE id = $1")
+        .bind(job.run_id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    let r = w.get(job.run_id).await;
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
     assert_eq!(r.stop_reason.as_deref(), Some("max_steps"));
     assert_eq!(w.answer(&r).await, "Twelve facts are kept; the others remain.");
     assert_eq!(
         w.events(r.id, "run.choices").await,
         [json!({ "reason": "max_steps", "choices": [] })]
+    );
+}
+
+// ── What one request may use (ADR-0098) ─────────────────────────────────────────────────────
+
+/// Remembers fact after fact while it may call tools; says `last` when it may not.
+fn remembering(until: usize, last: &'static str) -> Script {
+    Box::new(move |n, request: &Value| {
+        if request["tools"].is_array() && n < until {
+            Call(
+                "remember",
+                json!({ "content": format!("Fact number {n}"), "layer": "semantic", "user_stated": true }),
+            )
+        } else {
+            Say(last)
+        }
+    })
+}
+
+#[tokio::test]
+async fn a_request_waits_at_its_limit_and_goes_on_when_given_more() {
+    let w = world(vec![("m", remembering(15, "Fifteen facts are kept."))]).await;
+    w.provider("m").await;
+    let r = w.run("remember all of this", FIVE).await;
+    // Twelve steps, then it waits for the person, with all it did.
+    assert_eq!(r.status, "paused");
+    assert_eq!(r.stop_reason.as_deref(), Some("max_steps"));
+    assert!(r.at_a_limit());
+    assert_eq!(w.models.hits("m"), 12);
+    assert_eq!(
+        w.events(r.id, "run.choices").await,
+        [json!({ "reason": "max_steps", "choices": [], "limit": true })]
+    );
+    let told: i64 =
+        bragnan_db::sqlx::query_scalar("SELECT count(*) FROM notifications WHERE kind = 'run.limit'")
+            .fetch_one(w.db.system())
+            .await
+            .unwrap();
+    assert_eq!(told, 1);
+    // Changing the time does not lift a limit of steps: it still waits.
+    let still = runs::set_limits(
+        &w.db,
+        w.me,
+        r.id,
+        runs::LimitsChange {
+            time_limit_min: Some(Some(30)),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        (still.status.as_str(), still.time_limit_min),
+        ("paused", Some(30))
+    );
+    // Given the limits of the instance once more, it goes on where it was and answers.
+    let more = runs::set_limits(
+        &w.db,
+        w.me,
+        r.id,
+        runs::LimitsChange {
+            more: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        (more.status.as_str(), more.rounds, more.stop_reason),
+        ("queued", 1, None)
+    );
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(r.stop_reason, None);
+    assert_eq!(w.answer(&r).await, "Fifteen facts are kept.");
+    assert_eq!(w.models.hits("m"), 16);
+    assert!(r.worked_ms > 0);
+}
+
+#[tokio::test]
+async fn asked_for_what_it_has_a_request_writes_its_conclusion() {
+    let w = world(vec![("m", remembering(usize::MAX, "Here is what I found."))]).await;
+    w.provider("m").await;
+    let r = w.run("remember all of this", FIVE).await;
+    assert_eq!(r.status, "paused");
+    let asked = runs::conclude(&w.db, w.me, r.id).await.unwrap();
+    assert_eq!((asked.status.as_str(), asked.conclude), ("queued", true));
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    // Nothing stopped it early: the person asked for this answer.
+    assert_eq!(r.stop_reason, None);
+    assert_eq!(w.answer(&r).await, "Here is what I found.");
+    let last = w.models.request("m", w.models.hits("m") - 1);
+    assert!(
+        last.contains("asked you to stop here and give what you found"),
+        "{last}"
+    );
+    // Over, it can be concluded no more.
+    let e = runs::conclude(&w.db, w.me, r.id).await.unwrap_err();
+    assert_eq!(e.kind, bragnan_core::error::ErrorKind::Conflict);
+}
+
+#[tokio::test]
+async fn the_budget_the_person_gives_waits_for_them_and_can_be_raised() {
+    let w = world(vec![("m", Box::new(|_, _| Say("Done within the budget.")))]).await;
+    let m = w.provider("m").await;
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    bragnan_agent::usage::add_price(
+        &mut tx,
+        w.me,
+        bragnan_agent::usage::NewPrice {
+            provider_id: m,
+            model: "m".into(),
+            input_per_mtok: 1_000_000,
+            output_per_mtok: 2_000_000,
+            cached_input_per_mtok: None,
+            cache_write_per_mtok: None,
+            per_unit: None,
+            effective_from: None,
+            note: None,
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let (run, _) = runs::start(
+        &w.db,
+        w.me,
+        runs::StartRun {
+            text: "a short question".into(),
+            budget_micros: Some(1),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    // The screens that follow the request learn what it was given.
+    let given = w.events(run.id, "run.limits").await;
+    assert_eq!(given.len(), 1);
+    assert_eq!(given[0]["by"], "person");
+    assert_eq!(given[0]["budget_micros"], 1);
+    let r = w.again(&run, FIVE).await;
+    assert_eq!(r.status, "paused");
+    assert_eq!(r.stop_reason.as_deref(), Some("request_budget"));
+    assert_eq!(w.models.hits("m"), 0);
+    // Resuming alone does not spend more than the person gave.
+    let e = runs::resume(&w.db, w.me, r.id).await.unwrap_err();
+    assert_eq!(e.kind, bragnan_core::error::ErrorKind::Conflict);
+    let raised = runs::set_limits(
+        &w.db,
+        w.me,
+        r.id,
+        runs::LimitsChange {
+            budget_micros: Some(Some(1_000_000)),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(raised.status, "queued");
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Done within the budget.");
+    assert!(r.spent_micros > 0 && r.spent_micros <= 1_000_000);
+    // Out of range, the budget and the time are refused.
+    for change in [
+        runs::LimitsChange {
+            budget_micros: Some(Some(0)),
+            ..Default::default()
+        },
+        runs::LimitsChange {
+            time_limit_min: Some(Some(20_000)),
+            ..Default::default()
+        },
+    ] {
+        let e = runs::set_limits(&w.db, w.me, r.id, change).await.unwrap_err();
+        assert_eq!(e.kind, bragnan_core::error::ErrorKind::Validation);
+    }
+}
+
+#[tokio::test]
+async fn the_time_a_request_worked_is_its_limit() {
+    let w = world(vec![("m", Box::new(|_, _| Say("Done in time.")))]).await;
+    w.provider("m").await;
+    let (run, _) = runs::start(
+        &w.db,
+        w.me,
+        runs::StartRun {
+            text: "a long study".into(),
+            time_limit_min: Some(1),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    // It already worked its minute before a restart.
+    bragnan_db::sqlx::query("UPDATE runs SET worked_ms = 60000 WHERE id = $1")
+        .bind(run.id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let r = w.again(&run, FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("paused", Some("time_limit"))
+    );
+    let longer = runs::set_limits(
+        &w.db,
+        w.me,
+        r.id,
+        runs::LimitsChange {
+            time_limit_min: Some(Some(5)),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(longer.status, "queued");
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Done in time.");
+}
+
+fn helper(request: &Value) -> bool {
+    request["messages"][0]["content"]
+        .as_str()
+        .is_some_and(|s| s.contains("You are working as a helper"))
+}
+
+fn results(request: &Value) -> usize {
+    request["messages"]
+        .as_array()
+        .map_or(0, |m| m.iter().filter(|m| m["role"] == "tool").count())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn delegations_of_one_turn_work_side_by_side() {
+    // Each helper waits for the other one: only side by side do they meet.
+    let met = Arc::new(tokio::sync::Barrier::new(2));
+    let w = world(vec![(
+        "m",
+        Box::new(move |_, request: &Value| {
+            if helper(request) {
+                let met = met.clone();
+                let together = std::thread::spawn(move || {
+                    tokio::runtime::Builder::new_current_thread()
+                        .enable_time()
+                        .build()
+                        .unwrap()
+                        .block_on(async {
+                            tokio::time::timeout(Duration::from_secs(10), met.wait())
+                                .await
+                                .is_ok()
+                        })
+                })
+                .join()
+                .unwrap();
+                return Say(if together { "together" } else { "alone" });
+            }
+            if results(request) == 0 {
+                Calls(vec![
+                    ("delegate", json!({ "task": "Read the first source" })),
+                    ("delegate", json!({ "task": "Read the second source" })),
+                ])
+            } else {
+                Say("Both sources are read.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let r = w.run("compare two sources", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let last = w.models.request("m", w.models.hits("m") - 1);
+    assert_eq!(last.matches("together").count(), 2, "{last}");
+    // Their results come back in the order of the calls.
+    let first = last.find("call_0_0").unwrap();
+    assert!(first < last.find("call_0_1").unwrap());
+}
+
+#[tokio::test]
+async fn a_helper_stopped_by_a_shared_limit_is_taken_up_where_it_was() {
+    let w = world(vec![(
+        "m",
+        Box::new(|n, request: &Value| match (helper(request), results(request)) {
+            (true, r) if r < 2 => Call(
+                "remember",
+                json!({ "content": format!("Helper fact {n}"), "layer": "semantic", "user_stated": true }),
+            ),
+            (true, _) => Say("The helper found it."),
+            (false, 0) => Call("delegate", json!({ "task": "Look it up", "tools": ["remember"] })),
+            (false, _) => Say("All done."),
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    // Each call uses 110 tokens: the helper's third call would go over 300.
+    let small = Reliability {
+        limits: bragnan_core::config::RequestLimits {
+            ordinary: bragnan_core::config::RunLimits {
+                tokens: 300,
+                ..bragnan_core::config::RequestLimits::DEFAULT.ordinary
+            },
+            ..bragnan_core::config::RequestLimits::DEFAULT
+        },
+        ..FIVE
+    };
+    let r = w.run("remember this for me", small).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("paused", Some("budget_exceeded"))
+    );
+    let children = |w: &World, id: Uuid| {
+        let db = w.db.clone();
+        async move {
+            bragnan_db::sqlx::query_as::<_, (Uuid, String)>(
+                "SELECT id, status::text FROM runs WHERE parent_run_id = $1",
+            )
+            .bind(id)
+            .fetch_all(db.system())
+            .await
+            .unwrap()
+        }
+    };
+    let before = children(&w, r.id).await;
+    assert_eq!(before.len(), 1);
+    assert_eq!(before[0].1, "paused");
+    runs::set_limits(
+        &w.db,
+        w.me,
+        r.id,
+        runs::LimitsChange {
+            more: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let r = w.again(&r, small).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "All done.");
+    // The same helper went on: it did not start again from nothing.
+    let after = children(&w, r.id).await;
+    assert_eq!(after.len(), 1);
+    assert_eq!(after[0], (before[0].0, "succeeded".to_owned()));
+    let facts: i64 = bragnan_db::sqlx::query_scalar(
+        "SELECT count(*) FROM run_steps WHERE run_id = $1 AND tool = 'remember'",
+    )
+    .bind(before[0].0)
+    .fetch_one(w.db.system())
+    .await
+    .unwrap();
+    assert_eq!(facts, 2);
+}
+
+#[tokio::test]
+async fn the_assistant_turns_deep_research_on_with_its_reason() {
+    let w = world(vec![(
+        "m",
+        Box::new(|_, request: &Value| {
+            if results(request) == 0 {
+                Call(
+                    "research_mode",
+                    json!({ "on": true, "reason": "Many sources to compare" }),
+                )
+            } else {
+                Say("Researched.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let r = w.run("study the market of electric bikes", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(r.research.as_deref(), Some("agent"));
+    assert_eq!(r.research_reason.as_deref(), Some("Many sources to compare"));
+    let said = w.events(r.id, "run.limits").await;
+    assert_eq!(said.len(), 1);
+    assert_eq!(said[0]["by"], "agent");
+    // From the next step on, it works as a deep research, and may share its progress.
+    let last = w.models.request("m", 1);
+    assert!(last.contains("Deep research is on for this request"), "{last}");
+    assert!(last.contains("share_progress"));
+}
+
+#[tokio::test]
+async fn deep_research_the_person_turned_off_stays_off() {
+    let w = world(vec![(
+        "m",
+        Box::new(|_, request: &Value| {
+            if results(request) == 0 {
+                Call("research_mode", json!({ "on": true, "reason": "Many sources" }))
+            } else {
+                Say("Answered without it.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let job = run_job(&w.db, w.me, "a question").await;
+    let off = runs::set_limits(
+        &w.db,
+        w.me,
+        job.run_id,
+        runs::LimitsChange {
+            research: Some(false),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(off.research.as_deref(), Some("never"));
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    let r = w.get(job.run_id).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(r.research.as_deref(), Some("never"));
+    let told = w.models.request("m", 1);
+    assert!(told.contains("turned deep research off"), "{told}");
+}
+
+#[tokio::test]
+async fn a_long_request_takes_notes_of_its_older_work() {
+    let w = world(vec![(
+        "m",
+        Box::new(|_, request: &Value| {
+            let text = request.to_string();
+            if !request["tools"].is_array() && text.contains("Write notes that will replace") {
+                Say("NOTES: the eight sources say the same.")
+            } else {
+                Say("Answered from the notes.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let job = run_job(&w.db, w.me, "read all of these").await;
+    // Eight turns of 30,000 characters each were done already.
+    for i in 0..8 {
+        let call = bragnan_providers::ChatMessage {
+            role: bragnan_providers::Role::Assistant,
+            parts: vec![bragnan_providers::Part::ToolCall {
+                id: format!("old_{i}"),
+                name: "recall".into(),
+                arguments: json!({ "query": format!("source {i}") }),
+                signature: None,
+            }],
+        };
+        let result = bragnan_providers::ChatMessage {
+            role: bragnan_providers::Role::User,
+            parts: vec![bragnan_providers::Part::ToolResult {
+                call_id: format!("old_{i}"),
+                name: "recall".into(),
+                content: format!("source {i} ") + &"words ".repeat(5_000),
+                is_error: false,
+            }],
+        };
+        bragnan_agent::turns::push(&w.db, w.me, job.run_id, &call)
+            .await
+            .unwrap();
+        bragnan_agent::turns::push(&w.db, w.me, job.run_id, &result)
+            .await
+            .unwrap();
+    }
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    let r = w.get(job.run_id).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Answered from the notes.");
+    let notes = bragnan_agent::turns::notes(&w.db, w.me, r.id)
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(notes.text.starts_with("NOTES:"));
+    // The notes stand for the older turns; the last ones are sent as they are.
+    let answer = w.models.request("m", 1);
+    assert!(answer.contains("NOTES: the eight sources say the same."));
+    assert!(!answer.contains("source 0 words"));
+    assert!(answer.contains("source 7 words"));
+    assert!(answer.len() < 120_000, "{}", answer.len());
+    // The transcript itself stays whole.
+    assert_eq!(
+        bragnan_agent::turns::load(&w.db, w.me, r.id).await.unwrap().len(),
+        16
+    );
+}
+
+#[tokio::test]
+async fn deep_research_needs_the_role_s_capability() {
+    let w = world(vec![]).await;
+    let bob = seed(&w.db, w.me.tenant_id, "bob@example.test", false).await;
+    bragnan_db::sqlx::query(
+        "UPDATE users SET role_id = provided_role(tenant_id, 'restricted') WHERE id = $1",
+    )
+    .bind(bob.user_id)
+    .execute(w.db.system())
+    .await
+    .unwrap();
+    let e = runs::start(
+        &w.db,
+        bob,
+        runs::StartRun {
+            text: "a long study".into(),
+            research: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(e.kind, bragnan_core::error::ErrorKind::Forbidden);
+    assert!(
+        bragnan_agent::tools::Registry::builtin()
+            .for_role(bragnan_core::access::Capabilities::from_iter([
+                bragnan_core::access::Capability::Ask,
+                bragnan_core::access::Capability::Write,
+            ]))
+            .get("research_mode")
+            .is_none()
     );
 }
 

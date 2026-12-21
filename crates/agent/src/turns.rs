@@ -48,3 +48,43 @@ pub async fn load(db: &Db, scope: Scope, run_id: Uuid) -> Result<Vec<ChatMessage
         .map(|(v,)| serde_json::from_value(v).map_err(Error::internal))
         .collect()
 }
+
+/// Notes that stand for the first `upto` messages of a long transcript in what the model is sent
+/// (ADR-0098). The messages themselves stay.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Notes {
+    pub upto: usize,
+    pub text: String,
+}
+
+/// The latest notes of a run.
+pub async fn notes(db: &Db, scope: Scope, run_id: Uuid) -> Result<Option<Notes>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let row: Option<(i32, String)> =
+        sqlx::query_as("SELECT upto, content FROM run_notes WHERE run_id = $1 ORDER BY upto DESC LIMIT 1")
+            .bind(run_id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(row.map(|(upto, text)| Notes {
+        upto: usize::try_from(upto).unwrap_or(0),
+        text,
+    }))
+}
+
+pub async fn save_notes(db: &Db, scope: Scope, run_id: Uuid, notes: &Notes) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "INSERT INTO run_notes (run_id, upto, tenant_id, content) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (run_id, upto) DO NOTHING",
+    )
+    .bind(run_id)
+    .bind(i32::try_from(notes.upto).map_err(Error::internal)?)
+    .bind(scope.tenant_id)
+    .bind(&notes.text)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}

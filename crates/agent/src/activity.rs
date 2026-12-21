@@ -75,7 +75,7 @@ const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
 pub enum Filter {
     /// Queued, running or paused.
     Active,
-    /// Waiting for an answer (an approval or a question).
+    /// Waiting for an answer (an approval or a question), or for more at a limit.
     Attention,
     Succeeded,
     /// Failed or cancelled.
@@ -109,7 +109,9 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Vec<RunSummary>, Error> {
     });
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SUMMARY} WHERE r.parent_run_id IS NULL
-           AND ($1::text[] IS NULL OR r.status::text = ANY ($1))
+           AND ($1::text[] IS NULL OR r.status::text = ANY ($1)
+                -- Waiting at a limit for the person to give it more (ADR-0098).
+                OR ($5 AND r.status = 'paused' AND r.stop_reason IS NOT NULL))
            AND ($2::text IS NULL OR m.content ILIKE $2 OR a.name ILIKE $2)
            AND ($3::uuid IS NULL OR (r.created_at, r.id) < (SELECT created_at, id FROM runs WHERE id = $3))
          ORDER BY r.created_at DESC, r.id DESC LIMIT $4"
@@ -118,6 +120,7 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Vec<RunSummary>, Error> {
     .bind(pattern)
     .bind(q.before)
     .bind(q.limit.unwrap_or(40).clamp(1, 100))
+    .bind(q.filter == Some(Filter::Attention))
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
@@ -193,18 +196,19 @@ pub async fn graph(tx: &mut Tx, id: Uuid) -> Result<Graph, Error> {
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
-    let helper_ids: Vec<Uuid> = sqlx::query_scalar(
+    let helper_ids: Vec<(Uuid, Option<Uuid>)> = sqlx::query_as(
         "WITH RECURSIVE down AS (
-             SELECT id, created_at, 1 AS depth FROM runs WHERE parent_run_id = $1
-             UNION ALL SELECT r.id, r.created_at, d.depth + 1 FROM runs r JOIN down d ON r.parent_run_id = d.id WHERE d.depth < 2)
-         SELECT id FROM down ORDER BY created_at, id",
+             SELECT id, parent_step_id, created_at, 1 AS depth FROM runs WHERE parent_run_id = $1
+             UNION ALL SELECT r.id, r.parent_step_id, r.created_at, d.depth + 1 FROM runs r
+                 JOIN down d ON r.parent_run_id = d.id WHERE d.depth < 2)
+         SELECT id, parent_step_id FROM down ORDER BY created_at, id",
     )
     .bind(id)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
     let mut all = vec![id];
-    all.extend(helper_ids.iter().copied());
+    all.extend(helper_ids.iter().map(|(h, _)| *h));
     let steps: Vec<Step> = sqlx::query_as(
         "SELECT * FROM (
              SELECT id, run_id, parent_step_id, kind, status::text AS status, title, public_summary AS summary, tool,
@@ -218,9 +222,11 @@ pub async fn graph(tx: &mut Tx, id: Uuid) -> Result<Graph, Error> {
     .await
     .map_err(db_err)?;
     let mut helpers = Vec::with_capacity(helper_ids.len());
-    for h in helper_ids {
+    for (h, from) in helper_ids {
         let run = summary(tx, h).await?;
-        let from_step_id = run.parent_run_id.and_then(|parent| {
+        // Helpers from before ADR-0098 do not name their step: the delegation that came before.
+        let from_step_id = from.or_else(|| {
+            let parent = run.parent_run_id?;
             steps
                 .iter()
                 .filter(|s| s.run_id == parent && s.kind == "delegate" && s.created_at <= run.created_at)

@@ -175,6 +175,12 @@ pub enum EventType {
     /// Files the agent created: images, videos, music, sounds, speech (ADR-0086).
     #[serde(rename = "media.created")]
     MediaCreated,
+    /// What the request may use changed: its budget, its time, deep research (ADR-0098).
+    #[serde(rename = "run.limits")]
+    RunLimits,
+    /// What a long request found so far, in a few words (`share_progress`).
+    #[serde(rename = "run.report")]
+    RunReport,
 }
 
 impl EventType {
@@ -197,6 +203,8 @@ impl EventType {
             EventType::ModelRouted => "model.routed",
             EventType::GuideShown => "guide.shown",
             EventType::MediaCreated => "media.created",
+            EventType::RunLimits => "run.limits",
+            EventType::RunReport => "run.report",
         }
     }
 }

@@ -20284,6 +20284,55 @@
         }
       }
     },
+    "/api/v1/runs/{id}/conclude": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Asks the request for what it found so far: it stops working and writes its conclusion.",
+        "operationId": "concludeRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/events": {
       "get": {
         "tags": [
@@ -20404,6 +20453,83 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/limits": {
+      "patch": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Changes what a request may use. One that waits at a limit goes on when the change is about\nthat limit.",
+        "operationId": "setRunLimits",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LimitsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -32907,6 +33033,14 @@
             },
             "description": "Files to attach (upload them to Files first). At most 10."
           },
+          "budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost, its helpers included, in millionths of the instance currency unit\n(1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`)."
+          },
           "context_id": {
             "type": [
               "string",
@@ -32938,6 +33072,10 @@
             "type": "boolean",
             "description": "Start a new conversation (\"new topic\")."
           },
+          "research": {
+            "type": "boolean",
+            "description": "A deep research (ADR-0098): the larger limits the instance sets for one, and its way of\nworking. Needs the `deep_research` capability."
+          },
           "shows_guides": {
             "type": "boolean",
             "description": "This client can show a guide over its screens (the `guide.shown` event). Without it the\nagent explains the way in words."
@@ -32945,6 +33083,14 @@
           "text": {
             "type": "string",
             "description": "What the user asked, as typed in the composer."
+          },
+          "time_limit_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it may work, in minutes (1 to 10080), time paused or waiting not counted."
           },
           "workspace_id": {
             "type": [
@@ -36694,6 +36840,39 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "LimitsRequest": {
+        "type": "object",
+        "description": "What changes in what a request may use; what is left out stays.",
+        "properties": {
+          "budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost, in millionths of the instance currency unit; `null`: no budget of\nits own."
+          },
+          "more": {
+            "type": "boolean",
+            "description": "The limits of the instance once more (steps, actions, tokens, helpers, time)."
+          },
+          "research": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Deep research on, or off (the assistant then does not turn it on again)."
+          },
+          "time_limit_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it may work, in minutes; `null`: as long as the instance allows."
           }
         }
       },
@@ -43545,6 +43724,10 @@
           "tokens_in",
           "tokens_out",
           "cost_micros",
+          "spent_micros",
+          "worked_min",
+          "rounds",
+          "conclude",
           "last_seq",
           "created_at"
         ],
@@ -43560,8 +43743,20 @@
             },
             "description": "The files sent with it (ids in Files), in the same answer only: what asking again needs."
           },
+          "budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost, as the person set it."
+          },
           "cancel_requested": {
             "type": "boolean"
+          },
+          "conclude": {
+            "type": "boolean",
+            "description": "The person asked for what it found so far: it writes its conclusion."
           },
           "context_id": {
             "type": [
@@ -43654,6 +43849,30 @@
             ],
             "description": "What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address)."
           },
+          "research": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who turned deep research on: `person` or `agent`; `never`: the person turned it off."
+          },
+          "research_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the assistant turned it on, in the person's language."
+          },
+          "rounds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many times the person gave it the limits of the instance again."
+          },
+          "spent_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What the request cost so far, its helpers included."
+          },
           "started_at": {
             "type": [
               "string",
@@ -43670,7 +43889,15 @@
               "string",
               "null"
             ],
-            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,\n`spending_limit`, `loop_detected` or `no_progress`."
+            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
+          },
+          "time_limit_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it may work, in minutes, as the person set it."
           },
           "tokens_in": {
             "type": "integer",
@@ -43679,6 +43906,11 @@
           "tokens_out": {
             "type": "integer",
             "format": "int64"
+          },
+          "worked_min": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Minutes it worked so far, pauses and waits not counted."
           }
         }
       },

@@ -2,6 +2,7 @@
 //! Worker-side: `begin`, `finish` and `cancel_requested`, always inside the run owner's scope (RLS).
 
 use bragnan_core::access::Capability;
+use bragnan_core::config::{RequestLimits, RunLimits};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
@@ -54,6 +55,26 @@ pub struct Run {
     pub choice_workspace_id: Option<Uuid>,
     /// Why it moved to the performance models: `writes_code` or `code_helper`.
     pub performance_reason: Option<String>,
+    /// `user`, `automation`, `channel`, `system` (helpers), `mcp`, `import` or `learning`.
+    pub trigger: String,
+    /// The most the request may cost, its helpers included, as the person set it (ADR-0098).
+    pub budget_micros: Option<i64>,
+    /// What it cost so far, its helpers included.
+    pub spent_micros: i64,
+    /// How long it may work, in minutes, as the person set it.
+    pub time_limit_min: Option<i32>,
+    /// Who turned deep research on (`person` or `agent`); `never`: the person turned it off.
+    pub research: Option<String>,
+    /// Why the assistant turned it on.
+    pub research_reason: Option<String>,
+    /// How many times the person gave it the limits of the instance again.
+    pub rounds: i16,
+    /// Time spent working, in milliseconds: neither paused nor waiting.
+    pub worked_ms: i64,
+    /// The person asked for what it has: it only writes its conclusion.
+    pub conclude: bool,
+    /// The step of the main agent a helper works for.
+    pub parent_step_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -66,12 +87,44 @@ impl Run {
     pub fn status(&self) -> RunStatus {
         RunStatus::parse(&self.status).unwrap_or(RunStatus::Failed)
     }
+
+    /// Deep research is on.
+    pub fn researching(&self) -> bool {
+        matches!(self.research.as_deref(), Some("person" | "agent"))
+    }
+
+    /// It waits for the person because it reached one of its limits.
+    pub fn at_a_limit(&self) -> bool {
+        self.status() == RunStatus::Paused && self.stop_reason.as_deref().is_some_and(is_limit)
+    }
 }
+
+/// Why a request that reached a limit stopped: its steps, its actions, its tokens, its time or the
+/// budget the person gave it.
+pub const LIMIT_REASONS: [&str; 5] = [
+    "max_steps",
+    "max_tool_calls",
+    "budget_exceeded",
+    "time_limit",
+    "request_budget",
+];
+
+pub fn is_limit(reason: &str) -> bool {
+    LIMIT_REASONS.contains(&reason)
+}
+
+/// The most a person can give one request: a million units of the instance currency, and a week.
+pub const MAX_BUDGET_MICROS: i64 = 1_000_000_000_000;
+pub const MAX_MINUTES: i32 = 10_080;
 
 const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
      tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
      plan, stop_reason, context_id, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-     performance_reason, created_at, started_at, finished_at";
+     performance_reason, trigger, budget_micros,
+     (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = runs.id OR x.parent_run_id = runs.id)
+         AS spent_micros,
+     time_limit_min, research, research_reason, rounds, worked_ms, conclude, parent_step_id,
+     created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -130,6 +183,23 @@ pub struct StartRun {
     /// The space the person is working in (the one open in the app), whose setting says whether
     /// a model may be chosen. Without it: the run's own space.
     pub workspace_id: Option<Uuid>,
+    /// A deep research, asked by the person (ADR-0098).
+    pub research: bool,
+    /// The most it may cost, in millionths of the instance currency unit.
+    pub budget_micros: Option<i64>,
+    /// How long it may work, in minutes.
+    pub time_limit_min: Option<i32>,
+}
+
+/// Checks the budget and the time a person gives a request.
+fn check_limits(budget_micros: Option<i64>, minutes: Option<i32>) -> Result<(), Error> {
+    if budget_micros.is_some_and(|b| !(1..=MAX_BUDGET_MICROS).contains(&b)) {
+        return Err(Error::field("budget_micros", "out_of_range"));
+    }
+    if minutes.is_some_and(|m| !(1..=MAX_MINUTES).contains(&m)) {
+        return Err(Error::field("time_limit_min", "out_of_range"));
+    }
+    Ok(())
 }
 
 /// Files one message can carry.
@@ -171,6 +241,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     if text.chars().count() > MAX_INPUT_CHARS {
         return Err(Error::field("text", "too_long"));
     }
+    check_limits(input.budget_micros, input.time_limit_min)?;
     let mut tx = db.scoped(scope).await?;
 
     let role = bragnan_db::capabilities(&mut tx).await?;
@@ -178,13 +249,19 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     if input.automation.is_some() {
         role.require(Capability::Automations)?;
     }
+    if input.research {
+        role.require(Capability::DeepResearch)?;
+    }
     let at_once: Option<i16> = sqlx::query_scalar("SELECT runs_at_once FROM roles WHERE id = app_role()")
         .fetch_one(&mut *tx)
         .await
         .map_err(db_err)?;
 
     let (active,): (i64,) =
-        sqlx::query_as("SELECT count(*) FROM runs WHERE user_id = $1 AND status IN ('queued', 'running')")
+        // Helpers work for a request: they are not requests of their own.
+        sqlx::query_as(
+            "SELECT count(*) FROM runs WHERE user_id = $1 AND parent_run_id IS NULL AND status IN ('queued', 'running')",
+        )
             .bind(scope.user_id)
             .fetch_one(&mut *tx)
             .await
@@ -305,8 +382,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
-                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING {RUN_COLUMNS}"
+                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
+                           research, budget_micros, time_limit_min)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
+         RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -324,6 +403,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(chosen.as_ref().map(|c| c.model.clone()))
     .bind(chosen.as_ref().map(|c| c.by.as_str()))
     .bind(chosen.as_ref().map(|c| c.workspace_id))
+    .bind(input.research.then_some("person"))
+    .bind(input.budget_micros)
+    .bind(input.time_limit_min)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -367,9 +449,23 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         json!({ "status": "queued" }),
     )
     .await?;
+    // What the person gave the request, for the screens that follow it.
+    let mut last_seq = 1;
+    if run.research.is_some() || run.budget_micros.is_some() || run.time_limit_min.is_some() {
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            run_id,
+            None,
+            EventType::RunLimits,
+            limits_payload(&run, "person"),
+        )
+        .await?;
+        last_seq = 2;
+    }
     enqueue(&mut tx, scope, run_id, &format!("run:{run_id}")).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok((Run { last_seq: 1, ..run }, message))
+    Ok((Run { last_seq, ..run }, message))
 }
 
 /// A model chosen for a run, and the space whose setting allowed it.
@@ -643,29 +739,198 @@ pub async fn pause(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     Ok(run)
 }
 
-/// Resumes a paused run.
+/// Resumes a paused run. One that reached a limit of the instance goes on with those limits once
+/// more; one that reached the budget or the time the person gave it waits for them to change it
+/// ([`set_limits`]).
 pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let status = status_for_update(&mut tx, id).await?;
     if status != RunStatus::Paused {
         return Err(Error::new(ErrorKind::Conflict, "This request is not paused."));
     }
-    sqlx::query("UPDATE runs SET pause_requested = false WHERE id = $1")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    set_status(&mut tx, scope, id, RunStatus::Queued, json!({})).await?;
-    let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
-        .bind(id)
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    enqueue(&mut tx, scope, id, &format!("run:{id}:resume:{seq}")).await?;
+    let run = get(&mut tx, id).await?;
+    if run.at_a_limit() {
+        let own = match run.stop_reason.as_deref() {
+            Some("request_budget") => true,
+            Some("time_limit") => run.time_limit_min.is_some(),
+            _ => false,
+        };
+        if own {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "This request reached the budget or the time you gave it: change them to let it go on.",
+            ));
+        }
+        sqlx::query("UPDATE runs SET rounds = least(rounds + 1, 1000) WHERE id = $1")
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    }
+    go_on(&mut tx, scope, id).await?;
     let run = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(run)
 }
+
+/// Queues a paused run again, its reason to stop forgotten.
+async fn go_on(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    sqlx::query("UPDATE runs SET pause_requested = false, stop_reason = NULL WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    set_status(tx, scope, id, RunStatus::Queued, json!({})).await?;
+    let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    enqueue(tx, scope, id, &format!("run:{id}:resume:{seq}")).await
+}
+
+/// What the person changes in what a request may use (`None`: unchanged).
+#[derive(Debug, Clone, Default)]
+pub struct LimitsChange {
+    /// The most it may cost; `Some(None)`: no budget of its own.
+    pub budget_micros: Option<Option<i64>>,
+    /// How long it may work; `Some(None)`: as long as the instance allows.
+    pub time_limit_min: Option<Option<i32>>,
+    /// Deep research on or off. Off, the assistant does not turn it on again.
+    pub research: Option<bool>,
+    /// The limits of the instance once more.
+    pub more: bool,
+}
+
+/// Changes what a request in progress may use. One that waits at a limit goes on when the change
+/// is about that limit; if it is still not enough, it stops again.
+pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -> Result<Run, Error> {
+    check_limits(change.budget_micros.flatten(), change.time_limit_min.flatten())?;
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
+    let run = get(&mut tx, id).await?;
+    if run.parent_run_id.is_some() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "A helper follows the limits of the request it works for.",
+        ));
+    }
+    if status.is_terminal() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This request has already finished.",
+        ));
+    }
+    if change.research == Some(true) && !run.researching() {
+        bragnan_db::capabilities(&mut tx)
+            .await?
+            .require(Capability::DeepResearch)?;
+    }
+    let research = match change.research {
+        Some(true) if run.researching() => run.research.clone(),
+        Some(true) => Some("person".to_owned()),
+        Some(false) => Some("never".to_owned()),
+        None => run.research.clone(),
+    };
+    sqlx::query(
+        "UPDATE runs SET budget_micros = CASE WHEN $2 THEN $3 ELSE budget_micros END,
+                         time_limit_min = CASE WHEN $4 THEN $5 ELSE time_limit_min END,
+                         research = $6,
+                         research_reason = CASE WHEN $6 IS DISTINCT FROM research THEN NULL ELSE research_reason END,
+                         rounds = CASE WHEN $7 THEN least(rounds + 1, 1000) ELSE rounds END
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(change.budget_micros.is_some())
+    .bind(change.budget_micros.flatten())
+    .bind(change.time_limit_min.is_some())
+    .bind(change.time_limit_min.flatten())
+    .bind(&research)
+    .bind(change.more)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let now = get(&mut tx, id).await?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::RunLimits,
+        limits_payload(&now, "person"),
+    )
+    .await?;
+    if run.at_a_limit() {
+        let lifted = match run.stop_reason.as_deref() {
+            Some("request_budget") => change.budget_micros.is_some(),
+            Some("time_limit") => {
+                change.time_limit_min.is_some() || change.more || change.research == Some(true)
+            }
+            _ => change.more || change.research == Some(true),
+        };
+        if lifted {
+            go_on(&mut tx, scope, id).await?;
+        }
+    }
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// What a `run.limits` event says. `by`: who changed them.
+pub fn limits_payload(run: &Run, by: &str) -> serde_json::Value {
+    json!({ "by": by, "budget_micros": run.budget_micros, "time_limit_min": run.time_limit_min,
+            "research": run.research, "research_reason": run.research_reason, "rounds": run.rounds })
+}
+
+/// The person asks for what the request found so far: it stops working and writes its conclusion.
+pub async fn conclude(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
+    let run = get(&mut tx, id).await?;
+    if run.parent_run_id.is_some() {
+        return Err(Error::not_found());
+    }
+    match status {
+        RunStatus::Queued | RunStatus::Running | RunStatus::Paused => {}
+        RunStatus::WaitingUser => {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "This request waits for your answer: answer it, or stop the request.",
+            ));
+        }
+        _ => {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "This request has already finished.",
+            ));
+        }
+    }
+    sqlx::query("UPDATE runs SET conclude = true WHERE id = $1")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    if status == RunStatus::Paused {
+        go_on(&mut tx, scope, id).await?;
+    } else {
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            id,
+            None,
+            EventType::RunStatus,
+            json!({ "status": status.as_str(), "conclude": true }),
+        )
+        .await?;
+    }
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// What starts an instruction the person sent while the run worked, in its transcript.
+pub const STEER_PREFIX: &str = "[New instruction from the user while you were working]";
 
 /// Adds an instruction from the user to a run in progress ("replan"). The agent reads it before
 /// its next model call; the message is also kept in the conversation.
@@ -705,7 +970,7 @@ pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Messag
         id,
         &bragnan_providers::ChatMessage::text(
             bragnan_providers::Role::User,
-            format!("[New instruction from the user while you were working] {text}"),
+            format!("{STEER_PREFIX} {text}"),
         ),
     )
     .await?;
@@ -828,20 +1093,22 @@ pub async fn start_reading(
     Ok(run)
 }
 
-/// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper.
-pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Error> {
+/// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper, for
+/// the step `step` of its parent.
+pub async fn create_child(db: &Db, scope: Scope, parent: &Run, step: Uuid) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let id = new_id();
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
-                           parent_run_id, depth, started_at,
+                           parent_run_id, depth, started_at, parent_step_id,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id)
          SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now(),
-                chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id
+                $3, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id
          FROM runs WHERE id = $2 RETURNING {RUN_COLUMNS}"
     )))
     .bind(id)
     .bind(parent.id)
+    .bind(step)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -858,23 +1125,161 @@ pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Er
     Ok(run)
 }
 
-/// Worker: what the user asked since the run started (checked between steps).
+/// Worker: the helper started for `step`, when there is one: a delegation interrupted by a pause
+/// or a restart goes on with it. One still at work is running again.
+pub async fn child_of_step(db: &Db, scope: Scope, step: Uuid) -> Result<Option<Run>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let found = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
+        "SELECT {RUN_COLUMNS} FROM runs WHERE parent_step_id = $1 ORDER BY created_at DESC LIMIT 1"
+    )))
+    .bind(step)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let Some(child) = found else {
+        return Ok(None);
+    };
+    if !child.status().is_terminal() && child.status() != RunStatus::Running {
+        set_status(&mut tx, scope, child.id, RunStatus::Running, json!({})).await?;
+    }
+    let child = get(&mut tx, child.id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Some(child))
+}
+
+/// Worker: what the person asked since the run started and what it may use, read between steps
+/// from the request (helpers obey the request they work for).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Controls {
     pub cancel: bool,
     pub pause: bool,
+    /// The person asked for what it has: it writes its conclusion.
+    pub conclude: bool,
+    pub research: bool,
+    /// How many times the person gave it the limits of the instance again.
+    pub rounds: u32,
+    /// The time the person gave it, in minutes.
+    pub minutes: Option<u32>,
+    /// Time spent working, in milliseconds, as last saved.
+    pub worked_ms: i64,
 }
+
+impl Controls {
+    /// What the request may use: the limits of the instance (those of a deep research when it is
+    /// one), once more for each time the person gave them again; the time the person gave it
+    /// replaces the instance's.
+    pub fn limits(&self, of: &RequestLimits) -> RunLimits {
+        let base = of.of(self.research);
+        let times = self.rounds.saturating_add(1);
+        RunLimits {
+            turns: base.turns.saturating_mul(times),
+            actions: base.actions.saturating_mul(times),
+            tokens: base.tokens.saturating_mul(u64::from(times)),
+            helpers: base.helpers.saturating_mul(times),
+            helpers_at_once: base.helpers_at_once,
+            minutes: self.minutes.or(base.minutes.map(|m| m.saturating_mul(times))),
+        }
+    }
+}
+
+type ControlRow = (bool, bool, bool, Option<String>, i16, Option<i32>, i64);
 
 pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error> {
     let mut tx = db.scoped(scope).await?;
-    let (cancel, pause): (bool, bool) =
-        sqlx::query_as("SELECT cancel_requested, pause_requested FROM runs WHERE id = $1")
-            .bind(id)
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(db_err)?;
+    let (cancel, pause, conclude, research, rounds, minutes, worked_ms): ControlRow = sqlx::query_as(
+        "SELECT cancel_requested, pause_requested, conclude, research, rounds, time_limit_min, worked_ms
+         FROM runs WHERE id = $1",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
-    Ok(Controls { cancel, pause })
+    Ok(Controls {
+        cancel,
+        pause,
+        conclude,
+        research: matches!(research.as_deref(), Some("person" | "agent")),
+        rounds: u32::try_from(rounds).unwrap_or(0),
+        minutes: minutes.and_then(|m| u32::try_from(m).ok()),
+        worked_ms,
+    })
+}
+
+/// Worker: whether someone is there to raise a limit the request reaches: one the person asked in
+/// the app. Automations, other apps and chats end with what they have instead.
+pub async fn waits_for_person(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let waits: bool = sqlx::query_scalar(
+        "SELECT r.trigger = 'user' AND r.parent_run_id IS NULL AND r.input_message_id IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM chat_runs c WHERE c.run_id = r.id)
+         FROM runs r WHERE r.id = $1",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err).map(|()| waits)
+}
+
+/// Worker: the time the request worked, in milliseconds (never less than what was saved).
+pub async fn set_worked(db: &Db, scope: Scope, id: Uuid, worked_ms: i64) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE runs SET worked_ms = greatest(worked_ms, $2) WHERE id = $1")
+        .bind(id)
+        .bind(worked_ms.max(0))
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Worker: the request reached a limit and waits for the person, with all it did: paused, its
+/// reason said, its helpers paused with it. The person is told.
+pub async fn park_at_limit(db: &Db, scope: Scope, id: Uuid, reason: &str) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE runs SET stop_reason = $2 WHERE id = $1")
+        .bind(id)
+        .bind(reason)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    pause_helpers(&mut tx, scope, id).await?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::RunChoices,
+        json!({ "reason": reason, "choices": [], "limit": true }),
+    )
+    .await?;
+    set_status(&mut tx, scope, id, RunStatus::Paused, json!({ "limit": reason })).await?;
+    let (locale, question): (String, Option<String>) = sqlx::query_as(
+        "SELECT u.locale, m.content FROM runs r JOIN users u ON u.id = r.user_id
+         LEFT JOIN messages m ON m.id = r.input_message_id WHERE r.id = $1",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let t = bragnan_notify::text::texts(&locale);
+    let asked: String = question.unwrap_or_default().chars().take(120).collect();
+    bragnan_notify::notify(
+        &mut tx,
+        bragnan_notify::New {
+            user_id: scope.user_id,
+            kind: "run.limit",
+            title: t.limit_title.into(),
+            body: Some(bragnan_notify::text::fill(t.limit_body, &[("request", &asked)])),
+            subject: json!({ "kind": "run", "id": id }),
+            priority: bragnan_notify::Priority::High,
+            group_key: Some("run.limit".into()),
+            dedup_key: Some(format!("run.limit:{id}:{}", new_id())),
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
 }
 
 /// Worker: parks the run (paused, or waiting for the user's approval). The job ends; resuming or
@@ -887,8 +1292,26 @@ pub async fn park(
     extra: serde_json::Value,
 ) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
+    if status == RunStatus::Paused {
+        pause_helpers(&mut tx, scope, id).await?;
+    }
     set_status(&mut tx, scope, id, status, extra).await?;
     tx.commit().await.map_err(db_err)
+}
+
+/// The helpers at work of a request that pauses pause with it.
+async fn pause_helpers(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let helpers: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM runs WHERE parent_run_id = $1 AND status IN ('queued', 'running') ORDER BY created_at",
+    )
+    .bind(id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for helper in helpers {
+        set_status(tx, scope, helper, RunStatus::Paused, json!({})).await?;
+    }
+    Ok(())
 }
 
 /// Worker: records why the loop stopped early.
@@ -929,6 +1352,7 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        stop_helpers(&mut tx, scope, id).await?;
         events::append(
             &mut tx,
             scope.tenant_id,
@@ -1039,11 +1463,51 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         }
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
         crate::learning::settle(&mut tx, id, status).await?;
+        stop_helpers(&mut tx, scope, id).await?;
     }
     // Credential handles never outlive their run.
     bragnan_vault::broker::revoke_run(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(())
+}
+
+/// The helpers of a request that ended and still had work: they end with it.
+async fn stop_helpers(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let helpers: Vec<Uuid> = sqlx::query_scalar(
+        "UPDATE runs SET status = 'cancelled', finished_at = now()
+         WHERE parent_run_id = $1 AND status NOT IN ('succeeded', 'failed', 'cancelled') RETURNING id",
+    )
+    .bind(id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for helper in helpers {
+        events::append(
+            tx,
+            scope.tenant_id,
+            helper,
+            None,
+            EventType::RunStatus,
+            json!({ "status": "cancelled" }),
+        )
+        .await?;
+        bragnan_vault::broker::revoke_run(tx, helper).await?;
+    }
+    Ok(())
+}
+
+/// Worker: the last answer a run wrote.
+pub async fn last_answer(db: &Db, scope: Scope, id: Uuid) -> Result<Option<String>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let answer = sqlx::query_scalar(
+        "SELECT content FROM messages WHERE run_id = $1 AND role = 'agent' ORDER BY created_at DESC LIMIT 1",
+    )
+    .bind(id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(answer)
 }
 
 /// Worker: stores the agent's reply and emits `message.created`.

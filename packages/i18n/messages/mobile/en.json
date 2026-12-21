@@ -58,7 +58,11 @@
     "transcribing": "Turning your voice into text…",
     "dictate": "Use your keyboard’s microphone to dictate.",
     "micDenied": "Allow the microphone to talk to your assistant.",
-    "codeOmitted": "(code shown on screen)"
+    "codeOmitted": "(code shown on screen)",
+    "atLimit": "Paused at a limit, with everything it found so far.",
+    "atLimitOwn": "Paused at the budget or the time it was given, with everything it found so far. Raise them in Bragnan on the web, or ask for what it has.",
+    "more": "Give it more",
+    "conclude": "Give me what you have"
   },
   "cards": {
     "title": "Requests",

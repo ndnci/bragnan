@@ -43,6 +43,112 @@ impl FromStr for Mode {
 /// How much the assistant does without asking on a new instance, from the most careful (ADR-0097).
 pub const INSTALL_MODES: [&str; 3] = ["careful", "free_for_admins", "free"];
 
+/// What one request may use before it stops or waits for the person (ADR-0098).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RunLimits {
+    /// Calls to the model that decide what to do next.
+    pub turns: u32,
+    pub actions: u32,
+    /// Read and written, its helpers included.
+    pub tokens: u64,
+    /// Sub-tasks given to helpers, and how many work at the same time.
+    pub helpers: u32,
+    pub helpers_at_once: u32,
+    /// Minutes of work, when that is limited.
+    pub minutes: Option<u32>,
+}
+
+/// The limits of the instance: for an ordinary request and for a deep research.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RequestLimits {
+    pub ordinary: RunLimits,
+    pub research: RunLimits,
+    /// Whether the assistant may turn deep research on by itself.
+    pub research_by_agent: bool,
+}
+
+impl Default for RequestLimits {
+    fn default() -> Self {
+        Self::DEFAULT
+    }
+}
+
+impl RequestLimits {
+    pub const DEFAULT: Self = Self {
+        ordinary: RunLimits {
+            turns: 12,
+            actions: 40,
+            tokens: 400_000,
+            helpers: 3,
+            helpers_at_once: 3,
+            minutes: None,
+        },
+        research: RunLimits {
+            turns: 60,
+            actions: 300,
+            tokens: 4_000_000,
+            helpers: 20,
+            helpers_at_once: 4,
+            minutes: Some(120),
+        },
+        research_by_agent: true,
+    };
+
+    /// The limits of a request: those of a deep research when `research`.
+    pub fn of(&self, research: bool) -> RunLimits {
+        if research { self.research } else { self.ordinary }
+    }
+
+    fn from_env(get: &impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
+        let d = Self::default();
+        let number = |key: &'static str, default: u32, min: u32, max: u32| {
+            let n: u32 = parse_or(get, key, default)?;
+            if (min..=max).contains(&n) {
+                return Ok(n);
+            }
+            Err(ConfigError::Invalid {
+                key,
+                reason: format!("must be between {min} and {max}"),
+            })
+        };
+        let thousands = |n: u32| u64::from(n) * 1000;
+        let helpers = number("BRAGNAN_REQUEST_HELPERS", d.ordinary.helpers, 0, 50)?;
+        Ok(Self {
+            ordinary: RunLimits {
+                turns: number("BRAGNAN_REQUEST_TURNS", d.ordinary.turns, 4, 200)?,
+                actions: number("BRAGNAN_REQUEST_ACTIONS", d.ordinary.actions, 5, 2000)?,
+                tokens: thousands(number("BRAGNAN_REQUEST_KTOKENS", 400, 50, 100_000)?),
+                helpers,
+                helpers_at_once: helpers.clamp(1, 3),
+                minutes: None,
+            },
+            research: RunLimits {
+                turns: number("BRAGNAN_RESEARCH_TURNS", d.research.turns, 4, 1000)?,
+                actions: number("BRAGNAN_RESEARCH_ACTIONS", d.research.actions, 5, 10_000)?,
+                tokens: thousands(number("BRAGNAN_RESEARCH_KTOKENS", 4000, 50, 1_000_000)?),
+                helpers: number("BRAGNAN_RESEARCH_HELPERS", d.research.helpers, 0, 200)?,
+                helpers_at_once: number(
+                    "BRAGNAN_RESEARCH_HELPERS_AT_ONCE",
+                    d.research.helpers_at_once,
+                    1,
+                    16,
+                )?,
+                minutes: Some(number("BRAGNAN_RESEARCH_MINUTES", 120, 5, 10_080)?),
+            },
+            research_by_agent: match get("BRAGNAN_RESEARCH_BY_AGENT").as_deref().map(str::trim) {
+                None | Some("" | "on") => true,
+                Some("off") => false,
+                Some(_) => {
+                    return Err(ConfigError::Invalid {
+                        key: "BRAGNAN_RESEARCH_BY_AGENT",
+                        reason: "must be on or off".into(),
+                    });
+                }
+            },
+        })
+    }
+}
+
 /// What the assistant does with what it learns from a request (`BRAGNAN_LEARNING`, ADR-0095), from the
 /// most careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
@@ -137,6 +243,8 @@ pub struct Config {
     pub install_mode: &'static str,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `off`, `propose` or `apply`).
     pub learning: Learning,
+    /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
+    pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
     /// checks are off. Nothing is ever installed automatically.
     pub updates: Option<UpdateConfig>,
@@ -944,6 +1052,7 @@ impl Config {
             model_failover,
             install_mode,
             learning,
+            requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,
             api_rate_limit,

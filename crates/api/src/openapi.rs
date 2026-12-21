@@ -317,6 +317,8 @@ use crate::{error, routes};
         routes::runs::cancel,
         routes::runs::pause,
         routes::runs::resume,
+        routes::runs::conclude,
+        routes::runs::set_limits,
         routes::runs::steer,
         routes::memory::status,
         routes::memory::set_private,

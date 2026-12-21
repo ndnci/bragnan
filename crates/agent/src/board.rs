@@ -33,7 +33,7 @@ const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')"
 pub enum CardState {
     Queued,
     Running,
-    /// It needs the person: an action to approve, the browser to take over.
+    /// It needs the person: an action to approve, the browser to take over, more at a limit.
     Waiting,
     Paused,
     /// It failed or stopped before its end: the person decides what comes next.
@@ -64,6 +64,8 @@ impl CardState {
             "queued" => CardState::Queued,
             "running" => CardState::Running,
             "waiting_user" => CardState::Waiting,
+            // Paused at a limit, it waits for the person to give it more (ADR-0098).
+            "paused" if stopped_early => CardState::Waiting,
             "paused" => CardState::Paused,
             "cancelled" => CardState::Stopped,
             "failed" => CardState::Blocked,
@@ -311,7 +313,8 @@ mod tests {
         assert_eq!(at("queued", false, false), "queued");
         assert_eq!(at("running", false, false), "running");
         assert_eq!(at("waiting_user", false, false), "waiting");
-        assert_eq!(at("paused", true, false), "paused");
+        assert_eq!(at("paused", false, false), "paused");
+        assert_eq!(at("paused", true, false), "waiting");
         assert_eq!(at("succeeded", false, false), "unread");
         assert_eq!(at("succeeded", false, true), "done");
         // Stopped before its end or failed: read or not, something is left to decide.

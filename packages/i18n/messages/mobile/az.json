@@ -58,7 +58,11 @@
     "transcribing": "Səsiniz mətnə çevrilir…",
     "dictate": "Diktə etmək üçün klaviaturanızın mikrofonundan istifadə edin.",
     "micDenied": "Köməkçinizlə danışmaq üçün mikrofonuna icazə verin.",
-    "codeOmitted": "(ekranda göstərilən kod)"
+    "codeOmitted": "(ekranda göstərilən kod)",
+    "atLimit": "Məhdudiyyətə çatdı, indiyə qədər tapdığı hər şeylə dayandırıldı.",
+    "atLimitOwn": "Büdcəyə və ya verilən vaxta çatdı, indiyə qədər tapdığı hər şeylə dayandırıldı. Onları vebdə Bragnan'da artırın və ya onun nəyə sahib olduğunu soruşun.",
+    "more": "Ona daha çox verin",
+    "conclude": "Nəyiniz varsa verin"
   },
   "cards": {
     "title": "Sorğular",

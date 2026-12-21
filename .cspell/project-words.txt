@@ -643,3 +643,4 @@ proname
 pronamespace
 prosrc
 schemaname
+ktokens

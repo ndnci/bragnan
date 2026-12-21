@@ -254,11 +254,15 @@ export default function Chat() {
               {turn.view.approvals.map((a) => (
                 <ApprovalCard key={a.id} a={a} />
               ))}
-              {!isTerminal(turn.view.phase) && (
-                <View style={styles.status}>
-                  <Note>{turn.view.phase === "waiting_user" ? t("waiting") : t("working")}</Note>
-                  <Button kind="plain" label={t("stop")} onPress={() => void stop(turn.runId)} />
-                </View>
+              {turn.view.phase === "paused" && turn.view.limit ? (
+                <AtLimit runId={turn.runId} limit={turn.view.limit} />
+              ) : (
+                !isTerminal(turn.view.phase) && (
+                  <View style={styles.status}>
+                    <Note>{turn.view.phase === "waiting_user" ? t("waiting") : t("working")}</Note>
+                    <Button kind="plain" label={t("stop")} onPress={() => void stop(turn.runId)} />
+                  </View>
+                )
               )}
               {turn.view.phase === "failed" && (
                 <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
@@ -349,3 +353,56 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
 });
+
+/**
+ * A request that waits at a limit with what it found (ADR-0098): more of the instance's limits,
+ * or its conclusion now. A budget or a time of its own is changed in the web app.
+ */
+function AtLimit({ runId, limit }: { runId: string; limit: string }) {
+  const t = useTranslations("chat");
+  const tc = useTranslations("common");
+  const api = useApi();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const own = limit === "request_budget" || limit === "time_limit";
+  const act = (call: () => Promise<unknown>) => {
+    setBusy(true);
+    setFailed(false);
+    void call()
+      .catch(() => setFailed(true))
+      .finally(() => setBusy(false));
+  };
+  return (
+    <View style={{ gap: 8 }}>
+      <Note>{t(own ? "atLimitOwn" : "atLimit")}</Note>
+      <View style={styles.status}>
+        {!own && (
+          <Button
+            kind="plain"
+            label={t("more")}
+            disabled={busy}
+            onPress={() =>
+              act(() =>
+                unwrap(
+                  api.PATCH("/api/v1/runs/{id}/limits", {
+                    params: { path: { id: runId } },
+                    body: { more: true },
+                  }),
+                ),
+              )
+            }
+          />
+        )}
+        <Button
+          kind="plain"
+          label={t("conclude")}
+          disabled={busy}
+          onPress={() =>
+            act(() => unwrap(api.POST("/api/v1/runs/{id}/conclude", { params: { path: { id: runId } } })))
+          }
+        />
+      </View>
+      {failed && <Note tone="danger">{tc("error")}</Note>}
+    </View>
+  );
+}

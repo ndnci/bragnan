@@ -48,6 +48,8 @@
   "skill_retire_title": "A skill no longer used: {skill}",
   "approval_title": "Your approval is needed",
   "approval_body": "{action}: Bragnan waits for your answer.",
+  "limit_title": "A request reached its limit",
+  "limit_body": "“{request}” is paused with everything it found. Give it more, or ask for what it has so far.",
   "script_title": "{name}: a program waits for your approval",
   "script_body": "Read it in Automations, with the sites it may reach, then approve it or not.",
   "views": {

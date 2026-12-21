@@ -15,6 +15,7 @@ export const CAPABILITIES = [
   "ask",
   "write",
   "automations",
+  "deep_research",
   "code",
   "code_online",
   "workshop",

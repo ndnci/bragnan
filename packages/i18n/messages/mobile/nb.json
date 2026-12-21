@@ -58,7 +58,11 @@
     "transcribing": "Gjør stemmen din om til tekst…",
     "dictate": "Bruk tastaturets mikrofon for å diktere.",
     "micDenied": "Tillat mikrofonen for å snakke med assistenten din.",
-    "codeOmitted": "(kode vist på skjermen)"
+    "codeOmitted": "(kode vist på skjermen)",
+    "atLimit": "Pausert ved en grense, med alt den har funnet så langt.",
+    "atLimitOwn": "Pausert ved budsjettet eller tiden den fikk, med alt den har funnet så langt. Øk dem i Bragnan på nettet, eller spør om hva den har.",
+    "more": "Gi den mer",
+    "conclude": "Gi meg det du har"
   },
   "cards": {
     "title": "Forespørsler",

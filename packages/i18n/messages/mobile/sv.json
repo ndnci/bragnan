@@ -58,7 +58,11 @@
     "transcribing": "Omvandlar din röst till text…",
     "dictate": "Använd ditt tangentbords mikrofon för att diktera.",
     "micDenied": "Tillåt mikrofonen för att prata med din assistent.",
-    "codeOmitted": "(kod visas på skärmen)"
+    "codeOmitted": "(kod visas på skärmen)",
+    "atLimit": "Pausad vid en gräns, med allt den har hittat hittills.",
+    "atLimitOwn": "Pausad vid budgeten eller den tid den fick, med allt den har hittat hittills. Höj dem i Bragnan på webben, eller be om vad den har.",
+    "more": "Ge den mer",
+    "conclude": "Ge mig vad du har"
   },
   "cards": {
     "title": "Ärenden",

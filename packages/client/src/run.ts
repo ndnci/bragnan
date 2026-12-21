@@ -28,9 +28,21 @@ export interface RunView {
   steps: RunStep[];
   approvals: Approval[];
   error: string | null;
+  /**
+   * The limit it waits at with what it found, while paused there (ADR-0098): `request_budget` and
+   * `time_limit` may be the person's own, the others are the instance's.
+   */
+  limit: string | null;
 }
 
-export const emptyRun: RunView = { phase: "queued", text: "", steps: [], approvals: [], error: null };
+export const emptyRun: RunView = {
+  phase: "queued",
+  text: "",
+  steps: [],
+  approvals: [],
+  error: null,
+  limit: null,
+};
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
@@ -106,11 +118,14 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         approvals: v.approvals.map((a) => (a.id === id ? { ...a, status: str(p.status) ?? a.status } : a)),
       };
     }
+    case "run.choices":
+      return p.limit === true ? { ...v, limit: str(p.reason) ?? null } : v;
     case "run.status": {
       const phase = str(p.status) as RunPhase | undefined;
       if (!phase) return v;
       const error = (p.error ?? null) as { message?: string } | null;
-      return { ...v, phase, error: error?.message ?? v.error };
+      // Going on again, or over: it no longer waits at a limit.
+      return { ...v, phase, error: error?.message ?? v.error, limit: phase === "paused" ? v.limit : null };
     }
     default:
       return v;

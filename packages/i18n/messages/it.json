@@ -186,13 +186,18 @@
       "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
       "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
     },
-    "more": "Nuovo argomento, modello…",
+    "more": "Nuovo argomento, modello, ricerca approfondita, budget…",
     "model": "Scegli un modello",
     "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
     "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
     "modelLoading": "Caricamento dei modelli che puoi scegliere…",
     "connect": "Collega un modello",
-    "roleOff": "Il tuo ruolo non ti consente di chiedere lavoro a Bragnan. Chiedi a qualcuno che gestisce le persone su questa istanza."
+    "roleOff": "Il tuo ruolo non ti consente di chiedere lavoro a Bragnan. Chiedi a qualcuno che gestisce le persone su questa istanza.",
+    "research": "Ricerca approfondita",
+    "researchHint": "Molto più spazio: più passaggi, più fonti, assistenti affiancati.",
+    "researchOff": "Il tuo ruolo non include la ricerca approfondita.",
+    "budget": "Budget di questa richiesta…",
+    "budgetTitle": "Budget di questa richiesta"
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -1566,7 +1571,8 @@
       "answering": "Sto scrivendo la risposta.",
       "done": "{count, plural, one {Fatto in un’azione.} other {Fatto in # azioni.}}",
       "more": "{count, plural, one {Dopo questa c’è un’altra domanda.} other {Dopo questa ci sono altre # domande.}}",
-      "all": "Vedi tutto"
+      "all": "Vedi tutto",
+      "concluding": "Sto scrivendo ciò che ho trovato."
     },
     "details": {
       "title": "Questa richiesta"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Mi sono fermato al limite di azioni di una richiesta.",
       "budget_exceeded": "Mi sono fermato al limite di token di una richiesta.",
       "loop_detected": "Giravo a vuoto, quindi mi sono fermato.",
-      "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato."
+      "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato.",
+      "time_limit": "Mi sono fermato al momento in cui è stata data questa richiesta.",
+      "request_budget": "Mi sono fermato al budget con cui è stata data questa richiesta."
     },
     "goOn": "Continua",
-    "goOnLabel": "Modi per continuare"
+    "goOnLabel": "Modi per continuare",
+    "atLimit": {
+      "paused": "Mi sono messo in pausa a un limite, con tutto ciò che ho trovato finora.",
+      "label": "È stato raggiunto un limite",
+      "why": {
+        "max_steps": "Mi sono messo in pausa al limite dei passaggi di una richiesta, con tutto ciò che ho trovato finora.",
+        "max_tool_calls": "Mi sono messo in pausa al limite delle azioni di una richiesta, con tutto ciò che ho trovato finora.",
+        "budget_exceeded": "Mi sono messo in pausa al limite dei token di una richiesta, con tutto ciò che ho trovato finora.",
+        "time_limit": "Mi sono messo in pausa al tempo in cui questa richiesta può funzionare, con tutto ciò che ho trovato finora.",
+        "request_budget": "Mi sono messo in pausa al budget di questa richiesta, con tutto ciò che ho trovato finora."
+      },
+      "more": "Dagli di più",
+      "change": "Modifica il budget o il tempo",
+      "conclude": "Dammi ciò che hai",
+      "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
+    },
+    "reports": {
+      "title": "Cosa ha condiviso lungo il percorso"
+    },
+    "limits": {
+      "title": "Limiti di questa richiesta",
+      "spent": "Speso {spent}",
+      "spentOf": "Speso {spent} di {budget}",
+      "spentUnknown": "Cosa ha speso non è ancora noto.",
+      "worked": "Lavorato {worked}",
+      "workedOf": "Lavorato {worked} di {limit}",
+      "research": {
+        "person": "Ricerca approfondita, che hai richiesto",
+        "agent": "Ricerca approfondita, attivata da Bragnan: {reason}",
+        "never": "Ricerca approfondita disattivata da te: Bragnan non la riattiva",
+        "none": "Una richiesta ordinaria"
+      },
+      "rounds": "{count, plural, one {Dato più una volta} other {Dato più # volte}}",
+      "change": "Modifica il budget o il tempo",
+      "researchOn": "Attiva la ricerca approfondita",
+      "researchOff": "Disattiva la ricerca approfondita",
+      "over": "Questa richiesta è terminata.",
+      "researchNotAllowed": "Il tuo ruolo non include la ricerca approfondita."
+    }
   },
   "cards": {
     "title": "Richieste",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Installa software nell'officina",
       "workshop_manage": "Gestisci l'officina",
       "workshop_run": "Lavora nell'officina",
-      "workshop_run_online": "Lavora nell'officina con accesso a Internet"
+      "workshop_run_online": "Lavora nell'officina con accesso a Internet",
+      "research_mode": "Ricerca approfondita",
+      "share_progress": "Condividi progressi"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Installa software nella tua officina, dove rimane.",
       "workshop_manage": "Mostra cosa è installato nella tua officina, disinstalla, la salva o la ripristina.",
       "workshop_run": "Esegue comandi nella tua officina, con il software installato, offline.",
-      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet."
+      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet.",
+      "research_mode": "Attiva o disattiva la ricerca approfondita per la richiesta, con la sua motivazione.",
+      "share_progress": "Ti dice come sta procedendo una richiesta lunga, mentre lavora."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a 30 giorni. Approvi ogni indirizzo prima che esista.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "Installa strumenti e librerie da PyPI (Python), npm (Node.js) o conda-forge (programmi come ffmpeg o pandoc) nella tua officina, dove rimangono per la prossima volta. Ti chiede prima, con i nomi esatti: chiunque può pubblicare un pacchetto in questi posti. Niente viene installato sul server stesso, niente viene eseguito come amministratore, e l'installazione raggiunge solo quei posti. L'officina viene salvata prima, così puoi tornare indietro.",
       "workshop_manage": "Mostra cosa è installato nella tua officina e lo spazio che occupa, disinstalla software e salva l'officina (gli ultimi tre vengono conservati) senza chiedere. Ripristinarla come era ti chiede prima: ciò che è stato fatto da allora viene perso. Svuotarla ti chiede ogni volta: tutto ciò che contiene viene cancellato definitivamente, incluse le sue copie salvate.",
       "workshop_run": "Esegue comandi nella tua officina: uno spazio che rimane da una richiesta all'altra, con il software installato. Non ha Internet, nessun accesso ai tuoi file tranne quelli copiati, e nessuno al server o al tuo vault. Niente continua a funzionare una volta che un comando termina. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
-      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet, ma solo i siti che l'amministratore consente: per scaricare un progetto o un file, per esempio. Ti chiede prima, poiché ciò che è nell'officina potrebbe poi uscire."
+      "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet, ma solo i siti che l'amministratore consente: per scaricare un progetto o un file, per esempio. Ti chiede prima, poiché ciò che è nell'officina potrebbe poi uscire.",
+      "research_mode": "Dà alla richiesta in corso i limiti della ricerca approfondita, quando risulta più grande di quanto sembrava, e spiega perché: la motivazione è nei dettagli della richiesta. Solo per una richiesta che hai avviato, se il tuo ruolo include la ricerca approfondita e l'istanza consente a Bragnan di avviarla. Una volta disattivata, Bragnan non può riattivarla. Non agisce su nient'altro.",
+      "share_progress": "Durante la ricerca approfondita, ti invia una breve nota di ciò che ha trovato finora: nell'app e nell'app di chat da cui proviene la richiesta. Al massimo una al minuto. Non agisce su nient'altro."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Spento: non viene appreso nulla",
         "value_propose": "Proposta: ogni persona approva ciò che viene appreso",
         "value_apply": "Applica subito: solo ciò che proviene da contenuti esterni e le modifiche a una skill scritta dalla persona vengono proposte."
+      },
+      "request_limits": {
+        "name": "Quanto può andare una richiesta",
+        "about": "Il massimo che una richiesta ordinaria può fare: turni del modello, azioni, token e aiutanti. Una richiesta che qualcuno attende nell'app si mette in pausa a un limite con ciò che ha trovato, e possono darle di più; una da un'automazione o da un'app di chat termina con un riepilogo.",
+        "turns": "Turni del modello",
+        "turnsHint": "Ogni turno è una risposta del modello, con le azioni che richiede.",
+        "actions": "Azioni",
+        "ktokens": "Migliaia di token",
+        "ktokensHint": "Letto e scritto dal modello, per tutta la richiesta.",
+        "helpers": "Aiutanti",
+        "helpersHint": "Altri assistenti a cui può delegare parte del lavoro. 0: nessuno."
+      },
+      "research": {
+        "name": "Ricerca approfondita",
+        "about": "I limiti di una richiesta in ricerca approfondita. Una persona la attiva nel menu + del compositore, o Bragnan stesso quando una richiesta si rivela più grande del previsto; i ruoli decidono chi può farlo.",
+        "by_agent": "Avviata da Bragnan",
+        "by_agent_on": "Attivo: Bragnan può attivarla autonomamente e spiega il motivo",
+        "by_agent_off": "Disattivo: solo le persone possono attivarla",
+        "turns": "Turni del modello",
+        "actions": "Azioni",
+        "ktokens": "Migliaia di token",
+        "minutes": "Minuti di lavoro",
+        "minutesHint": "Conta solo il tempo in cui lavora, non quello in cui aspetta qualcuno.",
+        "helpers": "Aiutanti",
+        "at_once": "Aiutanti contemporaneamente",
+        "at_onceHint": "Quanti aiutanti lavorano fianco a fianco. Più sono, più è veloce, ma si utilizzano più risorse del server e dei limiti del fornitore."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Automazioni",
         "help": "Creare automazioni e far funzionare il lavoro da solo."
       },
+      "deep_research": {
+        "name": "Ricerca approfondita",
+        "help": "Richiedi una ricerca approfondita e lascia che Bragnan la attivi quando una richiesta lo richiede: lavoro molto più lungo, più fonti, aiutanti fianco a fianco."
+      },
       "code": {
         "name": "Eseguire codice",
         "help": "Lasciare che Bragnan scriva programmi e li esegua nella sandbox, isolata da internet."
@@ -8269,6 +8352,29 @@
         "help": "Una volta che una richiesta ha letto una pagina web, un'email o un file da qualcun altro, inviare, pubblicare e installare richiedono prima il permesso: tali contenuti possono cercare di influenzare Bragnan.",
         "risk": "Senza questo, una pagina o un'email che influenza Bragnan può fargli inviare ciò che sa, e nessuno viene informato prima."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Budget di questa richiesta",
+    "help": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Si ferma al raggiungimento di uno dei limiti con ciò che ha trovato e puoi fornirle altro. Non supera mai i limiti del tuo ruolo e dell'istanza.",
+    "amount": "Massimo che può spendere",
+    "amountIn": "Massimo che può spendere ({currency})",
+    "amountHelp": "Calcolato insieme ai suoi aiutanti. Lascia vuoto per nessun budget proprio.",
+    "noBudget": "Nessun budget proprio",
+    "invalidAmount": "Inserisci un importo maggiore di zero, ad esempio 2.50.",
+    "time": "Per quanto tempo può lavorare",
+    "timeHelp": "Conta solo il tempo in cui lavora, non quello in cui aspetta te.",
+    "noTime": "Finché l'istanza lo consente",
+    "save": "Salva",
+    "chip": {
+      "research": "Ricerca approfondita",
+      "researchAbout": "Questa richiesta inizia in modalità ricerca approfondita: può lavorare molto più a lungo, con aiutanti fianco a fianco.",
+      "researchRemove": "Senza ricerca approfondita",
+      "amount": "Fino a {amount}",
+      "time": "Per {time}",
+      "both": "Fino a {amount}, per {time}",
+      "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
+      "budgetRemove": "Senza un budget proprio"
     }
   }
 }

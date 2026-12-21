@@ -48,6 +48,8 @@
   "skill_retire_title": "Un skill qui n’est plus utilisé : {skill}",
   "approval_title": "Votre accord est nécessaire",
   "approval_body": "{action} : Bragnan attend votre réponse.",
+  "limit_title": "Une demande a atteint sa limite",
+  "limit_body": "« {request} » est en pause avec tout ce qu’elle a trouvé. Donnez-lui plus, ou demandez ce qu’elle a trouvé jusqu’ici.",
   "script_title": "{name} : un programme attend votre accord",
   "script_body": "Lisez-le dans Automatisations, avec les sites qu'il peut joindre, puis approuvez-le ou non.",
   "views": {

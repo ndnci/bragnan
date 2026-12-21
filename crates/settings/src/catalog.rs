@@ -373,6 +373,35 @@ pub const UNITS: &[Unit] = &[
         )
         .or("propose")],
     ),
+    // What one request may use before it waits for the person (ADR-0098).
+    alone(
+        "request_limits",
+        Group::Models,
+        &[
+            field("turns", "BRAGNAN_REQUEST_TURNS", number(4, 200)).or("12"),
+            field("actions", "BRAGNAN_REQUEST_ACTIONS", number(5, 2000)).or("40"),
+            field("ktokens", "BRAGNAN_REQUEST_KTOKENS", number(50, 100_000)).or("400"),
+            field("helpers", "BRAGNAN_REQUEST_HELPERS", number(0, 50)).or("3"),
+        ],
+    ),
+    alone(
+        "research",
+        Group::Models,
+        &[
+            field(
+                "by_agent",
+                "BRAGNAN_RESEARCH_BY_AGENT",
+                Kind::Choice(&["on", "off"]),
+            )
+            .or("on"),
+            field("turns", "BRAGNAN_RESEARCH_TURNS", number(4, 1000)).or("60"),
+            field("actions", "BRAGNAN_RESEARCH_ACTIONS", number(5, 10_000)).or("300"),
+            field("ktokens", "BRAGNAN_RESEARCH_KTOKENS", number(50, 1_000_000)).or("4000"),
+            field("minutes", "BRAGNAN_RESEARCH_MINUTES", number(5, 10_080)).or("120"),
+            field("helpers", "BRAGNAN_RESEARCH_HELPERS", number(0, 200)).or("20"),
+            field("at_once", "BRAGNAN_RESEARCH_HELPERS_AT_ONCE", number(1, 16)).or("4"),
+        ],
+    ),
     alone(
         "private_mail",
         Group::Network,

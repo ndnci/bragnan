@@ -31,6 +31,7 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
+import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -167,6 +168,8 @@ export function Presence({ opening }: { opening?: string }) {
     text: string,
     files: OutgoingFile[],
     newTopic: boolean,
+    /** Deep research, a budget and a time of its own (ADR-0098). */
+    options: RequestOptions = NO_OPTIONS,
     /** Files already in Files: those of a request asked again. */
     again: { ids: string[]; names: string[] } = { ids: [], names: [] },
   ): Promise<boolean> => {
@@ -199,6 +202,9 @@ export function Presence({ opening }: { opening?: string }) {
         context_id: newTopic ? undefined : (held?.context_id ?? undefined),
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
+        research: options.research || undefined,
+        budget_micros: options.budgetMicros ?? undefined,
+        time_limit_min: options.minutes ?? undefined,
       },
       {
         onSuccess: (created) => {
@@ -236,7 +242,7 @@ export function Presence({ opening }: { opening?: string }) {
     try {
       const whole = await qc.fetchQuery(requestQuery(run.id));
       const ids = whole.attachments ?? [];
-      await send(whole.question ?? run.question, [], false, { ids, names: run.files ?? [] });
+      await send(whole.question ?? run.question, [], false, NO_OPTIONS, { ids, names: run.files ?? [] });
     } catch (e) {
       fail(e);
     }

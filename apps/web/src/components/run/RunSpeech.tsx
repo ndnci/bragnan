@@ -161,6 +161,7 @@ function Now({
   let text: string;
   if (phase === "failed") text = t("failed");
   else if (phase === "cancelled") text = t("stopped");
+  else if (phase === "paused" && view.stopped?.limit) text = t("atLimit.paused");
   else if (phase === "paused") text = t("paused");
   else if (spent)
     text = t(spent.level === "exceeded" ? "budgetExceeded" : "budgetAlert", {
@@ -169,6 +170,7 @@ function Now({
     });
   else if (done && view.stopped?.reason) text = t(`stoppedAt.${view.stopped.reason}`);
   else if (done) text = actions > 0 ? t("say.done", { count: actions }) : t("success");
+  else if (view.concluding) text = t("say.concluding");
   else if (view.pauseRequested) text = t("pauseRequested");
   else if (trouble) text = trouble;
   else if (phase === "queued") text = t("say.queued");
@@ -182,7 +184,8 @@ function Now({
   const browsing = !done && view.steps.some((s) => s.tool?.startsWith("browser_"));
   const buttons = (
     <>
-      {phase === "paused" && (
+      {/* At a limit, the panel under the steps says how to go on. */}
+      {phase === "paused" && !view.stopped?.limit && (
         <Button
           size="compact-sm"
           radius="xl"
@@ -219,7 +222,7 @@ function Now({
       )}
     </>
   );
-  const hasButtons = phase === "paused" || browsing || (done && guide !== null);
+  const hasButtons = (phase === "paused" && !view.stopped?.limit) || browsing || (done && guide !== null);
   return (
     <>
       <div className="flex items-center gap-2">

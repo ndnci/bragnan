@@ -25,7 +25,7 @@ export const OPTION_CARDS = {
   ],
   trusted: ["app_registries", "app_publishers"],
   updates: ["update_channel"],
-  models: ["model_retries", "model_failover", "learning"],
+  models: ["model_retries", "model_failover", "learning", "request_limits", "research"],
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;

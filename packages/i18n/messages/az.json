@@ -186,13 +186,18 @@
       "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin.",
       "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin."
     },
-    "more": "Yeni mövzu, model…",
+    "more": "Yeni mövzu, model, dərin araşdırma, büdcə…",
     "model": "Model seçin",
     "modelOffInstance": "Administrator model seçimini söndürdü.",
     "modelOffHere": "Bu məkanın sahibləri burada iş üçün model seçimini söndürdülər.",
     "modelLoading": "Seçə biləcəyiniz modellər yüklənir…",
     "connect": "Modelə qoşul",
-    "roleOff": "Rolunuz Bragnan'dan iş istəməyə icazə vermir. Bu nümunədə insanları idarə edən birindən xahiş edin."
+    "roleOff": "Rolunuz Bragnan'dan iş istəməyə icazə vermir. Bu nümunədə insanları idarə edən birindən xahiş edin.",
+    "research": "Dərin araşdırma",
+    "researchHint": "Daha çox yer: daha çox addım, daha çox mənbə, köməkçilər yan-yana.",
+    "researchOff": "Rolunuz dərin araşdırmanı əhatə etmir.",
+    "budget": "Bu sorğunun büdcəsi…",
+    "budgetTitle": "Bu sorğunun büdcəsi"
   },
   "panel": {
     "unavailableTitle": "Hələ bu quruluşda mövcud deyil",
@@ -1566,7 +1571,8 @@
       "answering": "Cavabı yazıram.",
       "done": "{count, plural, one {Bir hərəkətdə tamamlandı.} other {# hərəkətdə tamamlandı.}}",
       "more": "{count, plural, one {Bu sualdan sonra başqa bir sual gəlir.} other {Bu sualdan sonra # başqa sual gəlir.}}",
-      "all": "Hamısını gör"
+      "all": "Hamısını gör",
+      "concluding": "Tapdıqlarımı yazıram."
     },
     "details": {
       "title": "Bu sorğu"
@@ -1580,10 +1586,51 @@
       "max_tool_calls": "Bir sorğu üçün hərəkət limitində dayandım.",
       "budget_exceeded": "Bir sorğu üçün token limitində dayandım.",
       "loop_detected": "Eyni yerdə fırlanırdım, ona görə dayandım.",
-      "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım."
+      "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım.",
+      "time_limit": "Bu sorğunun verildiyi vaxtda dayandım.",
+      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım."
     },
     "goOn": "Davam et",
-    "goOnLabel": "Davam etmə yolları"
+    "goOnLabel": "Davam etmə yolları",
+    "atLimit": {
+      "paused": "Bir limitdə dayandım, indiyə qədər tapdıqlarımla.",
+      "label": "Bir limitə çatıldı",
+      "why": {
+        "max_steps": "Bir sorğunun addım limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "max_tool_calls": "Bir sorğunun hərəkət limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "budget_exceeded": "Bir sorğunun token limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "time_limit": "Bu sorğunun işləyə biləcəyi vaxt limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla."
+      },
+      "more": "Daha çox ver",
+      "change": "Büdcəni və ya vaxtı dəyiş",
+      "conclude": "Nəyin varsa ver",
+      "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
+    },
+    "reports": {
+      "title": "Yolda paylaşdıqları"
+    },
+    "limits": {
+      "title": "Bu sorğunun limitləri",
+      "spent": "Xərclənib {spent}",
+      "spentOf": "Xərclənib {spent} / {budget}",
+      "spentUnknown": "Nə xərclədiyi hələ məlum deyil.",
+      "worked": "İşləyib {worked}",
+      "workedOf": "İşləyib {worked} / {limit}",
+      "research": {
+        "person": "Sizin istədiyiniz dərin araşdırma",
+        "agent": "Bragnan tərəfindən açılan dərin araşdırma: {reason}",
+        "never": "Sizin tərəfinizdən söndürülən dərin araşdırma: Bragnan onu bir daha açmır",
+        "none": "Adi bir sorğu"
+      },
+      "rounds": "{count, plural, one {Bir dəfə daha verildi} other {# dəfə daha verildi}}",
+      "change": "Büdcəni və ya vaxtı dəyiş",
+      "researchOn": "Dərin araşdırmanı aç",
+      "researchOff": "Dərin araşdırmanı bağla",
+      "over": "Bu sorğu bitdi.",
+      "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
+    }
   },
   "cards": {
     "title": "Sorğular",
@@ -7455,7 +7502,9 @@
       "workshop_install": "Emalatxanada proqram quraşdırın",
       "workshop_manage": "Emalatxananı idarə edin",
       "workshop_run": "Emalatxanada işləyin",
-      "workshop_run_online": "Emalatxanada internetə çıxışla işləyin"
+      "workshop_run_online": "Emalatxanada internetə çıxışla işləyin",
+      "research_mode": "Dərin araşdırma",
+      "share_progress": "Tərəqqini paylaş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -7555,7 +7604,9 @@
       "workshop_install": "Proqramı emalatxananızda quraşdırır və orada qalır.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını göstərir, proqramı silir, emalatxananı saxlayır və ya əvvəlki vəziyyətinə qaytarır.",
       "workshop_run": "Emalatxananızda quraşdırılmış proqramlarla oflayn əmrləri icra edir.",
-      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir."
+      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir.",
+      "research_mode": "Sorğu üçün dərin araşdırmanı səbəbi ilə birlikdə açır və ya bağlayır.",
+      "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan 30 günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -7655,7 +7706,9 @@
       "workshop_install": "PyPI (Python), npm (Node.js) və ya conda-forge (ffmpeg və ya pandoc kimi proqramlar) vasitəsilə alətləri və kitabxanaları emalatxananızda quraşdırır, onlar növbəti dəfə üçün orada qalır. O, sizdən əvvəlcədən soruşur, dəqiq adlarla: hər kəs bu yerlərdə paket dərc edə bilər. Serverin özündə heç nə quraşdırılmır, heç nə onun administratoru kimi işləmir və quraşdırma yalnız həmin yerlərə çatır. Emalatxana əvvəlcədən saxlanılır ki, geri qayıda biləsiniz.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",
       "workshop_run": "Emalatxananızda əmrləri icra edir: bir sorğudan digərinə qalan, orada quraşdırılmış proqramlarla bir məkan. Onun interneti yoxdur, kopyalananlar istisna olmaqla fayllarınıza girişi yoxdur və serverə və ya anbarınıza girişi yoxdur. Bir əmr bitdikdən sonra heç nə işləməyə davam etmir. O, sizdən əvvəlcədən soruşmur, çünki onun etdiyi heç nə emalatxananı tərk edə bilməz.",
-      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər."
+      "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər.",
+      "research_mode": "İşdəki sorğuya, göründüyündən daha böyük olduqda, dərin araşdırmanın limitlərini verir və səbəbini deyir: səbəb sorğunun təfərrüatlarındadır. Yalnız sizin başlatdığınız sorğu üçün, əgər rolunuz dərin araşdırmanı əhatə edirsə və instansiya Bragnanın onu başlatmasına icazə verirsə. Onu söndürdükdən sonra Bragnan onu bir daha aça bilməz. Başqa heç bir şeyə təsir etmir.",
+      "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir."
     }
   },
   "notFound": {
@@ -7930,6 +7983,32 @@
         "value_off": "Söndürülmüş: heç nə öyrənilmir",
         "value_propose": "Təklif: hər bir şəxs öyrəniləni təsdiqləyir",
         "value_apply": "Dərhal tətbiq: yalnız xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər təklif olunur"
+      },
+      "request_limits": {
+        "name": "Bir sorğunun nə qədər irəli getdiyi",
+        "about": "Adi bir sorğunun edə biləcəyi ən çox şey: model dönüşləri, hərəkətlər, tokenlər və köməkçilər. Tətbiqdə kimsənin gözlədiyi sorğu tapdıqları ilə bir limitdə dayanır və ona daha çox verə bilər; avtomatlaşdırmadan və ya söhbət tətbiqindən gələn sorğu xülasə ilə bitir.",
+        "turns": "Model dönüşləri",
+        "turnsHint": "Hər dönüş modelin bir cavabıdır, istədiyi hərəkətlərlə birlikdə.",
+        "actions": "Hərəkətlər",
+        "ktokens": "Minlərlə token",
+        "ktokensHint": "Model tərəfindən oxunan və yazılan, bütün sorğu üzrə.",
+        "helpers": "Köməkçilər",
+        "helpersHint": "İşin bir hissəsini həvalə edə biləcəyi digər köməkçilər. 0: heç biri."
+      },
+      "research": {
+        "name": "Dərin araşdırma",
+        "about": "Dərin araşdırmada bir sorğunun limitləri. İstifadəçi bunu kompozitorun + menyusunda və ya sorğu gözləniləndən böyük olduqda Bragnan özü aktivləşdirir; rollar kimin edə biləcəyini müəyyən edir.",
+        "by_agent": "Bragnan tərəfindən başladıldı",
+        "by_agent_on": "Aktiv: Bragnan özü aktivləşdirə bilər və səbəbini bildirir",
+        "by_agent_off": "Deaktiv: yalnız istifadəçilər aktivləşdirə bilər",
+        "turns": "Model dönüşləri",
+        "actions": "Hərəkətlər",
+        "ktokens": "Minlərlə token",
+        "minutes": "İş dəqiqələri",
+        "minutesHint": "Yalnız işlədiyi vaxt sayılır, kimsəni gözlədiyi vaxt deyil.",
+        "helpers": "Köməkçilər",
+        "at_once": "Eyni anda köməkçilər",
+        "at_onceHint": "Neçə köməkçinin eyni anda işlədiyi. Daha çox olması daha sürətli olur, lakin server və provayder limitlərindən daha çox istifadə edir."
       }
     },
     "amounts": {
@@ -8121,6 +8200,10 @@
         "name": "Avtomatlaşdırmalar",
         "help": "Avtomatlaşdırmalar yaradın və işin öz-özünə işləməsinə icazə verin."
       },
+      "deep_research": {
+        "name": "Dərin araşdırma",
+        "help": "Dərin araşdırma tələb edin və sorğu ehtiyac duyduqda Bragnanın onu aktivləşdirməsinə icazə verin: daha uzun iş, daha çox mənbə, eyni anda işləyən köməkçilər."
+      },
       "code": {
         "name": "Kod işlədin",
         "help": "Bragnana proqramlar yazmağa və onları internetdən kəsilmiş qum qutusunda işlətməyə icazə verin."
@@ -8269,6 +8352,29 @@
         "help": "Bir sorğu veb səhifəni, e-poçtu və ya başqasının faylını oxuduqdan sonra, göndərmək, dərc etmək və quraşdırmaq əvvəlcə soruşurlar: belə məzmun Bragnanı istiqamətləndirməyə cəhd edə bilər.",
         "risk": "Bu olmadan, Bragnanı istiqamətləndirən bir səhifə və ya e-poçt onun bildiklərini göndərməsinə səbəb ola bilər və heç kimdən əvvəlcədən soruşulmur."
       }
+    }
+  },
+  "requestLimits": {
+    "title": "Bu sorğunun büdcəsi",
+    "help": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Tapdıqları ilə hər iki limitdə dayanır və siz daha çox verə bilərsiniz. Rolunuzun və instansiyanın limitlərindən heç vaxt kənara çıxmaz.",
+    "amount": "Xərcləyə biləcəyi maksimum",
+    "amountIn": "Xərcləyə biləcəyi maksimum ({currency})",
+    "amountHelp": "Köməkçiləri ilə birlikdə hesablanır. Öz büdcəsi olmaması üçün boş buraxın.",
+    "noBudget": "Öz büdcəsi yoxdur",
+    "invalidAmount": "2.50 kimi sıfırdan yuxarı bir məbləğ daxil edin.",
+    "time": "Nə qədər işləyə biləcəyi",
+    "timeHelp": "Yalnız işlədiyi vaxt sayılır, sizi gözlədiyi vaxt deyil.",
+    "noTime": "İnstansiyanın icazə verdiyi qədər",
+    "save": "Yadda saxlayın",
+    "chip": {
+      "research": "Dərin araşdırma",
+      "researchAbout": "Bu sorğu dərin araşdırma ilə başlayır: yan-yana işləyən köməkçilərlə xeyli uzun işləyə bilər.",
+      "researchRemove": "Dərin araşdırma olmadan",
+      "amount": "{amount}-ə qədər",
+      "time": "{time} müddətinə",
+      "both": "{amount}-ə qədər, {time} müddətinə",
+      "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
+      "budgetRemove": "Öz büdcəsi olmadan"
     }
   }
 }

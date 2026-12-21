@@ -649,6 +649,15 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/runs/{id}/cancel": run({ cancel_requested: true }),
   "POST /api/v1/runs/{id}/pause": run({ pause_requested: true }),
   "POST /api/v1/runs/{id}/resume": run({ pause_requested: false }),
+  // What a request was given (ADR-0098): only what is sent changes.
+  "PATCH /api/v1/runs/{id}/limits": (s, w) => {
+    const change: Item = {};
+    if ("budget_micros" in w.input) change.budget_micros = w.input.budget_micros ?? null;
+    if ("time_limit_min" in w.input) change.time_limit_min = w.input.time_limit_min ?? null;
+    if (typeof w.input.research === "boolean") change.research = w.input.research ? "person" : "never";
+    return run(change)(s, w);
+  },
+  "POST /api/v1/runs/{id}/conclude": run({ conclude: true }),
 
   // ── What only a real instance can do ───────────────────────────────────────
   // Their answer has the shape of a settings page, but the change happens outside of it.

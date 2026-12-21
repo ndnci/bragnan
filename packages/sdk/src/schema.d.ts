@@ -6202,6 +6202,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/conclude": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Asks the request for what it found so far: it stops working and writes its conclusion. */
+        post: operations["concludeRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/events": {
         parameters: {
             query?: never;
@@ -6236,6 +6253,26 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Changes what a request may use. One that waits at a limit goes on when the change is about
+         *     that limit.
+         */
+        patch: operations["setRunLimits"];
         trace?: never;
     };
     "/api/v1/runs/{id}/pause": {
@@ -10157,6 +10194,12 @@ export interface components {
             /** @description Files to attach (upload them to Files first). At most 10. */
             attachments?: string[];
             /**
+             * Format: int64
+             * @description The most it may cost, its helpers included, in millionths of the instance currency unit
+             *     (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
+             */
+            budget_micros?: number | null;
+            /**
              * Format: uuid
              * @description Work in this context (topic); without it the agent files the message itself.
              */
@@ -10170,12 +10213,22 @@ export interface components {
             /** @description Start a new conversation ("new topic"). */
             new_topic?: boolean;
             /**
+             * @description A deep research (ADR-0098): the larger limits the instance sets for one, and its way of
+             *     working. Needs the `deep_research` capability.
+             */
+            research?: boolean;
+            /**
              * @description This client can show a guide over its screens (the `guide.shown` event). Without it the
              *     agent explains the way in words.
              */
             shows_guides?: boolean;
             /** @description What the user asked, as typed in the composer. */
             text: string;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
+             */
+            time_limit_min?: number | null;
             /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
@@ -11398,6 +11451,24 @@ export interface components {
             name?: string | null;
             /** Format: uuid */
             workspace_id?: string | null;
+        };
+        /** @description What changes in what a request may use; what is left out stays. */
+        LimitsRequest: {
+            /**
+             * Format: int64
+             * @description The most it may cost, in millionths of the instance currency unit; `null`: no budget of
+             *     its own.
+             */
+            budget_micros?: number | null;
+            /** @description The limits of the instance once more (steps, actions, tokens, helpers, time). */
+            more?: boolean;
+            /** @description Deep research on, or off (the assistant then does not turn it on again). */
+            research?: boolean | null;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes; `null`: as long as the instance allows.
+             */
+            time_limit_min?: number | null;
         };
         Link: {
             /** Format: date-time */
@@ -13690,7 +13761,14 @@ export interface components {
         RunDto: {
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
             attachments?: string[] | null;
+            /**
+             * Format: int64
+             * @description The most it may cost, as the person set it.
+             */
+            budget_micros?: number | null;
             cancel_requested: boolean;
+            /** @description The person asked for what it found so far: it writes its conclusion. */
+            conclude: boolean;
             /**
              * Format: uuid
              * @description The context (topic) the run works in.
@@ -13738,19 +13816,46 @@ export interface components {
             plan?: unknown;
             /** @description What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address). */
             question?: string | null;
+            /** @description Who turned deep research on: `person` or `agent`; `never`: the person turned it off. */
+            research?: string | null;
+            /** @description Why the assistant turned it on, in the person's language. */
+            research_reason?: string | null;
+            /**
+             * Format: int32
+             * @description How many times the person gave it the limits of the instance again.
+             */
+            rounds: number;
+            /**
+             * Format: int64
+             * @description What the request cost so far, its helpers included.
+             */
+            spent_micros: number;
             /** Format: date-time */
             started_at?: string | null;
             /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
             status: string;
             /**
-             * @description Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded`,
-             *     `spending_limit`, `loop_detected` or `no_progress`.
+             * @description Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),
+             *     `time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,
+             *     `loop_detected` or `no_progress`. A request the person asked in the app waits for them
+             *     (`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for
+             *     what it has (`POST /runs/{id}/conclude`).
              */
             stop_reason?: string | null;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes, as the person set it.
+             */
+            time_limit_min?: number | null;
             /** Format: int64 */
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            /**
+             * Format: int64
+             * @description Minutes it worked so far, pauses and waits not counted.
+             */
+            worked_min: number;
         };
         RunEventDto: {
             /** Format: date-time */
@@ -30871,6 +30976,43 @@ export interface operations {
             };
         };
     };
+    concludeRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRunEvents: {
         parameters: {
             query?: {
@@ -30931,6 +31073,63 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setRunLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
