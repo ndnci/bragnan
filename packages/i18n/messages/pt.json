@@ -12,6 +12,8 @@
     "confirmTitle": "Tem a certeza?",
     "delete": "Eliminar",
     "close": "Fechar",
+    "copy": "Copiar",
+    "copied": "Copiado",
     "save": "Guardar",
     "saved": "Guardado",
     "back": "Voltar",
@@ -840,7 +842,7 @@
       "title": "Sandbox de código",
       "intro": "Onde o assistente executa os programas que escreve, para todos nesta instância. Cada recurso abaixo pode ser desativado a qualquer momento.",
       "notConfigured": "O sandbox de código não está configurado neste servidor.",
-      "notConfiguredHow": "Se o Servidor não puder instalá-lo aqui, execute ./install.sh install --sandbox na pasta de instalação no servidor.",
+      "notConfiguredHow": "O servidor o instala ou mostra o comando a executar quando não consegue.",
       "gvisor": "Isolado com gVisor",
       "container": "Sem gVisor",
       "unreachable": "Não está a responder",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Os programas são executados atrás de uma parede extra, o gVisor, que os mantém afastados deste servidor.",
       "containerInfo": "Os programas são executados em um contentor, sem a parede extra do gVisor. É menos seguro: instale o gVisor no servidor para adicioná-lo.",
       "unreachableInfo": "O sandbox não responde: nenhum programa pode ser executado até que ele volte.",
-      "openServer": "Abrir Servidor para instalá-lo",
       "noRoom": "Não transferido: o disco do servidor está quase cheio. Liberte algum espaço (5 GB são necessários); a tentativa é repetida a cada hora.",
       "capacity": "Dimensionado para este servidor: no máximo {count, plural, one {# oficina} other {# oficinas}} abertas por vez, cada uma com até {memory} de memória e {disk} de disco. A memória é usada apenas enquanto uma oficina está aberta, e o Bragnan tem prioridade quando o servidor fica com pouca memória.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Voz deste servidor",
       "intro": "Modelos que são executados neste servidor. Nada é transferido até que um administrador solicite; cada ficheiro é verificado em relação ao seu checksum publicado.",
-      "notConfigured": "Este servidor não tem serviço de voz. Inicie-o com o perfil de composição 'voice' e defina BRAGNAN_VOICE_URL (consulte o guia de operações).",
+      "notConfigured": "Este servidor não tem serviço de voz. Instale-o em Administração, Servidor.",
       "unreachable": "O serviço de voz não responde de momento.",
       "hardware": "Este servidor: {cores} núcleos ({arch}), {memory} de memória, {disk} livres para modelos.",
       "gpuUnused": "Uma placa gráfica está presente, mas não é utilizada: a fala é processada no processador.",
@@ -6338,9 +6339,10 @@
     "save": "Verificar e guardar"
   },
   "server": {
+    "open": "Abrir Servidor para instalá-lo",
     "manager": {
-      "none": "Esta instalação não possui gestor, então estas partes são adicionadas com um comando no servidor.",
-      "silent": "O gestor não responde. Verifique se o contentor está em execução: ./install.sh status",
+      "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
+      "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
       "busy": "Outra tarefa está em execução. Aguarde até que termine."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Sandbox de código",
         "what": "Permite que o assistente execute código e um navegador, isolado do restante do servidor com gVisor.",
         "removing": "O assistente não executará mais código nem usará um navegador.",
-        "noGvisor": "O gVisor não está neste servidor. Instale-o uma vez com: ./install.sh install --sandbox"
+        "noGvisor": "A sandbox precisa do gVisor, que ainda não está neste servidor e não pode ser instalado a partir daqui. Execute este comando uma vez no próprio servidor, num terminal (por SSH, por exemplo), não dentro de um contentor. Instala o gVisor e depois a sandbox:",
+        "byCommand": "É instalada com o comando mostrado aqui, executado no servidor."
       },
       "blocked": {
         "old_template": "O Bragnan foi implantado com um modelo antigo: substitua-o uma vez para alterar os serviços aqui.",
@@ -6414,13 +6417,14 @@
       "never": "Nenhuma cópia de segurança foi feita ainda.",
       "byHostNone": "O seu servidor faz as cópias de segurança: a Bragnan não as vê.",
       "failed": "A última tentativa falhou, {time}.",
-      "byHand": "No servidor:",
+      "byHand": "No servidor, na pasta onde o Bragnan foi instalado:",
       "nightly": "Fazer cópia de segurança todas as noites",
-      "nightlyHelp": "Às 3:00, horário do servidor. Cada cópia de segurança, noturna ou não, mantém as últimas sete (BACKUP_KEEP) e remove as mais antigas.",
+      "nightlyHelp": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém as mais recentes e remove as mais antigas.",
       "nightlyNeedsManager": "Requer o gestor, que esta instalação não possui.",
       "byHost": "O meu servidor faz cópia de segurança deste servidor.",
       "byHostHelp": "A Saúde então para de pedir cópias de segurança. Teste um restauro de vez em quando.",
-      "what": "A cópia de segurança vai para a pasta de cópias de segurança da instalação. A Bragnan continua a funcionar enquanto isso."
+      "what": "A cópia de segurança vai para a pasta de cópias de segurança da instalação. A Bragnan continua a funcionar enquanto isso.",
+      "nightlyKept": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém {count, plural, one {a mais recente} other {as # mais recentes}} e remove as mais antigas."
     },
     "antivirus": {
       "title": "Endereço do antivírus",
@@ -7125,8 +7129,6 @@
       "missingInfo": "O DNS público ainda não o mostra. É necessário para enviar ou receber correio.",
       "optional": "Recomendado",
       "optionalInfo": "Ainda não publicado. O correio funciona sem ele, mas torna o correio menos propenso a ser marcado como spam.",
-      "copy": "Copiar",
-      "copied": "Copiado",
       "status": {
         "verified": "Verificado",
         "verifiedInfo": "O provedor de correio confirmou o domínio.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Remover este endereço?",
       "removeConfirm": "O correio enviado para {address} será recusado a partir de agora. As mensagens já recebidas permanecem na sua caixa de entrada.",
       "removeButton": "Remover",
-      "removed": "{address} foi removido.",
-      "copy": "Copiar",
-      "copied": "Copiado"
+      "removed": "{address} foi removido."
     },
     "inbox": {
       "title": "Mensagens",
@@ -7347,8 +7347,6 @@
       "address": "Envia o domínio para este servidor. Mantenha apenas estes endereços: outro enviaria alguns visitantes para outro lugar.",
       "alias": "Envia o subdomínio para onde quer que o domínio principal vá, mesmo que o seu endereço mude."
     },
-    "copy": "Copiar",
-    "copied": "Copiado",
     "main": {
       "title": "Tornar {domain} o domínio principal",
       "intro": "{domain} torna-se o endereço deste Bragnan, em vez de {main}.",

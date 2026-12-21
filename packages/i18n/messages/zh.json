@@ -12,6 +12,8 @@
     "confirmTitle": "你确定吗？",
     "delete": "删除",
     "close": "关闭",
+    "copy": "复制",
+    "copied": "已复制",
     "save": "保存",
     "saved": "已保存",
     "back": "返回",
@@ -840,7 +842,7 @@
       "title": "代码沙箱",
       "intro": "助手在此运行其编写的程序，供此实例上的所有人使用。以下每个功能均可随时关闭。",
       "notConfigured": "该服务器上未配置代码沙箱。",
-      "notConfiguredHow": "如果服务器无法在此处安装，请您在服务器上的安装文件夹中运行 ./install.sh install --sandbox。",
+      "notConfiguredHow": "服务器会安装它，或者在无法安装时显示要运行的命令。",
       "gvisor": "使用 gVisor 隔离",
       "container": "不使用 gVisor",
       "unreachable": "无响应",
@@ -890,7 +892,6 @@
       "gvisorInfo": "程序在额外的屏障 gVisor 后面运行，使其与该服务器隔离。",
       "containerInfo": "程序在容器中运行，没有 gVisor 的额外屏障。安全性较低：请在服务器上安装 gVisor 以添加此功能。",
       "unreachableInfo": "沙箱无响应：在恢复之前，无法运行任何程序。",
-      "openServer": "打开服务器以安装",
       "noRoom": "未下载：服务器磁盘几乎已满。请您释放一些空间（需要 5 GB）；系统会每小时重试一次。",
       "capacity": "针对此服务器的容量：同时最多打开 {count, plural, one {# 个工坊} other {# 个工坊}}，每个工坊最多使用 {memory} 内存和 {disk} 磁盘。内存仅在工坊打开时占用，当服务器资源不足时，Bragnan 会优先使用。",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "此服务器的语音",
       "intro": "在此服务器上运行的模型。除非管理员要求，否则不会下载任何内容；每个文件都会根据其发布的校验和进行检查。",
-      "notConfigured": "此服务器没有语音服务。请使用 compose profile voice 启动它，并设置 BRAGNAN_VOICE_URL（参见操作指南）。",
+      "notConfigured": "此服务器没有语音服务。请在管理、服务器中安装。",
       "unreachable": "语音服务目前无响应。",
       "hardware": "此服务器：{cores} 核（{arch}），内存 {memory}，模型可用空间 {disk}。",
       "gpuUnused": "存在显卡但未使用：语音在处理器上运行。",
@@ -6338,9 +6339,10 @@
     "save": "检查并保存"
   },
   "server": {
+    "open": "打开服务器以安装",
     "manager": {
-      "none": "此安装没有管理器，因此这些部分通过服务器上的命令添加。",
-      "silent": "管理器无响应。请检查其容器是否正在运行：./install.sh status",
+      "none": "此安装没有管理器：每个部分都通过命令添加，在服务器上安装Bragnan的文件夹中（/opt/bragnan，除非您选择了其他位置）运行。",
+      "silent": "管理器没有响应。请检查其容器是否在服务器上安装Bragnan的文件夹中通过以下命令运行：",
       "busy": "另一个任务正在运行。请等待其完成。"
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "代码沙箱",
         "what": "允许助手运行代码和浏览器，通过 gVisor 与服务器其他部分隔离。",
         "removing": "助手将不再运行代码或使用浏览器。",
-        "noGvisor": "此服务器上没有 gVisor。请使用以下命令一次性安装：./install.sh install --sandbox"
+        "noGvisor": "沙箱需要gVisor，但此服务器上尚未安装，且无法从此处安装。请在服务器本身上运行此命令一次（例如通过SSH在终端中），而不是在容器内。它会先安装gVisor，然后安装沙箱：",
+        "byCommand": "它通过此处显示的命令在服务器上安装。"
       },
       "blocked": {
         "old_template": "Bragnan 是使用较旧模板部署的：请替换一次以更改此处的服务。",
@@ -6414,13 +6417,14 @@
       "never": "尚未进行任何备份。",
       "byHostNone": "您的主机负责备份：Bragnan 不会看到这些备份。",
       "failed": "上次尝试失败，{time}。",
-      "byHand": "在服务器上：",
+      "byHand": "在服务器上，安装Bragnan的文件夹中：",
       "nightly": "每晚备份",
-      "nightlyHelp": "在服务器时间 3:00。每次备份（无论是否夜间）都会保留最新的七个（BACKUP_KEEP）并删除更早的。",
+      "nightlyHelp": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留最新的备份并删除较旧的备份。",
       "nightlyNeedsManager": "需要管理器，但此安装没有管理器。",
       "byHost": "我的主机备份此服务器",
       "byHostHelp": "健康 将不再要求备份。请不时测试恢复。",
-      "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。"
+      "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。",
+      "nightlyKept": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留{count, plural, one {最新一个} other {#个最新备份}}并删除较旧的备份。"
     },
     "antivirus": {
       "title": "防病毒地址",
@@ -7125,8 +7129,6 @@
       "missingInfo": "公共DNS尚未显示该记录。发送或接收邮件需要它。",
       "optional": "推荐",
       "optionalInfo": "尚未发布。没有它邮件也能工作，但有了它邮件更不容易被标记为垃圾邮件。",
-      "copy": "复制",
-      "copied": "已复制",
       "status": {
         "verified": "已验证",
         "verifiedInfo": "邮件提供商已确认该域名。",
@@ -7203,9 +7205,7 @@
       "removeTitle": "移除该地址？",
       "removeConfirm": "从现在起，发送至 {address} 的邮件将被拒收。已收到的邮件仍保留在收件箱中。",
       "removeButton": "移除",
-      "removed": "{address} 已移除。",
-      "copy": "复制",
-      "copied": "已复制"
+      "removed": "{address} 已移除。"
     },
     "inbox": {
       "title": "邮件",
@@ -7347,8 +7347,6 @@
       "address": "将域名发送到此服务器。仅保留这些地址：其他地址会将部分访问者发送到别处。",
       "alias": "将子域名发送到主域名所指向的位置，即使其地址发生变化。"
     },
-    "copy": "复制",
-    "copied": "已复制",
     "main": {
       "title": "将 {domain} 设为主域名",
       "intro": "{domain} 成为此 Bragnan 的地址，取代 {main}。",

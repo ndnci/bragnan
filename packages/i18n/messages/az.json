@@ -12,6 +12,8 @@
     "confirmTitle": "Əminsiniz?",
     "delete": "Sil",
     "close": "Bağla",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
     "save": "Yadda saxla",
     "saved": "Yadda saxlanıldı",
     "back": "Geri",
@@ -840,7 +842,7 @@
       "title": "Kod qum qutusu",
       "intro": "Köməkçinin yazdığı proqramları bu nüsxədəki hər kəs üçün işlətdiyi yer. Aşağıdakı hər bir xüsusiyyət istənilən vaxt söndürülə bilər.",
       "notConfigured": "Kod qum qutusu bu serverdə quraşdırılmayıb.",
-      "notConfiguredHow": "Əgər Server onu burada quraşdıra bilmirsə, serverdəki quraşdırma qovluğunda ./install.sh install --sandbox əmrini işlədin.",
+      "notConfiguredHow": "Server onu quraşdırır və ya quraşdıra bilmədikdə işlədiləcək əmri göstərir.",
       "gvisor": "gVisor ilə təcrid olunmuş",
       "container": "gVisor olmadan",
       "unreachable": "Cavab vermir",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Proqramlar əlavə divar olan gVisor arxasında işləyir və onları bu serverdən uzaq saxlayır.",
       "containerInfo": "Proqramlar gVisor-un əlavə divarı olmadan konteynerdə işləyir. Bu daha az təhlükəsizdir: əlavə etmək üçün serverdə gVisor quraşdırın.",
       "unreachableInfo": "Qum qutusu cavab vermir: geri qayıtmadıqca heç bir proqram işləyə bilməz.",
-      "openServer": "Quraşdırmaq üçün Serveri açın",
       "noRoom": "Endirilmədi: serverin diski demək olar ki, doludur. Bir az yer boşaldın (5 GB tələb olunur); hər saat yenidən cəhd edilir.",
       "capacity": "Bu serverə uyğun ölçülüb: eyni vaxtda ən çox {count, plural, one {# emalatxana} other {# emalatxana}} açıq, hər biri {memory} yaddaş və {disk} diskə qədər. Yaddaş yalnız emalatxana açıq olduqda götürülür və serverin resursları çatmadıqda Bragnan üstünlük alır.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Bu serverin səsi",
       "intro": "Bu serverdə işləyən modellər. Administrator tələb etməyincə heç nə endirilmir; hər fayl dərc edilmiş yoxlama cəminə qarşı yoxlanılır.",
-      "notConfigured": "Bu serverdə səs xidməti yoxdur. Onu compose profili voice ilə başladın və BRAGNAN_VOICE_URL təyin edin (əməliyyat təlimatına baxın).",
+      "notConfigured": "Bu serverdə səs xidməti yoxdur. Onu İdarəetmə, Server bölməsində quraşdırın.",
       "unreachable": "Səs xidməti hazırda cavab vermir.",
       "hardware": "Bu server: {cores} nüvə ({arch}), {memory} yaddaş, modellər üçün {disk} boş yer.",
       "gpuUnused": "Qrafik kartı mövcuddur, lakin istifadə edilmir: nitq prosessorda işləyir.",
@@ -6338,9 +6339,10 @@
     "save": "Yoxla və yadda saxla"
   },
   "server": {
+    "open": "Quraşdırmaq üçün Serveri açın",
     "manager": {
-      "none": "Bu quraşdırmada menecer yoxdur, ona görə də bu hissələr serverdə bir əmr ilə əlavə edilir.",
-      "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın: ./install.sh status",
+      "none": "Bu quraşdırmada menecer yoxdur: bu hissələrin hər biri Bragnan-ın quraşdırıldığı qovluqda (/opt/bragnan, başqa birini seçməmisinizsə) serverdə işlədilən bir əmr ilə əlavə olunur.",
+      "silent": "Menecer cavab vermir. Onun konteynerinin bu əmrlə, serverdə, Bragnan-ın quraşdırıldığı qovluqda işlədiyini yoxlayın:",
       "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Kod qum qutusu",
         "what": "Köməkçiyə kod və brauzer işlətməyə imkan verir, serverin qalan hissəsindən gVisor ilə təcrid olunur.",
         "removing": "Köməkçi artıq kod işlətməyəcək və ya brauzerdən istifadə etməyəcək.",
-        "noGvisor": "gVisor bu serverdə yoxdur. Bir dəfə quraşdırın: ./install.sh install --sandbox"
+        "noGvisor": "Sandbox üçün gVisor lazımdır, lakin o hələ bu serverdə yoxdur və buradan quraşdırıla bilməz. Bu əmri bir dəfə serverin özündə, bir terminalda (məsələn, SSH vasitəsilə), konteyner daxilində deyil, işlədin. Bu, gVisor-u, sonra isə sandbox-u quraşdırır:",
+        "byCommand": "Burada göstərilən əmr ilə, serverdə işlədilərək quraşdırılır."
       },
       "blocked": {
         "old_template": "Bragnan köhnə bir şablonla yerləşdirilib: buradakı xidmətləri dəyişdirmək üçün onu bir dəfə əvəz edin.",
@@ -6414,13 +6417,14 @@
       "never": "Hələ heç bir ehtiyat nüsxə yaradılmayıb.",
       "byHostNone": "Ehtiyat nüsxələri sizin hostunuz yaradır: Bragnan onları görmür.",
       "failed": "Son cəhd uğursuz oldu, {time}.",
-      "byHand": "Serverdə:",
+      "byHand": "Serverdə, Bragnan-ın quraşdırıldığı qovluqda:",
       "nightly": "Hər gecə ehtiyat nüsxə yarat",
-      "nightlyHelp": "Server vaxtı ilə saat 3:00-da. Hər bir ehtiyat nüsxə, gecəlik olsun ya olmasın, son yeddisini (BACKUP_KEEP) saxlayır və köhnələrini silir.",
+      "nightlyHelp": "Server vaxtı ilə saat 3:00-da. Hər bir ehtiyat nüsxə, gecəlik olsun ya olmasın, ən sonuncuları saxlayır və köhnələrini silir.",
       "nightlyNeedsManager": "Menecer tələb edir, bu quraşdırmada yoxdur.",
       "byHost": "Hostum bu serverin ehtiyat nüsxəsini yaradır",
       "byHostHelp": "Sağlamlıq daha sonra ehtiyat nüsxə tələb etməyi dayandırır. Zaman-zaman bərpanı sınayın.",
-      "what": "Ehtiyat nüsxə quraşdırmanın ehtiyat nüsxələr qovluğuna gedir. Bu vaxt Bragnan işləməyə davam edir."
+      "what": "Ehtiyat nüsxə quraşdırmanın ehtiyat nüsxələr qovluğuna gedir. Bu vaxt Bragnan işləməyə davam edir.",
+      "nightlyKept": "Server vaxtı ilə saat 3:00-da. Hər bir ehtiyat nüsxə, gecəlik olsun ya olmasın, {count, plural, one {ən sonuncunu} other {# ən sonuncunu}} saxlayır və köhnələrini silir."
     },
     "antivirus": {
       "title": "Antivirus ünvanı",
@@ -7125,8 +7129,6 @@
       "missingInfo": "İctimai DNS hələ onu göstərmir. Poçt göndərmək və ya qəbul etmək üçün lazımdır.",
       "optional": "Tövsiyə olunur",
       "optionalInfo": "Hələ dərc edilməyib. Poçt onsuz da işləyir, lakin spam kimi işarələnmə ehtimalını azaldır.",
-      "copy": "Kopyala",
-      "copied": "Kopyalandı",
       "status": {
         "verified": "Təsdiqləndi",
         "verifiedInfo": "Poçt provayderi domeni təsdiqlədi.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Bu ünvanı silək?",
       "removeConfirm": "Bundan sonra {address} ünvanına göndərilən poçt qəbul edilməyəcək. Artıq qəbul edilmiş mesajlar gələn qutunuzda qalır.",
       "removeButton": "Sil",
-      "removed": "{address} silindi.",
-      "copy": "Kopyala",
-      "copied": "Kopyalandı"
+      "removed": "{address} silindi."
     },
     "inbox": {
       "title": "Mesajlar",
@@ -7347,8 +7347,6 @@
       "address": "Domaini bu serverə göndərir. Yalnız bu ünvanları saxlayın: başqa biri bəzi ziyarətçiləri başqa yerə göndərər.",
       "alias": "Subdomaini əsas domainin getdiyi yerə göndərir, hətta ünvanı dəyişsə belə."
     },
-    "copy": "Kopyala",
-    "copied": "Kopyalandı",
     "main": {
       "title": "{domain}-i əsas domain et",
       "intro": "{domain} {main} əvəzinə bu Bragnanın ünvanı olur.",

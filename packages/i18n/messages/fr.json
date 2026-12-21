@@ -12,6 +12,8 @@
     "confirmTitle": "Vous confirmez ?",
     "delete": "Supprimer",
     "close": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié",
     "save": "Enregistrer",
     "saved": "Enregistré",
     "back": "Retour",
@@ -840,7 +842,7 @@
       "title": "Bac à sable de code",
       "intro": "Là où l'assistant exécute les programmes qu'il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",
       "notConfigured": "Le bac à sable de code n'est pas installé sur ce serveur.",
-      "notConfiguredHow": "Si Serveur ne peut pas l'installer ici, exécutez ./install.sh install --sandbox dans le dossier d'installation sur le serveur.",
+      "notConfiguredHow": "Le serveur l’installe, ou affiche la commande à exécuter lorsqu’il ne le peut pas.",
       "gvisor": "Isolé avec gVisor",
       "container": "Sans gVisor",
       "unreachable": "Ne répond pas",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Les programmes s’exécutent derrière une barrière de plus, gVisor, qui les tient à l’écart de ce serveur.",
       "containerInfo": "Les programmes s’exécutent dans un conteneur, sans la barrière de plus de gVisor. C’est moins sûr : installez gVisor sur le serveur pour l’ajouter.",
       "unreachableInfo": "Le bac à sable ne répond pas : aucun programme ne peut s’exécuter avant son retour.",
-      "openServer": "Ouvrir Serveur pour l'installer",
       "noRoom": "Non téléchargé : le disque du serveur est presque plein. Libérez de l'espace (5 Go sont nécessaires) ; une nouvelle tentative est effectuée toutes les heures.",
       "capacity": "Dimensionné pour ce serveur : au maximum {count, plural, one {# atelier} other {# ateliers}} ouverts à la fois, chacun avec jusqu'à {memory} de mémoire et {disk} de disque. La mémoire n'est utilisée que lorsqu'un atelier est ouvert, et Bragnan est prioritaire lorsque le serveur manque de ressources.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "La voix de ce serveur",
       "intro": "Les modèles qui fonctionnent sur ce serveur. Rien n’est téléchargé sans la demande d’un administrateur ; chaque fichier est vérifié avec son empreinte publiée.",
-      "notConfigured": "Ce serveur n’a pas de service vocal. Démarrez-le avec le profil compose voice et définissez BRAGNAN_VOICE_URL (voir le guide d’exploitation).",
+      "notConfigured": "Ce serveur n’a pas de service vocal. Installez-le dans Administration, Serveur.",
       "unreachable": "Le service vocal ne répond pas pour le moment.",
       "hardware": "Ce serveur : {cores} cœurs ({arch}), {memory} de mémoire, {disk} libres pour les modèles.",
       "gpuUnused": "Une carte graphique est présente mais pas utilisée : la voix tourne sur le processeur.",
@@ -6338,9 +6339,10 @@
     "save": "Vérifier et enregistrer"
   },
   "server": {
+    "open": "Ouvrir Serveur pour l'installer",
     "manager": {
-      "none": "Cette installation n’a pas de manager : ces éléments s’ajoutent par une commande sur le serveur.",
-      "silent": "Le manager ne répond pas. Vérifiez que son conteneur tourne : ./install.sh status",
+      "none": "Cette installation n’a pas de gestionnaire : chacune de ces parties est ajoutée avec une commande, exécutée sur le serveur dans le dossier où Bragnan a été installé (/opt/bragnan, sauf si vous en avez choisi un autre).",
+      "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur s’exécute avec cette commande, sur le serveur, dans le dossier où Bragnan a été installé :",
       "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Bac à sable de code",
         "what": "Permet à l’assistant d’exécuter du code et un navigateur, isolés du reste du serveur par gVisor.",
         "removing": "L’assistant n’exécutera plus de code et n’utilisera plus de navigateur.",
-        "noGvisor": "gVisor n’est pas sur ce serveur. Installez-le une fois avec : ./install.sh install --sandbox"
+        "noGvisor": "Le bac à sable nécessite gVisor, qui n’est pas encore sur ce serveur et ne peut pas être installé depuis ici. Exécutez cette commande une fois sur le serveur lui-même, dans un terminal (par SSH, par exemple), pas à l’intérieur d’un conteneur. Elle installe gVisor, puis le bac à sable :",
+        "byCommand": "Il est installé avec la commande affichée ici, exécutée sur le serveur."
       },
       "blocked": {
         "old_template": "Bragnan a été déployé avec un ancien modèle : remplacez-le une fois pour changer les services ici.",
@@ -6414,13 +6417,14 @@
       "never": "Aucune sauvegarde n’a encore été faite.",
       "byHostNone": "Votre hébergeur fait les sauvegardes : Bragnan ne les voit pas.",
       "failed": "La dernière tentative a échoué, {time}.",
-      "byHand": "Sur le serveur :",
+      "byHand": "Sur le serveur, dans le dossier où Bragnan a été installé :",
       "nightly": "Sauvegarder chaque nuit",
-      "nightlyHelp": "À 3 h, heure du serveur. Chaque sauvegarde, nocturne ou non, garde les sept dernières (BACKUP_KEEP) et supprime les plus anciennes.",
+      "nightlyHelp": "À 3h00, heure du serveur. Chaque sauvegarde, nocturne ou non, conserve les plus récentes et supprime les plus anciennes.",
       "nightlyNeedsManager": "Nécessite le manager, absent de cette installation.",
       "byHost": "Mon hébergeur sauvegarde ce serveur",
       "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
-      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps."
+      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps.",
+      "nightlyKept": "À 3h00, heure du serveur. Chaque sauvegarde, nocturne ou non, conserve {count, plural, one {la plus récente} other {les # plus récentes}} et supprime les plus anciennes."
     },
     "antivirus": {
       "title": "Adresse de l’antivirus",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Le DNS public ne le montre pas encore. Il est nécessaire pour envoyer ou recevoir des e-mails.",
       "optional": "Recommandé",
       "optionalInfo": "Pas encore publié. Les e-mails fonctionnent sans, mais il évite qu’ils soient classés comme spam.",
-      "copy": "Copier",
-      "copied": "Copié",
       "status": {
         "verified": "Vérifié",
         "verifiedInfo": "Le fournisseur d’e-mail a confirmé le domaine.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Retirer cette adresse ?",
       "removeConfirm": "Les e-mails envoyés à {address} seront refusés dès maintenant. Les messages déjà reçus restent dans votre boîte.",
       "removeButton": "Retirer",
-      "removed": "{address} a été retirée.",
-      "copy": "Copier",
-      "copied": "Copié"
+      "removed": "{address} a été retirée."
     },
     "inbox": {
       "title": "Messages",
@@ -7347,8 +7347,6 @@
       "address": "Envoie le domaine vers ce serveur. Ne gardez que ces adresses : une autre enverrait une partie des visiteurs ailleurs.",
       "alias": "Envoie le sous-domaine là où va le domaine principal, même si son adresse change."
     },
-    "copy": "Copier",
-    "copied": "Copié",
     "main": {
       "title": "Faire de {domain} le domaine principal",
       "intro": "{domain} devient l'adresse de ce Bragnan, à la place de {main}.",

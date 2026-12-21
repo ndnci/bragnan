@@ -23,6 +23,9 @@ A plain container shares the host's kernel. gVisor (`runsc`) adds a kernel of it
 program and the host, which is what makes running untrusted code reasonable. The controller
 requires it (ADR-0044): without it, it does not start and says why.
 
+**From the app**, Administration, Server, Optional parts shows the command to copy when gVisor is
+missing; once it is there, the same screen installs and removes the sandbox.
+
 **With the installer**, `install.sh install --sandbox` installs gVisor and turns the sandbox on
 (a first install with a terminal asks). It uses gvisor.dev's Debian package where apt is, and its
 release archive, checked against its SHA-512, elsewhere.

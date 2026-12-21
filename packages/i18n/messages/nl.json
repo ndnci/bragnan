@@ -12,6 +12,8 @@
     "confirmTitle": "Weet je het zeker?",
     "delete": "Verwijderen",
     "close": "Sluiten",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
     "save": "Opslaan",
     "saved": "Opgeslagen",
     "back": "Terug",
@@ -840,7 +842,7 @@
       "title": "Code sandbox",
       "intro": "Waar de assistent de programma's uitvoert die hij schrijft, voor iedereen op deze instantie. Elke functie hieronder kan op elk moment worden uitgeschakeld.",
       "notConfigured": "De code sandbox is niet ingesteld op deze server.",
-      "notConfiguredHow": "Als de server het hier niet kan installeren, voer dan ./install.sh install --sandbox uit in de installatiemap op de server.",
+      "notConfiguredHow": "De server installeert het, of toont de opdracht om uit te voeren wanneer dat niet kan.",
       "gvisor": "Geïsoleerd met gVisor",
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Programma's worden uitgevoerd achter een extra muur, gVisor, die ze weg houdt van deze server.",
       "containerInfo": "Programma's worden uitgevoerd in een container, zonder de extra muur van gVisor. Dit is minder veilig: installeer gVisor op de server om het toe te voegen.",
       "unreachableInfo": "De sandbox reageert niet: geen enkel programma kan worden uitgevoerd totdat deze weer beschikbaar is.",
-      "openServer": "Open Server om het te installeren",
       "noRoom": "Niet gedownload: de schijf van de server is bijna vol. Maak wat ruimte vrij (5 GB is nodig); het wordt elk uur opnieuw geprobeerd.",
       "capacity": "Afgestemd op deze server: maximaal {count, plural, one {# werkplaats} other {# werkplaatsen}} tegelijk open, elk met maximaal {memory} geheugen en {disk} schijfruimte. Geheugen wordt alleen gebruikt terwijl een werkplaats open is, en Bragnan krijgt voorrang wanneer de server tekortkomt.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Stem van deze server",
       "intro": "Modellen die op deze server draaien. Er wordt niets gedownload totdat een beheerder erom vraagt; elk bestand wordt gecontroleerd op basis van de gepubliceerde checksum.",
-      "notConfigured": "Deze server heeft geen stemdienst. Start deze met het compose-profiel voice en stel BRAGNAN_VOICE_URL in (zie de operations handleiding).",
+      "notConfigured": "Deze server heeft geen spraakdienst. Installeer het in Beheer, Server.",
       "unreachable": "De stemdienst reageert momenteel niet.",
       "hardware": "Deze server: {cores} cores ({arch}), {memory} aan geheugen, {disk} vrij voor modellen.",
       "gpuUnused": "Er is een grafische kaart aanwezig maar wordt niet gebruikt: spraak werkt op de processor.",
@@ -6338,9 +6339,10 @@
     "save": "Controleren en opslaan"
   },
   "server": {
+    "open": "Open Server om het te installeren",
     "manager": {
-      "none": "Deze installatie heeft geen beheerder, dus deze onderdelen worden toegevoegd met een commando op de server.",
-      "silent": "De beheerder reageert niet. Controleer of de container draait: ./install.sh status",
+      "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
+      "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
       "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Code-sandbox",
         "what": "Laat de assistent code en een browser uitvoeren, geïsoleerd van de rest van de server met gVisor.",
         "removing": "De assistent zal geen code meer uitvoeren of een browser gebruiken.",
-        "noGvisor": "gVisor is niet op deze server. Installeer het eenmalig met: ./install.sh install --sandbox"
+        "noGvisor": "De sandbox heeft gVisor nodig, dat nog niet op deze server staat en niet vanaf hier kan worden geïnstalleerd. Voer deze opdracht eenmalig uit op de server zelf, in een terminal (bijvoorbeeld via SSH), niet in een container. Het installeert gVisor en vervolgens de sandbox:",
+        "byCommand": "Het wordt geïnstalleerd met de hier getoonde opdracht, uitgevoerd op de server."
       },
       "blocked": {
         "old_template": "Bragnan is geïmplementeerd met een oudere sjabloon: vervang deze eenmalig om services hier te wijzigen.",
@@ -6414,13 +6417,14 @@
       "never": "Er is nog geen back-up gemaakt.",
       "byHostNone": "Uw host maakt de back-ups: Bragnan ziet ze niet.",
       "failed": "De laatste poging is mislukt, {time}.",
-      "byHand": "Op de server:",
+      "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:",
       "nightly": "Elke nacht back-uppen",
-      "nightlyHelp": "Om 3:00 uur, servertijd. Elke back-up, nachtelijk of niet, bewaart de laatste zeven (BACKUP_KEEP) en verwijdert oudere.",
+      "nightlyHelp": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de nieuwste en verwijdert oudere.",
       "nightlyNeedsManager": "Heeft de manager nodig, die deze installatie niet heeft.",
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
-      "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken."
+      "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
+      "nightlyKept": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de {count, plural, one {nieuwste} other {# nieuwste}} en verwijdert oudere."
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -7125,8 +7129,6 @@
       "missingInfo": "De openbare DNS toont het nog niet. Het is nodig om e-mail te verzenden of te ontvangen.",
       "optional": "Aanbevolen",
       "optionalInfo": "Nog niet gepubliceerd. E-mail werkt zonder, maar het maakt e-mail minder waarschijnlijk dat het als spam wordt gemarkeerd.",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd",
       "status": {
         "verified": "Geverifieerd",
         "verifiedInfo": "De e-mailprovider heeft het domein bevestigd.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Dit adres verwijderen?",
       "removeConfirm": "E-mail verzonden naar {address} wordt vanaf nu geweigerd. Al ontvangen berichten blijven in je inbox.",
       "removeButton": "Verwijderen",
-      "removed": "{address} is verwijderd.",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd"
+      "removed": "{address} is verwijderd."
     },
     "inbox": {
       "title": "Berichten",
@@ -7347,8 +7347,6 @@
       "address": "Stuurt het domein naar deze server. Houd alleen deze adressen: een ander adres zou sommige bezoekers elders naartoe sturen.",
       "alias": "Stuurt het subdomein naar waar het hoofddomein ook naartoe gaat, zelfs als het adres verandert."
     },
-    "copy": "Kopiëren",
-    "copied": "Gekopieerd",
     "main": {
       "title": "Maak {domain} het hoofddomein",
       "intro": "{domain} wordt het adres van deze Bragnan, in plaats van {main}.",

@@ -233,21 +233,26 @@ function ManagerUpdate({ release, rollback }: { release: Release; rollback: stri
 
 function HowTo({ release, rollback }: { release: Release; rollback: string }) {
   const t = useTranslations("updates");
-  const code = "rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs";
   return (
     <Card id="updates-how" title={t("howTitle")} intro={t("howIntro")}>
-      <p className="m-0 text-sm">
-        {t("stepInstaller")} <code className={code}>./install.sh update --version {release.version}</code>
-      </p>
+      <div className="flex flex-col gap-1.5 text-sm">
+        {t("stepInstaller")}
+        <Command>{`./install.sh update --version ${release.version}`}</Command>
+      </div>
       <p className="m-0 text-sm">{t("otherwise")}</p>
       <ol className="m-0 flex list-decimal flex-col gap-2 ps-5 text-sm">
         <li>{t("stepBackup")}</li>
         <li>
-          {t("stepVersion", { version: release.version })}{" "}
-          <code className={code}>BRAGNAN_VERSION={release.version}</code>
+          <div className="flex flex-col gap-1.5">
+            {t("stepVersion", { version: release.version })}
+            <Command>{`BRAGNAN_VERSION=${release.version}`}</Command>
+          </div>
         </li>
         <li>
-          {t("stepPull")} <code className={code}>docker compose pull && docker compose up -d</code>
+          <div className="flex flex-col gap-1.5">
+            {t("stepPull")}
+            <Command>docker compose pull && docker compose up -d</Command>
+          </div>
         </li>
         <li>{t("stepCheck")}</li>
       </ol>

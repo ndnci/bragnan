@@ -12,6 +12,8 @@
     "confirmTitle": "Är du säker?",
     "delete": "Radera",
     "close": "Stäng",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
     "save": "Spara",
     "saved": "Sparad",
     "back": "Tillbaka",
@@ -840,7 +842,7 @@
       "title": "Kodsandlåda",
       "intro": "Där assistenten kör programmen den skriver, för alla på denna instans. Varje funktion nedan kan stängas av när som helst.",
       "notConfigured": "Kodsandlådan är inte konfigurerad på denna server.",
-      "notConfiguredHow": "Om Server inte kan installera det här, kör ./install.sh install --sandbox i installationsmappen på servern.",
+      "notConfiguredHow": "Servern installerar det, eller visar kommandot att köra när den inte kan.",
       "gvisor": "Isolerad med gVisor",
       "container": "Utan gVisor",
       "unreachable": "Svarar inte",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Program körs bakom en extra vägg, gVisor, som håller dem borta från denna server.",
       "containerInfo": "Program körs i en container, utan gVisors extra vägg. Det är mindre säkert: installera gVisor på servern för att lägga till det.",
       "unreachableInfo": "Sandlådan svarar inte: inget program kan köras förrän den är tillbaka.",
-      "openServer": "Öppna Server för att installera det",
       "noRoom": "Inte nedladdat: serverns disk är nästan full. Frigör lite utrymme (5 GB behövs); det försöks igen varje timme.",
       "capacity": "Anpassad för denna server: högst {count, plural, one {# verkstad} other {# verkstäder}} öppna samtidigt, var och en med upp till {memory} minne och {disk} disk. Minne tas endast medan en verkstad är öppen, och Bragnan prioriteras när servern har ont om resurser.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Denna servers röst",
       "intro": "Modeller som körs på denna server. Ingenting laddas ner förrän en administratör ber om det; varje fil kontrolleras mot dess publicerade checksumma.",
-      "notConfigured": "Denna server har ingen rösttjänst. Starta den med compose-profilen voice och ställ in BRAGNAN_VOICE_URL (se operationsguiden).",
+      "notConfigured": "Denna server har ingen rösttjänst. Installera den i Administration, Server.",
       "unreachable": "Rösttjänsten svarar inte just nu.",
       "hardware": "Denna server: {cores} kärnor ({arch}), {memory} minne, {disk} ledigt för modeller.",
       "gpuUnused": "Ett grafikkort finns men används inte: tal körs på processorn.",
@@ -6338,9 +6339,10 @@
     "save": "Kontrollera och spara"
   },
   "server": {
+    "open": "Öppna Server för att installera det",
     "manager": {
-      "none": "Denna installation har ingen hanterare, så dessa delar läggs till med ett kommando på servern.",
-      "silent": "Hanteraren svarar inte. Kontrollera att dess container körs: ./install.sh status",
+      "none": "Denna installation har ingen hanterare: var och en av dessa delar läggs till med ett kommando, som körs på servern i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan).",
+      "silent": "Hanteraren svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
       "busy": "Ett annat jobb körs. Vänta tills det är klart."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Kodsandlåda",
         "what": "Låter assistenten köra kod och en webbläsare, isolerad från resten av servern med gVisor.",
         "removing": "Assistenten kommer inte längre att köra kod eller använda en webbläsare.",
-        "noGvisor": "gVisor finns inte på denna server. Installera det en gång med: ./install.sh install --sandbox"
+        "noGvisor": "Sandlådan behöver gVisor, som inte finns på denna server ännu och inte kan installeras härifrån. Kör detta kommando en gång på servern själv, i en terminal (över SSH, till exempel), inte inuti en container. Det installerar gVisor, sedan sandlådan:",
+        "byCommand": "Den installeras med kommandot som visas här, körs på servern."
       },
       "blocked": {
         "old_template": "Bragnan distribuerades med en äldre mall: byt ut den en gång för att ändra tjänster här.",
@@ -6414,13 +6417,14 @@
       "never": "Ingen säkerhetskopia har gjorts än.",
       "byHostNone": "Din värd gör säkerhetskopiorna: Bragnan ser dem inte.",
       "failed": "Det senaste försöket misslyckades, {time}.",
-      "byHand": "På servern:",
+      "byHand": "På servern, i mappen där Bragnan installerades:",
       "nightly": "Säkerhetskopiera varje natt",
-      "nightlyHelp": "Klockan 3:00, servertid. Varje säkerhetskopia, nattlig eller inte, behåller de senaste sju (BACKUP_KEEP) och tar bort äldre.",
+      "nightlyHelp": "Klockan 3:00, servertid. Varje säkerhetskopia, nattlig eller inte, behåller de senaste och tar bort äldre.",
       "nightlyNeedsManager": "Behöver managern, som denna installation inte har.",
       "byHost": "Min värd säkerhetskopierar denna server",
       "byHostHelp": "Hälsa slutar då att fråga efter säkerhetskopior. Testa en återställning då och då.",
-      "what": "Säkerhetskopian går till installationsens backups-mapp. Bragnan fortsätter att fungera under tiden."
+      "what": "Säkerhetskopian går till installationsens backups-mapp. Bragnan fortsätter att fungera under tiden.",
+      "nightlyKept": "Klockan 3:00, servertid. Varje säkerhetskopia, nattlig eller inte, behåller {count, plural, one {den senaste} other {de # senaste}} och tar bort äldre."
     },
     "antivirus": {
       "title": "Antivirusadress",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Den offentliga DNS:en visar den inte än. Den behövs för att skicka eller ta emot e-post.",
       "optional": "Rekommenderad",
       "optionalInfo": "Inte publicerad än. E-post fungerar utan den, men den minskar risken för att e-post markeras som skräp.",
-      "copy": "Kopiera",
-      "copied": "Kopierad",
       "status": {
         "verified": "Verifierad",
         "verifiedInfo": "E-postleverantören bekräftade domänen.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Ta bort denna adress?",
       "removeConfirm": "Mejl som skickas till {address} kommer att avvisas från och med nu. Redan mottagna meddelanden finns kvar i din inkorg.",
       "removeButton": "Ta bort",
-      "removed": "{address} togs bort.",
-      "copy": "Kopiera",
-      "copied": "Kopierad"
+      "removed": "{address} togs bort."
     },
     "inbox": {
       "title": "Meddelanden",
@@ -7347,8 +7347,6 @@
       "address": "Skickar domänen till denna server. Behåll endast dessa adresser: en annan skulle skicka vissa besökare någon annanstans.",
       "alias": "Skickar subdomänen vart huvuddomänen går, även om dess adress ändras."
     },
-    "copy": "Kopiera",
-    "copied": "Kopierad",
     "main": {
       "title": "Gör {domain} till huvuddomän",
       "intro": "{domain} blir adressen till denna Bragnan, istället för {main}.",

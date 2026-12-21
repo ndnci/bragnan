@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Administration
+- **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
+  the whole command, with the folder of the install and `sudo` when it is needed, instead of a
+  hint that went away with the pointer; it says where to run it.
+- **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
+  Server, which installs the voice service, instead of naming variables.
 
 ## 0.6.0 — 2026-12-21
 

@@ -1,22 +1,11 @@
 "use client";
 
-import {
-  ActionIcon,
-  Alert,
-  Button,
-  CopyButton,
-  Pagination,
-  Textarea,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { ActionIcon, Alert, Button, Pagination, Textarea, TextInput, Tooltip } from "@mantine/core";
 import {
   IconArrowDownLeft,
   IconArrowUpRight,
   IconAt,
-  IconCheck,
   IconClockHour4,
-  IconCopy,
   IconPaperclip,
   IconPencil,
   IconPlus,
@@ -24,6 +13,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { CopyIcon } from "../Copy";
 import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import { useCan } from "@/lib/access";
@@ -257,7 +247,7 @@ function Addresses({ mine, domain }: { mine: OwnAddresses; domain: string }) {
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className="font-mono text-sm break-all">{a.address}</span>
-                  <Copy value={a.address} />
+                  <CopyIcon value={a.address} />
                   <InfoBadge
                     size="sm"
                     variant="light"
@@ -565,20 +555,5 @@ function Write({ addresses, onDone }: { addresses: OwnAddress[]; onDone: () => v
         </SubmitButton>
       </FormActions>
     </form>
-  );
-}
-
-function Copy({ value }: { value: string }) {
-  const t = useTranslations("addresses.mine");
-  return (
-    <CopyButton value={value}>
-      {({ copied, copy }) => (
-        <Tooltip label={copied ? t("copied") : t("copy")}>
-          <ActionIcon size="sm" variant="subtle" onClick={copy} aria-label={t("copy")}>
-            {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
-          </ActionIcon>
-        </Tooltip>
-      )}
-    </CopyButton>
   );
 }

@@ -12,6 +12,8 @@
     "confirmTitle": "Oletko varma?",
     "delete": "Poista",
     "close": "Sulje",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
     "save": "Tallenna",
     "saved": "Tallennettu",
     "back": "Takaisin",
@@ -840,7 +842,7 @@
       "title": "Koodihiekkalaatikko",
       "intro": "Missä avustaja suorittaa kirjoittamiaan ohjelmia kaikille tässä instanssissa. Jokainen alla oleva ominaisuus voidaan kytkeä pois päältä milloin tahansa.",
       "notConfigured": "Koodihiekkalaatikkoa ei ole määritetty tällä palvelimella.",
-      "notConfiguredHow": "Jos palvelin ei voi asentaa sitä täällä, suorita ./install.sh install --sandbox asennuskansiossa palvelimella.",
+      "notConfiguredHow": "Palvelin asentaa sen tai näyttää komennon, jota käytetään, kun se ei onnistu.",
       "gvisor": "Eristetty gVisorilla",
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Ohjelmat toimivat ylimääräisen seinän, gVisorin, takana, joka pitää ne erillään tästä palvelimesta.",
       "containerInfo": "Ohjelmat toimivat kontissa ilman gVisorin ylimääräistä seinää. Se on vähemmän turvallinen: asenna gVisor palvelimelle lisätäksesi sen.",
       "unreachableInfo": "Hiekkalaatikko ei vastaa: mikään ohjelma ei voi toimia ennen kuin se on palannut.",
-      "openServer": "Avaa Palvelin asentaaksesi sen",
       "noRoom": "Ei ladattu: palvelimen levy on lähes täynnä. Vapauta tilaa (tarvitaan 5 Gt); sitä yritetään uudelleen joka tunti.",
       "capacity": "Mitoitettu tälle palvelimelle: enintään {count, plural, one {# verstas} other {# verstasta}} auki kerrallaan, kukin enintään {memory} muistia ja {disk} levyä. Muistia käytetään vain verstaan ollessa auki, ja Bragnan on etusijalla, kun palvelimen resurssit loppuvat.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Tämän palvelimen ääni",
       "intro": "Mallit, jotka toimivat tällä palvelimella. Mitään ei ladata ennen kuin ylläpitäjä pyytää; jokainen tiedosto tarkistetaan julkaistua tarkistussummaa vasten.",
-      "notConfigured": "Tällä palvelimella ei ole äänipalvelua. Käynnistä se compose-profiililla voice ja aseta BRAGNAN_VOICE_URL (katso käyttöopas).",
+      "notConfigured": "Tällä palvelimella ei ole äänipalvelua. Asenna se kohdasta Hallinta, Palvelin.",
       "unreachable": "Äänipalvelu ei vastaa tällä hetkellä.",
       "hardware": "Tämä palvelin: {cores} ydintä ({arch}), {memory} muistia, {disk} vapaata malleille.",
       "gpuUnused": "Näytönohjain on läsnä, mutta sitä ei käytetä: puhe toimii suorittimella.",
@@ -6338,9 +6339,10 @@
     "save": "Tarkista ja tallenna"
   },
   "server": {
+    "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
-      "none": "Tässä asennuksessa ei ole hallintaa, joten nämä osat lisätään palvelimen komennolla.",
-      "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii: ./install.sh status",
+      "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
+      "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
       "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Koodihiekkalaatikko",
         "what": "Sallii avustajan suorittaa koodia ja selainta, eristettynä muusta palvelimesta gVisorilla.",
         "removing": "Avustaja ei enää suorita koodia tai käytä selainta.",
-        "noGvisor": "gVisor ei ole tällä palvelimella. Asenna se kerran: ./install.sh install --sandbox"
+        "noGvisor": "Hiekkalaatikko tarvitsee gVisorin, jota ei vielä ole tällä palvelimella eikä sitä voida asentaa täältä. Suorita tämä komento kerran itse palvelimella, terminaalissa (esim. SSH:n kautta), ei säiliön sisällä. Se asentaa gVisorin ja sitten hiekkalaatikon:",
+        "byCommand": "Se asennetaan tässä näytetyllä komennolla, joka suoritetaan palvelimella."
       },
       "blocked": {
         "old_template": "Bragnan on otettu käyttöön vanhemmalla mallipohjalla: vaihda se kerran muuttaaksesi palveluita täällä.",
@@ -6414,13 +6417,14 @@
       "never": "Varmuuskopiota ei ole vielä tehty.",
       "byHostNone": "Isäntäsi tekee varmuuskopiot: Bragnan ei näe niitä.",
       "failed": "Viimeisin yritys epäonnistui, {time}.",
-      "byHand": "Palvelimella:",
+      "byHand": "Palvelimella, siinä kansiossa, johon Bragnan on asennettu:",
       "nightly": "Varmuuskopioi joka yö",
-      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, yöllinen tai ei, säilyttää seitsemän viimeisintä (BACKUP_KEEP) ja poistaa vanhemmat.",
+      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää uusimmat ja poistaa vanhemmat.",
       "nightlyNeedsManager": "Tarvitsee hallintatyökalun, jota tässä asennuksessa ei ole.",
       "byHost": "Isäntäni varmuuskopioi tämän palvelimen",
       "byHostHelp": "Kunto lopettaa sitten varmuuskopioiden pyytämisen. Testaa palautusta ajoittain.",
-      "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla."
+      "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla.",
+      "nightlyKept": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää {count, plural, one {uusimman} other {# uusinta}} ja poistaa vanhemmat."
     },
     "antivirus": {
       "title": "Virustorjuntaosoite",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Julkinen DNS ei vielä näytä sitä. Sitä tarvitaan sähköpostin lähettämiseen tai vastaanottamiseen.",
       "optional": "Suositeltava",
       "optionalInfo": "Ei vielä julkaistu. Sähköposti toimii ilman sitä, mutta se vähentää todennäköisyyttä, että viesti merkitään roskapostiksi.",
-      "copy": "Kopioi",
-      "copied": "Kopioitu",
       "status": {
         "verified": "Vahvistettu",
         "verifiedInfo": "Sähköpostipalveluntarjoaja vahvisti verkkotunnuksen.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Poistetaanko tämä osoite?",
       "removeConfirm": "Tästä lähtien osoitteeseen {address} lähetetyt viestit hylätään. Jo vastaanotetut viestit jäävät sähköpostilaatikkoosi.",
       "removeButton": "Poista",
-      "removed": "{address} poistettiin.",
-      "copy": "Kopioi",
-      "copied": "Kopioitu"
+      "removed": "{address} poistettiin."
     },
     "inbox": {
       "title": "Viestit",
@@ -7347,8 +7347,6 @@
       "address": "Lähettää verkkotunnuksen tälle palvelimelle. Pidä vain nämä osoitteet: toinen osoite lähettäisi joitain kävijöitä muualle.",
       "alias": "Lähettää aliverkkotunnuksen minne pääverkkotunnus menee, vaikka sen osoite muuttuisi."
     },
-    "copy": "Kopioi",
-    "copied": "Kopioitu",
     "main": {
       "title": "Tee {domain} pääverkkotunnukseksi",
       "intro": "{domain} tulee tämän Bragnanin osoitteeksi {main} sijaan.",

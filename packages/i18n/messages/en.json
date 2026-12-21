@@ -12,6 +12,8 @@
     "confirmTitle": "Are you sure?",
     "delete": "Delete",
     "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
     "save": "Save",
     "saved": "Saved",
     "back": "Back",
@@ -840,7 +842,7 @@
       "title": "Code sandbox",
       "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
       "notConfigured": "The code sandbox is not set up on this server.",
-      "notConfiguredHow": "If Server cannot install it here, run ./install.sh install --sandbox in the install folder on the server.",
+      "notConfiguredHow": "Server installs it, or shows the command to run when it cannot.",
       "gvisor": "Isolated with gVisor",
       "container": "Without gVisor",
       "unreachable": "Not answering",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Programs run behind an extra wall, gVisor, that keeps them away from this server.",
       "containerInfo": "Programs run in a container, without gVisor’s extra wall. It is less safe: install gVisor on the server to add it.",
       "unreachableInfo": "The sandbox does not answer: no program can run until it is back.",
-      "openServer": "Open Server to install it",
       "noRoom": "Not downloaded: the server's disk is nearly full. Free some space (5 GB are needed); it is tried again every hour.",
       "capacity": "Sized for this server: at most {count, plural, one {# workshop} other {# workshops}} open at a time, each with up to {memory} of memory and {disk} of disk. Memory is taken only while a workshop is open, and Bragnan comes first when the server runs short.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "This server’s voice",
       "intro": "Models that run on this server. Nothing is downloaded until an administrator asks; every file is checked against its published checksum.",
-      "notConfigured": "This server has no voice service. Start it with the compose profile voice and set BRAGNAN_VOICE_URL (see the operations guide).",
+      "notConfigured": "This server has no voice service. Install it in Administration, Server.",
       "unreachable": "The voice service does not answer right now.",
       "hardware": "This server: {cores} cores ({arch}), {memory} of memory, {disk} free for models.",
       "gpuUnused": "A graphics card is present but not used: speech runs on the processor.",
@@ -6338,9 +6339,10 @@
     "save": "Check and save"
   },
   "server": {
+    "open": "Open Server to install it",
     "manager": {
-      "none": "This install has no manager, so these parts are added with a command on the server.",
-      "silent": "The manager does not answer. Check that its container runs: ./install.sh status",
+      "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
+      "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
       "busy": "Another job is running. Wait until it is finished."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Code sandbox",
         "what": "Lets the assistant run code and a browser, isolated from the rest of the server with gVisor.",
         "removing": "The assistant will no longer run code or use a browser.",
-        "noGvisor": "gVisor is not on this server. Install it once with: ./install.sh install --sandbox"
+        "noGvisor": "The sandbox needs gVisor, which is not on this server yet and cannot be installed from here. Run this command once on the server itself, in a terminal (over SSH, for example), not inside a container. It installs gVisor, then the sandbox:",
+        "byCommand": "It is installed with the command shown here, run on the server."
       },
       "blocked": {
         "old_template": "Bragnan was deployed with an older template: replace it once to change services here.",
@@ -6414,13 +6417,14 @@
       "never": "No backup has been made yet.",
       "byHostNone": "Your host makes the backups: Bragnan does not see them.",
       "failed": "The last attempt failed, {time}.",
-      "byHand": "On the server:",
+      "byHand": "On the server, in the folder where Bragnan was installed:",
       "nightly": "Back up every night",
-      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest seven (BACKUP_KEEP) and removes older ones.",
+      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest ones and removes older ones.",
       "nightlyNeedsManager": "Needs the manager, which this install does not have.",
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
-      "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile."
+      "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
+      "nightlyKept": "At 3:00, server time. Each backup, nightly or not, keeps the {count, plural, one {latest one} other {# latest ones}} and removes older ones."
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -7125,8 +7129,6 @@
       "missingInfo": "The public DNS does not show it yet. It is needed to send or receive mail.",
       "optional": "Recommended",
       "optionalInfo": "Not published yet. Mail works without it, but it makes mail less likely to be marked as spam.",
-      "copy": "Copy",
-      "copied": "Copied",
       "status": {
         "verified": "Verified",
         "verifiedInfo": "The mail provider confirmed the domain.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Remove this address?",
       "removeConfirm": "Mail sent to {address} will be refused from now on. Messages already received stay in your inbox.",
       "removeButton": "Remove",
-      "removed": "{address} was removed.",
-      "copy": "Copy",
-      "copied": "Copied"
+      "removed": "{address} was removed."
     },
     "inbox": {
       "title": "Messages",
@@ -7347,8 +7347,6 @@
       "address": "Sends the domain to this server. Keep only these addresses: another one would send some visitors elsewhere.",
       "alias": "Sends the subdomain wherever the main domain goes, even if its address changes."
     },
-    "copy": "Copy",
-    "copied": "Copied",
     "main": {
       "title": "Make {domain} the main domain",
       "intro": "{domain} becomes the address of this Bragnan, instead of {main}.",

@@ -1,20 +1,10 @@
 "use client";
 
-import {
-  ActionIcon,
-  Alert,
-  Anchor,
-  Button,
-  CopyButton,
-  NumberInput,
-  PasswordInput,
-  Switch,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
-import { IconCheck, IconCopy, IconRefresh, IconWorldWww } from "@tabler/icons-react";
+import { Alert, Anchor, Button, NumberInput, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { IconRefresh, IconWorldWww } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { CopyIcon } from "../Copy";
 import { InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
@@ -343,12 +333,12 @@ function Domain({ domain }: { domain: MailDomain }) {
                 <dt className="text-muted">{t("name")}</dt>
                 <dd className="m-0 flex min-w-0 items-center gap-1">
                   <span className="font-mono break-all">{r.name}</span>
-                  <Copy value={r.name} />
+                  <CopyIcon value={r.name} />
                 </dd>
                 <dt className="text-muted">{t("value")}</dt>
                 <dd className="m-0 flex min-w-0 items-center gap-1">
                   <span className="font-mono break-all">{r.value}</span>
-                  <Copy value={r.value} />
+                  <CopyIcon value={r.value} />
                 </dd>
               </dl>
               {r.spf_mechanism && !r.found && (
@@ -376,19 +366,4 @@ function purposeKey(p: string) {
   ].includes(p)
     ? p
     : "other";
-}
-
-function Copy({ value }: { value: string }) {
-  const t = useTranslations("addresses.admin");
-  return (
-    <CopyButton value={value}>
-      {({ copied, copy }) => (
-        <Tooltip label={copied ? t("copied") : t("copy")}>
-          <ActionIcon size="sm" variant="subtle" onClick={copy} aria-label={t("copy")}>
-            {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
-          </ActionIcon>
-        </Tooltip>
-      )}
-    </CopyButton>
-  );
 }

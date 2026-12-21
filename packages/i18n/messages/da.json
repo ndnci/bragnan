@@ -12,6 +12,8 @@
     "confirmTitle": "Er du sikker?",
     "delete": "Slet",
     "close": "Luk",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
     "save": "Gem",
     "saved": "Gemt",
     "back": "Tilbage",
@@ -840,7 +842,7 @@
       "title": "Kodesandkasse",
       "intro": "Hvor assistenten kører de programmer, den skriver, for alle på denne instans. Hver funktion nedenfor kan slås fra når som helst.",
       "notConfigured": "Kodesandkassen er ikke sat op på denne server.",
-      "notConfiguredHow": "Hvis Server ikke kan installere det her, kør ./install.sh install --sandbox i installationsmappen på serveren.",
+      "notConfiguredHow": "Serveren installerer det, eller viser kommandoen, der skal køres, når det ikke kan.",
       "gvisor": "Isoleret med gVisor",
       "container": "Uden gVisor",
       "unreachable": "Svarer ikke",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Programmer kører bag en ekstra mur, gVisor, der holder dem væk fra denne server.",
       "containerInfo": "Programmer kører i en container uden gVisors ekstra mur. Det er mindre sikkert: installer gVisor på serveren for at tilføje det.",
       "unreachableInfo": "Sandkassen svarer ikke: intet program kan køre, før den er tilbage.",
-      "openServer": "Åbn Server for at installere det",
       "noRoom": "Ikke downloadet: serverens disk er næsten fuld. Frigør noget plads (5 GB er nødvendigt); der forsøges igen hver time.",
       "capacity": "Dimensioneret til denne server: højst {count, plural, one {# værksted} other {# værksteder}} åbne ad gangen, hver med op til {memory} hukommelse og {disk} disk. Hukommelse bruges kun, mens et værksted er åbent, og Bragnan kommer først, når serveren løber tør.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Denne servers stemme",
       "intro": "Modeller, der kører på denne server. Intet downloades, før en administrator beder om det; hver fil kontrolleres mod dens offentliggjorte kontrolsum.",
-      "notConfigured": "Denne server har ingen stemmetjeneste. Start den med compose-profilen voice og sæt BRAGNAN_VOICE_URL (se driftsvejledningen).",
+      "notConfigured": "Denne server har ingen stemmetjeneste. Installer den i Administration, Server.",
       "unreachable": "Stemmetjenesten svarer ikke lige nu.",
       "hardware": "Denne server: {cores} kerner ({arch}), {memory} hukommelse, {disk} ledig plads til modeller.",
       "gpuUnused": "Et grafikkort er til stede, men bruges ikke: tale kører på processoren.",
@@ -6338,9 +6339,10 @@
     "save": "Kontroller og gem"
   },
   "server": {
+    "open": "Åbn Server for at installere det",
     "manager": {
-      "none": "Denne installation har ingen manager, så disse dele tilføjes med en kommando på serveren.",
-      "silent": "Manageren svarer ikke. Tjek, at dens container kører: ./install.sh status",
+      "none": "Denne installation har ingen manager: hver af disse dele tilføjes med en kommando, der køres på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden).",
+      "silent": "Manageren svarer ikke. Kontrollér, at dens container kører med denne kommando på serveren i den mappe, hvor Bragnan blev installeret:",
       "busy": "Et andet job kører. Vent, indtil det er færdigt."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Kodesandkasse",
         "what": "Lader assistenten køre kode og en browser, isoleret fra resten af serveren med gVisor.",
         "removing": "Assistenten vil ikke længere køre kode eller bruge en browser.",
-        "noGvisor": "gVisor er ikke på denne server. Installér det én gang med: ./install.sh install --sandbox"
+        "noGvisor": "Sandkassen har brug for gVisor, som endnu ikke er på denne server og ikke kan installeres herfra. Kør denne kommando én gang på selve serveren i en terminal (over SSH, for eksempel), ikke inde i en container. Den installerer gVisor og derefter sandkassen:",
+        "byCommand": "Det installeres med kommandoen vist her, kørt på serveren."
       },
       "blocked": {
         "old_template": "Bragnan blev udrullet med en ældre skabelon: erstat den én gang for at ændre tjenester her.",
@@ -6414,13 +6417,14 @@
       "never": "Der er endnu ikke lavet nogen sikkerhedskopi.",
       "byHostNone": "Din vært laver sikkerhedskopierne: Bragnan ser dem ikke.",
       "failed": "Det sidste forsøg mislykkedes, {time}.",
-      "byHand": "På serveren:",
+      "byHand": "På serveren, i den mappe, hvor Bragnan blev installeret:",
       "nightly": "Sikkerhedskopiér hver nat",
-      "nightlyHelp": "Kl. 3:00, server-tid. Hver sikkerhedskopi, natlig eller ej, beholder de seneste syv (BACKUP_KEEP) og fjerner ældre.",
+      "nightlyHelp": "Kl. 3:00, server-tid. Hver backup, natlig eller ej, beholder de seneste og fjerner ældre.",
       "nightlyNeedsManager": "Kræver manageren, som denne installation ikke har.",
       "byHost": "Min vært sikkerhedskopierer denne server",
       "byHostHelp": "Sundhed stopper så med at bede om sikkerhedskopier. Test en gendannelse fra tid til anden.",
-      "what": "Sikkerhedskopien går til installationsmappen for sikkerhedskopier. Bragnan fortsætter med at arbejde imens."
+      "what": "Sikkerhedskopien går til installationsmappen for sikkerhedskopier. Bragnan fortsætter med at arbejde imens.",
+      "nightlyKept": "Kl. 3:00, server-tid. Hver backup, natlig eller ej, beholder {count, plural, one {den seneste} other {de # seneste}} og fjerner ældre."
     },
     "antivirus": {
       "title": "Antivirus-adresse",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Den offentlige DNS viser den endnu ikke. Den er nødvendig for at sende eller modtage e-mail.",
       "optional": "Anbefalet",
       "optionalInfo": "Ikke offentliggjort endnu. E-mail fungerer uden, men det gør e-mail mindre tilbøjelig til at blive markeret som spam.",
-      "copy": "Kopiér",
-      "copied": "Kopieret",
       "status": {
         "verified": "Bekræftet",
         "verifiedInfo": "Mailudbyderen bekræftede domænet.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Fjern denne adresse?",
       "removeConfirm": "Mail sendt til {address} vil blive afvist fremover. Allerede modtagne beskeder forbliver i din indbakke.",
       "removeButton": "Fjern",
-      "removed": "{address} blev fjernet.",
-      "copy": "Kopiér",
-      "copied": "Kopieret"
+      "removed": "{address} blev fjernet."
     },
     "inbox": {
       "title": "Beskeder",
@@ -7347,8 +7347,6 @@
       "address": "Sender domænet til denne server. Behold kun disse adresser: en anden ville sende nogle besøgende andre steder hen.",
       "alias": "Sender underdomænet, uanset hvor hoveddomænet går, selvom dets adresse ændres."
     },
-    "copy": "Kopiér",
-    "copied": "Kopieret",
     "main": {
       "title": "Gør {domain} til hoveddomæne",
       "intro": "{domain} bliver adressen på denne Bragnan i stedet for {main}.",

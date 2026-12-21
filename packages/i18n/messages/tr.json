@@ -12,6 +12,8 @@
     "confirmTitle": "Emin misiniz?",
     "delete": "Sil",
     "close": "Kapat",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
     "save": "Kaydet",
     "saved": "Kaydedildi",
     "back": "Geri",
@@ -840,7 +842,7 @@
       "title": "Kod kum havuzu",
       "intro": "Asistanın yazdığı programları bu örnekteki herkes için çalıştırdığı yerdir. Aşağıdaki her özellik istediğiniz zaman kapatılabilir.",
       "notConfigured": "Kod kum havuzu bu sunucuda kurulu değil.",
-      "notConfiguredHow": "Sunucu buraya yükleyemezse, sunucudaki yükleme klasöründe ./install.sh install --sandbox komutunu çalıştırın.",
+      "notConfiguredHow": "Sunucu bunu kurar veya kuramadığında çalıştırılacak komutu gösterir.",
       "gvisor": "gVisor ile izole edilmiş",
       "container": "gVisor olmadan",
       "unreachable": "Yanıt vermiyor",
@@ -890,7 +892,6 @@
       "gvisorInfo": "Programlar, onları bu sunucudan uzak tutan ek bir duvar olan gVisor'un arkasında çalışır.",
       "containerInfo": "Programlar, gVisor'un ek duvarı olmadan bir kapsayıcıda çalışır. Daha az güvenlidir: eklemek için sunucuya gVisor'u kurun.",
       "unreachableInfo": "Kum havuzu yanıt vermiyor: geri gelene kadar hiçbir program çalışamaz.",
-      "openServer": "Yüklemek için Sunucuyu Aç",
       "noRoom": "İndirilmedi: sunucunun diski neredeyse dolu. Biraz yer açın (5 GB gerekli); her saat tekrar denenir.",
       "capacity": "Bu sunucu için boyutlandırılmış: aynı anda en fazla {count, plural, one {# atölye} other {# atölye}} açık, her biri en fazla {memory} bellek ve {disk} disk ile. Bellek yalnızca bir atölye açıkken alınır ve sunucu yetersiz kaldığında Bragnan önceliklidir.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Bu sunucunun sesi",
       "intro": "Bu sunucuda çalışan modeller. Bir yönetici talep etmedikçe hiçbir şey indirilmez; her dosya yayınlanan sağlama toplamına karşı kontrol edilir.",
-      "notConfigured": "Bu sunucuda ses hizmeti yok. compose profili voice ile başlatın ve BRAGNAN_VOICE_URL ayarlayın (operasyon kılavuzuna bakın).",
+      "notConfigured": "Bu sunucuda ses hizmeti yok. Yönetim, Sunucu bölümünde kurun.",
       "unreachable": "Ses hizmeti şu anda cevap vermiyor.",
       "hardware": "Bu sunucu: {cores} çekirdek ({arch}), {memory} bellek, modeller için {disk} boş alan.",
       "gpuUnused": "Bir grafik kartı mevcut ancak kullanılmıyor: konuşma işlemcide çalışıyor.",
@@ -6338,9 +6339,10 @@
     "save": "Kontrol et ve kaydet"
   },
   "server": {
+    "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
-      "none": "Bu kurulumda yönetici yok, bu nedenle bu parçalar sunucuda bir komutla eklenir.",
-      "silent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin: ./install.sh status",
+      "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
+      "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
       "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Kod kum havuzu",
         "what": "Asistanın, gVisor ile sunucunun geri kalanından izole edilmiş şekilde kod ve tarayıcı çalıştırmasını sağlar.",
         "removing": "Asistan artık kod çalıştırmayacak veya tarayıcı kullanmayacak.",
-        "noGvisor": "gVisor bu sunucuda yok. Bir kez şu komutla yükleyin: ./install.sh install --sandbox"
+        "noGvisor": "Sandbox, henüz bu sunucuda olmayan ve buradan kurulamayan gVisor gerektirir. Bu komutu sunucunun kendisinde, bir terminalde (örneğin SSH üzerinden), bir konteyner içinde değil, bir kez çalıştırın. gVisor'ı ve ardından sandbox'ı kurar:",
+        "byCommand": "Sunucuda çalıştırılan, burada gösterilen komutla kurulur."
       },
       "blocked": {
         "old_template": "Bragnan eski bir şablonla dağıtıldı: buradaki hizmetleri değiştirmek için bir kez değiştirin.",
@@ -6414,13 +6417,14 @@
       "never": "Henüz hiç yedek alınmadı.",
       "byHostNone": "Yedekleri sunucunuz alır: Bragnan bunları görmez.",
       "failed": "Son deneme başarısız oldu, {time}.",
-      "byHand": "Sunucuda:",
+      "byHand": "Sunucuda, Bragnan'ın kurulduğu klasörde:",
       "nightly": "Her gece yedekle",
-      "nightlyHelp": "Saat 3:00'te, sunucu saatine göre. Her yedek, gece veya değil, en son yediyi (BACKUP_KEEP) tutar ve eskilerini siler.",
+      "nightlyHelp": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, en son olanları tutar ve eskileri kaldırır.",
       "nightlyNeedsManager": "Yönetici gerektirir, bu kurulumda yok.",
       "byHost": "Sunucumu barındıran sağlayıcı yedekler",
       "byHostHelp": "Sağlık daha sonra yedek istemeyi durdurur. Zaman zaman bir geri yükleme testi yapın.",
-      "what": "Yedek, kurulumun yedekler klasörüne gider. Bu sırada Bragnan çalışmaya devam eder."
+      "what": "Yedek, kurulumun yedekler klasörüne gider. Bu sırada Bragnan çalışmaya devam eder.",
+      "nightlyKept": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, {count, plural, one {en son olanı} other {# en son olanları}} tutar ve eskileri kaldırır."
     },
     "antivirus": {
       "title": "Antivirüs adresi",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Genel DNS henüz göstermiyor. Posta göndermek veya almak için gereklidir.",
       "optional": "Önerilen",
       "optionalInfo": "Henüz yayınlanmadı. Posta onsuz çalışır, ancak spam olarak işaretlenme olasılığını azaltır.",
-      "copy": "Kopyala",
-      "copied": "Kopyalandı",
       "status": {
         "verified": "Doğrulandı",
         "verifiedInfo": "Posta sağlayıcısı alan adını onayladı.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Bu adres kaldırılsın mı?",
       "removeConfirm": "{address} adresine gönderilen postalar artık reddedilecek. Daha önce alınan mesajlar gelen kutunuzda kalır.",
       "removeButton": "Kaldır",
-      "removed": "{address} kaldırıldı.",
-      "copy": "Kopyala",
-      "copied": "Kopyalandı"
+      "removed": "{address} kaldırıldı."
     },
     "inbox": {
       "title": "Mesajlar",
@@ -7347,8 +7347,6 @@
       "address": "Alan adını bu sunucuya yönlendirir. Yalnızca bu adresleri tutun: başka bir adres bazı ziyaretçileri başka yere yönlendirir.",
       "alias": "Alt alan adını, ana alan adı nereye gidiyorsa oraya yönlendirir, adresi değişse bile."
     },
-    "copy": "Kopyala",
-    "copied": "Kopyalandı",
     "main": {
       "title": "{domain} alan adını ana alan adı yap",
       "intro": "{domain}, {main} yerine bu Bragnan'ın adresi olur.",

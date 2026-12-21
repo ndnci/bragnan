@@ -12,6 +12,8 @@
     "confirmTitle": "Sei sicuro?",
     "delete": "Elimina",
     "close": "Chiudi",
+    "copy": "Copia",
+    "copied": "Copiato",
     "save": "Salva",
     "saved": "Salvato",
     "back": "Indietro",
@@ -840,7 +842,7 @@
       "title": "Sandbox del codice",
       "intro": "Dove l'assistente esegue i programmi che scrive, per tutti su questa istanza. Ogni funzione qui sotto si può disattivare in qualsiasi momento.",
       "notConfigured": "La sandbox del codice non è installata su questo server.",
-      "notConfiguredHow": "Se Server non può installarlo qui, esegui ./install.sh install --sandbox nella cartella di installazione sul server.",
+      "notConfiguredHow": "Il server lo installa, o mostra il comando da eseguire quando non può.",
       "gvisor": "Isolata con gVisor",
       "container": "Senza gVisor",
       "unreachable": "Non risponde",
@@ -890,7 +892,6 @@
       "gvisorInfo": "I programmi girano dietro una barriera in più, gVisor, che li tiene lontani da questo server.",
       "containerInfo": "I programmi girano in un container, senza la barriera in più di gVisor. È meno sicuro: installa gVisor sul server per aggiungerla.",
       "unreachableInfo": "La sandbox non risponde: nessun programma può girare finché non torna.",
-      "openServer": "Apri Server per installarlo",
       "noRoom": "Non scaricato: il disco del server è quasi pieno. Libera un po' di spazio (sono necessari 5 GB); verrà riprovato ogni ora.",
       "capacity": "Dimensionato per questo server: al massimo {count, plural, one {# officina} other {# officine}} aperte contemporaneamente, ciascuna con fino a {memory} di memoria e {disk} di disco. La memoria viene occupata solo mentre un'officina è aperta, e Bragnan ha la priorità quando il server scarseggia.",
       "requests": {
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "La voce di questo server",
       "intro": "Modelli che funzionano su questo server. Non si scarica nulla finché un amministratore non lo chiede; ogni file viene verificato con il suo checksum pubblicato.",
-      "notConfigured": "Questo server non ha un servizio vocale. Avvialo con il profilo compose voice e imposta BRAGNAN_VOICE_URL (vedi la guida operativa).",
+      "notConfigured": "Questo server non ha un servizio vocale. Installalo in Amministrazione, Server.",
       "unreachable": "Il servizio vocale non risponde in questo momento.",
       "hardware": "Questo server: {cores} core ({arch}), {memory} di memoria, {disk} liberi per i modelli.",
       "gpuUnused": "C’è una scheda grafica, ma non viene usata: la voce gira sul processore.",
@@ -6338,9 +6339,10 @@
     "save": "Verifica e salva"
   },
   "server": {
+    "open": "Apri Server per installarlo",
     "manager": {
-      "none": "Questa installazione non ha il manager: queste parti si aggiungono con un comando sul server.",
-      "silent": "Il manager non risponde. Controlla che il suo container sia in esecuzione: ./install.sh status",
+      "none": "Questa installazione non ha un manager: ciascuna di queste parti viene aggiunta con un comando, eseguito sul server nella cartella in cui è stato installato Bragnan (/opt/bragnan, a meno che tu non ne abbia scelto un'altra).",
+      "silent": "Il manager non risponde. Verifica che il suo container sia in esecuzione con questo comando, sul server, nella cartella in cui è stato installato Bragnan:",
       "busy": "Un’altra operazione è in corso. Attendi che finisca."
     },
     "parts": {
@@ -6377,7 +6379,8 @@
         "name": "Sandbox del codice",
         "what": "Permette all’assistente di eseguire codice e un browser, isolati dal resto del server con gVisor.",
         "removing": "L’assistente non eseguirà più codice né userà un browser.",
-        "noGvisor": "gVisor non è su questo server. Installalo una volta con: ./install.sh install --sandbox"
+        "noGvisor": "La sandbox necessita di gVisor, che non è ancora presente su questo server e non può essere installato da qui. Esegui questo comando una volta sul server stesso, in un terminale (ad esempio via SSH), non all'interno di un container. Installa gVisor, poi la sandbox:",
+        "byCommand": "Viene installata con il comando mostrato qui, eseguito sul server."
       },
       "blocked": {
         "old_template": "Bragnan è stato distribuito con un vecchio modello: sostituiscilo una volta per cambiare i servizi qui.",
@@ -6414,13 +6417,14 @@
       "never": "Non è ancora stato fatto alcun backup.",
       "byHostNone": "Il tuo hosting fa i backup: Bragnan non li vede.",
       "failed": "L’ultimo tentativo è fallito, {time}.",
-      "byHand": "Sul server:",
+      "byHand": "Sul server, nella cartella in cui è stato installato Bragnan:",
       "nightly": "Backup ogni notte",
-      "nightlyHelp": "Alle 3:00, ora del server. Ogni backup, notturno o no, conserva gli ultimi sette (BACKUP_KEEP) e rimuove i più vecchi.",
+      "nightlyHelp": "Alle 3:00, ora del server. Ogni backup, notturno o meno, conserva gli ultimi e rimuove quelli più vecchi.",
       "nightlyNeedsManager": "Richiede il manager, che questa installazione non ha.",
       "byHost": "Il mio hosting fa il backup di questo server",
       "byHostHelp": "Salute smette allora di chiedere backup. Prova un ripristino ogni tanto.",
-      "what": "Il backup va nella cartella backups dell’installazione. Bragnan continua a funzionare nel frattempo."
+      "what": "Il backup va nella cartella backups dell’installazione. Bragnan continua a funzionare nel frattempo.",
+      "nightlyKept": "Alle 3:00, ora del server. Ogni backup, notturno o meno, conserva {count, plural, one {l'ultimo} other {gli # ultimi}} e rimuove quelli più vecchi."
     },
     "antivirus": {
       "title": "Indirizzo dell’antivirus",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Il DNS pubblico non lo mostra ancora. Serve per inviare o ricevere email.",
       "optional": "Consigliato",
       "optionalInfo": "Non ancora pubblicato. Le email funzionano anche senza, ma aiuta a non finire nello spam.",
-      "copy": "Copia",
-      "copied": "Copiato",
       "status": {
         "verified": "Verificato",
         "verifiedInfo": "Il fornitore email ha confermato il dominio.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Rimuovere questo indirizzo?",
       "removeConfirm": "Da ora le email inviate a {address} saranno rifiutate. I messaggi già ricevuti restano nella casella.",
       "removeButton": "Rimuovi",
-      "removed": "{address} è stato rimosso.",
-      "copy": "Copia",
-      "copied": "Copiato"
+      "removed": "{address} è stato rimosso."
     },
     "inbox": {
       "title": "Messaggi",
@@ -7347,8 +7347,6 @@
       "address": "Manda il dominio a questo server. Tieni solo questi indirizzi: un altro manderebbe parte dei visitatori altrove.",
       "alias": "Manda il sottodominio dove va il dominio principale, anche se il suo indirizzo cambia."
     },
-    "copy": "Copia",
-    "copied": "Copiato",
     "main": {
       "title": "Rendi {domain} il dominio principale",
       "intro": "{domain} diventa l'indirizzo di questo Bragnan, al posto di {main}.",

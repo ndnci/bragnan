@@ -1,18 +1,7 @@
 "use client";
 
-import {
-  ActionIcon,
-  Alert,
-  Button,
-  CopyButton,
-  NumberInput,
-  PasswordInput,
-  Switch,
-  Textarea,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
-import { IconCheck, IconCopy, IconExternalLink } from "@tabler/icons-react";
+import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { IconExternalLink } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -24,6 +13,7 @@ import {
   type InstanceSettingField,
   type InstanceSettings,
 } from "@/lib/api";
+import { CopyIcon } from "../../Copy";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { draftOf, isMissing, isService, keepsSecret, SERVICES, valuesOf } from "@/lib/instanceOptions";
 import { GuideLink, SubmitButton } from "../../Explain";
@@ -239,7 +229,7 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
           </b>
           <div className="flex items-center gap-2 rounded-lg border border-line bg-bg px-2 py-1">
             <code className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere]">{callback}</code>
-            <Copy value={callback} />
+            <CopyIcon value={callback} />
           </div>
           {!(settings && id in settings.chat_webhooks) && (
             <p className="m-0 text-xs text-muted">{t("services.callbackInfo")}</p>
@@ -263,21 +253,6 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
         <GuideLink page={guide} />
       </div>
     </div>
-  );
-}
-
-function Copy({ value }: { value: string }) {
-  const t = useTranslations("addresses.admin");
-  return (
-    <CopyButton value={value}>
-      {({ copied, copy }) => (
-        <Tooltip label={copied ? t("copied") : t("copy")}>
-          <ActionIcon size="sm" variant="subtle" onClick={copy} aria-label={t("copy")}>
-            {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
-          </ActionIcon>
-        </Tooltip>
-      )}
-    </CopyButton>
   );
 }
 
