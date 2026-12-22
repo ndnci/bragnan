@@ -1,6 +1,7 @@
 //! The controller's HTTP API, for the worker only: `GET /healthz`, and behind a bearer token
 //! `POST /v1/runs`, sessions, workshops, and the images pulled on demand (`PUT /v1/images/browser`,
-//! `/build` and `/workshop`). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
+//! `/build` and `/workshop`), and `POST /v1/recheck`, which tries again an engine that started nothing
+//! ([`crate::gate`]). A fixed number of runs at a time; the others wait briefly, then are told the sandbox
 //! is busy.
 
 use std::sync::Arc;
@@ -95,6 +96,7 @@ pub fn router(c: Arc<Controller>) -> Router {
     Router::new()
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
+        .route("/v1/recheck", post(recheck))
         .route("/v1/images/{which}", axum::routing::put(want_image))
         .route("/v1/workshops/{id}", get(workshop_usage).delete(delete_workshop))
         .route("/v1/workshops/{id}/open", post(open_workshop))
@@ -125,7 +127,10 @@ async fn not_from_runs(
     if peer.is_some_and(|p| c.settings.from_a_run(p)) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    next.run(req).await
+    // To its end even when who asked is gone: what a request started, it also removes.
+    tokio::spawn(next.run(req))
+        .await
+        .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response())
 }
 
 async fn health(State(c): State<Arc<Controller>>) -> Response {
@@ -139,7 +144,8 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         status,
         Json(json!({
             "engine": engine,
-            "starts": c.docker.starts(),
+            "starts": c.docker.gate.starts(),
+            "off": c.docker.gate.off(),
             "isolation": c.settings.isolation(),
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
@@ -158,11 +164,27 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         .into_response()
 }
 
+/// Tries the engine again because an administrator asks, and says how it went.
+async fn recheck(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    c.docker.gate.again();
+    let starts = c.docker.gate.settled().await;
+    for i in c.settings.images() {
+        i.forget_failures();
+    }
+    Json(json!({ "starts": starts, "off": c.docker.gate.off() })).into_response()
+}
+
 /// Whether the image of a feature should be on this host (ADR-0045): pulled in the background when
 /// the feature is turned on, removed when it is turned off.
 #[derive(serde::Deserialize)]
 struct WantImage {
     on: bool,
+    /// Somebody asks, now: a pull that failed is tried again whatever it did before.
+    #[serde(default)]
+    again: bool,
 }
 
 async fn want_image(
@@ -187,6 +209,9 @@ async fn want_image(
     let Some(image) = image else {
         return problem(StatusCode::NOT_FOUND, "This sandbox has no such image.");
     };
+    if req.again {
+        image.forget_failures();
+    }
     if which == "workshop" && !req.on {
         // Their containers use the image; the homes stay.
         c.workshops.close_all(&c.docker, &c.sessions).await;
