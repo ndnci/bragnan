@@ -45,6 +45,7 @@ import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { LateWork } from "./LateWork";
 import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
 import { PointerLight } from "./PointerLight";
@@ -584,6 +585,7 @@ export function Presence({ opening }: { opening?: string }) {
       <PointerLight color={stateColor} />
       <PanelHost />
       <ServerState />
+      <LateWork />
       {onboardingOpen && <Onboarding />}
       <Guide />
     </>

@@ -12,6 +12,8 @@ pub use client::ManagerClient;
 pub mod install;
 pub mod job;
 pub mod server;
+pub mod usage;
+pub use usage::Use;
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;

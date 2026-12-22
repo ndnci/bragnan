@@ -76,6 +76,12 @@ pub struct Texts {
     /// starts with what it is for.
     pub feature_request_title: &'static str,
     pub feature_request_body: &'static str,
+    /// `{name}`: to who runs the server, someone finds their request too slow (ADR-0124).
+    pub slow_request_title: &'static str,
+    pub slow_request_body: &'static str,
+    /// To its owner, an administrator stopped it from the server's activity.
+    pub request_stopped_title: &'static str,
+    pub request_stopped_body: &'static str,
     /// `{feature}`: to who asked, an administrator turned it on.
     pub feature_on_title: &'static str,
     pub feature_on_body: &'static str,

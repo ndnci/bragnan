@@ -479,3 +479,82 @@ async fn nothing_starts_while_the_server_is_about_to_stop() {
     say("-1 second").await;
     assert_eq!(queue.claim("w", &q("m"), 1, 1000).await.expect("claim").len(), 1);
 }
+
+/// A handler that never listens to its context.
+struct Deaf(Arc<AtomicUsize>);
+
+impl Handler for Deaf {
+    fn kind(&self) -> &'static str {
+        "deaf"
+    }
+    fn handle(&self, _: ClaimedJob, _: JobContext) -> HandlerFuture {
+        let started = self.0.clone();
+        Box::pin(async move {
+            started.fetch_add(1, Ordering::SeqCst);
+            tokio::time::sleep(Duration::from_secs(3600)).await;
+            Ok(())
+        })
+    }
+}
+
+#[tokio::test]
+async fn a_job_stopped_by_hand_ends_at_once_even_when_it_does_not_listen() {
+    let queue = Queue::new(fresh_db().await);
+    let started = Arc::new(AtomicUsize::new(0));
+    let mut cfg = WorkerConfig::new("w", q("default"));
+    cfg.concurrency = 1;
+    cfg.poll_interval = Duration::from_millis(50);
+    cfg.stop_grace = Duration::from_millis(100);
+    // Far longer than the test: only being told can end it in time.
+    cfg.heartbeat = Duration::from_secs(600);
+    let shutdown = CancellationToken::new();
+    let worker = tokio::spawn(
+        Worker::new(queue.clone(), cfg)
+            .register(Deaf(started.clone()))
+            .run(shutdown.clone()),
+    );
+    let first = queue
+        .enqueue(NewJob::new("default", "deaf", json!({})))
+        .await
+        .expect("enqueue");
+    let later = queue
+        .enqueue(NewJob::new("default", "deaf", json!({})))
+        .await
+        .expect("enqueue");
+    let reaches = async |n: usize| {
+        tokio::time::timeout(Duration::from_secs(10), async {
+            while started.load(Ordering::SeqCst) < n {
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        })
+        .await
+        .expect("started in time");
+    };
+    reaches(1).await;
+    let since: Option<time::OffsetDateTime> =
+        sqlx::query_scalar("SELECT max(started_at) FROM jobs WHERE status = 'running'")
+            .fetch_one(queue.db().system())
+            .await
+            .expect("started_at");
+    assert!(since.is_some());
+
+    assert!(queue.stop(first.id).await.expect("stop"));
+    assert_eq!(status(&queue, first.id).await.0, "cancelled");
+    // The only place is free again: the next one starts, and the stopped one never comes back.
+    tokio::time::timeout(Duration::from_secs(10), reaches(2))
+        .await
+        .expect("the place was freed");
+    assert_eq!(status(&queue, first.id).await, ("cancelled".into(), 1));
+
+    // One that waits never starts; one that ended cannot be stopped.
+    let waiting = queue
+        .enqueue(NewJob::new("default", "deaf", json!({})))
+        .await
+        .expect("enqueue");
+    assert!(queue.stop(waiting.id).await.expect("stop"));
+    assert!(!queue.stop(waiting.id).await.expect("stop"));
+    assert!(queue.stop(later.id).await.expect("stop"));
+    shutdown.cancel();
+    worker.await.expect("worker");
+    assert_eq!(started.load(Ordering::SeqCst), 2);
+}

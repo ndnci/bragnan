@@ -6,7 +6,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
 
-use crate::{Action, Job, Keep, Order, Status};
+use crate::{Action, Job, Keep, Order, Status, Use};
 
 #[derive(Clone)]
 pub struct ManagerClient {
@@ -54,6 +54,15 @@ impl ManagerClient {
 
     pub async fn status(&self) -> Result<Status, Error> {
         let res = self.send(reqwest::Method::GET, "/v1/status", None).await?;
+        if !res.status().is_success() {
+            return Err(Self::unavailable());
+        }
+        res.json().await.map_err(|_| Self::unavailable())
+    }
+
+    /// What the machine and its containers use now. A manager older than this has no answer.
+    pub async fn usage(&self) -> Result<Use, Error> {
+        let res = self.send(reqwest::Method::GET, "/v1/use", None).await?;
         if !res.status().is_success() {
             return Err(Self::unavailable());
         }

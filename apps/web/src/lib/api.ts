@@ -499,7 +499,10 @@ export function useHelpers(id: string, { state, q, sort, offset, limit }: Helper
     queryFn: () =>
       unwrap(
         api.GET("/api/v1/runs/{id}/helpers", {
-          params: { path: { id }, query: { state: state ?? undefined, q: q || undefined, sort, offset, limit } },
+          params: {
+            path: { id },
+            query: { state: state ?? undefined, q: q || undefined, sort, offset, limit },
+          },
         }),
       ),
     placeholderData: (before, query) => (query?.queryKey[2] === id ? before : undefined),
@@ -3327,6 +3330,59 @@ export function useServer() {
     queryKey: serverKey,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server")),
     refetchInterval: (q) => (q.state.data?.status?.job?.state === "running" ? 2000 : false),
+  });
+}
+
+export type ServerUse = Schemas["ServerUse"];
+export type ServerWork = Schemas["ServerWork"];
+export type ServerWorkState = Schemas["WorkState"];
+
+const workKey = ["server", "work"] as const;
+
+/** What the machine uses, read every two seconds while a screen shows it. */
+export function useServerUse() {
+  return useQuery({
+    queryKey: ["server", "use"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
+    refetchInterval: 2000,
+  });
+}
+
+/** Everything the server works on (ADR-0124). */
+export function useServerWork() {
+  return useQuery({
+    queryKey: workKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    refetchInterval: 3000,
+  });
+}
+
+/** What takes far longer than it should, looked for every minute wherever the person is in the app. */
+export function useLateWork() {
+  return useQuery({
+    queryKey: ["server", "late-work"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    select: (all) => all.work.filter((w) => w.late),
+    refetchInterval: 60_000,
+  });
+}
+
+export function useStopWork() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ source, id }: Pick<ServerWork, "source" | "id">) =>
+      unwrap(api.POST("/api/v1/admin/work/{source}/{id}/stop", { params: { path: { source, id } } })),
+    onSuccess: (now) => {
+      qc.setQueryData(workKey, now);
+      qc.setQueryData(["server", "late-work"], now);
+    },
+  });
+}
+
+/** Tells the people who run the server that this request is too slow. */
+export function useReportSlow() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/slow", { params: { path: { id } } })),
   });
 }
 

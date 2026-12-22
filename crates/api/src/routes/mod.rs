@@ -65,5 +65,6 @@ pub mod updates;
 pub mod vault;
 pub mod vault_sources;
 pub mod voice;
+pub mod work;
 pub mod workshop;
 pub mod workspaces;

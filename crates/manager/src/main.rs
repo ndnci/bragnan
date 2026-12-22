@@ -42,6 +42,7 @@ async fn serve() -> Result<(), String> {
         .map_err(|e| format!("binding {bind}: {e}"))?;
     tracing::info!(dir = %install.dir.display(), %bind, "manager ready");
     let manager = Arc::new(server::Manager {
+        usage: Default::default(),
         install,
         token,
         starting: tokio::sync::Mutex::new(()),

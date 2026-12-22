@@ -1,0 +1,52 @@
+"use client";
+
+import { Button } from "@mantine/core";
+import { useNow, useTranslations } from "next-intl";
+import { useCan } from "@/lib/access";
+import { useReportSlow, useRunLimits } from "@/lib/api";
+import { isSlow } from "@/lib/serverWork";
+import { useUi } from "@/lib/store";
+import { useNotify } from "../panels/ui";
+
+/** A request that takes far longer than it should: whom to tell, or where to look for who runs the server. */
+export function SlowNote({ runId }: { runId: string }) {
+  const t = useTranslations("work.slow");
+  const run = useRunLimits(runId, true).data;
+  const now = useNow({ updateInterval: 30_000 });
+  const runs = useCan("server");
+  const openSettings = useUi((s) => s.openSettings);
+  const report = useReportSlow();
+  const notify = useNotify();
+  if (!run || !isSlow({ ...run, research: researching(run.research) }, now.getTime())) return null;
+  return (
+    <div className="mt-2 text-start text-xs text-muted" data-testid="slow-note">
+      <p className="m-0">{t(run.status === "queued" ? "waiting" : "long")}</p>
+      {runs ? (
+        <Button
+          className="mt-2"
+          size="compact-sm"
+          radius="xl"
+          variant="light"
+          onClick={() => openSettings("work")}
+        >
+          {t("look")}
+        </Button>
+      ) : report.isSuccess ? (
+        <p className="m-0 mt-2">{t("told")}</p>
+      ) : (
+        <Button
+          className="mt-2"
+          size="compact-sm"
+          radius="xl"
+          variant="light"
+          loading={report.isPending}
+          onClick={() => report.mutate(runId, { onError: notify.error })}
+        >
+          {t("tell")}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+const researching = (research: string | null | undefined) => research === "person" || research === "agent";

@@ -300,6 +300,15 @@ enum AdminCmd {
         #[arg(long)]
         yes: bool,
     },
+    /// What the server uses, and everything it works on
+    Work {
+        /// Stop this one, by the end of its id
+        #[arg(long, value_name = "ID")]
+        stop: Option<String>,
+        /// Only what takes longer than it should
+        #[arg(long, conflicts_with = "stop")]
+        late: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -473,6 +482,7 @@ async fn run(cli: Cli) -> Result<u8> {
             AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,
             AdminCmd::Set { setting, changes } => settings::set(c, &setting, &changes, out).await?,
             AdminCmd::Reset { setting, yes } => settings::reset(c, &setting, yes, out).await?,
+            AdminCmd::Work { stop, late } => things::server_work(c, stop.as_deref(), late, out).await?,
         },
         Cmd::Api { words, data } => match (api::method(&words[0]), words.as_slice()) {
             (Some(method), [_, path]) if path.starts_with('/') => {

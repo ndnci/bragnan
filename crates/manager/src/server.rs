@@ -1,5 +1,5 @@
 //! The manager's HTTP API, for Bragnan's API only: `GET /healthz`, and behind a bearer token
-//! `GET /v1/status`, `POST /v1/jobs` and `GET /v1/jobs/log`.
+//! `GET /v1/status`, `GET /v1/use`, `POST /v1/jobs` and `GET /v1/jobs/log`.
 
 use std::sync::Arc;
 
@@ -17,7 +17,8 @@ use zeroize::Zeroizing;
 
 use crate::install::{self, Install};
 use crate::job::{self, StartError};
-use crate::{Order, Status};
+use crate::usage::Usage;
+use crate::{Order, Status, Use};
 
 /// The end of the log is what explains a failure.
 const LOG_TAIL: usize = 64 * 1024;
@@ -27,11 +28,13 @@ pub struct Manager {
     pub token: Zeroizing<String>,
     /// One start at a time; the job's container is the real lock.
     pub starting: Mutex<()>,
+    pub usage: Usage,
 }
 
 pub fn router(m: Arc<Manager>) -> Router {
     Router::new()
         .route("/v1/status", get(status))
+        .route("/v1/use", get(used))
         .route("/v1/jobs", post(start))
         .route("/v1/jobs/log", get(log))
         .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
@@ -79,6 +82,17 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         can_reboot: !install::rootless().await,
         job: job::current(&m.install).await,
     })
+}
+
+async fn used(State(m): State<Arc<Manager>>) -> Json<Use> {
+    let project = m.install.project();
+    let read = m.usage.read(&m.install.dir, async |processors| {
+        tokio::join!(
+            install::containers(&project, processors),
+            install::graphics_cards(&project)
+        )
+    });
+    Json(read.await)
 }
 
 async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Response {

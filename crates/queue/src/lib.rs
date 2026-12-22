@@ -9,9 +9,11 @@
 //! * enqueue inside a caller transaction = transactional outbox.
 
 mod backoff;
+mod expected;
 mod worker;
 
 pub use backoff::Backoff;
+pub use expected::{expected_secs, kinds, waiting_secs};
 pub use worker::{Handler, HandlerFuture, JobContext, JobError, Lane, Worker, WorkerConfig};
 
 use bragnan_core::Error;
@@ -200,7 +202,7 @@ impl Queue {
         sqlx::query_as::<_, ClaimedJob>(
             // UPDATE ... RETURNING does not preserve the subquery order, so re-sort in the outer query.
             "WITH claimed AS (
-                 UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1,
+                 UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1, started_at = now(),
                         lease_expires_at = now() + ($4 * interval '1 millisecond'), updated_at = now()
                  WHERE id IN (
                      SELECT id FROM jobs
@@ -375,6 +377,23 @@ impl Queue {
         .await
         .map_err(db_err)?;
         Ok(res.rows_affected() == 1)
+    }
+
+    /// Stops a job wherever it stands, for good (operator action): one that waits never starts, and the
+    /// worker of one that runs hears it at once, else at its next heartbeat. Whether there was one.
+    pub async fn stop(&self, id: Uuid) -> Result<bool, Error> {
+        let res = sqlx::query(
+            "WITH stopped AS (
+                 UPDATE jobs SET status = 'cancelled', finished_at = now(), updated_at = now(),
+                        locked_by = NULL, lease_expires_at = NULL
+                 WHERE id = $1 AND status IN ('queued', 'running') RETURNING id)
+             SELECT pg_notify('bragnan_jobs_stopped', id::text) FROM stopped",
+        )
+        .bind(id)
+        .fetch_optional(self.db.system())
+        .await
+        .map_err(db_err)?;
+        Ok(res.is_some())
     }
 
     /// Re-queues a dead-lettered job for one more attempt (operator action).

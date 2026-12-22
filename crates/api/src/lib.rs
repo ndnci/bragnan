@@ -324,6 +324,9 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/domains/allowed", get(routes::domains::allowed))
         .route("/admin/server", get(routes::server::get_server))
+        .route("/admin/server/use", get(routes::work::get_use))
+        .route("/admin/work", get(routes::work::list_work))
+        .route("/admin/work/{source}/{id}/stop", post(routes::work::stop_work))
         .route("/admin/server/jobs", post(routes::server::start_job))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
         .route(
@@ -494,6 +497,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/runs/{id}/seen", post(routes::board::seen))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
+        .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))

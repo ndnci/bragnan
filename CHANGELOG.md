@@ -38,6 +38,14 @@ its Conventional Commits.
 - **Stop one helper alone.** The request goes on without it, and its answer says what is missing.
 - In the terminal: `bragnan requests helpers`, and `--stop 3` for the third one.
 
+### Server activity
+- **What the server works on**, in Administration → Server activity: requests, jobs, browsers, updates and backups, for whom,
+  since when and how long that usually takes, with a button to stop each. What is in them is never shown.
+- **What uses the machine**: processor, memory, disk and graphics cards, with the containers that use the most.
+- **Told when something drags on.** Past twice the usual time, a notice in the corner offers to stop it or to look. Anyone
+  whose own request is that slow can tell the administrators from its bubble.
+- A stopped job always gives its place back, even when it no longer answers. In the terminal: `bragnan admin work`.
+
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
   Bragnan knows of you, or without anything about you. Nothing is remembered.

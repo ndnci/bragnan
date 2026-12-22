@@ -72,6 +72,7 @@ import {
 import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
+import { ServerWorkSettings } from "./ServerWorkSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
@@ -126,6 +127,7 @@ export const sections: Record<string, React.ComponentType> = {
   domains: DomainsSettings,
   addressDomain: AddressesAdmin,
   server: ServerSettings,
+  work: ServerWorkSettings,
   retention: RetentionSettings,
   network: NetworkSettings,
   updates: UpdatesSettings,

@@ -327,6 +327,62 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
     Ok(())
 }
 
+// ── The server ──────────────────────────────────────────────────────────────
+
+/// `1.5 GB`, as people say a memory.
+fn size(bytes: &Value) -> String {
+    format!(
+        "{:.1} GB",
+        bytes.as_f64().unwrap_or_default() / f64::from(1 << 30)
+    )
+}
+
+pub async fn server_work(client: &mut Client, stop: Option<&str>, late: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/work").await?;
+    if let Some(said) = stop {
+        let one = pick(rows(&all["work"]), said, "id", "kind")?;
+        let (source, id, kind) = (text(one, "source"), text(one, "id"), clean(text(one, "kind")));
+        let path = format!("/api/v1/admin/work/{}/{}/stop", part(source), part(id));
+        let now = client.call(Method::POST, &path, None).await?;
+        out.done(&now, &format!("Stopped: {kind} {}", tail(id)));
+        return Ok(());
+    }
+    let used = client.get("/api/v1/admin/server/use").await?;
+    if out.json {
+        println!("{}", json_text(&json!({ "use": used, "work": all })));
+        return Ok(());
+    }
+    println!(
+        "Processor {:.0} %, memory {} of {}, disk {} of {}",
+        used["cpu_percent"].as_f64().unwrap_or_default(),
+        size(&used["memory_bytes"]),
+        size(&used["memory_total_bytes"]),
+        size(&used["disk_bytes"]),
+        size(&used["disk_total_bytes"]),
+    );
+    let table = rows(&all["work"])
+        .iter()
+        .filter(|w| !late || w["late"] == true)
+        .map(|w| {
+            vec![
+                tail(text(w, "id")),
+                clean(text(w, "kind")),
+                clean(w["person"].as_str().unwrap_or("the server")),
+                clean(text(w, "state")),
+                when(w, "since"),
+                if w["late"] == true { "late" } else { "" }.to_owned(),
+            ]
+        })
+        .collect();
+    out.list(
+        &all["work"],
+        &["ID", "WHAT", "FOR", "STATE", "SINCE", ""],
+        table,
+        "Nothing is under way.",
+    );
+    Ok(())
+}
+
 // ── Inbox ───────────────────────────────────────────────────────────────────
 
 pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {

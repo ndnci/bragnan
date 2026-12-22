@@ -29,6 +29,7 @@ import {
   IconRefresh,
   IconRobot,
   IconServer2,
+  IconActivityHeartbeat,
   IconServerCog,
   IconShieldCheck,
   IconShieldLock,
@@ -354,6 +355,14 @@ export const settingsTabs: SettingsTab[] = [
   },
 
   { id: "server", panel: "admin", needs: "server", group: "server", icon: IconServerCog, search: ["server"] },
+  {
+    id: "work",
+    panel: "admin",
+    needs: "server",
+    group: "server",
+    icon: IconActivityHeartbeat,
+    search: ["work"],
+  },
   {
     id: "locations",
     panel: "admin",
