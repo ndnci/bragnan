@@ -397,7 +397,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
 
     let files = file_paths(&w).await;
     assert!(
-        files.contains(&"Imports/OpenClaw/openclaw/workspace/notes/ideas.md".to_owned()),
+        files.contains(&"Imports/OpenClaw/.openclaw/workspace/notes/ideas.md".to_owned()),
         "{files:?}"
     );
     assert!(
@@ -506,8 +506,8 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     assert!(docs.iter().any(|(_, t)| t.contains("Ada is a backend developer")));
     let files = file_paths(&w).await;
     for f in [
-        "Imports/Claude Code/claude/agents/reviewer.md",
-        "Imports/Claude Code/claude/commands/ship.md",
+        "Imports/Claude Code/.claude/agents/reviewer.md",
+        "Imports/Claude Code/.claude/commands/ship.md",
     ] {
         assert!(files.contains(&f.to_owned()), "{f} in {files:?}");
     }
