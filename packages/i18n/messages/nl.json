@@ -4182,6 +4182,7 @@
         "ok": "Code wordt uitgevoerd in een gVisor-sandbox, zonder netwerk.",
         "container": "Code wordt uitgevoerd in standaardcontainers zonder gVisor, omdat BRAGNAN_SANDBOX_RUNTIME=runc dat aangeeft. Ze delen de kernel van de host: installeer gVisor (install.sh install --sandbox) en verwijder die regel.",
         "engine": "De sandbox-controller reageert, maar de containerengine niet. Code kan niet worden uitgevoerd totdat dit gebeurt.",
+        "stuck": "De sandbox-controller antwoordt, maar er start niets in: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. De log van de sandbox-service vertelt waarom; het is vaak gVisor, of te weinig geheugen. Bragnan probeert het elke paar minuten opnieuw.",
         "unreachable": "De sandbox-controller reageert niet op zijn adres. Code kan niet worden uitgevoerd totdat dit gebeurt.",
         "off": "Er is geen code-sandbox ingesteld; de assistent kan geen code uitvoeren.",
         "browser": "De browsertools zijn ingeschakeld, maar de sandbox-controller heeft geen browser: stel BRAGNAN_SANDBOX_BROWSER_IMAGE in op de sandbox-service.",

@@ -247,12 +247,8 @@ impl Sessions {
             let Some(b) = &settings.browser else {
                 return Err(RunError::Invalid("This sandbox has no browser.".into()));
             };
-            if !b.on_demand.ready() {
-                return Err(RunError::Invalid(
-                    "The browser's image is not on this server yet: it is downloaded when an administrator \
-                     turns the browser on, which takes a few minutes."
-                        .into(),
-                ));
+            if let Some(why) = b.on_demand.missing("The browser's image", "the browser") {
+                return Err(RunError::Invalid(why));
             }
         }
         let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
@@ -328,7 +324,7 @@ impl Sessions {
                 if let Some(n) = net {
                     runner::close_network(docker, n).await;
                 }
-                return Err(RunError::Failed);
+                return Err(RunError::NotStarted);
             }
         };
         let (rd, writer) = stream.into_split();

@@ -4182,6 +4182,7 @@
         "ok": "Kod, ağ olmadan bir gVisor kum havuzunda çalışır.",
         "container": "Kod, BRAGNAN_SANDBOX_RUNTIME=runc böyle söylediği için gVisor olmadan standart kapsayıcılarda çalışır. Ana bilgisayarın çekirdeğini paylaşırlar: gVisor'u yükleyin (install.sh install --sandbox) ve bu satırı kaldırın.",
         "engine": "Kum havuzu denetleyicisi yanıt veriyor, ancak kapsayıcı motoru yanıt vermiyor. Yanıt verene kadar kod çalışamaz.",
+        "stuck": "Sandbox denetleyicisi yanıt veriyor, ancak içinde hiçbir şey başlamıyor: asistan hiçbir kod çalıştıramıyor ve tarayıcısında hiçbir sayfa açamıyor. Sandbox hizmetinin günlüğü nedenini söyler; genellikle gVisor veya çok az bellek kaynaklıdır. Bragnan her birkaç dakikada bir kendiliğinden tekrar dener.",
         "unreachable": "Kum havuzu denetleyicisi adresine yanıt vermiyor. Yanıt verene kadar kod çalışamaz.",
         "off": "Kod kum havuzu ayarlanmadı; asistan kod çalıştıramaz.",
         "browser": "Tarayıcı araçları açık, ancak kum havuzu denetleyicisinin tarayıcısı yok: kum havuzu hizmetinde BRAGNAN_SANDBOX_BROWSER_IMAGE ayarlayın.",

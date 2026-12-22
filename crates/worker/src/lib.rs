@@ -93,7 +93,8 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         } else {
             format!("sandbox.build_image:{hour_key}")
         })
-        .max_attempts(1);
+        // The sandbox often starts at the same time as the worker, and is not there yet.
+        .max_attempts(5);
         if let Err(e) = queue.enqueue(build_image).await {
             tracing::warn!(error = %e, "could not schedule the sandbox images check");
         }

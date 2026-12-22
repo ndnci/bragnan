@@ -171,6 +171,12 @@ pub enum RunError {
     Busy,
     #[error("The sandbox could not run the program.")]
     Failed,
+    /// The container was refused: nothing ran, and trying again changes nothing.
+    #[error(
+        "The sandbox could not start: nothing ran. It is the server that has a problem, not the program or the \
+         site: do not try again, and tell the user that an administrator finds why in Administration, Health."
+    )]
+    NotStarted,
 }
 
 /// A relative path inside the work directory: no `..`, no absolute path, a short safe alphabet.

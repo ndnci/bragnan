@@ -41,6 +41,9 @@ impl std::fmt::Debug for SandboxClient {
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Health {
     pub engine: bool,
+    /// Whether the last container started; nothing before the first one.
+    #[serde(default)]
+    pub starts: Option<bool>,
     pub isolation: String,
     pub free_slots: u64,
     /// Whether runs may ask for network.

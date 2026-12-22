@@ -4182,6 +4182,7 @@
         "ok": "Kod körs i en gVisor-sandlåda, utan nätverk.",
         "container": "Kod körs i standardcontainrar utan gVisor, eftersom BRAGNAN_SANDBOX_RUNTIME=runc anger det. De delar värdens kärna: installera gVisor (install.sh install --sandbox) och ta bort den raden.",
         "engine": "Sandlådekontrollen svarar, men dess containermotor svarar inte. Kod kan inte köras förrän den svarar.",
+        "stuck": "Sandlådekontrollern svarar, men inget startar i den: assistenten kan inte köra någon kod eller öppna någon sida i sin webbläsare. Loggen för sandlådetjänsten anger varför; det är ofta gVisor, eller för lite minne. Bragnan försöker igen av sig själv varje par minuter.",
         "unreachable": "Sandlådekontrollen svarar inte på sin adress. Kod kan inte köras förrän den svarar.",
         "off": "Ingen kodsandlåda är konfigurerad; assistenten kan inte köra kod.",
         "browser": "Webbläsarverktygen är på, men sandlådekontrollen har ingen webbläsare: ställ in BRAGNAN_SANDBOX_BROWSER_IMAGE på sandlådetjänsten.",

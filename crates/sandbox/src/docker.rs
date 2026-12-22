@@ -2,6 +2,8 @@
 //! the controller only; the core and the agent never reach the engine.
 
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::time::Duration;
 
 use bytes::Bytes;
@@ -32,12 +34,19 @@ pub enum DockerError {
 #[derive(Debug, Clone)]
 pub struct Docker {
     socket: PathBuf,
+    /// Whether the last container started: the engine may answer while gVisor starts nothing.
+    starts: Arc<AtomicU8>,
 }
+
+const NOT_TRIED: u8 = 0;
+const STARTS: u8 = 1;
+const STARTS_NOT: u8 = 2;
 
 impl Docker {
     pub fn new(socket: impl Into<PathBuf>) -> Self {
         Docker {
             socket: socket.into(),
+            starts: Arc::default(),
         }
     }
 
@@ -287,9 +296,30 @@ impl Docker {
     }
 
     pub async fn start(&self, id: &str) -> Result<(), DockerError> {
-        self.call(Method::POST, &format!("/containers/{}/start", encode(id)), None)
+        let started = self
+            .call(Method::POST, &format!("/containers/{}/start", encode(id)), None)
             .await
-            .map(|_| ())
+            .map(|_| ());
+        match &started {
+            Ok(()) => self.starts.store(STARTS, Ordering::Relaxed),
+            // Removed meanwhile, or no engine to ask: it says nothing about starting.
+            Err(
+                DockerError::Refused {
+                    status: 404 | 409, ..
+                }
+                | DockerError::Unreachable(_),
+            ) => {}
+            Err(_) => self.starts.store(STARTS_NOT, Ordering::Relaxed),
+        }
+        started
+    }
+
+    /// Whether the last container started; `None` before the first one.
+    pub fn starts(&self) -> Option<bool> {
+        match self.starts.load(Ordering::Relaxed) {
+            NOT_TRIED => None,
+            now => Some(now == STARTS),
+        }
     }
 
     /// Waits for the container to stop; returns its exit status.
@@ -537,6 +567,7 @@ impl Demux {
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     fn frame(kind: u8, data: &[u8]) -> Vec<u8> {
@@ -576,5 +607,36 @@ mod tests {
         assert_eq!(encode("{\"a\":1}"), "%7B%22a%22%3A1%7D");
         assert!(valid_image("ghcr.io/example/runtime:1.2@sha256:abc"));
         assert!(!valid_image("x y") && !valid_image("../x") && !valid_image("-x"));
+    }
+
+    #[tokio::test]
+    async fn a_container_that_does_not_start_is_remembered_until_one_does() {
+        let socket = std::env::temp_dir().join(format!("bragnan-engine-{}.sock", std::process::id()));
+        let _ = std::fs::remove_file(&socket);
+        let engine = tokio::net::UnixListener::bind(&socket).unwrap();
+        tokio::spawn(async move {
+            for answer in [
+                "500 Internal Server Error\r\nContent-Length: 27\r\n\r\n{\"message\":\"runsc failed\"}\n",
+                "404 Not Found\r\nContent-Length: 2\r\n\r\n{}",
+                "204 No Content\r\n\r\n",
+            ] {
+                let (mut s, _) = engine.accept().await.unwrap();
+                let mut asked = [0u8; 1024];
+                let _ = s.read(&mut asked).await;
+                s.write_all(format!("HTTP/1.1 {answer}").as_bytes())
+                    .await
+                    .unwrap();
+            }
+        });
+        let docker = Docker::new(&socket);
+        assert_eq!(docker.starts(), None);
+        assert!(docker.start("a").await.is_err());
+        assert_eq!(docker.starts(), Some(false));
+        // One removed meanwhile says nothing about the others.
+        assert!(docker.start("b").await.is_err());
+        assert_eq!(docker.starts(), Some(false));
+        docker.start("c").await.unwrap();
+        assert_eq!(docker.clone().starts(), Some(true));
+        let _ = std::fs::remove_file(&socket);
     }
 }
