@@ -148,6 +148,27 @@ export class Contract {
     return Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, this.blank(p)]));
   }
 
+  /**
+   * An answer with every field the API promises now: one recorded before a field was there gets it empty,
+   * for a screen that reads it.
+   */
+  completed(schema: Schema, value: unknown): unknown {
+    const s = this.resolve(schema);
+    if (Array.isArray(value)) return s.items ? value.map((v) => this.completed(s.items!, v)) : value;
+    if (!isItem(value)) return value;
+    const choices = s.oneOf ?? s.anyOf;
+    if (choices) {
+      const objects = choices.filter((c) => !typesOf(this.resolve(c)).includes("null"));
+      // Several shapes: nothing says which one it is.
+      return objects.length === 1 ? this.completed(objects[0]!, value) : value;
+    }
+    const { properties, required } = this.fields(s);
+    const out: Item = {};
+    for (const [k, v] of Object.entries(value)) out[k] = properties[k] ? this.completed(properties[k], v) : v;
+    for (const k of required) if (out[k] === undefined && properties[k]) out[k] = this.blank(properties[k]);
+    return out;
+  }
+
   /** The values the schema knows and accepts, out of what was sent. */
   known(schema: Schema, input: Item): Item {
     const { properties } = this.fields(schema);

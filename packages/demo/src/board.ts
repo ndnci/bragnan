@@ -151,7 +151,12 @@ export class DemoBoard {
   }
 
   /** Every topic, as the server lists them: filtered, sorted, one page of them. */
-  topics(asked: URLSearchParams, shown: (text: string) => string): Item {
+  topics(
+    asked: URLSearchParams,
+    shown: (text: string) => string,
+    /** What a request used, as Activity recorded it. */
+    used: (run: string) => { tokens: number; cost_micros: number } = () => ({ tokens: 0, cost_micros: 0 }),
+  ): Item {
     const words = wordsOf(asked.get("q"));
     const states = (asked.get("states") ?? "").split(",").filter(Boolean);
     const all = this.cards()
@@ -159,6 +164,7 @@ export class DemoBoard {
         const own = this.requests.filter((r) => r.card === card.id);
         const { id, context_id, title, run_id, conversation_id, question, state, requests, asked_at } = card;
         const first_at = this.iso(Math.min(...own.map((r) => r.askedAt)));
+        const spent = own.map((r) => used(String(r.run.id)));
         const said = [String(title), ...own.map((r) => r.question)].map(shown).join(" ");
         const topic = {
           id,
@@ -169,6 +175,8 @@ export class DemoBoard {
           question,
           state,
           requests,
+          tokens: spent.reduce((n, u) => n + u.tokens, 0),
+          cost_micros: spent.reduce((n, u) => n + u.cost_micros, 0),
           first_at,
           asked_at,
         };
@@ -180,8 +188,13 @@ export class DemoBoard {
       )
       .map(({ topic }) => topic as Item);
     const by =
-      { first_asked: "first_at", title: "title", requests: "requests" }[asked.get("sort") ?? ""] ??
-      "asked_at";
+      {
+        first_asked: "first_at",
+        title: "title",
+        requests: "requests",
+        tokens: "tokens",
+        cost: "cost_micros",
+      }[asked.get("sort") ?? ""] ?? "asked_at";
     const value = (t: Item) => (by === "title" ? shown(String(t.title)) : t[by]);
     const way = asked.get("ascending") === "true" ? 1 : -1;
     all.sort((a, b) => {
