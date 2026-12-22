@@ -10,7 +10,7 @@ use uuid::Uuid;
 use crate::settings::Settings;
 use crate::text::texts;
 
-pub const KIND: &str = "system.test";
+pub const NOTIFICATION: &str = "system.test";
 
 /// What the instance can deliver with.
 #[derive(Debug, Clone, Copy)]
