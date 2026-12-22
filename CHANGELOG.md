@@ -8,6 +8,23 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.8.0 — 2026-12-22
+
+### Apps
+- **Your assistant reviews the security of an app before you publish it.** It reads every file and says what could
+  harm the people who install it: permissions the code does not need, data sent elsewhere, keys left in the code,
+  hidden code, orders given to an assistant. Each finding says where it is.
+- **Something critical blocks publishing** until it is fixed, the app built again and reviewed again. The
+  catalog's reviewers receive what the review found.
+- The review uses your assistant's model, like a request. Ask your assistant to publish an app, and it starts the
+  review by itself. An app published from the command line is not reviewed this way.
+
+### Installer
+- **A Docker without root works with the code sandbox and the manager.** They could not reach it: the installer
+  now finds its socket and the group that owns it. gVisor has to be registered by hand there, and the limits set on
+  the whole Docker: see Docker without root, in the code sandbox's guide.
+- `BRAGNAN_CLOUD_DOMAINS_URL` in `.env` now reaches the server. It was ignored.
+
 ## 0.7.0 — 2026-12-22
 
 ### Files
