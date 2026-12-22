@@ -186,8 +186,8 @@ impl Tool for ShowInApp {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             if !asked_on_screen(&mut tx, ctx.run_id).await? {
                 return Err(ToolError::Invalid(
-                    "The person is not looking at the app (this request came from a chat or an \
-                     automation). Explain the way in words instead."
+                    "Nothing can be pointed at where the person reads this: a chat app, a terminal, a \
+                     phone, an automation. Tell them the way in words instead, with the link to the screen."
                         .into(),
                 ));
             }
