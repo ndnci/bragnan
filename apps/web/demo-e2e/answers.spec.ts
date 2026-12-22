@@ -59,6 +59,54 @@ test("an answer chosen is the next message, once", async ({ page }) => {
   expect(JSON.stringify((await sent())[1])).toContain("Sunday");
 });
 
+test("what the assistant advises comes first, and one's own answer is welcome", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(
+    page,
+    view("choices", {
+      question: "Which day?",
+      options: [{ label: "Friday" }, { label: "Sunday", recommended: true }],
+      other: true,
+    }),
+  );
+  const answers = card(page).getByRole("group", { name: "Which day?" }).getByRole("button");
+  await expect(answers).toHaveText(["SundayRecommended", "Friday", "Another answer…"]);
+  await answers.last().click();
+  const send = card(page).getByRole("button", { name: "Send" });
+  await expect(send).toBeDisabled();
+  await card(page).getByRole("textbox", { name: "Your answer" }).fill("Monday morning");
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  expect(JSON.stringify((await sent())[1])).toContain("Monday morning");
+});
+
+test("a few options are all in view, one or several to choose", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(
+    page,
+    view("form", {
+      fields: [
+        { label: "Seat", type: "radio", options: ["Aisle", "Window"], recommended: "Window", required: true },
+        { label: "Extras", type: "many", options: ["Meal", "Bike"], other: true },
+      ],
+    }),
+  );
+  const seat = card(page).getByRole("radiogroup", { name: "Seat" });
+  await expect(seat.getByRole("radio").first()).toHaveAccessibleName(/Window/);
+  await seat.getByRole("radio", { name: "Aisle" }).check();
+  await seat.getByRole("radio", { name: /Window/ }).check();
+  await expect(seat.getByRole("radio", { name: "Aisle" })).not.toBeChecked();
+  const extras = card(page).getByRole("group", { name: "Extras" });
+  await extras.getByRole("checkbox", { name: "Bike" }).check();
+  await extras.getByRole("checkbox", { name: "Another answer…" }).check();
+  await extras.getByRole("textbox", { name: "Your answer" }).fill("A window that opens");
+  await card(page).getByRole("button", { name: "Send" }).click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  const message = JSON.stringify((await sent())[1]);
+  expect(message).toContain("Seat: Window");
+  expect(message).toContain("Extras: Bike, A window that opens");
+});
+
 test("a form is sent in words, when what it needs is there", async ({ page }) => {
   const sent = await sentFrom(page);
   await show(

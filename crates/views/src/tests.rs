@@ -20,6 +20,7 @@ fn words() -> Words {
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
+        recommended: "recommended",
         more_rows: "And {n} more.",
         choose: "Choose",
     }
@@ -101,6 +102,28 @@ fn what_does_not_fit_stays_as_written_and_is_told() {
     // Nothing better, nothing changed.
     assert_eq!(mend(&source, "Sorry."), source);
     assert_eq!(mend(&source, &block("chart", "{}")), source);
+}
+
+#[test]
+fn what_the_assistant_advises_comes_first_and_says_so() {
+    let ask = block(
+        "choices",
+        r#"{"question": "Which day?", "options": [{"label": "Friday"}, {"label": "Sunday", "recommended": true}], "other": true}"#,
+    );
+    let out = plain(&ask, &words(), "en", CHAT);
+    assert_eq!(out.choices.unwrap().options, ["Sunday", "Friday"]);
+    assert_eq!(out.markdown, "- **Sunday** (recommended)");
+    let numbered = text(&ask);
+    assert!(
+        numbered.contains("1. Sunday (recommended)\n2. Friday"),
+        "{numbered}"
+    );
+
+    let form = text(&block(
+        "form",
+        r#"{"fields": [{"label": "Seat", "type": "radio", "options": ["Aisle", "Window"], "recommended": "Window"}]}"#,
+    ));
+    assert!(form.contains("Seat (Aisle / Window (recommended))"), "{form}");
 }
 
 #[test]
