@@ -666,7 +666,12 @@ function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () =
         <b className="text-sm">{t("linkReady", { email })}</b>
       )}
       {failed && (
-        <Alert color="orange" variant="light" icon={<IconMail aria-hidden="true" />} title={t("emailNotSent")}>
+        <Alert
+          color="orange"
+          variant="light"
+          icon={<IconMail aria-hidden="true" />}
+          title={t("emailNotSent")}
+        >
           {reason === "unavailable"
             ? channels("emailUnavailable")
             : errors.has(reason)

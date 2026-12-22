@@ -25,8 +25,8 @@ describe("the helpers around the sphere", () => {
   });
 
   it("have four moods, whatever the state of their run", () => {
-    expect(["queued", "running", "paused", "waiting_user", "succeeded", "failed", "cancelled"].map(moodOf)).toEqual([
-      "waits", "works", "waits", "waits", "done", "failed", "failed",
-    ]);
+    expect(
+      ["queued", "running", "paused", "waiting_user", "succeeded", "failed", "cancelled"].map(moodOf),
+    ).toEqual(["waits", "works", "waits", "waits", "done", "failed", "failed"]);
   });
 });

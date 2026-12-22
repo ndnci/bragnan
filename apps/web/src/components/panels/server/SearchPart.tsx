@@ -38,7 +38,9 @@ export function SearchPart() {
         variant="light"
         color={!part.installed ? "gray" : part.running ? "green" : "yellow"}
         info={
-          part.installed ? t(part.running ? "parts.runningInfo" : "parts.stoppedInfo") : t("parts.search.what")
+          part.installed
+            ? t(part.running ? "parts.runningInfo" : "parts.stoppedInfo")
+            : t("parts.search.what")
         }
       >
         {part.installed ? t(part.running ? "parts.running" : "parts.stopped") : t("parts.absent")}

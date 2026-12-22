@@ -34,7 +34,9 @@ export function useHelperLine() {
     switch (moodOf(h.status)) {
       case "works":
         if (h.cancel_requested) return t("line.stopping");
-        return h.tool ? t("line.doing", { action: title(h.tool, h.tool), time }) : t("line.thinking", { time });
+        return h.tool
+          ? t("line.doing", { action: title(h.tool, h.tool), time })
+          : t("line.thinking", { time });
       case "waits":
         return t(h.status === "paused" ? "line.paused" : "line.waiting");
       case "done":

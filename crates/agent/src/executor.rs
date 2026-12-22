@@ -2267,6 +2267,11 @@ impl AgentLoop<'_> {
                 _ = self.cancel.cancelled() => {
                     return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
                 }
+                // This run itself, when it is a helper stopped alone.
+                () = self.stop.heard.cancelled() => {
+                    self.stop.by_person()?;
+                    return Ok(true);
+                }
                 _ = tokio::time::sleep(left.min(CONTROL_CHECK)) => {}
             }
             let controls = runs::controls(self.db, self.scope, self.control_run)

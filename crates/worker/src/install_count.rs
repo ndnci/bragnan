@@ -11,7 +11,7 @@ use uuid::Uuid;
 
 pub const COUNT_KIND: &str = "installs.count";
 
-/// Between two sendings.
+/// Between two messages.
 pub const EVERY: Duration = Duration::days(7);
 /// After one that did not arrive.
 pub const AGAIN: Duration = Duration::days(1);
