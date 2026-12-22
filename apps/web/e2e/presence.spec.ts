@@ -3225,6 +3225,8 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
       if (part.component === "sandbox") Object.assign(part, { installed: false, running: false });
     await route.fulfill({ response, json: server });
   });
+  // Loaded again: what the story before read of this server is kept for a few seconds.
+  await page.reload();
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Server" }).click();
