@@ -16,6 +16,8 @@ interface Request {
   askedAt: number;
   /** When its first event happens, `pace` after. */
   startedAt: number;
+  /** Just sent here, and not opened yet: it plays from its start, however long the page took. */
+  unopened: boolean;
   /** Milliseconds between two of its events. */
   pace: number;
   seen: boolean;
@@ -49,7 +51,7 @@ export class DemoBoard {
     run: Item,
     question: string,
     stream: string,
-    how: { startedAt: number; pace: number; seen?: boolean; topic?: string },
+    how: { startedAt: number; pace: number; seen?: boolean; topic?: string; sent?: boolean },
   ) {
     const events = blocks(stream).flatMap((b) => {
       if (b.type === "message.delta") return [];
@@ -71,6 +73,7 @@ export class DemoBoard {
       title: known?.title ?? (typeof filed.title === "string" ? filed.title : titleFrom(question)),
       askedAt: how.startedAt,
       startedAt: how.startedAt,
+      unopened: how.sent ?? false,
       pace: how.pace,
       seen: how.seen ?? false,
     });
@@ -80,6 +83,11 @@ export class DemoBoard {
   happened(run: string): number {
     if (this.gone.has(run)) return Infinity;
     const r = this.requests.find((x) => x.run.id === run);
+    if (r?.unopened) {
+      r.unopened = false;
+      r.startedAt = this.now();
+      return 0;
+    }
     return r ? Math.max(0, Math.floor((this.now() - r.startedAt) / r.pace)) : 0;
   }
 
