@@ -247,8 +247,11 @@ file of recipients works too). Keep the matching identity away from the machine:
 and a backup has everything. Without a recipient, backups are plain, leave the master key out,
 and say so.
 
-Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`); older ones are listed, and
-removed only with `--prune`. Run it on a schedule, for example in root's crontab:
+Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`). Two more limits can be added: an age
+in days (`BACKUP_KEEP_DAYS`, or `--keep-days`) and a total size in GB (`BACKUP_KEEP_GB`, or
+`--keep-gb`); `0` is no limit, and the last backup always stays. The ones beyond a limit are listed, and
+removed only with `--prune`. With the [manager](manager.md), all three are in **Administration →
+Server**. Run it on a schedule, for example in root's crontab:
 
 ```text
 15 3 * * * /opt/bragnan/install.sh backup --yes --prune >> /var/log/bragnan-backup.log 2>&1

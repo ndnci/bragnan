@@ -1,7 +1,14 @@
 "use client";
 
 import { Alert, Badge, Button, Switch, TextInput } from "@mantine/core";
-import { IconAlertTriangle, IconDatabaseExport, IconDownload, IconTrash } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconDatabaseExport,
+  IconDownload,
+  IconPower,
+  IconRefresh,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
@@ -18,6 +25,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Command } from "../Copy";
+import { OptionRows } from "./OptionsSettings";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -46,6 +54,7 @@ export function ServerSettings() {
     <div className="flex flex-col gap-4">
       <Parts server={s} onAction={setAction} busy={busy} platform={platform.data} />
       <Backups server={s} onAction={setAction} busy={busy} />
+      <Restart server={s} onAction={setAction} busy={busy} onPlatform={Boolean(platform.data?.platform)} />
       <Antivirus server={s} />
       <ServerActionModal action={action} onChange={setAction} onClose={() => setAction(null)} />
     </div>
@@ -236,7 +245,8 @@ function Backups({
   const save = useSetBackups();
   const b = server.backups;
   const manager = Boolean(server.manager && server.status);
-  const kept = server.status?.backups_kept;
+  const st = server.status;
+  const kept = st?.backups_kept;
   const size = (n: number) =>
     n >= 2 ** 30
       ? format.number(n / 2 ** 30, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 })
@@ -294,7 +304,7 @@ function Backups({
         <DisabledReason reason={manager ? null : t("nightlyNeedsManager")} className="flex">
           <Switch
             label={t("nightly")}
-            description={kept ? t("nightlyKept", { count: kept }) : t("nightlyHelp")}
+            description={t("nightlyHelp")}
             checked={b.nightly}
             disabled={!manager || save.isPending}
             onChange={(e) => set({ nightly: e.currentTarget.checked })}
@@ -308,6 +318,79 @@ function Backups({
           onChange={(e) => set({ by_host: e.currentTarget.checked })}
         />
       </div>
+      {st && kept != null && (
+        <p className="m-0 text-xs text-muted">
+          {t("kept", { count: kept, days: st.backups_kept_days, gb: st.backups_kept_gb })}
+        </p>
+      )}
+      {manager && <OptionRows id="backups" />}
+    </Card>
+  );
+}
+
+/** Restarting Bragnan, or the machine it runs on: what is under way finishes first (ADR-0121). */
+function Restart({
+  server,
+  onAction,
+  busy,
+  onPlatform,
+}: {
+  server: ServerInfo;
+  onAction: (a: ServerAction) => void;
+  busy: boolean;
+  onPlatform: boolean;
+}) {
+  const t = useTranslations("server.restart");
+  const st = server.status;
+  const none = onPlatform
+    ? t("onPlatform")
+    : !server.manager
+      ? t("needsManager")
+      : !st
+        ? t("silent")
+        : busy
+          ? t("busy")
+          : null;
+  return (
+    <Card id="server-restart" title={t("title")} intro={t("intro")}>
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {(["restart", "reboot"] as const).map((kind) => {
+          const reason = none ?? (kind === "reboot" && !st?.can_reboot ? t("rootless") : null);
+          return (
+            <li
+              key={kind}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3"
+            >
+              <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
+                <b className="text-sm">{t(`${kind}.name`)}</b>
+                <span className="text-xs text-muted">{t(`${kind}.about`)}</span>
+              </div>
+              <DisabledReason reason={reason}>
+                <Button
+                  size="xs"
+                  variant="default"
+                  leftSection={
+                    kind === "restart" ? (
+                      <IconRefresh size={14} aria-hidden="true" />
+                    ) : (
+                      <IconPower size={14} aria-hidden="true" />
+                    )
+                  }
+                  disabled={Boolean(reason)}
+                  onClick={() => onAction({ kind })}
+                >
+                  {t(`${kind}.button`)}
+                </Button>
+              </DisabledReason>
+            </li>
+          );
+        })}
+      </ul>
+      {!onPlatform && !server.manager && (
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          {t("byHand")} <Command>./install.sh restart</Command>
+        </div>
+      )}
     </Card>
   );
 }

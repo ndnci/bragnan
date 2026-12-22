@@ -84,6 +84,10 @@ impl Environment {
         if field.variable == "BRAGNAN_WEB_SEARCH" && self.get("BRAGNAN_SEARCH_URL").is_some() {
             return Some("searxng");
         }
+        // The hosting service updates the instances it runs.
+        if field.variable == "BRAGNAN_AUTO_UPDATES" && self.get("BRAGNAN_CLOUD_DOMAINS_URL").is_some() {
+            return Some("none");
+        }
         field.default
     }
 

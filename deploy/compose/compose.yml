@@ -322,6 +322,8 @@ services:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     command: ["bragnan-worker"]
     restart: unless-stopped
+    # It lets what is under way finish for half a minute, then puts the rest back in its queue.
+    stop_grace_period: 45s
     logging: *logging
     <<: *hardening
     environment: *server-env

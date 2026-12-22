@@ -4423,7 +4423,7 @@
     "rollbackRestore": "Denne versjonen endrer databasen permanent: for å gå tilbake til {version}, gjenopprett sikkerhetskopien du tok (make restore), og start deretter {version} igjen.",
     "checkNowOff": "Slå på sjekkene først.",
     "checksLabel": "Se etter nye versjoner",
-    "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser. Ingenting installeres uten deg.",
+    "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser.",
     "availableMany": "Bragnan {version} er tilgjengelig, {count} versjoner etter din. Endringsloggen for hver enkelt sier hva den endrer.",
     "noBundle": "Denne versjonen lister ikke opp distribusjonsfilene: oppdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Sjekk at containeren kjører.",
@@ -4473,6 +4473,13 @@
       "failed": "Den siste endringen fungerte ikke.",
       "confirm": "{platform} vil deploye Bragnan {version}. Bragnan stopper i et minutt eller to i mellomtiden.",
       "backupFirst": "Sikkerhetskopier først med plattformens egne sikkerhetskopier: databasen endres med den nye versjonen."
+    },
+    "auto": {
+      "next": "Bragnan {version} installerer seg selv klokken {time} ({zone}), med mindre noen gjør det før.",
+      "nothing": "Ingenting å installere av seg selv for øyeblikket. Tiden leses fra klokken til den første administratoren ({zone}).",
+      "needsManager": "Ingenting installerer seg selv på denne serveren: det krever manageren, som denne installasjonen ikke har.",
+      "connectFirst": "Ingenting installerer seg selv ennå: koble Bragnan til plattformen først.",
+      "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "Siste forsøk mislyktes, {time}.",
       "byHand": "På serveren, i mappen der Bragnan ble installert:",
       "nightly": "Sikkerhetskopier hver natt",
-      "nightlyHelp": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder de nyeste og fjerner eldre.",
+      "nightlyHelp": "Klokken 3:00, servertid.",
       "nightlyNeedsManager": "Krever manager, som denne installasjonen ikke har.",
       "byHost": "Vertstjeneren min sikkerhetskopierer denne tjeneren",
       "byHostHelp": "Helse slutter da å be om sikkerhetskopier. Test en gjenoppretting fra tid til annen.",
       "what": "Sikkerhetskopien går til sikkerhetskopimappen i installasjonen. Bragnan fortsetter å fungere i mellomtiden.",
-      "nightlyKept": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder {count, plural, one {den nyeste} other {# nyeste}} og fjerner eldre."
+      "kept": "Beholdt nå: {count, plural, one {siste sikkerhetskopi} other {siste # sikkerhetskopier}}{days, plural, =0 {} one {, ikke eldre enn # dag} other {, ikke eldre enn # dager}}{gb, plural, =0 {} other {, opptil # GB totalt}}."
     },
     "antivirus": {
       "title": "Antivirusadresse",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "Forbereder…",
         "verifying": "Kontrollerer den signerte utgivelsen og dens filer",
+        "finishing": "Lar det som er i gang fullføre",
         "backing_up": "Sikkerhetskopierer",
         "downloading": "Laster ned den nye versjonen",
         "starting": "Starter den og kontrollerer at den svarer",
         "going_back": "Det startet ikke: går tilbake til forrige versjon"
       },
-      "mainDomain": "Gjør {domain} til hoveddomenet"
+      "mainDomain": "Gjør {domain} til hoveddomenet",
+      "restart": "Start Bragnan på nytt",
+      "reboot": "Start serveren på nytt"
+    },
+    "restart": {
+      "title": "Omstart",
+      "intro": "Det som er i gang fullfører først, og det som ikke kunne, fortsetter etterpå.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stopper og starter tjenestene på nytt. Folk venter i omtrent ett minutt.",
+        "button": "Start Bragnan på nytt",
+        "what": "Alle tjenester i Bragnan stopper og starter på nytt. Folk venter i omtrent ett minutt, og siden deres kommer tilbake av seg selv."
+      },
+      "reboot": {
+        "name": "Serveren",
+        "about": "Starter hele maskinen på nytt, med alt som kjører på den. Passordet ditt blir spurt hver gang.",
+        "button": "Start serveren på nytt",
+        "what": "Hele maskinen starter på nytt, med alt annet som kjører på den. Bragnan starter igjen med den, vanligvis innen noen få minutter. Hvis det ikke gjør det, kan bare konsollen til serveren eller verten hjelpe."
+      },
+      "nothingLost": "Ingenting går tapt: det som er i gang har to minutter på å fullføre, og det som er igjen fortsetter når Bragnan er tilbake.",
+      "busy": "En annen jobb kjører. Vent til den er ferdig.",
+      "needsManager": "Trenger manageren, som denne installasjonen ikke har.",
+      "silent": "Manageren svarer ikke. Sjekk at beholderen dens kjører.",
+      "rootless": "Docker kjører uten root her: manageren kan kanskje ikke starte maskinen på nytt. Gjør det fra serverens konsoll.",
+      "onPlatform": "Plattformen din starter Bragnan og serveren på nytt: gjør det der.",
+      "byHand": "På serveren, i mappen der Bragnan ble installert:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Tilbudte versjoner",
-        "about": "Betaversjoner kommer tidligere og kan fortsatt ha problemer. Ingenting installeres uten deg.",
+        "about": "Betaversjoner kommer tidligere og kan fortsatt ha problemer.",
         "value_stable": "Stabile versjoner",
         "value_beta": "Stabile og betaversjoner"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "For eksempel http://gpu.home:8080. Den kan være på ditt eget nettverk.",
         "api_key": "API-nøkkel",
         "api_keyHint": "Bare hvis denne LocalAI ber om en."
+      },
+      "auto_updates": {
+        "name": "Oppdateringer som installerer seg selv",
+        "about": "Bragnan tar en sikkerhetskopi, lar det som er i gang fullføre, installerer den nye versjonen og går tilbake hvis den ikke svarer. En versjon hvis endringer trenger oppmerksomheten din, venter alltid på deg.",
+        "value": "Hvilke versjoner",
+        "value_none": "Ingen",
+        "value_noneHint": "Hver oppdatering venter på at noen trykker Oppdater.",
+        "value_patch": "Rettelser",
+        "value_patchHint": "Anbefalt. Feil og sikkerhet, ingenting nytt: fra 1.2.3 til 1.2.4.",
+        "value_minor": "Rettelser og nye funksjoner",
+        "value_minorHint": "Fra 1.2.3 til 1.3.0 også.",
+        "value_all": "Alle versjoner",
+        "value_allHint": "Fra 1.2.3 til 2.0.0 også.",
+        "hour": "Når på døgnet",
+        "hourHint": "På klokken til den første administratoren. Bragnan stopper i omtrent ett minutt: velg et tidspunkt når ingen bruker den."
+      },
+      "backups": {
+        "name": "Hvilke sikkerhetskopier som beholdes",
+        "about": "Etter hver sikkerhetskopi slettes de eldre som overskrider noen av disse grensene. Den siste blir alltid værende. Det gjelder fra neste sikkerhetskopi.",
+        "count": "Hvor mange",
+        "days": "Ikke eldre enn, i dager",
+        "gb": "Ikke mer enn, i GB, totalt"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
-    }
+    },
+    "updates": {
+      "title": "Hvordan oppdateringer kommer"
+    },
+    "recommended": "Anbefalt"
   },
   "licenses": {
     "common": "Mest brukt",
@@ -10028,5 +10087,26 @@
     "stop": "Stopp",
     "stopped": "Du stoppet dette søket.",
     "findFailed": "Søket kunne ikke fullføres"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan er i ferd med å oppdatere. Det som er i gang fullfører først; det du sender nå starter rett etter.",
+      "title": "Bragnan oppdaterer",
+      "away": "Det tar vanligvis et minutt eller to. Denne siden kommer tilbake av seg selv, med den nye versjonen."
+    },
+    "restart": {
+      "soon": "Bragnan er i ferd med å starte på nytt. Det som er i gang, fullføres først; det du sender nå, starter rett etterpå.",
+      "title": "Bragnan starter på nytt",
+      "away": "Det tar vanligvis omtrent et minutt. Denne siden kommer tilbake av seg selv."
+    },
+    "reboot": {
+      "soon": "Serveren er i ferd med å starte på nytt. Det som er i gang, fullføres først; det du sender nå, starter rett etterpå.",
+      "title": "Serveren starter på nytt",
+      "away": "Det tar vanligvis noen minutter. Denne siden kommer tilbake av seg selv."
+    },
+    "kept": "Ingenting går tapt: forespørslene dine fortsetter der de var, og meldingen du skrev, blir bevart.",
+    "silent": "Bragnan svarer ikke. Denne siden fortsetter å prøve, og meldingen du skrev, blir bevart.",
+    "renewed": "Bragnan er nå på versjon {version}. Fullfør det du skrev, og last deretter siden på nytt.",
+    "reload": "Last på nytt"
   }
 }

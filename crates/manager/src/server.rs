@@ -17,7 +17,7 @@ use zeroize::Zeroizing;
 
 use crate::install::{self, Install};
 use crate::job::{self, StartError};
-use crate::{Action, Status};
+use crate::{Order, Status};
 
 /// The end of the log is what explains a failure.
 const LOG_TAIL: usize = 64 * 1024;
@@ -74,20 +74,23 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         folder: m.install.dir.display().to_string(),
         folder_of_root: m.install.of_root(),
         backups_kept: m.install.backups_kept(),
+        backups_kept_days: m.install.number("BACKUP_KEEP_DAYS"),
+        backups_kept_gb: m.install.number("BACKUP_KEEP_GB"),
+        can_reboot: !install::rootless().await,
         job: job::current(&m.install).await,
     })
 }
 
 async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Response {
-    let Ok(action) = serde_json::from_slice::<Action>(&body) else {
+    let Some(order) = Order::read(&body) else {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "unknown action");
     };
-    if !action.is_well_formed() {
+    if !order.action.is_well_formed() {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version or a host name");
     }
     let _one = m.starting.lock().await;
-    tracing::warn!(?action, "job asked for by an administrator");
-    match job::start(&m.install, action).await {
+    tracing::warn!(action = ?order.action, "job asked for");
+    match job::start(&m.install, order).await {
         Ok(job) => (StatusCode::ACCEPTED, Json(job)).into_response(),
         Err(StartError::Busy) => problem(StatusCode::CONFLICT, "another job is running"),
         Err(StartError::Failed(e)) => {

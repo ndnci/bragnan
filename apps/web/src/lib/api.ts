@@ -3253,6 +3253,7 @@ export function useExportStats() {
 // ---- Updates (H-003)
 
 export type Release = Schemas["Release"];
+export type Updates = Schemas["UpdatesDto"];
 
 export function useUpdates() {
   return useQuery({

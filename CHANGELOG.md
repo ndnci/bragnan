@@ -36,6 +36,15 @@ its Conventional Commits.
 - **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
   anything: correct yours in **My Bragnan → Profile** if needed. The last name is optional.
 
+### Updates
+- **Corrections install themselves at 3:00**, after a backup, where the Update button works. In **Administration → Updates**, choose
+  which versions and the time, or none. Instances that already exist are told a day before.
+- **Nothing under way is lost by an update or a restart.** What runs has time to finish, and the rest goes on afterwards
+  without having lost an attempt.
+- **Every page says what is going on**, waits, and comes back by itself on the new version. The message you were writing is kept.
+- **Restart Bragnan or the whole server** from **Administration → Server**.
+- **Backups are kept by number, age and total size**: choose the three in **Administration → Server**.
+
 ### Invitations
 - **Bragnan sends the invitation by email**, when the server has an outgoing email. You still see the link, to give it yourself.
 - **Send again** and **New link**, beside each waiting invitation. A link could not be shown twice, so a lost one meant inviting the

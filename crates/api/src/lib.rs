@@ -287,6 +287,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::apps::unblock),
         )
         .route("/admin/updates", get(routes::updates::status))
+        .route("/instance/state", get(routes::updates::instance_state))
         .route(
             "/admin/apps/python",
             get(routes::python_apps::status).put(routes::python_apps::set),

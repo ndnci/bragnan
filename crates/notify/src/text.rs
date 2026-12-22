@@ -39,6 +39,15 @@ pub struct Texts {
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// Updates install themselves (ADR-0121): said once, a day before the first one can. `{time}`
+    pub auto_updates_title: &'static str,
+    pub auto_updates_body: &'static str,
+    /// `{version}`
+    pub auto_updated_title: &'static str,
+    pub auto_updated_body: &'static str,
+    /// `{version}`, `{current}`
+    pub auto_failed_title: &'static str,
+    pub auto_failed_body: &'static str,
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,

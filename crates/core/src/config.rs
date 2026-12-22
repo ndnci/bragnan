@@ -339,8 +339,14 @@ pub struct Config {
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
-    /// checks are off. Nothing is ever installed automatically.
+    /// checks are off.
     pub updates: Option<UpdateConfig>,
+    /// Which new versions install themselves, and when (`BRAGNAN_AUTO_UPDATES`,
+    /// `BRAGNAN_AUTO_UPDATE_HOUR`, ADR-0121).
+    pub auto_updates: AutoUpdates,
+    /// Which backups the manager keeps (`BRAGNAN_BACKUP_KEEP`, `…_DAYS`, `…_GB`); `None`: those the
+    /// installer was given.
+    pub backup_limits: Option<BackupLimits>,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
     /// The proxies believed in that header, besides those on the private network: Cloudflare's
@@ -1407,6 +1413,8 @@ impl Config {
         } else {
             updates(&get)?
         };
+        let auto_updates = auto_updates_from(&get)?;
+        let backup_limits = backup_limits_from(&get)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let trusted_proxies = TrustedProxies {
             cloudflare: parse_or(&get, "BRAGNAN_TRUST_CLOUDFLARE", true)?,
@@ -1686,6 +1694,8 @@ impl Config {
             private_hours,
             requests: RequestLimits::from_env(&get)?,
             updates,
+            auto_updates,
+            backup_limits,
             trust_proxy_headers,
             trusted_proxies,
             api_rate_limit,
@@ -1759,6 +1769,94 @@ impl Config {
     pub fn secure_cookies(&self) -> bool {
         self.public_url.starts_with("https://")
     }
+}
+
+/// Which new versions an instance installs by itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AutoMode {
+    None,
+    /// Corrections: 1.2.3 to 1.2.4.
+    Patch,
+    /// New features too: 1.2.3 to 1.3.0.
+    Minor,
+    All,
+}
+
+impl AutoMode {
+    pub const NAMES: &[&str] = &["none", "patch", "minor", "all"];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Patch => "patch",
+            Self::Minor => "minor",
+            Self::All => "all",
+        }
+    }
+
+    fn parse(s: &str) -> Option<Self> {
+        [Self::None, Self::Patch, Self::Minor, Self::All]
+            .into_iter()
+            .find(|m| m.as_str() == s)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AutoUpdates {
+    pub mode: AutoMode,
+    /// The hour of the day, 0 to 23, on the clock of the first administrator.
+    pub hour: u8,
+}
+
+/// Which backups stay; 0 is no limit. The last one always stays.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct BackupLimits {
+    pub count: u32,
+    pub days: u32,
+    pub gb: u32,
+}
+
+fn auto_updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<AutoUpdates, ConfigError> {
+    let mode = match get("BRAGNAN_AUTO_UPDATES").filter(|v| !v.trim().is_empty()) {
+        Some(v) => AutoMode::parse(v.trim()).ok_or_else(|| ConfigError::Invalid {
+            key: "BRAGNAN_AUTO_UPDATES",
+            reason: format!("'{}' (expected none, patch, minor or all)", v.trim()),
+        })?,
+        // The hosting service updates the instances it runs.
+        None if get("BRAGNAN_CLOUD_DOMAINS_URL").is_some_and(|v| !v.trim().is_empty()) => AutoMode::None,
+        None => AutoMode::Patch,
+    };
+    let hour: u8 = parse_or(get, "BRAGNAN_AUTO_UPDATE_HOUR", 3)?;
+    if hour > 23 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_AUTO_UPDATE_HOUR",
+            reason: "expected an hour from 0 to 23".into(),
+        });
+    }
+    Ok(AutoUpdates { mode, hour })
+}
+
+fn backup_limits_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<BackupLimits>, ConfigError> {
+    const KEYS: [&str; 3] = [
+        "BRAGNAN_BACKUP_KEEP",
+        "BRAGNAN_BACKUP_KEEP_DAYS",
+        "BRAGNAN_BACKUP_KEEP_GB",
+    ];
+    if KEYS.iter().all(|k| get(k).is_none_or(|v| v.trim().is_empty())) {
+        return Ok(None);
+    }
+    let count: u32 = parse_or(get, KEYS[0], 7)?;
+    if count == 0 {
+        return Err(ConfigError::Invalid {
+            key: KEYS[0],
+            reason: "at least one backup is kept".into(),
+        });
+    }
+    Ok(Some(BackupLimits {
+        count,
+        days: parse_or(get, KEYS[1], 0)?,
+        gb: parse_or(get, KEYS[2], 0)?,
+    }))
 }
 
 /// Update checks (H-003).

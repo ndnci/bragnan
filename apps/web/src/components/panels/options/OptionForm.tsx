@@ -17,9 +17,11 @@ import { ServiceMark } from "../../BrandLogo";
 import { CopyIcon } from "../../Copy";
 import { searchBrands } from "@/lib/brands";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useHour } from "@/lib/hour";
 import {
   draftOf,
   isAbout,
+  isHour,
   isMissing,
   isService,
   keepsSecret,
@@ -300,6 +302,7 @@ function Field({
   const text = (key: string) => (t.has(`units.${id}.${key}`) ? t(`units.${id}.${key}`) : undefined);
   // A setting of one value has the name of the setting; a field called "name" has its own word.
   const alone = f.name === "value";
+  const hourOf = useHour();
   const label = (alone ? text("name") : f.name === "name" ? text("name_") : text(f.name)) ?? f.name;
   const hint = text(`${f.name}Hint`);
   const common = { label, required: f.required && !kept, error };
@@ -351,10 +354,26 @@ function Field({
         />
       );
     case "number":
+      if (isHour(id, f.name))
+        return (
+          <Select
+            {...common}
+            description={hint}
+            allowDeselect={false}
+            data={Array.from({ length: 24 }, (_, h) => ({
+              value: String(h),
+              label: hourOf(h),
+              hint: String(h) === f.default ? t("recommended") : undefined,
+            }))}
+            value={value}
+            onChange={(v) => v && onChange(v)}
+          />
+        );
       return (
         <NumberInput
           {...common}
           description={said(
+            hint,
             f.min != null && f.max != null && t("range", { min: f.min, max: f.max }),
             f.zero && t("noLimit"),
             f.default && t("default", { value: f.default }),

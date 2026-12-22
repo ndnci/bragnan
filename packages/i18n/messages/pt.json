@@ -4423,7 +4423,7 @@
     "rollbackRestore": "Esta versão altera a base de dados permanentemente: para voltar para {version}, restaure o backup que fez (make restore) e depois inicie {version} novamente.",
     "checkNowOff": "Ative as verificações primeiro.",
     "checksLabel": "Procurar novas versões",
-    "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões. Nada é instalado sem si.",
+    "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões.",
     "availableMany": "Bragnan {version} está disponível, {count} versões após a sua. O changelog de cada uma diz o que muda.",
     "noBundle": "Esta versão não lista os seus ficheiros de implantação: atualize-a manualmente.",
     "managerSilent": "O gestor não responde. Verifique se o contentor dele está em execução.",
@@ -4473,6 +4473,13 @@
       "failed": "A última alteração não funcionou.",
       "confirm": "{platform} implantará o Bragnan {version}. O Bragnan para por um minuto ou dois enquanto isso.",
       "backupFirst": "Faça backup primeiro com os backups da própria plataforma: o banco de dados muda com a nova versão."
+    },
+    "auto": {
+      "next": "O Bragnan {version} instala-se sozinho em {time} ({zone}), a menos que alguém o faça antes.",
+      "nothing": "Nada para instalar sozinho por enquanto. A hora é lida no relógio do primeiro administrador ({zone}).",
+      "needsManager": "Nada se instala sozinho neste servidor: é preciso o gestor, que esta instalação não possui.",
+      "connectFirst": "Nada se instala ainda: conecte o Bragnan à sua plataforma primeiro.",
+      "failed": "O Bragnan {version} não se instalou sozinho e não será tentado novamente. Ainda pode pressionar Atualizar."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "A última tentativa falhou, {time}.",
       "byHand": "No servidor, na pasta onde o Bragnan foi instalado:",
       "nightly": "Fazer cópia de segurança todas as noites",
-      "nightlyHelp": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém as mais recentes e remove as mais antigas.",
+      "nightlyHelp": "Às 3:00, horário do servidor.",
       "nightlyNeedsManager": "Requer o gestor, que esta instalação não possui.",
       "byHost": "O meu servidor faz cópia de segurança deste servidor.",
       "byHostHelp": "A Saúde então para de pedir cópias de segurança. Teste um restauro de vez em quando.",
       "what": "A cópia de segurança vai para a pasta de cópias de segurança da instalação. A Bragnan continua a funcionar enquanto isso.",
-      "nightlyKept": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém {count, plural, one {a mais recente} other {as # mais recentes}} e remove as mais antigas."
+      "kept": "Mantidos agora: {count, plural, one {o último backup} other {os últimos # backups}}{days, plural, =0 {} one {, não mais antigo que # dia} other {, não mais antigos que # dias}}{gb, plural, =0 {} other {, até # GB no total}}."
     },
     "antivirus": {
       "title": "Endereço do antivírus",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "A preparar…",
         "verifying": "A verificar a versão assinada e os seus ficheiros",
+        "finishing": "Deixando o que está em andamento terminar",
         "backing_up": "A fazer cópia de segurança",
         "downloading": "A transferir a nova versão",
         "starting": "A iniciar e a verificar se responde",
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
-      "mainDomain": "Tornar {domain} o domínio principal"
+      "mainDomain": "Tornar {domain} o domínio principal",
+      "restart": "Reiniciar o Bragnan",
+      "reboot": "Reiniciar o servidor"
+    },
+    "restart": {
+      "title": "Reiniciar",
+      "intro": "O que está em andamento termina primeiro, e o que não pôde continua depois.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Para e reinicia os seus serviços. As pessoas esperam cerca de um minuto.",
+        "button": "Reiniciar o Bragnan",
+        "what": "Cada serviço do Bragnan para e reinicia. As pessoas esperam cerca de um minuto, e a página delas volta sozinha."
+      },
+      "reboot": {
+        "name": "O servidor",
+        "about": "Reinicia a máquina inteira, com tudo o que roda nela. A sua senha é solicitada toda vez.",
+        "button": "Reiniciar o servidor",
+        "what": "A máquina inteira reinicia, com tudo o mais que roda nela. O Bragnan reinicia junto, geralmente em alguns minutos. Se não reiniciar, apenas a consola do servidor ou do seu host pode ajudar."
+      },
+      "nothingLost": "Nada se perde: o que está em andamento tem dois minutos para terminar, e o que sobra continua assim que o Bragnan voltar.",
+      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
+      "needsManager": "Precisa do gestor, que esta instalação não possui.",
+      "silent": "O gestor não responde. Verifique se o contentor dele está em execução.",
+      "rootless": "O Docker roda sem root aqui: o gestor pode não reiniciar a máquina. Faça isso pela consola do servidor.",
+      "onPlatform": "A sua plataforma reinicia o Bragnan e o servidor: faça isso lá.",
+      "byHand": "No servidor, na pasta onde o Bragnan foi instalado:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Versões oferecidas",
-        "about": "As versões beta chegam mais cedo e podem ainda ter problemas. Nada é instalado sem si.",
+        "about": "As versões beta chegam mais cedo e ainda podem ter problemas.",
         "value_stable": "Versões estáveis",
         "value_beta": "Versões estáveis e beta"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "Por exemplo http://gpu.home:8080. Pode estar na sua própria rede.",
         "api_key": "Chave de API",
         "api_keyHint": "Apenas se este LocalAI pedir uma."
+      },
+      "auto_updates": {
+        "name": "Atualizações que se instalam sozinhas",
+        "about": "O Bragnan faz um backup, deixa o que está em andamento terminar, instala a nova versão e volta atrás se ela não responder. Uma versão cujas mudanças exigem a sua atenção sempre espera por si.",
+        "value": "Quais versões",
+        "value_none": "Nenhuma",
+        "value_noneHint": "Cada atualização espera alguém pressionar Atualizar.",
+        "value_patch": "Correções",
+        "value_patchHint": "Recomendado. Bugs e segurança, nada novo: de 1.2.3 para 1.2.4.",
+        "value_minor": "Correções e novos recursos",
+        "value_minorHint": "De 1.2.3 para 1.3.0 também.",
+        "value_all": "Todas as versões",
+        "value_allHint": "De 1.2.3 para 2.0.0 também.",
+        "hour": "A que horas",
+        "hourHint": "No relógio do primeiro administrador. O Bragnan para por cerca de um minuto: escolha um horário em que ninguém o use."
+      },
+      "backups": {
+        "name": "Quais backups são mantidos",
+        "about": "Após cada backup, os mais antigos além de qualquer um desses limites são eliminados. O último sempre permanece. Isso se aplica a partir do próximo backup.",
+        "count": "Quantos",
+        "days": "Não mais antigos que, em dias",
+        "gb": "Não mais que, em GB, todos juntos"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "Quando um modelo não responde",
       "intro": "Um fornecedor pode estar sobrecarregado ou inacessível por um momento. O Bragnan tenta então novamente, esperando um pouco mais de cada vez, e deixa outro modelo assumir se nada chegar. A pessoa vê isso de cada vez."
-    }
+    },
+    "updates": {
+      "title": "Como as atualizações chegam"
+    },
+    "recommended": "Recomendado"
   },
   "licenses": {
     "common": "Mais usadas",
@@ -10028,5 +10087,26 @@
     "stop": "Parar",
     "stopped": "Interrompeu esta busca.",
     "findFailed": "A busca não pôde ser concluída."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "O Bragnan está prestes a atualizar. O que está em andamento termina primeiro; o que enviar agora começa logo depois.",
+      "title": "Bragnan está atualizando",
+      "away": "Geralmente leva um ou dois minutos. Esta página volta sozinha, com a nova versão."
+    },
+    "restart": {
+      "soon": "Bragnan está prestes a reiniciar. O que está em andamento termina primeiro; o que enviar agora começa logo em seguida.",
+      "title": "Bragnan está reiniciando",
+      "away": "Geralmente leva cerca de um minuto. Esta página volta sozinha."
+    },
+    "reboot": {
+      "soon": "O servidor está prestes a reiniciar. O que está em andamento termina primeiro; o que enviar agora começa logo em seguida.",
+      "title": "O servidor está reiniciando",
+      "away": "Geralmente leva alguns minutos. Esta página volta sozinha."
+    },
+    "kept": "Nada se perde: as suas solicitações continuam de onde pararam, e a mensagem que estava a escrever é mantida.",
+    "silent": "Bragnan não responde. Esta página continua a tentar, e a mensagem que estava a escrever é mantida.",
+    "renewed": "Bragnan agora está na versão {version}. Termine o que estava a escrever e recarregue a página.",
+    "reload": "Recarregar"
   }
 }

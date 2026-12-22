@@ -405,7 +405,7 @@ export const settingsTabs: SettingsTab[] = [
     needs: "server",
     group: "server",
     icon: IconRefresh,
-    search: ["updates", "options.units.update_channel"],
+    search: ["updates", "options.units.update_channel", "options.units.auto_updates"],
   },
 ];
 

@@ -101,8 +101,15 @@ usage() {
   cat <<'EOF'
 Usage: install.sh [command] [options]
 
-Commands: check, install (the default), update, backup, restore FILE, component add|remove NAME,
-main-domain NAME, status, setup-link, uninstall, host --sandbox, help.
+Commands: check, install (the default), update, restart, backup, restore FILE,
+component add|remove NAME, main-domain NAME, work pause|resume, status, setup-link, uninstall,
+host --sandbox, help.
+
+work pause, before you restart this server yourself: what is under way finishes and nothing else
+starts, for half an hour at most or until work resume. What people ask meanwhile waits its turn.
+
+update and restart let what is under way finish first, two minutes at most: what is not done by
+then goes on afterwards.
 
 host --sandbox prepares this server for the code sandbox when Bragnan runs from a platform
 template (Coolify, Dokploy) instead of this installer: it installs gVisor and prints the values
@@ -193,7 +200,11 @@ Backups
                         backups are not encrypted and leave the vault key out
   --identity FILE       age identity that decrypts a backup (restore)
   --keep N              backups to keep before old ones are listed for removal (default 7)
-  --prune               remove backups beyond --keep (never without this flag)
+  --keep-days N         and those older than N days (default 0: whatever their age); the last
+                        backup always stays
+  --keep-gb N           and the oldest ones once all of them take more than N GB (default 0: no limit)
+  --save-keep           with backup or update: these limits also apply to the next backups
+  --prune               remove backups beyond these limits (never without this flag)
   --no-backup           update or restore without the safety backup first
 
 Behaviour
@@ -211,8 +222,8 @@ CMD=""
 INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
-AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
+AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
+SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN="" WORK_ACTION=""
 LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
@@ -220,7 +231,7 @@ KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
   case "$1" in
-    check | install | update | backup | status | setup-link | uninstall | host | help)
+    check | install | update | restart | backup | status | setup-link | uninstall | host | help)
       [ -z "$CMD" ] || die "one command at a time"
       CMD="$1"
       ;;
@@ -238,6 +249,13 @@ while [ $# -gt 0 ]; do
       case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
       case "$COMPONENT" in antivirus | voice | models | sandbox | relaynest | search | signal) ;; *) die "the components are: antivirus, voice, models, sandbox, relaynest, search, signal" ;; esac
       shift 2
+      ;;
+    work)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=work
+      WORK_ACTION="${2:-}"
+      case "$WORK_ACTION" in pause | resume) ;; *) die "work pause, or work resume" ;; esac
+      shift
       ;;
     main-domain)
       [ -z "$CMD" ] || die "one command at a time"
@@ -264,6 +282,9 @@ while [ $# -gt 0 ]; do
     --age-recipient) need_value "$@"; AGE_RECIPIENT="$2"; shift ;;
     --identity) need_value "$@"; IDENTITY="$2"; shift ;;
     --keep) need_value "$@"; KEEP="$2"; shift ;;
+    --keep-days) need_value "$@"; KEEP_DAYS="$2"; shift ;;
+    --keep-gb) need_value "$@"; KEEP_GB="$2"; shift ;;
+    --save-keep) SAVE_KEEP=1 ;;
     --prune) PRUNE=1 ;;
     --install-deps) INSTALL_DEPS=1 ;;
     --sandbox) SANDBOX=1 ;;
@@ -310,6 +331,8 @@ case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
 [ -z "$KEEP" ] || [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]] || die "--keep is a number of backups"
+[ -z "$KEEP_DAYS" ] || [[ "$KEEP_DAYS" =~ ^[0-9]+$ ]] || die "--keep-days is a number of days (0: whatever their age)"
+[ -z "$KEEP_GB" ] || [[ "$KEEP_GB" =~ ^[0-9]+$ ]] || die "--keep-gb is a number of gigabytes (0: no limit)"
 [ -z "$PROJECT" ] || [[ "$PROJECT" =~ ^[a-z0-9][a-z0-9_-]*$ ]] ||
   die "--project: lowercase letters, digits, dashes and underscores"
 [ -z "$DOMAIN" ] || [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]] || die "--domain is a host name"
@@ -376,6 +399,7 @@ DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
 TMP=""
 BACKING_UP=0
+QUIET=0
 # shellcheck disable=SC2329 # called by the trap
 cleanup() {
   # A backup that stopped halfway is recorded too: Health tells the administrators.
@@ -383,6 +407,7 @@ cleanup() {
     BACKING_UP=0
     record_backup false 0 false
   fi
+  quiet_over
   [ -z "$TMP" ] || rm -rf "$TMP"
   # The copy that a piped run downloaded (see the top): it has been placed in the install by now.
   if [ -n "${BRAGNAN_INSTALLER_REEXEC:-}" ] && [ "$(dirname "$SCRIPT_DIR")" = "$(dirname "$(mktemp -u)")" ]; then
@@ -1756,6 +1781,67 @@ setup_link() { # prints the link, or says the instance is set up
 # ---------------------------------------------------------------------------------------------
 # Backup and restore
 
+db_say() { # sql: its answer, nothing when the database or the table is not there
+  dc exec -T postgres psql -U postgres -d bragnan -tAqc "$1" 2>/dev/null
+}
+
+# Before Bragnan stops: workers end what they have in hand and take nothing more, and screens say
+# why. A version older than this knows nothing of it, and simply stops.
+WORK_WAIT=120
+quiet_down() { # kind (update, restart, reboot) [version]
+  [ "$DRY" = 0 ] || return 0
+  local n version="${2:-}" since
+  version="${version//[^A-Za-z0-9.+-]/}"
+  db_say "INSERT INTO maintenance (kind, version, until)
+            VALUES ('$1', nullif('$version', ''), now() + interval '30 minutes')
+            ON CONFLICT (singleton) DO UPDATE SET kind = EXCLUDED.kind, version = EXCLUDED.version,
+              started_at = now(), until = EXCLUDED.until" || return 0
+  QUIET=1
+  step "Letting what is under way finish"
+  since=$SECONDS
+  while n="$(db_say "SELECT count(*) FROM jobs WHERE status = 'running' AND lease_expires_at > now()")" &&
+    [ "${n:-0}" != 0 ]; do
+    if [ $((SECONDS - since)) -ge "$WORK_WAIT" ]; then
+      info "$n still under way: it goes on once Bragnan is back"
+      return 0
+    fi
+    sleep 2
+  done
+  ok "nothing is under way any more"
+}
+
+quiet_over() {
+  [ "$QUIET" = 1 ] || return 0
+  QUIET=0
+  db_say "DELETE FROM maintenance" || true
+}
+
+cmd_work() {
+  need_installed
+  if [ "$WORK_ACTION" = resume ]; then
+    run db_say "DELETE FROM maintenance" || die "the database does not answer"
+    ok "work goes on"
+    return
+  fi
+  quiet_down reboot
+  # It stays quiet after this script: the worker that starts next, or work resume, ends it.
+  QUIET=0
+}
+
+cmd_restart() {
+  need_installed
+  step "Restarting $(project)"
+  confirm "Restart Bragnan now? People wait for about a minute." || [ "$DRY" = 1 ] || die "nothing was changed"
+  if [ "$DRY" = 1 ]; then
+    run docker compose restart
+    return
+  fi
+  quiet_down restart
+  dc restart || die "a service did not restart; see: cd $DIR && docker compose logs"
+  wait_healthy 300 || die "a service did not become healthy; see: cd $DIR && docker compose logs"
+  ok "$(project) runs again"
+}
+
 backup_dir() { echo "$DIR/backups"; }
 
 # Health shows the last backup. An older database has no such table: nothing is recorded then.
@@ -1828,20 +1914,43 @@ EOF
     warn "this backup is not encrypted and leaves the vault master key out: keep a copy of secrets/master.key, or set --age-recipient"
   fi
 
+  local days gb limits
   keep="${KEEP:-$(env_get BACKUP_KEEP)}"
-  keep="${keep:-7}"
+  days="${KEEP_DAYS:-$(env_get BACKUP_KEEP_DAYS)}"
+  gb="${KEEP_GB:-$(env_get BACKUP_KEEP_GB)}"
+  keep="${keep:-7}" days="${days:-0}" gb="${gb:-0}"
+  if [ "$SAVE_KEEP" = 1 ]; then
+    env_put BACKUP_KEEP "$keep"
+    env_put BACKUP_KEEP_DAYS "$days"
+    env_put BACKUP_KEEP_GB "$gb"
+  fi
+  limits="the last $keep"
+  [ "$days" = 0 ] || limits="$limits, $days days"
+  [ "$gb" = 0 ] || limits="$limits, $gb GB"
   local -a old=()
-  mapfile -t old < <(find "$(backup_dir)" -maxdepth 1 -type f -name 'bragnan-*.tar*' ! -name '*.sha256' -printf '%T@ %p\n' |
-    sort -rn | cut -d' ' -f2- | tail -n +$((keep + 1)))
+  mapfile -t old < <(find "$(backup_dir)" -maxdepth 1 -type f -name 'bragnan-*.tar*' ! -name '*.sha256' -printf '%T@ %s %p\n' |
+    sort -rn | beyond "$keep" "$days" "$gb")
   if [ "${#old[@]}" -gt 0 ]; then
     if [ "$PRUNE" = 1 ]; then
       local f
       for f in "${old[@]}"; do rm -f -- "$f" "$f.sha256"; done
-      ok "removed ${#old[@]} backup(s) beyond the last $keep"
+      ok "removed ${#old[@]} backup(s) beyond $limits"
     else
-      info "${#old[@]} backup(s) beyond the last $keep; ./install.sh backup --prune removes them"
+      info "${#old[@]} backup(s) beyond $limits; ./install.sh backup --prune removes them"
     fi
   fi
+}
+
+# From "time size path" lines, newest first: the paths beyond a number of backups, an age in days or
+# a size in GB (0: no limit). Never the first one.
+beyond() { # keep days gb
+  awk -v keep="$1" -v days="$2" -v gb="$3" -v now="$(date +%s)" '{
+    total += $2
+    if (NR > 1 && (NR > keep || (days > 0 && now - $1 > days * 86400) || (gb > 0 && total > gb * 1073741824))) {
+      sub(/^[^ ]+ [^ ]+ /, "")
+      print
+    }
+  }'
 }
 
 abort_restore() { # new-database reason: undo, restart, stop
@@ -2316,6 +2425,8 @@ cmd_update() {
   confirm "Update now? A backup is taken first." || [ "$DRY" = 1 ] || die "nothing was changed"
   before="$(schema_version)"
   KEEP_DUMP="$(backup_dir)/.before-update-$STAMP.dump"
+  # With the images already here (the manager fetches them first), nothing changes after the backup.
+  [ "$(pull_policy always)" = always ] || quiet_down update "$VERSION_CHOSEN"
   if [ "$NO_BACKUP" = 0 ]; then
     if [ -n "$(dc ps -q postgres 2>/dev/null)" ]; then
       do_backup "before the update"
@@ -2342,6 +2453,7 @@ cmd_update() {
       rm -f "$KEEP_DUMP"
       die "could not download $VERSION_CHOSEN; nothing was changed and $from still runs"
     fi
+    quiet_down update "$VERSION_CHOSEN"
   fi
   if ! bring_up missing 300; then
     go_back "$from" "$before"
@@ -2422,6 +2534,8 @@ case "$CMD" in
   host) cmd_host ;;
   install) cmd_install ;;
   update) cmd_update ;;
+  restart) cmd_restart ;;
+  work) cmd_work ;;
   backup) do_backup "" ;;
   restore) do_restore ;;
   component) cmd_component ;;

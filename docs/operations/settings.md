@@ -95,6 +95,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
+| Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
+| Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
 files passed one for every setting, and those installs can be set in the app too.

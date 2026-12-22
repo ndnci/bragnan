@@ -4423,7 +4423,7 @@
     "rollbackRestore": "此版本会永久更改数据库：要回退到 {version}，请恢复您所做的备份（执行恢复），然后重新启动 {version}。",
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
-    "checksHelp": "每六小时，Bragnan 会读取签名的发布列表。未经您同意，不会安装任何内容。",
+    "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
     "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
@@ -4473,6 +4473,13 @@
       "failed": "上次更改未生效。",
       "confirm": "{platform} 将部署 Bragnan {version}。在此期间 Bragnan 会停止一两分钟。",
       "backupFirst": "首先使用平台自身的备份进行备份：数据库会随新版本而变化。"
+    },
+    "auto": {
+      "next": "Bragnan {version} 将在 {time} ({zone}) 自动安装，除非有人在此之前手动安装。",
+      "nothing": "目前没有自动安装的内容。时间以第一位管理员的时钟为准（{zone}）。",
+      "needsManager": "此服务器上无法自动安装：需要管理器，但此安装没有管理器。",
+      "connectFirst": "尚未自动安装：请先将 Bragnan 连接到其平台。",
+      "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "上次尝试失败，{time}。",
       "byHand": "在服务器上，安装Bragnan的文件夹中：",
       "nightly": "每晚备份",
-      "nightlyHelp": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留最新的备份并删除较旧的备份。",
+      "nightlyHelp": "在服务器时间 3:00。",
       "nightlyNeedsManager": "需要管理器，但此安装没有管理器。",
       "byHost": "我的主机备份此服务器",
       "byHostHelp": "健康 将不再要求备份。请不时测试恢复。",
       "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。",
-      "nightlyKept": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留{count, plural, one {最新一个} other {#个最新备份}}并删除较旧的备份。"
+      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。"
     },
     "antivirus": {
       "title": "防病毒地址",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "准备中……",
         "verifying": "检查已签名的版本及其文件",
+        "finishing": "让正在进行的任务完成",
         "backing_up": "正在备份",
         "downloading": "正在下载新版本",
         "starting": "正在启动并检查其响应",
         "going_back": "未启动：回退到上一个版本"
       },
-      "mainDomain": "将 {domain} 设为主域名"
+      "mainDomain": "将 {domain} 设为主域名",
+      "restart": "重启 Bragnan",
+      "reboot": "重启服务器"
+    },
+    "restart": {
+      "title": "重启",
+      "intro": "正在进行的任务会先完成，未完成的任务之后会继续。",
+      "restart": {
+        "name": "Bragnan",
+        "about": "停止并重新启动其服务。用户等待大约一分钟。",
+        "button": "重启 Bragnan",
+        "what": "Bragnan 的所有服务都会停止并重新启动。用户等待大约一分钟，页面会自动恢复。"
+      },
+      "reboot": {
+        "name": "服务器",
+        "about": "重启整个机器及其上运行的所有内容。每次都会要求输入密码。",
+        "button": "重启服务器",
+        "what": "整个机器及其上运行的所有内容都会重启。Bragnan 会随之重新启动，通常只需几分钟。如果未能启动，只有服务器或其主机的控制台才能提供帮助。"
+      },
+      "nothingLost": "不会丢失任何内容：正在进行的任务有两分钟时间完成，剩余任务会在 Bragnan 恢复后继续。",
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "needsManager": "需要管理器，但此安装没有管理器。",
+      "silent": "管理器无响应。请检查其容器是否正在运行。",
+      "rootless": "此处 Docker 以非 root 身份运行：管理器可能无法重启机器。请从服务器控制台执行重启。",
+      "onPlatform": "您的平台会重启 Bragnan 和服务器：请在那里操作。",
+      "byHand": "在服务器上，Bragnan 安装目录中："
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "提供的版本",
-        "about": "测试版发布更早，可能仍存在问题。未经您同意，不会安装任何内容。",
+        "about": "Beta 版本会更早发布，但可能仍存在问题。",
         "value_stable": "稳定版",
         "value_beta": "稳定版和测试版"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "例如 http://gpu.home:8080。它可能位于您自己的网络上。",
         "api_key": "API 密钥",
         "api_keyHint": "仅当此 LocalAI 要求时提供。"
+      },
+      "auto_updates": {
+        "name": "自动安装的更新",
+        "about": "Bragnan 会进行备份，让正在进行的任务完成，安装新版本，如果无响应则回退。需要您注意的变更版本会一直等待您。",
+        "value": "哪些版本",
+        "value_none": "无",
+        "value_noneHint": "每次更新都等待有人点击“更新”。",
+        "value_patch": "修正",
+        "value_patchHint": "推荐。仅修复错误和安全问题，无新功能：例如从 1.2.3 到 1.2.4。",
+        "value_minor": "修正和新功能",
+        "value_minorHint": "也包括从 1.2.3 到 1.3.0 的更新。",
+        "value_all": "所有版本",
+        "value_allHint": "也包括从 1.2.3 到 2.0.0 的更新。",
+        "hour": "在什么时间",
+        "hourHint": "以第一位管理员的时钟为准。Bragnan 会停止大约一分钟：请选择无人使用的时间。"
+      },
+      "backups": {
+        "name": "保留哪些备份",
+        "about": "每次备份后，超出这些限制的旧备份将被删除。始终保留最后一个备份。此设置从下次备份开始生效。",
+        "count": "数量",
+        "days": "不超过多少天",
+        "gb": "总计不超过多少 GB"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "当模型无响应时",
       "intro": "提供者可能暂时过载或无法访问。Bragnan 随后会重试，每次等待时间稍长，如果仍无响应，则让另一个模型接管。用户每次都会看到这一过程。"
-    }
+    },
+    "updates": {
+      "title": "更新方式"
+    },
+    "recommended": "推荐"
   },
   "licenses": {
     "common": "最常用",
@@ -10028,5 +10087,26 @@
     "stop": "停止",
     "stopped": "您已停止此搜索。",
     "findFailed": "搜索无法完成。"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan 即将更新。正在进行的任务会先完成；您现在发送的内容将在更新后立即开始。",
+      "title": "Bragnan 正在更新",
+      "away": "通常需要一两分钟。此页面会自动恢复，并显示新版本。"
+    },
+    "restart": {
+      "soon": "Bragnan 即将重启。正在进行的操作会先完成；您现在发送的内容将在重启后立即开始。",
+      "title": "Bragnan 正在重启",
+      "away": "通常需要大约一分钟。此页面会自动恢复。"
+    },
+    "reboot": {
+      "soon": "服务器即将重启。正在进行的操作会先完成；您现在发送的内容将在重启后立即开始。",
+      "title": "服务器正在重启",
+      "away": "通常需要几分钟。此页面会自动恢复。"
+    },
+    "kept": "不会丢失任何内容：您的请求会从原处继续，您正在编写的消息也会被保留。",
+    "silent": "Bragnan 没有响应。此页面会持续尝试连接，您正在编写的消息也会被保留。",
+    "renewed": "Bragnan 现已更新至版本 {version}。请完成您正在编写的内容，然后重新加载页面。",
+    "reload": "重新加载"
   }
 }

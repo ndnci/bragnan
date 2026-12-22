@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
+import { LiveSource } from "./liveSource";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
 import { signalUniverse } from "./universe";
@@ -264,7 +265,7 @@ export function useRunStream(runId: string): RunView {
   const qc = useQueryClient();
 
   useEffect(() => {
-    const source = new EventSource(`/api/v1/runs/${runId}/events/stream`, { withCredentials: true });
+    const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
     let settle: ReturnType<typeof setTimeout> | undefined;
     setPresence("thinking");

@@ -187,6 +187,15 @@ check "the backup job finished" test "$state" = "done"
 check "it is recorded for Health" test "$(psql "SELECT count(*) FROM backup_runs WHERE ok")" -ge 1
 check "the manager's backup sits with the others" test -n "$(find "$dir/backups" -name "bragnan-*.tar*" ! -name "*.sha256")"
 
+step "work under way, and restarting Bragnan"
+check "the worker that starts takes work" test "$(psql "SELECT count(*) FROM maintenance")" = 0
+"$dir/install.sh" work pause --yes >"$log" 2>&1
+check "work is paused" test "$(psql "SELECT kind FROM maintenance WHERE until > now()")" = reboot
+"$dir/install.sh" work resume --yes >"$log" 2>&1
+check "and goes on" test "$(psql "SELECT count(*) FROM maintenance")" = 0
+check "Bragnan restarts" bash -c "'$dir/install.sh' restart --yes >'$log' 2>&1"
+check "and takes work again" test "$(psql "SELECT count(*) FROM maintenance")" = 0
+
 step "the manager can be left out, and put back"
 "$dir/install.sh" install --yes --no-manager >"$log" 2>&1
 check "it is removed" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.service=manager)"

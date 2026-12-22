@@ -28,6 +28,8 @@ The manager knows a closed list of actions. Each one runs one fixed command of t
 | Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
 | Install or remove the email addresses | `./install.sh component add relaynest` (see [Addresses on your domain](own-addresses.md)) |
 | Make a verified domain the main one | `./install.sh main-domain NAME` (see [Domains](domains.md)) |
+| Restart Bragnan | `./install.sh restart` |
+| Restart the server | `./install.sh work pause`, then `systemctl reboot` |
 
 It accepts nothing else. No text from a request reaches a command line, except a version that is
 in the signed release list and a host name (lower-case letters, digits, hyphens and dots, checked
@@ -42,25 +44,31 @@ In **Administration → Server**:
   the server has free, and an **Install** or **Remove** button.
 - **Backups**: when the last good backup was made, its size, whether it is encrypted, a
   **Back up now** button, and a switch for a **nightly backup** at 03:00. If your host already
-  backs the server up, say so there: Health stops asking for backups.
+  backs the server up, say so there: Health stops asking for backups. **Which backups are kept** sets
+  how many stay, their age and their total size.
+- **Restart**: **Restart Bragnan** stops and starts its services; **Restart the server** restarts the
+  machine, with everything else that runs on it, and is not offered where Docker runs without root.
 - **Antivirus**: the ClamAV server in use. You can give the address of one you already run, and
   test it.
 
 **Administration → Updates** shows each newer version with its changes, and an **Update** button
 that opens a window following the job: checking the files, backing up, downloading, starting.
 
-Every action asks for your password again, unless you signed in less than ten minutes ago. Each
-one is recorded in the audit log.
+Every action asks for your password again, unless you signed in less than ten minutes ago;
+restarting the server asks for it every time. Each one is recorded in the audit log.
 
 ## What an update does
 
 1. Reads the release list again and checks its signature. The version must be in it.
 2. Downloads the deployment files of that version and checks their SHA-256 against the list.
-3. Backs up.
-4. Replaces `install.sh`, `compose.yml` and the Caddy configuration, sets the new version, pulls the
-   images and starts them.
-5. Waits for the API to answer. If it does not, it puts the previous files and version back and
-   starts them again. Restore the backup from step 3 when the release says that going back needs it.
+3. Pulls the images of that version, while the current one still runs.
+4. Lets what is under way finish, for two minutes at most. No other work starts meanwhile, and people see a line that
+   says so. What is not finished goes on after the update, without losing anything.
+5. Backs up.
+6. Replaces `install.sh`, `compose.yml` and the Caddy configuration, sets the new version and starts it. People's
+   pages wait, then come back by themselves on the new version.
+7. Waits for the API to answer. If it does not, it puts the previous files and version back and
+   starts them again. Restore the backup from step 5 when the release says that going back needs it.
 
 The last lines the installer printed are kept in the install's `manager/` folder and shown in the
 window.

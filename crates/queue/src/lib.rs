@@ -83,6 +83,8 @@ pub struct ClaimedJob {
     pub payload: Value,
     pub attempts: i32,
     pub max_attempts: i32,
+    /// It ran before and did not finish: it failed, or its worker stopped (which counts no attempt).
+    pub resumed: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -203,6 +205,8 @@ impl Queue {
                  WHERE id IN (
                      SELECT id FROM jobs
                      WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
+                       -- The server is about to stop: what is under way ends, nothing else starts.
+                       AND NOT EXISTS (SELECT 1 FROM maintenance WHERE until > now())
                        AND ($5::bigint IS NULL OR $5 > (
                            SELECT count(*) FROM jobs r
                            WHERE r.status = 'running' AND r.queue = jobs.queue
@@ -210,8 +214,9 @@ impl Queue {
                      ORDER BY priority DESC, run_at, id
                      LIMIT $3
                      FOR UPDATE SKIP LOCKED)
-                 RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts, priority, run_at)
-             SELECT id, tenant_id, queue, kind, payload, attempts, max_attempts
+                 RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts, priority, run_at,
+                           last_error IS NOT NULL AS resumed)
+             SELECT id, tenant_id, queue, kind, payload, attempts, max_attempts, resumed
              FROM claimed ORDER BY priority DESC, run_at, id",
         )
         .bind(worker_id)
@@ -302,6 +307,22 @@ impl Queue {
             .map_err(db_err)?;
             Ok(FailOutcome::Dead)
         }
+    }
+
+    /// Puts back a job this worker cannot finish because it stops: at once, and without counting the
+    /// attempt, so that a job with a single one is not lost to an update.
+    pub async fn release(&self, id: Uuid, worker_id: &str) -> Result<bool, Error> {
+        let res = sqlx::query(
+            "UPDATE jobs SET status = 'queued', attempts = greatest(attempts - 1, 0), locked_by = NULL,
+                    lease_expires_at = NULL, run_at = now(), last_error = 'the worker stopped', updated_at = now()
+             WHERE id = $1 AND locked_by = $2 AND status = 'running'",
+        )
+        .bind(id)
+        .bind(worker_id)
+        .execute(self.db.system())
+        .await
+        .map_err(db_err)?;
+        Ok(res.rows_affected() == 1)
     }
 
     /// Records that a worker is alive (shown in the Health center), and what it runs on.

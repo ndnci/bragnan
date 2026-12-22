@@ -4423,7 +4423,7 @@
     "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi: palataksesi versioon {version}, palauta tekemäsi varmuuskopio (tee restore), ja käynnistä {version} uudelleen.",
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
-    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan. Mitään ei asenneta ilman sinua.",
+    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisuluettelon.",
     "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
@@ -4473,6 +4473,13 @@
       "failed": "Viimeisin muutos ei toiminut.",
       "confirm": "{platform} ottaa Bragnanin version {version} käyttöön. Bragnan pysähtyy minuutiksi tai kahdeksi sen aikana.",
       "backupFirst": "Tee ensin varmuuskopio alustan omilla varmuuskopioilla: tietokanta muuttuu uuden version mukana."
+    },
+    "auto": {
+      "next": "Bragnan {version} asentuu itsestään {time} ({zone}), ellei joku tee sitä ennen.",
+      "nothing": "Ei mitään asennettavaa itsestään tällä hetkellä. Aika luetaan ensimmäisen ylläpitäjän kellosta ({zone}).",
+      "needsManager": "Mikään ei asennu itsestään tälle palvelimelle: se tarvitsee hallinnan, jota tällä asennuksella ei ole.",
+      "connectFirst": "Mikään ei asennu vielä: yhdistä Bragnan ensin alustaansa.",
+      "failed": "Bragnan {version} ei asentunut itsestään, eikä sitä yritetä uudelleen. Voit silti painaa Päivitä."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "Viimeisin yritys epäonnistui, {time}.",
       "byHand": "Palvelimella, siinä kansiossa, johon Bragnan on asennettu:",
       "nightly": "Varmuuskopioi joka yö",
-      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää uusimmat ja poistaa vanhemmat.",
+      "nightlyHelp": "Klo 3:00 palvelimen aikaa.",
       "nightlyNeedsManager": "Tarvitsee hallintatyökalun, jota tässä asennuksessa ei ole.",
       "byHost": "Isäntäni varmuuskopioi tämän palvelimen",
       "byHostHelp": "Kunto lopettaa sitten varmuuskopioiden pyytämisen. Testaa palautusta ajoittain.",
       "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla.",
-      "nightlyKept": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää {count, plural, one {uusimman} other {# uusinta}} ja poistaa vanhemmat."
+      "kept": "Säilytetään nyt: {count, plural, one {viimeisin varmuuskopio} other {viimeiset # varmuuskopiota}}{days, plural, =0 {} one {, enintään # päivää vanha} other {, enintään # päivää vanhat}}{gb, plural, =0 {} other {, yhteensä enintään # GB}}."
     },
     "antivirus": {
       "title": "Virustorjuntaosoite",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "Valmistellaan…",
         "verifying": "Tarkistetaan allekirjoitettua julkaisua ja sen tiedostoja",
+        "finishing": "Annetaan meneillään olevan loppua",
         "backing_up": "Varmuuskopioidaan",
         "downloading": "Ladataan uutta versiota",
         "starting": "Käynnistetään se ja tarkistetaan, että se vastaa",
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
-      "mainDomain": "Tee {domain} pääverkkotunnukseksi"
+      "mainDomain": "Tee {domain} pääverkkotunnukseksi",
+      "restart": "Käynnistä Bragnan uudelleen",
+      "reboot": "Käynnistä palvelin uudelleen"
+    },
+    "restart": {
+      "title": "Uudelleenkäynnistys",
+      "intro": "Meneillään oleva viimeistellään ensin, ja se mikä ei ehtinyt, jatkuu sen jälkeen.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Pysäyttää ja käynnistää sen palvelut. Ihmiset odottavat noin minuutin.",
+        "button": "Käynnistä Bragnan uudelleen",
+        "what": "Kaikki Bragnanin palvelut pysähtyvät ja käynnistyvät uudelleen. Ihmiset odottavat noin minuutin, ja heidän sivunsa palaa itsestään."
+      },
+      "reboot": {
+        "name": "Palvelin",
+        "about": "Käynnistää koko koneen uudelleen kaikkine siinä toimivine ohjelmineen. Salasanaasi kysytään joka kerta.",
+        "button": "Käynnistä palvelin uudelleen",
+        "what": "Koko kone käynnistyy uudelleen kaikkine siinä toimivine ohjelmineen. Bragnan käynnistyy sen mukana, yleensä muutamassa minuutissa. Jos ei, vain palvelimen tai sen isännän konsoli voi auttaa."
+      },
+      "nothingLost": "Mikään ei katoa: meneillään olevalla on kaksi minuuttia aikaa loppua, ja se mikä jää kesken jatkuu, kun Bragnan on palannut.",
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "needsManager": "Tarvitsee hallinnan, jota tällä asennuksella ei ole.",
+      "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii.",
+      "rootless": "Docker toimii täällä ilman pääkäyttäjää: hallinta ei ehkä käynnistä konetta uudelleen. Tee se palvelimen konsolista.",
+      "onPlatform": "Alustasi käynnistää Bragnanin ja palvelimen uudelleen: tee se siellä.",
+      "byHand": "Palvelimella, kansiossa johon Bragnan asennettiin:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Tarjotut versiot",
-        "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia. Mitään ei koskaan asenneta ilman sinua.",
+        "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia.",
         "value_stable": "Vakaat versiot",
         "value_beta": "Vakaat ja beta-versiot"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "Esimerkiksi http://gpu.home:8080. Se voi olla omassa verkossasi.",
         "api_key": "API-avain",
         "api_keyHint": "Vain jos tämä LocalAI pyytää sellaista."
+      },
+      "auto_updates": {
+        "name": "Itse asentuvat päivitykset",
+        "about": "Bragnan tekee varmuuskopion, antaa meneillään olevan loppua, asentaa uuden version ja palaa takaisin, jos se ei vastaa. Versio, jonka muutokset vaativat huomiotasi, odottaa aina sinua.",
+        "value": "Mitkä versiot",
+        "value_none": "Ei mitään",
+        "value_noneHint": "Jokainen päivitys odottaa, että joku painaa Päivitä.",
+        "value_patch": "Korjaukset",
+        "value_patchHint": "Suositeltu. Virheet ja tietoturva, ei mitään uutta: versiosta 1.2.3 versioon 1.2.4.",
+        "value_minor": "Korjaukset ja uudet ominaisuudet",
+        "value_minorHint": "Myös versiosta 1.2.3 versioon 1.3.0.",
+        "value_all": "Kaikki versiot",
+        "value_allHint": "Myös versiosta 1.2.3 versioon 2.0.0.",
+        "hour": "Mihin aikaan",
+        "hourHint": "Ensimmäisen ylläpitäjän kellon mukaan. Bragnan pysähtyy noin minuutiksi: valitse tunti, jolloin kukaan ei käytä sitä."
+      },
+      "backups": {
+        "name": "Mitkä varmuuskopiot säilytetään",
+        "about": "Jokaisen varmuuskopion jälkeen tätä vanhemmat, jotka ylittävät jonkin näistä rajoista, poistetaan. Viimeisin säilyy aina. Se koskee seuraavasta varmuuskopiosta alkaen.",
+        "count": "Kuinka monta",
+        "days": "Enintään, päivissä",
+        "gb": "Enintään, yhteensä GB"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
-    }
+    },
+    "updates": {
+      "title": "Miten päivitykset saapuvat"
+    },
+    "recommended": "Suositeltu"
   },
   "licenses": {
     "common": "Eniten käytetyt",
@@ -10028,5 +10087,26 @@
     "stop": "Pysäytä",
     "stopped": "Pysäytit tämän haun.",
     "findFailed": "Haku ei voinut päättyä"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan on päivittymässä. Meneillään oleva viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Bragnan päivittää",
+      "away": "Se kestää yleensä minuutin tai kaksi. Tämä sivu palaa itsestään uuden version kanssa."
+    },
+    "restart": {
+      "soon": "Bragnan on uudelleenkäynnistymässä. Keskeneräiset asiat viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Bragnan käynnistyy uudelleen",
+      "away": "Se kestää yleensä noin minuutin. Tämä sivu palaa itsestään."
+    },
+    "reboot": {
+      "soon": "Palvelin on uudelleenkäynnistymässä. Keskeneräiset asiat viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Palvelin käynnistyy uudelleen",
+      "away": "Se kestää yleensä muutaman minuutin. Tämä sivu palaa itsestään."
+    },
+    "kept": "Mikään ei katoa: pyyntösi jatkuvat siitä, mihin jäivät, ja kirjoittamasi viesti säilyy.",
+    "silent": "Bragnan ei vastaa. Tämä sivu yrittää edelleen, ja kirjoittamasi viesti säilyy.",
+    "renewed": "Bragnan on nyt versiossa {version}. Viimeistele kirjoittamasi ja lataa sivu uudelleen.",
+    "reload": "Lataa uudelleen"
   }
 }

@@ -4423,7 +4423,7 @@
     "rollbackRestore": "Deze versie wijzigt de database permanent: om terug te gaan naar {version}, herstel de back-up die u hebt gemaakt (make restore) en start {version} opnieuw.",
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
-    "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases. Er wordt niets geïnstalleerd zonder u.",
+    "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases.",
     "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
@@ -4473,6 +4473,13 @@
       "failed": "De laatste wijziging werkte niet.",
       "confirm": "{platform} zal Bragnan {version} implementeren. Bragnan stopt ondertussen een minuut of twee.",
       "backupFirst": "Maak eerst een back-up met de eigen back-ups van het platform: de database verandert met de nieuwe versie."
+    },
+    "auto": {
+      "next": "Bragnan {version} installeert zichzelf op {time} ({zone}), tenzij iemand het eerder doet.",
+      "nothing": "Niets om zichzelf voor nu te installeren. De tijd wordt afgelezen op de klok van de eerste beheerder ({zone}).",
+      "needsManager": "Er installeert niets vanzelf op deze server: het vereist de manager, die deze installatie niet heeft.",
+      "connectFirst": "Er installeert nog niets vanzelf: verbind Bragnan eerst met zijn platform.",
+      "failed": "Bragnan {version} heeft zichzelf niet geïnstalleerd en wordt niet opnieuw geprobeerd. Je kunt nog steeds op Update drukken."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "De laatste poging is mislukt, {time}.",
       "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:",
       "nightly": "Elke nacht back-uppen",
-      "nightlyHelp": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de nieuwste en verwijdert oudere.",
+      "nightlyHelp": "Om 3:00, servertijd.",
       "nightlyNeedsManager": "Heeft de manager nodig, die deze installatie niet heeft.",
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
       "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
-      "nightlyKept": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de {count, plural, one {nieuwste} other {# nieuwste}} en verwijdert oudere."
+      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}."
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "Voorbereiden…",
         "verifying": "De ondertekende release en de bestanden controleren",
+        "finishing": "Laten afmaken wat bezig is",
         "backing_up": "Back-uppen",
         "downloading": "De nieuwe versie downloaden",
         "starting": "Starten en controleren of het antwoordt",
         "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
       },
-      "mainDomain": "Maak {domain} het hoofddomein"
+      "mainDomain": "Maak {domain} het hoofddomein",
+      "restart": "Bragnan herstarten",
+      "reboot": "Server herstarten"
+    },
+    "restart": {
+      "title": "Herstarten",
+      "intro": "Wat bezig is wordt eerst afgemaakt, en wat niet kon gaat daarna verder.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stopt en start zijn services. Mensen wachten ongeveer een minuut.",
+        "button": "Bragnan herstarten",
+        "what": "Elke service van Bragnan stopt en start opnieuw. Mensen wachten ongeveer een minuut en hun pagina komt vanzelf terug."
+      },
+      "reboot": {
+        "name": "De server",
+        "about": "Herstart de hele machine, met alles wat erop draait. Jouw wachtwoord wordt elke keer gevraagd.",
+        "button": "Server herstarten",
+        "what": "De hele machine herstart, met al het andere dat erop draait. Bragnan start ermee opnieuw, meestal binnen een paar minuten. Als dat niet gebeurt, kan alleen de console van de server of van de host helpen."
+      },
+      "nothingLost": "Er gaat niets verloren: wat bezig is heeft twee minuten om af te maken, en wat overblijft gaat verder zodra Bragnan terug is.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "needsManager": "Vereist de manager, die deze installatie niet heeft.",
+      "silent": "De manager reageert niet. Controleer of de container draait.",
+      "rootless": "Docker draait hier zonder root: de manager kan de machine mogelijk niet herstarten. Doe het vanaf de console van de server.",
+      "onPlatform": "Jouw platform herstart Bragnan en de server: doe het daar.",
+      "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Aangeboden versies",
-        "about": "Bètaversies komen eerder en kunnen nog problemen hebben. Er wordt nooit iets geïnstalleerd zonder u.",
+        "about": "Bètaversies komen eerder en kunnen nog problemen hebben.",
         "value_stable": "Stabiele versies",
         "value_beta": "Stabiele en bètaversies"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "Bijvoorbeeld http://gpu.home:8080. Het kan op je eigen netwerk zijn.",
         "api_key": "API-sleutel",
         "api_keyHint": "Alleen als deze LocalAI erom vraagt."
+      },
+      "auto_updates": {
+        "name": "Updates die zichzelf installeren",
+        "about": "Bragnan maakt een back-up, laat wat bezig is afmaken, installeert de nieuwe versie en gaat terug als deze niet reageert. Een versie waarvan de wijzigingen jouw aandacht nodig hebben, wacht altijd op je.",
+        "value": "Welke versies",
+        "value_none": "Geen",
+        "value_noneHint": "Elke update wacht tot iemand op Update drukt.",
+        "value_patch": "Correcties",
+        "value_patchHint": "Aanbevolen. Bugs en beveiliging, niets nieuws: van 1.2.3 naar 1.2.4.",
+        "value_minor": "Correcties en nieuwe functies",
+        "value_minorHint": "Ook van 1.2.3 naar 1.3.0.",
+        "value_all": "Alle versies",
+        "value_allHint": "Ook van 1.2.3 naar 2.0.0.",
+        "hour": "Op welk tijdstip",
+        "hourHint": "Op de klok van de eerste beheerder. Bragnan stopt ongeveer een minuut: kies een tijdstip waarop niemand het gebruikt."
+      },
+      "backups": {
+        "name": "Welke back-ups worden bewaard",
+        "about": "Na elke back-up worden de ouderen die buiten een van deze limieten vallen verwijderd. De laatste blijft altijd behouden. Het is van toepassing vanaf de volgende back-up.",
+        "count": "Hoeveel",
+        "days": "Niet ouder dan, in dagen",
+        "gb": "Niet meer dan, in GB, alles bij elkaar"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
-    }
+    },
+    "updates": {
+      "title": "Hoe updates binnenkomen"
+    },
+    "recommended": "Aanbevolen"
   },
   "licenses": {
     "common": "Meest gebruikt",
@@ -10028,5 +10087,26 @@
     "stop": "Stop",
     "stopped": "Je hebt deze zoekopdracht gestopt.",
     "findFailed": "De zoekopdracht kon niet worden voltooid"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan staat op het punt te updaten. Wat bezig is wordt eerst afgemaakt; wat je nu verzendt, start direct daarna.",
+      "title": "Bragnan wordt bijgewerkt",
+      "away": "Het duurt meestal een minuut of twee. Deze pagina komt vanzelf terug met de nieuwe versie."
+    },
+    "restart": {
+      "soon": "Bragnan staat op het punt opnieuw op te starten. Wat bezig is, wordt eerst afgerond; wat je nu verzendt, start direct daarna.",
+      "title": "Bragnan wordt opnieuw opgestart",
+      "away": "Het duurt meestal ongeveer een minuut. Deze pagina komt vanzelf terug."
+    },
+    "reboot": {
+      "soon": "De server staat op het punt opnieuw op te starten. Wat bezig is, wordt eerst afgerond; wat je nu verzendt, start direct daarna.",
+      "title": "De server wordt opnieuw opgestart",
+      "away": "Het duurt meestal een paar minuten. Deze pagina komt vanzelf terug."
+    },
+    "kept": "Er gaat niets verloren: je verzoeken gaan verder waar ze waren, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "silent": "Bragnan reageert niet. Deze pagina blijft proberen, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "renewed": "Bragnan is nu op versie {version}. Maak af waar je mee bezig was en laad de pagina opnieuw.",
+    "reload": "Opnieuw laden"
   }
 }

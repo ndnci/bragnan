@@ -7,6 +7,7 @@
 //! tests and proxies move (the addresses of services).
 
 use bragnan_core::access::Capability;
+use bragnan_core::config::AutoMode;
 use serde::Serialize;
 
 /// The screen a setting is on.
@@ -948,6 +949,25 @@ pub const UNITS: &[Unit] = &[
             Kind::Choice(&["stable", "beta"]),
         )
         .or("stable")],
+    ),
+    // Which versions install themselves, and at what time (ADR-0121).
+    alone(
+        "auto_updates",
+        Group::Network,
+        &[
+            field("value", "BRAGNAN_AUTO_UPDATES", Kind::Choice(AutoMode::NAMES)).or("patch"),
+            field("hour", "BRAGNAN_AUTO_UPDATE_HOUR", number(0, 23)).or("3"),
+        ],
+    ),
+    // No defaults: until an administrator chooses, the installer's own limits apply.
+    alone(
+        "backups",
+        Group::Limits,
+        &[
+            field("count", "BRAGNAN_BACKUP_KEEP", number(1, 365)),
+            field("days", "BRAGNAN_BACKUP_KEEP_DAYS", number_or_none(1, 3650)),
+            field("gb", "BRAGNAN_BACKUP_KEEP_GB", number_or_none(1, 100_000)),
+        ],
     ),
 ];
 

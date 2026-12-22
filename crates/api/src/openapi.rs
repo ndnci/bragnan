@@ -25,6 +25,7 @@ use crate::{error, routes};
         routes::health_center::diagnostics,
         routes::health_center::rotate_vault_keys,
         routes::updates::status,
+        routes::updates::instance_state,
         routes::updates::check_now,
         routes::updates::set_checks,
         routes::domains::list,

@@ -58,6 +58,11 @@ impl Install {
             .map_or(Some(7), |n| n.trim().parse().ok())
     }
 
+    /// A setting that is a number; 0 when there is none.
+    pub fn number(&self, key: &str) -> u32 {
+        self.setting(key).and_then(|n| n.trim().parse().ok()).unwrap_or(0)
+    }
+
     pub fn project(&self) -> String {
         self.setting("COMPOSE_PROJECT_NAME")
             .unwrap_or_else(|| "bragnan".into())
@@ -126,6 +131,13 @@ async fn service_running(project: &str, service: &str) -> bool {
     .await;
     found
         .is_ok_and(|s| s.starts_with("Up") && !s.contains("(unhealthy)") && !s.contains("(health: starting)"))
+}
+
+/// Docker runs without root (unknown counts as such): what it starts has no hold on the machine.
+pub async fn rootless() -> bool {
+    docker(&["info", "--format", "{{json .SecurityOptions}}"])
+        .await
+        .map_or(true, |o| o.contains("rootless"))
 }
 
 pub async fn has_gvisor() -> bool {

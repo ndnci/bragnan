@@ -113,10 +113,7 @@ pub struct RenewRequest {
 
 /// Emails leave to addresses someone typed: a few at a time for each person.
 fn check_emails(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
-    if state
-        .auth_limiter
-        .check(&format!("invite-email|{}", ctx.user_id))
-    {
+    if state.auth_limiter.check(&format!("invite-email|{}", ctx.user_id)) {
         Ok(())
     } else {
         Err(Error::new(
@@ -166,11 +163,7 @@ async fn send(
     invitation: &invitations::Invitation,
     link: &str,
 ) -> Result<Option<&'static str>, Error> {
-    let Some(account) = state
-        .outgoing
-        .load(state.db.system(), &state.envelope)
-        .await?
-    else {
+    let Some(account) = state.outgoing.load(state.db.system(), &state.envelope).await? else {
         return Ok(Some("unavailable"));
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;

@@ -4423,7 +4423,7 @@
     "rollbackRestore": "Bu sürüm, veritabanını kalıcı olarak değiştirir: {version} sürümüne geri dönmek için, aldığınız yedeği geri yükleyin (make restore), ardından {version} sürümünü tekrar başlatın.",
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
-    "checksHelp": "Her altı saatte bir, Bragnan imzalı sürüm listesini okur. Siz olmadan hiçbir şey yüklenmez.",
+    "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
     "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
@@ -4473,6 +4473,13 @@
       "failed": "Son değişiklik çalışmadı.",
       "confirm": "{platform}, Bragnan {version} sürümünü dağıtacak. Bu sırada Bragnan bir iki dakika durur.",
       "backupFirst": "Önce platformun kendi yedeklemeleriyle yedekleyin: veritabanı yeni sürümle değişir."
+    },
+    "auto": {
+      "next": "Bragnan {version}, {time} ({zone}) saatinde kendini yükler, eğer biri daha önce yapmazsa.",
+      "nothing": "Şu an için kendiliğinden yüklenecek bir şey yok. Saat, ilk yöneticinin saatinden okunur ({zone}).",
+      "needsManager": "Bu sunucuda hiçbir şey kendiliğinden yüklenmez: yönetici gerektirir, bu kurulumda yok.",
+      "connectFirst": "Henüz hiçbir şey kendiliğinden yüklenmiyor: önce Bragnan'ı platformuna bağlayın.",
+      "failed": "Bragnan {version} kendini yükleyemedi ve tekrar denenmiyor. Yine de Güncelle'ye basabilirsiniz."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "Son deneme başarısız oldu, {time}.",
       "byHand": "Sunucuda, Bragnan'ın kurulduğu klasörde:",
       "nightly": "Her gece yedekle",
-      "nightlyHelp": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, en son olanları tutar ve eskileri kaldırır.",
+      "nightlyHelp": "Saat 3:00'te, sunucu saatine göre.",
       "nightlyNeedsManager": "Yönetici gerektirir, bu kurulumda yok.",
       "byHost": "Sunucumu barındıran sağlayıcı yedekler",
       "byHostHelp": "Sağlık daha sonra yedek istemeyi durdurur. Zaman zaman bir geri yükleme testi yapın.",
       "what": "Yedek, kurulumun yedekler klasörüne gider. Bu sırada Bragnan çalışmaya devam eder.",
-      "nightlyKept": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, {count, plural, one {en son olanı} other {# en son olanları}} tutar ve eskileri kaldırır."
+      "kept": "Şu an saklanan: {count, plural, one {son yedek} other {son # yedek}}{days, plural, =0 {} one {, # günden eski değil} other {, # günden eski değil}}{gb, plural, =0 {} other {, toplam # GB'a kadar}}."
     },
     "antivirus": {
       "title": "Antivirüs adresi",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "Hazırlanıyor…",
         "verifying": "İmzalı sürüm ve dosyaları kontrol ediliyor",
+        "finishing": "Devam eden işlerin bitmesine izin veriliyor",
         "backing_up": "Yedekleniyor",
         "downloading": "Yeni sürüm indiriliyor",
         "starting": "Başlatılıyor ve yanıt verip vermediği kontrol ediliyor",
         "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
       },
-      "mainDomain": "{domain} ana alan adı yap"
+      "mainDomain": "{domain} ana alan adı yap",
+      "restart": "Bragnan'ı yeniden başlat",
+      "reboot": "Sunucuyu yeniden başlat"
+    },
+    "restart": {
+      "title": "Yeniden Başlat",
+      "intro": "Devam eden işler önce biter, bitmeyenler daha sonra devam eder.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Hizmetlerini durdurur ve yeniden başlatır. Kullanıcılar yaklaşık bir dakika bekler.",
+        "button": "Bragnan'ı Yeniden Başlat",
+        "what": "Bragnan'ın tüm hizmetleri durur ve yeniden başlar. Kullanıcılar yaklaşık bir dakika bekler ve sayfaları kendiliğinden geri gelir."
+      },
+      "reboot": {
+        "name": "Sunucu",
+        "about": "Tüm makineyi, üzerinde çalışan her şeyle birlikte yeniden başlatır. Her seferinde şifreniz sorulur.",
+        "button": "Sunucuyu Yeniden Başlat",
+        "what": "Tüm makine, üzerinde çalışan diğer her şeyle birlikte yeniden başlar. Bragnan da onunla birlikte, genellikle birkaç dakika içinde yeniden başlar. Başlamazsa, yalnızca sunucunun veya ana bilgisayarının konsolu yardımcı olabilir."
+      },
+      "nothingLost": "Hiçbir şey kaybolmaz: devam eden işlerin bitmesi için iki dakikası vardır ve kalanlar Bragnan geri geldiğinde devam eder.",
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "needsManager": "Yönetici gerektirir, bu kurulumda yok.",
+      "silent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
+      "rootless": "Docker burada root olmadan çalışıyor: yönetici makineyi yeniden başlatamayabilir. Bunu sunucunun konsolundan yapın.",
+      "onPlatform": "Platformunuz Bragnan'ı ve sunucuyu yeniden başlatır: bunu orada yapın.",
+      "byHand": "Sunucuda, Bragnan'ın kurulu olduğu klasörde:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Sunulan sürümler",
-        "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir. Siz olmadan hiçbir şey yüklenmez.",
+        "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir.",
         "value_stable": "Kararlı sürümler",
         "value_beta": "Kararlı ve beta sürümler"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "Örneğin http://gpu.home:8080. Kendi ağınızda olabilir.",
         "api_key": "API anahtarı",
         "api_keyHint": "Yalnızca bu LocalAI bir anahtar isterse."
+      },
+      "auto_updates": {
+        "name": "Kendiliğinden yüklenen güncellemeler",
+        "about": "Bragnan yedek alır, devam eden işlerin bitmesine izin verir, yeni sürümü yükler ve yanıt vermezse geri döner. Değişiklikleri dikkatinizi gerektiren bir sürüm her zaman sizi bekler.",
+        "value": "Hangi sürümler",
+        "value_none": "Hiçbiri",
+        "value_noneHint": "Her güncelleme, birinin Güncelle'ye basmasını bekler.",
+        "value_patch": "Düzeltmeler",
+        "value_patchHint": "Önerilir. Hatalar ve güvenlik, yeni bir şey yok: 1.2.3'ten 1.2.4'e.",
+        "value_minor": "Düzeltmeler ve yeni özellikler",
+        "value_minorHint": "1.2.3'ten 1.3.0'a da.",
+        "value_all": "Tüm sürümler",
+        "value_allHint": "1.2.3'ten 2.0.0'a da.",
+        "hour": "Saat kaçta",
+        "hourHint": "İlk yöneticinin saatine göre. Bragnan yaklaşık bir dakika durur: kimsenin kullanmadığı bir saat seçin."
+      },
+      "backups": {
+        "name": "Hangi yedekler saklanır",
+        "about": "Her yedekten sonra, bu sınırların ötesindeki eski yedekler silinir. Son yedek her zaman kalır. Bir sonraki yedekten itibaren geçerlidir.",
+        "count": "Kaç tane",
+        "days": "Gün olarak, bundan eski değil",
+        "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "Bir model cevap vermediğinde",
       "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
-    }
+    },
+    "updates": {
+      "title": "Güncellemeler nasıl gelir"
+    },
+    "recommended": "Önerilen"
   },
   "licenses": {
     "common": "En çok kullanılan",
@@ -10028,5 +10087,26 @@
     "stop": "Durdurun",
     "stopped": "Bu aramayı durdurdunuz.",
     "findFailed": "Arama tamamlanamadı"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan güncellenmek üzere. Devam eden işler önce biter; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Bragnan güncelleniyor",
+      "away": "Genellikle bir veya iki dakika sürer. Bu sayfa kendi kendine, yeni sürümle birlikte geri gelir."
+    },
+    "restart": {
+      "soon": "Bragnan yeniden başlamak üzere. Devam eden işlemler önce tamamlanır; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Bragnan yeniden başlıyor",
+      "away": "Genellikle yaklaşık bir dakika sürer. Bu sayfa kendi kendine geri gelir."
+    },
+    "reboot": {
+      "soon": "Sunucu yeniden başlamak üzere. Devam eden işlemler önce tamamlanır; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Sunucu yeniden başlıyor",
+      "away": "Genellikle birkaç dakika sürer. Bu sayfa kendi kendine geri gelir."
+    },
+    "kept": "Hiçbir şey kaybolmaz: istekleriniz kaldığı yerden devam eder ve yazmakta olduğunuz mesaj korunur.",
+    "silent": "Bragnan yanıt vermiyor. Bu sayfa denemeye devam eder ve yazmakta olduğunuz mesaj korunur.",
+    "renewed": "Bragnan artık {version} sürümünde. Yazdığınız şeyi bitirin, ardından sayfayı yeniden yükleyin.",
+    "reload": "Yeniden Yükle"
   }
 }

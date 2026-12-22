@@ -1,12 +1,19 @@
 //! Worker runtime: claims jobs, runs handlers with bounded concurrency, renews leases, reaps
 //! expired leases and shuts down gracefully.
 
-use std::{collections::HashMap, future::Future, pin::Pin, sync::Arc, time::Duration};
+use std::{
+    collections::{HashMap, HashSet},
+    future::Future,
+    pin::Pin,
+    sync::{Arc, Mutex, PoisonError},
+    time::Duration,
+};
 
 use bragnan_db::{Db, sqlx::postgres::PgListener};
 use tokio::{sync::Semaphore, task::JoinSet, time::Instant};
 use tokio_util::sync::CancellationToken;
 use tracing::{Instrument, debug, error, info, info_span, warn};
+use uuid::Uuid;
 
 use crate::{ClaimedJob, FailOutcome, Queue};
 
@@ -51,6 +58,8 @@ pub struct WorkerConfig {
     pub poll_interval: Duration,
     pub reap_interval: Duration,
     pub shutdown_grace: Duration,
+    /// How long jobs told to stop have to put away what they were doing.
+    pub stop_grace: Duration,
     /// What this worker can do and runs on, sent with every sign of life.
     pub machine: serde_json::Value,
 }
@@ -66,6 +75,7 @@ impl WorkerConfig {
             poll_interval: Duration::from_secs(5),
             reap_interval: Duration::from_secs(15),
             shutdown_grace: Duration::from_secs(30),
+            stop_grace: Duration::from_secs(5),
             machine: serde_json::json!({}),
         }
     }
@@ -140,6 +150,7 @@ impl Worker {
         let queue = self.queue;
         let lanes = self.lanes;
         let jobs_cancel = CancellationToken::new();
+        let held = Held::default();
         let mut tasks = JoinSet::new();
 
         let mut listener = match PgListener::connect_with(queue.db().system()).await {
@@ -213,11 +224,14 @@ impl Worker {
                         let queue = queue.clone();
                         let handlers = handlers.clone();
                         let cfg = cfg.clone();
-                        let cancel = jobs_cancel.child_token();
+                        let (stopping, held) = (jobs_cancel.clone(), held.clone());
+                        held.add(job.id);
                         let span = info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
                         tasks.spawn(
                             async move {
-                                run_one(queue, handlers, cfg, job, cancel).await;
+                                let id = job.id;
+                                run_one(queue, handlers, cfg, job, stopping).await;
+                                held.remove(id);
                                 drop(permit);
                             }
                             .instrument(span),
@@ -286,13 +300,44 @@ impl Worker {
         })
         .await;
         if graceful.is_err() {
-            warn!(
-                "grace period elapsed; cancelling remaining jobs (their leases will expire and be re-queued)"
-            );
+            warn!("grace period elapsed; stopping the remaining jobs, which go back to the queue");
             jobs_cancel.cancel();
-            while tasks.join_next().await.is_some() {}
+            let _ = tokio::time::timeout(cfg.stop_grace, async {
+                while tasks.join_next().await.is_some() {}
+            })
+            .await;
+            // Those that did not hear it end with this process.
+            for id in held.all() {
+                put_back(&queue, id, &cfg.worker_id).await;
+            }
         }
         info!("worker stopped");
+    }
+}
+
+/// The jobs a worker has in hand.
+#[derive(Clone, Default)]
+struct Held(Arc<Mutex<HashSet<Uuid>>>);
+
+impl Held {
+    fn add(&self, id: Uuid) {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner).insert(id);
+    }
+    fn remove(&self, id: Uuid) {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner).remove(&id);
+    }
+    fn all(&self) -> Vec<Uuid> {
+        let held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        held.iter().copied().collect()
+    }
+}
+
+/// A job cut short because its worker stops is nobody's failure: another worker takes it at once.
+async fn put_back(queue: &Queue, id: Uuid, worker_id: &str) {
+    match queue.release(id, worker_id).await {
+        Ok(true) => info!(job = %id, "back in the queue: the worker stops"),
+        Ok(false) => {}
+        Err(e) => error!(job = %id, error = %e, "could not put a job back in the queue"),
     }
 }
 
@@ -301,9 +346,11 @@ async fn run_one(
     handlers: Arc<HashMap<&'static str, Arc<dyn Handler>>>,
     cfg: WorkerConfig,
     job: ClaimedJob,
-    cancel: CancellationToken,
+    stopping: CancellationToken,
 ) {
     let id = job.id;
+    // For this job alone when its lease is lost, for all of them when the worker stops.
+    let cancel = stopping.child_token();
     let Some(handler) = handlers.get(job.kind.as_str()).cloned() else {
         let _ = queue
             .fail(
@@ -364,6 +411,7 @@ async fn run_one(
             Ok(false) => warn!("job finished but lease was lost; result not recorded"),
             Err(e) => error!(error = %e, "failed to record completion"),
         },
+        Err(_) if stopping.is_cancelled() => put_back(&queue, id, &cfg.worker_id).await,
         Err(e) => {
             let (msg, retryable) = match &e {
                 JobError::Retryable(m) => (m.as_str(), true),

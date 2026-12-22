@@ -4423,7 +4423,7 @@
     "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again.",
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
-    "checksHelp": "Every six hours, Bragnan reads the signed list of releases. Nothing is installed without you.",
+    "checksHelp": "Every six hours, Bragnan reads the signed list of releases.",
     "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes.",
     "noBundle": "This version does not list its deployment files: update it by hand.",
     "managerSilent": "The manager does not answer. Check that its container runs.",
@@ -4473,6 +4473,13 @@
       "failed": "The last change did not work.",
       "confirm": "{platform} will deploy Bragnan {version}. Bragnan stops for a minute or two meanwhile.",
       "backupFirst": "Back up first with the platform’s own backups: the database changes with the new version."
+    },
+    "auto": {
+      "next": "Bragnan {version} installs itself on {time} ({zone}), unless someone does it before.",
+      "nothing": "Nothing to install by itself for now. The time is read on the clock of the first administrator ({zone}).",
+      "needsManager": "Nothing installs itself on this server: it takes the manager, which this install does not have.",
+      "connectFirst": "Nothing installs itself yet: connect Bragnan to its platform first.",
+      "failed": "Bragnan {version} did not install itself, and is not tried again. You can still press Update."
     }
   },
   "apps": {
@@ -7219,12 +7226,12 @@
       "failed": "The last attempt failed, {time}.",
       "byHand": "On the server, in the folder where Bragnan was installed:",
       "nightly": "Back up every night",
-      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest ones and removes older ones.",
+      "nightlyHelp": "At 3:00, server time.",
       "nightlyNeedsManager": "Needs the manager, which this install does not have.",
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
       "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
-      "nightlyKept": "At 3:00, server time. Each backup, nightly or not, keeps the {count, plural, one {latest one} other {# latest ones}} and removes older ones."
+      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}."
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -7259,12 +7266,38 @@
       "steps": {
         "preparing": "Preparing…",
         "verifying": "Checking the signed release and its files",
+        "finishing": "Letting what is under way finish",
         "backing_up": "Backing up",
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
         "going_back": "It did not start: going back to the previous version"
       },
-      "mainDomain": "Make {domain} the main domain"
+      "mainDomain": "Make {domain} the main domain",
+      "restart": "Restart Bragnan",
+      "reboot": "Restart the server"
+    },
+    "restart": {
+      "title": "Restart",
+      "intro": "What is under way finishes first, and what could not goes on afterwards.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stops and starts its services. People wait for about a minute.",
+        "button": "Restart Bragnan",
+        "what": "Every service of Bragnan stops and starts again. People wait for about a minute, and their page comes back by itself."
+      },
+      "reboot": {
+        "name": "The server",
+        "about": "Restarts the whole machine, with everything that runs on it. Your password is asked every time.",
+        "button": "Restart the server",
+        "what": "The whole machine restarts, with everything else that runs on it. Bragnan starts again with it, usually within a few minutes. If it does not, only the console of the server or of its host can help."
+      },
+      "nothingLost": "Nothing is lost: what is under way has two minutes to finish, and what is left goes on once Bragnan is back.",
+      "busy": "Another job is running. Wait until it is finished.",
+      "needsManager": "Needs the manager, which this install does not have.",
+      "silent": "The manager does not answer. Check that its container runs.",
+      "rootless": "Docker runs without root here: the manager may not restart the machine. Do it from the server's console.",
+      "onPlatform": "Your platform restarts Bragnan and the server: do it there.",
+      "byHand": "On the server, in the folder where Bragnan was installed:"
     }
   },
   "avatar": {
@@ -9338,7 +9371,7 @@
       },
       "update_channel": {
         "name": "Versions offered",
-        "about": "Beta versions come earlier and may still have problems. Nothing is ever installed without you.",
+        "about": "Beta versions come earlier and may still have problems.",
         "value_stable": "Stable versions",
         "value_beta": "Stable and beta versions"
       },
@@ -9477,6 +9510,28 @@
         "server_urlHint": "For example http://gpu.home:8080. It may be on your own network.",
         "api_key": "API key",
         "api_keyHint": "Only if this LocalAI asks for one."
+      },
+      "auto_updates": {
+        "name": "Updates that install themselves",
+        "about": "Bragnan makes a backup, lets what is under way finish, installs the new version and goes back if it does not answer. A version whose changes need your attention always waits for you.",
+        "value": "Which versions",
+        "value_none": "None",
+        "value_noneHint": "Each update waits for someone to press Update.",
+        "value_patch": "Corrections",
+        "value_patchHint": "Recommended. Bugs and security, nothing new: from 1.2.3 to 1.2.4.",
+        "value_minor": "Corrections and new features",
+        "value_minorHint": "From 1.2.3 to 1.3.0 too.",
+        "value_all": "All versions",
+        "value_allHint": "From 1.2.3 to 2.0.0 too.",
+        "hour": "At what time",
+        "hourHint": "On the clock of the first administrator. Bragnan stops for about a minute: choose an hour when nobody uses it."
+      },
+      "backups": {
+        "name": "Which backups are kept",
+        "about": "After each backup, the older ones beyond any of these limits are deleted. The last one always stays. It applies from the next backup.",
+        "count": "How many",
+        "days": "Not older than, in days",
+        "gb": "Not more than, in GB, all together"
       }
     },
     "amounts": {
@@ -9493,7 +9548,11 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
-    }
+    },
+    "updates": {
+      "title": "How updates arrive"
+    },
+    "recommended": "Recommended"
   },
   "licenses": {
     "common": "Most used",
@@ -10028,5 +10087,26 @@
     "stop": "Stop",
     "stopped": "You stopped this search.",
     "findFailed": "The search could not finish"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan is about to update. What is under way finishes first; what you send now starts right after.",
+      "title": "Bragnan is updating",
+      "away": "It usually takes a minute or two. This page comes back by itself, with the new version."
+    },
+    "restart": {
+      "soon": "Bragnan is about to restart. What is under way finishes first; what you send now starts right after.",
+      "title": "Bragnan is restarting",
+      "away": "It usually takes about a minute. This page comes back by itself."
+    },
+    "reboot": {
+      "soon": "The server is about to restart. What is under way finishes first; what you send now starts right after.",
+      "title": "The server is restarting",
+      "away": "It usually takes a few minutes. This page comes back by itself."
+    },
+    "kept": "Nothing is lost: your requests go on where they were, and the message you were writing is kept.",
+    "silent": "Bragnan does not answer. This page keeps trying, and the message you were writing is kept.",
+    "renewed": "Bragnan is now on version {version}. Finish what you were writing, then reload the page.",
+    "reload": "Reload"
   }
 }
