@@ -23,8 +23,8 @@ and OpenShip are described in [Platforms](platforms.md).
   privilege escalation, and memory and process limits. Data lives in the named volumes `pgdata`
   and `objects`; `docker compose down` keeps them.
 - The browser talks only to the web app, which forwards `/api` to the API. Client addresses are
-  taken from `X-Forwarded-For` (see the threat model for how forged entries are ignored). Behind
-  Cloudflare's proxy they are Cloudflare's: see [Behind Cloudflare](install.md#behind-cloudflare).
+  taken from `X-Forwarded-For` (see the threat model for how forged entries are ignored),
+  past the proxies you trust: see [Behind Cloudflare](install.md#behind-cloudflare).
 
 ## By hand
 

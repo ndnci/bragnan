@@ -69,14 +69,16 @@ its Conventional Commits.
 - **The DNS records to create** are shown with the server's own values when the domain does not point to
   it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
   recognised.
+- **Behind Cloudflare, Bragnan sees the visitors' own addresses** in the list of sessions and for the
+  limits on sign-in attempts, not Cloudflare's. Administration, Network and trust has a new setting for it, and for
+  other proxies with a public address. A file Cloudflare refuses is said to be too large.
+- An update reloads Caddy when its `Caddyfile` changed.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
 
 ### Approvals
 - **What an approval asks is written in words.** When your assistant asks for a feature that is off,
   the card gives its reason and says what approving does, instead of showing the call as code. The
   Inbox names the action in your language.
-
-
 - **Fewer questions about addresses.** Once a request has read something from outside, an address you wrote
   yourself opens without asking. For one that your assistant makes up, you can accept the whole site for the
   request.

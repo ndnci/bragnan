@@ -21,7 +21,9 @@ export class ApiError extends Error {
     super(problem?.title ?? `HTTP ${status}`);
     this.name = "ApiError";
     this.status = status;
-    this.code = problem?.code ?? (status === 0 ? "network" : "generic");
+    // Without a body of ours, a proxy in front answered: Cloudflare refuses an upload over 100 MB itself.
+    this.code =
+      problem?.code ?? (status === 0 ? "network" : status === 413 ? "payload_too_large" : "generic");
     this.fields = problem?.fields ?? [];
   }
 }

@@ -379,6 +379,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.private_ssh",
       "options.units.app_registries",
       "options.units.app_publishers",
+      "options.units.trusted_proxies",
     ],
   },
   {

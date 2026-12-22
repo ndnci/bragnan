@@ -9,6 +9,7 @@ pub mod ids;
 pub mod isolation;
 pub mod locale;
 pub mod platform;
+pub mod proxies;
 pub mod redact;
 pub mod reference;
 pub mod telemetry;

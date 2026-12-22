@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Tests what the installer (deploy/install/install.sh) says and does when a server is not as expected:
 # gVisor that cannot be had the usual way, a domain that does not point here yet, a copy piped from
-# curl. Everything runs in throwaway containers without network, where docker, apt-get, curl and the DNS
+# curl. Also that the Caddyfile passes the visitor's address on. Everything runs in throwaway containers without network, where docker, apt-get, curl and the DNS
 # are stand-ins: nothing on this machine is touched. The whole install is scripts/test-install.sh.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
 
 IMAGE="debian:13-slim"
+CADDY_IMAGE="$(sed -n 's/^ *image: \(caddy:.*\)$/\1/p' deploy/compose/compose.yml)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 chmod 755 "$tmp"
@@ -171,6 +172,29 @@ check "a record created meanwhile is seen, through a public resolver" says "ai.e
 check "then the install goes on" says "bragnan-deploy-9.9.9.tar.gz"
 in_container FAKE_LOCAL=203.0.114.7 -- "${on_terminal/1\\n/2\\n}"
 check "going on without the record is always possible" says "bragnan-deploy-9.9.9.tar.gz"
+
+echo "The visitor's address"
+ranges() { grep -oE '[0-9.]+/[0-9]+' | sort; }
+check "Bragnan and the installer know the same Cloudflare networks" test \
+  "$(sed -n '/^CLOUDFLARE_V4="/,/"$/p' deploy/install/install.sh | ranges)" = \
+  "$(sed -n '/pub const CLOUDFLARE/,/^];/p' crates/core/src/proxies.rs | ranges)"
+# The published Caddyfile, over plain HTTP, in front of a stand-in for the web app that answers with the
+# X-Forwarded-For it got: what a visitor wrote stays on the left, the address Caddy saw comes last
+# (crates/core/src/proxies.rs reads it from there).
+mkdir -p "$tmp/caddy"
+{
+  cat deploy/compose/Caddyfile
+  printf ':3000 {\n\trespond "seen={header.X-Forwarded-For}"\n}\n'
+} >"$tmp/caddy/Caddyfile"
+chmod -R a+rX "$tmp/caddy"
+docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http://ai.example.org \
+  -v "$tmp/caddy:/etc/caddy:ro" "$CADDY_IMAGE" sh -c '
+    caddy validate --config /etc/caddy/Caddyfile >/tmp/validate 2>&1 || { cat /tmp/validate; exit 1; }
+    caddy start --config /etc/caddy/Caddyfile >/dev/null 2>&1
+    wget -qO- --header "Host: ai.example.org" --header "X-Forwarded-For: 198.51.100.66" http://127.0.0.1/
+    echo; wget -qO- --header "Host: ai.example.org" http://127.0.0.1/' >"$log" 2>&1 || true
+check "Caddy adds the address it saw after what the visitor wrote" grep -qx "seen=198.51.100.66, 127.0.0.1" "$log"
+check "and gives it alone when the visitor wrote none" grep -qxE "seen=,? ?127.0.0.1" "$log"
 
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"

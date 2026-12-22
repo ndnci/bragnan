@@ -7997,7 +7997,8 @@
       "title": "Netværk og tillid",
       "intro": "Bragnan når kun offentlige adresser, så ingen kan bruge det til at kigge rundt i dit netværk. List her de servere på dit netværk, det må nå, og de udgivere, du stoler på.",
       "private": "Servere på dit netværk",
-      "trusted": "Betroede kilder til apps"
+      "trusted": "Betroede kilder til apps",
+      "proxies": "Proxyer"
     },
     "units": {
       "google": {
@@ -8469,6 +8470,15 @@
       "push_contact": {
         "name": "Kontakt til browsermeddelelser",
         "about": "Tjenesterne, der leverer meddelelser til browsere (Google, Mozilla, Apple), bruger den til at nå dig, når noget er galt. En adresse som mailto:you@example.com eller https://example.com. Når den er tom, giver Bragnan sin egen adresse."
+      },
+      "trusted_proxies": {
+        "name": "Proxyer foran Bragnan",
+        "about": "En proxy foran Bragnan skjuler hver besøgendes adresse bag sin egen og sender den rigtige videre. Bragnan stoler kun på de proxyer, du angiver her. Den har brug for den rigtige adresse til sessionslisten og til begrænsningerne for loginforsøg. Proxyer på serverens eget private netværk er altid betroet.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Dens servere genkendes på deres offentliggjorte adresser. Intet ændrer sig, når dit domæne ikke bruger Cloudflare.",
+        "networks": "Andre proxyer",
+        "networksHint": "Offentlige adresser eller netværk for dine egne proxyer og load balancere. Den, der er angivet her, kan sige, hvem en anmodning kommer fra.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Mailservere",

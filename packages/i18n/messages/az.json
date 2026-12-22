@@ -7997,7 +7997,8 @@
       "title": "Şəbəkə və etibar",
       "intro": "Bragnan yalnız ictimai ünvanlara çatır ki, heç kim ondan şəbəkənizi araşdırmaq üçün istifadə edə bilməsin. Burada onun çata biləcəyi şəbəkənizin serverlərini və etibar etdiyiniz nəşriyyatçıları sadalayın.",
       "private": "Şəbəkənizdəki serverlər",
-      "trusted": "Etibarlı tətbiq mənbələri"
+      "trusted": "Etibarlı tətbiq mənbələri",
+      "proxies": "Proksilər"
     },
     "units": {
       "google": {
@@ -8469,6 +8470,15 @@
       "push_contact": {
         "name": "Brauzer bildirişləri üçün əlaqə",
         "about": "Bildirişləri brauzerlərə çatdıran xidmətlər (Google, Mozilla, Apple) bir şey səhv olduqda sizə çatmaq üçün bundan istifadə edir. mailto:siz@example.com və ya https://example.com kimi ünvan. Boş olduqda, Bragnan öz ünvanını verir."
+      },
+      "trusted_proxies": {
+        "name": "Bragnan qarşısındakı proksilər",
+        "about": "Bragnan qarşısındakı proksi hər bir ziyarətçinin ünvanını öz ünvanı ilə gizlədir və həqiqi ünvanı ötürür. Bragnan yalnız burada etibar etdiyiniz proksilərə inanır. Sessiyalar siyahısı və daxil olma cəhdləri üçün məhdudiyyətlər üçün həqiqi ünvana ehtiyacı var. Serverin öz şəxsi şəbəkəsindəki proksilər həmişə etibarlıdır.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Onun serverləri dərc edilmiş ünvanları ilə tanınır. Domeniniz Cloudflare istifadə etmədikdə heç nə dəyişmir.",
+        "networks": "Digər proksilər",
+        "networksHint": "Öz proksilərinizin və yük balanslayıcılarınızın ictimai ünvanları və ya şəbəkələri. Burada siyahıya alınan hər kəs sorğunun kimdən gəldiyini deyə bilər.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Poçt serverləri",
