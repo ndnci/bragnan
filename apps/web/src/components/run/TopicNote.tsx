@@ -25,8 +25,10 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
   const topic = useTopic(runId).data;
   const [over, setOver] = useState(false);
   const { from, proposed, apart } = filed;
-  if (over || !(from || proposed || apart !== null)) return null;
-  const title = topic?.context_id === filed.id ? topic.title : filed.title;
+  // Moved since, here or on another device: there is nothing left to undo or to accept.
+  const elsewhere = topic !== undefined && topic.context_id !== filed.id;
+  if (over || elsewhere || !(from || proposed || apart !== null)) return null;
+  const title = topic?.title ?? filed.title;
 
   const said = proposed
     ? t(proposed.id ? "looksLike" : "looksNew", { title: proposed.title })
