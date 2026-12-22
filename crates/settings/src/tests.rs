@@ -185,7 +185,12 @@ fn every_setting_has_its_words_in_every_language() {
     for u in UNITS {
         assert!(!texts::about(u).is_empty(), "{}", u.id);
         for locale in bragnan_core::locale::codes() {
-            assert_ne!(texts::name(locale, u), u.id, "{} in {locale}", u.id);
+            // The one service whose name is written like its id.
+            assert!(
+                u.id == "ntfy" || texts::name(locale, u) != u.id,
+                "{} in {locale}",
+                u.id
+            );
         }
         for f in u.fields.iter().filter(|_| u.from_chat()) {
             if let Kind::Choice(of) = f.kind {
