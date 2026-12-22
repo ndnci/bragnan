@@ -1,0 +1,133 @@
+/* A text to edit (ADR-0110): a text field over the same text in colours. Both must be laid out the
+   same to the pixel, so everything that moves a letter is set once, on what holds them. */
+.edit-area {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.edit-area[data-kind="code"],
+.edit-area[data-kind="markdown"] {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+.edit-numbers {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  min-height: 100%;
+  padding: 12px 10px 12px 14px;
+  border-inline-end: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: end;
+  white-space: pre;
+  user-select: none;
+}
+.edit-sheet {
+  display: grid;
+  flex: 1 0 auto;
+  min-height: 100%;
+}
+.edit-area:not([data-kind="code"]) .edit-sheet {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.edit-paint,
+.edit-ink {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-variant-ligatures: inherit;
+  letter-spacing: normal;
+  tab-size: inherit;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.edit-area[data-kind="code"] :is(.edit-paint, .edit-ink) {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.edit-paint {
+  color: var(--ink);
+  pointer-events: none;
+}
+.edit-ink {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  resize: none;
+  color: transparent;
+  caret-color: var(--ink);
+}
+.edit-ink::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: transparent;
+}
+.edit-area:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* A phone zooms in on a field written smaller than this. */
+@media (pointer: coarse) {
+  .edit-area,
+  .edit-area[data-kind] {
+    font-size: 16px;
+  }
+}
+/* Chosen colours leave nothing transparent: the field shows its own text. */
+@media (forced-colors: active) {
+  .edit-paint {
+    visibility: hidden;
+  }
+  .edit-ink {
+    color: CanvasText;
+  }
+}
+
+/* The same colours as code in an answer (markdown.css). */
+.edit-paint :is([data-scope="comment"], [data-scope="quote"], [data-scope="meta"]) {
+  color: var(--muted);
+}
+.edit-paint
+  :is(
+    [data-scope="keyword"],
+    [data-scope="built_in"],
+    [data-scope="selector-tag"],
+    [data-scope="name"],
+    [data-scope="section"]
+  ) {
+  color: var(--accent);
+}
+.edit-paint
+  :is([data-scope="string"], [data-scope="regexp"], [data-scope="addition"], [data-scope="symbol"]) {
+  color: var(--ok);
+}
+.edit-paint
+  :is(
+    [data-scope="number"],
+    [data-scope="literal"],
+    [data-scope="type"],
+    [data-scope="attr"],
+    [data-scope="attribute"],
+    [data-scope="variable"],
+    [data-scope="title"]
+  ) {
+  color: var(--warn);
+}
+.edit-paint [data-scope="deletion"] {
+  color: var(--danger);
+}

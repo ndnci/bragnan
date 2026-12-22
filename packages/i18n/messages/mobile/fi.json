@@ -239,7 +239,19 @@
     "empty": "Ei tiedostoja täällä.",
     "root": "Tiedostot",
     "open": "Avaa {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Muokkaa",
+    "editNamed": "Muokkaa {name}",
+    "textOf": "Teksti {name}",
+    "saved": "Tallennettu versiona {version}.",
+    "notUtf8": "Tätä tiedostoa ei ole kirjoitettu UTF-8-muodossa: sen muokkaaminen täällä vahingoittaisi sitä.",
+    "leaveTitle": "Poistu tallentamatta?",
+    "leaveBody": "Viimeisen tallennuksen jälkeen kirjoittamasi teksti menetetään.",
+    "leave": "Poistu",
+    "changedTitle": "Tämä tiedosto on muuttunut",
+    "changedBody": "Uusi versio on tallennettu sen jälkeen, kun avasit tiedoston. Sinun versiotasi ei ole vielä tallennettu: ota uusi versio tai tallenna omasi uusimpana. Molemmat säilyvät tiedoston versioissa.",
+    "takeTheirs": "Ota uusi",
+    "saveMine": "Tallenna omani"
   },
   "memory": {
     "title": "Muisti",

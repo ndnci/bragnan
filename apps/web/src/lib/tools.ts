@@ -56,6 +56,7 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
   files: [
     "find_files",
     "read_file",
+    "write_file",
     "drive_list",
     "drive_search",
     "drive_read",

@@ -16,7 +16,8 @@ import * as Sharing from "expo-sharing";
 import * as Speech from "expo-speech";
 import { Platform } from "react-native";
 import type { Session } from "@bragnan/client";
-import { ApiError, type Problem } from "@bragnan/sdk";
+import { openText, type Opened } from "@bragnan/client/edit";
+import { ApiError, type components, type Problem } from "@bragnan/sdk";
 
 export async function startRecording(recorder: AudioRecorder): Promise<boolean> {
   if (!(await requestRecordingPermissionsAsync()).granted) return false;
@@ -99,6 +100,31 @@ export async function upload(session: Session, folderId: string | null): Promise
   } finally {
     if (file.exists) file.delete();
   }
+}
+
+/** The text of one version of a file, or null when it is not UTF-8 (ADR-0110). */
+export async function readText(session: Session, id: string, version: number): Promise<Opened | null> {
+  const r = await session.fetch(
+    `${session.instance.url}/api/v1/files/${encodeURIComponent(id)}/content?version=${version}`,
+  );
+  if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => undefined)) as Partial<Problem>);
+  return openText(new Uint8Array(await r.arrayBuffer()));
+}
+
+/** Saves a text as a new version of a file, refused when it has changed since `base`. */
+export async function saveText(
+  session: Session,
+  file: { id: string; name: string; base: number },
+  text: string,
+): Promise<components["schemas"]["FileEntry"]> {
+  const q = new URLSearchParams({ name: file.name, replace: file.id, base: String(file.base) });
+  const r = await session.fetch(`${session.instance.url}/api/v1/files/upload?${q.toString()}`, {
+    method: "POST",
+    headers: { "content-type": "application/octet-stream" },
+    body: new TextEncoder().encode(text),
+  });
+  if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => undefined)) as Partial<Problem>);
+  return (await r.json()) as components["schemas"]["FileEntry"];
 }
 
 /** Downloads a file to the cache and offers it to the phone's apps (open, save, send). */

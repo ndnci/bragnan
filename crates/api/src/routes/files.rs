@@ -349,12 +349,15 @@ pub struct UploadParams {
     pub folder_id: Option<Uuid>,
     /// Upload a new version of this file.
     pub replace: Option<Uuid>,
+    /// With `replace`: the version the new one was written from. When the file has another one by
+    /// now, nothing is saved and the answer is 409, with the code `changed`.
+    pub base: Option<i32>,
 }
 
 /// Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).
 #[utoipa::path(post, operation_id = "uploadFile", path = "/api/v1/files/upload", tag = "files",
     params(UploadParams), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
-    responses((status = 201, body = File), (status = 413, body = Problem), (status = 422, body = Problem)))]
+    responses((status = 201, body = File), (status = 409, body = Problem), (status = 413, body = Problem), (status = 422, body = Problem)))]
 pub async fn upload(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -373,6 +376,7 @@ pub async fn upload(
         folder_id: q.folder_id,
         name: q.name,
         replace: q.replace,
+        base: q.base,
         provenance: None,
     };
     let r = files::store_upload(&state.db, &state.files, ctx.scope(), &up, &staged, limits(&state)).await;

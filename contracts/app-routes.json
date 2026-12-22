@@ -16,6 +16,7 @@
     "/files/drives/{id}",
     "/files/drives/{id}/{trail...}",
     "/files/{id}",
+    "/files/{id}/edit",
     "/memory",
     "/memory/topics",
     "/memory/documents",
