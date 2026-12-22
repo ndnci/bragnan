@@ -78,6 +78,8 @@ interface Turn {
   /** The names of what went with it. */
   files?: string[];
   view: RunView;
+  /** It was over before it was opened, and what it did is still on its way. */
+  loading?: boolean;
 }
 
 /** What a request uses of what is known lights up around the sphere, and what it teaches joins it. */
@@ -168,7 +170,7 @@ export default function Chat() {
   const readAloud = useRef(async (_text: string): Promise<void> => undefined);
 
   const followRun = useCallback(
-    (runId: string, aloud = true) => {
+    (runId: string, over = false) => {
       if (!session) return;
       const ctl = new AbortController();
       follows.current.set(runId, ctl);
@@ -179,8 +181,10 @@ export default function Chat() {
         (e) => {
           view = applyEvent(view, e.event, e.data);
           tellUniverse(e.event, e.data);
+          // What is over is shown as it ended, not lived again.
+          if (over && !isTerminal(view.phase)) return;
           const next = view;
-          setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: next } : x)));
+          setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: next, loading: false } : x)));
         },
         {
           f: streamingFetch as unknown as StreamingFetch,
@@ -190,7 +194,7 @@ export default function Chat() {
       ).finally(() => {
         // The same request may have been opened again meanwhile.
         if (follows.current.get(runId) === ctl) follows.current.delete(runId);
-        if (!aloud || ctl.signal.aborted) return;
+        if (over || ctl.signal.aborted) return;
         if (view.phase === "succeeded" && view.text) void readAloud.current(view.text);
         else handsFree.current = false;
       });
@@ -246,8 +250,18 @@ export default function Chat() {
       if (opened.current !== mine) return;
       const shown = topic.requests.slice(-SHOWN);
       question.current = { y: 0, held: true };
-      setTurns(shown.map((r) => ({ runId: r.run_id, text: r.question, view: emptyRun })));
-      for (const r of shown) followRun(r.run_id, !isTerminal(r.status as RunView["phase"]));
+      const past = shown.map((r) => {
+        const phase = r.status as RunView["phase"];
+        const loading = isTerminal(phase);
+        return {
+          runId: r.run_id,
+          text: r.question,
+          view: loading ? { ...emptyRun, phase } : emptyRun,
+          loading,
+        };
+      });
+      setTurns(past);
+      for (const turn of past) followRun(turn.runId, turn.loading);
     } catch (e) {
       if (opened.current === mine) setError(said(e));
     }
@@ -495,13 +509,22 @@ export default function Chat() {
                     {turn.files.join(", ")}
                   </Text>
                 )}
-                <AnswerCard
-                  id={turn.runId}
-                  view={turn.view}
-                  stages={stagesOf(turn.view, subjectOf)}
-                  ask={(answer) => void send({ ...emptyMessage, text: answer }, true)}
-                  asking={sending || busy}
-                />
+                {turn.loading ? (
+                  <Waiting>
+                    <View style={styles.coming}>
+                      <Bone width="92%" />
+                      <Bone width="70%" />
+                    </View>
+                  </Waiting>
+                ) : (
+                  <AnswerCard
+                    id={turn.runId}
+                    view={turn.view}
+                    stages={stagesOf(turn.view, subjectOf)}
+                    ask={(answer) => void send({ ...emptyMessage, text: answer }, true)}
+                    asking={sending || busy}
+                  />
+                )}
                 {turn.view.steps.some((s) => s.tool === "delegate") && (
                   <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
                 )}
@@ -521,7 +544,7 @@ export default function Chat() {
                 {turn.view.filed && (
                   <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
                 )}
-                {turn.view.phase === "failed" && (
+                {turn.view.phase === "failed" && !turn.loading && (
                   <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
                 )}
                 {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
@@ -619,6 +642,7 @@ const styles = StyleSheet.create({
   rest: { alignItems: "center", gap: 14 },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   turn: { gap: 8 },
+  coming: { gap: 9, paddingVertical: 8 },
   mine: {
     alignSelf: "flex-end",
     borderRadius: 20,

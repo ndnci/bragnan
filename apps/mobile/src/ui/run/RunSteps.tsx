@@ -12,6 +12,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type ColorValue,
 } from "react-native";
@@ -59,7 +60,9 @@ export function RunSteps({ stages, steps }: { stages: readonly PhoneStage[]; ste
   const still = useStill();
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
   const touched = useRef(0);
-  const [width, setWidth] = useState(0);
+  // About what it gets, until it is measured: it is there with what is around it, not a moment later.
+  const window = useWindowDimensions();
+  const [width, setWidth] = useState(window.width - 32);
   const [open, setOpen] = useState(false);
   const at = currentStage(stages);
   const count = stages.length;
@@ -79,32 +82,30 @@ export function RunSteps({ stages, steps }: { stages: readonly PhoneStage[]; ste
   const hold = () => (touched.current = Date.now());
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-      {width > 0 && (
-        <ScrollView
-          ref={row}
-          horizontal
-          accessibilityRole="list"
-          accessibilityLabel={t("label")}
-          showsHorizontalScrollIndicator={false}
-          snapToInterval={item}
-          decelerationRate="fast"
-          onScrollBeginDrag={hold}
-          onMomentumScrollEnd={() => touched.current && hold()}
-          onContentSizeChange={() => follow(false)}
-          contentContainerStyle={styles.row}
-        >
-          {stages.map((stage, i) => (
-            <Step
-              key={stage.id}
-              stage={stage}
-              first={i === 0}
-              width={item}
-              still={still}
-              onPress={() => setOpen(true)}
-            />
-          ))}
-        </ScrollView>
-      )}
+      <ScrollView
+        ref={row}
+        horizontal
+        accessibilityRole="list"
+        accessibilityLabel={t("label")}
+        showsHorizontalScrollIndicator={false}
+        snapToInterval={item}
+        decelerationRate="fast"
+        onScrollBeginDrag={hold}
+        onMomentumScrollEnd={() => touched.current && hold()}
+        onContentSizeChange={() => follow(false)}
+        contentContainerStyle={styles.row}
+      >
+        {stages.map((stage, i) => (
+          <Step
+            key={stage.id}
+            stage={stage}
+            first={i === 0}
+            width={item}
+            still={still}
+            onPress={() => setOpen(true)}
+          />
+        ))}
+      </ScrollView>
       <Whole open={open} onClose={() => setOpen(false)} stages={stages} steps={steps} />
     </View>
   );
