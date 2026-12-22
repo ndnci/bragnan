@@ -199,15 +199,23 @@ export function keepsSecret(setting: InstanceSetting, field: InstanceSettingFiel
   return !anchor || (draft[anchor.name] ?? "").trim() === (anchor.value ?? "");
 }
 
+/** Whether a field is about what is chosen in the form: a key only for a service that has one. */
+export function isAbout(field: InstanceSettingField, draft: Draft): boolean {
+  return !field.when || field.when.is.includes(draft[field.when.field] ?? "");
+}
+
 /** The first required field left empty keeps the form from being sent. */
 export function isMissing(setting: InstanceSetting, draft: Draft): boolean {
-  return setting.fields.some((f) => f.required && !draft[f.name]?.trim() && !keepsSecret(setting, f, draft));
+  return setting.fields.some(
+    (f) => f.required && isAbout(f, draft) && !draft[f.name]?.trim() && !keepsSecret(setting, f, draft),
+  );
 }
 
 /** What is sent: a secret left empty is not (it is kept), unless it was taken away on purpose. */
 export function valuesOf(setting: InstanceSetting, draft: Draft, removed: ReadonlySet<string>) {
   return Object.fromEntries(
     setting.fields.flatMap((f): [string, string][] => {
+      if (!isAbout(f, draft)) return [];
       const value = draft[f.name] ?? "";
       if (f.kind === "secret" && !value.trim()) return removed.has(f.name) ? [[f.name, ""]] : [];
       return [[f.name, f.kind === "list" ? fromLines(value) : value.trim()]];

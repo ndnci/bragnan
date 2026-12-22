@@ -73,6 +73,16 @@ pub struct Field {
     /// What applies when nobody set it, when that is a fixed value.
     pub default: Option<&'static str>,
     pub required: bool,
+    /// It only means something for these values of another field of the unit: with any other, it is
+    /// neither asked for nor kept.
+    pub when: Option<When>,
+}
+
+/// The field that decides, and the values it has to have.
+#[derive(Debug, Clone, Copy)]
+pub struct When {
+    pub field: &'static str,
+    pub is: &'static [&'static str],
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -133,6 +143,7 @@ const fn field(name: &'static str, variable: &'static str, kind: Kind) -> Field 
         kind,
         default: None,
         required: false,
+        when: None,
     }
 }
 
@@ -147,6 +158,12 @@ impl Field {
     const fn or(self, default: &'static str) -> Field {
         Field {
             default: Some(default),
+            ..self
+        }
+    }
+    const fn when(self, field: &'static str, is: &'static [&'static str]) -> Field {
+        Field {
+            when: Some(When { field, is }),
             ..self
         }
     }
@@ -770,12 +787,14 @@ pub const UNITS: &[Unit] = &[
             )
             .or("off")
             .required(),
-            field("searxng_url", "BRAGNAN_SEARXNG_URL", Kind::Text),
+            field("searxng_url", "BRAGNAN_SEARXNG_URL", Kind::Text).when("service", &["searxng"]),
             secret(
                 "api_key",
                 "BRAGNAN_WEB_SEARCH_API_KEY",
                 "BRAGNAN_WEB_SEARCH_API_KEY_FILE",
-            ),
+            )
+            .when("service", &["brave", "tavily", "exa", "kagi"])
+            .required(),
         ],
     },
     // Scientific papers (ADR-0099): on without anything, better with the keys an administrator asks

@@ -1,15 +1,17 @@
 "use client";
 
-import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert, Badge, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconCircleCheck,
   IconExternalLink,
+  IconInfoCircle,
+  IconListDetails,
   IconRefresh,
   IconRocket,
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Command } from "@/components/Copy";
 import { DisabledReason, GuideLink, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -47,6 +49,15 @@ export function UpdatesSettings() {
   const checkNow = useCheckUpdates();
   const setChecks = useSetUpdateChecks();
   const platform = usePlatform();
+  // Only the check asked for with the button says how it went.
+  const asked = useRef(false);
+  const seen = status.data;
+  useEffect(() => {
+    if (!seen || seen.checking || !asked.current) return;
+    asked.current = false;
+    if (seen.error) notify.warn(t(`errorTitles.${seen.error}`));
+    else notify.saved(seen.releases.length > 0 ? t("found", { count: seen.releases.length }) : t("upToDate"));
+  }, [seen, notify, t]);
 
   if (status.isPending) return <PanelSkeleton />;
   if (status.isError) return <Alert color="red">{errorMessage(status.error, tc)}</Alert>;
@@ -68,9 +79,16 @@ export function UpdatesSettings() {
                 size="xs"
                 variant="default"
                 leftSection={<IconRefresh size={14} />}
-                loading={checkNow.isPending}
+                loading={checkNow.isPending || s.checking}
                 disabled={!s.checks_on}
-                onClick={() => checkNow.mutate(undefined, { onError: notify.error })}
+                onClick={() =>
+                  checkNow.mutate(undefined, {
+                    onSuccess: () => {
+                      asked.current = true;
+                    },
+                    onError: notify.error,
+                  })
+                }
               >
                 {t("checkNow")}
               </Button>
@@ -96,24 +114,35 @@ export function UpdatesSettings() {
             {on && (
               <div className="flex flex-col gap-2" role="status">
                 <p className="m-0">
-                  {latest
-                    ? s.releases.length > 1
-                      ? t("availableMany", { version: latest.version, count: s.releases.length })
-                      : t("available", { version: latest.version })
-                    : s.checked_at
-                      ? t("upToDate")
-                      : t("never")}
+                  {s.checking
+                    ? t("checking")
+                    : latest
+                      ? s.releases.length > 1
+                        ? t("availableMany", { version: latest.version, count: s.releases.length })
+                        : t("available", { version: latest.version })
+                      : s.checked_at
+                        ? t("upToDate")
+                        : t("never")}
                 </p>
                 <p className="m-0 text-xs text-muted">
                   {t("channel", { channel: s.channel ?? "stable" })}
                   {s.checked_at &&
                     ` · ${t("checkedAt", { time: format.dateTime(new Date(s.checked_at), { dateStyle: "medium", timeStyle: "short" }) })}`}
                 </p>
-                {s.error && (
-                  <p className="m-0 flex items-start gap-2 text-sm">
-                    <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+                {s.error && !s.checking && (
+                  <Alert
+                    color={s.error === "not_published" ? "blue" : "yellow"}
+                    title={t(`errorTitles.${s.error}`)}
+                    icon={
+                      s.error === "not_published" ? (
+                        <IconInfoCircle size={18} aria-hidden="true" />
+                      ) : (
+                        <IconAlertTriangle size={18} aria-hidden="true" />
+                      )
+                    }
+                  >
                     {t(`errors.${s.error}`)}
-                  </p>
+                  </Alert>
                 )}
               </div>
             )}
@@ -122,74 +151,131 @@ export function UpdatesSettings() {
       </Card>
       {s.enabled && <OptionCard id="updates" />}
       {p && <PlatformCard platform={p} />}
-      {latest && <UpdateCard release={latest} current={s.current_version} manager={s.manager} platform={p} />}
       {s.releases.map((r) => (
-        <ReleaseCard key={r.version} release={r} />
+        <VersionCard
+          key={r.version}
+          release={r}
+          newest={r === latest}
+          current={s.current_version}
+          manager={s.manager}
+          platform={p}
+        />
       ))}
+      {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
     </div>
   );
 }
 
-function ReleaseCard({ release }: { release: Release }) {
-  const t = useTranslations("updates");
-  const locale = useLocale();
-  const format = useFormatter();
-  const notes = release.notes[locale] ?? release.notes.en ?? Object.values(release.notes)[0];
-  return (
-    <Card
-      id={`release-${release.version}`}
-      title={t("whatsNew", { version: release.version })}
-      intro={format.dateTime(new Date(`${release.date}T12:00:00Z`), { dateStyle: "long" })}
-      actions={
-        release.url && (
-          <Button
-            component="a"
-            href={release.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="compact-xs"
-            variant="default"
-            rightSection={<IconExternalLink size={12} />}
-          >
-            {t("fullNotes")}
-          </Button>
-        )
-      }
-    >
-      {release.breaking && (
-        <p className="m-0 flex items-start gap-2 rounded-xl border border-line bg-surface p-3 text-sm">
-          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-          {t("breaking")}
-        </p>
-      )}
-      {notes ? <ReleaseNotes notes={notes} /> : <p className="m-0 text-sm text-muted">{t("noNotes")}</p>}
-    </Card>
-  );
-}
-
-/** How this instance moves to the newest version. */
-function UpdateCard({
+/** One version after this one: what it changes, and how to install it when that can be done from here. */
+function VersionCard({
   release,
+  newest,
   current,
   manager,
   platform,
 }: {
   release: Release;
+  newest: boolean;
   current: string;
   manager: boolean;
   platform: PlatformSettings | null;
 }) {
   const t = useTranslations("updates");
-  const rollback =
-    release.rollback === "safe"
-      ? t("rollbackSafe", { version: current })
-      : t("rollbackRestore", { version: current });
-  if (manager) return <ManagerUpdate release={release} rollback={rollback} />;
-  if (platform) return <PlatformUpdate release={release} platform={platform} rollback={rollback} />;
-  return <HowTo release={release} rollback={rollback} />;
+  const format = useFormatter();
+  const props: VersionProps = {
+    release,
+    heading: {
+      id: `release-${release.version}`,
+      title: t("updateTitle", { version: release.version }),
+      intro: format.dateTime(new Date(`${release.date}T12:00:00Z`), { dateStyle: "long" }),
+      badge: newest && (
+        <Badge size="sm" variant="light">
+          {t("latest")}
+        </Badge>
+      ),
+    },
+    changelog: <Changelog release={release} />,
+    about: (
+      <div className="flex flex-col gap-2 text-sm">
+        {release.breaking && (
+          <p className="m-0 flex items-start gap-2 rounded-xl border border-line bg-surface p-3">
+            <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+            {t("breaking")}
+          </p>
+        )}
+        <p className="m-0">{rollbackText(t, release, current)}</p>
+      </div>
+    ),
+  };
+  if (manager) return <ManagerUpdate {...props} />;
+  if (platform) return <PlatformUpdate {...props} platform={platform} />;
+  return (
+    <Card {...props.heading} actions={props.changelog}>
+      {props.about}
+    </Card>
+  );
 }
 
-function ManagerUpdate({ release, rollback }: { release: Release; rollback: string }) {
+interface VersionProps {
+  release: Release;
+  heading: { id: string; title: string; intro: string; badge: ReactNode };
+  changelog: ReactNode;
+  /** What to know before installing it. */
+  about: ReactNode;
+}
+
+function rollbackText(t: ReturnType<typeof useTranslations<"updates">>, release: Release, current: string) {
+  return release.rollback === "safe"
+    ? t("rollbackSafe", { version: current })
+    : t("rollbackRestore", { version: current });
+}
+
+/** What a version changes, in a window of its own: the list stays short however many there are. */
+function Changelog({ release }: { release: Release }) {
+  const t = useTranslations("updates");
+  const locale = useLocale();
+  const [open, setOpen] = useState(false);
+  const notes = release.notes[locale] ?? release.notes.en ?? Object.values(release.notes)[0];
+  return (
+    <>
+      <Button
+        size="xs"
+        variant="default"
+        leftSection={<IconListDetails size={14} />}
+        aria-label={t("changelogOf", { version: release.version })}
+        onClick={() => setOpen(true)}
+      >
+        {t("changelog")}
+      </Button>
+      <FormModal
+        opened={open}
+        onClose={() => setOpen(false)}
+        title={t("whatsNew", { version: release.version })}
+        size="lg"
+      >
+        <div className="flex flex-col gap-4">
+          {notes ? <ReleaseNotes notes={notes} /> : <p className="m-0 text-sm text-muted">{t("noNotes")}</p>}
+          {release.url && (
+            <Button
+              component="a"
+              href={release.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="xs"
+              variant="default"
+              className="self-start"
+              rightSection={<IconExternalLink size={14} />}
+            >
+              {t("fullNotes")}
+            </Button>
+          )}
+        </div>
+      </FormModal>
+    </>
+  );
+}
+
+function ManagerUpdate({ release, heading, changelog, about }: VersionProps) {
   const t = useTranslations("updates");
   const server = useServer();
   const [action, setAction] = useState<ServerAction | null>(null);
@@ -204,35 +290,36 @@ function ManagerUpdate({ release, rollback }: { release: Release; rollback: stri
         : null;
   return (
     <Card
-      id="updates-how"
-      title={t("updateTitle", { version: release.version })}
-      intro={t("managerIntro")}
+      {...heading}
       actions={
-        <DisabledReason reason={reason}>
-          <Button
-            size="xs"
-            leftSection={<IconRocket size={14} />}
-            disabled={Boolean(reason)}
-            onClick={() => setAction({ kind: "update", version: release.version })}
-          >
-            {t("updateNow")}
-          </Button>
-        </DisabledReason>
+        <>
+          {changelog}
+          <DisabledReason reason={reason}>
+            <Button
+              size="xs"
+              leftSection={<IconRocket size={14} />}
+              disabled={Boolean(reason)}
+              onClick={() => setAction({ kind: "update", version: release.version })}
+            >
+              {t("updateNow")}
+            </Button>
+          </DisabledReason>
+        </>
       }
     >
-      <p className="m-0 text-sm">{rollback}</p>
+      <p className="m-0 text-sm">{t("managerIntro")}</p>
+      {about}
       <ServerJobModal action={action} onClose={() => setAction(null)}>
         <div className="flex flex-col gap-2 text-sm">
           <p className="m-0">{t("managerSteps", { version: release.version })}</p>
-          {release.breaking && <p className="m-0 font-medium">{t("breaking")}</p>}
-          <p className="m-0">{rollback}</p>
+          {about}
         </div>
       </ServerJobModal>
     </Card>
   );
 }
 
-function HowTo({ release, rollback }: { release: Release; rollback: string }) {
+function HowTo({ release, current }: { release: Release; current: string }) {
   const t = useTranslations("updates");
   return (
     <Card id="updates-how" title={t("howTitle")} intro={t("howIntro")}>
@@ -257,20 +344,18 @@ function HowTo({ release, rollback }: { release: Release; rollback: string }) {
         </li>
         <li>{t("stepCheck")}</li>
       </ol>
-      <p className="m-0 text-sm">{rollback}</p>
+      <p className="m-0 text-sm">{rollbackText(t, release, current)}</p>
     </Card>
   );
 }
 
 function PlatformUpdate({
   release,
+  heading,
+  changelog,
+  about,
   platform,
-  rollback,
-}: {
-  release: Release;
-  platform: PlatformSettings;
-  rollback: string;
-}) {
+}: VersionProps & { platform: PlatformSettings }) {
   const t = useTranslations("updates.platform");
   const tu = useTranslations("updates");
   const tc = useTranslations();
@@ -288,23 +373,25 @@ function PlatformUpdate({
   const name = t(`names.${platform.platform}`);
   return (
     <Card
-      id="updates-how"
-      title={tu("updateTitle", { version: release.version })}
-      intro={t("intro", { platform: name })}
+      {...heading}
       actions={
-        <DisabledReason reason={reason}>
-          <Button
-            size="xs"
-            leftSection={<IconRocket size={14} />}
-            disabled={Boolean(reason)}
-            onClick={() => setOpen(true)}
-          >
-            {tu("updateNow")}
-          </Button>
-        </DisabledReason>
+        <>
+          {changelog}
+          <DisabledReason reason={reason}>
+            <Button
+              size="xs"
+              leftSection={<IconRocket size={14} />}
+              disabled={Boolean(reason)}
+              onClick={() => setOpen(true)}
+            >
+              {tu("updateNow")}
+            </Button>
+          </DisabledReason>
+        </>
       }
     >
-      {change?.kind === "update" && (
+      <p className="m-0 text-sm">{t("intro", { platform: name })}</p>
+      {change?.kind === "update" && change.target === release.version && (
         <p className="m-0 flex items-start gap-2 text-sm" role="status">
           {running ? (
             <Loader size={14} />
@@ -322,7 +409,7 @@ function PlatformUpdate({
                 : t("failed")}
         </p>
       )}
-      <p className="m-0 text-sm">{rollback}</p>
+      {about}
       <FormModal
         opened={open}
         onClose={() => setOpen(false)}

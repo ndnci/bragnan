@@ -78,12 +78,23 @@ impl Environment {
         (self.0)(variable).filter(|v| !v.trim().is_empty())
     }
 
+    /// What a field is when nobody chose. The search installed on this server is used without having
+    /// to be chosen: an administrator can still choose another one, or none.
+    pub fn default_of(&self, field: &Field) -> Option<&'static str> {
+        if field.variable == "BRAGNAN_WEB_SEARCH" && self.get("BRAGNAN_SEARCH_URL").is_some() {
+            return Some("searxng");
+        }
+        field.default
+    }
+
     /// The variables of a unit that are set. Its own default does not count.
     pub fn sets(&self, unit: &Unit) -> Vec<&'static str> {
         unit.fields
             .iter()
             .flat_map(|f| {
-                let value = self.get(f.variable).filter(|v| Some(v.trim()) != f.default);
+                let value = self
+                    .get(f.variable)
+                    .filter(|v| Some(v.trim()) != self.default_of(f));
                 let file = f.file.filter(|file| self.get(file).is_some());
                 [value.map(|_| f.variable), file]
             })
@@ -128,7 +139,7 @@ impl Environment {
 
     /// The configuration with a change to `unit`, or which of its fields is not right.
     pub fn checked(&self, changed: &Stored, unit: &Unit) -> Result<Config, Error> {
-        self.config(changed).map_err(|e| {
+        let cfg = self.config(changed).map_err(|e| {
             let variable = variable_of(&e);
             match unit
                 .fields
@@ -139,7 +150,15 @@ impl Environment {
                 // Another saved setting is broken: this one cannot be judged, and it is not its fault.
                 None => Error::internal(e),
             }
-        })
+        })?;
+        // SearXNG chosen with nowhere to find it: none is installed on this server either.
+        if unit.id == "web_search"
+            && changed.value(unit.id, "service") == Some("searxng")
+            && cfg.research_sources.web.is_none()
+        {
+            return Err(Error::field("searxng_url", "required"));
+        }
+        Ok(cfg)
     }
 
     /// The value in use of a field, or its default. Never a secret.
@@ -152,7 +171,7 @@ impl Environment {
             Source::App => stored.value(unit.id, field.name).map(str::to_owned),
             Source::Default => None,
         }
-        .or_else(|| field.default.map(str::to_owned))
+        .or_else(|| self.default_of(field).map(str::to_owned))
     }
 
     /// The configuration the environment and the saved settings make together, checked like any

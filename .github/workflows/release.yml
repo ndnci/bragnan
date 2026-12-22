@@ -96,7 +96,9 @@ jobs:
             gh release upload "$TAG" "$OUT"/* --clobber
             gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           else
-            gh release create "$TAG" --verify-tag $prerelease \
+            # Not the latest yet: images.yml says so once its images and its release list are there.
+            # Until then, `releases/latest/download/...` keeps giving the previous version's files.
+            gh release create "$TAG" --verify-tag --latest=false $prerelease \
               --title "Bragnan ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" "$OUT"/*
           fi
       - name: Republish the documentation with this version

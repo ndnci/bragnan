@@ -26,6 +26,7 @@ bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-identity.workspace = true
 bragnan-queue.workspace = true
+bragnan-releases.workspace = true
 bragnan-vault.workspace = true
 bragnan-settings.workspace = true
 bragnan-api = { path = "../api" }

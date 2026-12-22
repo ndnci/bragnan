@@ -11767,6 +11767,7 @@ export interface components {
             set: boolean;
             /** @description The value in use, or its default. Never for a secret. A list has one entry per comma. */
             value?: string | null;
+            when?: components["schemas"]["InstanceSettingWhen"] | null;
             /** @description Zero is accepted too, and means "no limit". */
             zero: boolean;
         };
@@ -11788,6 +11789,10 @@ export interface components {
          * @enum {string}
          */
         InstanceSettingSource: "environment" | "app" | "default";
+        InstanceSettingWhen: {
+            field: string;
+            is: string[];
+        };
         InstanceSettings: {
             /**
              * @description Where each chat app that is given an address calls this instance, by the setting that
@@ -16046,12 +16051,18 @@ export interface components {
             channel?: string | null;
             /** Format: date-time */
             checked_at?: string | null;
+            /** @description A check is under way: its result is here once this is false. */
+            checking: boolean;
             /** @description The administrators' switch: checks run every six hours while it is on. */
             checks_on: boolean;
             current_version: string;
             /** @description Whether this build knows where to check (a release list and its key, built in or set). */
             enabled: boolean;
-            /** @description Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`. */
+            /**
+             * @description What the last check could not do: `unreachable`, `not_published` (a new version is being
+             *     published, its list comes last), `bad_signature`, `invalid_manifest`; or `no_answer`, when a
+             *     check asked for is still waiting for the worker.
+             */
             error?: string | null;
             /** @description The manager can install an update here (an install made by install.sh). */
             manager: boolean;
@@ -20102,12 +20113,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description A check is queued; read the result with getUpdates */
+            /** @description A check is under way; getUpdates has its result once `checking` is false */
             202: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["UpdatesDto"];
+                };
             };
             403: {
                 headers: {

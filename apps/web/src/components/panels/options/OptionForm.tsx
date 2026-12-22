@@ -15,7 +15,15 @@ import {
 } from "@/lib/api";
 import { CopyIcon } from "../../Copy";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { draftOf, isMissing, isService, keepsSecret, SERVICES, valuesOf } from "@/lib/instanceOptions";
+import {
+  draftOf,
+  isAbout,
+  isMissing,
+  isService,
+  keepsSecret,
+  SERVICES,
+  valuesOf,
+} from "@/lib/instanceOptions";
 import { GuideLink, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Select } from "../../Select";
@@ -104,18 +112,20 @@ function Fields({ setting, onClose }: { setting: InstanceSetting; onClose: () =>
         <p className="m-0 text-[13px] text-muted">{t(`units.${setting.id}.about`)}</p>
       )}
       <div className="flex flex-col gap-3">
-        {setting.fields.map((f) => (
-          <Field
-            key={f.name}
-            setting={setting}
-            field={f}
-            value={draft[f.name] ?? ""}
-            kept={keepsSecret(setting, f, draft) && !removed.has(f.name)}
-            error={errors[f.name]}
-            onChange={(v) => set(f.name, v)}
-            onRemove={() => setRemoved((r) => new Set(r).add(f.name))}
-          />
-        ))}
+        {setting.fields
+          .filter((f) => isAbout(f, draft))
+          .map((f) => (
+            <Field
+              key={f.name}
+              setting={setting}
+              field={f}
+              value={draft[f.name] ?? ""}
+              kept={keepsSecret(setting, f, draft) && !removed.has(f.name)}
+              error={errors[f.name]}
+              onChange={(v) => set(f.name, v)}
+              onRemove={() => setRemoved((r) => new Set(r).add(f.name))}
+            />
+          ))}
         {check.field(errors.password)}
       </div>
       {errors.setting && <Alert color="red">{errors.setting}</Alert>}

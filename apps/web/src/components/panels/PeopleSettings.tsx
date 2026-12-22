@@ -485,9 +485,9 @@ function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () =
     <div className="flex flex-col gap-3" role="status">
       <b className="text-sm">{t("linkReady", { email: created.invitation.email })}</b>
       <span className="text-sm text-muted">{t("linkHelp")}</span>
-      <div className="flex items-center gap-2">
+      <div className="flex items-stretch gap-2">
         <code
-          className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1 text-xs"
+          className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1.5 text-xs"
           data-testid="invitation-link"
         >
           {created.link}
@@ -495,6 +495,8 @@ function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () =
         <Button
           size="compact-sm"
           variant="default"
+          // As tall as the address beside it, on one line or several.
+          className="h-auto shrink-0"
           leftSection={<IconCopy size={14} aria-hidden="true" />}
           onClick={() =>
             void navigator.clipboard.writeText(created.link).then(

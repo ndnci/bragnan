@@ -96,7 +96,8 @@ export function PanelHost() {
         )
       }
     >
-      {panel && <PanelScroll panel={panel} resume={!guided} />}
+      {/* These two keep the place of their content themselves: their sections scroll apart. */}
+      {panel && panel !== "account" && panel !== "admin" && <PanelScroll panel={panel} resume={!guided} />}
       <RoleNotice capability={item?.uses} />
       {Body ? <Body /> : <Unavailable />}
     </Modal>

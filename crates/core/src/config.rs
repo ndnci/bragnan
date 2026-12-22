@@ -2216,7 +2216,11 @@ fn research_sources_from(
     mode: Mode,
 ) -> Result<ResearchSourcesConfig, ConfigError> {
     let service = match get("BRAGNAN_WEB_SEARCH").as_deref().map(str::trim) {
-        None | Some("") | Some("off") => None,
+        // The search installed on this server is used until another one, or none, is chosen.
+        None | Some("") => get("BRAGNAN_SEARCH_URL")
+            .filter(|v| !v.trim().is_empty())
+            .map(|_| SearchService::Searxng),
+        Some("off") => None,
         Some("searxng") => Some(SearchService::Searxng),
         Some("brave") => Some(SearchService::Brave),
         Some("tavily") => Some(SearchService::Tavily),
@@ -3637,6 +3641,15 @@ mod tests {
             given.web.map(|w| w.url).as_deref(),
             Some("https://searx.example.test")
         );
+        // Installed here, it is used without being chosen, unless none is wanted.
+        let here = sources(&[("BRAGNAN_SEARCH_URL", "http://search:8080")]).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(here.web.map(|w| w.url).as_deref(), Some("http://search:8080"));
+        let off = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "off"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(off.web.is_none());
         // Without any address, it is not offered.
         let nowhere = sources(&[("BRAGNAN_WEB_SEARCH", "searxng")]).unwrap_or_else(|e| panic!("{e}"));
         assert!(nowhere.web.is_none());

@@ -25,6 +25,32 @@ its Conventional Commits.
 - **"Watch the browser" is only there while there is a browser to watch.** While it starts, the window waits for it
   instead of saying that it is closed. Afterwards, the request shows the pictures kept of it, when you keep them.
 
+### Updates
+- **The version you just installed is no longer offered to you.** What the previous version had found was shown as it
+  was; the new one now looks at the list by itself when it starts.
+- **Check now waits for the check to end** and says what it found. It used to give the button back at once, with the old
+  result still on screen. A list that does not answer is asked for three times.
+- **While a new version is being published, Bragnan says so** and looks again a quarter of an hour later, instead of
+  announcing that the list cannot be reached. A release becomes the latest one once everything it needs is there.
+- **One card per version**, with its date, and the newest marked. What each one changes is behind its Changelog button.
+- **Backups made by an update take the place of the oldest ones**, like the others. They piled up.
+
+### Screens
+- **In My Bragnan and Administration, the list of sections stays where it is** when you open one. It has its own scrolling,
+  and the section you are on is in sight after a reload.
+- **The bubble of the assistant has its arrow again**, towards the sphere.
+
+### Voice
+- **Click the microphone and take your time**: it listens until you click Finish, pauses included. **Hold it** to speak only
+  while you press. Conversation mode still ends at a pause.
+
+### Settings of the server
+- **Search on the web asks only for what the chosen service needs**: no key field for SearXNG, and no service saved
+  without its key. The search engine chosen at the install can be changed in the app; it was locked.
+- **The memory search model in use can be removed.** The window says that search then uses words only.
+- **Internet access for programs says what each choice means**, and says "All sites" when the sandbox has no limit.
+- Scientific papers says why it is on from the start. The button that copies an invitation is as tall as its link.
+
 ## 0.8.0 — 2026-12-22
 
 ### Apps

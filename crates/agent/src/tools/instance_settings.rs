@@ -274,7 +274,7 @@ impl ChangeInstanceSetting {
                 format!("This value is not accepted. {}.", fields.join("; ")),
             )
         };
-        let values = bragnan_settings::read(unit, &all, &before).map_err(wrong)?;
+        let values = bragnan_settings::read(&self.environment, unit, &all, &before).map_err(wrong)?;
         self.environment
             .checked(&before.with(unit, Some(values.clone())), unit)
             .map_err(wrong)?;

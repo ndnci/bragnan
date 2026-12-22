@@ -4370,7 +4370,14 @@
         "operationId": "checkUpdates",
         "responses": {
           "202": {
-            "description": "A check is queued; read the result with getUpdates"
+            "description": "A check is under way; getUpdates has its result once `checking` is false",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatesDto"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -38098,6 +38105,17 @@
             ],
             "description": "The value in use, or its default. Never for a secret. A list has one entry per comma."
           },
+          "when": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceSettingWhen",
+                "description": "It is only about these values of another field: with any other, it is neither asked for nor kept."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "zero": {
             "type": "boolean",
             "description": "Zero is accepted too, and means \"no limit\"."
@@ -38150,6 +38168,24 @@
           "app",
           "default"
         ]
+      },
+      "InstanceSettingWhen": {
+        "type": "object",
+        "required": [
+          "field",
+          "is"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "is": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "InstanceSettings": {
         "type": "object",
@@ -50752,6 +50788,7 @@
           "checks_on",
           "manager",
           "current_version",
+          "checking",
           "releases"
         ],
         "properties": {
@@ -50767,6 +50804,10 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "checking": {
+            "type": "boolean",
+            "description": "A check is under way: its result is here once this is false."
           },
           "checks_on": {
             "type": "boolean",
@@ -50784,7 +50825,7 @@
               "string",
               "null"
             ],
-            "description": "Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`."
+            "description": "What the last check could not do: `unreachable`, `not_published` (a new version is being\npublished, its list comes last), `bad_signature`, `invalid_manifest`; or `no_answer`, when a\ncheck asked for is still waiting for the worker."
           },
           "manager": {
             "type": "boolean",

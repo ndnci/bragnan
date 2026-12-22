@@ -29,6 +29,7 @@ search (it can still read pages and search papers), and says so when it would ne
 | **Exa** | yes | Search by meaning; gives the relevant sentences of each page. [Plans](https://exa.ai/) |
 | **Kagi** | yes | Paid accounts only. [API](https://help.kagi.com/kagi/api/search.html) |
 
+The form shows only what the chosen service needs, and a service that needs a key is not saved without one.
 A key is stored encrypted, like every secret of the settings.
 
 ### SearXNG on this server
@@ -41,7 +42,8 @@ the question, `--no-search` skips it), and it can be added at any time:
 ```
 
 or **Administration → Server → Optional parts → Search engine (SearXNG) → Install** when the manager runs.
-The assistant uses it from then on, unless another service, or none, is chosen in Connected services. Where it was added
+The assistant uses it from then on, unless another service, or none, is chosen in Connected services: what the install
+chose is where the setting starts, not a lock. Where it was added
 before version 0.7 and never chosen there, the update turns it on.
 
 How it runs:

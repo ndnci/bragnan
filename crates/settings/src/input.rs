@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use bragnan_core::error::Error;
 use zeroize::Zeroizing;
 
+use crate::Environment;
 use crate::catalog::{Field, Kind, Unit};
 use crate::store::{Stored, Values};
 
@@ -15,6 +16,7 @@ const MAX: usize = 16_384;
 /// same service ([`Unit::anchor`]); every other field left out or empty goes back to its default.
 /// Errors name the field and say `required`, `invalid` or `too_long`.
 pub fn read(
+    env: &Environment,
     unit: &'static Unit,
     typed: &HashMap<String, Option<String>>,
     stored: &Stored,
@@ -43,17 +45,27 @@ pub fn read(
             values.insert(f.name, Zeroizing::new(kept.to_owned()));
         }
     }
+    // What is about another choice is dropped, a secret first of all.
+    let about = |f: &Field, values: &Values| {
+        f.when
+            .is_none_or(|w| values.get(w.field).is_some_and(|v| w.is.contains(&v.as_str())))
+    };
+    for f in unit.fields {
+        if !about(f, &values) {
+            values.remove(f.name);
+        }
+    }
     if let Some(f) = unit
         .fields
         .iter()
-        .find(|f| f.required && !values.contains_key(f.name))
+        .find(|f| f.required && about(f, &values) && !values.contains_key(f.name))
     {
         return Err(Error::field(f.name, "required"));
     }
     // Only defaults: nothing to keep.
     if values
         .iter()
-        .all(|(name, v)| unit.field(name).and_then(|f| f.default) == Some(v.as_str()))
+        .all(|(name, v)| unit.field(name).and_then(|f| env.default_of(f)) == Some(v.as_str()))
     {
         values.clear();
     }

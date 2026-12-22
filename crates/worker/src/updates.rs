@@ -7,7 +7,7 @@
 use bragnan_core::config::{Config, Mode, UpdateConfig};
 use bragnan_db::sqlx;
 use bragnan_notify::{New, Priority, notify_system, text};
-use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
+use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
 use serde_json::Value;
 
 pub const CHECK_KIND: &str = "updates.check";
@@ -37,6 +37,9 @@ pub async fn check(
                 .await
                 .map_err(|e| e.to_string())?;
             tracing::warn!(error = e.code(), "update check failed");
+            if e == bragnan_releases::CheckError::NotPublished {
+                look_again(db).await.map_err(|e| e.message)?;
+            }
             Ok(None)
         }
         Ok(releases) => {
@@ -63,6 +66,28 @@ pub async fn check(
             Ok(latest)
         }
     }
+}
+
+/// A version is being published: its list is there within the hour, not in six.
+async fn look_again(db: &bragnan_db::Db) -> Result<(), bragnan_core::Error> {
+    let at = time::OffsetDateTime::now_utc() + PUBLISHING;
+    let job = NewJob::new(crate::MAINTENANCE_QUEUE, CHECK_KIND, serde_json::json!({}))
+        .idempotency_key(format!("updates.check:published:{}", at.unix_timestamp() / 600))
+        .run_at(at)
+        .max_attempts(1);
+    Queue::new(db.clone()).enqueue(job).await?;
+    Ok(())
+}
+
+const PUBLISHING: time::Duration = time::Duration::minutes(15);
+
+/// At the start of a version that never looked: what the previous one found is about itself.
+pub async fn check_new_version(queue: &Queue) -> Result<(), bragnan_core::Error> {
+    let job = NewJob::new(crate::MAINTENANCE_QUEUE, CHECK_KIND, serde_json::json!({}))
+        .idempotency_key(format!("updates.check:version:{}", env!("CARGO_PKG_VERSION")))
+        .max_attempts(2);
+    queue.enqueue(job).await?;
+    Ok(())
 }
 
 /// One notification per administrator and version, in their language.

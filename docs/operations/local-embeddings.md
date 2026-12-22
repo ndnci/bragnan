@@ -30,7 +30,8 @@ words. You choose where they are computed in **Administration → Memory search*
    the worker indexes every text again in the background; search keeps the previous model (or
    words) until every text has a vector, and the page shows how far it is.
 
-A model in use cannot be removed: choose another model or **Words only** first.
+Removing the model in use asks first: search then goes back to **Words only**, until you choose another model. In the
+terminal, choose another model or words only first.
 
 When a download fails, the page says why (the host did not answer, a file was not the expected
 one, the disk is full…) and **Try again** fetches only the files still missing. A worker that

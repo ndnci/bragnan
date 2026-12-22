@@ -30,6 +30,8 @@ interface SpeechRecognitionLike {
   abort(): void;
 }
 
+const joined = (before: string, said: string) => [before.trim(), said.trim()].filter(Boolean).join(" ");
+
 function speechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as Record<string, unknown>;
@@ -40,6 +42,15 @@ function speechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
 /** `starting`: waiting for the microphone, or for the person to allow it. */
 export type VoicePhase = "idle" | "starting" | "listening" | "transcribing";
 
+/** `pauses`: a silence ends it (a conversation); otherwise only the person does. */
+export interface Listening {
+  pauses: boolean;
+}
+
+/** The browser's recognition gives up after a while: listening again is not worth it this quickly. */
+const TOO_SOON_MS = 400;
+const TOO_SOON_TIMES = 5;
+
 export interface Voice {
   phase: VoicePhase;
   /** Words understood so far (the browser's recognition only). */
@@ -48,7 +59,7 @@ export interface Voice {
   note: string | null;
   /** The microphone's level, read by the waves at each frame; null when it cannot be read. */
   meter: RefObject<Meter | null>;
-  start: () => void;
+  start: (how: Listening) => void;
   /** Stops listening and keeps what was said. */
   finish: () => void;
   /** Stops and drops what was said. */
@@ -77,6 +88,8 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   const meter = useRef<Meter | null>(null);
   /** The microphone opened beside the browser's recognition, only to read its level. */
   const beside = useRef<MediaStream | null>(null);
+  /** The person asked to finish: the end of the recognition is then the end of the session. */
+  const finishing = useRef(false);
   const heard = useRef(onHeard);
   useEffect(() => {
     heard.current = onHeard;
@@ -109,21 +122,27 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
 
   // The browser's own recognition (system mode).
   const listenWithBrowser = useCallback(
-    (id: number) => {
+    (id: number, { pauses }: Listening) => {
       const Ctor = speechRecognitionCtor();
       if (!Ctor) return end(id, null, t("micUnsupported"));
       setNote(t("micPrivacy"));
       const rec = new Ctor();
       rec.lang = locale;
       rec.interimResults = true;
-      rec.continuous = false;
+      rec.continuous = !pauses;
+      // What was said before the browser stopped by itself, and since it listens again.
+      let before = "";
       let said = "";
+      let began = 0;
+      let soon = 0;
       let failure: string | null = null;
       const current = () => id === session.current;
       rec.onstart = () => {
         if (!current()) return;
+        began = performance.now();
         setPhase("listening");
         setPresence("listening");
+        if (beside.current) return;
         // The recognition gives no level: the microphone, already allowed, is read beside it.
         if (!canMeterRecognition(navigator as Parameters<typeof canMeterRecognition>[0])) return;
         openMicrophone().then(
@@ -145,7 +164,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         said = Array.from(e.results)
           .map((r) => r[0]?.transcript ?? "")
           .join("");
-        setInterim(said);
+        setInterim(joined(before, said));
       };
       rec.onerror = (e) => {
         if (e.error === "not-allowed" || e.error === "service-not-allowed") failure = t("micError.denied");
@@ -153,7 +172,18 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         else if (e.error !== "no-speech") failure = t("voice.failed");
       };
       rec.onend = () => {
-        const words = said.trim();
+        const words = joined(before, said);
+        soon = performance.now() - began < TOO_SOON_MS ? soon + 1 : 0;
+        // Browsers stop after a silence or a minute, whatever they are asked: it goes on from there.
+        if (!pauses && current() && !finishing.current && !failure && soon < TOO_SOON_TIMES) {
+          before = words;
+          said = "";
+          try {
+            return rec.start();
+          } catch {
+            // What was heard until here is kept.
+          }
+        }
         end(id, words || null, failure ?? (words ? null : t("voice.nothing")));
       };
       recognition.current = rec;
@@ -168,7 +198,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
 
   // A recording turned into text on the server (the instance's voice or a provider).
   const listenWithServer = useCallback(
-    async (id: number) => {
+    async (id: number, how: Listening) => {
       try {
         const r = await record((audio) => {
           if (id !== session.current) return;
@@ -181,7 +211,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
             (said) => end(id, said.trim() || null, said.trim() ? null : t("voice.nothing")),
             (e: unknown) => end(id, null, errorMessage(e, tc)),
           );
-        });
+        }, how);
         // Cancelled while the browser was asking for the microphone.
         if (id !== session.current) return r.cancel();
         recording.current = r;
@@ -195,17 +225,21 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     [end, locale, setPresence, t, tc],
   );
 
-  const start = useCallback(() => {
-    if (active.current) return;
-    // Speaking over the assistant stops it.
-    speaker.stop();
-    active.current = true;
-    const id = ++session.current;
-    setNote(null);
-    setPhase("starting");
-    if (mode === "system") listenWithBrowser(id);
-    else void listenWithServer(id);
-  }, [listenWithBrowser, listenWithServer, mode]);
+  const start = useCallback(
+    (how: Listening) => {
+      if (active.current) return;
+      finishing.current = false;
+      // Speaking over the assistant stops it.
+      speaker.stop();
+      active.current = true;
+      const id = ++session.current;
+      setNote(null);
+      setPhase("starting");
+      if (mode === "system") listenWithBrowser(id, how);
+      else void listenWithServer(id, how);
+    },
+    [listenWithBrowser, listenWithServer, mode],
+  );
 
   const cancel = useCallback(() => {
     const [rec, r] = [recognition.current, recording.current];
@@ -218,6 +252,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     if (recording.current) recording.current.stop();
     else if (recognition.current) {
       // The last words may still be on their way: `onend` follows.
+      finishing.current = true;
       release();
       setPhase("transcribing");
       setPresence("transcribing");

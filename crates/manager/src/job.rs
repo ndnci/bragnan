@@ -324,6 +324,8 @@ async fn update(
         // others.
         "--pull",
         "missing",
+        // The backup made first takes the place of the oldest one, as any other backup does.
+        "--prune",
         "--yes",
     ]
     .map(str::to_owned);

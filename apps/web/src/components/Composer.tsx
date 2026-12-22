@@ -48,6 +48,7 @@ import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
+import { useHold } from "./composer/useHold";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
@@ -329,6 +330,7 @@ export function Composer({
   };
   const voice = useVoice(locale, heard);
   const { start: startVoice } = voice;
+  const holdVoice = useHold(voice);
   const talking = voice.phase !== "idle";
   /** The person opened the pill: the keyboard follows it, then comes back here. */
   const [byPerson, setByPerson] = useState(false);
@@ -340,7 +342,8 @@ export function Composer({
     lastRequest.current = listenRequest;
     queueMicrotask(() => {
       setByPerson(false);
-      startVoice();
+      // Nobody presses anything between two answers: a silence sends what was said.
+      startVoice({ pauses: true });
     });
   }, [listenRequest, startVoice]);
 
@@ -542,10 +545,7 @@ export function Composer({
                 size={35}
                 aria-label={t("mic")}
                 data-guide="voice"
-                onClick={() => {
-                  setByPerson(true);
-                  startVoice();
-                }}
+                {...holdVoice(() => setByPerson(true))}
               >
                 <IconMicrophone size={20} stroke={1.6} />
               </ActionIcon>

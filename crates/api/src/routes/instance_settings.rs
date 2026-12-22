@@ -26,6 +26,12 @@ use crate::{
 };
 
 #[derive(Serialize, ToSchema)]
+pub struct InstanceSettingWhen {
+    pub field: String,
+    pub is: Vec<String>,
+}
+
+#[derive(Serialize, ToSchema)]
 pub struct InstanceSettingField {
     pub name: String,
     /// `text`, `secret`, `toggle`, `choice`, `number` or `list`.
@@ -36,6 +42,8 @@ pub struct InstanceSettingField {
     /// For a secret: one is set.
     pub set: bool,
     pub required: bool,
+    /// It is only about these values of another field: with any other, it is neither asked for nor kept.
+    pub when: Option<InstanceSettingWhen>,
     /// What a `choice` accepts.
     pub choices: Vec<String>,
     /// The smallest and largest `number`.
@@ -127,10 +135,14 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
         kind: kind.into(),
         set: given.is_some(),
         value: (f.kind != Kind::Secret)
-            .then(|| given.or_else(|| f.default.map(str::to_owned)))
+            .then(|| given.or_else(|| env.default_of(f).map(str::to_owned)))
             .flatten(),
-        default: f.default.map(str::to_owned),
+        default: env.default_of(f).map(str::to_owned),
         required: f.required,
+        when: f.when.map(|w| InstanceSettingWhen {
+            field: w.field.into(),
+            is: w.is.iter().map(|v| (*v).to_owned()).collect(),
+        }),
         choices,
         min,
         max,
@@ -305,7 +317,7 @@ pub(super) async fn set_learning(state: &AppState, ctx: &AuthContext, to: &str) 
     };
     if state.cfg.learning.as_str() != to {
         let typed = [("value".to_owned(), Some(to.to_owned()))].into_iter().collect();
-        let values = bragnan_settings::read(unit, &typed, &stored(state).await?)?;
+        let values = bragnan_settings::read(&state.environment, unit, &typed, &stored(state).await?)?;
         change(state, ctx, unit, Some(values)).await?;
     }
     Ok(state
@@ -329,7 +341,7 @@ pub async fn put_unit(
 ) -> ApiResult<Json<InstanceSettings>> {
     let unit = editable(&state, &ctx, &unit)?;
     let stored = stored(&state).await?;
-    let values = bragnan_settings::read(unit, &body.values, &stored)?;
+    let values = bragnan_settings::read(&state.environment, unit, &body.values, &stored)?;
     let cfg = state
         .environment
         .checked(&stored.with(unit, Some(values.clone())), unit)?;

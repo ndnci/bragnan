@@ -10,12 +10,15 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 export function Card({
   id,
   title,
+  badge,
   intro,
   actions,
   children,
 }: {
   id: string;
   title: string;
+  /** A short mark beside the title. */
+  badge?: ReactNode;
   intro?: string;
   /** Right-aligned controls next to the title. */
   actions?: ReactNode;
@@ -26,9 +29,12 @@ export function Card({
     <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 sm:flex-[1_1_280px]">
-          <h3 id={id} className="m-0 text-[15px] font-semibold">
-            {title}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 id={id} className="m-0 text-[15px] font-semibold">
+              {title}
+            </h3>
+            {badge}
+          </div>
           {intro && <p className="m-0 mt-1 text-xs text-muted">{intro}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

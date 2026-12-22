@@ -2,11 +2,11 @@
 
 import { Button, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useMediaQuery } from "@mantine/hooks";
+import { useMediaQuery, useMergedRef } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
@@ -16,7 +16,8 @@ import { CARD_HOURS, useCardHours } from "@/lib/preferences";
 import { opens } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
-import { usePanelPage } from "@/lib/scrollMemory";
+import { useFades } from "@/lib/fades";
+import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { DeviceIcon } from "../DeviceIcon";
@@ -150,8 +151,20 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
   useEffect(() => {
     if (elsewhere) go({ panel, section: elsewhere }, { replace: true });
   }, [elsewhere, go, panel]);
+  const guided = useGuide((g) => g.steps.length > 0);
+  const place = useScrollMemoryAround<HTMLSpanElement>(usePanelPlace(panel), !guided);
+  const list = useRef<HTMLDivElement>(null);
+  const fades = useFades<HTMLDivElement>();
+  const listRef = useMergedRef(list, narrow ? null : fades);
+  // The section on screen is in sight in the list, also after a reload or from a link.
+  useEffect(() => {
+    list.current
+      ?.querySelector('[role="tab"][aria-selected="true"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [section, narrow]);
   return (
     <Tabs
+      className={narrow ? undefined : "panel-columns"}
       value={section}
       onChange={(id) => id && go({ panel, section: id })}
       variant="pills"
@@ -159,7 +172,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       // A section loads (and refreshes) when it is shown, not every section when the panel opens.
       keepMounted={false}
       orientation={narrow ? "horizontal" : "vertical"}
-      classNames={{ panel: narrow ? "pt-4" : "min-w-0 ps-5" }}
+      classNames={{ panel: narrow ? "pt-4" : "panel-column min-w-0 ps-5" }}
       styles={
         narrow
           ? undefined
@@ -172,11 +185,10 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       }
     >
       <Tabs.List
+        ref={listRef}
         aria-label={t(`sectionsOf.${panel}`)}
         className={
-          narrow
-            ? "flex-nowrap overflow-x-auto pb-1"
-            : "sticky top-0 shrink-0 self-start border-e border-line pe-4"
+          narrow ? "flex-nowrap overflow-x-auto pb-1" : "panel-sections shrink-0 border-e border-line pe-4"
         }
       >
         {tabs.map(({ id, icon: Icon, group }, i) => (
@@ -209,6 +221,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         const Section = sections[id]!;
         return (
           <Tabs.Panel key={id} value={id}>
+            <span hidden ref={place} />
             <RoleNotice capability={uses} />
             <Section />
           </Tabs.Panel>

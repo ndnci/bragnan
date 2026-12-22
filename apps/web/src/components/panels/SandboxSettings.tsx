@@ -258,6 +258,8 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
   const [only, setOnly] = useState(sites !== null);
   const [text, setText] = useState((sites ?? []).join("\n"));
   const [error, setError] = useState<string | null>(null);
+  // Known only while the sandbox answers; `*` is every public site.
+  const any = ceiling?.includes("*") ?? false;
   const list = text
     .split(/[\n,]/)
     .map((l) => l.trim())
@@ -280,9 +282,8 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
         {t("title")}
       </h3>
       <p className="m-0 text-xs text-muted">
-        {ceiling && ceiling.length > 0 && !ceiling.includes("*")
-          ? t("ceiling", { sites: ceiling.join(", ") })
-          : t("help")}
+        {t("help")}
+        {ceiling && ceiling.length > 0 && !any && ` ${t("ceiling", { sites: ceiling.join(", ") })}`}
       </p>
       <SegmentedControl
         size="xs"
@@ -290,10 +291,11 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
         value={only ? "only" : "all"}
         onChange={(v) => setOnly(v === "only")}
         data={[
-          { value: "all", label: t("all") },
+          { value: "all", label: t(any ? "every" : "all") },
           { value: "only", label: t("only") },
         ]}
       />
+      <p className="m-0 text-xs text-muted">{t(only ? "onlyHelp" : any ? "everyHelp" : "allHelp")}</p>
       {only && (
         <Textarea
           size="xs"

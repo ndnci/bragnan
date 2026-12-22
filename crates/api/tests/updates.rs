@@ -167,11 +167,42 @@ async fn check_now_queues_a_check_and_releases_are_shown() {
     )
     .await;
     assert_eq!(s, StatusCode::ACCEPTED);
+    // Asked twice, it is one check, under way until the worker is done with it.
+    let (_, _, body) = call(
+        &app,
+        req("POST", "/api/v1/admin/updates/check", &ada, Value::Null),
+    )
+    .await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((v["checking"].as_bool(), v["error"].as_str()), (Some(true), None));
     let queued: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'updates.check'")
         .fetch_one(db.system())
         .await
         .unwrap();
     assert_eq!(queued, 1);
+    // No worker takes it: said, rather than waited for without an end.
+    let state = async |change: &str| -> Value {
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "UPDATE jobs SET {change} WHERE kind = 'updates.check'"
+        )))
+        .execute(db.system())
+        .await
+        .unwrap();
+        let (_, _, body) = call(&app, get("/api/v1/admin/updates", &ada)).await;
+        serde_json::from_str(&body).unwrap()
+    };
+    let v = state("run_at = now() - interval '5 minutes'").await;
+    assert_eq!(
+        (v["checking"].as_bool(), v["error"].as_str()),
+        (Some(false), Some("no_answer"))
+    );
+    let v = state("status = 'running'").await;
+    assert_eq!(v["checking"], true);
+    let v = state("status = 'succeeded'").await;
+    assert_eq!(
+        (v["checking"].as_bool(), v["error"].as_str()),
+        (Some(false), None)
+    );
 
     // What the worker would have recorded after verifying a manifest.
     sqlx::query(
@@ -189,6 +220,19 @@ async fn check_now_queues_a_check_and_releases_are_shown() {
     assert_eq!(v["releases"][0]["version"], "9.0.0");
     assert_eq!(v["releases"][0]["breaking"], true);
     assert!(v["checked_at"].is_string());
+
+    // After an update, what the previous version had found is not offered again.
+    sqlx::query(
+        "UPDATE update_status SET releases = releases || jsonb_build_array(
+           releases->0 || jsonb_build_object('version', $1::text), releases->0 || '{\"version\":\"0.0.1\"}'::jsonb)",
+    )
+    .bind(env!("CARGO_PKG_VERSION"))
+    .execute(db.system())
+    .await
+    .unwrap();
+    let (_, _, body) = call(&app, get("/api/v1/admin/updates", &ada)).await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["releases"].as_array().unwrap().len(), 1, "{v}");
 }
 
 #[tokio::test]

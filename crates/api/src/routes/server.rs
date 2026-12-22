@@ -201,15 +201,11 @@ pub async fn start_job(
         confirm(&state, &ctx, req.password).await?;
     }
     if let Action::Update { version } = &req.action {
-        let offered: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM update_status, jsonb_array_elements(releases) r
-                             WHERE r->>'version' = $1 AND r ? 'bundle')",
-        )
-        .bind(version)
-        .fetch_one(state.db.system())
-        .await
-        .map_err(db_err)?;
-        if !offered {
+        let offered = super::updates::offered(&state).await?;
+        if !offered
+            .iter()
+            .any(|r| r.version == *version && r.bundle.is_some())
+        {
             return Err(Error::field("version", "not_offered").into());
         }
     }

@@ -7,6 +7,7 @@ import {
   asLines,
   draftOf,
   fromLines,
+  isAbout,
   isMissing,
   isOn,
   keepsSecret,
@@ -58,6 +59,24 @@ describe("settings of the server", () => {
     expect([...Object.keys(AMOUNTS), ...Object.keys(SERVICES)].filter((id) => !shown.includes(id))).toEqual(
       [],
     );
+  });
+
+  it("asks for a key only for a service that has one", () => {
+    const search: InstanceSetting = {
+      ...google(),
+      id: "web_search",
+      fields: [
+        field("service", "choice", { value: "searxng", required: true, choices: ["searxng", "brave"] }),
+        field("url", "url", { required: true, when: { field: "service", is: ["searxng"] } }),
+        field("api_key", "secret", { required: true, when: { field: "service", is: ["brave"] } }),
+      ],
+    };
+    const own = { service: "searxng", url: "http://search:8080", api_key: "left from before" };
+    expect(search.fields.filter((f) => isAbout(f, own)).map((f) => f.name)).toEqual(["service", "url"]);
+    expect(isMissing(search, { ...own, api_key: "" })).toBe(false);
+    expect(valuesOf(search, own, new Set())).toEqual({ service: "searxng", url: "http://search:8080" });
+    expect(isMissing(search, { service: "brave", url: "", api_key: "" })).toBe(true);
+    expect(isMissing(search, { service: "brave", url: "", api_key: "k" })).toBe(false);
   });
 
   it("keeps a saved secret only for the client it was given for", () => {

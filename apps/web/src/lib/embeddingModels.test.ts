@@ -56,7 +56,8 @@ describe("models on this server", () => {
   });
 
   it("says why a model stays", () => {
-    expect(removeBlocked(model({ state: "installed", in_use: true }))).toBe("in_use");
+    // The one in use can go too: its window says that search then uses words only.
+    expect(removeBlocked(model({ state: "installed", in_use: true }))).toBeNull();
     expect(removeBlocked(model({ state: "downloading" }))).toBe("installing");
     expect(removeBlocked(model({ state: "installed" }))).toBeNull();
   });
