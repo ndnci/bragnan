@@ -6955,7 +6955,6 @@
     "save": "Comprobar y guardar"
   },
   "server": {
-    "open": "Abrir Servidor para instalarlo",
     "manager": {
       "none": "Esta instalación no tiene administrador: cada una de estas partes se agrega con un comando, ejecutado en el servidor en la carpeta donde se instaló Bragnan (/opt/bragnan, a menos que hayas elegido otra).",
       "silent": "El administrador no responde. Verifica que su contenedor se ejecute con este comando, en el servidor, en la carpeta donde se instaló Bragnan:",
