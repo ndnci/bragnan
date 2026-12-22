@@ -37,6 +37,14 @@ describe("a file edited here", () => {
   });
 });
 
+describe("a file edited here", () => {
+  it("has the limit of the server", () => {
+    const server = readFileSync(join(__dirname, "../../../../../../crates/files/src/lib.rs"), "utf8");
+    const written = /MAX_EDIT_BYTES: i64 = ([\d* ]+);/.exec(server)?.[1] ?? "";
+    expect(written.split("*").reduce((n, part) => n * Number(part), 1)).toBe(MAX_EDIT_BYTES);
+  });
+});
+
 describe("folderPaths", () => {
   it("names folders by their full path, sorted", () => {
     expect(
