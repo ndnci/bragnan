@@ -190,7 +190,7 @@ impl Tool for WriteFile {
                 (None, Some(name), Some(text), None) => (None, name.to_owned(), text.to_owned()),
                 (None, ..) => return Err(invalid("A new file needs name and text.")),
             };
-            let staged = bragnan_storage::stage_bytes(&self.stores.staging_dir(), text.as_bytes())
+            let staged = bragnan_storage::stage::stage_bytes(&self.stores.staging_dir(), text.as_bytes())
                 .await
                 .map_err(|_| ToolError::Failed("The file could not be written.".into()))?;
             let up = Upload {
