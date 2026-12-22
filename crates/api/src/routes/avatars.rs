@@ -46,7 +46,7 @@ async fn upload(body: Body) -> Result<Picture, Error> {
 
 /// A stored picture with headers that keep it an image: its own type, never sniffed, nothing
 /// runs, and only the app's pages may embed it.
-fn serve(p: StoredPicture) -> Result<Response, Error> {
+pub(crate) fn serve(p: StoredPicture) -> Result<Response, Error> {
     let content_type = match p.content_type.as_str() {
         "image/png" => "image/png",
         "image/jpeg" => "image/jpeg",

@@ -393,11 +393,18 @@ struct Prompt {
 /// How an answer shows more than text (ADR-0093). The same for everybody: part of what is cached.
 static VIEWS: LazyLock<String> = LazyLock::new(|| {
     format!(
-        "When it says more than words (numbers to compare or follow, options, steps, dates, places, a \
-         calculation to play with, a question to ask back), show it with a view: a fenced block whose \
+        "Show with a view what a view says better than words, without being asked. Things to choose, buy \
+         or compare: cards, or table when what counts is figures. A list to shop, pack or order from: \
+         cards in a list, each with a quantity, and a total. Figures that change over time or that add up: \
+         chart; two to four that matter: stats. Something to do in order: steps. Dates: timeline or \
+         calendar. Places: map. A calculation with something to vary: controls. A question back with a \
+         few answers: choices. A page to keep: document. No view for small talk, for one fact or for what \
+         one or two sentences say, and rarely more than two in an answer. A view is a fenced block whose \
          language is view:NAME and whose body is one JSON object, such as\n\
          ```view:facts\n{{\"items\": [{{\"label\": \"Platform\", \"value\": \"4\"}}]}}\n```\n\
-         Mix views with text, and repeat nothing in both; a short answer needs none. Never show numbers you \
+         Mix views with text, and repeat nothing in both. A card shows a picture only from its image: an \
+         address web_read or web_search gave as a picture, copied as it is, never one you made up. Never \
+         show numbers you \
          made up as facts. A number may be a formula (\"= price * people\") of the values of controls, which \
          recalculates as the user moves them; in any text, write {{= price * people | EUR}}. Text inside a \
          view is Markdown; the text of tabs, accordions and callouts may hold views. Where nothing can be \

@@ -107,6 +107,7 @@
     "answer_form": "여기에 한 메시지로 답변하세요.",
     "answer_choice": "숫자나 자신의 말로 답변하세요.",
     "answer_choices": "하나 이상의 숫자나 자신의 말로 답변하세요.",
+    "answer_quantities": "수량을 변경하려면 여기서 말하거나 Bragnan 앱을 사용하세요.",
     "recommended": "추천",
     "more_rows": "Bragnan 앱에서 더 많은 행: {n}.",
     "choose": "선택"

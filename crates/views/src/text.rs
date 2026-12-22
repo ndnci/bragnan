@@ -38,6 +38,8 @@ pub struct Words {
     pub answer_form: &'static str,
     pub answer_choice: &'static str,
     pub answer_choices: &'static str,
+    /// Under cards with quantities: they are changed in the app, or said in a message.
+    pub answer_quantities: &'static str,
     /// Beside the answer the assistant advises.
     pub recommended: &'static str,
     /// `{n}`: rows left out of a long table.
@@ -137,6 +139,13 @@ fn starting(markdown: &str, depth: usize, scope: &mut Scope) {
                 other => other.as_f64().unwrap_or_default(),
             };
             scope.entry(str(input, "name").to_owned()).or_insert(value);
+        }
+        for item in rows(&data, "items") {
+            if let Some(value) = item["quantity"]["value"].as_f64() {
+                scope
+                    .entry(str(&item["quantity"], "name").to_owned())
+                    .or_insert(value);
+            }
         }
         if depth < DEPTH {
             for item in rows(&data, "items") {
@@ -273,6 +282,44 @@ impl Writer<'_> {
         self.filled(&source[part], &code)
     }
 
+    /// A card: its name with how many, then what is known of it and where it leads.
+    fn card(&self, card: &Value) -> String {
+        let quantity = &card["quantity"];
+        // Its value of now: `starting` put every quantity of the answer there.
+        let many = match self.scope.get(str(quantity, "name")).copied() {
+            Some(n) if quantity.is_object() => {
+                let written = number::write(n, quantity["unit"].as_str(), None, self.locale);
+                if some(quantity, "unit").is_some() {
+                    format!("{written} · ")
+                } else {
+                    format!("{written} × ")
+                }
+            }
+            _ => String::new(),
+        };
+        let mut out = format!("{many}**{}**", str(card, "title"));
+        if let Some(b) = some(card, "badge") {
+            let _ = write!(out, " · {b}");
+        }
+        if let Some(t) = some(card, "text") {
+            let _ = write!(out, "\n\n{t}");
+        }
+        out.push_str("\n\n");
+        for f in rows(card, "facts") {
+            let _ = writeln!(out, "- {}: {}", str(f, "label"), str(f, "value"));
+        }
+        if let Some(l) = some(card, "link") {
+            let _ = write!(out, "\n<{l}>\n");
+        }
+        // What a button would send is typed here; a file is opened in the app.
+        for a in rows(card, "actions") {
+            if let Some(url) = some(a, "url") {
+                let _ = write!(out, "\n{}: <{url}>\n", str(a, "label"));
+            }
+        }
+        format!("{}\n\n", self.filled(out.trim_end(), &[]))
+    }
+
     /// The lines of a list.
     fn items(&self, data: &Value, write: impl Fn(&Value) -> String) -> String {
         rows(data, "items")
@@ -383,26 +430,30 @@ impl Writer<'_> {
                     out
                 });
             }
-            "cards" => rows(data, "items")
-                .iter()
-                .map(|i| {
-                    let mut out = format!("**{}**", str(i, "title"));
-                    if let Some(b) = some(i, "badge") {
-                        let _ = write!(out, " · {b}");
-                    }
-                    if let Some(t) = some(i, "text") {
-                        let _ = write!(out, "\n\n{t}");
-                    }
-                    out.push_str("\n\n");
-                    for f in rows(i, "facts") {
-                        let _ = writeln!(out, "- {}: {}", str(f, "label"), str(f, "value"));
-                    }
-                    if let Some(l) = some(i, "link") {
-                        let _ = write!(out, "\n<{l}>\n");
-                    }
-                    format!("{}\n\n", self.filled(out.trim_end(), &[]))
-                })
-                .collect(),
+            "cards" => {
+                let mut out: String = rows(data, "items").iter().map(|i| self.card(i)).collect();
+                if data["total"].is_object() {
+                    let total = &data["total"];
+                    let label = some(total, "label").unwrap_or(words.total);
+                    let _ = write!(
+                        out,
+                        "{label}: **{}**\n\n",
+                        self.amount(&total["value"], total, None)
+                    );
+                }
+                if rows(data, "items").iter().any(|i| i["quantity"].is_object()) {
+                    let _ = writeln!(out, "{}", words.answer_quantities);
+                }
+                out
+            }
+            "document" => {
+                let text = str(data, "text");
+                if depth < DEPTH {
+                    self.markdown(text, depth + 1)
+                } else {
+                    text.to_owned()
+                }
+            }
             "facts" => self.items(data, |i| format!("{}: **{}**", str(i, "label"), str(i, "value"))),
             "checklist" => self.items(data, |i| {
                 let done = if i["done"] == true { "x" } else { " " };

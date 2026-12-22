@@ -277,6 +277,7 @@ use crate::{error, routes};
         routes::runs::create,
         routes::runs::list,
         routes::runs::recent,
+        routes::runs::answer_picture,
         routes::runs::refile,
         routes::board::cards,
         routes::board::stream,

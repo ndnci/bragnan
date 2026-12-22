@@ -289,6 +289,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   or learned from.
 - Secrets are redacted from tool outputs (plain and Base64) and never written to logs, events,
   URLs or embeddings.
+- An answer loads no picture by its address, which could carry what the request knows. A card names one; the
+  server fetches it only when `web_read` or `web_search` gave that very address as a picture in the same
+  conversation, through the network guard, encodes it again and keeps it (ADR-0122). An address the model wrote,
+  a program printed or a page's text holds is not found.
 - The agent's external calls are visible in Activity, and every vault use appears in the item's
   history.
 

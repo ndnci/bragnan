@@ -479,6 +479,7 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}/picture", get(routes::runs::answer_picture))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))

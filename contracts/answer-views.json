@@ -619,7 +619,7 @@
       }
     },
     "cards": {
-      "about": "options side by side, with their facts",
+      "about": "things to choose, buy or compare, each with its picture, buttons or a quantity (- n +) that formulas follow; layout list: one per line, grid: two, large: picture on top",
       "schema": {
         "type": "object",
         "required": ["items"],
@@ -627,6 +627,10 @@
           "title": {
             "type": "string",
             "maxLength": 200
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["list", "grid", "large"]
           },
           "items": {
             "type": "array",
@@ -655,8 +659,75 @@
                 "picture": {
                   "$ref": "#/$defs/file"
                 },
+                "image": {
+                  "$ref": "#/$defs/link",
+                  "description": "address of a picture, exactly as web_read or web_search gave it"
+                },
                 "link": {
                   "$ref": "#/$defs/link"
+                },
+                "quantity": {
+                  "type": "object",
+                  "required": ["name", "value"],
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/name"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/unit"
+                    }
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["label"],
+                    "anyOf": [
+                      {
+                        "required": ["say"]
+                      },
+                      {
+                        "required": ["url"]
+                      },
+                      {
+                        "required": ["file"]
+                      }
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "say": {
+                        "type": "string",
+                        "maxLength": 500,
+                        "description": "sent to you as the person's next message"
+                      },
+                      "url": {
+                        "$ref": "#/$defs/link"
+                      },
+                      "file": {
+                        "$ref": "#/$defs/file"
+                      }
+                    }
+                  }
                 },
                 "facts": {
                   "type": "array",
@@ -679,6 +750,27 @@
                 }
               }
             }
+          },
+          "total": {
+            "type": "object",
+            "required": ["value"],
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "value": {
+                "$ref": "#/$defs/amount"
+              },
+              "unit": {
+                "$ref": "#/$defs/unit"
+              }
+            }
+          },
+          "send": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "the button that sends you the quantities chosen"
           }
         }
       },
@@ -709,6 +801,28 @@
             ]
           }
         ]
+      }
+    },
+    "document": {
+      "about": "a page to keep (invoice, quote, list, letter) in Markdown, whose formulas follow quantities and controls; saved as PDF",
+      "schema": {
+        "type": "object",
+        "required": ["title", "text"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Markdown with formulas"
+          }
+        }
+      },
+      "example": {
+        "title": "Shopping list",
+        "text": "| What | How many | Price |\n| --- | ---: | ---: |\n| Milk | {= milk} | {= milk * 1.2 | EUR} |\n\n**Total: {= milk * 1.2 | EUR}**"
       }
     },
     "facts": {
@@ -1239,7 +1353,14 @@
       "about": "3D people turn around, and play back when it moves: bodies (metres, z up), or a model of Files (.glb, .stl, or .scene.json for long movements)",
       "schema": {
         "type": "object",
-        "anyOf": [{ "required": ["bodies"] }, { "required": ["file"] }],
+        "anyOf": [
+          {
+            "required": ["bodies"]
+          },
+          {
+            "required": ["file"]
+          }
+        ],
         "properties": {
           "title": {
             "type": "string",

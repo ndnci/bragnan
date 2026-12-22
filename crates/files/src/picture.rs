@@ -49,9 +49,8 @@ fn decode_error(e: &ImageError) -> Error {
     }
 }
 
-/// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a
-/// blocking thread.
-pub fn normalize(raw: &[u8]) -> Result<Picture, Error> {
+/// Reads a picture within limits, upright.
+fn decoded_from(raw: &[u8]) -> Result<DynamicImage, Error> {
     if raw.len() > MAX_UPLOAD_BYTES {
         return Err(refused("too_large"));
     }
@@ -71,23 +70,45 @@ pub fn normalize(raw: &[u8]) -> Result<Picture, Error> {
     let orientation = decoder.orientation().unwrap_or(Orientation::NoTransforms);
     let mut img = DynamicImage::from_decoder(decoder).map_err(|e| decode_error(&e))?;
     img.apply_orientation(orientation);
-
-    let side = img.width().min(img.height());
-    if side == 0 {
+    if img.width() == 0 || img.height() == 0 {
         return Err(refused("unreadable"));
     }
+    Ok(img)
+}
+
+/// A picture of a web page as it is kept for an answer: whole, at most `side` pixels wide and high,
+/// encoded again like an uploaded one. CPU-bound: run it on a blocking thread.
+pub fn fitted(raw: &[u8], side: u32) -> Result<Picture, Error> {
+    let mut img = decoded_from(raw)?;
+    if img.width() > side * 4 || img.height() > side * 4 {
+        img = img.thumbnail(side * 4, side * 4);
+    }
+    if img.width() > side || img.height() > side {
+        img = img.resize(side, side, FilterType::Lanczos3);
+    }
+    encoded(&img)
+}
+
+/// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a
+/// blocking thread.
+pub fn normalize(raw: &[u8]) -> Result<Picture, Error> {
+    let img = decoded_from(raw)?;
+    let side = img.width().min(img.height());
     let mut square = img.crop_imm((img.width() - side) / 2, (img.height() - side) / 2, side, side);
     if side > ROUGH_SIDE {
         square = square.thumbnail_exact(ROUGH_SIDE, ROUGH_SIDE);
     }
     let target = side.min(SIDE);
-    let square = square.resize_exact(target, target, FilterType::Lanczos3);
+    encoded(&square.resize_exact(target, target, FilterType::Lanczos3))
+}
 
-    let rgba = square.to_rgba8();
+/// JPEG when it is opaque, PNG when it has transparency.
+fn encoded(img: &DynamicImage) -> Result<Picture, Error> {
+    let rgba = img.to_rgba8();
     let opaque = rgba.pixels().all(|p| p[3] == u8::MAX);
     let mut bytes = Vec::new();
     let content_type = if opaque {
-        DynamicImage::ImageRgb8(square.to_rgb8())
+        DynamicImage::ImageRgb8(img.to_rgb8())
             .write_with_encoder(JpegEncoder::new_with_quality(&mut bytes, JPEG_QUALITY))
             .map_err(|_| refused("unreadable"))?;
         "image/jpeg"
@@ -130,6 +151,19 @@ mod tests {
             let img = decoded(&p);
             assert_eq!((img.width(), img.height()), (SIDE, SIDE));
         }
+    }
+
+    #[test]
+    fn a_picture_of_a_page_keeps_its_shape() {
+        let photo =
+            DynamicImage::ImageRgb8(RgbImage::from_fn(1200, 600, |x, _| Rgb([(x % 256) as u8, 9, 9])));
+        let p = fitted(&encode(photo, ImageFormat::Png), 640).unwrap();
+        let img = decoded(&p);
+        assert_eq!(
+            (p.content_type, img.width(), img.height()),
+            ("image/jpeg", 640, 320)
+        );
+        assert_eq!(code(&fitted(b"<svg xmlns='x'/>", 640).unwrap_err()), "not_image");
     }
 
     #[test]

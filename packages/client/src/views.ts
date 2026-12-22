@@ -87,16 +87,48 @@ export interface Fact {
   label: string;
   value: string;
 }
+/** How many of a thing: `- n +`, under a name formulas can use. */
+export interface Quantity {
+  name: string;
+  value: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+}
+/** A button of a card: one of the three says what it does. */
+export interface CardAction {
+  label: string;
+  /** Sent as the person's next message. */
+  say?: string;
+  url?: string;
+  file?: string;
+}
+export interface Card {
+  title: string;
+  text?: string;
+  badge?: string;
+  tone?: Tone;
+  /** A picture of Files. */
+  picture?: string;
+  /** A picture of a page the assistant read: the server fetches it, never this device. */
+  image?: string;
+  link?: string;
+  facts?: Fact[];
+  quantity?: Quantity;
+  actions?: CardAction[];
+}
+export type CardLayout = "list" | "grid" | "large";
 export interface CardsView extends Titled {
-  items: {
-    title: string;
-    text?: string;
-    badge?: string;
-    tone?: Tone;
-    picture?: string;
-    link?: string;
-    facts?: Fact[];
-  }[];
+  layout?: CardLayout;
+  items: Card[];
+  total?: { label?: string; value: Amount; unit?: string };
+  /** What the button that sends the quantities says. */
+  send?: string;
+}
+export interface DocumentView {
+  title: string;
+  text: string;
 }
 export interface FactsView extends Titled {
   items: Fact[];
@@ -223,6 +255,7 @@ export interface Views {
   accordion: AccordionView;
   callout: CalloutView;
   cards: CardsView;
+  document: DocumentView;
   facts: FactsView;
   checklist: ChecklistView;
   proscons: ProsConsView;
@@ -370,10 +403,47 @@ export function startingScope(blocks: readonly Block[]): Scope {
   const scope: Record<string, number> = {};
   for (const block of blocks) {
     const read = block.kind === "code" ? readView(block) : null;
-    if (read?.state !== "ready" || read.view.name !== "controls") continue;
-    for (const input of read.view.data.inputs) scope[input.name] ??= Number(input.value);
+    if (read?.state !== "ready") continue;
+    if (read.view.name === "controls")
+      for (const input of read.view.data.inputs) scope[input.name] ??= Number(input.value);
+    if (read.view.name === "cards")
+      for (const { quantity } of read.view.data.items) if (quantity) scope[quantity.name] ??= quantity.value;
   }
   return scope;
+}
+
+/** The bounds of a quantity: never under zero, and always a way up. */
+export function quantityLimits({ value, min = 0, max, step }: Quantity) {
+  const least = Math.max(0, min);
+  const by = step && step > 0 ? step : 1;
+  return { min: least, max: Math.max(max ?? Math.max(99, value), least), step: by };
+}
+
+/** One press on - or +, kept within its bounds, without the dust of decimals (0.1 + 0.2). */
+export function quantityAfter(quantity: Quantity, now: number, way: 1 | -1): number {
+  const { min, max, step } = quantityLimits(quantity);
+  return Math.min(max, Math.max(min, Math.round((now + way * step) * 1e6) / 1e6));
+}
+
+/** What was chosen as the next message, a line each; null when nothing is. */
+export function quantitiesAsMessage(
+  { title, items, total }: CardsView,
+  scope: Scope,
+  write: (n: number, measure: Measure) => string,
+  totalLabel: string,
+): string | null {
+  const lines = items.flatMap(({ title: name, quantity }) => {
+    const n = quantity ? (scope[quantity.name] ?? quantity.value) : 0;
+    if (!quantity || n <= 0) return [];
+    return [quantity.unit ? `- ${name}: ${write(n, quantity)}` : `- ${write(n, {})} × ${name}`];
+  });
+  if (!lines.length) return null;
+  const sum = total ? valueOf(total.value, scope) : null;
+  return [
+    ...(title ? [title] : []),
+    ...lines,
+    ...(total && sum !== null ? [`${total.label ?? totalLabel}: ${write(sum, total)}`] : []),
+  ].join("\n");
 }
 
 /** A series of a chart as points, its formulas computed; at most as many as a screen can show. */
@@ -454,7 +524,10 @@ export function spokenView(view: View): string[] {
     case "callout":
       return [...title, view.data.text];
     case "cards":
-      return [...title, ...view.data.items.map((i) => line(i.title, i.text))];
+      return [
+        ...title,
+        ...view.data.items.map((i) => line(i.quantity ? `${i.quantity.value} ${i.title}` : i.title, i.text)),
+      ];
     case "checklist":
       return [...title, ...view.data.items.map((i) => i.text)];
     case "proscons":

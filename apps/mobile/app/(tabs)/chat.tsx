@@ -255,6 +255,7 @@ export default function Chat() {
                 {turn.text}
               </Text>
               <AnswerCard
+                id={turn.runId}
                 text={turn.view.text}
                 steps={turn.view.steps}
                 done={isTerminal(turn.view.phase)}

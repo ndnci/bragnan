@@ -107,6 +107,7 @@
     "answer_form": "Svara här, i ett meddelande.",
     "answer_choice": "Svara med en siffra eller med egna ord.",
     "answer_choices": "Svara med en eller flera siffror, eller med egna ord.",
+    "answer_quantities": "För att ändra kvantiteterna, säg till här eller använd Bragnan-appen.",
     "recommended": "rekommenderad",
     "more_rows": "Fler rader i Bragnan-appen: {n}.",
     "choose": "Välj"
