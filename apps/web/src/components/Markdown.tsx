@@ -1,7 +1,7 @@
 import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { createContext, Fragment, useContext, useMemo, type ReactNode } from "react";
+import { createContext, Fragment, memo, useContext, useMemo, type ReactNode } from "react";
 import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
@@ -56,7 +56,21 @@ function Blocks({ blocks, tight = false }: { blocks: Block[]; tight?: boolean })
   ));
 }
 
-function Shown({ block }: { block: Block }) {
+/** The same thing written: what `parseMarkdown` makes is plain values, lists and objects. */
+function same(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  const [was, now] = [Object.entries(a), b as Record<string, unknown>];
+  return was.length === Object.keys(b).length && was.every(([k, v]) => k in b && same(v, now[k]));
+}
+
+/**
+ * One block. An answer being written is read again at each new word: what is already there is not
+ * drawn again, or a long one would keep the page busy.
+ */
+const Shown = memo(ShownBlock, (a, b) => same(a.block, b.block));
+
+function ShownBlock({ block }: { block: Block }) {
   switch (block.kind) {
     case "heading": {
       // The page around already has its title: the headings of the text sit below it.

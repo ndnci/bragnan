@@ -1476,7 +1476,6 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
         crate::learning::settle(&mut tx, id, status).await?;
         stop_helpers(&mut tx, scope, id).await?;
-        events::forget_written(&mut tx, id).await?;
     }
     // Credential handles never outlive their run.
     bragnan_vault::broker::revoke_run(&mut tx, id).await?;
