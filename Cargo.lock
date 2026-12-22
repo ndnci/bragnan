@@ -508,6 +508,7 @@ dependencies = [
  "bragnan-providers",
  "bragnan-queue",
  "bragnan-sandbox",
+ "bragnan-settings",
  "bragnan-storage",
  "bragnan-tasks",
  "bragnan-vault",
