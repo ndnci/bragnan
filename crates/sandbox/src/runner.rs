@@ -394,14 +394,11 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
     if build {
         match &s.builds {
             None => return Err(RunError::Invalid("This sandbox does not build apps.".into())),
-            Some(b) if !b.on_demand.ready() => {
-                return Err(RunError::Invalid(
-                    "The app build image is not on this server yet: it is downloaded when an \
-                     administrator turns on apps in Rust, which takes a few minutes."
-                        .into(),
-                ));
+            Some(b) => {
+                if let Some(why) = b.on_demand.missing("The app build image", "apps in Rust") {
+                    return Err(RunError::Invalid(why));
+                }
             }
-            Some(_) => {}
         }
     }
     if build && req.network {

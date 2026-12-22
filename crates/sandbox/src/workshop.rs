@@ -585,12 +585,8 @@ pub(crate) fn ready(settings: &Settings) -> Result<&Workshop, RunError> {
         .workshop
         .as_ref()
         .ok_or_else(|| RunError::Invalid("This sandbox has no workshop.".into()))?;
-    if !w.on_demand.ready() {
-        return Err(RunError::Invalid(
-            "The workshop's image is not on this server yet: it is downloaded when an administrator turns \
-             the workshop on, which takes a few minutes."
-                .into(),
-        ));
+    if let Some(why) = w.on_demand.missing("The workshop's image", "the workshop") {
+        return Err(RunError::Invalid(why));
     }
     Ok(w)
 }
