@@ -3849,16 +3849,14 @@
     "kind": "Laite",
     "kinds": {
       "mobile": "Puhelin",
-      "extension": "Selainlaajennus",
-      "cli": "Komentorivi"
+      "extension": "Selainlaajennus"
     },
     "label": "Nimi (valinnainen)",
     "labelHelp": "Näkyy laitteissasi, kunnes laite nimeää itsensä.",
     "create": "Luo yhdistämiskoodi",
     "steps": {
       "mobile": "Valitse Bragnan-sovelluksessa \"Skannaa koodi\" ja skannaa tämä QR-koodi, tarkista sitten, että sovellus näyttää saman instanssiaavaimen.",
-      "extension": "Syötä Bragnan-laajennukseen tämä osoite ja koodi, tarkista sitten, että se näyttää saman instanssiaavaimen.",
-      "cli": "Lähetä koodi skriptistäsi tai työkalustasi osoitteeseen POST /api/v1/auth/pair (katso API-viite). Se saa omat tunnuksensa."
+      "extension": "Syötä Bragnan-laajennukseen tämä osoite ja koodi, tarkista sitten, että se näyttää saman instanssiaavaimen."
     },
     "qrAlt": "QR-koodi laitteen yhdistämiseksi tähän Bragnaniin",
     "server": "Palvelin",

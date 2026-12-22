@@ -25,14 +25,14 @@ There is no file for Windows yet; in WSL, install the one for Linux.
 
 ## Pair this computer
 
-1. In the app, open **My Bragnan → Sessions → Pair a device** and choose **Terminal**.
+1. In the app, open **My Bragnan → Devices → Pair a device** and choose **Terminal**.
 2. Copy the command it shows, and run it: `bragnan pair 'bragnan://pair?…'`.
 
 The code in the link works once, for ten minutes. The program checks the key of your server before it sends
 it. Without the link, run `bragnan pair`, write the address of your Bragnan, and compare the key it shows with
 the one in the app.
 
-The computer then has a session of its own. You see it in **Sessions**, where you can end it;
+The computer then has a session of its own. You see it in **Devices**, where you can end it;
 `bragnan logout` ends it from here. Its keys are in `~/.config/bragnan`, in a file only you can read.
 
 ## Talk

@@ -18,10 +18,10 @@ called `bragnan` there. The server keeps its own `bragnan`, inside its container
 meet on one machine unless someone installs the client on the server, where it is a client like anywhere else.
 
 ### Paired like a phone
-`bragnan pair` takes the link or the code that My Bragnan, Sessions shows. The instance first proves its key by its
+`bragnan pair` takes the link or the code that My Bragnan, Devices shows. The instance first proves its key by its
 signed document (Ed25519), as for the phone; with an address and a code typed by hand, the person compares
 the fingerprint. HTTPS only, except to this same computer. The device has its own session, seen
-and closed in Sessions. Its tokens are in one file that only the person can read; a refresh token works once, so two
+and closed in Devices. Its tokens are in one file that only the person can read; a refresh token works once, so two
 terminals refresh one after the other, under a lock.
 
 ### What it does

@@ -3849,16 +3849,14 @@
     "kind": "Enhet",
     "kinds": {
       "mobile": "Telefon",
-      "extension": "Webbläsartillägg",
-      "cli": "Kommandorad"
+      "extension": "Webbläsartillägg"
     },
     "label": "Namn (valfritt)",
     "labelHelp": "Visas i dina enheter tills enheten namnger sig själv.",
     "create": "Skapa en parningskod",
     "steps": {
       "mobile": "I Bragnan-appen, välj “Skanna koden” och skanna denna QR-kod, kontrollera sedan att appen visar samma instansnyckel.",
-      "extension": "I Bragnan-tillägget, ange denna adress och koden, kontrollera sedan att den visar samma instansnyckel.",
-      "cli": "Från ditt skript eller verktyg, skicka koden till POST /api/v1/auth/pair (se API-referensen). Den får sina egna token."
+      "extension": "I Bragnan-tillägget, ange denna adress och koden, kontrollera sedan att den visar samma instansnyckel."
     },
     "qrAlt": "QR-kod för att para en enhet med denna Bragnan",
     "server": "Server",

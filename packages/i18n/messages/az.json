@@ -3849,16 +3849,14 @@
     "kind": "Cihaz",
     "kinds": {
       "mobile": "Telefon",
-      "extension": "Brauzer genişləndirməsi",
-      "cli": "Komanda sətri"
+      "extension": "Brauzer genişləndirməsi"
     },
     "label": "Ad (istəyə bağlı)",
     "labelHelp": "Cihaz özünü adlandırana qədər cihazlarınızda göstərilir.",
     "create": "Qoşulma kodu yaradın",
     "steps": {
       "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni nüsxə açarını göstərdiyini yoxlayın.",
-      "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın.",
-      "cli": "Skriptinizdən və ya alətinizdən kodu POST /api/v1/auth/pair ünvanına göndərin (API istinadına baxın). Öz tokenlərini alır."
+      "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın."
     },
     "qrAlt": "Bu Bragnan ilə cihazı qoşmaq üçün QR kodu",
     "server": "Server",

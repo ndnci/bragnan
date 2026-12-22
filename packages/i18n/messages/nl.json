@@ -3849,16 +3849,14 @@
     "kind": "Apparaat",
     "kinds": {
       "mobile": "Telefoon",
-      "extension": "Browser extensie",
-      "cli": "Opdrachtregel"
+      "extension": "Browser extensie"
     },
     "label": "Naam (optioneel)",
     "labelHelp": "Wordt getoond in uw apparaten totdat het apparaat zichzelf een naam geeft.",
     "create": "Koppelcode aanmaken",
     "steps": {
       "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instantie-sleutel toont.",
-      "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond.",
-      "cli": "Stuur vanuit uw script of tool de code naar POST /api/v1/auth/pair (zie de API-referentie). Het krijgt zijn eigen tokens."
+      "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond."
     },
     "qrAlt": "QR-code om een apparaat te koppelen aan deze Bragnan",
     "server": "Server",

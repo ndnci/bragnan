@@ -3849,16 +3849,14 @@
     "kind": "기기",
     "kinds": {
       "mobile": "휴대폰",
-      "extension": "브라우저 확장",
-      "cli": "명령줄"
+      "extension": "브라우저 확장"
     },
     "label": "이름 (선택사항)",
     "labelHelp": "기기가 스스로 이름을 정할 때까지 기기 목록에 표시됩니다.",
     "create": "페어링 코드 생성",
     "steps": {
       "mobile": "Bragnan 앱에서 “Scan the code”를 선택하고 이 QR 코드를 스캔한 다음, 앱에 동일한 인스턴스 키가 표시되는지 확인하세요.",
-      "extension": "Bragnan 확장 프로그램에서 이 주소와 코드를 입력한 다음, 동일한 인스턴스 키가 표시되는지 확인하세요.",
-      "cli": "스크립트나 도구에서 POST /api/v1/auth/pair로 코드를 보내세요(API 참조 참고). 그러면 자체 토큰을 받게 됩니다."
+      "extension": "Bragnan 확장 프로그램에서 이 주소와 코드를 입력한 다음, 동일한 인스턴스 키가 표시되는지 확인하세요."
     },
     "qrAlt": "이 Bragnan에 기기를 페어링하기 위한 QR 코드",
     "server": "서버",

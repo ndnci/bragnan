@@ -3849,16 +3849,14 @@
     "kind": "Dispositivo",
     "kinds": {
       "mobile": "Teléfono",
-      "extension": "Extensión del navegador",
-      "cli": "Línea de comandos"
+      "extension": "Extensión del navegador"
     },
     "label": "Nombre (opcional)",
     "labelHelp": "Se muestra en tus dispositivos hasta que el dispositivo se ponga nombre.",
     "create": "Crear un código de vinculación",
     "steps": {
       "mobile": "En la aplicación Bragnan, elige «Escanear el código» y escanea este código QR. Después comprueba que la aplicación muestra la misma clave de instancia.",
-      "extension": "En la extensión de Bragnan, escribe esta dirección y el código, y comprueba que muestra la misma clave de instancia.",
-      "cli": "Desde tu script o herramienta, envía el código a POST /api/v1/auth/pair (consulta la referencia de la API). Recibe sus propios tokens."
+      "extension": "En la extensión de Bragnan, escribe esta dirección y el código, y comprueba que muestra la misma clave de instancia."
     },
     "qrAlt": "Código QR para vincular un dispositivo con este Bragnan",
     "server": "Servidor",

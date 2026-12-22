@@ -3849,16 +3849,14 @@
     "kind": "Gerät",
     "kinds": {
       "mobile": "Telefon",
-      "extension": "Browser-Erweiterung",
-      "cli": "Kommandozeile"
+      "extension": "Browser-Erweiterung"
     },
     "label": "Name (optional)",
     "labelHelp": "Wird in deinen Geräten angezeigt, bis sich das Gerät selbst benennt.",
     "create": "Kopplungscode erstellen",
     "steps": {
       "mobile": "Wähle in der Bragnan-App „Code scannen“ und scanne diesen QR-Code. Prüfe dann, ob die App denselben Instanzschlüssel anzeigt.",
-      "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt.",
-      "cli": "Sende den Code aus deinem Skript oder Tool an POST /api/v1/auth/pair (siehe API-Referenz). Es erhält eigene Tokens."
+      "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt."
     },
     "qrAlt": "QR-Code, um ein Gerät mit diesem Bragnan zu koppeln",
     "server": "Server",

@@ -55,7 +55,7 @@ struct WithArgs {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Pair this computer: in the app, My Bragnan, Sessions, Pair a device, Terminal
+    /// Pair this computer: in the app, My Bragnan, Devices, Pair a device, Terminal
     Pair {
         /// The link the app shows, or the address of your Bragnan; asked when left out
         link: Option<String>,
@@ -328,7 +328,7 @@ async fn run(cli: Cli) -> Result<u8> {
             store.forget()?;
             eprintln!("This computer is signed out.");
             if told.is_err() {
-                eprintln!("Your Bragnan could not be told: close this session in My Bragnan, Sessions.");
+                eprintln!("Your Bragnan could not be told: close this session in My Bragnan, Devices.");
             }
         }
         Cmd::Status => {
@@ -449,7 +449,7 @@ async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: O
     let said = match link {
         Some(link) => link.to_owned(),
         None => {
-            eprintln!("In the app: My Bragnan, Sessions, Pair a device, Terminal.");
+            eprintln!("In the app: My Bragnan, Devices, Pair a device, Terminal.");
             ask::line("The link it shows, or the address of your Bragnan: ")?
                 .context("nothing was written")?
         }

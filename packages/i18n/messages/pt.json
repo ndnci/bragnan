@@ -3849,16 +3849,14 @@
     "kind": "Dispositivo",
     "kinds": {
       "mobile": "Telemóvel",
-      "extension": "Extensão do navegador",
-      "cli": "Linha de comandos"
+      "extension": "Extensão do navegador"
     },
     "label": "Nome (opcional)",
     "labelHelp": "Mostrado nos seus dispositivos até o dispositivo se nomear.",
     "create": "Criar um código de emparelhamento",
     "steps": {
       "mobile": "Na aplicação Bragnan, escolha \"Ler o código\" e leia este código QR, depois verifique se a aplicação mostra a mesma chave de instância.",
-      "extension": "Na extensão Bragnan, insira este endereço e o código, depois verifique se mostra a mesma chave de instância.",
-      "cli": "Do seu script ou ferramenta, envie o código para POST /api/v1/auth/pair (consulte a referência da API). Obtém os seus próprios tokens."
+      "extension": "Na extensão Bragnan, insira este endereço e o código, depois verifique se mostra a mesma chave de instância."
     },
     "qrAlt": "Código QR para emparelhar um dispositivo com este Bragnan",
     "server": "Servidor",

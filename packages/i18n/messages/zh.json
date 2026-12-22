@@ -3849,16 +3849,14 @@
     "kind": "设备",
     "kinds": {
       "mobile": "手机",
-      "extension": "浏览器扩展",
-      "cli": "命令行"
+      "extension": "浏览器扩展"
     },
     "label": "名称（可选）",
     "labelHelp": "在设备自行命名前，显示在您的设备列表中。",
     "create": "创建配对码",
     "steps": {
       "mobile": "在 Bragnan 应用中，选择“扫描二维码”并扫描此二维码，然后检查应用是否显示相同的实例密钥。",
-      "extension": "在 Bragnan 扩展中，输入此地址和代码，然后检查是否显示相同的实例密钥。",
-      "cli": "从您的脚本或工具中，将代码发送到 POST /api/v1/auth/pair（请参阅 API 参考）。它将获得自己的令牌。"
+      "extension": "在 Bragnan 扩展中，输入此地址和代码，然后检查是否显示相同的实例密钥。"
     },
     "qrAlt": "用于将设备与此 Bragnan 配对的二维码",
     "server": "服务器",
