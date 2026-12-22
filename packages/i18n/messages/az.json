@@ -899,6 +899,15 @@
       "requests": {
         "title": "İstənilən: {feature}",
         "someone": "Kimsə",
+        "names": {
+          "search": "Veb axtarış",
+          "voice": "Bu serverdə səs",
+          "chat_app": "Söhbət tətbiqi",
+          "kit": "Elm dəsti"
+        },
+        "setUpFirst": "İdarəetmədəki ekranı onu qurur. Sonra onun olduğunu deyin: soruşanlara bildirilir.",
+        "open": "Onun ekranını açın",
+        "there": "O var",
         "accept": "Hamı üçün yandırın",
         "decline": "Rədd et",
         "accepted": "Yandırıldı: {feature}. İstəyən şəxslərə bildirilir.",
@@ -1409,7 +1418,8 @@
       "role_above_yours": "Bu rol sizinkindən daha çox şeyə icazə verir.",
       "provided": "Bu rol Bragnan ilə gəlir və dəyişdirilə bilməz. Onu kopyalayın.",
       "in_use": "Kimsə bu rola sahibdir və ya açıq dəvət onu verir.",
-      "at_once": "Rolunuzun icazə verdiyi qədər sorğu artıq davam edir. Birinin bitməsini gözləyin."
+      "at_once": "Rolunuzun icazə verdiyi qədər sorğu artıq davam edir. Birinin bitməsini gözləyin.",
+      "changed": "Siz onu açdığınızdan bəri bu dəyişib."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2809,6 +2819,41 @@
     "dismiss": "Bağla",
     "progress": "{name} yüklənir",
     "dropHint": "Faylları bu qovluğa yükləmək üçün buraya sürükləyin.",
+    "editor": {
+      "edit": "Redaktə edin",
+      "newFile": "Yeni mətn faylı",
+      "nameHint": "Sonluğu onun necə redaktə edildiyini göstərir: mətn üçün .txt və ya .md, kod üçün .env, .json, .py... Olmadıqda, .txt-dir.",
+      "title": "{name} mətni",
+      "close": "Fayla qayıdın",
+      "save": "Yadda saxlayın",
+      "saved": "{version} versiyası olaraq yadda saxlanıldı",
+      "discard": "Dəyişikliklərimi geri qaytarın",
+      "discardConfirm": "Son yaddaşdan sonra burada yazılan hər şeyi geri qaytarmaq? Bunu geri qaytarmaq mümkün deyil.",
+      "restored": "Burada yadda saxlamadıqlarınız qayıtdı.",
+      "changedTitle": "Siz onu açdığınızdan bəri bu fayl dəyişib",
+      "changedText": "Başqası, köməkçiniz və ya başqa bir cihaz yeni versiya yadda saxladı. Sizin heç nəyiniz yadda saxlanılmadı və itirilmədi: onların versiyasını götürün, ya da özünüzü ən yeni kimi yadda saxlayın. Hər ikisi faylın versiyalarında qalır.",
+      "takeTheirs": "Onların versiyasını götürün",
+      "saveMine": "Mənimkini hər halda yadda saxlayın",
+      "show": {
+        "label": "Nə göstərilir",
+        "write": "Mətn",
+        "both": "Yan-yana",
+        "result": "Nəticə"
+      },
+      "nothingYet": "Yazdıqlarınız burada görünür.",
+      "status": {
+        "upToDate": "Hər şey yadda saxlanılıb",
+        "unsaved": "Hələ yadda saxlanılmadı",
+        "saving": "Yadda saxlanılır…"
+      },
+      "hint": "Ctrl və ya ⌘ + S yadda saxlayır. Tab girintiləyir: Tab ilə irəliləmək üçün əvvəlcə Escape basın.",
+      "hintText": "Ctrl və ya ⌘ + S yadda saxlayır.",
+      "place": "Sətir {line}, sütun {column}",
+      "tooLarge": "{size}-dən böyük fayllar kompüterdə redaktə edilir, sonra yeni versiya olaraq yenidən yüklənir.",
+      "notUtf8": "Bu fayl UTF-8 ilə yazılmayıb. Onu burada redaktə etmək zərər verər: endirin, sonra yeni versiyanı yükləyin.",
+      "notEditable": "Bu fayl burada redaktə edilə bilməz.",
+      "failed": "Fayl açıla bilmədi. Geri qayıdın və yenidən cəhd edin."
+    },
     "emptyTrashAction": "Zibil qutusunu boşalt",
     "emptyTrashConfirm": "Zibil qutusundakı hər şeyi birdəfəlik silmək istəyirsiniz? Bu geri qaytarıla bilməz.",
     "trashEmptied": "Zibil qutusu boşaldıldı",
@@ -7666,6 +7711,7 @@
       "mail_search": "E-poçt axtar",
       "mail_send": "E-poçt göndər",
       "read_file": "Fayllarda faylı oxu",
+      "write_file": "Fayllarda mətn faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
       "run_code": "Kodu işə sal",
@@ -7704,7 +7750,9 @@
       "workshop_run_online": "Emalatxanada internetə çıxışla işləyin",
       "workshop_batch": "Emalatxanada bir sıra işlədin",
       "research_mode": "Dərin araşdırma",
-      "share_progress": "Tərəqqini paylaş"
+      "share_progress": "Tərəqqini paylaş",
+      "about_bragnan": "Bragnanın nə edə biləcəyinə baxın",
+      "change_instance_setting": "Instansiyanın parametrini dəyişin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -7773,6 +7821,7 @@
       "mail_search": "Poçt qutunuzda e-poçtları göndərən, sözlər və ya tarixə görə tapır.",
       "mail_send": "Hesabınızdan e-poçt göndərir, siz təsdiq etdikdən sonra.",
       "read_file": "Fayllarınızdan birinin mətnini oxuyur.",
+      "write_file": "Fayllarınızda mətn faylı yazır və ya birini dəyişir.",
       "recall": "Xatırladıqlarını və sənədlərinizi axtarır.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında bir fakt, üstünlük və ya qərarı saxlayır.",
       "run_code": "Hesablama və ya çevirmə üçün qısa proqram işlədir, təcrid olunmuş və oflayn.",
@@ -7785,6 +7834,7 @@
       "rename_topic": "Söhbət etdiyiniz mövzuya başqa bir başlıq verir.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
       "view_help": "Cavabda diaqram, xəritə, forma və daha çox şeyin necə çəkiləcəyini öyrənir.",
+      "request_feature": "Sorğunuz ehtiyac duyduğunda söndürülmüş və ya qurulmamış bir xüsusiyyəti tələb edir, həmişə sizin razılığınızla.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə sınayır, heç kimi xəbərdar etmədən.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır, yenidən təsdiq edilməsi üçün.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır və irəlilədikcə onları işarələyir.",
@@ -7810,7 +7860,9 @@
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir.",
       "workshop_batch": "Sizin emalatxananızda eyni əmri bir çox dəyər üçün bir dəfəyə, oflayn işlədir və nəticələri cədvəldə toplayır.",
       "research_mode": "Sorğu üçün dərin araşdırmanı səbəbi ilə birlikdə açır və ya bağlayır.",
-      "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir."
+      "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir.",
+      "about_bragnan": "Bragnanın burada nə təklif etdiyini bilir və sizə ona yol göstərir.",
+      "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -7879,6 +7931,7 @@
       "mail_search": "Gələn qutusunda və ya poçt qutusunun başqa bir qovluğunda göndərən, söz və ya tarixlərə görə, ən yenisi ilk olmaqla axtarış aparır. Hər e-poçtun tarixini, göndərənini və mövzusunu göstərir; heç nə oxunmuş kimi qeyd olunmur.",
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
       "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini oxuyur, uzun olduqda bir neçə hissədə: mətn faylları, PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Şəkillər və ya skan edilmiş səhifələrin şəkilləri deyil.",
+      "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında davamlı bir fakt, üstünlük, qərar və ya iş üsulunu saxlayır. Yeni dəyər köhnəsini əvəz edir, məsələn, yeni şəhər. Parollar, kart nömrələri və digər sirlər heç vaxt burada saxlanmır və Yaddaşda hər şeyi düzəldə və ya silə bilərsiniz.",
       "run_code": "Məlumatları hesablamaq, çevirmək və ya təhlil etmək üçün qısa bir proqram (Python, Node.js və ya Bash) işlədir. Təcrid olunub: internet yoxdur, ona verilənlər istisna olmaqla fayllarınıza giriş yoxdur və sonra heç nə saxlanmır.",
@@ -7891,6 +7944,7 @@
       "rename_topic": "Söhbətinizin mövzusunun başlığını, onun kartındakı və tarixçədəki başlığı, siz istədikdə dəyişdirir. Başqa heç nəyi dəyişmir və mövzunu Yaddaşda özünüz də yenidən adlandıra bilərsiniz.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
+      "request_feature": "Sorğunuz burada söndürülmüş və ya qurulmamış bir şeyə ehtiyac duyduğunda (kod işlətmə, proqramlar üçün internet girişi, brauzer, Rust tətbiqləri, emalatxana, veb axtarış, səs, söhbət tətbiqi, elm dəsti), təslim olmaq əvəzinə onu tələb edir. Siz hər dəfə təsdiqləyirsiniz. Əgər administratorsunuzsa, təsdiqləmək kod qum qutusunun bir xüsusiyyətini bu Bragnandakı hər kəs üçün aktiv edir; digərləri üçün sizə onların ekranının linkini verir. Əgər deyilsinizsə, administratorlarınız səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə heç nəyi aktiv edə bilməz.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Heç kimə xəbər verilmir və heç nə saxlanmır.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",
@@ -7916,7 +7970,9 @@
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər.",
       "workshop_batch": "Hər bir dəyər dəsti üçün bir əmri bir dəfə işlədir (parametrlərin süpürülməsi, çoxsaylı fayllar üzərində eyni analiz, simulyasiyanın variantları), serverin prosessorlarında bir neçə dəfə eyni anda, sonra nəticələri cədvəldə göstərir. Emalatxananın özü kimi, internetə və sizin fayllarınıza girişi yoxdur, yalnız kopyalananlar, server və ya anbarınız istisna olmaqla. Bir sıra ən çox beş dəqiqə davam edir. Sizdən əvvəlcədən soruşmur, çünki etdiyi heç bir şey emalatxanadan çıxa bilməz.",
       "research_mode": "İşdəki sorğuya, göründüyündən daha böyük olduqda, dərin araşdırmanın limitlərini verir və səbəbini deyir: səbəb sorğunun təfərrüatlarındadır. Yalnız sizin başlatdığınız sorğu üçün, əgər rolunuz dərin araşdırmanı əhatə edirsə və instansiya Bragnanın onu başlatmasına icazə verirsə. Onu söndürdükdən sonra Bragnan onu bir daha aça bilməz. Başqa heç bir şeyə təsir etmir.",
-      "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir."
+      "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir.",
+      "about_bragnan": "Bragnanın nə etdiyinin siyahısını oxuyur: nə hazırdır, nə söndürülmüş və ya qurulmamışdır, nəyi hələ bağlamamısınız və rolunuz nəyə icazə vermir. Heç nəyi dəyişmir və hesablarınızın heç bir məzmununu görmür.",
+      "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır."
     }
   },
   "notFound": {

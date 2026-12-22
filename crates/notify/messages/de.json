@@ -45,6 +45,7 @@
   "feature_note_admin": "{feature}: Wenn du freigibst, wird es für alle auf diesem Bragnan aktiviert. Du kannst es jederzeit in Administration, Instanz deaktivieren.",
   "feature_note_member": "{feature}: Nur ein Administrator kann es aktivieren. Wenn du freigibst, erhalten die Administratoren deine Anfrage mit dem obigen Grund, und du wirst über ihre Antwort informiert.",
   "assistant_reason": "Grund deines Assistenten: „{reason}“",
+  "instance_setting": "Ihr Assistent würde dies für alle auf diesem Bragnan sofort ändern:",
   "skill_learned_title": "Ich habe einen Skill gelernt: {skill}",
   "skill_improved_title": "Ich habe einen Skill verbessert: {skill}",
   "skill_review_title": "Ein Skill zur Wiederholung: {skill}",

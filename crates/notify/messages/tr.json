@@ -45,6 +45,7 @@
   "feature_note_admin": "{feature}: onaylarsanız, bu Bragnan'daki herkes için açılır. İstediğiniz zaman Yönetim, Örnek'ten kapatabilirsiniz.",
   "feature_note_member": "{feature}: yalnızca bir yönetici açabilir. Onaylarsanız, isteğinizi yukarıdaki gerekçeyle alırlar ve size yanıtları bildirilir.",
   "assistant_reason": "Asistanınızın gerekçesi: “{reason}”",
+  "instance_setting": "Asistanınız bunu bu Bragnan'daki herkes için bir kerede değiştirecektir:",
   "skill_learned_title": "Bir beceri öğrendim: {skill}",
   "skill_improved_title": "Bir beceriyi geliştirdim: {skill}",
   "skill_review_title": "Gözden geçirilecek bir beceri: {skill}",

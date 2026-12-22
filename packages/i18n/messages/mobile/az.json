@@ -239,7 +239,19 @@
     "empty": "Burada fayl yoxdur.",
     "root": "Fayllar",
     "open": "{name} faylını aç",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Redaktə et",
+    "editNamed": "{name} redaktə et",
+    "textOf": "{name} mətni",
+    "saved": "{version} versiyası kimi saxlanıldı.",
+    "notUtf8": "Bu fayl UTF-8 formatında yazılmayıb: onu burada redaktə etmək zərər verər.",
+    "leaveTitle": "Saxlamadan çıxmaq istəyirsiniz?",
+    "leaveBody": "Son saxlamadan sonra yazdıqlarınız itiriləcək.",
+    "leave": "Çıx",
+    "changedTitle": "Bu fayl dəyişib",
+    "changedBody": "Siz onu açdıqdan sonra yeni versiya saxlanılıb. Sizin versiyanız hələ saxlanılmayıb: ya yenisini götürün, ya da öz versiyanızı ən yeni kimi saxlayın. Hər ikisi faylın versiyalarında qalacaq.",
+    "takeTheirs": "Yenisini götür",
+    "saveMine": "Öz versiyamı saxla"
   },
   "memory": {
     "title": "Yaddaş",
