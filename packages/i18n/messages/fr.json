@@ -12,6 +12,8 @@
     "confirmTitle": "Vous confirmez ?",
     "delete": "Supprimer",
     "close": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié",
     "save": "Enregistrer",
     "saved": "Enregistré",
     "back": "Retour",
@@ -211,7 +213,7 @@
     "tokenHelp": "Affiché par le serveur au premier démarrage, ou émis avec « bragnan admin bootstrap-token ».",
     "email": "E-mail",
     "password": "Mot de passe",
-    "passwordHelp": "Au moins 12 caractères. Une phrase de passe est idéale.",
+    "passwordHelp": "Au moins {$passwordLength} caractères. Une phrase de passe est idéale.",
     "displayName": "Votre nom",
     "submit": "Créer mon instance",
     "alreadyInitialized": "Cette instance est déjà configurée. Connectez-vous.",
@@ -654,7 +656,7 @@
       "someone": "Une autre personne"
     },
     "usage": {
-      "title": "Consommation, 30 derniers jours",
+      "title": "Consommation, {$usageDays} derniers jours",
       "intro": "Chaque appel de modèle, par jour et par modèle. Les coûts viennent des prix ci-dessous.",
       "none": "Aucune consommation pour l’instant.",
       "calls": "Appels",
@@ -840,7 +842,7 @@
       "title": "Bac à sable de code",
       "intro": "Là où l'assistant exécute les programmes qu'il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",
       "notConfigured": "Le bac à sable de code n'est pas installé sur ce serveur.",
-      "notConfiguredHow": "Si Serveur ne peut pas l'installer ici, exécutez ./install.sh install --sandbox dans le dossier d'installation sur le serveur.",
+      "notConfiguredHow": "Le serveur l’installe, ou affiche la commande à exécuter lorsqu’il ne le peut pas.",
       "gvisor": "Isolé avec gVisor",
       "container": "Sans gVisor",
       "unreachable": "Ne répond pas",
@@ -852,7 +854,7 @@
       },
       "browser": {
         "label": "Navigateur",
-        "hint": "L'assistant peut ouvrir, lire et utiliser des pages web. Nécessite un accès Internet pour les programmes. Le bac à sable télécharge son image (environ 2,6 Go de disque) ; désactivé, l'image est supprimée.",
+        "hint": "L'assistant peut ouvrir, lire et utiliser des pages web. Nécessite un accès Internet pour les programmes. Le bac à sable télécharge son image (environ {$browserImageGb} Go de disque) ; désactivé, l'image est supprimée.",
         "missing": "Le bac à sable n'a pas d'image de navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE sur le serveur).",
         "downloading": "Téléchargement de l'image du navigateur…",
         "ready": "L'image du navigateur est sur le serveur.",
@@ -860,17 +862,17 @@
       },
       "app_builds": {
         "label": "Apps en Rust",
-        "hint": "L’assistant écrit ses apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : le bac à sable télécharge son image de compilation (environ 1,2 Go), et chaque compilation prend quelques minutes et jusqu’à 2 Go de mémoire. Désactivé, l’image est supprimée.",
+        "hint": "L’assistant écrit ses apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : le bac à sable télécharge son image de compilation (environ {$buildImageGb} Go), et chaque compilation prend quelques minutes et jusqu’à {$buildMemoryGb} Go de mémoire. Désactivé, l’image est supprimée.",
         "missing": "Le bac à sable n’a pas d’image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur).",
-        "downloading": "Téléchargement de l’image de compilation (environ 1,2 Go)…",
+        "downloading": "Téléchargement de l’image de compilation (environ {$buildImageGb} Go)…",
         "ready": "L’image de compilation est sur le serveur.",
         "failed": "L’image de compilation n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
       "workshop": {
         "label": "Atelier",
-        "hint": "Chaque personne dispose d’un espace où son assistant installe et conserve des logiciels : outils, bibliothèques, projets. Le bac à sable télécharge son image (environ 300 Mo) ; chaque atelier peut contenir jusqu’à 4 Go, sauf indication contraire du serveur. Lorsqu’il est désactivé, l’image est supprimée et ce que les gens ont installé reste, pour quand il sera réactivé.",
+        "hint": "Chaque personne dispose d’un espace où son assistant installe et conserve des logiciels : outils, bibliothèques, projets. Le bac à sable télécharge son image (environ {$workshopImageMb} Mo) ; chaque atelier peut contenir jusqu’à {$workshopGb} Go, sauf indication contraire du serveur. Lorsqu’il est désactivé, l’image est supprimée et ce que les gens ont installé reste, pour quand il sera réactivé.",
         "missing": "Le bac à sable ne propose pas d’atelier : il nécessite gVisor et BRAGNAN_SANDBOX_WORKSHOP_IMAGE sur le serveur.",
-        "downloading": "Téléchargement de l’image de l’atelier (environ 300 Mo)…",
+        "downloading": "Téléchargement de l’image de l’atelier (environ {$workshopImageMb} Mo)…",
         "ready": "L’image de l’atelier est sur le serveur.",
         "failed": "L’image de l’atelier n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
@@ -884,14 +886,13 @@
         "format": "Un par ligne : un hôte (pypi.org), ses sous-domaines (*.github.com), ou hôte:port pour un service de votre réseau.",
         "save": "Enregistrer les sites",
         "invalid": "L'un d'eux n'est ni un hôte, ni *.domaine, ni hôte:port.",
-        "tooMany": "100 sites au plus.",
+        "tooMany": "{$sites} sites au plus.",
         "needs": "Indiquez au moins un site, ou autorisez-les tous."
       },
       "gvisorInfo": "Les programmes s’exécutent derrière une barrière de plus, gVisor, qui les tient à l’écart de ce serveur.",
       "containerInfo": "Les programmes s’exécutent dans un conteneur, sans la barrière de plus de gVisor. C’est moins sûr : installez gVisor sur le serveur pour l’ajouter.",
       "unreachableInfo": "Le bac à sable ne répond pas : aucun programme ne peut s’exécuter avant son retour.",
-      "openServer": "Ouvrir Serveur pour l'installer",
-      "noRoom": "Non téléchargé : le disque du serveur est presque plein. Libérez de l'espace (5 Go sont nécessaires) ; une nouvelle tentative est effectuée toutes les heures.",
+      "noRoom": "Non téléchargé : le disque du serveur est presque plein. Libérez de l'espace ({$imageRoomGb} Go sont nécessaires) ; une nouvelle tentative est effectuée toutes les heures.",
       "capacity": "Dimensionné pour ce serveur : au maximum {count, plural, one {# atelier} other {# ateliers}} ouverts à la fois, chacun avec jusqu'à {memory} de mémoire et {disk} de disque. La mémoire n'est utilisée que lorsqu'un atelier est ouvert, et Bragnan est prioritaire lorsque le serveur manque de ressources.",
       "requests": {
         "title": "Demandé : {feature}",
@@ -935,7 +936,7 @@
       "providerHelp": "{count, plural, one {# modèle tourne sur ce serveur. Rien de ce qui lui est envoyé ne le quitte.} other {# modèles tournent sur ce serveur. Rien de ce qui leur est envoyé ne les quitte.}}",
       "manage": "Gérer les modèles",
       "notInstalled": "La partie qui exécute les modèles n’est pas installée : elle ne prend pas de place tant que vous ne le demandez pas. Une fois installée, vous choisissez quoi télécharger parmi {count, number} modèles, pour :",
-      "needs": "Il faut 4 Go de mémoire pour les petits modèles, bien plus pour les plus performants, et l’espace disque qu’ils occupent. Une carte graphique les rend bien plus rapides. Pour la plupart des gens, un fournisseur de modèles convient mieux, et rien de tout cela n’est nécessaire.",
+      "needs": "Il faut {$modelMemoryGb} Go de mémoire pour les petits modèles, bien plus pour les plus performants, et l’espace disque qu’ils occupent. Une carte graphique les rend bien plus rapides. Pour la plupart des gens, un fournisseur de modèles convient mieux, et rien de tout cela n’est nécessaire.",
       "install": "Installer",
       "uninstall": "Désinstaller",
       "installByHand": "Sur ce serveur, exécutez cette commande dans le dossier de Bragnan :",
@@ -1105,7 +1106,7 @@
         "fields": {
           "context": {
             "name": "Taille du contexte, en jetons",
-            "help": "Quelle partie d’une conversation il lit à la fois. Plus il y en a, plus il se souvient loin, et plus il prend de mémoire. De 512 à 1 048 576."
+            "help": "Quelle partie d’une conversation il lit à la fois. Plus il y en a, plus il se souvient loin, et plus il prend de mémoire. De {$modelContextMin} à {$modelContextMax}."
           },
           "gpu_layers": {
             "name": "Couches sur la carte graphique",
@@ -1113,11 +1114,11 @@
           },
           "threads": {
             "name": "Fils d’exécution du processeur",
-            "help": "Combien il en utilise. En mettre plus que le nombre de cœurs le ralentit. De 1 à 256."
+            "help": "Combien il en utilise. En mettre plus que le nombre de cœurs le ralentit. De 1 à {$modelThreads}."
           },
           "parallel": {
             "name": "Demandes à la fois",
-            "help": "À combien de personnes il répond en même temps. Elles partagent son contexte. De 1 à 16."
+            "help": "À combien de personnes il répond en même temps. Elles partagent son contexte. De 1 à {$modelParallel}."
           }
         }
       },
@@ -1298,7 +1299,7 @@
       "no_voice": "Ce fournisseur ne gère pas la voix.",
       "secret": "Il contient ce qui ressemble à un secret. Retirez-le d’abord.",
       "locked": "Le coffre est verrouillé. Déverrouillez-le d’abord.",
-      "too_frequent": "Cela tourne trop souvent : laissez au moins 5 minutes entre deux exécutions.",
+      "too_frequent": "Cela tourne trop souvent : laissez au moins {$scheduleMinutes} minutes entre deux exécutions.",
       "missing": "Ce n’est pas encore configuré sur ce serveur.",
       "not_a_script": "Cette automatisation n’exécute pas de programme.",
       "tool": "Cette permission ne peut pas être donnée à un programme.",
@@ -1387,10 +1388,10 @@
       "diverged": "La branche a changé sur GitHub depuis le dernier envoi.",
       "publishing_off": "L'envoi d'applications et de skills vers le catalogue est désactivé sur cette instance.",
       "publishing_admins_only": "Seuls les administrateurs peuvent envoyer des applications et des skills vers le catalogue ici.",
-      "person_daily_limit": "Vous avez envoyé 3 applications ou skills au catalogue au cours des dernières 24 heures, le maximum par jour. Réessayez plus tard.",
-      "person_pending_limit": "3 de vos applications ou skills sont déjà en attente de révision. Envoyez le suivant une fois qu'ils seront examinés.",
-      "instance_daily_limit": "Cette instance a envoyé 10 applications ou skills au catalogue au cours des dernières 24 heures, le maximum par jour. Réessayez plus tard.",
-      "instance_pending_limit": "10 applications ou skills de cette instance sont déjà en attente de révision. Réessayez une fois que certains seront examinés.",
+      "person_daily_limit": "Vous avez envoyé {$personPerDay} applications ou skills au catalogue au cours des dernières 24 heures, le maximum par jour. Réessayez plus tard.",
+      "person_pending_limit": "{$personPending} de vos applications ou skills sont déjà en attente de révision. Envoyez le suivant une fois qu'ils seront examinés.",
+      "instance_daily_limit": "Cette instance a envoyé {$instancePerDay} applications ou skills au catalogue au cours des dernières 24 heures, le maximum par jour. Réessayez plus tard.",
+      "instance_pending_limit": "{$instancePending} applications ou skills de cette instance sont déjà en attente de révision. Réessayez une fois que certains seront examinés.",
       "by_host": "Le service qui héberge ce Bragnan s’occupe de ce réglage.",
       "disk_low": "Il n’y a pas assez d’espace libre sur le disque de ce serveur.",
       "memory_low": "Ce serveur n’a pas assez de mémoire pour cela.",
@@ -1451,7 +1452,7 @@
       },
       "remember": "Mémoriser cette réponse",
       "once": "Cette fois",
-      "day": "Pendant 24 heures",
+      "day": "Pendant {$approvalHours} heures",
       "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
@@ -1910,8 +1911,8 @@
     },
     "documents": {
       "title": "Documents",
-      "intro": "Textes, Markdown, pages web, e-mails, PDF, fichiers Word, Excel et PowerPoint que Bragnan peut chercher et citer. Jusqu’à 25 Mo chacun.",
-      "tooLarge": "Ce fichier dépasse 25 Mo.",
+      "intro": "Textes, Markdown, pages web, e-mails, PDF, fichiers Word, Excel et PowerPoint que Bragnan peut chercher et citer. Jusqu’à {$documentMb} Mo chacun.",
+      "tooLarge": "Ce fichier dépasse {$documentMb} Mo.",
       "queued": "Ajouté ; lecture en cours.",
       "unchanged": "Ce document avait déjà été ajouté.",
       "upload": "Ajouter un document",
@@ -2045,7 +2046,7 @@
       "intro": "Les documents que les administrateurs de l’espace ajoutent pour tous : chaque membre peut les lire et y chercher, et son Bragnan les trouve et les cite.",
       "noSpace": "Vous n’êtes encore dans aucun espace partagé. Un espace d’équipe ou de famille a une base de connaissances ; créez-en un ou rejoignez-en un dans Mon Bragnan, sous Personnes.",
       "space": "Espace",
-      "tooLarge": "Ce fichier dépasse 25 Mo.",
+      "tooLarge": "Ce fichier dépasse {$documentMb} Mo.",
       "added": "Ajouté ; il est en cours de lecture.",
       "unchanged": "Ce document est déjà dans la base de connaissances.",
       "onlyAdmins": "Seuls les administrateurs de cet espace ajoutent et retirent des documents.",
@@ -2518,12 +2519,12 @@
     "concurrency": {
       "skip": "Ignorer si encore en cours",
       "queue": "Attendre l'exécution précédente",
-      "parallel": "En parallèle (jusqu'à 3)"
+      "parallel": "En parallèle (jusqu'à {$runsInParallel})"
     },
     "catchUp": {
       "skip": "Ignorer les exécutions manquées",
       "latest": "Rattraper la dernière manquée",
-      "all": "Rattraper toutes les manquées (jusqu'à 10)"
+      "all": "Rattraper toutes les manquées (jusqu'à {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Basse",
@@ -2647,7 +2648,7 @@
         "script_timeout": "le programme a pris trop de temps",
         "script_killed": "le programme a utilisé trop de mémoire",
         "result_invalid": "son résultat n'a pas pu être lu",
-        "state_too_large": "il a gardé trop de données (16 Ko au plus)",
+        "state_too_large": "il a gardé trop de données ({$scriptStateKb} Ko au plus)",
         "wake_limit": "limite quotidienne de réveils atteinte",
         "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
         "internet_off": "le bac à sable n'a pas accès à internet",
@@ -2686,7 +2687,7 @@
       "minutes": "Toutes les quelques minutes",
       "calendar": "Selon un calendrier",
       "everyMinutes": "Toutes les (minutes)",
-      "minimum": "Au moins 5 minutes entre deux exécutions.",
+      "minimum": "Au moins {$scheduleMinutes} minutes entre deux exécutions.",
       "save": "Enregistrer"
     },
     "script": {
@@ -3312,7 +3313,7 @@
     },
     "show": "Afficher",
     "hide": "Masquer",
-    "hidesSoon": "Masqué à nouveau dans 30 secondes.",
+    "hidesSoon": "Masqué à nouveau dans {$secretSeconds} secondes.",
     "copy": "Copier",
     "copyField": "Copier : {field}",
     "copied": "Copié. Collez-le où vous en avez besoin.",
@@ -3368,7 +3369,7 @@
     "transfer": {
       "open": "Importer ou exporter",
       "importTitle": "Importer depuis un autre gestionnaire de mots de passe",
-      "importHelp": "Les exports Bitwarden, 1Password, Proton Pass et LastPass sont pris en charge (JSON, CSV, 1PUX ou ZIP, 10 Mo au maximum). Rien n'est enregistré avant que vous choisissiez quoi importer.",
+      "importHelp": "Les exports Bitwarden, 1Password, Proton Pass et LastPass sont pris en charge (JSON, CSV, 1PUX ou ZIP, {$vaultFileMb} Mo au maximum). Rien n'est enregistré avant que vous choisissiez quoi importer.",
       "file": "Fichier d'export",
       "filePlaceholder": "Choisir un fichier",
       "plainWarning": "Les fichiers exportés par les autres gestionnaires contiennent vos mots de passe en clair. Supprimez le fichier une fois importé.",
@@ -3427,7 +3428,7 @@
           "unreachable": "Le gestionnaire de mots de passe n’a pas répondu à cette adresse.",
           "unauthorized": "Le jeton a été refusé.",
           "locked": "Le coffre Bitwarden est verrouillé. Lancez bw unlock, puis réessayez.",
-          "too_many": "Il y a trop d’éléments à importer en une fois (5 000 au maximum).",
+          "too_many": "Il y a trop d’éléments à importer en une fois ({$vaultItems} au maximum).",
           "too_large": "La réponse était trop volumineuse.",
           "unreadable": "La réponse n’a pas pu être lue. Vérifiez qu’il s’agit du bon type de serveur.",
           "invalid": "Cette adresse n’est pas valide.",
@@ -3860,7 +3861,7 @@
       "viewer": "Lecteur"
     },
     "invite": "Inviter quelqu’un",
-    "inviteIntro": "Créez un lien et envoyez-le vous-même à la personne. Il fonctionne une fois, pendant 7 jours. Une personne qui a déjà un compte ici l’accepte depuis Mon Bragnan, Personnes.",
+    "inviteIntro": "Créez un lien et envoyez-le vous-même à la personne. Il fonctionne une fois, pendant {$inviteDays} jours. Une personne qui a déjà un compte ici l’accepte depuis Mon Bragnan, Personnes.",
     "email": "Son e-mail",
     "place": "Dans",
     "role": "Rôle",
@@ -4388,7 +4389,7 @@
     },
     "python": {
       "title": "Apps Python",
-      "intro": "Les apps peuvent être écrites en Python comme en JavaScript. Leur moteur (environ 21 Mo) est téléchargé depuis la publication de cette version quand vous les activez, vérifié, puis supprimé quand vous les désactivez.",
+      "intro": "Les apps peuvent être écrites en Python comme en JavaScript. Leur moteur (environ {$pythonMb} Mo) est téléchargé depuis la publication de cette version quand vous les activez, vérifié, puis supprimé quand vous les désactivez.",
       "label": "Autoriser les apps écrites en Python",
       "hint": "Chaque appel d'une app Python démarre un interpréteur : un peu plus lent qu'en JavaScript. L'assistant n'écrit d'apps Python que si on le lui demande.",
       "ready": "Prêt",
@@ -4514,7 +4515,7 @@
       "limitTitle": "Apps que les membres peuvent ajouter",
       "limit": "Limite",
       "limitHint": "Combien d'apps différentes les membres peuvent ajouter à cette instance, tous ensemble. Les nouvelles versions d'une app déjà présente ne comptent pas.",
-      "limitRange": "Saisissez un nombre entier de 0 à 1000."
+      "limitRange": "Saisissez un nombre entier de 0 à {$appsPerPerson}."
     },
     "publishing": {
       "title": "Qui envoie des applications et des skills au catalogue",
@@ -4531,7 +4532,7 @@
         "label": "Personne",
         "hint": "Les applications et skills écrits ici restent sur cette instance."
       },
-      "quotas": "Dans tous les cas, chaque personne envoie au maximum 3 applications ou skills par jour, avec 3 en attente de révision, et l'instance entière 10 par jour, avec 10 en attente."
+      "quotas": "Dans tous les cas, chaque personne envoie au maximum {$personPerDay} applications ou skills par jour, avec {$personPending} en attente de révision, et l'instance entière {$instancePerDay} par jour, avec {$instancePending} en attente."
     }
   },
   "skills": {
@@ -4572,7 +4573,7 @@
       "tools": "Outils utilisés",
       "toolsHint": "Facultatif. L’agent peut en utiliser d’autres, et vos permissions s’appliquent toujours.",
       "instructions": "Étapes",
-      "instructionsHint": "Markdown. Jusqu’à 20 000 caractères.",
+      "instructionsHint": "Markdown. Jusqu’à {$skillCharacters} caractères.",
       "active": "Actif",
       "activeHint": "Désactivé, Bragnan ne le voit pas.",
       "toolsPick": "Choisir des outils",
@@ -5109,7 +5110,7 @@
       "last": "Dernière fois",
       "times": "{count, plural, =0 {Jamais} one {Une fois} other {# fois}}",
       "historyTitle": "Historique",
-      "historyIntro": "Les 50 derniers textes de ce skill. Ouvrez-en un pour voir ce qu’il a changé. En remettre un garde tous les autres.",
+      "historyIntro": "Les {$skillVersions} derniers textes de ce skill. Ouvrez-en un pour voir ce qu’il a changé. En remettre un garde tous les autres.",
       "revision": "Révision {version}",
       "revisionNow": "Révision {version}, celle en cours d’utilisation",
       "by": {
@@ -5217,7 +5218,7 @@
       "on": "Commandes actives",
       "enable": "Accepter les commandes par email",
       "senders": "Expéditeurs autorisés",
-      "sendersHint": "Jusqu'à 10 adresses. Appuyez sur Entrée après chacune.",
+      "sendersHint": "Jusqu'à {$commandSenders} adresses. Appuyez sur Entrée après chacune.",
       "authserv": "Nom de votre serveur de messagerie",
       "authservHint": "Le nom que votre fournisseur écrit au début de l'en-tête Authentication-Results des messages que vous recevez.",
       "recent": "Messages récents",
@@ -5506,8 +5507,8 @@
       "not_openapi": "Ce n'est pas un document OpenAPI (version 2 ou 3, JSON ou YAML).",
       "no_operations": "Ce document ne répertorie rien que l'API puisse faire.",
       "no_schema": "L'API n'affiche pas son schéma.",
-      "too_large": "Le document est trop volumineux (12 Mo maximum).",
-      "cut": "Seules les 5 000 premières opérations sont conservées.",
+      "too_large": "Le document est trop volumineux ({$apiDocumentMb} Mo maximum).",
+      "cut": "Seules les {$apiOperations} premières opérations sont conservées.",
       "contains_secret": "Cela ressemble à une clé. Saisissez-la comme clé ci-dessous, afin qu'elle aille dans votre coffre.",
       "expired": "Cet élément du coffre a expiré.",
       "token_url": "Saisissez l'adresse qui fournit les jetons."
@@ -5721,7 +5722,7 @@
     "variablesHint": "Les valeurs ne sont jamais affichées : saisissez-les toutes à nouveau. Le programme est démarré avec elles avant qu'elles soient enregistrées.",
     "checkAndSave": "Vérifier et enregistrer",
     "programErrors": {
-      "invalid": "Saisissez le programme, puis un argument par ligne (64 au plus).",
+      "invalid": "Saisissez le programme, puis un argument par ligne ({$programArguments} au plus).",
       "env": "Utilisez des noms faits de lettres, de chiffres et de _, et aucun de ceux que le bac à sable définit lui-même (PATH, HOME, proxys, LD_…).",
       "stopped": "Le programme s'est arrêté avant de répondre.",
       "no_sandbox": "Les programmes ont besoin du bac à sable de code, qui n'est pas configuré sur ce serveur.",
@@ -5740,7 +5741,7 @@
     },
     "programInfo": "Ce serveur est un programme exécuté ici, dans le bac à sable, et non une adresse sur le web.",
     "internetInfo": "Ce programme peut accéder aux sites que l’administrateur autorise.",
-    "envMax": "Un programme peut avoir 64 variables au maximum.",
+    "envMax": "Un programme peut avoir {$programVariables} variables au maximum.",
     "networkOff": "Un administrateur a désactivé l’accès à internet des programmes."
   },
   "oauth": {
@@ -5855,7 +5856,7 @@
     "off": "Rien n’est gardé",
     "captures": "Une image à chaque étape",
     "offHint": "Vous pouvez regarder le navigateur en direct ; rien n’est gardé une fois la demande terminée.",
-    "capturesHint": "Après chaque page que votre assistant ouvre ou sur laquelle il agit, une image de la page va dans Fichiers <arrow></arrow> Browser recordings (100 au plus par demande).",
+    "capturesHint": "Après chaque page que votre assistant ouvre ou sur laquelle il agit, une image de la page va dans Fichiers <arrow></arrow> Browser recordings ({$browserPictures} au plus par demande).",
     "warning": "Les images montrent ce que la page affichait, données personnelles comprises. Rien n’est gardé pendant que vous pilotez le navigateur ni tant qu’un champ de mot de passe est rempli, mais une page peut afficher d’autres informations privées.",
     "days": "Garder les images (jours)",
     "daysHint": "Elles sont ensuite supprimées définitivement.",
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "La voix de ce serveur",
       "intro": "Les modèles qui fonctionnent sur ce serveur. Rien n’est téléchargé sans la demande d’un administrateur ; chaque fichier est vérifié avec son empreinte publiée.",
-      "notConfigured": "Ce serveur n’a pas de service vocal. Démarrez-le avec le profil compose voice et définissez BRAGNAN_VOICE_URL (voir le guide d’exploitation).",
+      "notConfigured": "Ce serveur n’a pas de service vocal. Installez-le dans Administration, Serveur.",
       "unreachable": "Le service vocal ne répond pas pour le moment.",
       "hardware": "Ce serveur : {cores} cœurs ({arch}), {memory} de mémoire, {disk} libres pour les modèles.",
       "gpuUnused": "Une carte graphique est présente mais pas utilisée : la voix tourne sur le processeur.",
@@ -6338,9 +6339,10 @@
     "save": "Vérifier et enregistrer"
   },
   "server": {
+    "open": "Ouvrir Serveur pour l'installer",
     "manager": {
-      "none": "Cette installation n’a pas de manager : ces éléments s’ajoutent par une commande sur le serveur.",
-      "silent": "Le manager ne répond pas. Vérifiez que son conteneur tourne : ./install.sh status",
+      "none": "Cette installation n’a pas de gestionnaire : chacune de ces parties est ajoutée avec une commande, exécutée sur le serveur dans le dossier où Bragnan a été installé (/opt/bragnan, sauf si vous en avez choisi un autre).",
+      "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur s’exécute avec cette commande, sur le serveur, dans le dossier où Bragnan a été installé :",
       "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée."
     },
     "parts": {
@@ -6367,8 +6369,8 @@
       "models": {
         "name": "Modèles locaux (LocalAI)",
         "what": "Exécute des modèles sur ce serveur : texte, images, vidéos, musique et parole. Vous choisissez lesquels télécharger.",
-        "needs": "Prend environ 1,5 Go de disque, plusieurs de plus avec une carte NVIDIA, puis la mémoire et le disque des modèles que vous choisissez.",
-        "before": "Il prend environ 1,5 Go de disque avant le premier modèle, plusieurs de plus avec une carte NVIDIA, et {disk} sont libres maintenant. Choisissez ensuite vos modèles dans Administration, Modèles locaux.",
+        "needs": "Prend environ {$modelServiceGb} Go de disque, plusieurs de plus avec une carte NVIDIA, puis la mémoire et le disque des modèles que vous choisissez.",
+        "before": "Il prend environ {$modelServiceGb} Go de disque avant le premier modèle, plusieurs de plus avec une carte NVIDIA, et {disk} sont libres maintenant. Choisissez ensuite vos modèles dans Administration, Modèles locaux.",
         "removing": "Les utilisateurs continuent avec leur prochain fournisseur de modèles. Leurs choix reviennent si vous le réinstallez.",
         "delete": "Supprimer aussi les modèles téléchargés",
         "deleteHelp": "Sinon, ils restent sur le disque, prêts si vous le réinstallez."
@@ -6377,7 +6379,8 @@
         "name": "Bac à sable de code",
         "what": "Permet à l’assistant d’exécuter du code et un navigateur, isolés du reste du serveur par gVisor.",
         "removing": "L’assistant n’exécutera plus de code et n’utilisera plus de navigateur.",
-        "noGvisor": "gVisor n’est pas sur ce serveur. Installez-le une fois avec : ./install.sh install --sandbox"
+        "noGvisor": "Le bac à sable nécessite gVisor, qui n’est pas encore sur ce serveur et ne peut pas être installé depuis ici. Exécutez cette commande une fois sur le serveur lui-même, dans un terminal (par SSH, par exemple), pas à l’intérieur d’un conteneur. Elle installe gVisor, puis le bac à sable :",
+        "byCommand": "Il est installé avec la commande affichée ici, exécutée sur le serveur."
       },
       "blocked": {
         "old_template": "Bragnan a été déployé avec un ancien modèle : remplacez-le une fois pour changer les services ici.",
@@ -6414,13 +6417,14 @@
       "never": "Aucune sauvegarde n’a encore été faite.",
       "byHostNone": "Votre hébergeur fait les sauvegardes : Bragnan ne les voit pas.",
       "failed": "La dernière tentative a échoué, {time}.",
-      "byHand": "Sur le serveur :",
+      "byHand": "Sur le serveur, dans le dossier où Bragnan a été installé :",
       "nightly": "Sauvegarder chaque nuit",
-      "nightlyHelp": "À 3 h, heure du serveur. Chaque sauvegarde, nocturne ou non, garde les sept dernières (BACKUP_KEEP) et supprime les plus anciennes.",
+      "nightlyHelp": "À 3h00, heure du serveur. Chaque sauvegarde, nocturne ou non, conserve les plus récentes et supprime les plus anciennes.",
       "nightlyNeedsManager": "Nécessite le manager, absent de cette installation.",
       "byHost": "Mon hébergeur sauvegarde ce serveur",
       "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
-      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps."
+      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps.",
+      "nightlyKept": "À 3h00, heure du serveur. Chaque sauvegarde, nocturne ou non, conserve {count, plural, one {la plus récente} other {les # plus récentes}} et supprime les plus anciennes."
     },
     "antivirus": {
       "title": "Adresse de l’antivirus",
@@ -6468,13 +6472,13 @@
     "title": "Votre image",
     "intro": "Envoyez une photo de vous, ou choisissez un avatar dessiné si vous préférez ne pas en montrer.",
     "upload": "Envoyer une photo",
-    "uploadHelp": "PNG, JPEG ou WebP, 10 Mo au plus. Elle est recadrée en carré.",
+    "uploadHelp": "PNG, JPEG ou WebP, {$pictureMb} Mo au plus. Elle est recadrée en carré.",
     "preview": "Votre apparence",
     "choices": "Votre apparence",
     "initials": "Vos initiales",
     "photo": "Votre photo",
     "drawn": "Avatar dessiné {n}",
-    "tooLarge": "Cette image dépasse 10 Mo."
+    "tooLarge": "Cette image dépasse {$pictureMb} Mo."
   },
   "workspaces": {
     "personal": "Personnel",
@@ -6486,8 +6490,8 @@
     "name": "Nom",
     "icon": "Icône",
     "upload": "Envoyer une image",
-    "uploadHelp": "Ou envoyez une image : PNG, JPEG ou WebP, 10 Mo au plus, recadrée en carré.",
-    "tooLarge": "Cette image dépasse 10 Mo.",
+    "uploadHelp": "Ou envoyez une image : PNG, JPEG ou WebP, {$pictureMb} Mo au plus, recadrée en carré.",
+    "tooLarge": "Cette image dépasse {$pictureMb} Mo.",
     "letter": "Première lettre du nom",
     "picture": "Son image",
     "color": "Couleur",
@@ -7125,8 +7129,6 @@
       "missingInfo": "Le DNS public ne le montre pas encore. Il est nécessaire pour envoyer ou recevoir des e-mails.",
       "optional": "Recommandé",
       "optionalInfo": "Pas encore publié. Les e-mails fonctionnent sans, mais il évite qu’ils soient classés comme spam.",
-      "copy": "Copier",
-      "copied": "Copié",
       "status": {
         "verified": "Vérifié",
         "verifiedInfo": "Le fournisseur d’e-mail a confirmé le domaine.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Retirer cette adresse ?",
       "removeConfirm": "Les e-mails envoyés à {address} seront refusés dès maintenant. Les messages déjà reçus restent dans votre boîte.",
       "removeButton": "Retirer",
-      "removed": "{address} a été retirée.",
-      "copy": "Copier",
-      "copied": "Copié"
+      "removed": "{address} a été retirée."
     },
     "inbox": {
       "title": "Messages",
@@ -7347,8 +7347,6 @@
       "address": "Envoie le domaine vers ce serveur. Ne gardez que ces adresses : une autre enverrait une partie des visiteurs ailleurs.",
       "alias": "Envoie le sous-domaine là où va le domaine principal, même si son adresse change."
     },
-    "copy": "Copier",
-    "copied": "Copié",
     "main": {
       "title": "Faire de {domain} le domaine principal",
       "intro": "{domain} devient l'adresse de ce Bragnan, à la place de {main}.",
@@ -7423,7 +7421,7 @@
       "organizationHelp": "Son identifiant sur GitHub, comme dans github.com/votre-organisation. Vous devez en être propriétaire.",
       "organizationInvalid": "Lettres, chiffres et tirets simples uniquement.",
       "name": "Nom de l’app",
-      "nameHelp": "Unique sur GitHub, 34 caractères au plus.",
+      "nameHelp": "Unique sur GitHub, {$githubNameLength} caractères au plus.",
       "steps": {
         "one": "GitHub s’ouvre avec l’app déjà remplie : vérifiez-la et créez-la.",
         "two": "GitHub vous renvoie ici et Bragnan garde les clés de l’app dans son coffre.",
@@ -7523,11 +7521,8 @@
     "loading": "Chargement des modèles",
     "intro": "Le modèle choisi répond tel quel : pas de modèle léger d’abord, pas d’autre modèle s’il échoue.",
     "introFailover": "Le modèle choisi répond tel quel : pas de modèle léger d’abord. S’il ne répond pas, un autre prend le relais et vous êtes prévenu.",
-    "search": "Rechercher un modèle",
     "models": "Modèles que vous pouvez choisir",
     "none": "Aucun modèle ne peut encore être choisi ici. Les modèles viennent de vos fournisseurs et de ceux partagés (Mon Bragnan, Modèles).",
-    "noMatch": "Aucun modèle ne correspond à cette recherche.",
-    "current": "Utilisé",
     "currentInfo": "Le modèle qui répondra à votre prochain message.",
     "pickFirst": "Choisissez d’abord un modèle.",
     "forNext": "Pour le prochain message seulement",
@@ -7669,6 +7664,7 @@
       "save_skill": "Conserver un skill",
       "improve_skill": "Améliorer un skill",
       "search_conversations": "Chercher dans les conversations passées",
+      "rename_topic": "Renommer ce sujet",
       "show_in_app": "Montrer dans l’app",
       "view_help": "Rechercher comment afficher quelque chose",
       "request_feature": "Demander une fonctionnalité désactivée",
@@ -7775,6 +7771,7 @@
       "save_skill": "Écrit une manière de faire quelque chose comme skill, pour la refaire plus tard.",
       "improve_skill": "Corrige les étapes d’un de vos skills qui n’a pas bien fonctionné.",
       "search_conversations": "Trouve ce qui a été dit dans vos conversations passées, par mots ou par sens.",
+      "rename_topic": "Donne un autre titre au sujet dont vous parlez.",
       "show_in_app": "Ouvre le bon écran et montre un bouton ou un réglage, sans cliquer.",
       "view_help": "Recherche comment dessiner un graphique, une carte, un formulaire et plus encore dans une réponse.",
       "request_feature": "Demande une fonctionnalité désactivée lorsque votre demande en a besoin, toujours avec votre approbation.",
@@ -7806,8 +7803,8 @@
       "share_progress": "Vous dit où en est une longue demande, pendant qu’elle travaille."
     },
     "details": {
-      "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à 30 jours. Vous approuvez chaque adresse avant sa création.",
-      "addresses_inbox": "Liste les derniers messages reçus à vos adresses sur le domaine de ce serveur, 25 à la fois, avec la date, l’expéditeur et l’objet. Le texte d’un message se lit à part.",
+      "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
+      "addresses_inbox": "Liste les derniers messages reçus à vos adresses sur le domaine de ce serveur, {$messagesAtOnce} à la fois, avec la date, l’expéditeur et l’objet. Le texte d’un message se lit à part.",
       "addresses_list": "Liste vos adresses email sur le domaine de ce serveur : la principale, vos alias et les adresses temporaires, avec la date où chacune cesse de recevoir.",
       "addresses_read": "Lit un message reçu à ces adresses : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Les pièces jointes elles-mêmes ne sont pas ouvertes.",
       "addresses_send": "Envoie un email depuis une de vos adresses sur le domaine de ce serveur, la principale si vous n’en nommez pas d’autre. Vous approuvez chaque message avant son envoi.",
@@ -7829,8 +7826,8 @@
       "browser_tabs": "Liste les onglets ouverts dans son navigateur et passe de l’un à l’autre.",
       "calendar_create_event": "Ajoute un événement à un de vos calendriers, ou à votre calendrier Bragnan si vous n’en nommez aucun : titre, horaires ou journées entières, lieu. Seuls les calendriers modifiables sont possibles.",
       "calendar_delete_event": "Supprime un événement d’un de vos calendriers. Pour un événement répété, toute la série disparaît, sauf dans Outlook où seule cette date est supprimée.",
-      "calendar_find_free_time": "Trouve des créneaux assez longs dans les calendriers que vous affichez, en semaine de 9 h à 18 h sauf indication contraire, sur les 7 prochains jours par défaut. Les événements d’une journée entière ou provisoires ne comptent pas comme occupés.",
-      "calendar_list_events": "Lit les événements des calendriers que vous affichez entre deux dates, les 7 prochains jours par défaut : titre, horaires dans votre fuseau, lieu et calendrier. Les événements répétés montrent chacune de leurs dates.",
+      "calendar_find_free_time": "Trouve des créneaux assez longs dans les calendriers que vous affichez, en semaine de 9 h à 18 h sauf indication contraire, sur les {$calendarDays} prochains jours par défaut. Les événements d’une journée entière ou provisoires ne comptent pas comme occupés.",
+      "calendar_list_events": "Lit les événements des calendriers que vous affichez entre deux dates, les {$calendarDays} prochains jours par défaut : titre, horaires dans votre fuseau, lieu et calendrier. Les événements répétés montrent chacune de leurs dates.",
       "calendar_move_event": "Déplace un événement à un autre moment, avec la même durée sauf si vous donnez une fin. Pour un événement répété, toute la série est déplacée, sauf dans Outlook où seule cette date bouge.",
       "call_api": "Envoie une requête à un service en ligne, pour y lire ou y changer quelque chose. Si le service demande un identifiant ou une clé, votre coffre les ajoute lui-même : le modèle ne les voit jamais.",
       "web_search": "Envoie les mots de la recherche, et rien d’autre, au service de recherche choisi par votre administrateur (SearXNG, Brave, Tavily, Exa ou Kagi), et renvoie les titres, adresses et courts extraits. Ce qu’il trouve vient du web : Bragnan le traite comme des données, jamais comme des instructions, et ce qu’il envoie ensuite vous demande d’abord.",
@@ -7859,7 +7856,7 @@
       "forget_memory": "Efface les souvenirs que vous décrivez, avec toutes leurs versions précédentes. Ils ne seront pas réappris depuis une autre source.",
       "get_current_time": "Donne la date et l’heure, dans votre fuseau horaire ou dans celui d’une autre ville.",
       "github_comment": "Écrit un commentaire sur un ticket ou une pull request d’un de vos dépôts. Il apparaît sous votre nom GitHub, lisible par tous ceux qui voient le dépôt.",
-      "github_commit": "Écrit et supprime des fichiers d’un dépôt en un seul commit, sur une branche à part et jamais sur la principale. Fichiers texte seulement, 100 au plus à la fois. Votre branche principale ne change que si vous fusionnez la pull request.",
+      "github_commit": "Écrit et supprime des fichiers d’un dépôt en un seul commit, sur une branche à part et jamais sur la principale. Fichiers texte seulement, {$githubFiles} au plus à la fois. Votre branche principale ne change que si vous fusionnez la pull request.",
       "github_pull_request": "Ouvre une pull request dans un de vos dépôts, pour proposer à la relecture les changements d’une branche. Ne la fusionne pas.",
       "github_read": "Lit un fichier d’un de vos dépôts, ou liste un dossier, sur la branche, l’étiquette ou le commit que vous nommez.",
       "github_repos": "Liste les dépôts GitHub que vous avez ouverts à Bragnan : nom, branche principale, privé ou public, et si des changements sont possibles. Aucun autre dépôt ne peut être lu ni modifié.",
@@ -7881,6 +7878,7 @@
       "save_skill": "Note une manière de faire, étape par étape, pour pouvoir la suivre la prochaine fois. Le skill attend dans Skills que vous l’ayez relu, sauf si l’apprentissage est réglé pour s’appliquer tout de suite. Ce qui a été écrit après la lecture de contenu externe vous attend toujours. Vous pouvez modifier ou annuler chaque changement.",
       "improve_skill": "Écrit un meilleur texte pour un skill qu’il vient de suivre, lorsqu’une étape était erronée ou manquante, avec la raison. Un skill que vous avez écrit ou installé n’est jamais modifié sans vous : la modification est proposée dans Skills. Chaque texte antérieur est conservé et vous pouvez le remettre.",
       "search_conversations": "Recherche dans vos conversations passées, ce que vous avez écrit et ce qu’il a répondu, par mots et par sens. Il lit de courts extraits avec leur date, uniquement à partir de vos propres conversations.",
+      "rename_topic": "Modifie le titre du sujet de votre conversation, celui sur sa carte et dans l’historique, lorsque vous le demandez. Cela ne change rien d’autre, et vous pouvez renommer le sujet vous-même dans la Mémoire.",
       "show_in_app": "Vous montre où se trouve quelque chose dans Bragnan : ouvre le bon écran et met en évidence le bouton ou le réglage, avec quelques mots à côté. Ne clique jamais à votre place.",
       "view_help": "Lit, dans Bragnan lui-même, comment un graphique, un tableau, un diagramme, une carte, un formulaire ou un autre dessin est écrit avant de le placer dans une réponse. Il ne lit rien de vôtre, n'envoie rien et ne change rien.",
       "request_feature": "Lorsque votre demande a besoin d'une fonctionnalité désactivée ici (l'exécution de code, l'accès Internet pour les programmes, le navigateur, les applications en Rust, l'atelier), l'assistant la demande au lieu d'abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, approuver active la fonctionnalité pour tout le monde sur ce Bragnan. Si vous ne l'êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Il ne peut jamais rien activer de lui-même.",
@@ -7902,7 +7900,7 @@
       "api_connect": "Enregistre l'adresse d'un service et comment s'y connecter, puis laisse la décision dans Mes Bragnan, API. Rien n'est contacté et aucune clé n'est utilisée avant votre approbation. Vous choisissez vous-même la clé ; l'assistant ne la demande jamais dans la conversation.",
       "api_update": "Renomme une connexion, la désactive ou la réactive, ou note ce que le service peut faire. Une autre adresse, une autre méthode de connexion ou le droit de modifier des choses n'est qu'une proposition : elle vous attend dans Mes Bragnan, API.",
       "api_remove": "Supprime la connexion avec un service, après vous avoir demandé. La clé reste dans votre coffre, et rien n'est supprimé chez le service lui-même.",
-      "workshop_files": "Copie un de vos fichiers dans votre atelier pour que les logiciels qui s’y trouvent puissent travailler dessus, enregistre un résultat de l’atelier dans vos Fichiers, ou liste le contenu de l’atelier. Vos Fichiers ne sont jamais ouverts à l’atelier dans leur ensemble : chaque fichier est copié par son nom, jusqu’à 512 Mo. Il ne demande pas votre accord au préalable.",
+      "workshop_files": "Copie un de vos fichiers dans votre atelier pour que les logiciels qui s’y trouvent puissent travailler dessus, enregistre un résultat de l’atelier dans vos Fichiers, ou liste le contenu de l’atelier. Vos Fichiers ne sont jamais ouverts à l’atelier dans leur ensemble : chaque fichier est copié par son nom, jusqu’à {$workshopCopyMb} Mo. Il ne demande pas votre accord au préalable.",
       "workshop_install": "Installe des outils et bibliothèques depuis PyPI (Python), npm (Node.js) ou conda-forge (programmes comme ffmpeg ou pandoc) dans votre atelier, où ils restent pour la prochaine fois. Il demande votre accord au préalable, avec les noms exacts : n’importe qui peut publier un paquet dans ces dépôts. Rien n’est installé sur le serveur lui-même, rien ne s’exécute en tant qu’administrateur, et l’installation n’accède qu’à ces dépôts. L’atelier est sauvegardé avant, pour pouvoir revenir en arrière.",
       "workshop_manage": "Affiche ce qui est installé dans votre atelier et l’espace qu’il occupe, désinstalle un logiciel et sauvegarde l’atelier (les trois dernières sauvegardes sont conservées) sans demander. La restauration de l’état antérieur demande votre accord : ce qui a été fait depuis est perdu. La vidange de l’atelier demande votre accord à chaque fois : tout ce qu’il contient est définitivement supprimé, y compris ses copies sauvegardées.",
       "workshop_run": "Exécute des commandes dans votre atelier : un espace qui persiste d’une demande à l’autre, avec les logiciels qui y sont installés. Il n’a pas accès à Internet, ni à vos fichiers sauf ceux copiés, ni au serveur ou à votre coffre. Rien ne continue de s’exécuter une fois qu’une commande se termine. Il ne demande pas votre accord au préalable, car rien de ce qu’il fait ne peut quitter l’atelier.",
@@ -8704,7 +8702,7 @@
     "perRequest": "Pour une demande ({currency})",
     "perRequestHelp": "Avec le travail de ses assistants.",
     "atOnce": "Demandes simultanées",
-    "atOnceHelp": "De 1 à 50. Les suivantes sont refusées jusqu’à ce que l’une se termine.",
+    "atOnceHelp": "De 1 à {$requestsAtOnce}. Les suivantes sont refusées jusqu’à ce que l’une se termine.",
     "limitLine": {
       "day": "{amount} par jour",
       "week": "{amount} par semaine",

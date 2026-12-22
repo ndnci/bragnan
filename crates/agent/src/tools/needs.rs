@@ -13,6 +13,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
     match tool {
         "remember"
         | "forget_memory"
+        | "rename_topic"
         | "save_person"
         | "create_task"
         | "update_task"

@@ -40,6 +40,7 @@
   "feature_declined_body": "An administrator declined your request.",
   "feature_note_admin": "{feature}: if you approve, it is turned on for everyone on this Bragnan. You can turn it off at any time in Administration, Instance.",
   "feature_note_member": "{feature}: only an administrator can turn it on. If you approve, they receive your request with the reason above, and you are told of their answer.",
+  "assistant_reason": "Your assistant’s reason: “{reason}”",
   "skill_learned_title": "I learned a skill: {skill}",
   "skill_improved_title": "I improved a skill: {skill}",
   "skill_review_title": "A skill to review: {skill}",

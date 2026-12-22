@@ -30,6 +30,8 @@ Resources:
 - One request runs at a time and up to eight wait; beyond that, people are asked to try again.
 - Recordings are dropped as soon as they are answered; nothing is logged but failures.
 
+With the installer or on Coolify and Dokploy, turn it on in **Administration → Server**.
+
 ## Turn it on (Docker Compose)
 
 1. Create a token shared by the server and the service:

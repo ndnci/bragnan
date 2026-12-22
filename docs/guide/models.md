@@ -150,8 +150,9 @@ A service that only creates does not answer messages: you also need a model that
 
 ## Choosing a model for a message
 
-The **+** button of the message box has **Choose a model**. The window lists the models you can
-choose, grouped by provider, with a search field; the one in use is marked. Pick one, then:
+The **+** button of the message box has **Choose a model**. Its list holds the models you
+can choose, grouped by provider, and says which one is in use; a long list has a search field. Pick
+one, then:
 - **For the next message only**: it answers your next message, then your settings choose again;
 - **For every message from now on**: it answers every message until you change it, on all your
   devices;

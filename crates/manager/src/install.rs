@@ -46,6 +46,18 @@ impl Install {
         setting_in(&text, key)
     }
 
+    /// Whether the folder belongs to root, so that its owner alone runs the installer there.
+    pub fn of_root(&self) -> bool {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::metadata(&self.dir).is_ok_and(|m| m.uid() == 0)
+    }
+
+    /// How many backups the installer keeps: its own number when none is set.
+    pub fn backups_kept(&self) -> Option<u32> {
+        self.setting("BACKUP_KEEP")
+            .map_or(Some(7), |n| n.trim().parse().ok())
+    }
+
     pub fn project(&self) -> String {
         self.setting("COMPOSE_PROJECT_NAME")
             .unwrap_or_else(|| "bragnan".into())
@@ -140,6 +152,8 @@ pub fn machine(dir: &Path) -> (u64, u64, u64) {
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
+
     use super::*;
 
     #[test]
@@ -148,6 +162,28 @@ mod tests {
         assert_eq!(setting_in(env, "A").as_deref(), Some("new=er"));
         assert_eq!(setting_in(env, "EMPTY"), None);
         assert_eq!(setting_in(env, "B"), None);
+    }
+
+    #[test]
+    fn it_says_whose_folder_it_is_and_how_many_backups_are_kept() {
+        let dir = std::env::temp_dir().join(format!("bragnan-manager-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (f, text) in [("install.sh", ""), ("compose.yml", ""), (".env", "A=1\n")] {
+            std::fs::write(dir.join(f), text).unwrap();
+        }
+        let install = Install::open(&dir).unwrap();
+        let mine = std::process::Command::new("id")
+            .arg("-u")
+            .output()
+            .unwrap()
+            .stdout;
+        assert_eq!(install.of_root(), mine == b"0\n");
+        assert_eq!(install.backups_kept(), Some(7));
+        std::fs::write(dir.join(".env"), "BACKUP_KEEP=14\n").unwrap();
+        assert_eq!(install.backups_kept(), Some(14));
+        std::fs::write(dir.join(".env"), "BACKUP_KEEP=many\n").unwrap();
+        assert_eq!(install.backups_kept(), None);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

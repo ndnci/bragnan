@@ -3,3 +3,13 @@ packages:
   - "packages/*"
   - "services/*"
   - "docs"
+
+# Versions a dependency does not ask for yet, for a security advisory. Each goes away once the package
+# before the ">" asks for a fixed version by itself (`pnpm why <package>`).
+overrides:
+  # GHSA-rwwr-mcmf-whxp (binary property lists)
+  "simple-plist>plist": "5.2.2"
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
+  "@expo/fingerprint>minimatch": "11.0.12"
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (css-what)
+  "react-native-svg>css-select": "7.0.0"

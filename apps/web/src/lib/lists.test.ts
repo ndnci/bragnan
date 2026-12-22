@@ -41,7 +41,28 @@ function typedKnown(dir = root): string[] {
   });
 }
 
+/** Radio buttons made from data: a list by another name, which grows with it. Fixed choices, named in
+ * capitals (`MODES`) or written there, may stay radio buttons when each one is described. */
+function radiosOfData(dir = root): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return radiosOfData(path);
+    if (!entry.name.endsWith(".tsx")) return [];
+    const groups = readFileSync(path, "utf8").matchAll(/<Radio\.Group\b[\s\S]*?<\/Radio\.Group>/g);
+    return [...groups].flatMap(([body]) =>
+      [...body.matchAll(/([\w.()[\]" ]+)\.map\(/g)]
+        .map((m) => (m[1] ?? "").trim())
+        .filter((list) => !/^\(?\[|as const\)$|^[A-Z][A-Z_]+$/.test(list))
+        .map((list) => `${relative(root, path)}: ${list}`),
+    );
+  });
+}
+
 describe("lists", () => {
+  it("are never radio buttons made from data, such as the models of a provider", () => {
+    expect(radiosOfData()).toEqual([]);
+  });
+
   it("are offered wherever the values are known: nobody types a license or a currency", () => {
     expect(typedKnown()).toEqual([]);
   });

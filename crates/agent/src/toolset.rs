@@ -23,8 +23,9 @@ use crate::tools::features::REQUEST;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::{Registry, ToolDef};
 
-/// At most this many tools are offered at once (discovered ones come on top).
-pub const MAX_OFFERED: usize = 12;
+/// At most this many tools are offered at once (discovered ones come on top). The core tools count: one
+/// more of them takes a place from the tools chosen for the request, unless this grows with it.
+pub const MAX_OFFERED: usize = 13;
 /// Tools returned by one `find_tools` search.
 pub const FOUND_PER_SEARCH: usize = 4;
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";

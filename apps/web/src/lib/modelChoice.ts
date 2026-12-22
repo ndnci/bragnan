@@ -39,14 +39,11 @@ export interface ProviderGroup {
 /** The models matching `query` (model or provider, any case), grouped by provider in order. */
 export function groupModels(
   models: readonly ChoosableModel[],
-  query: string,
   name: (m: ChoosableModel) => string = (m) => m.provider_label,
 ): ProviderGroup[] {
-  const q = query.trim().toLowerCase();
   const groups: ProviderGroup[] = [];
   for (const m of models) {
     const label = name(m);
-    if (q && !m.model.toLowerCase().includes(q) && !label.toLowerCase().includes(q)) continue;
     let g = groups.find((x) => x.provider_id === m.provider_id);
     if (!g) {
       g = { provider_id: m.provider_id, kind: m.provider_kind, label, models: [] };

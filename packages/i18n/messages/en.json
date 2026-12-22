@@ -12,6 +12,8 @@
     "confirmTitle": "Are you sure?",
     "delete": "Delete",
     "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
     "save": "Save",
     "saved": "Saved",
     "back": "Back",
@@ -211,7 +213,7 @@
     "tokenHelp": "Printed by the server on first start, or issued with “bragnan admin bootstrap-token”.",
     "email": "Email",
     "password": "Password",
-    "passwordHelp": "At least 12 characters. A passphrase is perfect.",
+    "passwordHelp": "At least {$passwordLength} characters. A passphrase is perfect.",
     "displayName": "Your name",
     "submit": "Create my instance",
     "alreadyInitialized": "This instance is already set up. Sign in instead.",
@@ -654,7 +656,7 @@
       "someone": "Someone else"
     },
     "usage": {
-      "title": "Usage, last 30 days",
+      "title": "Usage, last {$usageDays} days",
       "intro": "Every model call, by day and model. Costs come from the prices below.",
       "none": "No usage yet.",
       "calls": "Calls",
@@ -840,7 +842,7 @@
       "title": "Code sandbox",
       "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
       "notConfigured": "The code sandbox is not set up on this server.",
-      "notConfiguredHow": "If Server cannot install it here, run ./install.sh install --sandbox in the install folder on the server.",
+      "notConfiguredHow": "Server installs it, or shows the command to run when it cannot.",
       "gvisor": "Isolated with gVisor",
       "container": "Without gVisor",
       "unreachable": "Not answering",
@@ -852,7 +854,7 @@
       },
       "browser": {
         "label": "Browser",
-        "hint": "The assistant can open, read and use web pages. Needs internet access for programs. The sandbox downloads its image (about 2.6 GB of disk); off, the image is removed.",
+        "hint": "The assistant can open, read and use web pages. Needs internet access for programs. The sandbox downloads its image (about {$browserImageGb} GB of disk); off, the image is removed.",
         "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server).",
         "downloading": "Downloading the browser's image…",
         "ready": "The browser's image is on the server.",
@@ -860,17 +862,17 @@
       },
       "app_builds": {
         "label": "Apps in Rust",
-        "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: the sandbox downloads its build image (about 1.2 GB), and each build takes minutes and up to 2 GB of memory. Off, the image is removed.",
+        "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: the sandbox downloads its build image (about {$buildImageGb} GB), and each build takes minutes and up to {$buildMemoryGb} GB of memory. Off, the image is removed.",
         "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server).",
-        "downloading": "Downloading the build image (about 1.2 GB)…",
+        "downloading": "Downloading the build image (about {$buildImageGb} GB)…",
         "ready": "The build image is on the server.",
         "failed": "The build image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "workshop": {
         "label": "Workshop",
-        "hint": "Each person gets a space where their assistant installs software and keeps it: tools, libraries, projects. The sandbox downloads its image (about 300 MB); each workshop holds up to 4 GB unless the server says otherwise. Off, the image is removed and what people installed stays, for when it is on again.",
+        "hint": "Each person gets a space where their assistant installs software and keeps it: tools, libraries, projects. The sandbox downloads its image (about {$workshopImageMb} MB); each workshop holds up to {$workshopGb} GB unless the server says otherwise. Off, the image is removed and what people installed stays, for when it is on again.",
         "missing": "The sandbox offers no workshop: it needs gVisor, and BRAGNAN_SANDBOX_WORKSHOP_IMAGE on the server.",
-        "downloading": "Downloading the workshop's image (about 300 MB)…",
+        "downloading": "Downloading the workshop's image (about {$workshopImageMb} MB)…",
         "ready": "The workshop's image is on the server.",
         "failed": "The workshop's image could not be downloaded: {error}. Turn the option off and on to try again."
       },
@@ -884,14 +886,13 @@
         "format": "One per line: a host (pypi.org), its subdomains (*.github.com), or host:port for a service on your network.",
         "save": "Save sites",
         "invalid": "One of these is not a host, *.domain or host:port.",
-        "tooMany": "At most 100 sites.",
+        "tooMany": "At most {$sites} sites.",
         "needs": "Write at least one site, or allow them all."
       },
       "gvisorInfo": "Programs run behind an extra wall, gVisor, that keeps them away from this server.",
       "containerInfo": "Programs run in a container, without gVisor’s extra wall. It is less safe: install gVisor on the server to add it.",
       "unreachableInfo": "The sandbox does not answer: no program can run until it is back.",
-      "openServer": "Open Server to install it",
-      "noRoom": "Not downloaded: the server's disk is nearly full. Free some space (5 GB are needed); it is tried again every hour.",
+      "noRoom": "Not downloaded: the server's disk is nearly full. Free some space ({$imageRoomGb} GB are needed); it is tried again every hour.",
       "capacity": "Sized for this server: at most {count, plural, one {# workshop} other {# workshops}} open at a time, each with up to {memory} of memory and {disk} of disk. Memory is taken only while a workshop is open, and Bragnan comes first when the server runs short.",
       "requests": {
         "title": "Asked for: {feature}",
@@ -935,7 +936,7 @@
       "providerHelp": "{count, plural, one {# model runs on this server. Nothing sent to it leaves it.} other {# models run on this server. Nothing sent to them leaves it.}}",
       "manage": "Manage the models",
       "notInstalled": "The part that runs models is not installed: it takes no room until you ask for it. Once it is, you choose what to download among {count, number} models, for:",
-      "needs": "It needs 4 GB of memory for small models, much more for the capable ones, and the disk they take. A graphics card makes them far faster. Most people are better off with a model provider, and need none of this.",
+      "needs": "It needs {$modelMemoryGb} GB of memory for small models, much more for the capable ones, and the disk they take. A graphics card makes them far faster. Most people are better off with a model provider, and need none of this.",
       "install": "Install",
       "uninstall": "Uninstall",
       "installByHand": "On this server, run this command in Bragnan’s folder:",
@@ -1105,7 +1106,7 @@
         "fields": {
           "context": {
             "name": "Size of the context, in tokens",
-            "help": "How much of a conversation it reads at once. More remembers further back, and takes more memory. From 512 to 1,048,576."
+            "help": "How much of a conversation it reads at once. More remembers further back, and takes more memory. From {$modelContextMin} to {$modelContextMax}."
           },
           "gpu_layers": {
             "name": "Layers on the graphics card",
@@ -1113,11 +1114,11 @@
           },
           "threads": {
             "name": "Processor threads",
-            "help": "How many it works with. More than the number of cores slows it down. From 1 to 256."
+            "help": "How many it works with. More than the number of cores slows it down. From 1 to {$modelThreads}."
           },
           "parallel": {
             "name": "Requests at once",
-            "help": "How many people it answers at the same time. They share its context. From 1 to 16."
+            "help": "How many people it answers at the same time. They share its context. From 1 to {$modelParallel}."
           }
         }
       },
@@ -1298,7 +1299,7 @@
       "no_voice": "This provider offers no speech.",
       "secret": "It holds what looks like a secret. Remove it first.",
       "locked": "The vault is locked. Unlock it first.",
-      "too_frequent": "This runs too often: leave at least 5 minutes between two runs.",
+      "too_frequent": "This runs too often: leave at least {$scheduleMinutes} minutes between two runs.",
       "missing": "This isn’t set up on this server yet.",
       "not_a_script": "This automation doesn’t run a program.",
       "tool": "This permission can’t be given to a program.",
@@ -1387,10 +1388,10 @@
       "diverged": "The branch changed on GitHub since the last push.",
       "publishing_off": "Sending apps and skills to the catalog is turned off on this instance.",
       "publishing_admins_only": "Only administrators send apps and skills to the catalog here.",
-      "person_daily_limit": "You sent 3 apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
-      "person_pending_limit": "3 of your apps or skills are already waiting for review. Send the next one once they are reviewed.",
-      "instance_daily_limit": "This instance sent 10 apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
-      "instance_pending_limit": "10 apps or skills from this instance are already waiting for review. Try again once some are reviewed.",
+      "person_daily_limit": "You sent {$personPerDay} apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
+      "person_pending_limit": "{$personPending} of your apps or skills are already waiting for review. Send the next one once they are reviewed.",
+      "instance_daily_limit": "This instance sent {$instancePerDay} apps or skills to the catalog in the last 24 hours, the most a day. Try again later.",
+      "instance_pending_limit": "{$instancePending} apps or skills from this instance are already waiting for review. Try again once some are reviewed.",
       "by_host": "The service that hosts this Bragnan takes care of this setting.",
       "disk_low": "There is not enough free space on this server’s disk.",
       "memory_low": "This server does not have enough memory for it.",
@@ -1451,7 +1452,7 @@
       },
       "remember": "Remember this answer",
       "once": "This time",
-      "day": "For 24 hours",
+      "day": "For {$approvalHours} hours",
       "always": "Always",
       "everyTime": "Critical actions ask every time.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
@@ -1910,8 +1911,8 @@
     },
     "documents": {
       "title": "Documents",
-      "intro": "Text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint files Bragnan can search and quote. Up to 25 MB each.",
-      "tooLarge": "This file is larger than 25 MB.",
+      "intro": "Text, Markdown, web pages, emails, PDF, Word, Excel and PowerPoint files Bragnan can search and quote. Up to {$documentMb} MB each.",
+      "tooLarge": "This file is larger than {$documentMb} MB.",
       "queued": "Added; it is being read now.",
       "unchanged": "This document was already added.",
       "upload": "Add a document",
@@ -2045,7 +2046,7 @@
       "intro": "Documents the administrators of the space add for everyone: every member can read and search them, and their Bragnan finds and quotes them.",
       "noSpace": "You are in no shared space yet. A team or family space has a knowledge base; create one or join one in My Bragnan, under People.",
       "space": "Space",
-      "tooLarge": "This file is larger than 25 MB.",
+      "tooLarge": "This file is larger than {$documentMb} MB.",
       "added": "Added; it is being read now.",
       "unchanged": "This document is already in the knowledge base.",
       "onlyAdmins": "Only the administrators of this space add and remove documents.",
@@ -2518,12 +2519,12 @@
     "concurrency": {
       "skip": "Skip if still running",
       "queue": "Wait for the previous run",
-      "parallel": "Run in parallel (up to 3)"
+      "parallel": "Run in parallel (up to {$runsInParallel})"
     },
     "catchUp": {
       "skip": "Skip missed runs",
       "latest": "Run the latest missed once",
-      "all": "Run every missed run (up to 10)"
+      "all": "Run every missed run (up to {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Low",
@@ -2647,7 +2648,7 @@
         "script_timeout": "the program took too long",
         "script_killed": "the program used too much memory",
         "result_invalid": "its result could not be read",
-        "state_too_large": "it kept too much data (16 KB at most)",
+        "state_too_large": "it kept too much data ({$scriptStateKb} KB at most)",
         "wake_limit": "daily limit of wakes reached",
         "wake_not_allowed": "this program may not wake Bragnan",
         "internet_off": "the sandbox has no internet access",
@@ -2686,7 +2687,7 @@
       "minutes": "Every few minutes",
       "calendar": "On a calendar",
       "everyMinutes": "Every (minutes)",
-      "minimum": "At least 5 minutes between two runs.",
+      "minimum": "At least {$scheduleMinutes} minutes between two runs.",
       "save": "Save"
     },
     "script": {
@@ -3312,7 +3313,7 @@
     },
     "show": "Show",
     "hide": "Hide",
-    "hidesSoon": "Hidden again in 30 seconds.",
+    "hidesSoon": "Hidden again in {$secretSeconds} seconds.",
     "copy": "Copy",
     "copyField": "Copy {field}",
     "copied": "Copied. Paste it where you need it.",
@@ -3368,7 +3369,7 @@
     "transfer": {
       "open": "Import or export",
       "importTitle": "Import from another password manager",
-      "importHelp": "Bitwarden, 1Password, Proton Pass and LastPass exports are supported (JSON, CSV, 1PUX or ZIP, 10 MB at most). Nothing is saved until you choose what to import.",
+      "importHelp": "Bitwarden, 1Password, Proton Pass and LastPass exports are supported (JSON, CSV, 1PUX or ZIP, {$vaultFileMb} MB at most). Nothing is saved until you choose what to import.",
       "file": "Export file",
       "filePlaceholder": "Choose a file",
       "plainWarning": "Export files from other managers hold your passwords in plain text. Delete the file once it is imported.",
@@ -3427,7 +3428,7 @@
           "unreachable": "The password manager did not answer at this address.",
           "unauthorized": "The token was refused.",
           "locked": "The Bitwarden vault is locked. Run bw unlock, then try again.",
-          "too_many": "There are too many items to import at once (5,000 at most).",
+          "too_many": "There are too many items to import at once ({$vaultItems} at most).",
           "too_large": "The answer was too large.",
           "unreadable": "The answer could not be read. Check that this is the right kind of server.",
           "invalid": "This address is not valid.",
@@ -3860,7 +3861,7 @@
       "viewer": "Viewer"
     },
     "invite": "Invite someone",
-    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from My Bragnan, People.",
+    "inviteIntro": "Create a link and send it to the person yourself. It works once, for {$inviteDays} days. Someone who already has an account here accepts it from My Bragnan, People.",
     "email": "Their email",
     "place": "Into",
     "role": "Role",
@@ -4388,7 +4389,7 @@
     },
     "python": {
       "title": "Python apps",
-      "intro": "Apps can be written in Python as well as JavaScript. Their runtime (about 21 MB) is downloaded from this version's release when you turn them on, checked, and deleted when you turn them off.",
+      "intro": "Apps can be written in Python as well as JavaScript. Their runtime (about {$pythonMb} MB) is downloaded from this version's release when you turn them on, checked, and deleted when you turn them off.",
       "label": "Allow apps written in Python",
       "hint": "Each call of a Python app starts an interpreter: a little slower than JavaScript. The assistant only writes Python apps when someone asks for one.",
       "ready": "Ready",
@@ -4514,7 +4515,7 @@
       "limitTitle": "Apps members may add",
       "limit": "Limit",
       "limitHint": "How many different apps members may bring onto this instance, all together. New versions of an app already here do not count.",
-      "limitRange": "Enter a whole number from 0 to 1000."
+      "limitRange": "Enter a whole number from 0 to {$appsPerPerson}."
     },
     "publishing": {
       "title": "Who sends apps and skills to the catalog",
@@ -4531,7 +4532,7 @@
         "label": "Nobody",
         "hint": "Apps and skills written here stay on this instance."
       },
-      "quotas": "In any case, each person sends at most 3 apps or skills a day, with 3 waiting for review, and the whole instance 10 a day, with 10 waiting."
+      "quotas": "In any case, each person sends at most {$personPerDay} apps or skills a day, with {$personPending} waiting for review, and the whole instance {$instancePerDay} a day, with {$instancePending} waiting."
     }
   },
   "skills": {
@@ -4572,7 +4573,7 @@
       "tools": "Tools it uses",
       "toolsHint": "Optional. The agent may use others, and your permissions still apply.",
       "instructions": "Steps",
-      "instructionsHint": "Markdown. Up to 20,000 characters.",
+      "instructionsHint": "Markdown. Up to {$skillCharacters} characters.",
       "active": "Active",
       "activeHint": "When off, Bragnan does not see it.",
       "toolsPick": "Choose tools",
@@ -5109,7 +5110,7 @@
       "last": "Last time",
       "times": "{count, plural, =0 {Not once} one {One time} other {# times}}",
       "historyTitle": "History",
-      "historyIntro": "The last 50 texts of this skill. Open one to see what it changed. Putting one back keeps all the others.",
+      "historyIntro": "The last {$skillVersions} texts of this skill. Open one to see what it changed. Putting one back keeps all the others.",
       "revision": "Revision {version}",
       "revisionNow": "Revision {version}, the one in use",
       "by": {
@@ -5217,7 +5218,7 @@
       "on": "Commands on",
       "enable": "Accept commands by email",
       "senders": "Allowed senders",
-      "sendersHint": "Up to 10 addresses. Press Enter after each one.",
+      "sendersHint": "Up to {$commandSenders} addresses. Press Enter after each one.",
       "authserv": "Your mail server's name",
       "authservHint": "The name your provider writes at the start of the Authentication-Results header of messages you receive.",
       "recent": "Recent messages",
@@ -5506,8 +5507,8 @@
       "not_openapi": "This is not an OpenAPI document (version 2 or 3, JSON or YAML).",
       "no_operations": "This document lists nothing the API can do.",
       "no_schema": "The API does not show its schema.",
-      "too_large": "The document is too large (12 MB at most).",
-      "cut": "Only the first 5,000 operations are kept.",
+      "too_large": "The document is too large ({$apiDocumentMb} MB at most).",
+      "cut": "Only the first {$apiOperations} operations are kept.",
       "contains_secret": "This looks like a key. Enter it as the key below, so that it goes to your vault.",
       "expired": "This item of the vault has expired.",
       "token_url": "Enter the address that gives tokens."
@@ -5721,7 +5722,7 @@
     "variablesHint": "Values are never shown: enter each one again. The program is started with them before they are kept.",
     "checkAndSave": "Check and save",
     "programErrors": {
-      "invalid": "Enter the program, then one argument per line (at most 64).",
+      "invalid": "Enter the program, then one argument per line (at most {$programArguments}).",
       "env": "Use names made of letters, digits and _, and none the sandbox sets itself (PATH, HOME, proxies, LD_…).",
       "stopped": "The program stopped before it answered.",
       "no_sandbox": "Programs need the code sandbox, which is not set up on this server.",
@@ -5740,7 +5741,7 @@
     },
     "programInfo": "This server is a program that runs here, in the sandbox, instead of an address on the web.",
     "internetInfo": "This program may reach the sites the administrator allows.",
-    "envMax": "A program can have 64 variables at most.",
+    "envMax": "A program can have {$programVariables} variables at most.",
     "networkOff": "An administrator turned off internet access for programs."
   },
   "oauth": {
@@ -5855,7 +5856,7 @@
     "off": "Nothing kept",
     "captures": "A picture of each step",
     "offHint": "You can watch the browser live; nothing is kept once the request is done.",
-    "capturesHint": "After each page your assistant opens or acts on, a picture of the page goes to Files <arrow></arrow> Browser recordings (at most 100 per request).",
+    "capturesHint": "After each page your assistant opens or acts on, a picture of the page goes to Files <arrow></arrow> Browser recordings (at most {$browserPictures} per request).",
     "warning": "Pictures show what the page showed, personal data included. Nothing is kept while you drive the browser or while a password field holds something, but a page may show other private information.",
     "days": "Keep pictures for (days)",
     "daysHint": "Then they are deleted for good.",
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "This server’s voice",
       "intro": "Models that run on this server. Nothing is downloaded until an administrator asks; every file is checked against its published checksum.",
-      "notConfigured": "This server has no voice service. Start it with the compose profile voice and set BRAGNAN_VOICE_URL (see the operations guide).",
+      "notConfigured": "This server has no voice service. Install it in Administration, Server.",
       "unreachable": "The voice service does not answer right now.",
       "hardware": "This server: {cores} cores ({arch}), {memory} of memory, {disk} free for models.",
       "gpuUnused": "A graphics card is present but not used: speech runs on the processor.",
@@ -6338,9 +6339,10 @@
     "save": "Check and save"
   },
   "server": {
+    "open": "Open Server to install it",
     "manager": {
-      "none": "This install has no manager, so these parts are added with a command on the server.",
-      "silent": "The manager does not answer. Check that its container runs: ./install.sh status",
+      "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
+      "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
       "busy": "Another job is running. Wait until it is finished."
     },
     "parts": {
@@ -6367,8 +6369,8 @@
       "models": {
         "name": "Local models (LocalAI)",
         "what": "Runs models on this server: text, images, videos, music and speech. You choose which ones to download.",
-        "needs": "Takes about 1.5 GB of disk, several more with an NVIDIA card, then the memory and the disk of the models you choose.",
-        "before": "It takes about 1.5 GB of disk before the first model, several more with an NVIDIA card, and {disk} are free now. Then choose your models in Administration, Local models.",
+        "needs": "Takes about {$modelServiceGb} GB of disk, several more with an NVIDIA card, then the memory and the disk of the models you choose.",
+        "before": "It takes about {$modelServiceGb} GB of disk before the first model, several more with an NVIDIA card, and {disk} are free now. Then choose your models in Administration, Local models.",
         "removing": "People go on with their next model provider. Their choices come back if you install it again.",
         "delete": "Delete the downloaded models too",
         "deleteHelp": "Otherwise they stay on the disk, ready if you install it again."
@@ -6377,7 +6379,8 @@
         "name": "Code sandbox",
         "what": "Lets the assistant run code and a browser, isolated from the rest of the server with gVisor.",
         "removing": "The assistant will no longer run code or use a browser.",
-        "noGvisor": "gVisor is not on this server. Install it once with: ./install.sh install --sandbox"
+        "noGvisor": "The sandbox needs gVisor, which is not on this server yet and cannot be installed from here. Run this command once on the server itself, in a terminal (over SSH, for example), not inside a container. It installs gVisor, then the sandbox:",
+        "byCommand": "It is installed with the command shown here, run on the server."
       },
       "blocked": {
         "old_template": "Bragnan was deployed with an older template: replace it once to change services here.",
@@ -6414,13 +6417,14 @@
       "never": "No backup has been made yet.",
       "byHostNone": "Your host makes the backups: Bragnan does not see them.",
       "failed": "The last attempt failed, {time}.",
-      "byHand": "On the server:",
+      "byHand": "On the server, in the folder where Bragnan was installed:",
       "nightly": "Back up every night",
-      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest seven (BACKUP_KEEP) and removes older ones.",
+      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest ones and removes older ones.",
       "nightlyNeedsManager": "Needs the manager, which this install does not have.",
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
-      "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile."
+      "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
+      "nightlyKept": "At 3:00, server time. Each backup, nightly or not, keeps the {count, plural, one {latest one} other {# latest ones}} and removes older ones."
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -6468,13 +6472,13 @@
     "title": "Your picture",
     "intro": "Upload a photo of yourself, or pick a drawn avatar if you prefer not to show one.",
     "upload": "Upload a photo",
-    "uploadHelp": "PNG, JPEG or WebP, up to 10 MB. It is cropped to a square.",
+    "uploadHelp": "PNG, JPEG or WebP, up to {$pictureMb} MB. It is cropped to a square.",
     "preview": "How you will appear",
     "choices": "How you appear",
     "initials": "Your initials",
     "photo": "Your photo",
     "drawn": "Drawn avatar {n}",
-    "tooLarge": "This picture is larger than 10 MB."
+    "tooLarge": "This picture is larger than {$pictureMb} MB."
   },
   "workspaces": {
     "personal": "Personal",
@@ -6486,8 +6490,8 @@
     "name": "Name",
     "icon": "Icon",
     "upload": "Upload a picture",
-    "uploadHelp": "Or upload a picture: PNG, JPEG or WebP, up to 10 MB, cropped to a square.",
-    "tooLarge": "This picture is larger than 10 MB.",
+    "uploadHelp": "Or upload a picture: PNG, JPEG or WebP, up to {$pictureMb} MB, cropped to a square.",
+    "tooLarge": "This picture is larger than {$pictureMb} MB.",
     "letter": "First letter of the name",
     "picture": "Its picture",
     "color": "Colour",
@@ -7125,8 +7129,6 @@
       "missingInfo": "The public DNS does not show it yet. It is needed to send or receive mail.",
       "optional": "Recommended",
       "optionalInfo": "Not published yet. Mail works without it, but it makes mail less likely to be marked as spam.",
-      "copy": "Copy",
-      "copied": "Copied",
       "status": {
         "verified": "Verified",
         "verifiedInfo": "The mail provider confirmed the domain.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Remove this address?",
       "removeConfirm": "Mail sent to {address} will be refused from now on. Messages already received stay in your inbox.",
       "removeButton": "Remove",
-      "removed": "{address} was removed.",
-      "copy": "Copy",
-      "copied": "Copied"
+      "removed": "{address} was removed."
     },
     "inbox": {
       "title": "Messages",
@@ -7347,8 +7347,6 @@
       "address": "Sends the domain to this server. Keep only these addresses: another one would send some visitors elsewhere.",
       "alias": "Sends the subdomain wherever the main domain goes, even if its address changes."
     },
-    "copy": "Copy",
-    "copied": "Copied",
     "main": {
       "title": "Make {domain} the main domain",
       "intro": "{domain} becomes the address of this Bragnan, instead of {main}.",
@@ -7423,7 +7421,7 @@
       "organizationHelp": "Its login on GitHub, as in github.com/your-organization. You must be one of its owners.",
       "organizationInvalid": "Letters, digits and single hyphens only.",
       "name": "App name",
-      "nameHelp": "Unique on GitHub, 34 characters at most.",
+      "nameHelp": "Unique on GitHub, {$githubNameLength} characters at most.",
       "steps": {
         "one": "GitHub opens with the app already filled in: check it and create it.",
         "two": "GitHub sends you back here and Bragnan keeps the app's keys in its vault.",
@@ -7523,11 +7521,8 @@
     "loading": "Loading the models",
     "intro": "The model you pick answers as it is: no lighter model first, no other model if it fails.",
     "introFailover": "The model you pick answers as it is: no lighter model first. If it does not answer, another one takes over and you are told.",
-    "search": "Search models",
     "models": "Models you can choose",
     "none": "No model can be chosen here yet. Models come from your providers and the shared ones (My Bragnan, Models).",
-    "noMatch": "No model matches this search.",
-    "current": "In use",
     "currentInfo": "The model that answers your next message.",
     "pickFirst": "Pick a model first.",
     "forNext": "For the next message only",
@@ -7669,6 +7664,7 @@
       "save_skill": "Keep a skill",
       "improve_skill": "Improve a skill",
       "search_conversations": "Search past conversations",
+      "rename_topic": "Rename this topic",
       "show_in_app": "Show in the app",
       "view_help": "Look up how to show something",
       "request_feature": "Ask for a feature that is off",
@@ -7775,6 +7771,7 @@
       "save_skill": "Writes a way of doing something as a skill, to do it again later.",
       "improve_skill": "Corrects the steps of one of your skills that did not work well.",
       "search_conversations": "Finds what was said in your past conversations, by words or by meaning.",
+      "rename_topic": "Gives the topic you are talking about another title.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
       "request_feature": "Asks for a feature that is off when your request needs it, always with your approval.",
@@ -7806,8 +7803,8 @@
       "share_progress": "Tells you how a long request is going, while it works."
     },
     "details": {
-      "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to 30 days. You approve each address before it exists.",
-      "addresses_inbox": "Lists the newest messages received at your addresses on this server’s domain, 25 at a time, with their date, sender and subject. The text of a message is read separately.",
+      "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
+      "addresses_inbox": "Lists the newest messages received at your addresses on this server’s domain, {$messagesAtOnce} at a time, with their date, sender and subject. The text of a message is read separately.",
       "addresses_list": "Lists your email addresses on this server’s own domain: the main one, your aliases and the temporary ones, with the date each of these stops receiving.",
       "addresses_read": "Reads one message received at those addresses: sender, recipients, date, subject, text and the names of its attachments. The attachments themselves are not opened.",
       "addresses_send": "Sends an email from one of your addresses on this server’s domain, the main one unless you name another. You approve every message before it leaves.",
@@ -7829,8 +7826,8 @@
       "browser_tabs": "Lists the tabs open in its browser and goes from one to another.",
       "calendar_create_event": "Adds an event to one of your calendars, or to your Bragnan calendar when you name none: title, times or whole days, place. Only calendars that accept changes are possible.",
       "calendar_delete_event": "Deletes an event from one of your calendars. For an event that repeats, the whole series goes, except in Outlook where only that date does.",
-      "calendar_find_free_time": "Finds gaps long enough for what you plan in the calendars you display, on weekdays from 9 am to 6 pm unless you say otherwise, over the next 7 days by default. All-day and tentative events do not count as busy.",
-      "calendar_list_events": "Reads the events of the calendars you display between two dates, the next 7 days by default: title, times in your time zone, place and calendar. Repeating events show each of their dates.",
+      "calendar_find_free_time": "Finds gaps long enough for what you plan in the calendars you display, on weekdays from 9 am to 6 pm unless you say otherwise, over the next {$calendarDays} days by default. All-day and tentative events do not count as busy.",
+      "calendar_list_events": "Reads the events of the calendars you display between two dates, the next {$calendarDays} days by default: title, times in your time zone, place and calendar. Repeating events show each of their dates.",
       "calendar_move_event": "Moves an event to another time, with the same length unless you give an end. For an event that repeats, the whole series moves, except in Outlook where only that date does.",
       "call_api": "Sends one request to an online service, to read something there or to change it. When the service needs a login or a key, your vault adds it by itself: the model never sees it.",
       "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa or Kagi), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
@@ -7859,7 +7856,7 @@
       "forget_memory": "Erases the memories you describe, with all their earlier versions. They will not be learned again from another source.",
       "get_current_time": "Gives the date and time, in your time zone or in any other city’s.",
       "github_comment": "Writes a comment on an issue or a pull request of one of your repositories. It appears under your GitHub name, where everyone who sees the repository can read it.",
-      "github_commit": "Writes and removes files of a repository in one commit, on a separate branch and never on the main one. Text files only, up to 100 at once. Your main branch changes only when you merge the pull request.",
+      "github_commit": "Writes and removes files of a repository in one commit, on a separate branch and never on the main one. Text files only, up to {$githubFiles} at once. Your main branch changes only when you merge the pull request.",
       "github_pull_request": "Opens a pull request in one of your repositories, to propose the changes of a branch for review. It does not merge it.",
       "github_read": "Reads a file of one of your repositories, or lists a folder, on the branch, tag or commit you name.",
       "github_repos": "Lists the GitHub repositories you opened to Bragnan: name, main branch, private or public, and whether changes are possible. No other repository can be read or changed.",
@@ -7881,6 +7878,7 @@
       "save_skill": "Writes down a way of doing something, step by step, so that it can follow it next time. The skill waits in Skills until you have reviewed it, unless learning is set to apply at once. What it wrote after reading outside content always waits for you. You can change or undo each one.",
       "improve_skill": "Writes a better text for a skill it has just followed, when a step was wrong or missing, with the reason. A skill you wrote or installed is never changed without you: the change is proposed in Skills. Every earlier text is kept, and you can put it back.",
       "search_conversations": "Searches your past conversations, what you wrote and what it answered, by words and by meaning. It reads short extracts with their date, only from your own conversations.",
+      "rename_topic": "Changes the title of the topic of your conversation, the one on its card and in the history, when you ask for it. It changes nothing else, and you can rename the topic yourself in Memory.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
       "request_feature": "When your request needs a feature that is off here (running code, internet access for programs, the browser, apps in Rust, the workshop), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns the feature on for everyone on this Bragnan. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
@@ -7902,7 +7900,7 @@
       "api_connect": "Writes down the address of a service and how to sign in to it, then leaves the decision to you in My Bragnan, APIs. Nothing is contacted and no key is used before you approve. You choose the key yourself; the assistant never asks for it in the conversation.",
       "api_update": "Renames a connection, turns it off or on again, or notes what the service can do. Another address, another way to sign in or the right to change things is only a proposal: it waits for you in My Bragnan, APIs.",
       "api_remove": "Removes the connection with a service, after asking you. The key stays in your vault, and nothing is deleted at the service itself.",
-      "workshop_files": "Copies one of your files into your workshop so that the software there can work on it, saves a result from the workshop in your Files, or lists what is in the workshop. Your Files are never opened to the workshop as a whole: each file is copied by name, up to 512 MB. It does not ask you first.",
+      "workshop_files": "Copies one of your files into your workshop so that the software there can work on it, saves a result from the workshop in your Files, or lists what is in the workshop. Your Files are never opened to the workshop as a whole: each file is copied by name, up to {$workshopCopyMb} MB. It does not ask you first.",
       "workshop_install": "Installs tools and libraries from PyPI (Python), npm (Node.js) or conda-forge (programs such as ffmpeg or pandoc) in your workshop, where they stay for next time. It asks you first, with the exact names: anyone can publish a package in these places. Nothing is installed on the server itself, nothing runs as its administrator, and the installation reaches those places only. The workshop is saved before, so you can go back.",
       "workshop_manage": "Shows what is installed in your workshop and the space it takes, uninstalls software and saves the workshop (the latest three are kept) without asking. Putting it back as it was asks you first: what was done there since is lost. Emptying it asks you every time: everything in it is deleted for good, its saved copies included.",
       "workshop_run": "Runs commands in your workshop: a space that stays from one request to the next, with the software installed there. It has no internet, no access to your files except those copied in, and none to the server or your vault. Nothing keeps running once a command ends. It does not ask you first, since nothing it does can leave the workshop.",
@@ -8704,7 +8702,7 @@
     "perRequest": "For one request ({currency})",
     "perRequestHelp": "With the work of its helpers.",
     "atOnce": "Requests at once",
-    "atOnceHelp": "From 1 to 50. The next ones are refused until one ends.",
+    "atOnceHelp": "From 1 to {$requestsAtOnce}. The next ones are refused until one ends.",
     "limitLine": {
       "day": "{amount} a day",
       "week": "{amount} a week",
