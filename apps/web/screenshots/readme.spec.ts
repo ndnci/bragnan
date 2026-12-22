@@ -41,6 +41,7 @@ const taskIds = new Map<string, string>();
 /** Ids that stay the same from one capture to the next, for what the universe shows (see ids.ts). */
 let ids: FixedIds;
 /** What the static demo keeps: its runs, and the answers of the account with history. */
+/** The account as it was recorded, without the skills it learned (`withLearned`). */
 let recorded: { runs: RecordedRun[]; account: DemoAccount } | undefined;
 
 /**
@@ -101,6 +102,9 @@ async function openMenuItem(name: string) {
 async function closeDialogs() {
   for (let i = 0; i < 3 && (await page.getByRole("dialog").count()) > 0; i++)
     await page.keyboard.press("Escape");
+  // Escape belongs to the text in an editor: its window closes with the cross.
+  const cross = page.getByRole("dialog").getByRole("button", { name: "Close", exact: true });
+  if (await cross.count()) await cross.first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
 
@@ -115,6 +119,8 @@ async function shoot(name: string, open?: () => Promise<void>) {
     // Under reduced motion the sphere draws a few still frames and the panels open without
     // transitions: let them settle.
     await page.waitForTimeout(1500);
+    // What was opened keeps the keyboard, with a frame around it: right for a person, odd in a picture.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     await closeDialogs();
   }
@@ -340,7 +346,8 @@ test("the static demo's recording", async ({ browser }) => {
   const lived = await signedIn(browser, { email, password });
   const stopLived = listen(lived.page);
   await visitEverything(lived.page);
-  const livedAccount = withLearned(await stopLived(), recordedAt);
+  const livedAsIs = await stopLived();
+  const livedAccount = withLearned(livedAsIs, recordedAt);
 
   // A person invited a moment ago: the first visit, with the setup assistant.
   const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };
@@ -374,7 +381,7 @@ test("the static demo's recording", async ({ browser }) => {
   const runs = await recordRuns(lived.page.request, lived.csrf, asked);
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
   writeFileSync(out!, ids.shown(JSON.stringify(data)));
-  recorded = { runs, account: livedAccount };
+  recorded = { runs, account: livedAsIs };
 });
 
 /**
@@ -412,22 +419,26 @@ test("the steps of a request", async () => {
   await shoot("steps", async () => {
     await page.goto(address);
     await expect(page.getByRole("dialog").getByText(demo.plan.recall!.title).first()).toBeVisible();
+    // The plan at the top, then the map of what was done.
+    const plan = page.getByRole("dialog").getByRole("region", { name: "Plan" });
+    await plan.evaluate((e) => e.scrollIntoView({ block: "start" }));
   });
 });
 
-/** Moves a scene to its middle: it never starts by itself. */
-async function halfway(scene: Locator) {
+/** Moves a scene on: it never starts by itself. */
+async function moveTo(part: number, scene: Locator) {
   const moment = scene.getByRole("slider", { name: "Moment of the scene" });
   await expect(moment).toBeVisible();
   const track = (await moment.locator("xpath=ancestor::*[contains(@class,'Slider-root')]").boundingBox())!;
-  await page.mouse.click(track.x + track.width * 0.4, track.y + track.height / 2);
+  await page.mouse.click(track.x + track.width * part, track.y + track.height / 2);
 }
 
 test("an answer in 3D", async () => {
   const address = await answered("orbits", "/answer");
   await shoot("scene", async () => {
     await page.goto(address);
-    await halfway(page.getByTestId("answer-full"));
+    // The Earth beside the Sun, neither before nor behind it.
+    await moveTo(0.13, page.getByTestId("answer-full"));
   });
 });
 
@@ -452,6 +463,30 @@ test("skills it learned", async () => {
 });
 
 test("what it may do alone, and the apps one writes to it from", async () => {
+  // No chat app is set up here: these are, for the picture.
+  const linked = [
+    { channel: "telegram", display_name: "@alex_demo", days: 40 },
+    { channel: "whatsapp", display_name: "Alex", days: 12 },
+    { channel: "signal", display_name: "Alex", days: 3 },
+  ];
+  await page.route("**/api/v1/chats/channels", async (route) => {
+    const response = await route.fetch();
+    const apps = (await response.json()) as { id: string; configured: boolean; address: string | null }[];
+    const on = apps.map((a) => (linked.some((l) => l.channel === a.id) ? { ...a, configured: true } : a));
+    await route.fulfill({ response, json: on });
+  });
+  await page.route("**/api/v1/chats", (route) =>
+    route.fulfill({
+      json: {
+        links: linked.map(({ days, ...link }, i) => ({
+          ...link,
+          id: `0197a000-0000-7000-8000-0000000000c${i}`,
+          approvals: true,
+          created_at: new Date(BROWSER_NOW - days * 86_400_000).toISOString(),
+        })),
+      },
+    }),
+  );
   for (const [name, address] of [
     ["autonomy", "/admin/autonomy"],
     ["chats", "/account/chats"],
@@ -531,6 +566,6 @@ test("a robot that learned to walk", async () => {
   await page.route(`**/api/v1/files/${played}/content*`, (route) => route.fulfill({ json: scene }));
   await shoot("training", async () => {
     await page.goto(`/account/training/robots/${id}`);
-    await halfway(page.getByRole("dialog"));
+    await moveTo(0.4, page.getByRole("dialog"));
   });
 });
