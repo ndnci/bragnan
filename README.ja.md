@@ -1,0 +1,249 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — あなた自身の知性" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>ただのチャットボットではありません。あなた自身の知性です。</strong><br>
+  記憶、ファイル、タスク、メール、音声、アプリに対応したプライベートアシスタント。あなたのサーバー上で動作し、お好みの言語モデルを利用できます。
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <strong>日本語</strong> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="リリース"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="コンテナイメージ"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="ドキュメント"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="デモを試す"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 ライセンス"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan のホーム画面" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan は、ご自身でホストするアシスタントです。あなたにとって重要なことを記憶し、ファイル、タスク、カレンダー、メールを扱い、外部に影響を及ぼす操作を行う前には必ず確認を求めます。Docker を使用して 1 台の Linux サーバー上で動作し、データはお使いの PostgreSQL とボリュームに保存され、接続したモデルプロバイダー（ご自身のキーを使用するホスト型、またはご自身のハードウェア上の Ollama）と通信します。あなたやインスタンスに関する情報が開発者に送信されることは一切ありません。
+
+<!-- from a87c3da18d78 -->
+## クイックスタート
+
+まずはお使いのブラウザで **[デモをお試しください](https://docs.bragnan.com/demo/)**。実際のインターフェースに架空のデータを表示していますので、インストールは不要です。
+
+**サーバーを運用したくない場合**は、[Bragnan Cloud](https://www.bragnan.com) が同じオープンソースソフトウェアのマネージドホスティングサービスです。インストール、アップデート、バックアップを代行します。セルフホスティングは引き続き無料で全機能をご利用いただけます。このリポジトリの内容はホスティングサービスに依存していません。
+
+**1つのコマンドで試す**には、Dockerが動作する任意のマシンで以下を実行してください。PostgreSQL、API、ワーカー、Webアプリが1つのコンテナにまとめられ、すべてが1つのボリュームに格納されます。
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+その後、`http://localhost:3000` を開いてください。詳細は[オールインワンコンテナ](docs/operations/all-in-one.md)をご覧ください。
+
+**サーバー上で、独自ドメインとHTTPSを使用する場合:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com が応答しない場合</summary>
+
+GitHubの最新リリースから直接、同じインストーラーを入手できます:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com はそのファイルへのリダイレクトのみを行い、インストーラーはリリースの `SHA256SUMS` に対して自身を検証します。
+</details>
+
+インストーラーはドメインを尋ね、マシンを確認し、Dockerが不足していればインストールを提案し、既存の環境の隣にインストールし、証明書を取得し、最初の管理者を作成し、最後にアクセス先のアドレスを表示します。実行前に確認したい場合は、[インストールガイド](https://docs.bragnan.com/operations/install)でスクリプトとその署名を検証する方法、および各オプション（`check` は確認のみ、`--dry-run` は実行内容の表示）を確認できます。
+
+| | 1つのコンテナ | インストーラー |
+|---|---|---|
+| 必要なもの | 任意のコンテナエンジン | Linux、Docker with Compose（提供あり） |
+| HTTPS | お使いのプロキシまたはプラットフォーム | Caddy、またはお使いのプロキシ |
+| コードサンドボックス、ブラウザ、音声 | なし | あり |
+| サービスごとの堅牢化 | なし | あり |
+
+**Coolify**、**Dokploy**、**OpenShip** 用のテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md)をご覧ください。
+
+アイドル時には4つのサービスで合計約150 MiBのメモリを使用します。アイドル時と負荷時の測定値については[リソース使用量](docs/operations/resources.md)をご覧ください。
+
+<!-- from 1f497189a5c1 -->
+## できること
+
+- **見える記憶。** 学習した内容はトピックやプロジェクトごとに整理され、出典も記録されます。修正、エクスポート、忘却が可能で、プライベートモードでは学習を停止します。
+- **承認を伴う作業。** ボードとカレンダーによるタスク管理、スケジュール・イベント・署名付きウェブフックによる自動化、メールアカウント、バージョン管理されたファイル、共有リンク、テキスト・コードエディタを備えています。外部に影響を及ぼす操作（送信、削除、支出など）は、あなたの決定を待ちます。
+- **あらゆるモデル、現実的な予算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok、OpenRouterやVercel AI Gatewayなどのゲートウェイ、12のオープンモデルホスト、OpenAI互換のサーバー、Ollamaに対応。モデル間のフォールバック、自由に設定できる価格、各呼び出し前にデータベースでチェックされる支出制限。
+- **自分でトレーニングするモデル。** テーブルの1つにある小さなモデルで、まず推測より優れているかどうかを判断します。あなたが修正した例から1つのタスクを学習する言語モデル。シミュレーションで歩行を学習するロボット。これら3つすべてを画面から、または質問によって実行できます。
+- **または、自分のハードウェア上のモデル。** ボタン一つで、管理者がサーバー上で動作するモデル（テキスト、画像、動画、音楽、音声）をダウンロードします。各モデルは、あなたのマシンで実行可能かどうかを表示します。オプションであり、要求するまでは表示されません。
+- **すべてのステップが可視化。** 各リクエストは実行として扱われ、そのステップはライブでストリーミングされ、アクティビティにマップまたはタイムラインとして残ります。各ステップのモデル、トークン、コストも表示されます。
+- **金庫。** ログイン情報、APIキー、メモ、ワンタイムコードをインスタンスのキーで暗号化し、アシスタントは秘密を決して見せないブローカーを通じて使用します。
+- **サンドボックスとブラウザ。** コードはロックダウンされたコンテナ内で実行され、ブラウザもそこで動作します。ライブビューから操作を引き継いでログインすることもできます。
+- **アプリとMCP。** レビュー済みの権限とレジストリを持つ署名付きWebAssemblyアプリ、Rust SDK、アシスタントが作成・テストするアプリ、HTTPまたはstdio上のMCPサーバー。
+- **見て使える回答。** カード形式で表示され、チャート、テーブル、マップ、ダイアグラム、スライダー、フォーム、選択肢が含まれ、ワンプレスで回答できます。部品、ロボット、シミュレーション動作は3Dで表示され、回転や再生が可能です。複数の質問を同時に行うと、各トピックが球体の横にカードとして表示されます。
+- **自己認識。** Bragnanに何ができるか尋ねると、準備ができている機能、オフになっている機能、その有効化方法を回答し、その回答はアプリの該当画面にリンクされます。管理者は指示によって設定を変更できます。
+- **作業から学習。** 難しいリクエストの後、うまくいった部分をスキルとして保持し、誤った原因となったスキルを修正します。変更は自動的に適用されるか、あなたの承認を待つかを選択でき、以前のテキストはいつでも復元できます。
+- **予算内での深い調査。** ウェブや科学論文を検索し、PDFやオフィス文書を読み、ヘルパーを並行して送り、途中経過を報告します。各リクエストには独自の予算と時間を設定でき、実行中に変更も可能です。サイエンスキット（データ、R、CAD、化学、生物学など）は、工房にその分野のツールを提供します。
+- **ロールと自律性。** ロールは各ユーザーが実行・支出できる内容を定義します。慎重から自由までの3つのモードで、アシスタントが承認なしで実行できる範囲を設定でき、すべて後から調整可能です。
+- **どこでも使える。** ウェブアプリ、スマホアプリ、ブラウザ拡張機能、ターミナル用コマンドがインスタンスに直接ペアリングされます。Telegram、WhatsApp、Signal、Slack、Teams、MatrixからIRC、XMPP、LINE、Zalo、Feishu、DingTalkまでの22のチャットアプリに対応。ntfy、Gotify、Pushover、またはあなたの署名付きウェブフックへの通知。ブラウザまたはサーバー上での音声対応。英語からアラビア語、中国語、ウクライナ語までの22言語に対応。
+- **運用のために設計。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元。
+
+<!-- from c365463f67ce -->
+## スクリーンショット
+
+新しいデモインスタンス（架空のデータを使用）のリアルなスクリーンショットで、リリースごとに再撮影しています（ローカルで `make screenshots` を実行）。お使いの GitHub テーマに追従します。クリックするとフルサイズで表示されます。
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="ボード上のタスク"></picture></a><p align="center"><sub><b>タスク</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="エージェントが知っていること"></picture></a><p align="center"><sub><b>記憶</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="アクティビティ：過去の実行とそのステップ"></picture></a><p align="center"><sub><b>アクティビティ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="統計：トークン数、実行回数、コスト"></picture></a><p align="center"><sub><b>統計</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="スライダー、グラフ、表を含む回答"></picture></a><p align="center"><sub><b>使用する回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D回答：太陽の周りを回る地球と月"></picture></a><p align="center"><sub><b>回答（3D）</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="リクエストの詳細：計画とアクション"></picture></a><p align="center"><sub><b>リクエストの各ステップ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="記憶マップ"></picture></a><p align="center"><sub><b>記憶マップ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="アシスタントが習得したスキル"></picture></a><p align="center"><sub><b>習得したこと</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="シミュレーション内で歩行を学習したロボット"></picture></a><p align="center"><sub><b>トレーニングするモデル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="編集中のファイル"></picture></a><p align="center"><sub><b>編集するファイル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="3つの自律モード"></picture></a><p align="center"><sub><b>あなたの望む自由度で</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dark</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## どのように連携するか
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+単一のRustコードベースを、PostgreSQL（唯一のデータベース）を中心に、API、永続ジョブ用ワーカー、オプションのサンドボックスおよび音声サービスの数プロセスとして構築しています。テナントとワークスペースはデータベースの行レベルセキュリティで分離され、すべての送信リクエストは単一の出口ガードを通過します。[アーキテクチャ概要](docs/architecture/overview.md)と[決定事項](docs/architecture/adr/README.md)をお読みください。
+
+<!-- from 0afe5135f019 -->
+## 設定
+
+インストーラーは、ランダムなシークレットと指定されたアドレスを `compose.yml` と同じ場所に `.env` として書き込みます。
+その他はすべてオプションであり、後から追加できます。シングルサインオン用のOpenID Connect、コードサンドボックス、音声、ClamAV、Telegramなどです。各設定は
+[`.env.example`](.env.example) に記載されています。シークレットはファイル（`*_FILE`）として指定することもできます。モデル
+プロバイダー、送信メール、予算、ストレージ、ユーザーと権限は、アプリ内で管理者が設定します。
+
+<!-- from 844b96714c27 -->
+## API とコマンドライン
+
+アプリケーションのすべての機能は、`/api/v1` 配下の文書化された HTTP API を通じて実行されます。各インスタンスは `/api/openapi.json` で OpenAPI ドキュメントを提供しています。個人用 API トークンを使用すると、スクリプトがあなたの代わりに動作できます：
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+お使いのコンピュータのターミナルから、`bragnan` がアシスタントと通信し、パイプで渡された内容を送信し、その質問に回答し、ファイル、タスク、設定にアクセスします：
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+[ターミナルでの Bragnan](docs/guide/terminal.md) をご覧ください。
+
+型付けされた TypeScript クライアントは [`packages/sdk`](packages/sdk) にあります。API コンテナ内の `bragnan` コマンドは別のもので、オペレーターが必要とする機能（`doctor`、マイグレーション、セットアップリンク、アカウント、バックグラウンドジョブ、キーローテーション）をカバーしています。[API](docs/reference/api.md) と [bragnan コマンド](docs/operations/cli.md) をご覧ください。
+
+<!-- from a399e0c7781b -->
+## トラブルシューティング
+
+- `/opt/bragnan/install.sh status` は、サービスの状態と健全性、そして `bragnan doctor` の診断結果を表示します。
+- アプリの **ヘルス** パネルには、各チェック項目とその対処方法が表示されます。
+- インストールディレクトリで `docker compose logs api worker` を実行すると、サービスのログが表示されます。機密情報がログに出力されることはありません。
+- インストール直後に `ERR_SSL_PROTOCOL_ERROR` が発生した場合: ドメインがまだサーバーを指していないためです。ドメインがサーバーを指すようになったら、インストールディレクトリで `docker compose restart caddy` を実行すると、すぐに証明書が取得されます（[DNSレコード](https://docs.bragnan.com/operations/install#dns-records)）。
+- セットアップリンクを紛失しましたか？ `/opt/bragnan/install.sh setup-link` を実行すると、管理者がまだ存在しない場合に限り、新しいリンクが発行されます。
+
+詳細は[ヘルス](docs/operations/health.md)と[インストール](docs/operations/install.md)をご覧ください。
+
+<!-- from 86e12a0cd37b -->
+## セキュリティとプライバシー
+
+Bragnan はメール、ファイル、そして資金の鍵を保持するため、防御的に設計されています。デフォルトで拒否するツール、外部に影響を及ぼす操作に対する承認（管理者が[アシスタントを自由に操作できるようにしない限り](docs/guide/autonomy.md)）、行レベルのセキュリティ、SSRF 対策の出力ガード、シークレットのエンベロープ暗号化、API やワーカー向けの Docker ソケットの不使用、そして公開された[脅威モデル](docs/security/threat-model.md)を備えています。脆弱性は、[SECURITY.md](SECURITY.md) に記載されている通り、非公開で報告してください。
+
+<!-- from e56f05a5f7cd -->
+## ドキュメント
+
+**<https://docs.bragnan.com>**: インストール、セットアップアシスタント、機能ごとのガイド、モデルとコスト、バックアップと復元、デバイスのペアリング、アプリの作成、API、セキュリティ、アーキテクチャについて解説しています。ソースコードは[`docs/`](docs)にあります。`make docs-dev`でローカルにドキュメントサーバーを立ち上げられます。
+
+<!-- from 0d743703ccfd -->
+## コントリビューション
+
+バグ報告、修正、翻訳、ドキュメント、アプリケーションを歓迎します。まずは
+[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。人間とコーディングエージェントのための作業ルールは
+[AGENTS.md](AGENTS.md) に記載されています。
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+実際のモデルは開発時のみVM内で実行されるため、テスト中のエージェントがあなたの
+コンピュータ上で動作することはありません。詳細は [コントリビューション](docs/contributing.md#real-models-the-dev-vm) をご覧ください。
+
+<!-- from 71d533edd1da -->
+## ライセンス
+
+Apache-2.0 ライセンスについては、[LICENSE](LICENSE) および [NOTICE](NOTICE) をご参照ください。名称およびロゴは、
+[商標ポリシー](TRADEMARKS.md) の対象となります。

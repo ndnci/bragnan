@@ -1,0 +1,249 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Ձեր սեփական խելացիությունը" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Ոչ մեկ այլ chatbot. Ձեր սեփական խելացիությունը:</strong><br>
+  Անձնական օգնական՝ հիշողությամբ, ֆայլերով, առաջադրանքներով, նամակով, ձայնով և հավելվածներով, որն աշխատում է ձեր սերվերում՝ ձեր ընտրած լեզվական մոդելներով:
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <strong>Հայերեն</strong> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Թողարկում"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Կոնտեյներային պատկերներ"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Փաստաթղթեր"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Փորձեք ցուցադրությունը"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 լիցենզիա"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan-ի գլխավոր էկրանը" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan-ը օգնական է, որը դուք ինքներդ եք հոսթինգ անում: Այն հիշում է այն, ինչ կարևոր է ձեզ համար, աշխատում է ձեր ֆայլերի, առաջադրանքների, օրացույցի և նամակի հետ, և հարցնում է մինչև դրսում ազդեցություն ունեցող որևէ բան անելը: Այն աշխատում է մեկ Linux սերվերի վրա Docker-ով, պահում է ձեր տվյալները ձեր PostgreSQL-ում և ձեր ծավալներում, և խոսում է ձեր միացրած մոդել մատակարարների հետ՝ հոսթվածները ձեր սեփական բանալիներով, կամ Ollama-ն ձեր սեփական ապարատով: Այն չի ուղարկում ձեր կամ ձեր տեղադրության մասին որևէ բան իր ստեղծողներին:
+
+<!-- from a87c3da18d78 -->
+## Արագ մեկնարկ
+
+**[Փորձեք ցուցադրությունը](https://docs.bragnan.com/demo/)** նախ՝ ձեր բրաուզերում․ իրական ինտերֆեյս՝ հորինված տվյալներով, տեղադրելու ոչինչ չկա:
+
+**Չե՞ք ցանկանում սերվեր վարել:** [Bragnan Cloud](https://www.bragnan.com)-ը այս նույն բաց կոդով ծրագրաշարի կառավարվող հոսթինգն է՝ տեղադրված, թարմացված և ձեզ համար պահուստավորված: Ինքնահոսթինգը մնում է անվճար և ամբողջական. այս ռեպոզիտորիայում ոչինչ կախված չէ հոսթինգ ծառայությունից:
+
+**Փորձեք այն մեկ հրամանով**, Docker-ով ցանկացած մեքենայի վրա․ PostgreSQL, API, աշխատողը և վեբ հավելվածը մեկ կոնտեյներում, ամեն ինչ մեկ ծավալում:
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Այնուհետև բացեք `http://localhost:3000`-ը: Տեսեք [Բոլորը մեկ կոնտեյներում](docs/operations/all-in-one.md):
+
+**Սերվերի վրա, ձեր դոմեյնով և HTTPS-ով:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com-ը չի՞ պատասխանում</summary>
+
+Նույն տեղադրիչը, ուղիղ GitHub-ի վերջին թողարկումից:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com-ը միայն վերահղում է դեպի այդ ֆայլը, և տեղադրիչը ստուգում է իրեն թողարկման `SHA256SUMS`-ի դեմ՝ ամեն դեպքում:
+</details>
+
+Տեղադրիչը հարցնում է դոմեյնը, ստուգում է մեքենան, առաջարկում է տեղադրել Docker, եթե այն բացակայում է, տեղադրում է այն ամենի կողքին, ինչ արդեն աշխատում է այնտեղ, ստանում է վկայագիր, ստեղծում է առաջին ադմինիստրատորին և ավարտվում է բացելու հասցեով: Նախընտրում եք ստուգել նախքան գործարկելը: [Տեղադրման ուղեցույցը](https://docs.bragnan.com/operations/install) ցույց է տալիս, թե ինչպես նախ ստուգել սկրիպտը և դրա ստորագրությունը, և յուրաքանչյուր տարբերակ (`check`-ը միայն նայում է. `--dry-run`-ը ցույց է տալիս, թե ինչ կանի):
+
+| | Մեկ կոնտեյներ | Տեղադրիչ |
+|---|---|---|
+| Պահանջում է | ցանկացած կոնտեյներային շարժիչ | Linux, Docker Compose-ով (առաջարկվում է) |
+| HTTPS | ձեր պրոքսին կամ հարթակը | Caddy, կամ ձեր պրոքսին |
+| Կոդի ավազարկղ, բրաուզեր, ձայն | ոչ | այո |
+| Ծառայությունները մեկ առ մեկ ամրացված | ոչ | այո |
+
+**Coolify**-ի, **Dokploy**-ի և **OpenShip**-ի ձևանմուշները գտնվում են [`deploy/platforms`](deploy/platforms)-ում. տեսեք [հարթակների ուղեցույցը](docs/operations/platforms.md):
+
+Հանգիստ վիճակում չորս ծառայությունները միասին օգտագործում են մոտ 150 MiB հիշողություն. տեսեք [Ռեսուրսների օգտագործումը](docs/operations/resources.md) հանգիստ և ծանրաբեռնված վիճակում չափումների համար:
+
+<!-- from 1f497189a5c1 -->
+## Ինչ է անում
+
+- **Հիշողություն, որը կարող եք տեսնել:** Այն, ինչ սովորում է, պահվում է թեմաների և նախագծերի տակ՝ նշելով, թե որտեղից է եկել: Դուք կարող եք ուղղել, արտահանել կամ մոռացնել այն; գաղտնի ռեժիմը դադարեցնում է սովորելը:
+- **Աշխատանք, հաստատմամբ:** Առաջադրանքներ տախտակով և օրացույցով, ավտոմատացումներ ըստ ժամանակացույցի, իրադարձությունների կամ ստորագրված webhook-ների, փոստային հաշիվներ, ֆայլեր տարբերակներով, համօգտագործման հղումներ և տեքստի ու կոդի խմբագրիչ: Այն ամենը, ինչն արտաքին ազդեցություն ունի (ուղարկել, ջնջել, ծախսել), սպասում է ձեր որոշմանը:
+- **Ցանկացած մոդել, իրական բյուջեներ:** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, դարպասներ, ինչպիսիք են OpenRouter-ը և Vercel AI Gateway-ը, տասնյակ բաց մոդելների հոսթինգներ, ցանկացած OpenAI-համատեղելի սերվեր կամ Ollama: Մոդելների միջև անցումներ, ձեր սահմանած գներ և ծախսերի սահմանափակումներ, որոնք ստուգվում են տվյալների բազայում յուրաքանչյուր զանգից առաջ:
+- **Մոդելներ, որոնք դուք ինքներդ եք մարզում:** Փոքր մոդել ձեր աղյուսակներից մեկի վրա, որը նախ ասում է՝ արդյոք այն ավելի լավ է աշխատում, քան գուշակությունը; լեզվական մոդել, որը սովորեցրել է մեկ առաջադրանք ձեր ուղղած օրինակներից; ռոբոտ, որը սովորում է քայլել սիմուլյացիայում: Բոլոր երեքը՝ էկրանից կամ հարցնելով:
+- **Կամ մոդելներ ձեր սեփական սարքավորման վրա:** Կոճակով ադմինիստրատորը ներբեռնում է մոդելներ, որոնք աշխատում են սերվերի վրա՝ տեքստ, պատկերներ, տեսանյութ, երաժշտություն, խոսք: Յուրաքանչյուրը ասում է՝ արդյոք ձեր մեքենան կարող է այն գործարկել: Ընտրովի է և բացակայում է, մինչև չխնդրեք:
+- **Ամեն քայլը տեսանելի:** Յուրաքանչյուր հարցումը մի գործարկում է, որի քայլերը հեռարձակվում են ուղիղ և մնում են Գործունեությունում՝ որպես քարտեզ կամ ժամանակացույց, յուրաքանչյուրի մոդելով, տոկեններով և արժեքով:
+- **Պահոց:** Մուտքեր, API բանալիներ, նշումներ և մեկանգամյա կոդեր, գաղտնագրված օրինակի բանալիով, որոնք օգտագործվում են օգնականի կողմից բրոքերի միջոցով, որը երբեք չի ցույց տալիս գաղտնիքը:
+- **Ավազարկղ և զննարկիչ:** Կոդը աշխատում է արգելափակված կոնտեյներներում; զննարկիչը նույնպես աշխատում է այնտեղ, և դուք կարող եք վերահսկել ուղիղ դիտումից՝ մուտք գործելու համար:
+- **Հավելվածներ և MCP:** Ստորագրված WebAssembly հավելվածներ՝ վերանայված թույլտվություններով և գրանցամատյաններով, Rust SDK, հավելվածներ, որոնք օգնականը գրում և փորձարկում է ձեզ համար, և MCP սերվերներ HTTP-ի կամ stdio-ի միջոցով:
+- **Պատասխաններ, որոնք կարող եք տեսնել և օգտագործել:** Դրված են քարտի մեջ՝ գծապատկերներով, աղյուսակներով, քարտեզներով և դիագրամներով, և սահիչներով, ձևաթղթերով ու ընտրանքներով, որոնք պատասխանում են սեղմումով: Մաս, ռոբոտ կամ սիմուլացված շարժում ցուցադրվում է 3D-ով, որը կարելի է պտտել և վերարտադրել: Հարցրեք մի քանի բան միանգամից. յուրաքանչյուր թեմա ունի իր քարտը ոլորտի կողքին:
+- **Այն գիտի իրեն:** Հարցրեք, թե ինչ կարող է անել Bragnan-ը. այն ասում է, թե ինչ է պատրաստ, ինչն է անջատված և ինչպես ստանալ այն, և նրա պատասխանները հղում են տալիս հավելվածի էկրաններին: Ադմինիստրատորները փոխում են կարգավորումները հարցնելով:
+- **Այն սովորում է իր աշխատանքից:** Դժվար հարցումից հետո այն պահպանում է այն, ինչ աշխատեց որպես հմտություն և ուղղում է այն հմտությունը, որը սխալ ուղղորդեց: Փոփոխությունները կիրառվում են ինքնուրույն կամ սպասում են ձեզ, ինչպես դուք եք ընտրում, և ցանկացած նախկին տեքստ կարող է վերականգնվել:
+- **Խորը հետազոտություն, բյուջեի սահմաններում:** Այն որոնում է համացանցում և գիտական հոդվածներում, կարդում է PDF և գրասենյակային փաստաթղթեր, ուղարկում է օգնականներ կողք կողքի և զեկուցում է ճանապարհին; յուրաքանչյուր հարցում կարող է ունենալ իր սեփական բյուջեն և ժամանակը, փոփոխվող գործարկման ընթացքում: Գիտական հավաքածուները (տվյալներ, R, CAD, քիմիա, կենսաբանություն…) նրա արհեստանոցին տալիս են ոլորտի գործիքները:
+- **Դերեր և ինքնավարություն:** Դերերը սահմանում են, թե յուրաքանչյուր անձ ինչ կարող է անել և ծախսել; երեք ռեժիմ՝ զգույշից մինչև ազատ, սահմանում են, թե որքան կարող է օգնականը անել առանց հարցնելու, և ամեն ինչ մնում է կարգավորելի:
+- **Ամենուր, որտեղ դուք եք:** Վեբ հավելված, հեռախոսի հավելված, զննարկչի ընդլայնում և հրաման ձեր տերմինալի համար, ուղղակիորեն զուգակցված ձեր օրինակին; 22 զրուցարանային հավելվածներ՝ Telegram-ից, WhatsApp-ից, Signal-ից, Slack-ից, Teams-ից և Matrix-ից մինչև IRC, XMPP, LINE, Zalo, Feishu և DingTalk; ծանուցումներ ntfy-ում, Gotify-ում, Pushover-ում կամ ձեր ստորագրված webhook-ում; ձայն զննարկչում կամ սերվերում: 22 լեզուներով՝ անգլերենից մինչև արաբերեն, չինարեն և ուկրաիներեն:
+- **Կառուցված է գործարկվելու համար:** Առողջության կենտրոն, վիճակագրություն, Prometheus չափումներ, ստորագրված թարմացման ծանուցումներ, գաղտնագրված կրկնօրինակումներ և անվտանգ վերականգնումներ:
+
+<!-- from c365463f67ce -->
+## Screenshots
+
+Թարմ demo-ի իրական էկրանապատկերներ՝ հորինված տվյալներով, ամեն թողարկումից հետո նորից արված
+(`make screenshots` տեղական մակարդակով): Դրանք հետևում են ձեր GitHub-ի թեմային; սեղմեք մեկի վրա՝ ամբողջ չափով բացելու համար:
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Առաջադրանքները տախտակի վրա"></picture></a><p align="center"><sub><b>Առաջադրանքներ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Ինչ գիտի գործակալը"></picture></a><p align="center"><sub><b>Հիշողություն</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Գործունեություն՝ անցած գործարկումներն ու դրանց քայլերը"></picture></a><p align="center"><sub><b>Գործունեություն</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Վիճակագրություն՝ token-ներ, գործարկումներ և ծախսեր"></picture></a><p align="center"><sub><b>Վիճակագրություն</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Պատասխան՝ սահիչներով, գծապատկերով և աղյուսակով"></picture></a><p align="center"><sub><b>Օգտագործելի պատասխաններ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D պատասխան՝ Երկիրն ու Լուսինը Արեգակի շուրջ"></picture></a><p align="center"><sub><b>3D պատասխաններ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Հարցման մանրամասները՝ դրա պլանն ու գործողությունները"></picture></a><p align="center"><sub><b>Հարցման ամեն քայլ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Հիշողության քարտեզ"></picture></a><p align="center"><sub><b>Հիշողության քարտեզ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Հմտություններ, որ սովորել է օգնականը"></picture></a><p align="center"><sub><b>Ինչ է սովորել</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Ռոբոտ, որ սովորել է քայլել սիմուլյացիայում"></picture></a><p align="center"><sub><b>Մոդելներ, որ մարզում եք</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Ֆայլ, որը խմբագրվում է"></picture></a><p align="center"><sub><b>Խմբագրելու ֆայլեր</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Ինքնավարության երեք ռեժիմ"></picture></a><p align="center"><sub><b>Ազատություն՝ ձեր հայեցողությամբ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dark</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Ինչպես է այն համադրվում
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Մեկ Rust կոդային բազա, կառուցված մի քանի գործընթացների տեսքով PostgreSQL-ի շուրջ, որը միակ տվյալների բազան է՝ API-ն, երկարատև աշխատանքների համար նախատեսված worker-ը, և ընտրովի sandbox-ի ու ձայնային ծառայությունները: Վարձակալները և աշխատատեղերը տարանջատվում են տվյալների բազայի տողային անվտանգության միջոցով. յուրաքանչյուր ելքային հարցում անցնում է մեկ ելքային պահապանով: Կարդացեք [ճարտարապետության ակնարկը](docs/architecture/overview.md) և [որոշումները](docs/architecture/adr/README.md):
+
+<!-- from 0afe5135f019 -->
+## Կոնֆիգուրացիա
+
+Տեղադրիչը գրում է `.env` ֆայլը `compose.yml`-ի կողքին՝ պատահական գաղտնիքներով և ձեր տված հասցեով։
+Մնացած ամեն ինչ ընտրովի է և կարող է ավելացվել այնտեղ ավելի ուշ՝ OpenID Connect միասնական մուտքի, կոդի ավազարկղի, ձայնի, ClamAV-ի, Telegram-ի համար։ Յուրաքանչյուր կարգավորում
+նկարագրված է [`.env.example`](.env.example)-ում; գաղտնիքները կարող են տրվել նաև ֆայլերի տեսքով (`*_FILE`)։ Մոդելների
+մատուցողները, ելքային էլ. փոստը, բյուջեները, պահեստավորումը, մարդիկ և թույլտվությունները սահմանվում են հավելվածում՝ ադմինիստրատորի կողմից:
+
+<!-- from 844b96714c27 -->
+## API և հրամանի տող
+
+Հավելվածի բոլոր գործողություններն իրականացվում են `/api/v1` հասցեով փաստագրված HTTP API-ի միջոցով. յուրաքանչյուր օրինակ տրամադրում է իր OpenAPI փաստաթուղթը `/api/openapi.json` հասցեով: Անձնական API թոքենները թույլ են տալիս սկրիպտներին գործել ձեր անունից.
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+Ձեր համակարգչի տերմինալից `bragnan`-ը շփվում է ձեր օգնականի հետ, ուղարկում է նրան, ինչ տալիս է pipe-ը, պատասխանում է նրա հարցերին և հասանելի է դարձնում ձեր ֆայլերը, առաջադրանքներն ու կարգավորումները.
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Տես [Bragnan-ը տերմինալում](docs/guide/terminal.md):
+
+Տիպավորված TypeScript հաճախորդը գտնվում է [`packages/sdk`](packages/sdk) պանակում: API կոնտեյների ներսում գտնվող `bragnan` հրամանը մեկ այլ է և ընդգրկում է օպերատորի համար անհրաժեշտ ամեն ինչ՝ `doctor`, միգրացիաներ, կարգավորման հղումներ, հաշիվներ, հետին պլանի աշխատանքներ, բանալիների պտույտ: Տես [API-ն](docs/reference/api.md) և [bragnan հրամանը](docs/operations/cli.md):
+
+<!-- from a399e0c7781b -->
+## Խնդիրների լուծում
+
+- `/opt/bragnan/install.sh status`-ը ցույց է տալիս ծառայությունները, դրանց առողջական վիճակը և այն, ինչ գտել է `bragnan doctor`-ը:
+- Հավելվածի **Առողջություն** վահանակը ներկայացնում է յուրաքանչյուր ստուգումը և դրա վերաբերյալ առաջարկությունները:
+- Տեղադրման գրացուցակում `docker compose logs api worker` հրամանը ցույց է տալիս, թե ինչ են ասում ծառայությունները. գաղտնաբառերը երբեք չեն հայտնվում մատյաններում:
+- `ERR_SSL_PROTOCOL_ERROR` տեղադրումից անմիջապես հետո. դոմենը դեռ չի ուղղված սերվերին: Երբ այն ուղղվի, տեղադրման գրացուցակում `docker compose restart caddy` հրամանը միանգամից կստանա վկայագիրը ([DNS գրառումներ](https://docs.bragnan.com/operations/install#dns-records)):
+- Կորցրե՞լ եք տեղադրման հղումը: `/opt/bragnan/install.sh setup-link`-ը կտրամադրի նորը, քանի դեռ ադմինիստրատոր գոյություն չունի:
+
+Ավելին՝ [Առողջություն](docs/operations/health.md) և [Տեղադրում](docs/operations/install.md) բաժիններում:
+
+<!-- from 86e12a0cd37b -->
+## Անվտանգություն և գաղտնիություն
+
+Bragnan-ը պահում է ձեր նամակների, ֆայլերի և փողի բանալիները, ուստի այն կառուցված է պաշտպանված ձևով՝ լռելյայն մերժող գործիքներ, հաստատումներ ցանկացած գործողության համար, որն ազդեցություն ունի դրսում (բացառությամբ, երբ ադմինիստրատորը [օգնականին ազատ է թողնում](docs/guide/autonomy.md)), տողային մակարդակի անվտանգություն, SSRF-ի դեմ ելքային պաշտպանություն, գաղտնիքների ծրարային ծածկագրում, API-ի կամ աշխատողի համար Docker socket-ի բացակայություն, և հրապարակված [սպառնալիքների մոդել](docs/security/threat-model.md): Խնդրում ենք խոցելիությունները հայտնել մասնավոր կերպով, ինչպես նկարագրված է [SECURITY.md](SECURITY.md)-ում:
+
+<!-- from e56f05a5f7cd -->
+## Փաստաթղթեր
+
+**<https://docs.bragnan.com>**-ում դուք կգտնեք տեղադրումը, տեղադրման օգնականը, ուղեցույցներ յուրաքանչյուր
+հատկության համար, մոդելներ և ծախսեր, պահուստավորում և վերականգնում, սարքերի զուգավորում, հավելվածների գրում, API, անվտանգություն
+և ճարտարապետություն: Աղբյուրները գտնվում են [`docs/`](docs)-ում; `make docs-dev`-ը դրանք տեղական մակարդակով սպասարկում է:
+
+<!-- from 0d743703ccfd -->
+## Ներդրում
+
+Ողջունվում են սխալների մասին հաղորդումները, ուղղումները, թարգմանությունները, փաստաթղթերը և հավելվածները: Սկսեք [CONTRIBUTING.md](CONTRIBUTING.md)-ից; մարդկանց և ծրագրավորման գործակալների աշխատանքային կանոնները գտնվում են [AGENTS.md](AGENTS.md)-ում:
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Իրական մոդելները գործարկվում են միայն VM-ի ներսում մշակման ժամանակ, այնպես որ փորձարկվող գործակալը երբեք չի գործում ձեր սեփական համակարգչի վրա. տես [Ներդրում](docs/contributing.md#real-models-the-dev-vm):
+
+<!-- from 71d533edd1da -->
+## Արտոնագիր
+
+Apache-2.0. տե՛ս [LICENSE](LICENSE) և [NOTICE](NOTICE): Անվանումը և լոգոն ծածկված են
+[ապրանքանիշի քաղաքականությամբ](TRADEMARKS.md):

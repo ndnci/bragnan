@@ -6641,7 +6641,8 @@
       "trip": "Lizbon gezisinden önce ne hazırlamalıyım?",
       "garden": "Bahçe projesinin durumunu özetleyin.",
       "week": "Bu hafta hangi görevlerin süresi doluyor?",
-      "budget": "Kimin geldiğine bağlı olarak Lizbon gezisi ne kadara mal olur?"
+      "budget": "Kimin geldiğine bağlı olarak Lizbon gezisi ne kadara mal olur?",
+      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "Paranın gittiği yerler",
       "sharing": "Grup büyüklüğüne göre kişi başı ödeme",
       "question": "Hangi oteli aklımda tutmalıyım?"
+    },
+    "orbits": {
+      "intro": "Burada hızlandırılmış bir yıl var: oynat'a basın ve sahneyi başka bir açıdan görmek için sürükleyin.",
+      "title": "Güneş etrafında bir yıl",
+      "sun": "Güneş",
+      "earth": "Dünya",
+      "moon": "Ay",
+      "scale": "Boyutlar ve mesafeler <b>ölçekli değildir</b>: gerçek olanlarla Dünya görülemeyecek kadar küçük olurdu."
     },
     "offlineReply": "Çevrimdışı test modeli (hiçbir AI sağlayıcısı bağlı değil): Mesajınızı aldım “{request}”. Gerçek cevaplar için Bragnan'ım <arrow></arrow> Modeller'de bir model sağlayıcısı bağlayın.",
     "install": "Bragnan'ı yükle",

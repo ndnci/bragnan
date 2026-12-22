@@ -114,7 +114,9 @@ make docs       # docs/.vitepress/dist
 `DOCS_BASE` sets the path the site is served under. With `DOCS_REPOSITORY_URL` set, as in CI,
 the build fails on any dead link. `BRAGNAN_DOCS_URL` and `BRAGNAN_INSTALL_URL` are the project's
 own addresses (below); without them, pages show the GitHub ones. Only the home page and the quickstart are translated (into
-French, under `fr/`); write other pages in English.
+French, under `fr/`); write other pages in English. The README has a file per language
+(`README.fr.md`…), made from `README.md` by `node scripts/translate-readme.mjs` with the same key as
+`make translate` below: it translates the sections that changed, and leaves the others as people corrected them.
 
 The application itself is in the 22 languages of `crates/core/src/locale.rs`. A text is written in
 English first, in `packages/i18n/messages/en.json` (and its `mobile` and `extension` folders) or

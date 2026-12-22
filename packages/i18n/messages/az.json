@@ -6641,7 +6641,8 @@
       "trip": "Lissabon səfərindən əvvəl nə hazırlamalıyam?",
       "garden": "Bağ layihəsinin harada olduğunu xülasə et.",
       "week": "Bu həftə hansı tapşırıqlar vaxtıdır?",
-      "budget": "Lissabon səfərinin qiyməti kimin gəldiyinə görə nə qədər olacaq?"
+      "budget": "Lissabon səfərinin qiyməti kimin gəldiyinə görə nə qədər olacaq?",
+      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "Pulun hara getdiyi",
       "sharing": "Hər şəxsin nə qədər ödədiyi, qrup ölçüsünə görə",
       "question": "Hansı oteli yadımda saxlamalıyam?"
+    },
+    "orbits": {
+      "intro": "Budur, sürətləndirilmiş bir il: oynat düyməsinə basın və səhnəni başqa tərəfdən görmək üçün sürükləyin.",
+      "title": "Günəş ətrafında bir il",
+      "sun": "Günəş",
+      "earth": "Yer",
+      "moon": "Ay",
+      "scale": "Ölçülər və məsafələr <b>miqyaslı deyil</b>: real olanlarla, Yer görünməyəcək qədər kiçik olardı."
     },
     "offlineReply": "Oflayn test modeli (heç bir AI provayder qoşulmayıb): “{request}” mesajınızı aldım. Həqiqi cavablar üçün Bragnanımda <arrow></arrow> Modellər bölməsində bir model provayderi qoşun.",
     "install": "Bragnanı quraşdır",

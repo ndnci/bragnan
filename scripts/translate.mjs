@@ -107,30 +107,32 @@ async function reread(code, english, before, translated) {
     const batch = Object.fromEntries(
       fresh.slice(i, i + 40).map(([k, v]) => [k, { english: source[k], translation: v }]),
     );
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env[KEY]}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        temperature: 0,
-        response_format: { type: "json_object" },
-        messages: [
-          {
-            role: "system",
-            content:
-              `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ` +
-              "Correct a translation that breaks these rules, says something else than the English, or is not " +
-              "what a native speaker would write; adjust gender and agreement. Keep the others as they are. " +
-              "Never change what is between braces or the tags. The name Bragnan keeps its Latin letters in every " +
-              "language, also where the translation spelled it out. Answer with one JSON object: " +
-              "each key with its final translation as a string.",
-          },
-          { role: "user", content: JSON.stringify(batch) },
-        ],
-      }),
-    });
     let answer = {};
     try {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        // A connection that says nothing any more must not hold the other languages up.
+        signal: AbortSignal.timeout(180_000),
+        headers: { authorization: `Bearer ${env[KEY]}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: MODEL,
+          temperature: 0,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content:
+                `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ` +
+                "Correct a translation that breaks these rules, says something else than the English, or is not " +
+                "what a native speaker would write; adjust gender and agreement. Keep the others as they are. " +
+                "Never change what is between braces or the tags. The name Bragnan keeps its Latin letters in every " +
+                "language, also where the translation spelled it out. Answer with one JSON object: " +
+                "each key with its final translation as a string.",
+            },
+            { role: "user", content: JSON.stringify(batch) },
+          ],
+        }),
+      });
       if (!res.ok) throw new Error(String(res.status));
       answer = JSON.parse((await res.json()).choices[0].message.content);
     } catch (e) {

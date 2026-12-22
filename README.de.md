@@ -1,0 +1,272 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Deine eigene Intelligenz" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Kein weiterer Chatbot. Deine eigene Intelligenz.</strong><br>
+  Ein privater Assistent mit Gedächtnis, Dateien, Aufgaben, E-Mail, Sprache und Apps, der auf deinem Server läuft – mit den Sprachmodellen, die du wählst.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <strong>Deutsch</strong> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container-Images"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokumentation"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Demo testen"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0-Lizenz"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Der Bragnan-Startbildschirm" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, deinen Aufgaben, deinem Kalender und deinen E-Mails und fragt, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux-Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder deine Instanz an die Leute, die ihn entwickeln.
+
+<!-- from a87c3da18d78 -->
+## Schnellstart
+
+**[Probiere die Demo](https://docs.bragnan.com/demo/)** zuerst in deinem Browser aus: die echte Oberfläche mit
+fiktiven Daten, nichts zu installieren.
+
+**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das verwaltete Hosting derselben
+Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
+vollständig; nichts in diesem Repository hängt vom gehosteten Dienst ab.
+
+**Probiere es mit einem Befehl** aus, mit Docker auf jedem Rechner: PostgreSQL, die API, der Worker und die
+Web-App in einem Container, alles in einem Volume.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Öffne dann `http://localhost:3000`. Siehe [Alles in einem Container](docs/operations/all-in-one.md).
+
+**Auf einem Server, mit deiner Domain und HTTPS:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com antwortet nicht?</summary>
+
+Derselbe Installer, direkt vom aktuellen Release auf GitHub:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com leitet nur auf diese Datei weiter, und der Installer prüft sich ohnehin gegen die
+`SHA256SUMS` des Releases.
+</details>
+
+Der Installer fragt nach der Domain, prüft die Maschine, bietet an, Docker zu installieren, falls es fehlt,
+installiert neben allem, was dort bereits läuft, holt ein Zertifikat, erstellt den ersten Administrator
+und endet mit der zu öffnenden Adresse. Lieber vorher prüfen? Die
+[Installationsanleitung](https://docs.bragnan.com/operations/install) zeigt, wie man das Skript und seine Signatur zuerst
+überprüft, sowie alle Optionen (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
+
+| | Ein Container | Installer |
+|---|---|---|
+| Benötigt | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
+| HTTPS | dein Proxy oder deine Plattform | Caddy, oder dein Proxy |
+| Code-Sandbox, Browser, Sprache | nein | ja |
+| Dienste einzeln gehärtet | nein | ja |
+
+Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
+[`deploy/platforms`](deploy/platforms): siehe [die Plattform-Anleitung](docs/operations/platforms.md).
+
+Im Ruhezustand verbrauchen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
+[Ressourcennutzung](docs/operations/resources.md) für Messungen im Ruhezustand und unter Last.
+
+<!-- from 1f497189a5c1 -->
+## Was es macht
+
+- **Erinnerung, die du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Quellenangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
+- **Arbeit mit Freigabe.** Aufgaben mit einem Board und einem Kalender, Automatisierungen nach Zeitplan, bei Ereignissen oder bei signierten Webhooks, E-Mail-Konten, Dateien mit Versionen, Freigabelinks und ein Editor für Text und Code. Alles mit Außenwirkung (Senden, Löschen, Ausgeben) wartet auf deine Entscheidung.
+- **Jedes Modell, echte Budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, Gateways wie OpenRouter und Vercel AI Gateway, ein Dutzend Hosts für offene Modelle, jeder OpenAI-kompatible Server oder Ollama. Fallbacks zwischen Modellen, Preise, die du festlegst, und Ausgabenlimits, die vor jedem Aufruf in der Datenbank geprüft werden.
+- **Modelle, die du selbst trainierst.** Ein kleines Modell auf einer deiner Tabellen, das zuerst sagt, ob es besser ist als eine Schätzung; ein Sprachmodell, das eine Aufgabe aus von dir korrigierten Beispielen lernt; ein Roboter, der in einer Simulation laufen lernt. Alle drei über einen Bildschirm oder durch Fragen.
+- **Oder Modelle auf deiner eigenen Hardware.** Mit einem Knopf lädt ein Administrator Modelle herunter, die auf dem Server laufen: Text, Bilder, Video, Musik, Sprache. Jedes sagt, ob deine Maschine es ausführen kann. Optional und nicht vorhanden, bis du danach fragst.
+- **Jeder Schritt sichtbar.** Jede Anfrage ist ein Durchlauf, dessen Schritte live gestreamt werden und in der Aktivität bleiben, als Karte oder Zeitleiste, mit Modell, Tokens und Kosten jedes Schritts.
+- **Ein Tresor.** Anmeldungen, API-Schlüssel, Notizen und Einmalcodes, verschlüsselt mit dem Schlüssel der Instanz, vom Assistenten über einen Vermittler genutzt, der ihm nie das Geheimnis zeigt.
+- **Eine Sandbox und ein Browser.** Code läuft in abgeschotteten Containern; der Browser läuft dort auch, und du kannst über eine Live-Ansicht übernehmen, um dich anzumelden.
+- **Apps und MCP.** Signierte WebAssembly-Apps mit geprüften Berechtigungen und Registrierungen, ein Rust SDK, Apps, die der Assistent für dich schreibt und testet, und MCP-Server über HTTP oder stdio.
+- **Antworten, die du sehen und nutzen kannst.** Angeordnet in einer Karte, mit Diagrammen, Tabellen, Karten und Grafiken, und Schiebereglern, Formularen und Auswahlmöglichkeiten, die mit einem Druck antworten. Ein Teil, ein Roboter oder eine simulierte Bewegung wird in 3D angezeigt, zum Drehen und Abspielen. Frage mehrere Dinge gleichzeitig: jedes Thema hat seine eigene Karte neben der Kugel.
+- **Es kennt sich selbst.** Frage, was Bragnan kann: es sagt, was bereit ist, was ausgeschaltet ist und wie man es bekommt, und seine Antworten verlinken zu den Bildschirmen der App. Administratoren ändern Einstellungen durch Fragen.
+- **Es lernt aus seiner Arbeit.** Nach einer schwierigen Anfrage behält es, was funktioniert hat, als Skill und korrigiert den Skill, der es in die Irre geführt hat. Änderungen werden automatisch übernommen oder warten auf dich, wie du es wählst, und jeder frühere Text kann wiederhergestellt werden.
+- **Tiefenrecherche, innerhalb eines Budgets.** Es durchsucht das Web und wissenschaftliche Arbeiten, liest PDF und Office-Dokumente, schickt Helfer parallel und berichtet unterwegs; jede Anfrage kann ihr eigenes Budget und ihre eigene Zeit haben, die während des Laufs geändert werden können. Wissenschaftskits (Daten, R, CAD, Chemie, Biologie…) geben seiner Werkstatt die Werkzeuge eines Fachgebiets.
+- **Rollen und Autonomie.** Rollen legen fest, was jede Person tun und ausgeben darf; drei Modi, von vorsichtig bis frei, legen fest, wie viel der Assistent ohne Nachfrage tun darf, und alles bleibt anpassbar.
+- **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browser-Erweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Stimme im Browser oder auf dem Server. In 22 Sprachen, von Englisch über Arabisch, Chinesisch und Ukrainisch.
+- **Gebaut, um betrieben zu werden.** Ein Gesundheitscenter, Statistiken, Prometheus-Metriken, signierte Update-Benachrichtigungen, verschlüsselte Backups und sichere Wiederherstellungen.
+
+<!-- from c365463f67ce -->
+## Screenshots
+
+Echte Screenshots einer frischen Demo-Instanz mit fiktiven Daten, bei jedem Release neu erstellt
+(`make screenshots` lokal). Sie passen sich deinem GitHub-Theme an; klicke auf einen, um ihn in voller Größe zu öffnen.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Aufgaben auf einem Board"></picture></a><p align="center"><sub><b>Aufgaben</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Was der Agent weiß"></picture></a><p align="center"><sub><b>Gedächtnis</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Aktivität: vergangene Durchläufe und ihre Schritte"></picture></a><p align="center"><sub><b>Aktivität</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Statistiken: Tokens, Durchläufe und Kosten"></picture></a><p align="center"><sub><b>Statistiken</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Eine Antwort mit Schiebereglern, einem Diagramm und einer Tabelle"></picture></a><p align="center"><sub><b>Antworten zur Nutzung</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Eine Antwort in 3D: Erde und Mond um die Sonne"></picture></a><p align="center"><sub><b>Antworten in 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Die Details einer Anfrage: ihr Plan und ihre Aktionen"></picture></a><p align="center"><sub><b>Jeder Schritt einer Anfrage</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Die Gedächtniskarte"></picture></a><p align="center"><sub><b>Die Gedächtniskarte</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Skills, die der Assistent gelernt hat"></picture></a><p align="center"><sub><b>Was es gelernt hat</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Ein Roboter, der in einer Simulation laufen gelernt hat"></picture></a><p align="center"><sub><b>Modelle, die du trainierst</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">dunkel</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Eine Datei, die bearbeitet wird"></picture></a><p align="center"><sub><b>Dateien zum Bearbeiten</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dunkel</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Drei Autonomie-Modi"></picture></a><p align="center"><sub><b>So frei, wie du entscheidest</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">hell</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dunkel</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Wie alles zusammenhängt
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Eine Rust-Codebasis, die als mehrere Prozesse um PostgreSQL herum gebaut ist – die einzige Datenbank: die API, ein Worker für dauerhafte Jobs sowie optionale Sandbox- und Sprachdienste. Mandanten und Workspaces werden durch zeilenbasierte Sicherheit in der Datenbank voneinander getrennt; jede ausgehende Anfrage durchläuft eine einzige Egress-Wächterin. Lies die [Architekturübersicht](docs/architecture/overview.md) und die [Entscheidungen](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## Konfiguration
+
+Das Installationsprogramm schreibt `.env` neben `compose.yml` mit zufälligen Geheimnissen und der von dir angegebenen Adresse.
+Alles andere ist optional und kann später dort hinzugefügt werden: OpenID Connect für Single Sign-On, die Code-Sandbox, Sprachfunktionen, ClamAV, Telegram. Jede Einstellung ist
+in [`.env.example`](.env.example) beschrieben; Geheimnisse können auch als Dateien angegeben werden (`*_FILE`). Modellanbieter, ausgehende E-Mails, Budgets, Speicher, Personen und Berechtigungen werden in der App von einem Administrator festgelegt.
+
+<!-- from 844b96714c27 -->
+## API und Kommandozeile
+
+Alles, was die App macht, läuft über eine dokumentierte HTTP-API unter `/api/v1`; jede Instanz stellt
+ihr OpenAPI-Dokument unter `/api/openapi.json` bereit. Persönliche API-Tokens erlauben Skripten, in deinem Namen zu handeln:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+Von einem Terminal deines Computers aus spricht `bragnan` mit deinem Assistenten, sendet ihm, was eine Pipe liefert, beantwortet seine
+Fragen und greift auf deine Dateien, Aufgaben und Einstellungen zu:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Sieh dir [Bragnan in einem Terminal](docs/guide/terminal.md) an.
+
+Der typisierte TypeScript-Client ist in [`packages/sdk`](packages/sdk). Der `bragnan`-Befehl im
+API-Container ist ein anderer und deckt ab, was ein Operator braucht: `doctor`, Migrationen, Setup-Links, Konten,
+Hintergrundjobs, Schlüsselrotation. Sieh dir [Die API](docs/reference/api.md) und
+[Den bragnan-Befehl](docs/operations/cli.md) an.
+
+<!-- from a399e0c7781b -->
+## Fehlerbehebung
+
+- `/opt/bragnan/install.sh status` zeigt die Dienste, ihren Zustand und was `bragnan doctor` gefunden hat.
+- Das **Health**-Panel der App listet jede Prüfung mit Hinweisen zur Behebung auf.
+- `docker compose logs api worker` im Installationsverzeichnis zeigt, was die Dienste ausgeben; Geheimnisse tauchen nie in den Logs auf.
+- `ERR_SSL_PROTOCOL_ERROR` direkt nach der Installation: Die Domain zeigte noch nicht auf den Server. Sobald sie es tut, holt `docker compose restart caddy` im Installationsverzeichnis sofort das Zertifikat ([DNS-Einträge](https://docs.bragnan.com/operations/install#dns-records)).
+- Setup-Link verloren? `/opt/bragnan/install.sh setup-link` erstellt einen neuen, solange noch kein Administrator existiert.
+
+Mehr in [Health](docs/operations/health.md) und [Installation](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## Sicherheit und Privatsphäre
+
+Bragnan verwahrt die Schlüssel zu deinen E-Mails, deinen Dateien und deinem Geld – daher ist es defensiv aufgebaut:
+Tools, die standardmäßig alles verweigern, Freigaben für alles, was eine Wirkung nach außen hat (es sei denn, ein Administrator
+[lässt den Assistenten frei gewähren](docs/guide/autonomy.md)), zeilenbasierte Sicherheit, eine
+Egress-Absicherung gegen SSRF, Umschlagverschlüsselung für Geheimnisse, kein Docker-Socket für die API oder den
+Worker und ein veröffentlichtes [Bedrohungsmodell](docs/security/threat-model.md). Bitte melde
+Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
+
+<!-- from e56f05a5f7cd -->
+## Dokumentation
+
+**<https://docs.bragnan.com>**: Installation, der Setup-Assistent, Anleitungen für jede
+Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
+und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
+
+<!-- from 0d743703ccfd -->
+## Mitwirken
+
+Fehlerberichte, Fehlerbehebungen, Übersetzungen, Dokumentationen und Apps sind willkommen. Beginne mit
+[CONTRIBUTING.md](CONTRIBUTING.md); die Arbeitsregeln für Menschen und Code-Agenten sind in
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Echte Modelle laufen in der Entwicklung nur innerhalb der VM, sodass ein Agent im Test niemals auf deinem eigenen
+Computer agiert: siehe [Mitwirken](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Lizenz
+
+Apache-2.0: siehe [LICENSE](LICENSE) und [NOTICE](NOTICE). Der Name und das Logo unterliegen der
+[Markenrichtlinie](TRADEMARKS.md).

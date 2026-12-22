@@ -1,0 +1,268 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — თქვენი საკუთარი ინტელექტი" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>არა კიდევ ერთი ჩატბოტი. თქვენი საკუთარი ინტელექტი.</strong><br>
+  პირადი ასისტენტი მეხსიერებით, ფაილებით, ამოცანებით, ფოსტით, ხმითა და აპებით, რომელიც მუშაობს თქვენს სერვერზე
+  თქვენ მიერ არჩეული ენობრივი მოდელებით.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <strong>ქართული</strong> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan-ის მთავარი ეკრანი" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan არის ასისტენტი, რომელსაც თქვენ თავად მასპინძლობთ. ის იმახსოვრებს იმას, რაც თქვენთვის მნიშვნელოვანია, მუშაობს თქვენს
+ფაილებთან, ამოცანებთან, კალენდართან და ფოსტასთან, და იკითხავს, სანამ რაიმეს გააკეთებს, რასაც გარე გავლენა ექნება. ის მუშაობს
+ერთ Linux სერვერზე Docker-ით, ინახავს თქვენს მონაცემებს თქვენს PostgreSQL-ში და თქვენს მოცულობებში, და უკავშირდება
+მოდელების პროვაიდერებს, რომლებსაც თქვენ უერთდებით: მასპინძლობილს თქვენი საკუთარი გასაღებებით, ან Ollama-ს თქვენს საკუთარ
+აპარატურაზე. ის არაფერს აგზავნის თქვენს ან თქვენი ინსტანციის შესახებ მის შემქმნელებთან.
+
+<!-- from a87c3da18d78 -->
+## სწრაფი დაწყება
+
+**[სცადეთ დემო](https://docs.bragnan.com/demo/)** პირველ რიგში, თქვენს ბრაუზერში: რეალური ინტერფეისი
+გამოგონილი მონაცემებით, არაფრის დაყენება არ გჭირდებათ.
+
+**არ გსურთ სერვერის გაშვება?** [Bragnan Cloud](https://www.bragnan.com) არის იგივე ღია კოდის პროგრამული უზრუნველყოფის მართული ჰოსტინგი:
+დაინსტალირებული, განახლებული და დაბეკაპირებული თქვენთვის. თვითჰოსტინგი რჩება უფასო და
+სრული; ამ საცავში არაფერია დამოკიდებული ჰოსტირებულ სერვისზე.
+
+**სცადეთ ერთი ბრძანებით**, Docker-ით ნებისმიერ მანქანაზე: PostgreSQL, API, ვორკერი და
+ვებ აპლიკაცია ერთ კონტეინერში, ყველაფერი ერთ მოცულობაში.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+შემდეგ გახსენით `http://localhost:3000`. იხილეთ [ყველაფერი ერთ კონტეინერში](docs/operations/all-in-one.md).
+
+**სერვერზე, თქვენი დომენითა და HTTPS-ით:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com არ პასუხობს?</summary>
+
+იგივე ინსტალატორი, პირდაპირ GitHub-ის უახლესი რელიზიდან:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com მხოლოდ გადამისამართებს იმ ფაილზე, და ინსტალატორი ნებისმიერ შემთხვევაში ამოწმებს საკუთარ თავს
+რელიზის `SHA256SUMS`-თან.
+</details>
+
+ინსტალატორი ითხოვს დომენს, ამოწმებს მანქანას, სთავაზობს Docker-ის დაყენებას თუ აკლია,
+აყენებს ყველაფერს იმის გვერდით, რაც უკვე მუშაობს, იღებს სერტიფიკატს, ქმნის პირველ ადმინისტრატორს
+და მთავრდება გასახსნელი მისამართით. გირჩევნიათ შეამოწმოთ გაშვებამდე?
+[ინსტალაციის სახელმძღვანელო](https://docs.bragnan.com/operations/install) გვიჩვენებს, როგორ გადაამოწმოთ სკრიპტი
+და მისი ხელმოწერა, და ყველა ვარიანტი (`check` მხოლოდ ამოწმებს; `--dry-run` აჩვენებს რას
+გააკეთებს).
+
+| | ერთი კონტეინერი | ინსტალატორი |
+|---|---|---|
+| საჭიროებს | ნებისმიერი კონტეინერის ძრავა | Linux, Docker Compose-ით (შემოთავაზებული) |
+| HTTPS | თქვენი პროქსი ან პლატფორმა | Caddy, ან თქვენი პროქსი |
+| კოდის ქვიშაყუთი, ბრაუზერი, ხმა | არა | დიახ |
+| სერვისები გამაგრებული ინდივიდუალურად | არა | დიახ |
+
+შაბლონები **Coolify**-სთვის, **Dokploy**-სთვის და **OpenShip**-სთვის არის
+[`deploy/platforms`](deploy/platforms)-ში: იხილეთ [პლატფორმების სახელმძღვანელო](docs/operations/platforms.md).
+
+დასვენების დროს ოთხი სერვისი ერთად იყენებს დაახლოებით 150 MiB მეხსიერებას; იხილეთ
+[რესურსების გამოყენება](docs/operations/resources.md) გაზომვებისთვის დასვენებისა და დატვირთვის დროს.
+
+<!-- from 1f497189a5c1 -->
+## რას აკეთებს
+
+- **მეხსიერება, რომელსაც ხედავთ.** ის, რასაც ისწავლის, ინახება თემებისა და პროექტების მიხედვით, წყაროს მითითებით. თქვენ შეგიძლიათ შეასწოროთ, ექსპორტი გაუკეთოთ ან დაავიწყოთ; პირადი რეჟიმი აჩერებს სწავლას.
+- **მუშაობა, დამტკიცებით.** ამოცანები დაფითა და კალენდრით, ავტომატიზაციები გრაფიკით, მოვლენებით ან ხელმოწერილი ვებჰუკებით, ფოსტის ანგარიშები, ფაილები ვერსიებით, გაზიარების ბმულები და ტექსტისა და კოდის რედაქტორი. ყველაფერი, რასაც გარეთ ეფექტი აქვს (გაგზავნა, წაშლა, ხარჯვა), ელოდება თქვენს გადაწყვეტილებას.
+- **ნებისმიერი მოდელი, რეალური ბიუჯეტები.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, კარიბჭეები, როგორიცაა OpenRouter და Vercel AI Gateway, ათეულობით ღია მოდელის ჰოსტი, ნებისმიერი OpenAI-თავსებადი სერვერი, ან Ollama. სათადარიგო მოდელები, თქვენ მიერ დადგენილი ფასები, და ხარჯვის ლიმიტები, რომლებიც მოწმდება მონაცემთა ბაზაში ყოველი გამოძახების წინ.
+- **მოდელები, რომლებსაც თავად ავარჯიშებთ.** პატარა მოდელი თქვენს ერთ-ერთ ცხრილზე, რომელიც ჯერ ამბობს, უკეთესია თუ არა ვარაუდზე; ენობრივი მოდელი, რომელსაც ასწავლეთ ერთი ამოცანა თქვენ მიერ შესწორებული მაგალითებიდან; რობოტი, რომელიც სწავლობს სიარულს სიმულაციაში. სამივე ეკრანიდან, ან კითხვით.
+- **ან მოდელები საკუთარ აპარატურაზე.** ღილაკით, ადმინისტრატორი ჩამოტვირთავს მოდელებს, რომლებიც მუშაობს სერვერზე: ტექსტი, სურათები, ვიდეო, მუსიკა, მეტყველება. თითოეული ამბობს, შეუძლია თუ არა თქვენს მანქანას მისი გაშვება. არჩევითი, და არ არის, სანამ არ მოითხოვთ.
+- **ყოველი ნაბიჯი ხილული.** თითოეული მოთხოვნა არის გაშვება, რომლის ნაბიჯები ნაკადად გადმოიცემა ცოცხლად და რჩება აქტივობაში, როგორც რუკა ან ვადების ხაზი, თითოეულის მოდელით, ტოკენებითა და ღირებულებით.
+- **სეიფი.** შესვლის მონაცემები, API გასაღებები, შენიშვნები და ერთჯერადი კოდები, დაშიფრული ინსტანციის გასაღებით, რომელსაც ასისტენტი იყენებს ბროკერის მეშვეობით, რომელიც არასოდეს უჩვენებს მას საიდუმლოს.
+- **ქვიშის ყუთი და ბრაუზერი.** კოდი მუშაობს ჩაკეტილ კონტეინერებში; ბრაუზერიც იქ მუშაობს, და თქვენ შეგიძლიათ ჩაერიოთ ცოცხალი ხედიდან შესასვლელად.
+- **აპები და MCP.** ხელმოწერილი WebAssembly აპები განხილული ნებართვებითა და რეესტრებით, Rust SDK, აპები, რომლებსაც ასისტენტი წერს და ტესტავს თქვენთვის, და MCP სერვერები HTTP ან stdio-ზე.
+- **პასუხები, რომლებსაც ხედავთ და იყენებთ.** განლაგებულია ბარათში, დიაგრამებით, ცხრილებით, რუკებითა და სქემებით, და სლაიდერებით, ფორმებითა და არჩევანით, რომლებიც პასუხობენ დაჭერით. ნაწილი, რობოტი ან სიმულირებული მოძრაობა ნაჩვენებია 3D-ში, შემობრუნებისა და გამეორებისთვის. ჰკითხეთ რამდენიმე რამ ერთდროულად: თითოეულ თემას აქვს თავისი ბარათი სფეროს გვერდით.
+- **მან იცის საკუთარი თავი.** ჰკითხეთ, რისი გაკეთება შეუძლია Bragnan-ს: ის ამბობს, რა არის მზად, რა არის გამორთული და როგორ მიიღოთ იგი, და მისი პასუხები უკავშირდება აპის ეკრანებს. ადმინისტრატორები ცვლიან პარამეტრებს კითხვით.
+- **ის სწავლობს თავისი მუშაობიდან.** რთული მოთხოვნის შემდეგ ის ინახავს იმას, რაც იმუშავა, როგორც უნარი, და ასწორებს უნარს, რომელმაც შეცდომაში შეიყვანა. ცვლილებები გამოიყენება თავისით ან ელოდება თქვენ, როგორც აირჩევთ, და ნებისმიერი ადრინდელი ტექსტი შეიძლება დაბრუნდეს.
+- **ღრმა კვლევა, ბიუჯეტის ფარგლებში.** ის ეძებს ვებსა და სამეცნიერო ნაშრომებს, კითხულობს PDF-სა და ოფისის დოკუმენტებს, აგზავნის დამხმარეებს გვერდიგვერდ და აცნობებს გზაზე; თითოეულ მოთხოვნას შეიძლება ჰქონდეს საკუთარი ბიუჯეტი და დრო, შეცვლილი მისი მუშაობის დროს. სამეცნიერო ნაკრებები (მონაცემები, R, CAD, ქიმია, ბიოლოგია…) აძლევს მის სახელოსნოს დარგის ინსტრუმენტებს.
+- **როლები და ავტონომია.** როლები ამბობენ, რისი გაკეთება და ხარჯვა შეუძლია თითოეულ ადამიანს; სამი რეჟიმი, ფრთხილიდან თავისუფლამდე, ადგენს, რამდენის გაკეთება შეუძლია ასისტენტს კითხვის გარეშე, და ყველაფერი რჩება რეგულირებადი.
+- **ყველგან, სადაც ხართ.** ვებ აპი, ტელეფონის აპი, ბრაუზერის გაფართოება და ბრძანება თქვენი ტერმინალისთვის, პირდაპირ დაწყვილებული თქვენს ინსტანციასთან; 22 ჩატის აპი, Telegram, WhatsApp, Signal, Slack, Teams და Matrix-დან IRC, XMPP, LINE, Zalo, Feishu და DingTalk-მდე; შეტყობინებები ntfy, Gotify, Pushover ან თქვენი ხელმოწერილი ვებჰუკით; ხმა ბრაუზერში ან სერვერზე. 22 ენაზე, ინგლისურიდან არაბულ, ჩინურ და უკრაინულამდე.
+- **აშენებულია გასაშვებად.** ჯანმრთელობის ცენტრი, სტატისტიკა, Prometheus მეტრიკები, ხელმოწერილი განახლების შეტყობინებები, დაშიფრული სარეზერვო ასლები და უსაფრთხო აღდგენები.
+
+<!-- from c365463f67ce -->
+## ეკრანის ანაბეჭდები
+
+ახალი დემო ინსტანციის რეალური ეკრანის ანაბეჭდები გამოგონილი მონაცემებით, ხელახლა გადაღებული ყოველი გამოშვებისას (ლოკალურად `make screenshots`). ისინი მიჰყვებიან თქვენს GitHub თემას; დააწკაპუნეთ ერთზე, რომ სრულ ზომაში გახსნათ.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="დაფაზე ამოცანები"></picture></a><p align="center"><sub><b>ამოცანები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="რა იცის აგენტმა"></picture></a><p align="center"><sub><b>მეხსიერება</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="აქტივობა: წინა გაშვებები და მათი ნაბიჯები"></picture></a><p align="center"><sub><b>აქტივობა</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="სტატისტიკა: ტოკენები, გაშვებები და ხარჯები"></picture></a><p align="center"><sub><b>სტატისტიკა</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="პასუხი სლაიდერებით, დიაგრამით და ცხრილით"></picture></a><p align="center"><sub><b>პასუხები გამოყენებისთვის</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D პასუხი: დედამიწა და მთვარე მზის გარშემო"></picture></a><p align="center"><sub><b>3D პასუხები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="მოთხოვნის დეტალები: მისი გეგმა და მოქმედებები"></picture></a><p align="center"><sub><b>მოთხოვნის ყოველი ნაბიჯი</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="მეხსიერების რუკა"></picture></a><p align="center"><sub><b>მეხსიერების რუკა</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="უნარები, რომლებიც ასისტენტმა ისწავლა"></picture></a><p align="center"><sub><b>რა ისწავლა</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="რობოტი, რომელმაც ისწავლა სიარული სიმულაციაში"></picture></a><p align="center"><sub><b>მოდელები, რომლებსაც თქვენ ავარჯიშებთ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="ფაილი, რომელიც რედაქტირდება"></picture></a><p align="center"><sub><b>ფაილები რედაქტირებისთვის</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="ავტონომიის სამი რეჟიმი"></picture></a><p align="center"><sub><b>იმდენად თავისუფალი, რამდენადაც თქვენ გადაწყვეტთ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">მუქი</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## როგორ ჯდება ეს ყველაფერი ერთმანეთში
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+ერთი Rust კოდის ბაზა, რომელიც აგებულია რამდენიმე პროცესის სახით PostgreSQL-ის გარშემო – ერთადერთი მონაცემთა ბაზა: API, მუშა (worker) მუდმივი სამუშაოებისთვის, და არჩევითი sandbox და ხმოვანი სერვისები. Tenants-ები (მომხმარებლები) და workspaces-ები (სამუშაო სივრცეები) ერთმანეთისგან გამოყოფილია მონაცემთა ბაზაში სტრიქონის დონის უსაფრთხოებით; ყოველი გამავალი მოთხოვნა გადის ერთ egress guard-ში. წაიკითხეთ [არქიტექტურის მიმოხილვა](docs/architecture/overview.md) და [გადაწყვეტილებები](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## კონფიგურაცია
+
+ინსტალატორი ქმნის `.env` ფაილს `compose.yml`-ის გვერდით, რომელშიც ინახება შემთხვევითი საიდუმლო მონაცემები და თქვენ მიერ მითითებული მისამართი.
+ყველაფერი დანარჩენი არჩევითია და მოგვიანებით შეგიძლიათ დაამატოთ: OpenID Connect ერთიანი შესვლისთვის, კოდის ქვიშის ყუთი, ხმა, ClamAV, Telegram. თითოეული პარამეტრი აღწერილია [`.env.example`](.env.example)-ში; საიდუმლო მონაცემების მიწოდება ასევე შესაძლებელია ფაილების სახით (`*_FILE`). მოდელების პროვაიდერები, გამავალი ელფოსტა, ბიუჯეტები, მეხსიერება, მომხმარებლები და ნებართვები კონფიგურირდება აპლიკაციაში, ადმინისტრატორის მიერ.
+
+<!-- from 844b96714c27 -->
+## API და ბრძანების ხაზი
+
+აპლიკაციის ყველა ფუნქცია ხელმისაწვდომია `/api/v1`-ზე დოკუმენტირებული HTTP API-ის მეშვეობით; თითოეული ინსტანცია თავის OpenAPI დოკუმენტს ემსახურება `/api/openapi.json`-ზე. პერსონალური API ტოკენები საშუალებას აძლევს სკრიპტებს იმოქმედონ თქვენი სახელით:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+თქვენი კომპიუტერის ტერმინალიდან, `bragnan` ესაუბრება თქვენს ასისტენტს, უგზავნის იმას, რასაც pipe-ი აწვდის, პასუხობს მის კითხვებს, და წვდება თქვენს ფაილებს, ამოცანებსა და პარამეტრებს:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+იხილეთ [Bragnan ტერმინალში](docs/guide/terminal.md).
+
+ტიპიზირებული TypeScript კლიენტი არის [`packages/sdk`](packages/sdk)-ში. `bragnan` ბრძანება API კონტეინერში არის სხვა, და მოიცავს იმას, რაც ოპერატორს სჭირდება: `doctor`, მიგრაციები, დაყენების ბმულები, ანგარიშები, ფონური სამუშაოები, გასაღებების როტაცია. იხილეთ [API](docs/reference/api.md) და [bragnan ბრძანება](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## პრობლემების მოგვარება
+
+- `/opt/bragnan/install.sh status` აჩვენებს სერვისებს, მათ ჯანმრთელობას და რა იპოვა `bragnan doctor`-მა.
+- აპლიკაციის **ჯანმრთელობის** პანელი ჩამოთვლის თითოეულ შემოწმებას და რა უნდა გააკეთოთ მასთან.
+- `docker compose logs api worker` ინსტალაციის დირექტორიაში აჩვენებს რას ამბობენ სერვისები; საიდუმლოები არასდროს ჩნდება ლოგებში.
+- `ERR_SSL_PROTOCOL_ERROR` ინსტალაციის შემდეგ: დომენი ჯერ არ იყო მიმართული სერვერზე. როგორც კი მიმართული იქნება, `docker compose restart caddy` ინსტალაციის დირექტორიაში მაშინვე იღებს სერტიფიკატს ([DNS ჩანაწერები](https://docs.bragnan.com/operations/install#dns-records)).
+- დაკარგეთ setup ბმული? `/opt/bragnan/install.sh setup-link` გასცემს ახალს, სანამ ადმინისტრატორი ჯერ არ არსებობს.
+
+მეტი იხილეთ [ჯანმრთელობა](docs/operations/health.md) და [ინსტალაცია](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## უსაფრთხოება და კონფიდენციალურობა
+
+Bragnan ინახავს თქვენი ფოსტის, ფაილებისა და ფულის გასაღებებს, ამიტომ იგი თავდაცვითადაა აგებული:
+ნაგულისხმევი უარყოფის ინსტრუმენტები, ნებართვები ნებისმიერ იმ მოქმედებაზე, რომელსაც გარეზე გავლენა აქვს (თუ ადმინისტრატორი
+[არ ათავისუფლებს ასისტენტს](docs/guide/autonomy.md)), სტრიქონის დონის უსაფრთხოება,
+SSRF-ისგან დამცავი გამავალი ტრაფიკის მცველი, საიდუმლო მონაცემების კონვერტული დაშიფვრა, Docker-ის სოკეტის გარეშე API-სთვის ან
+მუშაკისთვის, და გამოქვეყნებული [საფრთხის მოდელი](docs/security/threat-model.md). გთხოვთ, დაუცველობები პირადად შეატყობინეთ, როგორც აღწერილია [SECURITY.md](SECURITY.md)-ში.
+
+<!-- from e56f05a5f7cd -->
+## დოკუმენტაცია
+
+**<https://docs.bragnan.com>**: ინსტალაცია, დაყენების ასისტენტი, თითოეული ფუნქციის სახელმძღვანელოები, მოდელები და ხარჯები, სარეზერვო ასლები და აღდგენა, მოწყობილობების დაწყვილება, აპების შექმნა, API, უსაფრთხოება
+და არქიტექტურა. წყაროები მოცემულია [`docs/`](docs)-ში; `make docs-dev` მათ ლოკალურად ემსახურება.
+
+<!-- from 0d743703ccfd -->
+## წვლილის შეტანა
+
+Bug-ების შეტყობინებები, შესწორებები, თარგმანები, დოკუმენტაცია და აპლიკაციები მისასალმებელია. დაიწყეთ
+[CONTRIBUTING.md](CONTRIBUTING.md)-ით; ადამიანებისა და კოდირების აგენტების სამუშაო წესები მოცემულია
+[AGENTS.md](AGENTS.md)-ში.
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+რეალური მოდელები მუშაობს მხოლოდ VM-ის შიგნით, განვითარების რეჟიმში, ამიტომ ტესტირების ქვეშ მყოფი აგენტი არასოდეს მოქმედებს თქვენს კომპიუტერზე: იხილეთ [წვლილის შეტანა](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## ლიცენზია
+
+Apache-2.0: იხილეთ [LICENSE](LICENSE) და [NOTICE](NOTICE). სახელი და ლოგო დაცულია
+[სავაჭრო ნიშნის პოლიტიკით](TRADEMARKS.md).

@@ -1,0 +1,261 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — A sua própria inteligência" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Não é outro chatbot. É a sua própria inteligência.</strong><br>
+  Um assistente pessoal com memória, ficheiros, tarefas, correio, voz e aplicações, que corre no seu servidor
+  com os modelos de linguagem que escolher.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <strong>Português</strong> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Lançamento"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Imagens de contentor"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentação"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Experimente a demonstração"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Licença Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="O ecrã inicial do Bragnan" width="100%"></picture></a>
+</p>
+
+---
+
+O Bragnan é um assistente que aloja por si. Lembra-se do que é importante para si, trabalha com os seus
+ficheiros, tarefas, calendário e correio, e pergunta antes de fazer algo que tenha efeito no exterior. Corre
+num servidor Linux com Docker, guarda os seus dados no seu PostgreSQL e nos seus volumes, e comunica
+com os fornecedores de modelo que ligar: os alojados com as suas próprias chaves, ou o Ollama no seu próprio
+hardware. Não envia nada sobre si ou sobre a sua instância para quem o faz.
+
+<!-- from a87c3da18d78 -->
+## Início rápido
+
+**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com dados fictícios, nada a instalar.
+
+**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste mesmo software de código aberto: instalado, atualizado e com cópias de segurança para si. O auto-alojamento continua gratuito e completo; nada neste repositório depende do serviço alojado.
+
+**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a aplicação web num único contentor, tudo num único volume.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Depois abra `http://localhost:3000`. Consulte [Tudo num contentor](docs/operations/all-in-one.md).
+
+**Num servidor, com o seu domínio e HTTPS:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>O get.bragnan.com não responde?</summary>
+
+O mesmo instalador, diretamente da versão mais recente no GitHub:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica-se a si próprio contra os `SHA256SUMS` da versão de qualquer forma.
+</details>
+
+O instalador pergunta pelo domínio, verifica a máquina, oferece-se para instalar o Docker se estiver em falta, instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador e termina no endereço a abrir. Prefere verificar antes de executar? O [guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar o script e a sua assinatura primeiro, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
+
+| | Um contentor | Instalador |
+|---|---|---|
+| Necessita | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
+| HTTPS | o seu proxy ou plataforma | Caddy, ou o seu proxy |
+| Sandbox de código, navegador, voz | não | sim |
+| Serviços endurecidos um a um | não | sim |
+
+Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em [`deploy/platforms`](deploy/platforms): consulte [o guia de plataformas](docs/operations/platforms.md).
+
+Em repouso, os quatro serviços usam cerca de 150 MiB de memória no total; consulte [Uso de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
+
+<!-- from 1f497189a5c1 -->
+## O que faz
+
+- **Memória que pode ver.** O que aprende é classificado em tópicos e projetos, com a origem. Corrige, exporta ou faz esquecer; o modo privado impede que aprenda.
+- **Trabalho, com aprovação.** Tarefas com um painel e um calendário, automações agendadas, em eventos ou em webhooks assinados, contas de correio, ficheiros com versões, links de partilha e um editor de texto e código. Qualquer ação com efeito externo (enviar, eliminar, gastar) aguarda a sua decisão.
+- **Qualquer modelo, orçamentos reais.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways como OpenRouter e Vercel AI Gateway, uma dúzia de anfitriões de modelos abertos, qualquer servidor compatível com OpenAI, ou Ollama. Alternativas entre modelos, preços que define e limites de gastos verificados na base de dados antes de cada chamada.
+- **Modelos que treina.** Um modelo pequeno numa das suas tabelas, que primeiro diz se é melhor do que um palpite; um modelo de linguagem ensinado a realizar uma tarefa a partir de exemplos que corrigiu; um robot que aprende a andar numa simulação. Todos os três a partir de um ecrã, ou ao perguntar.
+- **Ou modelos no seu próprio hardware.** Com um botão, um administrador transfere modelos que correm no servidor: texto, imagens, vídeo, música, fala. Cada um diz se a sua máquina o pode executar. Opcional, e ausente até pedir.
+- **Cada passo visível.** Cada pedido é uma execução cujos passos são transmitidos em direto e ficam na Atividade, como um mapa ou uma linha cronológica, com o modelo, tokens e custo de cada um.
+- **Um cofre.** Logins, chaves de API, notas e códigos de uso único, encriptados com a chave da instância, usados pelo assistente através de um intermediário que nunca lhe mostra o segredo.
+- **Uma sandbox e um browser.** O código corre em contentores isolados; o browser corre lá também, e pode assumir o controlo a partir de uma vista em direto para iniciar sessão.
+- **Aplicações e MCP.** Aplicações WebAssembly assinadas com permissões e registos revistos, um SDK Rust, aplicações que o assistente escreve e testa para si, e servidores MCP sobre HTTP ou stdio.
+- **Respostas que pode ver e usar.** Dispostas num cartão, com gráficos, tabelas, mapas e diagramas, e controlos deslizantes, formulários e opções que respondem com um toque. Uma peça, um robot ou um movimento simulado mostra-se em 3D, para rodar e reproduzir. Pergunte várias coisas ao mesmo tempo: cada tópico tem o seu cartão ao lado da esfera.
+- **Conhece-se a si próprio.** Pergunte o que o Bragnan pode fazer: ele diz o que está pronto, o que está desligado e como obtê-lo, e as suas respostas ligam para os ecrãs da aplicação. Os administradores alteram definições ao perguntar.
+- **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o induziu em erro. As alterações aplicam-se automaticamente ou aguardam por si, como preferir, e qualquer texto anterior pode ser reposto.
+- **Investigação aprofundada, dentro de um orçamento.** Pesquisa na web e artigos científicos, lê PDF e documentos de escritório, envia ajudantes lado a lado e relata pelo caminho; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) dão à sua oficina as ferramentas de uma área.
+- **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
+- **Onde quer que esteja.** A aplicação web, uma aplicação para telemóvel, uma extensão de browser e um comando para o seu terminal, emparelhados diretamente com a sua instância; 22 aplicações de chat, do Telegram, WhatsApp, Signal, Slack, Teams e Matrix ao IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notificações no ntfy, Gotify, Pushover ou um webhook assinado seu; voz no browser ou no servidor. Em 22 línguas, do inglês ao árabe, chinês e ucraniano.
+- **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, avisos de atualização assinados, backups encriptados e restauros seguros.
+
+<!-- from c365463f67ce -->
+## Capturas de Ecrã
+
+Ecrãs reais de uma instância de demonstração recente com dados fictícios, capturados novamente a cada lançamento
+(`make screenshots` localmente). Seguem o tema do seu GitHub; clique numa para a abrir em tamanho real.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Tarefas num quadro"></picture></a><p align="center"><sub><b>Tarefas</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="O que o agente sabe"></picture></a><p align="center"><sub><b>Memória</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Atividade: execuções passadas e os seus passos"></picture></a><p align="center"><sub><b>Atividade</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Estatísticas: tokens, execuções e custos"></picture></a><p align="center"><sub><b>Estatísticas</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Uma resposta com controlos deslizantes, um gráfico e uma tabela"></picture></a><p align="center"><sub><b>Respostas úteis</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Uma resposta em 3D: a Terra e a Lua à volta do Sol"></picture></a><p align="center"><sub><b>Respostas em 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Os detalhes de um pedido: o seu plano e as suas ações"></picture></a><p align="center"><sub><b>Cada passo de um pedido</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="O mapa da memória"></picture></a><p align="center"><sub><b>O mapa da memória</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Competências que o assistente aprendeu"></picture></a><p align="center"><sub><b>O que aprendeu</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Um robô que aprendeu a andar numa simulação"></picture></a><p align="center"><sub><b>Modelos que treina</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">escuro</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Um ficheiro a ser editado"></picture></a><p align="center"><sub><b>Ficheiros para editar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">escuro</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Três modos de autonomia"></picture></a><p align="center"><sub><b>À sua medida</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">claro</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">escuro</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Como se articula
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Uma base de código Rust compilada como alguns processos em torno do PostgreSQL, a única base de dados: a API, um
+trabalhador para tarefas duráveis, e serviços opcionais de sandbox e voz. Os inquilinos e espaços de trabalho são mantidos
+separados por segurança ao nível das linhas na base de dados; todos os pedidos de saída passam por uma
+guarda de egresso. Leia a [visão geral da arquitetura](docs/architecture/overview.md) e as
+[decisões](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## Configuração
+
+O instalador escreve o `.env` ao lado do `compose.yml` com segredos aleatórios e o endereço que indicou.
+Tudo o resto é opcional e pode ser adicionado lá posteriormente: OpenID Connect para início de sessão único, a sandbox de código, voz, ClamAV, Telegram. Cada definição está
+descrita em [`.env.example`](.env.example); os segredos também podem ser fornecidos como ficheiros (`*_FILE`). Os fornecedores
+de modelos, o correio eletrónico de saída, os orçamentos, o armazenamento, as pessoas e as permissões são definidos na aplicação, por um administrador.
+
+<!-- from 844b96714c27 -->
+## API e linha de comandos
+
+Tudo o que a aplicação faz passa por uma API HTTP documentada em `/api/v1`; cada instância serve o seu documento OpenAPI em `/api/openapi.json`. Os tokens de API pessoais permitem que os scripts ajam como o utilizador:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+A partir de um terminal do seu computador, o `bragnan` comunica com o assistente, envia-lhe o que um pipe fornece, responde às suas perguntas e acede aos seus ficheiros, tarefas e definições:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Consulte [Bragnan num terminal](docs/guide/terminal.md).
+
+O cliente TypeScript com tipos está em [`packages/sdk`](packages/sdk). O comando `bragnan` dentro do contentor da API é outro, e cobre o que um operador precisa: `doctor`, migrações, links de configuração, contas, tarefas em segundo plano e rotação de chaves. Consulte [A API](docs/reference/api.md) e [O comando bragnan](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## Resolução de Problemas
+
+- `/opt/bragnan/install.sh status` mostra os serviços, a sua saúde e o que o `bragnan doctor` encontrou.
+- O painel **Saúde** da aplicação lista cada verificação com o que fazer em relação a ela.
+- `docker compose logs api worker` no diretório de instalação mostra o que os serviços dizem; os segredos nunca aparecem nos registos.
+- `ERR_SSL_PROTOCOL_ERROR` logo após a instalação: o domínio ainda não apontava para o servidor. Quando apontar, `docker compose restart caddy` no diretório de instalação obtém o certificado de imediato ([registos DNS](https://docs.bragnan.com/operations/install#dns-records)).
+- Perdeu o link de configuração? `/opt/bragnan/install.sh setup-link` emite um novo, desde que ainda não exista nenhum administrador.
+
+Mais em [Saúde](docs/operations/health.md) e [Instalação](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## Segurança e privacidade
+
+O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro, pelo que é construído de forma defensiva: ferramentas de negação por omissão, aprovações para tudo o que tenha efeito no exterior (a menos que um administrador [deixe a oficina livre](docs/guide/autonomy.md)), segurança ao nível da linha, um guarda de egresso contra SSRF, encriptação de envelope para segredos, sem socket Docker para a API ou o worker, e um [modelo de ameaças](docs/security/threat-model.md) publicado. Por favor, reporte vulnerabilidades de forma privada, conforme descrito em [SECURITY.md](SECURITY.md).
+
+<!-- from e56f05a5f7cd -->
+## Documentação
+
+**<https://docs.bragnan.com>**: instalação, o assistente de configuração, guias para cada
+funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
+e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
+
+<!-- from 0d743703ccfd -->
+## Contribuir
+
+São bem-vindos relatórios de erros, correções, traduções, documentação e aplicações. Comece por
+[CONTRIBUTING.md](CONTRIBUTING.md); as regras de trabalho para pessoas e agentes de programação estão em
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Os modelos reais são executados em desenvolvimento apenas dentro da VM, portanto, um agente em teste nunca age no seu próprio
+computador: veja [Contribuir](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Licença
+
+Apache-2.0: consulte o [LICENSE](LICENSE) e o [NOTICE](NOTICE). O nome e o logótipo estão abrangidos pela
+[política de marcas registadas](TRADEMARKS.md).
