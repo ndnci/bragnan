@@ -899,6 +899,15 @@
       "requests": {
         "title": "Solicitado: {feature}",
         "someone": "Alguien",
+        "names": {
+          "search": "Búsqueda web",
+          "voice": "Voz en este servidor",
+          "chat_app": "Una aplicación de chat",
+          "kit": "Un kit de ciencia"
+        },
+        "setUpFirst": "Su pantalla en Administración lo configura. Luego di que está ahí: se les informa a quienes lo pidieron.",
+        "open": "Abrir su pantalla",
+        "there": "Está ahí",
         "accept": "Activar para todos",
         "decline": "Rechazar",
         "accepted": "Activado: {feature}. Las personas que lo solicitaron son notificadas.",
@@ -1529,7 +1538,8 @@
     },
     "created": {
       "title": "Lo que se creó",
-      "gone": "Este archivo ya no está en Archivos."
+      "gone": "Este archivo ya no está en Archivos.",
+      "video": "Vídeo"
     },
     "live": {
       "open": "Ver el navegador"
@@ -1775,6 +1785,19 @@
       "warning": "Cuidado",
       "danger": "Peligro",
       "neutral": "Consejo"
+    },
+    "scene": {
+      "title": "Escena 3D",
+      "play": "Reproducir",
+      "pause": "Pausa",
+      "moment": "Momento de la escena",
+      "nearer": "Acercar",
+      "farther": "Alejar",
+      "firstView": "Volver a la vista inicial",
+      "gone": "Este archivo ya no está en Archivos.",
+      "broken": "Este archivo no se puede mostrar en 3D.",
+      "tooLarge": "Este archivo es demasiado grande para mostrarse aquí. Descárgalo para abrirlo en un programa 3D.",
+      "noWebGL": "Este navegador no puede dibujar esta escena en 3D. Activa tu aceleración gráfica o abre Bragnan en otro navegador."
     }
   },
   "memory": {
@@ -4987,6 +5010,10 @@
         "title": "Diseñar una pieza 3D",
         "description": "Diseña una pieza 3D paramétrica con CadQuery y exporta archivos STEP y STL para imprimir o mecanizar."
       },
+      "physics-simulation": {
+        "title": "Simular física",
+        "description": "Simula objetos y máquinas que se mueven, caen y tocan con MuJoCo, y muestra el resultado como una escena 3D para reproducir."
+      },
       "picture-maker": {
         "title": "Crear una imagen",
         "description": "Crea una imagen que coincida con lo que tienes en mente."
@@ -7741,7 +7768,9 @@
       "workshop_run_online": "Trabajar en el taller con acceso a internet",
       "workshop_batch": "Ejecutar una serie en el taller",
       "research_mode": "Investigación profunda",
-      "share_progress": "Compartir progreso"
+      "share_progress": "Compartir progreso",
+      "about_bragnan": "Consultar qué puede hacer Bragnan",
+      "change_instance_setting": "Cambiar una configuración de la instancia"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -7823,6 +7852,7 @@
       "rename_topic": "Le da otro título al tema del que estás hablando.",
       "show_in_app": "Abre la pantalla adecuada y señala un botón o un ajuste, sin pulsar.",
       "view_help": "Busca cómo dibujar un gráfico, un mapa, un formulario y más en una respuesta.",
+      "request_feature": "Solicita una función que está desactivada o no configurada cuando tu petición la necesita, siempre con tu aprobación.",
       "test_automation_script": "Prueba una vez el programa de una automatización, sin avisar a nadie.",
       "update_automation_script": "Escribe una nueva versión del programa, que vuelves a aprobar.",
       "update_plan": "Escribe los pasos de una tarea larga y los va marcando.",
@@ -7848,7 +7878,9 @@
       "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet.",
       "workshop_batch": "Ejecuta el mismo comando para muchos valores a la vez en tu taller, sin conexión, y recopila los resultados en una tabla.",
       "research_mode": "Activa o desactiva la investigación profunda para la solicitud, con su motivo.",
-      "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja."
+      "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja.",
+      "about_bragnan": "Sabe lo que Bragnan ofrece aquí y te da el camino hacia ello.",
+      "change_instance_setting": "Cambia una configuración para todos en este Bragnan, una vez que un administrador esté de acuerdo."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -7930,6 +7962,7 @@
       "rename_topic": "Cambia el título del tema de tu conversación, el de su tarjeta y en el historial, cuando lo solicitas. No cambia nada más, y puedes renombrar el tema tú mismo en Memoria.",
       "show_in_app": "Te muestra dónde está algo en Bragnan: abre la pantalla correcta y resalta el botón o el ajuste, con unas palabras al lado. Nunca hace clic por ti.",
       "view_help": "Lee, en el propio Bragnan, cómo se escribe un gráfico, una tabla, un diagrama, un mapa, un formulario u otro dibujo antes de ponerlo en una respuesta. No lee nada tuyo, no envía nada y no cambia nada.",
+      "request_feature": "Cuando tu petición necesita algo que está desactivado o no configurado aquí (ejecución de código, acceso a internet para programas, el navegador, aplicaciones en Rust, el taller, búsqueda web, voz, una aplicación de chat, un kit de ciencia), lo solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, aprobar activa una función del sandbox de código para todos en este Bragnan; para los demás, te da el enlace a su pantalla. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
       "test_automation_script": "Prueba una vez el programa de una automatización, aislado y con acceso solo a sus propios sitios, para ver qué haría. No se avisa a nadie y no se guarda nada.",
       "update_automation_script": "Escribe una nueva versión del programa de una automatización. Espera tu aprobación y, hasta entonces, sigue funcionando la versión que aprobaste antes.",
       "update_plan": "Escribe los pasos de un trabajo más largo, que sigues en pantalla, y los marca o los cambia a medida que avanza. No actúa sobre nada más.",
@@ -7955,7 +7988,9 @@
       "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él.",
       "workshop_batch": "Ejecuta un comando una vez para cada conjunto de valores (un barrido de parámetros, el mismo análisis en muchos archivos, variantes de una simulación), varios a la vez en los procesadores del servidor, y luego muestra los resultados en una tabla. Como el propio taller, no tiene internet ni acceso a tus archivos excepto los copiados, el servidor o tu bóveda. Una serie se detiene después de cinco minutos como máximo. No te pregunta primero, ya que nada de lo que hace puede salir del taller.",
       "research_mode": "Le da a la solicitud en curso los límites de investigación profunda, cuando resulta ser más grande de lo que parecía, y dice por qué: el motivo está en los detalles de la solicitud. Solo para una solicitud que iniciaste, si tu rol incluye investigación profunda y la instancia permite que Bragnan la inicie. Una vez que la desactivas, Bragnan no puede volver a activarla. No actúa sobre nada más.",
-      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más."
+      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más.",
+      "about_bragnan": "Lee la lista de lo que Bragnan hace: qué está listo, qué está desactivado o no configurado, qué no has conectado aún, y qué tu rol no permite. No cambia nada y no ve ningún contenido de tus cuentas.",
+      "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría."
     }
   },
   "notFound": {
@@ -9089,6 +9124,7 @@
       "r": "R",
       "ml": "Aprendizaje automático",
       "cad": "3D y CAD",
+      "simulation": "Física y robots",
       "cfd": "Simulación de fluidos",
       "chemistry": "Química y materiales",
       "biology": "Biología",
@@ -9106,6 +9142,7 @@
       "r": "El lenguaje R con tidyverse, data.table, R Markdown, modelos mixtos (lme4) y análisis de supervivencia.",
       "ml": "Entrenamiento y evaluación de modelos: scikit-learn, XGBoost, LightGBM y PyTorch, en el procesador.",
       "cad": "Piezas paramétricas guardadas como STEP y STL con CadQuery, y mallas con Gmsh, trimesh y meshio.",
+      "simulation": "Simulaciones de objetos, máquinas y robots que se mueven y tocan, con MuJoCo, y lo que un robot aprende en ellas, con Gymnasium y PyTorch en el procesador.",
       "cfd": "Simulación de flujo con OpenFOAM, mallas con Gmsh, resultados leídos con PyVista. Solo para procesadores x86.",
       "chemistry": "Moléculas y materiales: RDKit, Open Babel, ASE y pymatgen.",
       "biology": "Secuencias, alineamientos y variantes: Biopython, scikit-bio, pysam, samtools, bcftools y minimap2.",

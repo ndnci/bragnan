@@ -44,7 +44,7 @@ export function savedText({ text, crlf, bom }: Opened): string {
 export type EditKind = "text" | "markdown" | "code";
 
 /** Languages by extension, as the colours know them (`highlight`). */
-const LANGUAGES: Record<string, string> = {
+export const LANGUAGES: Record<string, string> = {
   bash: "bash",
   c: "c",
   cc: "cpp",

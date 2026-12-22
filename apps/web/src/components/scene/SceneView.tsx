@@ -4,11 +4,11 @@ import "./scene.css";
 import { ActionIcon, Skeleton, Slider, Tooltip, useComputedColorScheme } from "@mantine/core";
 import { useIntersection } from "@mantine/hooks";
 import {
-  boundsOf,
   clock,
   duration,
   facesOf,
   FIRST_LOOK,
+  framingOf,
   modelKind,
   moved,
   readScene,
@@ -75,7 +75,7 @@ function useSceneFile(id: string | undefined, version: number | undefined, wante
 /** The same scene as lines of SVG, where the browser has no graphics card to ask. */
 function Faces({ scene, look, seconds, dark }: { scene: Scene; look: Look; seconds: number; dark: boolean }) {
   const t = useTranslations("views.scene");
-  const bounds = useMemo(() => boundsOf(scene), [scene]);
+  const bounds = framingOf(scene).at(seconds);
   const faces = facesOf(scene, seconds, look, bounds, [720, 450], dark);
   if (!faces) return <Said>{t("noWebGL")}</Said>;
   return (

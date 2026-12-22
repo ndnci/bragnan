@@ -166,6 +166,17 @@
       "warning": "Varo",
       "danger": "Vaara",
       "neutral": "Vinkki"
+    },
+    "scene": {
+      "title": "3D-kohtaus",
+      "play": "Toista",
+      "pause": "Tauko",
+      "moment": "Kohtauksen hetki",
+      "firstView": "Takaisin ensimmäiseen näkymään",
+      "gone": "Tämä tiedosto ei ole enää Tiedostot-kansiossa.",
+      "onAnother": "Tämä malli on liian yksityiskohtainen puhelimen omaan näkymään. Avaa se toisella sovelluksella tai Bragnanissa tietokoneella.",
+      "open": "Avaa toisella sovelluksella",
+      "turn": "Liu'uta sormea kääntääksesi sitä."
     }
   },
   "pick": {
@@ -242,7 +253,7 @@
     "size": "{size} · {date}",
     "edit": "Muokkaa",
     "editNamed": "Muokkaa {name}",
-    "textOf": "Teksti {name}",
+    "textOf": "Teksti: {name}",
     "saved": "Tallennettu versiona {version}.",
     "notUtf8": "Tätä tiedostoa ei ole kirjoitettu UTF-8-muodossa: sen muokkaaminen täällä vahingoittaisi sitä.",
     "leaveTitle": "Poistu tallentamatta?",

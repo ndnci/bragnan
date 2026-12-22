@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { describe, expect, it } from "vitest";
 import { folderPaths, formatBytes, previewKind } from "./format";
 
@@ -13,16 +16,24 @@ describe("formatBytes", () => {
 });
 
 describe("previewKind", () => {
-  it("previews safe media and never SVG or HTML", () => {
+  it("shows safe media, and SVG or HTML as text only", () => {
     expect(previewKind("image/png")).toBe("image");
-    expect(previewKind("image/svg+xml")).toBeNull();
-    expect(previewKind("text/html")).toBeNull();
+    expect(previewKind("image/svg+xml")).toBe("text");
+    expect(previewKind("text/html")).toBe("text");
     expect(previewKind("application/pdf")).toBe("pdf");
     expect(previewKind("text/plain")).toBe("text");
     expect(previewKind("video/mp4")).toBe("video");
     expect(previewKind("model/stl", "part.stl")).toBe("scene");
     expect(previewKind("application/json", "Run.scene.json")).toBe("scene");
     expect(previewKind("application/json", "scene.json")).toBe("text");
+  });
+});
+
+describe("a file edited here", () => {
+  it("has the limit of the server", () => {
+    const server = readFileSync(join(__dirname, "../../../../../../crates/files/src/lib.rs"), "utf8");
+    const written = /MAX_EDIT_BYTES: i64 = ([\d* ]+);/.exec(server)?.[1] ?? "";
+    expect(written.split("*").reduce((n, part) => n * Number(part), 1)).toBe(MAX_EDIT_BYTES);
   });
 });
 

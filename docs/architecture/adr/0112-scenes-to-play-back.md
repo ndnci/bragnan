@@ -44,6 +44,11 @@ It is turned with the pointer, a finger or the arrow keys, brought closer with b
 button and a slider. It never starts by itself, so nothing changes for people who asked for less motion.
 A wheel over it scrolls the page.
 
+The view holds the whole scene. When something made of several parts crosses a ground much larger than itself,
+a robot that walks thirty metres, it would be a speck: the view then goes along with it, and the ground is
+drawn in squares, so that one sees how fast it goes. A ball that is thrown is not followed: the way it goes is
+what there is to see.
+
 ### Physics in a kit
 MuJoCo is a kit like the others (`simulation`), with Gymnasium and Stable-Baselines3 for robots that learn.
 It runs on the processor in the workshop, without a screen, and records positions; it never renders. Its

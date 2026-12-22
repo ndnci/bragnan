@@ -166,6 +166,17 @@
       "warning": "Attenzione",
       "danger": "Pericolo",
       "neutral": "Suggerimento"
+    },
+    "scene": {
+      "title": "Scena 3D",
+      "play": "Riproduci",
+      "pause": "Pausa",
+      "moment": "Momento della scena",
+      "firstView": "Torna alla prima vista",
+      "gone": "Questo file non è più in File.",
+      "onAnother": "Questo modello è troppo dettagliato per la visualizzazione del telefono. Aprilo con un'altra app o con Bragnan su un computer.",
+      "open": "Apri con un'altra app",
+      "turn": "Scorri un dito per ruotarlo."
     }
   },
   "pick": {

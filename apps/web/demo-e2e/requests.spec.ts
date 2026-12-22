@@ -287,11 +287,19 @@ test("see everything: the details of this request, at their own address", async 
   await expect(page.getByTestId("agent-reply")).toBeVisible();
 });
 
-/** How far the box that shows the answer is from its end, in pixels. */
+/**
+ * How far the box that shows the answer is from its end, in pixels: on the picture just drawn, since
+ * a slow computer adds several paragraphs between two of them.
+ */
 const fromEnd = (page: Page) =>
-  page
-    .getByRole("group", { name: "Text of the answer" })
-    .evaluate((box) => Math.round(box.scrollHeight - box.clientHeight - box.scrollTop));
+  page.getByRole("group", { name: "Text of the answer" }).evaluate(
+    (box) =>
+      new Promise<number>((done) => {
+        const drawn = new MessageChannel();
+        drawn.port1.onmessage = () => done(Math.round(box.scrollHeight - box.clientHeight - box.scrollTop));
+        requestAnimationFrame(() => drawn.port2.postMessage(null));
+      }),
+  );
 const long = (n: number) =>
   Array.from({ length: n }, (_, i) => `Paragraph ${i + 1} of the answer.`).join("\n\n");
 
@@ -299,7 +307,8 @@ test("an answer being written keeps its last words in view, until the person rea
   page,
 }) => {
   await page.mouse.move(2, 2);
-  await ask(page, [...started, answer(long(150))]);
+  // Long enough to be still arriving at the end of this story on a slow computer.
+  await ask(page, [...started, answer(long(900))]);
   const card = page.getByTestId("answer-card");
   const start = card.getByRole("button", { name: "Go to the start" });
   await expect(start).toBeVisible();

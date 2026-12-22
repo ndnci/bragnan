@@ -6,19 +6,20 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
-  boundsOf,
   colorOf,
   duration,
   eyeOf,
   FIELD,
+  framingOf,
   poseAt,
   sizesOf,
+  tileColor,
   type Body,
   type Bounds,
   type Look,
   type Scene,
 } from "@bragnan/client/scene";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
@@ -41,7 +42,8 @@ export interface SceneCanvasProps {
 
 interface Drawn {
   object: THREE.Object3D;
-  bounds: Bounds;
+  /** What has to be seen at a moment: a robot that crosses its ground is followed. */
+  bounds: (seconds: number) => Bounds;
   seconds: number;
   show: (seconds: number) => void;
 }
@@ -79,15 +81,40 @@ function geometryOf(body: Body): THREE.BufferGeometry {
 const matter = (color: string) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.05, side: THREE.DoubleSide });
 
+/** A ground in squares, so that one sees how fast what crosses it goes. */
+function squares(body: Body, tile: number, color: string, dark: boolean): THREE.Material {
+  const [wide, long] = sizesOf(body);
+  const picture = document.createElement("canvas");
+  picture.width = picture.height = 2;
+  const pen = picture.getContext("2d")!;
+  pen.fillStyle = color;
+  pen.fillRect(0, 0, 2, 2);
+  pen.fillStyle = tileColor(color, dark);
+  pen.fillRect(0, 0, 1, 1);
+  pen.fillRect(1, 1, 1, 1);
+  const map = new THREE.CanvasTexture(picture);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.magFilter = THREE.NearestFilter;
+  map.anisotropy = 8;
+  map.repeat.set(wide / tile / 2, long / tile / 2);
+  const made = matter("#ffffff");
+  made.map = map;
+  return made;
+}
+
 function bodiesOf(scene: Scene, dark: boolean): Drawn {
   const object = new THREE.Group();
-  const meshes = scene.bodies.map(
-    (body, i) => new THREE.Mesh(geometryOf(body), matter(colorOf(body, i, dark))),
-  );
+  const { at: bounds, tile } = framingOf(scene);
+  const meshes = scene.bodies.map((body, i) => {
+    const color = colorOf(body, i, dark);
+    const made = tile && body.shape === "plane" ? squares(body, tile, color, dark) : matter(color);
+    return new THREE.Mesh(geometryOf(body), made);
+  });
   if (meshes.length) object.add(...meshes);
   return {
     object,
-    bounds: boundsOf(scene),
+    bounds,
     seconds: duration(scene),
     show: (seconds) =>
       meshes.forEach((mesh, i) => {
@@ -111,7 +138,8 @@ async function modelOf({ kind, bytes }: Model): Promise<Drawn> {
     if (!geometry.getAttribute("position")?.count) throw new Error("empty");
     geometry.computeVertexNormals();
     const object = new THREE.Mesh(geometry, matter("#8f8aa8"));
-    return { object, bounds: around(object), seconds: 0, show: () => undefined };
+    const bounds = around(object);
+    return { object, bounds: () => bounds, seconds: 0, show: () => undefined };
   }
   const inside = new THREE.LoadingManager();
   inside.setURLModifier((url) => (/^(blob|data):/.test(url) ? url : "data:,"));
@@ -127,9 +155,10 @@ async function modelOf({ kind, bytes }: Model): Promise<Drawn> {
     action.clampWhenFinished = true;
     action.play();
   }
+  const bounds = around(object);
   return {
     object,
-    bounds: around(object),
+    bounds: () => bounds,
     seconds: animations.reduce((most, clip) => Math.max(most, clip.duration), 0),
     // From the start each time: an action that ended would not go back by itself.
     show: (seconds) => {
@@ -160,9 +189,10 @@ function Stage({
   const { get, size, invalidate } = useThree();
   const said = useRef(0);
 
-  useLayoutEffect(() => {
-    const { center, radius } = drawn.bounds;
-    const eye = eyeOf(look, drawn.bounds, size.width / Math.max(1, size.height));
+  const aim = useCallback(() => {
+    const bounds = drawn.bounds(timeRef.current);
+    const { center, radius } = bounds;
+    const eye = eyeOf(look, bounds, size.width / Math.max(1, size.height));
     const { camera } = get();
     camera.up.set(0, 0, 1);
     camera.position.set(...eye);
@@ -173,8 +203,11 @@ function Stage({
     lens.near = Math.max(far - radius * 4, far / 500);
     lens.far = far + radius * 60;
     lens.updateProjectionMatrix();
+  }, [get, drawn, look, size, timeRef]);
+  useLayoutEffect(() => {
+    aim();
     invalidate();
-  }, [get, drawn, look, size, invalidate]);
+  }, [aim, invalidate]);
 
   useEffect(() => invalidate(), [playing, invalidate]);
 
@@ -190,6 +223,7 @@ function Stage({
       if (timeRef.current < drawn.seconds) invalidate();
     }
     drawn.show(timeRef.current);
+    aim();
   });
   return <primitive object={drawn.object} />;
 }

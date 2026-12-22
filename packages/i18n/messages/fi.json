@@ -899,6 +899,15 @@
       "requests": {
         "title": "Pyydetty: {feature}",
         "someone": "Joku",
+        "names": {
+          "search": "Verkkohaku",
+          "voice": "Ääni tällä palvelimella",
+          "chat_app": "Keskustelusovellus",
+          "kit": "Tiedesetti"
+        },
+        "setUpFirst": "Sen näyttö hallinnassa määrittää sen. Sano sitten, että se on siellä: kysyneille kerrotaan.",
+        "open": "Avaa sen näyttö",
+        "there": "Se on siellä",
         "accept": "Ota se käyttöön kaikille",
         "decline": "Hylkää",
         "accepted": "Käyttöön otettu: {feature}. Pyytäjille ilmoitetaan.",
@@ -1529,7 +1538,8 @@
     },
     "created": {
       "title": "Mitä luotiin",
-      "gone": "Tämä tiedosto ei ole enää Tiedostoissa."
+      "gone": "Tämä tiedosto ei ole enää Tiedostoissa.",
+      "video": "Video"
     },
     "live": {
       "open": "Katso selainta"
@@ -1775,6 +1785,19 @@
       "warning": "Varo",
       "danger": "Vaara",
       "neutral": "Vinkki"
+    },
+    "scene": {
+      "title": "3D-kohtaus",
+      "play": "Toista",
+      "pause": "Tauko",
+      "moment": "Kohtauksen hetki",
+      "nearer": "Lähemmäs",
+      "farther": "Kauemmas",
+      "firstView": "Takaisin ensimmäiseen näkymään",
+      "gone": "Tämä tiedosto ei ole enää Tiedostot-kansiossa.",
+      "broken": "Tätä tiedostoa ei voida näyttää 3D-muodossa.",
+      "tooLarge": "Tämä tiedosto on liian suuri näytettäväksi täällä. Lataa se avataksesi sen 3D-ohjelmassa.",
+      "noWebGL": "Tämä selain ei pysty piirtämään tätä kohtausta 3D-muodossa. Ota käyttöön sen grafiikkakiihdytys tai avaa Bragnan toisessa selaimessa."
     }
   },
   "memory": {
@@ -2814,15 +2837,15 @@
       "edit": "Muokkaa",
       "newFile": "Uusi tekstitiedosto",
       "nameHint": "Sen pääte kertoo, miten sitä muokataan: .txt tai .md tekstiä varten, .env, .json, .py… koodia varten. Ilman päätettä se on .txt.",
-      "title": "Teksti: {name}",
+      "title": "Teksti {name}",
       "close": "Takaisin tiedostoon",
       "save": "Tallenna",
       "saved": "Tallennettu versiona {version}",
       "discard": "Kumoa muutokseni",
-      "discardConfirm": "Kumoa kaikki tänne viime tallennuksen jälkeen kirjoitettu? Tätä ei voi peruuttaa.",
-      "restored": "Se, mitä et ollut tallentanut tänne, on palautettu.",
+      "discardConfirm": "Kumoa kaikki tähän kirjoitettu viimeisimmän tallennuksen jälkeen? Tätä ei voi peruuttaa.",
+      "restored": "Se, mitä et ollut tallentanut tähän, on palautettu.",
       "changedTitle": "Tämä tiedosto on muuttunut sen jälkeen, kun avasit sen",
-      "changedText": "Joku muu, avustajasi tai toinen laite tallensi uuden version. Mitään sinun tallentamaasi ei tallennettu tai kadonnut: ota heidän versionsi tai tallenna omasi uusimpana. Molemmat säilyvät tiedoston versioissa.",
+      "changedText": "Joku muu, avustajasi tai toinen laite, tallensi uuden version. Mitään sinun tallentamaasi ei tallennettu tai kadonnut: ota heidän versionsa tai tallenna omasi uusimpana. Molemmat säilyvät tiedoston versioissa.",
       "takeTheirs": "Ota heidän versionsa",
       "saveMine": "Tallenna silti omani",
       "show": {
@@ -2831,17 +2854,17 @@
         "both": "Rinnakkain",
         "result": "Tulos"
       },
-      "nothingYet": "Kirjoittamasi teksti näkyy tässä.",
+      "nothingYet": "Se, mitä kirjoitat, näkyy tässä.",
       "status": {
         "upToDate": "Kaikki on tallennettu",
         "unsaved": "Ei vielä tallennettu",
         "saving": "Tallennetaan…"
       },
-      "hint": "Ctrl tai ⌘ + S tallentaa. Sarkain sisentää: paina ensin Esc, jotta voit siirtyä eteenpäin sarkaimella.",
+      "hint": "Ctrl tai ⌘ + S tallentaa. Tab sisentää: paina ensin Escape siirtyäksesi eteenpäin Tabilla.",
       "hintText": "Ctrl tai ⌘ + S tallentaa.",
       "place": "Rivi {line}, sarake {column}",
-      "tooLarge": "Yli {size} kokoisia tiedostoja muokataan tietokoneella ja ladataan sitten uudelleen uutena versiona.",
-      "notUtf8": "Tätä tiedostoa ei ole kirjoitettu UTF-8-muodossa. Sen muokkaaminen täällä vahingoittaisi sitä: lataa se ja lähetä sitten uusi versio.",
+      "tooLarge": "Yli {size} tiedostot muokataan tietokoneella ja ladataan sitten uudelleen uutena versiona.",
+      "notUtf8": "Tämä tiedosto ei ole UTF-8-muodossa. Sen muokkaaminen täällä vahingoittaisi sitä: lataa se, ja lähetä sitten uusi versio.",
       "notEditable": "Tätä tiedostoa ei voi muokata täällä.",
       "failed": "Tiedostoa ei voitu avata. Palaa takaisin ja yritä uudelleen."
     },
@@ -4986,6 +5009,10 @@
       "parametric-part": {
         "title": "Suunnittele 3D-osa",
         "description": "Suunnittelee parametrisen 3D-osan CadQuerylla ja vie STEP- ja STL-tiedostoja tulostettavaksi tai työstettäväksi."
+      },
+      "physics-simulation": {
+        "title": "Fysiikan simulointi",
+        "description": "Simuloi liikkuvia, putoavia ja koskettavia esineitä ja koneita MuJoCon avulla ja näyttää tuloksen 3D-kohtauksena, jota voi toistaa."
       },
       "picture-maker": {
         "title": "Luo kuva",
@@ -7741,7 +7768,9 @@
       "workshop_run_online": "Työskentele verstaassa internetyhteydellä",
       "workshop_batch": "Suorita sarja verstassa",
       "research_mode": "Syvätutkimus",
-      "share_progress": "Jaa edistyminen"
+      "share_progress": "Jaa edistyminen",
+      "about_bragnan": "Katso, mitä Bragnan osaa tehdä",
+      "change_instance_setting": "Muuta instanssin asetusta"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -7823,6 +7852,7 @@
       "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
+      "request_feature": "Pyytää ominaisuutta, joka on pois päältä tai ei ole määritetty, kun pyyntösi sitä tarvitsee, aina hyväksynnälläsi.",
       "test_automation_script": "Kokeilee automaation ohjelmaa kerran, ilmoittamatta kenellekään.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta hyväksyttäväksi uudelleen.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet ja merkitsee ne tehdyiksi edetessään.",
@@ -7848,7 +7878,9 @@
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin.",
       "workshop_batch": "Suorittaa saman komennon monille arvoille kerralla verstassasi, offline-tilassa, ja kerää tulokset taulukkoon.",
       "research_mode": "Ottaa syvätutkimuksen käyttöön tai pois päältä pyynnölle, perusteluineen.",
-      "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä."
+      "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä.",
+      "about_bragnan": "Tietää, mitä Bragnan tarjoaa täällä, ja antaa sinulle tien siihen.",
+      "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -7917,7 +7949,7 @@
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
       "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, erotettuna tällä palvelimella omassa prosessissaan. Ei kuvia eikä skannattujen sivujen kuvia.",
-      "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa tiedostoa kokonaan tai osittain. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta linkillä jakamaasi tiedostoa, roskakorissa olevaa tiedostoa tai tiedostoa, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto-ohjelma- tai kuvatiedostoille.",
+      "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
       "remember": "Säilyttää pysyvän tosiasian, mieltymyksen, päätöksen tai toimintatavan sinusta tai tuntemistasi ihmisistä. Uusi arvo korvaa vanhan, kuten uusi kaupunki. Salasanoja, korttinumeroita ja muita salaisuuksia ei koskaan säilytetä täällä, ja voit korjata tai poistaa kaiken Muistista.",
       "run_code": "Suorittaa lyhyen ohjelman (Python, Node.js tai Bash) datan laskemiseksi, muuntamiseksi tai analysoimiseksi. Se on eristetty: ei internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka sille annetaan, eikä mitään säilytetä jälkeenpäin.",
@@ -7930,6 +7962,7 @@
       "rename_topic": "Muuttaa keskustelun aiheen otsikon, sen kortissa ja historiassa olevan otsikon, kun pyydät sitä. Se ei muuta mitään muuta, ja voit nimetä aiheen uudelleen itse Muistissa.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
+      "request_feature": "Kun pyyntösi tarvitsee jotain, mikä on pois päältä tai ei ole määritetty täällä (koodin suorittaminen, internet-yhteys ohjelmille, selain, sovellukset Rustissa, työpaja, verkkohaku, ääni, keskustelusovellus, tiedesetti), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen kytkee koodihiekkalaatikon ominaisuuden päälle kaikille tässä Bragnanissa; muille se antaa linkin heidän näyttöönsä. Jos et ole, ylläpitäjäsi saavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan kytkeä mitään päälle itsestään.",
       "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Ketään ei ilmoiteta eikä mitään säilytetä.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta. Se odottaa hyväksyntääsi, ja aiemmin hyväksymäsi versio toimii siihen asti.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet, joita seuraat näytöltä, ja ruksaat ne tai muutat niitä työn edetessä. Se ei vaikuta mihinkään muuhun.",
@@ -7955,7 +7988,9 @@
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä.",
       "workshop_batch": "Suorittaa yhden komennon kerran jokaiselle arvojoukolle (parametrien pyyhkäisy, sama analyysi monille tiedostoille, simulaation variaatiot), useita kerralla palvelimen prosessoreilla, ja näyttää tulokset taulukossa. Kuten itse verstas, sillä ei ole internetyhteyttä eikä pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sisään, palvelimelle tai holviisi. Sarja pysähtyy enintään viiden minuutin kuluttua. Se ei kysy ensin lupaasi, koska mikään, mitä se tekee, ei voi poistua verstasta.",
       "research_mode": "Antaa työn alla olevalle pyynnölle syvätutkimuksen rajat, kun se osoittautuu suuremmaksi kuin miltä näytti, ja kertoo miksi: syy on pyynnön tiedoissa. Vain itse aloittamallesi pyynnölle, jos roolisi sisältää syvätutkimuksen ja instanssi antaa Bragnanin käynnistää sen. Kun otat sen pois päältä, Bragnan ei voi kytkeä sitä takaisin päälle. Se ei vaikuta mihinkään muuhun.",
-      "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun."
+      "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun.",
+      "about_bragnan": "Se lukee listan siitä, mitä Bragnan tekee: mikä on valmista, mikä on pois päältä tai ei ole määritetty, mitä et ole vielä yhdistänyt ja mitä roolisi ei salli. Se ei muuta mitään eikä näe mitään tiliesi sisällöstä.",
+      "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin."
     }
   },
   "notFound": {
@@ -9089,6 +9124,7 @@
       "r": "R",
       "ml": "Koneoppiminen",
       "cad": "3D ja CAD",
+      "simulation": "Fysiikka ja robotit",
       "cfd": "Virtaussimulaatio",
       "chemistry": "Kemia ja materiaalit",
       "biology": "Biologia",
@@ -9106,6 +9142,7 @@
       "r": "R-kieli tidyverse-, data.table- ja R Markdown -pakettien, sekamallien (lme4) ja elinaika-analyysin kanssa.",
       "ml": "Mallien koulutus ja arviointi: scikit-learn, XGBoost, LightGBM ja PyTorch prosessorilla.",
       "cad": "Parametriset osat tallennettuna STEP- ja STL-muodossa CadQueryllä, ja verkot Gmsh:llä, trimesh:llä ja meshio:lla.",
+      "simulation": "Liikkuvien ja koskettavien esineiden, koneiden ja robottien simulaatioita MuJoCon avulla, ja mitä robotti oppii niissä, käyttäen Gymnasiumia ja PyTorchia prosessorilla.",
       "cfd": "Virtaussimulaatio OpenFOAM:lla, verkot Gmsh:llä, tulokset luetaan PyVistalla. Vain x86-prosessoreille.",
       "chemistry": "Molekyylit ja materiaalit: RDKit, Open Babel, ASE ja pymatgen.",
       "biology": "Sekvenssit, linjaukset ja variantit: Biopython, scikit-bio, pysam, samtools, bcftools ja minimap2.",

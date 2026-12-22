@@ -335,9 +335,8 @@ test("agent run: a message streams a reply from the offline test model", async (
 });
 
 test("agent run: leaving the page in the middle of an answer changes nothing", async () => {
-  // The offline model says it back a word at a time: several seconds.
-  const words = Array.from({ length: 500 }, (_, i) => `word${i + 1}`).join(" ");
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(words);
+  // The offline model writes a word at a time: several seconds.
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Tell me a long story [[words:800]]");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const reply = page.getByTestId("agent-reply");
   const stop = page.getByRole("button", { name: "Stop", exact: true });
@@ -346,13 +345,13 @@ test("agent run: leaving the page in the middle of an answer changes nothing", a
   // What was written before is there, and it goes on.
   await expect(reply).toContainText("word80 ");
   await expect(stop).toBeVisible();
-  await expect(reply).not.toContainText("word500");
+  await expect(reply).not.toContainText("word800");
   // Somewhere else, then back at its address.
   const address = page.url();
   await page.goto("about:blank");
   await page.goto(address);
   await expect(reply).toContainText("word80 ");
-  await expect(reply).toContainText("word500", { timeout: 30_000 });
+  await expect(reply).toContainText("word800", { timeout: 30_000 });
   await expect(stop).toHaveCount(0);
   expect((await reply.innerText()).match(/word80\b/g)).toHaveLength(1);
 });
@@ -4688,7 +4687,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
   await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
+    "Install it in Administration, Server",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

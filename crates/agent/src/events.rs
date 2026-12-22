@@ -136,7 +136,7 @@ pub async fn written(tx: &mut Tx, run_id: Uuid) -> Result<String, Error> {
     .map_err(db_err)
 }
 
-/// Forgets the pieces: the answer is a message, or the run ended without one.
+/// Forgets the pieces: the answer is a message. The database does it when a run ends without one.
 pub(crate) async fn forget_written(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
     sqlx::query("DELETE FROM run_writing WHERE run_id = $1")
         .bind(run_id)

@@ -4,11 +4,11 @@ import { ActivityIndicator, Alert, PanResponder, StyleSheet, useColorScheme, Vie
 import Svg, { Polygon } from "react-native-svg";
 import { useTranslations } from "use-intl";
 import {
-  boundsOf,
   clock,
   duration,
   facesOf,
   FIRST_LOOK,
+  framingOf,
   modelKind,
   moved,
   readScene,
@@ -61,7 +61,6 @@ export function Scene({ title, bodies, fps, file }: SceneView) {
   const written = useMemo(() => (bodies ? { bodies, fps } : undefined), [bodies, fps]);
   const read = useBodies(written ? undefined : file);
   const scene = written ?? (typeof read === "object" ? read : undefined);
-  const bounds = useMemo(() => (scene ? boundsOf(scene) : null), [scene]);
   const lasts = scene ? duration(scene) : 0;
 
   const [width, measure] = useWidth();
@@ -102,7 +101,9 @@ export function Scene({ title, bodies, fps, file }: SceneView) {
   );
 
   const faces =
-    scene && bounds && width > 0 ? facesOf(scene, moment, look, bounds, [width, height], dark) : [];
+    scene && width > 0
+      ? facesOf(scene, moment, look, framingOf(scene).at(moment), [width, height], dark)
+      : [];
   const away = read === "large" || faces === null;
   const open = () => {
     if (session && file)

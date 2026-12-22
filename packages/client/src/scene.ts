@@ -215,6 +215,74 @@ export function boundsOf(scene: Scene): Bounds {
   return { center: [middle(0), middle(1), middle(2)], radius: Math.max(radius, 1e-6) };
 }
 
+/** How a scene is looked at while it plays. */
+export interface Framing {
+  /** What has to be seen at a moment. */
+  at: (seconds: number) => Bounds;
+  /** The side of the ground's squares, when the view moves along with what crosses it. */
+  tile: number | null;
+}
+const framings = new WeakMap<Scene, Framing>();
+const MOMENTS = 200;
+
+/**
+ * The whole scene, all the time. Except for something made of several parts that crosses a ground much
+ * larger than itself, such as a robot that walks thirty metres: it would be a speck, so the view goes
+ * along with it, over squares that show how fast it goes. One ball that is thrown is not followed: the
+ * way it goes is what there is to see.
+ */
+export function framingOf(scene: Scene): Framing {
+  const known = framings.get(scene);
+  if (known) return known;
+  const made = framed(scene);
+  framings.set(scene, made);
+  return made;
+}
+
+function framed(scene: Scene): Framing {
+  const whole = boundsOf(scene);
+  const still: Framing = { at: () => whole, tile: null };
+  const parts = scene.bodies.filter((b) => b.shape !== "plane");
+  if (parts.length === scene.bodies.length || parts.length < 3) return still;
+  if (parts.some((b) => (b.path?.length ?? 0) < 2)) return still;
+  const middle = (seconds: number): Vec => {
+    const sum: Vec = [0, 0, 0];
+    for (const b of parts) poseAt(b, seconds, scene.fps).at.forEach((v, k) => (sum[k as 0] += v));
+    return [sum[0] / parts.length, sum[1] / parts.length, sum[2] / parts.length];
+  };
+  const lasts = duration(scene);
+  let radius = 0;
+  let [low, high] = [Infinity, -Infinity];
+  for (let i = 0; i <= MOMENTS; i++) {
+    const seconds = (lasts * i) / MOMENTS;
+    const center = middle(seconds);
+    [low, high] = [Math.min(low, center[2]), Math.max(high, center[2])];
+    for (const b of parts) {
+      const { at } = poseAt(b, seconds, scene.fps);
+      radius = Math.max(radius, Math.hypot(...minus(at, center)) + reach(b));
+    }
+  }
+  if (whole.radius < radius * 3) return still;
+  // A jump is seen as one: the view goes up only with what really leaves the ground.
+  const flies = high - low > radius * 2;
+  return {
+    at: (seconds) => {
+      const [x, y, z] = middle(seconds);
+      return { center: [x, y, flies ? z : (low + high) / 2], radius };
+    },
+    tile: 10 ** Math.round(Math.log10(radius)),
+  };
+}
+
+/** The other colour of the squares of a ground. */
+export const tileColor = (color: string, dark = false): string => {
+  const part = (i: number) => {
+    const v = parseInt(color.slice(i, i + 2), 16) * (dark ? 1.35 : 0.9);
+    return Math.min(255, Math.round(v)).toString(16).padStart(2, "0");
+  };
+  return `#${part(1)}${part(3)}${part(5)}`;
+};
+
 /** From where a scene is looked at: around it, above it, how near. Angles in radians. */
 export interface Look {
   around: number;
@@ -335,6 +403,37 @@ export function solidOf(body: Body): Solid {
   }
 }
 
+/** The squares of a ground around what is followed: those farther would be too many to draw. */
+function squaresOf(
+  ground: Body,
+  tile: number,
+  seconds: number,
+  scene: Scene,
+  { center, radius }: Bounds,
+): Solid & { dark: boolean[] } {
+  const [wide, long] = sizesOf(ground);
+  const { at } = poseAt(ground, seconds, scene.fps);
+  const points: Vec[] = [];
+  const faces: number[][] = [];
+  const dark: boolean[] = [];
+  const range = (half: number, middle: number) => {
+    const from = Math.floor(Math.max(-half, middle - radius * 7) / tile);
+    const to = Math.ceil(Math.min(half, middle + radius * 7) / tile);
+    return Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
+  };
+  const within = (v: number, half: number) => Math.min(half, Math.max(-half, v * tile));
+  for (const i of range(wide / 2, center[0] - at[0]))
+    for (const j of range(long / 2, center[1] - at[1])) {
+      const [x0, x1] = [within(i, wide / 2), within(i + 1, wide / 2)];
+      const [y0, y1] = [within(j, long / 2), within(j + 1, long / 2)];
+      const n = points.length;
+      points.push([x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]);
+      faces.push([n, n + 1, n + 2, n + 3]);
+      dark.push((i + j) % 2 !== 0);
+    }
+  return { points, faces, dark };
+}
+
 const LIGHT = norm([0.45, -0.6, 1]);
 
 function shaded(color: string, light: number): string {
@@ -364,8 +463,10 @@ export function facesOf(
   const near = bounds.radius * 1e-3;
   const drawn: (Face & { far: number })[] = [];
   let count = 0;
+  const { tile } = framingOf(scene);
   for (const [i, body] of scene.bodies.entries()) {
-    const { points, faces } = solidOf(body);
+    const squares = tile && body.shape === "plane" ? squaresOf(body, tile, seconds, scene, bounds) : null;
+    const { points, faces } = squares ?? solidOf(body);
     count += faces.length;
     if (count > DRAWN_FACES) return null;
     const pose = poseAt(body, seconds, scene.fps);
@@ -382,7 +483,7 @@ export function facesOf(
     const color = colorOf(body, i, dark);
     // A sheet has two sides; so may a mesh, whose triangles turn as they like.
     const sheet = body.shape === "plane" || body.shape === "mesh";
-    for (const face of faces) {
+    for (const [n, face] of faces.entries()) {
       const [p, q, r] = [placed[face[0]!]!, placed[face[1]!]!, placed[face[2]!]!];
       const out = norm(cross(minus(q, p), minus(r, p)));
       const facing = dot(out, minus(eye, p));
@@ -392,7 +493,7 @@ export function facesOf(
       const lit = dot(facing < 0 ? minus([0, 0, 0], out) : out, LIGHT);
       drawn.push({
         points: corners.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" "),
-        fill: shaded(color, 0.62 + 0.38 * Math.max(0, lit)),
+        fill: shaded(squares?.dark[n] ? tileColor(color, dark) : color, 0.62 + 0.38 * Math.max(0, lit)),
         // The ground is under everything that stands on it.
         far:
           corners.reduce((sum, c) => sum + c.deep, 0) / corners.length + (body.shape === "plane" ? 1e9 : 0),

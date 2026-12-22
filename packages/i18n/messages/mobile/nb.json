@@ -166,6 +166,17 @@
       "warning": "Forsiktig",
       "danger": "Fare",
       "neutral": "Tips"
+    },
+    "scene": {
+      "title": "3D-scene",
+      "play": "Spill av",
+      "pause": "Pause",
+      "moment": "Øyeblikk i scenen",
+      "firstView": "Tilbake til første visning",
+      "gone": "Denne filen er ikke lenger i Filer.",
+      "onAnother": "Denne modellen er for detaljert for telefonens egen visning. Åpne den med en annen app, eller i Bragnan på en datamaskin.",
+      "open": "Åpne med en annen app",
+      "turn": "Sveip med fingeren for å snu den."
     }
   },
   "pick": {
@@ -248,7 +259,7 @@
     "leaveTitle": "Forlate uten å lagre?",
     "leaveBody": "Det du skrev siden siste lagring går tapt.",
     "leave": "Forlat",
-    "changedTitle": "Denne filen er endret",
+    "changedTitle": "Denne filen har endret seg",
     "changedBody": "En ny versjon ble lagret siden du åpnet den. Din er ikke lagret ennå: ta den nye, eller lagre din som den nyeste. Begge forblir i filens versjoner.",
     "takeTheirs": "Ta den nye",
     "saveMine": "Lagre min"

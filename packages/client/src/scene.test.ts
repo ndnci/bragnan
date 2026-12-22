@@ -6,6 +6,7 @@ import {
   eyeOf,
   facesOf,
   FIRST_LOOK,
+  framingOf,
   modelKind,
   moved,
   poseAt,
@@ -63,6 +64,39 @@ describe("a scene", () => {
     expect(radius).toBeLessThan(3);
     // Seen from there, all of it is in front.
     expect(Math.hypot(...eyeOf(FIRST_LOOK, { center, radius }, 1.5))).toBeGreaterThan(radius);
+  });
+
+  it("goes along with a robot that crosses its ground, over squares", () => {
+    const part = (z: number, metres: number): Body => ({
+      shape: "capsule",
+      size: [0.05, 0.4],
+      path: [
+        [0, 0, z],
+        [metres, 0, z],
+      ],
+    });
+    const ground: Body = { shape: "plane", size: [80, 6] };
+    const robot = (metres: number) => [part(1.2, metres), part(0.8, metres), part(0.3, metres)];
+    const walks: Scene = { fps: 1, bodies: [ground, ...robot(30)] };
+    const { at, tile } = framingOf(walks);
+    expect(tile).toBe(1);
+    expect(at(0).radius).toBeLessThan(1);
+    expect(at(0.5).center[0]).toBeCloseTo(15);
+    // Around it, two colours of squares and the robot, few enough for a drawing.
+    const faces = facesOf(walks, 0.5, FIRST_LOOK, at(0.5), [300, 200])!;
+    expect(new Set(faces.map((f) => f.fill)).size).toBeGreaterThan(3);
+
+    // Everything in view: a short move, one ball thrown far, and what has no ground to cross.
+    for (const bodies of [
+      [ground, ...robot(1)],
+      [ground, part(1, 30)],
+      robot(30),
+      [ground, ...robot(30), { shape: "box", size: [1, 1, 1] } as Body],
+    ]) {
+      const still = framingOf({ fps: 1, bodies });
+      expect(still.tile).toBeNull();
+      expect(still.at(0.5)).toEqual(boundsOf({ fps: 1, bodies }));
+    }
   });
 
   it("closes its solids, each face turned outwards", () => {

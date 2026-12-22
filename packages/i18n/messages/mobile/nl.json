@@ -155,7 +155,7 @@
     "writeOne": "Schrijf eerst je antwoord.",
     "recommended": "Aanbevolen",
     "other": "Een ander antwoord…",
-    "otherAnswer": "Jouw antwoord",
+    "otherAnswer": "Je antwoord",
     "score": "{right} van {total}",
     "again": "Opnieuw beginnen",
     "right": "Juist antwoord",
@@ -166,6 +166,17 @@
       "warning": "Voorzichtig",
       "danger": "Gevaar",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D-scène",
+      "play": "Afspelen",
+      "pause": "Pauze",
+      "moment": "Moment van de scène",
+      "firstView": "Terug naar het eerste aanzicht",
+      "gone": "Dit bestand staat niet meer in Bestanden.",
+      "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
+      "open": "Openen met een andere app",
+      "turn": "Veeg met een vinger om het te draaien."
     }
   },
   "pick": {
@@ -244,12 +255,12 @@
     "editNamed": "Bewerk {name}",
     "textOf": "Tekst van {name}",
     "saved": "Opgeslagen als versie {version}.",
-    "notUtf8": "Dit bestand is niet geschreven in UTF-8: het hier bewerken zou het beschadigen.",
-    "leaveTitle": "Afsluiten zonder opslaan?",
-    "leaveBody": "Wat je sinds de laatste opslag hebt geschreven, is verloren.",
+    "notUtf8": "Dit bestand is niet in UTF-8 geschreven: het hier bewerken zou het beschadigen.",
+    "leaveTitle": "Afsluiten zonder op te slaan?",
+    "leaveBody": "Wat je hebt geschreven sinds de laatste opslag is verloren.",
     "leave": "Afsluiten",
     "changedTitle": "Dit bestand is gewijzigd",
-    "changedBody": "Er is een nieuwe versie opgeslagen sinds je het hebt geopend. Jouw versie is nog niet opgeslagen: neem de nieuwe, of sla de jouwe op als de nieuwste. Beide blijven in de versies van het bestand.",
+    "changedBody": "Er is een nieuwe versie opgeslagen sinds je het hebt geopend. De jouwe is nog niet opgeslagen: neem de nieuwe, of sla de jouwe op als nieuwste. Beide blijven in de versies van het bestand.",
     "takeTheirs": "Neem de nieuwe",
     "saveMine": "Sla de mijne op"
   },

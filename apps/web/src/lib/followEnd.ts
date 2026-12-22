@@ -7,6 +7,10 @@ import { boxAround } from "./scrollMemory";
 
 /** Closer than this to an end, it is reached. */
 const NEAR = 24;
+/** How long after a gesture the box still moves because of it. */
+const GESTURE = 400;
+/** The keys that go back up. */
+const UP = ["ArrowUp", "PageUp", "Home"];
 /** How long the end is still followed once all of it is written. */
 const SETTLING = 600;
 
@@ -23,6 +27,21 @@ export function endsOf(box: { scrollTop: number; scrollHeight: number; clientHei
     above: box.scrollTop > NEAR,
     below: box.scrollHeight - box.clientHeight - box.scrollTop > NEAR,
   };
+}
+
+/**
+ * Whether the end is still followed after the box moved from `last`. Only a person who goes back up
+ * leaves it, at the first step: the browser moves the box up too, when the text gets shorter for a
+ * moment. Going down to the end follows it again.
+ */
+export function follows(
+  was: boolean,
+  last: number,
+  box: { scrollTop: number; scrollHeight: number; clientHeight: number },
+  byPerson: boolean,
+): boolean {
+  if (box.scrollTop < last) return was && !byPerson;
+  return was || (box.scrollTop > last && !endsOf(box).below);
 }
 
 /** A text selected in there. */
@@ -51,29 +70,36 @@ export function useFollowEnd(writing: boolean) {
     return () => clearTimeout(over);
   }, [writing]);
   const box = useRef<HTMLElement | null>(null);
+  const following = useRef(true);
 
   useEffect(() => {
     if (!body) return;
     const found = /auto|scroll/.test(getComputedStyle(body).overflowY) ? body : boxAround(body);
     box.current = found;
     if (!found) return;
-    let following = true;
+    following.current = true;
     let last = found.scrollTop;
     const look = () =>
       setEnds((was) => {
         const now = endsOf(found);
         return was.above === now.above && was.below === now.below ? was : now;
       });
+    // What the person last did that moves the box, the finger's or the wheel's momentum included.
+    let gesture = -Infinity;
+    const onGesture = (e: Event) => {
+      if (e instanceof KeyboardEvent && !UP.includes(e.key)) return;
+      gesture = performance.now();
+    };
     const onScroll = () => {
-      // Only a person goes back up.
-      if (found.scrollTop < last - 1) following = false;
-      if (!endsOf(found).below) following = true;
+      const byPerson = performance.now() - gesture < GESTURE;
+      if (byPerson) gesture = performance.now();
+      following.current = follows(following.current, last, found, byPerson);
       last = found.scrollTop;
       look();
     };
     const pointed = () => matchMedia("(hover: hover)").matches && body.matches(":hover");
     const onGrowth = () => {
-      if (isWriting.current && following && !pointed() && !selected(body)) {
+      if (isWriting.current && following.current && !pointed() && !selected(body)) {
         found.scrollTop = found.scrollHeight;
         last = found.scrollTop;
       }
@@ -90,11 +116,14 @@ export function useFollowEnd(writing: boolean) {
     parts.observe(body, { childList: true });
     watch();
     found.addEventListener("scroll", onScroll, { passive: true });
+    const gestures = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
+    for (const kind of gestures) found.addEventListener(kind, onGesture, { passive: true });
     body.addEventListener("pointerleave", onGrowth);
     return () => {
       growth.disconnect();
       parts.disconnect();
       found.removeEventListener("scroll", onScroll);
+      for (const kind of gestures) found.removeEventListener(kind, onGesture);
       body.removeEventListener("pointerleave", onGrowth);
       box.current = null;
     };
@@ -103,6 +132,8 @@ export function useFollowEnd(writing: boolean) {
   const goTo = useCallback((end: "top" | "bottom") => {
     const at = box.current;
     if (!at) return;
+    // Before the first step of the way: words may come in between.
+    if (end === "top") following.current = false;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     at.scrollTo({ top: end === "top" ? 0 : at.scrollHeight, behavior: calm ? "auto" : "smooth" });
   }, []);

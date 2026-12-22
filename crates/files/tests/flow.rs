@@ -285,10 +285,10 @@ async fn uploads_versions_folders_trash_and_purge() {
     assert_eq!((u.used, u.in_trash), (PNG.len() as i64 + 11, 11));
     tx.commit().await.unwrap();
 
-    // Purge: trash past its retention and orphaned objects (the deleted version above).
+    // Purge: trash past its retention and orphaned objects (the two versions deleted above).
     let now = OffsetDateTime::now_utc();
     let p = files::purge(db.system(), &stores, now, 30).await.unwrap();
-    assert_eq!((p.files, p.objects, p.failed), (0, 1, 0));
+    assert_eq!((p.files, p.objects, p.failed), (0, 2, 0));
     let p = files::purge(db.system(), &stores, now + Duration::days(31), 30)
         .await
         .unwrap();
