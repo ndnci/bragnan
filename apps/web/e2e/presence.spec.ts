@@ -1426,6 +1426,12 @@ test("topics: a request about something else leaves what is on screen, and goes 
   await inDetails(async (details) => {
     await expect(details.getByTestId("run-memory")).toContainText("Repair the old bicycle");
   });
+  // Read again, the request is still where it was put back, and nothing says otherwise.
+  await page.reload();
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-memory")).toContainText("Repair the old bicycle");
+  });
+  await expect(note).toHaveCount(0);
   // Whether requests move is a choice.
   await page.goto("/account/agent");
   const card = page.getByRole("region", { name: "Requests filed by themselves" });

@@ -282,12 +282,19 @@ function StatusIcon({ status }: { status: string }) {
 /** Which topic the message was filed under and what memory was used, with the details on demand. */
 function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   const t = useTranslations("run");
-  // A correction made here wins over what the router decided.
   const [moved, setMoved] = useState<{ id: string; title: string; created: boolean } | null>(null);
-  // Its title may have changed since the message was filed: renamed by hand, or by the assistant.
+  // Where it is now, by its name of now: it may have been moved since it was filed, here, beside its
+  // answer or on another device, and its topic renamed.
   const topic = useTopic(runId).data;
   const filed = moved ?? view.context;
-  const context = filed && topic?.context_id === filed.id ? { ...filed, title: topic.title } : filed;
+  const context =
+    filed && topic?.context_id
+      ? {
+          id: topic.context_id,
+          title: topic.title ?? filed.title,
+          created: filed.created && filed.id === topic.context_id,
+        }
+      : filed;
   const summary = [
     context &&
       (context.created ? t("topicNew", { title: context.title }) : t("topic", { title: context.title })),
