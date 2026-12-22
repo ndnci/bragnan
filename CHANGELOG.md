@@ -19,6 +19,17 @@ its Conventional Commits.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
 
+### Installer
+- **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
+  repository "not signed", so the code sandbox stayed off. Where Google refuses the server's IPv6 address
+  (403), the archive is taken over IPv4. A source that does not work is no longer left in `/etc/apt`,
+  where it broke every `apt update`; running this installer removes the one left by an earlier try.
+  To turn the sandbox on: `sudo /opt/bragnan/install.sh component add sandbox --install-deps`.
+- **The DNS records to create** are shown with the server's own values when the domain does not point to
+  it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
+  recognised.
+- The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
+
 ## 0.6.0 — 2026-12-21
 
 ### Install on Coolify, Dokploy and OpenShip
