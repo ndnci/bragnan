@@ -1230,6 +1230,8 @@ test("history: reopen a past request from the composer and move it to another to
 
 test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
   const idle = page.getByRole("button", { name: "Send", exact: true });
+  // Without a model to tell them apart, a message goes on with the topic on screen: a new one here.
+  await page.getByRole("button", { name: "New request" }).click();
   await send("Balcony herbs in summer");
   await expect(idle).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "New request" }).click();
