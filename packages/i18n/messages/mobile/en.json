@@ -166,6 +166,17 @@
       "warning": "Careful",
       "danger": "Danger",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D scene",
+      "play": "Play",
+      "pause": "Pause",
+      "moment": "Moment of the scene",
+      "firstView": "First view",
+      "gone": "This file is no longer in Files.",
+      "onAnother": "This model is too detailed for the phone’s own view. Open it with another app, or in Bragnan on a computer.",
+      "open": "Open with another app",
+      "turn": "Slide a finger to turn it around."
     }
   },
   "pick": {

@@ -48,6 +48,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
 import { folderPaths, formatBytes, previewKind } from "./format";
+import { SceneView } from "../../scene/SceneView";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
 
@@ -109,7 +110,7 @@ function Back({ onClose }: { onClose: () => void }) {
 
 function Preview({ file: f }: { file: FileEntry }) {
   const t = useTranslations("files");
-  const kind = f.scan_status === "infected" ? null : previewKind(f.mime);
+  const kind = f.scan_status === "infected" ? null : previewKind(f.mime, f.name);
   const src = fileContentUrl(f.id, { version: f.current_version });
   const [text, setText] = useState<string | null>(null);
   useEffect(() => {
@@ -138,6 +139,10 @@ function Preview({ file: f }: { file: FileEntry }) {
         <video src={src} controls className="max-h-[420px] w-full" aria-label={f.name} />
       ) : kind === "audio" ? (
         <audio src={src} controls className="w-full p-4" aria-label={f.name} />
+      ) : kind === "scene" ? (
+        <div className="w-full p-3">
+          <SceneView file={f.id} version={f.current_version} label={f.name} />
+        </div>
       ) : kind === "pdf" ? (
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
       ) : kind === "text" ? (

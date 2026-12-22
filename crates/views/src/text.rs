@@ -11,7 +11,7 @@ use serde_json::Value;
 
 use crate::chart::{self, Picture};
 use crate::formula::{Scope, value_of};
-use crate::{contract, number};
+use crate::{contract, number, scene};
 
 /// The words a view needs when it is written, in one language (`bragnan_notify::text`).
 #[derive(Debug, Deserialize)]
@@ -33,6 +33,8 @@ pub struct Words {
     pub picture: &'static str,
     /// Sliders and fields: they are changed in the app.
     pub change_in_app: &'static str,
+    /// A scene is turned around and played in the app.
+    pub play_in_app: &'static str,
     pub answer_form: &'static str,
     pub answer_choice: &'static str,
     pub answer_choices: &'static str,
@@ -505,6 +507,7 @@ impl Writer<'_> {
                 Some(c) => format!("{}: {c}", words.picture),
                 None => words.picture.to_owned(),
             }),
+            "scene" => self.scene(data),
             "sources" => {
                 let list: String = rows(data, "items")
                     .iter()
@@ -582,8 +585,10 @@ impl Writer<'_> {
             }
             _ => String::new(),
         };
-        // The picture of a chart has the title as its caption.
-        if name == "chart" && body.is_empty() {
+        // The picture of a chart or of a scene has the title as its caption.
+        if name == "chart" && body.is_empty()
+            || name == "scene" && self.shows.pictures && data["bodies"].is_array()
+        {
             return body;
         }
         title + &body
@@ -684,6 +689,22 @@ impl Writer<'_> {
             body.insert(body.len().min(ROWS - 1), total);
         }
         self.table(&head, &body)
+    }
+
+    /// What moves in it, and a picture where one can be shown.
+    fn scene(&mut self, data: &Value) -> String {
+        if self.shows.pictures
+            && let Some(picture) = scene::draw(data)
+        {
+            self.out.pictures.push(picture);
+        }
+        let mut names: Vec<&str> = rows(data, "bodies")
+            .iter()
+            .filter_map(|b| some(b, "label"))
+            .collect();
+        names.dedup();
+        let names: String = names.iter().map(|n| format!("- {n}\n")).collect();
+        format!("{names}\n{}\n", self.words.play_in_app)
     }
 
     /// A picture where one can be shown, else the numbers.

@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### 3D and physics
+- **An answer can show a 3D scene**: a part, a robot or a simulation that you turn around, bring closer and play back,
+  on the web and on the phone. Chat apps get a picture of it, with the way each thing went.
+- **Files opens 3D models**: `.glb`, `.stl`, and the scenes your assistant makes.
+- **A new kit, Physics and robots**: MuJoCo simulates objects and machines that move, fall and touch. Its skill shows the
+  result as a scene, and says what the simulation assumes.
+- A video of your Files plays inside an answer, where only pictures were shown.
+
 ### Questions
 - **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
   chat apps. **Another answer…** lets you write your own.

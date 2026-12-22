@@ -175,3 +175,23 @@ test("what is not a view stays readable, and the rest of the answer too", async 
   await expect(card(page).locator("pre")).toHaveCount(2);
   await expect(card(page)).toContainText("The end.");
 });
+
+test("a scene turns with the keys and plays when asked, never by itself", async ({ page }) => {
+  await show(page, view("scene", views.scene!.example));
+  const stage = card(page).getByTestId("scene");
+  await expect(stage).toHaveAccessibleName("A ball that drops: Ball");
+  // By the graphics card, or as lines where this browser has none.
+  await expect(stage.locator("canvas, svg.scene-svg").first()).toBeVisible({ timeout: 15_000 });
+  const slider = card(page).getByRole("slider", { name: "Moment of the scene" });
+  await expect(slider).toHaveAttribute("aria-valuenow", "0");
+  const before = await stage.screenshot();
+  await stage.press("ArrowRight");
+  await stage.press("ArrowRight");
+  await expect.poll(async () => (await stage.screenshot()).equals(before)).toBe(false);
+  await expect(slider).toHaveAttribute("aria-valuenow", "0");
+  await card(page).getByRole("button", { name: "Play", exact: true }).click();
+  // Half a second long: it reaches the end, stops there, and can start again.
+  await expect(slider).toHaveAttribute("aria-valuenow", "0.5");
+  await expect(card(page).getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  await card(page).getByRole("button", { name: "Back to the first view" }).click();
+});

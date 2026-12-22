@@ -20,6 +20,9 @@ describe("previewKind", () => {
     expect(previewKind("application/pdf")).toBe("pdf");
     expect(previewKind("text/plain")).toBe("text");
     expect(previewKind("video/mp4")).toBe("video");
+    expect(previewKind("model/stl", "part.stl")).toBe("scene");
+    expect(previewKind("application/json", "Run.scene.json")).toBe("scene");
+    expect(previewKind("application/json", "scene.json")).toBe("text");
   });
 });
 

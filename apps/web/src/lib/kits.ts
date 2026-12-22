@@ -1,4 +1,5 @@
 import {
+  IconAtom,
   IconBrain,
   IconChartCandle,
   IconCube,
@@ -25,6 +26,7 @@ export const KIT_ICONS: Record<string, TablerIcon> = {
   r: IconLetterR,
   ml: IconBrain,
   cad: IconCube,
+  simulation: IconAtom,
   cfd: IconWind,
   chemistry: IconFlask,
   biology: IconDna,

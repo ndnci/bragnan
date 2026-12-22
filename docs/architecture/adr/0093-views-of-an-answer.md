@@ -15,7 +15,7 @@ every stored answer would depend on Mantine, and the phone app has no Mantine.
 
 ## Decision
 - **A fenced block named after what it shows**, `view:chart`, with a JSON body. The answer stays
-  Markdown, stored as before. `contracts/answer-views.json` describes the 26 views, with what each is
+  Markdown, stored as before. `contracts/answer-views.json` describes the views, with what each is
   for, its JSON Schema and an example. It says what is shown (a series, a step that is done), never how:
   no component, no colour of the theme, no size.
 - **One contract, four readers.** Rust and TypeScript both read that file. The web maps each name to a

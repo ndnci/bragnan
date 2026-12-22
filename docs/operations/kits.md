@@ -19,6 +19,7 @@ No kit is installed unless an administrator chooses one. Kits need the code sand
 | R (`r`) | R with the tidyverse, data.table, R Markdown, lme4 and survival | 0.4 GB | 2.1 GB | x86_64, aarch64 | `r-analysis`, `r-mixed-models` |
 | Machine learning (`ml`) | scikit-learn, XGBoost, LightGBM and PyTorch on the processor | 0.6 GB | 2.8 GB | x86_64, aarch64 | `train-a-model`, `neural-network` |
 | 3D and CAD (`cad`) | Parametric parts in STEP and STL with CadQuery; meshes with Gmsh, trimesh and meshio | 0.7 GB | 3.3 GB | x86_64, aarch64 | `parametric-part`, `mesh-a-geometry` |
+| Physics and robots (`simulation`) | Objects, machines and robots that move and touch, with MuJoCo; what a robot learns in simulation, with Gymnasium, Stable-Baselines3 and PyTorch on the processor | 0.6 GB | 2.9 GB | x86_64, aarch64 | `physics-simulation` |
 | Fluid simulation (`cfd`) | OpenFOAM, Gmsh, meshio and PyVista | 0.6 GB | 3.1 GB | x86_64 | `openfoam-case`, `parameter-sweep` |
 | Chemistry and materials (`chemistry`) | RDKit, Open Babel, ASE and pymatgen | 0.4 GB | 1.9 GB | x86_64, aarch64 | `molecule-properties`, `materials-and-atoms` |
 | Biology (`biology`) | Biopython, scikit-bio, pysam; samtools, bcftools and minimap2 from Bioconda | 0.4 GB | 2.1 GB | x86_64, aarch64 | `sequence-analysis`, `reads-and-variants` |
