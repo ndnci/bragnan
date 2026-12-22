@@ -66,6 +66,8 @@ pub struct Texts {
     pub feature_note_admin: &'static str,
     /// The same, to someone who is not an administrator.
     pub feature_note_member: &'static str,
+    /// `{reason}`: why the assistant asks, in its own words, before one of these notes.
+    pub assistant_reason: &'static str,
     /// `{skill}`: what the assistant learned from a request (ADR-0095), in use already or not.
     pub skill_learned_title: &'static str,
     pub skill_improved_title: &'static str,

@@ -58,9 +58,16 @@ async fn servers(hits: Arc<AtomicUsize>) -> String {
         )
         .route(
             "/ok/v1/chat/completions",
-            post(move || {
-                ok_hits.fetch_add(1, Ordering::SeqCst);
-                async {
+            post(move |body: String| {
+                let title = common::asks_a_title(&body);
+                if !title {
+                    ok_hits.fetch_add(1, Ordering::SeqCst);
+                }
+                async move {
+                    if title {
+                        let refused = Response::builder().status(StatusCode::BAD_REQUEST);
+                        return refused.body(Body::empty()).unwrap();
+                    }
                     let chunks = [
                         "data: {\"choices\":[{\"delta\":{\"content\":\"From the backup model.\"},\"finish_reason\":\"stop\"}]}\n\n",
                         "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":1000,\"completion_tokens\":200}}\n\n",

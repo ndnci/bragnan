@@ -1176,6 +1176,16 @@ impl Tool for BrowserTool {
         })
     }
 
+    /// Handing the browser over is asked with what the person should do there.
+    fn approval_words<'a>(&'a self, _ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            match self.kind {
+                Kind::Handover => args["reason"].as_str().map(str::to_owned),
+                _ => None,
+            }
+        })
+    }
+
     /// A payment over a limit of its card is refused (ADR-0054).
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {

@@ -34,6 +34,7 @@
   "feature_declined_body": "رفض أحد المشرفين طلبك.",
   "feature_note_admin": "{feature}: إذا وافقت، سيتم تشغيلها للجميع على هذا Bragnan. يمكنك إيقاف تشغيلها في أي وقت في الإدارة، النسخة.",
   "feature_note_member": "{feature}: يمكن للمشرف فقط تشغيلها. إذا وافقت، سيتلقون طلبك مع السبب أعلاه، وسيتم إبلاغك بإجابتهم.",
+  "assistant_reason": "سبب مساعدك: “{reason}”",
   "skill_learned_title": "تعلمت مهارة: {skill}",
   "skill_improved_title": "حسنت مهارة: {skill}",
   "skill_review_title": "مهارة للمراجعة: {skill}",

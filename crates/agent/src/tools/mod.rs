@@ -242,6 +242,13 @@ pub trait Tool: Send + Sync {
         Box::pin(async { None })
     }
 
+    /// The whole request in the person's language, for a tool whose arguments are code words and
+    /// not something to read: shown instead of its title, its arguments and its note. It says
+    /// everything the arguments do. Default: none, the arguments are shown as they are.
+    fn approval_words<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
     /// What refuses this very call, whatever the policy and whoever would approve it: a limit the
     /// person wrote on screen (a card's spending limit, ADR-0054), or nothing connected that could
     /// do it. It is asked before anything else, so a refused call is never put to the person. It

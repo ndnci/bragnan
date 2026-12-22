@@ -20,19 +20,16 @@ const m = (provider_id: string, provider_label: string, model: string): Choosabl
 const models = [m("a", "Team", "gpt-big"), m("b", "Mine", "small-one"), m("a", "Team", "gpt-mini")];
 
 describe("model choice", () => {
-  it("groups by provider, in order, and searches models and providers", () => {
-    const all = groupModels(models, "");
+  it("groups by provider, in order", () => {
+    const all = groupModels(models);
     expect(all.map((g) => [g.label, g.models.map((x) => x.model)])).toEqual([
       ["Team", ["gpt-big", "gpt-mini"]],
       ["Mine", ["small-one"]],
     ]);
-    expect(groupModels(models, "MINI").map((g) => g.models.map((x) => x.model))).toEqual([["gpt-mini"]]);
-    expect(groupModels(models, "mine").map((g) => g.label)).toEqual(["Mine"]);
-    expect(groupModels(models, "nothing")).toEqual([]);
   });
 
   it("names providers as asked", () => {
-    expect(groupModels(models, "", (x) => `${x.provider_label}!`)[0]?.label).toBe("Team!");
+    expect(groupModels(models, (x) => `${x.provider_label}!`)[0]?.label).toBe("Team!");
   });
 
   it("the next message's choice wins over the kept one", () => {

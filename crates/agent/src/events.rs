@@ -80,6 +80,20 @@ pub async fn touch(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
+/// The same for a topic: its cards and what its requests show change with it.
+pub async fn touch_topic(tx: &mut Tx, topic: Uuid) -> Result<(), Error> {
+    let last: Option<Uuid> =
+        sqlx::query_scalar("SELECT id FROM runs WHERE context_id = $1 ORDER BY created_at DESC LIMIT 1")
+            .bind(topic)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    match last {
+        Some(run) => touch(tx, run).await,
+        None => Ok(()),
+    }
+}
+
 /// Publishes an ephemeral delta (streamed text) for live subscribers. Never persisted; payload
 /// must stay under PostgreSQL's 8000-byte NOTIFY limit, so long chunks are split by the caller.
 pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, payload: &Value) -> Result<(), Error> {

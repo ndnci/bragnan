@@ -45,6 +45,15 @@ test("several requests go on at once, each one a click away", async ({ page }) =
   await expect(trip).toHaveCount(0);
 });
 
+test("a card opens wherever it is clicked", async ({ page }) => {
+  await open(page);
+  const trip = card(page, "Trip to Lisbon");
+  // Where the title is, whatever takes the click there: the button's area lies over the whole card.
+  await trip.getByText("Trip to Lisbon", { exact: true }).click({ force: true });
+  await expect(trip).toHaveAttribute("aria-current", "true");
+  await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
+});
+
 test("a question added from a card joins it", async ({ page }) => {
   test.setTimeout(90_000);
   await open(page);

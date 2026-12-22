@@ -6,12 +6,42 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.6.1 — 2026-12-22
+
+### Administration
+- **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
+  the whole command, with the folder of the install and `sudo` when it is needed, instead of a
+  hint that went away with the pointer; it says where to run it.
+- **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
+  Server, which installs the voice service, instead of naming variables.
+- **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
+  and could go on saying an old one. They now come from one list, checked against the code, and are written
+  as each language writes numbers.
+- The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
+  spelled it several ways in their own letters.
+
+### Talking to your assistant
+- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
+  arrow worked.
+- **Choose a model** is one list, by provider, with its own search, like every other list.
+- Two quick clicks on **Next steps** go two pages further, instead of one.
+- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
+  text can be dragged into the message box.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
   like the other addresses that are not on the public internet. IPv6 works by allowlist from now on.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
+
+### Topics
+- **A new topic always gets a short title**: without a light model, or when you choose the model of a
+  message, the model that answered gives it. It kept the first words of the message before.
+- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
+  card, the history and the details of the request follow at once.
 
 ### Installer
 - **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
@@ -24,15 +54,10 @@ its Conventional Commits.
   recognised.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
 
-### Files
-- **Edit a text file in Bragnan**, or write a new one, without downloading it. The editor suits the file: a
-  plain page for a note, Markdown with its result on the side, code with its colours and numbered lines.
-  Each save is a new version, what is not saved is kept if you leave, and Bragnan asks which one to keep when
-  someone else changed the file meanwhile.
-- **Your assistant writes text files too**: ask it to correct a note, complete a list or write a new file. The
-  version before is kept. It never changes a file you shared by a link.
-- **On the phone**, text files open in a plain editor.
-- The text of code files (JSON, HTML, scripts…) is shown in their preview.
+### Approvals
+- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
+  the card gives its reason and says what approving does, instead of showing the call as code. The
+  Inbox names the action in your language.
 
 ## 0.6.0 — 2026-12-21
 

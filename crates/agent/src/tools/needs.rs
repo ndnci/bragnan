@@ -14,6 +14,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "remember"
         | "write_file"
         | "forget_memory"
+        | "rename_topic"
         | "save_person"
         | "create_task"
         | "update_task"

@@ -1,8 +1,8 @@
 //! File and folder names: what people type, cleaned so it is safe everywhere it is shown or sent
 //! (paths, `Content-Disposition`, zip archives).
 
-/// Cleans a name: no path, no control or reserved characters, no leading dots or trailing
-/// spaces and dots, at most 255 bytes (cut on a character boundary, keeping the extension).
+/// Cleans a name: no path, no control or reserved characters, one leading dot at most (`.env`,
+/// `.gitignore`), no trailing spaces and dots, at most 255 bytes (cut on a character boundary, keeping the extension).
 /// Returns `None` when nothing usable is left.
 pub fn clean(raw: &str) -> Option<String> {
     let base = raw.rsplit(['/', '\\']).next().unwrap_or_default();
@@ -16,14 +16,15 @@ pub fn clean(raw: &str) -> Option<String> {
             }
         })
         .collect();
-    s = s
-        .trim()
-        .trim_start_matches('.')
-        .trim_end_matches(['.', ' '])
-        .to_owned();
-    if s.is_empty() {
+    let trimmed = s.trim();
+    let bare = trimmed
+        .trim_start_matches(['.', ' '])
+        .trim_end_matches(['.', ' ']);
+    if bare.is_empty() {
         return None;
     }
+    let dot = if trimmed.starts_with('.') { "." } else { "" };
+    s = format!("{dot}{bare}");
     if s.len() > 255 {
         let (stem, ext) = split_ext(&s);
         let ext = if ext.len() <= 16 { ext } else { "" };
@@ -96,7 +97,11 @@ mod tests {
     fn names_are_cleaned() {
         assert_eq!(clean("../../etc/passwd").as_deref(), Some("passwd"));
         assert_eq!(clean("C:\\Users\\a\\b.txt").as_deref(), Some("b.txt"));
-        assert_eq!(clean("  .hidden  ").as_deref(), Some("hidden"));
+        assert_eq!(clean("  .env.demo  ").as_deref(), Some(".env.demo"));
+        assert_eq!(clean("..secret").as_deref(), Some(".secret"));
+        assert_eq!(clean("a/.. /x").as_deref(), Some("x"));
+        assert_eq!(clean(".. "), None);
+        assert_eq!(clean(". ."), None);
         assert_eq!(clean("a\u{0}b\nc?.txt").as_deref(), Some("a_b_c_.txt"));
         assert_eq!(clean("..."), None);
         assert_eq!(clean("Résumé été.pdf").as_deref(), Some("Résumé été.pdf"));

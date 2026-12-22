@@ -3226,6 +3226,7 @@ export function useSetUpdateChecks() {
 // ---- The server and its manager (ADR-0063)
 
 export type ServerInfo = Schemas["ServerInfo"];
+export type ServerStatus = Schemas["ServerStatus"];
 export type ServerJob = Schemas["ServerJob"];
 export type ServerAction = Schemas["ServerAction"];
 export type ServerComponent = Schemas["ServerComponent"];
