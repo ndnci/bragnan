@@ -1811,12 +1811,16 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await wizard.getByRole("combobox", { name: "To" }).click();
   await page.getByRole("option", { name: "Office bucket" }).click();
   await wizard.getByRole("button", { name: "Check" }).click();
-  await expect(wizard.getByRole("status")).toContainText("6 file versions");
+  // As many as the stories before this one left.
+  const status = wizard.getByRole("status");
+  await expect(status).toContainText("file versions");
+  const versions = Number(/\d+/.exec((await status.textContent()) ?? "")?.[0]);
+  expect(versions).toBeGreaterThan(0);
   await wizard.getByRole("button", { name: "Start copying" }).click();
   await confirmWith("Start copying");
   await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-  await expect(wizard).toContainText("6 of 6 copied");
-  expect(bucket.objects.size).toBe(6);
+  await expect(wizard).toContainText(`${versions} of ${versions} copied`);
+  expect(bucket.objects.size).toBe(versions);
   await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
   await wizard.getByRole("button", { name: "Switch now" }).click();
   await confirmWith("Switch now");
