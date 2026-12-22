@@ -18,12 +18,26 @@ its Conventional Commits.
 - The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
   spelled it several ways in their own letters.
 
+### Talking to your assistant
+- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
+  arrow worked.
+- **Choose a model** is one list, by provider, with its own search, like every other list.
+- Two quick clicks on **Next steps** go two pages further, instead of one.
+- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
+  text can be dragged into the message box.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
   like the other addresses that are not on the public internet. IPv6 works by allowlist from now on.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
+
+### Topics
+- **A new topic always gets a short title**: without a light model, or when you choose the model of a
+  message, the model that answered gives it. It kept the first words of the message before.
+- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
+  card, the history and the details of the request follow at once.
 
 ### Installer
 - **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
@@ -35,6 +49,11 @@ its Conventional Commits.
   it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
   recognised.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
+
+### Approvals
+- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
+  the card gives its reason and says what approving does, instead of showing the call as code. The
+  Inbox names the action in your language.
 
 ## 0.6.0 — 2026-12-21
 

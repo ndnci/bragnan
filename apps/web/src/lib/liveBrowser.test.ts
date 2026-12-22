@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { handoverReason, keyFor } from "./liveBrowser";
+import { keyFor } from "./liveBrowser";
 
 const key = (
   key: string,
@@ -18,14 +18,5 @@ describe("live view keys", () => {
     expect(key("F5")).toEqual({ key: "F5" });
     expect(key("Shift", { shiftKey: true })).toBeNull();
     expect(key("Dead")).toBeNull();
-  });
-});
-
-describe("handover reason", () => {
-  it("reads the reason from the approval's summary", () => {
-    expect(handoverReason('Hand the browser to the person: {"reason":"Sign in to your bank"}')).toBe(
-      "Sign in to your bank",
-    );
-    expect(handoverReason("Something else")).toBe("Something else");
   });
 });

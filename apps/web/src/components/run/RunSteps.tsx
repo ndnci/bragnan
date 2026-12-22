@@ -144,6 +144,9 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
   const still = useReducedMotion();
   const row = useRef<HTMLOListElement>(null);
   const touched = useRef(0);
+  // The first step the buttons beside the row are taking it to, until it is there: a second click
+  // counts from where the row is going, not from where it has got to.
+  const aim = useRef<number | null>(null);
   const at = currentStage(stages);
   // Which ones are out of sight, on each side.
   const [hidden, setHidden] = useState({ before: 0, after: 0 });
@@ -156,6 +159,7 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
       if (!width) return;
       const before = Math.round(Math.abs(el.scrollLeft) / width);
       const after = Math.max(0, stages.length - before - Math.round(el.clientWidth / width));
+      if (before === aim.current) aim.current = null;
       setHidden((h) => (h.before === before && h.after === after ? h : { before, after }));
     };
     look();
@@ -184,17 +188,26 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
     const item = el?.children[at] as HTMLElement | undefined;
     if (!el || !item || Date.now() - touched.current < HANDS_OFF || el.contains(document.activeElement))
       return;
+    aim.current = null;
     const fit = Math.round(el.clientWidth / item.clientWidth);
     const first = Math.max(0, at - Math.floor(fit / 2));
     el.scrollTo({ left: side(el) * first * item.clientWidth, behavior: still ? "instant" : "smooth" });
   }, [at, stages.length, overflows, still]);
 
   const hold = () => (touched.current = Date.now());
+  // Moved by hand: the row goes where the hand takes it.
+  const byHand = () => {
+    hold();
+    aim.current = null;
+  };
   const page = () => stages.length - hidden.before - hidden.after;
   const move = (to: number) => {
     hold();
-    show(Math.min(Math.max(0, to), stages.length - 1));
+    const first = Math.min(Math.max(0, to), Math.max(0, stages.length - page()));
+    aim.current = first === hidden.before ? null : first;
+    show(first);
   };
+  const turn = (pages: number) => move((aim.current ?? hidden.before) + pages * page());
 
   return (
     <div className="run-steps" data-testid="run-stages" data-overflows={overflows || undefined}>
@@ -203,16 +216,16 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
           icons={[IconChevronLeft, IconChevronsLeft]}
           labels={[t("previous"), t("first")]}
           off={hidden.before === 0}
-          onTurn={() => move(hidden.before - page())}
+          onTurn={() => turn(-1)}
           onEnd={() => move(0)}
         />
       )}
       <ol
         ref={row}
         aria-label={t("label")}
-        onPointerDown={hold}
-        onWheel={hold}
-        onTouchMove={hold}
+        onPointerDown={byHand}
+        onWheel={byHand}
+        onTouchMove={byHand}
         style={{ "--count": stages.length } as CSSProperties}
       >
         {stages.map((stage, i) => {
@@ -260,7 +273,7 @@ export function RunSteps({ stages, onOpen }: { stages: readonly Stage[]; onOpen:
           icons={[IconChevronRight, IconChevronsRight]}
           labels={[t("next"), t("last")]}
           off={hidden.after === 0}
-          onTurn={() => move(hidden.before + page())}
+          onTurn={() => turn(1)}
           onEnd={() => move(stages.length - 1)}
         />
       )}
