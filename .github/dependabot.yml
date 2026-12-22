@@ -39,6 +39,15 @@ updates:
       # supports TypeScript 7.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # The parts of the phone app are compiled together, and Expo says which go with each of its
+      # releases: they move in one change, by hand (docs/operations/mobile.md, "Moving to a new
+      # Expo release"). apps/mobile/tests/versions.test.mjs refuses a mix.
+      - dependency-name: "expo"
+      - dependency-name: "expo-*"
+      - dependency-name: "react-native"
+      - dependency-name: "react-native-*"
+      - dependency-name: "@react-native/*"
+      - dependency-name: "@react-native-community/*"
   - package-ecosystem: docker
     directory: /deploy/docker
     schedule: { interval: weekly }
