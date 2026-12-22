@@ -370,7 +370,11 @@ test("with a request on screen, the message can leave as a new topic", async ({ 
   await expect(page.getByRole("menuitem")).toHaveCount(0);
   await ask(page, [...started, answer("All set."), succeeded]);
   await expect(says(page)).toContainText("Done.");
-  await expect(others).toHaveCount(0);
+  // Nothing written yet: only what the next message will be, private.
+  await others.click();
+  await expect(page.getByRole("menuitem")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menuitem")).toHaveCount(0);
   await box.fill("Something else");
   await others.click();
   await apart.click();

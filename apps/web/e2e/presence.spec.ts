@@ -508,7 +508,9 @@ test("tools: similar actions ask on one card, answered one by one or at once, fo
   const drafts = [];
   for (const title of titles) drafts.push(await newTask(title));
   const deletions = drafts.map((id) => `[[tool:delete_task {"id":"${id}"}]]`).join(" ");
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(`Delete my drafts ${deletions}`);
+  await page
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill(`Delete my drafts [[together]] ${deletions}`);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const card = page.getByTestId("approval-card");
   await expect(card).toContainText("Allow: Delete a task? (×3)", { timeout: 30_000 });
@@ -516,11 +518,11 @@ test("tools: similar actions ask on one card, answered one by one or at once, fo
   // One by one: the first is refused, two are left.
   await card.getByRole("button", { name: "Answer one by one" }).click();
   await expect(card).toContainText("Allow: Delete a task?");
-  await expect(card).toContainText(drafts[0]!);
+  await expect(card).toContainText(titles[0]!);
   await expect(card.getByRole("listitem")).toHaveCount(0);
   await page.screenshot({ path: "e2e/.results/approvals-one-by-one.png" });
   await card.getByRole("button", { name: "Refuse" }).click();
-  await expect(card).toContainText(drafts[1]!);
+  await expect(card).toContainText(titles[1]!);
   await card.getByRole("button", { name: "Answer all at once (2)" }).click();
   await expect(card.getByRole("listitem")).toHaveCount(2);
   await page.screenshot({ path: "e2e/.results/approvals-together.png" });
@@ -1275,6 +1277,8 @@ test("history: reopen a past request from the composer and move it to another to
 
 test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
   const idle = page.getByRole("button", { name: "Send", exact: true });
+  // Without a model to tell them apart, a message goes on with the topic on screen: a new one here.
+  await page.getByRole("button", { name: "New request" }).click();
   await send("Balcony herbs in summer");
   await expect(idle).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "New request" }).click();
